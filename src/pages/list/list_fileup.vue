@@ -30,6 +30,10 @@
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
+                    <v-btn @click="deletefile(item)" v-if="grInfo.dwinfo.dwlb=='住建/房管'"    class="ml-1 l0" color="error" >
+					    删除
+				
+					</v-btn>
 					<v-btn @click="fileExport(item)"    class="ml-1 l0" color="primary" >
 					    下载
 					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -45,7 +49,7 @@
 				</template>
             </v-data-table>
 		    </div>
-        <div class='up-button-box'>
+        <div class='up-button-box'  v-if="grInfo.dwinfo.dwlb=='住建/房管'">
             <v-btn class="mb-1 ml-2 mt-1" @click='showdio=true' color="primary">
                 文件上传
             </v-btn>
@@ -61,16 +65,18 @@
                         ></bit-input>
                         <div class='info-file' >
                             <div class='img-show' v-if="suffix!=''">
-                                <img class='show-img-item' src='../../assets/delete.png' />
+                                <img class='delete-img' src='../../assets/delete.png' @click='deletedata' />
+                                <img v-if="suffix=='xls'||suffix=='xlsx'" class='show-img-item' src='../../assets/excel.jpg' />
+                                <img v-if="suffix=='pdf'" class='show-img-item' src='../../assets/Pdf.png' />
+                                <img v-if="suffix=='doc'||suffix=='docx'" class='show-img-item' src='../../assets/word.jpg' />
                             </div>
                             <div class='input' v-else>
                                 <label for='shuju'></label>
-                                <input  @change="uploadFile($event)" type="file" id="shuju"
-                                    accept="image/*" 
-                                    />
+                                <input  @change="uploadFile($event)" type="file" id="shuju"/>
                             </div>
                            
                         </div>
+                         <div  class='loudong-title'>{{showfilename}}</div>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -114,7 +120,7 @@
 			headers:[
                 { text: '文件名称 ', align: 'center', value: 'fileName' },
                 { text: '上传人', align: 'center', value: 'name' },
-                { text: '上传时间', align: 'center', value: 'date' },
+                { text: '上传时间', align: 'center', value: 'dateString' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
 			
@@ -128,21 +134,21 @@
             showdio:false,
 
             data:null,
+
+            showfilename:"",
             }
 		},
 		
         watch:{
             showdio:function(){
-                if(!this.showdio){
-                    this.data = null
-                    this.filename = ''
-                }
+                this.data = null
+                this.filename = ''
+                this.showfilename = ''
+                this.suffix = ''
             }
         },
         mounted(){
-           
             this.grInfo=JSON.parse(this.$bit.storage.getItem("_userinfo"))
-             
             this.$refs.resultRef.style.height = `calc(100% - ${110}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
             this.getfilelist()
@@ -151,18 +157,31 @@
 
 		},
 		methods: {
+            deletedata(){
+                this.data = null
+                this.suffix = ''
+                this.showfilename = ''
+            },
             getfilelist(){
                 this.$http.get('/file/file/file/list?sm=重庆模板文件上传下载').then(res=>{
-                    console.log(res)
+                    
                     this.listData = res
+                    this.showdio = false
+                    this.$loading.hide()
+                })
+            },
+            deletefile(item){
+                this.$loading.show()
+                this.$http.post('/file/file/file/delete',[{id:item.fileId,path:item.path}]).then(res=>{
+                    this.getfilelist()
                 })
             },
             async fileExport(item){
                 let filetype = item.suffix
-                let filename = item.filename
+                let filename = item.fileName
                 let data = await this.$http.get('/file/file/file/download/path?path='+item.path)
                 if(filetype=='xls'||filetype=='xlsx'){
-                    let byteString = atob(data); //base64 解码
+                    let byteString = atob(data.data); //base64 解码
                     let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
                     let intArray = new Uint8Array(arrayBuffer); //创建视图
                         for (let i = 0; i < byteString.length; i++) {
@@ -173,42 +192,42 @@
                     let aLink =  document.createElement('a');//新添加的  尝试
                     let evt = document.createEvent("HTMLEvents");
                     evt.initEvent("click",true,true);
-                    aLink.download = filename;//新添加的  尝试
-                    aLink.href=objectUrl;
+                    aLink.download = filename+'.'+filetype;//新添加的  尝试
+                    aLink.href= objectUrl;
                     aLink.click() 
-                    document.body.removeChild(aLink)
+                   // document.body.removeChild(aLink)
                 }else if(filetype=='pdf'){
-                    let byteString = atob(data);
+                    let byteString = atob(data.data);
                     let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
                     let intArray = new Uint8Array(arrayBuffer); //创建视图
                         for (let i = 0; i < byteString.length; i++) {
                             intArray[i] = byteString.charCodeAt(i);
                         }
                     let blob = new Blob([intArray],{type: 'application/pdf;charset=UTF-8'})
-                     let objectUrl = URL.createObjectURL(blob);
+                    let objectUrl = URL.createObjectURL(blob);
                     let aLink =  document.createElement('a');//新添加的  尝试
                     let evt = document.createEvent("HTMLEvents");
                     evt.initEvent("click",true,true);
                     aLink.download = filename;//新添加的  尝试
                     aLink.href=objectUrl;
                     aLink.click() 
-                    document.body.removeChild(aLink)
+                   
                 }else if(filetype=='doc'||filetype=='docx'){
-                    let byteString = atob(data);
+                    let byteString = atob(data.data);
                     let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
                     let intArray = new Uint8Array(arrayBuffer); //创建视图
                         for (let i = 0; i < byteString.length; i++) {
                             intArray[i] = byteString.charCodeAt(i);
                         }
-                    let blob = new Blob([intArray],{type: 'application/x-www-form-urlencoded;charset=utf-8'})
-                     let objectUrl = URL.createObjectURL(blob);
+                    let blob = new Blob([intArray],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
+                    let objectUrl = URL.createObjectURL(blob);
                     let aLink =  document.createElement('a');//新添加的  尝试
                     let evt = document.createEvent("HTMLEvents");
                     evt.initEvent("click",true,true);
                     aLink.download = filename;//新添加的  尝试
                     aLink.href=objectUrl;
                     aLink.click() 
-                    document.body.removeChild(aLink)
+                  
                 }
                 
             },
@@ -226,32 +245,35 @@
                 this.$http.post('/file/file/file/save',
                     {sm:'重庆模板文件上传下载',data:this.data,suffix:this.suffix,fileName:this.filename,name:this.grInfo.grqch})
                     .then(res=>{
-                        this.$loading.hide()
+                        this.$loading.show()
+                        this.getfilelist()
                     })
             },
             uploadFile(e){
                 let v = e.target.files[0];
                 let type = v.type
+                this.showfilename = v.name
                 
                 type = type + ''
                 this.suffix = ''
                 this.data = null
+                console.log(type)
                 if(type.split("/")[1]=='pdf'){
                     this.suffix = 'pdf'
                 }
-                console.log(type)
+                if(type.indexOf('application/msword')>=0){
+                    this.suffix = 'doc'
+                }
+                if(type.indexOf('application/vnd.openxmlformats')>=0){
+                    this.suffix = 'docx'
+                }
+
                 if(type.split("/")[1].indexOf('sheet')!=-1||type.split("/")[1].indexOf('excel')!=-1){
                     if(type=='application/vnd.ms-excel'){
                         this.suffix='xls'
                     }else{
                         this.suffix='xlsx'
                     }
-                }
-                if(type.indexOf('application/msword')>0){
-                    this.suffix = 'doc'
-                }
-                if(type.indexOf('application/vnd.openxmlformats')>0){
-                    this.suffix = 'docx'
                 }
 
                 if( this.suffix ==''){
@@ -421,8 +443,8 @@
     cursor: pointer;
 }
 .loudong-title{
-    margin-left: 30px;
-    font-size: 18px;
+    margin-left: 20px;
+    font-size: 14px;
 }
 
 .huituianniu{

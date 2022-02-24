@@ -98,7 +98,7 @@ export default {
             if(this.dialog==true){
                 this.showaccept = false
                 this.showimgbox = false
-                 this.imgSrcArr = []
+                this.imgSrcArr = []
 
                 let date  = new Date()
                 let year = date.getFullYear()
@@ -114,8 +114,7 @@ export default {
 
                 this.showimgbox = await this.$http.get('/validate/need?ywbh='+this.ywbh)
                 this.showimgbox = this.showimgbox.data
-                console.log(this.showimgbox)
-                
+               
                 let ywlc = await  this.$http.get('/workflow/status/v2?ywbh='+this.ywbh)
 				ywlc.ywrz.forEach(item=>{
                     if(item.hdmc == '窗口指导'){

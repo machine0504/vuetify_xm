@@ -271,7 +271,7 @@ export default [
 		component: ( ) => import( '@/pages/list/list_jgzhs.vue' ),
 	},
 	{
-		path: '/list_fileup',
+		path: '/queryFileInfo',
 		name: 'list_fileup',
 		component: ( ) => import( '@/pages/list/list_fileup.vue' ),
 	},

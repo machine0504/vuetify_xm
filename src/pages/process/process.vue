@@ -768,6 +768,7 @@ export default {
 					zidingyilc = res.ywrz.filter(item=>{
 						return ywlcHdmcArr.indexOf(item.hdmc)<0
 					})
+					console.log(zidingyilc)
 					zidingyilc.forEach(item=>{
                         item.sfyx = 1
 						item.yjnr = [item.yjnr]
