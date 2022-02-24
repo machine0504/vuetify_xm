@@ -1,4 +1,5 @@
 <template>
+  <div class='content-box'>
   <v-container>
     <v-card class="wrap" v-if="!show">
       <div class="card-div">
@@ -6,10 +7,10 @@
       </div>
       <div class="card-span">
         <span style="display: block; font-size: 18px; font-weight: 500"
-          >该信息重庆不动产登记库中真实存在</span
+          >该信息在重庆不动产登记库中真实存在</span
         >
         <span style="display: block; font-size: 14px; color: #d9d9d9"
-          >请仔细核信息与登记库中信息是否一致</span
+          ></span
         >
       </div>
       <div class="card-cont">
@@ -27,57 +28,64 @@
         </div>
         <table class="table" cellspacing="0" cellpadding="0">
           <tr>
-            <td class="zd">房屋性质</td>
-            <td class="val">{{ fwxz }}</td>
+            <td class="zd">房源核验码</td>
+            <td class="val">{{ showObj.code }}</td>
           </tr>
           <tr>
-            <td class="zd">房屋用途</td>
-            <td class="val">{{ fwyt }}</td>
+            <td class="zd">权证编号</td>
+            <td class="val">{{ showObj.bdcqzh }}</td>
           </tr>
           <tr>
-            <td class="zd">建筑面积</td>
-            <td class="val">{{ jzmj }}㎡</td>
+            <td class="zd">抵押情况</td>
+            <td class="val">{{ showObj.sfdy  }}</td>
           </tr>
           <tr>
-            <td class="zd">房屋结构</td>
-            <td class="val">{{ fwjg }}</td>
+            <td class="zd">限制情况</td>
+            <td class="val">{{ showObj.sfcf }}</td>
           </tr>
           <tr>
-            <td class="zd">用地面积</td>
-            <td class="val">{{ ydmj }}</td>
+            <td class="zd">租赁情况</td>
+            <td class="val">{{ showObj.sfzl }}</td>
           </tr>
           <tr>
-            <td class="zd">土地用途</td>
-            <td class="val">{{ tdyt }}</td>
+            <td class="zd">居住权</td>
+            <td class="val">{{  }}</td>
           </tr>
           <tr>
-            <td class="zd">抵押状态</td>
-            <td class="val">{{ dyzt }}</td>
+            <td class="zd">面积</td>
+            <td class="val">{{ showObj.jzmj }}</td>
           </tr>
           <tr>
-            <td class="zd">坐落</td>
-            <td class="val">{{ zl }}</td>
+            <td class="zd">规划用途</td>
+            <td class="val">{{ showObj.ghyt }}</td>
           </tr>
           <tr>
-            <td class="zd">不动产单元号</td>
+            <td class="zd">挂牌从业人员</td>
             <td class="val">{{ hdjdydm }}</td>
           </tr>
           <tr>
-            <td class="zd">查封状态</td>
+            <td class="zd">挂牌机构</td>
+            <td class="val">{{ cfzt }}</td>
+          </tr>
+          <tr>
+            <td class="zd">发布平台/网站</td>
             <td class="val">{{ cfzt }}</td>
           </tr>
         </table>
       </div>
     </v-card>
   </v-container>
+  </div>
 </template>
 <script>
 /*eslint-disable*/
 export default {
+  name:'queryCqHouse',
   data() {
     return {
       valid: true,
       rules: [(v) => !!v || "不能为空"],
+      heyan:"",
       hdjdydm: "",
       zl: "",
       qzh: "",
@@ -90,32 +98,33 @@ export default {
       dyzt: "",
       cfzt: "",
       show: true,
+
+      showObj:{},
     };
+  },
+  mounted(){
+      this.$loading.show()
+      try{
+         this.selectCont()
+      }catch(e){
+          this.$loading.hide()
+           this.$confirm("未查询到相关结果", [
+              {
+                text: "知道了",
+              },
+            ]);
+      }
+      
   },
   methods: {
     selectCont() {
-      this.show = false
-      if (this.$refs.form.validate()) {
         this.$http
-          .post("/query/business/bdc/fwqsxx", {
-            bdcdyh: this.hdjdydm,
-            zl:this.zl,
-            bdcqzh:this.qzh
-          },{ errorHandle: false })
+          .get("/query/query/adi/house?ywbh="+this.$route.query.ywbh)
           .then((res) => {
+              this.$loading.hide()
             if (res) {
               this.show = false;
-              this.qzh = res.djywzmzshm ? res.djywzmzshm : this.qzh;
-              this.fwxz = res.fwxz ? res.fwxz : this.fwxz;
-              this.fwyt = res.ghyt ? res.ghyt : this.fwyt;
-              this.jzmj = res.jzmj ? res.jzmj : this.jzmj;
-              this.fwjg = res.fwjg ? res.fwjg : this.fwjg;
-              this.ydmj = res.dydtmj ? res.dydtmj : this.ydmj;
-              this.tdyt = res.tdyt ? res.tdyt : this.tdyt;
-              this.dyzt = res.dyzt ? res.dyzt : this.dyzt;
-              this.zl = res.zl ? res.zl : this.zl;
-              this.hdjdydm = res.hdjdydm ? res.hdjdydm : this.hdjdydm;
-              this.cfzt = res.cfzt ? res.cfzt : this.cfzt;
+              this.showObj =res
             } else {
               this.$confirm("未查询到相关结果", [
                 {
@@ -131,12 +140,24 @@ export default {
               },
             ]);
           });
-      }
+      
     },
   },
 };
 </script>
 <style scoped>
+.content-box{
+  position: absolute;
+  top:-60px;
+  overflow: scroll;
+  width: 100%;
+  z-index: 100;
+  background: #fff;
+  height: calc(100% + 60px);
+}
+.content-box::-webkit-scrollbar {
+  width: 0;
+}
 .wrap {
   background: #f3f3f3;
 }

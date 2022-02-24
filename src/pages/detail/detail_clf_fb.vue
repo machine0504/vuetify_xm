@@ -292,11 +292,17 @@
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
 					<div class="bit-title">
-							<bit-title title="房源核验二维码"></bit-title>
+							<bit-title title="房源核验二维码(一体化)"></bit-title>
 					</div>
-				  <div v-if='showcrod' class='id-box'>
+				    <div v-if='showcrod' class='id-box'>
 					  <img :src='shareUrl'>
-				  </div>
+				    </div>
+					<div class="bit-title">
+							<bit-title title="房源核验二维码(微信)"></bit-title>
+					</div>
+				    <div  ref ='qrCodeUrl' class='id-box'>
+					 
+				    </div>
 				  <up-load notitle :ywbh="this.$route.query.ywbh" :zjlbData="zjlbData" :ywxlxh="18701" ></up-load>
 				</v-tab-item>
 			</template>
@@ -321,6 +327,7 @@ import btn from '@/components/modules/btn';
 import Pdfh5 from 'pdfh5';
 import axios from 'axios';
 import htyl from '@/pages/pdfView/pdfView.vue';
+import QRCode from 'qrcodejs2'
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
 	components: {btn,scan,
@@ -394,6 +401,16 @@ export default {
 			    });
 				},100)
 			}
+			if(this.tab=='tab_fj_1'){
+				setTimeout(()=>{
+					if(this.infoObj.hd.hdwzh!='尾活动'&&!this.showcrod){
+						this.initerweima()
+						this.showcrod =true
+					}
+				  
+				},100)
+              
+			}
 		}
 	},
 	async mounted(){
@@ -413,7 +430,7 @@ export default {
 				
 			this.initpdf()
 			}catch(e){
-				console.log(e)
+				
 			}
 			
 		
@@ -502,12 +519,6 @@ export default {
 							}
 						})
 
-						if(this.infoObj.hd.hdwzh=='尾活动'){
-							this.initerweima()
-							this.showcrod =true
-						}
-					  
-						
 						}catch(e){
                             console.log(e)
 						}
@@ -518,14 +529,31 @@ export default {
 		//生成二维码的方法
 		initerweima(){
 				let sharePageURL = window.baseConfig.versionUrl.replace('/apk/version.json', '/html/index.html');
-				let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent('bitscan/list_clf_fb?ywxh=18705&ywbh=2021071400014')}`);
+				let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(`bitscan/queryCqHouse?ywbh=${this.ywbh}`)}`);
 				let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
 				if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
-				this.shareUrl = codeUrl;
-			     }else{
-				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
-				console.log(this.shareUrl)
-			     }
+				    this.shareUrl = codeUrl;
+			    }else{
+				    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
+			    }
+				
+                let wxtext = ''
+				if(window.baseConfig.versionType.indexOf('重庆')>=0){
+					 wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
+				}
+				 if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
+                   wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+				}
+				   
+				   console.log(wxtext)
+				var qrcode = new QRCode(this.$refs.qrCodeUrl, {
+					text: wxtext, // 需要转换为二维码的内容
+					width: 150,
+					height: 150,
+					colorDark: '#000000',
+					colorLight: '#ffffff',
+					correctLevel: QRCode.CorrectLevel.H
+				})
 		},
 		//生成签字后的文件
 		initqianziPDF(){
