@@ -86,6 +86,12 @@
 						</template>
 					</template>
 					<template v-if="+appBar.logoType > 1">
+					<template v-if="$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1&&(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))">
+						<v-btn icon class="bit-btn-back" style="margin: 0 1px;display: flex;flex-direction: column;justify-content: center;align-items: center;" @click.prevent="backFn">
+							<v-icon>mdi-arrow-left</v-icon>
+							<span>返回</span>
+						</v-btn>
+					</template>
 					</template>
 				</v-toolbar-items>
 				<v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
@@ -154,7 +160,7 @@
 			<!-- 返回 -->
 			<div class="silde-tools" v-if="$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1">
 				<span class="tool" title="回到顶部"  @click.prevent="scrollToTopFn" v-if="isShowBackTop"><v-icon>mdi-arrow-collapse-up</v-icon></span>
-				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))"><v-icon>mdi-arrow-left</v-icon></span>
+				<!-- <span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))"><v-icon>mdi-arrow-left</v-icon></span> -->
 			</div>
 			<!-- 外设 -->
 			<externalDevices ref="externalDevices" v-if="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
