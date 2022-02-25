@@ -204,11 +204,11 @@ export default {
           text:'知道了'
         }])
       }else{
+        try{
         //盐城-(开发企业)单位读取钥匙盘
         if (
           window.baseConfig.versionType.indexOf("盐城") !== -1 &&
-          (JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "开发企业"&&this.hddy&&this.hddy.llywmc.indexOf('商品期房转移')!=-1)
-          ||(JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "银行")
+          ((JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "开发企业"&&this.hddy&&this.hddy.llywmc.indexOf('商品期房转移')!=-1)||(JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "银行"))
         ) {
           //先判断是否已经做过选择，做过选择则不弹出提示是否启用电子签章
           this.$http.post('/jgdzqz/hqywqzzt',{
@@ -290,6 +290,10 @@ export default {
           else {
           this.src = this.$refs.canvasF.toDataURL("image/png");
           this.closeFn(null, this.src);
+        }
+        }catch(err){
+          alert(err)
+          alert(JSON.stringify(err))
         }
       }
     },
