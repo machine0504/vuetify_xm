@@ -573,12 +573,42 @@ export default {
 			});
 		},
 		//按钮判断
+		
 		btnTypeFn(){
 			if(this.infoObj.hd.hdwzh=='首活动'&&this.infoObj.hd.hdmc=='申请'){
                  if(this.grInfo.dqdwlb=='经纪企业'){
-					 if(this.showsubmit){
+					 if(!this.showsubmit){
                          this.btnType = {
 					     btns:[
+							 {
+							str: `提交给签章人员`,
+							color: '#FF9652',
+							fn: async () => {
+								this.$loading.show()
+								await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                                await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+								let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+								await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
+									this.$loading.show()
+									if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+										if(qianzhang.signData.isFinish){
+											await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+											await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+										}
+									}
+									await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+										this.$loading.show()
+										if(res.type=='fail'){
+											this.$loading.hide()
+														this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+										}else{
+											
+										}
+									})
+								})
+								
+							}
+						},
 						{
 							str: `发布房源`,
 							color: '#FF9652',
@@ -599,7 +629,8 @@ export default {
 								})
 								
 							}
-						}
+						},
+						
 					]
 			        }
 					 }else{

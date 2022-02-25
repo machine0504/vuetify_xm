@@ -160,6 +160,7 @@
                 jghsobj.ywbh = '';
                 jghsobj.ywxh = this.$route.query.ywxh;
                 jghsobj.hd.ywxlxh =  '80036';
+				//20220225 文鑫与胜哥确认保存在businessInfo里面的上手业务编号
 				jghsobj.businessInfo = {}
 				jghsobj.businessInfo.ssywbh = item.ywbh
                 this.$loading.show()

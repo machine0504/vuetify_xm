@@ -147,17 +147,22 @@
 			},
 
             async shenqing(item){
+				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
 				data.hd = {}
 				data.ywxh = this.$route.query.ywxh;
                 data.hd.ywxlxh =  '80032';
-
-				data.jd_gr  =  weituo.jd_gr
+                data.businessInfo = {}
+				data.businessInfo.ssywbh = item.ywbh
+				data.jd_gr  =  weituo.jd_gr.filter(item=>{
+					return item.qllb=='所有权'
+				})
                 data.jd_f  =  weituo.jd_f
                 data.jd_ql  =  weituo.jd_ql
 				data.zjjg   =    weituo.zjjg
 				data.zjr = weituo.zjr
+				this.$loading.show()
 				this.$api.saveData(data).then(async res=>{
 					this.$loading.show()
 					this.$router.push({path:'/detail_clf_fbyw',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
