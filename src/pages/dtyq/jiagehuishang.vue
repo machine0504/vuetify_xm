@@ -35,7 +35,7 @@
                         <bit-input auto-grow disabled label="议定价格" v-model="ywdata.jd_ql.syq[0].cjjg" suffix="元/㎡"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-date disabled auto-grow label="会商日期" v-model="ywdata.jd_ql.syq[0].htsxrq" date   ></bit-date>
+                        <bit-date :today="false" disabled auto-grow label="会商日期" v-model="ywdata.jd_ql.syq[0].htsxrq" date   ></bit-date>
                     </v-col>
                 </v-row>
             </v-card-text>

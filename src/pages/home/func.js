@@ -280,7 +280,6 @@ function userRouter(res, grlb, typeArray, shzt) {
                         if (shzt === '已审核') {
                             console.log(sunItem)
                             
-                            console.log(sunItem.llywmc.indexOf('房源发布'))
                             let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
                             if (sunItem.llywmc.indexOf('现房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
@@ -302,8 +301,11 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
-                            } else if (sunItem.llywmc.indexOf('房源委托')!=-1){
-                                //由于房源发布点击按钮就要生成ywbh
+                            }else if(sunItem.llywmc.indexOf('房源发布')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
+                            } 
+                            else if (sunItem.llywmc.indexOf('房源委托')!=-1){
+                                
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
                                             let zjr = {

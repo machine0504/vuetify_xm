@@ -145,7 +145,7 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].hxjg"  label="户型结构" disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].chx"  label="房屋朝向" :disabled='!canEdit'></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].zxsp" label="装修情况" :disabled='!canEdit'></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].sfydt" label="配备电梯" :disabled='!canEdit'></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select auto-grow  v-model="data.jd_f.zhlist[0].sfydt"  :items="$selectList.boolean" :noDefault='true'  item-text="dickey"  item-value="dicvalue"  label="配备电梯" :disabled='!canEdit'></bit-select></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  label="产权年限" disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].fh" label="楼栋门牌" disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.djzqxh "   label="所在区域" disabled></bit-input></v-col>
@@ -306,16 +306,29 @@ export default {
                      this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns:[
+                        {str: `保存`,
+                        color: '#FF9652',
+                        fn: async () =>{
+                          
+                            this.$loading.show()
+                            this.$api.saveData(this.data).then((res) => {
+                                this.$loading.show()
+                                this.getdata()
+                                this.$message.success('保存成功')
+                               
+                            });
+                        }
+                        },
                         {str: `提交管理部门`,
                         color: '#FF9652',
                         fn: async () =>{
-                            //  //验证附件是否上传完毕
-                            // let fujianBoolean = await this.validatefile()
-                            // if(!fujianBoolean){
-                            //     this.$message.error('附件未上传完成')
-                            //     this.tab = 'tab_fujian'
-                            //     return false
-                            // }
+                            //验证附件是否上传完毕
+                            let fujianBoolean = await this.validatefile()
+                            if(!fujianBoolean){
+                                this.$message.error('附件未上传完成')
+                                this.tab = 'tab_fujian'
+                                return false
+                            }
 
                             // this.$loading.show()
                             // await this.$api.saveData(this.data)
