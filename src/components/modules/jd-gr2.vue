@@ -844,7 +844,6 @@ export default {
 					name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 					uuid: this.$bit.uuid(),
 					};
-					alert(555)
 					await this.externalDevices.signature(params).then(async (res1) => {
 					console.log("返回的数据:", res1);
 					await this.$loading.show();
