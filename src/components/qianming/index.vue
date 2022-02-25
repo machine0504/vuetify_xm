@@ -288,6 +288,7 @@ export default {
           })
         }
           else {
+            alert(000)
           this.src = this.$refs.canvasF.toDataURL("image/png");
           this.closeFn(null, this.src);
         }
@@ -299,6 +300,7 @@ export default {
     },
     //返回
     closeFn(e, res) {
+      alert(111)
       // 创建自定义事件
       var event = document.createEvent("HTMLEvents");
       // 初始化testEvent事件

@@ -14,6 +14,7 @@ export default{
 							window.addEventListener('signatureBack',function(e){
 								if(e.data.imgdata){
 									resolve(e.data.imgdata);
+									alert(222)
 								}
 								window.removeEventListener('signatureBack',()=>{},false);
 							},false)
