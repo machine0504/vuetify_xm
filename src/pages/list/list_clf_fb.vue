@@ -336,7 +336,7 @@ export default {
 						this.$loading.show()
 						await this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)
                         this.$loading.hide()
-					    this.$router.push({path:'/detail_clf_fb',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
+					    this.$router.push({path:'/detail_clf_wt',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
 					})
 			    })
 

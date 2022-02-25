@@ -383,9 +383,9 @@ export default [
 		}
 	},
 	{
-		path: '/detail_clf_fb',
-		name: 'detail_clf_fb',
-		component: ( ) => import( '@/pages/detail/detail_clf_fb' ),
+		path: '/detail_clf_wt',
+		name: 'detail_clf_wt',
+		component: ( ) => import( '@/pages/detail/detail_clf_wt' ),
 		meta: {
 			
 			auth: true

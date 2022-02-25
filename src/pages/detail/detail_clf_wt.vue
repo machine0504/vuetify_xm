@@ -334,7 +334,7 @@ export default {
 	upLoad,
 	htyl
 	},
-    name:'detail_clf_fb',
+    name:'detail_clf_wt',
     data(){
         return {
 			    formRules,
@@ -403,7 +403,7 @@ export default {
 			}
 			if(this.tab=='tab_fj_1'){
 				setTimeout(()=>{
-					if(this.infoObj.hd.hdwzh!='尾活动'&&!this.showcrod){
+					if(this.infoObj.hd.hdwzh=='尾活动'&&!this.showcrod){
 						this.initerweima()
 						this.showcrod =true
 					}
@@ -544,8 +544,8 @@ export default {
 				 if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
                    wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
 				}
+				 console.log(wxtext)  
 				   
-				   console.log(wxtext)
 				var qrcode = new QRCode(this.$refs.qrCodeUrl, {
 					text: wxtext, // 需要转换为二维码的内容
 					width: 150,

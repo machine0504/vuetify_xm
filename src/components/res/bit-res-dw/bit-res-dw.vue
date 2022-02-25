@@ -29,14 +29,14 @@
 			<bit-input required label="证件号码" :disabled="!ifEdit" v-model="dw.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
 			 :counter="50" clearable auto-grow></bit-input>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="角色" :disabled="!ifEdit" v-model="dw.js" maxlength="50"
 			 :counter="50" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select v-model="dw.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"></bit-select>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="发证机关" :disabled="!ifEdit" v-model="dw.fzjg" maxlength="50" :counter="50"
 			 auto-grow></bit-input>
 		</v-col>
@@ -47,12 +47,12 @@
 			<bit-input v-model="dw.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-date required :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
+			<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-date required :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
+			<bit-date  :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
 		</v-col>
 		<!-- 联系信息 -->
@@ -138,6 +138,7 @@
 				dia:{
 					text:false
 				},
+				isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			}
 		},
 		created() {

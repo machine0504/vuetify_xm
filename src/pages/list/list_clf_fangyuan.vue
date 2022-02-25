@@ -30,9 +30,9 @@
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
-					<v-btn @click="shenqing(item)"    class="ml-1 l0" color="error" >
+					<v-btn @click="shenqing(item)"    class="ml-1 l0"  color="primary" >
 					    申请房源发布
-					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					
 					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -71,9 +71,9 @@
 			searchData:"",
 	        resultRefH:0,
 			headers:[
-                { text: '业务编号 ', align: 'center', value: 'dwqch' },
-                { text: '房屋坐落', align: 'center', value: 'djdydm' },
-                { text: '委托人', align: 'center', value: 'ywbh' },
+                { text: '房源委托业务编号 ', align: 'center', value: 'ywbh' },
+                { text: '房屋坐落', align: 'center', value: 'location' },
+                { text: '委托人', align: 'center', value: 'name' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -142,12 +142,26 @@
 			async searchFn(){
                 this.$http.get(
                     `/query/house/entrust?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=1`).then(res=>{
-
+                        this.listData = res
                 })
 			},
 
-            shenqing(item){
+            async shenqing(item){
+                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+				let data = {}
+				data.hd = {}
+				data.ywxh = this.$route.query.ywxh;
+                data.hd.ywxlxh =  '80032';
 
+				data.jd_gr  =  weituo.jd_gr
+                data.jd_f  =  weituo.jd_f
+                data.jd_ql  =  weituo.jd_ql
+				data.zjjg   =    weituo.zjjg
+				data.zjr = weituo.zjr
+				this.$api.saveData(data).then(async res=>{
+					this.$loading.show()
+					this.$router.push({path:'/detail_clf_fbyw',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+				})
             },
 		
 			

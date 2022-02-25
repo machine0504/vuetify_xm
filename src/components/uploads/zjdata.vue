@@ -290,9 +290,14 @@ export default {
   async created() {
     console.log(this.$bit.deviceType)
 	if(this.ywbh){
-		await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
-		  this.modulesData = await this.$bit.modulesDataFn(res);
-		});
+    if(this.versionType.indexOf('重庆')<0){
+      await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
+        this.modulesData = await this.$bit.modulesDataFn(res);
+      });
+    }else{
+      this.modulesData = {}
+    }
+		
 	}
     if (this.$root.$children[0].$refs.externalDevices) {
       this.externalDevices = this.$root.$children[0].$refs.externalDevices;

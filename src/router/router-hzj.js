@@ -197,6 +197,14 @@ export default [
 		}
 	},
 	{
+		path: '/detail_clf_fbyw',
+		name: 'detail_clf_fbyw',
+		component: ( ) => import( '@/pages/detail/detail_clf_fbyw.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
