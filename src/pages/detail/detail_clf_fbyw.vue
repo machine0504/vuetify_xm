@@ -257,7 +257,7 @@ export default {
                         this.userInfo.push(item)
                     }
                 })
-                
+                this.$loading.hide()
 
                 if(callback){
                     callback()
