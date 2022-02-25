@@ -199,12 +199,12 @@ export default {
     //保存
     saveImg() {
       /*eslint-disable*/
+try{
       if(!this.isDraw){
         this.$confirm('请先进行签字!',[{
           text:'知道了'
         }])
       }else{
-        try{
         //盐城-(开发企业)单位读取钥匙盘
         if (
           window.baseConfig.versionType.indexOf("盐城") !== -1 &&
@@ -288,15 +288,16 @@ export default {
           })
         }
           else {
-            alert(000)
+          alert(100)
           this.src = this.$refs.canvasF.toDataURL("image/png");
           this.closeFn(null, this.src);
         }
-        }catch(err){
+      }
+}catch(err){
+  alert(101)
           alert(err)
           alert(JSON.stringify(err))
         }
-      }
     },
     //返回
     closeFn(e, res) {
