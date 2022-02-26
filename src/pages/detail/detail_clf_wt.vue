@@ -389,7 +389,10 @@ export default {
 
 				flowId:'',
 
-				ywdy:null
+				ywdy:null,
+
+				qianZhangObj:{},
+				qianziobj:{},
         }
     },
 	watch:{
@@ -403,7 +406,7 @@ export default {
 			}
 			if(this.tab=='tab_fj_1'){
 				setTimeout(()=>{
-					if(this.infoObj.hd.hdwzh=='尾活动'&&!this.showcrod){
+					if(this.infoObj.hd.hdwzh=='尾活动'&&!this.showcrod&&this.infoObj.hd.zt==1){
 						this.initerweima()
 						this.showcrod =true
 					}
@@ -416,22 +419,42 @@ export default {
 	async mounted(){
 		   
             this.ywbh = this.$route.query.ywbh
-	        await this.initInfo()
-			await this.inttbtn()
-
-			let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
-		    this.faren = fareninfo.fddbr
-
-		    this.ywdy = await this.getYwdy()
-			await this.getFileList()
-			await this.initHT()
-			try{
-				this.btnTypeFn()
-				
-			this.initpdf()
-			}catch(e){
-				
+			this.ywdy = await this.getYwdy()
+	        if(this.ywdy.hddy.hdwzh == '首活动'){
+                this.newQianZi(async()=>{
+					this.$loading.show()
+					await this.initInfo()
+					this.$loading.show()
+					await this.inttbtn()
+					let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+					this.$loading.show()
+					this.faren = fareninfo.fddbr
+					try{
+						this.btnTypeFn()
+						this.initpdf()
+					}catch(e){
+						
+					}
+			    })
+		    }else{
+                this.$loading.show()
+				await this.initInfo()
+				this.$loading.show()
+				await this.inttbtn()
+				let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+				this.$loading.show()
+				this.faren = fareninfo.fddbr
+				try{
+					this.btnTypeFn()
+					this.initpdf()
+				}catch(e){
+					
+				}
 			}
+		    
+			this.getFileList()
+			this.initHT()
+			
 			
 		
 	
@@ -440,6 +463,27 @@ export default {
         async close(data){
 			this.qianZiScan=data
 			await this.refreshFn();
+		},
+		//判断签章状体
+		async newQianZi(callback){
+			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+
+			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+				if(qianzhang.signData.isFinish){ 
+				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+				}
+			}
+			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(this.qianZhangObj.status=='2'){
+				this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+				await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+				
+			}
+			if(callback){
+			    callback()
+			}
 		},
 		inttbtn(){
 			return new Promise((resolve,reject)=>{
@@ -496,12 +540,12 @@ export default {
 			return '';
 		},
 		getFileList(){
-			return new Promise((resolve,reject)=>{
+			
 				this.$http.get('/file/getYwZjLb/upload?ywbh='+this.$route.query.ywbh+'').then(res=>{
 					this.zjlbData = res.total;
-					resolve()
+					
 				})
-			})
+			
 		},
 		async initInfo(){
 			return new Promise((resolve,reject)=>{
@@ -575,101 +619,146 @@ export default {
 		//按钮判断
 		
 		btnTypeFn(){
-			if(this.infoObj.hd.hdwzh=='首活动'&&this.infoObj.hd.hdmc=='申请'){
-                 if(this.grInfo.dqdwlb=='经纪企业'){
-					 if(!this.showsubmit){
-                         this.btnType = {
-					     btns:[
-							 {
-							str: `提交给签章人员`,
-							color: '#FF9652',
-							fn: async () => {
-								this.$loading.show()
-								await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-                                await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
-								let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
-								await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
-									this.$loading.show()
-									if(qianzhang.isExist&&qianzhangdata.type=='fail'){
-										if(qianzhang.signData.isFinish){
-											await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-											await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-										}
-									}
-									await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
-										this.$loading.show()
-										if(res.type=='fail'){
-											this.$loading.hide()
+		
+			if(this.ywdy.hddy.hdwzh == '首活动'){
+                if(this.grInfo.dqdwlb=='经纪企业'){
+					if(!this.showsubmit){
+							if(this.qianZhangObj.status=='0'){
+								this.btnType = {
+									btns:[{
+										str: `提交业务给签章人员`,
+										color: '#FF9652',
+										fn: async () => {
+											this.$loading.show()
+											await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+											await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+											let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+											await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
+												this.$loading.show()
+												if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+													if(qianzhang.signData.isFinish){
+														await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+														await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+													}
+												}
+												await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+													this.$loading.show()
+													if(res.type=='fail'){
+														this.$loading.hide()
 														this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
-										}else{
+													}else{
+														
+													}
+												})
+											})
 											
 										}
-									})
-								})
-								
-							}
-						},
-						{
-							str: `发布房源`,
-							color: '#FF9652',
-							fn: async () => {
-								this.$loading.show()
-								this.$api.submitData({
-									ywbh: this.$route.query.ywbh,
-									yijian: '同意',
-									ywxh:this.$route.query.ywxh
-								}).then(async res=>{
-									this.$message.success('房源发布成功')
-									this.$loading.show()
-									await this.initInfo()
-									await this.inttbtn()
-									this.btnTypeFn()
-									this.$loading.hide()
-									this.tab = 'tab_fj_1'
-								})
-								
-							}
-						},
-						
-					]
-			        }
-					 }else{
-						this.btnType = {
-							btns:[
-								{
-									str: `发布房源`,
-									color: '#607d8b',
-									fn: async () => {
-										this.$message.error('请等待委托人确认此协议')
+									}]
+								}
+							}else if(this.qianZhangObj.status=='1'){
+								this.btnType = {btns:[{str: `请等待企业签章完毕`,color: '#607d8b',fn: async () => {}}]}
+							}else if(this.qianZhangObj.status=='2'){
+								if(this.qianziobj.isFinish){
+                                    this.btnType = {
+										btns:[
+											{
+												str: `发布房源`,
+												color: '#1E88E5',
+												fn: async () => {
+													//下载电子签章文件
+													await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+													this.$api.submitData({
+													ywbh: this.$route.query.ywbh,
+													yijian: '同意',
+													ywxh: this.$route.query.ywxh
+													}).then(res=>{
+														this.$message.success('房源发布成功')
+														this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+													})
+												}
+											}
+										]
+									}
+								}else{
+									this.btnType = {
+										btns:[
+											{
+												str: `分享二维码给委托人签字`,
+												color: '#FF9652',
+												fn: async () => {
+													let shareConfig={
+															config1: `扫码前往电子签字页面:`,
+															config2: '有待签署的文件',
+															config11: '业务编号:',
+															config22: this.ywbh,
+															config3: `请您确认签字信息是否无误`
+															}
+													this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+												}
+											},
+											{
+												str: `前往电子签字页面`,
+												color: '#FF9652',
+												fn: async () => {
+												    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+												}
+											},
+										]
 									}
 								}
-							]
-			            }
-					}
-                  
+								
+							}
+					}else{
+                        this.btnType ={btns:[{str: `请等待委托人确认信息`,color: '#FF9652',fn: async () => {}}]}
+					}	
 				}else if(this.grInfo.dqdwlb=='有房家庭'){
 					if(!this.showAcceptBtn){
 							this.btnType ={
-							btns:[
-								{
-									str: `同意`,
-									color: '#FF9652',
-									fn: async () => {
-										this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
-											this.$message.success('授权房源发布成功')
-											this.$router.push('/index')
-										})
+								btns:[
+									{
+										str: `同意`,
+										color: '#FF9652',
+										fn: async () => {
+											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
+												this.$message.success('授权房源发布成功')
+												this.$router.push('/index')
+											})
+										}
 									}
+								]
+						    }
+					}else{
+						if(this.qianZhangObj.status=='2'){
+							if(!this.qianziobj.isFinish){
+                                this.btnType = {
+										btns:[
+											{
+												str: `前往电子签字页面`,
+												color: '#607d8b',
+												fn: async () => {
+													this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+												}
+											}
+										]
 								}
-							]
+							}
+						}else{
+                               this.btnType = {
+										btns:[
+											{
+												str: `请等待经纪企业签章完成`,
+												color: '#607d8b',
+												fn: async () => {
+													
+												}
+											}
+										]
+								}
 						}
 					}
-				}
-			}else{
-				 this.btnType = {
-					   btns:[]
-				 }
+			    }
 			}
+			
 			   
 				
             this.isLoad = false;

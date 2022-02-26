@@ -691,7 +691,7 @@ export default {
                         backFn:'否',
                             btns:[
                             {
-                                str: `协商调整价格`,
+                                str: `保存`,
                                 color: "#FF9652",
                                 fn: async () => {
                                     let zongdi = this.testNumberZongdi()

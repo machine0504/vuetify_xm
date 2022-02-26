@@ -131,7 +131,7 @@
 				</v-card-text>
 				<v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn class='huituianniu'  color="#f54743" rounded
+					<v-btn v-if="ywxh!=21418&&ywxh!=80039" class='huituianniu'  color="#f54743" rounded
 					 @click="huitui(click_item)">
 						回退
 					</v-btn>

@@ -42,21 +42,21 @@
                            item-value="dicvalue" 
                            v-model="sjly"></bit-select>
                         <bit-input
-                            v-if='sjly==0'
+                            v-if="(sjly+'')=='0'"
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="同物业形态上期备案建面单价"
                             v-model="sqbajmdj"
                         ></bit-input>
                         <bit-input
-                            v-if='sjly==0'
+                            v-if="(sjly+'')=='0'"
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="同物业形态上期网签建面单价"
                             v-model="sqwqjmdj"
                         ></bit-input>
                           <bit-date
-                            v-if='sjly==0'
+                            v-if="(sjly+'')=='0'"
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="同物业形态上期定价时间"
@@ -65,7 +65,7 @@
                             :today="false"
                         ></bit-date>
                          <bit-input
-                             v-if='sjly==0'
+                            v-if="(sjly+'')=='0'"
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="同物业形态已批预售面积"
@@ -131,7 +131,7 @@ export default {
                 this.sqdjsj =''
                 this.ypysmj=''
                 this.sjly=null
-                 
+                  this.$forceUpdate();
                 // await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 //     this.$loading.hide()
                 //     res.jd_f.zhlist.forEach(item=>{
@@ -198,6 +198,7 @@ export default {
                 item.sqdjsj  = this.sqdjsj 
                 item.ypysmj = this.ypysmj
             })
+            
             this.$api.saveData(data).then(async res => {
                 this.$loading.show()
                 this.$api.submitData({hdxh:21416,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
