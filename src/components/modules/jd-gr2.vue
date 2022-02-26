@@ -875,6 +875,8 @@ export default {
 						await this.$loading.hide();
 						}
 					});
+					}).catch(err=>{
+						console.log(err)
 					});
 			}else{
 				await this.$bit.sfzable(this.data.ywbh).then(async (res) => {
