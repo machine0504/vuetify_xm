@@ -666,7 +666,9 @@ export default {
 												color: '#1E88E5',
 												fn: async () => {
 													//下载电子签章文件
+													this.$loading.show()
 													await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+													this.$loading.show()
 													this.$api.submitData({
 													ywbh: this.$route.query.ywbh,
 													yijian: '同意',
@@ -734,7 +736,7 @@ export default {
 										btns:[
 											{
 												str: `前往电子签字页面`,
-												color: '#607d8b',
+												color: '#FF9652',
 												fn: async () => {
 													this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
 												}
