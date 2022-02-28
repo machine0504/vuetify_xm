@@ -437,7 +437,6 @@ export default {
 						this.initerweima()
 						this.showcrod =true
 					}
-				  
 				},100)
               
 			}
@@ -552,7 +551,17 @@ export default {
 		initHT(){
 			this.$loading.show()
 			return new Promise((resolve,reject)=>{
-                this.$api.queryhtpage({ywbh:this.$route.query.ywbh}).then(res=>{
+				let dqwqlb = this.ywdy.hddy.hdczqllb;
+				let jdyd = '将登'
+				let sfkbj = 0
+				
+				if(this.ywdy.hddy.hdwzh == '首活动'){
+					if(this.qianZhangObj.status&&this.qianZhangObj.status=='0'){
+						sfkbj = 1
+					}
+					
+				}
+                this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,jdyd,sfkbj}).then(res=>{
 				this.ht = res.htyl
 				if (res.htwh) {
 					this.htwh = res.htwh ? res.htwh : [];
