@@ -666,6 +666,15 @@ export default [
 			auth: true
 		}
 	},
+	//不动产单元号匹配
+	{
+		path: '/unit_matching',
+		name: 'unit_matching',
+		component: ( ) => import( '@/pages/unit_matching/unit_matching.vue' ),
+		meta: {
+			auth: true
+		}
+	},
 	//新增存量房抵押页面
 	{
 		path: '/detail_diya',
