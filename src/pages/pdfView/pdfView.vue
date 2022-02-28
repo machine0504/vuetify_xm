@@ -3,6 +3,9 @@
     <v-btn @click="downloadPDf" class="btnDownload" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
       <v-icon>mdi-arrow-down-thick</v-icon>
     </v-btn>
+    <v-btn @click="()=>{$router.back()}" class="btnBack" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
+      <v-icon>mdi-arrow-left-thick</v-icon>
+    </v-btn>
 
     <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
 
@@ -230,6 +233,12 @@ export default {
   right: 15px;
   z-index: 10;
   // color: #929191;
+}
+.btnBack{
+  position: fixed;
+  top: 65px;
+  right: 50px;
+  z-index: 10;
 }
 .pdfjs .viewerContainer{
 	height: auto !important;

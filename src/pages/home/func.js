@@ -319,6 +319,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                 grxh:grInfo.grxh,
                                                 js:'代理人',
                                                 zjrlb:'代理人',
+                                                sfyd:'将登',
                                                 dwxx:{
                                                     dwqch: dw.dwqch,
                                                     zjlb: dw.zjlb,
@@ -327,6 +328,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                     dwxh: dw.dwxh,
                                                     js:'经纪企业',
                                                     lxdh: dw.lxdh ? dw.lxdh : '',
+                                                    dwlb:"经纪企业"
                                                 }
                                             }
                                           

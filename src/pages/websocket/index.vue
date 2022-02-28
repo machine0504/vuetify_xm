@@ -486,6 +486,7 @@ export default {
               if (res1.msg == "活体核验成功") {
                 await this.$signature({ name: name })
                   .then(async (res2) => {
+                    try{
                     this.wsserver.send(
                       { uuid: conn.uuid },
                       JSON.stringify({
@@ -499,6 +500,10 @@ export default {
                         uuid: uuid,
                       })
                     );
+                    }catch(error){
+                      this.$message.error('格式转换错误');
+                      this.$message.error(error);
+                    }
                   })
                   .catch(async (err1) => {
                     this.$message.error(err1);

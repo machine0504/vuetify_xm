@@ -14,6 +14,8 @@ export default{
 							window.addEventListener('signatureBack',function(e){
 								if(e.data.imgdata){
 									resolve(e.data.imgdata);
+								}else{
+									reject('数据获取失败')
 								}
 								window.removeEventListener('signatureBack',()=>{},false);
 							},false)

@@ -397,6 +397,9 @@ export const fontFamilyItems = [
 ]
 
 export const fontSizeItems = [
+	{text: '小六', value: '8px'},
+	{text: '六号', value: '10px'},
+	{text: '小五', value: '12px'},
     {text: '五号', value: '14px'},
     {text: '小四', value: '16px'},
     {text: '四号', value: '18.7px'},

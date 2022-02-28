@@ -131,7 +131,7 @@
 				</v-card-text>
 				<v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn class='huituianniu'  color="#f54743" rounded
+					<v-btn v-if="ywxh!=21418&&ywxh!=80039" class='huituianniu'  color="#f54743" rounded
 					 @click="huitui(click_item)">
 						回退
 					</v-btn>
@@ -644,9 +644,12 @@
 						await this.$loading.hide();
 					this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh});
 				}else{
-					this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					this.$bit.router.push('/detail_clf_wt', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}
-			}else {
+			}else if (item.llywmc.indexOf('房源发布') != -1) {
+					this.$bit.router.push('/detail_clf_fbyw', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}
+			else {
 				if (this.$bit.isStaffFn(item,item)==='是') {
 					this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else if (item.xgrqllb.split(',')[3] == '经纪企业' && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {

@@ -551,6 +551,7 @@ export default {
               this.openFn();
               //接收到消息的回调方法
               this.websocket.onmessage = (event) => {
+                console.log(577,event)
                 this.reset();
                 let res = this.wsAccept(event.data);
                 if (res.name == "heartOk") {

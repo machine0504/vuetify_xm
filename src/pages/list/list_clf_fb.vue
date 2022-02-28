@@ -302,6 +302,7 @@ export default {
 								grlb:'受让方',
 								js:'受让方',
 								dwlb:'有房家庭',
+								qllb:'所有权'
 							}
 							objt.jd_gr.push(geren)
 
@@ -326,6 +327,7 @@ export default {
 							zjhm: this.grInfo.zjhm,
 							dwlb:'有房家庭',
 							js:'受让方',
+							qllb:'所有权'
 						}
 						objt.jd_gr.push(weituodw)
 						objt.jd_ql.syq[0].grqch = this.grInfo.grqch
