@@ -667,7 +667,7 @@ export default {
 							} else {
 								//9.28 重庆开发企业按照李祥要求展示
 								if (this.versionType.indexOf('重庆') != -1) {
-									menuarr = ['价格会商', '进度勘察', '项目管理', '业务签章', '预售方案', '单位新建-填写', '单位新建-反馈','个人新建-填写','个人新建-反馈'];
+									menuarr = ['价格会商','价格再会商', '进度勘察', '项目管理', '业务签章-业务签章', '预售方案', '单位新建-填写', '单位新建-反馈','个人新建-填写','个人新建-反馈'];
 								} else {
 									menuarr = ['期房买卖抵(买卖)', '期房买卖', '现房买卖', '现房买卖抵(买卖)', '在建工程抵押', '文档新建-填写', '文档新建-审核'];
 								}
@@ -803,7 +803,7 @@ export default {
 							if (this.versionType.indexOf('北海') !== -1) {
 								menuarr = ['存量房转移（买卖）'];
 							}else if(this.versionType.indexOf('重庆') !== -1){
-                                menuarr = ['单位新建-填写', '单位新建-反馈','存量房买卖抵(买卖)', '存量房转移（买卖）', '现房买卖抵(买卖)', '现房买卖', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
+                                menuarr = ['单位新建-填写', '单位新建-反馈','存量房买卖抵(买卖)', '存量房转移（买卖）', ];
 							}else if(this.versionType.indexOf('连云港') !== -1){
 								//20220210 李祥通知 连云港 个人 不需要展示新购商品房(现房买卖)菜单
 								menuarr = ['存量房买卖抵(买卖)', '存量房转移（买卖）', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
@@ -851,7 +851,10 @@ export default {
 							let menuarr;
 							if (this.versionType.indexOf('北海') !== -1) {
 								menuarr = ['存量房转移（买卖）'];
-							} else {
+							}else if(this.versionType.indexOf('重庆') !== -1) {
+								menuarr = [ '存量房买卖抵(买卖)', '存量房转移（买卖）', '存量房抵押', '房源委托','房源发布','业务签章-业务签章']
+							}
+							else {
 								menuarr = ['期房买卖抵(买卖)', '期房买卖', '现房买卖', '现房买卖抵(买卖)', '存量房买卖抵(买卖)', '存量房转移（买卖）', '存量房抵押', '现房抵押'];
 							}
 							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);

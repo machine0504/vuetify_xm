@@ -167,7 +167,7 @@
 												<bit-input disabled auto-grow label="不动产单元号" v-model='budongchan.hdjdydm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产权证号" ></bit-input>
+												<bit-input disabled auto-grow v-model='infoObj.jd_ql.syq[0].djywzmzshm' label="不动产权证号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="坐落" v-model='budongchan.zl'></bit-input>
