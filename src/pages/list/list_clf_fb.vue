@@ -313,6 +313,7 @@ export default {
 								qlqsrq:syqobj.qlqsrq,
 								zjhm:idArr[index],
 								yjnr:syqobj.yjnr,
+								djywzmzshm:res.yd_ql.syq[0].djywzmzshm
 							}
 							objt.jd_ql.syq.push(qlobj)
 					    })
@@ -332,6 +333,7 @@ export default {
 						objt.jd_gr.push(weituodw)
 						objt.jd_ql.syq[0].grqch = this.grInfo.grqch
 					    objt.jd_ql.syq[0].zjhm = this.grInfo.zjhm
+						objt.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
 					}
 					
 					this.$api.saveData(objt).then(async res=>{

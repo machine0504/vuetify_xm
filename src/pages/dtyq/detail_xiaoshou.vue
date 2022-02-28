@@ -647,15 +647,36 @@ export default {
             }
 
 			let  ids = []
+			let zhxARR = []
 			this.ywData.jd_f.zhlist.forEach(item=>{
 				ids.push(item.zxh+'')
 			})
+			
 			this.$loading.show()
 			let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
 			if(!jinDuKanChaJiaoYan){
 				this.$loading.hide()
 				 this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
 				return false
+			}
+			this.$loading.show()
+			try{
+                let numberinfo =  await this.$http.post('/query/zh1/change/record',[...ids])
+				this.ywData.jd_f.zhlist.forEach(item=>{
+					numberinfo.forEach(shuju=>{
+						if(shuju.zxh == item.zxh){
+							item.zh1bhjl = {
+								ywbh:this.ywbh,
+								zhx:item.zxh,
+								dscs:shuju.records[0].dscs,
+								dxcs:shuju.records[0].dxcs,
+							}
+						}
+					})
+					
+				})
+			}catch(e){
+				console.log(e)
 			}
 			
 			this.$loading.show()
