@@ -129,7 +129,7 @@ export default {
     },
     //下载
     async download() {
-      // await this.$loading.show();
+      await this.$loading.show();
       console.log(this.listData)
       let list = this.listData.map(item => {
         return {
@@ -140,7 +140,10 @@ export default {
       await this.$http.post(`/adiAllPost/bit-bdcdyh-relation-u`, {
         ktt_fw_h: list
       }).then(async res => {
-
+        await this.$loading.hide();
+        await unit_matching.init(this)
+      }).catch(async err => {
+        await this.$loading.hide();
       })
     }
   }
