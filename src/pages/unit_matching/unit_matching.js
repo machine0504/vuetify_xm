@@ -58,11 +58,6 @@ export default {
 			STARTDATE: esObj.startDate,
 			ENDDATE: esObj.endDate
 		}).then(async res => {
-			res.FWXX.forEach(item => {
-				if (item.BDCDYDM) {
-					item.disabled = true
-				}
-			})
 			if (_this.tablePageData.currPageNo == 1) {
 				_this.listData = [];
 				_this.listData = res.FWXX

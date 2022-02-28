@@ -25,11 +25,12 @@
       </div>
       <!-- 结果区域 -->
       <div class="result-area" ref="resultRef">
+
         <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :height="resultRefH-1" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort v-tablePullLoading:[listLoad]="pullLoadingFn">
           <!-- 操作 -->
           <template v-slot:item.input="{ item }">
             <span style="width: 0 !important;"></span>
-            <bit-input v-model="item.BDCDYDM" clearable :disabled="item.disabled"></bit-input>
+            <bit-input v-model="item.BDCDYDM" clearable :rules="formrules.bdcdydmrules" maxlength="28"></bit-input>
           </template>
           <!-- 未获取到或匹配到数据 -->
           <template v-slot:no-data>
@@ -68,6 +69,9 @@ export default {
       listLoad: false,
       headers: [],
       listData: [],
+      formrules: {
+        bdcdydmrules: [(v) => /^\d{28}$/.test(v) || "不动产单元号格式不正确"]
+      },
     };
   },
   watch: {
@@ -129,19 +133,27 @@ export default {
     },
     //下载
     async download() {
-      await this.$loading.show();
-      console.log(this.listData)
       let list = this.listData.map(item => {
         return {
           'fwbm': item.FWBM,
           'bdcdyh': item.BDCDYDM
         }
       }).filter(item1 => { return item1.bdcdyh })
-      await this.$http.post(`/adiAllPost/bit-bdcdyh-relation-u`, {
+      if (list.some(item => item.bdcdyh.length != 28)) {
+        this.$message.error(`有不动产单元号格式不正确!`);
+        return
+      }
+      await this.$loading.show();
+      await this.$api.postAdi(`bit-bdcdyh-relation-u`, {
         ktt_fw_h: list
       }).then(async res => {
-        await this.$loading.hide();
-        await unit_matching.init(this)
+        if (res) {
+          this.$message.success(`保存成功`);
+          await this.$loading.hide();
+          await unit_matching.init(this)
+        } else {
+          this.$message.error(`保存失败`);
+        }
       }).catch(async err => {
         await this.$loading.hide();
       })
