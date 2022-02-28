@@ -284,6 +284,25 @@
 					<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
 				</v-tab-item>
 			</template>
+            
+			<!-- 房屋状况说明书 -->
+			<template  v-for="(ht, index) in ht">
+				<v-tab :href="`#index_htwh${index}`" :key="'index_htwh' + index">
+					<span>委托协议</span>
+					<span class="bit-hidden">{{initTabFn(`index_htwh`)}}</span>
+				</v-tab>
+				<v-tab-item :value="`index_htwh${index}`" :key="'index_htyl' + index">
+					<template v-if="ht.lj.indexOf('editContractCol') != -1">
+						<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+					</template>
+					<template v-else-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+					</template>
+					<template v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+					</template>
+				</v-tab-item>
+			</template>
 			<!-- 附件 -->
 			<template>
 				<v-tab v-if="infoObj.hd.hdwzh=='尾活动'&&this.infoObj.hd.zt==1" href="#tab_fj_1" key="tab_fj_1" title="附件">
@@ -318,7 +337,7 @@
 
 <script>
 import { formRules } from '@/common/validate-rules.js';
-
+import htwh from '@/pages/ctt/ht/edit-contract';
 //import upLoad from '@/components/uploads/zjdata';
 import scan from '@/components/modules/scan.vue';
 import btn from '@/components/modules/btn';
@@ -328,7 +347,7 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import QRCode from 'qrcodejs2'
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,scan,
+	components: {btn,scan,htwh,
 	//upLoad,
 	htyl
 	},
@@ -384,6 +403,7 @@ export default {
 
 				//合同数组
 				ht:[],
+				htwh:[],
 
 				flowId:'',
 
@@ -525,6 +545,9 @@ export default {
 			return new Promise((resolve,reject)=>{
                 this.$api.queryhtpage({ywbh:this.$route.query.ywbh}).then(res=>{
 				this.ht = res.htyl
+				if (res.htwh) {
+					this.htwh = res.htwh ? res.htwh : [];
+				}
 				this.$loading.hide()
 				resolve()
 			    })
