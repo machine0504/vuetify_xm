@@ -699,8 +699,15 @@ export default {
                                         return false
                                     }
                                     
-                                    this.saveFnTwo()
-                                    this.$http.get('/validate/add/redis?ywbh='+this.ywbh)
+                                   
+                                    saveInfo(this.data, this.tabArr);
+                                    this.saveFn(async ()=>{
+                                        this.$loading.show()
+                                        await this.$http.get('/validate/add/redis?ywbh='+this.ywbh)
+                                        this.$router.replace('/yewuliucheng?ywxh='+this.ywxh)
+                                    })
+                            
+                                   
                                 },
                             },
                         
@@ -1233,7 +1240,7 @@ export default {
             }
         },
         //保存与回显数据
-        async saveFnTwo(){
+        async saveFnTwo(callback){
             this.$loading.show()
             
             saveInfo(this.data, this.tabArr);

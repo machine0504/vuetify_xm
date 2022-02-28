@@ -16,6 +16,7 @@
                             :rules="validateRules.NOEmpty"
                             label="现场情况说明"
                             v-model="xcqksm"
+                            :noDefault='true'
                         ></bit-input>
                         <bit-date
                             auto-grow
@@ -33,7 +34,7 @@
                             </div>
                             <div class='input' >
                                 <label for='shuju'></label>
-                                <input  @change="uploadFile1($event)" type="file" id="shuju"
+                                <input  @change="uploadFilejindu($event)" type="file" id="shuju"
                                     accept="image/*" 
                                     />
                             </div>
@@ -191,8 +192,7 @@ export default {
         },
 
         //上传现场照片
-        uploadFile1(e){
-            console.log('aaa')
+        uploadFilejindu(e){
             let file = e.target.files;
             file.forEach(file=>{
                 let reader = new FileReader();

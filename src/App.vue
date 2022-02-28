@@ -634,6 +634,7 @@ export default {
 		fnScan() {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitScan().then(url => {
+				console.log(url)
 				let urlObj = this.$bit.transformUrlToObj(url.result);
 					if(urlObj.SXBM){
 						//连云港 事项编码：SXBM 目前取值 LYGSXD 

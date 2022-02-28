@@ -286,24 +286,22 @@
 			</template>
 			<!-- 附件 -->
 			<template>
-				<v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">
-					<span>上传附件</span>
+				<v-tab v-if="infoObj.hd.hdwzh=='尾活动'&&this.infoObj.hd.zt==1" href="#tab_fj_1" key="tab_fj_1" title="附件">
+					<span>房源核验码</span>
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-					<div class="bit-title">
-							<bit-title title="房源核验二维码(一体化)"></bit-title>
-					</div>
-				    <div v-if='showcrod' class='id-box'>
-					  <img :src='shareUrl'>
-				    </div>
-					<div class="bit-title">
-							<bit-title title="房源核验二维码(微信)"></bit-title>
-					</div>
-				    <div  ref ='qrCodeUrl' class='id-box'>
-					 
-				    </div>
-				  <up-load notitle :ywbh="this.$route.query.ywbh" :zjlbData="zjlbData" :ywxlxh="18701" ></up-load>
+						<div class="bit-title">
+								<bit-title title="房源核验二维码(微信)"></bit-title>
+						</div>
+						<div  ref ='qrCodeUrl' class='id-box'>
+						
+						</div>
+						<div class="bit-title">
+								<bit-title title="房源核验码"></bit-title>
+						</div>
+						<div style='margin-left:20px'>FYHY{{ywbh}}</div>
+				  <!-- <up-load notitle :ywbh="this.$route.query.ywbh" :zjlbData="zjlbData" :ywxlxh="18701" ></up-load> -->
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -321,7 +319,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 
-import upLoad from '@/components/uploads/zjdata';
+//import upLoad from '@/components/uploads/zjdata';
 import scan from '@/components/modules/scan.vue';
 import btn from '@/components/modules/btn';
 import Pdfh5 from 'pdfh5';
@@ -331,7 +329,7 @@ import QRCode from 'qrcodejs2'
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
 	components: {btn,scan,
-	upLoad,
+	//upLoad,
 	htyl
 	},
     name:'detail_clf_wt',
@@ -662,7 +660,7 @@ export default {
                                     this.btnType = {
 										btns:[
 											{
-												str: `发布房源`,
+												str: `提交管理部门`,
 												color: '#1E88E5',
 												fn: async () => {
 													//下载电子签章文件

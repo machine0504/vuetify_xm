@@ -28,7 +28,7 @@
                             </div>
                             <div class='input' >
                                 <label for='shuju'></label>
-                                <input  @change="uploadFile1($event,'审核人员上传资料')" type="file" id="shuju"
+                                <input  @change="uploadFilefangan($event,'审核人员上传资料')" type="file" id="shuju"
                                     
                                     />
                             </div>
@@ -182,7 +182,7 @@ export default {
         },
 
         //上传现场照片
-        uploadFile1(e,wjmc){
+        uploadFilefangan(e,wjmc){
             let xh = ''
             let wjmct = wjmc
             if(wjmc=='审核人员上传资料'){
