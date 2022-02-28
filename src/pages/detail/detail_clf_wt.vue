@@ -277,21 +277,29 @@
 			<!-- 委托协议 -->
 			<template  v-for="(ht, index) in ht">
 				<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-					<span>委托协议</span>
+					<span>{{ht.mc}}</span>
 					<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span>
 				</v-tab>
 				<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-					<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+					<template v-if="ht.lj.indexOf('editContractCol') != -1">
+						<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+					</template>
+					<template v-else-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+					</template>
+					<template v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+					</template>
 				</v-tab-item>
 			</template>
             
 			<!-- 房屋状况说明书 -->
-			<template  v-for="(ht, index) in ht">
+			<template  v-for="(ht, index) in htwh">
 				<v-tab :href="`#index_htwh${index}`" :key="'index_htwh' + index">
-					<span>委托协议</span>
+					<span>{{ht.mc}}</span>
 					<span class="bit-hidden">{{initTabFn(`index_htwh`)}}</span>
 				</v-tab>
-				<v-tab-item :value="`index_htwh${index}`" :key="'index_htyl' + index">
+				<v-tab-item :value="`index_htwh${index}`" :key="'index_htwh' + index">
 					<template v-if="ht.lj.indexOf('editContractCol') != -1">
 						<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 					</template>
@@ -344,10 +352,11 @@ import btn from '@/components/modules/btn';
 import Pdfh5 from 'pdfh5';
 import axios from 'axios';
 import htyl from '@/pages/pdfView/pdfView.vue';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
 import QRCode from 'qrcodejs2'
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,scan,htwh,
+	components: {btn,scan,htwh,htcol,
 	//upLoad,
 	htyl
 	},
