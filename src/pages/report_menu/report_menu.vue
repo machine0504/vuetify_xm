@@ -132,6 +132,7 @@ export default {
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
       qxList: [],
 	  versionType: window.baseConfig.versionType,
+	  baseURL:window.baseConfig.baseUrl,
       qx: '',
       startTime: "",
       endTime: "",
@@ -190,6 +191,7 @@ export default {
 			
 		}
 		
+		
 	},
     output(param) {
       if (!param) {
@@ -199,11 +201,11 @@ export default {
       let a = document.createElement("a")
 	  let start;
 	  if(window.baseConfig.lb.indexOf('测试')!=-1){
-		  start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A'
-		  //start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3A")}`
+		  //start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A'
+		  start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A")}`
 	  }else{
-		  start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A'
-		  //start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3A")}`
+		  //start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A'
+		  start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A")}`
 	  }
 
 	  let AITTUSERTOKEN=this.$bit.storage.getItem('isToken');
@@ -211,7 +213,7 @@ export default {
 	  let endParam = '.prpt/viewer?';
       let str;
       let pentaho;
-      let xzqh;
+      let xzqh = null;
       let userXzqh = this.grInfo.dwinfo.xzqhxh;
 	  if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管'){
 			if(userXzqh){
@@ -239,6 +241,8 @@ export default {
 					xzqh = "东台市"
 				}else if(userXzqh == '320982'){
 					xzqh = "盐南新区"
+				}else{
+					xzqh = null
 				}
 		  }
 	  }else if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '开发企业'){
