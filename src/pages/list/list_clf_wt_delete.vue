@@ -75,7 +75,8 @@
 			headers:[
                 { text: '房源委托业务编号 ', align: 'center', value: 'ywbh' },
                 { text: '房屋坐落', align: 'center', value: 'location' },
-                { text: '委托人', align: 'center', value: 'name' },
+                { text: '委托人姓名', align: 'center', value: 'client' },
+                { text: '中介姓名', align: 'center', value: 'broker' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -118,32 +119,25 @@
 					return false
 				}
                
-                this.$loading.show()
-                if(!this.listLoad){
-                    this.listLoad= true
-                    this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    
-                    this.$http.get(`/query/house/entrust?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=${this.pageInfo.currPageNo}`).then(res=>{
-                        this.$loading.hide()
-                        this.listLoad= false
-                        if(res.rows.length<20){
-                            this.$message.error('已无更多数据')
-							this.listData = [...this.listData,...res.rows]
-							this.showLIstMore = true
-                        }
-                        if(this.pageInfo.currPageNo==1){
-                            this.listData = res.rows
-                        }else{
-                            this.listData = [...this.listData,...res.rows]
-                        }
-                    })
-                }
+                
             },
 			
             //初始化
 			async searchFn(){
-                this.$http.get(
-                    `/query/house/entrust?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=1`).then(res=>{
+                let obj = {}
+                if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                        obj.type = '经纪企业'
+                        obj.name = this.grInfo.grqch
+                        obj.id = this.grInfo.zjhm
+                        obj.unitName = this.grInfo.dwinfo.dwqch
+                }
+                if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                        obj.type = '房主'
+                        obj.name = this.grInfo.grqch
+                        obj.id = this.grInfo.zjhm
+                        obj.unitName = ''
+                }
+                this.$http.post('/query/deregister/entrust/list',{...obj}).then(res=>{
                         this.listData = res
                 })
 			},
@@ -169,12 +163,10 @@
 				let data = {}
 				data.hd = {}
 				data.ywxh = this.$route.query.ywxh;
-                data.hd.ywxlxh =  '80032';
+                data.hd.ywxlxh =  '80047';
               
 				data.ssywbh = item.ywbh
-				data.jd_gr  =  weituo.jd_gr.filter(item=>{
-					return item.qllb=='所有权'
-				})
+				data.jd_gr  =  weituo.jd_gr
                 data.jd_f  =  weituo.jd_f
                 data.jd_ql  =  weituo.jd_ql
 				data.zjjg   =    weituo.zjjg
@@ -186,7 +178,7 @@
                         await this.$api.submitData({ywbh: res,yijian: '同意',ywxh: this.$route.query.ywxh})
                         this.$message.success('注销房源委托业务成功')
                     }else{
-                        this.$router.push({path:'/detail_clf_fbyw',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+                        this.$router.push({path:'/detail_clf_wt_delete',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
                     }
 					
 				})

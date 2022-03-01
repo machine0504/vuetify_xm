@@ -196,7 +196,7 @@ import { formRules } from "@/common/validate-rules.js";
 
 export default {
     components: { btn},
-    name:'detail_clf_fayw',
+    name:'detail_clf_wt_delete',
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
@@ -214,7 +214,7 @@ export default {
                     if(itemt.zjhm==item.zjhm&&item.qllb=='所有权'){
                         //有人同意就代表委托完成
                         if(itemt.qlrsfty=='同意'){
-                            this.showsubmit = false
+                            this.showsubmit = true
                         }
                     }
                 })
@@ -302,7 +302,7 @@ export default {
                 }
                 if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                     this.canEdit = true;
-                    this.showTabItem = true
+                    
                 } else {
                     this.canEdit = false;
                 }
@@ -374,7 +374,7 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
-												this.$message.success('授权房源发布成功')
+												this.$message.success('授权房源委托注销成功')
 												this.$router.push('/index')
 											})
 										}
