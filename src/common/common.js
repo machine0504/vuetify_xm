@@ -1924,6 +1924,7 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 										opts = options;
 									}
 									bitFaceFn( grInfo, opts,signType,grType, async ( res1 ) => {
+										
 										Vue.prototype.$signature( {
 											ywbh: ywbh,
 											hddy: hddy
@@ -3514,42 +3515,56 @@ const kaiqiDianZi = (ywbha,callback)=>{
 					callback()
 				}
 			}else{
-				Vue.prototype.$loading.hide()
-				Vue.prototype.$confirm('是否启用电子签名/签章?',[
-					{
-					  text:'否',
-					  onPress:()=>{
-						//调用张永胜记录是否签章状态-8.24
-						Vue.prototype.$loading.show()
-						Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
-							ywbh:ywbha,
-							ywsfxyqz:'否'
-						}).then(res1=>{
-							Vue.prototype.$loading.hide()
-							
-							if(callback){
-								callback()
-							}
-						})
-					  }
-					},
-					{
-					  text:'是',
-					  onPress:async ()=>{
-						Vue.prototype.$loading.show()
-						Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
-							ywbh:ywbha,
-							ywsfxyqz:'是'
-						}).then(res1=>{
-							Vue.prototype.$loading.hide()
-						    Vue.prototype.$message.success('启用电子签名/签章成功')
-							if(callback){
-								callback()
-							}
-						})
-					  }
-					}
-				])
+				if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+                    Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+						ywbh:ywbha,
+						ywsfxyqz:'是'
+					}).then(res1=>{
+						Vue.prototype.$loading.hide()
+						Vue.prototype.$message.success('启用电子签名/签章成功')
+						if(callback){
+							callback()
+						}
+					})
+				}else{
+                    Vue.prototype.$loading.hide()
+					Vue.prototype.$confirm('是否启用电子签名/签章?',[
+						{
+						text:'否',
+						onPress:()=>{
+							//调用张永胜记录是否签章状态-8.24
+							Vue.prototype.$loading.show()
+							Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+								ywbh:ywbha,
+								ywsfxyqz:'否'
+							}).then(res1=>{
+								Vue.prototype.$loading.hide()
+								
+								if(callback){
+									callback()
+								}
+							})
+						}
+						},
+						{
+						text:'是',
+						onPress:async ()=>{
+							Vue.prototype.$loading.show()
+							Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+								ywbh:ywbha,
+								ywsfxyqz:'是'
+							}).then(res1=>{
+								Vue.prototype.$loading.hide()
+								Vue.prototype.$message.success('启用电子签名/签章成功')
+								if(callback){
+									callback()
+								}
+							})
+						}
+						}
+					])
+				}
+				
 			}
 		})
 	}else{
