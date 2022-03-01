@@ -1963,26 +1963,30 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 								}
 							} else {
 								/*不人脸识别但是要签名*/
-								Vue.prototype.$signature( {
-									ywbh: ywbh,
-									hddy: hddy
-								} ).then( async base64 => {
-									console.log( 3 )
-									await Vue.prototype.$loading.show( );
-									let arr = [ {
-										zjmc: '电子签名',
-										czzt: grInfo.grqch,
-										czztdm: grInfo.zjhm,
-										suffix: 'png',
-										imgdata: base64.split( ',' )[ 1 ]
-									} ]
-									await autoUpLoadFn( arr, ywbh ).then( res2 => {
-										resolve( res2 );
-									} )
-								} ).catch( err => {
-									Vue.prototype.$loading.hide( );
-									reject( err );
-								} );
+								if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+									   resolve('1')
+								}else{
+                                    Vue.prototype.$signature( {
+										ywbh: ywbh,
+										hddy: hddy
+									} ).then( async base64 => {
+										console.log( 3 )
+										await Vue.prototype.$loading.show( );
+										let arr = [ {
+											zjmc: '电子签名',
+											czzt: grInfo.grqch,
+											czztdm: grInfo.zjhm,
+											suffix: 'png',
+											imgdata: base64.split( ',' )[ 1 ]
+										} ]
+										await autoUpLoadFn( arr, ywbh ).then( res2 => {
+											resolve( res2 );
+										} )
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
+								}
 							}
 						}
 					} )
@@ -2036,25 +2040,30 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 						}
 					} else {
 						/*不人脸识别但是要签名*/
-						Vue.prototype.$signature( {
-							ywbh: ywbh,
-							hddy: hddy
-						} ).then( async base64 => {
-							await Vue.prototype.$loading.show( );
-							let arr = [ {
-								zjmc: '电子签名',
-								czzt: grInfo.grqch,
-								czztdm: grInfo.zjhm,
-								suffix: 'png',
-								imgdata: base64.split( ',' )[ 1 ]
-							} ]
-							await autoUpLoadFn( arr, ywbh ).then( res2 => {
-								resolve( res2 );
-							} )
-						} ).catch( err => {
-							Vue.prototype.$loading.hide( );
-							reject( err );
-						} );
+						if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+							resolve('1')
+						}else{
+							Vue.prototype.$signature( {
+								ywbh: ywbh,
+								hddy: hddy
+							} ).then( async base64 => {
+								console.log( 3 )
+								await Vue.prototype.$loading.show( );
+								let arr = [ {
+									zjmc: '电子签名',
+									czzt: grInfo.grqch,
+									czztdm: grInfo.zjhm,
+									suffix: 'png',
+									imgdata: base64.split( ',' )[ 1 ]
+								} ]
+								await autoUpLoadFn( arr, ywbh ).then( res2 => {
+									resolve( res2 );
+								} )
+							} ).catch( err => {
+								Vue.prototype.$loading.hide( );
+								reject( err );
+							} );
+						}
 					}
 				}
 			} )
