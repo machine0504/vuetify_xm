@@ -205,6 +205,14 @@ export default [
 		}
 	},
 	{
+		path: '/detail_clf_wt_delete',
+		name: 'detail_clf_wt_delete',
+		component: ( ) => import( '@/pages/detail/detail_clf_wt_delete.vue' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
@@ -321,6 +329,11 @@ export default [
 		path: '/queryListInfo',
 		name: 'queryListInfo',
 		component: ( ) => import( '@/pages/yewuliucheng/queryListInfo.vue' ),
+	},
+	{
+		path: '/list_clf_wt_delete',
+		name: 'list_clf_wt_delete',
+		component: ( ) => import( '@/pages/list/list_clf_wt_delete.vue' ),
 	},
 	
 ] 
