@@ -417,7 +417,9 @@ let htcolItems_cqclf=[
     {name:'乙方支付房款违约金',id:'htcol#yfzffkwyj'},
     {name:'乙方支付房款比例',id:'htcol#yfzffkbl'},
     {name:'争议解决方式',id:'htcol#zyjjfs'},
-    {name:'争议解决方式其它',id:'htcol#zyjjfsqt'}
+    {name:'争议解决方式其它',id:'htcol#zyjjfsqt'},
+    {name:'谁收取交易资金',id:'htcol#ssqjyzz'},
+    {name:'交易资金',id:'htcol#jyzz'}
 ]
 
 let htcolItems_yaclf= [

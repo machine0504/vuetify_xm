@@ -154,7 +154,9 @@ let htnr_cqclf= {
         yfzffkwyj:{ycsjmc:'乙方支付房款违约金',ycsjz:''},
         yfzffkbl:{ycsjmc:'乙方支付房款比例',ycsjz:'一'},
         zyjjfs:{ycsjmc:'争议解决方式',ycsjz:'向人民法院起诉'},
-        zyjjfsqt:{ycsjmc:'争议解决方式其它',ycsjz:''}
+        zyjjfsqt:{ycsjmc:'争议解决方式其它',ycsjz:''},
+        ssqjyzz:{ycsjmc:'谁收取交易资金',ycsjz:''},
+        jyzz:{ycsjmc:'交易资金',ycsjz:''},
 }
 
 
