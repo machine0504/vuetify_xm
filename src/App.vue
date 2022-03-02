@@ -7,7 +7,12 @@
             <!-- 暂时添加苏小登导航按钮 -->
             
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
-				<v-app-bar-nav-icon style="color: #fff;" v-if="$route.path==='/index'" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
+				<div class="lyg_app_rank" v-if="$route.path==='/index'">
+					<div>
+						<v-app-bar-nav-icon style="color: #fff;" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
+					</div>
+					<div class="lyg_app_rank_name">更多</div>
+				</div>
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
 					<!-- <v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="color:#fff;width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
@@ -17,73 +22,45 @@
 					<!-- <span style="cursor: pointer;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" >
 						{{ appBar.title }}
 					</span> -->
-					<template v-if="isLyg">
-						<div class="lyg_app_name" @click="goUser($event)">{{grqch}}</div>
-					</template>
-					<template v-else>
-						<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;" data-cy="user">mdi-account</v-icon></v-btn>
-					</template>
+					<div class="lyg_app_rank1">
+						<div>
+							<div class="lyg_app_name" @click="goUser($event)" :style="{'color':isYancheng?'#3fdad5':'#ff9b5b'}">{{grqch}}</div>
+						</div>
+						<div class="lyg_app_rank_name">{{dqjs}}</div>
+					</div>
 				</v-toolbar-title>
-				<template v-if="isLyg">
-					<div style="color: #fff;position:absolute;top:40px;left:44px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" data-cy="qyqc">{{dqjs}}</div>
-				</template>
-				<template v-else>
-					<div style="color: #fff;position:absolute;top:40px;left:44px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" data-cy="qyqc">{{grqch}}-{{dqjs}}</div>
-				</template>
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
-						<template v-if="isLyg">
-							<div class="lyg_app_rank">
-								<div>
-									<v-btn icon color="pink" style="margin: 0 1px;" @click="()=>{$router.replace('/rank')}"><v-icon style="color: #fff;">mdi-chart-line</v-icon></v-btn>
-								</div>
-								<div class="lyg_app_rank_name">排名</div>
+						<div class="lyg_app_rank">
+							<div>
+								<v-btn icon color="pink" style="margin: 0 1px;" @click="()=>{$router.replace('/rank')}"><v-icon style="color: #fff;">mdi-chart-line</v-icon></v-btn>
 							</div>
-						</template>
-						<template v-else>
-							<v-btn icon color="pink" style="margin: 0 1px;" @click="()=>{$router.replace('/rank')}"><v-icon style="color: #fff;">mdi-chart-line</v-icon></v-btn>
-						</template>
-						<v-btn icon style="color: #fff;letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity" v-if="!isLyg">
+							<div class="lyg_app_rank_name">排名</div>
+						</div>
+						<!-- <v-btn icon style="color: #fff;letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity" v-if="!isLyg">
 							<v-icon style="color: #fff;" size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
-						</v-btn>
-						<template v-if="isLyg">
-							<div class="lyg_app_rank">
-								<div>
-									<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon></v-btn>
-									<v-btn icon data-cy="fileBtn" v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
-										<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
-											capture="camera"
-											accept=".png, .jpg, .jpeg"
-										/>
-										<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
-									</v-btn>
-								</div>
-								<div class="lyg_app_rank_name">扫码</div>
+						</v-btn> -->
+						<div class="lyg_app_rank">
+							<div>
+								<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon></v-btn>
+								<v-btn icon data-cy="fileBtn" v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
+									<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
+										capture="camera"
+										accept=".png, .jpg, .jpeg"
+									/>
+									<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
+								</v-btn>
 							</div>
-						</template>
-						<template v-else>
-							<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon></v-btn>
-							<v-btn icon data-cy="fileBtn" v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
-								<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
-									capture="camera"
-									accept=".png, .jpg, .jpeg"
-								/>
-								<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
-							</v-btn>
-						</template>
-						<template v-if="isLyg">
-							<div class="lyg_app_rank">
-								<div>
-									<v-btn icon style="margin: 0 1px;" @click="openqy"><v-icon style="color: #fff;">mdi-face-agent</v-icon></v-btn>
-								</div>
-								<div class="lyg_app_rank_name">客服</div>
+							<div class="lyg_app_rank_name">扫码</div>
+						</div>
+						<div class="lyg_app_rank">
+							<div>
+								<v-btn icon style="margin: 0 1px;" @click="openqy"><v-icon style="color: #fff;">mdi-face-agent</v-icon></v-btn>
 							</div>
-						</template>
-						<template v-else>
-							<v-btn icon style="margin: 0 1px;" @click="openqy"><v-icon style="color: #fff;">mdi-face-agent</v-icon></v-btn>
-						</template>
+							<div class="lyg_app_rank_name">客服</div>
+						</div>
 					</template>
 					<template v-if="+appBar.logoType > 1">
 					<template v-if="$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1&&(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))">
@@ -226,18 +203,16 @@
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
-
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
 export default {
 	name: 'App',
-	components:{externalDevices,
+	components:{externalDevices
 	//suxiaodengtab
 	},
 	data() {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
-		isLyg:window.baseConfig.versionType.indexOf('连云港')!=-1,
 		isChongQing:window.baseConfig.versionType.indexOf('重庆')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
@@ -1156,7 +1131,6 @@ export default {
 // 连云港
 .lyg_app_name{
 	background-color: #fff;
-	color: #ff9b5b;
 	font-size: 12px;
 	width: 36px;
 	height: 36px;
@@ -1164,6 +1138,7 @@ export default {
 	text-align: center;
 	line-height: 36px;
 	margin-bottom: 10px;
+	cursor: pointer;
 }
 .lyg_app_rank{
 	display: flex;
@@ -1172,6 +1147,33 @@ export default {
 	.lyg_app_rank_name{
 		position: fixed;
 		top: 40px;
+		color: #fff;
+		font-size:14px;
+		cursor: pointer;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-family: Times New Roman, Times, serif;
+	}
+}
+.lyg_app_rank1{
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	.lyg_app_rank_name{
+		position: fixed;
+		top: 40px;
+		color: #fff;
+		font-size:14px;
+		cursor: pointer;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-family: Times New Roman, Times, serif;
+	}
+	.lyg_app_rank_name{
+		position: fixed;
+		top: 41px;
 		color: #fff;
 		font-size:14px;
 		cursor: pointer;

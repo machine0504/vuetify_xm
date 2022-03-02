@@ -111,7 +111,7 @@
                     :src="require('../../assets/icon.png')"
                     lazy-src="../../assets/loading.gif"
                 ></v-img>
-                <span class="icon-text">个人房产查询</span>
+                <span class="icon-text banjian">个人房产查询</span>
             </v-col>
                 <v-col :cols="cols" align="center" justify="center" md="2" @click="golist">
                     <v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
@@ -305,16 +305,12 @@ export default {
           : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
               '住建/房管'
             ) !== -1
-          ? '住建/房管局-' +
-            JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+          ? '住建/房管局'
           : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
               '权籍调查企业'
             ) !== -1
-          ? '权调企业-' +
-            JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb +
-            '-' +
-            JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+          ? '权调企业'
+          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb
         : '游客'
       let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch
       this.$emit('dqdata', dqjs, dqgr)

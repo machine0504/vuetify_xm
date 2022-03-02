@@ -47,7 +47,7 @@
 												label="托管金额" 
 												suffix="万元"
 												v-model="data.zjjg.jgxx.cjjg"
-												:rules="formRules.NOEmpty"
+												:rules="required?formRules.NOEmpty:[]"
 												@blur="jgpd"
 											></bit-input-2>
 										</template>
@@ -60,7 +60,7 @@
 												label="托管金额" 
 												suffix="元"
 												v-model="data.zjjg.jgxx.cjjg"
-												:rules="formRules.NOEmpty"
+												:rules="required?formRules.NOEmpty:[]"
 												@blur="jgpd"
 											></bit-input>
 										</template>
@@ -68,7 +68,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											:required="required"
 											label="托管子账号户名" 
 											v-model="data.zjjg.jgzhmc"
 											auto-grow
@@ -77,7 +76,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											:required="required"
 											label="托管子账号" 
 											v-model="data.zjjg.jgzzh"
 											auto-grow
@@ -86,7 +84,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											:required="required"
 											label="托管子账号余额" 
 											v-model="data.zjjg.zzhye"
 											auto-grow 
@@ -173,6 +170,71 @@
 				</div>
 			</template>
 		</v-form>
+		  <v-row justify="center">
+    <v-dialog
+      v-model="dialog"
+      width="600px"
+	  persistent
+    >
+      <v-card>
+        <v-card-title>
+          <span class="text-h5">放弃资金托管-风险提示</span>
+        </v-card-title>
+        <v-card-text>
+          <p style="text-indent:28px">房屋交易、资金托管的常规程序是：买方将足额交易资金存入托管账户→交易双方办理过户登记→转移登记完成→交易保证机构向卖方划付房款。</p>
+		  <p style="text-indent:28px">若交易双方不按照常规程序进行过户交易和资金划付，将自行承担以下风险责任：</p>
+		  <p style="text-indent:28px">（一）先过户再存入交易资金：若交易双方先办理产权过户再存入交易资金，有可能导致卖方无法收取房款；所产生的法律责任和纠纷由交易双方自行承担。</p>
+		  <p style="text-indent:28px">（二）买方办理贷款：买方办理贷款的，需办妥产权过户及抵押登记后银行方可发放贷款。卖方自愿先行办理过户，由买方办理贷款抵押手续，若买方不办理贷款或贷款因故无法办理，导致卖方无法收取尾款，由此产生的责任或风险由交易双方自行承担。</p>
+		  <p style="text-indent:28px">（三）买方自行付款给卖方再办理过户：买方自行支付房款给卖方后再办理过户，如果特殊原因导致过户无法完成，所产生的法律责任和纠纷由交易双方自行承担。</p>
+		  <p style="text-indent:28px">（四）签订“阴阳合同”：交易双方若以签订“阴阳合同”的方式，将与实际成交价不符的买卖合同进行网签备案登记，卖方或买方可能会以备案登记的合同价格作为交易价格主张权利，因此可能导致卖方无法收取实际成交价的售房尾款、或卖方要求买方支付高于实际成交价的房款。由此所产生的法律责任和纠纷由交易双方自行承担。</p>
+        </v-card-text>
+		<div class="wrap_btn">
+			<template v-if="!zjtg_jd_agree">
+				<div class="wrap_refuse">
+					<template v-if="time>0">
+						<v-btn
+							color="error"
+							@click="btnRefuse"
+							disabled
+						>
+							我已知晓同意{{time}}s
+						</v-btn>
+					</template>
+					<template v-else>
+						<v-btn
+							color="error"
+							@click="btnRefuse"
+							dark
+						>
+							我已知晓同意
+						</v-btn>
+					</template>
+				</div>
+				<div class="wrap_agree">
+					<v-btn
+						color="success"
+						@click="btnAgree"
+						dark
+					>
+						选择资金托管
+					</v-btn>
+				</div>
+			</template>
+			<template v-else>
+				<div class="wrap_refuse">
+					<v-btn
+						color="success"
+						@click="btnRefuseJD"
+						dark
+					>
+						我已知晓
+					</v-btn>
+				</div>
+			</template>
+		</div>
+      </v-card>
+    </v-dialog>
+  </v-row>
 	</div>
 </template>
 <script>
@@ -240,7 +302,7 @@ export default {
 			jgyhData:[],
 			yd_gr_data:[],
 			jd_gr_data:[],
-			required:false,
+			required:true,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
@@ -248,11 +310,17 @@ export default {
 			zyzjjg:[{ text: '自愿接受资金托管', value: '自愿接受资金托管' }, { text: '自愿放弃资金托管', value: '自愿放弃资金托管' }],
 			firstval:'',
 			//工作人员可以查看 买卖双方信息
-			gzry:false
+			gzry:false,
+			dialog:false,
+			time:5,
+			zjtg_jd_agree:false,//买方查看资金托管提示
+			origin_data_zjjg:null
 		};
 	},
 	async created() {
 		console.log(5455111,this.confirm)
+		//深拷贝
+		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.data.zjjg))
 		this.firstval=this.zyzjjg[0].value
 		let dqdwlb=JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
 		if(dqdwlb.indexOf('住建')!=-1||dqdwlb.indexOf('资规')!=-1){
@@ -264,6 +332,8 @@ export default {
 			if(!this.canEdit()){
 				this.zjjgxz=false
 				this.firstval='自愿放弃资金托管'
+				this.dialog=true
+				this.zjtg_jd_agree=true
 			}
 		}
 		await this.getDwListByDwlb();
@@ -272,7 +342,6 @@ export default {
 		await this.jdDataFn();
 		console.log('资金托管可编辑:',this.canEdit(),this.canEditYD(),this.canEditJD())
 	},
-	watch: {},
 	mounted() {},
 	methods: {
 		//radio选择值
@@ -280,8 +349,27 @@ export default {
 			if(e=='自愿接受资金托管'){
 				this.zjjgxz=true
 			}else if(e=='自愿放弃资金托管'){
-				this.zjjgxz=false
+				this.dialog=true
+				let timer=setInterval(() => {
+					if(this.time==0){
+						clearInterval(timer)
+					}
+					this.time=this.time-1
+				}, 1000);
+				// this.zjjgxz=false
 			}
+		},
+		btnRefuse(){
+			this.zjjgxz=false
+			this.dialog=false
+			this.data.zjjg=this.origin_data_zjjg
+		},
+		btnRefuseJD(){
+			this.dialog=false
+		},
+		btnAgree(){
+			this.dialog=false
+			this.firstval=this.zyzjjg[0].value
 		},
 		//9.26 zjjg选择
 		jgpd(){
@@ -296,13 +384,6 @@ export default {
 				])
 			}
 		},
-		// zjjgChange(e){
-		// 	if(e=='自愿接受资金托管'){
-		// 		this.zjjgxz=true
-		// 	}else{
-		// 		this.zjjgxz=false
-		// 	}
-		// },
 		//11.25增加资金监管协议预览
 		printHt(){
 			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.ywbh}`
@@ -455,5 +536,18 @@ export default {
 		z-index: 1;
 		min-width: initial !important;
 		padding: 0 !important;
+	}
+	.wrap_btn{
+		width: 100%;
+		height: auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.wrap_refuse{
+		margin-bottom: 4px;
+	}
+	.wrap_agree{
+		margin-bottom: 4px;
 	}
 </style>
