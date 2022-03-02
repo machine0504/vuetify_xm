@@ -19,19 +19,18 @@ export default {
   methods: {
     faceRecognition() {
       let data = {
-        options: { sycj: "mdm" },
+        options: JSON.stringify({ sycj: "mdm" }),
         grqch: this.userInfo.grqch,
         zjhm: this.userInfo.zjhm,
       }
       this.$http.post('/appfaceication/getBizTokenPost', data)
         .then(res => {
-          console.log(res)
+          console.log(`https://api.megvii.com/faceid/lite/do?token=${res.biz_token}`)
+          return
+          if (res.biz_token) {
+            window.open(`https://api.megvii.com/faceid/lite/do?token=${res.biz_token}`, '_blank');
+          }
         })
-        this
-      // axios.get(`https://restapi.amap.com/v3/geocode/regeo?key=27267e93b1de9bd09f66e1e79168db6e&location=102.54,30.05`)
-      //   .then(res => {
-      //     console.log(res)
-      //   })
     }
   },
 };

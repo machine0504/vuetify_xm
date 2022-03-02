@@ -63,7 +63,7 @@
 						</v-col>
 
 						<v-col   v-if="isChongQing&&item.sjywmc=='价格会商'" cols="12" sm="12" md="6" lg="4">
-							<bit-input  auto-grow label="物业类型"  disabled></bit-input>
+							<bit-input v-model='item.wylx'  auto-grow label="物业类型"  disabled></bit-input>
 						</v-col>
 						
 						
@@ -130,8 +130,9 @@
 					</v-form>
 				</v-card-text>
 				<v-card-actions>
+					<!-- v-if="ywxh!=21418&&ywxh!=80039" -->
 					<v-spacer></v-spacer>
-					<v-btn v-if="ywxh!=21418&&ywxh!=80039" class='huituianniu'  color="#f54743" rounded
+					<v-btn  class='huituianniu'  color="#f54743" rounded
 					 @click="huitui(click_item)">
 						回退
 					</v-btn>

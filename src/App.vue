@@ -213,6 +213,8 @@ export default {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
+		isLyg:window.baseConfig.versionType.indexOf('连云港')!=-1,
+		isChongQing:window.baseConfig.versionType.indexOf('重庆')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
@@ -609,7 +611,7 @@ export default {
 		fnScan() {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitScan().then(url => {
-				console.log(url)
+				
 				let urlObj = this.$bit.transformUrlToObj(url.result);
 					if(urlObj.SXBM){
 						//连云港 事项编码：SXBM 目前取值 LYGSXD 
@@ -646,7 +648,12 @@ export default {
 							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
 							this.$bit.router.replace('/index');
 						}
-					} else {
+					} 
+					//这里添加重庆二维码扫描识别
+					else if(url.result.indexOf('http') != -1&&this.isChongQing&&url.result.indexOf('/ii/#') != -1){
+						this.$bit.router.replace(url.result.split('/ii/#')[1])
+					}
+					else {
 						this.$confirm(url.result, [{ text: '好的' }]);
 					}
 				}).catch(err => {
@@ -738,7 +745,14 @@ export default {
 						qrcode: valueUrl.split(",")[1],
 						})
 						.then((res) => {
-							that.$router.replace((decodeURIComponent(res.decodeStr)).split('bitscan')[1])
+							console.log(res)
+							if(res.decodeStr.indexOf('bitscan') != -1){
+								that.$router.replace((decodeURIComponent(res.decodeStr)).split('bitscan')[1])
+							}else{
+                                if(that.isChongQing){
+									that.$bit.router.replace(res.decodeStr.split('/ii/#')[1])
+								}
+							}
 						});
 					}
 					e.target.value = '';

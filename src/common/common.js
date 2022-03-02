@@ -1924,6 +1924,7 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 										opts = options;
 									}
 									bitFaceFn( grInfo, opts,signType,grType, async ( res1 ) => {
+										
 										Vue.prototype.$signature( {
 											ywbh: ywbh,
 											hddy: hddy
@@ -1963,26 +1964,30 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 								}
 							} else {
 								/*不人脸识别但是要签名*/
-								Vue.prototype.$signature( {
-									ywbh: ywbh,
-									hddy: hddy
-								} ).then( async base64 => {
-									console.log( 3 )
-									await Vue.prototype.$loading.show( );
-									let arr = [ {
-										zjmc: '电子签名',
-										czzt: grInfo.grqch,
-										czztdm: grInfo.zjhm,
-										suffix: 'png',
-										imgdata: base64.split( ',' )[ 1 ]
-									} ]
-									await autoUpLoadFn( arr, ywbh ).then( res2 => {
-										resolve( res2 );
-									} )
-								} ).catch( err => {
-									Vue.prototype.$loading.hide( );
-									reject( err );
-								} );
+								if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+									   resolve('1')
+								}else{
+                                    Vue.prototype.$signature( {
+										ywbh: ywbh,
+										hddy: hddy
+									} ).then( async base64 => {
+										console.log( 3 )
+										await Vue.prototype.$loading.show( );
+										let arr = [ {
+											zjmc: '电子签名',
+											czzt: grInfo.grqch,
+											czztdm: grInfo.zjhm,
+											suffix: 'png',
+											imgdata: base64.split( ',' )[ 1 ]
+										} ]
+										await autoUpLoadFn( arr, ywbh ).then( res2 => {
+											resolve( res2 );
+										} )
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
+								}
 							}
 						}
 					} )
@@ -2036,25 +2041,30 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 						}
 					} else {
 						/*不人脸识别但是要签名*/
-						Vue.prototype.$signature( {
-							ywbh: ywbh,
-							hddy: hddy
-						} ).then( async base64 => {
-							await Vue.prototype.$loading.show( );
-							let arr = [ {
-								zjmc: '电子签名',
-								czzt: grInfo.grqch,
-								czztdm: grInfo.zjhm,
-								suffix: 'png',
-								imgdata: base64.split( ',' )[ 1 ]
-							} ]
-							await autoUpLoadFn( arr, ywbh ).then( res2 => {
-								resolve( res2 );
-							} )
-						} ).catch( err => {
-							Vue.prototype.$loading.hide( );
-							reject( err );
-						} );
+						if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+							resolve('1')
+						}else{
+							Vue.prototype.$signature( {
+								ywbh: ywbh,
+								hddy: hddy
+							} ).then( async base64 => {
+								console.log( 3 )
+								await Vue.prototype.$loading.show( );
+								let arr = [ {
+									zjmc: '电子签名',
+									czzt: grInfo.grqch,
+									czztdm: grInfo.zjhm,
+									suffix: 'png',
+									imgdata: base64.split( ',' )[ 1 ]
+								} ]
+								await autoUpLoadFn( arr, ywbh ).then( res2 => {
+									resolve( res2 );
+								} )
+							} ).catch( err => {
+								Vue.prototype.$loading.hide( );
+								reject( err );
+							} );
+						}
 					}
 				}
 			} )
@@ -3505,42 +3515,56 @@ const kaiqiDianZi = (ywbha,callback)=>{
 					callback()
 				}
 			}else{
-				Vue.prototype.$loading.hide()
-				Vue.prototype.$confirm('是否启用电子签名/签章?',[
-					{
-					  text:'否',
-					  onPress:()=>{
-						//调用张永胜记录是否签章状态-8.24
-						Vue.prototype.$loading.show()
-						Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
-							ywbh:ywbha,
-							ywsfxyqz:'否'
-						}).then(res1=>{
-							Vue.prototype.$loading.hide()
-							
-							if(callback){
-								callback()
-							}
-						})
-					  }
-					},
-					{
-					  text:'是',
-					  onPress:async ()=>{
-						Vue.prototype.$loading.show()
-						Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
-							ywbh:ywbha,
-							ywsfxyqz:'是'
-						}).then(res1=>{
-							Vue.prototype.$loading.hide()
-						    Vue.prototype.$message.success('启用电子签名/签章成功')
-							if(callback){
-								callback()
-							}
-						})
-					  }
-					}
-				])
+				if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+                    Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+						ywbh:ywbha,
+						ywsfxyqz:'是'
+					}).then(res1=>{
+						Vue.prototype.$loading.hide()
+						Vue.prototype.$message.success('启用电子签名/签章成功')
+						if(callback){
+							callback()
+						}
+					})
+				}else{
+                    Vue.prototype.$loading.hide()
+					Vue.prototype.$confirm('是否启用电子签名/签章?',[
+						{
+						text:'否',
+						onPress:()=>{
+							//调用张永胜记录是否签章状态-8.24
+							Vue.prototype.$loading.show()
+							Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+								ywbh:ywbha,
+								ywsfxyqz:'否'
+							}).then(res1=>{
+								Vue.prototype.$loading.hide()
+								
+								if(callback){
+									callback()
+								}
+							})
+						}
+						},
+						{
+						text:'是',
+						onPress:async ()=>{
+							Vue.prototype.$loading.show()
+							Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{
+								ywbh:ywbha,
+								ywsfxyqz:'是'
+							}).then(res1=>{
+								Vue.prototype.$loading.hide()
+								Vue.prototype.$message.success('启用电子签名/签章成功')
+								if(callback){
+									callback()
+								}
+							})
+						}
+						}
+					])
+				}
+				
 			}
 		})
 	}else{

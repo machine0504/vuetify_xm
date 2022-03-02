@@ -153,8 +153,8 @@
 				data.hd = {}
 				data.ywxh = this.$route.query.ywxh;
                 data.hd.ywxlxh =  '80032';
-                data.businessInfo = {}
-				data.businessInfo.ssywbh = item.ywbh
+              
+				data.ssywbh = item.ywbh
 				data.jd_gr  =  weituo.jd_gr.filter(item=>{
 					return item.qllb=='所有权'
 				})

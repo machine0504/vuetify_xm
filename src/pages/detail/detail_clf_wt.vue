@@ -167,7 +167,7 @@
 												<bit-input disabled auto-grow label="不动产单元号" v-model='budongchan.hdjdydm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="不动产权证号" ></bit-input>
+												<bit-input disabled auto-grow v-model='infoObj.jd_ql.syq[0].djywzmzshm' label="不动产权证号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="坐落" v-model='budongchan.zl'></bit-input>
@@ -277,11 +277,38 @@
 			<!-- 委托协议 -->
 			<template  v-for="(ht, index) in ht">
 				<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-					<span>委托协议</span>
+					<span>{{ht.mc}}</span>
 					<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span>
 				</v-tab>
 				<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-					<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+					<template v-if="ht.lj.indexOf('editContractCol') != -1">
+						<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+					</template>
+					<template v-else-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+					</template>
+					<template v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+					</template>
+				</v-tab-item>
+			</template>
+            
+			<!-- 房屋状况说明书 -->
+			<template  v-for="(ht, index) in htwh">
+				<v-tab :href="`#index_htwh${index}`" :key="'index_htwh' + index">
+					<span>{{ht.mc}}</span>
+					<span class="bit-hidden">{{initTabFn(`index_htwh`)}}</span>
+				</v-tab>
+				<v-tab-item :value="`index_htwh${index}`" :key="'index_htwh' + index">
+					<template v-if="ht.lj.indexOf('editContractCol') != -1">
+						<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+					</template>
+					<template v-else-if="ht.lj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+					</template>
+					<template v-else>
+						<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+					</template>
 				</v-tab-item>
 			</template>
 			<!-- 附件 -->
@@ -291,11 +318,12 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
+			
 						<div class="bit-title">
 								<bit-title title="房源核验二维码(微信)"></bit-title>
 						</div>
 						<div  ref ='qrCodeUrl' class='id-box'>
-						
+						    <img :src='shareUrl'>
 						</div>
 						<div class="bit-title">
 								<bit-title title="房源核验码"></bit-title>
@@ -318,17 +346,18 @@
 
 <script>
 import { formRules } from '@/common/validate-rules.js';
-
+import htwh from '@/pages/ctt/ht/edit-contract';
 //import upLoad from '@/components/uploads/zjdata';
 import scan from '@/components/modules/scan.vue';
 import btn from '@/components/modules/btn';
 import Pdfh5 from 'pdfh5';
 import axios from 'axios';
 import htyl from '@/pages/pdfView/pdfView.vue';
-import QRCode from 'qrcodejs2'
+import htcol from '@/pages/ctt/ht/edit-contractcol';
+
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,scan,
+	components: {btn,scan,htwh,htcol,
 	//upLoad,
 	htyl
 	},
@@ -384,6 +413,7 @@ export default {
 
 				//合同数组
 				ht:[],
+				htwh:[],
 
 				flowId:'',
 
@@ -408,7 +438,6 @@ export default {
 						this.initerweima()
 						this.showcrod =true
 					}
-				  
 				},100)
               
 			}
@@ -523,8 +552,21 @@ export default {
 		initHT(){
 			this.$loading.show()
 			return new Promise((resolve,reject)=>{
-                this.$api.queryhtpage({ywbh:this.$route.query.ywbh}).then(res=>{
+				let dqwqlb = this.ywdy.hddy.hdczqllb;
+				let jdyd = '将登'
+				let sfkbj = 0
+				
+				if(this.ywdy.hddy.hdwzh == '首活动'){
+					if(this.qianZhangObj.status&&this.qianZhangObj.status=='0'){
+						sfkbj = 1
+					}
+					
+				}
+                this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,jdyd,sfkbj}).then(res=>{
 				this.ht = res.htyl
+				if (res.htwh) {
+					this.htwh = res.htwh ? res.htwh : [];
+				}
 				this.$loading.hide()
 				resolve()
 			    })
@@ -570,32 +612,24 @@ export default {
 		},
 		//生成二维码的方法
 		initerweima(){
-				let sharePageURL = window.baseConfig.versionUrl.replace('/apk/version.json', '/html/index.html');
-				let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(`bitscan/queryCqHouse?ywbh=${this.ywbh}`)}`);
-				let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
-				if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
-				    this.shareUrl = codeUrl;
-			    }else{
-				    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
-			    }
+			
+				
+				
 				
                 let wxtext = ''
 				if(window.baseConfig.versionType.indexOf('重庆')>=0){
-					 wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
+					wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
 				}
 				 if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
-                   wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+                    wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
 				}
-				 console.log(wxtext)  
+
+				let codeUrl = encodeURIComponent(wxtext);
+				
+			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
+			    
 				   
-				var qrcode = new QRCode(this.$refs.qrCodeUrl, {
-					text: wxtext, // 需要转换为二维码的内容
-					width: 150,
-					height: 150,
-					colorDark: '#000000',
-					colorLight: '#ffffff',
-					correctLevel: QRCode.CorrectLevel.H
-				})
+				
 		},
 		//生成签字后的文件
 		initqianziPDF(){

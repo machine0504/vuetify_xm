@@ -271,6 +271,7 @@ export default {
 			tab:'',
 			updateContractContentTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
 			pageConfig: null,
@@ -335,6 +336,10 @@ export default {
 			if (this.ywxh&&this.ywbh) {
 				await this.$loading.show();
 				this.hiddenLoadFn(true);
+				//这里添加以下调用电子签名签章
+				if(this.isChongQing){
+                    this.$bit.kaiqiDianZi(this.ywbh)
+				}
 				this.isLoad = true;
 				this.tabArr = [];
 				await this.getYwdyFn(async () => {
@@ -564,7 +569,7 @@ export default {
 									color: '#FF9652',
 									fn: async () => {
 										if(this.formValidateFn()){
-											if(this.$bit.deviceType=='PC'){
+											if(this.$bit.deviceType=='PC'&&!this.isChongQing){
 												this.qianZiScan=true
 												this.signType=1
 											}

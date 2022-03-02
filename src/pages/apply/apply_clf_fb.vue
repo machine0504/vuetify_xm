@@ -337,7 +337,7 @@ export default {
 								 this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 										let shareConfig={
 											config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
-											config2: '房源发布',
+											config2: '房源委托',
 											config11: '业务编号:',
 											config22: this.ywbh,
 											config3: `请权利人使用APP应用扫描此二维码`
