@@ -16,7 +16,6 @@
                             :rules="validateRules.NOEmpty"
                             label="现场情况说明"
                             v-model="xcqksm"
-                            :noDefault='true'
                         ></bit-input>
                         <bit-date
                             auto-grow
@@ -33,8 +32,8 @@
                                 <img class='show-img-item' v-lazy="compressImg(item, 0)" :large="item.zjlj" :preview="item.fjwjxh" :preview-text="item.wjmc" :src='item.zjlj' />
                             </div>
                             <div class='input' >
-                                <label for='shuju'></label>
-                                <input  @change="uploadFilejindu($event)" type="file" id="shuju"
+                                <label for='jindu'></label>
+                                <input  @change="uploadFile1($event)" type="file" id="jindu"
                                     accept="image/*" 
                                     />
                             </div>
@@ -192,7 +191,8 @@ export default {
         },
 
         //上传现场照片
-        uploadFilejindu(e){
+        uploadFile1(e){
+            console.log('aaa')
             let file = e.target.files;
             file.forEach(file=>{
                 let reader = new FileReader();

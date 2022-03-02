@@ -196,7 +196,7 @@ export default {
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
-
+        console.log(this.$selectList.boolean)
         this.$loading.show()
         this.getYwdy()
         this.getfujian()
@@ -250,6 +250,12 @@ export default {
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
                 this.qiye = this.data.zjr[0].dwxx
+                try{
+                    this.data.jd_f.zhlist[0].sfydt = this.data.jd_f.zhlist[0].sfydt + ''
+                }catch(e){
+                    
+                }
+                
                 this.jingjiren = this.data.zjr[0]
                 this.budongchan =  this.data.jd_f.zhlist[0].hlist[0]
                 this.data.jd_gr.forEach(item=>{

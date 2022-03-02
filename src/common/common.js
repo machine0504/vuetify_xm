@@ -2520,7 +2520,8 @@ const xszcFn = async ( data, hddy, callback ) => {
 
 //查询子账户
 const getXnzzh = async ( ywbh, hddy, callback ) => {
-	if ( hddy.llywmc.indexOf( '存量房' ) != -1 ) {
+	//重庆在存量房提交管理部门时 不获取监管资金子账号
+	if ( hddy.llywmc.indexOf( '存量房' ) != -1 && window.baseConfig.versionType.indexOf( '重庆' ) < 0) {
 		Vue.prototype.$api.getXnzzh( {
 			ywbh: ywbh
 		} ).then( res => {
