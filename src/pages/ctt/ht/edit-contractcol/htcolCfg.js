@@ -157,6 +157,8 @@ let htnr_cqclf= {
         zyjjfsqt:{ycsjmc:'争议解决方式其它',ycsjz:''},
         ssqjyzz:{ycsjmc:'谁收取交易资金',ycsjz:''},
         jyzz:{ycsjmc:'交易资金',ycsjz:''},
+        ssqjyzz1:{ycsjmc:'第二个谁收取交易资金',ycsjz:''},
+        jyzz1:{ycsjmc:'第二笔交易资金',ycsjz:''},
 }
 
 

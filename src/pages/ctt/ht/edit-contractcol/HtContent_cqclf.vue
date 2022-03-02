@@ -184,7 +184,8 @@
 										<bit-select required label="争议解决方式" v-model="htnr.zyjjfs.ycsjz" :items="zyfs"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12">
-										<div>共有人一致同意由<input type="text" v-model="htnr.ssqjyzz.ycsjz" />收取交易资金<input type="text" v-model="htnr.jyzz.ycsjz" />元。</div>
+										<div>共有人一致同意由<input type="text" v-model="htnr.ssqjyzz.ycsjz" />收取交易资金<input type="text" v-model="htnr.jyzz.ycsjz" />元，由<input type="text" v-model="htnr.ssqjyzz1.ycsjz" />
+										收取交易资金<input type="text" v-model="htnr.jyzz1.ycsjz" />元。</div>
 									</v-col>
 									<v-col v-if="htnr.zyjjfs.ycsjz=='其它'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="争议解决方式其它" v-model="htnr.zyjjfsqt.ycsjz" :rules="formRules.NOEmpty"></bit-input>
