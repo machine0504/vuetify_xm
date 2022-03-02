@@ -7,7 +7,7 @@
       </div>
       <div class="modules-content">
         <!-- 水 -->
-        <v-card outlined class="mb-2">
+        <v-card outlined class="mb-2" :style="isShowXieyi&&isBuyer&&versionType.indexOf( '盐城' ) != -1&&!sftyxy? 'padding-bottom:10px;':''">
           <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
             线上过户时需填写,如不需要线上过户请勿填写
           </span>
@@ -17,7 +17,6 @@
                 <bit-input auto-grow label="自来水用户号" :disabled="!canEdit()" v-model="water.accountNo" @change="changeFn(water)" @blur="blurFn(water)"></bit-input>
                 <span class="ye" v-if="water.showYe">余额：{{water.ye}}</span>
               </v-col>
-
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
                 <div style="display: flex; align-items: center">
                   <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" @change="checkboxChange(water)" v-model="water.sfyx" value="1" :disabled="water.accountNo==''||water.ye=='查询失败'||!canEdit()" :checked="water.accountNo!=''&&water.sfyx=='1'"></v-checkbox>
@@ -25,6 +24,12 @@
                     <!-- 我已确认以上自来水用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《自来水用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
                     我已确认以上自来水用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
                   </span>
+                </div>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="isShowXieyi&&isBuyer&&versionType.indexOf( '盐城' ) != -1">
+                <div style="display: flex; align-items: center;magin-bottom:10px">
+                  <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" label="我已阅读业务须知与合同条款，并同意" @change="checkXieyi()" v-model="sftyxy" :rules="[v => v==true || '请先同意相关协议']"></v-checkbox>
+                  <a style="color:bule" href="./居民供水合同.pdf" target="_blank">《居民供水合同》</a>
                 </div>
               </v-col>
             </v-row>
@@ -195,12 +200,17 @@ export default {
       type: Boolean,
       default: false,
     },
+    isBuyer: {
+      type: Boolean,
+      default: false
+    }
   },
   components: {},
   data() {
     return {
       formRules,
       versionType: window.baseConfig.versionType,
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
@@ -213,6 +223,8 @@ export default {
         yeApi: 'yth-zls-qfxx',
         showYe: false
       },
+      isShowXieyi: "",
+      sftyxy: '',
       electricity: {
         type: 'electricity',
         accountNo: '',
@@ -298,6 +310,7 @@ export default {
     if (!tvExist) {
       this.data.ldgh.push(this.tv)
     }
+    this.showXieyi()
   },
   mounted() { },
   methods: {
@@ -306,6 +319,25 @@ export default {
     },
     validate() {
       return this.$refs.form_gh2.validate();
+    },
+    showXieyi() {
+      this.$http.post(`/adiAllPost/yth-zls-ylht`, { ywbh: this.ywbh }).then(res => {
+        this.isShowXieyi = JSON.parse(res.isDisplay)
+        this.sftyxy = JSON.parse(res.isAgree)
+      })
+    },
+    checkXieyi() {
+      this.$http.post(`/houseInput/saveTyHt`, {
+        "ywbh": this.ywbh,
+        "grqch": this.grInfo.grqch,
+        "zjhm": this.grInfo.zjhm,
+        "lxdh": this.grInfo.lxdh,
+        "lzh": this.currentItem.accountNo,
+        "zt": this.sftyxy
+      }).then(res => {
+      }).catch(() => {
+        this.$message.error("操作失败！")
+      })
     },
     //changeFn
     changeFn(ldgh) {
