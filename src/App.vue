@@ -213,7 +213,6 @@ export default {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
-		isLyg:window.baseConfig.versionType.indexOf('连云港')!=-1,
 		isChongQing:window.baseConfig.versionType.indexOf('重庆')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
