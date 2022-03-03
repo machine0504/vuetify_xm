@@ -201,11 +201,17 @@ export default {
       let a = document.createElement("a")
 	  let start;
 	  if(window.baseConfig.lb.indexOf('测试')!=-1){
-		  //start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A'
-		  start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A")}`
+		  if(window.baseConfig.versionType.indexOf('盐城') != -1){
+			start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A' 
+		  }else{
+			start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3Atest%3A")}`  
+		  }
 	  }else{
-		  //start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A'
-		  start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A")}`
+		  if(window.baseConfig.versionType.indexOf('盐城') != -1){
+		  	 start='http://yancheng.bit-service.com:8081/pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A'
+		  }else{
+		  	 start = `${window.baseConfig.baseUrl.replace("ii-ui", "pentaho7/api/repos/%3Ahome%3Aadmin%3Aprod%3A")}`  
+		  }
 	  }
 
 	  let AITTUSERTOKEN=this.$bit.storage.getItem('isToken');
