@@ -132,7 +132,7 @@ export default {
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
       qxList: [],
 	  versionType: window.baseConfig.versionType,
-	  baseURL:window.baseConfig.baseUrl,
+	  //baseURL:window.baseConfig.baseUrl,
       qx: '',
       startTime: "",
       endTime: "",
