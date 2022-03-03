@@ -34,7 +34,7 @@
 					    详情
 					</v-btn>
 					<v-btn @click="clickshenqing(item)"    class="ml-1 l0"  color="primary" >
-					    申请房源委托注销
+					    申请房源发布注销
 					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->

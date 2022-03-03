@@ -64,10 +64,11 @@
 									</v-card-text>
 								</v-card>
 							</div>
-                             <div class="bit-title">
+
+                            <div v-if='iszjr' class="bit-title">
 										<bit-title title="经纪企业信息"></bit-title>
 							</div>
-							<div class="modules-content">
+							<div v-if='iszjr' class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -103,10 +104,10 @@
 								</v-card>
 							</div>
 
-                            <div class="bit-title">
+                            <div  v-if='iszjr' class="bit-title">
 										<bit-title title="经纪人信息"></bit-title>
 							</div>
-							<div class="modules-content">
+							<div v-if='iszjr' class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -204,8 +205,13 @@ export default {
         this.$loading.show()
 
         this.getdata(async ()=>{
-            let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
-            this.faren = fareninfo.fddbr
+            if(this.data.zjr.length>0){
+                let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+                this.faren = fareninfo.fddbr
+            }else{
+                this.iszjr = false
+            }
+           
             this.btnTypeFn()
         })
     },
@@ -242,6 +248,8 @@ export default {
             budongchan:{},
             faren:{},
 
+            iszjr:true
+
            
         }
     },
@@ -249,11 +257,12 @@ export default {
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
-                this.qiye = this.data.zjr[0].dwxx
+               
                 try{
                     this.data.jd_f.zhlist[0].sfydt = this.data.jd_f.zhlist[0].sfydt + ''
+                    this.qiye = this.data.zjr[0].dwxx
                 }catch(e){
-                    
+                    this.qiye = {}
                 }
                 
                 this.jingjiren = this.data.zjr[0]

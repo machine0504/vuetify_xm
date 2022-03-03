@@ -374,11 +374,11 @@ export default {
         this.getDwListByDwlb()
         this.$loading.show()
         if(this.ywdy.hddy.hdwzh == "首活动"){
-            //this.newQianZi(()=>{
+            this.newQianZi(()=>{
                 this.getdata(()=>{
                     this.btnTypeFn()
                 })
-            //})
+            })
         }else{
             this.getdata(()=>{
                 this.btnTypeFn()
@@ -435,6 +435,7 @@ export default {
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
+                 this.churang = []
                 this.data.jd_gr.forEach(item=>{
                     if(item.dwlb=='有房家庭'){
                         this.churang.push(item)

@@ -284,6 +284,14 @@ export default [
 		}
 	},
 	{
+		path: '/list_clf_gr_fb',
+		name: 'list_clf_gr_fb',
+		component: ( ) => import( '@/pages/list/list_clf_gr_fb' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/list_staff',
 		name: 'list_staff',
 		component: ( ) => import( '@/pages/staff/list_staff' ),

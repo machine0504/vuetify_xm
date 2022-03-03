@@ -24,8 +24,11 @@
                         date 
                         :today="false"
                         ></bit-date>
+                    <bit-select label="是否通过价格会商"  
+                    :noDefault='true' :items="huishangitem" item-text="key" item-value="value" v-model="huishang">
+                    </bit-select>
                     <div class='jghs-div'>
-                        上述价格已通过
+                        上述价格{{huishang}}
                         <input ref='inputdivfirst' v-model="inputfirst"  class='input-one' type='text'>年第
                         <input ref='inputdivsecond' v-model="inputsecond" class='input-two' type='text'>
                         次重庆市商品住房上市项目行业自律会商会议,予与确认
@@ -49,16 +52,17 @@
             <v-card-actions>
 					<v-spacer></v-spacer>
 					<v-btn  class='huituianniu' rounded @click='zhidao' :disabled='showaccept'
+                    
 					 >
 						窗口指导
 					</v-btn>
                     <v-btn style='margin-left:30px' @click='enter'      class='xieshang' rounded >
 						协商调整价格
 					</v-btn>
-                    <v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao('未')">
+                    <v-btn style='margin-left:30px' :disabled="huishang=='未通过'"    class='tijiaoanniu' rounded @click="tijiao('未')">
 						不通过
 					</v-btn>
-					<v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="tijiao('已')">
+					<v-btn style='margin-left:30px' :disabled="huishang=='已通过'"      class='tijiaoanniu' rounded @click="tijiao('已')">
 						通过
 					</v-btn>
 			</v-card-actions>
@@ -100,6 +104,7 @@ export default {
                 this.showimgbox = false
                 this.imgSrcArr = []
                 this.shenqingxh = ''
+                this.huishang = ''
 
                 let date  = new Date()
                 let year = date.getFullYear()
@@ -186,6 +191,10 @@ export default {
             shenqingxh:"",
 
             showimgbox:false,
+
+            huishangitem:[{key:"已通过",value:"已通过"},{key:"未通过",value:"未通过"}],
+
+            huishang:''
         }
     },
     methods:{
