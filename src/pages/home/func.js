@@ -310,7 +310,6 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 Vue.prototype.$bit.router.push('/list_clf_wt_delete',{ywxh:80048})
                             }
                             else if (sunItem.llywmc.indexOf('房源委托')!=-1){
-                                
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
                                             let zjr = {

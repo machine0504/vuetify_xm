@@ -36,8 +36,8 @@
                                 <img class='show-img-item'  :src='item.zjlj' />
                             </div>
                             <div class='input' >
-                                <label for='shuju'></label>
-                                <input  @change="uploadFile1($event)" type="file" id="shuju"
+                                <label for='jiage'></label>
+                                <input  @change="uploadFile($event)" type="file" id="jiage"
                                     accept="image/*" 
                                     />
                             </div>
@@ -99,6 +99,7 @@ export default {
                 this.showaccept = false
                 this.showimgbox = false
                 this.imgSrcArr = []
+                this.shenqingxh = ''
 
                 let date  = new Date()
                 let year = date.getFullYear()
@@ -292,8 +293,7 @@ export default {
             });
         },
 
-        uploadFile1(e){
-            
+        uploadFile(e){
             let file = e.target.files;
             file.forEach(file=>{
                 let reader = new FileReader();

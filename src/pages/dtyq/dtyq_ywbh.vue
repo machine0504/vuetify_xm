@@ -499,7 +499,7 @@ export default {
                             }
 
                             if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商'){
-                                if(yq.yqbt=='幢'&&(this.ywxh=='21417'||this.ywxh=='80038')){
+                                if((yq.yqbt=='幢'||yq.yqbt=='项目')&&(this.ywxh=='21417'||this.ywxh=='80038')){
                                     zd.sm.disabled = true;
                                 }
                             }
