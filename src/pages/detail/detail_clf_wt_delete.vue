@@ -206,7 +206,7 @@ export default {
         this.getfujian()
        
         this.$loading.show()
-
+        this.$bit.kaiqiDianZi(this.ywbh)
         this.getdata(async ()=>{
             let yijian = await this.getConfirm()
             this.userInfo.forEach(item=>{
@@ -332,7 +332,7 @@ export default {
                                     this.tab = 'tab_fujian'
                                     return false
                                 }
-
+                                await this.$bit.DianZiQianZi(this.ywbh)
                                 this.$loading.show()
                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                     await this.$loading.hide();

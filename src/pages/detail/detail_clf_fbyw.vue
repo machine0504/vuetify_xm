@@ -325,7 +325,7 @@ export default {
                             });
                         }
                         },
-                        {str: `提交管理部门`,
+                        {str: `提交信息`,
                         color: '#FF9652',
                         fn: async () =>{
                             //验证附件是否上传完毕
@@ -335,7 +335,7 @@ export default {
                                 this.tab = 'tab_fujian'
                                 return false
                             }
-
+                            this.$loading.show()
                             // this.$loading.show()
                             // await this.$api.saveData(this.data)
                             this.$loading.show()

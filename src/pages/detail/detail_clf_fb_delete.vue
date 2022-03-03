@@ -202,6 +202,7 @@ export default {
         this.ywxh = this.$route.query.ywxh
 
         this.$loading.show()
+        this.$bit.kaiqiDianZi(this.ywbh)
         this.getYwdy()
         this.getfujian()
        
@@ -334,6 +335,7 @@ export default {
                                 }
 
                                 this.$loading.show()
+                                await this.$bit.DianZiQianZi(this.ywbh)
                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                     await this.$loading.hide();
                                     await this.$message.success("成功!");

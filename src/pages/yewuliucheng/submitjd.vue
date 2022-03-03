@@ -16,6 +16,7 @@
                             :rules="validateRules.NOEmpty"
                             label="现场情况说明"
                             v-model="xcqksm"
+                            :noDefault='true'
                         ></bit-input>
                         <bit-date
                             auto-grow
@@ -192,7 +193,6 @@ export default {
 
         //上传现场照片
         uploadFile1(e){
-            console.log('aaa')
             let file = e.target.files;
             file.forEach(file=>{
                 let reader = new FileReader();
