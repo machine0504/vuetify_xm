@@ -413,10 +413,10 @@ export default {
 					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房单位') !== -1
 					? '购房企业和有房企业'
 					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管') !== -1
-					? '住建/房管局-' + JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+					? '住建/房管局'
 					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('权籍调查企业') !== -1
-					? '权调企业-' + JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
-					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb + '-' + JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+					? '权调企业'
+					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb
 				: '游客';
 			let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch;
 			this.$emit('dqdata', dqjs, dqgr);
@@ -852,7 +852,7 @@ export default {
 							if (this.versionType.indexOf('北海') !== -1) {
 								menuarr = ['存量房转移（买卖）'];
 							}else if(this.versionType.indexOf('重庆') !== -1) {
-								menuarr = [ '存量房买卖抵(买卖)', '存量房转移（买卖）', '存量房抵押', '房源委托','房源发布','业务签章-业务签章']
+								menuarr = [ '存量房买卖抵(买卖)', '存量房转移（买卖）', '房源委托','房源发布','业务签章-业务签章']
 							}
 							else {
 								menuarr = ['期房买卖抵(买卖)', '期房买卖', '现房买卖', '现房买卖抵(买卖)', '存量房买卖抵(买卖)', '存量房转移（买卖）', '存量房抵押', '现房抵押'];

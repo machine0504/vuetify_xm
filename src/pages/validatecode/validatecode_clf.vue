@@ -210,7 +210,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_gh_0`">
-							<gh notitle :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
+							<gh notitle :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :isBuyer="true"></gh>
 						</v-tab-item>
 					</template>
 				</template>
@@ -855,6 +855,7 @@ export default {
 				let falseTab = null;
 				if(this.tabArr.length>0){
 					this.tabArr.forEach(val=>{
+						console.log(val,this.$refs)
 						if(this.$refs[val]&&this.$refs[val].validate){
 							if(!this.$refs[val].validate()){
 								falseTab = falseTab?falseTab:val;

@@ -301,11 +301,17 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
-                            }else if(sunItem.llywmc.indexOf('房源发布')!=-1){
-                                Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
-                            } 
+                            }else if(sunItem.llywmc.indexOf('房源发布注销')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:80044})
+                            }
+                            else if(sunItem.llywmc.indexOf('房源发布')!=-1){
+                                if (grInfo.dwinfo.dwlb == '经纪企业'){
+                                    Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
+                                }
+                            } else if(sunItem.llywmc.indexOf('房源委托注销')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_wt_delete',{ywxh:80048})
+                            }
                             else if (sunItem.llywmc.indexOf('房源委托')!=-1){
-                                
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
                                             let zjr = {

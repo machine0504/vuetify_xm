@@ -238,8 +238,8 @@ export default {
 		//获取表格数据
 		async getListDataFn(callback){
 			let url;
-			url = '/myhouse/business/house/list';
-			await this.$http.post(url, { ...this.searchData,...this.pageData}).then(async res=>{
+			url = '/v2/business/bdc/house/list';
+			await this.$http.post(url, { ...this.searchData,ywxh: 15991,houseType:'存量房',llywmc:'存量房转移：网签资管备案|收款|登记新建',...this.pageData}).then(async res=>{
 				console.log(res)
 				if(res!=null){
 					this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});

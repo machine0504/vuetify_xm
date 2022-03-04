@@ -499,7 +499,7 @@ export default {
                             }
 
                             if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商'){
-                                if(yq.yqbt=='幢'&&(this.ywxh=='21417'||this.ywxh=='80038')){
+                                if((yq.yqbt=='幢'||yq.yqbt=='项目')&&(this.ywxh=='21417'||this.ywxh=='80038')){
                                     zd.sm.disabled = true;
                                 }
                             }
@@ -1673,14 +1673,22 @@ export default {
                 try{
                     let zhhao = []
                     res.forEach(item=>{
-                        let obj= {}
-                        for(let key in item[0]){
-                            obj = {
-                                zhdjdydm:key,
-                                price:item[0][key]
+                       item.forEach(zhuang=>{
+                            let obj= {}
+                            for(let key in zhuang){
+                                obj = {
+                                    zhdjdydm:key,
+                                    price:zhuang[key]
+                                }
                             }
-                        }
-                        zhhao.push(obj)
+                            zhhao.push(obj)
+                       })
+                       
+                    })
+                    zhhao.forEach(pricearr=>{
+                        pricearr.price = pricearr.price.filter(item=>{
+                            return item.ywbh!=this.ywbh
+                        })
                     })
                     zhhao.forEach(pricearr=>{
                         this.data.jd_f.zhlist.forEach(zh=>{
@@ -1695,7 +1703,6 @@ export default {
                                     }else{
                                         zhpriceobj.price = zhpriceobj.price+ item.cjjg +'元,'
                                     }
-                                    
                                 })
                                 this.pricHistory.push(zhpriceobj)
                             }

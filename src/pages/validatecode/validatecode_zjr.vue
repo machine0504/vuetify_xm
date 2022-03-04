@@ -291,6 +291,7 @@ export default {
 			updateContractContentTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
+			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			isLoad: true,
 			pageConfig: null,
 			configName:{},
@@ -574,7 +575,7 @@ export default {
 							fn: async () => {
 								if(this.formValidateFn()){
 									//pc下签字
-									if(this.$bit.deviceType=='PC'){
+									if(this.$bit.deviceType=='PC'&&!this.isChongQing){
 									    await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 											this.qianZiScan=true
 											this.signType=0
@@ -616,7 +617,7 @@ export default {
 							fn: async () => {
 								if(this.formValidateFn()){
 									//pc下签字
-									if(this.$bit.deviceType=='PC'){
+									if(this.$bit.deviceType=='PC'&&!this.isChongQing){
 										await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 											this.qianZiScan=true
 											this.signType=0
