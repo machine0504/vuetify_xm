@@ -385,7 +385,7 @@ export default {
 			this.firstval=this.zyzjjg[0].value
 		},
 		//读取已登银行卡信息
-		async ydBank(){
+		ydBank(){
 			this.cameraFunc('yd')
 		},
 		//读取将登银行卡信息
