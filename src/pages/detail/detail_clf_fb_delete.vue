@@ -391,9 +391,7 @@ export default {
                                 ]
                             }
                         }else if(this.qianZhangObj.status=='1'){
-                            this.btnType = {
-                                tip: `请确认以上信息,如实无误!`,
-                                btns:[{str: `请等待签章人员签章完毕`,color: '#FF9652',fn: async () =>{}}]}
+                            this.btnType = {tip: `请确认以上信息,如实无误!`,btns:[{str: `请等待签章人员签章完毕`,color: '#FF9652',fn: async () =>{}}]}
                         }else if(this.qianZhangObj.status=='2'){
                             if(!this.qianziobj.isFinish){
                                 this.btnType = {
