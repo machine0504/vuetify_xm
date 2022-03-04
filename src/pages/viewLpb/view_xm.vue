@@ -74,7 +74,11 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
+					<!-- <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
+						详情
+						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn> -->
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary">
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -253,9 +257,8 @@ export default {
 		//列表头部
 		headersFn(){
 			this.headers = [
-				{ text: '项目名称', align: 'center', value: 'xmmc',width:'20%' },
+				{ text: '项目名称', align: 'center', value: 'xmmc',width:'30%' },
 				{ text: '项目坐落', align: 'center', value: 'xmzl' },
-				{ text: '开发商名称', align: 'center', value: 'kfdwmc' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' }
 			];
 		},
@@ -316,21 +319,7 @@ export default {
 		},
 		//楼栋表
 		async viewLdbFn(item){
-			let url = '';
-			let getListData = {};
-			url = '/bms/search/queryZhViewListInEs';
-			getListData={...this.tablePageData,...this.urlObj,...{query:item.xmmc}}
-			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
-				if(this.tablePageData.currPageNo==1){
-					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				}else{
-					this.listData = [...this.listData,...res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-				}
-				this.listLoad = false;
-				this.isLoad = false;
-				console.log(51,this.listData)
-				await this.$loading.hide();
-			})	
+			this.$bit.router.push('view_lpb',{xmmc:encodeURIComponent(item.xmmc)})
 		}
 		
 	}

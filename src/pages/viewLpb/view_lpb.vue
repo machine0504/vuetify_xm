@@ -19,7 +19,8 @@
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
-						<template v-if="pageSetData.searchArea.keywordArr.length==1">
+						<bit-input class="search-input  bit-search-input" disabled label="项目名称" :value="xmmc"></bit-input>
+						<!-- <template v-if="pageSetData.searchArea.keywordArr.length==1">
 							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input  bit-search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label">
 								<template v-slot:bitappend>
 									<template>
@@ -37,7 +38,7 @@
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
-						</template>
+						</template> -->
 					</div>
 				</div>
 			</div>
@@ -74,6 +75,10 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary">
+						详情
+						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn>
 					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
 						楼盘表
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -143,12 +148,15 @@ export default {
 			ywdy:{},
 			ywxh:'',
 			expanded:[],
-			singleExpand:true
+			singleExpand:true,
+			xmmc:''
 		};
 	},
 	async mounted() {
 		this.urlObj = this.$route.query;
 		console.log(this.urlObj);
+		this.xmmc = decodeURIComponent(this.urlObj.xmmc);
+		this.searchData.keyWord = this.xmmc;
 		await this.init()
 	},
 	methods: {
