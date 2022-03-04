@@ -70,7 +70,7 @@
                   </template>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.jd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
                   </template>
                 </template>
@@ -81,7 +81,7 @@
                   </v-col>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.jd_ql.dyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.dyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
                   </template>
                 </template>
@@ -98,11 +98,18 @@
                 </template>
                 <!-- 限制权 -->
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
-                  <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit()" required auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
-                  </v-col>
+									<template v-if="versionType.indexOf('邢台')!=-1">
+										<v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										  <bit-input :disabled="!canEdit()" auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm"></bit-input>
+										</v-col>
+									</template>
+									<template v-else>
+										<v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										  <bit-input :disabled="!canEdit()" required auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+										</v-col>
+									</template>
                   <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="限制注销原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                    <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="限制注销原因" v-model="data.yd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                 </template>
               </template>
@@ -167,6 +174,7 @@ export default {
       fkfsData: [],
       nameExit,
 			editZdArr:['cjjg'],
+			versionType:window.baseConfig.versionType,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),

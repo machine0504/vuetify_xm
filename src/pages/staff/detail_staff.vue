@@ -424,7 +424,7 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
-					if (this.ywdy.hddy.hdczqllb == '限制权') {
+					if (this.ywdy.hddy.hdczqllb == '限制权'&&this.versionType.indexOf('邢台')==-1) {
 					  if (this.grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
 					    this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '司法限制');
 					  } else if (this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
@@ -493,6 +493,7 @@ export default {
 								}
 							}
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+							this.modulesData = this.$bit.initSQZXRFn(this.modulesData,this.ywdy.hddy);
 						}
 						if (callback) {
 							callback();

@@ -525,16 +525,41 @@
 											></bit-select>
 										</v-col>
 										<template v-if="versionType.indexOf('邢台')!=-1">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input
-													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-													:required="canEdit(ql)"
-													auto-grow 
-													label="限制文案号" 
-													v-model="ql.jyywzmzshm" 
-													:rules="canEdit(ql)?formRules.NOEmpty:[]"
-												></bit-input>
-											</v-col>
+											<template v-if="data.hd.ywxlxh=='18352'">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+														:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+														:required="canEdit(ql)"
+														auto-grow 
+														label="限制文案号" 
+														v-model="ql.jyywzmzshm" 
+														:rules="canEdit(ql)?formRules.NOEmpty:[]"
+													></bit-input>
+												</v-col>
+											</template>
+											<template v-if="data.hd.ywxlxh=='18345'">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+														:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+														:required="canEdit(ql)"
+														auto-grow 
+														label="查封裁定文号" 
+														v-model="ql.jyywzmzshm" 
+														:rules="canEdit(ql)?formRules.NOEmpty:[]"
+													></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+														:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+														:required="canEdit(ql)"
+														auto-grow 
+														label="协助执行文号" 
+														v-model="ql.djywzmzshm" 
+														:rules="canEdit(ql)?formRules.NOEmpty:[]"
+													></bit-input>
+												</v-col>
+											</template>
+											
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-date 
 													:disabled="!canEdit(ql)&&+ql.sfyx!=1"

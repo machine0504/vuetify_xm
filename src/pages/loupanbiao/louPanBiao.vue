@@ -1061,7 +1061,10 @@ export default {
 					btns:[{
 						str:'申请',
 						fn:async()=>{
-							await this.createZXYWFn();
+							//目前 只有限制有多选
+							if(this.ywdy.hddy.sjywmc.indexOf('注销') != -1){
+								await this.createZXYWFn();
+							}
 						}
 					}]
 			  }
@@ -1161,7 +1164,11 @@ export default {
 				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
 				let url;
 				if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
-				  url = '/zxyw/business/qfxzzx/info';
+					if(this.ywdy.hddy.hdczqllb=='限制权'){
+						url = '/zxyw/business/qfxzzx/info';
+					}else{
+						url = '/zxyw/business/house/info';
+					} 
 				}else{
 					url= '/businesslpb/getHouseDetail';
 				}

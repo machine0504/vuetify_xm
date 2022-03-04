@@ -13,6 +13,18 @@
 		<template>
 			<div class="search-div" ref="searchDiv">
 				<div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+					<bit-input class="search-input bit-search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
+						<template v-slot:bitappend>
+							<template>
+								<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="esSearchFn">
+									<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+									搜索
+								</v-btn>
+							</template>
+						</template>
+					</bit-input>
+				</div>
+				<!-- <div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
 					<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 					<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
@@ -20,7 +32,7 @@
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
-				</div>
+				</div> -->
 			</div>
 		</template>
 		<!-- 多选 暂无多选-->
@@ -143,7 +155,8 @@ export default {
 				dqdwlb:'',
 				zjhm:'',
 				jyywzmzsh:'',
-				hdjdydm:''
+				hdjdydm:'',
+				query:''
 			},
 			btnType:{},
 			zjrData:{},
@@ -176,8 +189,8 @@ export default {
 				this.pageData.currPageNo++;
 				this.listLoad = true;
 				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-					await this.$http.post('/zxyw/business/house/list', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					await this.$http.post('/bms/search/queryFangInEs', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+						this.listData = [...this.listData,...res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 						await this.$loading.hide();
 						this.listLoad = false;
 					})
@@ -201,20 +214,14 @@ export default {
 				await this.getYwdyFn(async()=>{
 					//搜索条件赋值登录人
 					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-						if(this.ywdy.hddy.hdczqllb=='抵押权'){
-							this.searchData.grqch = '';
-							this.searchData.zjhm = '';
-							this.searchData.dqdwlb = '';
-						}else{
-							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-								this.searchData.grqch = this.grInfo.grqch;
-								this.searchData.zjhm = this.grInfo.zjhm;
-								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-							}else if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
-								this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-								this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-							}
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+							this.searchData.grqch = this.grInfo.grqch;
+							this.searchData.zjhm = this.grInfo.zjhm;
+							this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+						}else if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
+							this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+							this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+							this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 						}
 					}else{
 						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
@@ -289,7 +296,7 @@ export default {
 				}
 			});
 		},
-		//期房获取数据''
+		//期房获取数据
 		async getListDataFn(btnFn){
 			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
@@ -305,16 +312,10 @@ export default {
 		},
 		//注销获取数据
 		async getListDataFn1(btnFn){
-			let url;
-			if(this.ywdy.hddy.hdczqllb=='抵押权'){
-				url = '/zxyw/business/dyzx/list';
-			}else{
-				url = '/zxyw/business/house/list';
-			}
-			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+			await this.$http.post('/bms/search/queryFangInEs', { ...{dwqch:this.searchData.grqch,dwzjhm:this.searchData.zjhm,query:this.searchData.query}, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
+				this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				console.log(this.listData.length,this.pageData.pageSize)
-				this.listLoad = true;
+				this.listLoad = false;
 				if(btnFn){
 					this.btnTypeFn();
 				}else{
@@ -356,6 +357,13 @@ export default {
 			this.pageData.currPageNo = 1;
 			await this.getListDataFn1();
 		},
+		//搜索
+		async esSearchFn(){
+			await this.$loading.show();
+			this.pageData.currPageNo = 1;
+			await this.getListDataFn1();
+		},
+		
 		//跳转楼盘表
 		goLpbFn(item){
 			if(this.isMiddleman){
