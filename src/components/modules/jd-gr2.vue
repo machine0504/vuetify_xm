@@ -189,7 +189,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
-													:disabled="!canEdit(gr,'wxno')" 
+													:disabled="!canEdit(gr,'dz')" 
 													auto-grow 
 													label="联系地址" 
 													v-model="gr.dz"
@@ -319,6 +319,175 @@
 												></bit-input>
 											</v-col>
 										</template>
+										<!-- 申请执行人 -->
+										<template v-if="gr.grlb=='申请执行人'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													label="角色" 
+													v-model="gr.grlb" 
+													:items="zjrModel?grlbOpts:allOpts" 
+													itemValue="dicKey" 
+													itemText="dicValue"
+													@change="grlbChangeFn(gr)"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input 
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													:label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'"  
+													v-model="gr.grqch"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													noDefault
+													:required="canEdit(gr)" 
+													auto-grow 
+													label="证件名称" 
+													v-model="gr.zjlb" 
+													:items="tempSelectList.zjzl_ty" 
+													itemValue="dickey" 
+													itemText="dicvalue" 
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													label="证件号码" 
+													v-model="gr.zjhm"
+													:rules="(gr.zjlb=='居民身份证'&&canEdit(gr))?[...formRules.NOEmpty,...formRules.IDRules]:(canEdit(gr)?formRules.NOEmpty:[])"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													label="电话号码" 
+													v-model="gr.lxdh"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
+												<bit-input
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr,'wxno')" 
+													auto-grow 
+													label="微信号" 
+													v-model="gr.wxno"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr,'dz')" 
+													auto-grow 
+													label="联系地址" 
+													v-model="gr.dz"
+												></bit-input>
+											</v-col>
+										</template>
+										<!-- 送达人员 -->
+										<template v-if="gr.grlb=='送达人员'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													label="角色" 
+													v-model="gr.grlb" 
+													:items="zjrModel?grlbOpts:allOpts" 
+													itemValue="dicKey" 
+													itemText="dicValue"
+													@change="grlbChangeFn(gr)"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input 
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													label="姓名"  
+													v-model="gr.grqch"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													noDefault
+													:required="canEdit(gr)" 
+													auto-grow 
+													label="证件名称" 
+													v-model="gr.zjlb" 
+													:items="[{dickey:'工作证',dicvalue:'工作证'},{dickey:'公务证',dicvalue:'公务证'}]" 
+													itemValue="dickey" 
+													itemText="dicvalue" 
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													label="证件号码" 
+													v-model="gr.zjhm"
+													:rules="(gr.zjlb=='居民身份证'&&canEdit(gr))?[...formRules.NOEmpty,...formRules.IDRules]:(canEdit(gr)?formRules.NOEmpty:[])"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													label="电话号码" 
+													v-model="gr.lxdh"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr,'wxno')" 
+													auto-grow 
+													label="微信号" 
+													v-model="gr.wxno"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													v-if="isStaff=='是'||isAgent=='是'||zjrModel"
+													:disabled="!canEdit(gr,'dz')" 
+													auto-grow 
+													label="联系地址" 
+													v-model="gr.dz"
+												></bit-input>
+											</v-col>
+										</template>
+										
 									</v-row>
 								</v-card-text>
 							</v-card>
@@ -535,7 +704,8 @@ export default {
 		await this.dkfsFn();
 	},
 	watch: {},
-	mounted() {},
+	async mounted() {
+	},
 	methods: {
 		bindQRCode: function () {
 			//承载页
@@ -618,7 +788,6 @@ export default {
 			}else{
 				this.dkfs = '';
 			}
-			console.log(this.dkfs)
 		},
 		//贷款方式改变 dkfsChangeFn
 		async dkfsChangeFn(){
@@ -715,6 +884,8 @@ export default {
 			data.sfyd = '将登';
 			await this.$api.getGrlbDic(data).then(async res => {
 				this.allOpts = res;
+				this.allOpts.push({dicValue:"申请执行人",dicKey:"申请执行人"});
+				this.allOpts.push({dicValue:"送达人员",dicKey:"送达人员"});
 				this.grlbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')==-1});
 				this.dllbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')!=-1});
 				await this.$loading.hide();
@@ -761,16 +932,40 @@ export default {
 		//将登 删除
 		async delGrFn(gr){
 			await this.$loading.show();
-			console.log(gr)
-			if(this.$bit.returnQLRLenFn(this.data,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
+			if(gr.grlb=='申请执行人'){
+				if(this.data.hd.ywxlxh=='18345'){
+					if(this.$bit.returnQLRLenFn(this.data,this.ywdy.hddy).jdSqzxrLen>1){
+						gr.sfyx = '0';
+						this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+						this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+						await this.$loading.hide();
+					}else{
+						await this.$loading.hide();
+						await this.$message.warning('至少需要一个申请执行人!');
+					}	
+				}else{
+					gr.sfyx = '0';
+					this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+					this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+					await this.$loading.hide();
+				}
+			}else if(gr.grlb=='送达人员'){
 				gr.sfyx = '0';
 				this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 				this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 				await this.$loading.hide();
 			}else{
-				await this.$loading.hide();
-				await this.$message.warning('至少需要一个权利人!');
-			}	
+				if(this.$bit.returnQLRLenFn(this.data,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
+					gr.sfyx = '0';
+					this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+					this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					await this.$message.warning('至少需要一个权利人!');
+				}	
+			}
+			
 			
 		},
 		//将登个人类别改变
@@ -1126,7 +1321,8 @@ export default {
 			}else{
 				return false;
 			}
-		}
+		},
+		
 
 	}
 };

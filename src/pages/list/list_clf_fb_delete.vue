@@ -34,7 +34,7 @@
 					    详情
 					</v-btn>
 					<v-btn @click="clickshenqing(item)"    class="ml-1 l0"  color="primary" >
-					    申请房源委托注销
+					    申请房源发布注销
 					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -73,7 +73,7 @@
 			searchData:"",
 	        resultRefH:0,
 			headers:[
-                { text: '房源委托业务编号 ', align: 'center', value: 'ywbh' },
+                { text: '房源发布业务编号 ', align: 'center', value: 'ywbh' },
                 { text: '房屋坐落', align: 'center', value: 'location' },
                 { text: '委托人姓名', align: 'center', value: 'client' },
                 { text: '中介姓名', align: 'center', value: 'broker' },

@@ -129,7 +129,7 @@
 					<span>单位/个人</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
-                    <div class="bit-title">
+                    <!-- <div class="bit-title">
                         <bit-title title="监管银行"></bit-title>
                     </div>
                     
@@ -139,7 +139,7 @@
                             <bit-input disabled auto-grow  label="监管银行名称" v-model="jianguan.dwqch"></bit-input>
                         </v-row>
                     </v-card-text>
-                    </v-card>
+                    </v-card> -->
 
                     <div class="bit-title">
                         <bit-title title="出让方"></bit-title>
@@ -147,26 +147,32 @@
                   
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
+                        <template  v-for='yd in data.yd_gr'>
+                        <div   :key='yd.zjhm'>
+                        <div v-for='gr in  yd.grxx' :key='gr.zjhm'>
+                        <v-row   class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="姓名" v-model="churang.grqch"></bit-input>
+                                <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="证件名称" v-model="churang.zjlb"></bit-input>
+                                <bit-input disabled auto-grow  label="证件名称" v-model="gr.zjlb"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="证件号码" v-model="churang.zjhm"></bit-input>
+                                <bit-input disabled auto-grow  label="证件号码" v-model="gr.zjhm"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="电话号码" v-model="churang.lxdh"></bit-input>
+                                <bit-input disabled auto-grow  label="电话号码" v-model="gr.lxdh"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="微信号" v-model="churang.wxno"></bit-input>
+                                <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                 <bit-input disabled auto-grow  label="联系地址" v-model="churang.dz"></bit-input>
+                                 <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
                             </v-col>
                         </v-row>
+                        </div>
+                        </div>
+                        </template>
                     </v-card-text>
                     </v-card>
 
@@ -176,26 +182,30 @@
                   
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
+                        <div v-for='(jd,index) in churang'  :key="jd.zjhm+index">
+                        <div v-for='gr in jd.grxx' :key='gr.zjhm'>
+                        <v-row  class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="姓名" v-model="shourang.grqch"></bit-input>
+                                <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="证件名称" v-model="shourang.zjlb"></bit-input>
+                                <bit-input disabled auto-grow  label="证件名称" v-model="gr.zjlb"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="证件号码" v-model="shourang.zjhm"></bit-input>
+                                <bit-input disabled auto-grow  label="证件号码" v-model="gr.zjhm"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="电话号码" v-model="shourang.lxdh"></bit-input>
+                                <bit-input disabled auto-grow  label="电话号码" v-model="gr.lxdh"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="微信号" v-model="shourang.wxno"></bit-input>
+                                <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                 <bit-input disabled auto-grow  label="联系地址" v-model="shourang.dz"></bit-input>
+                                 <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
                             </v-col>
                         </v-row>
+                        </div>
+                        </div>
                     </v-card-text>
                     </v-card>
                    
@@ -211,12 +221,10 @@
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row v-if='data.zjjg.jgxx&&data.zjjg.ydzhxx&&data.zjjg.jdzhxx' class="pa-0 ma-0">
-                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="是否自愿接受资金托管" v-model="jianguantext"></bit-input>
-                            </v-col>
+                            
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select
-                                    disabled
+                                    :disabled='!canEdit'
                                     label="托管银行" 
                                     v-model="data.zjjg.jgxx.dwxh"
                                     :items="jgyhData"
@@ -227,7 +235,7 @@
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input
-                                 disabled
+                                :disabled='!canEdit'
                                 auto-grow 
                                 uppercase
                                 label="托管金额" 
@@ -263,42 +271,42 @@
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
-                                    disabled
+                                   :disabled='!canEdit'
                                     label='转出方开户名称'
                                     v-model="data.zjjg.ydzhxx.grqch"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
-                                    disabled
+                                    :disabled='!canEdit'
                                     label='转出方开户银行'
                                     v-model="data.zjjg.ydzhxx.khyh"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
-                                    disabled
+                                    :disabled='!canEdit'
                                     label='转出方银行账号'
                                     v-model="data.zjjg.ydzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
-                                    disabled
+                                    :disabled='!canEdit'
                                     label='转入方开户名称'
                                     v-model="data.zjjg.jdzhxx.grqch"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
-                                    disabled
+                                    :disabled='!canEdit'
                                     label='转入方开户银行'
                                     v-model="data.zjjg.jdzhxx.khyh"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
-                                    disabled
+                                    :disabled='!canEdit'
                                     label='转入方银行账号'
                                     v-model="data.zjjg.jdzhxx.yhzh"
                                 ></bit-input>
@@ -309,7 +317,18 @@
                 </v-tab-item>
 
               
-
+                <!-- 委托协议 -->
+			<template  v-for="(ht, index) in ht">
+				<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+					<span>{{ht.mc}}</span>
+					<!-- //<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span> -->
+				</v-tab>
+				<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+					<template >
+						<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+					</template>
+				</v-tab-item>
+			</template>
 
                 <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
 					<span>附件</span>
@@ -339,24 +358,34 @@ import btn from '@/components/modules/btn';
 import { formRules } from "@/common/validate-rules.js";
 import upLoad from '@/components/uploads/zjdata';
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
+import htyl from '@/pages/pdfView/pdfView.vue';
 
 export default {
-    components: { btn,upLoad,xuanfukuang },
+    components: { btn,upLoad,xuanfukuang,htyl },
     name:'detail_clf_zijin',
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
 
         this.$loading.show()
-        this.getYwdy()
+        await this.getYwdy()
+        await this.initHT()
         this.getfujian()
-        this.getConfirm()
         this.getDwListByDwlb()
         this.$loading.show()
-
-        this.getdata(()=>{
-            this.btnTypeFn()
-        })
+        if(this.ywdy.hddy.hdwzh == "首活动"){
+            this.newQianZi(()=>{
+                this.getdata(()=>{
+                    this.btnTypeFn()
+                })
+            })
+        }else{
+            this.getdata(()=>{
+                this.btnTypeFn()
+            })
+        }
+       
+       
     },
     data(){
         return {
@@ -389,50 +418,60 @@ export default {
             pianqu:[],
             zipianqu:[],
 
-            churang:{},
+            churang:[],
             shourang:{},
             jianguan:{},
 
             jianguantext:"自愿接受资金托管",
 
             jgyhData:[],
+
+            qianZhangObj:{},
+            qianziobj:{},
+            ht:[]
         }
     },
     methods:{
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
+                 this.churang = []
                 this.data.jd_gr.forEach(item=>{
-                    if(item.dwlb=='存量房监管账户'){
-                        this.jianguan = item
-                        
+                    if(item.dwlb=='有房家庭'){
+                        this.churang.push(item)
                     }
-                    if(item.grxx&&item.grxx.length>0){
-                            item.grxx.forEach(gr=>{
-                                
-                                if(gr.grlb=='出让方'){
-                                    this.churang = gr
-                                }
-                                if(gr.grlb=='受让方'){
-                                    this.shourang = gr
-                                }
-                            })
-                        }
                 })
+                if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
+                    this.canEdit = false;
+                }
                 if(callback){
                     callback()
                 }
             })
         },
-        
-        getConfirm(){
-            this.$http.post('/v2/business/getRightHolderConfirmData',{ ywbh: this.$route.query.ywbh},{bitload:false}).then(res=>{
-
-            })
-        },
-
+        //判断签章状体
+		async newQianZi(callback){
+			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+				this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+				await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+			if(callback){
+			    callback()
+			}
+		},
+      
+        initHT(){
+			this.$loading.show()
+			return new Promise((resolve,reject)=>{
+                this.$api.queryhtpage({ywbh: `${this.ywbh}`}).then(res=>{
+				    this.ht = res.htyl
+				    this.$loading.hide()
+				    resolve()
+			    })
+			})
+			
+		},
         //获取资金托管银行
-		     getDwListByDwlb(){
+		getDwListByDwlb(){
 			 this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
 				this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
 			})
@@ -444,22 +483,23 @@ export default {
         },
 
         
-        async getYwdy(callback) {
-            await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
-                this.ywdy = res;
-                if (this.ywdy.ywxl.length == 0) {
-                    this.ywdy.ywxl.push(this.ywdy.ywdy);
-                }
-                if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
-                    this.canEdit = true;
-                    this.showTabItem = true
-                } else {
-                    this.canEdit = false;
-                }
-                if (callback) {
-                    callback();
-                }
-            });
+        getYwdy() {
+            return new Promise((resolve,reject)=>{
+                this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
+                    this.ywdy = res;
+                    if (this.ywdy.ywxl.length == 0) {
+                        this.ywdy.ywxl.push(this.ywdy.ywdy);
+                    }
+                    if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
+                        this.canEdit = true;
+                        this.showTabItem = true
+                       
+                    } else {
+                        this.canEdit = false;
+                    }
+                    resolve()
+                });
+            })
         },
        
        
@@ -467,66 +507,156 @@ export default {
          
          btnTypeFn(){
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
-                if(this.grInfo.dwinfo.dwlb=='有房家庭'&&this.data.zjr.length<=0){
-                     this.btnType = {
-                    tip: `请确认以上信息,如实无误!`,
-                    btns:[
-                        {str: `提交管理部门`,
-                        color: '#FF9652',
-                        fn: async () =>{
-                            //  //验证附件是否上传完毕
-                            // let fujianBoolean = await this.validatefile()
-                            // if(!fujianBoolean){
-                            //     this.$message.error('附件未上传完成')
-                            //     this.tab = 'tab_fujian'
-                            //     return false
-                            // }
+                //先判断是否拥有监管资金子账号 没有则显示获取按钮
+                if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
+                    //判断签字是否完成
+                    if(!this.qianziobj.isFinish){
+                        if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                            this.btnType = {
+                                tip: `请确认以上信息,如实无误!`,
+                                btns:[
+                                    {
+                                        str: `分享签字二维码`,
+                                        color: '#FF9652',
+                                        fn: async () =>{
+                                            let shareConfig={
+                                                    config1: `扫码前往电子签字页面:`,
+                                                    config2: '有待签署的文件',
+                                                    config11: '业务编号:',
+                                                    config22: this.ywbh,
+                                                    config3: `请您确认签字信息是否无误`
+                                                    }
+                                            this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+                                        }
+                                    },
+                                    {
+                                        str: `前往电子签字页面`,
+                                        color: '#FF9652',
+                                        fn: async () =>{
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+                                        }
+                                    },
+                                ]
+                            }
+                        }else if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                            this.btnType = {
+                                tip: `请确认以上信息,如实无误!`,
+                                btns:[
+                                    {
+                                        str: `分享签字二维码给买卖双方`,
+                                        color: '#FF9652',
+                                        fn: async () =>{
+                                            let shareConfig={
+                                                    config1: `扫码前往电子签字页面:`,
+                                                    config2: '有待签署的文件',
+                                                    config11: '业务编号:',
+                                                    config22: this.ywbh,
+                                                    config3: `请您确认签字信息是否无误`
+                                                    }
+                                            this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+                                        }
+                                    },
+                                ]
+                            }
+                        }
+                        
+                    }else{
+                        if(this.grInfo.dwinfo.dwlb=='有房家庭'&&this.data.zjr.length<=0){
+                            this.btnType = {
+                                tip: `请确认以上信息,如实无误!`,
+                                btns:[
+                                    {str: `提交给监管保证机构`,
+                                    color: '#FF9652',
+                                    fn: async () =>{
+                                        this.$loading.show()
+                                        await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                                        this.$loading.show()
+                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                            await this.$loading.hide();
+                                            await this.$message.success("成功!");
+                                            this.$bit.router.replace("/index");
+                                        })
+                                    }
+                                    }
+                                ]
+                            }
+                        }
 
-                            // this.$loading.show()
-                            // await this.$api.saveData(this.data)
-                            this.$loading.show()
-                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                await this.$loading.hide();
-                                await this.$message.success("成功!");
-                                this.$bit.router.replace("/index");
-                            })
+                        if(this.grInfo.dwinfo.dwlb=='经纪企业'&& this.data.zjr.length>0){
+                            this.btnType = {
+                            tip: `请确认以上信息,如实无误!`,
+                            btns:[
+                                {str: `提交给监管保证机构`,
+                                color: '#FF9652',
+                                fn: async () =>{
+                                    this.$loading.show()
+                                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                                    this.$loading.show()
+                                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                        await this.$loading.hide();
+                                        await this.$message.success("成功!");
+                                        this.$bit.router.replace("/index");
+                                    })
+                                }
+                                }
+                            ]}
                         }
-                        }
-                    ]}
+                    }
                 }
-
-                if(this.grInfo.dwinfo.dwlb=='经纪企业'&& this.data.zjr.length>0){
+                else{
                     this.btnType = {
-                    tip: `请确认以上信息,如实无误!`,
-                    btns:[
-                        {str: `提交管理部门`,
-                        color: '#FF9652',
-                        fn: async () =>{
-                            //  //验证附件是否上传完毕
-                            // let fujianBoolean = await this.validatefile()
-                            // if(!fujianBoolean){
-                            //     this.$message.error('附件未上传完成')
-                            //     this.tab = 'tab_fujian'
-                            //     return false
-                            // }
-
-                            // this.$loading.show()
-                            // await this.$api.saveData(this.data)
-                            this.$loading.show()
-                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                await this.$loading.hide();
-                                await this.$message.success("成功!");
-                                this.$bit.router.replace("/index");
-                            })
-                        }
-                        }
-                    ]}
+                        tip: `请确认以上信息,如实无误!`,
+                        btns:[
+                             {tip: `请确认以上信息,如实无误!`,
+                                str: `保存信息`,
+                                color: '#FF9652',
+                                fn: async () =>{
+                                    this.$loading.show()
+                                    this.$api.saveData(this.data).then(res=>{
+                                        this.$message.success('保存信息成功')
+                                        this.$loading.show()
+                                        this.getdata(()=>{
+                                            this.$loading.show()
+                                            this.btnTypeFn()
+                                        })
+                                    })
+                                }
+                            },
+                            {tip: `请确认以上信息,如实无误!`,
+                                str: `生成监管子账号`,
+                                color: '#FF9652',
+                                fn: async () =>{
+                                this.$confirm('监管子账号生成后，将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
+                                    {
+                                        text:'取消',
+                                        onPress:()=>{
+                                        
+                                        }
+                                    },
+                                    {
+                                        text:'确定',
+                                        onPress:()=>{
+                                            this.$loading.show()
+                                            this.$api.getXnzzh({ywbh: this.ywbh}).then(res=>{
+                                                this.$message.success('生成监管子账号成功')
+                                                this.$loading.show()
+                                                this.getdata(()=>{
+                                                    this.$loading.show()
+                                                    this.btnTypeFn()
+                                                })
+                                            })
+                                        }
+                                    },
+                                ])
+                                }
+                            },
+                           
+                        ]
+                    }
                 }
-               
             }
             this.$loading.hide()
             this.ifShow = false
-
         },
 
         //附件验证
@@ -546,6 +676,16 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+//pdfh5样式展示
+@import '../pdfView/pdfh5.css';
+::v-deep .viewerContainer{
+	height: auto !important;
+	overflow: visible !important;
+}
+::v-deep .pdfjs{
+	height: auto !important;
+	overflow: visible !important;
+}
 ::v-deep .v-window__container{
 	overflow-y: auto;
 }

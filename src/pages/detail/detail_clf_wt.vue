@@ -612,10 +612,6 @@ export default {
 		},
 		//生成二维码的方法
 		initerweima(){
-			
-				
-				
-				
                 let wxtext = ''
 				if(window.baseConfig.versionType.indexOf('重庆')>=0){
 					wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
@@ -623,13 +619,8 @@ export default {
 				 if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
                     wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
 				}
-
 				let codeUrl = encodeURIComponent(wxtext);
-				
 			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
-			    
-				   
-				
 		},
 		//生成签字后的文件
 		initqianziPDF(){

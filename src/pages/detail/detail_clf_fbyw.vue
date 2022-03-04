@@ -64,10 +64,11 @@
 									</v-card-text>
 								</v-card>
 							</div>
-                             <div class="bit-title">
+
+                            <div v-if='iszjr' class="bit-title">
 										<bit-title title="经纪企业信息"></bit-title>
 							</div>
-							<div class="modules-content">
+							<div v-if='iszjr' class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -103,10 +104,10 @@
 								</v-card>
 							</div>
 
-                            <div class="bit-title">
+                            <div  v-if='iszjr' class="bit-title">
 										<bit-title title="经纪人信息"></bit-title>
 							</div>
-							<div class="modules-content">
+							<div v-if='iszjr' class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -160,18 +161,38 @@
                     </div>
                    
                 </v-tab-item>
+                
+                <template>
+				<v-tab v-if="data.hd.hdwzh=='尾活动'&&data.hd.zt==1&&data.zjr.length>0" href="#tab_fj_1" key="tab_fj_1" title="附件">
+					<span>房源核验码</span>
+				</v-tab>
+				<v-tab-item value="tab_fj_1" key="tab_fj_1">
+						<div class="bit-title">
+								<bit-title title="房源核验二维码(微信)"></bit-title>
+						</div>
+						<div  ref ='qrCodeUrl' class='id-box'>
+						    <img :src='shareUrl'>
+						</div>
+						<div class="bit-title">
+								<bit-title title="房源核验码"></bit-title>
+						</div>
+						<div style='margin-left:20px'>FYHY{{ywbh}}</div>
+				  <!-- <up-load notitle :ywbh="this.$route.query.ywbh" :zjlbData="zjlbData" :ywxlxh="18701" ></up-load> -->
+				</v-tab-item>
+			</template>
 
                 <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
 					<span>附件</span>
 				</v-tab>
-                <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
+                <v-tab-item v-if='data.zjr.length>0' :eager='showTabItem' value="tab_fujian" key="tab_fujian">
                    
-                <div v-if="zjlbData.length>0" class="modules-content" >
+                <div v-if="zjlbData.length<=0" class="modules-content" >
                     <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
                     <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
                 </div>
         
                 </v-tab-item>
+
             </v-tabs>
 
         </div>
@@ -196,7 +217,7 @@ export default {
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
-
+        console.log(this.$selectList.boolean)
         this.$loading.show()
         this.getYwdy()
         this.getfujian()
@@ -204,11 +225,29 @@ export default {
         this.$loading.show()
 
         this.getdata(async ()=>{
-            let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
-            this.faren = fareninfo.fddbr
+            if(this.data.zjr.length>0){
+                let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+                this.faren = fareninfo.fddbr
+            }else{
+                this.iszjr = false
+            }
+           
             this.btnTypeFn()
         })
     },
+    watch:{
+        tab:function(){
+			if(this.tab=='tab_fj_1'){
+				setTimeout(()=>{
+					if(this.data.hd.hdwzh=='尾活动'&&!this.showcrod&&this.data.hd.zt==1){
+						this.initerweima()
+						this.showcrod =true
+					}
+				},100)
+              
+			}
+		}
+	},
     data(){
         return {
             ifShow:true,
@@ -242,6 +281,11 @@ export default {
             budongchan:{},
             faren:{},
 
+            iszjr:true,
+
+            shareUrl:'',
+            showcrod:false,
+
            
         }
     },
@@ -249,7 +293,14 @@ export default {
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
-                this.qiye = this.data.zjr[0].dwxx
+               
+                try{
+                    this.data.jd_f.zhlist[0].sfydt = this.data.jd_f.zhlist[0].sfydt + ''
+                    this.qiye = this.data.zjr[0].dwxx
+                }catch(e){
+                    this.qiye = {}
+                }
+                
                 this.jingjiren = this.data.zjr[0]
                 this.budongchan =  this.data.jd_f.zhlist[0].hlist[0]
                 this.data.jd_gr.forEach(item=>{
@@ -319,7 +370,7 @@ export default {
                             });
                         }
                         },
-                        {str: `提交管理部门`,
+                        {str: `提交信息`,
                         color: '#FF9652',
                         fn: async () =>{
                             //验证附件是否上传完毕
@@ -329,7 +380,7 @@ export default {
                                 this.tab = 'tab_fujian'
                                 return false
                             }
-
+                            this.$loading.show()
                             // this.$loading.show()
                             // await this.$api.saveData(this.data)
                             this.$loading.show()
@@ -350,7 +401,18 @@ export default {
             this.ifShow = false
 
         },
-
+        //生成二维码的方法
+		initerweima(){
+                let wxtext = ''
+				if(window.baseConfig.versionType.indexOf('重庆')>=0){
+					wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
+				}
+				 if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
+                    wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+				}
+				let codeUrl = encodeURIComponent(wxtext);
+			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
+		},
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{

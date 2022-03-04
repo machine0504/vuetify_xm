@@ -606,6 +606,7 @@ export default {
             }
 
             this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+						this.modulesData = this.$bit.initSQZXRFn(this.modulesData,this.ywdy.hddy);
           }
           if (callback) {
             callback();

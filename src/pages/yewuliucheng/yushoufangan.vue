@@ -99,10 +99,10 @@ export default {
             if(this.dialog==true){
                 this.showdio = true
             }
-           
         },
         showdio(){
             if(this.showdio == true){
+                
                  if(this.ywbh!=''){
                      this.refresh()
                 }
@@ -205,7 +205,7 @@ export default {
                     if (type != "pdf") {
                         let reader = new FileReader();
                         reader.readAsDataURL(v);
-                        const that = this;
+                        let that = this;
                         reader.onload =  function (){
                             let valueUrl = this.result;
                             that.$http

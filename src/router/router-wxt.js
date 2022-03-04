@@ -231,6 +231,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	},  {
+		path: '/view_xm',
+		name: 'view_xm',
+		component: ( ) => import( '@/pages/viewLpb/view_xm.vue' ),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/list_zjjg_xm',
 		name: 'list_zjjg_xm',
@@ -279,6 +286,14 @@ export default [
 		path: '/list_clf_fangyuan',
 		name: 'list_clf_fangyuan',
 		component: ( ) => import( '@/pages/list/list_clf_fangyuan' ),
+		meta: {
+			auth: true
+		}
+	},
+	{
+		path: '/list_clf_gr_fb',
+		name: 'list_clf_gr_fb',
+		component: ( ) => import( '@/pages/list/list_clf_gr_fb' ),
 		meta: {
 			auth: true
 		}

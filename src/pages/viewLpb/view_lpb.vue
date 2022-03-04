@@ -19,10 +19,20 @@
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
-						<template>
+						<template v-if="pageSetData.searchArea.keywordArr.length==1">
+							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input  bit-search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label">
+								<template v-slot:bitappend>
+									<template>
+										<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
+											<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+											搜索
+										</v-btn>
+									</template>
+								</template>
+							</bit-input>
+						</template>	
+						<template v-if="pageSetData.searchArea.keywordArr.length>1">
 							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
-						</template>
-						<template>
 							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 								搜索
@@ -285,6 +295,7 @@ export default {
 			let url = '';
 			let getListData = {};
 			url = '/bms/search/queryZhViewListInEs';
+			//url = '/bms/search/queryJsxmInEs';
 			getListData={...this.tablePageData,...this.urlObj,...{query:this.searchData.keyWord}}
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){

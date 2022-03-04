@@ -5,7 +5,7 @@
 			<div class="tip-div" ref="tipDiv">
 				<template >
 					<span>{{zjrData.grqch}}({{zjrData.dwqch}})邀请您授权!</span>
-					<span>房源发布</span>
+					<span>房源委托</span>
 				</template>
 			</div>
 		</template>
@@ -285,7 +285,7 @@ export default {
 					objt.ywbh = this.$route.query.ywbh
 					objt.jd_f =res.yd_f
 					//多个房屋共有人
-					
+
 					if(item.zjhm.indexOf('/')!=-1){
 						let idArr = item.zjhm.split('/')
 					    let nameArr = item.grqch.split('/')

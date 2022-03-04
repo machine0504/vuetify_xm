@@ -127,8 +127,12 @@
 				</template>
 				<!-- 坐落 -->
 				<template v-slot:item.zl="{ item }">
+					
 					<template v-if="item.sjywmc.indexOf('预售许可')!=-1">
 						<span>{{item.zzl}}</span>
+					</template>
+					<template v-else-if="item.sjywmc.indexOf('存量房资金监管')!=-1">
+						<span>{{item.zl}}</span>
 					</template>
 					<template v-else-if="item.sjywmc.indexOf('预售方案')!=-1||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
                         <span style="margin-right:5px">{{item.zdzl}}</span>
