@@ -59,10 +59,10 @@
                     <v-btn style='margin-left:30px' @click='enter'      class='xieshang' rounded >
 						协商调整价格
 					</v-btn>
-                    <v-btn style='margin-left:30px' :disabled="huishang=='未通过'"    class='tijiaoanniu' rounded @click="tijiao('未')">
+                    <v-btn style='margin-left:30px' :disabled="!(huishang=='未通过')"    class='tijiaoanniu' rounded @click="tijiao('未')">
 						不通过
 					</v-btn>
-					<v-btn style='margin-left:30px' :disabled="huishang=='已通过'"      class='tijiaoanniu' rounded @click="tijiao('已')">
+					<v-btn style='margin-left:30px' :disabled="!(huishang=='已通过')"      class='tijiaoanniu' rounded @click="tijiao('已')">
 						通过
 					</v-btn>
 			</v-card-actions>

@@ -73,7 +73,7 @@
 			searchData:"",
 	        resultRefH:0,
 			headers:[
-                { text: '房源委托业务编号 ', align: 'center', value: 'ywbh' },
+                { text: '房源发布业务编号 ', align: 'center', value: 'ywbh' },
                 { text: '房屋坐落', align: 'center', value: 'location' },
                 { text: '委托人姓名', align: 'center', value: 'client' },
                 { text: '中介姓名', align: 'center', value: 'broker' },

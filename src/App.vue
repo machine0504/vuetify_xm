@@ -26,7 +26,7 @@
 						<div>
 							<div class="lyg_app_name" @click="goUser($event)" :style="{'color':isYancheng?'#3fdad5':'#ff9b5b'}">{{grqch}}</div>
 						</div>
-						<div class="lyg_app_rank_name">{{dqjs}}</div>
+						<div class="lyg_app_rank_name name_len">{{dqjs}}</div>
 					</div>
 				</v-toolbar-title>
 				<v-spacer></v-spacer>
@@ -612,6 +612,7 @@ export default {
 			window.bitPlugins.bitScan().then(url => {
 				
 				let urlObj = this.$bit.transformUrlToObj(url.result);
+				let chongqing = window.baseConfig.versionType.indexOf('重庆')!=-1 
 					if(urlObj.SXBM){
 						//连云港 事项编码：SXBM 目前取值 LYGSXD 
 						//调用方法  人脸识别 plugins.bitKyc
@@ -649,8 +650,8 @@ export default {
 						}
 					} 
 					//这里添加重庆二维码扫描识别
-					else if(url.result.indexOf('http') != -1&&this.isChongQing&&url.result.indexOf('/ii/#') != -1){
-						this.$bit.router.replace(url.result.split('/ii/#')[1])
+					else if(url.result.indexOf('http') != -1&&chongqing&&url.result.indexOf('/ii/#') != -1){
+						this.$bit.router.push(url.result.split('/ii/#')[1])
 					}
 					else {
 						this.$confirm(url.result, [{ text: '好的' }]);
@@ -1162,7 +1163,7 @@ export default {
 	align-items: flex-start;
 	.lyg_app_rank_name{
 		position: fixed;
-		top: 40px;
+		top: 41.5px;
 		color: #fff;
 		font-size:14px;
 		cursor: pointer;
@@ -1170,17 +1171,7 @@ export default {
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		font-family: Times New Roman, Times, serif;
-	}
-	.lyg_app_rank_name{
-		position: fixed;
-		top: 41px;
-		color: #fff;
-		font-size:14px;
-		cursor: pointer;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-family: Times New Roman, Times, serif;
+		width: 45vw;
 	}
 }
 </style>

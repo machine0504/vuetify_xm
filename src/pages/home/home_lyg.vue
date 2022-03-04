@@ -293,25 +293,17 @@ export default {
       ) {
         this.sfk_zj = false
       }
-      let dqjs = JSON.parse(localStorage.getItem('_userinfo')).dwinfo
-        ? JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
-            '有房家庭'
-          ) !== -1
-          ? '购房家庭和有房家庭'
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
-              '有房单位'
-            ) !== -1
-          ? '购房企业和有房企业'
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
-              '住建/房管'
-            ) !== -1
-          ? '住建/房管局'
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
-              '权籍调查企业'
-            ) !== -1
-          ? '权调企业'
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb
-        : '游客'
+			let dqjs = JSON.parse(localStorage.getItem('_userinfo')).dwinfo
+				? JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房家庭') !== -1
+					? '购房家庭和有房家庭'
+					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房单位') !== -1
+					? '购房企业和有房企业'
+					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管') !== -1
+					? '住建/房管局-' + JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('权籍调查企业') !== -1
+					? '权调企业-'+ JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+ '-' +JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+				: '游客';
       let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch
       this.$emit('dqdata', dqjs, dqgr)
       if (
