@@ -26,7 +26,7 @@
 						<div>
 							<div class="lyg_app_name" @click="goUser($event)" :style="{'color':isYancheng?'#3fdad5':'#ff9b5b'}">{{grqch}}</div>
 						</div>
-						<div class="lyg_app_rank_name">{{dqjs}}</div>
+						<div class="lyg_app_rank_name name_len">{{dqjs}}</div>
 					</div>
 				</v-toolbar-title>
 				<v-spacer></v-spacer>
@@ -1162,7 +1162,7 @@ export default {
 	align-items: flex-start;
 	.lyg_app_rank_name{
 		position: fixed;
-		top: 40px;
+		top: 41.5px;
 		color: #fff;
 		font-size:14px;
 		cursor: pointer;
@@ -1170,17 +1170,7 @@ export default {
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		font-family: Times New Roman, Times, serif;
-	}
-	.lyg_app_rank_name{
-		position: fixed;
-		top: 41px;
-		color: #fff;
-		font-size:14px;
-		cursor: pointer;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-family: Times New Roman, Times, serif;
+		width: 45vw;
 	}
 }
 </style>

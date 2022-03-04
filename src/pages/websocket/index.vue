@@ -545,7 +545,7 @@ export default {
     async cardOCR(name, conn, uuid) {
       if (window.cordova) {
         /*根据张老师0716指示,除铜陵外,其他地方使用平板读卡*/
-        if (this.versionType.indexOf("铜陵") != -1) {
+        if (this.versionType.indexOf("铜陵") != -1&&name=='cardOCR') {//读取身份证信息
           //调用蓝牙读卡设备
           const that = this;
           window.cordova.plugins.InvsBle.InvsBle(

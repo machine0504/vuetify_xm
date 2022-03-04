@@ -115,6 +115,8 @@
 											:label="configName.ydStr+'开户银行'"  
 											v-model="data.zjjg.ydzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
+											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+											@click:append="ydBank"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -151,7 +153,10 @@
 											:label="configName.jdStr+'开户银行'"
 											v-model="data.zjjg.jdzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
-										></bit-input>
+											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+											@click:append="jdBank"
+										>
+										</bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
@@ -238,6 +243,7 @@
 	</div>
 </template>
 <script>
+/*eslint-disable*/
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 export default {
@@ -314,11 +320,18 @@ export default {
 			dialog:false,
 			time:5,
 			zjtg_jd_agree:false,//买方查看资金托管提示
-			origin_data_zjjg:null
+			origin_data_zjjg:null,
+			externalDevices:null,
+			cordova:true,
+			grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
 		};
 	},
 	async created() {
 		console.log(5455111,this.confirm)
+		this.cordova = this.$app();
+		if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
 		//深拷贝
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.data.zjjg))
 		this.firstval=this.zyzjjg[0].value
@@ -371,6 +384,123 @@ export default {
 			this.dialog=false
 			this.firstval=this.zyzjjg[0].value
 		},
+		//读取已登银行卡信息
+		async ydBank(){
+			this.cameraFunc('yd')
+		},
+		//读取将登银行卡信息
+		jdBank(){
+			this.cameraFunc('jd')
+		},
+		//拍照事件
+	    cameraFunc(type){
+			//判断是否是盐城app
+			if (
+				window.baseConfig.versionType.indexOf("盐城") != -1 &&
+				this.$bit.deviceType == "Mobile" &&
+				!this.cordova
+			) {
+				window.bitPlugins.uploadFile().then((data) => {
+					data.forEach(async (v) => {
+						await this.$bit.dealImage(
+							"data:image/jpeg;base64," + v,
+							1400,
+							(dataurl) => {
+								this.bankOcr(dataurl,type)
+							}
+						);
+					});
+				});
+			} else if (
+				window.baseConfig.versionType.indexOf("北海") != -1 &&
+				this.$bit.deviceType == "Mobile" &&
+				!this.cordova
+			) {
+				//调用北海app原生相机方法
+				window.bitPlugins.camera().then(async (res) => {
+					await this.$bit.dealImage(res, 1400, (dataurl) => {
+						this.bankOcr(dataurl,type)
+					});
+				});
+			} else {
+				//盐城一体机高拍仪
+				if (
+					window.baseConfig.versionType.indexOf("盐城") != -1 &&
+					this.$bit.deviceType == "PC" &&
+					this.grInfo.dqdwlb.indexOf("资规") != -1
+				) {
+					let data = {
+						uuid: this.$bit.uuid(),
+					};
+					this.externalDevices
+						.gpyRequest(data)
+						.then((res) => {
+							res.forEach(async (v) => {
+								await this.$bit.dealImage(
+								"data:image/jpeg;base64," + v,
+								1400,
+								(dataurl) => {
+									this.bankOcr(dataurl,type)
+								}
+								);
+							});
+						})
+						.catch((err) => {
+							this.$message.error(err);
+						});
+				} else {
+					//北海线下住建代办业务
+					if (
+					window.baseConfig.versionType.indexOf("盐城") == -1 &&
+					this.$bit.deviceType == "PC" &&
+					(this.grInfo.dqdwlb.indexOf("住建") != -1||this.grInfo.dqdwlb.indexOf("资规") != -1)
+					) {
+						let params = {
+						name:'bankcardOCR',
+						uuid:this.$bit.uuid()
+						}
+						this.externalDevices.cardOCR(params).then(res=>{
+							console.log('返回的数据:',res)
+							if(type=='yd'){
+								this.data.zjjg.ydzhxx.khyh=res.value.bank
+								this.data.zjjg.ydzhxx.yhzh=res.value.number
+							}else{
+								this.data.zjjg.jdzhxx.khyh=res.value.bank
+								this.data.zjjg.jdzhxx.yhzh=res.value.number
+							}
+						}).catch(err=>{
+							this.$message.error(err);
+						})
+					} else {
+						//一体化app
+						let cordova = window.cordova;
+						const that = this;
+						if (cordova) {
+							navigator.camera.getPicture(takeSuccess, onFail, {
+							quality: 50, //像素质量[0,100]
+							destinationType: Camera.DestinationType.DATA_URL,
+							});
+							//成功回调
+							async function takeSuccess(imageData) {
+							await that.$bit.dealImage(
+								"data:image/jpeg;base64," + imageData,
+								1400,
+								(dataurl) => {
+									this.bankOcr(dataurl,type)
+								}
+							);
+							}
+							//失败回调
+							function onFail(message) {
+								that.$message.error("拍照失败.014MDX");
+							}
+						} else {
+							that.$message.error("请在app中进行操作.014MDX");
+						}
+					}
+				}
+			}
+		},
 		//9.26 zjjg选择
 		jgpd(){
 			if(this.data.zjjg.jgxx.cjjg>this.data.yd_ql.syq[0].cjjg){
@@ -383,6 +513,20 @@ export default {
 					}
 				])
 			}
+		},
+		//调用OCR-银行卡接口
+		async bankOcr(dataurl,type){
+			await this.post("/idcardorc/backCardOrc", {
+				backCard: dataurl,
+			}).then(res=>{
+				if(type=='yd'){
+					this.data.zjjg.ydzhxx.khyh=res.bank
+					this.data.zjjg.ydzhxx.yhzh=res.number
+				}else{
+					this.data.zjjg.jdzhxx.khyh=res.bank
+					this.data.zjjg.jdzhxx.yhzh=res.number
+				}
+			})
 		},
 		//11.25增加资金监管协议预览
 		printHt(){
