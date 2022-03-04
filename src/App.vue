@@ -612,6 +612,7 @@ export default {
 			window.bitPlugins.bitScan().then(url => {
 				
 				let urlObj = this.$bit.transformUrlToObj(url.result);
+				let chongqing = window.baseConfig.versionType.indexOf('重庆')!=-1 
 					if(urlObj.SXBM){
 						//连云港 事项编码：SXBM 目前取值 LYGSXD 
 						//调用方法  人脸识别 plugins.bitKyc
@@ -649,8 +650,8 @@ export default {
 						}
 					} 
 					//这里添加重庆二维码扫描识别
-					else if(url.result.indexOf('http') != -1&&this.isChongQing&&url.result.indexOf('/ii/#') != -1){
-						this.$bit.router.replace(url.result.split('/ii/#')[1])
+					else if(url.result.indexOf('http') != -1&&chongqing&&url.result.indexOf('/ii/#') != -1){
+						this.$bit.router.push(url.result.split('/ii/#')[1])
 					}
 					else {
 						this.$confirm(url.result, [{ text: '好的' }]);
