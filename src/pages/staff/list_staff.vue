@@ -32,7 +32,7 @@
 						</v-btn>
 					</div>
 				</template>
-				<template >
+				<template v-else>
 					<div class="r">
 						<!-- 存量房 -->
 						<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
