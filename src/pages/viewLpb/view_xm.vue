@@ -75,7 +75,11 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
-						楼盘表123
+						详情
+						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn>
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="viewLdbFn(item)">
+						楼栋表
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
 				</template>
@@ -249,8 +253,9 @@ export default {
 		//列表头部
 		headersFn(){
 			this.headers = [
-				{ text: '项目名称', align: 'center', value: 'xmmc' },
+				{ text: '项目名称', align: 'center', value: 'xmmc',width:'20%' },
 				{ text: '项目坐落', align: 'center', value: 'xmzl' },
+				{ text: '开发商名称', align: 'center', value: 'kfdwmc' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' }
 			];
 		},
@@ -309,272 +314,24 @@ export default {
 				await this.$loading.hide();
 			})	
 		},
-		//申请
-		async applyFn(){
-			await document.activeElement.blur( );
-			await this.$loading.show();
-			//组装数据 目前开发企业发起
-			let applyData = {};
-			let zhlist =  this.dealHDataFn();
-			if(zhlist.length>0){
-				applyData = {
-					businessinfo:{},
-					hd:{
-						ywxlxh:`${this.ywdy.ywxl[0].ywdyxh}`,
-					},
-					yd_f:{
-						zhlist:zhlist
-					},
-					jd_gr:[],
-					ywxh:this.ywxh
+		//楼栋表
+		async viewLdbFn(item){
+			let url = '';
+			let getListData = {};
+			url = '/bms/search/queryZhViewListInEs';
+			getListData={...this.tablePageData,...this.urlObj,...{query:item.xmmc}}
+			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
+				if(this.tablePageData.currPageNo==1){
+					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				}else{
+					this.listData = [...this.listData,...res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 				}
-				if(this.paramData){
-					applyData.yd_f = {...this.paramData.xmData,...applyData.yd_f};
-				}
-				//添加开发企业
-				if(this.$route.query.ywxh||(this.paramData&&this.paramData.xmData.dwqch)){
-					let resData = null;
-					let getDwInfoData = {};
-					if(this.$route.query.ywxh){
-						getDwInfoData = {dwqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:''};
-					}else if(this.paramData&&this.paramData.xmData.dwqch){
-						getDwInfoData = {dwqch:this.paramData.xmData.dwqch,zjhm:this.paramData.xmData.zjhm?this.paramData.xmData.zjhm:''};
-					}
-					await this.$api.getDwInfo(getDwInfoData,{errorHandle:false}).then(res=>{
-						resData = res?res:null;
-					})
-					let obj = {
-						js:'开发企业',
-						dwlb:'开发企业',
-						dwqch: resData.dwqch,
-						zjlb: resData.zjlb?resData.zjlb:'',
-						zjhm: resData.zjhm?resData.zjhm:'',
-						dz: resData.dz?resData.dz:'',
-						lxdh: resData.lxdh?resData.lxdh:'',
-						grxx:[]
-					}
-					if(resData&&resData.fddbr&&resData.fddbr.grqch){
-						obj.grxx.push({
-							grlb:'法定代表人',
-							js:'法定代表人',
-							grqch:resData.fddbr.grqch,
-							zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
-							zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
-							lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
-							wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
-						})
-					}
-					obj.grxx.push({
-								grlb:'代理人',
-								js:'代理人',
-								dwlb:this.grInfo.dwinfo.dwlb,
-								dwqch:this.grInfo.dwinfo.dwqch,
-								grqch:this.grInfo.grqch,
-								zjhm:this.grInfo.zjhm,
-								zjlb:this.grInfo.zjlb,
-								lxdh:this.grInfo.lxdh?this.grInfo.lxdh:'',
-								wxno:this.grInfo.wxno?this.grInfo.wxno:'',
-							})
-					applyData.jd_gr.push(obj);
-				}
-				//添加监管银行
-				if(this.paramData&&this.paramData.xmData.jgyh){
-					let resData = null;
-					await this.$api.getDwInfo({dwqch:this.paramData.xmData.jgyh,zjhm:''},{errorHandle:false}).then(res=>{
-						resData = res?res:null;
-					})
-					let obj = {
-						js:'监管银行',
-						dwlb:'监管银行',
-						dwqch: resData.dwqch,
-						zjlb: resData.zjlb?resData.zjlb:'',
-						zjhm: resData.zjhm?resData.zjhm:'',
-						dz: resData.dz?resData.dz:'',
-						lxdh: resData.lxdh?resData.lxdh:'',
-						grxx:[]
-					}
-					if(resData&&resData.fddbr&&resData.fddbr.grqch){
-						obj.grxx.push({
-							grlb:'法定代表人',
-							js:'法定代表人',
-							grqch:resData.fddbr.grqch,
-							zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
-							zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
-							lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
-							wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
-						})
-					}
-					applyData.jd_gr.push(obj);
-				}
-				//添加监理企业
-				if(this.paramData&&this.paramData.xmData.jldw){
-					let resData = null;
-					await this.$api.getDwInfo({dwqch:this.paramData.xmData.jldw,zjhm:''},{errorHandle:false}).then(res=>{
-						resData = res?res:null;
-					})
-					let obj = {
-						js:'监理企业',
-						dwlb:'监理企业',
-						dwqch: resData.dwqch,
-						zjlb: resData.zjlb?resData.zjlb:'',
-						zjhm: resData.zjhm?resData.zjhm:'',
-						dz: resData.dz?resData.dz:'',
-						lxdh: resData.lxdh?resData.lxdh:'',
-						grxx:[]
-					}
-					if(resData&&resData.fddbr&&resData.fddbr.grqch){
-						obj.grxx.push({
-							grlb:'法定代表人',
-							js:'法定代表人',
-							grqch:resData.fddbr.grqch,
-							zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
-							zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
-							lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
-							wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
-						})
-					}
-					applyData.jd_gr.push(obj);
-				}
-				//添加施工企业
-				if(this.paramData&&this.paramData.xmData.sgdw){
-					let resData = null;
-					await this.$api.getDwInfo({dwqch:this.paramData.xmData.sgdw,zjhm:''},{errorHandle:false}).then(res=>{
-						resData = res?res:null;
-					})
-					let obj = {
-						js:'施工企业',
-						dwlb:'施工企业',
-						dwqch: resData.dwqch,
-						zjlb: resData.zjlb?resData.zjlb:'',
-						zjhm: resData.zjhm?resData.zjhm:'',
-						dz: resData.dz?resData.dz:'',
-						lxdh: resData.lxdh?resData.lxdh:'',
-						grxx:[]
-					}
-					if(resData&&resData.fddbr&&resData.fddbr.grqch){
-						obj.grxx.push({
-							grlb:'法定代表人',
-							js:'法定代表人',
-							grqch:resData.fddbr.grqch,
-							zjhm:resData.fddbr.zjhm?resData.fddbr.zjhm:'',
-							zjlb:resData.fddbr.zjlb?resData.fddbr.zjlb:'',
-							lxdh:resData.fddbr.lxdh?resData.fddbr.lxdh:'',
-							wxno:resData.fddbr.wxno?resData.fddbr.wxno:'',
-						})
-					}
-					applyData.jd_gr.push(obj);
-				}
-			}else{
+				this.listLoad = false;
+				this.isLoad = false;
+				console.log(51,this.listData)
 				await this.$loading.hide();
-				await this.$confirm('请选择需要资金监管协议的房屋!',[{text:'知道了'}]);
-				return false;
-			}
-			//申请
-			//await this.$loading.hide();
-			console.log('申请的数据:',applyData)
-			await this.$bit.tdhzjgcfFn(applyData,this.ywdy.hddy,async ()=>{
-				await this.$api.saveData(applyData).then(async res=>{
-					await this.$bit.router.replace('/zjjg_create', { ywbh: res,ywxh: this.ywxh });
-				})
-			})
-		},
-		//处理选择的房屋信息
-		dealHDataFn(){
-			let returnData = [];
-			this.listData.forEach(zh=>{
-				if(zh.lpb){
-					let ysZh = Object.assign({},zh);
-					delete ysZh.hList;
-					delete ysZh.lpb;
-					zh.lpb.dy.forEach(dy=>{
-						dy.c.forEach(c=>{
-							c.h.forEach(h=>{
-								let ysH = Object.assign({},h);
-								let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
-								let hObj = {
-									...ysH
-								}
-								if(h.sfyx=='1'){
-									if(zhIndex>-1){
-										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
-										if(hIndex>-1){
-											returnData[zhIndex].hlist[hIndex] = hObj;
-										}else{
-											returnData[zhIndex].hlist.push(hObj);
-										}	
-									}else{
-										returnData.push({
-											hlist:[hObj],
-											...ysZh
-										})
-									}
-								}else{
-									if(zhIndex>-1){
-										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
-										if(hIndex>-1){
-											returnData[zhIndex].hlist[hIndex] = hObj;
-										}else{
-											returnData[zhIndex].hlist.push(hObj);
-										}	
-									}else{
-										returnData.push({
-											hlist:[hObj],
-											...ysZh
-										})
-									}
-								}
-							})
-						})
-					})
-				}
-			})
-			
-			//20200907
-			//幢地上监管资金=（幢的地上户建筑面积之和-禁销地上户建筑面积之和（楼盘表未选的地上户））*地上监管资金单价。
-			//幢地下监管资金=（幢的地下户建筑面积之和-禁销地下户建筑面积之和（楼盘表未选的地下户））*地上监管资金单价。
-			//地下户：是指自然起始层且自然终止层<1的户。
-			//地上户：是指非地下户
-			//计算幢的有效地上地下面积
-			returnData.forEach(zh=>{
-				zh.zhDSHJZMJ = 0;
-				zh.zhDXHJZMJ = 0;
-				zh.zhDSwxzHJZMJ = 0;
-				zh.zhDXwxzHJZMJ = 0;
-				zh.hlist.forEach(h=>{
-					if(((h.qsc&&+h.qsc<1)||(+h.qsc==0))&&((h.zhzhc&&+h.zhzhc<1)||(+h.zhzhc==0))){
-						//地下户：是指自然起始层且自然终止层<1的户。
-						zh.zhDXHJZMJ = this.$bit.bitMath.addFn(zh.zhDXHJZMJ,h.jzmj?(+h.jzmj):0);
-						if(h.sfyx != '1'){
-							//未选择户
-							zh.zhDXwxzHJZMJ = this.$bit.bitMath.addFn(zh.zhDXwxzHJZMJ,h.jzmj?(+h.jzmj):0);
-						}
-					}else{
-						//地上户：是指非地下户。
-						zh.zhDSHJZMJ = this.$bit.bitMath.addFn(zh.zhDSHJZMJ,h.jzmj?(+h.jzmj):0);
-						if(h.sfyx != '1'){
-							//未选择户
-							zh.zhDSwxzHJZMJ = this.$bit.bitMath.addFn(zh.zhDSwxzHJZMJ,h.jzmj?(+h.jzmj):0);
-						}
-					}
-				})
-				zh.dsmj = this.$bit.bitMath.subFn(zh.zhDSHJZMJ,zh.zhDSwxzHJZMJ);
-				zh.dxmj = this.$bit.bitMath.subFn(zh.zhDXHJZMJ,zh.zhDXwxzHJZMJ);
-				console.log(zh.dsmj,zh.dxmj)
-			})
-			
-			//删除无效户
-			returnData.forEach(zh=>{
-				let hList = [];
-				zh.hlist.forEach(h=>{
-					if(h.sfyx=='1'){
-						hList.push(h)
-					}
-					delete h.sfyx;
-				})
-				zh.hlist = hList;
-			})
-			return returnData;
-		},
+			})	
+		}
 		
 	}
 };
