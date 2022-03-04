@@ -434,6 +434,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	font-size: 16px;
 	white-space: nowrap;
 }
+.bit-table.v-data-table .bit-table-header.font{
+	font-size: 14px;
+}
 .bit-table.v-data-table .mdi-checkbox-blank-outline,.bit-table.v-data-table .mdi-checkbox-marked,.bit-table.v-data-table .mdi-minus-box{
 	font-size: 30px;
 }
@@ -583,6 +586,9 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	justify-content: center;
 	align-items: center;
 	color: #fff;
+}
+.bit_lpb_dialog{
+	height: 70% !important;
 }
 /* bit-jtcy-dialog */
 .bit-jtcy-dialog.v-dialog{

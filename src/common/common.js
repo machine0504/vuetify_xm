@@ -481,18 +481,20 @@ const housesGroupFn = ( data ) => {
 		if ( !valDy.sfyx ) {
 			valDy.sfyx = '0';
 		}
+		valDy.cHMaxNo = 0;
 		valDy.c.forEach( valC => {
 			if ( !valC.sfyx ) {
 				valC.sfyx = '0';
 			}
-			valC.h.forEach( valH => {
+			valDy.cHMaxNo = valDy.cHMaxNo>valC.h.length?valDy.cHMaxNo:valC.h.length;
+			valC.h.forEach( (valH,index) => {
 				if ( !valH.sfyx ) {
 					valH.sfyx = '0';
 				}
 			} )
 		} )
 	} )
-	//console.log(753,zhData)
+	console.log(753,zhData)
 	return zhData;
 }
 

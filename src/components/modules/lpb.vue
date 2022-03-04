@@ -32,12 +32,12 @@
 				<div class="f-div" :style="{ minHeight: +hei - 57 + 'px' }">
 					<div class="f-div-scroll" :style="{ minHeight: +hei - 57 + 'px' }" ref="fDivScrollRef">
 						<template v-for="(c, index1) in data.dy[dyIndex].c">
-							<div :key="index1" class="r" :style="{ width: c.h.length*hMaxW + 'px' }">
+							<div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }">
 								<template v-for="(h, index2) in c.h">
 									<template v-if="$bit.deviceType != 'PC' || type === 'select'">
 										<span :key="index2" ref="hSpan" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
 									</template>
-									<template v-if="$bit.deviceType == 'PC' && type === 'read'">
+									<template v-if="$bit.deviceType == 'PC'&&(type === 'read'||type === 'read_history')">
 										<v-tooltip top :key="index2">
 											<template v-slot:activator="{ on, attrs }">
 												<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
@@ -91,6 +91,75 @@
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
+		<!-- 户的信息和业务历史 -->
+		<v-dialog v-model="dialogInfoHistory.show" persistent scrollable max-width="80%" content-class="bit_lpb_dialog">
+			<div class="dialog_info_his_container" ref="containerRef">
+				<div class="dialog_info_his_tabs">
+					<v-tabs
+						v-model="tab"
+						class="bit-tabs"
+						dark
+						center-active
+						:centered="false"
+						:grow="false"
+						:prev-icon="undefined"
+						:next-icon="undefined"
+					  >
+						<!-- 信息 -->
+						<template>
+							<v-tab :href="`#tab_info`">
+								<span>房源信息</span>
+							</v-tab>
+							<v-tab-item :eager='true' :value="`tab_info`"  style="padding: 0;">
+								<v-card class="ma-3">
+									<v-card-text class="py-3 px-4 pb-2">
+										<div class="tooltip-div">
+											<template v-for="(tip, index3) in dialogInfoHistory.info">
+												<div class="item-div" style="display: flex;justify-content: space-between;align-items: flex-start;font-size: 16px;margin:4px 1px;" :key="index3">
+													<span class="l" style="display: flex;">
+														<span style="display: inline-block;white-space: nowrap;color: #333;">{{ tip.text }}</span>
+														<span style="display: inline-block;margin-right: 6px;">:</span>
+													</span>
+													<span class="r" style="display: inline-block;">
+														<span>{{ tip.value }}</span>
+														<span v-if="tip.dw" style="color: #F0AD4E;">{{ tip.dw }}</span>
+													</span>
+												</div>
+											</template>
+										</div>
+									</v-card-text>
+								</v-card>
+							</v-tab-item>
+						</template>
+						<!-- 历史记录 -->
+						<template>
+							<v-tab :href="`#tab_history`">
+								<span>历史记录</span>
+							</v-tab>
+							<v-tab-item :eager='true' :value="`tab_history`" style="padding: 0;">
+								<v-data-table
+									ref="tableRef"
+									class="bit-table"
+									:headers="headers"
+									:items="dialogInfoHistory.history"
+									:mobile-breakpoint="959"
+									hide-default-footer
+									fixed-header
+									disable-pagination
+									disable-filtering
+									disable-sort
+								>
+								</v-data-table>
+							</v-tab-item>
+						</template>
+						
+					</v-tabs>
+				</div>
+				<div class="dialog_info_his_btn">
+					<v-btn color="primary" @click="dialogInfoHistory.close">知道了</v-btn>
+				</div>
+			</div>
+		</v-dialog>
 	</div>
 </template>
 <script>
@@ -131,6 +200,8 @@ export default {
 			dyIndex: 0,
 			rWidth: 0,
 			hMaxW:0,
+			hMaxNo:0,
+			tab:'tab_info',
 			show: false,
 			dialogData: {
 				show: false,
@@ -139,11 +210,33 @@ export default {
 					this.dialogData.show = false;
 					this.dialogData.data = [];
 				}
-			}
+			},
+			dialogInfoHistory:{
+				show: false,
+				info: [],
+				history: [],
+				close: () => {
+					this.dialogInfoHistory.show = false;
+					this.dialogInfoHistory.info = [];
+					this.dialogInfoHistory.history = [];
+				}
+			},
+			headers:[
+				{ text: '序号', align: 'center',class: 'bit-table-header font', value: 'id' },
+				{ text: '业务编号', align: 'center',class: 'bit-table-header font', value: 'ywbh' },
+				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'type' },
+				{ text: '已登人', align: 'center',class: 'bit-table-header font', value: 'owner' },
+				{ text: '将登人', align: 'center',class: 'bit-table-header font', value: 'futureOwner' },
+				{ text: '房屋坐落', align: 'center',class: 'bit-table-header font', value: 'houseLocation' },
+				{ text: '合同金额', align: 'center',class: 'bit-table-header font', value: 'contractAmount' },
+				{ text: '自付金额', align: 'center',class: 'bit-table-header font', value: 'outOfPocketAmount' },
+				{ text: '贷款金额', align: 'center',class: 'bit-table-header font', value: 'loanAmount' },
+			]
 		};
 	},
 	mounted() {
 		this.show = true;
+		console.log(this.data)
 		let timer = setTimeout(async () => {
 			clearTimeout(timer);
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;
@@ -172,12 +265,14 @@ export default {
 			}
 		},
 		//户点击
-		hClickFn(h) {
+		async hClickFn(h) {
 			if (this.type === 'select') {
 				this.hSelectFn(h);
 			} else if (this.type === 'read') {
 				this.dialogData.data = this.tipzdArrFn(h);
 				this.dialogData.show = true;
+			} else if(this.type === 'read_history'){
+				await this.getHInfoAndHistoryFn(h)
 			}
 		},
 		//层点击
@@ -323,6 +418,23 @@ export default {
 				tipzdArr.push(lsObj);
 			});
 			return tipzdArr;
+		},
+		//获取房屋的信息和历史
+		async getHInfoAndHistoryFn(h){
+			await this.$loading.show();
+			await this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + h.hdjdydm,{bitload:false}), this.$http.post("/businesslpb/getfwqyxx", { fbm: h.fbm, hxh: h.hxh ,dwxh:'000'},{bitload:false})]).then(async res => {
+			  console.log(res)
+				await this.$loading.hide();
+				this.dialogInfoHistory.history = res[0].reverse();
+				this.dialogInfoHistory.info = this.tipzdArrFn(h);
+				this.dialogInfoHistory.show = true;
+				setTimeout(async()=>{
+					console.log(this.$refs.containerRef,this.$refs.containerRef.offsetHeight)
+					this.$refs.tableRef.$el.querySelector('.v-data-table__wrapper').style.height = (this.$refs.containerRef.offsetHeight - 107) + 'px';
+				},0)
+				
+				
+			})
 		}
 	}
 };
@@ -481,5 +593,23 @@ export default {
 			display: inline-block;
 		}
 	}
+}
+.dialog_info_his_container{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background-color: #fff;
+}
+.dialog_info_his_container .dialog_info_his_tabs{
+	width: 100%;
+	height: calc(100% - 55px);
+}
+.dialog_info_his_container .dialog_info_his_btn{
+	width: 100%;
+	height: 55px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 </style>
