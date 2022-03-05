@@ -186,7 +186,7 @@ export default {
 									if(this.isTongLing){
 									this.dialog_xiazai = true
 									}else{
-                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
 									}
 									
 								}else{
@@ -210,7 +210,7 @@ export default {
 										
 									this.dialog_xiazai = true
 									}else{
-                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
 									}
 								}else{
 									this.$message.success('该业务已被其他签章管理员受理')
@@ -232,7 +232,7 @@ export default {
 											this.dialog_xiazai = true
 										
 										}else{
-											this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+											this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
 										}
 									}else{
 										this.$message.success('该业务已被其他签章管理员受理')

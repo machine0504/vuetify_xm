@@ -345,9 +345,27 @@
 
         </div>
         
-        <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'" :btnType="btnType"></btn>
+        <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'||ywdy.hddy.hdmc=='发起结算'" :btnType="btnType"></btn>
 
         <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
+
+         <v-dialog class='city-box-form' v-model="jiesuan" width="280" >
+            <div>
+                <v-card light class="mx-auto pa-4 py-2" width="280">
+                    <div  class='city-search-box'>
+				        <input v-model="qzh" placeholder='请输入不动产权证号' class='city-search' type="text" />
+                    </div>
+                    <div class='button-box-two'>
+                        <button @click="jiesuan=false;qzh=''" style='margin-right:5px;background:#f54743'>
+							取消
+						</button>
+                        <button  @click='jiesuanpost'>
+							确认发起
+						</button>
+                    </div>
+                </v-card>
+            </div>
+        </v-dialog>
     </div>
 </template>
 
@@ -428,7 +446,9 @@ export default {
 
             qianZhangObj:{},
             qianziobj:{},
-            ht:[]
+            ht:[],
+            jiesuan:false,
+            qzh:'',
         }
     },
     methods:{
@@ -504,7 +524,10 @@ export default {
        
        
         
-         
+        //确认结算
+        jiesuanpost(){
+
+        },
          btnTypeFn(){
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
                 //先判断是否拥有监管资金子账号 没有则显示获取按钮
@@ -654,6 +677,19 @@ export default {
                         ]
                     }
                 }
+            }else if(this.ywdy.hddy.hdmc == "发起结算"){
+                this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[
+                        {
+                            str: `发起结算`,
+                            color: '#FF9652',
+                            fn: async () =>{
+                                this.jiesuan = true
+                            }
+                        },
+                    ]
+                }
             }
             this.$loading.hide()
             this.ifShow = false
@@ -781,5 +817,43 @@ export default {
 }
 .page-zjjg-two{
      height: calc(100% - 60px);
+}
+
+.city-search{
+	outline: none;
+	border:1px solid #f0f0f0;
+	width: 100%;
+	background: #ebedf0;
+	height: 32px;
+	padding-left: 5px;
+	box-sizing: border-box;
+	font-size: 14px;
+    border: 1px solid ;
+    border-color: rgba(122, 106, 14, 0.479);;
+    border-radius: 4px;
+}
+.button-box-two{
+    width: 100%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+    button{
+		padding: 0 10px;
+		height: 30px;
+		line-height: 30px;
+		text-align: center;
+		background: #1d87d1;
+		border-radius: 2px;
+		color: #fff;
+		font-size: 14px;
+		position: relative;
+		cursor: pointer;
+		border-radius: 5px;
+	}
+}
+.city-search-box-show{
+    height: 69px;
 }
 </style>
