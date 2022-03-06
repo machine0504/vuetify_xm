@@ -353,7 +353,7 @@
             <div>
                 <v-card light class="mx-auto pa-4 py-2" width="280">
                     <div  class='city-search-box'>
-				        <input v-model="qzh" placeholder='请输入不动产权证号' class='city-search' type="text" />
+				        <input v-model="qzh" placeholder='请输入买方不动产权证号' class='city-search' type="text" />
                     </div>
                     <div class='button-box-two'>
                         <button @click="jiesuan=false;qzh=''" style='margin-right:5px;background:#f54743'>
@@ -526,7 +526,22 @@ export default {
         
         //确认结算
         jiesuanpost(){
-
+            this.$http.get(`/validate/${this.ywbh}/${this.qzh}`).then(res=>{
+                this.$loading.show()
+                if(res){
+                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
+                        this.$loading.hide()
+                        this.$message.success("发起结算成功!");
+                        this.$bit.router.replace("/index");
+                    })
+                }else{  
+                        this.$loading.hide()
+                        this.$message.error("发起结算失败");
+                        this.jiesuan = false
+                        this.qzh = ''
+                       
+                }
+            })
         },
          btnTypeFn(){
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
@@ -678,18 +693,40 @@ export default {
                     }
                 }
             }else if(this.ywdy.hddy.hdmc == "发起结算"){
-                this.btnType = {
+                if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
+                    this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns:[
                         {
                             str: `发起结算`,
-                            color: '#FF9652',
+                            color: '#607d8b',
                             fn: async () =>{
-                                this.jiesuan = true
+                                 this.$confirm('监管子账号当前余额为0，无法发起结算',[{
+                                     text:'确定',
+                                        onPress:()=>{
+                                        
+                                        }
+                                 }])
+                             
                             }
                         },
                     ]
                 }
+                }else{
+                    this.btnType = {
+                        tip: `请确认以上信息,如实无误!`,
+                        btns:[
+                            {
+                                str: `发起结算`,
+                                color: '#FF9652',
+                                fn: async () =>{
+                                    this.jiesuan = true
+                                }
+                            },
+                        ]
+                    }
+                }
+                
             }
             this.$loading.hide()
             this.ifShow = false
