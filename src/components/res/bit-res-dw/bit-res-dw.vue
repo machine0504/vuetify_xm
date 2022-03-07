@@ -44,7 +44,7 @@
 			<bit-input v-model="dw.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input v-model="dw.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+			<bit-input v-model="dw.zzzjhm" maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
@@ -171,7 +171,20 @@
 			getXzqhM(xzqh) {
 				this.dw.xzqhxh = xzqh.xzqhxh;
 			},
-			
+			zzquery(){
+				this.$loading.show()
+				this.$http.post('/adiAllPost/dsj-zj-qyzzdjzs',{zsbh:this.dw.zzzjhm}).then(res=>{
+					this.$loading.hide()
+					if(res.JCXX){
+						this.dw.zzsx1rq = res.JCXX.FZRQ
+						this.dw.zzsx2rq = res.JCXX.YXJZRQ
+						this.$forceUpdate();
+					}else{
+						this.$message.error('该资质登记证书编号未查询到数据')
+					}
+					
+				})
+			}
 		}
 	}
 </script>

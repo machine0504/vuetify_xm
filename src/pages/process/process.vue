@@ -732,9 +732,10 @@ export default {
 				}
                 
 				if(window.baseConfig.versionType.indexOf('重庆') !=-1){
+					let fileFilterArr = ['申请表','商品房预售方案备案申请审批表']
 					this.processHtData.forEach(item=>{
 						item.wj = item.wj.filter(wjmc=>{
-							return wjmc.mc!='申请表'
+							return  fileFilterArr.indexOf(wjmc.mc)<0
 						})
 						if(this.grInfo.dwinfo.dwlb!='住建/房管'||this.grInfo.dwinfo.dwlb!='房地产协会'){
 							item.wj = item.wj.filter(wjmc=>{

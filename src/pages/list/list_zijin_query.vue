@@ -10,7 +10,6 @@
                                 搜索
                             </v-btn>
 					</div>
-					
 				</div>
 			</div>
 			
@@ -28,6 +27,18 @@
 				disable-filtering
 				disable-sort
 				>
+                <template v-slot:item.zcfmc="{  item}">
+                     <span style="width: 0 !important;">{{item.zcfmc}}</span>
+                    <span style="width: 0 !important;margin-left:10px">{{item.zcflxdh}}</span>
+                </template>
+                <template v-slot:item.zrfmc="{  item}">
+                    <span style="width: 0 !important;">{{item.zrfmc}}</span>
+                    <span style="width: 0 !important;margin-left:10px">{{item.zrflxdh}}</span>
+                </template>
+                <template v-slot:item.chae="{  item}">
+                    <span style="width: 0 !important;">{{item.sjdzje  - item.ycxfkje}}</span>
+                 
+                </template>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
                     <v-btn @click="payinfo(item)"    class="ml-1 l0"  color="primary" >
@@ -123,6 +134,7 @@
                 { text: '约定入账金额', align: 'center', value: 'ycxfkje' },
                 { text: '约定入账截止日期', align: 'center', value: 'ycxfkrq' },
                 { text: '实际入账金额', align: 'center', value: 'sjdzje' },
+                { text: '差额', align: 'center', value: 'chae' },
                 { text: '超期天数', align: 'center', value: 'xcday' },
                 { text: '卖方联系人', align: 'center', value: 'zcfmc' },
                 { text: '买方联系人', align: 'center', value: 'zrfmc' },
@@ -157,12 +169,12 @@
             //搜索时点击的方法
             searchDataFn(){
 				
-                this.$loading.show()
+                // this.$loading.show()
 			
-			    this.pageInfo={
-                    currPageNo : 1,
-				    pageSize : 20,
-                }
+			    // this.pageInfo={
+                //     currPageNo : 1,
+				//     pageSize : 20,
+                // }
             },
             //滚动时列表查询
             pullLoadingFn(){
@@ -208,7 +220,7 @@
             
             goDetail(item){
                 this.$loading.show()
-                this.$router.push(`/detail_clf_zijin?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
+                this.$router.push(`/detail_clf_zijin?ywbh=${item.zjjgywbh}&ywxh=${item.ywmcxh}`)
             },
     }
 }
