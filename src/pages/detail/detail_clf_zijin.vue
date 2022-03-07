@@ -148,9 +148,9 @@
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <template  v-for='yd in data.yd_gr'>
-                        <div   :key='yd.zjhm'>
+                        <div v-if="yd.qllb=='所有权'"   :key='yd.zjhm'>
                         <div v-for='gr in  yd.grxx' :key='gr.zjhm'>
-                        <v-row   class="pa-0 ma-0">
+                        <v-row    class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
                             </v-col>
@@ -345,7 +345,7 @@
 
         </div>
         
-        <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'||ywdy.hddy.hdmc=='发起结算'" :btnType="btnType"></btn>
+        <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'||ywdy.hddy.hdmc=='发起结算'||ywdy.hddy.hdmc=='结算一审'||ywdy.hddy.hdmc=='结算二审'" :btnType="btnType"></btn>
 
         <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 
@@ -366,6 +366,50 @@
                 </v-card>
             </div>
         </v-dialog>
+
+        <template>
+      <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+        <v-card>
+          <v-card-title></v-card-title>
+          <v-card-text style="padding: 0 10px;">
+            <div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">交易金额：</v-col>
+                <v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">交易时间：</v-col>
+                <v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">交易类型：</v-col>
+                <v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">交易状态：</v-col>
+                <v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">银行流水号：</v-col>
+                <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">资金性质：</v-col>
+                <v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
+              </v-row>
+              <v-row cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">交易渠道：</v-col>
+                <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
+              </v-row>
+            </div>
+          </v-card-text>
+          <v-divider></v-divider>
+          <v-card-actions style="display: flex;justify-content: center;">
+            <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+    </template>
     </div>
 </template>
 
@@ -377,7 +421,7 @@ import { formRules } from "@/common/validate-rules.js";
 import upLoad from '@/components/uploads/zjdata';
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 import htyl from '@/pages/pdfView/pdfView.vue';
-
+import {http_no_response} from '@/common/http'
 export default {
     components: { btn,upLoad,xuanfukuang,htyl },
     name:'detail_clf_zijin',
@@ -449,6 +493,9 @@ export default {
             ht:[],
             jiesuan:false,
             qzh:'',
+
+            lsShow:false,
+            jyzjls:[]
         }
     },
     methods:{
@@ -457,7 +504,7 @@ export default {
                 this.data = res
                  this.churang = []
                 this.data.jd_gr.forEach(item=>{
-                    if(item.dwlb=='有房家庭'){
+                    if(item.dwlb=='有房家庭'&&item.qllb=='所有权'){
                         this.churang.push(item)
                     }
                 })
@@ -526,19 +573,19 @@ export default {
         
         //确认结算
         jiesuanpost(){
-            this.$http.get(`/validate/${this.ywbh}/${this.qzh}`).then(res=>{
-                this.$loading.show()
-                if(res){
-                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
+            this.$loading.show()
+            http_no_response.get(`/validate/${this.ywbh}/${this.qzh}`).then(res=>{
+                if(res.data.data){
+                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(rest=>{
                         this.$loading.hide()
                         this.$message.success("发起结算成功!");
                         this.$bit.router.replace("/index");
                     })
                 }else{  
-                        this.$loading.hide()
-                        this.$message.error("发起结算失败");
-                        this.jiesuan = false
-                        this.qzh = ''
+                    this.$loading.hide()
+                    this.jiesuan = false
+                    this.$confirm(res.data.msg,[{text:'确定',onPress:()=>{}}])
+                    this.qzh = ''
                        
                 }
             })
@@ -695,23 +742,23 @@ export default {
             }else if(this.ywdy.hddy.hdmc == "发起结算"){
                 if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
                     this.btnType = {
-                    tip: `请确认以上信息,如实无误!`,
-                    btns:[
-                        {
-                            str: `发起结算`,
-                            color: '#607d8b',
-                            fn: async () =>{
-                                 this.$confirm('监管子账号当前余额为0，无法发起结算',[{
-                                     text:'确定',
-                                        onPress:()=>{
-                                        
-                                        }
-                                 }])
-                             
-                            }
-                        },
-                    ]
-                }
+                        tip: `请确认以上信息,如实无误!`,
+                        btns:[
+                            {
+                                str: `发起结算`,
+                                color: '#607d8b',
+                                fn: async () =>{
+                                    this.$confirm('监管子账号当前余额为0，无法发起结算',[{
+                                        text:'确定',
+                                            onPress:()=>{
+                                            
+                                            }
+                                    }])
+                                
+                                }
+                            },
+                        ]
+                    }
                 }else{
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
@@ -727,6 +774,29 @@ export default {
                     }
                 }
                 
+            }else if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
+                this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[
+                        {
+                            str: `进出账流水`,
+                            color: '#FF9652',
+                            fn: async () =>{
+                                this.$loading.show();
+                                this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh: this.ywbh }).then(async res => {
+                                    if (res && res.ls && res.ls.length > 0) {
+                                        this.jyzjls = res.ls;
+                                        this.lsShow = true;
+                                    } else {
+                                            this.$loading.hide();
+                                            this.$message.warning('未查到进出账流水信息!')
+                                    }
+                                })
+                            
+                            }
+                        },
+                    ]
+                }
             }
             this.$loading.hide()
             this.ifShow = false

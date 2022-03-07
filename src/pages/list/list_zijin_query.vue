@@ -30,6 +30,9 @@
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
+                    <v-btn @click="payinfo(item)"    class="ml-1 l0"  color="primary" >
+					    进出账流水
+					</v-btn>
                     <v-btn @click="goDetail(item)"    class="ml-1 l0"  color="primary" >
 					    详情
 					</v-btn>
@@ -48,7 +51,49 @@
 		    </div>
 	
 	
-		
+		<template>
+            <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+                <v-card>
+                <v-card-title></v-card-title>
+                <v-card-text style="padding: 0 10px;">
+                    <div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">交易金额：</v-col>
+                        <v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">交易时间：</v-col>
+                        <v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">交易类型：</v-col>
+                        <v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">交易状态：</v-col>
+                        <v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">银行流水号：</v-col>
+                        <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">资金性质：</v-col>
+                        <v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
+                    </v-row>
+                    <v-row cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">交易渠道：</v-col>
+                        <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
+                    </v-row>
+                    </div>
+                </v-card-text>
+                <v-divider></v-divider>
+                <v-card-actions style="display: flex;justify-content: center;">
+                    <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+                </v-card-actions>
+                </v-card>
+            </v-dialog>
+        </template>
 	</div>
 </template>
 
@@ -93,6 +138,9 @@
            
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+
+            lsShow:false,
+            jyzjls:[],
             }
 		},
 		created() {
@@ -130,7 +178,18 @@
                         this.listData = res.cqxx
                 })
 			},
-            
+            payinfo(item){
+                this.$loading.show();
+                this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh: item.zjjgywbh }).then(async res => {
+                    if (res && res.ls && res.ls.length > 0) {
+                        this.jyzjls = res.ls;
+                        this.lsShow = true;
+                    } else {
+                            this.$loading.hide();
+                            this.$message.warning('未查到进出账流水信息!')
+                    }
+                })
+            },
             clickshenqing(item){
                 let obj = item
                 if(this.grInfo.dwinfo.dwlb=='经纪企业'){
@@ -149,7 +208,7 @@
             
             goDetail(item){
                 this.$loading.show()
-                this.$router.push(`/detail_clf_zijin?ywbh=${item.ywbh}&ywxh=${item.ywxh}`)
+                this.$router.push(`/detail_clf_zijin?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
             },
     }
 }
