@@ -447,12 +447,16 @@ export default {
 		   
             this.ywbh = this.$route.query.ywbh
 			this.ywdy = await this.getYwdy()
-	        if(this.ywdy.hddy.hdwzh == '首活动'){
+			this.$loading.show()
+			await this.initInfo()
+			this.$loading.show()
+			await this.inttbtn()
+			
+			
+	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)){
+				this.$loading.show()
                 this.newQianZi(async()=>{
 					this.$loading.show()
-					await this.initInfo()
-					this.$loading.show()
-					await this.inttbtn()
 					let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
 					this.$loading.show()
 					this.faren = fareninfo.fddbr
@@ -464,10 +468,7 @@ export default {
 					}
 			    })
 		    }else{
-                this.$loading.show()
-				await this.initInfo()
 				this.$loading.show()
-				await this.inttbtn()
 				let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
 				this.$loading.show()
 				this.faren = fareninfo.fddbr
@@ -529,6 +530,7 @@ export default {
 						if(itemt.zjhm==item.zjhm&&item.qllb=='所有权'){
 							//有人同意就代表委托完成
 							if(itemt.qlrsfty=='同意'){
+								console.log('ttttt')
 								this.showsubmit = false
 							}
 						}
@@ -557,10 +559,7 @@ export default {
 				let sfkbj = 0
 				
 				if(this.ywdy.hddy.hdwzh == '首活动'){
-					if(this.qianZhangObj.status&&this.qianZhangObj.status=='0'){
-						sfkbj = 1
-					}
-					
+					sfkbj = 1
 				}
                 this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,jdyd,sfkbj}).then(res=>{
 				this.ht = res.htyl
@@ -741,7 +740,7 @@ export default {
 							this.btnType ={
 								btns:[
 									{
-										str: `同意`,
+										str: `同意,并开始电子签名签章`,
 										color: '#FF9652',
 										fn: async () => {
 											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{

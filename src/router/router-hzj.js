@@ -348,5 +348,10 @@ export default [
 		name: 'list_clf_fb_delete',
 		component: ( ) => import( '@/pages/list/list_clf_fb_delete.vue' ),
 	},
+	{
+		path: '/list_zijin_query',
+		name: 'list_zijin_query',
+		component: ( ) => import( '@/pages/list/list_zijin_query.vue' ),
+	},
 	
 ] 

@@ -915,7 +915,32 @@ export default {
 							testdata = menuNum(arrdata);
 							this.$emit('homedata', testdata);
 						});
-        } else {
+        
+		
+		        } else if( e.dwinfo.dwlb === '保证企业'){
+					//2022年3月7号  重庆李科  要求机构名称为保证企业
+                    await this.$http
+						.post('/qx/tree/getGrantMenus', {
+							xtmc: this.$xtmc
+						})
+						.then(res => {
+							//菜单+路由
+							this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
+							let arrdata = this.typeArray;
+							//中文拼音排序
+							this.typeArray = spellRow(this.typeArray);
+							//菜单名称修改
+							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
+							arrdata = setting(e.dwinfo.dwlb, arrdata);
+							//盐城菜单名称重排序
+							this.typeArray = menuSorting(this.typeArray);
+							arrdata = spellRow(arrdata);
+							let testdata = [];
+							testdata = menuNum(arrdata);
+							this.$emit('homedata', testdata);
+						});
+		}
+		else {
 					//其它
 					await this.$http
 						.post('/qx/tree/getGrantMenus', {

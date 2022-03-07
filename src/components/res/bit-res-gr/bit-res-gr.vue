@@ -6,11 +6,15 @@
 			<bit-input v-show="!isAdd" label="所属单位名称" v-model="gr.dwqch" disabled auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select required label="个人类别" v-model="gr.grlb" :items="$selectList.grlb" :disabled="!ifEdit" item-text="dickey" item-value="dickey"
+			<bit-select required label="个人类别" v-model="gr.grlb" :items="grlb" :disabled="!ifEdit" item-text="dickey" item-value="dickey"
 			:rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<v-col  v-if='!isChongQing'  class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input required label="个人全称" v-model="gr.grqch" :rules="validateRules.nameRules"
+			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+		</v-col>
+		<v-col  v-if='isChongQing'  class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input required label="个人姓名" v-model="gr.grqch" :rules="validateRules.nameRules"
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -33,11 +37,11 @@
 			 type="text" clearable append-icon="mdi-eye-off"
 			 @click:append="pasShow = !pasShow" auto-grow></bit-input>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<v-col class="pa-0   px-2"  v-if='!isChongQing' cols="12" sm="6" lg="4">
 			<bit-select required label="户籍" v-model="gr.lxs" :items="$ctt_computed_lxs(gr)" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue"
 			:rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<v-col class="pa-0 px-2"  v-if='!isChongQing' cols="12" sm="6" lg="4">
 			<bit-select required label="民族" v-model="gr.mz" :items="$selectList.mz" :disabled="!ifEdit" item-text="dickey" item-value="dickey"
 			:rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
@@ -58,7 +62,7 @@
 		</v-col> -->
 		<!-- 联系信息 -->
 		<v-row v-for="(lxObj,j) in gr.lx" :key="j" class="pa-0 px-2">
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0"  cols="12" sm="6" lg="4">
 				<bit-input required v-model="lxObj.gddhhm" :disabled="!ifEdit" maxlength="15" :counter="15" label="固定电话" 
 				:rules="validateRules.fixedPhoneRules" clearable auto-grow></bit-input>
 			</v-col>
@@ -66,19 +70,19 @@
 				<bit-input required v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" 
 				:rules="validateRules.mobileRules" clearable auto-grow></bit-input>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input required v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" 
+			<v-col class="py-0" v-if='!isChongQing' cols="12" sm="6" lg="4">
+				<bit-input required v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20"  :counter="20" label="QQ号" 
 				:rules="validateRules.intRules" clearable auto-grow></bit-input>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0" cols="12" v-if='!isChongQing' sm="6" lg="4">
 				<bit-input required v-model="lxObj.wxh" :disabled="!ifEdit" maxlength="50" :counter="50" label="微信号" 
 				:rules="validateRules.NOEmpty" clearable auto-grow></bit-input>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0" v-if='!isChongQing' cols="12" sm="6" lg="4">
 				<bit-input required v-model="lxObj.yx" :disabled="!ifEdit" maxlength="50" :counter="50" label="邮箱" 
 				:rules="validateRules.emailRules" clearable auto-grow></bit-input>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0" cols="12" sm="6" v-if='!isChongQing' lg="4">
 				<bit-input required v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" 
 				:rules="validateRules.postcodeRules" clearable auto-grow></bit-input>
 			</v-col>
@@ -98,15 +102,15 @@
 				<bit-input  v-model="lxObj.lxgj" :rules="validateRules.NOEmpty"  label="国家"
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 			</v-col> -->
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0"  v-if='!isChongQing' cols="12" sm="6" lg="4">
 				<bit-input  v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-街道办"  auto-grow
 			 clearable></bit-input>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0"  v-if='!isChongQing' cols="12" sm="6" lg="4">
 				<bit-input  v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-社区（街坊）"  auto-grow
 			 clearable></bit-input>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0"  v-if='!isChongQing' cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="联系地址-详细地址" 
 				 clearable placeholder="请输入小区+楼号+房号" auto-grow></bit-input>
 			</v-col>
@@ -162,10 +166,24 @@
 					checkIdNumberValid
 				},
 				pasShow: true,
+				isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+				grlb:[]
 			}
 		},
 		created() {
 			console.log("公共个人组件", this.gr)
+			if(this.isChongQing){
+                try{
+					this.grlb =  JSON.parse(localStorage.getItem('tempSelectList')).grlb;
+					this.grlb =  this.grlb.filter(item=>{
+						return item.dickey == '法定代表人'
+					})
+				}catch(e){
+
+				}
+			}else{
+				this.grlb =  JSON.parse(localStorage.getItem('tempSelectList')).grlb;
+			}
 		},
 		methods: {
 			autocompleteQuery(v){

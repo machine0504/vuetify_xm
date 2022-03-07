@@ -481,18 +481,20 @@ const housesGroupFn = ( data ) => {
 		if ( !valDy.sfyx ) {
 			valDy.sfyx = '0';
 		}
+		valDy.cHMaxNo = 0;
 		valDy.c.forEach( valC => {
 			if ( !valC.sfyx ) {
 				valC.sfyx = '0';
 			}
-			valC.h.forEach( valH => {
+			valDy.cHMaxNo = valDy.cHMaxNo>valC.h.length?valDy.cHMaxNo:valC.h.length;
+			valC.h.forEach( (valH,index) => {
 				if ( !valH.sfyx ) {
 					valH.sfyx = '0';
 				}
 			} )
 		} )
 	} )
-	//console.log(753,zhData)
+	console.log(753,zhData)
 	return zhData;
 }
 
@@ -1250,7 +1252,10 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					sfyx: '1'
 				}
 			}
-		
+			if(grData && (grData.grqch.indexOf('公积金管理中心')!=-1||(grData.dwinfo&&grData.dwinfo.dwlb.indexOf( '公积金' ) != -1))){
+				defaultQLObj.dklb='公积金贷款';
+			}
+			defaultQLObj
 			modulesData.jd_ql.dyq.push( {
 				...defaultQLObj,
 				...defaultGRObj,

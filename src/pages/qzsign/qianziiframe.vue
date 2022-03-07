@@ -130,7 +130,8 @@ export default {
             this.signusertype = this.$route.query.signusertype
         }
 
-        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype}).then(res=>{
+        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype}).then(async res=>{
+			await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
             let qianziArr = res.signUrlData
             this.listData = res.signUrlData
             qianziArr.forEach(item=>{
@@ -139,6 +140,7 @@ export default {
                     this.href  =  item.signUrl
                     this.isLoad = false
                     isshow =true
+					
                 }
            })
          
