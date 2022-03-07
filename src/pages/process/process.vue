@@ -70,9 +70,6 @@
 															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc !='期房买卖' "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会')"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
-																<span>{{ htBt.mc }}</span>
-															</v-btn>
 														</template>
 														
 														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
@@ -141,9 +138,7 @@
 															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc !='期房买卖' "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															 <v-btn v-if="showFileList.indexOf(htBt.mc)>=0&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会')"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
-																<span>{{ htBt.mc }}</span>
-															</v-btn>
+															
 														</template>
 														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
 															<span>查询监管账户到款信息</span>
@@ -735,6 +730,20 @@ export default {
 					// this.processHtData[i].fab = false;
 					this.$set(this.processHtData[i], 'fab', false);
 				}
+                
+				if(window.baseConfig.versionType.indexOf('重庆') !=-1){
+					this.processHtData.forEach(item=>{
+						item.wj = item.wj.filter(wjmc=>{
+							return wjmc.mc!='申请表'
+						})
+						if(this.grInfo.dwinfo.dwlb!='住建/房管'||this.grInfo.dwinfo.dwlb!='房地产协会'){
+							item.wj = item.wj.filter(wjmc=>{
+								return this.showFileList.indexOf(wjmc.mc)<0
+							})
+						}
+					})
+				}
+				
 			});
 		},
 		//获取流程 申请 受理 交款 审批 出证

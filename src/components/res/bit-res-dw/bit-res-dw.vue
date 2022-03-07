@@ -10,12 +10,12 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-			<bit-select :noDefault='true' required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$selectList.sshqx"
+			<bit-select :noDefault='true' required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="dwlb"
 			item-text="dickey" item-value="dicvalue" readonly :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required :noDefault='true' label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
-			 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.dwlx"></bit-select>
+			 item-value="dickey" :rules="validateRules.NOEmpty" :items="dwlb"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input required label="单位全称" :disabled="!ifEdit" v-model="dw.dwqch" :rules="validateRules.NOEmpty"
@@ -63,28 +63,28 @@
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" clearable :rules="validateRules.mobileRules"  outlined dense></bit-input>
 			</v-col>
-			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" clearable :rules="validateRules.intRules" ></bit-input>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.wxh" :disabled="!ifEdit" maxlength="50" :counter="50" label="微信号" clearable :rules="validateRules.NOEmpty" ></bit-input>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.yx" :disabled="!ifEdit" maxlength="50" :counter="50" label="邮箱" clearable :rules="validateRules.emailRules" ></bit-input>
 			</v-col> -->
-			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="省"
 				 :rules="validateRules.NOEmpty" ></bit-select>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxshi" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="市"
 				 :rules="validateRules.NOEmpty" ></bit-select>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="区县"
 				 :rules="validateRules.NOEmpty" ></bit-select>
 			</v-col> -->
-			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 			</v-col> -->
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -97,7 +97,7 @@
 				<bit-input required v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="详细地址" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
+				<bit-input v-if='!isChongQing' required auto-grow v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
 			</v-col>
 		</v-row>
 		
@@ -139,10 +139,28 @@
 					text:false
 				},
 				isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+
+				dwlb:[],
 			}
 		},
 		created() {
 			console.log("公共户组件", this.dw)
+			if(this.isChongQing){
+                try{
+					this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
+					let text = ['开发企业','经纪企业','银行','住建/房管','公积金中心','担保企业','房地产协会']
+					this.dwlb =  this.dwlb.filter(item=>{
+						return text.indexOf(item.dickey)>=0
+					})
+				}catch(e){
+
+				}
+			}else{
+				this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
+			}
+            
+			
+
 		},
 		methods: {
 			autocompleteQuery(v){
