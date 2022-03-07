@@ -486,7 +486,6 @@ export default {
 									"data:image/jpeg;base64," + imageData,
 									1400,
 									(dataurl) => {
-										alert(dataurl)
 										that.bankOcr(dataurl,type)
 									}
 								);
@@ -517,11 +516,9 @@ export default {
 		},
 		//调用OCR-银行卡接口
 		async bankOcr(dataurl,type){
-			alert(type)
-			await this.post("/idcardorc/backCardOrc", {
+			await this.$http.post("/idcardorc/backCardOrc", {
 				backCard: dataurl,
 			}).then(res=>{
-				alert(res.bank)
 				if(type=='yd'){
 					this.data.zjjg.ydzhxx.khyh=res.bank
 					this.data.zjjg.ydzhxx.yhzh=res.number
