@@ -73,16 +73,16 @@
 			searchData:"",
 	        resultRefH:0,
 			headers:[
-                { text: '业务编号 ', align: 'center', value: 'ywbh' },
-                { text: '房屋坐落', align: 'center', value: 'location' },
-                { text: '约定入账金额', align: 'center', value: 'client' },
-                { text: '约定入账截止日期', align: 'center', value: 'broker' },
-                { text: '实际入账金额', align: 'center', value: 'broker' },
-                { text: '超期天数', align: 'center', value: 'broker' },
-                { text: '卖方联系人', align: 'center', value: 'broker' },
-                { text: '买方联系人', align: 'center', value: 'broker' },
-                { text: '约定入账截止日期', align: 'center', value: 'broker' },
-                { text: '操作', align: 'center nowrap', value: 'btns',width:'150px' }
+                { text: '业务编号 ', align: 'center', value: 'zjjgywbh' },
+                { text: '房屋坐落', align: 'center', value: 'zl' },
+                { text: '约定入账金额', align: 'center', value: 'ycxfkje' },
+                { text: '约定入账截止日期', align: 'center', value: 'ycxfkrq' },
+                { text: '实际入账金额', align: 'center', value: 'sjdzje' },
+                { text: '超期天数', align: 'center', value: 'xcday' },
+                { text: '卖方联系人', align: 'center', value: 'zcfmc' },
+                { text: '买方联系人', align: 'center', value: 'zrfmc' },
+             
+                { text: '操作', align: 'center nowrap', value: 'btns',width:'100px' }
             ],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
@@ -99,7 +99,7 @@
 		    this.searchFn()
 		},
         mounted(){
-            this.$refs.resultRef.style.height = `calc(100% - ${110}px)`
+            this.$refs.resultRef.style.height = `calc(100% - ${70}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
         },
 		computed: {
@@ -126,8 +126,8 @@
 			
             //初始化
 			async searchFn(){
-                 this.$http.post('/adiAllPost/clfzjjg-get-wjkxx',{access_token: window.localStorage.getItem('isToken')}).then(res=>{
-                        this.listData = res
+                 this.$http.post('/adiAllPost/clfzjjg-get-wjkxx',{a:'a'}).then(res=>{
+                        this.listData = res.cqxx
                 })
 			},
             
@@ -146,35 +146,10 @@
                 }
             },
 
-            async shenqing(item){
-				this.$loading.show()
-                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
-				let data = {}
-				data.hd = {}
-				data.ywxh = this.$route.query.ywxh;
-                data.hd.ywxlxh =  '80043';
-              
-				data.ssywbh = item.ywbh
-				data.jd_gr  =  weituo.jd_gr
-                data.jd_f  =  weituo.jd_f
-                data.jd_ql  =  weituo.jd_ql
-				data.zjjg   =    weituo.zjjg
-				data.zjr = weituo.zjr
-				this.$loading.show()
-				this.$api.saveData(data).then(async res=>{
-					this.$loading.show()
-                    if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-                        await this.$api.submitData({ywbh: res,yijian: '同意',ywxh: this.$route.query.ywxh})
-                        this.$message.success('生成注销房源发布业务成功')
-                    }else{
-                        this.$router.push({path:'/detail_clf_fb_delete',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
-                    }
-					
-				})
-            },
+            
             goDetail(item){
                 this.$loading.show()
-                this.$router.push(`/detail_clf_fb?ywbh='${item.ywbh}&ywxh=80030`)
+                this.$router.push(`/detail_clf_zijin?ywbh=${item.ywbh}&ywxh=${item.ywxh}`)
             },
     }
 }
