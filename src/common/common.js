@@ -1252,7 +1252,10 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					sfyx: '1'
 				}
 			}
-		
+			if(grData && (grData.grqch.indexOf('公积金管理中心')!=-1||(grData.dwinfo&&grData.dwinfo.dwlb.indexOf( '公积金' ) != -1))){
+				defaultQLObj.dklb='公积金贷款';
+			}
+			defaultQLObj
 			modulesData.jd_ql.dyq.push( {
 				...defaultQLObj,
 				...defaultGRObj,

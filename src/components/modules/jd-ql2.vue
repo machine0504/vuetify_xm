@@ -715,10 +715,11 @@ export default {
 				}
 				if(this.ywdy.hddy.hdczqllb=='抵押权'){
 					this.dyqrOptsFn();
+					console.log(88855577,this.dyqrOpts)
 					this.data.jd_ql.dyq = [];
 					let todayStr = this.$bit.returnTodayFn().dateStr;
 					this.dyqrOpts.forEach(val=>{
-						if(val.grqch.indexOf('公积金管理中心')!=-1){
+						if(val.grqch.indexOf('公积金管理中心')!=-1||val.dwlb.indexOf( '公积金' ) != -1){
 							this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'公积金贷款',qlqsrq:todayStr,qljsrq:todayStr});
 						}else{
 							this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'商业贷款',qlqsrq:todayStr,qljsrq:todayStr});
