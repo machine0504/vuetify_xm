@@ -449,7 +449,7 @@ export default {
 							this.$message.error(err);
 						});
 				} else {
-					//费盐城线下住建、资规代办业务
+					//非盐城线下住建、资规代办业务
 					if (
 					window.baseConfig.versionType.indexOf("盐城") == -1 &&
 					this.$bit.deviceType == "PC" &&
@@ -482,13 +482,14 @@ export default {
 							});
 							//成功回调
 							async function takeSuccess(imageData) {
-							await that.$bit.dealImage(
-								"data:image/jpeg;base64," + imageData,
-								1400,
-								(dataurl) => {
-									that.bankOcr(dataurl,type)
-								}
-							);
+								await that.$bit.dealImage(
+									"data:image/jpeg;base64," + imageData,
+									1400,
+									(dataurl) => {
+										alert(dataurl)
+										that.bankOcr(dataurl,type)
+									}
+								);
 							}
 							//失败回调
 							function onFail(message) {
@@ -516,9 +517,11 @@ export default {
 		},
 		//调用OCR-银行卡接口
 		async bankOcr(dataurl,type){
+			alert(type)
 			await this.post("/idcardorc/backCardOrc", {
 				backCard: dataurl,
 			}).then(res=>{
+				alert(res.bank)
 				if(type=='yd'){
 					this.data.zjjg.ydzhxx.khyh=res.bank
 					this.data.zjjg.ydzhxx.yhzh=res.number
