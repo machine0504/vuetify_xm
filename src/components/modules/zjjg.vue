@@ -449,7 +449,7 @@ export default {
 							this.$message.error(err);
 						});
 				} else {
-					//北海线下住建代办业务
+					//费盐城线下住建、资规代办业务
 					if (
 					window.baseConfig.versionType.indexOf("盐城") == -1 &&
 					this.$bit.deviceType == "PC" &&
@@ -486,7 +486,7 @@ export default {
 								"data:image/jpeg;base64," + imageData,
 								1400,
 								(dataurl) => {
-									this.bankOcr(dataurl,type)
+									that.bankOcr(dataurl,type)
 								}
 							);
 							}

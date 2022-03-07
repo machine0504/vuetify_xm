@@ -26,9 +26,13 @@
 			<v-row class="ma-0" justify="center"><v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300"></v-img></v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
-					<v-btn v-if="deviceType=='Mobile'" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
+					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')==-1" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
 						<v-icon right dark>mdi-share-variant</v-icon>
 						分享给微信好友
+					</v-btn>
+					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')!=-1" color="indigo" class="ma-2 white--text" outlined @click="downloadFn">
+						<v-icon right dark>mdi-cloud-download</v-icon>
+						保存至本地相册
 					</v-btn>
 				</v-card-actions>
 			</v-row>
@@ -50,7 +54,8 @@ export default {
 			isLoad: true,
 			shareConfig: null,
 			shareContent: '',
-			shareUrl: ''
+			shareUrl: '',
+			versionType:window.baseConfig.versionType
 		};
 	},
 	async created() {
@@ -98,6 +103,29 @@ export default {
 		shareFn() {	
 			console.log('shareUrl2',this.shareUrl)
 			window.bitPlugins.bitShare({ imageUrl: this.shareUrl });
+		},
+		//邢台app保存图片至本地相册
+		downloadFn(){
+			var img=this.shareUrl
+			var image=new Image()
+			image.crossOrigin = '';//允许跨域
+			image.src=img
+			image.onload=()=>{
+				var base64 = this.getBase64Image(image);
+				window.bitPlugins.getPhoto(base64.split( "," )[ 1 ]).then(res=>{
+					this.$message.success('保存成功')
+				});
+			}
+		},
+		//在线地址图片转base64
+		getBase64Image(img) {
+			var canvas = document.createElement("canvas");
+			canvas.width = img.width;
+			canvas.height = img.height;
+			var ctx = canvas.getContext("2d");
+			ctx.drawImage(img, 0, 0, img.width, img.height);
+			var dataURL = canvas.toDataURL("image/png");
+			return dataURL;
 		}
 	}
 };

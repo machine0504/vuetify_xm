@@ -842,6 +842,78 @@ const pluginsFn = (versionType) => {
 			})
 		};
 	}
+	//邢台市 便利邢
+	if(versionType.indexOf('邢台') != -1){
+		//人脸识别
+		plugins.bitKyc = async (kycObj) => {
+			return new Promise((resolve, reject) => {
+				Vue.prototype.$bridge.callhandler("getFace",{name: kycObj.grqch,idCard: kycObj.zjhm},(data) => {
+					//识别成功
+					let resobj=JSON.parse(data)
+					if(resobj.code==1){
+						resobj.msg = '活体核验成功'
+						//9.18 人脸识别通过不通过调接口存取状态 张永胜
+						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
+							ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
+							grqch:kycObj.grqch,
+							zjhm:kycObj.zjhm,
+							rzbd:1,//1是通过 0是不通过
+							cwyy:resobj
+						}).then(res1=>{
+							resolve(resobj)
+						})
+					}else if(resobj.code==0){
+						resobj.msg = '活体核验成功'
+						//9.18 人脸识别通过不通过调接口存取状态 张永胜
+						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
+							ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
+							grqch:kycObj.grqch,
+							zjhm:kycObj.zjhm,
+							rzbd:0,//1是通过 0是不通过
+							cwyy:resobj
+						}).then(res1=>{
+							reject(resobj.msg)
+						})
+					}
+				})
+			})
+		}
+		//扫码
+		plugins.bitScan = async () => {
+			return new Promise((resolve,reject)=>{
+				Vue.prototype.$bridge.callhandler("getScan",{},(data) => {
+					let url = {
+						result: data
+					}
+					resolve(url)
+				})
+			})
+		}
+		//上传图片(由于不支持相册多选 暂用H5上传)
+		// plugins.uploadFile = async () => {
+		// 	return new Promise((resolve,reject)=>{
+		// 		Vue.prototype.$bridge.callhandler("getCameraRoll",{},(data) => {
+		// 			let base = "data:image/jpeg;base64," + data;
+		// 			resolve(base)
+		// 		})
+		// 	})
+		// }
+
+		// 保存图片到本地相册(邢台app没有分享功能,所以用保存到本地相册代替)
+		
+		/**
+		 * 合并多张图片，返回新的图片
+		 * @param {String} base64 不带头部的base64文件
+		 */
+
+		plugins.getPhoto = async (base64) => {
+			return new Promise((resolve,reject)=>{
+				Vue.prototype.$bridge.callhandler("getSaveToAlbum",{imageurl:base64},(data) => {
+					resolve('保存成功')
+				})
+			})
+		}
+	}
 
 	//清除缓存
 	plugins.bitCacheClear = () => {

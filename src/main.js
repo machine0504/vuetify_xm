@@ -59,6 +59,10 @@ Vue.prototype.$system = isSystem
 import isapp from './common/isapp'
 Vue.prototype.$app = isapp
 
+//引入邢台js桥接
+import Bridge from './common/ssztopen'
+Vue.prototype.$bridge = Bridge
+
 //引入confirm组件
 import confirm from './components/confirm/index'
 Vue.use(confirm)
