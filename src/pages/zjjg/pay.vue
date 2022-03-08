@@ -923,13 +923,18 @@ export default {
 									str: `提交管理部门`,
 									color: '#FF9652',
 									fn: async () => {
-										this.$loading.show()
-										this.$api.submitData({ywxh:this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(res => {
+										
+										this.zhuanginfo(()=>{
+											this.$loading.show()
+                                            this.$api.submitData({ywxh:this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(res => {
 												this.$message.success('提交付款成功');
 												this.$loading.hide()
 												this.$router.push('/index');
-											})
-											.catch(err => {});
+											}).catch(err => {
+												this.$loading.hide()
+											});
+										})
+										
 									}
 								}
 								// {

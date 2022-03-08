@@ -206,6 +206,7 @@ export default {
     //列表头部
     headersFn() {
       this.headers = [
+        { text: '业务名称', align: 'center', value: 'sjywmc' },
         { text: '业务编号', align: 'center nowrap', value: 'ywbh' },
         { text: '坐落', align: 'center', value: 'zl' },
         { text: '资金监管', align: 'center', value: 'zjjg' },
