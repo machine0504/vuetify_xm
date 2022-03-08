@@ -712,61 +712,59 @@ export default {
 												})
 											})
 										}
-										
-										if(this.grInfo.dwinfo.dwqch==val.dwqch){
-											this.confirmData.isJGYH = '是';
-											if (val.grxx && val.grxx.length > 0) {
-												let isgr = false
-												val.grxx.forEach(gr => {
-													if (gr.grlb == '代理人') {
-														if(gr.grqch==this.grInfo.grqch){
-															isgr = true
-														}
-													}
-												});
-												//如果当前登录人不在grxx里面则添加
-												if(!isgr){
-													if(this.grInfo.dwinfo.dwlb=='银行'){
+										//不需要监管银行同意 2022-03-08 修改
+										// if(this.grInfo.dwinfo.dwqch==val.dwqch){
+										// 	this.confirmData.isJGYH = '是';
+										// 	if (val.grxx && val.grxx.length > 0) {
+										// 		let isgr = false
+										// 		val.grxx.forEach(gr => {
+										// 			if (gr.grlb == '代理人') {
+										// 				if(gr.grqch==this.grInfo.grqch){
+										// 					isgr = true
+										// 				}
+										// 			}
+										// 		});
+										// 		//如果当前登录人不在grxx里面则添加
+										// 		if(!isgr){
+										// 			if(this.grInfo.dwinfo.dwlb=='银行'){
 													
-													val.grxx.push({
-														grlb: "代理人",
-														grqch:this.grInfo.grqch,
-														js: "代理人",
-														lxdh:this.grInfo.lxdh,
-														zjlb: "居民身份证",
-														zjhm:this.grInfo.zjhm,
-													})
-													reject('aaaa')
+										// 			val.grxx.push({
+										// 				grlb: "代理人",
+										// 				grqch:this.grInfo.grqch,
+										// 				js: "代理人",
+										// 				lxdh:this.grInfo.lxdh,
+										// 				zjlb: "居民身份证",
+										// 				zjhm:this.grInfo.zjhm,
+										// 			})
+										// 			reject('aaaa')
 													
-													this.$loading.show()
-													this.isLoad = true
-													this.zhuanginfotwo( ()=>{
-														this.init()
-													})
-												}
-												}
-											}else{
-												if(this.grInfo.dwinfo.dwlb=='银行'){
-													val.grxx = []
-													val.grxx.push({
-														grlb: "代理人",
-														grqch:this.grInfo.grqch,
-														js: "代理人",
-														lxdh:this.grInfo.lxdh,
-														zjlb: "居民身份证",
-														zjhm:this.grInfo.zjhm,
-													})
-													reject()
-													this.$loading.show()
-													this.isLoad = true
-													this.zhuanginfotwo(()=>{
-														this.init()
-													})
-												}
-											}
-										}else{
-
-										}
+										// 			this.$loading.show()
+										// 			this.isLoad = true
+										// 			this.zhuanginfotwo( ()=>{
+										// 				this.init()
+										// 			})
+										// 		}
+										// 		}
+										// 	}else{
+										// 		if(this.grInfo.dwinfo.dwlb=='银行'){
+										// 			val.grxx = []
+										// 			val.grxx.push({
+										// 				grlb: "代理人",
+										// 				grqch:this.grInfo.grqch,
+										// 				js: "代理人",
+										// 				lxdh:this.grInfo.lxdh,
+										// 				zjlb: "居民身份证",
+										// 				zjhm:this.grInfo.zjhm,
+										// 			})
+										// 			reject()
+										// 			this.$loading.show()
+										// 			this.isLoad = true
+										// 			this.zhuanginfotwo(()=>{
+										// 				this.init()
+										// 			})
+										// 		}
+										// 	}
+										// }
 										
 									}
 								});
@@ -867,48 +865,48 @@ export default {
 		btnTypeFn() {
 			console.log('确认:', this.confirmData);
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isJGYH === '是'&&this.sfty_JGYH!='同意') {
-					this.btnType = {
-						tip: '请确认以上信息,如实无误!',
-						backFn:'否',
-						btns: [
-							{
-								str: '不同意',
-								color: 'error',
-								fn: async () => {
-									await this.$bit.router.back();
-								}
-							},
-							{
-								str: `同意`,
-								color: 'primary',
-								fn: async () => {
-									console.log(this.ywData);
-									await this.$loading.show();
-										this.$api.ywConfirm({
-												ywbh: this.ywbh,
-												sfty: '同意',
-												sfyd: '将登',
-												qllb: '准所有权',
-												grlb: ''
-											}).then(async res1 => {
-												await this.$loading.hide();
-											    await this.$confirm('意见提交成功',[
-												   { 
-													text: '知道了',
-														onPress: async () => {
-															await this.$bit.router.replace('/list_lsjl');
-														}
-												   }
-											   ])
-											});
-								}
-							}
-						]
-					};
-				}
+				// if (this.confirmData.isJGYH === '是'&&this.sfty_JGYH!='同意') {
+				// 	this.btnType = {
+				// 		tip: '请确认以上信息,如实无误!',
+				// 		backFn:'否',
+				// 		btns: [
+				// 			{
+				// 				str: '不同意',
+				// 				color: 'error',
+				// 				fn: async () => {
+				// 					await this.$bit.router.back();
+				// 				}
+				// 			},
+				// 			{
+				// 				str: `同意`,
+				// 				color: 'primary',
+				// 				fn: async () => {
+				// 					console.log(this.ywData);
+				// 					await this.$loading.show();
+				// 						this.$api.ywConfirm({
+				// 								ywbh: this.ywbh,
+				// 								sfty: '同意',
+				// 								sfyd: '将登',
+				// 								qllb: '准所有权',
+				// 								grlb: ''
+				// 							}).then(async res1 => {
+				// 								await this.$loading.hide();
+				// 							    await this.$confirm('意见提交成功',[
+				// 								   { 
+				// 									text: '知道了',
+				// 										onPress: async () => {
+				// 											await this.$bit.router.replace('/list_lsjl');
+				// 										}
+				// 								   }
+				// 							   ])
+				// 							});
+				// 				}
+				// 			}
+				// 		]
+				// 	};
+				// }
 				if (this.confirmData.isFQR === '是') {
-					if ( this.sfty_JGYH != '同意') {
+					//if ( this.sfty_JGYH != '同意') {
 						this.btnType = {
 							backFn:'否',
 							tip: '请确认以上信息,如实无误!',
@@ -922,59 +920,73 @@ export default {
 									}
 								},
 								{
-									str: `分享二维码给监管银行`,
-									color: '#FF9652',
-									fn: async () => {
-										this.zhuanginfo(async ()=>{
-                                            await this.$loading.hide();
-										    try{
-											    await this.$http.post('/v2/business/validateCanDone',{ywxh: 18625,ywbh:this.ywbh})
-											}catch(e){
-												return false
-											}
-											this.$bit.shareCodeFn(
-												{
-													config1: '业务名称:',
-													config2: this.ywData.hd.sjywmc,
-													config11: '业务编号:',
-													config22: this.ywbh,
-													config3: `请监管银行使用APP应用扫描此二维码`
-												},
-												'/zjjg_pay',
-												`ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=validatecode_jgyh`
-											);
-										})
-									}
-								}
-							]
-						};
-					} else if ( this.sfty_JGYH == '同意') {
-						this.btnType = {
-							backFn:'否',
-							tip: '请确认以上信息,如实无误!',
-							btns: [
-								{
 									str: `提交管理部门`,
 									color: '#FF9652',
 									fn: async () => {
-									this.$loading.show()
-									this.$api
-										.submitData({
-											ywxh:this.ywxh,
-											ywbh: this.ywbh,
-											yijian: '同意'
-										})
-										.then(res => {
-											this.$message.success('提交付款成功');
-											this.$loading.hide()
-											this.$router.push('/index');
-										})
-										.catch(err => {});
+										this.$loading.show()
+										this.$api.submitData({ywxh:this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(res => {
+												this.$message.success('提交付款成功');
+												this.$loading.hide()
+												this.$router.push('/index');
+											})
+											.catch(err => {});
+									}
 								}
-								}
+								// {
+								// 	str: `分享二维码给监管银行`,
+								// 	color: '#FF9652',
+								// 	fn: async () => {
+								// 		this.zhuanginfo(async ()=>{
+                                //             await this.$loading.hide();
+								// 		    try{
+								// 			    await this.$http.post('/v2/business/validateCanDone',{ywxh: 18625,ywbh:this.ywbh})
+								// 			}catch(e){
+								// 				return false
+								// 			}
+								// 			this.$bit.shareCodeFn(
+								// 				{
+								// 					config1: '业务名称:',
+								// 					config2: this.ywData.hd.sjywmc,
+								// 					config11: '业务编号:',
+								// 					config22: this.ywbh,
+								// 					config3: `请监管银行使用APP应用扫描此二维码`
+								// 				},
+								// 				'/zjjg_pay',
+								// 				`ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=validatecode_jgyh`
+								// 			);
+								// 		})
+								// 	}
+								// },
 							]
 						};
-					}
+					// }
+					//  else if ( this.sfty_JGYH == '同意') {
+					// 	this.btnType = {
+					// 		backFn:'否',
+					// 		tip: '请确认以上信息,如实无误!',
+					// 		btns: [
+					// 			{
+					// 				str: `提交管理部门`,
+					// 				color: '#FF9652',
+					// 				fn: async () => {
+					// 				this.$loading.show()
+					// 				this.$api
+					// 					.submitData({
+					// 						ywxh:this.ywxh,
+					// 						ywbh: this.ywbh,
+					// 						yijian: '同意'
+					// 					})
+					// 					.then(res => {
+					// 						this.$message.success('提交付款成功');
+					// 						this.$loading.hide()
+					// 						this.$router.push('/index');
+					// 					})
+					// 					.catch(err => {});
+					// 			}
+					// 			}
+					// 		]
+					// 	};
+					// }
 				}
 			}
 			//动态设置高度
