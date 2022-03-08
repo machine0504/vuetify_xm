@@ -45,5 +45,11 @@ export default [
 		path: '/third-login-ty-mobile',
 		name: 'third-login-ty-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-ty-mobile')
-	}
+	},
+	//邢台市
+	{
+		path: '/third-login-xt-mobile',
+		name: 'third-login-xt-mobile',
+		component: () => import('@/pages/thirdLogin/third-login-xt-mobile')
+	},
 ]
