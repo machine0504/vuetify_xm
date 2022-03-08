@@ -4,7 +4,7 @@
 		<v-form ref="form_jd_ql2" lazy-validation>
 			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是'||zjrModel)">
 				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
-					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
+					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)&&ywdy.hddy.hdczqllb!='限制权'">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
@@ -505,9 +505,9 @@
 					<div class="modules-content" v-for="(ql, index) in data.jd_ql.xzq" :key="'index_jd_ql_xzq' + index">
 						<template v-if="index===0">
 							<v-card outlined>
-								<div class="del-btn-div" v-if="canEdit()">
+								<!-- <div class="del-btn-div" v-if="canEdit()">
 									<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-								</div>
+								</div> -->
 								<v-card-text class="pa-1 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -517,7 +517,7 @@
 												auto-grow 
 												label="全称" 
 												v-model="ql.zjhm" 
-												@change="qlrChange($event, 'yyq', ql)"
+												@change="qlrChange($event, 'xzq', ql)"
 												:items="xzqrOpts" 
 												itemValue="zjhm" 
 												itemText="grqch" 
@@ -874,6 +874,16 @@ export default {
 				});
 			} else if (type == 'yyq') {
 				this.yyqrOpts.forEach(val => {
+					if (val.zjhm == e) {
+						ql.grqch = val.grqch;
+						ql.zjhm = val.zjhm;
+						ql.zjlb = val.zjlb;
+						ql.lxdh = val.lxdh;
+						ql.grxh = val.grxh ? val.grxh : '';
+					}
+				});
+			} else if (type == 'xzq') {
+				this.xzqrOpts.forEach(val => {
 					if (val.zjhm == e) {
 						ql.grqch = val.grqch;
 						ql.zjhm = val.zjhm;
