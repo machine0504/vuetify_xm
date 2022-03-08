@@ -147,10 +147,9 @@
                   
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
-                        <template  v-for='yd in data.yd_gr'>
-                        <div v-if="yd.qllb=='所有权'"   :key='yd.zjhm'>
-                        <div v-for='gr in  yd.grxx' :key='gr.zjhm'>
-                        <v-row    class="pa-0 ma-0">
+                        <!-- 2022-03-08 取已登个人单位 -->
+                        <div v-for='jd in data.yd_gr'   :key='jd.zjhm'>
+                        <v-row v-for='(gr,indext) in  jd.grxx' :key="gr.zjhm+indext"    class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
                             </v-col>
@@ -171,8 +170,6 @@
                             </v-col>
                         </v-row>
                         </div>
-                        </div>
-                        </template>
                     </v-card-text>
                     </v-card>
 
@@ -182,9 +179,9 @@
                   
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
-                        <div v-for='(jd,index) in churang'  :key="jd.zjhm+index">
-                        <div v-for='gr in jd.grxx' :key='gr.zjhm'>
-                        <v-row  class="pa-0 ma-0">
+                        <div v-for='(jd,index) in data.jd_gr'  :key="jd.zjhm+index">
+                            <!-- 2022-03-08取将登个人信息就可以了 -->
+                        <v-row  v-for='(gr,indext) in  jd.grxx' :key="gr.zjhm+indext" class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
                             </v-col>
@@ -204,7 +201,6 @@
                                  <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
                             </v-col>
                         </v-row>
-                        </div>
                         </div>
                     </v-card-text>
                     </v-card>
@@ -502,12 +498,8 @@ export default {
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
-                 this.churang = []
-                this.data.jd_gr.forEach(item=>{
-                    if(item.dwlb=='有房家庭'&&item.qllb=='所有权'){
-                        this.churang.push(item)
-                    }
-                })
+                
+                
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
                     this.canEdit = false;
                 }

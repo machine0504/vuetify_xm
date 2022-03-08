@@ -293,7 +293,8 @@ export default {
 			//新增
 			qianZiScan:false,
 			grType:null,
-			signType:null
+			signType:null,
+			isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
 		};
 	},
 	async created() {
@@ -612,7 +613,7 @@ export default {
 											fn: async () => {
 												if(this.formValidateFn()){
 												//pc下签字
-													if(this.$bit.deviceType=='PC'){
+													if(this.$bit.deviceType=='PC'&&!this.isXingTai){
 														this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
@@ -656,7 +657,7 @@ export default {
 													fn: async () => {
 														if(this.formValidateFn()){
 															//pc下签字
-															if(this.$bit.deviceType=='PC'){
+															if(this.$bit.deviceType=='PC'&&!this.isXingTai){
 																this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
@@ -704,7 +705,7 @@ export default {
 													fn: async () => {
 															if(this.formValidateFn()){
 															//pc下签字
-															if(this.$bit.deviceType=='PC'){
+															if(this.$bit.deviceType=='PC'&&!this.isXingTai){
 																this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
@@ -767,7 +768,7 @@ export default {
 													await this.saveDataFn();
 													if(this.formValidateFn()){
 														//pc下签字
-														if(this.$bit.deviceType=='PC'){
+														if(this.$bit.deviceType=='PC'&&!this.isXingTai){
 															this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																this.qianZiScan=true
 																this.signType=0
