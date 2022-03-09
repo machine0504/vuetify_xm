@@ -12,7 +12,7 @@
 					<v-form ref="form" v-model="valid">
 						<v-card class="mb-5 blue lighten-5" v-for="(dwItem,i) in bussinfoItems" :key="i">
 							<v-card-text>
-								<bit-res-dw :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-dw>
+								<bit-res-dw @changedw='dwChangeFile' :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-dw>
 							</v-card-text>
 							<div >
 								<template v-if="zjlbData && zjlbData.length>0" >
@@ -75,7 +75,9 @@
 			dialog:{
 				flag:false
 			},
-			handle:""
+			handle:"",
+
+			filelist:[],
 		}),
 		created() {
 			this.$getTop()
@@ -112,16 +114,82 @@
 					this.$setAppBar("单位详情")
 				}
 			},
-			getZjlbFn(ywbh) {
+			getZjlbFn(ywbh,callback) {
 				console.log('获取证件资料1===========',ywbh);
 				this.$loading.show();
 				this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
 					console.log('获取证件资料2===========',ywbh);
+					    //缓存一个文件数组
+						this.filelist = JSON.parse(JSON.stringify(res.total))
 						this.zjlbData = res.total;
+						
 						this.$loading.hide();
+						this.fileSort()
+						this.$forceUpdate();
+						if(callback){
+							callback()
+						}
 					}).catch(async err => {
 						this.$loading.hide();
 					});
+			},
+			//根据单位类别来改变附件数组
+			dwChangeFile(e){
+				if(this.filelist.length<=0||this.zjlbData<=0){
+					return false
+				}
+				if(e=='开发企业'){
+					let obj = {}
+					let addfile = true
+                    this.zjlbData.forEach(item=>{
+						if(item.wjmc=='《房地产开发资质等级证书》'){
+                            addfile = false
+						}
+					})
+					if(addfile){
+						this.filelist.forEach(item=>{
+							if(item.wjmc=='《房地产开发资质等级证书》'){
+								obj = JSON.parse(JSON.stringify(item))
+							}
+						})
+						this.zjlbData.unshift(obj)
+						
+					}
+					this.zjlbData = this.zjlbData.filter(item=>{
+						return item.wjmc!='经纪机构备案证明'
+					})
+					this.$forceUpdate();
+				}
+			    else if(e=='经纪企业'){
+					let obj = {}
+					let addfile = true
+                    this.zjlbData.forEach(item=>{
+						if(item.wjmc=='经纪机构备案证明'){
+                            addfile = false
+						}
+					})
+					if(addfile){
+						this.filelist.forEach(item=>{
+							if(item.wjmc=='经纪机构备案证明'){
+								obj = JSON.parse(JSON.stringify(item))
+							}
+						})
+						this.zjlbData.unshift(obj)
+						
+					}
+					this.zjlbData = this.zjlbData.filter(item=>{
+						return item.wjmc!='《房地产开发资质等级证书》'
+					})
+					this.$forceUpdate();
+				}
+			    else{
+                    this.zjlbData = this.zjlbData.filter(item=>{
+						return item.wjmc!='《房地产开发资质等级证书》'&& item.wjmc!='经纪机构备案证明'
+					})
+					this.$forceUpdate();
+				}
+				
+			
 			},
 			//查询数据
 			getZdAndYw(){
@@ -218,7 +286,9 @@
                         zy_add('dw', postData).then(resp => {
                             if(resp){
                                 this.yw_obj = resp
-								this.getZjlbFn(this.yw_obj.ywbh)
+								this.getZjlbFn(this.yw_obj.ywbh,()=>{
+                                    this.dwChangeFile( this.bussinfoItems[0].dwlb)
+								})
 								//this.$router.back();
                             }
                             this.$message.success("操作成功")
@@ -280,6 +350,23 @@
 				}).catch((err) => {
 					//this.$message.error(err)
 				})
+			},
+			fileSort(){
+				let qitafile = {}
+				this.zjlbData.forEach(file=>{
+					if(file.wjmc=='其他资料（非必传资料）'){
+						qitafile = JSON.parse(JSON.stringify(file)) 
+					}
+					
+				})
+				this.zjlbData =this.zjlbData.filter(file=>{
+					return file.wjmc!='其他资料（非必传资料）'
+				})
+				if(qitafile.wjmc=='其他资料（非必传资料）'){
+					this.zjlbData.push(qitafile)
+				}
+				
+
 			},
 
 		}
