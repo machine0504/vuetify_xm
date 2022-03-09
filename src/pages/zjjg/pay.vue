@@ -798,7 +798,7 @@ export default {
 					item.zdFkyt = item.fkyt
 				}
 				if(item.fzdBqzcfs!=null&&item.fzbqzcfs!=''&&item.fzdBqzcfs!=0){
-					if(item.zdSqzcjy<item.zdBqzcfs){
+					if(item.fzdSqzcjy<item.fzdBqzcfs){
                         jinEYanZheng = true
 				    }
 					item.fzdFkyt = item.fkyt
@@ -923,7 +923,11 @@ export default {
 									str: `提交管理部门`,
 									color: '#FF9652',
 									fn: async () => {
-										
+										try{
+											await this.$http.post('/v2/business/validateCanDone',{ywxh: 18625,ywbh:this.ywbh})
+										}catch(e){
+											return false
+										}
 										this.zhuanginfo(()=>{
 											this.$loading.show()
                                             this.$api.submitData({ywxh:this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(res => {
