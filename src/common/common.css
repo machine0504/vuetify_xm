@@ -590,6 +590,41 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit_lpb_dialog{
 	height: 70% !important;
 }
+.bit_xm_dialog{
+	background-color: #fff;
+	height: 70% !important;
+}
+.bit_xm_dialog .dialog_xm_container{
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+}
+.bit_xm_dialog .dialog_xm_container .dialog_xm_tabs{
+	width: 100%;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	padding: 10px 10px 0;
+}
+.bit_xm_dialog .dialog_xm_container .dialog_xm_content{
+	width: 100%;
+	padding: 10px;
+	flex: 1;
+	overflow: hidden;
+	overflow-y: scroll;
+}
+.bit_xm_dialog .dialog_xm_container .dialog_xm_btn{
+	width: 100%;
+	height: 50px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
 /* bit-jtcy-dialog */
 .bit-jtcy-dialog.v-dialog{
 	height: 80% !important;
