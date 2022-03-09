@@ -569,7 +569,8 @@
 													date 
 													label="权利起始日期" 
 													placeholder="请选择日期" 
-													v-model="ql.qlqsrq" 
+													v-model="ql.qlqsrq"
+													:max="ql.qljsrq"
 													:rules="canEdit(ql)?formRules.NOEmpty:[]"
 												></bit-date>
 											</v-col>
