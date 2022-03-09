@@ -66,7 +66,6 @@ const storage = {
 	}
 }
 
-const provinceData = JSON.parse( storage.getItem('allXZQH'));
 
 const sm2EncryptionFn = ( str ) => {
 	
@@ -3608,26 +3607,31 @@ const returnAddressDataFn = (area)=>{
 			value:''
 		}
 	}
-	for (let province of provinceData) {
-		if(province.dicvalue == area.sheng){
-			returnAreaData.sheng.value = province.dicvalue;
-			returnAreaData.sheng.text = province.dickey;
-			for (let shi of province.shiList) {
-				if(shi.dicvalue == area.shi){
-					returnAreaData.shi.value = shi.dicvalue;
-					returnAreaData.shi.text = shi.dickey;
-					for (let qx of shi.qxList) {
-						if(qx.dicvalue == area.qx){
-							returnAreaData.qx.value = qx.dicvalue;
-							returnAreaData.qx.text = qx.dickey;
-							break;
+	try{
+		let provinceData = JSON.parse( storage.getItem('allXZQH'));
+		for (let province of provinceData) {
+			if(province.dicvalue == area.sheng){
+				returnAreaData.sheng.value = province.dicvalue;
+				returnAreaData.sheng.text = province.dickey;
+				for (let shi of province.shiList) {
+					if(shi.dicvalue == area.shi){
+						returnAreaData.shi.value = shi.dicvalue;
+						returnAreaData.shi.text = shi.dickey;
+						for (let qx of shi.qxList) {
+							if(qx.dicvalue == area.qx){
+								returnAreaData.qx.value = qx.dicvalue;
+								returnAreaData.qx.text = qx.dickey;
+								break;
+							}
 						}
+						break;
 					}
-					break;
 				}
+				break;
 			}
-			break;
 		}
+	}catch(e){
+		return returnAreaData;
 	}
 	
 	return returnAreaData;
