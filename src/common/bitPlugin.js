@@ -863,7 +863,7 @@ const pluginsFn = (versionType) => {
 							resolve(resobj)
 						})
 					}else if(resobj.code==0){
-						resobj.msg = '活体核验成功'
+						resobj.msg = '活体核验失败'
 						//9.18 人脸识别通过不通过调接口存取状态 张永胜
 						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
 							ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
