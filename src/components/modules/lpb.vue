@@ -40,7 +40,10 @@
 									<template v-if="$bit.deviceType == 'PC'&&(type === 'read'||type === 'read_history')">
 										<v-tooltip top :key="index2">
 											<template v-slot:activator="{ on, attrs }">
-												<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
+												<!-- <span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span> -->
+												<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span syq" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">
+													<span>{{ h.fh }}</span>
+												</span>
 											</template>
 											<div class="tooltip-div">
 												<template v-for="(tip, index3) in tipzdArrFn(h)">
@@ -563,6 +566,7 @@ export default {
 		}
 	}
 	.f-span {
+		position: relative;
 		display: flex;
 		flex-wrap: nowrap;
 		justify-content: center;
@@ -586,6 +590,26 @@ export default {
 		&.hselect {
 			background-color: #1976d2 !important;
 			color: #fff;
+		}
+		&.syq{
+			background-color: #ABF1CA;
+			position: relative;
+			&::after{
+				content: '';
+				background-color: red;
+			}
+		}
+		&.dyq{
+			background-color: #FFE67B;
+		}
+		&.yyq{
+			background-color:#7BB3F7;
+		}
+		&.xzq{
+			background-color: #FE9680;
+		}
+		&.wql{
+			background-color: #EAE9E8;
 		}
 	}
 	.tooltip-div {
