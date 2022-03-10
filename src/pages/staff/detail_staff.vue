@@ -478,7 +478,6 @@ export default {
 									this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
 								}
 							}
-							console.log(this.modulesData.jd_ql.syq.length);
 							if (this.ywdy.hddy.hdczqllb == '所有权' && this.modulesData.jd_ql.syq.length == 0) {
 								this.modulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy, {});
 							} else if (this.ywdy.hddy.hdczqllb == '抵押权' && this.modulesData.jd_ql.dyq.length == 0) {

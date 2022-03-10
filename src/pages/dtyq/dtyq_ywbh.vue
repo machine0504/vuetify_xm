@@ -617,6 +617,24 @@ export default {
                                 this.$message.error('附件未上传完成')
                                 return false
                             }
+                            if(this.ywdy.hddy.sjywmc=='进度勘察'){
+                                    let kancha = ''
+                                    this.tabArr.forEach(yq=>{
+                                        if(yq.yqbt=='进度'){
+                                            yq.fzxxList.forEach(fz=>{
+                                                fz.ziduanList.forEach(ziduan=>{
+                                                    if(ziduan.zdzwmc=='申请勘察时间'){
+                                                        kancha = ziduan.modelVal
+                                                    }
+                                                })
+                                            })
+                                        }
+                                    })
+                                if(!dataVa(kancha)){
+                                    this.$message.error('申请勘察时间与今日至少间隔1个工作日')
+                                    return false
+                                }
+                            }
 
                             saveInfo(this.data, this.tabArr);
                                 this.saveFn(async ()=>{
@@ -636,7 +654,7 @@ export default {
                             str: `请等待文件签署完成`,
                             color: "#FF9652",
                             fn: async () => {
-                                  this.submitFnNoSign();
+                                 
                             },
                         },
                         ]

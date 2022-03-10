@@ -78,7 +78,7 @@
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn> -->
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary">
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="detailFn(item)">
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -115,6 +115,44 @@
 				</div>
 			</div>
 		</div>
+		<!-- 弹出框 -->
+		<v-dialog v-model="dialogShow" scrollable max-width="80%" content-class="bit_xm_dialog">
+			<div class="dialog_xm_container" ref="containerRef">
+				<div class="dialog_xm_tabs">
+					<span>项目详情</span>
+				</div>
+				<div class="dialog_xm_content">
+					<v-card outlined>
+						<v-card-text class="pa-1 pb-3 pt-1">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="项目名称" v-model="dialogData.xmmc"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="省" v-model="addressData.sheng.text"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="市" v-model="addressData.shi.text"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="区县" v-model="addressData.qx.text"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="项目坐落" v-model="dialogData.xmzl"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="开发企业" v-model="dialogData.kfqy"></bit-input>
+								</v-col>
+								
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+				<div class="dialog_xm_btn">
+					<v-btn color="primary" @click="dialogCloseFn">知道了</v-btn>
+				</div>
+			</div>
+		</v-dialog>
 	</div>
 </template>
 
@@ -151,7 +189,23 @@ export default {
 			ywdy:{},
 			ywxh:'',
 			expanded:[],
-			singleExpand:true
+			singleExpand:true,
+			dialogShow:false,
+			dialogData:{},
+			addressData:{
+				sheng:{
+					text:'',
+					value:''
+				},
+				shi:{
+					text:'',
+					value:''
+				},
+				qx:{
+					text:'',
+					value:''
+				}
+			},
 		};
 	},
 	async mounted() {
@@ -320,6 +374,19 @@ export default {
 		//楼栋表
 		async viewLdbFn(item){
 			this.$bit.router.push('view_lpb',{xmmc:encodeURIComponent(item.xmmc)})
+		},
+		//详情
+		async detailFn(item){
+			await this.$http.post('/bms/search/getJsxmDetails', {jsxmxh:item.jsxmxh}).then(async res=>{
+				this.addressData =  this.$bit.returnAddressDataFn(res);
+				console.log(88855,this.addressData)
+				this.dialogData = res;
+				this.dialogShow = true;
+			})
+		},
+		//关闭dialog
+		dialogCloseFn(){
+			this.dialogShow = false;
 		}
 		
 	}

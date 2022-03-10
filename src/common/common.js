@@ -66,6 +66,7 @@ const storage = {
 	}
 }
 
+
 const sm2EncryptionFn = ( str ) => {
 	
 	/*eslint-disable*/
@@ -1252,10 +1253,9 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					sfyx: '1'
 				}
 			}
-			if(grData && (grData.grqch.indexOf('公积金管理中心')!=-1||(grData.dwinfo&&grData.dwinfo.dwlb.indexOf( '公积金' ) != -1))){
+			if(grData && ((grData.grqch&&grData.grqch.indexOf('公积金管理中心')!=-1)||(grData.dwinfo&&grData.dwinfo.dwlb.indexOf( '公积金' ) != -1))){
 				defaultQLObj.dklb='公积金贷款';
 			}
-			defaultQLObj
 			modulesData.jd_ql.dyq.push( {
 				...defaultQLObj,
 				...defaultGRObj,
@@ -1320,6 +1320,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 				...data
 			} );
 		}
+		console.log(1111)
 		return modulesData;
 	}
 }
@@ -3590,6 +3591,51 @@ const bitDateFormat = ( timestamp ) => {
 		return timestamp + '';
 	}
 }
+//根据行政区划 返回省市区县
+const returnAddressDataFn = (area)=>{
+	let returnAreaData = {
+		sheng:{
+			text:'',
+			value:''
+		},
+		shi:{
+			text:'',
+			value:''
+		},
+		qx:{
+			text:'',
+			value:''
+		}
+	}
+	try{
+		let provinceData = JSON.parse( storage.getItem('allXZQH'));
+		for (let province of provinceData) {
+			if(province.dicvalue == area.sheng){
+				returnAreaData.sheng.value = province.dicvalue;
+				returnAreaData.sheng.text = province.dickey;
+				for (let shi of province.shiList) {
+					if(shi.dicvalue == area.shi){
+						returnAreaData.shi.value = shi.dicvalue;
+						returnAreaData.shi.text = shi.dickey;
+						for (let qx of shi.qxList) {
+							if(qx.dicvalue == area.qx){
+								returnAreaData.qx.value = qx.dicvalue;
+								returnAreaData.qx.text = qx.dickey;
+								break;
+							}
+						}
+						break;
+					}
+				}
+				break;
+			}
+		}
+	}catch(e){
+		return returnAreaData;
+	}
+	
+	return returnAreaData;
+}
 const kaiqiDianZi = (ywbha,callback)=>{
 	
 	Vue.prototype.$loading.show()
@@ -3865,6 +3911,7 @@ export default {
 	canEditFn2,
 	bitDateFormat,
 	scanValidateFn,
+	returnAddressDataFn,
 	DianZiQianZi,
 	kaiqiDianZi,
 	sqzxrValidateFn

@@ -96,9 +96,9 @@
         <v-dialog class='city-box-form' v-model="zongdidaimabox" width="280" >
             <div>
                 <v-card light class="mx-auto pa-4 py-2" width="280">
-                    <div :class="{'city-search-box-show':shownew}" class='city-search-box'>
+                    <div :class="{'city-search-box-show':false}" class='city-search-box'>
 				        <input v-model="zongdidaima" placeholder='请输入宗地不动产单元号' class='city-search' type="text" />
-                        <input style="margin-top:37px" v-model="yongdiguihuaxuke" v-if='shownew' placeholder='请输入用地规划许可号' class='city-search' type="text" />
+                        <input style="margin-top:37px" v-model="yongdiguihuaxuke" v-if='false' placeholder='请输入用地规划许可号' class='city-search' type="text" />
                     </div>
                     <div class='button-box-two'>
                         
@@ -297,13 +297,13 @@ export default {
                 return false
             }
             //检测系统是否存在相同的宗地和用地规划许可证号码
-            if(this.yongdiguihuaxuke==''||this.yongdiguihuaxuke==null){
-                this.$message.error('请输入正确的用地规划许可证号码')
-                return false
-            }
+            // if(this.yongdiguihuaxuke==''||this.yongdiguihuaxuke==null){
+            //     this.$message.error('请输入正确的用地规划许可证号码')
+            //     return false
+            // }
             this.$loading.show()
             
-            let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000&permitNum='+this.yongdiguihuaxuke)
+            let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000&permitNum')
             if(!newIsFalse){
                 this.$message.error('系统中存在相同的宗地号码或用地规划许可证')
                 this.$loading.hide()()

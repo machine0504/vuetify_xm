@@ -75,7 +75,7 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary">
+					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="detailFn(item)">
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -112,6 +112,41 @@
 				</div>
 			</div>
 		</div>
+		<!-- 弹出框 -->
+		<v-dialog v-model="dialogShow" scrollable max-width="80%" content-class="bit_xm_dialog">
+			<div class="dialog_xm_container" ref="containerRef">
+				<div class="dialog_xm_tabs">
+					<span>楼栋详情</span>
+				</div>
+				<div class="dialog_xm_content">
+					<v-card outlined>
+						<v-card-text class="pa-1 pb-3 pt-1">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="幢登记单元代码" v-model="dialogData.zhdjdydm"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="楼号" v-model="dialogData.lh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="建筑结构" v-model="dialogData.jzjg"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="地上楼层" v-model="dialogData.dscs"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="地下楼层" v-model="dialogData.dxcs"></bit-input>
+								</v-col>
+								
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+				<div class="dialog_xm_btn">
+					<v-btn color="primary" @click="dialogCloseFn">知道了</v-btn>
+				</div>
+			</div>
+		</v-dialog>
 	</div>
 </template>
 
@@ -149,7 +184,9 @@ export default {
 			ywxh:'',
 			expanded:[],
 			singleExpand:true,
-			xmmc:''
+			xmmc:'',
+			dialogShow:false,
+			dialogData:{},
 		};
 	},
 	async mounted() {
@@ -583,7 +620,15 @@ export default {
 			})
 			return returnData;
 		},
-		
+		//详情
+		async detailFn(item){
+			this.dialogData = item;
+			this.dialogShow = true;
+		},
+		//关闭dialog
+		dialogCloseFn(){
+			this.dialogShow = false;
+		}
 	}
 };
 </script>
