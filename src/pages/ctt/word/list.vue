@@ -97,6 +97,7 @@
 	import Vue from 'vue';
 	export default {
 		data: () => ({
+			versionType:window.baseConfig.versionType,
 			yewuItems: [],
 			ziyuanItems: [],
 			ywdl: null,
@@ -274,11 +275,17 @@
 			},
 			//复制拷贝
 			copy(item) {
+				let wdmcc;
+				if(this.versionType.indexOf('邢台')!=-1){
+					wdmcc = "";
+				}else{
+					wdmcc = this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1?(item.wdmc.indexOf("【")!=-1?item.wdmc:'【'+item.wdmc+'】'):"";
+				}
 				this.$bit.router.push('/ctt/word/detail', {
 					ywdy: this.ywdy,
 					ywdl: this.ywdl,
 					ywxh: this.ywxh,
-					wdmc: this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1?(item.wdmc.indexOf("【")!=-1?item.wdmc:'【'+item.wdmc+'】'):"",
+					wdmc: wdmcc,
 					wdlb: this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1?item.wdlb:'',
 					copy_keyvalue: item.keyvalue
 				}, true)

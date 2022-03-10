@@ -393,7 +393,32 @@ export default {
                                 tip: `请确认以上信息,如实无误!`,
                                 btns:[{str: `请等待签章人员签章完毕`,color: '#FF9652',fn: async () =>{}}]}
                         }else if(this.qianZhangObj.status=='2'){
-                            if(!this.qianziobj.isFinish){
+                            //不需要第三方签字
+                            if(!this.qianziobj.isJumpOther){
+                                this.btnType = {
+                                    tip: `请确认以上信息,如实无误!`,
+                                    btns:[
+                                        {str: `提交管理部门`,
+                                        color: '#FF9652',
+                                        fn: async () =>{
+                                            //下载电子签章文件
+                                            this.$loading.show()
+                                            await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                                            this.$loading.show()
+                                            this.$api.submitData({
+                                            ywbh: this.$route.query.ywbh,
+                                            yijian: '同意',
+                                            ywxh: this.$route.query.ywxh
+                                            }).then(res=>{
+                                                this.$message.success('撤销业务成功')
+                                                this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+                                            })
+                                        }
+                                        }
+                                    ]
+                                }
+                            }
+                            else if(!this.qianziobj.isFinish){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
                                     btns:[
@@ -428,7 +453,7 @@ export default {
                                             yijian: '同意',
                                             ywxh: this.$route.query.ywxh
                                             }).then(res=>{
-                                                this.$message.success('房源发布成功')
+                                                this.$message.success('撤销业务成功')
                                                 this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
                                             })
                                         }
