@@ -422,7 +422,13 @@ const housesGroupFn = ( data ) => {
 		dy: [ ]
 	};
 	let dyMask = [ ],
-		cMask = [ ];
+		cMask = [ ],
+		allCount = 0,
+		syqCount = 0,
+		dyqCount = 0,
+		yyqCount = 0,
+		xzqCount = 0,
+		wqlCount = 0;
 	for ( let i = 0; i < data.length; i++ ) {
 		dyMask.push( data[ i ].dy );
 		cMask.push( data[ i ].qsc );
@@ -446,7 +452,14 @@ const housesGroupFn = ( data ) => {
 				dy: data[ k ].dy
 			}
 		}
-		zhData.dy[ index_dy ].c[ index_c ].h.push( data[ k ] )
+		let qLBlooean = returnQLBlooeanFn(data[ k ]);
+		allCount++;
+		if(qLBlooean.syq){syqCount++;}
+		if(qLBlooean.dyq){dyqCount++;}
+		if(qLBlooean.yyq){yyqCount++;}
+		if(qLBlooean.xzq){xzqCount++;}
+		if(qLBlooean.wql){wqlCount++;}
+		zhData.dy[ index_dy ].c[ index_c ].h.push( {...data[ k ],...qLBlooean} )
 	}
 	//排序 单元从小到大
 	zhData.dy.sort( ( a, b ) => {
@@ -495,10 +508,49 @@ const housesGroupFn = ( data ) => {
 			} )
 		} )
 	} )
-	console.log(753,zhData)
+	zhData.allCount = allCount;
+	zhData.syqCount = syqCount;
+	zhData.dyqCount = syqCount - dyqCount;
+	zhData.yyqCount = syqCount - yyqCount;
+	zhData.xzqCount = syqCount - xzqCount;
+	zhData.wqlCount = wqlCount;
 	return zhData;
 }
-
+//返回房屋的四大权
+const returnQLBlooeanFn = (h)=>{
+	if(h==void 0){h = {}};
+	let returnObj = {
+		wql:true,
+		syq:false,
+		dyq:false,
+		yyq:false,
+		xzq:false,
+	}
+	//所有权
+	if(h.syqInfo&&h.syqInfo.dwqch){
+		returnObj.wql = false;
+		returnObj.syq = true;
+		//抵押权
+		if(h.dyqInfo){
+			if((h.dyqInfo.dwqch==h.syqInfo.dwqch)&&(h.dyqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.dyqInfo.zjlb==h.syqInfo.zjlb)){
+				returnObj.dyq = true;
+			}
+		}
+		//用益权
+		if(h.yyqInfo){
+			if((h.yyqInfo.dwqch==h.syqInfo.dwqch)&&(h.yyqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.yyqInfo.zjlb==h.syqInfo.zjlb)){
+				returnObj.yyq = true;
+			}
+		}
+		//限制权
+		if(h.xzqInfo){
+			if((h.xzqInfo.dwqch==h.syqInfo.dwqch)&&(h.xzqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.xzqInfo.zjlb==h.syqInfo.zjlb)){
+				returnObj.xzq = true;
+			}
+		}
+	}
+	return returnObj
+}
 //7 大块
 const modulesDataFn = async ( data,hddy ) => {
 	let returnModulesData = Object.assign( {}, data );

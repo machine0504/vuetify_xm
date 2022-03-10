@@ -60,7 +60,7 @@
 				item-key="uuid"
 				hide-default-footer
 				fixed-header
-				single-expand
+				:single-expand = "singleExpand"
 				:expanded.sync="expanded"
 				disable-pagination
 				disable-filtering
@@ -295,16 +295,15 @@ export default {
 		headersFn(){
 			this.headers = [
 				{ text: '幢坐落', align: 'center', value: 'zzl' },
-				{ text: '操作', align: 'center nowrap', value: 'btns' }
+				{ text: '操作', align: 'center nowrap', value: 'btns' },
 			];
 		},
 		//switchExpandFn
 		async switchExpandFn(item){
+			console.log(item)
+			
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
-			if(item.hList&&item.hList.length>0){
-				if(!item.lpb){
-					item.lpb = this.$bit.housesGroupFn(item.hList);
-				}
+			if(item.lpb){
 				if(index!=-1){
 					this.expanded.splice(index,index>-1?1:0);
 				}else{
@@ -315,11 +314,10 @@ export default {
 						this.expanded.push(item)
 					}	
 				}
-				await this.$loading.hide();
+				console.log(222222222)
 			}else{
 				await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
 			}
-			console.log(item)
 		},
 		//搜索
 		async searchFn(){
@@ -343,6 +341,12 @@ export default {
 			//url = '/bms/search/queryJsxmInEs';
 			getListData={...this.tablePageData,...this.urlObj,...{query:this.searchData.keyWord}}
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
+				if(res.zhList&&res.zhList.length>0){
+					res.zhList.forEach(val=>{
+						val.lpb = this.$bit.housesGroupFn(val.hList);
+						delete val.hList;
+					})
+				}
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
