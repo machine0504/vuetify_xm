@@ -641,7 +641,6 @@ export default {
 		//按钮判断
 		
 		btnTypeFn(){
-		
 			if(this.ywdy.hddy.hdwzh == '首活动'){
                 if(this.grInfo.dqdwlb=='经纪企业'){
 					if(!this.showsubmit){
@@ -680,7 +679,8 @@ export default {
 							}else if(this.qianZhangObj.status=='1'){
 								this.btnType = {btns:[{str: `请等待企业签章完毕`,color: '#607d8b',fn: async () => {}}]}
 							}else if(this.qianZhangObj.status=='2'){
-								if(this.qianziobj.isFinish){
+								//不需要第三方签字的情况直接给经纪企业显示提交管理部门
+								if(!this.qianziobj.isJumpOther){
                                     this.btnType = {
 										btns:[
 											{
@@ -696,14 +696,40 @@ export default {
 													yijian: '同意',
 													ywxh: this.$route.query.ywxh
 													}).then(res=>{
-														this.$message.success('房源发布成功')
+														this.$message.success('房源委托成功')
 														this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 													})
 												}
 											}
 										]
 									}
-								}else{
+								}
+								//签字完成也显示提交管理部门页面
+								else if(this.qianziobj.isFinish){
+                                    this.btnType = {
+										btns:[
+											{
+												str: `提交管理部门`,
+												color: '#1E88E5',
+												fn: async () => {
+													//下载电子签章文件
+													this.$loading.show()
+													await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+													this.$loading.show()
+													this.$api.submitData({
+													ywbh: this.$route.query.ywbh,
+													yijian: '同意',
+													ywxh: this.$route.query.ywxh
+													}).then(res=>{
+														this.$message.success('房源委托成功')
+														this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+													})
+												}
+											}
+										]
+									}
+								}
+								else{
 									this.btnType = {
 										btns:[
 											{
@@ -740,7 +766,7 @@ export default {
 							this.btnType ={
 								btns:[
 									{
-										str: `同意,并开始电子签名签章`,
+										str: `同意协议信息`,
 										color: '#FF9652',
 										fn: async () => {
 											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
@@ -753,7 +779,7 @@ export default {
 						    }
 					}else{
 						if(this.qianZhangObj.status=='2'){
-							if(!this.qianziobj.isFinish){
+							if(!this.qianziobj.isFinish&&this.qianziobj.isJumpOther){
                                 this.btnType = {
 										btns:[
 											{
