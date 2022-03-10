@@ -200,9 +200,8 @@ router.beforeEach(async (to, from, next)=>{
 	}
 
 	if(quanxian==false){
-		// Vue.prototype.$message.error('您无相关权限')
-		// Vue.prototype.$loading.hide()
-		next();
+		Vue.prototype.$message.error('您无相关权限')
+		Vue.prototype.$loading.hide()
 	}
 	else if(to.query.tlxx_previewImg){s
 		console.log('铜陵一体机查看合同,放行')
