@@ -22,11 +22,11 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<span style="width: 0 !important;"></span>
-					<v-btn v-if='isChongQing'    class="ml-1 l0" color="error" @click="deleteyw(item)">
+					<v-btn v-if='isChongQing||isXingTai'    class="ml-1 l0" color="error" @click="deleteyw(item)">
 					退回
 					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<v-btn v-if='isChongQing||isTongLing'    class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
+					<v-btn v-if='isChongQing||isTongLing||isXingTai'    class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="qianzi(item)">
 					签章
 					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
@@ -103,6 +103,7 @@ export default {
 			listData:[],
 			isChongQing: window.baseConfig.versionType.indexOf('重庆')!=-1,
 			isTongLing: window.baseConfig.versionType.indexOf('铜陵')!=-1,
+			isXingTai: window.baseConfig.versionType.indexOf('邢台')!=-1,
 		    grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 
             allurl:'',

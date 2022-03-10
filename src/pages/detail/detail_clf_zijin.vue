@@ -586,8 +586,8 @@ export default {
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
                 //先判断是否拥有监管资金子账号 没有则显示获取按钮
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
-                    //判断签字是否完成
-                    if(!this.qianziobj.isFinish){
+                    //判断签字是否完成且判断是否需要第三方签字
+                     if(!this.qianziobj.isFinish&&this.qianziobj.isJumpOther){
                         if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                             this.btnType = {
                                 tip: `请确认以上信息,如实无误!`,

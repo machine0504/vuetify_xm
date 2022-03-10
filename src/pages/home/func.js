@@ -416,6 +416,9 @@ function spellRow(typeArray) {
 //其余临时显示图标
 function showMenu(menuarr, typeArray,roles) {
     let liarr = [];
+    if(setMenuName()){
+        menuarr.push(setMenuName())
+    }
     //都不是 则为普通成员
     if(roles&&roles[0].id!=50&&roles[0].id!=51&&roles[0].id!=52){
         liarr=typeArray
@@ -459,8 +462,14 @@ function showMenu2(typeArray,roles) {
         liarr=typeArray
     }else{
         typeArray.forEach((v) => {
-            if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('现房买卖') !== -1 || v.name.indexOf('存量房买卖') !== -1) {
-                liarr.push(v);
+            if(window.baseConfig.versionType.indexOf('宝鸡') !== -1){
+                if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('现房买卖') !== -1 || v.name.indexOf('存量房买卖') !== -1 || v.name.indexOf('存量房抵押') !== -1) {
+                    liarr.push(v);
+                }
+            }else{
+                if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('现房买卖') !== -1 || v.name.indexOf('存量房买卖') !== -1) {
+                    liarr.push(v);
+                }
             }
         });
     }
@@ -490,7 +499,6 @@ function showMenu4(typeArray,roles) {
     }else{
         typeArray.forEach((v) => {
             if (v.name.indexOf('测绘成果备案新建') !== -1 || v.name.indexOf('测绘成果备案注销') !== -1 || v.name.indexOf('幢新建') !== -1 || v.name.indexOf('户新建') !== -1 || v.name.indexOf('期转现新建') !== -1) {
-    
                     liarr.push(v);
             }
         });
@@ -727,6 +735,16 @@ function menuNum(typeArray){
         }
     })
     return arr
+}
+//从左上角移入图标到主页的方法
+function setMenuName(){
+    //1.添加存量房抵押到首页(由于其它地方此菜单名称可能有不同,所以暂没有全部添加)
+    if(window.baseConfig.versionType.indexOf('宝鸡') !== -1){
+        let name='存量房抵押'
+        return name
+    }else{
+        return false
+    }
 }
 export {
     menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting,menuNum

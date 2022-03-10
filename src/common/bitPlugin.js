@@ -863,7 +863,7 @@ const pluginsFn = (versionType) => {
 							resolve(resobj)
 						})
 					}else if(resobj.code==0){
-						resobj.msg = '活体核验成功'
+						resobj.msg = '活体核验失败'
 						//9.18 人脸识别通过不通过调接口存取状态 张永胜
 						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
 							ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
@@ -900,11 +900,6 @@ const pluginsFn = (versionType) => {
 		// }
 
 		// 保存图片到本地相册(邢台app没有分享功能,所以用保存到本地相册代替)
-		
-		/**
-		 * 合并多张图片，返回新的图片
-		 * @param {String} base64 不带头部的base64文件
-		 */
 
 		plugins.getPhoto = async (base64) => {
 			return new Promise((resolve,reject)=>{

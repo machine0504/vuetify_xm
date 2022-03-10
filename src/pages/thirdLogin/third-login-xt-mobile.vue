@@ -29,15 +29,14 @@ export default {
               await this.$store.commit('userInfo/set', res2)
               await this.$bit.router.replace('/index');
             })
-          })
-          .catch(async (err) => {
+          }).catch(async (err) => {
             await this.$loading.hide()
             await this.$confirm('获取个人信息失败,请退出重试。015HZJ', [
               { text: '知道了' },
             ])
           })
       } else {
-        this.$confirm('code不存在!', [
+        await this.$confirm('code不存在!', [
           {
             text: '知道了',
           },
