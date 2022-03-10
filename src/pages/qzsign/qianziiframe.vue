@@ -1,9 +1,9 @@
 <template>
     <div class='iframe' v-if='!isLoad'>
-        <iframe width="100%" :src='this.href' height="100%" v-if='isChongQing'>
+        <iframe width="100%" :src='this.href' height="100%" v-if='isChongQing||isXingTai'>
 
         </iframe>
-        <div  v-if='!isChongQing' class="result-area" ref="resultRef">
+        <div  v-if='!isChongQing&&!isXingTai' class="result-area" ref="resultRef">
 				<v-data-table
 				class="bit-table-2"
 				ref="bitTable2Ref"
@@ -111,6 +111,8 @@ export default {
 
             submitbox:false,
 			yjnr:"",
+
+			isXingTai: window.baseConfig.versionType.indexOf('邢台')!=-1,
         }
     },
 	beforeDestroy(){
