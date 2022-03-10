@@ -900,11 +900,6 @@ const pluginsFn = (versionType) => {
 		// }
 
 		// 保存图片到本地相册(邢台app没有分享功能,所以用保存到本地相册代替)
-		
-		/**
-		 * 合并多张图片，返回新的图片
-		 * @param {String} base64 不带头部的base64文件
-		 */
 
 		plugins.getPhoto = async (base64) => {
 			return new Promise((resolve,reject)=>{

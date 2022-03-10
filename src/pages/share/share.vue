@@ -112,8 +112,8 @@ export default {
 			image.src=img
 			image.onload=()=>{
 				var base64 = this.getBase64Image(image);
-				window.bitPlugins.getPhoto(base64.split( "," )[ 1 ]).then(res=>{
-					this.$message.success('保存成功')
+				window.bitPlugins.getPhoto(base64).then(res=>{
+					this.$message.success(res)
 				});
 			}
 		},
