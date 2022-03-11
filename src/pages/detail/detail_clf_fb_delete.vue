@@ -205,7 +205,7 @@ export default {
         await this.getYwdy()
         this.getfujian()
         this.$loading.show()
-        if(this.ywdy.hddy.hdwzh == "首活动"){
+        if(this.ywdy.hddy.hdwzh == "首活动"&&!this.isBeiHai){
             this.newQianZi(()=>{
                 this.getdata(async ()=>{
                     let yijian = await this.getConfirm()
@@ -227,6 +227,9 @@ export default {
             
         }else{
             this.getdata(async ()=>{
+                //其他城市不需要电子签名签章则直接判断流程完成
+                this.qianZhangObj.status = '2' 
+				this.qianziobj.isFinish = true
                 let yijian = await this.getConfirm()
                 this.userInfo.forEach(item=>{
                     yijian.items.forEach(itemt=>{
@@ -257,6 +260,7 @@ export default {
 
             ywbh:'',
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+            isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
 
             showTabItem:false,
 
@@ -342,7 +346,7 @@ export default {
         },
 
         
-         getYwdy() {
+        getYwdy() {
             return new Promise((reslove)=>{
                 this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
                     this.ywdy = res;
@@ -358,7 +362,6 @@ export default {
                     reslove()
                 });
             })
-             
         },
        
        
@@ -393,31 +396,7 @@ export default {
                         }else if(this.qianZhangObj.status=='1'){
                             this.btnType = {tip: `请确认以上信息,如实无误!`,btns:[{str: `请等待签章人员签章完毕`,color: '#FF9652',fn: async () =>{}}]}
                         }else if(this.qianZhangObj.status=='2'){
-                             if(!this.qianziobj.isJumpOther){
-                                this.btnType = {
-                                    tip: `请确认以上信息,如实无误!`,
-                                    btns:[
-                                        {str: `提交管理部门`,
-                                        color: '#FF9652',
-                                        fn: async () =>{
-                                            //下载电子签章文件
-                                            this.$loading.show()
-                                            await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
-                                            this.$loading.show()
-                                            this.$api.submitData({
-                                            ywbh: this.$route.query.ywbh,
-                                            yijian: '同意',
-                                            ywxh: this.$route.query.ywxh
-                                            }).then(res=>{
-                                                this.$message.success('撤销业务成功')
-                                                this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
-                                            })
-                                        }
-                                        }
-                                    ]
-                                }
-                            }
-                            else if(!this.qianziobj.isFinish){
+                            if(!this.qianziobj.isFinish){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
                                     btns:[
@@ -445,7 +424,9 @@ export default {
                                         fn: async () =>{
                                             //下载电子签章文件
                                             this.$loading.show()
-                                            await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                                            if(!this.isBeiHai){
+                                                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                                            }
                                             this.$loading.show()
                                             this.$api.submitData({
                                             ywbh: this.$route.query.ywbh,

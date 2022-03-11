@@ -421,6 +421,8 @@ export default {
 
 				qianZhangObj:{},
 				qianziobj:{},
+
+				isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
         }
     },
 	watch:{
@@ -453,7 +455,7 @@ export default {
 			await this.inttbtn()
 			
 			
-	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)){
+	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&!this.isBeiHai){
 				this.$loading.show()
                 this.newQianZi(async()=>{
 					this.$loading.show()
@@ -472,6 +474,9 @@ export default {
 				let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
 				this.$loading.show()
 				this.faren = fareninfo.fddbr
+				//如果是不需要电子签名签章的城市直接让判断位 true
+				this.qianZhangObj.status = '2' 
+				this.qianziobj.isFinish = true
 				try{
 					this.btnTypeFn()
 					this.initpdf()
@@ -482,10 +487,6 @@ export default {
 		    
 			this.getFileList()
 			this.initHT()
-			
-			
-		
-	
 		},
 	methods:{
         async close(data){
@@ -680,7 +681,7 @@ export default {
 								this.btnType = {btns:[{str: `请等待企业签章完毕`,color: '#607d8b',fn: async () => {}}]}
 							}else if(this.qianZhangObj.status=='2'){
 								//不需要第三方签字的情况直接给经纪企业显示提交管理部门
-								if(!this.qianziobj.isJumpOther){
+								if(this.qianziobj.isFinish){
                                     this.btnType = {
 										btns:[
 											{
@@ -689,32 +690,9 @@ export default {
 												fn: async () => {
 													//下载电子签章文件
 													this.$loading.show()
-													await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
-													this.$loading.show()
-													this.$api.submitData({
-													ywbh: this.$route.query.ywbh,
-													yijian: '同意',
-													ywxh: this.$route.query.ywxh
-													}).then(res=>{
-														this.$message.success('房源委托成功')
-														this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
-													})
-												}
-											}
-										]
-									}
-								}
-								//签字完成也显示提交管理部门页面
-								else if(this.qianziobj.isFinish){
-                                    this.btnType = {
-										btns:[
-											{
-												str: `提交管理部门`,
-												color: '#1E88E5',
-												fn: async () => {
-													//下载电子签章文件
-													this.$loading.show()
-													await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+													if(!this.isBeiHai){
+														await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+													}
 													this.$loading.show()
 													this.$api.submitData({
 													ywbh: this.$route.query.ywbh,
@@ -779,7 +757,7 @@ export default {
 						    }
 					}else{
 						if(this.qianZhangObj.status=='2'){
-							if(!this.qianziobj.isFinish&&this.qianziobj.isJumpOther){
+							if(!this.qianziobj.isFinish){
                                 this.btnType = {
 										btns:[
 											{
