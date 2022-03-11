@@ -608,9 +608,7 @@ export default {
 		},
 		//扫描二维码
 		fnScan() {
-			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitScan().then(url => {
-				
 				let urlObj = this.$bit.transformUrlToObj(url.result);
 				let chongqing = window.baseConfig.versionType.indexOf('重庆')!=-1 
 					if(urlObj.SXBM){
@@ -643,6 +641,7 @@ export default {
 						}	
 					}else if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
+							alert(111)
 							this.$bit.router.push(url.result.split('bitscan')[1]);
 						} else {
 							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
@@ -657,6 +656,7 @@ export default {
 						this.$confirm(url.result, [{ text: '好的' }]);
 					}
 				}).catch(err => {
+					alert(222)
 					this.$message.error(err);
 				});
 		},
