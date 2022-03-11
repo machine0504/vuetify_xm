@@ -111,6 +111,12 @@
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
+						<template v-if="item.hdmc == '申请'&&item.llywmc.indexOf('房源委托')>=0&&item.llywmc.indexOf('房源发布')>=0&&item.ywbh.length==13&&item.xgrqc==grInfo.grqch&&item.xgrzjhm==grInfo.zjhm">
+							<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
+								删除
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
 					</template>
 					<v-btn v-if='item.ywbh.length==13' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goProcessFn(item)">
 						进度
