@@ -877,7 +877,7 @@ const pluginsFn = (versionType) => {
 					}
 				})
 			})
-		}
+		};
 		//扫码
 		plugins.bitScan = async () => {
 			return new Promise((resolve,reject)=>{
@@ -887,13 +887,13 @@ const pluginsFn = (versionType) => {
 				// 	}
 				// 	resolve(url)
 				// })
-				Vue.prototype.$bridge.callhandler("getCopyToClipboard",{text:'邢台云TT'})
+				// Vue.prototype.$bridge.callhandler("getCopyToClipboard",{text:'邢台云TT'})
 				let url = {
 					result: 'http://yth.bit-service.com:30760/download/html/index.html?scheme_param=bitscan/user/joinunit?dwid=123461217&dwqch=邢台测试资规'
 				}
 				resolve(url)
 			})
-		}
+		};
 		//上传图片(由于不支持相册多选 暂用H5上传)
 		// plugins.uploadFile = async () => {
 		// 	return new Promise((resolve,reject)=>{
@@ -903,9 +903,7 @@ const pluginsFn = (versionType) => {
 		// 		})
 		// 	})
 		// }
-
 		// 保存图片到本地相册(邢台app没有分享功能,所以用保存到本地相册代替)
-
 		plugins.getPhoto = async (base64) => {
 			return new Promise((resolve,reject)=>{
 				Vue.prototype.$bridge.callhandler("getSaveToAlbum",{imageurl:base64},(data) => {
