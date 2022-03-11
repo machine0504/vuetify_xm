@@ -454,11 +454,11 @@ const housesGroupFn = ( data ) => {
 		}
 		let qLBlooean = returnQLBlooeanFn(data[ k ]);
 		allCount++;
-		if(qLBlooean.syq){syqCount++;}
-		if(qLBlooean.dyq){dyqCount++;}
-		if(qLBlooean.yyq){yyqCount++;}
-		if(qLBlooean.xzq){xzqCount++;}
-		if(qLBlooean.wql){wqlCount++;}
+		if(qLBlooean.syq1){syqCount++;}
+		if(qLBlooean.dyq1){dyqCount++;}
+		if(qLBlooean.yyq1){yyqCount++;}
+		if(qLBlooean.xzq1){xzqCount++;}
+		if(qLBlooean.wql1){wqlCount++;}
 		zhData.dy[ index_dy ].c[ index_c ].h.push( {...data[ k ],...qLBlooean} )
 	}
 	//排序 单元从小到大
@@ -520,32 +520,32 @@ const housesGroupFn = ( data ) => {
 const returnQLBlooeanFn = (h)=>{
 	if(h==void 0){h = {}};
 	let returnObj = {
-		wql:true,
-		syq:false,
-		dyq:false,
-		yyq:false,
-		xzq:false,
+		wql1:true,
+		syq1:false,
+		dyq1:false,
+		yyq1:false,
+		xzq1:false,
 	}
 	//所有权
 	if(h.syqInfo&&h.syqInfo.dwqch){
-		returnObj.wql = false;
-		returnObj.syq = true;
+		returnObj.wql1 = false;
+		returnObj.syq1 = true;
 		//抵押权
 		if(h.dyqInfo){
 			if((h.dyqInfo.dwqch==h.syqInfo.dwqch)&&(h.dyqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.dyqInfo.zjlb==h.syqInfo.zjlb)){
-				returnObj.dyq = true;
+				returnObj.dyq1 = true;
 			}
 		}
 		//用益权
 		if(h.yyqInfo){
 			if((h.yyqInfo.dwqch==h.syqInfo.dwqch)&&(h.yyqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.yyqInfo.zjlb==h.syqInfo.zjlb)){
-				returnObj.yyq = true;
+				returnObj.yyq1 = true;
 			}
 		}
 		//限制权
 		if(h.xzqInfo){
 			if((h.xzqInfo.dwqch==h.syqInfo.dwqch)&&(h.xzqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.xzqInfo.zjlb==h.syqInfo.zjlb)){
-				returnObj.xzq = true;
+				returnObj.xzq1 = true;
 			}
 		}
 	}

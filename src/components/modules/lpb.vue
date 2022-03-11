@@ -74,10 +74,10 @@
 													</span>
 												</template>
 												<template v-if="type === 'read_history'">
-													<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1',wql:h.wql,syq:h.syq }" @click="hClickFn(h)">
-														<span v-if="h.syq&&!h.dyq" class="dyq"></span>
-														<span v-if="h.syq&&!h.yyq" class="yyq"></span>
-														<span v-if="h.syq&&!h.xzq" class="xzq"></span>
+													<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1',wql:h.wql1,syq:h.syq1 }" @click="hClickFn(h)">
+														<span v-if="h.syq1&&!h.dyq1" class="dyq"></span>
+														<span v-if="h.syq1&&!h.yyq1" class="yyq"></span>
+														<span v-if="h.syq1&&!h.xzq1" class="xzq"></span>
 														<span class="f">{{ h.fh }}</span>
 													</span>
 												</template>
@@ -276,6 +276,7 @@ export default {
 		};
 	},
 	async mounted() {
+		console.log(888999,this.data)
 		let timer = setTimeout(async () => {
 			clearTimeout(timer);
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;
