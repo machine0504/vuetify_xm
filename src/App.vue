@@ -641,7 +641,6 @@ export default {
 						}	
 					}else if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
-							alert(111)
 							this.$bit.router.push(url.result.split('bitscan')[1]);
 						} else {
 							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
@@ -656,7 +655,6 @@ export default {
 						this.$confirm(url.result, [{ text: '好的' }]);
 					}
 				}).catch(err => {
-					alert(222)
 					this.$message.error(err);
 				});
 		},
