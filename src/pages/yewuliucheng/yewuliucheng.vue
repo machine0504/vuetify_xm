@@ -578,6 +578,7 @@
 			return false
 		}
 		if(this.ywxh=='21517'){
+			this.$api.queryhtpage({ywbh:item.ywbh})
 			this.showsubmitJD = true
 			return false
 		}

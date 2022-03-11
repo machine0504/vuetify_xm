@@ -183,7 +183,7 @@
             },
             goDetail(item){
                 this.$loading.show()
-                this.$router.push(`/detail_clf_fb?ywbh='${item.ywbh}&ywxh=80030`)
+                this.$router.push(`/detail_clf_fb?ywbh=${item.ywbh}&ywxh=80030`)
             },
 		
 			
