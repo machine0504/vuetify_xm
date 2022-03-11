@@ -1064,6 +1064,8 @@ export default {
 							//目前 只有限制有多选
 							if(this.ywdy.hddy.sjywmc.indexOf('注销') != -1){
 								await this.createZXYWFn();
+							}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+								await this.createXZYWFn();
 							}
 						}
 					}]
@@ -1169,6 +1171,47 @@ export default {
 					}else{
 						url = '/zxyw/business/house/info';
 					} 
+				}else{
+					url= '/businesslpb/getHouseDetail';
+				}
+				await this.$http.post(url,data,{bitload:false}).then(async res=>{
+					let indexModulesData = await this.$bit.modulesDataFn(res);
+					indexModulesData.ywxh = this.ywxh;
+					indexModulesData.businessinfo.wqxtywzt = this.checkedArr[0].ywxl?this.checkedArr[0].ywxl:'';
+					if(this.paramData.ywxlxh){
+						indexModulesData.hd.ywxlxh = this.paramData.ywxlxh;
+						indexModulesData.hd.ywxlxhAbled = false;
+					}else{
+						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+					}
+					indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
+					indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
+					//加入多个房子
+					indexModulesData.yd_f.zhlist[0].hlist = this.checkedArr;
+					//初始化快递信息
+					indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+					//生成业务
+					await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res=>{
+						await this.$loading.hide();
+						await this.$message.success('业务创建成功!');
+						await this.$bit.router.replace('/detail_staff',{ywbh:res,ywxh:this.ywxh});
+					})
+				})
+			}else{
+				await this.$message.warning('请先选择房屋!')
+			}
+		},
+		////限制生成业务
+		async createXZYWFn(){
+			//多房生成业务
+			//取第一个去查相关信息
+			if(this.checkedArr.length>0){
+				await this.$loading.show();
+				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+				let url;
+				if(this.checkedArr[0].ywxl&&(this.checkedArr[0].ywxl.indexOf('已认购')!=-1||this.checkedArr[0].ywxl.indexOf('已网签')!=-1||this.checkedArr[0].ywxl.indexOf('已备案')!=-1)){
+					//半路上车
+					url = '/businesslpb/getblscqyxx';
 				}else{
 					url= '/businesslpb/getHouseDetail';
 				}

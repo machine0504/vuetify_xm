@@ -3,6 +3,34 @@
 		<div class="lpb-tool">
 			<div class="tip-div">
 				<span>{{ tip }}</span>
+				<template v-if="$bit.deviceType == 'PC'&&type === 'read_history'">
+					<!-- 颜色表 -->
+					<div class="color-div">
+						<div class="color-div-item" style="margin-right: 30px;">
+							<span>全部({{data.allCount}})</span>
+						</div>
+						<div class="color-div-item">
+							<span>所有权({{data.syqCount}})</span>
+							<span class="color-div-item-span syq"></span>
+						</div>
+						<div class="color-div-item">
+							<span>抵押权({{data.dyqCount}})</span>
+							<span class="color-div-item-span dyq"></span>
+						</div>
+						<div class="color-div-item">
+							<span>用益权({{data.yyqCount}})</span>
+							<span class="color-div-item-span yyq"></span>
+						</div>
+						<div class="color-div-item">
+							<span>限制权({{data.xzqCount}})</span>
+							<span class="color-div-item-span xzq"></span>
+						</div>
+						<div class="color-div-item">
+							<span>无权利({{data.wqlCount}})</span>
+							<span class="color-div-item-span wql"></span>
+						</div>
+					</div>
+				</template>
 			</div>
 			<div class="switch-div">
 				<template v-if="type === 'select'">
@@ -40,7 +68,20 @@
 									<template v-if="$bit.deviceType == 'PC'&&(type === 'read'||type === 'read_history')">
 										<v-tooltip top :key="index2">
 											<template v-slot:activator="{ on, attrs }">
-												<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
+												<template v-if="type === 'read'">
+													<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1'}" @click="hClickFn(h)">
+														<span class="f">{{ h.fh }}</span>
+													</span>
+												</template>
+												<template v-if="type === 'read_history'">
+													<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1',wql:h.wql1,syq:h.syq1 }" @click="hClickFn(h)">
+														<span v-if="h.syq1&&!h.dyq1" class="dyq"></span>
+														<span v-if="h.syq1&&!h.yyq1" class="yyq"></span>
+														<span v-if="h.syq1&&!h.xzq1" class="xzq"></span>
+														<span class="f">{{ h.fh }}</span>
+													</span>
+												</template>
+												
 											</template>
 											<div class="tooltip-div">
 												<template v-for="(tip, index3) in tipzdArrFn(h)">
@@ -202,7 +243,7 @@ export default {
 			hMaxW:0,
 			hMaxNo:0,
 			tab:'tab_info',
-			show: false,
+			show: true,
 			dialogData: {
 				show: false,
 				data: [],
@@ -234,9 +275,8 @@ export default {
 			]
 		};
 	},
-	mounted() {
-		this.show = true;
-		console.log(this.data)
+	async mounted() {
+		console.log(888999,this.data)
 		let timer = setTimeout(async () => {
 			clearTimeout(timer);
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;
@@ -245,7 +285,7 @@ export default {
 					this.hMaxW  = h.offsetWidth+20;
 				}
 			})
-		}, 0);
+		}, 10);
 	},
 	methods: {
 		swipeFn(e) {
@@ -563,12 +603,14 @@ export default {
 		}
 	}
 	.f-span {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-wrap: nowrap;
 		justify-content: center;
 		align-items: center;
 		white-space: nowrap;
-		letter-spacing: 1px;
+		letter-spacing: 0.5px;
 		height: 40px;
 		padding: 0 22px;
 		border-radius: 10px;
@@ -586,6 +628,48 @@ export default {
 		&.hselect {
 			background-color: #1976d2 !important;
 			color: #fff;
+		}
+		&.syq{
+			background-color: #ABF1CA;
+			position: relative;
+			&::after{
+				content: '';
+				background-color: red;
+			}
+		}
+		&.wql{
+			background-color: #EAE9E8;
+		}
+		.f{
+			position: relative;
+			z-index: 3;
+		}
+		.dyq{
+			position: absolute;
+			top: 0;
+			right: 0;
+			width: 50%;
+			height: 50%;
+			z-index: 2;
+			background-color: #FFE67B;
+		}
+		.yyq{
+			position: absolute;
+			bottom: 0;
+			right: 0;
+			width: 50%;
+			height: 50%;
+			z-index: 2;
+			background-color:#7BB3F7;
+		}
+		.xzq{
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			width: 50%;
+			height: 50%;
+			z-index: 2;
+			background-color: #FE9680;
 		}
 	}
 	.tooltip-div {
@@ -611,5 +695,41 @@ export default {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+}
+.color-div{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	.color-div-item{
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		margin-right: 25px;
+		span{
+			white-space: nowrap;
+		}
+		.color-div-item-span{
+			margin-left: 7px;
+			display: inline-block;
+			width: 60px;
+			height: 30px;
+			border-radius: 5px;
+			&.syq{
+				background-color: #ABF1CA;
+			}
+			&.dyq{
+				background-color: #FFE67B;
+			}
+			&.yyq{
+				background-color:#7BB3F7;
+			}
+			&.xzq{
+				background-color: #FE9680;
+			}
+			&.wql{
+				background-color: #eae9e8;
+			}
+		}
+	}
 }
 </style>

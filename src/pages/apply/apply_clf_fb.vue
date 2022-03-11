@@ -151,8 +151,16 @@
 												 <bit-select
 													required
 													label="争议解决方式"
-													:items="zhengyi" v-model='saveObj.jd_ql.syq[0].yjnr'  item-text="text" item-value="value"
+													:items="zhengyi" v-model='yjnr'  item-text="text" item-value="value"
 												></bit-select>
+											</v-col>
+											<v-col v-if="yjnr=='其他'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-input
+													required
+													label="争议解决方式补充"
+												 :rules="formRules.NOEmpty"
+												 v-model='bcyjnr'
+												></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -232,7 +240,13 @@ export default {
 				},{
 					text:'向法院提起诉讼',
 					value:'向法院提起诉讼'
-				}]
+				},{
+					text:'其他',
+					value:'其他'
+				}
+				],
+				bcyjnr:'',
+				yjnr:''
 
 				
         }
@@ -268,6 +282,18 @@ export default {
 								yjnr:null,
 						    })
 					  }
+					if(this.saveObj.jd_ql.syq[0].yjnr!='向法院提起诉讼'&&
+					    this.saveObj.jd_ql.syq[0].yjnr!='向仲裁委员会申请仲裁'&&
+						this.saveObj.jd_ql.syq[0].yjnr!=''&&
+						this.saveObj.jd_ql.syq[0].yjnr!=null&&
+						this.saveObj.jd_ql.syq[0].yjnr!=undefined
+					){
+						this.yjnr = '其他'  
+						this.bcyjnr = this.saveObj.jd_ql.syq[0].yjnr
+					}else{
+                        this.yjnr = this.saveObj.jd_ql.syq[0].yjnr
+						this.bcyjnr = ''
+					}
 					  try{
                         this.qiye = this.saveObj.zjr[0].dwxx
                         this.jingjiren  = this.saveObj.zjr[0]
@@ -318,7 +344,14 @@ export default {
 							str: `保存`,
 							color: '#FF9652',
 							fn: async () => {
-                               if(this.$refs.submitform.validate()){
+								if(this.$refs.submitform.validate()){
+									if(this.yjnr == '其他'){
+										  
+										this.saveObj.jd_ql.syq[0].yjnr = this.bcyjnr
+									}else{
+										 this.saveObj.jd_ql.syq[0].yjnr =  this.yjnr 
+									
+									}
 								   this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 									   await this.initYw()  
 									   this.$message.success('保存信息成功')
@@ -334,9 +367,15 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 							if(this.$refs.submitform.validate()){
+								if(this.yjnr == '其他'){
+									this.saveObj.jd_ql.syq[0].yjnr = this.bcyjnr
+								}else{
+										this.saveObj.jd_ql.syq[0].yjnr =  this.yjnr 
+								
+								}
 								 this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 										let shareConfig={
-											config1: `中介人${ this.grInfo.grqch}邀请您授权房源发布:`,
+											config1: `经纪人${ this.grInfo.grqch}邀请您授权房源发布:`,
 											config2: '房源委托',
 											config11: '业务编号:',
 											config22: this.ywbh,

@@ -203,6 +203,7 @@ let hdItems = [
     {name: '询问人', id: 'hd#xwr'},
 
 	{name: '注销原因', id: 'hd#zxyy'},
+	{name: '政府询问人', id: 'hd#govxwr'},
     {name: '买卖合同号', id: 'hd#mmhth'},
     {name: '买卖合同二维码', id: 'hd#mmhtewm'},
     {name: '买卖合同二维码(隐藏)', id: 'hd#mmhtewm_yc'},

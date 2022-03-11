@@ -69,10 +69,10 @@
 		},
 		methods: {
 			reset() {
-				this.$refs.form_ycclf.reset();
+				this.$refs.form_xtcns.reset();
 			},
 			validate() {
-				return this.$refs.form_ycclf.validate();
+				return this.$refs.form_xtcns.validate();
 			},
 			ywdyChange() {
 				if (this.htnr.ywdy.ycsjz != "" && this.htnr.ywdy.ycsjz != "无") {
