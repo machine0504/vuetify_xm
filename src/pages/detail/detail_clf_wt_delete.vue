@@ -285,7 +285,7 @@ export default {
 
             showsubmit:false,
 
-            qianzhangobj:{},
+            qianZhangObj:{},
             qianziobj:{},
 
            
