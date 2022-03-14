@@ -142,7 +142,7 @@
                     </v-card> -->
 
                     <div class="bit-title">
-                        <bit-title title="出让方"></bit-title>
+                        <bit-title title="卖方"></bit-title>
                     </div>
                   
                     <v-card outlined>
@@ -174,7 +174,7 @@
                     </v-card>
 
                      <div class="bit-title">
-                        <bit-title title="受让方"></bit-title>
+                        <bit-title title="买方"></bit-title>
                     </div>
                   
                     <v-card outlined>
@@ -217,17 +217,16 @@
                     <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row v-if='data.zjjg.jgxx&&data.zjjg.ydzhxx&&data.zjjg.jdzhxx' class="pa-0 ma-0">
-                            
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select
-                                    :disabled='!canEdit'
-                                    label="托管银行" 
-                                    v-model="data.zjjg.jgxx.dwxh"
-                                    :items="jgyhData"
-                                    itemText="dwqch"
-                                    itemValue="dwxh"
-                                    noDefault
-                                ></bit-select>
+                                <v-autocomplete
+                                :items="yinhangarr"
+                                dense
+                                chips
+                                no-data-text='搜索不到相关数据'
+                                label="托管银行" 
+                                :disabled='!canEdit'
+                                v-model="data.zjjg.jgxx.dwxh"
+                            ></v-autocomplete>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input
@@ -268,42 +267,42 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                    :disabled='!canEdit'
-                                    label='转出方开户名称'
+                                    label='卖方开户名称'
                                     v-model="data.zjjg.ydzhxx.grqch"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='转出方开户银行'
+                                    label='卖方开户银行'
                                     v-model="data.zjjg.ydzhxx.khyh"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='转出方银行账号'
+                                    label='卖方银行账号'
                                     v-model="data.zjjg.ydzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='转入方开户名称'
+                                    label='买方开户名称'
                                     v-model="data.zjjg.jdzhxx.grqch"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='转入方开户银行'
+                                    label='买方开户银行'
                                     v-model="data.zjjg.jdzhxx.khyh"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='转入方银行账号'
+                                    label='买方银行账号'
                                     v-model="data.zjjg.jdzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
@@ -491,7 +490,8 @@ export default {
             qzh:'',
 
             lsShow:false,
-            jyzjls:[]
+            jyzjls:[],
+            yinhangArrtext:[]
         }
     },
     methods:{
@@ -533,6 +533,10 @@ export default {
 		getDwListByDwlb(){
 			 this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
 				this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
+                this.yinhangArrtext = []
+                this.jgyhData.forEach(item=>{
+                    this.yinhangArrtext.push(item.dwqch)
+                })
 			})
 		},
         getfujian(){

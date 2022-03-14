@@ -58,7 +58,7 @@
 										<template v-for='item in userInfo' >
 										<v-row class="pa-0 ma-0" :key='item.zjhm' >
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="角色" v-model='item.grlb'></bit-input>
+												<bit-input disabled auto-grow label="角色" v-model='jsstring'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="姓名" v-model='item.grqch'></bit-input>
@@ -423,6 +423,8 @@ export default {
 				qianziobj:{},
 
 				isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
+
+				jsstring:"卖方"
         }
     },
 	watch:{
