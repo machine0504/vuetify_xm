@@ -60,7 +60,7 @@ import isapp from './common/isapp'
 Vue.prototype.$app = isapp
 
 //引入邢台js桥接
-import Bridge from './common/ssztopen'
+import Bridge from '../public/jsSDK/ssztopen'
 Vue.prototype.$bridge = Bridge
 
 //引入confirm组件
