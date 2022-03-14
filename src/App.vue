@@ -214,6 +214,7 @@ export default {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 		isChongQing:window.baseConfig.versionType.indexOf('重庆')!=-1,
+		isBeiHai:window.baseConfig.versionType.indexOf('北海')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
@@ -625,6 +626,7 @@ export default {
 				window.bitPlugins.bitScan().then(url => {
 					let urlObj = this.$bit.transformUrlToObj(url.result);
 					let chongqing = window.baseConfig.versionType.indexOf('重庆')!=-1 
+					let beihai = window.baseConfig.versionType.indexOf('北海')!=-1 
 						if(urlObj.SXBM){
 							//连云港 事项编码：SXBM 目前取值 LYGSXD 
 							//调用方法  人脸识别 plugins.bitKyc
@@ -662,7 +664,7 @@ export default {
 							}
 						} 
 						//这里添加重庆二维码扫描识别
-						else if(url.result.indexOf('http') != -1&&chongqing&&url.result.indexOf('/ii/#') != -1){
+						else if(url.result.indexOf('http') != -1&&(chongqing||beihai)&&url.result.indexOf('/ii/#') != -1){
 							this.$bit.router.push(url.result.split('/ii/#')[1])
 						}
 						else {
@@ -762,7 +764,7 @@ export default {
 							if(res.decodeStr.indexOf('bitscan') != -1){
 								that.$router.replace((decodeURIComponent(res.decodeStr)).split('bitscan')[1])
 							}else{
-                                if(that.isChongQing){
+                                if(that.isChongQing||that.isBeiHai){
 									that.$bit.router.replace(res.decodeStr.split('/ii/#')[1])
 								}
 							}
