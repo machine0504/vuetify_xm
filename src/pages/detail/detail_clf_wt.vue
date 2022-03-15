@@ -618,8 +618,17 @@ export default {
 				if(window.baseConfig.versionType.indexOf('重庆')>=0){
 					wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
 				}
-				 if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
+				else if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
                     wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+
+				}else if(window.baseConfig.versionType.indexOf('北海')>=0){
+                    wxtext = 'http://180.142.131.11:30003/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+
+				}else if(window.baseConfig.versionType.indexOf('北海测试')>=0){
+                    wxtext = 'http://180.142.131.11:30003/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+				}
+				else {
+					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
 				}
 				let codeUrl = encodeURIComponent(wxtext);
 			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
