@@ -320,21 +320,26 @@ export default {
 			}else{
 				await this.$loading.show();
 				await this.$http.post("/businesslpb/getlpb", {ywxh:this.urlObj.ywxh,...item,xmmc:item.xmmc,grqch:item.dwqch,zjhm:item.dwzjhm,dqdwlb:'开发企业'},{bitload:false}).then(async res=>{
-					item.lpb = this.$bit.housesGroupFn(res.lpb);
-					if(index!=-1){
-						this.expanded.splice(index,index>-1?1:0);
-					}else{
-						if(this.singleExpand){
-							this.expanded = [];
-							this.expanded.push(item);
+					if(res.lpb){
+						item.lpb = this.$bit.housesGroupFn(res.lpb);
+						if(index!=-1){
+							this.expanded.splice(index,index>-1?1:0);
 						}else{
-							this.expanded.push(item)
-						}	
-					}
-					await this.$loading.hide();
+							if(this.singleExpand){
+								this.expanded = [];
+								this.expanded.push(item);
+							}else{
+								this.expanded.push(item)
+							}	
+						}
+						await this.$loading.hide();
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('未查询到该幢下户信息!',[{text:'知道了'}])
+					}	
 				}).catch(async err=>{
 					await this.$loading.hide();
-					await this.$confirm('该幢下还未建户信息,请先建户!3',[{text:'知道了'}])
+					await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
 				})
 			}
 		},
