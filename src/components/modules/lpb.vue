@@ -190,6 +190,13 @@
 									disable-filtering
 									disable-sort
 								>
+								<!-- 未获取到或匹配到数据 -->
+								<template v-slot:no-data>
+									<bit-empty tip=""></bit-empty>
+								</template>
+								<template v-slot:no-results>
+									<bit-empty tip=""></bit-empty>
+								</template>
 								</v-data-table>
 							</v-tab-item>
 						</template>
@@ -276,7 +283,6 @@ export default {
 		};
 	},
 	async mounted() {
-		console.log(888999,this.data)
 		let timer = setTimeout(async () => {
 			clearTimeout(timer);
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;
@@ -463,17 +469,13 @@ export default {
 		async getHInfoAndHistoryFn(h){
 			await this.$loading.show();
 			await this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + h.hdjdydm,{bitload:false}), this.$http.post("/businesslpb/getfwqyxx", { fbm: h.fbm, hxh: h.hxh ,dwxh:'000'},{bitload:false})]).then(async res => {
-			  console.log(res)
 				await this.$loading.hide();
 				this.dialogInfoHistory.history = res[0].reverse();
 				this.dialogInfoHistory.info = this.tipzdArrFn(h);
 				this.dialogInfoHistory.show = true;
 				setTimeout(async()=>{
-					console.log(this.$refs.containerRef,this.$refs.containerRef.offsetHeight)
 					this.$refs.tableRef.$el.querySelector('.v-data-table__wrapper').style.height = (this.$refs.containerRef.offsetHeight - 107) + 'px';
-				},0)
-				
-				
+				},0)	
 			})
 		}
 	}
