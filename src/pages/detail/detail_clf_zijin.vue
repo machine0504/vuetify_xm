@@ -218,15 +218,25 @@
                     <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row v-if='data.zjjg.jgxx&&data.zjjg.ydzhxx&&data.zjjg.jdzhxx' class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <v-autocomplete
-                                :items="yinhangarr"
+                                <!-- <v-autocomplete
+                                :items="yinhangArrtext"
                                 dense
                                 chips
                                 no-data-text='搜索不到相关数据'
                                 label="托管银行" 
                                 :disabled='!canEdit'
-                                v-model="data.zjjg.jgxx.dwxh"
-                            ></v-autocomplete>
+                                v-model="data.zjjg.jgxx.dwqch"
+                            ></v-autocomplete> -->
+                            <bit-autocomplete
+                                 :disabled='!canEdit'
+                                label="托管银行"
+                                placeholder='请输入托管银行'
+                                auto-grow
+                                v-model="data.zjjg.jgxx.dwqch"
+                                :items="jgyhData"
+                                itemText="dwqch"
+                                itemValue="dwqch"
+                                ></bit-autocomplete>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input
