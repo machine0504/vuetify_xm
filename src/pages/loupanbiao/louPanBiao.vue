@@ -192,28 +192,28 @@
                     {{fwqyxxData.syqjd[0].htsxrq}}
                   </v-col>
                 </v-row>
-                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                <v-row v-if="fwqyxxData.xzqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                   <v-col cols="5" class="text-left">
                     查封类型：
                   </v-col>
                   <v-col cols="7" class="text-right">
-                    {{fwqyxxData.xzqqjd[0].ywxl}}
+                    {{fwqyxxData.xzqjd[0].ywxl}}
                   </v-col>
                 </v-row>
-                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                <v-row v-if="fwqyxxData.xzqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                   <v-col cols="5" class="text-left">
                     查封原因：
                   </v-col>
                   <v-col cols="7" class="text-right">
-                    {{fwqyxxData.xzqqjd[0].wqqk}}
+                    {{fwqyxxData.xzqjd[0].wqqk}}
                   </v-col>
                 </v-row>
-                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                <v-row v-if="fwqyxxData.xzqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                   <v-col cols="5" class="text-left">
                     查封时间：
                   </v-col>
                   <v-col cols="7" class="text-right">
-                    {{fwqyxxData.xzqqjd[0].htsxrq}}
+                    {{fwqyxxData.xzqjd[0].htsxrq}}
                   </v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -347,7 +347,7 @@ export default {
       fwqyxxData: {
         syqjd: [],
         ywxl: "",
-        xzqqjd: []
+        xzqjd: []
       },
       nameExit,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
