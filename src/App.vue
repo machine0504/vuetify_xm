@@ -214,6 +214,7 @@ export default {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 		isChongQing:window.baseConfig.versionType.indexOf('重庆')!=-1,
+		isBeiHai:window.baseConfig.versionType.indexOf('北海')!=-1,
 		hiddenLoad:false,
 			//导航抽屉
 	  drawer:false,
@@ -608,55 +609,71 @@ export default {
 		},
 		//扫描二维码
 		fnScan() {
-			window.bitPlugins.bitScan().then(url => {
-				let urlObj = this.$bit.transformUrlToObj(url.result);
-				let chongqing = window.baseConfig.versionType.indexOf('重庆')!=-1 
-					if(urlObj.SXBM){
-						//连云港 事项编码：SXBM 目前取值 LYGSXD 
-						//调用方法  人脸识别 plugins.bitKyc
-						if(urlObj.SXBM=='LYGSXD'){
-							window.bitPlugins.bitKyc({grqch:urlObj.XM,zjhm:urlObj.ZJHM}).then(async res=>{
-								await this.$loading.show();
-								await this.$api.postAdi('yth-sdx-rlsb-post',{
-									...urlObj,
-									RXZP:res.cameraImage,
-									SBJG:1
-								}).then(async res1=>{
-									await this.$loading.hide();
-									await this.$confirm('识别成功!',[{text:'知道了'}]);
-								})
-							}).catch(async err=>{
-								await this.$loading.show();
-								await this.$api.postAdi('yth-sdx-rlsb-post',{
-									...urlObj,
-									RXZP:err.cameraImage?err.cameraImage:'0',
-									SBJG:0
-								}).then(async res1=>{
-									await this.$loading.hide();
-									await this.$confirm(err.msg,[{text:'知道了'}]);
-								})
-							})
-						}else{
-							this.$confirm(`二维码无效!${url.result}`, [{ text: '知道了' }]);
-						}	
-					}else if (url.result.indexOf('bitscan') != -1) {
+			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && !window.cordova ){
+				this.$bridge.callhandler("getScan",{},(data) => {
+					if(data.indexOf('bitscan') != -1){
 						if (this.$route.path == '/index') {
-							this.$bit.router.push(url.result.split('bitscan')[1]);
+							this.$bit.router.push(data.split('bitscan')[1]);
 						} else {
-							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
+							this.$bit.storage.setItem('_topath', data.split('bitscan')[1]);
 							this.$bit.router.replace('/index');
 						}
-					} 
-					//这里添加重庆二维码扫描识别
-					else if(url.result.indexOf('http') != -1&&chongqing&&url.result.indexOf('/ii/#') != -1){
-						this.$bit.router.push(url.result.split('/ii/#')[1])
+					}else{
+						this.$confirm(data, [{ text: '好的' }]);
 					}
-					else {
-						this.$confirm(url.result, [{ text: '好的' }]);
-					}
-				}).catch(err => {
-					this.$message.error(err);
+				})
+			}else{
+				window.bitPlugins.bitScan().then(url => {
+					let urlObj = this.$bit.transformUrlToObj(url.result);
+					let chongqing = window.baseConfig.versionType.indexOf('重庆')!=-1 
+					let beihai = window.baseConfig.versionType.indexOf('北海')!=-1 
+						if(urlObj.SXBM){
+							//连云港 事项编码：SXBM 目前取值 LYGSXD 
+							//调用方法  人脸识别 plugins.bitKyc
+							if(urlObj.SXBM=='LYGSXD'){
+								window.bitPlugins.bitKyc({grqch:urlObj.XM,zjhm:urlObj.ZJHM}).then(async res=>{
+									await this.$loading.show();
+									await this.$api.postAdi('yth-sdx-rlsb-post',{
+										...urlObj,
+										RXZP:res.cameraImage,
+										SBJG:1
+									}).then(async res1=>{
+										await this.$loading.hide();
+										await this.$confirm('识别成功!',[{text:'知道了'}]);
+									})
+								}).catch(async err=>{
+									await this.$loading.show();
+									await this.$api.postAdi('yth-sdx-rlsb-post',{
+										...urlObj,
+										RXZP:err.cameraImage?err.cameraImage:'0',
+										SBJG:0
+									}).then(async res1=>{
+										await this.$loading.hide();
+										await this.$confirm(err.msg,[{text:'知道了'}]);
+									})
+								})
+							}else{
+								this.$confirm(`二维码无效!${url.result}`, [{ text: '知道了' }]);
+							}	
+						}else if (url.result.indexOf('bitscan') != -1) {
+							if (this.$route.path == '/index') {
+								this.$bit.router.push(url.result.split('bitscan')[1]);
+							} else {
+								this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
+								this.$bit.router.replace('/index');
+							}
+						} 
+						//这里添加重庆二维码扫描识别
+						else if(url.result.indexOf('http') != -1&&(chongqing||beihai)&&url.result.indexOf('/ii/#') != -1){
+							this.$bit.router.push(url.result.split('/ii/#')[1])
+						}
+						else {
+							this.$confirm(url.result, [{ text: '好的' }]);
+						}
+					}).catch(err => {
+						this.$message.error(err);
 				});
+			}
 		},
 		//跳转个人页/登录页
 		goUser(e) {
@@ -747,7 +764,7 @@ export default {
 							if(res.decodeStr.indexOf('bitscan') != -1){
 								that.$router.replace((decodeURIComponent(res.decodeStr)).split('bitscan')[1])
 							}else{
-                                if(that.isChongQing){
+                                if(that.isChongQing||that.isBeiHai){
 									that.$bit.router.replace(res.decodeStr.split('/ii/#')[1])
 								}
 							}

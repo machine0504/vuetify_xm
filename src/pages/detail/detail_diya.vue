@@ -41,7 +41,7 @@
 					<span>抵押人</span>
 				</v-tab>
                 <v-tab-item  value="tab_diyaren" key="tab_diyaren">
-                    <diyaren @changeyinhang='changeyinhang' :yinhangarr='yinhangArrtext' :yinhangdata='yinhangzhuangtai'  :data="modulesData"></diyaren>
+                    <diyaren :canedit='canEdit' @changeyinhang='changeyinhang' :yinhangarr='yinhangArrtext' :yinhangdata='yinhangzhuangtai'  :data="modulesData"></diyaren>
                 </v-tab-item>
 
                  <v-tab href="#tab_diyaxinix" 
@@ -318,10 +318,7 @@ export default {
                         }
                     ]}
             }else{
-                if(this.modulesData.jd_gr.length<=0||(
-                (this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已受理')&&
-                (this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已审批'))
-                ){
+                if(this.modulesData.jd_gr.length<=0){
                     this.btnType = {
                     backFn:'否',
                     tip: `请确认以上信息,如实无误!`,
@@ -361,6 +358,86 @@ export default {
                         },
                     ]
                     } 
+                }else if(this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已受理'){
+                    this.btnType = {
+                    backFn:'否',
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[
+                        {
+                            str: `信息给银行`,
+                            color: '#FF9652',
+                            fn: async () => {
+                                if(this.yinhangtext==''||this.yinhangtext==null||this.yinhangtext==undefined){
+                                    this.tab = 'tab_diyaren'
+                                    this.$message.error('请先选择贷款银行')
+                                    return false
+                                }
+                                let addyinhang = {dwinfo:{}}
+                                this.yinhang.forEach(item=>{
+                                    if(item.dwqch==this.yinhangtext){
+                                    addyinhang.dwinfo = item 
+                                    }
+                                })
+                                this.modulesData.jd_gr=[]
+                                this.modulesData.jd_ql={
+                                    dyq: [],
+                                    syq: [],
+                                    xzq: [],
+                                    yyq:[],
+                                }
+                                this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,addyinhang);
+                                this.$bit.addJDQLFn (this.modulesData,this.ywdy.hddy,addyinhang);
+                                this.$loading.show()
+                                await this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'})
+                                this.$api.saveData(this.modulesData).then(res=>{
+                                    this.$loading.hide()
+                                    this.$message.success('信息成功')
+                                    
+                                })
+                            }
+                        },
+                    ]
+                    }
+                }else if(this.yinhangzhuangtai.yhslzt&&this.yinhangzhuangtai.yhslzt!='已审批'){
+                    this.btnType = {
+                    backFn:'否',
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[
+                        {
+                            str: `信息给银行`,
+                            color: '#FF9652',
+                            fn: async () => {
+                                if(this.yinhangtext==''||this.yinhangtext==null||this.yinhangtext==undefined){
+                                    this.tab = 'tab_diyaren'
+                                    this.$message.error('请先选择贷款银行')
+                                    return false
+                                }
+                                let addyinhang = {dwinfo:{}}
+                                this.yinhang.forEach(item=>{
+                                    if(item.dwqch==this.yinhangtext){
+                                    addyinhang.dwinfo = item 
+                                    }
+                                })
+                                this.modulesData.jd_gr=[]
+                                this.modulesData.jd_ql={
+                                    dyq: [],
+                                    syq: [],
+                                    xzq: [],
+                                    yyq:[],
+                                }
+                                this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy,addyinhang);
+                                this.$bit.addJDQLFn (this.modulesData,this.ywdy.hddy,addyinhang);
+                                this.$loading.show()
+                                await this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'})
+                                this.$api.saveData(this.modulesData).then(res=>{
+                                    this.$loading.hide()
+                                    this.$message.success('信息成功')
+                                    
+                                })
+                            }
+                        },
+                    ]
+                    }
                 }
                 
             }

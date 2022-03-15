@@ -417,7 +417,11 @@ function spellRow(typeArray) {
 function showMenu(menuarr, typeArray,roles) {
     let liarr = [];
     if(setMenuName()){
-        menuarr.push(setMenuName())
+        if(window.baseConfig.versionType.indexOf('铜陵') !== -1){
+            menuarr=menuarr.concat(setMenuName())
+        }else{
+            menuarr.push(setMenuName())
+        }
     }
     //都不是 则为普通成员
     if(roles&&roles[0].id!=50&&roles[0].id!=51&&roles[0].id!=52){
@@ -743,7 +747,13 @@ function setMenuName(){
         let name='存量房抵押'
         return name
     }else{
-        return false
+        let grinfo=JSON.parse(localStorage.getItem('_userinfo'))
+        if(window.baseConfig.versionType.indexOf('铜陵') !== -1&&grinfo.dqdwlb=='有房家庭'){
+            let name=['存量房抵押','现房抵押','存量房最高额抵押','现房最高额抵押','期房买卖','期房买卖抵(买卖)']
+            return name
+        }else{
+            return false
+        }
     }
 }
 export {
