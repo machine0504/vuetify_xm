@@ -81,7 +81,7 @@
 												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
 												<div class="sj">完成时间: {{ lc.wcsj }}</div>
 												<!-- 重庆要求不展示正向流程 马玉洁 -->
-												<div class="sj" v-if="lc.yjnr&&(!isChongQing||lc.ywxh==21417||lc.ywxh==80038)">
+												<div class="sj" v-if="lc.yjnr">
 													<span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
 														<span class="yjnr-span-l">意见内容: </span>
 														<span class="yjnr-span-r">
@@ -763,7 +763,15 @@ export default {
 				res.ywrz.forEach(val=>{
 					if(+val.zt == 1&&this.processData[this.getIndex(val.hdmc)]){
 						//this.processData[this.getIndex(val.hdmc)].yjnr = val.yjnr+'';
-						this.processData[this.getIndex(val.hdmc)].yjnr.push(val.yjnr+'');
+						//2020-03-15重庆要求不展示正向流程意见
+						console.log('这是2020-03-16')
+						if(this.isChongQing){
+							if(val.tjfx=='打回'){
+                                this.processData[this.getIndex(val.hdmc)].yjnr.push(val.yjnr+'');
+							}
+						}else{
+                            this.processData[this.getIndex(val.hdmc)].yjnr.push(val.yjnr+'');
+						}
 						if(this.isChongQing){
 							this.processData[this.getIndex(val.hdmc)].testyjsj =  val.wcsj+'';
 						}

@@ -192,28 +192,28 @@
                     {{fwqyxxData.syqjd[0].htsxrq}}
                   </v-col>
                 </v-row>
-                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                <v-row v-if="fwqyxxData.xzqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                   <v-col cols="5" class="text-left">
                     查封类型：
                   </v-col>
                   <v-col cols="7" class="text-right">
-                    {{fwqyxxData.xzqqjd[0].ywxl}}
+                    {{fwqyxxData.xzqjd[0].ywxl}}
                   </v-col>
                 </v-row>
-                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                <v-row v-if="fwqyxxData.xzqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                   <v-col cols="5" class="text-left">
                     查封原因：
                   </v-col>
                   <v-col cols="7" class="text-right">
-                    {{fwqyxxData.xzqqjd[0].wqqk}}
+                    {{fwqyxxData.xzqjd[0].wqqk}}
                   </v-col>
                 </v-row>
-                <v-row v-if="fwqyxxData.xzqqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+                <v-row v-if="fwqyxxData.xzqjd.length > 0" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                   <v-col cols="5" class="text-left">
                     查封时间：
                   </v-col>
                   <v-col cols="7" class="text-right">
-                    {{fwqyxxData.xzqqjd[0].htsxrq}}
+                    {{fwqyxxData.xzqjd[0].htsxrq}}
                   </v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -347,7 +347,7 @@ export default {
       fwqyxxData: {
         syqjd: [],
         ywxl: "",
-        xzqqjd: []
+        xzqjd: []
       },
       nameExit,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -596,27 +596,6 @@ export default {
       this.$bit.router.push(url);
     },
     syqColor(items2) {
-      if (items2.ywxl.indexOf("配套") != -1) {//不可网签-配套
-        return "#C1CDC2";
-      }
-      if (items2.ywxl.indexOf("物管") != -1) {//不可网签-物管
-        return "#DADBC4";
-      }
-      if (items2.ywxl.indexOf("自用") != -1) {//不可网签-自用
-        return "#D8DBD3";
-      }
-      if (items2.ywxl.indexOf("已备案") != -1) {//不可网签-已备案
-        return "#E6E9E4";
-      }
-      if (items2.ywxl.indexOf("已认购议定") != -1) {//不可网签-已网签
-        return "#C6F5B3";
-      }
-      if (items2.ywxl.indexOf("已认购草签") != -1) {//可网签-已认购
-        return "#85EEA0";
-      }
-      if (items2.ywxl.indexOf("可售") != -1) {//可网签-未认购
-        return "#ABF1CA";
-      }
       return "#ABF1CA";
     },
     chooseWu() {

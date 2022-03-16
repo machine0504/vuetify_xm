@@ -75,6 +75,7 @@
                                 chips
                                 no-data-text='搜索不到相关数据'
                                 label="请选择贷款银行"
+                                :disabled='!canedit'
                             ></v-autocomplete>
                         </v-col>
                         
@@ -149,6 +150,12 @@ export default {
             type:Object,
             default(){
                 return []
+            },
+        },
+        canedit:{
+            type:Object,
+            default(){
+                return false
             },
         },
         

@@ -527,27 +527,21 @@ const returnQLBlooeanFn = (h)=>{
 		xzq1:false,
 	}
 	//所有权
-	if(h.syqInfo&&h.syqInfo.dwqch){
+	if(h.syq&&h.syq=='true'){
 		returnObj.wql1 = false;
 		returnObj.syq1 = true;
-		//抵押权
-		if(h.dyqInfo){
-			if((h.dyqInfo.dwqch==h.syqInfo.dwqch)&&(h.dyqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.dyqInfo.zjlb==h.syqInfo.zjlb)){
-				returnObj.dyq1 = true;
-			}
-		}
-		//用益权
-		if(h.yyqInfo){
-			if((h.yyqInfo.dwqch==h.syqInfo.dwqch)&&(h.yyqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.yyqInfo.zjlb==h.syqInfo.zjlb)){
-				returnObj.yyq1 = true;
-			}
-		}
-		//限制权
-		if(h.xzqInfo){
-			if((h.xzqInfo.dwqch==h.syqInfo.dwqch)&&(h.xzqInfo.dwzjhm==h.syqInfo.dwzjhm)&&(h.xzqInfo.zjlb==h.syqInfo.zjlb)){
-				returnObj.xzq1 = true;
-			}
-		}
+	}
+	//抵押权
+	if(h.dyq&&h.dyq=='true'){
+		returnObj.dyq1 = true;
+	}
+	//用益权
+	if(h.yyq&&h.yyq=='true'){
+		returnObj.yyq1 = true;
+	}
+	//限制权
+	if(h.xzq&&h.xzq=='true'){
+		returnObj.xzq1 = true;
 	}
 	return returnObj
 }
