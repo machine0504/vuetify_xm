@@ -43,7 +43,7 @@
 				<div class="l" :class="{ dyselect: data.dy[dyIndex].sfyx == '1' }" @click="dyClickFn(data.dy[dyIndex])">楼层</div>
 				<div class="r">
 					<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === 0" @click="dyIndexFn('sub')"><v-icon color="#fff">mdi-chevron-double-left</v-icon></v-btn>
-					<span>{{ data.dy[dyIndex].dy }}单元{{data.dy[dyIndex].cHMaxNo*hMaxW}}</span>
+					<span>{{ data.dy[dyIndex].dy }}单元</span>
 					<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length - 1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
 				</div>
 			</div>
@@ -61,7 +61,7 @@
 					<div class="f-div-scroll" :style="{ minHeight: +hei - 57 + 'px' }" ref="fDivScrollRef">
 						<template v-for="(c, index1) in data.dy[dyIndex].c">
 							<!-- <div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }"> -->
-							<div :key="index1" class="r" :style="{ width:data.dy[dyIndex].cHMaxNo*hMaxW + 'px' }">
+							<div :key="index1" class="r" :style="{ width:(data.dy[dyIndex].cHMaxNo*hMaxW>rWidth)?(data.dy[dyIndex].cHMaxNo*hMaxW+ 'px'):(rWidth+'px') }">
 								<template v-for="(h, index2) in c.h">
 									<template v-if="$bit.deviceType != 'PC' || type === 'select'">
 										<span :key="index2" ref="hSpan" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>

@@ -92,6 +92,7 @@ router.beforeEach(async (to, from, next)=>{
 	// })
 	
 	//行政区划
+	console.log(!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion)
 	if(!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion){
 		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
 			let provinceData = [];
