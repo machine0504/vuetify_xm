@@ -142,9 +142,9 @@
 			
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="(giveupzjtg)||(ht.mc!='自愿放弃资管确认书')">
+				<template>
 					<template v-for="(ht, index) in htwh">
-						<template>
+						<template v-if="(giveupzjtg)||(ht.mc!='自愿放弃资管确认书')">
 							<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
 								<span>{{ht.mc}}</span>
 								<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>

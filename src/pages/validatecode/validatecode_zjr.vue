@@ -347,7 +347,7 @@ export default {
 		}
 	},
 	methods: {
- //放弃资金托管显示确认书
+ 		//放弃资金托管显示确认书
 		giveupclick(data){
 			this.giveupzjtg=data
 		},
