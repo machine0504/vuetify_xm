@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<v-form ref="form_yd_f2" lazy-validation>
 			<div v-if="!notitle" class="bit-title">
-				<bit-title :title="title"></bit-title>
+				<bit-title :title="title">{{hCountNo>1?`(总套数:${hCountNo})`:''}}</bit-title>
 			</div>
 			<!-- 宗地 -->
 			<!-- <template>
@@ -186,6 +186,7 @@ export default {
 	data() {
 		return {
 			formRules,
+			hCountNo:0,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
@@ -193,7 +194,11 @@ export default {
 	},
 	created() {},
 	watch: {},
-	mounted() {},
+	mounted() {
+		this.data.yd_f.zhlist.forEach(val=>{
+			this.hCountNo +=val.hlist.length;
+		})
+	},
 	methods: {
 		reset() {
 			this.$refs.form_yd_f2.reset();

@@ -5,6 +5,7 @@
 			<span class="title-text">
 				<span>{{ title }}</span>
 				<span v-if="tip != ''" class="tip-text">{{ tip }}</span>
+				<slot></slot>
 			</span>
 		</div>
 		<div class="r"><slot name="btn"></slot></div>
