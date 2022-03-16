@@ -60,7 +60,8 @@
 				<div class="f-div" :style="{ minHeight: +hei - 57 + 'px' }">
 					<div class="f-div-scroll" :style="{ minHeight: +hei - 57 + 'px' }" ref="fDivScrollRef">
 						<template v-for="(c, index1) in data.dy[dyIndex].c">
-							<div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }">
+							<!-- <div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }"> -->
+							<div :key="index1" class="r" :style="{ width:(data.dy[dyIndex].cHMaxNo*hMaxW>rWidth)?(data.dy[dyIndex].cHMaxNo*hMaxW+ 'px'):(rWidth+'px') }">
 								<template v-for="(h, index2) in c.h">
 									<template v-if="$bit.deviceType != 'PC' || type === 'select'">
 										<span :key="index2" ref="hSpan" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
@@ -172,118 +173,7 @@
 								</v-card>
 							</v-tab-item>
 						</template>
-						<!-- 所有权 -->
-						<template>
-							<v-tab :href="`#tab_syq`">
-								<span>所有权记录</span>
-							</v-tab>
-							<v-tab-item :eager='true' :value="`tab_syq`" style="padding: 0;">
-								<v-data-table
-									ref="tableRef"
-									class="bit-table"
-									:headers="syqHeaders"
-									:items="dialogInfoHistory.history"
-									:mobile-breakpoint="959"
-									hide-default-footer
-									fixed-header
-									disable-pagination
-									disable-filtering
-									disable-sort
-								>
-								<!-- 未获取到或匹配到数据 -->
-								<template v-slot:no-data>
-									<bit-empty tip=""></bit-empty>
-								</template>
-								<template v-slot:no-results>
-									<bit-empty tip=""></bit-empty>
-								</template>
-								</v-data-table>
-							</v-tab-item>
-						</template>
-						<!-- 限制权 -->
-						<template>
-							<v-tab :href="`#tab_xzq`">
-								<span>限制权记录</span>
-							</v-tab>
-							<v-tab-item :eager='true' :value="`tab_xzq`" style="padding: 0;">
-								<v-data-table
-									ref="tableRef"
-									class="bit-table"
-									:headers="xzqHeaders"
-									:items="dialogInfoHistory.history"
-									:mobile-breakpoint="959"
-									hide-default-footer
-									fixed-header
-									disable-pagination
-									disable-filtering
-									disable-sort
-								>
-								<!-- 未获取到或匹配到数据 -->
-								<template v-slot:no-data>
-									<bit-empty tip=""></bit-empty>
-								</template>
-								<template v-slot:no-results>
-									<bit-empty tip=""></bit-empty>
-								</template>
-								</v-data-table>
-							</v-tab-item>
-						</template>
-						<!-- 抵押权 -->
-						<template>
-							<v-tab :href="`#tab_dyq`">
-								<span>抵押权记录</span>
-							</v-tab>
-							<v-tab-item :eager='true' :value="`tab_dyq`" style="padding: 0;">
-								<v-data-table
-									ref="tableRef"
-									class="bit-table"
-									:headers="dyqHeaders"
-									:items="dialogInfoHistory.history"
-									:mobile-breakpoint="959"
-									hide-default-footer
-									fixed-header
-									disable-pagination
-									disable-filtering
-									disable-sort
-								>
-								<!-- 未获取到或匹配到数据 -->
-								<template v-slot:no-data>
-									<bit-empty tip=""></bit-empty>
-								</template>
-								<template v-slot:no-results>
-									<bit-empty tip=""></bit-empty>
-								</template>
-								</v-data-table>
-							</v-tab-item>
-						</template>
-						<!-- 用益权 -->
-						<template>
-							<v-tab :href="`#tab_yyq`">
-								<span>用益权记录</span>
-							</v-tab>
-							<v-tab-item :eager='true' :value="`tab_yyq`" style="padding: 0;">
-								<v-data-table
-									ref="tableRef"
-									class="bit-table"
-									:headers="yyqHeaders"
-									:items="dialogInfoHistory.history"
-									:mobile-breakpoint="959"
-									hide-default-footer
-									fixed-header
-									disable-pagination
-									disable-filtering
-									disable-sort
-								>
-								<!-- 未获取到或匹配到数据 -->
-								<template v-slot:no-data>
-									<bit-empty tip=""></bit-empty>
-								</template>
-								<template v-slot:no-results>
-									<bit-empty tip=""></bit-empty>
-								</template>
-								</v-data-table>
-							</v-tab-item>
-						</template>
+						
 						<!-- 历史记录 -->
 						<template>
 							<v-tab :href="`#tab_history`">
@@ -444,7 +334,7 @@ export default {
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;
 			this.$refs.hSpan.forEach(h=>{
 				if(h.offsetWidth>this.hMaxW){
-					this.hMaxW  = h.offsetWidth+20;
+					this.hMaxW  = h.offsetWidth;
 				}
 			})
 		}, 10);
@@ -771,7 +661,7 @@ export default {
 		letter-spacing: 0.5px;
 		height: 40px;
 		padding: 0 22px;
-		border-radius: 10px;
+		border-radius: 8px;
 		background-color: #eae9e8;
 		color: #313131;
 		font-size: 600;
@@ -810,6 +700,7 @@ export default {
 			height: 50%;
 			z-index: 2;
 			background-color: #FFE67B;
+			border-top-right-radius: 8px;
 		}
 		.yyq{
 			position: absolute;
@@ -819,6 +710,7 @@ export default {
 			height: 50%;
 			z-index: 2;
 			background-color:#7BB3F7;
+			border-bottom-right-radius: 8px;
 		}
 		.xzq{
 			position: absolute;
@@ -828,6 +720,7 @@ export default {
 			height: 50%;
 			z-index: 2;
 			background-color: #FE9680;
+			border-bottom-left-radius: 8px;
 		}
 	}
 	.tooltip-div {

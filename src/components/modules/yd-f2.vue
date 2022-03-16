@@ -45,7 +45,7 @@
 											:disabled="!(data.hd.hdjdydmAbled==true&&canEdit())"
 											:required = "data.hd.hdjdydmAbled==true&&canEdit()"
 											auto-grow 
-											label="登记单元代码" 
+											label="不动产单元号" 
 											v-model="f.hdjdydm"
 											:rules="formRules.length(28)"
 										></bit-input>

@@ -92,7 +92,8 @@ router.beforeEach(async (to, from, next)=>{
 	// })
 	
 	//行政区划
-	if((!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion)&&storage.getItem('isToken')&&storage.getItem('isLogin')){
+	console.log(!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion)
+	if(!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion){
 		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
 			let provinceData = [];
 			//重庆特殊处理

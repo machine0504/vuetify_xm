@@ -596,27 +596,6 @@ export default {
       this.$bit.router.push(url);
     },
     syqColor(items2) {
-      if (items2.ywxl.indexOf("配套") != -1) {//不可网签-配套
-        return "#C1CDC2";
-      }
-      if (items2.ywxl.indexOf("物管") != -1) {//不可网签-物管
-        return "#DADBC4";
-      }
-      if (items2.ywxl.indexOf("自用") != -1) {//不可网签-自用
-        return "#D8DBD3";
-      }
-      if (items2.ywxl.indexOf("已备案") != -1) {//不可网签-已备案
-        return "#E6E9E4";
-      }
-      if (items2.ywxl.indexOf("已认购议定") != -1) {//不可网签-已网签
-        return "#C6F5B3";
-      }
-      if (items2.ywxl.indexOf("已认购草签") != -1) {//可网签-已认购
-        return "#85EEA0";
-      }
-      if (items2.ywxl.indexOf("可售") != -1) {//可网签-未认购
-        return "#ABF1CA";
-      }
       return "#ABF1CA";
     },
     chooseWu() {

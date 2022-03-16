@@ -554,6 +554,12 @@ function setting(dwlb, typeArray) {
                 else if (v.name === '现房买卖') {
                     v.name = '新购商品房办证(买方全款)'
                 }
+                else if (v.name === '期房买卖'){
+                    v.name = '期房买卖(预告登记)'
+                }
+                else if (v.name === '期房买卖抵(买卖)'){
+                    v.name = '期房买卖抵(预告预抵合并办理)'
+                }
             })
         }
     }

@@ -764,6 +764,7 @@ export default {
 					if(+val.zt == 1&&this.processData[this.getIndex(val.hdmc)]){
 						//this.processData[this.getIndex(val.hdmc)].yjnr = val.yjnr+'';
 						//2020-03-15重庆要求不展示正向流程意见
+						console.log('这是2020-03-16')
 						if(this.isChongQing){
 							if(val.tjfx=='打回'){
                                 this.processData[this.getIndex(val.hdmc)].yjnr.push(val.yjnr+'');
