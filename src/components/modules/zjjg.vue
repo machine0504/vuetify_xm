@@ -361,7 +361,9 @@ export default {
 		selectType(e){
 			if(e=='自愿接受资金托管'){
 				this.zjjgxz=true
-			}else if(e=='自愿放弃资金托管'){
+				this.$emit('giveup',false)
+			}
+			else if(e=='自愿放弃资金托管'){
 				this.dialog=true
 				let timer=setInterval(() => {
 					if(this.time==0){
@@ -376,13 +378,16 @@ export default {
 			this.zjjgxz=false
 			this.dialog=false
 			this.data.zjjg=this.origin_data_zjjg
+			this.$emit('giveup',true)
 		},
 		btnRefuseJD(){
 			this.dialog=false
+			this.$emit('giveup',true)
 		},
 		btnAgree(){
 			this.dialog=false
 			this.firstval=this.zyzjjg[0].value
+			this.$emit('giveup',false)
 		},
 		//读取已登银行卡信息
 		ydBank(){
