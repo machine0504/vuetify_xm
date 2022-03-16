@@ -162,9 +162,9 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="电话号码" v-model="gr.lxdh"></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
-                            </v-col>
+                            </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                  <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
                             </v-col>
@@ -194,9 +194,9 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="电话号码" v-model="gr.lxdh"></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
-                            </v-col>
+                            </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                  <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
                             </v-col>
