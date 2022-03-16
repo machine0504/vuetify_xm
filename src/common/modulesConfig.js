@@ -5,207 +5,135 @@ const modulesConfig = [
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记注销",
 		"sjywmc": "现房抵押注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
-	},{
+	}, {
 		"ywxh": "15856",
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
 		"sjywmc": "期房按揭注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
-	},{
+	}, {
 		"ywxh": "16076",
 		"llywmc": "存量房抵押：网签资管备案|收款|登记注销",
 		"sjywmc": "存量房抵押注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
-	},{
+	}, {
 		"ywxh": "15926",
 		"llywmc": "商品期房限制备案/登记注销",
 		"sjywmc": "期房限制备案注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "限制权",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "被限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "限制权"
+		}
 		],
 		"needShare": "否"
-	},{
+	}, {
 		"ywxh": "20105",
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
 		"sjywmc": "期房买卖抵买卖注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},{
-		"ywxh": "2005",
-		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
-		"sjywmc": "期房买卖抵抵押注销",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "否"
-	},{
-	"ywxh": "15796",
-	"llywmc": "商品期房转移：网签资管备案|收款|预告登记注销",
-	"sjywmc": "期房买卖合同注销",
-	"sort": [{
 			"module": "hd",
 			"showName": "业务",
 			"qllb": "所有权"
@@ -235,32 +163,104 @@ const modulesConfig = [
 			"showName": "卖方物权",
 			"qllb": "所有权"
 		}
-	],
-	"needShare": "否"
-},{
+		],
+		"needShare": "否"
+	}, {
+		"ywxh": "2005",
+		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
+		"sjywmc": "期房买卖抵抵押注销",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
+		],
+		"needShare": "否"
+	}, {
+		"ywxh": "15796",
+		"llywmc": "商品期房转移：网签资管备案|收款|预告登记注销",
+		"sjywmc": "期房买卖合同注销",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "否"
+	}, {
 		"ywxh": "15761",
 		"llywmc": "测绘成果备案新建",
 		"sjywmc": "测绘成果备案新建",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -269,25 +269,25 @@ const modulesConfig = [
 		"llywmc": "测绘成果备案注销",
 		"sjywmc": "测绘成果备案注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -296,20 +296,20 @@ const modulesConfig = [
 		"llywmc": "权籍调查成果备案新建",
 		"sjywmc": "权籍调查成果备案新建",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_f",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -318,25 +318,25 @@ const modulesConfig = [
 		"llywmc": "权籍调查成果备案注销",
 		"sjywmc": "权籍调查成果备案注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -345,25 +345,25 @@ const modulesConfig = [
 		"llywmc": "预售许可新建",
 		"sjywmc": "预售许可新建",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -372,25 +372,25 @@ const modulesConfig = [
 		"llywmc": "预售许可注销",
 		"sjywmc": "预售许可注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -399,35 +399,35 @@ const modulesConfig = [
 		"llywmc": "商品期房转移：网签资管备案|收款|预告登记新建",
 		"sjywmc": "期房买卖",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -436,35 +436,35 @@ const modulesConfig = [
 		"llywmc": "商品期房转移：网签资管备案|收款|预告登记新建",
 		"sjywmc": "期房买卖抵(买卖)",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -473,35 +473,35 @@ const modulesConfig = [
 		"llywmc": "商品期房转移：网签资管备案|收款|预告登记更人名新建",
 		"sjywmc": "期房开发企业更名",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新名开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老名开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新名开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老名开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -510,35 +510,35 @@ const modulesConfig = [
 		"llywmc": "商品期房转移：网签资管备案|收款|预告登记更物新建",
 		"sjywmc": "期房开发企业更物",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "新不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "老不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_f",
+			"showName": "新不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "老不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -547,35 +547,35 @@ const modulesConfig = [
 		"llywmc": "商品期房转移：网签资管备案|收款|预告登记更内容新建",
 		"sjywmc": "期房开发企业更内容",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -584,35 +584,35 @@ const modulesConfig = [
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记新建",
 		"sjywmc": "在建工程抵押",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -621,35 +621,35 @@ const modulesConfig = [
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记新建",
 		"sjywmc": "在建工程最高额抵押",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -658,35 +658,35 @@ const modulesConfig = [
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记新建",
 		"sjywmc": "期房按揭",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -695,35 +695,35 @@ const modulesConfig = [
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记新建",
 		"sjywmc": "期房买卖抵(抵押)",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -732,35 +732,35 @@ const modulesConfig = [
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记更人名新建",
 		"sjywmc": "期房银行更名",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -769,30 +769,30 @@ const modulesConfig = [
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记更内容新建",
 		"sjywmc": "期房银行更内容",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -801,35 +801,35 @@ const modulesConfig = [
 		"llywmc": "商品期房租赁：网签资管备案|收款|预告登记新建",
 		"sjywmc": "期房租赁",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "出租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "出租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -838,35 +838,35 @@ const modulesConfig = [
 		"llywmc": "商品期房租赁：网签资管备案|收款|预告登记更人名新建",
 		"sjywmc": "期房出租人更名",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -875,30 +875,30 @@ const modulesConfig = [
 		"llywmc": "商品期房租赁：网签资管备案|收款|预告登记更内容新建",
 		"sjywmc": "期房出租人更内容",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -907,45 +907,45 @@ const modulesConfig = [
 		"llywmc": "商品期房转移+抵押：网签资管备案|收款|预告登记新建",
 		"sjywmc": "期房买卖抵",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -954,30 +954,30 @@ const modulesConfig = [
 		"llywmc": "商品期房限制备案/登记新建",
 		"sjywmc": "期房限制备案新建",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "将登限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "将登限制权",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "被限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "限制权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -986,30 +986,30 @@ const modulesConfig = [
 		"llywmc": "商品期房限制备案/登记注销",
 		"sjywmc": "期房限制注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "被限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "限制权",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "限制权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1018,25 +1018,25 @@ const modulesConfig = [
 		"llywmc": "现售许可新建",
 		"sjywmc": "现售许可新建",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1045,25 +1045,25 @@ const modulesConfig = [
 		"llywmc": "现售许可注销",
 		"sjywmc": "现售许可注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1072,25 +1072,25 @@ const modulesConfig = [
 		"llywmc": "首次登记",
 		"sjywmc": "首次登记",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1099,25 +1099,25 @@ const modulesConfig = [
 		"llywmc": "注销登记",
 		"sjywmc": "注销登记",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1126,35 +1126,35 @@ const modulesConfig = [
 		"llywmc": "商品现房转移：网签资管备案|收款|登记新建",
 		"sjywmc": "现房买卖",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1163,6 +1163,181 @@ const modulesConfig = [
 		"llywmc": "商品现房转移：网签资管备案|收款|登记新建",
 		"sjywmc": "现房买卖抵(买卖)",
 		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "是"
+	},
+	{
+		"ywxh": "15961",
+		"llywmc": "商品现房转移：网签资管备案|收款|登记更人名新建",
+		"sjywmc": "现房开发企业更名",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新名开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老名开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "否"
+	},
+	{
+		"ywxh": "15971",
+		"llywmc": "商品现房转移：网签资管备案|收款|登记更物新建",
+		"sjywmc": "现房开发企业更物",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_f",
+			"showName": "新不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "老不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "否"
+	},
+	{
+		"ywxh": "15981",
+		"llywmc": "商品现房转移：网签资管备案|收款|登记更内容新建",
+		"sjywmc": "现房开发企业更内容",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "否"
+	},
+	{
+		"ywxh": "15991",
+		"llywmc": "存量房转移：网签资管备案|收款|登记新建",
+		"sjywmc": "存量房转移（买卖）",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "转入方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "转入方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "转出方物权",
+			"qllb": "所有权"
+		}
+		],
+		"ywxl_18208": {
+			"sort": [{
 				"module": "hd",
 				"showName": "业务",
 				"qllb": "所有权"
@@ -1192,181 +1367,6 @@ const modulesConfig = [
 				"showName": "卖方物权",
 				"qllb": "所有权"
 			}
-		],
-		"needShare": "是"
-	},
-	{
-		"ywxh": "15961",
-		"llywmc": "商品现房转移：网签资管备案|收款|登记更人名新建",
-		"sjywmc": "现房开发企业更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新名开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老名开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"ywxh": "15971",
-		"llywmc": "商品现房转移：网签资管备案|收款|登记更物新建",
-		"sjywmc": "现房开发企业更物",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "新不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "老不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"ywxh": "15981",
-		"llywmc": "商品现房转移：网签资管备案|收款|登记更内容新建",
-		"sjywmc": "现房开发企业更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"ywxh": "15991",
-		"llywmc": "存量房转移：网签资管备案|收款|登记新建",
-		"sjywmc": "存量房转移（买卖）",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "转入方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "转入方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "转出方物权",
-				"qllb": "所有权"
-			}
-		],
-		"ywxl_18208":{
-			"sort": [{
-					"module": "hd",
-					"showName": "业务",
-					"qllb": "所有权"
-				},
-				{
-					"module": "jd_gr",
-					"showName": "买方",
-					"qllb": "所有权"
-				},
-				{
-					"module": "jd_ql",
-					"showName": "买方物权",
-					"qllb": "所有权"
-				},
-				{
-					"module": "yd_gr",
-					"showName": "卖方",
-					"qllb": "所有权"
-				},
-				{
-					"module": "yd_f",
-					"showName": "不动产",
-					"qllb": "所有权"
-				},
-				{
-					"module": "yd_ql",
-					"showName": "卖方物权",
-					"qllb": "所有权"
-				}
 			]
 		},
 		"needShare": "是"
@@ -1376,23 +1376,56 @@ const modulesConfig = [
 		"llywmc": "存量房转移：网签资管备案|收款|登记新建",
 		"sjywmc": "存量房买卖抵(买卖)",
 		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "转入方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "转入方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "转出方物权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "是",
+		"ywxl_17789": {
+			"sort": [{
 				"module": "hd",
 				"showName": "业务",
 				"qllb": "所有权"
 			},
 			{
 				"module": "jd_gr",
-				"showName": "转入方",
+				"showName": "买方",
 				"qllb": "所有权"
 			},
 			{
 				"module": "jd_ql",
-				"showName": "转入方物权",
+				"showName": "买方物权",
 				"qllb": "所有权"
 			},
 			{
 				"module": "yd_gr",
-				"showName": "转出方",
+				"showName": "卖方",
 				"qllb": "所有权"
 			},
 			{
@@ -1402,42 +1435,9 @@ const modulesConfig = [
 			},
 			{
 				"module": "yd_ql",
-				"showName": "转出方物权",
+				"showName": "卖方物权",
 				"qllb": "所有权"
 			}
-		],
-		"needShare": "是",
-		"ywxl_17789":{
-			"sort": [{
-					"module": "hd",
-					"showName": "业务",
-					"qllb": "所有权"
-				},
-				{
-					"module": "jd_gr",
-					"showName": "买方",
-					"qllb": "所有权"
-				},
-				{
-					"module": "jd_ql",
-					"showName": "买方物权",
-					"qllb": "所有权"
-				},
-				{
-					"module": "yd_gr",
-					"showName": "卖方",
-					"qllb": "所有权"
-				},
-				{
-					"module": "yd_f",
-					"showName": "不动产",
-					"qllb": "所有权"
-				},
-				{
-					"module": "yd_ql",
-					"showName": "卖方物权",
-					"qllb": "所有权"
-				}
 			]
 		},
 	},
@@ -1446,35 +1446,35 @@ const modulesConfig = [
 		"llywmc": "存量房转移：网签资管备案|收款|登记更人名新建",
 		"sjywmc": "存量房主更名",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新名转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老名转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新名转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老名转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1483,35 +1483,35 @@ const modulesConfig = [
 		"llywmc": "存量房转移：网签资管备案|收款|登记更物新建",
 		"sjywmc": "存量房主更物",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "新不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "老不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_f",
+			"showName": "新不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "老不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1520,30 +1520,30 @@ const modulesConfig = [
 		"llywmc": "存量房转移：网签资管备案|收款|登记更内容新建",
 		"sjywmc": "存量房主更内容",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新所有权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老所有权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1552,35 +1552,35 @@ const modulesConfig = [
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "现房抵押",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1589,35 +1589,35 @@ const modulesConfig = [
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "现房买卖抵(抵押)",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1626,35 +1626,35 @@ const modulesConfig = [
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "现房抵押(串案)",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1663,35 +1663,35 @@ const modulesConfig = [
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "现房最高额抵押",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1700,35 +1700,35 @@ const modulesConfig = [
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记更人名新建",
 		"sjywmc": "现房银行更名",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "已登房",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "已登房",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1737,30 +1737,30 @@ const modulesConfig = [
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记更内容新建",
 		"sjywmc": "现房银行更内容",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1769,35 +1769,35 @@ const modulesConfig = [
 		"llywmc": "存量房抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "存量房抵押",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1806,35 +1806,35 @@ const modulesConfig = [
 		"llywmc": "存量房抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "存量房买卖抵(抵押)",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1843,35 +1843,35 @@ const modulesConfig = [
 		"llywmc": "存量房抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "存量房最高额抵押",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1880,35 +1880,35 @@ const modulesConfig = [
 		"llywmc": "存量房抵押：网签资管备案|收款|登记更人名新建",
 		"sjywmc": "存量房银行更名",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1917,30 +1917,30 @@ const modulesConfig = [
 		"llywmc": "存量房抵押：网签资管备案|收款|登记更内容新建",
 		"sjywmc": "存量房银行更内容",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -1949,35 +1949,35 @@ const modulesConfig = [
 		"llywmc": "商品现房租赁：网签资管备案|收款|登记新建",
 		"sjywmc": "现房租赁",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -1986,35 +1986,35 @@ const modulesConfig = [
 		"llywmc": "商品现房租赁：网签资管备案|收款|登记更人名新建",
 		"sjywmc": "现房出租人更名",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -2023,30 +2023,30 @@ const modulesConfig = [
 		"llywmc": "商品现房租赁：网签资管备案|收款|登记更内容新建",
 		"sjywmc": "现房出租人更内容",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -2055,35 +2055,35 @@ const modulesConfig = [
 		"llywmc": "存量房租赁：网签资管备案|收款|登记新建",
 		"sjywmc": "存量房租赁",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "承租方",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "出租方",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "承租方",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "出租方",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2092,35 +2092,35 @@ const modulesConfig = [
 		"llywmc": "存量房租赁：网签资管备案|收款|登记更人名新建",
 		"sjywmc": "存量房出租人更名",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "新承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "老承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -2129,30 +2129,30 @@ const modulesConfig = [
 		"llywmc": "存量房租赁：网签资管备案|收款|登记更内容新建",
 		"sjywmc": "存量房出租人更内容",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "承租人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		}
 		],
 		"needShare": "否"
 	},
@@ -2161,45 +2161,45 @@ const modulesConfig = [
 		"llywmc": "商品现房转移+抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "现房买卖抵",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2208,45 +2208,45 @@ const modulesConfig = [
 		"llywmc": "存量房转移+抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "存量房买卖抵",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "转入方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "转入方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "转出方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "转入方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "转入方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "转出方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2255,30 +2255,30 @@ const modulesConfig = [
 		"llywmc": "商品现房限制登记新建",
 		"sjywmc": "现房限制新建",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "限制权",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "被限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "限制权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2287,30 +2287,30 @@ const modulesConfig = [
 		"llywmc": "商品现房限制登记注销",
 		"sjywmc": "现房限制注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "被限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "限制权",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "限制权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2319,30 +2319,30 @@ const modulesConfig = [
 		"llywmc": "存量房限制登记新建",
 		"sjywmc": "存量房限制新建",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "限制权",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "被限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "限制权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2351,30 +2351,30 @@ const modulesConfig = [
 		"llywmc": "存量房限制登记注销",
 		"sjywmc": "存量房限制注销",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "被限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "限制权",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "限制权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2383,35 +2383,35 @@ const modulesConfig = [
 		"llywmc": "预购商品房解抵+转移：网签资管备案|收款|预告登记",
 		"sjywmc": "期房解抵买卖",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2420,35 +2420,35 @@ const modulesConfig = [
 		"llywmc": "商品现房解抵+转移：网签资管备案|收款|登记",
 		"sjywmc": "现房解抵买卖",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2457,35 +2457,35 @@ const modulesConfig = [
 		"llywmc": "存量房解抵+转移：网签资管备案|收款|登记",
 		"sjywmc": "存量房解抵买卖",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "转入方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "转入方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "转出方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "转入方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "转入方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "转出方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2494,45 +2494,45 @@ const modulesConfig = [
 		"llywmc": "预购商品房解抵+转移+抵押：网签资管备案|收款|预告登记",
 		"sjywmc": "期房解抵买卖抵",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2541,45 +2541,45 @@ const modulesConfig = [
 		"llywmc": "商品现房解抵+转移+抵押：网签资管备案|收款|登记",
 		"sjywmc": "现房解抵买卖抵",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
@@ -2588,2053 +2588,2090 @@ const modulesConfig = [
 		"llywmc": "存量房解抵+转移+抵押：网签资管备案|收款|登记",
 		"sjywmc": "存量房解抵买卖抵",
 		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "转入方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "转入方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "转出方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	}
-
-]
-
-const modulesConfig_jy = [{
-		"xtmc": "交易",
-		"llywmc": "测绘成果备案新建",
-		"sjywmc": "测绘成果备案新建",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "测绘成果备案注销",
-		"sjywmc": "测绘成果备案注销",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "预售许可新建",
-		"sjywmc": "预售许可新建",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "预售许可注销",
-		"sjywmc": "预售许可注销",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房转移：网签资管备案|收款新建",
-		"sjywmc": "期房买卖",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "转入方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "转入方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "转出方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "转出方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
 	{
-		"xtmc": "交易",
-		"llywmc": "商品期房转移：网签资管备案|收款更人名新建",
-		"sjywmc": "期房开发企业更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新名开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老名开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房转移：网签资管备案|收款更物新建",
-		"sjywmc": "期房开发企业更物",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "新不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "老不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房转移：网签资管备案|收款更内容新建",
-		"sjywmc": "期房开发企业更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房抵押：网签资管备案|收款新建",
-		"sjywmc": "在建工程抵押",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房抵押：网签资管备案|收款新建",
-		"sjywmc": "在建工程最高额抵押",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房抵押：网签资管备案|收款新建",
-		"sjywmc": "期房按揭",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房抵押：网签资管备案|收款更人名新建",
-		"sjywmc": "期房银行更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房抵押：网签资管备案|收款更内容新建",
-		"sjywmc": "期房银行更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房租赁：网签资管备案|收款新建",
-		"sjywmc": "期房租赁",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "出租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房租赁：网签资管备案|收款更人名新建",
-		"sjywmc": "期房出租人更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房租赁：网签资管备案|收款更内容新建",
-		"sjywmc": "期房出租人更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房转移+抵押：网签资管备案|收款新建",
-		"sjywmc": "期房买卖抵",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房限制备案新建",
-		"sjywmc": "期房限制新建",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "将登限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品期房限制备案注销",
-		"sjywmc": "期房限制注销",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "限制权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "被限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "限制权",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "限制人",
-				"qllb": "限制权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "限制权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "现售许可新建",
-		"sjywmc": "现售许可新建",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "现售许可注销",
-		"sjywmc": "现售许可注销",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房转移：网签资管备案|收款新建",
-		"sjywmc": "现房买卖",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房转移：网签资管备案|收款更人名新建",
-		"sjywmc": "现房开发企业更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新名开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老名开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房转移：网签资管备案|收款更物新建",
-		"sjywmc": "现房开发企业更物",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "新不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "老不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房转移：网签资管备案|收款更内容新建",
-		"sjywmc": "现房开发企业更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "开发企业",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房转移：网签资管备案|收款新建",
-		"sjywmc": "存量房转移",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "转入方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "转入方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "转出方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房转移：网签资管备案|收款更人名新建",
-		"sjywmc": "存量房主更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新名转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老名转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房转移：网签资管备案|收款更物新建",
-		"sjywmc": "存量房主更物",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_f",
-				"showName": "新不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "老不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房转移：网签资管备案|收款更内容新建",
-		"sjywmc": "存量房主更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新所有权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老所有权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房抵押：网签资管备案|收款新建",
-		"sjywmc": "现房抵押",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房抵押：网签资管备案|收款新建",
-		"sjywmc": "现房最高额抵押",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房抵押：网签资管备案|收款更人名新建",
-		"sjywmc": "现房银行更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "已登房",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房抵押：网签资管备案|收款更内容新建",
-		"sjywmc": "现房银行更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房抵押：网签资管备案|收款新建",
-		"sjywmc": "存量房抵押",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房抵押：网签资管备案|收款注销",
-		"sjywmc": "存量房抵押注销",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房抵押：网签资管备案|收款更人名新建",
-		"sjywmc": "存量房银行更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房抵押：网签资管备案|收款更内容新建",
-		"sjywmc": "存量房银行更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房租赁：网签资管备案|收款新建",
-		"sjywmc": "现房租赁",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房租赁：网签资管备案|收款更人名新建",
-		"sjywmc": "现房出租人更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房租赁：网签资管备案|收款更内容新建",
-		"sjywmc": "现房出租人更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房租赁：网签资管备案|收款新建",
-		"sjywmc": "存量房租赁",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "老抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "新抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房租赁：网签资管备案|收款更人名新建",
-		"sjywmc": "存量房出租人更名",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "新承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "老承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房租赁：网签资管备案|收款更内容新建",
-		"sjywmc": "存量房出租人更内容",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "用益权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "新用益权",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "承租人",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "用益权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "老用益权",
-				"qllb": "用益权"
-			}
-		],
-		"needShare": "否"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房转移+抵押：网签资管备案|收款新建",
-		"sjywmc": "现房买卖抵",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房转移+抵押：网签资管备案|收款新建",
-		"sjywmc": "存量房买卖抵",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "转入方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "转入方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "转出方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "预购商品房解抵+转移：网签资管备案",
-		"sjywmc": "期房解抵买卖",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房解抵+转移：网签资管备案",
-		"sjywmc": "现房解抵买卖",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房解抵+转移：网签资管备案",
-		"sjywmc": "存量房解抵买卖",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "转入方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "转入方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "转出方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "预购商品房解抵+转移+抵押：网签资管备案",
-		"sjywmc": "期房解抵买卖抵",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "商品现房解抵+转移+抵押：网签资管备案",
-		"sjywmc": "现房解抵买卖抵",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},
-	{
-		"xtmc": "交易",
-		"llywmc": "存量房解抵+转移+抵押：网签资管备案",
-		"sjywmc": "存量房解抵买卖抵",
-		"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权抵押权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "转入方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "转入方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "转出方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "转出方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "是"
-	},{
-        "xtmc": "交易",
-        "llywmc": "商品期房转移：网签资管备案|收款注销",
-        "sjywmc": "期房买卖注销",
-        "sort": [{
-            "module": "hd",
-            "showName": "业务",
-            "qllb": "所有权"
-        },
-            {
-                "module": "jd_gr",
-                "showName": "买方",
-                "qllb": "所有权"
-            },
-            {
-                "module": "jd_ql",
-                "showName": "买方物权",
-                "qllb": "所有权"
-            },
-            {
-                "module": "yd_gr",
-                "showName": "卖方",
-                "qllb": "所有权"
-            },
-            {
-                "module": "yd_f",
-                "showName": "不动产",
-                "qllb": "所有权"
-            },
-            {
-                "module": "yd_ql",
-                "showName": "卖方物权",
-                "qllb": "所有权"
-            }
-        ],
-        "needShare": "否"
-    },{
-		"xtmc": "交易",
-		"llywmc": "存量房转移：网签资管备案|收款注销",
-		"sjywmc": "存量房买卖注销",
+		"xtmc": "一体化",
+		"llywmc": "存量房转移：网签资管备案|收款|登记注销",
+		"sjywmc": "存量房买卖合同注销",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",
 			"qllb": "所有权"
 		},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-		],
-		"needShare": "否"
-	},{
-		"xtmc": "交易",
-		"llywmc": "商品期房抵押：网签资管备案|收款注销",
-		"sjywmc": "期房按揭",
-		"sort": [{
-			"module": "hd",
-			"showName": "业务",
-			"qllb": "抵押权"
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
 		},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},{
-		"xtmc": "交易",
-		"llywmc": "商品现房抵押：网签资管备案|收款注销",
-		"sjywmc": "现房抵押注销",
-		"sort": [{
-			"module": "hd",
-			"showName": "业务",
-			"qllb": "抵押权"
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
 		},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
-		],
-		"needShare": "是"
-	},{
-		"xtmc": "交易",
-		"llywmc": "存量房抵押：网签资管备案|收款注销",
-		"sjywmc": "存量房抵押注销",
-		"sort": [{
-			"module": "hd",
-			"showName": "业务",
-			"qllb": "抵押权"
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
 		},
-			{
-				"module": "jd_gr",
-				"showName": "抵押权人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "抵押人",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "抵押权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "抵押权",
-				"qllb": "抵押权"
-			}
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
 		],
 		"needShare": "是"
 	},
+
+]
+
+const modulesConfig_jy = [{
+	"xtmc": "交易",
+	"llywmc": "测绘成果备案新建",
+	"sjywmc": "测绘成果备案新建",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "测绘成果备案注销",
+	"sjywmc": "测绘成果备案注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "预售许可新建",
+	"sjywmc": "预售许可新建",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "预售许可注销",
+	"sjywmc": "预售许可注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房转移：网签资管备案|收款新建",
+	"sjywmc": "期房买卖",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房转移：网签资管备案|收款更人名新建",
+	"sjywmc": "期房开发企业更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新名开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老名开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房转移：网签资管备案|收款更物新建",
+	"sjywmc": "期房开发企业更物",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_f",
+		"showName": "新不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "老不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房转移：网签资管备案|收款更内容新建",
+	"sjywmc": "期房开发企业更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房抵押：网签资管备案|收款新建",
+	"sjywmc": "在建工程抵押",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房抵押：网签资管备案|收款新建",
+	"sjywmc": "在建工程最高额抵押",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房抵押：网签资管备案|收款新建",
+	"sjywmc": "期房按揭",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房抵押：网签资管备案|收款更人名新建",
+	"sjywmc": "期房银行更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房抵押：网签资管备案|收款更内容新建",
+	"sjywmc": "期房银行更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房租赁：网签资管备案|收款新建",
+	"sjywmc": "期房租赁",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新用益权",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "出租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老用益权",
+		"qllb": "用益权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房租赁：网签资管备案|收款更人名新建",
+	"sjywmc": "期房出租人更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老用益权",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新用益权",
+		"qllb": "用益权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房租赁：网签资管备案|收款更内容新建",
+	"sjywmc": "期房出租人更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新用益权",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老用益权",
+		"qllb": "用益权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房转移+抵押：网签资管备案|收款新建",
+	"sjywmc": "期房买卖抵",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房限制备案新建",
+	"sjywmc": "期房限制新建",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "限制权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "限制人",
+		"qllb": "限制权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "将登限制权",
+		"qllb": "限制权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "被限制人",
+		"qllb": "限制权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "限制权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品期房限制备案注销",
+	"sjywmc": "期房限制注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "限制权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "被限制人",
+		"qllb": "限制权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "限制权",
+		"qllb": "限制权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "限制人",
+		"qllb": "限制权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "限制权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "现售许可新建",
+	"sjywmc": "现售许可新建",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "现售许可注销",
+	"sjywmc": "现售许可注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房转移：网签资管备案|收款新建",
+	"sjywmc": "现房买卖",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房转移：网签资管备案|收款更人名新建",
+	"sjywmc": "现房开发企业更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新名开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老名开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房转移：网签资管备案|收款更物新建",
+	"sjywmc": "现房开发企业更物",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_f",
+		"showName": "新不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "老不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房转移：网签资管备案|收款更内容新建",
+	"sjywmc": "现房开发企业更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "开发企业",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房转移：网签资管备案|收款新建",
+	"sjywmc": "存量房转移",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "转入方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "转入方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "转出方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "转出方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房转移：网签资管备案|收款更人名新建",
+	"sjywmc": "存量房主更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新名转出方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老名转出方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房转移：网签资管备案|收款更物新建",
+	"sjywmc": "存量房主更物",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_f",
+		"showName": "新不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "转出方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "老不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房转移：网签资管备案|收款更内容新建",
+	"sjywmc": "存量房主更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新所有权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "转出方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老所有权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房抵押：网签资管备案|收款新建",
+	"sjywmc": "现房抵押",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房抵押：网签资管备案|收款新建",
+	"sjywmc": "现房最高额抵押",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房抵押：网签资管备案|收款更人名新建",
+	"sjywmc": "现房银行更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "已登房",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房抵押：网签资管备案|收款更内容新建",
+	"sjywmc": "现房银行更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房抵押：网签资管备案|收款新建",
+	"sjywmc": "存量房抵押",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房抵押：网签资管备案|收款注销",
+	"sjywmc": "存量房抵押注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房抵押：网签资管备案|收款更人名新建",
+	"sjywmc": "存量房银行更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房抵押：网签资管备案|收款更内容新建",
+	"sjywmc": "存量房银行更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房租赁：网签资管备案|收款新建",
+	"sjywmc": "现房租赁",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "老抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "新抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房租赁：网签资管备案|收款更人名新建",
+	"sjywmc": "现房出租人更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老用益权",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新用益权",
+		"qllb": "用益权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房租赁：网签资管备案|收款更内容新建",
+	"sjywmc": "现房出租人更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新用益权",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老用益权",
+		"qllb": "用益权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房租赁：网签资管备案|收款新建",
+	"sjywmc": "存量房租赁",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "老抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "新抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房租赁：网签资管备案|收款更人名新建",
+	"sjywmc": "存量房出租人更名",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "新承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "老承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老用益权",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新用益权",
+		"qllb": "用益权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房租赁：网签资管备案|收款更内容新建",
+	"sjywmc": "存量房出租人更内容",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "用益权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "新用益权",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "承租人",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "用益权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "老用益权",
+		"qllb": "用益权"
+	}
+	],
+	"needShare": "否"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房转移+抵押：网签资管备案|收款新建",
+	"sjywmc": "现房买卖抵",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房转移+抵押：网签资管备案|收款新建",
+	"sjywmc": "存量房买卖抵",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "转入方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "转入方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "转出方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "转出方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "预购商品房解抵+转移：网签资管备案",
+	"sjywmc": "期房解抵买卖",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房解抵+转移：网签资管备案",
+	"sjywmc": "现房解抵买卖",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房解抵+转移：网签资管备案",
+	"sjywmc": "存量房解抵买卖",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "转入方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "转入方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "转出方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "转出方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "预购商品房解抵+转移+抵押：网签资管备案",
+	"sjywmc": "期房解抵买卖抵",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "商品现房解抵+转移+抵押：网签资管备案",
+	"sjywmc": "现房解抵买卖抵",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+},
+{
+	"xtmc": "交易",
+	"llywmc": "存量房解抵+转移+抵押：网签资管备案",
+	"sjywmc": "存量房解抵买卖抵",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "转入方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "转入方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "转出方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "转出方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "是"
+}, {
+	"xtmc": "交易",
+	"llywmc": "商品期房转移：网签资管备案|收款注销",
+	"sjywmc": "期房买卖注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+}, {
+	"xtmc": "交易",
+	"llywmc": "存量房转移：网签资管备案|收款注销",
+	"sjywmc": "存量房买卖注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "买方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "买方物权",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "卖方",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "所有权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "卖方物权",
+		"qllb": "所有权"
+	}
+	],
+	"needShare": "否"
+}, {
+	"xtmc": "交易",
+	"llywmc": "商品期房抵押：网签资管备案|收款注销",
+	"sjywmc": "期房按揭",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+}, {
+	"xtmc": "交易",
+	"llywmc": "商品现房抵押：网签资管备案|收款注销",
+	"sjywmc": "现房抵押注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+}, {
+	"xtmc": "交易",
+	"llywmc": "存量房抵押：网签资管备案|收款注销",
+	"sjywmc": "存量房抵押注销",
+	"sort": [{
+		"module": "hd",
+		"showName": "业务",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_gr",
+		"showName": "抵押权人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "jd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_gr",
+		"showName": "抵押人",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_f",
+		"showName": "不动产",
+		"qllb": "抵押权"
+	},
+	{
+		"module": "yd_ql",
+		"showName": "抵押权",
+		"qllb": "抵押权"
+	}
+	],
+	"needShare": "是"
+}
 ]
 
 export default {

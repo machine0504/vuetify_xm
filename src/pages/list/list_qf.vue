@@ -114,10 +114,10 @@
 					
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
-						<bit-empty tip=""></bit-empty>
+						<bit-empty tip="未查询到信息"></bit-empty>
 					</template>
 					<template v-slot:no-results>
-						<bit-empty tip=""></bit-empty>
+						<bit-empty tip="未查询到信息"></bit-empty>
 					</template>
 				</v-data-table>
 			</div>
@@ -335,7 +335,15 @@ export default {
 				}else{
 					this.isLoad = false;
 					await this.$loading.hide();
-				}	
+				}
+				if(this.listData.length===0){
+					this.$confirm('该用户名下未查询到新建商品房备案信息,无法申请办理该业务!', [{
+						text: '知道了',
+						onPress:()=>{
+							this.$bit.router.back();
+						}
+					}]);
+				}
 			})	
 		},
 		//搜索 现在只有注销的有搜索
