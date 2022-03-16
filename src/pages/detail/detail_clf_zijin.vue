@@ -219,14 +219,24 @@
                         <v-row v-if='data.zjjg.jgxx&&data.zjjg.ydzhxx&&data.zjjg.jdzhxx' class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <v-autocomplete
-                                :items="yinhangarr"
+                                :items="yinhangArrtext"
                                 dense
                                 chips
                                 no-data-text='搜索不到相关数据'
-                                label="托管银行" 
+                                label="托管银行：" 
                                 :disabled='!canEdit'
-                                v-model="data.zjjg.jgxx.dwxh"
+                                v-model="data.zjjg.jgxx.dwqch"
                             ></v-autocomplete>
+                            <!-- <bit-autocomplete
+                                 :disabled='!canEdit'
+                                label="托管银行"
+                                placeholder='请输入托管银行'
+                                auto-grow
+                                v-model="data.zjjg.jgxx.dwqch"
+                                :items="dwQuery"
+                                itemText="dwqch"
+                                itemValue="dwqch"
+                                ></bit-autocomplete> -->
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input
@@ -495,6 +505,24 @@ export default {
         }
     },
     methods:{
+        dwQuery(e){
+            console.log(e)
+            let textarr = []
+            if(e==''||e==undefined||e==null){
+                textarr = JSON.parse(JSON.stringify( this.jgyhData))
+            }else{
+                textarr = this.jgyhData.filter(item=>{
+                    return item.dwqch.indexOf(e)>=0
+                })
+               
+            }
+            if(textarr.length==0){
+                return this.jgyhData
+            }else{
+                return textarr
+            }
+            
+        },
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
@@ -958,5 +986,15 @@ export default {
 }
 .city-search-box-show{
     height: 69px;
+}
+
+::v-deep .v-label{
+    transform: none !important;
+    margin-top: 3px;
+    color:none !important;
+
+}
+::v-deep .v-select__selections{
+    margin-left: 75px;
 }
 </style>

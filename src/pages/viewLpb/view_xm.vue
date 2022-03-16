@@ -268,7 +268,7 @@ export default {
 					show:true,
 					keywordArr:[
 						{
-							label:'关键词',
+							label:'项目名称',
 							value:'keyWord',
 							type:'input'
 						}
@@ -313,6 +313,7 @@ export default {
 			this.headers = [
 				{ text: '项目名称', align: 'center', value: 'xmmc',width:'30%' },
 				{ text: '项目坐落', align: 'center', value: 'xmzl' },
+				{ text: '开发企业', align: 'center', value: 'kfqy' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' }
 			];
 		},
@@ -357,13 +358,13 @@ export default {
 		async getListDataFn(btnFn){
 			let url = '';
 			let getListData = {};
-			url = '/bms/search/queryJsxmInEs';
-			getListData={...this.tablePageData,...this.urlObj,...{query:this.searchData.keyWord}}
+			url = '/businesslpb/getXmlbFromAdi';
+			getListData={...this.tablePageData,...this.urlObj,...{xmmc:this.searchData.keyWord,dwqch:'',zjhm:''}}
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
-					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
-					this.listData = [...this.listData,...res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 				}
 				this.listLoad = false;
 				this.isLoad = false;
@@ -373,7 +374,7 @@ export default {
 		},
 		//楼栋表
 		async viewLdbFn(item){
-			this.$bit.router.push('view_lpb',{xmmc:encodeURIComponent(item.xmmc)})
+			this.$bit.router.push('view_lpb',{...this.urlObj,...item},true)
 		},
 		//详情
 		async detailFn(item){

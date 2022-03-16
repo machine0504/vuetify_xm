@@ -374,6 +374,11 @@ export default {
 			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
+				if(res.length==0){
+					this.$confirm('未查询到不动产信息,无法申请此业务!',[{
+						text:'知道了',
+					}])
+				}
 				if(btnFn){
 					this.btnTypeFn();
 				}else{

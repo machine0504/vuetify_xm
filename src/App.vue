@@ -609,7 +609,7 @@ export default {
 		},
 		//扫描二维码
 		fnScan() {
-			if(window.baseConfig.versionType.indexOf('邢台')!=-1 ){
+			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && !window.cordova ){
 				this.$bridge.callhandler("getScan",{},(data) => {
 					if(data.indexOf('bitscan') != -1){
 						if (this.$route.path == '/index') {
