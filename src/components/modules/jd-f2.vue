@@ -44,7 +44,7 @@
 										<bit-input 
 											disabled 
 											auto-grow 
-											label="登记单元代码" 
+											label="不动产单元号" 
 											v-model="f.hdjdydm"
 										></bit-input>
 									</v-col>
