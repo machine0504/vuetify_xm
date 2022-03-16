@@ -212,9 +212,9 @@ export default {
       ywxh: '',
       ywdy: {},
       searchData: {
-        grqch: '马晨',
+        grqch: '',
         dqdwlb: '',
-        zjhm: '500240199804260657',
+        zjhm: '',
         zl: ''
       },
       dwlistDialog: false,
