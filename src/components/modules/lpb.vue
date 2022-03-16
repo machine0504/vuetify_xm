@@ -43,7 +43,7 @@
 				<div class="l" :class="{ dyselect: data.dy[dyIndex].sfyx == '1' }" @click="dyClickFn(data.dy[dyIndex])">楼层</div>
 				<div class="r">
 					<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === 0" @click="dyIndexFn('sub')"><v-icon color="#fff">mdi-chevron-double-left</v-icon></v-btn>
-					<span>{{ data.dy[dyIndex].dy }}单元</span>
+					<span>{{ data.dy[dyIndex].dy }}单元{{data.dy[dyIndex].cHMaxNo*hMaxW}}</span>
 					<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length - 1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
 				</div>
 			</div>
@@ -60,7 +60,8 @@
 				<div class="f-div" :style="{ minHeight: +hei - 57 + 'px' }">
 					<div class="f-div-scroll" :style="{ minHeight: +hei - 57 + 'px' }" ref="fDivScrollRef">
 						<template v-for="(c, index1) in data.dy[dyIndex].c">
-							<div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }">
+							<!-- <div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }"> -->
+							<div :key="index1" class="r" :style="{ width:data.dy[dyIndex].cHMaxNo*hMaxW + 'px' }">
 								<template v-for="(h, index2) in c.h">
 									<template v-if="$bit.deviceType != 'PC' || type === 'select'">
 										<span :key="index2" ref="hSpan" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
@@ -444,7 +445,7 @@ export default {
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;
 			this.$refs.hSpan.forEach(h=>{
 				if(h.offsetWidth>this.hMaxW){
-					this.hMaxW  = h.offsetWidth+20;
+					this.hMaxW  = h.offsetWidth;
 				}
 			})
 		}, 10);
@@ -771,7 +772,7 @@ export default {
 		letter-spacing: 0.5px;
 		height: 40px;
 		padding: 0 22px;
-		border-radius: 10px;
+		border-radius: 8px;
 		background-color: #eae9e8;
 		color: #313131;
 		font-size: 600;
@@ -810,6 +811,7 @@ export default {
 			height: 50%;
 			z-index: 2;
 			background-color: #FFE67B;
+			border-top-right-radius: 8px;
 		}
 		.yyq{
 			position: absolute;
@@ -819,6 +821,7 @@ export default {
 			height: 50%;
 			z-index: 2;
 			background-color:#7BB3F7;
+			border-bottom-right-radius: 8px;
 		}
 		.xzq{
 			position: absolute;
@@ -828,6 +831,7 @@ export default {
 			height: 50%;
 			z-index: 2;
 			background-color: #FE9680;
+			border-bottom-left-radius: 8px;
 		}
 	}
 	.tooltip-div {
