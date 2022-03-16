@@ -143,21 +143,23 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
 					<template v-for="(ht, index) in htwh">
-						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
-							<span>{{ht.mc}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
-							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
-							</template>
-							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
-							</template>
-							<template v-else>
-								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
-							</template>
-						</v-tab-item>
+						<template v-if="(giveupzjtg)||(ht.mc!='自愿放弃资管确认书')">
+							<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
+								<span>{{ht.mc}}</span>
+								<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
+							</v-tab>
+							<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+								<template v-if="ht.lj.indexOf('editContractCol') != -1">
+									<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+								</template>
+								<template v-else-if="ht.lj.indexOf('editContract') != -1">
+									<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+								</template>
+								<template v-else>
+									<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+								</template>
+							</v-tab-item>
+						</template>
 					</template>
 				</template>
 			</template>
@@ -166,21 +168,23 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
 					<template v-for="(ht, index) in htyl">
-						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-							<span>{{ht.mc}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
-							</template>
-							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
-							</template>
-							<template v-else>
-								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
-							</template>
-						</v-tab-item>
+						<template v-if="(giveupzjtg)||(ht.mc!='自愿放弃资管确认书')">
+							<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+								<span>{{ht.mc}}</span>
+								<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
+							</v-tab>
+							<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+								<template v-if="ht.lj.indexOf('editContractCol') != -1">
+									<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+								</template>
+								<template v-else-if="ht.lj.indexOf('editContract') != -1">
+									<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+								</template>
+								<template v-else>
+									<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+								</template>
+							</v-tab-item>
+						</template>
 					</template>
 				</template>
 			</template>
@@ -195,7 +199,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg notitle :ref="`tab_zjjg_0`" title="资金托管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
+							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金托管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
 						</v-tab-item>
 					</template>
 				</template>
@@ -324,7 +328,9 @@ export default {
 			//新增
 			qianZiScan:false,
 			grType:null,
-			signType:null
+			signType:null,
+			//自愿放弃资金托管确认书
+			giveupzjtg:false
 		};
 	},
 	async created() {
@@ -354,6 +360,10 @@ export default {
 		}
 	},
 	methods: {
+		//放弃资金托管显示确认书
+		giveupclick(data){
+			this.giveupzjtg=data
+		},
 		//新增
 		close(data){
 			this.qianZiScan=data;
