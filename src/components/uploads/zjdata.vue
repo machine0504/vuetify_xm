@@ -93,7 +93,7 @@
               "><span style="font-size: 16px">获取电子证照</span>
             </v-btn>
             <v-btn class="add-btn" color="primary" depressed text @click="getWsxxFn()" v-if="
-						  versionType.indexOf('连云港') !== -1  &&
+						  (versionType.indexOf('连云港') !== -1||versionType.indexOf('盐城') !== -1)  &&
 						    up.wjmc=='税票' &&
 						    uploadEdit&&zjEdit(up.wjmc)
 						  "><span style="font-size: 16px">获取电子税票</span>
