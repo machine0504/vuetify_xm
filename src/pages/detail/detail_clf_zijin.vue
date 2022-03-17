@@ -365,7 +365,7 @@
 							取消
 						</button>
                         <button  @click='jiesuanpost'>
-							确认发起
+							确定
 						</button>
                     </div>
                 </v-card>
