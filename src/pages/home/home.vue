@@ -975,9 +975,10 @@ export default {
 			let res = JSON.parse(localStorage.getItem('_userinfo'));
 			await this.rolesData(res);
 			if (res.dwinfo !== undefined) {
-			  if (res.dwinfo.dwlb == "住建/房管"&&this.versionType.indexOf('重庆') != -1) {
-			    this.listshow = false;
-			  }
+				//重庆住建需要展示办件查询列表 2022-03-17
+			//   if (res.dwinfo.dwlb == "住建/房管"&&this.versionType.indexOf('重庆') != -1) {
+			//     this.listshow = false;
+			//   }
 			}
 		},
 		mylist() {

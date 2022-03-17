@@ -584,6 +584,9 @@ export default {
                     if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                         this.canEdit = true;
                         this.showTabItem = true
+                        if(this.ywdy.hddy.llywmc.indexOf('注销')>=0){
+                            this.canEdit = false;
+                        }
                        
                     } else {
                         this.canEdit = false;
@@ -616,8 +619,8 @@ export default {
         },
          btnTypeFn(){
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
-                //先判断是否拥有监管资金子账号 没有则显示获取按钮
-                if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
+                //先判断是否拥有监管资金子账号 没有则显示获取按钮  判断是否为注销业务  注销业务直接开始签字
+                if((this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined)||this.ywdy.hddy.llywmc.indexOf('注销')>=0){
                     //判断签字是否完成且判断是否需要第三方签字
                      if(!this.qianziobj.isFinish&&this.qianziobj.isJumpOther){
                         if(this.grInfo.dwinfo.dwlb=='有房家庭'){
