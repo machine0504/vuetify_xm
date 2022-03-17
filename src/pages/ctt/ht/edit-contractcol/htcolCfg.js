@@ -131,6 +131,7 @@ let htnr_cqclf= {
         fwlxsxItem3:{ycsjmc:'房屋履行手续3',ycsjz:''},
         fwlxsxItem4:{ycsjmc:'房屋履行手续4',ycsjz:''},
         fwlxsxItem5:{ycsjmc:'房屋履行手续5',ycsjz:''},
+		fwlxsxbc:{ycsjmc:'房屋履行手续补充',ycsjz:''},
         jfwyzr:{ycsjmc:'甲方违约责任',ycsjz:''},
         jfwyrq:{ycsjmc:'甲方违约日期',ycsjz:''},
         jfwyjbl:{ycsjmc:'甲方违约金比例',ycsjz:'一'},

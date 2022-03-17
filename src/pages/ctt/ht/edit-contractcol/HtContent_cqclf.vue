@@ -132,6 +132,9 @@
 										<v-checkbox v-model="htnr.fwlxsxItem5.ycsjz" value="（五）" :label="fwjf5" dense style="margin-top: 0px" @change="checkItem5"></v-checkbox>
 										</template>
 									</v-col>
+									<v-col v-if="htnr.fwlxsx.ycsjz.indexOf('六')>=0" class="pa-0 px-2" cols="12">
+										<bit-input v-model="htnr.fwlxsxbc.ycsjz" required auto-grow label="房屋交付履行手续补充" ></bit-input>
+									</v-col>
 									<v-col class="pa-0 px-2" cols="12">
 										<bit-select required label="甲方违约责任" v-model="htnr.jfwyzr.ycsjz" :items="jfwyzr" :rules="formRules.NOEmpty" hint="甲方逾期交房的违约责任" @change="jfwychange"></bit-select>
 									</v-col>

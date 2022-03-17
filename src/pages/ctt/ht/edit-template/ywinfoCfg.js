@@ -395,6 +395,7 @@ let htcolItems_cqclf=[
     {name:'税费承担方式',id:'htcol#sfcdfs'},
     {name:'房屋交付日期',id:'htcol#fwjfrq'},
     {name:'房屋履行手续',id:'htcol#fwlxsx'},
+	{name:'房屋履行手续补充',id:'htcol#fwlxsxbc'},
     {name:'甲方违约责任',id:'htcol#jfwyzr'},
     {name:'甲方违约日期',id:'htcol#jfwyrq'},
     {name:'甲方违约金比例',id:'htcol#jfwyjbl'},
