@@ -337,7 +337,7 @@ export default {
 			//组装数据 目前开发企业发起
 			let applyData = {};
 			let zhlist =  this.dealHDataFn();
-			if(zhlist.length>0){
+			if(zhlist.length>0&&zhlist[0].hlist.length>0){
 				applyData = {
 					businessinfo:{},
 					hd:{
@@ -505,7 +505,7 @@ export default {
 			await this.$loading.show();
 			let applyData = {};
 			let zhlist =  this.dealHDataFn();
-			if(zhlist.length>0){	
+			if(zhlist.length>0&&zhlist[0].hlist.length>0){	
 				await this.$http.post('/v1/business/cxzjjgyw',{hdjdydm:zhlist[0].hlist[0].hdjdydm},{ bitload: false }).then(async res=>{
 					let jd_gr_arr = [];
 					let yd_f_obj = {};

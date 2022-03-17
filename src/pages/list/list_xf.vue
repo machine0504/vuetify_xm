@@ -397,7 +397,7 @@ export default {
 				console.log(this.searchData)
 				if(this.jfjfz){
 					if(!this.searchData.grqch){
-						await this.$message.warning('请输入开发企业全称');
+						await this.$message.warning('请输入购房人全称');
 						return false;
 					}
 					if(!this.searchData.zjhm){

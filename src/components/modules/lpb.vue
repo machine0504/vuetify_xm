@@ -207,6 +207,10 @@
 								<template v-slot:item.jd="{ item }">
 									<span>{{item.jdxx[0].qlrqch}}</span>
 								</template>
+								<!-- 限制时间 -->
+								<template v-slot:item.qlqsrq="{ item }">
+									<span>{{item.jdxx[0].qlqsrq}}</span>
+								</template>
 								<!-- 限制原因 -->
 								<template v-slot:item.xzyy="{ item }">
 									<span>{{item.jdxx[0].sm}}</span>
@@ -373,6 +377,7 @@ export default {
 				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'ywlb' },
 				{ text: '被限制人', align: 'center',class: 'bit-table-header font', value: 'yd' },
 				{ text: '限制人', align: 'center',class: 'bit-table-header font', value: 'jd' },
+				{ text: '限制时间', align: 'center',class: 'bit-table-header font', value: 'qlqsrq' },
 				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'xzyy' },
 			],
 			dyqHeaders:[
