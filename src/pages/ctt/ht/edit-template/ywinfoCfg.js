@@ -385,6 +385,7 @@ let htcolItems_cqclf=[
     {name:'分期款支付时间2',id:'htcol#fqkzfsj2'},
     {name:'分期款支付金额2',id:'htcol#fqkzfje2'},
     {name:'分期款支付金额2大写',id:'htcol#fqkzfje2dx'},
+	{name:'付款方式其他',id:'htcol#fkfsqt'},
     {name:'首付款日期',id:'htcol#sfkrq'},
     {name:'首付款金额',id:'htcol#sfkje'},
     {name:'首付款金额大写',id:'htcol#sfkjedx'},

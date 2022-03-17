@@ -59,6 +59,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="定金付款日期" v-model="htnr.djfksj.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty"></bit-select>
 									</v-col>
@@ -84,6 +85,10 @@
 									<v-col v-if="htnr.fkfs.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required uppercase auto-grow label="付款金额" v-model="htnr.fqkzfje2.ycsjz" suffix="元" hint="第二期付款金额" :disabled="htnr.fkfs.ycsjz !== '分期付款'"
 										 :rules="htnr.fkfs.ycsjz == '分期付款' ? formRules.moneyRules : formRules.ok"></bit-input>
+									</v-col>
+									<v-col v-if="htnr.fkfs.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required  auto-grow label="其他" v-model="htnr.fkfsqt.ycsjz" hint="其他说明" :disabled="htnr.fkfs.ycsjz !== '分期付款'"
+										 :rules="htnr.fkfs.ycsjz == '分期付款' ? formRules.NOEmpt : formRules.ok"></bit-input>
 									</v-col>
 									<v-col  v-if="htnr.fkfs.ycsjz=='按揭付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="true" label="首付款日期" v-model="htnr.sfkrq.ycsjz" hint="几日前支付首付款"
@@ -130,6 +135,7 @@
 										<v-checkbox v-model="htnr.fwlxsxItem3.ycsjz" value="（三）" :label="fwjf3" dense style="margin-top: 0px" @change="checkItem3"></v-checkbox>
 										<v-checkbox v-model="htnr.fwlxsxItem4.ycsjz" value="（四）" :label="fwjf4" dense style="margin-top: 0px" @change="checkItem4"></v-checkbox>
 										<v-checkbox v-model="htnr.fwlxsxItem5.ycsjz" value="（五）" :label="fwjf5" dense style="margin-top: 0px" @change="checkItem5"></v-checkbox>
+										<v-checkbox v-model="htnr.fwlxsxItem6.ycsjz" value="（六）" :label="fwjf6" dense style="margin-top: 0px" @change="checkItem6"></v-checkbox>
 										</template>
 									</v-col>
 									<v-col v-if="htnr.fwlxsx.ycsjz.indexOf('六')>=0" class="pa-0 px-2" cols="12">
@@ -225,6 +231,7 @@
 				fwjf3:'（三）甲方、乙方共同对该房屋附属设施设备、装饰装修、相关物品清单等具体情况进行验收',
 				fwjf4:'（四）甲方将相关费用缴结票据交付乙方',
 				fwjf5:'（五）移交房门钥匙',
+				fwjf6:'（六）其他',
 				jfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
 				yfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
 				sffs: ['由甲方一并承担','由乙方一并承担', '由甲乙双方按规定各自承担'],
@@ -296,6 +303,15 @@
 					}
 				}else{
 					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（五）/,'')
+				}
+			},
+			checkItem6(e){
+				if(e){
+					if(this.htnr.fwlxsx.ycsjz.indexOf(e)==-1){
+						this.htnr.fwlxsx.ycsjz+=e
+					}
+				}else{
+					this.htnr.fwlxsx.ycsjz=this.htnr.fwlxsx.ycsjz.replace(/（六）/,'')
 				}
 			},
 			reset() {
@@ -373,6 +389,7 @@
 						this.htnr.fqkzfje1.ycsjz = ""
 						this.htnr.fqkzfsj2.ycsjz = ""
 						this.htnr.fqkzfje2.ycsjz = ""
+						this.htnr.fkfsqt.ycsjz = ""
 						this.htnr.ydfkqtfs.ycsjz = ""
 						this.htnr.sfkrq.ycsjz = ""
 						this.htnr.sfkje.ycsjz = ""
@@ -391,6 +408,7 @@
 						this.htnr.fqkzfje1.ycsjz = ""
 						this.htnr.fqkzfsj2.ycsjz = ""
 						this.htnr.fqkzfje2.ycsjz = ""
+						this.htnr.fkfsqt.ycsjz = ""
 					}
 				}
 			},
