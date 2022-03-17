@@ -318,12 +318,11 @@
 					<span class="bit-hidden">{{initTabFn(`tab_fj_1`)}}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-			
 						<div class="bit-title">
 								<bit-title title="房源核验二维码(微信)"></bit-title>
 						</div>
 						<div  ref ='qrCodeUrl' class='id-box'>
-						    <img :src='shareUrl'>
+						    <img ref='qdimg' :src='shareUrl'>
 						</div>
 						<div class="bit-title">
 								<bit-title title="房源核验码"></bit-title>
@@ -630,8 +629,14 @@ export default {
 				else {
 					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
 				}
+                
 				let codeUrl = encodeURIComponent(wxtext);
 			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
+				
+				axios.get(this.shareUrl).then(res=>{
+                    
+				})
+				
 		},
 		//生成签字后的文件
 		initqianziPDF(){

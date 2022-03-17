@@ -164,7 +164,6 @@
             },
             getfilelist(){
                 this.$http.get('/file/file/file/list?sm=重庆模板文件上传下载').then(res=>{
-                    
                     this.listData = res
                     this.showdio = false
                     this.$loading.hide()
