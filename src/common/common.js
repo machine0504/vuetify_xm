@@ -2812,7 +2812,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 			Vue.prototype.$loading.show()
 		}
 	}
-	if(window.baseConfig.versionType.indexOf( '邢台' ) != -1||window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+	if(window.baseConfig.versionType.indexOf( '邢台' ) != -1){
 		if(hddy.sjywmc.indexOf('期房买卖')!=-1){
 			await DianZiQianZi(ywbh)
 			Vue.prototype.$loading.show()

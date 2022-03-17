@@ -11,12 +11,13 @@
     </template>
     <!-- 查询 -->
     <template>
-      <div class="search-div" ref="searchDiv">
+      <div class="search-div" ref="searchDiv" v-if="versionType.indexOf('重庆')!=-1&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
         <!-- 2022-3-16 存量房买卖合同注销时不显示筛选 -->
-        <div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1&&ywdy.hddy.sjywmc!==('存量房买卖合同注销')">
-          <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-          <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+        <div class="r">
+          <bit-input class="search-input" v-if='false' required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+          <bit-input class="search-input" v-if='false' required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
           <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+          <bit-input class="search-input" required v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
           <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
             <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
             搜索
@@ -254,7 +255,14 @@ export default {
                 this.btnTypeFn();
               }
             } else {
-              await this.getListDataFn(true);
+              //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
+              if(this.versionType.indexOf('重庆')<0){
+                await this.getListDataFn(true);
+              }else{
+                this.isLoad = false;
+                await this.$loading.hide();
+              }
+             
             }
           })
         });
@@ -366,11 +374,18 @@ export default {
           await this.$message.warning('请输入证件号码');
           return false;
         }
-        // if(!this.searchData.hdjdydm){
-        // 	await this.$message.warning('请输入不动产单元号');
-        // 	return false;
-        // }
+        
       }
+      if(this.versionType.indexOf('重庆')!=-1){
+          if(
+            (this.searchData.hdjdydm==''||this.searchData.hdjdydm==undefined||this.searchData.hdjdydm==null)
+          &&
+            (this.searchData.djywzmzshm==''||this.searchData.djywzmzshm==undefined||this.searchData.djywzmzshm==null)
+          ){ 
+            await this.$message.warning('请输入不动产单元号或所有权证号');
+        	  return false;
+          }
+        }
       await this.$loading.show()
       this.pageData.currPageNo = 1;
       await this.getListDataFn()
