@@ -26,6 +26,12 @@ let htnr_lygclf= {
         zyjjfs:{ycsjmc:'争议解决方式',ycsjz:'依法向人民法院起诉'},
         ydqtsx:{ycsjmc:'双方约定其他事项',ycsjz:''}
 }
+let htnr_zjjgmzxy = {
+        htfkfs:{ycsjmc:'合同付款方式',ycsjz:''},
+        zjjgje:{ycsjmc:'资金监管金额',ycsjz:''},
+        fqzjjgyy:{ycsjmc:'放弃资金监管原因',ycsjz:''},
+        sfydsx:{ycsjmc:'双方约定事项',ycsjz:''},
+}
 let htnr_ycclf= {
         dj:{ycsjmc:'定金',ycsjz:''},
         wk:{ycsjmc:'尾款',ycsjz:'0'},
@@ -170,5 +176,6 @@ export {
 		htnr_ycclf,
 		htnr_yaclf,
         htnr_cqclf,
-		htnr_xtcns
+		htnr_xtcns,
+		htnr_zjjgmzxy
 }

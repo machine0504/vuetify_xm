@@ -192,7 +192,8 @@
 		  <p style="text-indent:28px">（二）买方办理贷款：买方办理贷款的，需办妥产权过户及抵押登记后银行方可发放贷款。卖方自愿先行办理过户，由买方办理贷款抵押手续，若买方不办理贷款或贷款因故无法办理，导致卖方无法收取尾款，由此产生的责任或风险由交易双方自行承担。</p>
 		  <p style="text-indent:28px">（三）买方自行付款给卖方再办理过户：买方自行支付房款给卖方后再办理过户，如果特殊原因导致过户无法完成，所产生的法律责任和纠纷由交易双方自行承担。</p>
 		  <p style="text-indent:28px">（四）签订“阴阳合同”：交易双方若以签订“阴阳合同”的方式，将与实际成交价不符的买卖合同进行网签备案登记，卖方或买方可能会以备案登记的合同价格作为交易价格主张权利，因此可能导致卖方无法收取实际成交价的售房尾款、或卖方要求买方支付高于实际成交价的房款。由此所产生的法律责任和纠纷由交易双方自行承担。</p>
-        </v-card-text>
+		  <p v-if="versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1" style="text-indent:28px;color: red;">（五）如确认不监管，买卖双方必须签订交易资金自愿放弃监管服务确认书。</p>
+		</v-card-text>
 		<div class="wrap_btn">
 			<template v-if="!zjtg_jd_agree">
 				<div class="wrap_refuse">
@@ -323,6 +324,7 @@ export default {
 			origin_data_zjjg:null,
 			externalDevices:null,
 			cordova:true,
+			versionType: window.baseConfig.versionType,  
 			grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
 		};
 	},

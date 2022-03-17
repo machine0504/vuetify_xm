@@ -363,6 +363,13 @@ let htcolItems_xtcns= [
     {name:'备注',id:'htcol#qtsm'}
 ]
 
+let htcolItems_zjjgmzxy= [
+    {name:'合同付款方式',id:'htcol#htfkfs'},
+    {name:'资金监管金额',id:'htcol#zjjgje'},
+    {name:'放弃资金监管原因',id:'htcol#fqzjjgyy'},
+    {name:'双方约定事项',id:'htcol#sfydsx'}
+]
+
 let htcolItems_cqclf=[
     {name:'成交方式',id:'htcol#cjfs'},
     {name:'居间服务合同编号',id:'htcol#jjfwhtbh'},
@@ -708,6 +715,14 @@ let htnr_xtcns = [
     },
 ]
 
+let htnr_zjjgmzxy = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_zjjgmzxy,
+    },
+]
+
 let htcol_cqclf = [
     {
         name: '合同字段',
@@ -894,6 +909,7 @@ export const applyItems = (keyword) => {
 			    && syq[syq.length-1].name!="合同字段"){
 			    syq.push(...htnr_xtcns,)
 			}
+			
             if(keyword.indexOf('商品现房买卖合同(已期房备案)') !== -1 && window.baseConfig.versionType.indexOf('铜陵') !== -1
                 && syq[syq.length-1].name!="老期房合同字段"){
                 syq.push(...oldqfhtzd_tl,)
@@ -921,6 +937,11 @@ export const applyItems = (keyword) => {
             }
             return syq
         }
+		if(keyword.indexOf('免责') !== -1 && (window.baseConfig.versionType.indexOf('连云港') !== -1 || window.baseConfig.versionType.indexOf('邢台') !== -1)
+		    && syq[syq.length-1].name!="合同字段"){
+		    syq.push(...htnr_zjjgmzxy,)
+			return syq
+		}
         if (keyword.indexOf('抵押') !== -1) {
             return dyq
         }
@@ -1304,6 +1325,18 @@ let translateBaseData = (data,htlx) => {
         }else if(htcolResult.zyjjfs=="依法向人民法院起诉"){
             htcolResult.zyjjfs="2"
         }
+		/* if(htcolResult.htfkfs=="首付款"){
+		    htcolResult.htfkfs="1"
+		}else if(htcolResult.htfkfs=="一次性付款"){
+		    htcolResult.htfkfs="2"
+		}
+		if(htcolResult.fqzjjgyy=="系亲属关系"){
+		    htcolResult.fqzjjgyy="1"
+		}else if(htcolResult.fqzjjgyy=="房款已付清"){
+		    htcolResult.fqzjjgyy="2"
+		}else if(htcolResult.fqzjjgyy=="系拍卖所得"){
+		    htcolResult.fqzjjgyy="3"
+		} */
         if(htcolResult.dj!=""){
             htcolResult.djdx=digitUppercase(htcolResult.dj)
         }
