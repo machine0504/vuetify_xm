@@ -173,7 +173,102 @@
 								</v-card>
 							</v-tab-item>
 						</template>
-						
+						<!-- 限制权 -->
+						<template>
+							<v-tab :href="`#tab_xzq`">
+								<span>限制记录</span>
+							</v-tab>
+							<v-tab-item :eager='true' :value="`tab_xzq`" style="padding: 0;">
+								<v-data-table
+									ref="tableRef"
+									class="bit-table"
+									:headers="xzqHeaders"
+									:items="dialogInfoHistory.xzqjl"
+									:mobile-breakpoint="959"
+									hide-default-footer
+									fixed-header
+									disable-pagination
+									disable-filtering
+									disable-sort
+								>
+								<!-- 业务编号 -->
+								<template v-slot:item.ywbh="{ item }">
+									<span>{{item.ywbh}}</span>
+								</template>
+								<!-- 业务类别 -->
+								<template v-slot:item.ywlb="{ item }">
+									<span>{{item.sjywmc}}</span>
+								</template>
+								<!-- 被限制人 -->
+								<template v-slot:item.yd="{ item }">
+									<span>{{item.ydxx[0].qlrqch}}</span>
+								</template>
+								<!-- 限制人 -->
+								<template v-slot:item.jd="{ item }">
+									<span>{{item.jdxx[0].qlrqch}}</span>
+								</template>
+								<!-- 限制原因 -->
+								<template v-slot:item.xzyy="{ item }">
+									<span>{{item.jdxx[0].sm}}</span>
+								</template>
+								<!-- 未获取到或匹配到数据 -->
+								<template v-slot:no-data>
+									<bit-empty tip="未获取到数据"></bit-empty>
+								</template>
+								<template v-slot:no-results>
+									<bit-empty tip="未获取到数据"></bit-empty>
+								</template>
+								</v-data-table>
+							</v-tab-item>
+						</template>
+						<!-- 抵押权 -->
+						<template>
+							<v-tab :href="`#tab_dyq`">
+								<span>抵押记录</span>
+							</v-tab>
+							<v-tab-item :eager='true' :value="`tab_dyq`" style="padding: 0;">
+								<v-data-table
+									ref="tableRef"
+									class="bit-table"
+									:headers="dyqHeaders"
+									:items="dialogInfoHistory.dyqjl"
+									:mobile-breakpoint="959"
+									hide-default-footer
+									fixed-header
+									disable-pagination
+									disable-filtering
+									disable-sort
+								>
+								<!-- 业务编号 -->
+								<template v-slot:item.ywbh="{ item }">
+									<span>{{item.ywbh}}</span>
+								</template>
+								<!-- 业务类别 -->
+								<template v-slot:item.ywlb="{ item }">
+									<span>{{item.sjywmc}}</span>
+								</template>
+								<!-- 抵押人 -->
+								<template v-slot:item.yd="{ item }">
+									<span>{{item.ydxx[0].qlrqch}}</span>
+								</template>
+								<!-- 抵押权人 -->
+								<template v-slot:item.jd="{ item }">
+									<span>{{item.jdxx[0].qlrqch}}</span>
+								</template>
+								<!-- 抵押金额 -->
+								<template v-slot:item.xzyy="{ item }">
+									<span>{{item.jdxx[0].cjjg}}</span>
+								</template>
+								<!-- 未获取到或匹配到数据 -->
+								<template v-slot:no-data>
+									<bit-empty tip="未获取到数据"></bit-empty>
+								</template>
+								<template v-slot:no-results>
+									<bit-empty tip="未获取到数据"></bit-empty>
+								</template>
+								</v-data-table>
+							</v-tab-item>
+						</template>
 						<!-- 历史记录 -->
 						<template>
 							<v-tab :href="`#tab_history`">
@@ -265,58 +360,29 @@ export default {
 				show: false,
 				info: [],
 				history: [],
+				dyqjl:[],
+				xzqjl:[],
 				close: () => {
 					this.dialogInfoHistory.show = false;
 					this.dialogInfoHistory.info = [];
 					this.dialogInfoHistory.history = [];
 				}
 			},
-			syqHeaders:[
-				{ text: '序号', align: 'center',class: 'bit-table-header font', value: 'id' },
-				{ text: '业务编号', align: 'center',class: 'bit-table-header font', value: 'ywbh' },
-				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'type' },
-				{ text: '已登人', align: 'center',class: 'bit-table-header font', value: 'owner' },
-				{ text: '将登人', align: 'center',class: 'bit-table-header font', value: 'futureOwner' },
-				{ text: '房屋坐落', align: 'center',class: 'bit-table-header font', value: 'houseLocation' },
-				{ text: '合同金额', align: 'center',class: 'bit-table-header font', value: 'contractAmount' },
-				{ text: '自付金额', align: 'center',class: 'bit-table-header font', value: 'outOfPocketAmount' },
-				{ text: '贷款金额', align: 'center',class: 'bit-table-header font', value: 'loanAmount' },
-			],
 			xzqHeaders:[
-				{ text: '序号', align: 'center',class: 'bit-table-header font', value: 'id' },
 				{ text: '业务编号', align: 'center',class: 'bit-table-header font', value: 'ywbh' },
-				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'type' },
-				{ text: '已登人', align: 'center',class: 'bit-table-header font', value: 'owner' },
-				{ text: '将登人', align: 'center',class: 'bit-table-header font', value: 'futureOwner' },
-				{ text: '房屋坐落', align: 'center',class: 'bit-table-header font', value: 'houseLocation' },
-				{ text: '合同金额', align: 'center',class: 'bit-table-header font', value: 'contractAmount' },
-				{ text: '自付金额', align: 'center',class: 'bit-table-header font', value: 'outOfPocketAmount' },
-				{ text: '贷款金额', align: 'center',class: 'bit-table-header font', value: 'loanAmount' },
+				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'ywlb' },
+				{ text: '被限制人', align: 'center',class: 'bit-table-header font', value: 'yd' },
+				{ text: '限制人', align: 'center',class: 'bit-table-header font', value: 'jd' },
+				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'xzyy' },
 			],
 			dyqHeaders:[
-				{ text: '序号', align: 'center',class: 'bit-table-header font', value: 'id' },
 				{ text: '业务编号', align: 'center',class: 'bit-table-header font', value: 'ywbh' },
 				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'type' },
-				{ text: '已登人', align: 'center',class: 'bit-table-header font', value: 'owner' },
-				{ text: '将登人', align: 'center',class: 'bit-table-header font', value: 'futureOwner' },
-				{ text: '房屋坐落', align: 'center',class: 'bit-table-header font', value: 'houseLocation' },
-				{ text: '合同金额', align: 'center',class: 'bit-table-header font', value: 'contractAmount' },
-				{ text: '自付金额', align: 'center',class: 'bit-table-header font', value: 'outOfPocketAmount' },
-				{ text: '贷款金额', align: 'center',class: 'bit-table-header font', value: 'loanAmount' },
-			],
-			yyqHeaders:[
-				{ text: '序号', align: 'center',class: 'bit-table-header font', value: 'id' },
-				{ text: '业务编号', align: 'center',class: 'bit-table-header font', value: 'ywbh' },
-				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'type' },
-				{ text: '已登人', align: 'center',class: 'bit-table-header font', value: 'owner' },
-				{ text: '将登人', align: 'center',class: 'bit-table-header font', value: 'futureOwner' },
-				{ text: '房屋坐落', align: 'center',class: 'bit-table-header font', value: 'houseLocation' },
-				{ text: '合同金额', align: 'center',class: 'bit-table-header font', value: 'contractAmount' },
-				{ text: '自付金额', align: 'center',class: 'bit-table-header font', value: 'outOfPocketAmount' },
-				{ text: '贷款金额', align: 'center',class: 'bit-table-header font', value: 'loanAmount' },
+				{ text: '抵押人', align: 'center',class: 'bit-table-header font', value: 'yd' },
+				{ text: '抵押权人', align: 'center',class: 'bit-table-header font', value: 'jd' },
+				{ text: '抵押金额', align: 'center',class: 'bit-table-header font', value: 'cjjg' },
 			],
 			headers:[
-				{ text: '序号', align: 'center',class: 'bit-table-header font', value: 'id' },
 				{ text: '业务编号', align: 'center',class: 'bit-table-header font', value: 'ywbh' },
 				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'type' },
 				{ text: '已登人', align: 'center',class: 'bit-table-header font', value: 'owner' },
@@ -514,9 +580,11 @@ export default {
 		//获取房屋的信息和历史
 		async getHInfoAndHistoryFn(h){
 			await this.$loading.show();
-			await this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + h.hdjdydm,{bitload:false}), this.$http.post("/businesslpb/getfwqyxx", { fbm: h.fbm, hxh: h.hxh ,dwxh:'000'},{bitload:false})]).then(async res => {
+			await this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + h.hdjdydm,{bitload:false}), this.$http.post("/businesslpb/getfwqyxx", { fbm: h.fbm, hxh: h.hxh ,dwxh:'000'},{bitload:false}),this.$http.post('/v2/business/getFwjyls',{hdjdydm:h.hdjdydm},{bitload:false})]).then(async res => {
 				await this.$loading.hide();
 				this.dialogInfoHistory.history = res[0].reverse();
+				this.dialogInfoHistory.xzqjl = res[2].xzq;
+				this.dialogInfoHistory.dyqjl = res[2].dyq;
 				this.dialogInfoHistory.info = this.tipzdArrFn(h);
 				this.dialogInfoHistory.show = true;
 				setTimeout(async()=>{
