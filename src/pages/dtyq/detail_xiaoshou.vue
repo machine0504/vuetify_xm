@@ -518,7 +518,64 @@ export default {
 								if(zongdi=='错误'){
 									return false
 								}
-                                this.SubmitQianZhang()
+								this.$refs.xiaoshou.savexiaoshou()
+								if(this.checkbox==false){
+									this.$message.error('请先同意预售行为承诺')
+									return false
+								}
+								if(!this.$refs.cqdyqk.validate()){
+									this.$message.error('请将抵押情况填写完成')
+									this.$loading.hide()
+									this.tab = 'tab_diya'
+									return false
+								}
+								if(!this.$refs.zhuangvalue.validate()){
+									this.$message.error('请将幢相关信息填写完成')
+									this.$loading.hide()
+									this.tab = 'tab_zhuang'
+									return false
+								}
+								if(!this.$refs.wuyefuwu.validate()){
+									this.$message.error('请将物业服务相关信息填写完成')
+									this.$loading.hide()
+									this.tab = 'tab_wuye'
+									return false
+								}
+								if(!this.$refs.xiaoshou.validate()){
+									this.$message.error('请将销售方式相关信息填写完成')
+									this.$loading.hide()
+									this.tab = 'tab_xiaoshou'
+									return false
+								}
+								if(!this.$refs.zijin.validate()){
+									this.$message.error('请将监管银行信息填写完成')
+									this.$loading.hide()
+									this.tab = 'tab_zijin'
+									return false
+								}
+								
+								let fujianBoolean = await this.validatefile()
+								if(!fujianBoolean){
+									this.$message.error('附件未上传完成')
+									return false
+								}
+
+								let  ids = []
+								let zhxARR = []
+								this.ywData.jd_f.zhlist.forEach(item=>{
+									ids.push(item.zxh+'')
+								})
+								
+								this.$loading.show()
+								let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
+								if(!jinDuKanChaJiaoYan){
+									this.$loading.hide()
+									this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
+									return false
+								}
+								this.$loading.hide()
+								this.$confirm(`当前开盘日期是:${this.ywData.jd_f.zhlist[0].kprq},请确认是否正确`,[{ text: '取消' ,onPress:()=>{}},{ text: '确定' ,onPress:()=>{this.SubmitQianZhang()}}])
+                                
                             },
                         },
                      
