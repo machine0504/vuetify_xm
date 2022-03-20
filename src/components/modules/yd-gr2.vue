@@ -826,11 +826,7 @@ export default {
 			if(this.data.hd.type=='revoke'){
 				return false;
 			} else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
-        if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
-          return true;
-        } else {
-          return false;
-        }
+        return false;
       } else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				if(this.confirm.dlr=='是'&&this.data.hd.hdwzh=='首活动'&&this.ywdy.hddy.hdczqllb=='所有权'){
 					return true;

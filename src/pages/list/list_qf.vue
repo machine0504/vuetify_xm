@@ -12,7 +12,7 @@
 		<!-- 查询-->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+				<div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1&&ywdy.hddy.hdczqllb!='抵押权'">
 					<bit-input class="search-input bit-search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
 						<template v-slot:bitappend>
 							<template>
@@ -24,7 +24,7 @@
 						</template>
 					</bit-input>
 				</div>
-				<!-- <div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+				<div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
 					<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 					<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
@@ -32,7 +32,7 @@
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
-				</div> -->
+				</div>
 			</div>
 		</template>
 		<!-- 多选 暂无多选-->
@@ -189,17 +189,9 @@ export default {
 				this.pageData.currPageNo++;
 				this.listLoad = true;
 				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-					await this.$http.post('/bms/search/queryFangInEs', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-						this.listData = [...this.listData,...res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-						await this.$loading.hide();
-						this.listLoad = false;
-					})
+					await this.getListDataFn1();
 				}else{
-					await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-						await this.$loading.hide();
-						this.listLoad = false;
-					})
+					await this.getListDataFn();
 				}	
 			}
 		},
@@ -299,8 +291,11 @@ export default {
 		//期房获取数据
 		async getListDataFn(btnFn){
 			await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-				this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				console.log(this.listData.length,this.pageData.pageSize)
+				if(this.pageData.currPageNo==1){
+					this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				}else{
+					this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+				}
 				this.listLoad = false;
 				if(btnFn){
 					this.btnTypeFn();
@@ -312,17 +307,42 @@ export default {
 		},
 		//注销获取数据
 		async getListDataFn1(btnFn){
-			await this.$http.post('/bms/search/queryFangInEs', { ...{dwqch:this.searchData.grqch,dwzjhm:this.searchData.zjhm,query:this.searchData.query}, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-				this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				console.log(this.listData.length,this.pageData.pageSize)
-				this.listLoad = false;
-				if(btnFn){
-					this.btnTypeFn();
-				}else{
-					this.isLoad = false;
-					await this.$loading.hide();
-				}	
-			})	
+			let url,postData;
+			if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				url = '/zxyw/business/dyzx/list';
+				postData = { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
+				await this.$http.post(url,postData,{bitload:false}).then(async res=>{
+					if(this.pageData.currPageNo==1){
+						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					}else{
+						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					}
+					this.listLoad = false;
+					if(btnFn){
+						this.btnTypeFn();
+					}else{
+						this.isLoad = false;
+						await this.$loading.hide();
+					}	
+				})	
+			}else{
+				url = '/bms/search/queryFangInEs';
+				postData = { ...{dwqch:this.searchData.grqch,dwzjhm:this.searchData.zjhm,query:this.searchData.query}, ywxh: this.ywxh,...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
+				await this.$http.post(url,postData,{bitload:false}).then(async res=>{
+					if(this.pageData.currPageNo==1){
+						this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					}else{
+						this.listData = [...this.listData,...res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					}
+					this.listLoad = false;
+					if(btnFn){
+						this.btnTypeFn();
+					}else{
+						this.isLoad = false;
+						await this.$loading.hide();
+					}	
+				})	
+			}
 		},
 		//中途上车 购房人发起
 		async getListDataFn2(btnFn){
@@ -349,6 +369,11 @@ export default {
 		//搜索 现在只有注销的有搜索
 		async searchFn(){
 			await document.activeElement.blur();
+			this.searchData = {
+				grqch:'李鹏',
+				zjhm:'239005198307231516',
+				hdjdydm:'320903022035GB00003F00290033'
+			}
 			if(!this.searchData.grqch){
 				await this.$message.warning('请输入全称');
 				return false;
