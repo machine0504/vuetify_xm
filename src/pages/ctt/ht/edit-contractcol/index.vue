@@ -5,7 +5,7 @@
 			保存
 		</v-btn>
 
-		<v-btn v-if="isyl=='false' && collb !='xtcns'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
+		<v-btn v-if="isyl=='false' && collb !='xtcns' && collb !='zjjgmzxy'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
 		 color="green">
 			合同
 		</v-btn>
