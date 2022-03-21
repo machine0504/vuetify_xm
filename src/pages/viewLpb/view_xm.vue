@@ -129,21 +129,26 @@
 									<bit-input disabled auto-grow label="项目名称" v-model="dialogData.xmmc"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="省" v-model="addressData.sheng.text"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="市" v-model="addressData.shi.text"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="区县" v-model="addressData.qx.text"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="项目坐落" v-model="dialogData.xmzl"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="开发企业" v-model="dialogData.kfqy"></bit-input>
 								</v-col>
-								
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="土地使用权证号" v-model="dialogData.tdsyqzh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="建设用地批准书号" v-model="dialogData.jsydpzsh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="建设用地规划许可证号" v-model="dialogData.jsydghxkzh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="建设工程规划许可证号" v-model="dialogData.jsgcghxkzh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="建筑工程施工许可证号" v-model="dialogData.jzgcsgxkzh"></bit-input>
+								</v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -378,12 +383,8 @@ export default {
 		},
 		//详情
 		async detailFn(item){
-			await this.$http.post('/bms/search/getJsxmDetails', {jsxmxh:item.jsxmxh}).then(async res=>{
-				this.addressData =  this.$bit.returnAddressDataFn(res);
-				console.log(88855,this.addressData)
-				this.dialogData = res;
-				this.dialogShow = true;
-			})
+			this.dialogData = item;
+			this.dialogShow = true;
 		},
 		//关闭dialog
 		dialogCloseFn(){
