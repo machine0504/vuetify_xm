@@ -274,6 +274,8 @@
                                     suffix="元"
                                 ></bit-input>
                             </v-col>
+                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                    :disabled='!canEdit'
@@ -286,6 +288,7 @@
                                     :disabled='!canEdit'
                                     label='卖方开户银行'
                                     v-model="data.zjjg.ydzhxx.khyh"
+                                    :message="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -307,6 +310,7 @@
                                     :disabled='!canEdit'
                                     label='买方开户银行'
                                     v-model="data.zjjg.jdzhxx.khyh"
+                                    :message="'此结算账户用于买方向监管账户划付监管资金，以及监管中止或撤销时接收回退的监管资金'"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -999,5 +1003,9 @@ export default {
 }
 ::v-deep .v-select__selections{
     margin-left: 75px;
+}
+::v-deep .v-messages__message{
+    text-align: left !important;
+    font-size: 12px;
 }
 </style>

@@ -35,7 +35,7 @@
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select v-model="dw.sshy" :disabled="true" item-text="dickey" item-value="dickey" :items="$selectList.sshy"
-			 label="所属行业" clearable></bit-select>
+			:noDefault='true' label="所属行业" clearable></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="发证机关" :disabled="true" v-model="dw.fzjg" maxlength="50" :counter="50" clearable 

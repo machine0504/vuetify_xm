@@ -103,7 +103,7 @@
             </v-btn>
 
           </div>
-          <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData"></up-load>
+          <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload"></up-load>
         </template>
       </div>
       <template v-if="captureDeviceTlShow">
@@ -286,6 +286,10 @@ export default {
         return {};
       },
     },
+    sfzupload:{
+      type:Boolean,
+      default:true
+    }
   },
   async created() {
     console.log(this.$bit.deviceType)

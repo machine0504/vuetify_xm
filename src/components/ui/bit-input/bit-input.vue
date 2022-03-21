@@ -70,6 +70,7 @@
 			:maxlength="maxlength"
 			:type="type"
 			:data-cy="label=='业务编号'?'cy_ywbh':'ywbh'"
+			:messages="message"
 		>
 		<template slot="append">
 			<slot name="bitappend"></slot>	
@@ -176,7 +177,12 @@ export default {
 		mathRound:{
 			type: String,
 			default:''
-		}
+		},
+		message:{
+			type: String,
+			default:''
+		},
+		
 	},
 	data() {
 		return {

@@ -125,7 +125,7 @@
                   </div>
                 </div>
               </div>
-              <up-load :ywbh="ywbht" :zjlbData="zjlbData"></up-load>
+              <up-load :ywbh="ywbht" :zjlbData="zjlbData" :sfzupload="false"></up-load>
 					</div>	
         </div>
         <div class='bottom-button'>
@@ -293,7 +293,6 @@ export default {
                 that.$router.push('/index')
                 })
             })
-       
       }else{
         this.tab =  0
         this.$message.error('必填信息未填写，或格式错误')

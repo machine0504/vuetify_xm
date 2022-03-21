@@ -261,6 +261,7 @@ export default {
               }else{
                 this.isLoad = false;
                 await this.$loading.hide();
+                
               }
              
             }
@@ -384,7 +385,12 @@ export default {
         }
       await this.$loading.show()
       this.pageData.currPageNo = 1;
-      await this.getListDataFn()
+       if(this.versionType.indexOf('重庆')!=-1){
+          await this.getListDataFn(true)
+       }else{
+          await this.getListDataFn()
+       }
+      
     },
     //申请业务
     async goApplyFn(item, callback) {
