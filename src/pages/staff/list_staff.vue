@@ -77,7 +77,7 @@
     <!-- 多选 -->
     <template>
       <div ref="selectDiv" class="select-div">
-        <v-switch v-if="versionType.indexOf('盐城')!=-1&&ywdy.hddy.llywmc.indexOf('存量房')==-1" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
+        <v-switch v-if="versionType.indexOf('盐城')!=-1&&ywdy.hddy.llywmc.indexOf('存量房')==-1&&selectDivShow" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
       </div>
     </template>
     <!-- 查询结果 -->
@@ -199,6 +199,7 @@ export default {
       versionType: window.baseConfig.versionType,
       isLoad: true,
       listLoad: true,
+			selectDivShow:false,
       pageData: {
         currPageNo: 1, //当前页
         pageSize: 20, //每页显示多少
@@ -363,6 +364,9 @@ export default {
         if (this.ywdy.ywxl.length == 0) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
+				if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
+				  this.selectDivShow = true;
+				}
         if (callback) {
           callback();
         }
@@ -409,8 +413,8 @@ export default {
     //期房获取数据
     async getListDataQFFn(searchObj, connect) {
       let url;
-
-      await this.$http.post('/businesslpb/getLpbZh1', { ...searchObj, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+			url = '/businesslpb/getLpbZh1';
+      await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.zh1.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
         } else {
@@ -423,7 +427,9 @@ export default {
     },
     //现房获取数据
     async getListDataXFFn(searchObj, connect) {
-      await this.$http.post('/spxf/business/house/list', { ...searchObj, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+			let url;
+			url = '/spxf/business/house/list';
+      await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
           console.log(this.listData)
