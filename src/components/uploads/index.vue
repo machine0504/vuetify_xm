@@ -298,6 +298,11 @@ export default {
     };
   },
   props: {
+    //由传入参数决定是否需要在附件材料中上传身份证照片 默认false
+    sfuploadsfz:{
+      type:Boolean,
+      default:true
+    },
     ywbh: {
       type: String | Number,
       required: true,
@@ -378,7 +383,7 @@ export default {
             this.$bit.isAgentFn(this.modulesData) == "否" &&
             this.$bit.isMiddlemanFn(this.modulesData) == "否"
           ) {
-            this.disSfz = true;
+            this.disSfz = this.sfuploadsfz;
           } else {
             this.disSfz = false;
           }
