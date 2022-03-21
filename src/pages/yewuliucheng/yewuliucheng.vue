@@ -27,7 +27,7 @@
 		</bit-title>
 	
 		
-		<div ref='scroll' @scroll="watchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+		<div ref='scroll' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
 			<v-card :class='{isactive:index+1==pageInfoIndex}'  class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -323,6 +323,8 @@
 			
 			liushuidio:false,
 			jyzjlsarr:[],
+
+			timeout:null,
 		}),
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -345,8 +347,17 @@
 					}
 				})
 			},
+			debouncewatchsrcoll(){
+                if(this.timeout){
+					clearTimeout(this.timeout)
+				}
+				this.timeout = setTimeout(() => {
+					this.watchsrcoll()
+				}, 50)
+			},
 			//滚动时的方法监听
 			watchsrcoll(){
+				console.log('11111')
 				let odivArr = document.querySelectorAll('.lighten-5')
 				if(odivArr.length!=this.dataHeight.length){
 					this.dataHeight = []

@@ -375,7 +375,7 @@ export default {
 								}
 								 this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 										let shareConfig={
-											config1: `经纪人${ this.grInfo.grqch}邀请您授权房源发布:`,
+											config1: `经纪人${ this.grInfo.grqch}邀请您授权房源委托:`,
 											config2: '房源委托',
 											config11: '业务编号:',
 											config22: this.ywbh,
