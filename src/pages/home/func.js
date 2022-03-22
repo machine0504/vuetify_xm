@@ -218,7 +218,7 @@ function menuRouter3(res, typeArray, shzt) {
             for (let sunItem of item.children) {
                 typeArray.push({
                     //资规展示
-                    name: grInfo.dwinfo.dwlb.indexOf('资规') != -1?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
+                    name: grInfo.dwinfo.dwlb.indexOf('资规') != -1?staffEdit(sunItem.sjywmc,sunItem.hdmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
@@ -252,7 +252,7 @@ function menuRouter3(res, typeArray, shzt) {
     return typeArray
 }
 //资规展示菜单名称修改
-function staffEdit(data){
+function staffEdit(data,hdmc){
     switch(data){
         case '存量房转移（买卖）':
             return '存量房买卖'
@@ -262,6 +262,10 @@ function staffEdit(data){
             return '现房买卖抵'
         case '存量房买卖抵(买卖)':
             return '存量房买卖抵'
+        case '期房限制备案新建':
+            return data+'-'+hdmc
+        case '期房限制备案注销':
+            return data+'-'+hdmc
         default:
             return data;
     }
