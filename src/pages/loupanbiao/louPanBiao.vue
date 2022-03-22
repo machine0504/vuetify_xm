@@ -9,7 +9,7 @@
     </div>
 		<!-- 模式选择 -->
 		<div class="model-div" ref="modelDiv">
-			<template v-if="hddyData.sjywmc=='期房限制备案新建'||hddyData.sjywmc=='期房限制备案注销'">
+			<template v-if="hddyData.llywmc=='商品期房限制备案/登记新建'||hddyData.llywmc=='商品期房限制备案/登记注销'">
 				<div style="display: flex;justify-content: flex-end;align-items: center;padding: 1px 16px;">
 					<v-btn v-if="isCheckMore&&canCheckArr.length==checkedArr.length" @click="cancelAllCheckFn" small color="primary" dark style="min-width: 60px;height: 30px;line-height: 35px;font-size: 14px;margin-bottom: 6px;margin-left: 10px;"> 取消全选 </v-btn>
 					<v-btn v-if="isCheckMore&&canCheckArr.length!=checkedArr.length" @click="allCheckFn" small color="primary" dark style="min-width: 60px;height: 30px;line-height: 35px;font-size: 14px;margin-bottom: 6px;margin-left: 10px;"> 全选 </v-btn>

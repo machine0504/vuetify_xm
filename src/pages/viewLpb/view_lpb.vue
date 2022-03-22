@@ -129,7 +129,7 @@
 									<bit-input disabled auto-grow label="楼号" v-model="dialogData.lh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="建筑结构" v-model="dialogData.jzjg"></bit-input>
+									<bit-input disabled auto-grow label="建筑结构" v-model="dialogData.jzjg1"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="地上楼层" v-model="dialogData.dscs"></bit-input>
@@ -137,7 +137,9 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="地下楼层" v-model="dialogData.dxcs"></bit-input>
 								</v-col>
-								
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="路街巷" v-model="dialogData.ljx"></bit-input>
+								</v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
