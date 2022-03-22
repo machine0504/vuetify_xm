@@ -4,10 +4,10 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv" >
-				<div class="r" v-if='false'>
-					<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-					<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-					<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+				<div class="r">
+					<bit-input v-if='false' class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+					<bit-input v-if='false' class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+					<bit-input class="search-input" required v-model="searchData.djywzmzshm" auto-grow label="不动产权证号" placeholder="请输入28位不动产单元号"></bit-input>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
@@ -178,10 +178,15 @@ export default {
 							}
 						
 					this.headerFn();
-						await this.getListDataFn(async()=>{
+					if(this.versionType.indexOf('重庆')>=0){
+						this.isLoad = false;
+				        await this.$loading.hide();
+                        await this.initHeight()
+					}else{
+                        await this.getListDataFn(async()=>{
 							await this.initHeight()
 						});
-
+					}
 					
 				});
 			}else{
@@ -266,7 +271,6 @@ export default {
 		//申请业务
 		async goApplyFn(item){
 			this.$loading.show()
-			
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
 			//这里是调取老接口获取数据 拼装

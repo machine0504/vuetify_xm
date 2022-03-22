@@ -307,8 +307,11 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 }
                             }else if(sunItem.llywmc.indexOf('房源发布注销')!=-1){
                                 Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:80044})
-                            }
-                            else if(sunItem.llywmc.indexOf('房源发布')!=-1){
+                            }else if(sunItem.llywmc.indexOf('房源发布变更')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:80130})
+                            }else if(sunItem.llywmc.indexOf('房源委托变更')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:80090})
+                            }else if(sunItem.llywmc.indexOf('房源发布')!=-1){
                                 if (grInfo.dwinfo.dwlb == '经纪企业'){
                                     Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
                                 }

@@ -349,6 +349,11 @@ export default [
 		component: ( ) => import( '@/pages/list/list_clf_fb_delete.vue' ),
 	},
 	{
+		path: '/list_clf_fa_wt_gz',
+		name: 'list_clf_fa_wt_gz',
+		component: ( ) => import( '@/pages/list/list_clf_fa_wt_gz.vue' ),
+	},
+	{
 		path: '/list_zijin_query',
 		name: 'list_zijin_query',
 		component: ( ) => import( '@/pages/list/list_zijin_query.vue' ),
