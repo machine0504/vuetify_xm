@@ -945,7 +945,12 @@ export default {
                         yq.fzxxList[fenzu_index].ziduanList.forEach(zd=>{
                             if(zd.zdzwmc=='开盘均价'){
                                 this.$nextTick(()=>{
-                                zd.modelVal = jiage
+                                if(jiage==Infinity||jiage==undefined||jiage==null){
+                                    zd.modelVal  = 0
+                                }else{
+                                    zd.modelVal = parseInt(jiage) 
+                                }
+                                
                                 this.$forceUpdate();
                                 })
                             }

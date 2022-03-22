@@ -1,6 +1,6 @@
 <template>
     <div>
-        
+       
         <div class="page-zjjg" :class="{'page-zjjg-two':ywdy.hddy.hdwzh!='首活动'}" ref="pageZjjg" v-if="!ifShow">
              <v-tabs
                 v-model="tab"
@@ -200,6 +200,7 @@
         <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'" :btnType="btnType"></btn>
 
         <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
+       
     </div>
 </template>
 
@@ -342,6 +343,9 @@ export default {
                 } else {
                     this.canEdit = false;
                 }
+                if(this.ywdy.hddy.llywmc=='房源发布变更'){
+                    this.canEdit = false;
+                }
                 if (callback) {
                     callback();
                 }
@@ -353,49 +357,44 @@ export default {
          
          btnTypeFn(){
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
-              
-                     this.btnType = {
-                    tip: `请确认以上信息,如实无误!`,
-                    btns:[
-                        {str: `保存`,
-                        color: '#FF9652',
-                        fn: async () =>{
-                          
+                this.btnType = {
+                tip: `请确认以上信息,如实无误!`,
+                btns:[
+                    {str: `保存`,
+                    color: '#FF9652',
+                    fn: async () =>{
+                        
+                        this.$loading.show()
+                        this.$api.saveData(this.data).then((res) => {
                             this.$loading.show()
-                            this.$api.saveData(this.data).then((res) => {
-                                this.$loading.show()
-                                this.getdata()
-                                this.$message.success('保存成功')
-                               
-                            });
+                            this.getdata()
+                            this.$message.success('保存成功')
+                            
+                        });
+                    }
+                    },
+                    {str: `提交信息`,
+                    color: '#FF9652',
+                    fn: async () =>{
+                        //验证附件是否上传完毕
+                        let fujianBoolean = await this.validatefile()
+                        if(!fujianBoolean){
+                            this.$message.error('附件未上传完成')
+                            this.tab = 'tab_fujian'
+                            return false
                         }
-                        },
-                        {str: `提交信息`,
-                        color: '#FF9652',
-                        fn: async () =>{
-                            //验证附件是否上传完毕
-                            let fujianBoolean = await this.validatefile()
-                            if(!fujianBoolean){
-                                this.$message.error('附件未上传完成')
-                                this.tab = 'tab_fujian'
-                                return false
-                            }
-                            this.$loading.show()
-                            // this.$loading.show()
-                            // await this.$api.saveData(this.data)
-                            this.$loading.show()
-                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                await this.$loading.hide();
-                                await this.$message.success("成功!");
-                                this.$bit.router.replace("/index");
-                            })
-                        }
-                        }
-                    ]}
-                
-
-                
-               
+                        this.$loading.show()
+                        // this.$loading.show()
+                        // await this.$api.saveData(this.data)
+                        this.$loading.show()
+                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                            await this.$loading.hide();
+                            await this.$message.success("成功!");
+                            this.$bit.router.replace("/index");
+                        })
+                    }
+                    }
+                ]}
             }
             this.$loading.hide()
             this.ifShow = false
