@@ -665,7 +665,11 @@ export default {
 		disabled: {
 			type: Boolean,
 			default: false
-		}
+		},
+		changeInfo:{
+			type: Boolean,
+			default: false
+		},
 	},
 	components: {familyMembers,familyMembersStaff},
 	data() {
@@ -696,6 +700,9 @@ export default {
 		};
 	},
 	async created() {
+		if(this.changeInfo){
+			this.isAgent = '是'
+		}
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
@@ -927,7 +934,9 @@ export default {
 					fzjg: gr.fzjg?gr.fzjg:'',
 					sfyx: '1'
 				})
-			}	
+			}
+			//重庆添加一个触发事件
+			this.$emit('changge_jd')	
 		},
 		//将登 删除
 		async delGrFn(gr){

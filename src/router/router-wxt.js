@@ -706,4 +706,13 @@ export default [
 			auth: true
 		}
 	},
+	{
+		path: '/detail_new_zjr',
+		name: 'detail_new_zjr',
+		component: ( ) => import( '@/pages/detail/detail_new_zjr' ),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, 
 ]
