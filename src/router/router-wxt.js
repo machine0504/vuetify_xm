@@ -225,6 +225,13 @@ export default [
 			auth: true
 		}
 	},  {
+		path: '/list_gzh',
+		name: 'list_gzh',
+		component: ( ) => import( '@/pages/list/list_gzh.vue' ),
+		meta: {
+			auth: true
+		}
+	},  {
 		path: '/view_lpb',
 		name: 'view_lpb',
 		component: ( ) => import( '@/pages/viewLpb/view_lpb.vue' ),

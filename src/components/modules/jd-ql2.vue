@@ -673,7 +673,7 @@ export default {
 			yyqrOpts:[],
 			xzqrOpts:[],
 			zjrModel:false,
-			editZdArr:['qlqsrq','qljsrq'],
+			editZdArr:[],
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
@@ -948,7 +948,7 @@ export default {
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
-			}else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
+			}else if(this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
 				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 				  if(zd&&this.editZdArr.indexOf(zd)!=-1){
 						return true;
@@ -1001,7 +1001,7 @@ export default {
 		},
 		//20210424 对于只有备案、没有预告、没有预抵的情况:请把共有情况放开，可以由经纪人录入
 		gyqkCanEdit(ql){
-			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1){
 				return false;
 			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
@@ -1011,7 +1011,7 @@ export default {
 						return false;
 					}
 				}else{
-					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.confirm.isValidatecode&&this.confirm,this.isLoginQlFn(ql)){
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.confirm.isValidatecode&&this.isLoginQlFn(ql)){
 						return true;
 					}else{
 						return false;

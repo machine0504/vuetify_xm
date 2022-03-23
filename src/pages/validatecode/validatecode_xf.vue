@@ -849,10 +849,15 @@ export default {
 				let fillGR = this.autofill.split('_')[0];
 				let fillQL = this.autofill.split('_')[1];
 				if(fillGR == 'jd'){
-					if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='否'){
-						returnData = this.$bit.addJDGRFn(returnData,this.ywdy.hddy);
-						returnData = this.$bit.addJDQLFn(returnData,this.ywdy.hddy,this.grInfo);
+					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.ywdy.hddy.sjywmc.indexOf('更内容')!=-1){
+						console.log('注销 更内容不添加将登')
+					}else{
+						if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='否'){
+							returnData = this.$bit.addJDGRFn(returnData,this.ywdy.hddy);
+							returnData = this.$bit.addJDQLFn(returnData,this.ywdy.hddy,this.grInfo);
+						}
 					}
+					
 					if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
 						console.log('添加将登代理人')
 						returnData = this.$bit.addDLRFn(returnData,this.ywdy.hddy,'jd');
