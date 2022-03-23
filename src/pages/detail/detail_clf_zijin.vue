@@ -728,6 +728,12 @@ export default {
                                 color: '#FF9652',
                                 fn: async () =>{
                                     this.$loading.show()
+                                    this.jgyhData.forEach(item=>{
+                                        if(item.dwqch == this.data.zjjg.jgxx.dwqch){
+                                             this.data.zjjg.jgxx.dwxh = item.dwxh
+                                        }
+                                    })
+                                    
                                     this.$api.saveData(this.data).then(res=>{
                                         this.$message.success('保存信息成功')
                                         this.$loading.show()

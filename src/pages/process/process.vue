@@ -64,10 +64,10 @@
                                                             <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && !isXingTai"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc =='期房买卖' && htBt.mc !='申请表' && htBt.mc !='受理单'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1 && htBt.mc !='申请表' && htBt.mc !='受理单'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc !='期房买卖' "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc.indexOf('期房买卖')==-1 "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
@@ -132,10 +132,10 @@
                                                             <v-btn v-if="showFileList.indexOf(htBt.mc)<0 &&  !isXingTai"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc =='期房买卖' && htBt.mc !='申请表' && htBt.mc !='受理单'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1 && htBt.mc !='申请表' && htBt.mc !='受理单'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc !='期房买卖' "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc.indexOf('期房买卖')==-1  "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 															

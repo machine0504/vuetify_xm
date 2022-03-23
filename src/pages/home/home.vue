@@ -125,7 +125,7 @@
 							align="center"
 							justify="center"
 							md="2"
-							v-if="listshow && grInfo.dwinfo && grInfo.dwinfo.dwlb == '开发企业' && versionType.indexOf('重庆') == -1"
+							v-if="listshow && grInfo.dwinfo && (grInfo.dwinfo.dwlb == '开发企业'||(grInfo.dwinfo.dwlb == '住建/房管'&&versionType.indexOf('邢台') != -1)) && versionType.indexOf('重庆') == -1"
 							@click="myyslist"
 						>
 							<v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>

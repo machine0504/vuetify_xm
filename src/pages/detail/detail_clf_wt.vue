@@ -226,53 +226,61 @@
 					</div>
 				</v-tab-item>
 			</template>
-             <!-- 房源发布 -->
-			  <!-- <template>
-				<v-tab href="#tab_fangyuan" key="tab_fangyuan" title="房源委托">
-					<span>房源委托</span>
-					<span class="bit-hidden">{{initTabFn(`tab_fangyuan`)}}</span>
+            
+             <template>
+				<v-tab href="#tab_xieyi" key="tab_xieyi" title="协议信息">
+					<span>协议信息</span>
+					<span class="bit-hidden">{{initTabFn(`tab_xieyi`)}}</span>
 				</v-tab>
-				<v-tab-item value="tab_fangyuan" key="tab_fangyuan">
+				<v-tab-item value="tab_xieyi" key="tab_xieyi">
 					<div class="modules-div">
-					  <div class="modules-div">
-						   <div class="bit-title">
-										<bit-title title="所有权信息"></bit-title>
-							</div>
-							<div class="modules-content">
-								<v-card outlined>
-									<v-card-text class="pa-1 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.xq"  label="小区名称" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.djzqxh "   label="所在区域" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow      label="看房时间" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].hlist[0].xq"  label="房屋户型" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].hlist[0].qsc"    label="所在楼层" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].hlist[0].hxjg"  label="户型结构" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].jzjg1"  label="建筑类型" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].hlist[0].chx"  label="房屋朝向" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].hlist[0].zxsp" label="装修情况" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow      label="梯户比例" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].sfydt" label="配备电梯" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow      label="交易权属" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow      label="上次交易" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.tdsynx" label="房屋年限" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow      label="房本备件" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].jqrq"    label="建筑年代" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].hlist[0].fh" label="楼栋门牌" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].hlist[0].bkslb"    label="房屋状态" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow      label="一手房源" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model='qiye.yyzz'  label="营业执照" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  label="产权性质" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  label="产权年限" disabled></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="infoObj.jd_f.zhlist[0].hlist[0].wylx" label="物业类型" disabled></bit-input></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div>
+						<div class="bit-title">
+									<bit-title title="协议信息"></bit-title>
+						</div>
+						<div class="modules-content">
+							<v-card outlined>
+								<v-card-text class="pa-1 pb-3 pt-1">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qlqsrq'></bit-date>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qljsrq'></bit-date>
+											</v-col>
+									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-input
+													required
+													uppercase
+													auto-grow
+													label="委托售价"
+													suffix="元"
+													:rules="formRules.moneyRules"
+													v-model='infoObj.jd_ql.syq[0].cjjg'
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-select
+													required
+													label="争议解决方式"
+													:items="zhengyi" v-model='yjnr'  item-text="text" item-value="value"
+												></bit-select>
+											</v-col>
+											<v-col v-if="yjnr=='其他'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-input
+													required
+													label="争议解决方式补充"
+													:rules="formRules.NOEmpty"
+													v-model='bcyjnr'
+												></bit-input>
+											</v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
 					</div>
-					</div>
+					
 				</v-tab-item>
-			</template> -->
+			</template>
 
 			<!-- 委托协议 -->
 			<template  v-for="(ht, index) in ht">
@@ -419,11 +427,28 @@ export default {
 				ywdy:null,
 
 				qianZhangObj:{},
-				qianziobj:{},
+				qianziobj:{
+					
+				},
 
-				isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
+				versionType: window.baseConfig.versionType,
 
-				jsstring:"卖方"
+				jsstring:"卖方",
+
+				zhengyi:[{
+					text:'向仲裁委员会申请仲裁',
+					value:'向仲裁委员会申请仲裁'
+				},{
+					text:'向法院提起诉讼',
+					value:'向法院提起诉讼'
+				},{
+					text:'其他',
+					value:'其他'
+				}
+				],
+
+				yjnr:'',
+				bcyjnr:'',
         }
     },
 	watch:{
@@ -456,7 +481,7 @@ export default {
 			await this.inttbtn()
 			
 			
-	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&!this.isBeiHai){
+	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&this.versionType.indexOf('重庆')>=0&&this.ywdy.hddy.sjywmc!='房源委托变更'){
 				this.$loading.show()
                 this.newQianZi(async()=>{
 					this.$loading.show()
@@ -593,7 +618,18 @@ export default {
 				this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
 					this.infoObj = res
 					this.userInfo = []
-				
+				    if(this.infoObj.jd_ql.syq[0].yjnr!='向法院提起诉讼'&&
+					    this.infoObj.jd_ql.syq[0].yjnr!='向仲裁委员会申请仲裁'&&
+						this.infoObj.jd_ql.syq[0].yjnr!=''&&
+						this.infoObj.jd_ql.syq[0].yjnr!=null&&
+						this.infoObj.jd_ql.syq[0].yjnr!=undefined
+					){
+						this.yjnr = '其他'  
+						this.bcyjnr = this.infoObj.jd_ql.syq[0].yjnr
+					}else{
+                        this.yjnr = this.infoObj.jd_ql.syq[0].yjnr
+						this.bcyjnr = ''
+					}
 					try{
 					    this.qiye = this.infoObj.zjr[0].dwxx
 						this.jingjiren = this.infoObj.zjr[0]
@@ -753,7 +789,22 @@ export default {
 								
 							}
 					}else{
-                        this.btnType ={btns:[{str: `请等待委托人确认信息`,color: '#FF9652',fn: async () => {}}]}
+                        this.btnType ={btns:[
+							{str: `修改信息`,color: '#FF9652',fn: async () => {
+								if(this.yjnr == '其他'){
+									this.infoObj.jd_ql.syq[0].yjnr = this.bcyjnr
+								}else{
+									this.infoObj.jd_ql.syq[0].yjnr =  this.yjnr 
+								
+								}
+								this.$loading.show()
+                                this.$api.saveData(this.infoObj).then((res) => {
+									this.$loading.hide()
+									this.$message.success('保存成功')
+								});
+							}},
+							{str: `请等待委托人确认`,color: '#FF9652',fn: async () => {}}
+							]}
 					}	
 				}else if(this.grInfo.dqdwlb=='有房家庭'){
 					if(!this.showAcceptBtn){
@@ -764,7 +815,7 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
-												this.$message.success('授权房源发布成功')
+												this.$message.success('授权成功')
 												this.$router.push('/index')
 											})
 										}
