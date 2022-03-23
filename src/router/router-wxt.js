@@ -8,7 +8,7 @@ export default [
 	{
 		path: '/applyzy_self',
 		name: 'applyzy_self',
-		component: ( ) => import( '@/pages/apply/applyzy_self' ),
+		component: () => import('@/pages/apply/applyzy_self'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -16,7 +16,7 @@ export default [
 	}, {
 		path: '/applyzy_ywq',
 		name: 'applyzy_ywq',
-		component: ( ) => import( '@/pages/apply/applyzy_ywq' ),
+		component: () => import('@/pages/apply/applyzy_ywq'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -24,7 +24,7 @@ export default [
 	}, {
 		path: '/applyzy_xf',
 		name: 'applyzy_xf',
-		component: ( ) => import( '@/pages/apply/applyzy_xf' ),
+		component: () => import('@/pages/apply/applyzy_xf'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -32,7 +32,7 @@ export default [
 	}, {
 		path: '/applyzy_qf',
 		name: 'applyzy_qf',
-		component: ( ) => import( '@/pages/apply/applyzy_qf' ),
+		component: () => import('@/pages/apply/applyzy_qf'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -40,7 +40,7 @@ export default [
 	}, {
 		path: '/applyzy_clf',
 		name: 'applyzy_clf',
-		component: ( ) => import( '@/pages/apply/applyzy_clf' ),
+		component: () => import('@/pages/apply/applyzy_clf'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -48,7 +48,7 @@ export default [
 	}, {
 		path: '/applyzy_staff',
 		name: 'applyzy_staff',
-		component: ( ) => import( '@/pages/staff/applyzy_staff' ),
+		component: () => import('@/pages/staff/applyzy_staff'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -56,7 +56,7 @@ export default [
 	}, {
 		path: '/applyzy_self_multiple',
 		name: 'applyzy_self_multiple',
-		component: ( ) => import( '@/pages/apply/applyzy_self_multiple' ),
+		component: () => import('@/pages/apply/applyzy_self_multiple'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -64,7 +64,7 @@ export default [
 	}, {
 		path: '/applyzy_gov',
 		name: 'applyzy_gov',
-		component: ( ) => import( '@/pages/apply/applyzy_gov' ),
+		component: () => import('@/pages/apply/applyzy_gov'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -72,7 +72,7 @@ export default [
 	}, {
 		path: '/applyzy_tlxx',
 		name: 'applyzy_tlxx',
-		component: ( ) => import( '@/pages/tlxx/apply_tlxx' ),
+		component: () => import('@/pages/tlxx/apply_tlxx'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -80,7 +80,7 @@ export default [
 	}, {
 		path: '/applyzy_tlxx_ywq',
 		name: 'applyzy_tlxx_ywq',
-		component: ( ) => import( '@/pages/tlxx/apply_tlxx_ywq' ),
+		component: () => import('@/pages/tlxx/apply_tlxx_ywq'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -90,11 +90,11 @@ export default [
 		name: 'previewImg',
 		// component: () => import('@/pages/apply/applyzy_gov'),
 		//铜陵线下
-		component: ( ) => import( '@/pages/ext-device/previewImg' ),
+		component: () => import('@/pages/ext-device/previewImg'),
 	}, {
 		path: '/applytys',
 		name: 'applytys',
-		component: ( ) => import( '@/pages/apply/applytys' ),
+		component: () => import('@/pages/apply/applytys'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -103,7 +103,7 @@ export default [
 	{
 		path: '/applygrm',
 		name: 'applygrm',
-		component: ( ) => import( '@/pages/apply/applygrm' ),
+		component: () => import('@/pages/apply/applygrm'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -111,7 +111,7 @@ export default [
 	}, {
 		path: '/applygw',
 		name: 'applygw',
-		component: ( ) => import( '@/pages/apply/applygw' ),
+		component: () => import('@/pages/apply/applygw'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -119,7 +119,7 @@ export default [
 	}, {
 		path: '/applygnr',
 		name: 'applygnr',
-		component: ( ) => import( '@/pages/apply/applygnr' ),
+		component: () => import('@/pages/apply/applygnr'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -127,128 +127,128 @@ export default [
 	}, {
 		path: '/validatecode',
 		name: 'validatecode',
-		component: ( ) => import( '@/pages/validatecode/validatecode' ),
+		component: () => import('@/pages/validatecode/validatecode'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/validatecode_xf',
 		name: 'validatecode_xf',
-		component: ( ) => import( '@/pages/validatecode/validatecode_xf' ),
+		component: () => import('@/pages/validatecode/validatecode_xf'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/validatecode_qf',
 		name: 'validatecode_qf',
-		component: ( ) => import( '@/pages/validatecode/validatecode_qf' ),
+		component: () => import('@/pages/validatecode/validatecode_qf'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/validatecode_clf',
 		name: 'validatecode_clf',
-		component: ( ) => import( '@/pages/validatecode/validatecode_clf' ),
+		component: () => import('@/pages/validatecode/validatecode_clf'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/validatecode_zjr',
 		name: 'validatecode_zjr',
-		component: ( ) => import( '@/pages/validatecode/validatecode_zjr' ),
+		component: () => import('@/pages/validatecode/validatecode_zjr'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/validatecode_zjr_yd',
 		name: 'validatecode_zjr_yd',
-		component: ( ) => import( '@/pages/validatecode/validatecode_zjr_yd' ),
+		component: () => import('@/pages/validatecode/validatecode_zjr_yd'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/validatecode_zjr_jd',
 		name: 'validatecode_zjr_jd',
-		component: ( ) => import( '@/pages/validatecode/validatecode_zjr_jd' ),
+		component: () => import('@/pages/validatecode/validatecode_zjr_jd'),
 		meta: {
 			auth: true
 		}
 	},
-	
+
 	{
 		path: '/share',
 		name: 'share',
-		component: ( ) => import( '@/pages/share/share' ),
+		component: () => import('@/pages/share/share'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list',
 		name: 'list',
-		component: ( ) => import( '@/pages/list/list' ),
+		component: () => import('@/pages/list/list'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list_lsjl',
 		name: 'list_lsjl',
-		component: ( ) => import( '@/pages/list/list_lsjl' ),
+		component: () => import('@/pages/list/list_lsjl'),
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/list_history',
 		name: 'list_history',
-		component: ( ) => import( '@/pages/list/list_history.vue' ),
+		component: () => import('@/pages/list/list_history.vue'),
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/list_tdcrj',
 		name: 'list_tdcrj',
-		component: ( ) => import( '@/pages/list/list_tdcrj.vue' ),
+		component: () => import('@/pages/list/list_tdcrj.vue'),
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/view_history',
 		name: 'view_history',
-		component: ( ) => import( '@/pages/list/view_history.vue' ),
+		component: () => import('@/pages/list/view_history.vue'),
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/list_zjjg_lpb',
 		name: 'list_zjjg_lpb',
-		component: ( ) => import( '@/pages/list/list_zjjg_lpb.vue' ),
+		component: () => import('@/pages/list/list_zjjg_lpb.vue'),
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/view_lpb',
 		name: 'view_lpb',
-		component: ( ) => import( '@/pages/viewLpb/view_lpb.vue' ),
+		component: () => import('@/pages/viewLpb/view_lpb.vue'),
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/view_xm',
 		name: 'view_xm',
-		component: ( ) => import( '@/pages/viewLpb/view_xm.vue' ),
+		component: () => import('@/pages/viewLpb/view_xm.vue'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list_zjjg_xm',
 		name: 'list_zjjg_xm',
-		component: ( ) => import( '@/pages/list/list_zjjg_xm.vue' ),
+		component: () => import('@/pages/list/list_zjjg_xm.vue'),
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		path: '/list_zjjg_pay',
 		name: 'list_zjjg_pay',
-		component: ( ) => import( '@/pages/list/list_zjjg_pay.vue' ),
+		component: () => import('@/pages/list/list_zjjg_pay.vue'),
 		meta: {
 			auth: true
 		}
@@ -256,28 +256,28 @@ export default [
 	{
 		path: '/list_qf',
 		name: 'list_qf',
-		component: ( ) => import( '@/pages/list/list_qf' ),
+		component: () => import('@/pages/list/list_qf'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list_xf',
 		name: 'list_xf',
-		component: ( ) => import( '@/pages/list/list_xf' ),
+		component: () => import('@/pages/list/list_xf'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list_clf',
 		name: 'list_clf',
-		component: ( ) => import( '@/pages/list/list_clf' ),
+		component: () => import('@/pages/list/list_clf'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list_clf_fb',
 		name: 'list_clf_fb',
-		component: ( ) => import( '@/pages/list/list_clf_fb' ),
+		component: () => import('@/pages/list/list_clf_fb'),
 		meta: {
 			auth: true
 		}
@@ -285,7 +285,7 @@ export default [
 	{
 		path: '/list_clf_fangyuan',
 		name: 'list_clf_fangyuan',
-		component: ( ) => import( '@/pages/list/list_clf_fangyuan' ),
+		component: () => import('@/pages/list/list_clf_fangyuan'),
 		meta: {
 			auth: true
 		}
@@ -293,7 +293,7 @@ export default [
 	{
 		path: '/list_clf_gr_fb',
 		name: 'list_clf_gr_fb',
-		component: ( ) => import( '@/pages/list/list_clf_gr_fb' ),
+		component: () => import('@/pages/list/list_clf_gr_fb'),
 		meta: {
 			auth: true
 		}
@@ -301,14 +301,14 @@ export default [
 	{
 		path: '/list_staff',
 		name: 'list_staff',
-		component: ( ) => import( '@/pages/staff/list_staff' ),
+		component: () => import('@/pages/staff/list_staff'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/query_list',
 		name: 'query_list',
-		component: ( ) => import( '@/pages/business/query_list.vue' ),
+		component: () => import('@/pages/business/query_list.vue'),
 		meta: {
 			auth: true
 		}
@@ -316,58 +316,58 @@ export default [
 	{
 		path: '/quertlistt',
 		name: 'quertlist',
-		component: ( ) => import( '@/pages/business/queryList/queryList.vue' ),
+		component: () => import('@/pages/business/queryList/queryList.vue'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/details',
 		name: 'details',
-		component: ( ) => import( '@/pages/business/details' ),
+		component: () => import('@/pages/business/details'),
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		path: '/listYuShou',
 		name: 'listYuShou',
-		component: ( ) => import( '@/pages/list/listYuShou' ),
+		component: () => import('@/pages/list/listYuShou'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list_ysxm',
 		name: 'list_ysxm',
-		component: ( ) => import( '@/pages/list/list_ysxm' ),
+		component: () => import('@/pages/list/list_ysxm'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list_xsfa',
 		name: 'list_xsfalpb',
-		component: ( ) => import( '@/pages/list/list_xsfalpb' ),
+		component: () => import('@/pages/list/list_xsfalpb'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/list_yslpb',
 		name: 'list_yslpb',
-		component: ( ) => import( '@/pages/list/list_yslpb' ),
+		component: () => import('@/pages/list/list_yslpb'),
 		meta: {
 			auth: true
 		}
 	},
-	
+
 	{
 		path: '/ysxk_louPanBiao',
 		name: 'ysxk_louPanBiao',
-		component: ( ) => import( '@/pages/loupanbiao/ysxk_louPanBiao' ),
+		component: () => import('@/pages/loupanbiao/ysxk_louPanBiao'),
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		path: '/detail',
 		name: 'detail',
-		component: ( ) => import( '@/pages/detail/detail' ),
+		component: () => import('@/pages/detail/detail'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -375,7 +375,7 @@ export default [
 	}, {
 		path: '/detail_xf',
 		name: 'detail_xf',
-		component: ( ) => import( '@/pages/detail/detail_xf' ),
+		component: () => import('@/pages/detail/detail_xf'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -383,7 +383,7 @@ export default [
 	}, {
 		path: '/detail_qf',
 		name: 'detail_qf',
-		component: ( ) => import( '@/pages/detail/detail_qf' ),
+		component: () => import('@/pages/detail/detail_qf'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -391,7 +391,7 @@ export default [
 	}, {
 		path: '/detail_clf',
 		name: 'detail_clf',
-		component: ( ) => import( '@/pages/detail/detail_clf' ),
+		component: () => import('@/pages/detail/detail_clf'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -400,17 +400,17 @@ export default [
 	{
 		path: '/detail_clf_wt',
 		name: 'detail_clf_wt',
-		component: ( ) => import( '@/pages/detail/detail_clf_wt' ),
+		component: () => import('@/pages/detail/detail_clf_wt'),
 		meta: {
-			
+
 			auth: true
 		}
-	},  
-	
+	},
+
 	{
 		path: '/detail_staff',
 		name: 'detail_staff',
-		component: ( ) => import( '@/pages/staff/detail_staff' ),
+		component: () => import('@/pages/staff/detail_staff'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -418,60 +418,60 @@ export default [
 	}, {
 		path: '/detail_zjr',
 		name: 'detail_zjr',
-		component: ( ) => import( '@/pages/detail/detail_zjr' ),
+		component: () => import('@/pages/detail/detail_zjr'),
 		meta: {
 			keepAlive: true,
 			auth: true
 		}
-	}, 
+	},
 	{
 		path: '/detail_chxj',
 		name: 'detail_chxj',
-		component: ( ) => import( '@/pages/detail/detail_chxj' ),
+		component: () => import('@/pages/detail/detail_chxj'),
 		meta: {
-			
+
 			auth: true
 		}
 	},
 	{
 		path: '/detail_jghs',
 		name: 'detail_jghs',
-		component: ( ) => import( '@/pages/detail/detail_jghs' ),
+		component: () => import('@/pages/detail/detail_jghs'),
 		meta: {
-			
+
 			auth: true
 		}
 	},
 	{
 		path: '/detail_jghs',
 		name: 'detail_jghs',
-		component: ( ) => import( '@/pages/detail/detail_jghs' ),
+		component: () => import('@/pages/detail/detail_jghs'),
 		meta: {
-			
+
 			auth: true
 		}
 	},
 	{
 		path: '/detail_jdck',
 		name: 'detail_jdck',
-		component: ( ) => import( '@/pages/detail/detail_jdck' ),
+		component: () => import('@/pages/detail/detail_jdck'),
 		meta: {
-			
+
 			auth: true
 		}
 	},
 	{
 		path: '/detail_chxjsl',
 		name: 'detail_chxjsl',
-		component: ( ) => import( '@/pages/detail/detail_chxjsl' ),
+		component: () => import('@/pages/detail/detail_chxjsl'),
 		meta: {
-		
+
 			auth: true
 		}
-	},{
+	}, {
 		path: '/detail_tlxx',
 		name: 'detail_tlxx',
-		component: ( ) => import( '@/pages/tlxx/detail_tlxx' ),
+		component: () => import('@/pages/tlxx/detail_tlxx'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -480,25 +480,25 @@ export default [
 	{
 		path: '/process',
 		name: 'process',
-		component: ( ) => import( '@/pages/process/process' ),
+		component: () => import('@/pages/process/process'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/previewImgBDC',
 		name: 'previewImgBDC',
-		component: ( ) => import( '@/pages/process/previewimg' ),
+		component: () => import('@/pages/process/previewimg'),
 		meta: {
 			auth: true
 		}
 	}, {
 		path: '/pdf-view',
 		name: 'pdf-view',
-		component: ( ) => import( '@/pages/pdfView/pdfView' )
+		component: () => import('@/pages/pdfView/pdfView')
 	}, {
 		path: '/examine',
 		name: 'examine',
-		component: ( ) => import( '@/pages/examine/examine' ),
+		component: () => import('@/pages/examine/examine'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -506,19 +506,19 @@ export default [
 	}, {
 		path: '/development',
 		name: 'development',
-		component: ( ) => import( '@/pages/development/development' )
+		component: () => import('@/pages/development/development')
 	}, {
 		path: '/scan',
 		name: 'scan',
-		component: ( ) => import( '@/pages/scan/scan' )
+		component: () => import('@/pages/scan/scan')
 	}, {
 		path: '/search',
 		name: 'search',
-		component: ( ) => import( '@/pages/search/search' )
+		component: () => import('@/pages/search/search')
 	}, {
 		path: '/list_yslsjl',
 		name: 'list_yslsjl',
-		component: ( ) => import( '@/pages/list/list_yslsjl' ),
+		component: () => import('@/pages/list/list_yslsjl'),
 		meta: {
 			auth: true
 		}
@@ -526,7 +526,7 @@ export default [
 	{
 		path: '/list_djfy',
 		name: 'list_djfy',
-		component: ( ) => import( '@/pages/list/list_djfy' ),
+		component: () => import('@/pages/list/list_djfy'),
 		meta: {
 			auth: true
 		}
@@ -534,7 +534,7 @@ export default [
 	{
 		path: '/detail_dtcs',
 		name: 'detail_dtcs',
-		component: ( ) => import( '@/pages/dtyqcs/detail_dtcs1' ),
+		component: () => import('@/pages/dtyqcs/detail_dtcs1'),
 		meta: {
 			keepAlive: true,
 		}
@@ -542,7 +542,7 @@ export default [
 	{
 		path: '/detailYuShou_dtcs',
 		name: 'detailYuShou_dtcs',
-		component: ( ) => import( '@/pages/detail/detailYuShou_dtcs' ),
+		component: () => import('@/pages/detail/detailYuShou_dtcs'),
 		meta: {
 			keepAlive: true,
 		}
@@ -550,7 +550,7 @@ export default [
 	{
 		path: '/detail_dwgl',
 		name: 'detail_dwgl',
-		component: ( ) => import( '@/pages/detail/detail_dwgl' ),
+		component: () => import('@/pages/detail/detail_dwgl'),
 		meta: {
 			auth: true
 		}
@@ -559,17 +559,17 @@ export default [
 	{
 		path: '/data_view',
 		name: 'data_view',
-		component: ( ) => import( '@/pages/dataView/index' ),
+		component: () => import('@/pages/dataView/index'),
 		meta: {
 			auth: true
 		}
 	},
-	
+
 	//带业务编号的动态表单
 	{
 		path: '/detail_dtyq_ywbh',
 		name: 'dtyq_ywbh',
-		component: ( ) => import( '@/pages/dtyq/dtyq_ywbh' ),
+		component: () => import('@/pages/dtyq/dtyq_ywbh'),
 		meta: {
 			auth: true
 		}
@@ -578,7 +578,7 @@ export default [
 	{
 		path: '/detail_gengzheng',
 		name: 'detail_gengzheng',
-		component: ( ) => import( '@/pages/dtyq/detail_gengzheng' ),
+		component: () => import('@/pages/dtyq/detail_gengzheng'),
 		meta: {
 			auth: true
 		}
@@ -587,7 +587,7 @@ export default [
 	{
 		path: '/detail_clf_zijin',
 		name: 'detail_clf_zijin',
-		component: ( ) => import( '@/pages/detail/detail_clf_zijin' ),
+		component: () => import('@/pages/detail/detail_clf_zijin'),
 		meta: {
 			auth: true
 		}
@@ -596,7 +596,7 @@ export default [
 	{
 		path: '/list_zjjg_blsc',
 		name: 'list_zjjg_blsc',
-		component: ( ) => import( '@/pages/list/list_zjjg_blsc' ),
+		component: () => import('@/pages/list/list_zjjg_blsc'),
 		meta: {
 			auth: true
 		}
@@ -604,7 +604,7 @@ export default [
 	{
 		path: '/zjjg_create_blsc',
 		name: 'zjjg_create_blsc',
-		component: ( ) => import( '@/pages/zjjg/create_blsc' ),
+		component: () => import('@/pages/zjjg/create_blsc'),
 		meta: {
 			auth: true
 		}
@@ -613,7 +613,7 @@ export default [
 	{
 		path: '/report_menu',
 		name: 'report_menu',
-		component: ( ) => import( '@/pages/report_menu/report_menu' ),
+		component: () => import('@/pages/report_menu/report_menu'),
 		meta: {
 			auth: true
 		}
@@ -622,7 +622,7 @@ export default [
 	{
 		path: '/report_menu_clf',
 		name: 'report_menu_clf',
-		component: ( ) => import( '@/pages/report_menu/report_menu_clf' ),
+		component: () => import('@/pages/report_menu/report_menu_clf'),
 		meta: {
 			auth: true
 		}
@@ -631,7 +631,7 @@ export default [
 	{
 		path: '/fund_supervision',
 		name: 'fund_supervision',
-		component: ( ) => import( '@/pages/fund_supervision/fund_supervision' ),
+		component: () => import('@/pages/fund_supervision/fund_supervision'),
 		meta: {
 			auth: true
 		}
@@ -640,7 +640,7 @@ export default [
 	{
 		path: '/fund_supervision_detail',
 		name: 'fund_supervision_detail',
-		component: ( ) => import( '@/pages/fund_supervision/fund_supervision_detail' ),
+		component: () => import('@/pages/fund_supervision/fund_supervision_detail'),
 		meta: {
 			auth: true
 		}
@@ -649,7 +649,7 @@ export default [
 	{
 		path: '/business_process_search',
 		name: 'business_process_search',
-		component: ( ) => import( '@/pages/businessSearch/business_process.vue' ),
+		component: () => import('@/pages/businessSearch/business_process.vue'),
 		meta: {
 			auth: true
 		}
@@ -658,7 +658,7 @@ export default [
 	{
 		path: '/window_service_search',
 		name: 'window_service_search',
-		component: ( ) => import( '@/pages/businessSearch/window_service.vue' ),
+		component: () => import('@/pages/businessSearch/window_service.vue'),
 		meta: {
 			auth: true
 		}
@@ -667,7 +667,7 @@ export default [
 	{
 		path: '/business_statistics',
 		name: 'business_statistics',
-		component: ( ) => import( '@/pages/businessSearch/business_statistics.vue' ),
+		component: () => import('@/pages/businessSearch/business_statistics.vue'),
 		meta: {
 			auth: true
 		}
@@ -676,7 +676,7 @@ export default [
 	{
 		path: '/face_recognition',
 		name: 'face_recognition',
-		component: ( ) => import( '@/pages/face_recognition/face_recognition.vue' ),
+		component: () => import('@/pages/face_recognition/face_recognition.vue'),
 		meta: {
 			auth: true
 		}
@@ -685,7 +685,7 @@ export default [
 	{
 		path: '/unit_matching',
 		name: 'unit_matching',
-		component: ( ) => import( '@/pages/unit_matching/unit_matching.vue' ),
+		component: () => import('@/pages/unit_matching/unit_matching.vue'),
 		meta: {
 			auth: true
 		}
@@ -694,7 +694,16 @@ export default [
 	{
 		path: '/detail_diya',
 		name: 'detail_diya',
-		component: ( ) => import( '@/pages/detail/detail_diya' ),
+		component: () => import('@/pages/detail/detail_diya'),
+		meta: {
+			auth: true
+		}
+	},
+	//2022-3-22 新增马鞍山房屋信息页面
+	{
+		path: '/list_fwxx',
+		name: 'list_fwxx',
+		component: () => import('@/pages/list/list_fwxx'),
 		meta: {
 			auth: true
 		}
