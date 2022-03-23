@@ -403,6 +403,7 @@ export default {
       if (this.ywdy.hddy.sjywmc == '存量房买卖合同注销') {
         if (item.ywbh) {
           //获取详情
+          this.$loading.show()
           await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res => {
             //组装数据生成新业务
             res.hd = {}
@@ -415,6 +416,7 @@ export default {
             res.xgr = null
             res.zjr = null
             console.log(res)
+            this.$loading.show()
             await this.$api.saveData(res).then(async res1 => {
               console.log(res1)
               if (res1) {

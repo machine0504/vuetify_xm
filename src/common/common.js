@@ -3887,8 +3887,32 @@ const scanValidateFn = async ( hddy, autofill ) => {
 
 // 存量房、现房抵押注销详情（查询个人房屋详情）包括限制
 
-
-
+// 返回数组的字段值
+//objArr 返回的数组 object的数组
+//zd 返回数组每项的字段
+//zdfh 每条字段拼接的符号默认,
+//fh 每条的拼接符号;
+const returnArrStringFn = (objArr,zdArr,zdfh,fh) =>{
+	if(objArr === void 0){objArr = []};
+	if(zdArr === void 0){zdArr = []};
+	if(zdfh === void 0){zdfh = ','};
+	if(fh === void 0){fh = ';'};
+	let returnStr = '';
+	for (let item of objArr) {
+		let lsStr = '';
+		zdArr.forEach(val=>{
+			let lsVal = '';
+			if(val==='grqch'){
+				lsVal = item['grqch']?item['grqch']:item['dwqch'];
+			}else{
+				lsVal = item[val];
+			}
+			lsStr += (lsStr?zdfh:'') +lsVal;
+		});
+		returnStr += (returnStr?fh:'') +lsStr;
+	}
+	return returnStr;
+}
 export default {
 	sm2EncryptionFn,
 	session,
@@ -3960,5 +3984,6 @@ export default {
 	returnAddressDataFn,
 	DianZiQianZi,
 	kaiqiDianZi,
-	sqzxrValidateFn
+	sqzxrValidateFn,
+	returnArrStringFn
 }

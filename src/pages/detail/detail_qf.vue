@@ -713,42 +713,75 @@ export default {
 										}
 									}else{
 										console.log('3-1')
-										this.btnType = {
-											tip: `请确认以上信息,如实无误!`,
-											btns:[
-												{
-													str: `分享二维码给${this.configName.jdStr}`,
-													color: '#FF9652',
-													fn: async () => {
-														this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
-													}
-												},
-												{
-													str: `提交管理部门审核`,
-													color: '#FF9652',
-													fn: async () => {
-														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){	
-															if(this.$bit.deviceType=='PC'&&!this.isXingTai){
-																this.qianZiScan=true
-																this.signType=1
-															}
-															else{
-																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-																	await this.$loading.show();
-																	await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																		await this.$loading.hide();
-																		await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																					await this.$bit.router.replace('/list_lsjl');
+										if(this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1){
+											this.btnType = {
+												tip: `请确认以上信息,如实无误!`,
+												btns:[
+													{
+														str: `提交管理部门审核`,
+														color: '#FF9652',
+														fn: async () => {
+															if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){	
+																if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+																	this.qianZiScan=true
+																	this.signType=1
+																}
+																else{
+																	await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																		await this.$loading.show();
+																		await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																			await this.$loading.hide();
+																			await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																						await this.$bit.router.replace('/list_lsjl');
+																					}
 																				}
-																			}
-																		]);
+																			]);
+																		})
 																	})
-																})
+																}
 															}
 														}
 													}
-												}
-											]
+												]
+											}
+										}else{
+											this.btnType = {
+												tip: `请确认以上信息,如实无误!`,
+												btns:[
+													{
+														str: `分享二维码给${this.configName.jdStr}`,
+														color: '#FF9652',
+														fn: async () => {
+															this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
+														}
+													},
+													{
+														str: `提交管理部门审核`,
+														color: '#FF9652',
+														fn: async () => {
+															if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){	
+																if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+																	this.qianZiScan=true
+																	this.signType=1
+																}
+																else{
+																	await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																		await this.$loading.show();
+																		await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																			await this.$loading.hide();
+																			await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																						await this.$bit.router.replace('/list_lsjl');
+																					}
+																				}
+																			]);
+																		})
+																	})
+																}
+															}
+														}
+													}
+												]
+											}
 										}
 									}
 								}else{

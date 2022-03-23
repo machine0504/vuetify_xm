@@ -7,7 +7,7 @@
 					<bit-title :title="title">
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
-							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()&&data.hd.jfjfz!='是'">
+							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1">
 								<v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
 							</template>
 							<template v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
@@ -665,7 +665,11 @@ export default {
 		disabled: {
 			type: Boolean,
 			default: false
-		}
+		},
+		changeInfo:{
+			type: Boolean,
+			default: false
+		},
 	},
 	components: {familyMembers,familyMembersStaff},
 	data() {
@@ -696,6 +700,9 @@ export default {
 		};
 	},
 	async created() {
+		if(this.changeInfo){
+			this.isAgent = '是'
+		}
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
@@ -927,7 +934,9 @@ export default {
 					fzjg: gr.fzjg?gr.fzjg:'',
 					sfyx: '1'
 				})
-			}	
+			}
+			//重庆添加一个触发事件
+			this.$emit('changge_jd')	
 		},
 		//将登 删除
 		async delGrFn(gr){
@@ -1225,7 +1234,17 @@ export default {
 				}else{
 					return false;
 				}
-			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+			}else if(this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
+				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
+				  if(zd&&this.editZdArr.indexOf(zd)!=-1){
+						return true;
+					}else{
+						return false;
+					}
+				} else {
+				  return false;
+				}
+			} else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				if(this.confirm.dlr=='是'&&this.data.hd.hdwzh=='首活动'&&this.ywdy.hddy.hdczqllb=='所有权'){
 					return true;
 				}else{
