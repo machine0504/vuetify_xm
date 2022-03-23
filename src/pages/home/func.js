@@ -19,7 +19,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                     }
                                 }else if (sunItem.llywmc.indexOf('现房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
-                                } else if (sunItem.llywmc.indexOf('期房') != -1) {
+                                } else if (sunItem.llywmc.indexOf('期房') != -1&&sunItem.llywmc.indexOf('更内容') == -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                 } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
@@ -295,7 +295,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
-                            } else if (sunItem.llywmc.indexOf('期房') != -1) {
+                            } else if (sunItem.llywmc.indexOf('期房') != -1&&sunItem.llywmc.indexOf('更内容') == -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给开发企业授权`
