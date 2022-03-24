@@ -375,10 +375,10 @@ export default {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else if(item.llywmc.indexOf("房源委托")!=-1){
 					if(item.zl==null){
-						   await this.$loading.hide();
-                      this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh});
+					    await this.$loading.hide();
+                        this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh});
 					}else{
-                      this.$bit.router.push('/detail_clf_wt', { ywbh: item.ywbh,  ywxh: item.hddyxh });
+                        this.$bit.router.push('/detail_clf_wt', { ywbh: item.ywbh,ywxh: item.hddyxh });
 					}
 				} else if (item.llywmc.indexOf('房源发布') != -1) {
 					this.$bit.router.push('/detail_clf_fbyw', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -387,7 +387,11 @@ export default {
 					if (this.$bit.isStaffFn(item,item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					} else if (((item.xgrdwjs&&item.xgrdwjs.indexOf('经纪企业') != -1)||(item.xgr&&item.xgr.yd_xgr&&item.xgr.yd_xgr.dwlb.indexOf('经纪企业') != -1)) && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
-						this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
+						if(this.versionType.indexOf('重庆')!=-1){
+                            this.$bit.router.push('/detail_new_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
+						}else{
+                            this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
+						}
 					} else if (item.llywmc.indexOf('现房') != -1) {
 						this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					} else if (item.llywmc.indexOf('期房') != -1) {
@@ -395,9 +399,9 @@ export default {
 					} else if (item.llywmc.indexOf('存量房') != -1) {
 						if(this.versionType.indexOf('重庆')!=-1){
 							if(item.sjywmc.indexOf('抵(抵押)') >0){
-                                 this.$bit.router.push('/detail_diya', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                                this.$bit.router.push('/detail_diya', { ywbh: item.ywbh, ywxh: item.hddyxh });
 							}else{
-								 this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+								this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 							}
 						}else{
                             this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });

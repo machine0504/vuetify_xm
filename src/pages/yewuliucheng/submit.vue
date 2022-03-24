@@ -46,6 +46,7 @@
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="同物业形态上期备案建面单价"
+                            suffix="元/㎡"
                             v-model="sqbajmdj"
                         ></bit-input>
                         <bit-input
@@ -53,6 +54,7 @@
                             auto-grow
                             :rules="validateRules.NOEmpty"
                             label="同物业形态上期网签建面单价"
+                            suffix="元/㎡"
                             v-model="sqwqjmdj"
                         ></bit-input>
                           <bit-date

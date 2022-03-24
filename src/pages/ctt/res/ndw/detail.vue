@@ -191,6 +191,16 @@
 				
 			
 			},
+			//获取单位法人信息
+			async getDwfrInfo(ywbh) {
+				await this.$http.get( `/get/legalRepresentative/info?ywbh=${ywbh}`).then(res=>{
+					if(res){
+						this.bussinfoItems[0].grzjhm = res.id;
+						this.bussinfoItems[0].grqch = res.name;
+						this.bussinfoItems[0].grlxdh = res.telephone;
+					}
+				})
+			},
 			//查询数据
 			getZdAndYw(){
 				let postData = {}
@@ -200,6 +210,7 @@
 						zy_queryFkxx("dw",this.ywxh,postData).then(resp => {
 							if(resp && resp.rows && resp.rows.length>0){
 								this.bussinfoItems = resp.rows
+								
 							}
 							this.checkIfEdit()
 						})
@@ -224,8 +235,10 @@
 						if(resp && resp.dw && resp.dw.length>0){
 							this.bussinfoItems = resp.dw
 						}
-						this.checkIfEdit()
+						this.getDwfrInfo(this.paramObj.ywbh);
+						this.checkIfEdit();
 					})
+					console.log("获取单位法人信息bussinfoItems22222",this.bussinfoItems)
 				}
 			},
 			//校验是否编辑
@@ -289,16 +302,40 @@
 								this.getZjlbFn(this.yw_obj.ywbh,()=>{
                                     this.dwChangeFile( this.bussinfoItems[0].dwlb)
 								})
+								this.saveDwfrInfo();
 								//this.$router.back();
                             }
                             this.$message.success("操作成功")
                         }).catch((err) => {
                             //this.$message.error(err);
                         });
+						
                     } else {
                         this.$message.error("输入校验不合格!");
                     }
                 },200)
+			},
+			
+			//保存单位法人代表
+			async saveDwfrInfo() {
+				let postData = {
+				    id: this.bussinfoItems[0].grzjhm,
+				    name: this.bussinfoItems[0].grqch,
+				    telephone: this.bussinfoItems[0].grlxdh,
+					ywbh: this.yw_obj.ywbh
+				}
+				await this.$http.post("/save/legalRepresentative/info", postData).then(async res => {
+					if(res){
+						console.log("保存单位法人代表res",res);
+						this.bussinfoItems[0].grzjhm = res.id;
+						this.bussinfoItems[0].grqch = res.name;
+						this.bussinfoItems[0].grlxdh = res.telephone;
+					}
+					this.$loading.hide();
+					}).catch(async err => {
+						console.log("err");
+						await this.$loading.hide();
+					});
 			},
 			
 			/**
