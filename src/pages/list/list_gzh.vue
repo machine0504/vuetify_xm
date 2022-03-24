@@ -293,8 +293,6 @@ export default {
 		async searchFn(){
 			await document.activeElement.blur();
 			console.log(this.searchData)
-			this.searchData.grqch = '吴同';
-			this.searchData.zjhm = '320924199508152554';
 			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&this.grInfo.dwinfo.dwlb.indexOf('有房单位')==-1){
 				if (!this.searchData.grqch) {
 				  await this.$message.warning('请输入全称');
@@ -388,7 +386,9 @@ export default {
 				console.log(indexModulesData)
 				//保存
 				await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1=>{
-					await this.$loading.hide();	
+					await this.$message.success('业务生成成功!');
+					await this.$loading.hide();
+					await this.$bit.router.push('/detail_qf',{ywbh:res1,ywxh:this.ywxh});
 				})
 			})
 		}
