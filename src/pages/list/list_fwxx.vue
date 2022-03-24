@@ -108,7 +108,7 @@ export default {
             await this.$loading.hide();
             await this.$message.success("保存成功!");
           }).catch(async err => {
-            this.$message.error('保存失败！');
+            this.$message.error(err);
             await this.$loading.hide();
           });
         } else {
