@@ -602,6 +602,17 @@
 													v-model="ql.qlqsrq" 
 												></bit-date>
 											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-date 
+													:disabled="!canEdit(ql,'qljsrq')&&+ql.sfyx!=1"
+													auto-grow 
+													date 
+													label="权利结束日期" 
+													placeholder="请选择日期" 
+													:min="ql.qlqsrq"
+													v-model="ql.qljsrq" 
+												></bit-date>
+											</v-col>
 										</template>
 										
 									</v-row>
@@ -947,7 +958,15 @@ export default {
 			if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				return false;
+				if(this.ywdy.hddy.hdczqllb=='限制权'&&zd=='qljsrq'){
+					if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return false;
+				}
 			}else if(this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
 				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 				  if(zd&&this.editZdArr.indexOf(zd)!=-1){
