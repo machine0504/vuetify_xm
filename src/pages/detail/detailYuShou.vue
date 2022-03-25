@@ -584,10 +584,26 @@
 													  </v-row>
 													  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
 													      <v-col cols="6" class="text-left">
-													      建面价格(元/㎡)：
+													      建面价格(一房一价)(元/㎡)：
 													      </v-col>
 													      <v-col cols="6" class="text-right">
 													      {{itemsFWXX.nsdj}}元/㎡
+													      </v-col>
+													  </v-row>
+													  <v-row style="margin-bottom:10px;margin-left:20px;" cols="12" align="end" justify="end" no-gutters>
+													      <v-col cols="6" class="text-left">
+													      其中毛坯价格(元/㎡)：
+													      </v-col>
+													      <v-col cols="6" class="text-right">
+													      {{itemsFWXX.mpjj}}元/㎡
+													      </v-col>
+													  </v-row>
+													  <v-row style="margin-bottom:10px;margin-left:20px;" cols="12" align="end" justify="end" no-gutters>
+													      <v-col cols="6" class="text-left">
+													      其中装饰装修价格(元/㎡)：
+													      </v-col>
+													      <v-col cols="6" class="text-right">
+													      {{itemsFWXX.zxdj}}元/㎡
 													      </v-col>
 													  </v-row>
 													  <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
