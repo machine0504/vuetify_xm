@@ -410,8 +410,8 @@
 														<v-col  class="" v-if="canEdit">
 															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
-															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right"
-															 rounded dark @click.stop="openQuick_zdxj(i)">最低限价</v-btn>
+															<v-btn  top float small right max-width="100" class="mr-2 blue lighten-1 float-right" 
+															v-if= "canAppearImportBtn()" rounded dark @click.stop="openQuick_zdxj(i)">最低限价</v-btn>
 														</v-col>
 													</v-col>
 											    </v-row>
@@ -419,42 +419,44 @@
 										</v-expansion-panel-header>
 										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
 											<!-- 颜色表 -->
-											<div  class="color-div" ref="colorDiv" >
-												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-												  <v-row align="center" justify="center" cols="4" >
-													  <div class='a-upload'>
-														  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">
-														  导出拟售单价表</span></v-btn>
-													  </div>
-												  </v-row>
-												  <v-row align="center" justify="center" cols="4">
-												      <div class='a-upload'>
-												          <label for='shuju'></label>
-												          <input  type="file" id="shuju" @change="uploadFile1($event,listData)"
-												             accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
-												              />拟售单价表单上传
-												      </div>
-												  </v-row>
-												</v-row>
+											<div >
+												<div  class="color-div" ref="colorDiv" v-if="canEdit">
+													<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+													  <v-row align="center" justify="center" cols="4" >
+														  <div class='a-upload'>
+															  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">
+															  导出拟售单价表</span></v-btn>
+														  </div>
+													  </v-row>
+													  <v-row align="center" justify="center" cols="4">
+														  <div class='a-upload'>
+															  <label for='shuju'></label>
+															  <input  type="file" id="shuju" @change="uploadFile1($event,listData)"
+																 accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+																  />拟售单价表单上传
+														  </div>
+													  </v-row>
+													</v-row>
+												</div>
+												<div  class="color-div" ref="colorDiv" v-if= "canAppearImportBtn()" >
+													<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+													  <v-row align="center" justify="center" cols="4" >							  
+														  <div class='a-upload' style="background: aliceblue;">
+															  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel_zdxj(item.zxh)"><span style="margin-bottom: 3px;">
+															  导出最低限价表</span></v-btn>
+														  </div>
+													  </v-row>
+													  <v-row align="center" justify="center" cols="4">
+														  <div class='a-upload' style="background: aliceblue;">
+															  <label for='shuju'></label>
+															  <input  type="file" id="shuju" @change="uploadFile_zjxj($event,listData)"
+																 accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+																  />最低限价表单上传
+														  </div>
+													  </v-row>
+													</v-row>
+												</div>
 											</div>
-											<!-- <div  class="color-div" ref="colorDiv" >
-												<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
-												  <v-row align="center" justify="center" cols="4" >							  
-													  <div class='a-upload' style="background: aliceblue;">
-														  <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel_zdxj(item.zxh)"><span style="margin-bottom: 3px;">
-														  导出最低限价表</span></v-btn>
-													  </div>
-												  </v-row>
-												  <v-row align="center" justify="center" cols="4">
-													  <div class='a-upload' style="background: aliceblue;">
-														  <label for='shuju'></label>
-														  <input  type="file" id="shuju" @change="uploadFile_zjxj($event,listData)"
-															 accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
-															  />最低限价表单上传
-													  </div>
-												  </v-row>
-												</v-row>
-											</div> -->
 											<v-container fluid>
 											<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
 												<v-col @click="chooseFangBt(i,'all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
@@ -1236,6 +1238,16 @@ export default {
 		//是否可编辑
 		canEditFn(){
 			if(this.ywdy.hddy.hdwzh==='首活动'&& this.ywdy.hddy.xtmc == '一体化' ){
+				return true;
+			}else{
+				return false;
+			}
+		},
+		//是否显示导入导出按钮
+		canAppearImportBtn(){
+			if(window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh==='首活动'&& this.ywdy.hddy.xtmc == '一体化' ){
+				return true;
+			}else if(window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh !='首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管'){
 				return true;
 			}else{
 				return false;

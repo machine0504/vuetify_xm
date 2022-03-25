@@ -1,6 +1,5 @@
 <template>
     <div>
-        
         <div class="page-zjjg" :class="{'page-zjjg-two':ywdy.hddy.hdwzh!='首活动'}" ref="pageZjjg" v-if="!ifShow">
              <v-tabs
                 v-model="tab"
@@ -444,19 +443,23 @@ export default {
         this.getfujian()
         this.getDwListByDwlb()
         this.$loading.show()
-        if(this.ywdy.hddy.hdwzh == "首活动"){
+
+       
+        this.$loading.show()
+        //首活动且只有重庆才能调用上传电子签名接口
+        if(this.ywdy.hddy.hdwzh == "首活动"&&this.isChongQing){
             this.newQianZi(()=>{
                 this.getdata(()=>{
                     this.btnTypeFn()
                 })
             })
         }else{
+            //其他城市直接判断电子签名完成
+            this.qianziobj.isFinish = true
             this.getdata(()=>{
                 this.btnTypeFn()
             })
         }
-       
-       
     },
     data(){
         return {
@@ -505,7 +508,9 @@ export default {
 
             lsShow:false,
             jyzjls:[],
-            yinhangArrtext:[]
+            yinhangArrtext:[],
+
+            qzIsBegin:{},
         }
     },
     methods:{
@@ -530,8 +535,6 @@ export default {
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
-                
-                
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
                     this.canEdit = false;
                 }
@@ -540,16 +543,28 @@ export default {
                 }
             })
         },
-        //判断签章状体
+        //如果签章签字开始了再调用上传电子文件上传
 		async newQianZi(callback){
-			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-				this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-				await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+                if(this.qzIsBegin.isExist){
+                    this.canEdit = false;
+                    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                }
 			if(callback){
 			    callback()
 			}
 		},
-      
+        //确认信息无误以后可以调用此方法开始电子签名
+        async BeginnewQianZi(callback){
+                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+			if(callback){
+			    callback()
+			}
+		},
         initHT(){
 			this.$loading.show()
 			return new Promise((resolve,reject)=>{
@@ -576,8 +591,6 @@ export default {
                 this.zjlbData =  res.total
             })
         },
-
-        
         getYwdy() {
             return new Promise((resolve,reject)=>{
                 this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
@@ -599,9 +612,6 @@ export default {
                 });
             })
         },
-       
-       
-        
         //确认结算
         jiesuanpost(){
             this.$loading.show()
@@ -621,12 +631,22 @@ export default {
                 }
             })
         },
-         btnTypeFn(){
+        btnTypeFn(){
+            //如果电子签名签章已经开始就不允许修改内容
+            if(this.qzIsBegin.isExist){
+                this.canEdit = false;
+            }
+
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
+                //如果是变更且未开始电子签名签章任务
+                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist){
+                    this.changgebtnTypeFn()
+                    return false
+                }
                 //先判断是否拥有监管资金子账号 没有则显示获取按钮  判断是否为注销业务  注销业务直接开始签字
                 if((this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined)||this.ywdy.hddy.llywmc.indexOf('注销')>=0){
                     //判断签字是否完成且判断是否需要第三方签字
-                     if(!this.qianziobj.isFinish&&this.qianziobj.isJumpOther){
+                    if(!this.qianziobj.isFinish){
                         if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                             this.btnType = {
                                 tip: `请确认以上信息,如实无误!`,
@@ -723,7 +743,7 @@ export default {
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
                         btns:[
-                             {tip: `请确认以上信息,如实无误!`,
+                            {tip: `请确认以上信息,如实无误!`,
                                 str: `保存信息`,
                                 color: '#FF9652',
                                 fn: async () =>{
@@ -762,10 +782,15 @@ export default {
                                             this.$api.getXnzzh({ywbh: this.ywbh}).then(res=>{
                                                 this.$message.success('生成监管子账号成功')
                                                 this.$loading.show()
-                                                this.getdata(()=>{
+                                                //生成监管子账号之后再发起签章签字任务
+                                                this.BeginnewQianZi(()=>{
                                                     this.$loading.show()
-                                                    this.btnTypeFn()
+                                                    this.getdata(()=>{
+                                                        this.$loading.show()
+                                                        this.btnTypeFn()
+                                                    })
                                                 })
+                                                
                                             })
                                         }
                                     },
@@ -810,7 +835,31 @@ export default {
                         ]
                     }
                 }
-                
+                this.btnType.btns.push(
+                    {
+                        str: `申请更正数据`,
+                        color: '#1E88E5',
+                        fn: async () =>{
+                            this.$loading.show()
+                            let ywdata = {
+                                hd:{}
+                            }
+                            ywdata.ywxh = '80250'
+                            ywdata.hd.ywxlxh = '80240'
+                            ywdata.ssywbh = this.ywbh
+                            ywdata.businessinfo = {}
+                            ywdata.businessinfo.ssywbh = this.ywbh
+                            ywdata.jd_gr =  this.data.jd_gr
+                            ywdata.yd_f =  this.data.yd_f
+                            ywdata.yd_gr =  this.data.yd_gr
+                            ywdata.zjjg =  this.data.zjjg
+                            ywdata.zjr =  this.data.zjr
+                            this.$api.saveData(ywdata).then(res=>{
+                                this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'80250'});
+                            })
+                        }
+                    }
+                )
             }else if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
@@ -835,10 +884,69 @@ export default {
                     ]
                 }
             }
+            //如果电子签名签章已经开始了 就不允许修改信息了
+            
             this.$loading.hide()
             this.ifShow = false
         },
-
+        
+        //变更业务的按钮初始化
+        changgebtnTypeFn(){
+            this.btnType = {
+                tip: `请确认以上信息,如实无误!`,
+                btns:[
+                    {
+                        str: `保存信息`,
+                        color: '#FF9652',
+                        fn: async () =>{
+                            this.$loading.show()
+                            this.jgyhData.forEach(item=>{
+                                if(item.dwqch == this.data.zjjg.jgxx.dwqch){
+                                        this.data.zjjg.jgxx.dwxh = item.dwxh
+                                }
+                            })
+                            
+                            this.$api.saveData(this.data).then(res=>{
+                                this.$message.success('保存信息成功')
+                                this.$loading.show()
+                                this.getdata(()=>{
+                                    this.$loading.show()
+                                    this.btnTypeFn()
+                                })
+                            })
+                        }
+                    },
+                    {
+                        str: `开始电子签名`,
+                        color: '#FF9652',
+                        fn: async () =>{
+                            this.$loading.show()
+                            this.jgyhData.forEach(item=>{
+                                if(item.dwqch == this.data.zjjg.jgxx.dwqch){
+                                        this.data.zjjg.jgxx.dwxh = item.dwxh
+                                }
+                            })
+                            
+                            this.$api.saveData(this.data).then(res=>{
+                                this.$message.success('保存信息成功')
+                                this.$loading.show()
+                                this.BeginnewQianZi(()=>{
+                                    this.$loading.show()
+                                    this.getdata(()=>{
+                                        this.$loading.show()
+                                        this.btnTypeFn()
+                                    })
+                                })
+                            })
+                        }
+                    }
+                    
+                ]
+                
+            }
+            this.$loading.hide()
+            this.ifShow = false
+        },
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{

@@ -299,8 +299,9 @@ export default {
 			//自愿放弃资金托管确认书
 			giveupzjtg:false,
 
-			showsubmit:true,
+			
 			qianziobj:{},
+			qzIsBegin:{},
 		};
 	},
 	async activated() {
@@ -368,25 +369,9 @@ export default {
 				}
 				this.isLoad = true;
 				this.tabArr = [];
-				await this.getYwdyFn(async () => {
+				this.newQianZi(async ()=>{
+					await this.getYwdyFn(async () => {
 					//这里添加一个签章的判断
-					if(this.ywdy.hddy.hdwzh == "首活动"){
-						this.newQianZi(async ()=>{
-							await this.getPageConfigFn(async () => {
-								await this.getDetailDataFn(async ()=>{
-									await this.getRightHolderConfirmData(async ()=>{
-										await this.getHtFn(async ()=>{
-											await this.getZjlbFn(async ()=>{
-												this.btnTypeFn();
-											});
-										})
-									});
-								})
-							});
-						})
-					}else{
-						//如果不走电子签名签章可以直接判断为true
-						this.qianziobj.isFinish = true
 						await this.getPageConfigFn(async () => {
 							await this.getDetailDataFn(async ()=>{
 								await this.getRightHolderConfirmData(async ()=>{
@@ -398,8 +383,10 @@ export default {
 								});
 							})
 						});
-					}
-				});
+						
+					});
+				})
+				
 			} else {
 				await this.$loading.hide();
 				await this.$confirm('参数错误,缺少ywxh!', [
@@ -424,11 +411,24 @@ export default {
 				});
 		},
 
-		//判断签章状体
+		//判断签字是否完成
 		async newQianZi(callback){
-			    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-				this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-				await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+                if(this.qzIsBegin.isExist){
+                    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                }
+			if(callback){
+			    callback()
+			}
+		},
+
+		//开始一个新的签字任务
+		async BeginnewQianZi(callback){
+                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
 			if(callback){
 			    callback()
 			}
@@ -564,8 +564,6 @@ export default {
 		},
 		//如果添加了将登人那么必须要先保存信息才能提交管理部门
 		changeJD(){
-			//
-			this.showsubmit = false
 			this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns:[
@@ -619,7 +617,7 @@ export default {
                                     this.$loading.hide()
                                     this.$message.success('保存信息成功')
                                     this.$loading.show()
-									this.showsubmit = true
+									
                                     this.saveInit();
                                 })
                             }
@@ -631,32 +629,9 @@ export default {
 		btnTypeFn(){
 			this.btnType = {};
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-				//判断是否有修改过转入方
-				if(this.qianziobj.isFinish == true){
-                    this.btnType = {
-							tip: `请确认以上信息,如实无误!`,
-							btns:[
-								{str: `提交管理部门`,
-									color: '#FF9652',
-									fn: async () => {
-										if(this.formValidateFn()){
-											this.$loading.show()
-											this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-												await this.$loading.hide();
-												await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-															await this.$bit.router.replace('/index');
-														}
-													}
-												]);
-											})
-										}
-									
-									}
-								},
-							]
-					    }
-				}else{
-                    if(this.showsubmit){
+				if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                    //先判断签字任务是否开始  开始则判断电子签名签章完成
+					if(!this.qzIsBegin.isExist){
 						this.btnType = {
 							tip: `请确认以上信息,如实无误!`,
 							btns:[
@@ -714,7 +689,8 @@ export default {
 										})
 									}
 								},
-								{str: `分享签字二维码给买卖双方`,
+								{
+									str: `开始电子签名`,
 									color: '#FF9652',
 									fn: async () => {
 										if(this.modulesData.jd_gr.length<=0){
@@ -724,86 +700,84 @@ export default {
 										if(this.formValidateFn()){
 											this.$loading.show()
 											this.saveHtcol();//保存合同字段
+											this.$loading.show()
 											this.$api.saveData(this.modulesData).then(res=>{
-												this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-													await this.$loading.hide();
-													await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																await this.$bit.router.replace('/list_lsjl');
-															}
-														}
-													]);
+												this.$loading.show()
+												this.BeginnewQianZi(()=>{
+													this.$loading.show()
+													this.init()
 												})
 											})
-											
 										}
 									
 									}
 								},
 							]
-					    }
+						}
+					}//判断是否双方是否完成电子签名签章
+					else if(this.qianziobj.isFinish == true){
+						this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{str: `提交管理部门`,
+										color: '#FF9652',
+										fn: async () => {
+											if(this.formValidateFn()){
+												this.$loading.show()
+												this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+													await this.$loading.hide();
+													await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
+																await this.$bit.router.replace('/index');
+															}
+														}
+													]);
+												})
+											}
+										
+										}
+									},
+								]
+							}
 					}else{
 						this.btnType = {
 							tip: `请确认以上信息,如实无误!`,
 							btns:[
-								{str: `保存信息`,
+								{str: `分享签字二维码给买卖双方`,
 									color: '#FF9652',
 									fn: async () => {
-										//保存转入方
-										if(this.modulesData.jd_gr.length<=0){
-											this.$message.error('至少需要一个转入方')
-											return false
-										}
-										//转入方保存时需要填写完成才能保存
-										let jd_gr_va = ''
-										this.tabArr.forEach(val=>{
-											if(val.indexOf('tab_jd_gr')>=0){
-												jd_gr_va = val
-											}
-										})
-										if(this.$refs[jd_gr_va]&&this.$refs[jd_gr_va].validate){
-											if(!this.$refs[jd_gr_va].validate()){
-												this.tab = jd_gr_va
-												return false
-											}
-										}
-										if(this.$refs[jd_gr_va]&&this.$refs[jd_gr_va][0]&&this.$refs[jd_gr_va][0].validate){
-											if(!this.$refs[jd_gr_va][0].validate()){
-												this.tab = jd_gr_va
-												return false
-											}
-										}
-										
-										//为添加的将登个人添加将登权利
-										this.modulesData.jd_gr.forEach(item=>{
-											if(item.qllb=='所有权'){
-												let addql =true
-												//如果在将登权利里面存在将登个人的信息则不为这个人添加将登信息
-												this.modulesData.jd_ql.syq.forEach(syq=>{
-													if(syq.grqch==item.grqch&&syq.zjhm==item.zjhm){
-														addql = false
-													}
-												})
-												if(addql){
-													this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,item);
+										if(this.formValidateFn()){
+											let shareConfig={
+													config1: `扫码前往电子签字页面:`,
+													config2: '有待签署的文件',
+													config11: '业务编号:',
+													config22: this.ywbh,
+													config3: `请您确认签字信息是否无误`
 												}
-											}
-										})
-										
-										this.$loading.show()
-										this.saveHtcol();//保存合同字段
-										this.$api.saveData(this.modulesData).then(res=>{
-											this.$loading.hide()
-											this.$message.success('保存信息成功')
-											this.$loading.show()
-											this.showsubmit = true
-											this.saveInit();
-										})
+											this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+										}
+									}
+								},
+							]
+						}
+					}
+				}else{
+                    if(this.qzIsBegin.isExist&&!this.qianziobj.isFinish){
+						this.btnType = {
+							tip: `请确认以上信息,如实无误!`,
+							btns:[
+								{str: `前往电子签字页面`,
+									color: '#FF9652',
+									fn: async () => {
+										if(this.formValidateFn()){
+											this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+										}
 									}
 								},
 							]
 						}
 					}
 				}
+				
             }
 			this.isLoad = false;
 			//动态设置高度

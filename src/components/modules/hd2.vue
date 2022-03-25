@@ -278,21 +278,42 @@ export default {
       }
     },
     //拟售单价校验
-    nsdjRules() {
+    /* nsdjRules() {
       if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
-        /* if (this.data.yd_f.zhlist[0].hlist[0].nsdj || this.data.yd_f.zhlist[0].hlist[0].zdxj) { */
 		if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
           return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
             this.data.yd_f.zhlist[0].hlist[0].nsdj,
-			//this.data.yd_f.zhlist[0].hlist[0].zdxj,
             this.data.yd_f.zhlist[0].hlist[0].jzmj)];
         } else {
           return [...this.formRules.moneyRules];
         }
       }
-    },
+    }, */
+	//拟售单价和最低限价校验
+	nsdjRules() {
+	  if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
+	    return [];
+	  } else {
+		if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
+		    if(this.data.yd_f.zhlist[0].hlist[0].zdxj){
+				if(this.versionType.indexOf('盐城')!=-1 ){
+					return [...this.formRules.moneyRules, ...this.formRules.zdxjJYbn(this.data.yd_ql.syq[0].cjjg,
+					this.data.yd_f.zhlist[0].hlist[0].nsdj,
+					this.data.yd_f.zhlist[0].hlist[0].zdxj,
+					this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+				}
+			}else{
+				return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
+				this.data.yd_f.zhlist[0].hlist[0].nsdj,
+				this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+			}
+	    } else {
+	      return [...this.formRules.moneyRules];
+	    }
+	  }
+	},
     //限制权 法院只能发起司法限制 住建资规发起行政限制
     ywxlOptsFn() {
       if (this.ywdy.hddy.hdczqllb == '限制权') {
