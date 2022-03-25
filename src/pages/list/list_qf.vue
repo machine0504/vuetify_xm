@@ -12,27 +12,29 @@
 		<!-- 查询-->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1&&ywdy.hddy.hdczqllb!='抵押权'">
-					<bit-input class="search-input bit-search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
-						<template v-slot:bitappend>
-							<template>
-								<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="esSearchFn">
-									<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-									搜索
-								</v-btn>
+				<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+					<div class="r" v-if="ywdy.hddy.hdczqllb!='抵押权'">
+						<bit-input class="search-input bit-search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
+							<template v-slot:bitappend>
+								<template>
+									<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="esSearchFn">
+										<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+										搜索
+									</v-btn>
+								</template>
 							</template>
-						</template>
-					</bit-input>
-				</div>
-				<div class="r" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
-					<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-					<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-					<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
-					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
-						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
-						搜索
-					</v-btn>
-				</div>
+						</bit-input>
+					</div>
+					<div class="r" v-else>
+						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+							<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</div>
+				</template>
 			</div>
 		</template>
 		<!-- 多选 暂无多选-->
@@ -369,11 +371,6 @@ export default {
 		//搜索 现在只有注销的有搜索
 		async searchFn(){
 			await document.activeElement.blur();
-			this.searchData = {
-				grqch:'李鹏',
-				zjhm:'239005198307231516',
-				hdjdydm:'320903022035GB00003F00290033'
-			}
 			if(!this.searchData.grqch){
 				await this.$message.warning('请输入全称');
 				return false;
