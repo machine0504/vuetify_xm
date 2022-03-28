@@ -63,6 +63,30 @@
 				</div>
 			</div>
 		</template>
+		<div class="classbts" v-if="versionType.indexOf('邢台') != -1 && ywdy.hddy.hdmc !='申请'">
+			<div class="btn-div">
+				<v-row justify="center">
+					<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+						<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+							<v-card-text >
+								<span style="color: forestgreen;">
+									<p> 根据《邢台市人民政府关于下放调整部分市级行政职权的决定》（邢政发【2016】1号）、《邢台市人民政府办公室关于做好下放调整市级行政职权有关事宜的通知》（邢政办字【2016】4号）文件规定，按照邢台市住房保障和房产管理局委托，自预售许可证发放之日起，商品房预售资金监管工作已纳入我局管理。</p>
+									<v-row justify="center" align="center">
+									  <v-checkbox v-model="checkbox" :rules="[v => !!v || '请勾选已阅读该预售规定']" required color="red" :disabled="!can_Edit" >
+									    <template v-slot:label>
+									      <div @click.stop>
+									        我已知晓
+									      </div>
+									    </template>
+									  </v-checkbox>
+									</v-row>
+								</span>
+							</v-card-text>
+						</div>
+					</v-col>
+				</v-row>
+			</div>
+		</div>
 	</v-form>
 </template>
 <script>
@@ -99,6 +123,9 @@ export default {
 	components: {},
 	data() {
 		return {
+			versionType:window.baseConfig.versionType,
+			checkbox: false,
+			can_Edit:false,
 			formRules,
 			nameExit,
 			show:false,
@@ -112,6 +139,13 @@ export default {
 		if(this.data.jd_f.qx){
 			this.data.jd_f.sheng = (this.data.jd_f.qx+'').substring(0,2)+'0000';
 			this.data.jd_f.shi = (this.data.jd_f.qx+'').substring(0,4)+'00';
+		}
+		//判断资金监管说明是否可编辑
+		if(this.ywdy.hddy.hdmc=='受理' && this.data.hd.zt==0){
+			this.can_Edit = true
+		}else{
+			this.can_Edit = false
+			this.checkbox = true 
 		}
 		console.log('组件获取的数据:',this.data)
 		await this.getZjjgxxListByDwqchFn(async ()=>{
@@ -212,6 +246,13 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.classbts {
+		position: fixed;
+		margin-left: auto;
+		margin-right: auto;
+		width: 100%;
+		bottom: 0px;
+	}
 .modules-content {
 	margin-top: 4px;
 	margin-bottom: 8px;
