@@ -521,6 +521,7 @@ export default {
 		},
 		//判断签章状体
 		async newQianZi(callback){
+			
 			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
 
