@@ -24,7 +24,7 @@
 					</span> -->
 					<div class="lyg_app_rank1">
 						<div>
-							<div class="lyg_app_name" @click="goUser($event)" :style="{'color':isYancheng?'#3fdad5':'#ff9b5b'}">{{grqch}}</div>
+							<div class="lyg_app_name" @click="goUser($event)" :style="{'color':isYancheng?'#3fdad5':'#6595f4'}">{{grqch}}</div>
 						</div>
 						<div class="lyg_app_rank_name name_len">{{dqjs}}</div>
 					</div>
@@ -1009,7 +1009,8 @@ export default {
 }
 .otherCity{
 	.theme--light.v-app-bar.v-toolbar.v-sheet {
-		background-image: linear-gradient(to left, #FFB85B, #FF9B5B, #FF9652)!important;
+		// background-image: linear-gradient(to left, #FFB85B, #FF9B5B, #FF9652)!important;
+		background-color: #6595f4;
 		box-shadow: none!important;
 		color: #ffffff!important;
 	}
