@@ -2066,9 +2066,12 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 								}
 							} else {
 								/*不人脸识别但是要签名*/
-								if(window.baseConfig.versionType.indexOf( '重庆' ) != -1||window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+								if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
 									   resolve('1')
-								}else{
+								}else if(window.baseConfig.versionType.indexOf( '邢台' ) != -1&&hddy.sjywmc.indexOf('期房买卖')>=0){
+									resolve('1')
+								}
+								else{
                                     Vue.prototype.$signature( {
 										ywbh: ywbh,
 										hddy: hddy
@@ -2143,9 +2146,12 @@ const bitFaceSignUpload = async ( ywbh, hddy,signType=null,grType=null, grData, 
 						}
 					} else {
 						/*不人脸识别但是要签名*/
-						if(window.baseConfig.versionType.indexOf( '重庆' ) != -1||window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+						if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
 							resolve('1')
-						}else{
+						}else if(window.baseConfig.versionType.indexOf( '邢台' ) != -1&&hddy.sjywmc.indexOf('期房买卖')>=0){
+                            resolve('1')
+						}
+						else{
 							Vue.prototype.$signature( {
 								ywbh: ywbh,
 								hddy: hddy

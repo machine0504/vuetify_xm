@@ -104,7 +104,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<jdGr2 notitle @changge_jd='changeJD' :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :changeInfo="true"></jdGr2>
+							<jdGr2 notitle @changge_jd='changeJD' :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :changeInfo="true" :forceNoChange='forceNoInfo'></jdGr2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -314,6 +314,8 @@ export default {
 
 			grlb:'',
             sfyd:"",
+
+			forceNoInfo:false,
 		};
 	},
 	async activated() {

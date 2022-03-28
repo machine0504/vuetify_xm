@@ -670,6 +670,10 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		forceNoChange:{
+			type: Boolean,
+			default: false
+		},
 	},
 	components: {familyMembers,familyMembersStaff},
 	data() {
@@ -1222,6 +1226,11 @@ export default {
 		
 		//修改
 		canEdit(gr,zd){
+			//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
+			if(this.forceNoChange){
+				return false
+			}
+			
 			if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
@@ -1285,6 +1294,7 @@ export default {
 					}
 				}	
 			}
+			
 		},
 		//当前权利是否是登录人
 		isLoginQlFn(gr){
