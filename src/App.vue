@@ -1,5 +1,5 @@
 <template>
-	<v-app :class="isYancheng?'yanCheng':'otherCity'" style="width: 100%;height: 100%;">
+	<v-app :class="isYancheng?'yanCheng':isLianyungang?'lianyungang':'otherCity'" style="width: 100%;height: 100%;">
 		<template v-if="appShow">
 
 			<!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
@@ -24,7 +24,7 @@
 					</span> -->
 					<div class="lyg_app_rank1">
 						<div>
-							<div class="lyg_app_name" @click="goUser($event)" :style="{'color':isYancheng?'#3fdad5':'#6595f4'}">{{grqch}}</div>
+							<div class="lyg_app_name" @click="goUser($event)" :style="{'color':isYancheng?'#3fdad5':isLianyungang?'#6595f4':'#ff9b5b'}">{{grqch}}</div>
 						</div>
 						<div class="lyg_app_rank_name name_len">{{dqjs}}</div>
 					</div>
@@ -213,6 +213,7 @@ export default {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
+		isLianyungang:window.baseConfig.versionType.indexOf('连云港')!=-1,
 		isChongQing:window.baseConfig.versionType.indexOf('重庆')!=-1,
 		isBeiHai:window.baseConfig.versionType.indexOf('北海')!=-1,
 		hiddenLoad:false,
@@ -1007,10 +1008,16 @@ export default {
 		color: #ffffff!important;
 	}
 }
+.lianyungang{
+		.theme--light.v-app-bar.v-toolbar.v-sheet {
+		background-color: #6595f4;
+		box-shadow: none!important;
+		color: #ffffff!important;
+	}
+}
 .otherCity{
 	.theme--light.v-app-bar.v-toolbar.v-sheet {
-		// background-image: linear-gradient(to left, #FFB85B, #FF9B5B, #FF9652)!important;
-		background-color: #6595f4;
+		background-image: linear-gradient(to left, #FFB85B, #FF9B5B, #FF9652)!important;
 		box-shadow: none!important;
 		color: #ffffff!important;
 	}
