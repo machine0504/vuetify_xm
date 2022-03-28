@@ -27,7 +27,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_hd_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_hd_${index}`" :key="'index_hd' + index">
-							<hd2 notitle :ref="`tab_hd_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></hd2>
+							<hd2 notitle :ref="`tab_hd_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :forceNoChange='forceNoInfo'></hd2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -42,7 +42,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_yd_f_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
-							<ydF2 notitle :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+							<ydF2 notitle :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" ></ydF2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -89,7 +89,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<ydGr2 notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
+							<ydGr2 notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :forceNoChange='forceNoInfo'></ydGr2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -122,7 +122,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_jd_ql_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
-							<jdQl2 notitle :ref="`tab_jd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdQl2>
+							<jdQl2 notitle :ref="`tab_jd_ql_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :forceNoChange='forceNoInfo'></jdQl2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -189,7 +189,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
+							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName" :forceNoChange='forceNoInfo'></zjjg>
 						</v-tab-item>
 					</template>
 				</template>
@@ -418,7 +418,9 @@ export default {
 		//根据ywxh获取ywdy 获取是否开始进行同意阶段
 		async getYwdyFn(callback) {
 			this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
-			console.log(this.acceptObj)
+			if(this.acceptObj&&this.acceptObj.yjnr=='1'){
+				this.forceNoInfo = true
+			}
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
@@ -435,6 +437,7 @@ export default {
 		async newQianZi(callback){
                 this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
                 if(this.qzIsBegin.isExist){
+					this.forceNoInfo = true
                     await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
 				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
@@ -554,6 +557,9 @@ export default {
 				ydjd += '将登';
 			}
 			let sfkbj = (this.confirmData.isFQR=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.confirmData.jd_hasty!='是'&&this.confirmData.yd_hasty!='是')?1:0;
+			if(this.forceNoInfo){
+				sfkbj = 0
+			}
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
 					if (res.htwh) {
 						this.htwh = res.htwh ? res.htwh : [];

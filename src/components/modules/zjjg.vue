@@ -297,6 +297,10 @@ export default {
 		disabled: {
 			type: Boolean,
 			default: false
+		},
+		forceNoChange:{
+			type: Boolean,
+			default: false
 		}
 	},
 	components: {},
@@ -629,6 +633,9 @@ export default {
 			}
 		},
 		canEdit(){
+			if(this.forceNoChange){
+				return false
+			}
 			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
 				return false;
 			}else{
@@ -636,6 +643,9 @@ export default {
 			}	
 		},
 		canEditJD(){
+			if(this.forceNoChange){
+				return false
+			}
 			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
 				return false;
 			}else if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
@@ -645,6 +655,9 @@ export default {
 			}	
 		},
 		canEditYD() {
+			if(this.forceNoChange){
+				return false
+			}
 			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
 				return false;
 			}else if( this.isStaff == "是"&&this.ywdy.hddy.hdwzh == "首活动"&&this.data.hd.hdwzh == "首活动"&&this.$bit.isFQRFn(this.data, this.ywdy.hddy) == "是") {
