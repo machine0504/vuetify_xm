@@ -11,18 +11,23 @@
     </template>
     <!-- 查询 -->
     <template>
-      <div class="search-div" ref="searchDiv" v-if="versionType.indexOf('重庆')!=-1&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
+      <div class="search-div" ref="searchDiv" >
         <!-- 2022-3-16 存量房买卖合同注销时不显示筛选 -->
-        <div class="r">
-          <bit-input class="search-input" v-if='false' required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-          <bit-input class="search-input" v-if='false' required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-          <!-- <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input> -->
+        <div class="r" v-if="versionType.indexOf('重庆')!=-1&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
           <bit-input class="search-input" required v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
           <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
             <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
             搜索
           </v-btn>
-
+        </div>
+        <div class="r" v-if="versionType.indexOf('重庆')<=0&&this.ywdy.hddy.llywmc.indexOf('注销')>=0">
+          <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+          <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+          <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+          <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+            <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+            搜索
+          </v-btn>
         </div>
       </div>
     </template>
@@ -403,6 +408,7 @@ export default {
       if (this.ywdy.hddy.sjywmc == '存量房买卖合同注销') {
         if (item.ywbh) {
           //获取详情
+          this.$loading.show()
           await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res => {
             //组装数据生成新业务
             res.hd = {}
@@ -415,6 +421,7 @@ export default {
             res.xgr = null
             res.zjr = null
             console.log(res)
+            this.$loading.show()
             await this.$api.saveData(res).then(async res1 => {
               console.log(res1)
               if (res1) {

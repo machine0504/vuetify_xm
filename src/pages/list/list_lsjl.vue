@@ -50,6 +50,14 @@
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<span style="width: 0 !important;"></span>
+						<template>
+							<template v-if="item.hdmc == '申请'">
+								<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
+									取消
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
+							</template>
+						</template>
 						<template v-if="item.isFQR=='是'&&versionType.indexOf('盐城')!=-1&&item.ywbh.length==13">
 							<template v-if="item.hdmc == '申请'&&item.llywmc.indexOf('预售许可')==-1&&item.llywmc.indexOf('现售许可')==-1">
 								<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >

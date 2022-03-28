@@ -59,7 +59,7 @@
                                         <v-icon size="36" @click="deleteZhuang(fenzu_index, yq.fzxxList)">mdi-minus-circle</v-icon>
                                     </v-btn>
                             </div>
-                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'">
+                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'&&this.ywdy.hddy.sjywmc!='价格会商变更'">
                                 <v-btn
                                     title="添加"
                                     class="add-btn px-0"
@@ -401,6 +401,11 @@ export default {
                     this.canEdit = true;
                     //this.showTabItem = true
                 }
+
+                if(this.ywdy.hddy.sjywmc=='价格会商变更'){
+                    this.canEdit = false;
+                    this.ssqcanEdit = false
+                }
                 //添加价格会商二审可编辑
                 this.dtyqRt=await peizhi(res.ywdy.sjywmc)
                 if (callback) {
@@ -553,7 +558,7 @@ export default {
         //按钮判断
         btnTypeFn() {
             if(this.ywdy.hddy.hdwzh == "首活动"){
-                if(this.ymms=='项目管理'||this.ymms=='单位管理'){
+                if(this.ymms=='项目管理'||this.ymms=='单位管理'||this.ywdy.hddy.sjywmc=='价格会商变更'){
                 this.btnType = {
                 tip: "请确认以上信息,如实无误!",
                 backFn:'否',

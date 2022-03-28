@@ -358,5 +358,10 @@ export default [
 		name: 'list_zijin_query',
 		component: ( ) => import( '@/pages/list/list_zijin_query.vue' ),
 	},
+	{
+		path: '/list_dt_gengzheng',
+		name: 'list_dt_gengzheng',
+		component: ( ) => import( '@/pages/dtyq/list_dt_gengzheng.vue' ),
+	},
 	
 ] 

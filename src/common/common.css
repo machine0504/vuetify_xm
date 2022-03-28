@@ -589,6 +589,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 }
 .bit_lpb_dialog{
 	height: 70% !important;
+	min-width: 355px;
 }
 .bit_xm_dialog{
 	background-color: #fff;

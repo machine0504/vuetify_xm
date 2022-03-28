@@ -521,6 +521,7 @@ export default {
 		},
 		//判断签章状体
 		async newQianZi(callback){
+			
 			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
 
@@ -699,6 +700,7 @@ export default {
 					if(!this.showsubmit){
 							if(this.qianZhangObj.status=='0'){
 								this.btnType = {
+									backFn:'否',
 									btns:[{
 										str: `提交业务给签章人员`,
 										color: '#FF9652',
@@ -730,11 +732,12 @@ export default {
 									}]
 								}
 							}else if(this.qianZhangObj.status=='1'){
-								this.btnType = {btns:[{str: `请等待企业签章完毕`,color: '#607d8b',fn: async () => {}}]}
+								this.btnType = {backFn:'否',btns:[{str: `请等待企业签章完毕`,color: '#607d8b',fn: async () => {}}]}
 							}else if(this.qianZhangObj.status=='2'){
 								//不需要第三方签字的情况直接给经纪企业显示提交管理部门
 								if(this.qianziobj.isFinish){
                                     this.btnType = {
+										backFn:'否',
 										btns:[
 											{
 												str: `提交管理部门`,
@@ -761,6 +764,7 @@ export default {
 								}
 								else{
 									this.btnType = {
+										backFn:'否',
 										btns:[
 											{
 												str: `分享二维码给委托人签字`,
@@ -789,7 +793,7 @@ export default {
 								
 							}
 					}else{
-                        this.btnType ={btns:[
+                        this.btnType ={backFn:'否',btns:[
 							{str: `修改信息`,color: '#FF9652',fn: async () => {
 								if(this.yjnr == '其他'){
 									this.infoObj.jd_ql.syq[0].yjnr = this.bcyjnr
@@ -809,6 +813,7 @@ export default {
 				}else if(this.grInfo.dqdwlb=='有房家庭'){
 					if(!this.showAcceptBtn){
 							this.btnType ={
+								backFn:'否',
 								btns:[
 									{
 										str: `同意协议信息`,
@@ -826,6 +831,7 @@ export default {
 						if(this.qianZhangObj.status=='2'){
 							if(!this.qianziobj.isFinish){
                                 this.btnType = {
+									backFn:'否',
 										btns:[
 											{
 												str: `前往电子签字页面`,
@@ -839,6 +845,7 @@ export default {
 							}
 						}else{
                                this.btnType = {
+								   backFn:'否',
 										btns:[
 											{
 												str: `请等待经纪企业签章完成`,

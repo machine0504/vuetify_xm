@@ -142,6 +142,20 @@
 						<v-card-text>
 							<text-area-auto-complete  :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
 						</v-card-text>
+						<v-card-text v-if="versionType.indexOf('邢台') != -1 && ywxh==15782">
+							<span style="color: forestgreen;">
+								<p> 根据《邢台市人民政府关于下放调整部分市级行政职权的决定》（邢政发【2016】1号）、《邢台市人民政府办公室关于做好下放调整市级行政职权有关事宜的通知》（邢政办字【2016】4号）文件规定，按照邢台市住房保障和房产管理局委托，自预售许可证发放之日起，商品房预售资金监管工作已纳入我局管理。</p>
+								<v-row justify="center" align="center">
+								  <v-checkbox v-model="checkbox" :rules="[v => !!v || '请勾选已阅读该预售规定']" required color="red" >
+								    <template v-slot:label>
+								      <div @click.stop>
+								        我已知晓
+								      </div>
+								    </template>
+								  </v-checkbox>
+								</v-row>
+							</span>
+						</v-card-text>
 					</v-form>
 				</v-card-text>
 				<v-card-actions>
@@ -260,7 +274,7 @@
 			showsubmitjghsgd:false,
 			
 			submitywbh:"",
-
+			checkbox: false,
             ysxkzh:"",
 			ysxkzbz:'',
 
@@ -453,24 +467,36 @@
 					
                 })
 			},
+			//预售许可提交
+			submitYsxk(item){
+				if(this.$refs.form.validate()){
+					this.$loading.show()
+					this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
+						this.$loading.show()
+						this.dialog = false
+						//这里等待0.5秒  让后台流程代码走完再刷新列表
+						setTimeout(() => {
+							this.searchFn()
+						}, 500);
+						this.$message.success('审核成功')
+					})
+				}else{
+				    this.$message.error('意见内容和预售许可证号不能为空')
+				}
+			},
 			//提交  
 			async tijiao(item) {
 				//这里加一个预售许可受理步骤的特殊提交
 				if(this.ywxh==15782){
-                    if(this.$refs.form.validate()){
-						this.$loading.show()
-                        this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
-							this.$loading.show()
-							this.dialog = false
-							//这里等待0.5秒  让后台流程代码走完再刷新列表
-							setTimeout(() => {
-								this.searchFn()
-							}, 500);
-							this.$message.success('审核成功')
-						})
+					if(this.versionType.indexOf('邢台') != -1){
+						if(this.checkbox){
+							this.submitYsxk(item);
+						}else{
+							this.$message.error("请先阅读预售规定并勾选!");
+						}
 					}else{
-					    this.$message.error('意见内容和预售许可证号不能为空')
-					}
+						this.submitYsxk(item);
+					}	
 					//重庆需要签字签章的页面
 				}else if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'){
 					if(this.yjnr==''||this.yjnr==null){
@@ -600,6 +626,7 @@
 			this.showsubmitjghsgd = true
 			return false
 		}
+		
 
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
 	    if(this.ywxh=='21518'||this.ywxh=='21519'||this.ywxh=='21133'||this.ywxh=='21134'||this.ywxh=='21418'||this.ywxh=='80039'){
@@ -807,5 +834,8 @@
 	border-color: #1d87d1 !important;
 	color:#fff;
 	border-radius: 3px;
+}
+.checkBox{
+    display: inline;
 }
 </style>
