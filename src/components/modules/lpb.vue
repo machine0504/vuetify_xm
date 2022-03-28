@@ -64,41 +64,22 @@
 							<div :key="index1" class="r" :style="{ width:(data.dy[dyIndex].cHMaxNo*hMaxW>rWidth)?(data.dy[dyIndex].cHMaxNo*hMaxW+ 'px'):(rWidth+'px') }">
 								<template v-for="(h, index2) in c.h">
 									<template v-if="$bit.deviceType != 'PC' || type === 'select'">
-										<span :key="index2" ref="hSpan" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
+										<span ref="hSpan" :key="index2" class="f-span" :class="{ hselect: h.sfyx == '1' }" @click="hClickFn(h)">{{ h.fh }}</span>
 									</template>
 									<template v-if="$bit.deviceType == 'PC'&&(type === 'read'||type === 'read_history')">
-										<v-tooltip top :key="index2">
-											<template v-slot:activator="{ on, attrs }">
-												<template v-if="type === 'read'">
-													<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1'}" @click="hClickFn(h)">
-														<span class="f">{{ h.fh }}</span>
-													</span>
-												</template>
-												<template v-if="type === 'read_history'">
-													<span v-bind="attrs" ref="hSpan" v-on="on" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1',wql:h.wql1,syq:h.syq1 }" @click="hClickFn(h)">
-														<span v-if="h.syq1&&!h.dyq1" class="dyq"></span>
-														<span v-if="h.syq1&&!h.yyq1" class="yyq"></span>
-														<span v-if="h.syq1&&!h.xzq1" class="xzq"></span>
-														<span class="f">{{ h.fh }}</span>
-													</span>
-												</template>
-												
-											</template>
-											<div class="tooltip-div">
-												<template v-for="(tip, index3) in tipzdArrFn(h)">
-													<div class="item-div" style="display: flex;justify-content: space-between;align-items: flex-start;font-size: 16px;" :key="index3">
-														<span class="l" style="display: flex;">
-															<span style="display: inline-block;white-space: nowrap;">{{ tip.text }}</span>
-															<span style="display: inline-block;margin-right: 6px;">:</span>
-														</span>
-														<span class="r" style="display: inline-block;">
-															<span>{{ tip.value }}</span>
-															<span v-if="tip.dw" style="color: #F0AD4E;">{{ tip.dw }}</span>
-														</span>
-													</div>
-												</template>
-											</div>
-										</v-tooltip>
+										<template v-if="type === 'read'">
+											<span ref="hSpan" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1'}" @click="hClickFn(h)">
+												<span class="f">{{ h.fh }}</span>
+											</span>
+										</template>
+										<template v-if="type === 'read_history'">
+											<span ref="hSpan" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1',wql:h.wql1,syq:h.syq1 }" @click="hClickFn(h)">
+												<span v-if="h.syq1&&!h.dyq1" class="dyq"></span>
+												<span v-if="h.syq1&&!h.yyq1" class="yyq"></span>
+												<span v-if="h.syq1&&!h.xzq1" class="xzq"></span>
+												<span class="f">{{ h.fh }}</span>
+											</span>
+										</template>
 									</template>
 								</template>
 							</div>
@@ -158,13 +139,21 @@
 										<div class="tooltip-div">
 											<template v-for="(tip, index3) in dialogInfoHistory.info">
 												<div class="item-div" style="display: flex;justify-content: space-between;align-items: flex-start;font-size: 16px;margin:4px 1px;" :key="index3">
-													<span class="l" style="display: flex;">
+													<span class="l" style="display: flex;" :style="{lineHeight:(fwxzCanEdit&&tip.zd==='fwxz')?'45px':'28px'}">
 														<span style="display: inline-block;white-space: nowrap;color: #333;">{{ tip.text }}</span>
 														<span style="display: inline-block;margin-right: 6px;">:</span>
 													</span>
-													<span class="r" style="display: inline-block;">
-														<span>{{ tip.value }}</span>
-														<span v-if="tip.dw" style="color: #F0AD4E;">{{ tip.dw }}</span>
+													<span class="r" style="display: inline-block;" :style="{lineHeight:(fwxzCanEdit&&tip.zd==='fwxz')?'45px':'28px'}">
+														<template v-if="(fwxzCanEdit&&tip.zd==='fwxz')">
+															<!-- 标注房屋性质 -->
+															<span style="display: flex;justify-content: flex-end;align-items: center;min-width: 120px;">
+																<bit-select noDefault v-model="tip.value" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue"></bit-select>
+															</span>
+														</template>
+														<template v-else>
+															<span>{{ tip.value }}</span>
+															<span v-if="tip.dw" style="color: #F0AD4E;">{{ tip.dw }}</span>
+														</template>
 													</span>
 												</div>
 											</template>
@@ -297,10 +286,10 @@
 								>
 								<!-- 未获取到或匹配到数据 -->
 								<template v-slot:no-data>
-									<bit-empty tip=""></bit-empty>
+									<bit-empty tip="未获取到数据"></bit-empty>
 								</template>
 								<template v-slot:no-results>
-									<bit-empty tip=""></bit-empty>
+									<bit-empty tip="未获取到数据"></bit-empty>
 								</template>
 								</v-data-table>
 							</v-tab-item>
@@ -309,7 +298,8 @@
 					</v-tabs>
 				</div>
 				<div class="dialog_info_his_btn">
-					<v-btn color="primary" @click="dialogInfoHistory.close">知道了</v-btn>
+					<v-btn v-if="tab==='tab_info'&&fwxzCanEdit" color="primary" style="margin: 0 10px;" @click="saveTabIfoFn">保存</v-btn>
+					<v-btn color="error" style="margin: 0 10px;" @click="dialogInfoHistory.close">关闭</v-btn>
 				</div>
 			</div>
 		</v-dialog>
@@ -350,6 +340,8 @@ export default {
 	},
 	data() {
 		return {
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			dyIndex: 0,
 			rWidth: 0,
 			hMaxW:0,
@@ -401,10 +393,15 @@ export default {
 				{ text: '合同金额', align: 'center',class: 'bit-table-header font', value: 'contractAmount' },
 				{ text: '自付金额', align: 'center',class: 'bit-table-header font', value: 'outOfPocketAmount' },
 				{ text: '贷款金额', align: 'center',class: 'bit-table-header font', value: 'loanAmount' },
-			]
+			],
+			fwxzCanEdit:false,
 		};
 	},
 	async mounted() {
+		//是否可标注房屋性质
+		if(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('住建/房管')!=-1){
+			this.fwxzCanEdit = true;
+		}
 		let timer = setTimeout(async () => {
 			clearTimeout(timer);
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;
@@ -413,7 +410,7 @@ export default {
 					this.hMaxW  = h.offsetWidth;
 				}
 			})
-		}, 10);
+		}, 100);
 	},
 	methods: {
 		swipeFn(e) {
@@ -590,16 +587,25 @@ export default {
 		//获取房屋的信息和历史
 		async getHInfoAndHistoryFn(h){
 			await this.$loading.show();
-			await this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + h.hdjdydm,{bitload:false}), this.$http.post("/businesslpb/getfwqyxx", { fbm: h.fbm, hxh: h.hxh ,dwxh:'000'},{bitload:false}),this.$http.post('/v2/business/getFwjyls',{hdjdydm:h.hdjdydm},{bitload:false})]).then(async res => {
+			await this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + h.hdjdydm,{bitload:false}),this.$http.post('/v2/business/getFwjyls',{hdjdydm:h.hdjdydm},{bitload:false})]).then(async res => {
 				await this.$loading.hide();
 				this.dialogInfoHistory.history = res[0].reverse();
-				this.dialogInfoHistory.xzqjl = res[2].xzq;
-				this.dialogInfoHistory.dyqjl = res[2].dyq;
-				this.dialogInfoHistory.info = this.tipzdArrFn(h);
+				this.dialogInfoHistory.xzqjl = res[1].xzq;
+				this.dialogInfoHistory.dyqjl = res[1].dyq;
+				this.dialogInfoHistory.info = this.tipzdArrFn(res[1].fwxx);
+				this.dialogInfoHistory.fwxx = res[1].fwxx;
 				this.dialogInfoHistory.show = true;
 				setTimeout(async()=>{
 					this.$refs.tableRef.$el.querySelector('.v-data-table__wrapper').style.height = (this.$refs.containerRef.offsetHeight - 107) + 'px';
 				},0)	
+			})
+		},
+		async saveTabIfoFn(){
+			await this.$loading.show()
+			let fwxzStr = (this.dialogInfoHistory.info.filter(val=>{return val.zd&&val.zd=='fwxz'}))[0].value;
+			await this.$http.post('/resource/house/mark',{hdjdydm:this.dialogInfoHistory.fwxx.hdjdydm,fwxz:fwxzStr},{bitload:false}).then(async res=>{
+				await this.$loading.hide();
+				await this.$message.success('保存成功!');
 			})
 		}
 	}
