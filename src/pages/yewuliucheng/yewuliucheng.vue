@@ -704,7 +704,7 @@
 					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}
 					else{
-                        	this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                        	this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh,zt:this.zt});
 					}
 				}else if (item.llywmc.indexOf('预售方案') != -1) {
 					 await this.$loading.hide();

@@ -692,7 +692,7 @@
 
 			<!-- 13.资金监管情况 -->
 			<div class="pa-2" v-show="Step == 8">
-				<zjjg ref="zjjg" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></zjjg>
+				<zjjg ref="zjjg" :ywbh="ywbh" :ywdy="ywdy" :ywZT="ywZT" :data="ywData" :dwinfoData="dwinfoData"></zjjg>
 			</div>
 		<!-- 11.预售物业管理 -->
 		<div class="pa-2" v-if="Step == 9">
@@ -1103,6 +1103,7 @@ export default {
 			ywdy: null,
 			ywxh: '',
 			ywbh: '',
+			ywZT: '',
 			zjlbLoadSt: '',
 			zjlbData: [],
 			gyqkOpts:[{text:'单独所有',value:'单独所有'}],
@@ -1305,6 +1306,7 @@ export default {
 			this.Step = 0;
 			this.htwh = null;
 			this.ywbh = '';
+			this.ywZT = '';
 			this.jdrData = [];
 			this.zjlbData = [];
 			this.jdqlData = {
@@ -1317,19 +1319,30 @@ export default {
 		
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
-				this.$confirm('你还没有登录,请先登录。015HZJ',[{text:'知道了'}])
+				this.$confirm('你还没有登录,请先登录。',[{text:'知道了'}])
 				return false;
 			}else{
 				if(this.$route.query.ywbh&&this.$route.query.ywxh){
 					//下一步
 				}else{
-					this.$confirm('参数错误。015HZJ',[{text:'知道了'}])
+					this.$confirm('参数错误。',[{text:'知道了'}])
 					return false;
 				}
 			}
 			
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
+			
+			if(this.$route.query.zt){
+				if(this.$route.query.zt == 0 ){
+					this.ywZT ='进行中';
+				}else {
+					this.ywZT ='已办结';
+				}
+			}else{
+				this.ywZT='进行中';
+			}
+			
 			this.htwh = null;
 			await this.$loading.show();
 			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
