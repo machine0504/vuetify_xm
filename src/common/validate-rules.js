@@ -445,7 +445,8 @@ export const formRules = {
 	onlyNumberAndLetters,
 	intNullRules,
 	aGEbn,
-	nsdjJYbn
+	nsdjJYbn,
+	zdxjJYbn
 }
 
 export default {
@@ -486,5 +487,6 @@ export default {
 	onlyNumberAndLetters,
 	intNullRules,
 	aGEbn,
-	nsdjJYbn
+	nsdjJYbn,
+	zdxjJYbn
 }
