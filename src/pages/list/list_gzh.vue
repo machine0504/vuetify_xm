@@ -158,7 +158,7 @@ export default {
 	},
 	async mounted() {
 		this.urlObj = this.$route.query;
-		console.log(this.urlObj);
+		console.log(99999999,this.urlObj);
 		await this.init()
 	},
 	methods: {

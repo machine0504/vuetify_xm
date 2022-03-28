@@ -190,6 +190,13 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/list_gzh',
+		name: 'list_gzh',
+		component: () => import('@/pages/list/list_gzh'),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_lsjl',
 		name: 'list_lsjl',
 		component: () => import('@/pages/list/list_lsjl'),
