@@ -374,6 +374,7 @@ export default {
                     if(this.qianZhangObj.status=='0'){
                         this.btnType = {
                             tip: `请确认以上信息,如实无误!`,
+                            backFn:'否',
                             btns:[
                                 {str: `提交业务给签章人员`,
                                 color: '#FF9652',
@@ -396,11 +397,13 @@ export default {
                     }else if(this.qianZhangObj.status=='1'){
                         this.btnType = {
                             tip: `请确认以上信息,如实无误!`,
+                            backFn:'否',
                             btns:[{str: `请等待签章人员签章完毕`,color: '#FF9652',fn: async () =>{}}]}
                     }else if(this.qianZhangObj.status=='2'){
                         if(!this.qianziobj.isFinish){
                             this.btnType = {
                                 tip: `请确认以上信息,如实无误!`,
+                                backFn:'否',
                                 btns:[
                                     {str: `分享二维码给委托人`,color: '#FF9652',fn: async () =>{
                                         let shareConfig={
@@ -420,6 +423,7 @@ export default {
                         }else{
                             this.btnType = {
                                 tip: `请确认以上信息,如实无误!`,
+                                backFn:'否',
                                 btns:[
                                     {str: `提交管理部门`,
                                     color: '#FF9652',
@@ -448,6 +452,7 @@ export default {
                     if(this.qianZhangObj.status=='2'){
                         if(!this.qianziobj.isFinish){
                             this.btnType = {
+                                backFn:'否',
                                 tip: `请确认以上信息,如实无误!`,
                                 btns:[
                                     {str: `前往签字页面`,color: '#FF9652',fn: async () =>{

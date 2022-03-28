@@ -302,6 +302,8 @@ export default {
 			
 			qianziobj:{},
 			qzIsBegin:{},
+			//判断经纪人是否开始进行签字或者进行分享同意阶段
+			acceptObj:{},
 		};
 	},
 	async activated() {
@@ -347,6 +349,7 @@ export default {
 			}
 			return '';
 		},
+		//保存信息后回显
 		saveInit(){
 			this.$loading.show()
 			this.hiddenLoadFn(true);
@@ -371,7 +374,6 @@ export default {
 				this.tabArr = [];
 				this.newQianZi(async ()=>{
 					await this.getYwdyFn(async () => {
-					//这里添加一个签章的判断
 						await this.getPageConfigFn(async () => {
 							await this.getDetailDataFn(async ()=>{
 								await this.getRightHolderConfirmData(async ()=>{
@@ -383,7 +385,6 @@ export default {
 								});
 							})
 						});
-						
 					});
 				})
 				
@@ -396,8 +397,9 @@ export default {
 				]);
 			}
 		},
-		//根据ywxh获取ywdy
+		//根据ywxh获取ywdy 获取是否开始进行同意阶段
 		async getYwdyFn(callback) {
+			//this.acceptObj = this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
@@ -410,7 +412,6 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-
 		//判断签字是否完成
 		async newQianZi(callback){
                 this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
@@ -423,7 +424,6 @@ export default {
 			    callback()
 			}
 		},
-
 		//开始一个新的签字任务
 		async BeginnewQianZi(callback){
                 await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
@@ -433,7 +433,6 @@ export default {
 			    callback()
 			}
 		},
-
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback, ywxlxh) {
 			if (!ywxlxh) {
@@ -565,6 +564,7 @@ export default {
 		//如果添加了将登人那么必须要先保存信息才能提交管理部门
 		changeJD(){
 			this.btnType = {
+				     backFn:'否',
                     tip: `请确认以上信息,如实无误!`,
                     btns:[
                         {str: `保存信息`,
@@ -634,6 +634,7 @@ export default {
 					if(!this.qzIsBegin.isExist){
 						this.btnType = {
 							tip: `请确认以上信息,如实无误!`,
+							backFn:'否',
 							btns:[
 								{str: `保存信息`,
 									color: '#FF9652',
@@ -678,6 +679,7 @@ export default {
 												}
 											}
 										})
+										//this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'签章签字'})
 										this.$loading.show()
 										this.saveHtcol();//保存合同字段
 										this.$api.saveData(this.modulesData).then(res=>{
@@ -717,6 +719,7 @@ export default {
 					}//判断是否双方是否完成电子签名签章
 					else if(this.qianziobj.isFinish == true){
 						this.btnType = {
+							    backFn:'否',
 								tip: `请确认以上信息,如实无误!`,
 								btns:[
 									{str: `提交管理部门`,
@@ -740,6 +743,7 @@ export default {
 							}
 					}else{
 						this.btnType = {
+							backFn:'否',
 							tip: `请确认以上信息,如实无误!`,
 							btns:[
 								{str: `分享签字二维码给买卖双方`,
@@ -760,9 +764,13 @@ export default {
 							]
 						}
 					}
-				}else{
+				}
+
+				if(this.grInfo.dwinfo.dwlb=='有房家庭') {
+					//开启了电子签名签章且未完成电子签名签章显示按钮
                     if(this.qzIsBegin.isExist&&!this.qianziobj.isFinish){
 						this.btnType = {
+							backFn:'否',
 							tip: `请确认以上信息,如实无误!`,
 							btns:[
 								{str: `前往电子签字页面`,
@@ -868,6 +876,7 @@ export default {
 				this.hiddenLoadFn(false);
 			}
 		},
+		//保存合同信息
 		async saveHtcol(){
 			try {
 				if(this.$refs['tab_htwh_0']){

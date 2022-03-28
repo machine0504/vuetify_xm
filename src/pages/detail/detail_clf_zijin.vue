@@ -650,6 +650,7 @@ export default {
                         if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                             this.btnType = {
                                 tip: `请确认以上信息,如实无误!`,
+                                backFn:'否',
                                 btns:[
                                     {
                                         str: `分享签字二维码`,
@@ -677,6 +678,7 @@ export default {
                         }else if(this.grInfo.dwinfo.dwlb=='经纪企业'){
                             this.btnType = {
                                 tip: `请确认以上信息,如实无误!`,
+                                backFn:'否',
                                 btns:[
                                     {
                                         str: `分享签字二维码给买卖双方`,
@@ -703,6 +705,7 @@ export default {
                                 btns:[
                                     {str: `提交给监管保证机构`,
                                     color: '#FF9652',
+                                    backFn:'否',
                                     fn: async () =>{
                                         this.$loading.show()
                                         await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
@@ -724,6 +727,7 @@ export default {
                             btns:[
                                 {str: `提交给监管保证机构`,
                                 color: '#FF9652',
+                                backFn:'否',
                                 fn: async () =>{
                                     this.$loading.show()
                                     await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
@@ -742,10 +746,12 @@ export default {
                 else{
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
+                        backFn:'否',
                         btns:[
-                            {tip: `请确认以上信息,如实无误!`,
+                            {
                                 str: `保存信息`,
                                 color: '#FF9652',
+                               
                                 fn: async () =>{
                                     this.$loading.show()
                                     this.jgyhData.forEach(item=>{
@@ -805,6 +811,7 @@ export default {
                 if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
+                        backFn:'否',
                         btns:[
                             {
                                 str: `发起结算`,
@@ -824,6 +831,7 @@ export default {
                 }else{
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
+                        backFn:'否',
                         btns:[
                             {
                                 str: `发起结算`,
