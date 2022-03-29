@@ -1,5 +1,5 @@
 <template>
-	<v-app :class="isYancheng?'yanCheng':isLianyungang?'lianyungang':'otherCity'" style="width: 100%;height: 100%;">
+	<v-app :class="isYancheng?'yanCheng':class_bar" style="width: 100%;height: 100%;">
 		<template v-if="appShow">
 
 			<!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
@@ -24,7 +24,7 @@
 					</span> -->
 					<div class="lyg_app_rank1">
 						<div>
-							<div class="lyg_app_name" @click="goUser($event)" :style="{'color':isYancheng?'#3fdad5':isLianyungang?'#6595f4':'#ff9b5b'}">{{grqch}}</div>
+							<div class="lyg_app_name" @click="goUser($event)" :class="isYancheng?'yanCheng_grqch':class_grqch" >{{grqch}}</div>
 						</div>
 						<div class="lyg_app_rank_name name_len">{{dqjs}}</div>
 					</div>
@@ -213,7 +213,9 @@ export default {
 		return {
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
-		isLianyungang:window.baseConfig.versionType.indexOf('连云港')!=-1,
+		//class类名变量
+		class_bar:'otherCity',
+		class_grqch:'otherCity_grqch',
 		isChongQing:window.baseConfig.versionType.indexOf('重庆')!=-1,
 		isBeiHai:window.baseConfig.versionType.indexOf('北海')!=-1,
 		hiddenLoad:false,
@@ -331,6 +333,10 @@ export default {
 		}
 		else{
 			this.helpDoc=false
+		}
+		if(this.dqCity.indexOf('连云港')!=-1){
+			this.class_bar='lianyungang'
+			this.class_grqch='lianyungang_grqch'
 		}
 	},
 	methods: {
@@ -1021,6 +1027,15 @@ export default {
 		box-shadow: none!important;
 		color: #ffffff!important;
 	}
+}
+.otherCity_grqch{
+	color:#ff9b5b
+}
+.yanCheng_grqch{
+	color: #3fdad5;
+}
+.lianyungang_grqch{
+	color: #6595f4;
 }
 #YSF-BTN-HOLDER {
 	right: 20px!important;
