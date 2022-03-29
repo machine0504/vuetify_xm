@@ -47,7 +47,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                                 return require("../../assets/iconYanCheng.png")
                             } else {
-                                return require("../../assets/icon.png")
+                                return require("../../assets/icon1.svg")
                             }
                         }()),
                         hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
@@ -78,7 +78,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                                 return require("../../assets/iconYanCheng.png")
                             } else {
-                                return require("../../assets/icon.png")
+                                return require("../../assets/icon1.svg")
                             }
                         }()),
                         hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
@@ -99,7 +99,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                     Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297')
                 },
                 show: true,
-                src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png'),
+                src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon1.svg'),
                 hdczqllb:'所有权'
             })
         }
@@ -128,7 +128,7 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                         if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                             return require("../../assets/iconYanCheng.png")
                         } else {
-                            return require("../../assets/icon.png")
+                            return require("../../assets/icon1.svg")
                         }
                     }()),
                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
@@ -152,7 +152,7 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                         if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                             return require("../../assets/iconYanCheng.png")
                         } else {
-                            return require("../../assets/icon.png")
+                            return require("../../assets/icon1.svg")
                         }
                     }()),
                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
@@ -183,7 +183,7 @@ function menuRouter2(res, typeArray, shzt) {
                         }
                     },
                     show: true,
-                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png'),
+                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon1.svg'),
                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             } else {
@@ -202,7 +202,7 @@ function menuRouter2(res, typeArray, shzt) {
                         }
                     },
                     show: true,
-                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon.png'),
+                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon1.svg'),
                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
                 });
             }
@@ -242,7 +242,7 @@ function menuRouter3(res, typeArray, shzt) {
                         if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                             return require("../../assets/iconYanCheng.png")
                         } else {
-                            return require("../../assets/icon.png")
+                            return require("../../assets/icon1.svg")
                         }
                     })(),
                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
@@ -257,7 +257,7 @@ function staffEdit(data){
         case '存量房转移（买卖）':
             return '二手房买卖(买家全款)'
         case '期房买卖抵(买卖)':
-            return '商品期房预告、抵押权预告登记(贷款)'
+            return '商品期房预告抵押权预告登记(贷款)'
         case '期房买卖':
             return '商品期房预告登记(全款)'
         case '存量房买卖抵(买卖)':
@@ -362,7 +362,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                         if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                             return require("../../assets/iconYanCheng.png")
                         } else {
-                            return require("../../assets/icon.png")
+                            return require("../../assets/icon1.svg")
                         }
                     }()),
                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
@@ -386,7 +386,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                         if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                             return require("../../assets/iconYanCheng.png")
                         } else {
-                            return require("../../assets/icon.png")
+                            return require("../../assets/icon1.svg")
                         }
                     }()),
                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
@@ -413,6 +413,7 @@ function showMenu(menuarr, typeArray,roles) {
         typeArray.forEach((v) => {
             if (menuarr.indexOf(v.name) !== -1) {
                 liarr.push(v);
+                console.log(123,v)
             }
         });
     }
@@ -480,24 +481,49 @@ function showMenu4(typeArray,roles) {
 }
 //有房家庭-开发企业-住建/房管菜单名称修改
 function setting(dwlb, typeArray) {
-        if (dwlb.indexOf('有房家庭') != -1||dwlb.indexOf('经纪企业')!=-1||dwlb.indexOf('开发企业') !== -1||dwlb.indexOf('银行') !== -1) {
+        if (dwlb.indexOf('有房家庭') != -1||dwlb.indexOf('经纪企业')!=-1||dwlb.indexOf('开发企业') !== -1||dwlb.indexOf('银行') !== -1||dwlb.indexOf('住建') !== -1) {
             typeArray.forEach(v => {
-                if (v.name.indexOf('存量房买卖抵') !== -1) {
-                    v.name = '二手房买卖(买家贷款)'
+                if (v.name.indexOf('存量房转移') !== -1) {
+                    if(v.name.indexOf('-')!==-1&&v.name.split('-')[1]!='申请'){//住建等部门需要把hdmc展示出来
+                        v.name = '二手房买卖(买家全款)'+'-'+v.name.split('-')[1]
+                    }else{
+                        v.name = '二手房买卖(买家全款)'
+                    }
                 }
-                else if (v.name.indexOf('存量房转移') !== -1) {
-                    v.name = '二手房买卖(买家全款)'
-                }else if(v.name.indexOf('期房买卖抵') !== -1) {
-                    v.name = '商品期房预告、抵押权预告登记(贷款)'
+                else if (v.name.indexOf('存量房买卖抵') !== -1) {
+                    if(v.name.indexOf('-')!==-1&&v.name.split('-')[1]!='申请'){//住建等部门需要把hdmc展示出来
+                        v.name = '二手房买卖(买家贷款)'+'-'+v.name.split('-')[1]
+                    }else{
+                        v.name = '二手房买卖(买家贷款)'
+                    }
                 }
-                else if(v.name === '期房买卖'){
-                    v.name = '商品期房预告登记(全款)'
+                else if(v.name.indexOf('期房买卖抵') !== -1) {
+                    if(v.name.indexOf('-')!==-1&&v.name.split('-')[1]!='申请'){//住建等部门需要把hdmc展示出来
+                        v.name = '商品期房预告抵押权预告登记(贷款)'+'-'+v.name.split('-')[1]
+                    }else{
+                        v.name = '商品期房预告抵押权预告登记(贷款)'
+                    }
+                }
+                else if(v.name === '期房买卖'||v.name==='期房买卖-申请'){
+                    if(v.name.indexOf('-')!==-1&&v.name.split('-')[1]!='申请'){//住建等部门需要把hdmc展示出来
+                        v.name = '商品期房预告登记(全款)'+'-'+v.name.split('-')[1]
+                    }else{
+                        v.name = '商品期房预告登记(全款)'
+                    }
                 }
                 else if (v.name.indexOf('现房买卖抵') !== -1) {
-                    v.name = '新购商品房办证(贷款)'
+                    if(v.name.indexOf('-')!==-1&&v.name.split('-')[1]!='申请'){//住建等部门需要把hdmc展示出来
+                        v.name = '新购商品房办证(贷款)'+'-'+v.name.split('-')[1]
+                    }else{
+                        v.name = '新购商品房办证(贷款)'
+                    }
                 }
-                else if (v.name === '现房买卖') {
-                    v.name = '新购商品房办证(全款)'
+                else if (v.name === '现房买卖'||v.name==='现房买卖-申请') {
+                    if(v.name.indexOf('-')!==-1&&v.name.split('-')[1]!='申请'){//住建等部门需要把hdmc展示出来
+                        v.name = '新购商品房办证(全款)'+'-'+v.name.split('-')[1]
+                    }else{
+                        v.name = '新购商品房办证(全款)'
+                    }
                 }
             })
         }

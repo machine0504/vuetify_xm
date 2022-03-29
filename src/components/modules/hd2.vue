@@ -170,7 +170,11 @@ export default {
     disabled: {
       type: Boolean,
       default: false
-    }
+    },
+    forceNoChange:{
+			type: Boolean,
+			default: false
+		}
   },
   components: {},
   data() {
@@ -206,6 +210,11 @@ export default {
       return this.$refs.form_hd2.validate();
     },
     canEdit(zd) {
+      //这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
+			if(this.forceNoChange){
+				return false
+			}
+      
       if (this.data.hd.type == 'revoke') {
         return false;
       } else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
@@ -278,7 +287,7 @@ export default {
       }
     },
     //拟售单价校验
-    /* nsdjRules() {
+    nsdjRules() {
       if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
@@ -290,9 +299,9 @@ export default {
           return [...this.formRules.moneyRules];
         }
       }
-    }, */
+    },
 	//拟售单价和最低限价校验
-	nsdjRules() {
+	/* nsdjRules() {
 	  if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
 	    return [];
 	  } else {
@@ -313,7 +322,7 @@ export default {
 	      return [...this.formRules.moneyRules];
 	    }
 	  }
-	},
+	}, */
     //限制权 法院只能发起司法限制 住建资规发起行政限制
     ywxlOptsFn() {
       if (this.ywdy.hddy.hdczqllb == '限制权') {

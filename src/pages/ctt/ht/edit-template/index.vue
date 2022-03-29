@@ -24,6 +24,7 @@
                 <v-divider vertical></v-divider>
                 <toolbar-btn :icon="toolbarHandler.bold.icon"></toolbar-btn>
                 <toolbar-btn :icon="toolbarHandler.italic.icon"></toolbar-btn>
+				<toolbar-btn :icon="toolbarHandler.underline.icon"></toolbar-btn>
                 <toolbar-btn :icon="toolbarHandler.clear.icon"></toolbar-btn>
                 <v-divider vertical></v-divider>
                 <toolbar-btn :icon="toolbarHandler.alignLeft.icon"></toolbar-btn>
@@ -100,6 +101,10 @@
                              :tip="toolbarHandler.italic.tip"
                              :icon="toolbarHandler.italic.icon"
                              @click="toolbarHandler.italic.click"></toolbar-btn>
+				<toolbar-btn :disabled="!isEditable"
+				             :tip="toolbarHandler.underline.tip"
+				             :icon="toolbarHandler.underline.icon"
+				             @click="toolbarHandler.underline.click"></toolbar-btn>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.clear.tip"
                              :icon="toolbarHandler.clear.icon"
