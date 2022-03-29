@@ -702,10 +702,10 @@ export default {
             if(this.qzIsBegin.isExist){
                 this.canEdit = false;
             }
-
+            
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
                 //如果是变更且未开始电子签名签章任务
-                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist){
+                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist&&this.needQianZi){
                     this.changgebtnTypeFn()
                     return false
                 }
@@ -713,7 +713,11 @@ export default {
                     this.changgebtnTypeFn()
                     return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.qzIsBegin.isExist||this.acceptObj.yjnr!='1')){
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.qzIsBegin.isExist&&this.needQianZi)){
+                   this.changgebtnTypeFn()
+                   return false
+                }
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.needQianZi&&this.acceptObj.yjnr!='1')){
                    this.changgebtnTypeFn()
                    return false
                 }
@@ -823,7 +827,7 @@ export default {
                             }
                             
                         }else{
-                            if(this.grInfo.dwinfo.dwlb=='有房家庭'&&this.data.zjr.length<=0){
+                            if(this.grInfo.dwinfo.dwlb=='有房家庭'&&(this.data.zjr.length<=0||this.ywdy.hddy.llywmc.indexOf('注销')>=0)){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
                                     btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]

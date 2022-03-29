@@ -428,7 +428,7 @@ export default {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
 					//加一个判断如果为更内容就不能修改
-					if(this.ywdy.hddy.sjywmc.indexOf('更内容')>=0){
+					if(this.ywdy.hddy.sjywmc.indexOf('更内容')>=0&&this.ywdy.hddy.hdmc=='申请'){
 						this.forceNoInfo = true
 					}
 					if (this.ywdy.ywxl.length == 0) {
