@@ -670,6 +670,10 @@ export default {
 		disabled: {
 			type: Boolean,
 			default: false
+		},
+		forceNoChange:{
+			type: Boolean,
+			default: false
 		}
 	},
 	components: {},
@@ -955,6 +959,9 @@ export default {
 		//没有将登修改人的
 		
 		canEdit(ql,zd){
+			if(this.forceNoChange){
+				return false
+			}
 			if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){

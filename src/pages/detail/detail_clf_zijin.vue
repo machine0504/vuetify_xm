@@ -712,8 +712,12 @@ export default {
                     this.changgebtnTypeFn()
                     return false
                 }
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.qzIsBegin.isExist||this.acceptObj.yjnr!='1')){
+                   this.changgebtnTypeFn()
+                   return false
+                }
                 //先判断是否拥有监管资金子账号 没有则显示获取按钮  判断是否为注销业务  注销业务直接开始签字
-                if((this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined)||this.ywdy.hddy.llywmc.indexOf('注销')>=0){
+                if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
                     //判断是否需要电子签名签字 不需要电子签名签字 就走系统的同意流程
                     if(!this.needQianZi){
                         //判断是否所有人都同意
@@ -988,7 +992,7 @@ export default {
             this.$loading.hide()
             this.ifShow = false
         },
-        //变更业务的按钮初始化
+        //变更业务的按钮初始化 注销业务也复用变更业务的按钮逻辑
         changgebtnTypeFn(){
             this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
@@ -1070,6 +1074,7 @@ export default {
             this.$loading.hide()
             this.ifShow = false
         },
+        
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{

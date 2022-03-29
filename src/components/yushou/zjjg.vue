@@ -113,6 +113,10 @@ export default {
 			type: [String, Number],
 			default: ''
 		},
+		ywZT: {
+			type: String,
+			default: ''
+		},
 		ywdy: {
 			type: Object,
 			default: () => {
@@ -141,7 +145,8 @@ export default {
 			this.data.jd_f.shi = (this.data.jd_f.qx+'').substring(0,4)+'00';
 		}
 		//判断资金监管说明是否可编辑
-		if(this.ywdy.hddy.hdmc=='受理' && this.data.hd.zt==0){
+		//if(this.ywdy.hddy.hdmc=='受理' && this.data.hd.zt==0){
+		if(this.ywdy.hddy.hdmc=='受理' && this.ywZT=='进行中'){	
 			this.can_Edit = true
 		}else{
 			this.can_Edit = false
