@@ -2627,8 +2627,8 @@ const modulesConfig = [
 	},
     {
 		"xtmc": "一体化",
-		"llywmc": "存量房买卖抵(买卖)更内容",
-		"sjywmc": "存量房买卖抵(买卖)更内容",
+		"llywmc": "存量房买卖更内容",
+		"sjywmc": "存量房买卖更内容",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",

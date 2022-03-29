@@ -327,7 +327,7 @@ export default {
 					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('存量房资金监管') != -1) {
 					this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: item.hddyxh });
-				}else if (item.llywmc.indexOf('存量房买卖抵(买卖)更内容') != -1) {
+				}else if (item.llywmc.indexOf('存量房买卖更内容') != -1) {
 					this.$bit.router.push('/detail_new_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('资金监管协议')!=-1){
 					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
