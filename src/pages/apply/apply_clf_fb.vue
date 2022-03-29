@@ -212,7 +212,7 @@ export default {
                 tab:'',
 				btnType:{},
 				isLoad:true,
-
+                versionType: window.baseConfig.versionType,
 				ywbh:"",
 				ywxh:'',
 				qianZiScan:false,
@@ -253,6 +253,13 @@ export default {
     },
 	async mounted(){
 		this.$loading.show()
+		if(this.versionType.indexOf('重庆')>=0){
+			this.zhengyi[0] = {
+					text:'向重庆仲裁委员会申请仲裁',
+					value:'向重庆仲裁委员会申请仲裁'
+				}
+		}
+		
 		//获取ywdy
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh

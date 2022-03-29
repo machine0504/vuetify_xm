@@ -483,6 +483,7 @@ export default {
 
             ywbh:'',
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+            beihai: window.baseConfig.versionType.indexOf('北海') != -1,
 
             showTabItem:false,
 
@@ -902,7 +903,7 @@ export default {
                         ]
                     }
                 }
-            }else if(this.ywdy.hddy.hdmc == "发起结算"){
+            }else if(this.ywdy.hddy.hdmc == "发起结算"&&this.isChongQing){
                 if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
@@ -1089,12 +1090,20 @@ export default {
         },
         //需要电子签名签字的提交管理部门
         async QianZiSubmitFn(){
-            this.$loading.show()
-            if(this.needQianZi){
-                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+            if(this.beihai){
+                try{
+                    this.$http.get('/validate/validate/is/credited?ywbh='+this.ywbh)
+                }catch(e){
+                    return false
+                }
             }
             this.$loading.show()
             this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                this.$loading.show()
+                if(this.needQianZi){
+                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                    await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+                }
                 await this.$loading.hide();
                 await this.$message.success("成功!");
                 this.$bit.router.replace("/index");
