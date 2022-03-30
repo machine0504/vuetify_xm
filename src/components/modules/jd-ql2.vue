@@ -602,17 +602,6 @@
 													v-model="ql.qlqsrq" 
 												></bit-date>
 											</v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
-												<bit-date 
-													:disabled="!canEdit(ql,'qljsrq')&&+ql.sfyx!=1"
-													auto-grow 
-													date 
-													label="权利结束日期" 
-													placeholder="请选择日期" 
-													:min="ql.qlqsrq"
-													v-model="ql.qljsrq" 
-												></bit-date>
-											</v-col> -->
 										</template>
 										
 									</v-row>

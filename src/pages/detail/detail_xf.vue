@@ -540,10 +540,11 @@ export default {
 			if (this.ywdy.hddy.llywmc.indexOf('商品现房') != -1) {
 				//所有权转移
 				if (this.ywdy.hddy.hdczqllb == '所有权' && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
-					//交房即发证
+					//交房即发证  买方也得同意~
 					if (this.modulesData.hd.jfjfz && this.modulesData.hd.jfjfz == '是') {
 						if (this.confirmData.isFQR == '是') {
 							console.log('0');
+							
 							if (isCA) {
 								this.btnType = {
 									tip: `请确认以上信息,如实无误!`,

@@ -86,8 +86,8 @@
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
-					<td :colspan="headers.length">
-						<lpb type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64" :tipzd="tipzd"></lpb>
+					<td :colspan="headers.length" class="py-3 px-5">
+						<lpb type="read_history" :data="item.lpb" :hei="+resultRefH - 350" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
