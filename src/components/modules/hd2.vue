@@ -23,7 +23,7 @@
                     <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                   </v-col>
                 </template>
-                <template v-else-if="versionType.indexOf('重庆')!=-1">
+                <template v-else-if="versionType.indexOf('重庆')!=-1&&ywdy.hddy.llywmc.indexOf('更内容')<0">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                      <bit-input disabled auto-grow label="业务细类名称" :value="chhongqingmc"></bit-input>
                   </v-col>

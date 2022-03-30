@@ -6,7 +6,7 @@
 				<bit-title v-if="!notitle" :title="title"></bit-title>
 				<!-- <span  class="tip-span" style="color:#B71C1C">主动放弃资金托管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金托管。</span> -->
 			</div>
-			<v-btn v-if="zjjgxz" style="float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+			<v-btn v-if="zjjgxz" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
 				预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金托管</div>
@@ -33,7 +33,7 @@
 											itemText="dwqch"
 											itemValue="dwxh"
 											:rules="required?formRules.NOEmpty:[]"
-											noDefault
+											:noDefault='true'
 											@change="yhChange"
 										></bit-select>
 									</v-col>
@@ -176,6 +176,19 @@
 					</v-card>
 				</div>
 			</template>
+			<template v-if="!zjjgxz && (versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1)">
+				<div class="modules-content">
+					<template v-if="htlj.indexOf('editContractCol') != -1">
+						<htcol :isComponent="true" :urlStr="htlj" ></htcol>
+					</template>
+					<template v-else-if="htlj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="htlj" ></htwh>
+					</template>
+					<template v-else>
+						<htyl :isComponent="true" :urlStr="htlj"></htyl>
+					</template>
+				</div>
+			</template>
 		</v-form>
 		  <v-row justify="center">
     <v-dialog
@@ -194,7 +207,7 @@
 		  <p style="text-indent:28px">（二）买方办理贷款：买方办理贷款的，需办妥产权过户及抵押登记后银行方可发放贷款。卖方自愿先行办理过户，由买方办理贷款抵押手续，若买方不办理贷款或贷款因故无法办理，导致卖方无法收取尾款，由此产生的责任或风险由交易双方自行承担。</p>
 		  <p style="text-indent:28px">（三）买方自行付款给卖方再办理过户：买方自行支付房款给卖方后再办理过户，如果特殊原因导致过户无法完成，所产生的法律责任和纠纷由交易双方自行承担。</p>
 		  <p style="text-indent:28px">（四）签订“阴阳合同”：交易双方若以签订“阴阳合同”的方式，将与实际成交价不符的买卖合同进行网签备案登记，卖方或买方可能会以备案登记的合同价格作为交易价格主张权利，因此可能导致卖方无法收取实际成交价的售房尾款、或卖方要求买方支付高于实际成交价的房款。由此所产生的法律责任和纠纷由交易双方自行承担。</p>
-		  <p v-if="versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1" style="text-indent:28px;color: red;">（五）如确认不监管，买卖双方必须签订交易资金自愿放弃监管服务确认书。</p>
+		  <p v-if="versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1" style="text-indent:28px;color: red;">（五）为了您的资金安全，请进行资金托管。主动放弃资金托管，产生的资金纠纷，需要自行承担，并且按要求填写交易资金免监管承诺书。</p>
 		</v-card-text>
 		<div class="wrap_btn">
 			<template v-if="!zjtg_jd_agree">
@@ -247,6 +260,9 @@
 </template>
 <script>
 /*eslint-disable*/
+import htcol from '@/pages/ctt/ht/edit-contractcol';
+import htwh from '@/pages/ctt/ht/edit-contract';
+import htyl from '@/pages/pdfView/pdfView.vue';
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 export default {
@@ -269,6 +285,18 @@ export default {
 			default: () => {
 				return {};
 			}
+		},
+		htwh: {
+		  type: Array,
+		  default: () => {
+		    return [];
+		  },
+		},
+		htyl: {
+		  type: Array,
+		  default: () => {
+		    return [];
+		  },
 		},
 		confirm: {
 			type: Object,
@@ -303,7 +331,7 @@ export default {
 			default: false
 		}
 	},
-	components: {},
+	components: {htcol,htwh,htyl},
 	data() {
 		return {
 			//北海资金托管默认要选择方式
@@ -322,6 +350,7 @@ export default {
 			// 9.26
 			zyzjjg:[{ text: '自愿接受资金托管', value: '自愿接受资金托管' }, { text: '自愿放弃资金托管', value: '自愿放弃资金托管' }],
 			firstval:'',
+			htlj:'',
 			//工作人员可以查看 买卖双方信息
 			gzry:false,
 			dialog:false,
@@ -357,6 +386,15 @@ export default {
 				this.zjtg_jd_agree=true
 			}
 		}
+        //接收父组件合同信息传参赋值
+		if(this.htwh || this.htyl){
+			for(let i = 0; this.htwh.length > i; i++){
+				if(this.htwh[i].mc.indexOf('放弃资管')!=-1){
+					this.htlj=this.htwh[i].lj;
+					console.log('合同路径传参判断:=================3',this.htlj)
+				}
+			}
+		}
 		await this.getDwListByDwlb();
 		//await this.yhDataFn();
 		await this.ydDataFn();
@@ -386,11 +424,11 @@ export default {
 			this.zjjgxz=false
 			this.dialog=false
 			this.data.zjjg=this.origin_data_zjjg
-			this.$emit('giveup',true)
+			this.$emit('giveup',false)
 		},
 		btnRefuseJD(){
 			this.dialog=false
-			this.$emit('giveup',true)
+			this.$emit('giveup',false)
 		},
 		btnAgree(){
 			this.dialog=false
@@ -552,7 +590,9 @@ export default {
 		async getDwListByDwlb(){
 			await this.$loading.show();
 			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
-				this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
+				if(window.baseConfig.versionType.indexOf('重庆')<0){
+                    this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
+				}
 				this.show = true;
 				await this.$loading.hide();
 			})

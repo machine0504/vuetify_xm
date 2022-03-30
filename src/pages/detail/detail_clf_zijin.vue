@@ -357,67 +357,77 @@
 
         <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 
-         <v-dialog class='city-box-form' v-model="jiesuan" width="280" >
-            <div>
-                <v-card light class="mx-auto pa-4 py-2" width="280">
-                    <div  class='city-search-box'>
-				        <input v-model="qzh" placeholder='请输入买方不动产权证号' class='city-search' type="text" />
-                    </div>
-                    <div class='button-box-two'>
-                        <button @click="jiesuan=false;qzh=''" style='margin-right:5px;background:#f54743'>
-							取消
-						</button>
-                        <button  @click='jiesuanpost'>
-							确定
-						</button>
-                    </div>
-                </v-card>
-            </div>
-        </v-dialog>
+        
+        <v-dialog v-model="jiesuan" max-width="90%">
+			<v-card v-if="jiesuan">
+				<v-card-title class="headline">
+					权证号校验
+					
+				</v-card-title>
+				<v-card-text >
+					<v-form  >
+						<v-card-text>
+							<text-area-auto-complete   label="请输入买方不动产权证号" v-model="qzh"  />
+						</v-card-text>
+					</v-form>
+				</v-card-text>
+				<v-card-actions>
+					<!-- v-if="ywxh!=21418&&ywxh!=80039" -->
+					<v-spacer></v-spacer>
+					<v-btn  class='huituianniu'  color="#f54743" rounded
+					@click="jiesuan=false;qzh=''">
+						取消
+					</v-btn>
+					<v-btn class='tijiaoanniu' style='margin-left:30px'    rounded @click='jiesuanpost'>
+						确定
+					</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
 
         <template>
-      <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
-        <v-card>
-          <v-card-title></v-card-title>
-          <v-card-text style="padding: 0 10px;">
-            <div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易金额：</v-col>
-                <v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易时间：</v-col>
-                <v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易类型：</v-col>
-                <v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易状态：</v-col>
-                <v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">银行流水号：</v-col>
-                <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">资金性质：</v-col>
-                <v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
-              </v-row>
-              <v-row cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易渠道：</v-col>
-                <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
-              </v-row>
-            </div>
-          </v-card-text>
-          <v-divider></v-divider>
-          <v-card-actions style="display: flex;justify-content: center;">
-            <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-    </template>
+        <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+            <v-card>
+            <v-card-title></v-card-title>
+            <v-card-text style="padding: 0 10px;">
+                <div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易金额：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易时间：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易类型：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易状态：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">银行流水号：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">资金性质：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
+                </v-row>
+                <v-row cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易渠道：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
+                </v-row>
+                </div>
+            </v-card-text>
+            <v-divider></v-divider>
+            <v-card-actions style="display: flex;justify-content: center;">
+                <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+            </v-card-actions>
+            </v-card>
+        </v-dialog>
+        </template>
     </div>
 </template>
 
@@ -430,8 +440,9 @@ import upLoad from '@/components/uploads/zjdata';
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import {http_no_response} from '@/common/http'
+import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
 export default {
-    components: { btn,upLoad,xuanfukuang,htyl },
+    components: { btn,upLoad,xuanfukuang,htyl, TextAreaAutoComplete},
     name:'detail_clf_zijin',
     async mounted(){
         this.ywbh = this.$route.query.ywbh
@@ -483,6 +494,7 @@ export default {
 
             ywbh:'',
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+            beihai: window.baseConfig.versionType.indexOf('北海') != -1,
 
             showTabItem:false,
 
@@ -701,10 +713,10 @@ export default {
             if(this.qzIsBegin.isExist){
                 this.canEdit = false;
             }
-
+            
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
                 //如果是变更且未开始电子签名签章任务
-                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist){
+                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist&&this.needQianZi){
                     this.changgebtnTypeFn()
                     return false
                 }
@@ -712,7 +724,11 @@ export default {
                     this.changgebtnTypeFn()
                     return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.qzIsBegin.isExist||this.acceptObj.yjnr!='1')){
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.qzIsBegin.isExist&&this.needQianZi)){
+                   this.changgebtnTypeFn()
+                   return false
+                }
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.needQianZi&&this.acceptObj.yjnr!='1')){
                    this.changgebtnTypeFn()
                    return false
                 }
@@ -725,19 +741,13 @@ export default {
                             if(this.grInfo.dwinfo.dwlb=='有房家庭'&&this.data.zjr.length<=0){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
-                                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{
-                                            this.QianZiSubmitFn()
-                                        }
-                                        } ]
+                                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]
                                 }
                             }
                             if(this.grInfo.dwinfo.dwlb=='经纪企业'&& this.data.zjr.length>0){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
-                                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{
-                                            this.QianZiSubmitFn()
-                                        }
-                                        } ]
+                                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]
                                 }
                             }
                         }else{
@@ -822,7 +832,7 @@ export default {
                             }
                             
                         }else{
-                            if(this.grInfo.dwinfo.dwlb=='有房家庭'&&this.data.zjr.length<=0){
+                            if(this.grInfo.dwinfo.dwlb=='有房家庭'&&(this.data.zjr.length<=0||this.ywdy.hddy.llywmc.indexOf('注销')>=0)){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
                                     btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]
@@ -873,7 +883,6 @@ export default {
                                     {
                                         text:'取消',
                                         onPress:()=>{
-                                        
                                         }
                                     },
                                     {
@@ -884,14 +893,23 @@ export default {
                                                 this.$message.success('生成监管子账号成功')
                                                 this.$loading.show()
                                                 //生成监管子账号之后再发起签章签字任务
-                                                this.BeginnewQianZi(()=>{
+                                                if(this.needQianZi){
+                                                    this.BeginnewQianZi(()=>{
+                                                        this.$loading.show()
+                                                        this.getdata(()=>{
+                                                            this.$loading.show()
+                                                            this.btnTypeFn()
+                                                        })
+                                                    })
+                                                }else{
+                                                    //不需要电子签名签字就保存个信息为1
                                                     this.$loading.show()
-                                                    this.getdata(()=>{
+                                                    this.getdata(async ()=>{
+                                                         await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'1'})
                                                         this.$loading.show()
                                                         this.btnTypeFn()
                                                     })
-                                                })
-                                                
+                                                }
                                             })
                                         }
                                     },
@@ -902,7 +920,7 @@ export default {
                         ]
                     }
                 }
-            }else if(this.ywdy.hddy.hdmc == "发起结算"){
+            }else if(this.ywdy.hddy.hdmc == "发起结算"&&this.isChongQing){
                 if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
@@ -1089,12 +1107,20 @@ export default {
         },
         //需要电子签名签字的提交管理部门
         async QianZiSubmitFn(){
-            this.$loading.show()
-            if(this.needQianZi){
-                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+            if(this.beihai){
+                try{
+                    await this.$http.get('/validate/validate/is/credited?ywbh='+this.ywbh)
+                }catch(e){
+                    return false
+                }
             }
             this.$loading.show()
             this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                this.$loading.show()
+                if(this.needQianZi){
+                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                    await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+                }
                 await this.$loading.hide();
                 await this.$message.success("成功!");
                 this.$bit.router.replace("/index");
@@ -1287,5 +1313,17 @@ export default {
 ::v-deep .v-messages__message{
     text-align: left !important;
     font-size: 12px;
+}
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
 }
 </style>

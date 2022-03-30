@@ -66,9 +66,9 @@
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="身份证号码" v-model='item.zjhm'></bit-input>
 											</v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="地址" v-model='item.dz'></bit-input>
-											</v-col>
+											</v-col> -->
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
 											</v-col>
@@ -100,16 +100,16 @@
 												<bit-input disabled auto-grow label="企业电话号码" v-model='qiye.lxdh'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表全称"  v-model='faren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人姓名"  v-model='faren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表身份证号码" v-model='faren.zjhm'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人身份证号码" v-model='faren.zjhm'></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="法人代表地址" v-model='faren.dz'></bit-input>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表电话号码" v-model='faren.lxdh'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人电话号码" v-model='faren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -124,7 +124,7 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="经纪人全称" v-model='jingjiren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="经纪人姓名" v-model='jingjiren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input   disabled auto-grow label="经纪人身份证号码" v-model='jingjiren.zjhm'></bit-input>
@@ -132,9 +132,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input  disabled auto-grow label="经纪人地址" v-model='jingjiren.dz'></bit-input>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input  disabled auto-grow label="经纪人电话号码" v-model='jingjiren.lxdh'></bit-input>
 											</v-col>
@@ -242,13 +242,14 @@
 								<v-card-text class="pa-1 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qlqsrq'></bit-date>
+												 <bit-date :disabled="!canedit"  auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qlqsrq'></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qljsrq'></bit-date>
+												 <bit-date  :disabled="!canedit" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qljsrq'></bit-date>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
+												  :disabled="!canedit"
 													required
 													uppercase
 													auto-grow
@@ -260,6 +261,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-select
+												   :disabled="!canedit"
 													required
 													label="争议解决方式"
 													:items="zhengyi" v-model='yjnr'  item-text="text" item-value="value"
@@ -267,6 +269,7 @@
 											</v-col>
 											<v-col v-if="yjnr=='其他'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
+												   :disabled="!canedit"
 													required
 													label="争议解决方式补充"
 													:rules="formRules.NOEmpty"
@@ -439,8 +442,8 @@ export default {
 					text:'向仲裁委员会申请仲裁',
 					value:'向仲裁委员会申请仲裁'
 				},{
-					text:'向法院提起诉讼',
-					value:'向法院提起诉讼'
+					text:'向房屋所在地人民法院提起诉讼',
+					value:'向房屋所在地人民法院提起诉讼'
 				},{
 					text:'其他',
 					value:'其他'
@@ -449,17 +452,13 @@ export default {
 
 				yjnr:'',
 				bcyjnr:'',
+
+				canedit:false,
         }
     },
 	watch:{
         tab:function(){
-			if(this.tab=='tab_xy_1'){
-				setTimeout(()=>{
-				this.pdfh5 = new Pdfh5('#pdf', {
-			       data: this.pdfData
-			    });
-				},100)
-			}
+			
 			if(this.tab=='tab_fj_1'){
 				setTimeout(()=>{
 					if(this.infoObj.hd.hdwzh=='尾活动'&&!this.showcrod&&this.infoObj.hd.zt==1){
@@ -474,45 +473,52 @@ export default {
 	async mounted(){
 		   
             this.ywbh = this.$route.query.ywbh
+			if(this.versionType.indexOf('重庆')>=0){
+				this.zhengyi[0] = {
+						text:'向重庆仲裁委员会申请仲裁',
+						value:'向重庆仲裁委员会申请仲裁'
+				}
+		    }
 			this.ywdy = await this.getYwdy()
 			this.$loading.show()
 			await this.initInfo()
 			this.$loading.show()
 			await this.inttbtn()
-			
-			
+
 	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&this.versionType.indexOf('重庆')>=0&&this.ywdy.hddy.sjywmc!='房源委托变更'){
 				this.$loading.show()
                 this.newQianZi(async()=>{
 					this.$loading.show()
-					let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+					let fareninfo = await this.$api.getDwInfo({ dwqch:this.infoObj.zjr[0].dwxx.dwqch, zjhm: this.infoObj.zjr[0].dwxx.zjhm }, { errorHandle: false })
 					this.$loading.show()
+					this.qiye = fareninfo
 					this.faren = fareninfo.fddbr
 					try{
 						this.btnTypeFn()
-						this.initpdf()
+						this.initHT()
 					}catch(e){
 						
 					}
 			    })
 		    }else{
 				this.$loading.show()
-				let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+				let fareninfo = await this.$api.getDwInfo({ dwqch:this.infoObj.zjr[0].dwxx.dwqch, zjhm: this.infoObj.zjr[0].dwxx.zjhm }, { errorHandle: false })
 				this.$loading.show()
+				this.qiye = fareninfo
 				this.faren = fareninfo.fddbr
 				//如果是不需要电子签名签章的城市直接让判断位 true
 				this.qianZhangObj.status = '2' 
 				this.qianziobj.isFinish = true
 				try{
 					this.btnTypeFn()
-					this.initpdf()
+					this.initHT()
 				}catch(e){
 					
 				}
 			}
 		    
 			this.getFileList()
-			this.initHT()
+			
 		},
 	methods:{
         async close(data){
@@ -521,10 +527,8 @@ export default {
 		},
 		//判断签章状体
 		async newQianZi(callback){
-			
 			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
-
 			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 				if(qianzhang.signData.isFinish){ 
 				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
@@ -558,8 +562,7 @@ export default {
 						if(itemt.zjhm==item.zjhm&&item.qllb=='所有权'){
 							//有人同意就代表委托完成
 							if(itemt.qlrsfty=='同意'){
-								console.log('ttttt')
-								this.showsubmit = false
+								this.showsubmit = true
 							}
 						}
 					})
@@ -586,7 +589,7 @@ export default {
 				let jdyd = '将登'
 				let sfkbj = 0
 				
-				if(this.ywdy.hddy.hdwzh == '首活动'){
+				if(this.ywdy.hddy.hdwzh == '首活动'&&this.qianZhangObj.status=='0'){
 					sfkbj = 1
 				}
                 this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,jdyd,sfkbj}).then(res=>{
@@ -607,30 +610,30 @@ export default {
 			return '';
 		},
 		getFileList(){
-			
-				this.$http.get('/file/getYwZjLb/upload?ywbh='+this.$route.query.ywbh+'').then(res=>{
-					this.zjlbData = res.total;
-					
-				})
-			
+			this.$http.get('/file/getYwZjLb/upload?ywbh='+this.$route.query.ywbh+'').then(res=>{
+				this.zjlbData = res.total;
+			})
 		},
 		async initInfo(){
 			return new Promise((resolve,reject)=>{
 				this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
 					this.infoObj = res
 					this.userInfo = []
-				    if(this.infoObj.jd_ql.syq[0].yjnr!='向法院提起诉讼'&&
-					    this.infoObj.jd_ql.syq[0].yjnr!='向仲裁委员会申请仲裁'&&
-						this.infoObj.jd_ql.syq[0].yjnr!=''&&
+					let yijianarr = []
+					this.zhengyi.forEach(item=>{
+						yijianarr.push(item.text)
+					})
+					if( this.infoObj.jd_ql.syq[0].yjnr!=''&&
 						this.infoObj.jd_ql.syq[0].yjnr!=null&&
 						this.infoObj.jd_ql.syq[0].yjnr!=undefined
-					){
-						this.yjnr = '其他'  
-						this.bcyjnr = this.infoObj.jd_ql.syq[0].yjnr
-					}else{
-                        this.yjnr = this.infoObj.jd_ql.syq[0].yjnr
-						this.bcyjnr = ''
-					}
+						&&yijianarr.indexOf(this.infoObj.jd_ql.syq[0].yjnr)>=0){
+                            this.yjnr = this.infoObj.jd_ql.syq[0].yjnr
+						    this.bcyjnr = ''
+						}else{
+							this.yjnr = '其他'  
+						    this.bcyjnr = this.infoObj.jd_ql.syq[0].yjnr
+						}
+				
 					try{
 					    this.qiye = this.infoObj.zjr[0].dwxx
 						this.jingjiren = this.infoObj.zjr[0]
@@ -669,32 +672,16 @@ export default {
                 
 				let codeUrl = encodeURIComponent(wxtext);
 			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
-				
-				axios.get(this.shareUrl).then(res=>{
-                    
-				})
-				
 		},
-		//生成签字后的文件
-		initqianziPDF(){
-			this.$http.get('/adiAllPost/dsj-dzyq-wjxz',{ywbh:this.$router.query.ywbh,flowId:this.flowId})
-		},
-		//pdf文件预览
-		initpdf(){
-			let url =''
-			if(window.location.href.indexOf('localhost')!=-1){
-				 url = window.baseConfig.baseUrl+'/export/file/download?id=52104&ywbh='+this.$route.query.ywbh
-			}else{
-				 url =  '/export/file/download?id=52104&ywbh='+this.$route.query.ywbh
-			}
-			//将获取到的文件流信息进行保存
-			axios.get(url, { responseType: 'arraybuffer'}).then(res => {
-				  this.pdfData = res.data
-			});
-		},
-		//按钮判断
 		
+		//按钮判断
 		btnTypeFn(){
+			if(this.ywdy.hddy.hdwzh == '首活动'&&this.showsubmit){
+                this.canedit = true
+			}else{
+				this.canedit = false
+			}
+			
 			if(this.ywdy.hddy.hdwzh == '首活动'){
                 if(this.grInfo.dqdwlb=='经纪企业'){
 					if(!this.showsubmit){
@@ -732,7 +719,7 @@ export default {
 									}]
 								}
 							}else if(this.qianZhangObj.status=='1'){
-								this.btnType = {backFn:'否',btns:[{str: `请等待企业签章完毕`,color: '#607d8b',fn: async () => {}}]}
+								this.btnType = {backFn:'否',btns:[{str: `请等待经纪企业签章完毕`,color: '#607d8b',fn: async () => {}}]}
 							}else if(this.qianZhangObj.status=='2'){
 								//不需要第三方签字的情况直接给经纪企业显示提交管理部门
 								if(this.qianziobj.isFinish){
@@ -754,6 +741,7 @@ export default {
 													yijian: '同意',
 													ywxh: this.$route.query.ywxh
 													}).then(res=>{
+														this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh+1})
 														this.$message.success('房源委托成功')
 														this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 													})
@@ -795,11 +783,16 @@ export default {
 					}else{
                         this.btnType ={backFn:'否',btns:[
 							{str: `修改信息`,color: '#FF9652',fn: async () => {
+								if(this.yjnr=='其他'){
+                                    if(this.bcyjnr==''||this.bcyjnr==null||this.bcyjnr==undefined){
+										this.$message.error('请将争议解决方式补充填写完成')
+										return false
+									}
+								}
 								if(this.yjnr == '其他'){
 									this.infoObj.jd_ql.syq[0].yjnr = this.bcyjnr
 								}else{
 									this.infoObj.jd_ql.syq[0].yjnr =  this.yjnr 
-								
 								}
 								this.$loading.show()
                                 this.$api.saveData(this.infoObj).then((res) => {
@@ -861,7 +854,43 @@ export default {
 			    }
 			}
 			
-			   
+			if(this.ywdy.hddy.hdmc == "办结"&&this.infoObj.hd.zt==1&&window.baseConfig.versionType.indexOf('重庆')>=0){
+                this.btnType ={
+					backFn:'否',
+					btns:[
+						{
+							str: `存量房买卖申请`,
+							color: '#FF9652',
+							fn: async () => {
+								let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+this.ywbh)
+								if(!issubmit){
+									this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+									return false
+								}
+								this.$confirm('确认发起存量房买卖申请', [
+									{ text: '取消' ,onPress:()=>{}},
+									{ text: '确定' ,onPress:async ()=>{ this.clfmmShenQing()}},
+									]);
+							}
+						},
+						{
+							str: `存量房买卖+抵押申请`,
+							color: '#FF9652',
+							fn: async () => {
+								let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+this.ywbh)
+								if(!issubmit){
+									this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+									return false
+								}
+								this.$confirm('确认发起存量房买卖+抵押申请', [
+									{ text: '取消' ,onPress:()=>{}},
+									{ text: '确定' ,onPress:async ()=>{this.clfmmdyShenQing()}},
+								]);
+							}
+						},
+					]
+				}
+			}  
 				
             this.isLoad = false;
 			this.$loading.hide()
@@ -872,7 +901,80 @@ export default {
 			},0)
 		
 		},
+		clfmmShenQing(){
+			this.$loading.show()
+			let data = {}
+			data.hd = {
+				ywxlxh:'18233'
+			}
+			data.businessinfo= {entrust:this.ywbh}
+            data.ywxh = '15991'
+			data.yd_gr  =  this.infoObj.jd_gr
+			data.yd_f  =  this.infoObj.jd_f
+			data.yd_ql  =  this.infoObj.jd_ql
+			data.yd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+					item.js='出让方'
+					item.grlb = '出让方'
+				}
+				if(item.qllb=='抵押权'){
+					item.js='抵押人'
+					item.grlb = '抵押人'
+				}
+				if(item.qllb=='用益权'){
+					item.js='出租方'
+					item.grlb = '出租方'
+				}
+				if(item.qllb=='限制权'){
+					item.js='被限制方'
+					item.grlb = '被限制方'
+				}
+			})
+			data.zjr = this.infoObj.zjr
+			this.$api.saveData(data).then(async res=>{
+				this.$loading.show()
+				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
+			})
+		},
+
+		clfmmdyShenQing(){
+			this.$loading.show()
+			let data = {}
+			data.hd = {
+				ywxlxh:'17789'
+			}
+			data.businessinfo= {entrust:this.ywbh}
+            data.ywxh = '17869'
+			data.yd_gr  =  this.infoObj.jd_gr
+			data.yd_f  =  this.infoObj.jd_f
+			data.yd_ql  =  this.infoObj.jd_ql
+			data.yd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+					item.js='出让方'
+					item.grlb = '出让方'
+				}
+				if(item.qllb=='抵押权'){
+					item.js='抵押人'
+					item.grlb = '抵押人'
+				}
+				if(item.qllb=='用益权'){
+					item.js='出租方'
+					item.grlb = '出租方'
+				}
+				if(item.qllb=='限制权'){
+					item.js='被限制方'
+					item.grlb = '被限制方'
+				}
+			})
+			data.zjr = this.infoObj.zjr
+			this.$api.saveData(data).then(async res=>{
+				this.$loading.show()
+				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
+			})
+		},
     }
+
+	
 	
 	
 	

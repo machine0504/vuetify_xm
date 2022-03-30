@@ -40,9 +40,7 @@
                             </div>
                             <div class='input' >
                                 <label for='jiage'></label>
-                                <input  @change="uploadFile($event)" type="file" id="jiage"
-                                    accept="image/*" 
-                                    />
+                                <input  @change="uploadFile($event)" type="file" id="jiage"/>
                             </div>
                            
                     </div>
