@@ -150,7 +150,8 @@
                                                 :itemValue="zd.sm.itemValue"
                                                 :noDefault='true'
                                                 :multiple = 'true'
-                                               
+                                                hint="规划用途可多选，有多用途的请填写完整"
+                                                persistent-hint
                                             ></v-select>
                                             </template>
                                         </v-col>
