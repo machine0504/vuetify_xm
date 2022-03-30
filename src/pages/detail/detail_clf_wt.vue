@@ -100,7 +100,7 @@
 												<bit-input disabled auto-grow label="企业电话号码" v-model='qiye.lxdh'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表全称"  v-model='faren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人姓名"  v-model='faren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="法定代表人身份证号码" v-model='faren.zjhm'></bit-input>
@@ -124,7 +124,7 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="经纪人全称" v-model='jingjiren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="经纪人姓名" v-model='jingjiren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input   disabled auto-grow label="经纪人身份证号码" v-model='jingjiren.zjhm'></bit-input>
@@ -489,8 +489,9 @@ export default {
 				this.$loading.show()
                 this.newQianZi(async()=>{
 					this.$loading.show()
-					let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+					let fareninfo = await this.$api.getDwInfo({ dwqch:this.infoObj.zjr[0].dwxx.dwqch, zjhm: this.infoObj.zjr[0].dwxx.zjhm }, { errorHandle: false })
 					this.$loading.show()
+					this.qiye = fareninfo
 					this.faren = fareninfo.fddbr
 					try{
 						this.btnTypeFn()
@@ -501,8 +502,9 @@ export default {
 			    })
 		    }else{
 				this.$loading.show()
-				let fareninfo = await this.$api.getDwInfo({ dwqch:this.qiye.dwqch, zjhm: this.qiye.zjhm }, { errorHandle: false })
+				let fareninfo = await this.$api.getDwInfo({ dwqch:this.infoObj.zjr[0].dwxx.dwqch, zjhm: this.infoObj.zjr[0].dwxx.zjhm }, { errorHandle: false })
 				this.$loading.show()
+				this.qiye = fareninfo
 				this.faren = fareninfo.fddbr
 				//如果是不需要电子签名签章的城市直接让判断位 true
 				this.qianZhangObj.status = '2' 
@@ -560,7 +562,7 @@ export default {
 						if(itemt.zjhm==item.zjhm&&item.qllb=='所有权'){
 							//有人同意就代表委托完成
 							if(itemt.qlrsfty=='同意'){
-								this.showsubmit = false
+								this.showsubmit = true
 							}
 						}
 					})

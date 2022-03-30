@@ -357,67 +357,77 @@
 
         <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 
-         <v-dialog class='city-box-form' v-model="jiesuan" width="280" >
-            <div>
-                <v-card light class="mx-auto pa-4 py-2" width="280">
-                    <div  class='city-search-box'>
-				        <input v-model="qzh" placeholder='请输入买方不动产权证号' class='city-search' type="text" />
-                    </div>
-                    <div class='button-box-two'>
-                        <button @click="jiesuan=false;qzh=''" style='margin-right:5px;background:#f54743'>
-							取消
-						</button>
-                        <button  @click='jiesuanpost'>
-							确定
-						</button>
-                    </div>
-                </v-card>
-            </div>
-        </v-dialog>
+        
+        <v-dialog v-model="jiesuan" max-width="90%">
+			<v-card v-if="jiesuan">
+				<v-card-title class="headline">
+					权证号校验
+					
+				</v-card-title>
+				<v-card-text >
+					<v-form  >
+						<v-card-text>
+							<text-area-auto-complete   label="请输入买方不动产权证号" v-model="qzh"  />
+						</v-card-text>
+					</v-form>
+				</v-card-text>
+				<v-card-actions>
+					<!-- v-if="ywxh!=21418&&ywxh!=80039" -->
+					<v-spacer></v-spacer>
+					<v-btn  class='huituianniu'  color="#f54743" rounded
+					@click="jiesuan=false;qzh=''">
+						取消
+					</v-btn>
+					<v-btn class='tijiaoanniu' style='margin-left:30px'    rounded @click='jiesuanpost'>
+						确定
+					</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
 
         <template>
-      <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
-        <v-card>
-          <v-card-title></v-card-title>
-          <v-card-text style="padding: 0 10px;">
-            <div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易金额：</v-col>
-                <v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易时间：</v-col>
-                <v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易类型：</v-col>
-                <v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易状态：</v-col>
-                <v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">银行流水号：</v-col>
-                <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
-              </v-row>
-              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">资金性质：</v-col>
-                <v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
-              </v-row>
-              <v-row cols="12" align="start" justify="end" no-gutters>
-                <v-col cols="5" class="text-left">交易渠道：</v-col>
-                <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
-              </v-row>
-            </div>
-          </v-card-text>
-          <v-divider></v-divider>
-          <v-card-actions style="display: flex;justify-content: center;">
-            <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-    </template>
+        <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+            <v-card>
+            <v-card-title></v-card-title>
+            <v-card-text style="padding: 0 10px;">
+                <div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易金额：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易时间：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易类型：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易状态：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">银行流水号：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">资金性质：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
+                </v-row>
+                <v-row cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易渠道：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
+                </v-row>
+                </div>
+            </v-card-text>
+            <v-divider></v-divider>
+            <v-card-actions style="display: flex;justify-content: center;">
+                <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+            </v-card-actions>
+            </v-card>
+        </v-dialog>
+        </template>
     </div>
 </template>
 
@@ -430,8 +440,9 @@ import upLoad from '@/components/uploads/zjdata';
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import {http_no_response} from '@/common/http'
+import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
 export default {
-    components: { btn,upLoad,xuanfukuang,htyl },
+    components: { btn,upLoad,xuanfukuang,htyl, TextAreaAutoComplete},
     name:'detail_clf_zijin',
     async mounted(){
         this.ywbh = this.$route.query.ywbh
@@ -1302,5 +1313,17 @@ export default {
 ::v-deep .v-messages__message{
     text-align: left !important;
     font-size: 12px;
+}
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
 }
 </style>

@@ -131,10 +131,10 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
+												 <bit-date :today="false" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
+												 <bit-date :today="false" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
@@ -145,12 +145,14 @@
 													suffix="元"
 													:rules="formRules.moneyRules"
 													v-model='saveObj.jd_ql.syq[0].cjjg'
+													:noDefault='true'
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-select
 													required
 													label="争议解决方式"
+													:noDefault='true'
 													:items="zhengyi" v-model='yjnr'  item-text="text" item-value="value"
 												></bit-select>
 											</v-col>
@@ -158,6 +160,7 @@
 												 <bit-input
 													required
 													label="争议解决方式补充"
+													:noDefault='true'
 												 :rules="formRules.NOEmpty"
 												 v-model='bcyjnr'
 												></bit-input>
@@ -293,10 +296,13 @@ export default {
 					this.zhengyi.forEach(item=>{
 						yijianarr.push(item.text)
 					})
-					if( this.saveObj.jd_ql.syq[0].yjnr!=''&&
-						this.saveObj.jd_ql.syq[0].yjnr!=null&&
-						this.saveObj.jd_ql.syq[0].yjnr!=undefined
-						&&yijianarr.indexOf(this.saveObj.jd_ql.syq[0].yjnr)>=0){
+					if(this.saveObj.jd_ql.syq[0].yjnr==''||
+						this.saveObj.jd_ql.syq[0].yjnr==null||
+						this.saveObj.jd_ql.syq[0].yjnr==undefined){
+						  this.yjnr = ''
+                          this.bcyjnr = ''
+					}
+					else if(yijianarr.indexOf(this.saveObj.jd_ql.syq[0].yjnr)>=0){
                             this.yjnr = this.saveObj.jd_ql.syq[0].yjnr
 						    this.bcyjnr = ''
 					}else{
