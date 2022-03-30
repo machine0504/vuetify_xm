@@ -862,6 +862,7 @@ export default {
 							fn: async () => {
 								let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+this.ywbh)
 								if(!issubmit){
+									this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
 									return false
 								}
 								this.$confirm('确认发起存量房买卖申请', [
@@ -876,6 +877,7 @@ export default {
 							fn: async () => {
 								let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+this.ywbh)
 								if(!issubmit){
+									this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
 									return false
 								}
 								this.$confirm('确认发起存量房买卖+抵押申请', [

@@ -59,7 +59,7 @@
                                         <v-icon size="36" @click="deleteZhuang(fenzu_index, yq.fzxxList)">mdi-minus-circle</v-icon>
                                     </v-btn>
                             </div>
-                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'&&this.ywdy.hddy.sjywmc!='价格会商变更'">
+                            <div class="add-btn-div" v-if="fenzu.sm.add&&ymms=='项目管理'&&ywdy.hddy.hdwzh == '首活动'&&ywdy.hddy.sjywmc!='价格会商变更'">
                                 <v-btn
                                     title="添加"
                                     class="add-btn px-0"
@@ -150,6 +150,7 @@
                                                 :itemValue="zd.sm.itemValue"
                                                 :noDefault='true'
                                                 :multiple = 'true'
+                                               
                                             ></v-select>
                                             </template>
                                         </v-col>
