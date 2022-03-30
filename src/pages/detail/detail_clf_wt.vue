@@ -103,13 +103,13 @@
 												<bit-input disabled auto-grow label="法人代表全称"  v-model='faren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表身份证号码" v-model='faren.zjhm'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人身份证号码" v-model='faren.zjhm'></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="法人代表地址" v-model='faren.dz'></bit-input>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表电话号码" v-model='faren.lxdh'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人电话号码" v-model='faren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -132,9 +132,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input  disabled auto-grow label="经纪人地址" v-model='jingjiren.dz'></bit-input>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input  disabled auto-grow label="经纪人电话号码" v-model='jingjiren.lxdh'></bit-input>
 											</v-col>
@@ -442,8 +442,8 @@ export default {
 					text:'向仲裁委员会申请仲裁',
 					value:'向仲裁委员会申请仲裁'
 				},{
-					text:'向法院提起诉讼',
-					value:'向法院提起诉讼'
+					text:'向房屋所在地人民法院提起诉讼',
+					value:'向房屋所在地人民法院提起诉讼'
 				},{
 					text:'其他',
 					value:'其他'
@@ -739,6 +739,7 @@ export default {
 													yijian: '同意',
 													ywxh: this.$route.query.ywxh
 													}).then(res=>{
+														this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh+1})
 														this.$message.success('房源委托成功')
 														this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 													})
@@ -851,7 +852,41 @@ export default {
 			    }
 			}
 			
-			   
+			if(this.ywdy.hddy.hdmc == "办结"&&this.infoObj.hd.zt==1&&window.baseConfig.versionType.indexOf('重庆')>=0){
+                this.btnType ={
+					backFn:'否',
+					btns:[
+						{
+							str: `存量房买卖申请`,
+							color: '#FF9652',
+							fn: async () => {
+								let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+this.ywbh)
+								if(!issubmit){
+									return false
+								}
+								this.$confirm('确认发起存量房买卖申请', [
+									{ text: '取消' ,onPress:()=>{}},
+									{ text: '确定' ,onPress:async ()=>{ this.clfmmShenQing()}},
+									]);
+							}
+						},
+						{
+							str: `存量房买卖+抵押申请`,
+							color: '#FF9652',
+							fn: async () => {
+								let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+this.ywbh)
+								if(!issubmit){
+									return false
+								}
+								this.$confirm('确认发起存量房买卖+抵押申请', [
+									{ text: '取消' ,onPress:()=>{}},
+									{ text: '确定' ,onPress:async ()=>{this.clfmmdyShenQing()}},
+								]);
+							}
+						},
+					]
+				}
+			}  
 				
             this.isLoad = false;
 			this.$loading.hide()
@@ -862,7 +897,80 @@ export default {
 			},0)
 		
 		},
+		clfmmShenQing(){
+			this.$loading.show()
+			let data = {}
+			data.hd = {
+				ywxlxh:'18233'
+			}
+			data.businessinfo= {entrust:this.ywbh}
+            data.ywxh = '15991'
+			data.yd_gr  =  this.infoObj.jd_gr
+			data.yd_f  =  this.infoObj.jd_f
+			data.yd_ql  =  this.infoObj.jd_ql
+			data.yd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+					item.js='出让方'
+					item.grlb = '出让方'
+				}
+				if(item.qllb=='抵押权'){
+					item.js='抵押人'
+					item.grlb = '抵押人'
+				}
+				if(item.qllb=='用益权'){
+					item.js='出租方'
+					item.grlb = '出租方'
+				}
+				if(item.qllb=='限制权'){
+					item.js='被限制方'
+					item.grlb = '被限制方'
+				}
+			})
+			data.zjr = this.infoObj.zjr
+			this.$api.saveData(data).then(async res=>{
+				this.$loading.show()
+				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
+			})
+		},
+
+		clfmmdyShenQing(){
+			this.$loading.show()
+			let data = {}
+			data.hd = {
+				ywxlxh:'17789'
+			}
+			data.businessinfo= {entrust:this.ywbh}
+            data.ywxh = '17869'
+			data.yd_gr  =  this.infoObj.jd_gr
+			data.yd_f  =  this.infoObj.jd_f
+			data.yd_ql  =  this.infoObj.jd_ql
+			data.yd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+					item.js='出让方'
+					item.grlb = '出让方'
+				}
+				if(item.qllb=='抵押权'){
+					item.js='抵押人'
+					item.grlb = '抵押人'
+				}
+				if(item.qllb=='用益权'){
+					item.js='出租方'
+					item.grlb = '出租方'
+				}
+				if(item.qllb=='限制权'){
+					item.js='被限制方'
+					item.grlb = '被限制方'
+				}
+			})
+			data.zjr = this.infoObj.zjr
+			this.$api.saveData(data).then(async res=>{
+				this.$loading.show()
+				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
+			})
+		},
     }
+
+	
 	
 	
 	

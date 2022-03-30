@@ -72,16 +72,16 @@
 												<bit-input disabled auto-grow label="企业电话号码" v-model='qiye.lxdh'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表全称"  v-model='faren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人姓名"  v-model='faren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表身份证号码" v-model='faren.zjhm'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人身份证号码" v-model='faren.zjhm'></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="法人代表地址" v-model='faren.dz'></bit-input>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表电话号码" v-model='faren.lxdh'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人电话号码" v-model='faren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -104,9 +104,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input  disabled auto-grow label="经纪人地址" v-model='jingjiren.dz'></bit-input>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input  disabled auto-grow label="经纪人电话号码" v-model='jingjiren.lxdh'></bit-input>
 											</v-col>
@@ -238,8 +238,8 @@ export default {
 					text:'向仲裁委员会申请仲裁',
 					value:'向仲裁委员会申请仲裁'
 				},{
-					text:'向法院提起诉讼',
-					value:'向法院提起诉讼'
+					text:'向房屋所在地人民法院提起诉讼',
+					value:'向房屋所在地人民法院提起诉讼'
 				},{
 					text:'其他',
 					value:'其他'
@@ -289,17 +289,19 @@ export default {
 								yjnr:null,
 						    })
 					  }
-					if(this.saveObj.jd_ql.syq[0].yjnr!='向法院提起诉讼'&&
-					    this.saveObj.jd_ql.syq[0].yjnr!='向仲裁委员会申请仲裁'&&
-						this.saveObj.jd_ql.syq[0].yjnr!=''&&
+					let yijianarr = []
+					this.zhengyi.forEach(item=>{
+						yijianarr.push(item.text)
+					})
+					if( this.saveObj.jd_ql.syq[0].yjnr!=''&&
 						this.saveObj.jd_ql.syq[0].yjnr!=null&&
 						this.saveObj.jd_ql.syq[0].yjnr!=undefined
-					){
+						&&yijianarr.indexOf(this.saveObj.jd_ql.syq[0].yjnr)>=0){
+                            this.yjnr = this.saveObj.jd_ql.syq[0].yjnr
+						    this.bcyjnr = ''
+					}else{
 						this.yjnr = '其他'  
 						this.bcyjnr = this.saveObj.jd_ql.syq[0].yjnr
-					}else{
-                        this.yjnr = this.saveObj.jd_ql.syq[0].yjnr
-						this.bcyjnr = ''
 					}
 					  try{
                         this.qiye = this.saveObj.zjr[0].dwxx
@@ -353,7 +355,6 @@ export default {
 							fn: async () => {
 								if(this.$refs.submitform.validate()){
 									if(this.yjnr == '其他'){
-										  
 										this.saveObj.jd_ql.syq[0].yjnr = this.bcyjnr
 									}else{
 										 this.saveObj.jd_ql.syq[0].yjnr =  this.yjnr 

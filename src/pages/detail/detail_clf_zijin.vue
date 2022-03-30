@@ -730,19 +730,13 @@ export default {
                             if(this.grInfo.dwinfo.dwlb=='有房家庭'&&this.data.zjr.length<=0){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
-                                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{
-                                            this.QianZiSubmitFn()
-                                        }
-                                        } ]
+                                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]
                                 }
                             }
                             if(this.grInfo.dwinfo.dwlb=='经纪企业'&& this.data.zjr.length>0){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
-                                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{
-                                            this.QianZiSubmitFn()
-                                        }
-                                        } ]
+                                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]
                                 }
                             }
                         }else{
@@ -878,7 +872,6 @@ export default {
                                     {
                                         text:'取消',
                                         onPress:()=>{
-                                        
                                         }
                                     },
                                     {
@@ -889,14 +882,23 @@ export default {
                                                 this.$message.success('生成监管子账号成功')
                                                 this.$loading.show()
                                                 //生成监管子账号之后再发起签章签字任务
-                                                this.BeginnewQianZi(()=>{
+                                                if(this.needQianZi){
+                                                    this.BeginnewQianZi(()=>{
+                                                        this.$loading.show()
+                                                        this.getdata(()=>{
+                                                            this.$loading.show()
+                                                            this.btnTypeFn()
+                                                        })
+                                                    })
+                                                }else{
+                                                    //不需要电子签名签字就保存个信息为1
                                                     this.$loading.show()
-                                                    this.getdata(()=>{
+                                                    this.getdata(async ()=>{
+                                                         await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'1'})
                                                         this.$loading.show()
                                                         this.btnTypeFn()
                                                     })
-                                                })
-                                                
+                                                }
                                             })
                                         }
                                     },
@@ -1096,7 +1098,7 @@ export default {
         async QianZiSubmitFn(){
             if(this.beihai){
                 try{
-                    this.$http.get('/validate/validate/is/credited?ywbh='+this.ywbh)
+                    await this.$http.get('/validate/validate/is/credited?ywbh='+this.ywbh)
                 }catch(e){
                     return false
                 }
