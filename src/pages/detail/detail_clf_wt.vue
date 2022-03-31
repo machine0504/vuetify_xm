@@ -471,12 +471,11 @@ export default {
 		}
 	},
 	async mounted(){
-		   
             this.ywbh = this.$route.query.ywbh
 			if(this.versionType.indexOf('重庆')>=0){
 				this.zhengyi[0] = {
-						text:'向重庆仲裁委员会申请仲裁',
-						value:'向重庆仲裁委员会申请仲裁'
+					text:'向重庆仲裁委员会申请仲裁',
+					value:'向重庆仲裁委员会申请仲裁'
 				}
 		    }
 			this.ywdy = await this.getYwdy()
@@ -484,8 +483,7 @@ export default {
 			await this.initInfo()
 			this.$loading.show()
 			await this.inttbtn()
-
-	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&this.versionType.indexOf('重庆')>=0&&this.ywdy.hddy.sjywmc!='房源委托变更'){
+	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&this.versionType.indexOf('重庆')>=0){
 				this.$loading.show()
                 this.newQianZi(async()=>{
 					this.$loading.show()
@@ -516,9 +514,7 @@ export default {
 					
 				}
 			}
-		    
 			this.getFileList()
-			
 		},
 	methods:{
         async close(data){
@@ -562,7 +558,7 @@ export default {
 						if(itemt.zjhm==item.zjhm&&item.qllb=='所有权'){
 							//有人同意就代表委托完成
 							if(itemt.qlrsfty=='同意'){
-								this.showsubmit = true
+								this.showsubmit = false
 							}
 						}
 					})
@@ -635,7 +631,7 @@ export default {
 						}
 				
 					try{
-					    this.qiye = this.infoObj.zjr[0].dwxx
+					   
 						this.jingjiren = this.infoObj.zjr[0]
                         this.budongchan =  this.infoObj.jd_f.zhlist[0].hlist[0]
                         this.infoObj.jd_gr.forEach(item=>{
@@ -741,7 +737,7 @@ export default {
 													yijian: '同意',
 													ywxh: this.$route.query.ywxh
 													}).then(res=>{
-														this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh+1})
+														this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
 														this.$message.success('房源委托成功')
 														this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 													})

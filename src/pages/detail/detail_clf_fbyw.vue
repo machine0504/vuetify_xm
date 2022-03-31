@@ -343,9 +343,7 @@ export default {
                 } else {
                     this.canEdit = false;
                 }
-                if(this.ywdy.hddy.llywmc=='房源发布变更'){
-                    this.canEdit = false;
-                }
+                
                 if (callback) {
                     callback();
                 }

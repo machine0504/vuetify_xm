@@ -32,6 +32,12 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="业务编号" v-model='ywbh'></bit-input>
 											</v-col>
+											<!-- <bit-select
+													required
+													label="委托方式"
+													:noDefault='true'
+													:items="fangshi" v-model='saveObj.hd.fangshi'  item-text="text" item-value="value"
+												></bit-select> -->
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -149,7 +155,7 @@
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-select
+												<bit-select
 													required
 													label="争议解决方式"
 													:noDefault='true'
@@ -246,6 +252,16 @@ export default {
 				},{
 					text:'其他',
 					value:'其他'
+				}
+				],
+
+				fangshi:[{
+					text:'按时间',
+					value:'按时间'
+				},
+				
+					{text:'按事件',
+					value:'按事件'
 				}
 				],
 				bcyjnr:'',
