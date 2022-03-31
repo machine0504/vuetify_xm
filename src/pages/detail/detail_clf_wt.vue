@@ -244,8 +244,11 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-date :disabled="!canedit"  auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qlqsrq'></bit-date>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<v-col  v-if="infoObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-date  :disabled="!canedit" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qljsrq'></bit-date>
+											</v-col>
+											<v-col v-if="infoObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
@@ -454,6 +457,7 @@ export default {
 				bcyjnr:'',
 
 				canedit:false,
+				showstr:'重庆市房屋买卖合同签订之日止'
         }
     },
 	watch:{
@@ -471,12 +475,11 @@ export default {
 		}
 	},
 	async mounted(){
-		   
             this.ywbh = this.$route.query.ywbh
 			if(this.versionType.indexOf('重庆')>=0){
 				this.zhengyi[0] = {
-						text:'向重庆仲裁委员会申请仲裁',
-						value:'向重庆仲裁委员会申请仲裁'
+					text:'向重庆仲裁委员会申请仲裁',
+					value:'向重庆仲裁委员会申请仲裁'
 				}
 		    }
 			this.ywdy = await this.getYwdy()
@@ -484,8 +487,7 @@ export default {
 			await this.initInfo()
 			this.$loading.show()
 			await this.inttbtn()
-
-	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&this.versionType.indexOf('重庆')>=0&&this.ywdy.hddy.sjywmc!='房源委托变更'){
+	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&this.versionType.indexOf('重庆')>=0){
 				this.$loading.show()
                 this.newQianZi(async()=>{
 					this.$loading.show()
@@ -516,9 +518,7 @@ export default {
 					
 				}
 			}
-		    
 			this.getFileList()
-			
 		},
 	methods:{
         async close(data){
@@ -562,7 +562,7 @@ export default {
 						if(itemt.zjhm==item.zjhm&&item.qllb=='所有权'){
 							//有人同意就代表委托完成
 							if(itemt.qlrsfty=='同意'){
-								this.showsubmit = true
+								this.showsubmit = false
 							}
 						}
 					})
@@ -623,19 +623,19 @@ export default {
 					this.zhengyi.forEach(item=>{
 						yijianarr.push(item.text)
 					})
-					if( this.infoObj.jd_ql.syq[0].yjnr!=''&&
-						this.infoObj.jd_ql.syq[0].yjnr!=null&&
-						this.infoObj.jd_ql.syq[0].yjnr!=undefined
-						&&yijianarr.indexOf(this.infoObj.jd_ql.syq[0].yjnr)>=0){
-                            this.yjnr = this.infoObj.jd_ql.syq[0].yjnr
+					if( this.infoObj.jd_ql.syq[0].sm!=''&&
+						this.infoObj.jd_ql.syq[0].sm!=null&&
+						this.infoObj.jd_ql.syq[0].sm!=undefined
+						&&yijianarr.indexOf(this.infoObj.jd_ql.syq[0].sm)>=0){
+                            this.yjnr = this.infoObj.jd_ql.syq[0].sm
 						    this.bcyjnr = ''
 						}else{
 							this.yjnr = '其他'  
-						    this.bcyjnr = this.infoObj.jd_ql.syq[0].yjnr
+						    this.bcyjnr = this.infoObj.jd_ql.syq[0].sm
 						}
 				
 					try{
-					    this.qiye = this.infoObj.zjr[0].dwxx
+					   
 						this.jingjiren = this.infoObj.zjr[0]
                         this.budongchan =  this.infoObj.jd_f.zhlist[0].hlist[0]
                         this.infoObj.jd_gr.forEach(item=>{
@@ -741,7 +741,7 @@ export default {
 													yijian: '同意',
 													ywxh: this.$route.query.ywxh
 													}).then(res=>{
-														this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh+1})
+														this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
 														this.$message.success('房源委托成功')
 														this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 													})
@@ -790,9 +790,9 @@ export default {
 									}
 								}
 								if(this.yjnr == '其他'){
-									this.infoObj.jd_ql.syq[0].yjnr = this.bcyjnr
+									this.infoObj.jd_ql.syq[0].sm = this.bcyjnr
 								}else{
-									this.infoObj.jd_ql.syq[0].yjnr =  this.yjnr 
+									this.infoObj.jd_ql.syq[0].sm =  this.yjnr 
 								}
 								this.$loading.show()
                                 this.$api.saveData(this.infoObj).then((res) => {

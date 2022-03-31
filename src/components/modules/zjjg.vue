@@ -592,6 +592,8 @@ export default {
 			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
 				if(window.baseConfig.versionType.indexOf('重庆')<0){
                     this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
+				}else{
+					this.jgyhData = res
 				}
 				this.show = true;
 				await this.$loading.hide();

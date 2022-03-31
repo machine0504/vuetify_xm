@@ -289,16 +289,12 @@ export default {
 					objt.ywbh = this.$route.query.ywbh
 					objt.jd_f =res.yd_f
 					//多个房屋共有人
-
 					if(item.zjhm.indexOf('/')!=-1){
 						let idArr = item.zjhm.split('/')
 					    let nameArr = item.grqch.split('/')
-
 						let syqobj = JSON.parse(JSON.stringify(objt.jd_ql.syq[0]))
 						objt.jd_ql.syq = []
-
 						nameArr.forEach((e,index)=>{
-							
 							let geren  = {
 								grqch: nameArr[index],
 								zjlb: '居民身份证',
@@ -309,21 +305,17 @@ export default {
 								qllb:'所有权'
 							}
 							objt.jd_gr.push(geren)
-
 							let qlobj = {
 								cjjg:syqobj.cjjg,
 								grqch: nameArr[index],
 								qljsrq: syqobj.qljsrq,
 								qlqsrq:syqobj.qlqsrq,
 								zjhm:idArr[index],
-								yjnr:syqobj.yjnr,
+								sm:syqobj.sm,
 								djywzmzshm:res.yd_ql.syq[0].djywzmzshm
 							}
 							objt.jd_ql.syq.push(qlobj)
 					    })
-						
-						
-						
 					 }else{
 						let weituodw  = {
 							grlb: '受让方',
@@ -339,7 +331,11 @@ export default {
 					    objt.jd_ql.syq[0].zjhm = this.grInfo.zjhm
 						objt.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
 					}
-					
+					if(objt.hd.fangshi=='按时间'){
+                        objt.hd.ywxlxh = '80011'
+					}else{
+                        objt.hd.ywxlxh = '80012'
+					}
 					this.$api.saveData(objt).then(async res=>{
 						this.$loading.show()
 						await this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)

@@ -322,8 +322,6 @@ export default {
 
             })
         },
-
-        
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData =  res.total
@@ -343,9 +341,7 @@ export default {
                 } else {
                     this.canEdit = false;
                 }
-                if(this.ywdy.hddy.llywmc=='房源发布变更'){
-                    this.canEdit = false;
-                }
+                
                 if (callback) {
                     callback();
                 }

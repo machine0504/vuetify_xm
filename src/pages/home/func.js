@@ -283,7 +283,6 @@ function userRouter(res, grlb, typeArray, shzt) {
                     fn: async () => {
                         if (shzt === '已审核') {
                             console.log(sunItem)
-                            
                             let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
                             if (sunItem.llywmc.indexOf('现房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
