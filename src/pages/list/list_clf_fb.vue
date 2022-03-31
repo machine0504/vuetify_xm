@@ -311,7 +311,7 @@ export default {
 								qljsrq: syqobj.qljsrq,
 								qlqsrq:syqobj.qlqsrq,
 								zjhm:idArr[index],
-								yjnr:syqobj.yjnr,
+								sm:syqobj.sm,
 								djywzmzshm:res.yd_ql.syq[0].djywzmzshm
 							}
 							objt.jd_ql.syq.push(qlobj)

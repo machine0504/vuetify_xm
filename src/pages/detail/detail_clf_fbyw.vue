@@ -322,8 +322,6 @@ export default {
 
             })
         },
-
-        
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData =  res.total

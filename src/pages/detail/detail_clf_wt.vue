@@ -619,15 +619,15 @@ export default {
 					this.zhengyi.forEach(item=>{
 						yijianarr.push(item.text)
 					})
-					if( this.infoObj.jd_ql.syq[0].yjnr!=''&&
-						this.infoObj.jd_ql.syq[0].yjnr!=null&&
-						this.infoObj.jd_ql.syq[0].yjnr!=undefined
-						&&yijianarr.indexOf(this.infoObj.jd_ql.syq[0].yjnr)>=0){
-                            this.yjnr = this.infoObj.jd_ql.syq[0].yjnr
+					if( this.infoObj.jd_ql.syq[0].sm!=''&&
+						this.infoObj.jd_ql.syq[0].sm!=null&&
+						this.infoObj.jd_ql.syq[0].sm!=undefined
+						&&yijianarr.indexOf(this.infoObj.jd_ql.syq[0].sm)>=0){
+                            this.yjnr = this.infoObj.jd_ql.syq[0].sm
 						    this.bcyjnr = ''
 						}else{
 							this.yjnr = '其他'  
-						    this.bcyjnr = this.infoObj.jd_ql.syq[0].yjnr
+						    this.bcyjnr = this.infoObj.jd_ql.syq[0].sm
 						}
 				
 					try{
@@ -786,9 +786,9 @@ export default {
 									}
 								}
 								if(this.yjnr == '其他'){
-									this.infoObj.jd_ql.syq[0].yjnr = this.bcyjnr
+									this.infoObj.jd_ql.syq[0].sm = this.bcyjnr
 								}else{
-									this.infoObj.jd_ql.syq[0].yjnr =  this.yjnr 
+									this.infoObj.jd_ql.syq[0].sm =  this.yjnr 
 								}
 								this.$loading.show()
                                 this.$api.saveData(this.infoObj).then((res) => {

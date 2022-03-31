@@ -4,19 +4,9 @@
             <v-card>
             <v-card-text style='padding-top:20px'>
                 <v-form ref="submit_form" >
-                    <bit-input
-                        v-if='!showaccept'
-                        auto-grow
-                        label="请输入窗口指导意见"
-                        v-model="yjnr"
-                    ></bit-input>
-                    <bit-input
-                        auto-grow
-                        :rules="validateRules.NOEmpty"
-                        label="议定价格"
-                        suffix="元"
-                        v-model="cjjg"
-                    ></bit-input>
+                    <bit-select label="是否通过价格会商"  
+                    :noDefault='true' :items="huishangitem" item-text="key" item-value="value" v-model="huishang">
+                    </bit-select>
                     <bit-date
                         auto-grow
                         label="会商日期"
@@ -24,9 +14,23 @@
                         date 
                         :today="false"
                         ></bit-date>
-                    <bit-select label="是否通过价格会商"  
-                    :noDefault='true' :items="huishangitem" item-text="key" item-value="value" v-model="huishang">
-                    </bit-select>
+                    <bit-input
+                        v-if="huishang=='未通过'"
+                        auto-grow
+                        :rules="validateRules.NOEmpty"
+                        label="议定价格"
+                        suffix="元"
+                        v-model="cjjg"
+                    ></bit-input>
+                    <bit-input
+                        v-if='!showaccept'
+                        auto-grow
+                        label="请输入窗口指导意见"
+                        v-model="yjnr"
+                    ></bit-input>
+                    
+                    
+                    
                     <div class='jghs-div'>
                         上述价格{{huishang}}
                         <input ref='inputdivfirst' v-model="inputfirst"  class='input-one' type='text'>年第
@@ -54,7 +58,7 @@
 					 >
 						窗口指导
 					</v-btn>
-                    <v-btn style='margin-left:30px' @click='enter'      class='xieshang' rounded >
+                    <v-btn style='margin-left:30px' @click='enter'  disabled      class='xieshang' rounded >
 						协商调整价格
 					</v-btn>
                     <v-btn style='margin-left:30px' :disabled="!(huishang=='未通过')"    class='tijiaoanniu' rounded @click="tijiao('未')">

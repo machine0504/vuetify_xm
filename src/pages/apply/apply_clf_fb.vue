@@ -305,25 +305,25 @@ export default {
 							    qlqsrq:null,
 							    qljsrq:null,
 							    cjjg:null,
-								yjnr:null,
+								sm:null,
 						    })
 					  }
 					let yijianarr = []
 					this.zhengyi.forEach(item=>{
 						yijianarr.push(item.text)
 					})
-					if(this.saveObj.jd_ql.syq[0].yjnr==''||
-						this.saveObj.jd_ql.syq[0].yjnr==null||
-						this.saveObj.jd_ql.syq[0].yjnr==undefined){
+					if(this.saveObj.jd_ql.syq[0].sm==''||
+						this.saveObj.jd_ql.syq[0].sm==null||
+						this.saveObj.jd_ql.syq[0].sm==undefined){
 						  this.yjnr = ''
                           this.bcyjnr = ''
 					}
-					else if(yijianarr.indexOf(this.saveObj.jd_ql.syq[0].yjnr)>=0){
-                            this.yjnr = this.saveObj.jd_ql.syq[0].yjnr
+					else if(yijianarr.indexOf(this.saveObj.jd_ql.syq[0].sm)>=0){
+                            this.yjnr = this.saveObj.jd_ql.syq[0].sm
 						    this.bcyjnr = ''
 					}else{
 						this.yjnr = '其他'  
-						this.bcyjnr = this.saveObj.jd_ql.syq[0].yjnr
+						this.bcyjnr = this.saveObj.jd_ql.syq[0].sm
 					}
 					  try{
                         this.qiye = this.saveObj.zjr[0].dwxx
@@ -377,9 +377,9 @@ export default {
 							fn: async () => {
 								if(this.$refs.submitform.validate()){
 									if(this.yjnr == '其他'){
-										this.saveObj.jd_ql.syq[0].yjnr = this.bcyjnr
+										this.saveObj.jd_ql.syq[0].sm = this.bcyjnr
 									}else{
-										 this.saveObj.jd_ql.syq[0].yjnr =  this.yjnr 
+										 this.saveObj.jd_ql.syq[0].sm =  this.yjnr 
 									
 									}
 								   this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
@@ -398,9 +398,9 @@ export default {
 							fn: async () => {
 							if(this.$refs.submitform.validate()){
 								if(this.yjnr == '其他'){
-									this.saveObj.jd_ql.syq[0].yjnr = this.bcyjnr
+									this.saveObj.jd_ql.syq[0].sm = this.bcyjnr
 								}else{
-										this.saveObj.jd_ql.syq[0].yjnr =  this.yjnr 
+										this.saveObj.jd_ql.syq[0].sm =  this.yjnr 
 								
 								}
 								 this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
