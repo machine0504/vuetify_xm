@@ -1391,6 +1391,7 @@ const addDLRFn = ( modulesData, hddy, type ) => {
 					dwxh: grInfo.dwinfo.dwxh,
 					qllb: hddy.hdczqllb,
 					grlb: retrunGRLBFn( hddy ).yd + '受托代理',
+					js:retrunGRLBFn( hddy ).yd + '受托代理',
 					grqch: grInfo.grqch,
 					zjlb: grInfo.zjlb,
 					zjhm: grInfo.zjhm,
