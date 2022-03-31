@@ -1020,7 +1020,7 @@ export default {
 				return false;
 			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.data.hd.sfjyba=='是'&&this.data.hd.sfygdj!='是'&&this.ywdy.hddy.sjywmc=='现房买卖'){
+					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.data.hd.sfjyba=='是'&&this.data.hd.sfygdj!='是'&&this.ywdy.hddy.sjywmc=='现房买卖'&&this.confirm.jd_hasty!='是'){
 						return true;
 					}else{
 						return false;
