@@ -244,8 +244,11 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-date :disabled="!canedit"  auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qlqsrq'></bit-date>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<v-col  v-if="infoObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-date  :disabled="!canedit" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qljsrq'></bit-date>
+											</v-col>
+											<v-col v-if="infoObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
@@ -454,6 +457,7 @@ export default {
 				bcyjnr:'',
 
 				canedit:false,
+				showstr:'重庆市房屋买卖合同签订之日止'
         }
     },
 	watch:{

@@ -3035,6 +3035,7 @@ const dataValidateFn = ( modulesData, hddy, validate ) => {
 
 //确认状态
 const confirmDataFn = ( confirmData, modulesData, hddy ) => {
+	console.log(modulesData)
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let returnConfirmData = {
 		jd_qlrsfty: '',
@@ -3068,7 +3069,7 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 		}
 		jdXgr = modulesData.xgr.jd_xgr ? modulesData.xgr.jd_xgr : {};
 		ydXgr = modulesData.xgr.yd_xgr ? modulesData.xgr.yd_xgr : {};
-		if ( modulesData.xgr.yd_xgr && ( modulesData.xgr.yd_xgr.dwlb.indexOf( '资规' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '住建' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '法院' ) != -1 ) ) {
+		if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr.dwlb&&( modulesData.xgr.yd_xgr.dwlb.indexOf( '资规' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '住建' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '法院' ) != -1 ) ) {
 			returnConfirmData.isStaff = '是';
 		}
 		if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 && modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr.dwlb.indexOf( '银行' ) != -1 ) {

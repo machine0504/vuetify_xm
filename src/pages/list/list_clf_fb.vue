@@ -331,11 +331,11 @@ export default {
 					    objt.jd_ql.syq[0].zjhm = this.grInfo.zjhm
 						objt.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
 					}
-					// if(objt.hd.fangshi=='按时间'){
-                    //     objt.hd.ywxlxh = '80011'
-					// }else{
-                    //     objt.hd.ywxlxh = '80012'
-					// }
+					if(objt.hd.fangshi=='按时间'){
+                        objt.hd.ywxlxh = '80011'
+					}else{
+                        objt.hd.ywxlxh = '80012'
+					}
 					this.$api.saveData(objt).then(async res=>{
 						this.$loading.show()
 						await this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)

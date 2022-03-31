@@ -514,6 +514,7 @@ export default {
 							callback();
 						}
 					}).catch(async err => {
+						console.log(err)
 						await this.$loading.hide();
 					});
 			} else {
