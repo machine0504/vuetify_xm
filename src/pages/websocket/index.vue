@@ -518,8 +518,7 @@ export default {
                   })
                 );
               }
-            })
-            .catch((err2) => {
+            }).catch((err2) => {
               this.$message.error(err2);
             });
         }

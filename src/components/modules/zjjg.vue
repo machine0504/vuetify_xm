@@ -473,13 +473,15 @@ export default {
 						uuid:this.$bit.uuid()
 						}
 						this.externalDevices.cardOCR(params).then(res=>{
-							console.log('返回的数据:',res)
+							console.log('返回的数据1:',res)
 							if(type=='yd'){
 								this.data.zjjg.ydzhxx.khyh=res.value.bank
 								this.data.zjjg.ydzhxx.yhzh=res.value.number
+								this.$forceUpdate()
 							}else{
 								this.data.zjjg.jdzhxx.khyh=res.value.bank
 								this.data.zjjg.jdzhxx.yhzh=res.value.number
+								this.$forceUpdate()
 							}
 						}).catch(err=>{
 							this.$message.error(err);
