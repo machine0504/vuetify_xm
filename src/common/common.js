@@ -991,8 +991,8 @@ const isStaffFn = ( modulesData, hddy ) => {
 	if(!grInfo||!grInfo.dwinfo){return '否'}
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 ) {
 		isStaffStr = '是'
-	} else if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
-		let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押' ]
+	} else if ( (window.baseConfig.versionType.indexOf( '铜陵' ) != -1||window.baseConfig.versionType.indexOf( '延安' ) != -1) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
+		let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押','在建工程抵押','在建工程最高额抵押' ];
 		let sjywmc = ( hddy && hddy.sjywmc ) ? hddy.sjywmc : '';
 		if ( sjywmc && sjywmcArr.findIndex( ( val ) => {
 				return ( val.indexOf( sjywmc + '' ) != -1 || ( sjywmc + '' ).indexOf( val ) != -1 )
@@ -1391,6 +1391,7 @@ const addDLRFn = ( modulesData, hddy, type ) => {
 					dwxh: grInfo.dwinfo.dwxh,
 					qllb: hddy.hdczqllb,
 					grlb: retrunGRLBFn( hddy ).yd + '受托代理',
+					js:retrunGRLBFn( hddy ).yd + '受托代理',
 					grqch: grInfo.grqch,
 					zjlb: grInfo.zjlb,
 					zjhm: grInfo.zjhm,
@@ -3035,6 +3036,7 @@ const dataValidateFn = ( modulesData, hddy, validate ) => {
 
 //确认状态
 const confirmDataFn = ( confirmData, modulesData, hddy ) => {
+	console.log(modulesData)
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let returnConfirmData = {
 		jd_qlrsfty: '',
@@ -3068,7 +3070,7 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 		}
 		jdXgr = modulesData.xgr.jd_xgr ? modulesData.xgr.jd_xgr : {};
 		ydXgr = modulesData.xgr.yd_xgr ? modulesData.xgr.yd_xgr : {};
-		if ( modulesData.xgr.yd_xgr && ( modulesData.xgr.yd_xgr.dwlb.indexOf( '资规' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '住建' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '法院' ) != -1 ) ) {
+		if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr.dwlb&&( modulesData.xgr.yd_xgr.dwlb.indexOf( '资规' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '住建' ) != -1 || modulesData.xgr.yd_xgr.dwlb.indexOf( '法院' ) != -1 ) ) {
 			returnConfirmData.isStaff = '是';
 		}
 		if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 && modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr.dwlb.indexOf( '银行' ) != -1 ) {

@@ -187,7 +187,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName"></zjjg>
+							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl" :confirm="confirmData" :configName="configName"></zjjg>
 						</v-tab-item>
 					</template>
 				</template>

@@ -9,9 +9,6 @@
 					</template>
 				</bit-title>
       </div>
-			<template v-if="data.jd_ql.syq.length == 0">
-				<div class="modules-content"></div>
-			</template>
 			<template>
 				<div class="modules-content" v-for="(crj, index) in data.tdcrj" :key="'index_tdcrj' + index">
 				  <v-card outlined>
@@ -115,14 +112,14 @@ export default {
 		}
   },
   watch: {
-		'data.jd_gr':{
+		'data.yd_gr':{
 			deep: true,
 			handler(nVal, oVal){
 				this.jfrOptsFn();
 				this.data.tdcrj.forEach(crj=>{
 					let yx = false;
-					this.data.jd_gr.forEach(gr=>{
-						if(gr.qllb=='所有权'&&gr.grlb=='受让方'&&gr.zjhm==crj.grzjhm&&gr.grqch==crj.grqc){
+					this.data.yd_gr.forEach(gr=>{
+						if(gr.qllb=='所有权'&&gr.grlb=='出让方'&&gr.zjhm==crj.grzjhm&&gr.grqch==crj.grqc){
 							yx = true;
 						}
 					});
@@ -176,8 +173,8 @@ export default {
 		//缴费人选项
 		jfrOptsFn(){
 			this.jfrOpts = [];
-			this.jfrOpts = this.data.jd_gr.filter(item => {
-				if (item.qllb == '所有权' && item.grlb == '受让方' && item.zjhm) {
+			this.jfrOpts = this.data.yd_gr.filter(item => {
+				if (item.qllb == '所有权' && item.grlb == '出让方' && item.zjhm) {
 					return item;
 				}
 			});

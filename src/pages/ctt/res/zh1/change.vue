@@ -9,7 +9,7 @@
 			</div>
 			<v-card class="mb-6" v-for="(zhItem,i) in oldItems" :key="i">
 				<v-card-text>
-					<bit-res-zh1 :zh1="zhItem"></bit-res-zh1>
+					<bit-res-zh1 :zh1="zhItem" :showJsxm="sjly"></bit-res-zh1>
 				</v-card-text>
 			</v-card>
 		</template>
@@ -21,10 +21,28 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(zhItem,i) in newItems" :key="i">
 					<v-card-text>
-						<bit-res-zh1 :zh1="zhItem" :ifEdit="is_show_btn" :isChange="is_show_btn"></bit-res-zh1>
+						<bit-res-zh1 :zh1="zhItem" :ifEdit="is_show_btn" :isChange="is_show_btn" :jsxmItems="jsxmItems" :showJsxm="sjly"></bit-res-zh1>
 					</v-card-text>
 				</v-card>
 			</v-form>
+		</template>
+		<!-- 变更上传资料 -->
+		<template v-if="true">
+			<template v-if="true">
+				<template>
+					<div class="bit-title">
+						<bit-title title="附件材料"></bit-title>
+					</div>
+					<v-tab>
+						<!-- <span>上传资料</span>
+						<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span> -->
+					</v-tab>
+					<!-- <v-tab-item> -->
+						<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywxh" :uploadAble="ywdy.indexOf('tx')!=-1"></up-load>
+						<!-- <up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load> -->
+					<!-- </v-tab-item> -->
+				</template>
+			</template>
 		</template>
 		<!-- 按钮区 -->
 		<v-col class="d-flex justify-space-around" cols="12">
@@ -35,25 +53,33 @@
 </template>
 
 <script>
+	import upLoad from '@/components/uploads/zjdata';
 	import {
 		zy_queryywdetail,
 		zyChange,
-		zy_querybycjrdwmc_all
+		zy_querybycjrdwmc_all,
+		zy_querySjlyByBdcdyh
 	} from '@/apis/ctt-yw/zy.js'
 	export default {
-		data: () => ({
-			is_show_btn: false,
-			oldItems: [], //变更前
-			newItems: [], //变更后
-			valid: true, //form表单校验结果
-			ywbh: null,
-			ywxh: null, //步骤序号
-			ywdl: null,
-			paramObj: null,
-			yw_obj: {},
-			zdxhItems: [],
-			ywdy: ''
-		}),
+		components: { upLoad },
+		data() {
+			return {
+				is_show_btn: false,
+				oldItems: [], //变更前
+				newItems: [], //变更后
+				valid: true, //form表单校验结果
+				ywbh: null,
+				ywxh: null, //步骤序号
+				ywdl: null,
+				paramObj: null,
+				yw_obj: {},
+				zdxhItems: [],
+				ywdy: '',
+				zjlbData:[],
+				jsxmItems:[],
+				sjly:false
+			};
+		},
 		created() {
 			this.$getTop()
 			this.paramObj = this.$bit.router.get(this)
@@ -61,15 +87,16 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			this.ywdy = this.paramObj.ywdy
+			this.sjly = this.paramObj.sjly != "测绘成果备案新建" ? true : false
 			//初始化宗地数据
-			zy_querybycjrdwmc_all('zd').then(res => {
+			zy_querybycjrdwmc_all('jsxm').then(res => {
 				if (res && res.rows && res.rows.length > 0) {
-					this.zdxhItems = res.rows
+					this.jsxmItems = res.rows
 				}
 			})
 
 			//资源列表过来的  或者业务列表的详细过来
-				if (this.paramObj.item) {
+				if (this.paramObj.item) {                                                                                                                                                                 
 					this.paramObj.item.sfydt+=''
 					//vuex获取待变更层信息
 					if (this.paramObj.item.zxh) {
@@ -108,9 +135,16 @@
 					console.log('页面初始业务数据:', resp)
 					//获取数据并校验数据
 					this.yw_obj = resp
+					
+					zy_querySjlyByBdcdyh({bdcdyh: resp.zh1s[0].oldzh1[0].zhdjdydm}).then(async res => {
+						this.sjly = res.sjly != "测绘成果备案新建" ? true : false;
+					}).catch(async err => {
+						await this.$loading.hide();
+					});
 					if (this.paramObj.ywbh) {
 						this.ywbh = this.paramObj.ywbh
 					}
+					this.getZjlbFn();
 					if (resp && resp.zh1s && resp.zh1s.length > 0) {
 						let zh1s = resp.zh1s[0]
 						if (zh1s.oldzh1) {
@@ -143,6 +177,20 @@
 					this.is_show_btn = true;
 				}
 			},
+			//获取资料上传列表
+			async getZjlbFn(callback) {
+				this.zjlbData = [];
+				await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res => {
+						this.zjlbData = res.total;
+						if (callback) {
+							callback();
+						} else {
+							await this.$loading.hide();
+						}
+					}).catch(async err => {
+						await this.$loading.hide();
+					});
+			},
 			/**
 			 * 变更
 			 */
@@ -162,6 +210,8 @@
 					zyChange('zh1', postData).then(resp => {
 						if (resp && resp.zh1s && resp.zh1s.length>0) {
 							this.yw_obj = resp
+							this.ywbh = resp.ywbh
+							this.getZjlbFn();
 							let zh1s = resp.zh1s[0]
 							if(zh1s.zh1){
 								this.newItems[0].zxh = resp.zh1s[0].zh1[0].zxh

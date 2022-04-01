@@ -107,6 +107,7 @@
 	import {
 		zy_querybycjrdwmc_all,
 		zyyw_querylistBydwmc,
+		zy_querySjlyByBdcdyh
 	} from '@/apis/ctt-yw/zy.js'
 	
 	export default {
@@ -299,12 +300,19 @@
 			goChange(_item) {
 				console.log('打印待变更数据:', _item)
 				this.$zy_querySfql("zh1", _item).then(resp => {
-					this.$bit.router.push('/ctt/res/zh1/change', {
-						ywdy: this.ywdy,
-						ywxh: this.ywxh,
-						ywdl: this.ywdl,
-						item: _item,
-					}, true)
+					let sjyl;
+					zy_querySjlyByBdcdyh({bdcdyh: _item.zhdjdydm}).then(async res => {
+						sjyl = res.sjly;
+						this.$bit.router.push('/ctt/res/zh1/change', {
+							ywdy: this.ywdy,
+							ywxh: this.ywxh,
+							ywdl: this.ywdl,
+							item: _item,
+							sjly: sjyl
+						}, true)
+					}).catch(async err => {
+						await this.$loading.hide();
+					});
 				});
 			},
 			//拆分

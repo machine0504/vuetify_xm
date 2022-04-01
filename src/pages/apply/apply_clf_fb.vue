@@ -32,6 +32,8 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="业务编号" v-model='ywbh'></bit-input>
 											</v-col>
+											
+											
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -72,16 +74,16 @@
 												<bit-input disabled auto-grow label="企业电话号码" v-model='qiye.lxdh'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表全称"  v-model='faren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人姓名"  v-model='faren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表身份证号码" v-model='faren.zjhm'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人身份证号码" v-model='faren.zjhm'></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="法人代表地址" v-model='faren.dz'></bit-input>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="法人代表电话号码" v-model='faren.lxdh'></bit-input>
+												<bit-input disabled auto-grow label="法定代表人电话号码" v-model='faren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -104,9 +106,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input  disabled auto-grow label="经纪人地址" v-model='jingjiren.dz'></bit-input>
-											</v-col>
+											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input  disabled auto-grow label="经纪人电话号码" v-model='jingjiren.lxdh'></bit-input>
 											</v-col>
@@ -131,10 +133,21 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
+												<bit-select
+													required
+													label="委托方式"
+													:noDefault='true'
+													:items="fangshi" v-model='saveObj.hd.ywxlxh'  item-text="text" item-value="value"
+												></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
+												 <bit-date :today="false" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
+											</v-col>
+											<v-col v-if="saveObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-date :today="false" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
+											</v-col>
+											<v-col v-if="saveObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												 <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input
@@ -145,12 +158,14 @@
 													suffix="元"
 													:rules="formRules.moneyRules"
 													v-model='saveObj.jd_ql.syq[0].cjjg'
+													:noDefault='true'
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-select
+												<bit-select
 													required
 													label="争议解决方式"
+													:noDefault='true'
 													:items="zhengyi" v-model='yjnr'  item-text="text" item-value="value"
 												></bit-select>
 											</v-col>
@@ -158,6 +173,7 @@
 												 <bit-input
 													required
 													label="争议解决方式补充"
+													:noDefault='true'
 												 :rules="formRules.NOEmpty"
 												 v-model='bcyjnr'
 												></bit-input>
@@ -165,8 +181,6 @@
 										</v-row>
 									</v-card-text>
 								</v-card>
-					
-					
 					</v-form>
 					</div>
 				</v-tab-item>
@@ -212,7 +226,7 @@ export default {
                 tab:'',
 				btnType:{},
 				isLoad:true,
-
+                versionType: window.baseConfig.versionType,
 				ywbh:"",
 				ywxh:'',
 				qianZiScan:false,
@@ -238,21 +252,39 @@ export default {
 					text:'向仲裁委员会申请仲裁',
 					value:'向仲裁委员会申请仲裁'
 				},{
-					text:'向法院提起诉讼',
-					value:'向法院提起诉讼'
+					text:'向房屋所在地人民法院提起诉讼',
+					value:'向房屋所在地人民法院提起诉讼'
 				},{
 					text:'其他',
 					value:'其他'
 				}
 				],
-				bcyjnr:'',
-				yjnr:''
 
+				fangshi:[{
+					text:'按时间',
+					value:'80011'
+				},
+				
+					{text:'按事件',
+					value:'80012'
+				}
+				],
+				bcyjnr:'',
+				yjnr:'',
+                
+				showstr:'重庆市房屋买卖合同签订之日止'
 				
         }
     },
 	async mounted(){
 		this.$loading.show()
+		if(this.versionType.indexOf('重庆')>=0){
+			this.zhengyi[0] = {
+					text:'向重庆仲裁委员会申请仲裁',
+					value:'向重庆仲裁委员会申请仲裁'
+				}
+		}
+		
 		//获取ywdy
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
@@ -279,20 +311,25 @@ export default {
 							    qlqsrq:null,
 							    qljsrq:null,
 							    cjjg:null,
-								yjnr:null,
+								sm:null,
 						    })
 					  }
-					if(this.saveObj.jd_ql.syq[0].yjnr!='向法院提起诉讼'&&
-					    this.saveObj.jd_ql.syq[0].yjnr!='向仲裁委员会申请仲裁'&&
-						this.saveObj.jd_ql.syq[0].yjnr!=''&&
-						this.saveObj.jd_ql.syq[0].yjnr!=null&&
-						this.saveObj.jd_ql.syq[0].yjnr!=undefined
-					){
-						this.yjnr = '其他'  
-						this.bcyjnr = this.saveObj.jd_ql.syq[0].yjnr
+					let yijianarr = []
+					this.zhengyi.forEach(item=>{
+						yijianarr.push(item.text)
+					})
+					if(this.saveObj.jd_ql.syq[0].sm==''||
+						this.saveObj.jd_ql.syq[0].sm==null||
+						this.saveObj.jd_ql.syq[0].sm==undefined){
+						  this.yjnr = ''
+                          this.bcyjnr = ''
+					}
+					else if(yijianarr.indexOf(this.saveObj.jd_ql.syq[0].sm)>=0){
+                            this.yjnr = this.saveObj.jd_ql.syq[0].sm
+						    this.bcyjnr = ''
 					}else{
-                        this.yjnr = this.saveObj.jd_ql.syq[0].yjnr
-						this.bcyjnr = ''
+						this.yjnr = '其他'  
+						this.bcyjnr = this.saveObj.jd_ql.syq[0].sm
 					}
 					  try{
                         this.qiye = this.saveObj.zjr[0].dwxx
@@ -346,12 +383,12 @@ export default {
 							fn: async () => {
 								if(this.$refs.submitform.validate()){
 									if(this.yjnr == '其他'){
-										  
-										this.saveObj.jd_ql.syq[0].yjnr = this.bcyjnr
+										this.saveObj.jd_ql.syq[0].sm = this.bcyjnr
 									}else{
-										 this.saveObj.jd_ql.syq[0].yjnr =  this.yjnr 
+										 this.saveObj.jd_ql.syq[0].sm =  this.yjnr 
 									
 									}
+								   await this.$http.get(`/v2/business/change/ywbh/item?ywbh=${this.ywbh}&item=${this.saveObj.hd.ywxlxh}`)
 								   this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 									   await this.initYw()  
 									   this.$message.success('保存信息成功')
@@ -368,9 +405,9 @@ export default {
 							fn: async () => {
 							if(this.$refs.submitform.validate()){
 								if(this.yjnr == '其他'){
-									this.saveObj.jd_ql.syq[0].yjnr = this.bcyjnr
+									this.saveObj.jd_ql.syq[0].sm = this.bcyjnr
 								}else{
-										this.saveObj.jd_ql.syq[0].yjnr =  this.yjnr 
+										this.saveObj.jd_ql.syq[0].sm =  this.yjnr 
 								
 								}
 								 this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{

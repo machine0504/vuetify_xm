@@ -27,7 +27,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_hd_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_hd_${index}`" :key="'index_hd' + index">
-							<hd2 notitle :ref="`tab_hd_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :forceNoChange='forceNoInfo'></hd2>
+							<hd2 notitle :ref="`tab_hd_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :forceNoChange='hdforceNoInfo'></hd2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -316,6 +316,8 @@ export default {
             sfyd:"",
 
 			forceNoInfo:false,
+			//活动页签需要单独判断 更内容在申请阶段仅允许活动页签和买卖合同保存信息
+			hdforceNoInfo:false,
 		};
 	},
 	async activated() {
@@ -420,9 +422,15 @@ export default {
 			this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
 			if(this.acceptObj&&this.acceptObj.yjnr=='1'){
 				this.forceNoInfo = true
+				this.hdforceNoInfo = true
 			}
+			
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 					this.ywdy = res;
+					//加一个判断如果为更内容就不能修改
+					if(this.ywdy.hddy.sjywmc.indexOf('更内容')>=0&&this.ywdy.hddy.hdmc=='申请'){
+						this.forceNoInfo = true
+					}
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
@@ -438,6 +446,7 @@ export default {
                 this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
                 if(this.qzIsBegin.isExist){
 					this.forceNoInfo = true
+					this.hdforceNoInfo = true 
                     await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
 				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
@@ -505,6 +514,7 @@ export default {
 							callback();
 						}
 					}).catch(async err => {
+						console.log(err)
 						await this.$loading.hide();
 					});
 			} else {
@@ -557,7 +567,11 @@ export default {
 				ydjd += '将登';
 			}
 			let sfkbj = (this.confirmData.isFQR=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.confirmData.jd_hasty!='是'&&this.confirmData.yd_hasty!='是')?1:0;
-			if(this.forceNoInfo){
+			//仅判断买卖业务和买卖抵押业务编辑
+			if(this.forceNoInfo&&this.ywdy.hddy.sjywmc.indexOf('更内容')<0){
+				sfkbj = 0
+			}
+			if(this.hdforceNoInfo){
 				sfkbj = 0
 			}
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
@@ -687,6 +701,17 @@ export default {
 		btnTypeFn(){
 			this.btnType = {};
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				//如果是更内容且未同意阶段或者未开始签字
+				if(this.ywdy.hddy.sjywmc.indexOf('更内容')>=0){
+					if(!this.qzIsBegin.isExist){
+						this.changeBtnFn()
+						return false	
+					}
+					if(this.acceptObj&&this.acceptObj.yjnr!='1'){
+						this.changeBtnFn()
+						return false	
+					}
+				}
 				//需要电子签名签字的按钮流程
 				if(this.needQianZi){
 					if(this.grInfo.dwinfo.dwlb=='经纪企业'){
@@ -993,6 +1018,97 @@ export default {
 				
 				
             }
+			this.isLoad = false;
+			//动态设置高度
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
+				this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight+60}px)`;
+				this.loadOnceFn();
+			},0)
+			this.$loading.hide();
+		},
+		changeBtnFn(){
+			//同意方法
+			let saveinfo = {str: `保存信息`,
+								color: '#FF9652',
+								fn: async () => {
+									this.$loading.show()
+									this.saveHtcol();//保存合同字段
+									this.$api.saveData(this.modulesData).then(res=>{
+										this.$loading.hide()
+										this.$message.success('保存信息成功')
+										this.$loading.show()
+										this.showsubmit = true
+										this.saveInit();
+									})
+								}
+							}
+			//签字方法
+		    let qianzi = {
+							str: `开始电子签名`,
+							color: '#FF9652',
+							fn: async () => {
+								if(this.formValidateFn()){
+									this.$loading.show()
+									this.saveHtcol();//保存合同字段
+									this.$loading.show()
+									this.$api.saveData(this.modulesData).then(res=>{
+										this.$loading.show()
+										this.BeginnewQianZi(()=>{
+											this.$loading.show()
+											this.init()
+										})
+									})
+								}
+							}
+					    }
+			//同意的方法
+			let tongyi = {
+							str: `开始邀请买卖双方同意`,
+							color: '#FF9652',
+							fn: async () => {
+								if(this.formValidateFn()){
+									this.$loading.show()
+									this.saveHtcol();//保存合同字段
+									this.$loading.show()
+									await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'1'})
+									this.$api.saveData(this.modulesData).then(res=>{
+										this.$loading.show()
+										this.init()
+									})
+								}
+							
+							}
+						}
+			this.btnType = {tip: `请确认以上信息,如实无误!`,backFn:'否',btns:[]}
+            if(this.needQianZi){
+				//如果存在中介机构就让中介来开始电子签名签章
+                if(this.modulesData.zjr.length>0){
+					if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                        this.btnType.btns.push(saveinfo)
+						this.btnType.btns.push(qianzi)
+					}
+				}else{
+                    if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+						this.btnType.btns.push(saveinfo)
+						this.btnType.btns.push(qianzi)
+					}
+				}
+			}else{
+                if(this.modulesData.zjr.length>0){
+					if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                        this.btnType.btns.push(saveinfo)
+						this.btnType.btns.push(tongyi)
+					}
+				}else{
+                    if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+						this.btnType.btns.push(saveinfo)
+						this.btnType.btns.push(tongyi)
+					}
+				}
+			}
+            console.log(this.btnType)
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{

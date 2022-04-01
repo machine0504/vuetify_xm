@@ -61,13 +61,7 @@
 												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
 													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
 														<template v-for="(htBt, htBtIndex) in ht.wj">
-                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && !isXingTai"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
-																<span>{{ htBt.mc }}</span>
-															</v-btn>
-															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1 && htBt.mc !='申请表' && htBt.mc !='受理单'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
-																<span>{{ htBt.mc }}</span>
-															</v-btn>
-															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc.indexOf('期房买卖')==-1 "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0 "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
@@ -129,16 +123,9 @@
 												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
 													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
 														<template v-for="(htBt, htBtIndex) in ht.wj">
-                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0 &&  !isXingTai"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1 && htBt.mc !='申请表' && htBt.mc !='受理单'"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
-																<span>{{ htBt.mc }}</span>
-															</v-btn>
-															<v-btn v-if="showFileList.indexOf(htBt.mc)<0 && isXingTai && ywdy.hddy.sjywmc.indexOf('期房买卖')==-1  "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
-																<span>{{ htBt.mc }}</span>
-															</v-btn>
-															
 														</template>
 														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
 															<span>查询监管账户到款信息</span>
@@ -413,7 +400,6 @@ export default {
 			grInfo: JSON.parse(localStorage.getItem('_userinfo')),
 			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
-
 			showFileList:['商品房预售方案备案申请审批表','重庆市中心城区商品住房销售价格自律会商统计表'],
 		};
 	},
@@ -430,6 +416,7 @@ export default {
 			await this.getProcessFn();
 			await this.getProcessHt();
 		}
+
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		console.log('获取登陆信息：', grInfo);
 		if (grInfo.dqdwlb && grInfo.dqdwlb == '开发企业') {
@@ -730,7 +717,19 @@ export default {
 					// this.processHtData[i].fab = false;
 					this.$set(this.processHtData[i], 'fab', false);
 				}
-                
+				
+				//判断申请表或者受理单是否显示
+                if(window.baseConfig.versionType.indexOf('邢台') !=-1){
+					if(this.ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1 || this.ywdy.hddy.sjywmc.indexOf('在建工程')!=-1){
+						let fileFilterArr = ['申请表','受理单']
+						this.processHtData.forEach(item=>{
+							item.wj = item.wj.filter(wjmc=>{
+								return  fileFilterArr.indexOf(wjmc.mc)<0
+							})
+						})
+					}
+                }
+				
 				if(window.baseConfig.versionType.indexOf('重庆') !=-1){
 					let fileFilterArr = ['申请表','商品房预售方案备案申请审批表']
 					this.processHtData.forEach(item=>{

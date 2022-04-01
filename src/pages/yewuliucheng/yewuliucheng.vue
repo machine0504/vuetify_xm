@@ -37,7 +37,7 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col   v-if="item.sjywmc=='进度勘察'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'"  cols="12" sm="12" md="6" lg="4">
+						<v-col   v-if="item.sjywmc=='进度勘察'||item.sjywmc=='价格再会商'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'"  cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>
 						</v-col>
 
@@ -45,13 +45,13 @@
 							<bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
 
-						<v-col  cols="12" v-if="item.sjywmc=='单位管理'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='进度勘察'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" sm="12" md="6" lg="4">
+						<v-col  cols="12" v-if="item.sjywmc=='单位管理'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='进度勘察'||item.sjywmc=='价格再会商'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>
-						<v-col   v-if="item.sjywmc=='进度勘察'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
+						<v-col   v-if="item.sjywmc=='进度勘察'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='价格再会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
 						</v-col>
-                        <v-col   v-if="item.sjywmc=='进度勘察'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
+                        <v-col   v-if="item.sjywmc=='进度勘察'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='价格再会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="规划楼栋号" v-model="item.zhuanghao" disabled></bit-input>
 						</v-col>
 						<v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
@@ -62,8 +62,11 @@
 							<bit-input  auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
 						</v-col>
 
-						<v-col   v-if="item.sjywmc=='价格会商'" cols="12" sm="12" md="6" lg="4">
+						<v-col   v-if="item.sjywmc=='价格会商'||item.sjywmc=='价格再会商'" cols="12" sm="12" md="6" lg="4">
 							<bit-input v-model='item.wylx'  auto-grow label="物业类型"  disabled></bit-input>
+						</v-col>
+						<v-col   v-if="item.sjywmc=='价格会商'||item.sjywmc=='价格再会商'" cols="12" sm="12" md="6" lg="4">
+							<bit-input v-model='item.sbjg'   auto-grow label="开盘均价"  disabled></bit-input>
 						</v-col>
 						
 						
@@ -681,6 +684,8 @@
 					this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('资金监管付款')!=-1){
 					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if(item.llywmc.indexOf("期房抵押") != -1){
+					this.$bit.router.push('/detail_qf', {ywxh: item.ywxh,ywbh: item.ywbh});
 				}else if(item.llywmc.indexOf('宗地更正') != -1||item.llywmc.indexOf('幢更正') != -1||item.llywmc.indexOf('项目更正') != -1){
                             await this.$loading.hide()
 							this.$bit.router.push('/detail_gengzheng', { ywbh: item.ywbh, ywxh: item.hddyxh });

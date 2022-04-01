@@ -602,17 +602,6 @@
 													v-model="ql.qlqsrq" 
 												></bit-date>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-date 
-													:disabled="!canEdit(ql,'qljsrq')&&+ql.sfyx!=1"
-													auto-grow 
-													date 
-													label="权利结束日期" 
-													placeholder="请选择日期" 
-													:min="ql.qlqsrq"
-													v-model="ql.qljsrq" 
-												></bit-date>
-											</v-col>
 										</template>
 										
 									</v-row>
@@ -1031,7 +1020,7 @@ export default {
 				return false;
 			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.data.hd.sfjyba=='是'&&this.data.hd.sfygdj!='是'&&this.ywdy.hddy.sjywmc=='现房买卖'){
+					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.data.hd.sfjyba=='是'&&this.data.hd.sfygdj!='是'&&this.ywdy.hddy.sjywmc=='现房买卖'&&this.confirm.jd_hasty!='是'){
 						return true;
 					}else{
 						return false;

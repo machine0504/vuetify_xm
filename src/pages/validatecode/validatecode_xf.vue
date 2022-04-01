@@ -849,8 +849,8 @@ export default {
 				let fillGR = this.autofill.split('_')[0];
 				let fillQL = this.autofill.split('_')[1];
 				if(fillGR == 'jd'){
-					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.ywdy.hddy.sjywmc.indexOf('更内容')!=-1){
-						console.log('注销 更内容不添加将登')
+					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.ywdy.hddy.sjywmc.indexOf('更内容')!=-1||(modulesData.hd.jfjfz&&modulesData.hd.jfjfz=='是')){
+						console.log('注销 更内容 交房即发证 不添加将登')
 					}else{
 						if(this.$bit.isJDFn(returnData,this.ywdy.hddy)=='否'){
 							returnData = this.$bit.addJDGRFn(returnData,this.ywdy.hddy);

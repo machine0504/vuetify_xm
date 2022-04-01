@@ -33,10 +33,10 @@
 									  <bit-date required auto-grow date :today="false" label="户籍迁移日期" v-model="htnr.hjqcrq.ycsjz" :rules="formRules.NOEmpty"
 										 hint="甲方应于所选日期之前迁出户籍"></bit-date>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqk.ycsjz=='该房屋已附着户籍'">
+									<!-- <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqk.ycsjz=='该房屋已附着户籍'">
 									  <bit-input required uppercase auto-grow label="违约金比例" v-model="htnr.hjwyje.ycsjz" suffix="/万" :rules="formRules.NOEmpty"
 										 hint="未按约定期限履行义务的，每逾期一日，违约方支付房地产价款万分之几的违约金"></bit-input>
-									</v-col>
+									</v-col> -->
 								</v-row>
 							</v-card-text>
 						</v-card>
