@@ -2,7 +2,7 @@
     <v-form ref="form_search"  >
         <v-row style='padding-left:10px'>
             <div class='rg'>
-                <div class='select-one box-shodow-t'>
+                <div v-if='showNew'  class='select-one box-shodow-t'>
                     <v-select solo v-model='fangshi'  :items="items" label='查询方式'   ></v-select>
                 </div>
                 <div v-if="fangshi=='新不动产权证号'" class='input-one box-shodow-t'>
@@ -10,11 +10,11 @@
                 </div>
                 <div v-if="fangshi=='新不动产权证号'" class='text-one'>(</div>
                 <div v-if="fangshi=='新不动产权证号'" class='select-two box-shodow-t'>
-                    <v-select :rules="formRules.NOEmpty" v-model='data' solo :items="dataItem"  ></v-select>
+                     <v-text-field  :rules="formRules.NOEmpty"  v-model='data'></v-text-field>
                 </div>
                 <div v-if="fangshi=='新不动产权证号'" class='text-one'>)</div>
                 <div v-if="fangshi=='新不动产权证号'" class='input-two box-shodow-t'>
-                    <v-text-field label='区县' :rules="formRules.NOEmpty"  v-model='diqu'></v-text-field>
+                    <v-select label="区县" :rules="formRules.NOEmpty" v-model='diqu' solo :items="dataItem"  ></v-select>
                 </div>
                 <div v-if="fangshi=='新不动产权证号'" class='text-two'>不动产权第</div>
                 <div v-if="fangshi=='新不动产权证号'" class='input-three box-shodow-t'>
@@ -22,11 +22,10 @@
                 </div>
                 <div v-if="fangshi=='新不动产权证号'" class='text-three'>号</div>
                 
-
                 <div v-if="fangshi!='新不动产权证号'" class='input-four box-shodow-t'>
                     <v-text-field :rules="formRules.NOEmpty" v-model='jiuqzh'  label='请输入旧不动产权证号' ></v-text-field>
                 </div>
-                <div  class='btn-box'>
+                <div v-if='showbtn'  class='btn-box'>
                     <v-btn depressed color="primary" class='btn-sousuo' @click='serach'> {{anniu}}</v-btn>
                 </div>
             </div>
@@ -39,9 +38,7 @@ import { formRules } from "@/common/validate-rules.js";
 export default {
     name:'qzhSearch',
     mounted(){
-        for(let data=1970;data<2023;data++){
-            this.dataItem.push(data)
-        }
+        
     },
     props:{
         anniu:{
@@ -51,17 +48,31 @@ export default {
 			}
         },
         showbtn:{
-            
+            type:Boolean,
+			default:()=>{
+				return true
+			}
+        },
+        data:{
+            type:String,
+			default:()=>{
+				return ''
+			}
+        },
+        showNew:{
+            type:Boolean,
+			default:()=>{
+				return true
+			}
         }
     },
     data(){
         return{
             items:['新不动产权证号','旧不动产权证号'],
             qzStringOne:'渝',
-            dataItem:[],
+            dataItem:['渝中区','江北区','南岸区','九龙坡区','沙坪坝区','大渡口区','北碚区','渝北区','巴南区','两江新区','高新区'],
             diqu:null,
             qzh:null,
-            data:null,
             formRules,
 
             qzhsearchString:'',
@@ -94,7 +105,6 @@ export default {
     padding-top: 0px;
     margin-top: 0px;
 }
-
 ::v-deep .v-text-field__details{
     display: none !important;
 }
@@ -117,10 +127,12 @@ export default {
 ::v-deep .v-icon{
     color:#1592FE !important;
 }
-
+::v-deep .v-select__selections{
+    margin-left: 0px !important;
+}
 ::v-deep .v-input input {
-            text-align: center !important;
-       }
+    text-align: center !important;
+ }
 ::v-deep .v-label--active{
     display: none !important;
 }
@@ -184,13 +196,13 @@ export default {
         margin-top: 10px;
     }
     .select-two{
-        width: 108px;
+        width: 60px;
         height: 42px;
         margin-top: 10px;
         
     }
     .input-two{
-        width: 72px;
+        width: 108px;
         height: 42px;
         margin-top: 10px;
     }
@@ -268,12 +280,12 @@ export default {
         margin-top: 5px;
     }
     .select-two{
-        width: 84px;
+        width: 55px;
         height: 32px;
         margin-top: 5px;
     }
     .input-two{
-        width: 64px;
+        width: 104px;
         height: 32px;
         margin-top: 5px;
     }

@@ -365,7 +365,7 @@
 				</v-card-title>
 				<v-card-text >
 					<div>
-                       <qzhSearch :anniu="'发起结算'"  @qzhSearchClicj='searchClick'></qzhSearch>
+                       <qzhSearch ref='qzhSearch' :showNew='false'  @qzhSearchClicj='searchClick' :data="'2022'" :showbtn='false'  :anniu="'发起结算'"  ></qzhSearch>
                     </div>
 				</v-card-text>
 				<v-card-actions>
@@ -374,6 +374,10 @@
 					<v-btn  class='huituianniu'  color="#f54743" rounded
 					@click="jiesuan=false;qzh=''">
 						取消
+					</v-btn>
+                    <v-btn  class='tijiaoanniu'  color="#f54743" rounded
+					@click="jiesuanclick">
+						确定
 					</v-btn>
 				</v-card-actions>
 			</v-card>
@@ -543,7 +547,7 @@ export default {
         }
     },
     methods:{
-        searchClick(string){},
+        
         //查询单位数据
         dwQuery(e){
             console.log(e)
@@ -703,6 +707,13 @@ export default {
                        
                 }
             })
+        },
+        searchClick(string){
+            this.qzh = string
+            this.jiesuanpost()
+        },
+        jiesuanclick(){
+            this.$refs.qzhSearch.serach()
         },
         btnTypeFn(){
             //如果电子签名签章已经开始就不允许修改内容
