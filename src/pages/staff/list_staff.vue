@@ -53,14 +53,14 @@
               <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
             </template>
           </div>
-          <div class="r">
+          <div class="r" style="justify-content: flex-end;">
             <!-- 面对面 -->
             <!-- 2022-3-16 存量房买卖合同注销不显示 -->
             <template v-if="$bit.isStaffFn()==='是'&&ywdy.hddy.sjywmc!==('存量房买卖合同注销')">
               <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
               <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
             </template>
-						<div style="width: 100%;display: flex;justify-content: flex-end;align-items: center;">
+						<div>
 							<template>
 							  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1" v-if="ywdy.hddy.sjywmc!==('存量房买卖合同注销')">
 							    <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
