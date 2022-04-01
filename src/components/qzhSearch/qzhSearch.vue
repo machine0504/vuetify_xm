@@ -10,7 +10,7 @@
                 </div>
                 <div v-if="fangshi=='新不动产权证号'" class='text-one'>(</div>
                 <div v-if="fangshi=='新不动产权证号'" class='select-two box-shodow-t'>
-                     <v-text-field  :rules="formRules.NOEmpty"  v-model='data'></v-text-field>
+                     <v-text-field  :rules="formRules.NOEmpty"  v-model='date'></v-text-field>
                 </div>
                 <div v-if="fangshi=='新不动产权证号'" class='text-one'>)</div>
                 <div v-if="fangshi=='新不动产权证号'" class='input-two box-shodow-t'>
@@ -53,7 +53,7 @@ export default {
 				return true
 			}
         },
-        data:{
+        date:{
             type:String,
 			default:()=>{
 				return ''
@@ -323,10 +323,12 @@ export default {
         color:#333333 ;
     }
     .input-four{
-        width:200px;
+        width:160px;
         height: 32px;
         line-height: 32px;
         margin-top: 5px;
+        margin-left: 5px;
+         margin-right: 5px;
         text-align: center;
         font-size: 18px;
         color:#333333 ;

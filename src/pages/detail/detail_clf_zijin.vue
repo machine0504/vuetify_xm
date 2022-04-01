@@ -365,7 +365,7 @@
 				</v-card-title>
 				<v-card-text >
 					<div>
-                       <qzhSearch ref='qzhSearch' :showNew='false'  @qzhSearchClicj='searchClick' :data="'2022'" :showbtn='false'  :anniu="'发起结算'"  ></qzhSearch>
+                       <qzhSearch ref='qzhSearch' :showNew='false'  @qzhSearchClicj='searchClick' :date="'2022'" :showbtn='false'  :anniu="'发起结算'"  ></qzhSearch>
                     </div>
 				</v-card-text>
 				<v-card-actions>
