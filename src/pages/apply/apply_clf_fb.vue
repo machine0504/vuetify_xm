@@ -32,14 +32,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="业务编号" v-model='ywbh'></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-select
-													required
-													label="委托方式"
-													:noDefault='true'
-													:items="fangshi" v-model='saveObj.hd.fangshi'  item-text="text" item-value="value"
-												></bit-select>
-											</v-col>
+											
 											
 										</v-row>
 									</v-card-text>
@@ -140,12 +133,20 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													required
+													label="委托方式"
+													:noDefault='true'
+													:items="fangshi" v-model='saveObj.hd.ywxlxh'  item-text="text" item-value="value"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-date :today="false" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
 											</v-col>
-											<v-col v-if="saveObj.hd.fangshi!='按事件'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<v-col v-if="saveObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-date :today="false" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
 											</v-col>
-											<v-col v-if="saveObj.hd.fangshi=='按事件'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<v-col v-if="saveObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
 											</v-col>
 									        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -180,8 +181,6 @@
 										</v-row>
 									</v-card-text>
 								</v-card>
-					
-					
 					</v-form>
 					</div>
 				</v-tab-item>
@@ -263,11 +262,11 @@ export default {
 
 				fangshi:[{
 					text:'按时间',
-					value:'按时间'
+					value:'80011'
 				},
 				
 					{text:'按事件',
-					value:'按事件'
+					value:'80012'
 				}
 				],
 				bcyjnr:'',
@@ -389,6 +388,7 @@ export default {
 										 this.saveObj.jd_ql.syq[0].sm =  this.yjnr 
 									
 									}
+								   await this.$http.get(`/v2/business/change/ywbh/item?ywbh=${this.ywbh}&item=${this.saveObj.hd.ywxlxh}`)
 								   this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 									   await this.initYw()  
 									   this.$message.success('保存信息成功')

@@ -9,16 +9,14 @@
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
-                </div>    
+                </div> 
             </div>
             <div class='scroll-xiangmu' v-if='!showtable' ref='scroll'>
                 <div class='xiangmu-box'>
                     <div class='card-box'  v-for='(item,index) in listData' :key="'index_zongdi' + index">
                         <div class='title-ttt'>建设项目名称: <span style="font-size:16px">{{item.jsydghxmmc}}({{item.jsydghxkzh}})</span></div>
-                        
                         <div class='content-text'>
                             现有宗地数:<span>{{item.zd.length}}</span>
-
                         </div>
                         <div class='content-button'>
                             <v-btn class=" mt-1" color="primary" @click.stop='showzongdi(item)'>
@@ -158,6 +156,8 @@ export default {
             shownew:true,
 
             zongdiitem:{},
+
+            
         }
     },
     mounted(){
@@ -559,5 +559,8 @@ export default {
 .city-search-box-show{
     height: 69px;
 }
+
+
+
 
 </style>

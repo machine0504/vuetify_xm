@@ -619,6 +619,18 @@ export default {
                                 this.dtyqziduan()
                                 return false
                             }
+
+                            let jiagehuishang = true
+                            if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商'){
+                                if(this.data.jd_f.zhlist.length>1){
+                                    jiagehuishang = await this.priceLAW()
+                                }
+                            }
+                            if(!jiagehuishang){
+                                this.$message.error('价格误差过大')
+                                return false
+                            }
+
                             let fujianBoolean = await this.validatefile()
                             if(!fujianBoolean){
                                 this.$message.error('附件未上传完成')
@@ -642,7 +654,7 @@ export default {
                                     return false
                                 }
                             }
-
+                           
                             saveInfo(this.data, this.tabArr);
                                 this.saveFn(async ()=>{
                                     this.$loading.show()
@@ -756,7 +768,44 @@ export default {
             }
             
         },
-       
+        //价格会商的校验
+        priceLAW(){
+            return new Promise((resolve)=>{
+                let zongjia = 0
+                let zongmianji = 0
+                let kaipan = 0
+                this.tabArr.forEach(yq=>{
+                    if(yq.yqbt=='价格申报'){
+                        yq.fzxxList.forEach(fz=>{
+                            let junjia = 0
+                            let mianji = 0
+                            fz.ziduanList.forEach(ziduan=>{
+                                if(ziduan.zdzwmc=='住宅建面均价'){
+                                    junjia = ziduan.modelVal
+                                }
+                                if(ziduan.zdzwmc=='可销售住宅建筑面积'){
+                                    mianji = ziduan.modelVal
+                                    zongmianji = zongmianji + parseFloat(ziduan.modelVal)
+                                }
+                                if(ziduan.zdzwmc=='开盘均价'){
+                                    kaipan = zongmianji + ziduan.modelVal
+                                }
+                            })
+                            zongjia = junjia*mianji + zongjia
+                        })
+                    }
+                })
+                console.log(zongjia)
+                console.log(zongmianji)
+                console.log(zongjia/zongmianji - kaipan)
+                if(zongjia/zongmianji - kaipan<=1&&zongjia/zongmianji - kaipan>=-1){
+                    resolve(true)
+                }else{
+                    resolve(false)
+                }
+            
+            })
+        },
         //页签排序
         arrSort(key) {
             return function (value1, value2) {

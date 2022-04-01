@@ -241,8 +241,16 @@
 							<v-card outlined>
 								<v-card-text class="pa-1 pb-3 pt-1">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												 <bit-date :disabled="!canedit"  auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qlqsrq'></bit-date>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													required
+													label="委托方式"
+													:noDefault='true'
+													:items="fangshi" :disabled="!canedit" v-model='infoObj.hd.ywxlxh'  item-text="text" item-value="value"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-date :disabled="!canedit"  auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qlqsrq'></bit-date>
 											</v-col>
 											<v-col  v-if="infoObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												 <bit-date  :disabled="!canedit" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='infoObj.jd_ql.syq[0].qljsrq'></bit-date>
@@ -450,6 +458,15 @@ export default {
 				},{
 					text:'其他',
 					value:'其他'
+				}
+				],
+				fangshi:[{
+					text:'按时间',
+					value:'80011'
+				},
+				
+					{text:'按事件',
+					value:'80012'
 				}
 				],
 
@@ -795,6 +812,7 @@ export default {
 									this.infoObj.jd_ql.syq[0].sm =  this.yjnr 
 								}
 								this.$loading.show()
+								await this.$http.get(`/v2/business/change/ywbh/item?ywbh=${this.ywbh}&item=${this.infoObj.hd.ywxlxh}`)
                                 this.$api.saveData(this.infoObj).then((res) => {
 									this.$loading.hide()
 									this.$message.success('保存成功')
@@ -931,6 +949,7 @@ export default {
 				}
 			})
 			data.zjr = this.infoObj.zjr
+			
 			this.$api.saveData(data).then(async res=>{
 				this.$loading.show()
 				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})

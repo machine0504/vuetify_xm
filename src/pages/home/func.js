@@ -345,15 +345,12 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                     dwlb:"经纪企业"
                                                 }
                                             }
-                                          
                                             data.zjr.push(zjr)
                                             data.ywxh = 80020
-                                            data.hd.ywxlxh = '80010'
-                                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80010,optId:grInfo.grxh})
+                                            data.hd.ywxlxh = '80011'
+                                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
                                             await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
                                             Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
-                                         
-                                   
                             } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {

@@ -1,5 +1,5 @@
 <template>
-	<div class="page-list px-4 py-3" v-if="!isLoad">
+	<div class="page-list" v-if="!isLoad">
 		<!-- 提示信息 -->
 		<template>
 			<div class="tip-div" ref="tipDiv">
@@ -12,7 +12,7 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv" >
-				<div class="r" >
+				<div class="r" v-if="this.versionType.indexOf('重庆')<0">
 					<bit-input class="search-input" v-if='false' required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 					<bit-input class="search-input" v-if='false' required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					<!-- <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input> -->
@@ -22,11 +22,12 @@
 						搜索
 					</v-btn>
 				</div>
+				<qzhSearch v-if="this.versionType.indexOf('重庆')>=0" @qzhSearchClicj='searchClick'></qzhSearch>
 			</div>
 		</template>
 		<!-- 查询结果 -->
 		<template>
-			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
+			<div ref="resultDiv" class="result-div mt-1 mt-md-4 " v-pullLoading:[listLoad]="pullLoadingFn">
 				<v-data-table
 					class="bit-table"
 					:headers="headers"
@@ -104,9 +105,10 @@
 <script>
 import btn from '@/components/modules/btn';
 import { nameExit } from '@/pages/apply/name';
+import qzhSearch from '@/components/qzhSearch/qzhSearch'
 export default {
 	name: 'list_clf',
-	components: {btn},
+	components: {btn,qzhSearch},
 	data() {
 		return {
 			nameExit,
@@ -243,6 +245,7 @@ export default {
 				this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight+tipDivHeight+searchDivHeight+selectDivHeight+12}px)`;
 			},0)
 		},
+		
 		//获取表格数据
 		async getListDataFn(callback){
 			let url;
@@ -263,6 +266,10 @@ export default {
 				}
 			
 		},
+		searchClick(string){
+            this.searchData.djywzmzshm = string
+			this.searchFn()
+		},
 		//搜索
 		async searchFn(){
 			await document.activeElement.blur();
@@ -279,12 +286,11 @@ export default {
 		//申请业务
 		async goApplyFn(item){
 			this.$loading.show()
-			
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
 			//这里是调取老接口获取数据 拼装
 		    this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(res=>{
-				this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh).then(rest=>{
+				this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh).then(async rest=>{
                     let objt =  JSON.parse(rest).data
 					objt.ywbh = this.$route.query.ywbh
 					objt.jd_f =res.yd_f
@@ -331,11 +337,7 @@ export default {
 					    objt.jd_ql.syq[0].zjhm = this.grInfo.zjhm
 						objt.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
 					}
-					if(objt.hd.fangshi=='按时间'){
-                        objt.hd.ywxlxh = '80011'
-					}else{
-                        objt.hd.ywxlxh = '80012'
-					}
+					await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${objt.hd.ywxlxh}`)
 					this.$api.saveData(objt).then(async res=>{
 						this.$loading.show()
 						await this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)

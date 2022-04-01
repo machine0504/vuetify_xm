@@ -358,18 +358,15 @@
         <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 
         
-        <v-dialog v-model="jiesuan" max-width="90%">
+        <v-dialog v-model="jiesuan" max-width="99%">
 			<v-card v-if="jiesuan">
 				<v-card-title class="headline">
 					权证号校验
-					
 				</v-card-title>
 				<v-card-text >
-					<v-form  >
-						<v-card-text>
-							<text-area-auto-complete   label="请输入买方不动产权证号" v-model="qzh"  />
-						</v-card-text>
-					</v-form>
+					<div>
+                       <qzhSearch :anniu="'发起结算'"  @qzhSearchClicj='searchClick'></qzhSearch>
+                    </div>
 				</v-card-text>
 				<v-card-actions>
 					<!-- v-if="ywxh!=21418&&ywxh!=80039" -->
@@ -377,9 +374,6 @@
 					<v-btn  class='huituianniu'  color="#f54743" rounded
 					@click="jiesuan=false;qzh=''">
 						取消
-					</v-btn>
-					<v-btn class='tijiaoanniu' style='margin-left:30px'    rounded @click='jiesuanpost'>
-						确定
 					</v-btn>
 				</v-card-actions>
 			</v-card>
@@ -440,9 +434,10 @@ import upLoad from '@/components/uploads/zjdata';
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import {http_no_response} from '@/common/http'
-import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
+import qzhSearch from '@/components/qzhSearch/qzhSearch'
+
 export default {
-    components: { btn,upLoad,xuanfukuang,htyl, TextAreaAutoComplete},
+    components: { btn,upLoad,xuanfukuang,htyl,qzhSearch},
     name:'detail_clf_zijin',
     async mounted(){
         this.ywbh = this.$route.query.ywbh
@@ -548,6 +543,7 @@ export default {
         }
     },
     methods:{
+        searchClick(string){},
         //查询单位数据
         dwQuery(e){
             console.log(e)
@@ -1326,4 +1322,5 @@ export default {
 	color:#fff;
 	border-radius: 3px;
 }
+
 </style>
