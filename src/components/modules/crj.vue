@@ -9,9 +9,6 @@
 					</template>
 				</bit-title>
       </div>
-			<template v-if="data.jd_ql.syq.length == 0">
-				<div class="modules-content"></div>
-			</template>
 			<template>
 				<div class="modules-content" v-for="(crj, index) in data.tdcrj" :key="'index_tdcrj' + index">
 				  <v-card outlined>
