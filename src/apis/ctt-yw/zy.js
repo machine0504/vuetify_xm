@@ -114,6 +114,9 @@ export const zyyw_querylistBydwmc = (ywxh, zy, pageNo, pageSize, data = {}) => h
 //详细界面
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
+//详细界面
+export const zy_querySjlyByBdcdyh = (data) => http.post('/businesszy/zh1/querySjlyByBdcdyh', data)
+
 //资源删除
 export const zyBusinessDelete = (zy, ywbh) => http.post('/businesszy/' + zy + '/delBusinesszy', {
 	ywbh
