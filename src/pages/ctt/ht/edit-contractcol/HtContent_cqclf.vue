@@ -11,7 +11,7 @@
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									  <bit-select required label="成交方式" v-model="htnr.cjfs.ycsjz" :items="cjfs" :rules="formRules.NOEmpty" @change="cjfschange"></bit-select>
+									  <bit-select required label="成交方式" disabled v-model="htnr.cjfs.ycsjz" :items="cjfs" :rules="formRules.NOEmpty" @change="cjfschange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.cjfs.ycsjz=='经纪成交'">
 									  <bit-input required auto-grow label="居间服务合同编号" v-model="htnr.jjfwhtbh.ycsjz"></bit-input>
@@ -169,7 +169,7 @@
 										<div>1、因甲方责任导致的，乙方有权退房；乙方退房的，甲方应当自退房书面通知送达之日起<input type="text" v-model="htnr.jftftzsrq.ycsjz"/>日内退还乙方全部已付房价款，并向乙方支付已付房价款<input type="text" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；乙方不退房的，自本合同第七条约定的期限届满
 										次日起至实际办理申请日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfzffkbl.ycsjz" />的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起<input type="text" v-model="htnr.yftftzsrq.ycsjz" />日内退还乙方全部已付房价款，
 										乙方应当向甲方支付已付房价款<input type="text" v-model="htnr.yfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之<input type="text" v-model="htnr.yfzffkbl.ycsjz" />的违约金。</div>
-										<bit-input  auto-grow label="2、" v-model="htnr.zydjwyqkqt.ycsjz" placeholder="如选择第2种方式则请输入"></bit-input>
+										<div>2、其它约定:<input type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -220,6 +220,7 @@
 		data() {
 			return {
 				formRules,
+				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				cjfs:['自行成交','经纪成交'],
 				dyqk:['该房屋未设定抵押权','该房屋已设定抵押权'],
 				zlqk:['甲方未将该房屋出租','甲方已将该房屋出租：【乙方为该房屋承租人】【乙方已知晓该房屋已出租且承租人已放弃优先购买权】'],
@@ -256,6 +257,12 @@
 			// if(this.paramData){
 			// 	this.htnr.ywdy.ycsjz = this.paramData.houseArr[0].sfdy == "否" ? "无" : "有"
 			// }
+			if(this.grInfo.dqdwlb == "有房家庭"){
+				this.htnr.cjfs.ycsjz ='自行成交'
+				this.htnr.jjfwhtbh.ycsjz=''
+			}else if(this.grInfo.dqdwlb == "经纪企业"){
+				this.htnr.cjfs.ycsjz ='经纪成交'
+			}
 		},
 		methods: {
 			//房屋交付手续

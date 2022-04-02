@@ -76,6 +76,18 @@
 														<span>{{htBt.mc}}</span>
 													</v-btn>
 												</div>
+												<div v-if="(lc.hdmc==ht.jd) && ywmc.indexOf('幢') !=-1 && (lc.hdmc=='填写')">
+													<v-btn v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo"
+													 @click="goPdfViewFn(htBt.lj)">
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</div>
+												<div v-if="(lc.hdmc==ht.jd) && ywmc.indexOf('幢') !=-1 && (lc.hdmc=='审核')">
+													<v-btn v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo"
+													 @click="goPdfViewFn(htBt.lj)">
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</div>
 											</div>
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj" v-if="!lc.tips">{{lc.zt=='-1'?'退回申请':'业务进行中'}}</div>
