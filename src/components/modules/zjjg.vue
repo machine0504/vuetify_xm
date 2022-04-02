@@ -91,6 +91,16 @@
 											suffix="元"
 										></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="true"
+											label="利息金额" 
+											v-model="data.zjjg.lxje"
+											auto-grow 
+											uppercase
+											suffix="元"
+										></bit-input>
+									</v-col>
 								</template>
 								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
