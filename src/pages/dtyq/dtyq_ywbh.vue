@@ -795,7 +795,7 @@ export default {
                         })
                     }
                 })
-                if(zongjia/zongmianji - kaipan<=1&&zongjia/zongmianji - kaipan>=-1){
+                if(Math.round(zongjia/zongmianji) - kaipan<=1&&Math.round(zongjia/zongmianji) - kaipan>=-1){
                     resolve(true)
                 }else{
                     resolve(false)
@@ -1292,28 +1292,8 @@ export default {
                     Zxharr.push(item.zxh+'')
                 })
                 this.$loading.show()
-                this.$http.post('/file/get/picture/list',{projectNum: this.data.jd_f.zhlist[0].jsxmxh,zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
-                    this.xiangguanfujian = []
-                    //将相同文件类型的文件链接进行合并展示
-                    res.total.forEach(item=>{
-                        let tianjia = true
-                        if(this.xiangguanfujian.length>0){
-                        this.xiangguanfujian.forEach(img=>{
-                            if(img.wjmc==item.wjmc){
-                            img.uploadList = [...img.uploadList,...item.uploadList]
-                            tianjia = false
-                            }
-                        })
-                        if(tianjia){
-                            this.xiangguanfujian.push(JSON.parse(JSON.stringify(item)))
-                        }
-                        }else{
-                            this.xiangguanfujian.push(item)
-                        }
-                    })
-                    this.xiangguanfujian =  this.xiangguanfujian.filter(file=>{
-                        return  file.uploadList.length && file.uploadList.length>0
-                    })
+                this.$http.post('/file/file/relate/adjuncts',{ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
+                    this.xiangguanfujian = res.data
                     if (callback) {
                         callback();
                     }
