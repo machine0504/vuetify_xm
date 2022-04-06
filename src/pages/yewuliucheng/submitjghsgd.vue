@@ -208,16 +208,17 @@ export default {
           
             //this.inputfirst = this.inputfirst.replace(/(^\s*)|(\s*$)/g, "")
             //this.inputsecond =  this.inputsecond.replace(/(^\s*)|(\s*$)/g, "")
+            if(this.huishang=='未通过'&&(this.cjjg==''||this.cjjg==null||this.cjjg==undefined)){
+                this.$message.error('请将议定价格填写完整')
+                return false
+            }
             if(this.inputfirst==''||this.inputfirst==null||this.inputfirst==undefined||
                this.inputsecond==''||this.inputsecond==null||this.inputsecond==undefined
             ){
                 this.$message.error('请将意见内容填写完整')
                 return false
             }
-            if(this.cjjg==''||this.cjjg==null||this.cjjg==undefined){
-                this.$message.error('请将议定价格填写完整')
-                return false
-            }
+            
             if(this.htsxrq==''||this.htsxrq==null||this.htsxrq==undefined){
                 this.$message.error('请旋转会商日期')
                 return false

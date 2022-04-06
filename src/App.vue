@@ -347,7 +347,6 @@ export default {
 		},
 		homeselect(data){
 			this.homedata=data
-			console.log(this.homedata)
 		},
 		dqselect(data,data1){
 			this.dqjs=data

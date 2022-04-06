@@ -6,7 +6,7 @@
 				<bit-title v-if="!notitle" :title="title"></bit-title>
 				<!-- <span  class="tip-span" style="color:#B71C1C">主动放弃资金托管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金托管。</span> -->
 			</div>
-			<v-btn v-if="zjjgxz" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+			<v-btn v-if="zjjgxz&&versionType.indexOf('重庆')<0" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
 				预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金托管</div>
@@ -86,6 +86,16 @@
 											:disabled="true"
 											label="托管子账号余额" 
 											v-model="data.zjjg.zzhye"
+											auto-grow 
+											uppercase
+											suffix="元"
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="true"
+											label="利息金额" 
+											v-model="data.zjjg.lxje"
 											auto-grow 
 											uppercase
 											suffix="元"
@@ -511,13 +521,15 @@ export default {
 						uuid:this.$bit.uuid()
 						}
 						this.externalDevices.cardOCR(params).then(res=>{
-							console.log('返回的数据:',res)
+							console.log('返回的数据1:',res)
 							if(type=='yd'){
 								this.data.zjjg.ydzhxx.khyh=res.value.bank
 								this.data.zjjg.ydzhxx.yhzh=res.value.number
+								this.$forceUpdate()
 							}else{
 								this.data.zjjg.jdzhxx.khyh=res.value.bank
 								this.data.zjjg.jdzhxx.yhzh=res.value.number
+								this.$forceUpdate()
 							}
 						}).catch(err=>{
 							this.$message.error(err);

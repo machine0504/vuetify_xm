@@ -7,7 +7,7 @@
 					<bit-title :title="title">
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
-							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1">
+							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
 								<v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
 							</template>
 							<template v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
@@ -1072,7 +1072,7 @@ export default {
 						zjhm: gr.zjhm,
 						zjlb: gr.zjlb,
 					},
-					name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+					name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 					uuid: this.$bit.uuid(),
 					};
 					await this.externalDevices.signature(params).then(async (res1) => {
@@ -1252,6 +1252,10 @@ export default {
 			//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
 			if(this.forceNoChange){
 				return false
+			}
+			//重庆只要传入changeInfo 为true就能修改
+			if(this.changeInfo){
+				return true
 			}
 			
 			if(this.data.hd.type=='revoke'){

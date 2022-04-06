@@ -64,11 +64,11 @@ export default [{
     name: 'list',
     component: () => import('../pages/resource/list'), 
 },
-// {
-//     path: '/apitest',
-//     name: 'apiname',
-//     component: () => import('../pages/home/apitest'), 
-// },
+{
+    path: '/apitest',
+    name: 'apiname',
+    component: () => import('../pages/home/apitest'), 
+},
 {
     path: '/previewimg',
     name: 'previewimg',

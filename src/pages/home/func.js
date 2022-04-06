@@ -304,7 +304,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
-                            }else if(sunItem.llywmc.indexOf('(买卖)更内容')!=-1){
+                            }else if(sunItem.llywmc.indexOf('买卖更内容')!=-1){
                                 Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:80290})
                             }else if(sunItem.llywmc.indexOf('房源发布注销')!=-1){
                                 Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:80044})
@@ -345,15 +345,12 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                     dwlb:"经纪企业"
                                                 }
                                             }
-                                          
                                             data.zjr.push(zjr)
                                             data.ywxh = 80020
-                                            data.hd.ywxlxh = '80010'
-                                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80010,optId:grInfo.grxh})
+                                            data.hd.ywxlxh = '80011'
+                                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
                                             await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
                                             Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
-                                         
-                                   
                             } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {

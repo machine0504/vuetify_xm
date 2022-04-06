@@ -326,7 +326,7 @@ export let queryInfo =(data,listdata)=>{
                         })
                         fz.ziduanList.forEach(zd=>{
                             if(zd.zdzwmc=='开盘均价'){
-                                zd.modelVal = jiage 
+                                zd.modelVal = parseInt(jiage)  
                             }
                         })
                         

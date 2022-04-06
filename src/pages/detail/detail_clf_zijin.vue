@@ -358,18 +358,15 @@
         <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 
         
-        <v-dialog v-model="jiesuan" max-width="90%">
+        <v-dialog v-model="jiesuan" max-width="99%">
 			<v-card v-if="jiesuan">
 				<v-card-title class="headline">
 					权证号校验
-					
 				</v-card-title>
 				<v-card-text >
-					<v-form  >
-						<v-card-text>
-							<text-area-auto-complete   label="请输入买方不动产权证号" v-model="qzh"  />
-						</v-card-text>
-					</v-form>
+					<div>
+                       <qzhSearch ref='qzhSearch' :showNew='false'  @qzhSearchClicj='searchClick' :date="'2022'" :showbtn='false'  :anniu="'发起结算'"  ></qzhSearch>
+                    </div>
 				</v-card-text>
 				<v-card-actions>
 					<!-- v-if="ywxh!=21418&&ywxh!=80039" -->
@@ -378,7 +375,8 @@
 					@click="jiesuan=false;qzh=''">
 						取消
 					</v-btn>
-					<v-btn class='tijiaoanniu' style='margin-left:30px'    rounded @click='jiesuanpost'>
+                    <v-btn  class='tijiaoanniu'  color="#f54743" rounded
+					@click="jiesuanclick">
 						确定
 					</v-btn>
 				</v-card-actions>
@@ -440,9 +438,10 @@ import upLoad from '@/components/uploads/zjdata';
 import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import {http_no_response} from '@/common/http'
-import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
+import qzhSearch from '@/components/qzhSearch/qzhSearch'
+
 export default {
-    components: { btn,upLoad,xuanfukuang,htyl, TextAreaAutoComplete},
+    components: { btn,upLoad,xuanfukuang,htyl,qzhSearch},
     name:'detail_clf_zijin',
     async mounted(){
         this.ywbh = this.$route.query.ywbh
@@ -548,6 +547,7 @@ export default {
         }
     },
     methods:{
+        
         //查询单位数据
         dwQuery(e){
             console.log(e)
@@ -707,6 +707,13 @@ export default {
                        
                 }
             })
+        },
+        searchClick(string){
+            this.qzh = string
+            this.jiesuanpost()
+        },
+        jiesuanclick(){
+            this.$refs.qzhSearch.serach()
         },
         btnTypeFn(){
             //如果电子签名签章已经开始就不允许修改内容
@@ -1326,4 +1333,5 @@ export default {
 	color:#fff;
 	border-radius: 3px;
 }
+
 </style>

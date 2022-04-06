@@ -85,7 +85,7 @@
 					<span>销售方式</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_xiaoshou" key="tab_xiaoshou">
-                    <cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+                    <cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :isPassZxh='isPassZxh' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
                 </v-tab-item>
 
                 <v-tab  href="#tab_diya"  key="tab_diya" title="抵押情况">
@@ -290,6 +290,7 @@ export default {
 			daixiaofujian:{},
 
 			jiagehuishangzhuang:[],
+			isPassZxh:[],
 
 
 			jiagehuishangcailiao:{},
@@ -335,7 +336,6 @@ export default {
 		}catch(e){
             
 		}
-        
         // await this.getYwdy()
         // await this.getDanwei()
         await Promise.all([this.getYwdy(),this.getDanwei()])
@@ -1002,28 +1002,9 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/get/picture/list',{ projectNum: this.ywData.jd_f.zhlist[0].jsxmxh,zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
+				this.$http.post('/file/file/relate/adjuncts',{ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
-					//将相同文件类型的文件链接进行合并展示
-					res.total.forEach(item=>{
-						let tianjia = true
-						if(this.xiangguanfile.length>0){
-						this.xiangguanfile.forEach(img=>{
-							if(img.wjmc==item.wjmc){
-								img.uploadList = [...img.uploadList,...item.uploadList]
-								tianjia = false
-							}
-						})
-						if(tianjia){
-							this.xiangguanfile.push(JSON.parse(JSON.stringify(item)))
-						}
-						}else{
-							this.xiangguanfile.push(item)
-						}
-					})
-					this.xiangguanfile =  this.xiangguanfile.filter(file=>{
-                        return  file.uploadList.length && file.uploadList.length>0
-                    })
+				    this.xiangguanfujian = res.data
 				})
 			}
 		},
@@ -1032,60 +1013,24 @@ export default {
         async getjghsfujian(){
             let zhxarr = []
 			this.jiagehuishangzhuang = []
-			//如果有幢的价格会商没有做则不筛掉附件
-			let shifoujiagehuishang = false
+			this.isPassZxh = []
+		
 			this.ywData.jd_f.zhlist.forEach(item=>{
 				zhxarr.push(item.zxh+'')
 			})
-
-			for(let i = 0;i<zhxarr.length;i++){
-                let zhuanghao = []
-				zhuanghao.push(zhxarr[i])
-				let filearr =  await this.jghsfujian(zhuanghao)
-                let fileimg = []
-				let wenjianxianshi = false
-				filearr.total.forEach(item=>{
-					let tianjia = true
-					if(fileimg.length>0){
-					fileimg.forEach(img=>{
-						if(img.wjmc==item.wjmc){
-							img.uploadList = [...img.uploadList,...item.uploadList]
-							tianjia = false
-						}
-					})
-					if(tianjia){
-						fileimg.push(JSON.parse(JSON.stringify(item)))
+            this.$http.post('/validate/validate/is/complete/pass',[...zhxarr]).then(res=>{
+				for(let i in res){
+					if(res[i].isComplete){
+						this.jiagehuishangzhuang.push(i)
 					}
-					}else{
-						fileimg.push(item)
+					if(res[i].isPass){
+						this.isPassZxh.push(i)
 					}
-				})
-				fileimg.forEach(file=>{
-					if(file.wjmc=='重庆市房地产交易中心价格备案表'){
-                       if(file.uploadList.length>0){
-						   //有价格会商的证明材料
-						   wenjianxianshi = true
-						   this.jiagehuishangzhuang.push(zhxarr[i])
-					   }
-					}
-				})
-				//当有幢没有价格会商材料时
-				if(!wenjianxianshi){
-					shifoujiagehuishang = true
 				}
-			}
-			
-			if(!shifoujiagehuishang){
-				this.zjlbData = this.zjlbData.filter(file=>{return file.wjmc!='价格会商结果证明材料'})
-			}
-		},
-        async jghsfujian(zxh){
-			return new Promise((reslove,reject)=>{
-                 this.$http.post('/file/get/picture/list',{projectNum: this.ywData.jd_f.zhlist[0].jsxmxh,zxhList:[...zxh],ywbh:this.$route.query.ywbh}).then(res=>{
-					 reslove(res)
-				 })
 			})
+			
 		},
+     
 
         //获取单位信息
         getDanwei(){
