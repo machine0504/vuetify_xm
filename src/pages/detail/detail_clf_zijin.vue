@@ -724,10 +724,12 @@ export default {
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
                 //如果是变更且未开始电子签名签章任务
                 if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist&&this.needQianZi){
+                    this.canEdit = true;
                     this.changgebtnTypeFn()
                     return false
                 }
                 if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.needQianZi&&this.acceptObj.yjnr!='1'){
+                    this.canEdit = true;
                     this.changgebtnTypeFn()
                     return false
                 }
