@@ -1253,6 +1253,10 @@ export default {
 			if(this.forceNoChange){
 				return false
 			}
+			//重庆只要传入changeInfo 为true就能修改
+			if(this.changeInfo){
+				return true
+			}
 			
 			if(this.data.hd.type=='revoke'){
 				return false;

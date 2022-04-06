@@ -795,9 +795,6 @@ export default {
                         })
                     }
                 })
-                console.log(zongjia)
-                console.log(zongmianji)
-                console.log(zongjia/zongmianji - kaipan)
                 if(zongjia/zongmianji - kaipan<=1&&zongjia/zongmianji - kaipan>=-1){
                     resolve(true)
                 }else{
@@ -1006,7 +1003,6 @@ export default {
                                 }else{
                                     zd.modelVal = parseInt(jiage) 
                                 }
-                                
                                 this.$forceUpdate();
                                 })
                             }
