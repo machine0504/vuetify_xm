@@ -195,9 +195,20 @@
 			async getDwfrInfo(ywbh) {
 				await this.$http.get( `/get/legalRepresentative/info?ywbh=${ywbh}`).then(res=>{
 					if(res){
-						this.bussinfoItems[0].grzjhm = res.id;
-						this.bussinfoItems[0].grqch = res.name;
-						this.bussinfoItems[0].grlxdh = res.telephone;
+						for(let i = 0; res.length > i; i++){
+							if(res[i].type=='法定代表人'){
+								this.bussinfoItems[0].grzjhm = res[i].id;
+								this.bussinfoItems[0].grqch = res[i].name;
+								this.bussinfoItems[0].grlxdh = res[i].telephone;
+								
+							}
+							if(res[i].type=='委托代理人'){
+								this.bussinfoItems[0].dlrzjhm = res[i].id;
+								this.bussinfoItems[0].dlrqch = res[i].name;
+								this.bussinfoItems[0].dlrlxdh = res[i].telephone;
+								
+							}
+						}
 					}
 				})
 			},
@@ -318,18 +329,26 @@
 			
 			//保存单位法人代表
 			async saveDwfrInfo() {
-				let postData = {
+				let postData_fr = {
 				    id: this.bussinfoItems[0].grzjhm,
 				    name: this.bussinfoItems[0].grqch,
 				    telephone: this.bussinfoItems[0].grlxdh,
-					ywbh: this.yw_obj.ywbh
+					ywbh: this.yw_obj.ywbh,
+					type: "法定代表人"
 				}
+				let postData_dl = {
+				    id: this.bussinfoItems[0].dlrzjhm,
+				    name: this.bussinfoItems[0].dlrqch,
+				    telephone: this.bussinfoItems[0].dlrlxdh,
+					ywbh: this.yw_obj.ywbh,
+					type: "委托代理人"
+				}
+				let postData = [];
+				postData.push(postData_fr);
+				postData.push(postData_dl);
 				await this.$http.post("/save/legalRepresentative/info", postData).then(async res => {
 					if(res){
 						console.log("保存单位法人代表res",res);
-						this.bussinfoItems[0].grzjhm = res.id;
-						this.bussinfoItems[0].grqch = res.name;
-						this.bussinfoItems[0].grlxdh = res.telephone;
 					}
 					this.$loading.hide();
 					}).catch(async err => {

@@ -64,6 +64,18 @@
 			<bit-input required label="法人联系电话" v-model="dw.grlxdh" :rules="validateRules.NOEmpty"
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
+		<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input required label="委托代理人姓名" v-model="dw.dlrqch" :rules="validateRules.nameRules"
+			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+		</v-col>
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input required label="委托代理人证件号码" v-model="dw.dlrzjhm" :rules="validateRules.NOEmpty"
+			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+		</v-col>
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input required label="委托代理人联系电话" v-model="dw.dlrlxdh" :rules="validateRules.NOEmpty"
+			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+		</v-col>
 		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
 		</v-col>
@@ -150,6 +162,7 @@
 				dia:{
 					text:false
 				},
+				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 				dwlb:[],
 			}
@@ -162,6 +175,9 @@
 					this.$set(this.dw,'grzjhm',this.dw.grzjhm);
 					this.$set(this.dw,'grqch',this.dw.grqch);
 					this.$set(this.dw,'grlxdh',this.dw.grlxdh);
+					this.$set(this.dw,'dlrzjhm',this.dw.dlrzjhm);
+					this.$set(this.dw,'dlrqch',this.dw.dlrqch);
+					this.$set(this.dw,'dlrlxdh',this.dw.dlrlxdh);
 				}
 			}
 		},
@@ -180,8 +196,12 @@
 			}else{
 				this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
 			}
-            
-			
+			console.log('单位类型=====',this.grInfo);
+			if(this.grInfo){
+				this.dw.dlrzjhm =this.grInfo.zjhm;
+				this.dw.dlrqch = this.grInfo.grqch;
+				this.dw.dlrlxdh = this.grInfo.lxdh;
+			}		
 
 		},
 		methods: {
