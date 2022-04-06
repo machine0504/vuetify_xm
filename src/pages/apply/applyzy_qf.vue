@@ -1478,7 +1478,7 @@ export default {
 								
 							}
 						}
-					}else if(this.confirmData.isYD=='是'&&this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb!='开发企业'&&(this.confirmData.jdQlrLen==0||this.confirmData.jd_hasty!='是')){
+					}else if(this.confirmData.isYD=='是'&&(this.confirmData.jdQlrLen==0||this.confirmData.jd_hasty!='是')){
 						console.log('9')
 						this.btnType = {
 							tip: `请确认以上信息,如实无误!`,
