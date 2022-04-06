@@ -15,70 +15,79 @@ export default {
     };
   },
   async created() {
-    if (this.$route.query.ywbh && this.$route.query.ywxh) {
-      await this.getYwdyFn(this.ywxh);
-      await this.getMoudls(this.ywbh);
-      await this.$bit
-        .bitFaceSignUpload(this.ywbh, this.ywdy.hddy)
-        .then(async (res1) => {
-          await this.$loading.hide();
-          await this.$confirm("签名成功!", [
-            {
-              text: "知道了",
-              onPress: async () => {
-                //签字确认
-                if (this.$route.query.signType == 0) {
-                  // if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1){
-                  //   this.$router.replace('/index')
-                  // }else{
-                  await this.$bit
-                    .ywConfirm(this.ywbh, JSON.parse(this.$route.query.grType))
-                    .then(async (res4) => {
-                      this.$router.replace("/index");
-                    });
-                }
-                // }
-                //提交管理部门
-                else if (this.$route.query.signType == 1) {
-                  if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('现房买卖')!=-1){
-                    await updateContractContentTb(this.ywbh)
+    if(this.grInfo.zjhm==JSON.parse(this.$route.query.grInfo).zjhm&&this.grInfo.grqch==JSON.parse(this.$route.query.grInfo).grqch){
+      if (this.$route.query.ywbh && this.$route.query.ywxh) {
+        await this.getYwdyFn(this.ywxh);
+        await this.getMoudls(this.ywbh);
+        await this.$bit
+          .bitFaceSignUpload(this.ywbh, this.ywdy.hddy)
+          .then(async (res1) => {
+            await this.$loading.hide();
+            await this.$confirm("签名成功!", [
+              {
+                text: "知道了",
+                onPress: async () => {
+                  //签字确认
+                  if (this.$route.query.signType == 0) {
+                    // if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1){
+                    //   this.$router.replace('/index')
+                    // }else{
+                    await this.$bit
+                      .ywConfirm(this.ywbh, JSON.parse(this.$route.query.grType))
+                      .then(async (res4) => {
+                        this.$router.replace("/index");
+                      });
                   }
-                  await this.$loading.show();
-                  await this.$bit
-                    .submitFn(
-                      this.modulesData,
-                      this.ywxh,
-                      this.ywbh,
-                      this.ywdy.hddy
-                    )
-                    .then(async (res4) => {
-                      await this.$loading.hide();
-                      await this.$confirm("提交成功!", [
-                        {
-                          text: "知道了",
-                          onPress: async () => {
-                            await this.$bit.router.replace("/list_lsjl");
+                  // }
+                  //提交管理部门
+                  else if (this.$route.query.signType == 1) {
+                    if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('现房买卖')!=-1){
+                      await updateContractContentTb(this.ywbh)
+                    }
+                    await this.$loading.show();
+                    await this.$bit
+                      .submitFn(
+                        this.modulesData,
+                        this.ywxh,
+                        this.ywbh,
+                        this.ywdy.hddy
+                      )
+                      .then(async (res4) => {
+                        await this.$loading.hide();
+                        await this.$confirm("提交成功!", [
+                          {
+                            text: "知道了",
+                            onPress: async () => {
+                              await this.$bit.router.replace("/list_lsjl");
+                            },
                           },
-                        },
-                      ]);
-                    });
-                }
-                //工作人员办理
-                else if (this.$route.query.signType == 2) {
-                  this.$router.replace("/index");
-                }
+                        ]);
+                      });
+                  }
+                  //工作人员办理
+                  else if (this.$route.query.signType == 2) {
+                    this.$router.replace("/index");
+                  }
+                },
               },
-            },
-          ]);
-        });
-    } else {
-      this.$confirm(
-        "参数不全.014MDX"[
-          {
-            text: "知道啦",
-          }
-        ]
-      );
+            ]);
+          });
+      } else {
+        this.$confirm(
+          "参数不全.014MDX"[
+            {
+              text: "知道啦",
+            }
+          ]
+        );
+      }
+    }else{
+      this.$confirm('您不是业务办理人,无权扫码!',[{
+        text:'知道了',
+        onPress:()=>{
+          this.$router.push('/index')
+        }
+      }])
     }
   },
   methods: {
