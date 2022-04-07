@@ -273,6 +273,16 @@
                                     suffix="元"
                                 ></bit-input>
                             </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    disabled
+                                    label="利息金额" 
+                                    v-model="data.zjjg.lxje"
+                                    auto-grow 
+                                    uppercase
+                                    suffix="元"
+                                ></bit-input>
+                            </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                              </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -724,10 +734,12 @@ export default {
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
                 //如果是变更且未开始电子签名签章任务
                 if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist&&this.needQianZi){
+                    this.canEdit = true;
                     this.changgebtnTypeFn()
                     return false
                 }
                 if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.needQianZi&&this.acceptObj.yjnr!='1'){
+                    this.canEdit = true;
                     this.changgebtnTypeFn()
                     return false
                 }
