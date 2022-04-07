@@ -2566,37 +2566,38 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 					tdhzjgcfFn( modulesData, hddy, async ( ) => {
 						//业务编号不存在时 未生成业务
 						//抵押 生成债务人
-						if ( hddy.llywmc.indexOf( '存量房' ) != -1 && hddy.hdczqllb == '抵押权' ) {
-							let hasZwr = false;
-							modulesData.yd_gr.forEach( yd => {
-								if ( yd.grlb.indexOf( '债务人' ) != -1 ) {
-									hasZwr = true;
-								}
-							} )
-							if ( !hasZwr ) {
-								console.log( '抵押 生成债务人' )
-								modulesData.yd_gr.forEach( yd => {
-									if ( yd.qllb == '抵押权' && yd.grlb.indexOf( '抵押人' ) != -1 ) {
-										modulesData.yd_gr.push( {
-											qllb: '',
-											grlb: '债务人',
-											js: '债务人',
-											grqch: yd.grqch,
-											zjlb: yd.zjlb,
-											zjhm: yd.zjhm,
-											lxdh: yd.lxdh,
-											hj: yd.hj,
-											wxno: yd.wxno,
-											dz: yd.dz,
-											mz: yd.mz,
-											gj: yd.gj,
-											sshy: yd.sshy,
-											fzjg: yd.fzjg,
-										} );
-									}
-								} )
-							}
-						}
+						//20220407 胜哥后台已自动生成债务人 前端不再生成
+						// if ( hddy.llywmc.indexOf( '存量房' ) != -1 && hddy.hdczqllb == '抵押权' ) {
+						// 	let hasZwr = false;
+						// 	modulesData.yd_gr.forEach( yd => {
+						// 		if ( yd.grlb.indexOf( '债务人' ) != -1 ) {
+						// 			hasZwr = true;
+						// 		}
+						// 	} )
+						// 	if ( !hasZwr ) {
+						// 		console.log( '抵押 生成债务人' )
+						// 		modulesData.yd_gr.forEach( yd => {
+						// 			if ( yd.qllb == '抵押权' && yd.grlb.indexOf( '抵押人' ) != -1 ) {
+						// 				modulesData.yd_gr.push( {
+						// 					qllb: '',
+						// 					grlb: '债务人',
+						// 					js: '债务人',
+						// 					grqch: yd.grqch,
+						// 					zjlb: yd.zjlb,
+						// 					zjhm: yd.zjhm,
+						// 					lxdh: yd.lxdh,
+						// 					hj: yd.hj,
+						// 					wxno: yd.wxno,
+						// 					dz: yd.dz,
+						// 					mz: yd.mz,
+						// 					gj: yd.gj,
+						// 					sshy: yd.sshy,
+						// 					fzjg: yd.fzjg,
+						// 				} );
+						// 			}
+						// 		} )
+						// 	}
+						// }
 						//保存
 						await Vue.prototype.$api.saveData( modulesData ).then( res => {
 							resolve( res );
@@ -2849,7 +2850,7 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 
 //业务提交流程  &&window.baseConfig.lb=='II测试服务器'
 //20220406 新增提交节流 避免二次提交
-const throttleMark = 0;
+let throttleMark = 0;
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
