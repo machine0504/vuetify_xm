@@ -619,7 +619,7 @@ export default {
     },
     getlpb() {
       console.log(this.queryData)
-      this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
+      this.$http.post("/businesslpb/getlpb", {...this.queryData,grqch:this.queryData.grqch?this.queryData.grqch:this.queryData.dwqch}).then(res => {
         console.log("getlpb=====");
         console.log(res);
 				this.allCount = 0;
