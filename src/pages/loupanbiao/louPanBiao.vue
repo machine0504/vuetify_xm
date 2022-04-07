@@ -9,7 +9,7 @@
     </div>
 		<!-- 模式选择 -->
 		<div class="model-div" ref="modelDiv">
-			<template v-if="hddyData.llywmc=='商品期房限制备案/登记新建'||hddyData.llywmc=='商品期房限制备案/登记注销'">
+			<template v-if="hddyData.llywmc=='商品期房限制备案/登记新建'||hddyData.llywmc=='商品期房限制备案/登记注销'||hddyData.llywmc.indexOf('期房抵押')!=-1">
 				<div style="display: flex;justify-content: flex-end;align-items: center;padding: 1px 16px;">
 					<v-btn v-if="isCheckMore&&canCheckArr.length==checkedArr.length" @click="cancelAllCheckFn" small color="primary" dark style="min-width: 60px;height: 30px;line-height: 35px;font-size: 14px;margin-bottom: 6px;margin-left: 10px;"> 取消全选 </v-btn>
 					<v-btn v-if="isCheckMore&&canCheckArr.length!=checkedArr.length" @click="allCheckFn" small color="primary" dark style="min-width: 60px;height: 30px;line-height: 35px;font-size: 14px;margin-bottom: 6px;margin-left: 10px;"> 全选 </v-btn>
@@ -1040,11 +1040,13 @@ export default {
 					btns:[{
 						str:'申请',
 						fn:async()=>{
-							//目前 只有限制有多选
+							//多选
 							if(this.ywdy.hddy.sjywmc.indexOf('注销') != -1){
 								await this.createZXYWFn();
 							}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 								await this.createXZYWFn();
+							}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+								await this.createDYYWFn();
 							}
 						}
 					}]
@@ -1180,7 +1182,7 @@ export default {
 				await this.$message.warning('请先选择房屋!')
 			}
 		},
-		////限制生成业务
+		//限制生成业务
 		async createXZYWFn(){
 			//多房生成业务
 			//取第一个去查相关信息
@@ -1220,7 +1222,49 @@ export default {
 			}else{
 				await this.$message.warning('请先选择房屋!')
 			}
-		}
+		},
+		//抵押生成业务
+		async createDYYWFn(){
+			//多房生成业务
+			//取第一个去查相关信息
+			if(this.checkedArr.length>0){
+				await this.$loading.show();
+				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+				let url;
+				if(this.checkedArr[0].ywxl&&(this.checkedArr[0].ywxl.indexOf('已认购')!=-1||this.checkedArr[0].ywxl.indexOf('已网签')!=-1||this.checkedArr[0].ywxl.indexOf('已备案')!=-1)){
+					//半路上车
+					url = '/businesslpb/getblscqyxx';
+				}else{
+					url= '/businesslpb/getHouseDetail';
+				}
+				await this.$http.post(url,data,{bitload:false}).then(async res=>{
+					let indexModulesData = await this.$bit.modulesDataFn(res);
+					indexModulesData.ywxh = this.ywxh;
+					indexModulesData.businessinfo.wqxtywzt = this.checkedArr[0].ywxl?this.checkedArr[0].ywxl:'';
+					if(this.paramData.ywxlxh){
+						indexModulesData.hd.ywxlxh = this.paramData.ywxlxh;
+						indexModulesData.hd.ywxlxhAbled = false;
+					}else{
+						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+					}
+					indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
+					// indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
+					// indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
+					//加入多个房子
+					indexModulesData.yd_f.zhlist[0].hlist = this.checkedArr;
+					//初始化快递信息
+					indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+					//生成业务
+					await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res=>{
+						await this.$loading.hide();
+						await this.$message.success('业务创建成功!');
+						await this.$bit.router.replace('/detail_qf',{ywbh:res,ywxh:this.ywxh});
+					})
+				})
+			}else{
+				await this.$message.warning('请先选择房屋!')
+			}
+		},
   }
 };
 </script>
