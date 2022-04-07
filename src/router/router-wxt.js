@@ -275,6 +275,13 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/list_dacx',
+		name: 'list_dacx',
+		component: () => import('@/pages/list/list_dacx'),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_clf',
 		name: 'list_clf',
 		component: () => import('@/pages/list/list_clf'),

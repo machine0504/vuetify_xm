@@ -27,7 +27,7 @@
 			</v-form>
 		</template>
 		<!-- 变更上传资料 -->
-		<template v-if="true">
+		<template v-if="versionType.indexOf('邢台')!=-1">
 			<template v-if="true">
 				<template>
 					<div class="bit-title">
@@ -64,6 +64,7 @@
 		components: { upLoad },
 		data() {
 			return {
+				versionType: window.baseConfig.versionType,
 				is_show_btn: false,
 				oldItems: [], //变更前
 				newItems: [], //变更后
