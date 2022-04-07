@@ -16,7 +16,7 @@
 									<bit-select auto-grow :noDefault='true' :items='yewuleibie'   :clearable="true"  item-text="text" item-value="text" label="业务类型" v-model="hddyxh" ></bit-select>
 								</v-col>
 								<v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
-									<v-autocomplete item-text="key" item-value="value" v-model="llywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
+									<v-autocomplete item-text="key" item-value="key" v-model="sjywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
 								</v-col>
 							</v-row>
 						</template>
@@ -100,10 +100,6 @@
 
 <script>
 	import validateRules from '@/common/validate-rules'
-	
-	
-
-    
 	export default {
         name:'queryListInfo',
 		components: {
@@ -164,6 +160,7 @@
 			ssqx:"",
             llywmcArr:[],
 			llywmc:"",
+			sjywmc:"",
 			pagetotel:0,
 			pageInfoIndex:0,
 			showLIstMore:false,
@@ -181,13 +178,9 @@
 						key :i,
 						value:keyobj[i]
 					}
-					 
 					this.llywmcArr.push(obj)
 				}
-				
-				console.log(this.llywmcArr)
 			})
-			
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
             
 			try{
@@ -199,7 +192,6 @@
 			}
 			//这里取重庆的区县代码
 			try{
-				
                 let allxzqh = JSON.parse(localStorage.getItem('allXZQH'))
 				allxzqh.forEach(item=>{
 					if(this.isChongQing){
@@ -215,7 +207,6 @@
 							})
 						}
 					}
-					
 				})
 			}catch(e){
 				this.chongqingqx = []
@@ -230,7 +221,6 @@
 		methods: {
             //搜索时点击的方法
             searchDataFn(){
-				
                 this.$loading.show()
 				let hdmc = ''
 				let ywxh = ''
@@ -253,11 +243,11 @@
                 let obj = {}
 				if(this.isChongQing){
                    obj = {
-					   llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
+					   sjywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
 				   }
 				}else{
 					obj = {
-					   llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
+					   sjywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
 				   }
 				}
 				
@@ -294,11 +284,11 @@
 					let obj = {}
 					if(this.isChongQing){
 						obj = {
-							llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
+							sjywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
 						}
 					}else{
 						obj = {
-							llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
+							sjywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
 						}
 					}
                     this.$http.post('/bms/search/pageSearchYwStatus',{...obj}).then(res=>{
@@ -325,7 +315,7 @@
 				this.zt = 0
 				this.hddyxh  = null
 				this.ssqx  = null
-                this.llywmc = ''
+                this.sjywmc = ''
                 let esobj = {
                     currPageNo : 1,
 				    pageSize : 20,
