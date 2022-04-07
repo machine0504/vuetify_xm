@@ -29,9 +29,16 @@
                   </v-col>
                 </template>
                 <template v-else>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-                  </v-col>
+									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1&&ywdy.hddy.hdczqllb=='抵押权'">
+									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									    <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+									  </v-col>
+									</template>
+									<template v-else>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										  <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+										</v-col>
+									</template> 
                 </template>
               </template>
               <!-- 拆迁安置 -->
