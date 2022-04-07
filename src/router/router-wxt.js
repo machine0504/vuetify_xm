@@ -275,7 +275,7 @@ export default [
 			auth: true
 		}
 	}, {
-		path: '/list_dacx',
+		path: '/list_staff_dacx',
 		name: 'list_dacx',
 		component: () => import('@/pages/list/list_dacx'),
 		meta: {
