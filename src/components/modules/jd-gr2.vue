@@ -254,77 +254,97 @@
 													<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
 												</template>
 											</template>
-											<!-- 经办人 -->
-											<template v-if="gr.grlb.indexOf('代理')!=-1">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select 
-														:disabled="!canEdit()&&+gr.sfyx!=1"
-														required 
-														auto-grow 
-														label="角色" 
-														v-model="gr.grlb" 
-														:items="(isStaff=='是'||isAgent=='是')?allOpts:dllbOpts"
-														itemValue="dicKey" 
-														itemText="dicValue"
-														:rules="formRules.NOEmpty"
-													></bit-select>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input 
-														:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel"
-														required 
-														auto-grow 
-														label="代理人全称" 
-														v-model="gr.grqch"
-													></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select
-														:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel"
-														noDefault
-														required 
-														auto-grow 
-														label="证件名称" 
-														v-model="gr.zjlb" 
-														:items="tempSelectList.zjzl_ty" 
-														itemValue="dickey" 
-														itemText="dicvalue" 
-														:rules="formRules.NOEmpty"
-													></bit-select>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input 
-													:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel" 
-													required 
-													auto-grow 
-													label="证件号码" 
-													v-model="gr.zjhm"
-													:rules="(gr.zjlb=='居民身份证')?[...formRules.NOEmpty,...formRules.IDRules]:formRules.NOEmpty"
-													></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input 
-														:disabled="!canEdit()&&+gr.sfyx!=1"
-														required 
-														auto-grow 
-														label="电话号码" 
-														v-model="gr.lxdh"
-													></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input 
-														:disabled="!canEdit()&&+gr.sfyx!=1"
-														auto-grow 
-														label="微信号" 
-														v-model="gr.wxno"
-													></bit-input>
-												</v-col>
-											</template>
 										</v-row>
 									</v-card-text>
 								</v-card>
 							</div>
 						</template>
+						<!-- 经办人 -->
+						<template v-if="gr.grlb.indexOf('代理')!=-1">
+							<div class="modules-content"  :key="'index_jd_gr1' + index">
+								<v-card outlined>
+									<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
+										<template v-if="externalDevices&&isStaff=='是'"> 
+											<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
+										</template>
+										<template v-if="isStaff=='是'">
+											<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+										</template>
+										<template v-if="!zjrModel||(zjrModel&&gr.grlb.indexOf('代理')==-1)">
+											<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+										</template>	
+									</div>
+									<v-card-text class="pa-1 pb-3 pt-1">
+										<v-row class="pa-0 ma-0">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select 
+													:disabled="!canEdit()&&+gr.sfyx!=1"
+													required 
+													auto-grow 
+													label="角色" 
+													v-model="gr.grlb" 
+													:items="(isStaff=='是'||isAgent=='是')?allOpts:dllbOpts"
+													itemValue="dicKey" 
+													itemText="dicValue"
+													:rules="formRules.NOEmpty"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input 
+													:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel"
+													required 
+													auto-grow 
+													label="代理人全称" 
+													v-model="gr.grqch"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel"
+													noDefault
+													required 
+													auto-grow 
+													label="证件名称" 
+													v-model="gr.zjlb" 
+													:items="tempSelectList.zjzl_ty" 
+													itemValue="dickey" 
+													itemText="dicvalue" 
+													:rules="formRules.NOEmpty"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input 
+												:disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel" 
+												required 
+												auto-grow 
+												label="证件号码" 
+												v-model="gr.zjhm"
+												:rules="(gr.zjlb=='居民身份证')?[...formRules.NOEmpty,...formRules.IDRules]:formRules.NOEmpty"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input 
+													:disabled="!canEdit()&&+gr.sfyx!=1"
+													required 
+													auto-grow 
+													label="电话号码" 
+													v-model="gr.lxdh"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input 
+													:disabled="!canEdit()&&+gr.sfyx!=1"
+													auto-grow 
+													label="微信号" 
+													v-model="gr.wxno"
+												></bit-input>
+											</v-col>	
+										</v-row>
+									</v-card-text>
+								</v-card>
+							</div>
+						</template>
+						<!-- 申请执行人送达人员 -->
 						<template v-if="gr.grlb=='申请执行人'||gr.grlb=='送达人员'">
 							<div class="modules-content"  :key="'index_jd_gr1' + index">
 								<v-card outlined>
