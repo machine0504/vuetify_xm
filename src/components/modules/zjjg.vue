@@ -566,7 +566,10 @@ export default {
 		},
 		//9.26 zjjg选择
 		jgpd(){
-			if(this.data.zjjg.jgxx.cjjg>this.data.yd_ql.syq[0].cjjg){
+			if(Number(this.data.zjjg.jgxx.cjjg)>Number(this.data.yd_ql.syq[0].cjjg)){
+				console.log(51221221,this.data.zjjg.jgxx.cjjg)
+				console.log(51222212,this.data.yd_ql.syq[0].cjjg)
+				console.log(this.data.zjjg.jgxx.cjjg>this.data.yd_ql.syq[0].cjjg)
 				this.$confirm('托管金额不能大于成交价格!',[
 					{
 						text:'知道了',
