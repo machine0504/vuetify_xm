@@ -29,9 +29,16 @@
                   </v-col>
                 </template>
                 <template v-else>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-                  </v-col>
+									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1&&ywdy.hddy.hdczqllb=='抵押权'">
+									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									    <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+									  </v-col>
+									</template>
+									<template v-else>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										  <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+										</v-col>
+									</template> 
                 </template>
               </template>
               <!-- 拆迁安置 -->
@@ -287,7 +294,7 @@ export default {
       }
     },
     //拟售单价校验
-    nsdjRules() {
+    /* nsdjRules() {
       if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
@@ -299,9 +306,9 @@ export default {
           return [...this.formRules.moneyRules];
         }
       }
-    },
+    }, */
 	//拟售单价和最低限价校验
-	/* nsdjRules() {
+	nsdjRules() {
 	  if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
 	    return [];
 	  } else {
@@ -322,7 +329,7 @@ export default {
 	      return [...this.formRules.moneyRules];
 	    }
 	  }
-	}, */
+	},
     //限制权 法院只能发起司法限制 住建资规发起行政限制
     ywxlOptsFn() {
       if (this.ywdy.hddy.hdczqllb == '限制权') {

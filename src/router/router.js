@@ -45,11 +45,12 @@ const storage = window.localStorage || localStorage;
 const zdVersion = '20211214-001';
 //行政区划版本 格式 '日期-版本';
 const xzqhVersion = '20211214-001';
-let storageZdVersion  = storage.getItem('zdVersion')?storage.getItem('zdVersion'):'';
-let storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVersion'):'';
 
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next)=>{
+	let storageZdVersion  = storage.getItem('zdVersion')?storage.getItem('zdVersion'):'';
+	let storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVersion'):'';
+	
 	//sm2 公钥获取 只有重庆
 	if(!sessionStorage.getItem('sm2Pubkey')&&window.baseConfig.versionType.indexOf('重庆')!=-1){
 		await Vue.prototype.$http.post('/sys/login/getSm2PublicKey',{}, {errorHandle:false}).then(async res => {
@@ -57,7 +58,8 @@ router.beforeEach(async (to, from, next)=>{
 		})
 	}
 	//字典获取
-	if(!storage.getItem('tempSelectList')||storageZdVersion!=zdVersion){
+	console.log('字典获取：',storageZdVersion!=zdVersion);
+	if(storageZdVersion!=zdVersion){
 		await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false}).then(async res => {
 			let tempSelectList = {};
 			for (let dicObj of res) {
@@ -92,8 +94,8 @@ router.beforeEach(async (to, from, next)=>{
 	// })
 	
 	//行政区划
-	console.log(!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion)
-	if(!storage.getItem('allXZQH')||storageXzqhVersion!=xzqhVersion){
+	console.log('行政区划：',storageXzqhVersion!=xzqhVersion);
+	if(storageXzqhVersion!=xzqhVersion){
 		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
 			let provinceData = [];
 			//重庆特殊处理

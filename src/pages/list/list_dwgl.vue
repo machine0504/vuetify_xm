@@ -33,7 +33,7 @@ export default {
 						
 						
 						reslove()
-						 this.$bit.router.replace('/detail_dwgl', { ywxh: this.$route.query.ywxh });
+						
 				})
 			})
 		},

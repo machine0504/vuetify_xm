@@ -1002,28 +1002,9 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/get/picture/list',{ projectNum: this.ywData.jd_f.zhlist[0].jsxmxh,zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
+				this.$http.post('/file/file/relate/adjuncts',{ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
-					//将相同文件类型的文件链接进行合并展示
-					res.total.forEach(item=>{
-						let tianjia = true
-						if(this.xiangguanfile.length>0){
-						this.xiangguanfile.forEach(img=>{
-							if(img.wjmc==item.wjmc){
-								img.uploadList = [...img.uploadList,...item.uploadList]
-								tianjia = false
-							}
-						})
-						if(tianjia){
-							this.xiangguanfile.push(JSON.parse(JSON.stringify(item)))
-						}
-						}else{
-							this.xiangguanfile.push(item)
-						}
-					})
-					this.xiangguanfile =  this.xiangguanfile.filter(file=>{
-                        return  file.uploadList.length && file.uploadList.length>0
-                    })
+				    this.xiangguanfujian = res.data
 				})
 			}
 		},

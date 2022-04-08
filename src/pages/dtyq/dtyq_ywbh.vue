@@ -795,10 +795,7 @@ export default {
                         })
                     }
                 })
-                console.log(zongjia)
-                console.log(zongmianji)
-                console.log(zongjia/zongmianji - kaipan)
-                if(zongjia/zongmianji - kaipan<=1&&zongjia/zongmianji - kaipan>=-1){
+                if(Math.round(zongjia/zongmianji) - kaipan<=1&&Math.round(zongjia/zongmianji) - kaipan>=-1){
                     resolve(true)
                 }else{
                     resolve(false)
@@ -1006,7 +1003,6 @@ export default {
                                 }else{
                                     zd.modelVal = parseInt(jiage) 
                                 }
-                                
                                 this.$forceUpdate();
                                 })
                             }
@@ -1296,28 +1292,8 @@ export default {
                     Zxharr.push(item.zxh+'')
                 })
                 this.$loading.show()
-                this.$http.post('/file/get/picture/list',{projectNum: this.data.jd_f.zhlist[0].jsxmxh,zxhList:[...Zxharr],ywbh:this.$route.query.ywbh}).then(res=>{
-                    this.xiangguanfujian = []
-                    //将相同文件类型的文件链接进行合并展示
-                    res.total.forEach(item=>{
-                        let tianjia = true
-                        if(this.xiangguanfujian.length>0){
-                        this.xiangguanfujian.forEach(img=>{
-                            if(img.wjmc==item.wjmc){
-                            img.uploadList = [...img.uploadList,...item.uploadList]
-                            tianjia = false
-                            }
-                        })
-                        if(tianjia){
-                            this.xiangguanfujian.push(JSON.parse(JSON.stringify(item)))
-                        }
-                        }else{
-                            this.xiangguanfujian.push(item)
-                        }
-                    })
-                    this.xiangguanfujian =  this.xiangguanfujian.filter(file=>{
-                        return  file.uploadList.length && file.uploadList.length>0
-                    })
+                this.$http.post('/file/file/relate/adjuncts',{ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
+                    this.xiangguanfujian = res.data
                     if (callback) {
                         callback();
                     }
@@ -1750,47 +1726,13 @@ export default {
             })
             this.$http.get('/v2/business/get/historyPrice?bms='+bms).then(res=>{
                 try{
-                    let zhhao = []
-                    res.forEach(item=>{
-                       item.forEach(zhuang=>{
-                            let obj= {}
-                            for(let key in zhuang){
-                                obj = {
-                                    zhdjdydm:key,
-                                    price:zhuang[key]
-                                }
-                            }
-                            zhhao.push(obj)
-                       })
-                       
-                    })
-                    zhhao.forEach(pricearr=>{
-                        pricearr.price = pricearr.price.filter(item=>{
-                            return item.ywbh!=this.ywbh
-                        })
-                    })
-                    zhhao.forEach(pricearr=>{
-                        this.data.jd_f.zhlist.forEach(zh=>{
-                            if(zh.zhdjdydm==pricearr.zhdjdydm){
-                                let zhpriceobj = {
-                                    lh:zh.lh,
-                                    price:''
-                                }
-                                pricearr.price.forEach((item,index)=>{
-                                    if(pricearr.price.length-1==index){
-                                        zhpriceobj.price = zhpriceobj.price+ item.cjjg +'元'
-                                    }else{
-                                        zhpriceobj.price = zhpriceobj.price+ item.cjjg +'元,'
-                                    }
-                                })
-                                this.pricHistory.push(zhpriceobj)
-                            }
-                        })
-                    })
+                    let shuzu = res[0][0]
+                    for (let key in  shuzu){
+                     this.pricHistory = shuzu[key]
+                    }
                 }catch(e){
-                     this.pricHistory = []
+                        this.pricHistory = []
                 }
-               
             })
             this.$http.get('/workflow/status/v2?ywbh='+this.ywbh).then(res=>{
                 let yishen = res.ywrz.filter(item=>{

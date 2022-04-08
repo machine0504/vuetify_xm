@@ -478,18 +478,32 @@ export default {
 		//获取房屋信息
 		async getHouseDetail() {
 			for (var index = 0; index < this.paramData.houseArr.length; index++) {
+				let url;
 				let val = this.paramData.houseArr[index];
 				let data = {...this.paramData,ywxh: this.ywxh,...val,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
-				await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res => {
+				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+					if(this.ywdy.hddy.hdczqllb=='抵押权'){
+						url = '/zxyw/business/dyzx/info';
+					}else{
+						url = '/zxyw/business/house/info'; 
+					}
+				}else{
+					url = '/businesslpb/getHouseDetail'; 
+				}
+				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						//注销
 						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-							indexModulesData = await this.$bit.cancellationmodulesDataFn(indexModulesData,this.ywdy.hddy);
+							if(this.$bit.isJDFn(indexModulesData,this.ywdy.hddy)=='是'){
+								indexModulesData = await this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
+							}
+						}else{
+							//添加代理人
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
+							}
 						}
-						//添加代理人
-						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
-							indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
-						}
+						
 						indexModulesData.ywxh = this.ywxh;
 						if(this.sjly){
 							indexModulesData.hd.sjly = this.$route.query.sjly;
@@ -508,12 +522,13 @@ export default {
 							//初始化快递信息
 							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
 							//获取房屋信息之后先保存一次,即先生成业务编号
-							console.log('初次保存的数据:',indexModulesData)
 							if (index == 0) {
 								this.modulesData = indexModulesData;
 							} else {
 								indexModulesData.glywbh = this.ywbh;
 							}
+							console.log('初次保存的数据:',indexModulesData)
+							
 							await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 								if (index == 0) {
 									this.ywbh = res1;

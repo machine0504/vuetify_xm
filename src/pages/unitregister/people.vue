@@ -409,9 +409,9 @@ export default {
               fzrlxdh: this.$refs.company.wtdlrlxdh,
               dwlxdh:this.$refs.company.dwlxdh
             }
-          if(window.baseConfig.versionType.indexOf('重庆')!=-1&&this.dwlb=='开发企业'){
-                  this.dialog=true
-          }else{
+          // if(window.baseConfig.versionType.indexOf('重庆')!=-1&&this.dwlb=='开发企业'){
+          //         this.dialog=true
+          // }else{
            await this.$http
             .post("/organization/register", this.objData)
             .then((res) => {
@@ -440,7 +440,7 @@ export default {
             });
          //10月12日据文鑫新接口需求需要修改注册方式
           
-          }
+          //}
          
         }
         //银行

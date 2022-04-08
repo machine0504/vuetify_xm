@@ -62,7 +62,7 @@
 				<bit-input label="幢编码" hint="保存后自动回显" v-model="zh1.zhbm" disabled auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="坐落" hint="保存后自动回显" v-model="zh1.zl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
+				<bit-input label="坐落" hint="保存后自动回显" v-model="zh1.zl" maxlength="100" :counter="100" clearable auto-grow :disabled="!isChange || isAdd"></bit-input>
 			</v-col>
 			<!-- 序号等字段，暂时不对外显示 -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">

@@ -755,7 +755,12 @@ export default {
             this.dwlistDialog = true;
           }
         } else {
-          await this.$message.warning('未查询到数据,请更换关键词!')
+					//20220406 期房限制备案 查询不到信息时调用‘/businesslpb/getLpbZh1’
+					if(this.ywdy.hddy.llywmc.indexOf('期房限制备案')!=-1){
+						await this.getListDataQFFn({xmmc:keyWord});
+					}else{
+						await this.$message.warning('未查询到数据,请更换关键词!');
+					}  
         }
 
       });

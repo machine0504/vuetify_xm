@@ -275,6 +275,20 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/list_ysxk',
+		name: 'list_ysxk',
+		component: () => import('@/pages/list/list_ysxk'),
+		meta: {
+			auth: true
+		}
+	}, {
+		path: '/list_staff_dacx',
+		name: 'list_dacx',
+		component: () => import('@/pages/list/list_dacx'),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_clf',
 		name: 'list_clf',
 		component: () => import('@/pages/list/list_clf'),
@@ -441,33 +455,6 @@ export default [
 		}
 	},
 	{
-		path: '/detail_jghs',
-		name: 'detail_jghs',
-		component: () => import('@/pages/detail/detail_jghs'),
-		meta: {
-
-			auth: true
-		}
-	},
-	{
-		path: '/detail_jghs',
-		name: 'detail_jghs',
-		component: () => import('@/pages/detail/detail_jghs'),
-		meta: {
-
-			auth: true
-		}
-	},
-	{
-		path: '/detail_jdck',
-		name: 'detail_jdck',
-		component: () => import('@/pages/detail/detail_jdck'),
-		meta: {
-
-			auth: true
-		}
-	},
-	{
 		path: '/detail_chxjsl',
 		name: 'detail_chxjsl',
 		component: () => import('@/pages/detail/detail_chxjsl'),
@@ -539,14 +526,6 @@ export default [
 		}
 	},
 	{
-		path: '/detail_dtcs',
-		name: 'detail_dtcs',
-		component: () => import('@/pages/dtyqcs/detail_dtcs1'),
-		meta: {
-			keepAlive: true,
-		}
-	},
-	{
 		path: '/detailYuShou_dtcs',
 		name: 'detailYuShou_dtcs',
 		component: () => import('@/pages/detail/detailYuShou_dtcs'),
@@ -554,14 +533,7 @@ export default [
 			keepAlive: true,
 		}
 	},
-	{
-		path: '/detail_dwgl',
-		name: 'detail_dwgl',
-		component: () => import('@/pages/detail/detail_dwgl'),
-		meta: {
-			auth: true
-		}
-	},
+	
 	//数据展示
 	{
 		path: '/data_view',

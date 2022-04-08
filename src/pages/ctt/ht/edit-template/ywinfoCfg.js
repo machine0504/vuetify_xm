@@ -434,6 +434,40 @@ let htcolItems_cqclf=[
     {name:'第二笔交易资金',id:'htcol#jyzz1'}
 ]
 
+let htcolItems_cqfwzksms=[
+    {name:'是否存在租赁备案情况',id:'htcol#sfzlba'},
+    {name:'是否存在抵押权登记情形',id:'htcol#sfdydj'},
+    {name:'是否存在不动产转移预告登记',id:'htcol#sfygdj'},
+    {name:'是否存在查封登记',id:'htcol#sfcfdj'},
+    {name:'是否有建筑时间',id:'htcol#sfczjzsj'},
+    {name:'建筑时间',id:'htcol#jzsj'},
+    {name:'共有情况',id:'htcol#gyqk'},
+    {name:'委托出售方占比',id:'htcol#wtcsfzb'},
+    {name:'房产证已持有年限',id:'htcol#fczcynx'},
+    {name:'个人住房房产税情况',id:'htcol#grfcsqk'},
+    {name:'是否存在抵押等他项权利',id:'htcol#sfcztxql'},
+    {name:'产权来源情况',id:'htcol#cqlyqk'},
+    {name:'其它详细情况',id:'htcol#cqlyqtqk'},
+    {name:'租赁情况',id:'htcol#zlqk'},
+    {name:'合同租赁到期时间',id:'htcol#htzldqrq'},
+    {name:'户口占用情况',id:'htcol#hkzyqk'},
+    {name:'学位占用情况',id:'htcol#fqkzfje1'},
+    {name:'入读时间和学校名称',id:'htcol#rdsjxxmc'},
+    {name:'物业维修基金缴交情况',id:'htcol#wywxjjjc'},
+    {name:'物业管理服务费',id:'htcol#mfsfdjwt'},
+    {name:'卖方是否独家委托',id:'htcol#fqkzfje2dx'},
+	{name:'房地产经纪服务合同编号',id:'htcol#jjfwhtbh'},
+    {name:'挂牌价',id:'htcol#gpjg'},
+	{name:'挂牌价金额大写',id:'htcol#gpjgdx'},
+    {name:'经纪机构是否收取卖方中介费',id:'htcol#sfsqcrfzjf'},
+    {name:'收取卖方中介费金额',id:'htcol#crfzjfy'},
+    {name:'收取卖方中介费占房屋售价的比率',id:'htcol#crfzjfzb'},
+    {name:'经纪机构是否收取买方中介费',id:'htcol#sfsqmsfzjf'},
+    {name:'收取买方中介费金额',id:'htcol#msfzjfy'},
+    {name:'收取买方中介费占房屋售价的比率',id:'htcol#msfzjfzb'},
+    {name:'第二部分核实状况说明',id:'htcol#whstk'},
+]
+
 let htcolItems_yaclf= [
    {name:'是否存在抵押',id:'htcol#ywdy'},
    {name:'其他说明',id:'htcol#qtsm'},
@@ -731,6 +765,13 @@ let htcol_cqclf = [
     },
 ]
 
+let htcol_cqfwzksms = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_cqfwzksms,
+    },
+]
 
 let oldqfhtzd_tl = [
     {
@@ -905,6 +946,10 @@ export const applyItems = (keyword) => {
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_cqclf,)
             }
+			if(keyword.indexOf('状况') !== -1 && window.baseConfig.versionType.indexOf('重庆') !== -1
+			    && syq[syq.length-1].name!="合同字段"){
+			    syq.push(...htcol_cqfwzksms,)
+			}
 			if(keyword.indexOf('承诺') !== -1 && window.baseConfig.versionType.indexOf('邢台') !== -1
 			    && syq[syq.length-1].name!="合同字段"){
 			    syq.push(...htnr_xtcns,)
@@ -1617,6 +1662,9 @@ let translateBaseData = (data,htlx) => {
         if(htcolResult.dkje!=""){
             htcolResult.dkjedx=digitUppercase(htcolResult.dkje)
         }
+		if(htcolResult.gpjg!=""){
+		    htcolResult.gpjgdx=digitUppercase(htcolResult.gpjg)
+		}
         
     }
     //console.info('htcolResult',htcolResult)
