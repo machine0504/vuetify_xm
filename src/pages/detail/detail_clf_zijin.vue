@@ -218,14 +218,14 @@
                         <v-row v-if='data.zjjg.jgxx&&data.zjjg.ydzhxx&&data.zjjg.jdzhxx' class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <v-autocomplete
-                                :items="yinhangArrtext"
-                                dense
-                                chips
-                                no-data-text='搜索不到相关数据'
-                                label="托管银行：" 
-                                :disabled='!canEdit'
-                                v-model="data.zjjg.jgxx.dwqch"
-                            ></v-autocomplete>
+                                    :items="yinhangArrtext"
+                                    dense
+                                    chips
+                                    no-data-text='搜索不到相关数据'
+                                    label="托管银行：" 
+                                    :disabled='!canEdit'
+                                    v-model="data.zjjg.jgxx.dwqch"
+                                ></v-autocomplete>
                             <!-- <bit-autocomplete
                                  :disabled='!canEdit'
                                 label="托管银行"
@@ -283,8 +283,7 @@
                                     suffix="元"
                                 ></bit-input>
                             </v-col>
-                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                             </v-col>
+                            
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                    :disabled='!canEdit'
@@ -293,12 +292,17 @@
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
+                                 <v-autocomplete
                                     :disabled='!canEdit'
-                                    label='卖方开户银行'
+                                    label='卖方开户银行:'
                                     v-model="data.zjjg.ydzhxx.khyh"
-                                    :message="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
-                                ></bit-input>
+                                    :items="yinhangselect"
+                                    dense
+                                    chips
+                                    no-data-text='搜索不到相关数据'
+                                    :hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
+                                    persistent-hint
+                                ></v-autocomplete>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
@@ -315,12 +319,24 @@
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
+                                <v-autocomplete
+                                    class='select_auto'
+                                    :disabled='!canEdit'
+                                    label='买方开户银行:'
+                                    v-model="data.zjjg.jdzhxx.khyh"
+                                    :hint="'此结算账户用于买方向监管账户划付监管资金，以及监管中止或撤销时接收回退的监管资金'"
+                                    :items="yinhangselect"
+                                    dense
+                                    chips
+                                    no-data-text='搜索不到相关数据'
+                                    persistent-hint
+                                ></v-autocomplete>
+                                <!-- <bit-input
                                     :disabled='!canEdit'
                                     label='买方开户银行'
                                     v-model="data.zjjg.jdzhxx.khyh"
                                     :message="'此结算账户用于买方向监管账户划付监管资金，以及监管中止或撤销时接收回退的监管资金'"
-                                ></bit-input>
+                                ></bit-input> -->
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
@@ -465,6 +481,7 @@ export default {
 
         this.getfujian()
         this.getDwListByDwlb()
+        this.getDwSelect()
         this.$loading.show()
 
        
@@ -554,6 +571,8 @@ export default {
             sfyd:"",
             //判断经纪人是否开始进行签字或者进行分享同意阶段
 			acceptObj:{},
+
+            yinhangselect:[]
         }
     },
     methods:{
@@ -663,6 +682,15 @@ export default {
 			})
 			
 		},
+        //获取资金银行下拉列表
+        getDwSelect(){
+            this.$http.get('/query/list/bank?name=银行').then(res=>{
+                this.yinhangselect = []
+                res.forEach(yinhang=>{
+                    this.yinhangselect.push(yinhang.name)
+                })
+            })
+        },
         //获取资金托管银行
 		getDwListByDwlb(){
 			 this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
@@ -1247,9 +1275,7 @@ export default {
 		transform: translate(0, -50%);
 	}
 }
-::v-deep .v-list-item__action {
-	display: none !important;
-}
+
 .add-btn-div {
   width: 100%;
   display: flex;
@@ -1275,9 +1301,9 @@ export default {
     }
   
 }
-::v-deep.v-text-field .v-label{
-    color: #ff5252 !important;
-}
+// ::v-deep.v-text-field .v-label{
+//     color: #ff5252 !important;
+// }
 .page-zjjg-two{
      height: calc(100% - 60px);
 }
@@ -1319,20 +1345,6 @@ export default {
 .city-search-box-show{
     height: 69px;
 }
-
-::v-deep .v-label{
-    transform: none !important;
-    margin-top: 3px;
-    color:none !important;
-
-}
-::v-deep .v-select__selections{
-    margin-left: 75px;
-}
-::v-deep .v-messages__message{
-    text-align: left !important;
-    font-size: 12px;
-}
 .huituianniu{
 	background:#f54743 !important;
 	border-color: #f54743 !important;
@@ -1345,5 +1357,23 @@ export default {
 	color:#fff;
 	border-radius: 3px;
 }
+
+::v-deep .v-list-item__action {
+	display: none !important;
+}
+::v-deep .v-label{
+    transform: none !important;
+    margin-top: 3px;
+    color:none !important;
+
+}
+::v-deep .v-select__selections{
+    margin-left: 100px;
+}
+::v-deep .v-messages__message{
+    text-align: left !important;
+    font-size: 12px;
+}
+
 
 </style>

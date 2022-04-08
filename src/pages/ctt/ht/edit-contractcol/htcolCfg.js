@@ -170,12 +170,45 @@ let htnr_cqclf= {
         jyzz1:{ycsjmc:'第二笔交易资金',ycsjz:''},
 }
 
+let htnr_cqfwzksms= {
+        sfzlba:{ycsjmc:'是否存在租赁备案情况',ycsjz:''},
+        sfdydj:{ycsjmc:'是否存在抵押权登记情形',ycsjz:''},
+        sfygdj:{ycsjmc:'是否存在不动产转移预告登记',ycsjz:''},
+        sfcfdj:{ycsjmc:'是否存在查封登记',ycsjz:''},
+        sfczjzsj:{ycsjmc:'是否有建筑时间',ycsjz:''},
+        jzsj:{ycsjmc:'建筑时间',ycsjz:''},
+        gyqk:{ycsjmc:'共有情况',ycsjz:''},
+        wtcsfzb:{ycsjmc:'委托出售方占比',ycsjz:''},
+        fczcynx:{ycsjmc:'房产证已持有年限',ycsjz:''},
+        grfcsqk:{ycsjmc:'个人住房房产税情况',ycsjz:''},
+        sfcztxql:{ycsjmc:'是否存在抵押等他项权利',ycsjz:''},
+        cqlyqk:{ycsjmc:'产权来源情况',ycsjz:''},
+        cqlyqtqk:{ycsjmc:'其它详细情况',ycsjz:''},
+        zlqk:{ycsjmc:'租赁情况',ycsjz:''},
+        htzldqrq:{ycsjmc:'合同租赁到期时间',ycsjz:''},
+        hkzyqk:{ycsjmc:'户口占用情况',ycsjz:''},
+        xwzyqk:{ycsjmc:'学位占用情况',ycsjz:''},
+		rdsjxxmc:{ycsjmc:'入读时间和学校名称',ycsjz:''},
+        wywxjjjc:{ycsjmc:'物业维修基金缴交情况',ycsjz:''},
+        wyglfwf:{ycsjmc:'物业管理服务费',ycsjz:''},
+        mfsfdjwt:{ycsjmc:'卖方是否独家委托',ycsjz:''},
+        jjfwhtbh:{ycsjmc:'房地产经纪服务合同编号',ycsjz:''},
+        gpjg:{ycsjmc:'挂牌价',ycsjz:''},
+        sfsqcrfzjf:{ycsjmc:'经纪机构是否收取卖方中介费',ycsjz:''},
+        crfzjfy:{ycsjmc:'收取卖方中介费金额',ycsjz:''},
+        crfzjfzb:{ycsjmc:'收取卖方中介费占房屋售价的比率',ycsjz:''},
+        sfsqmsfzjf:{ycsjmc:'经纪机构是否收取买方中介费',ycsjz:''},
+        msfzjfy:{ycsjmc:'收取买方中介费金额',ycsjz:''},
+        msfzjfzb:{ycsjmc:'收取买方中介费占房屋售价的比率',ycsjz:''},
+        whstk:{ycsjmc:'第二部分核实状况说明',ycsjz:''},
+}
 
 export {
         htnr_lygclf,
 		htnr_ycclf,
 		htnr_yaclf,
         htnr_cqclf,
+		htnr_cqfwzksms,
 		htnr_xtcns,
 		htnr_zjjgmzxy
 }

@@ -1726,47 +1726,13 @@ export default {
             })
             this.$http.get('/v2/business/get/historyPrice?bms='+bms).then(res=>{
                 try{
-                    let zhhao = []
-                    res.forEach(item=>{
-                       item.forEach(zhuang=>{
-                            let obj= {}
-                            for(let key in zhuang){
-                                obj = {
-                                    zhdjdydm:key,
-                                    price:zhuang[key]
-                                }
-                            }
-                            zhhao.push(obj)
-                       })
-                       
-                    })
-                    zhhao.forEach(pricearr=>{
-                        pricearr.price = pricearr.price.filter(item=>{
-                            return item.ywbh!=this.ywbh
-                        })
-                    })
-                    zhhao.forEach(pricearr=>{
-                        this.data.jd_f.zhlist.forEach(zh=>{
-                            if(zh.zhdjdydm==pricearr.zhdjdydm){
-                                let zhpriceobj = {
-                                    lh:zh.lh,
-                                    price:''
-                                }
-                                pricearr.price.forEach((item,index)=>{
-                                    if(pricearr.price.length-1==index){
-                                        zhpriceobj.price = zhpriceobj.price+ item.cjjg +'元'
-                                    }else{
-                                        zhpriceobj.price = zhpriceobj.price+ item.cjjg +'元,'
-                                    }
-                                })
-                                this.pricHistory.push(zhpriceobj)
-                            }
-                        })
-                    })
+                    let shuzu = res[0][0]
+                    for (let key in  shuzu){
+                     this.pricHistory = shuzu[key]
+                    }
                 }catch(e){
-                     this.pricHistory = []
+                        this.pricHistory = []
                 }
-               
             })
             this.$http.get('/workflow/status/v2?ywbh='+this.ywbh).then(res=>{
                 let yishen = res.ywrz.filter(item=>{

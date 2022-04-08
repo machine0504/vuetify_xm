@@ -226,8 +226,15 @@
 				    item.zhuanghao = '';
 					try{
 						item.zhuanghao = item.ldhTmp.toString()
+						if(item.sbjg  === "" || item.sbjg  ==null){
+							item.sbjg = 0
+						}
+						else{
+							item.sbjg  = parseInt(item.sbjg)
+						}
+						 
 					}catch(e){
-
+                        
 					}
 				    
 			    })
