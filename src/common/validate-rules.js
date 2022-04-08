@@ -403,11 +403,11 @@ export const nsdjJYbn = ( zj,dj,mj) => {
 			zj = zj?zj:0;
 			return v/mj<=dj||`房屋销售均价应小于等于拟售单价${dj}`
 		},
-		/* v => {
+		v => {
 			zj = zj?zj:0;
 			dj = dj?dj:0;
 			return v/mj>=dj*0.85||`房屋销售均价不能低于发改委备案单价${dj}的85％`
-		} */
+		}
 	]
 	
 }

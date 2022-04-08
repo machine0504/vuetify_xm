@@ -25,6 +25,7 @@
 			返回
 		</v-btn>
         <HtContent_cqclf  ref="childRules" v-if="collb=='cqclf'&&isyl=='false'" v-model="htnr" :paramData="paramData"/>
+		<HtContent_cqfwzksms  ref="childRules" v-if="collb=='cqfwzksms'&&isyl=='false'" v-model="htnr" :paramData="paramData"/>
 		<HtContent_lygclf ref="childRules" v-if="collb=='lygclf'&&isyl=='false'" v-model="htnr" />
 		<HtContent_ycclf ref="childRules" v-if="collb=='ycclf'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
 		<HtContent_yaclf ref="childRules" v-if="collb=='yaclf'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
@@ -44,12 +45,14 @@
 		htnr_ycclf,
 		htnr_yaclf,
 		htnr_cqclf,
+		htnr_cqfwzksms,
 		htnr_xtcns,
 		htnr_zjjgmzxy
 	} from './htcolCfg'
 	import HtContent_lygclf from './HtContent_lygclf'
 	import HtContent_ycclf from './HtContent_ycclf'
 	import HtContent_cqclf from './HtContent_cqclf'
+	import HtContent_cqfwzksms from './HtContent_cqfwzksms'
 	import HtContent_yaclf from './HtContent_yaclf'
 	import HtContent_xtcns from './HtContent_xtcns'
 	import HtContent_zjjgmzxy from './HtContent_zjjgmzxy'
@@ -83,6 +86,7 @@
 			HtContent_ycclf,
 			HtContent_yaclf,
 			HtContent_cqclf,
+			HtContent_cqfwzksms,
 			HtContent_xtcns,
 			HtContent_zjjgmzxy,
 			htwh
@@ -176,6 +180,8 @@
 							this.htnr = JSON.parse(JSON.stringify(htnr_ycclf));
 						} else if(this.collb == "cqclf"){
 							this.htnr = JSON.parse(JSON.stringify(htnr_cqclf));
+						} else if(this.collb == "cqfwzksms"){
+							this.htnr = JSON.parse(JSON.stringify(htnr_cqfwzksms));
 						} else if(this.collb == "yaclf"){
 							this.htnr = JSON.parse(JSON.stringify(htnr_yaclf));
 						} else if(this.collb == "xtcns"){
