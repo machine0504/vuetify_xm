@@ -57,8 +57,11 @@
          <v-card v-if="sjywmc!='价格会商'" outlined>
             <v-card-text class="pa-2 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
-                    <v-col v-for='item in pricHistory' :key='item.lh'  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <!-- <v-col v-for='item in pricHistory' :key='item.lh'  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input auto-grow disabled :label="item.lh+'历史议定价格'" v-model="item.price" ></bit-input>
+                    </v-col> -->
+                    <v-col v-for='(item,index) in pricHistory' :key='item.ywbh' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input auto-grow disabled :label="'历史议定价格'+(index+1)" v-model="item.cjjg" ></bit-input>
                     </v-col>
                 </v-row>
             </v-card-text>
