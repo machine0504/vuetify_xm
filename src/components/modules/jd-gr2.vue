@@ -33,7 +33,7 @@
 						</div>
 					</template>
 					<template v-for="(gr, index) in data.jd_gr">
-						<template v-if="gr.qllb == ywdy.hddy.hdczqllb&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'||gr.grlb.indexOf('代理')!=-1)">
+						<template v-if="gr.qllb == ywdy.hddy.hdczqllb&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
 							<div class="modules-content" :key="'index_jd_gr' + index">
 								<v-card outlined>
 									<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">

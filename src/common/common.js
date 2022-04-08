@@ -1274,6 +1274,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					qllx: modulesData.jd_ql.syq[ 0 ].qllx ? modulesData.jd_ql.syq[ 0 ].qllx : '',
 					pgjg: modulesData.jd_ql.syq[ 0 ].pgjg ? modulesData.jd_ql.syq[ 0 ].pgjg : '',
 					qlxz: modulesData.jd_ql.syq[ 0 ].qlxz ? modulesData.jd_ql.syq[ 0 ].qlxz : '',
+					sm: modulesData.jd_ql.syq[ 0 ].sm ? modulesData.jd_ql.syq[ 0 ].sm : '',
 					sfyx: '1'
 				}
 			} else {
@@ -1289,6 +1290,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					qllx: modulesData.yd_ql.syq[ 0 ].qllx ? modulesData.yd_ql.syq[ 0 ].qllx : '',
 					pgjg: modulesData.yd_ql.syq[ 0 ].pgjg ? modulesData.yd_ql.syq[ 0 ].pgjg : '',
 					qlxz: modulesData.yd_ql.syq[ 0 ].qlxz ? modulesData.yd_ql.syq[ 0 ].qlxz : '',
+					sm: modulesData.yd_ql.syq[ 0 ].sm ? modulesData.yd_ql.syq[ 0 ].sm : '',
 					sfyx: '1'
 				}
 			}
@@ -1309,6 +1311,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					qlxz: modulesData.jd_ql.dyq[ 0 ].qlxz ? modulesData.jd_ql.dyq[ 0 ].qlxz : '',
 					qlqsrq: modulesData.jd_ql.dyq[ 0 ].qlqsrq ? modulesData.jd_ql.dyq[ 0 ].qlqsrq : '',
 					qljsrq: modulesData.jd_ql.dyq[ 0 ].qljsrq ? modulesData.jd_ql.dyq[ 0 ].qljsrq : '',
+					sm: modulesData.jd_ql.dyq[ 0 ].sm ? modulesData.jd_ql.dyq[ 0 ].sm : '',
 					sfyx: '1'
 				}
 			} else {
@@ -1320,6 +1323,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					qllx: modulesData.yd_ql.dyq[ 0 ].qllx ? modulesData.yd_ql.dyq[ 0 ].qllx : '',
 					pgjg: modulesData.yd_ql.dyq[ 0 ].cjjg ? modulesData.yd_ql.dyq[ 0 ].cjjg : '',
 					qlxz: modulesData.yd_ql.dyq[ 0 ].qlxz ? modulesData.yd_ql.dyq[ 0 ].qlxz : '',
+					sm: modulesData.yd_ql.dyq[ 0 ].sm ? modulesData.yd_ql.dyq[ 0 ].sm : '',
 					sfyx: '1'
 				}
 			}
@@ -1340,6 +1344,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					cjjg: modulesData.jd_ql.yyq[ 0 ].cjjg ? modulesData.jd_ql.yyq[ 0 ].cjjg : '',
 					qllx: modulesData.jd_ql.yyq[ 0 ].qllx ? modulesData.jd_ql.yyq[ 0 ].qllx : '',
 					qlxz: modulesData.jd_ql.yyq[ 0 ].qlxz ? modulesData.jd_ql.yyq[ 0 ].qlxz : '',
+					sm: modulesData.jd_ql.yyq[ 0 ].sm ? modulesData.jd_ql.yyq[ 0 ].sm : '',
 					sfyx: '1'
 				}
 			} else {
@@ -1350,6 +1355,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					cjjg: modulesData.yd_ql.yyq[ 0 ].cjjg ? modulesData.yd_ql.yyq[ 0 ].cjjg : '',
 					qllx: modulesData.yd_ql.yyq[ 0 ].qllx ? modulesData.yd_ql.yyq[ 0 ].qllx : '',
 					qlxz: modulesData.yd_ql.yyq[ 0 ].qlxz ? modulesData.yd_ql.yyq[ 0 ].qlxz : '',
+					sm: modulesData.yd_ql.yyq[ 0 ].sm ? modulesData.yd_ql.yyq[ 0 ].sm : '',
 					sfyx: '1'
 				}
 			}
@@ -1369,6 +1375,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					qllx: modulesData.jd_ql.xzq[ 0 ].qllx ? modulesData.jd_ql.xzq[ 0 ].qllx : '',
 					pgjg: modulesData.jd_ql.xzq[ 0 ].pgjg ? modulesData.jd_ql.xzq[ 0 ].pgjg : '',
 					qlxz: modulesData.jd_ql.xzq[ 0 ].qlxz ? modulesData.jd_ql.xzq[ 0 ].qlxz : '',
+					sm: modulesData.jd_ql.xzq[ 0 ].sm ? modulesData.jd_ql.xzq[ 0 ].sm : '',
 					sfyx: '1'
 				}
 			} else {
@@ -1380,6 +1387,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					qllx: modulesData.yd_ql.xzq[ 0 ].qllx ? modulesData.yd_ql.xzq[ 0 ].qllx : '',
 					pgjg: modulesData.yd_ql.xzq[ 0 ].pgjg ? modulesData.yd_ql.xzq[ 0 ].pgjg : '',
 					qlxz: modulesData.yd_ql.xzq[ 0 ].qlxz ? modulesData.yd_ql.xzq[ 0 ].qlxz : '',
+					sm: modulesData.yd_ql.xzq[ 0 ].sm ? modulesData.yd_ql.xzq[ 0 ].sm : '',
 					sfyx: '1'
 				}
 			}
