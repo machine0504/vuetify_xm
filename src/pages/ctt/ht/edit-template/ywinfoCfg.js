@@ -451,11 +451,11 @@ let htcolItems_cqfwzksms=[
     {name:'租赁情况',id:'htcol#zlqk'},
     {name:'合同租赁到期时间',id:'htcol#htzldqrq'},
     {name:'户口占用情况',id:'htcol#hkzyqk'},
-    {name:'学位占用情况',id:'htcol#fqkzfje1'},
+    {name:'学位占用情况',id:'htcol#xwzyqk'},
     {name:'入读时间和学校名称',id:'htcol#rdsjxxmc'},
     {name:'物业维修基金缴交情况',id:'htcol#wywxjjjc'},
-    {name:'物业管理服务费',id:'htcol#mfsfdjwt'},
-    {name:'卖方是否独家委托',id:'htcol#fqkzfje2dx'},
+    {name:'物业管理服务费',id:'htcol#wyglfwf'},
+    {name:'卖方是否独家委托',id:'htcol#mfsfdjwt'},
 	{name:'房地产经纪服务合同编号',id:'htcol#jjfwhtbh'},
     {name:'挂牌价',id:'htcol#gpjg'},
 	{name:'挂牌价金额大写',id:'htcol#gpjgdx'},
@@ -465,7 +465,9 @@ let htcolItems_cqfwzksms=[
     {name:'经纪机构是否收取买方中介费',id:'htcol#sfsqmsfzjf'},
     {name:'收取买方中介费金额',id:'htcol#msfzjfy'},
     {name:'收取买方中介费占房屋售价的比率',id:'htcol#msfzjfzb'},
+	{name:'第二部分已核实状况说明',id:'htcol#yhstk'},
     {name:'第二部分核实状况说明',id:'htcol#whstk'},
+	{name:'房屋图片情况说明',id:'htcol#fwtpsm'},
 ]
 
 let htcolItems_yaclf= [
@@ -528,6 +530,11 @@ let all = [
         id: 'ydw',
         children: ydwItems,
     },
+	{
+	    name: '将登物',
+	    id: 'jdw',
+	    children: jdwItems,
+	},
     {
         name: '将登权',
         id: 'jdq',
@@ -588,6 +595,11 @@ let syq = [
         id: 'ydw',
         children: ydwItems,
     },
+	{
+	    name: '将登物',
+	    id: 'jdw',
+	    children: jdwItems,
+	},
     {
         name: '买方物权',
         id: 'jdq',
@@ -946,7 +958,7 @@ export const applyItems = (keyword) => {
                 && syq[syq.length-1].name!="合同字段"){
                 syq.push(...htcol_cqclf,)
             }
-			if(keyword.indexOf('状况') !== -1 && window.baseConfig.versionType.indexOf('重庆') !== -1
+			if(keyword.indexOf('状况') !== -1 && (window.baseConfig.versionType.indexOf('重庆') !== -1 || window.baseConfig.versionType.indexOf('邢台') !== -1)
 			    && syq[syq.length-1].name!="合同字段"){
 			    syq.push(...htcol_cqfwzksms,)
 			}
@@ -1165,8 +1177,15 @@ let translateBaseData = (data,htlx) => {
     let ydwResult = data.ydw || []
     ydwResult = ydwResult[0] || {}
 
-    let jdwResult = ydwResult
 
+    let jdwResult = {}
+	if(hdResult.llywmc&&hdResult.llywmc.indexOf('房源委托')!==-1) {
+		jdwResult = data.jdw || []
+		jdwResult = jdwResult[0] || {}
+	}else{
+		jdwResult = ydwResult
+	}
+    
 
     //资金托管
     let zjtgResult = data.zjtg || []
@@ -1572,6 +1591,9 @@ let translateBaseData = (data,htlx) => {
         }else if(htcolResult.dkqk=="未办理"){
             htcolResult.dkqk="2"
         }
+		if(htcolResult.gpjg!=""){
+		    htcolResult.gpjgdx=digitUppercase(htcolResult.gpjg)
+		}
        
     }else  if(window.baseConfig.versionType.indexOf('重庆') !== -1){
         if(htcolResult.cjfs!=""){
