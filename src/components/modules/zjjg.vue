@@ -566,18 +566,29 @@ export default {
 		},
 		//9.26 zjjg选择
 		jgpd(){
-			if(Number(this.data.zjjg.jgxx.cjjg)>Number(this.data.yd_ql.syq[0].cjjg)){
-				console.log(51221221,this.data.zjjg.jgxx.cjjg)
-				console.log(51222212,this.data.yd_ql.syq[0].cjjg)
-				console.log(this.data.zjjg.jgxx.cjjg>this.data.yd_ql.syq[0].cjjg)
-				this.$confirm('托管金额不能大于成交价格!',[
-					{
-						text:'知道了',
-						onPress:()=>{
-							this.data.zjjg.jgxx.cjjg=''
+			if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1&&window.baseConfig.versionType.indexOf("盐城") != -1){
+				//王剑峰20220408-002 增加校验：监管金额要大于等于贷款金额 目前只针对盐城
+				if(Number(this.data.zjjg.jgxx.cjjg)<Number(this.$parent.$parent.$children[4].$children[0].htnr.dkje.ycsjz)){
+					this.$confirm('托管金额需大于等于贷款价格!',[
+						{
+							text:'知道了',
+							onPress:()=>{
+								this.data.zjjg.jgxx.cjjg=''
+							}
 						}
-					}
-				])
+					])
+				}
+			}else{
+				if(Number(this.data.zjjg.jgxx.cjjg)>Number(this.data.yd_ql.syq[0].cjjg)){
+					this.$confirm('托管金额不能大于成交价格!',[
+						{
+							text:'知道了',
+							onPress:()=>{
+								this.data.zjjg.jgxx.cjjg=''
+							}
+						}
+					])
+				}
 			}
 		},
 		//调用OCR-银行卡接口
