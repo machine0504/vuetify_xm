@@ -58,6 +58,7 @@
           <v-col class="pa-8" cols="12" align="center" justify="center">
             <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
             <v-btn v-else-if="keZhiFuCS" @click="submit1('chengShouFang')" style="width:100%" outlined color="#3198df">支付{{ zhiFuJinErCSF }}元</v-btn>
+            <v-chip v-else color="primary" label outlined>已支付</v-chip>
           </v-col>
         </template>
       </v-alert>
@@ -80,6 +81,7 @@
           <v-col style="width:100%" cols="12" align="center" justify="center">
             <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
             <v-btn style="width:100%" v-else-if="keZhiFuZR" @click="submit1('zhuanRangFang')" outlined color="#3198df">支付{{ zhiFuJinErZRF }}元</v-btn>
+            <v-chip v-else color="success" label outlined>已支付</v-chip>
           </v-col>
         </template>
       </v-alert>
