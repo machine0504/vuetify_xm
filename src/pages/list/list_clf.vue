@@ -47,7 +47,7 @@
             <!-- 业务办理 房 -->
             <template>
               <v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)" data-cy="apply_clf">
-                申请1
+                申请
                 <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
               </v-btn>
               <v-btn class="ml-1 l0" color="primary" v-if="versionType.indexOf('连云港')!=-1 && (!item.hdjdydm || item.hdjdydm.length != 28)" @click="gozxppFn(item)">

@@ -227,7 +227,12 @@
                 this.$loading.show()
                 let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
-                //let htArr = await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                // let htArr = await this.$api.queryhtpage({ ywbh:item.ywbh})
+                // htArr.htyl.forEach(htyl=>{
+                //     if(htyl.mc=='买卖合同'){
+
+                //     }
+                // })
 				data.hd = {}
                 data.businessinfo={
                     ssywbh:item.ywbh
