@@ -491,6 +491,7 @@ export default {
 					url = '/businesslpb/getHouseDetail'; 
 				}
 				await this.$http.post(url,data,{bitload:false}).then(async res => {
+					    console.log(res)
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						//注销
 						if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){

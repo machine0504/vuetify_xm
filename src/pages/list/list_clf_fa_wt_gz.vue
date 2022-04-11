@@ -227,6 +227,7 @@
                 this.$loading.show()
                 let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
+                //let htArr = await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 				data.hd = {}
                 data.businessinfo={
                     ssywbh:item.ywbh

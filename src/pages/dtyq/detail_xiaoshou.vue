@@ -1004,7 +1004,7 @@ export default {
 				})
 				this.$http.post('/file/file/relate/adjuncts',{ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
-				    this.xiangguanfujian = res.data
+				    this.xiangguanfile = res.data
 				})
 			}
 		},
