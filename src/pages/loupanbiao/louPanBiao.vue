@@ -1144,7 +1144,7 @@ export default {
 			//取第一个去查相关信息
 			if(this.checkedArr.length>0){
 				await this.$loading.show();
-				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],grqch:this.paramData.grqch?this.paramData.grqch:this.paramData.dwqch,zjhm:this.paramData.zjhm?this.paramData.zjhm:this.paramData.dwzjhm,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
 				let url;
 				if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
 					if(this.ywdy.hddy.hdczqllb=='限制权'){
@@ -1188,7 +1188,7 @@ export default {
 			//取第一个去查相关信息
 			if(this.checkedArr.length>0){
 				await this.$loading.show();
-				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],grqch:this.paramData.grqch?this.paramData.grqch:this.paramData.dwqch,zjhm:this.paramData.zjhm?this.paramData.zjhm:this.paramData.dwzjhm,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
 				let url;
 				if(this.checkedArr[0].ywxl&&(this.checkedArr[0].ywxl.indexOf('已认购')!=-1||this.checkedArr[0].ywxl.indexOf('已网签')!=-1||this.checkedArr[0].ywxl.indexOf('已备案')!=-1)){
 					//半路上车
@@ -1229,7 +1229,7 @@ export default {
 			//取第一个去查相关信息
 			if(this.checkedArr.length>0){
 				await this.$loading.show();
-				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+				let data = {...this.paramData,ywxh: this.ywxh,...this.checkedArr[0],grqch:this.paramData.grqch?this.paramData.grqch:this.paramData.dwqch,zjhm:this.paramData.zjhm?this.paramData.zjhm:this.paramData.dwzjhm,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
 				let url;
 				if(this.checkedArr[0].ywxl&&(this.checkedArr[0].ywxl.indexOf('已认购')!=-1||this.checkedArr[0].ywxl.indexOf('已网签')!=-1||this.checkedArr[0].ywxl.indexOf('已备案')!=-1)){
 					//半路上车
