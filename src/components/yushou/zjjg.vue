@@ -75,7 +75,7 @@
 									  <v-checkbox v-model="checkbox" :rules="[v => !!v || '请勾选已阅读该预售规定']" required color="red" :disabled="!can_Edit" >
 									    <template v-slot:label>
 									      <div @click.stop>
-									        我已知晓
+									        以上内容已经我局确认
 									      </div>
 									    </template>
 									  </v-checkbox>
