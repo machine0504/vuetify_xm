@@ -1624,7 +1624,6 @@ export default {
         },
         //附件验证
         async validatefile(){
-            return true
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
