@@ -196,7 +196,8 @@
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.dyq.length > 0">
-					<div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index">
+					<!-- <div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index"> -->
+					<div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.dyq,['grqch','zjhm'])" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
 							<div class="del-btn-div"  v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -502,112 +503,110 @@
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.xzq.length > 0">
-					<div class="modules-content" v-for="(ql, index) in data.jd_ql.xzq" :key="'index_jd_ql_xzq' + index">
-						<template v-if="index===0">
-							<v-card outlined>
-								<!-- <div class="del-btn-div" v-if="canEdit()">
-									<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-								</div> -->
-								<v-card-text class="pa-1 pb-3 pt-1">
-									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select 
-												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-												:required="canEdit(ql)"  
-												auto-grow 
-												label="全称" 
-												v-model="ql.zjhm" 
-												@change="qlrChange($event, 'xzq', ql)"
-												:items="xzqrOpts" 
-												itemValue="zjhm" 
-												itemText="grqch" 
-												:rules="canEdit(ql)?formRules.NOEmpty:[]"
-											></bit-select>
-										</v-col>
-										<template v-if="versionType.indexOf('邢台')!=-1">
-											<template v-if="data.hd.ywxlxh=='18352'">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-														:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-														:required="canEdit(ql)"
-														auto-grow 
-														label="限制文案号" 
-														v-model="ql.jyywzmzshm" 
-														:rules="canEdit(ql)?formRules.NOEmpty:[]"
-													></bit-input>
-												</v-col>
-											</template>
-											<template v-if="data.hd.ywxlxh=='18345'">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-														:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-														:required="canEdit(ql)"
-														auto-grow 
-														label="查封裁定文号" 
-														v-model="ql.jyywzmzshm" 
-														:rules="canEdit(ql)?formRules.NOEmpty:[]"
-													></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-														:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-														:required="canEdit(ql)"
-														auto-grow 
-														label="协助执行文号" 
-														v-model="ql.djywzmzshm" 
-														:rules="canEdit(ql)?formRules.NOEmpty:[]"
-													></bit-input>
-												</v-col>
-											</template>
-											
+					<div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.xzq,['grqch','zjhm'])" :key="'index_jd_ql_xzq' + index">
+						<v-card outlined>
+							<!-- <div class="del-btn-div" v-if="canEdit()">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							</div> -->
+							<v-card-text class="pa-1 pb-3 pt-1">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select 
+											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+											:required="canEdit(ql)"  
+											auto-grow 
+											label="全称" 
+											v-model="ql.zjhm" 
+											@change="qlrChange($event, 'xzq', ql)"
+											:items="xzqrOpts" 
+											itemValue="zjhm" 
+											itemText="grqch" 
+											:rules="canEdit(ql)?formRules.NOEmpty:[]"
+										></bit-select>
+									</v-col>
+									<template v-if="versionType.indexOf('邢台')!=-1">
+										<template v-if="data.hd.ywxlxh=='18352'">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-date 
+												<bit-input
 													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 													:required="canEdit(ql)"
-													:today="false"
 													auto-grow 
-													date 
-													label="权利起始日期" 
-													placeholder="请选择日期" 
-													v-model="ql.qlqsrq"
-													:max="ql.qljsrq"
+													label="限制文案号" 
+													v-model="ql.jyywzmzshm" 
 													:rules="canEdit(ql)?formRules.NOEmpty:[]"
-												></bit-date>
+												></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-date 
-													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-													:required="canEdit(ql)&&data.hd.ywxlxh=='18345'"
-													:today="false"
-													auto-grow 
-													date 
-													label="权利结束日期" 
-													placeholder="请选择日期" 
-													v-model="ql.qljsrq" 
-													:min="ql.qlqsrq"
-													:rules="(canEdit(ql)&&data.hd.ywxlxh=='18345')?formRules.NOEmpty:[]"
-												></bit-date>
-											</v-col>
-
 										</template>
-										<template v-else>
+										<template v-if="data.hd.ywxlxh=='18345'">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-date 
+												<bit-input
 													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-													:today="canEdit(ql)"
+													:required="canEdit(ql)"
 													auto-grow 
-													date 
-													label="权利起始日期" 
-													placeholder="请选择日期" 
-													v-model="ql.qlqsrq" 
-												></bit-date>
+													label="查封裁定文号" 
+													v-model="ql.jyywzmzshm" 
+													:rules="canEdit(ql)?formRules.NOEmpty:[]"
+												></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+													:required="canEdit(ql)"
+													auto-grow 
+													label="协助执行文号" 
+													v-model="ql.djywzmzshm" 
+													:rules="canEdit(ql)?formRules.NOEmpty:[]"
+												></bit-input>
 											</v-col>
 										</template>
 										
-									</v-row>
-								</v-card-text>
-							</v-card>
-						</template>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												:today="false"
+												auto-grow 
+												date 
+												label="权利起始日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qlqsrq"
+												:max="ql.qljsrq"
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)&&data.hd.ywxlxh=='18345'"
+												:today="false"
+												auto-grow 
+												date 
+												label="权利结束日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qljsrq" 
+												:min="ql.qlqsrq"
+												:rules="(canEdit(ql)&&data.hd.ywxlxh=='18345')?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+						
+									</template>
+									<template v-else>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:today="canEdit(ql)"
+												auto-grow 
+												date 
+												label="权利起始日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qlqsrq" 
+											></bit-date>
+										</v-col>
+									</template>
+									
+								</v-row>
+							</v-card-text>
+						</v-card>
 					</div>
 				</template>
 			</template>
