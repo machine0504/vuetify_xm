@@ -382,7 +382,6 @@ export default {
       );
       that.wsserver.getInterfaces(function (result) {
         /*eslint-disable*/
-        alert(JSON.stringify(result))
         for (let k in result) {
           if (result.hasOwnProperty(k)) {
             that.ip = result[k].ipv4Addresses;
