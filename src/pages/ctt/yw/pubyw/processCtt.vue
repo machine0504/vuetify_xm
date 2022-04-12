@@ -232,6 +232,18 @@
 						// this.processHtData[i].fab = false;
 						Vue.set(this.processHtData[i], "fab", false);
 					}
+					//判断申请表或者受理单是否显示
+					if(window.baseConfig.versionType.indexOf('邢台') !=-1){
+						if(this.yw_obj.sjywmc.indexOf('期房买卖')!=-1 || this.yw_obj.sjywmc.indexOf('在建工程')!=-1){
+							let fileFilterArr = ['申请表','受理单']
+							this.processHtData.forEach(item=>{
+								item.wj = item.wj.filter(wjmc=>{
+									return  fileFilterArr.indexOf(wjmc.mc)<0
+								})
+							})
+						}
+					}
+					console.log(this.processHtData)
 				});
 			},
 			//获取流程
