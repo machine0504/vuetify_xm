@@ -227,12 +227,6 @@
                 this.$loading.show()
                 let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
-                // let htArr = await this.$api.queryhtpage({ ywbh:item.ywbh})
-                // htArr.htyl.forEach(htyl=>{
-                //     if(htyl.mc=='买卖合同'){
-
-                //     }
-                // })
 				data.hd = {}
                 data.businessinfo={
                     ssywbh:item.ywbh
@@ -253,6 +247,7 @@
                 data.zjjg =  maimai.zjjg
                 data.zjr = maimai.zjr
                 this.$api.saveData(data).then(async res=>{
+                    this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
 					this.$loading.show()
                     this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
 				})

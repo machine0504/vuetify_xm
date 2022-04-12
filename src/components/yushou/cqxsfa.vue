@@ -256,7 +256,17 @@ export default {
 	},
 	watch: {},
 	async created() {
-		
+		this.youhui = []
+		let o = 1
+		for(let i=0;i<99;i++){
+			o = o - 0.01
+		    let obj = {
+                text :0+'',
+				value:o +''
+			}
+			this.youhui.unshift(obj)
+		}
+		this.youhui.unshift({text:'无',value:'无'})
 	    for(let i in this.zhuang){
 			this.zhuang[i] = this.data.jd_f.zhlist[0][i]
 		}

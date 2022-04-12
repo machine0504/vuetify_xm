@@ -393,6 +393,9 @@ export default {
                     if(this.qianZhangObj.status=='1'||this.qianZhangObj.status=='2'){
                         this.canEdit = false;
                     }
+                    if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
+                        this.canEdit = true;
+                    }
                     this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格再会商'||this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
                 } else {
                     this.canEdit = false;
@@ -1621,6 +1624,7 @@ export default {
         },
         //附件验证
         async validatefile(){
+            return true
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.zjlbData.forEach(item=>{
