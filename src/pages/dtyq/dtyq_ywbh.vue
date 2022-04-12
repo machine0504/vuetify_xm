@@ -358,6 +358,9 @@ export default {
                     await this.getdayq(async ()=>{
                         if(this.ymms=='价格会商'){
                             if(this.ywdy.hddy.hdwzh != '首活动'){
+                                if(this.ywdy.hddy.sjywmc.indexOf('项目管理')<0){
+                                    //this.$http.post('/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
+                                }
                                 this.getport()
                             }
                         }
