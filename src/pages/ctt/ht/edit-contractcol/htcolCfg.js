@@ -200,7 +200,10 @@ let htnr_cqfwzksms= {
         sfsqmsfzjf:{ycsjmc:'经纪机构是否收取买方中介费',ycsjz:''},
         msfzjfy:{ycsjmc:'收取买方中介费金额',ycsjz:''},
         msfzjfzb:{ycsjmc:'收取买方中介费占房屋售价的比率',ycsjz:''},
+		yhstk:{ycsjmc:'第二部分已核实状况说明',ycsjz:''},
         whstk:{ycsjmc:'第二部分核实状况说明',ycsjz:''},
+		fwtpsm:{ycsjmc:'房屋图片情况说明',ycsjz:''},	
+		
 }
 
 export {

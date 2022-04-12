@@ -336,11 +336,10 @@ export default {
 		}catch(e){
             
 		}
-        // await this.getYwdy()
-        // await this.getDanwei()
         await Promise.all([this.getYwdy(),this.getDanwei()])
 
 		if(this.ywdy.hddy.hdwzh == '首活动'){
+			//this.$http.post('/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
             this.newQianZi(async ()=>{
                 this.btnTypeFn()
 		    })
@@ -1004,7 +1003,7 @@ export default {
 				})
 				this.$http.post('/file/file/relate/adjuncts',{ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
-				    this.xiangguanfujian = res.data
+				    this.xiangguanfile = res.data
 				})
 			}
 		},

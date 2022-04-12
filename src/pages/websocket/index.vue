@@ -461,8 +461,7 @@ export default {
     async signature(name, conn, uuid, grInfo) {
       if (window.cordova) {
         if (name == "signature") {
-          await this.$signature({ name: name })
-            .then(async (res) => {
+          await this.$signature({ name: name }).then(res => {
               this.wsserver.send(
                 { uuid: conn.uuid },
                 JSON.stringify({
@@ -473,39 +472,36 @@ export default {
                   uuid: uuid,
                 })
               );
-            })
-            .catch(async (err) => {});
+            }).catch(err => {
+                this.$message.error(err);
+            });
         } else {
-          await window.bitPlugins
-            .bitKyc({
+          await window.bitPlugins.bitKyc({
               grqch: grInfo.grqch,
               zjhm: grInfo.zjhm,
               options: { sycj: "mdm" },
-            })
-            .then(async (res1) => {
+            }).then(async (res1) => {
               if (res1.msg == "活体核验成功") {
-                await this.$signature({ name: name })
-                  .then(async (res2) => {
+                await this.$signature({ name: name }).then(res2 => {
                     try{
-                    this.wsserver.send(
-                      { uuid: conn.uuid },
-                      JSON.stringify({
-                        name: name,
-                        value: {
-                          img: res2.split(",")[1],
-                          gr: grInfo,
-                          IDCardInfo: grInfo,
-                          cameraImage: res1.data.image.image_best,
-                        },
-                        uuid: uuid,
-                      })
-                    );
+                      this.wsserver.send(
+                          { uuid: conn.uuid },
+                          JSON.stringify({
+                            name: name,
+                            value: {
+                              img: res2.split(",")[1],
+                              gr: grInfo,
+                              IDCardInfo: grInfo,
+                              cameraImage: res1.data.image.image_best,
+                            },
+                            uuid: uuid,
+                          })
+                      );
                     }catch(error){
                       this.$message.error('格式转换错误');
                       this.$message.error(error);
                     }
-                  })
-                  .catch(async (err1) => {
+                  }).catch(err1 => {
                     this.$message.error(err1);
                   });
               } else {

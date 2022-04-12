@@ -247,6 +247,7 @@
                 data.zjjg =  maimai.zjjg
                 data.zjr = maimai.zjr
                 this.$api.saveData(data).then(async res=>{
+                    this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
 					this.$loading.show()
                     this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
 				})
