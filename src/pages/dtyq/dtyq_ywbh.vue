@@ -358,6 +358,9 @@ export default {
                     await this.getdayq(async ()=>{
                         if(this.ymms=='价格会商'){
                             if(this.ywdy.hddy.hdwzh != '首活动'){
+                                if(this.ywdy.hddy.sjywmc.indexOf('项目管理')<0){
+                                    //this.$http.post('/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
+                                }
                                 this.getport()
                             }
                         }
@@ -392,6 +395,9 @@ export default {
                     this.showTabItem = true
                     if(this.qianZhangObj.status=='1'||this.qianZhangObj.status=='2'){
                         this.canEdit = false;
+                    }
+                    if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
+                        this.canEdit = true;
                     }
                     this.ssqcanEdit = !(this.ywdy.hddy.sjywmc=='价格再会商'||this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='进度勘察')
                 } else {

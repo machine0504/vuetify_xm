@@ -192,6 +192,7 @@ export default {
 			dialogData:{},
 			tipzd:[
 				{text:'房号',zd:'fh'},
+				{text:'房屋状态',zd:'ywxl'},
 				{text:'建筑面积',zd:'jzmj',dwzd:'mjdw'},
 				{text:'规划用途',zd:'ghyt'},
 				{text:'房屋性质',zd:'fwxz'},

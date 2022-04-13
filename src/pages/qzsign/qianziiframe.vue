@@ -118,47 +118,73 @@ export default {
 	beforeDestroy(){
 		   let that = this
            window.removeEventListener('message',that.submitFn,false)
-	},
+},
     mounted(){
 		let that = this
 		if(this.isChongQing){
 			window.addEventListener('message',that.submitFn,false)
 		}
-		
         this.ywbh = this.$route.query.ywbh
         this.$loading.show()
-        let isshow = false
         if(this.$route.query.signusertype){
             this.signusertype = this.$route.query.signusertype
         }
+		this.init()
 
-        this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype}).then(async res=>{
-			await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
-            let qianziArr = res.signUrlData
-            this.listData = res.signUrlData
-            qianziArr.forEach(item=>{
-			    this.canyuren = this.canyuren + ' ' + item.userName
-                if(item.userNumber == this.grInfo.zjhm){
-                    this.href  =  item.signUrl
-                    this.isLoad = false
-                    isshow =true
-					
-                }
-           })
-         
-           if(!isshow){
-			   this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
-                        {
-                        text:'知道了',
-                        onPress:async ()=>{
-							this.$router.push('/index')
-						}
-                        }
-				    ])
-           }
-        })
+        
     },
     methods:{
+		init(){
+			let isshow = false
+            this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype}).then(async res=>{
+				await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
+				this.$loading.hide()
+				let qianziArr = res.signUrlData
+				this.listData = res.signUrlData
+				qianziArr.forEach(item=>{
+					this.canyuren = this.canyuren + ' ' + item.userName
+					if(item.userNumber == this.grInfo.zjhm){
+						isshow =true
+						this.href  =  item.signUrl
+						// if((this.$route.query.yjnr!=''&&
+						//     this.$route.query.yjnr!=null&&
+						//     this.$route.query.yjnr!=undefined)||this.signusertype==2){
+						// 	this.isLoad = false
+						// }else{
+						// 	//如果是重庆电子且不是签章的情况下 签字签需要人脸识别成功才能签字
+						// 	if(this.isChongQing){
+						// 		window.bitPlugins.bitKyc({
+						// 			grqch: this.grInfo.grqch, //姓名
+						// 			zjhm:  this.grInfo.zjhm, //身份证号
+						// 		}).then(res=>{
+						// 			if (res.msg == "活体核验成功") {
+						// 				this.$message.success("人脸识别成功");
+						// 				this.isLoad = false
+						// 			} else {
+						// 				this.$message.error(res.msg);
+						// 			}
+						// 		})
+						// 	}else{
+						// 		this.isLoad = false
+						// 	}
+                            
+						// }  
+						this.isLoad = false
+					}
+			})
+         
+			if(!isshow){
+				this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
+						{
+							text:'知道了',
+							onPress:async ()=>{
+								this.$router.push('/index')
+							}
+						}
+					])
+			}
+        	})
+		},
         qianzi(src){
             this.dialog_xiazai = true
             this.allurl = src

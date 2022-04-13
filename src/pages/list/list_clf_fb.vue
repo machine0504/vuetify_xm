@@ -285,73 +285,130 @@ export default {
 		},
 		//申请业务
 		async goApplyFn(item){
+			//申请之前先校验是否 有存量房买卖业务
+			// let yzData = {};
+			// yzData.ywxh = 15991;
+			// yzData.fwxx = [
+			// 	{
+			// 	...item
+			// 	}
+			// ]
+			// try{
+			// 	this.$loading.show()
+            //      await this.$http.post('/v2/business/validateCanDone', yzData)
+			// }catch(e){
+			// 	this.$loading.hide()
+            //     return false
+			// }
+			
 			this.$loading.show()
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
 			//这里是调取老接口获取数据 拼装
-		    this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(res=>{
-				this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh).then(async rest=>{
-                    let objt =  JSON.parse(rest).data
-					objt.ywbh = this.$route.query.ywbh
-					objt.jd_f =res.yd_f
-					//多个房屋共有人
-					if(item.zjhm.indexOf('/')!=-1){
-						let idArr = item.zjhm.split('/')
-					    let nameArr = item.grqch.split('/')
-						let syqobj = JSON.parse(JSON.stringify(objt.jd_ql.syq[0]))
-						objt.jd_ql.syq = []
-						nameArr.forEach((e,index)=>{
-							let geren  = {
-								grqch: nameArr[index],
-								zjlb: '居民身份证',
-								zjhm: idArr[index],
-								grlb:'受让方',
-								js:'受让方',
-								dwlb:'有房家庭',
-								qllb:'所有权'
-							}
-							objt.jd_gr.push(geren)
-							let qlobj = {
-								cjjg:syqobj.cjjg,
-								grqch: nameArr[index],
-								qljsrq: syqobj.qljsrq,
-								qlqsrq:syqobj.qlqsrq,
-								zjhm:idArr[index],
-								sm:syqobj.sm,
-								djywzmzshm:res.yd_ql.syq[0].djywzmzshm
-							}
-							objt.jd_ql.syq.push(qlobj)
-					    })
-					 }else{
-						let weituodw  = {
-							grlb: '受让方',
-							grqch: this.grInfo.grqch,
-							zjlb:  this.grInfo.zjlb,
-							zjhm: this.grInfo.zjhm,
-							dwlb:'有房家庭',
+		    let res =  await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false})
+			let oldData = await this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh)
+				let savedata =  JSON.parse(oldData).data
+				savedata.ywbh = this.$route.query.ywbh
+				savedata.jd_f =res.yd_f
+				
+				if(item.zjhm.indexOf('/')!=-1){
+					let idArr = item.zjhm.split('/')
+					let nameArr = item.grqch.split('/')
+					let syqobj = JSON.parse(JSON.stringify(savedata.jd_ql.syq[0]))
+					savedata.jd_ql.syq = []
+					nameArr.forEach((e,index)=>{
+						let geren  = {
+							grqch: nameArr[index],
+							zjlb: '居民身份证',
+							zjhm: idArr[index],
+							grlb:'受让方',
 							js:'受让方',
+							dwlb:'有房家庭',
 							qllb:'所有权'
 						}
-						objt.jd_gr.push(weituodw)
-						objt.jd_ql.syq[0].grqch = this.grInfo.grqch
-					    objt.jd_ql.syq[0].zjhm = this.grInfo.zjhm
-						objt.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
-					}
-					await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${objt.hd.ywxlxh}`)
-					this.$api.saveData(objt).then(async res=>{
-						this.$loading.show()
-						await this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)
-                        this.$loading.hide()
-					    this.$router.push({path:'/detail_clf_wt',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
+						savedata.jd_gr.push(geren)
+						let qlobj = {
+							cjjg:syqobj.cjjg,
+							grqch: nameArr[index],
+							qljsrq: syqobj.qljsrq,
+							qlqsrq:syqobj.qlqsrq,
+							zjhm:idArr[index],
+							sm:syqobj.sm,
+							djywzmzshm:res.yd_ql.syq[0].djywzmzshm
+						}
+						savedata.jd_ql.syq.push(qlobj)
 					})
-			    })
+				}else{
+					let weituodw  = {
+						grlb: '受让方',
+						grqch: this.grInfo.grqch,
+						zjlb:  this.grInfo.zjlb,
+						zjhm: this.grInfo.zjhm,
+						dwlb:'有房家庭',
+						js:'受让方',
+						qllb:'所有权'
+					}
+					savedata.jd_gr.push(weituodw)
+					savedata.jd_ql.syq[0].grqch = this.grInfo.grqch
+					savedata.jd_ql.syq[0].zjhm = this.grInfo.zjhm
+					savedata.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
+				}
 
-			})
+
+				
+				//默认改变业务系类
+				await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${savedata.hd.ywxlxh}`)
+				this.$api.saveData(savedata).then(async res=>{
+					this.$loading.show()
+					//保存缓存数据
+					let housedata = await this.$http.get("/query/query/adi/house?ywbh="+res)
+					let hunacundata = this.huancun(housedata)
+					hunacundata.forEach(data=>{
+						data.ywbh = res
+					})
+					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
+					await this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)
+					this.$loading.hide()
+					this.$router.push({path:'/detail_clf_wt',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
+				})
+			    
+
+			
 			
 		},
 		
 	
-	
+	    //缓存数据保存
+		huancun(item){
+			let key = ['wt_ywdy','wt_ywcf','wt_ywyg','wt_ywzl','wt_ywwq']
+			let huancunArr = []
+			key.forEach(key=>{
+				let obj = {
+					ywbh:'',
+					type:'房源委托',
+					name:key,
+					data:'',
+					id:'',
+				}
+				huancunArr.push(obj)
+			})
+			huancunArr.forEach(data=>{
+				if(data.name=='wt_ywdy'){
+					data.data = item.sfdy
+				}
+				if(data.name=='wt_ywcf'){
+					data.data = item.sfcf
+				}
+				if(data.name=='wt_ywzl'){
+					data.data = item.sfzl 
+				}
+				if(data.name=='wt_ywyg'||data.name=='wt_ywwq'){
+					data.data = '无'
+				}
+			})
+			return huancunArr
+			
+		},
 		//获取经纪人信息
 		async getZJRDataFn(callback){
 			let info =  	await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})

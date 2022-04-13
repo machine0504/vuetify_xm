@@ -5,7 +5,6 @@
 			class="bit-tabs"
 			:class="{'vertical':$bit.deviceType=='PC'}"
 			dark
-			v-if="!qianZiScan"
 			center-active
 			:centered="false"
 			:vertical="$bit.deviceType=='PC'?true:false"
@@ -91,7 +90,7 @@
 												<bit-input disabled auto-grow label="企业信用代码" v-model='qiye.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="备案证书编号" ></bit-input>
+												<bit-input disabled auto-grow label="备案证书编号" v-model='qiye.zzzjhm' ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="企业地址" v-model='qiye.dz'></bit-input>
@@ -357,7 +356,7 @@
 		
 		<!-- 按钮 -->
 	   <!-- 按钮 -->
-	   <scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
+	  
 	   <btn ref="btn"  :btnType="btnType"></btn>
 
 	   
@@ -369,16 +368,13 @@
 import { formRules } from '@/common/validate-rules.js';
 import htwh from '@/pages/ctt/ht/edit-contract';
 //import upLoad from '@/components/uploads/zjdata';
-import scan from '@/components/modules/scan.vue';
 import btn from '@/components/modules/btn';
-import Pdfh5 from 'pdfh5';
-import axios from 'axios';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {btn,scan,htwh,htcol,
+	components: {btn,htwh,htcol,
 	//upLoad,
 	htyl
 	},
@@ -394,7 +390,7 @@ export default {
 
 				ywbh:"",
 				ywxh:'18705',
-				qianZiScan:false,
+				
 				grType:null,
 				signType:null,
 				confirmData:{},
@@ -461,11 +457,11 @@ export default {
 				}
 				],
 				fangshi:[{
-					text:'按时间',
+					text:'按时间委托',
 					value:'80011'
 				},
 				
-					{text:'按事件',
+					{text:'按事件委托',
 					value:'80012'
 				}
 				],
@@ -500,10 +496,12 @@ export default {
 				}
 		    }
 			this.ywdy = await this.getYwdy()
+			//这里获取一下预存数据表的数据
+			this.getYcInfo()
 			this.$loading.show()
 			await this.initInfo()
 			this.$loading.show()
-			await this.inttbtn()
+			await this.initConfirm()
 	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&this.versionType.indexOf('重庆')>=0){
 				this.$loading.show()
                 this.newQianZi(async()=>{
@@ -538,10 +536,6 @@ export default {
 			this.getFileList()
 		},
 	methods:{
-        async close(data){
-			this.qianZiScan=data
-			await this.refreshFn();
-		},
 		//判断签章状体
 		async newQianZi(callback){
 			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
@@ -562,7 +556,7 @@ export default {
 			    callback()
 			}
 		},
-		inttbtn(){
+		initConfirm(){
 			return new Promise((resolve,reject)=>{
                 this.$http.post('/v2/business/getRightHolderConfirmData',{ ywbh: this.$route.query.ywbh},{bitload:false}).then(res=>{
 				//判断当前人同意
@@ -588,11 +582,6 @@ export default {
 			   })
 			})
 			
-		},
-        async refreshFn(){
-			await this.$loading.show();
-			this.hiddenLoadFn(true);
-			this.isLoad = true;
 		},
 		//获取业务定义数组
 		getYwdy(){

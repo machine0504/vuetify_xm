@@ -1017,6 +1017,10 @@ const isStaffFn = ( modulesData, hddy ) => {
 		isStaffStr = '是'
 	} else if ( ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
 		let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
+		if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
+			sjywmcArr.push('现房抵押');
+			sjywmcArr.push('现房最高额抵押');
+		}
 		let sjywmc = ( hddy && hddy.sjywmc ) ? hddy.sjywmc : '';
 		if ( sjywmc && sjywmcArr.findIndex( ( val ) => {
 				return ( val.indexOf( sjywmc + '' ) != -1 || ( sjywmc + '' ).indexOf( val ) != -1 )
@@ -2101,9 +2105,11 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								/*不人脸识别但是要签名*/
 								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 									resolve( '1' )
-								} else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
-									resolve( '1' )
-								} else {
+								}
+								// else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+								// 	resolve( '1' )
+								// }
+								 else {
 									Vue.prototype.$signature( {
 										ywbh: ywbh,
 										hddy: hddy
@@ -2180,9 +2186,11 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						/*不人脸识别但是要签名*/
 						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 							resolve( '1' )
-						} else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
-							resolve( '1' )
-						} else {
+						} 
+						// else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+						// 	resolve( '1' )
+						// } 
+						else {
 							Vue.prototype.$signature( {
 								ywbh: ywbh,
 								hddy: hddy
@@ -2867,12 +2875,12 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 			Vue.prototype.$loading.show( )
 		}
 	}
-	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 ) {
-			await DianZiQianZi( ywbh )
-			Vue.prototype.$loading.show( )
-		}
-	}
+	// if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
+	// 	if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 ) {
+	// 		await DianZiQianZi( ywbh )
+	// 		Vue.prototype.$loading.show( )
+	// 	}
+	// }
 	return new Promise( ( resolve, reject ) => {
 		sfczValidateFn( modulesData, hddy, async ( ) => {
 			//20210623提交前查询子账户  存量房
@@ -3778,8 +3786,8 @@ const kaiqiDianZi = ( ywbha, callback ) => {
 
 	Vue.prototype.$loading.show( )
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 ||
-		window.baseConfig.versionType.indexOf( '重庆' ) != -1 ||
-		window.baseConfig.versionType.indexOf( '邢台' ) != -1
+		window.baseConfig.versionType.indexOf( '重庆' ) != -1
+		//||window.baseConfig.versionType.indexOf( '邢台' ) != -1
 	) {
 		Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 			ywbh: ywbha

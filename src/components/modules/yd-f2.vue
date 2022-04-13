@@ -2,7 +2,7 @@
 	<!-- 已登物 -->
 	<div class="modules-div">
 		<v-form ref="form_yd_f2" lazy-validation>
-			<div v-if="!notitle" class="bit-title">
+			<div class="bit-title">
 				<bit-title :title="title">{{hCountNo>1?`(总套数:${hCountNo})`:''}}</bit-title>
 			</div>
 			<!-- 宗地 -->
