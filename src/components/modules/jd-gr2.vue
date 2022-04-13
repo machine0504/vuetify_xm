@@ -171,7 +171,7 @@
 														v-model="gr.lxdh"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
 													<bit-input
 														v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 														:disabled="!canEdit(gr,'wxno')" 
@@ -331,7 +331,7 @@
 													v-model="gr.lxdh"
 												></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
 												<bit-input 
 													:disabled="!canEdit()&&+gr.sfyx!=1"
 													auto-grow 
@@ -426,7 +426,7 @@
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
 													<bit-input
 														v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 														:disabled="!canEdit(gr,'wxno')" 
@@ -510,7 +510,7 @@
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
 													<bit-input
 														v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 														:disabled="!canEdit(gr,'wxno')" 
@@ -591,7 +591,7 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
 														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 													</v-col>
 												</template>
@@ -599,7 +599,7 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
 														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 													</v-col>
 												</template>
