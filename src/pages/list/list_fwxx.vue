@@ -108,7 +108,6 @@ export default {
             await this.$loading.hide();
             await this.$message.success("保存成功!");
           }).catch(async err => {
-            this.$message.error(err);
             await this.$loading.hide();
           });
         } else {
@@ -116,7 +115,6 @@ export default {
           this.$confirm('请先注册!', [{ text: '知道了' }]);
         }
       }).catch(async err => {
-        this.$message.error(err);
         await this.$loading.hide();
       });
     }

@@ -7,7 +7,7 @@
       </div>
       <div class="modules-content">
         <!-- 水 -->
-        <v-card outlined class="mb-2" :style="isShowXieyi&&isBuyer&&versionType.indexOf( '盐城测试' ) != -1&&!sftyxy? 'padding-bottom:10px;':''">
+        <v-card outlined class="mb-2" :style="isShowXieyi&&isBuyer&&versionType.indexOf( '盐城' ) != -1&&!sftyxy? 'padding-bottom:10px;':''">
           <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
             线上过户时需填写,如不需要线上过户请勿填写
           </span>
@@ -26,10 +26,10 @@
                   </span>
                 </div>
               </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="isShowXieyi&&isBuyer&&versionType.indexOf( '盐城测试' ) != -1">
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="isShowXieyi&&isBuyer&&versionType.indexOf( '盐城' ) != -1">
                 <div style="display: flex; align-items: center;magin-bottom:10px">
                   <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" label="我已阅读业务须知与合同条款，并同意" @change="checkXieyi()" v-model="sftyxy" :rules="[v => v==true || '请先同意相关协议']"></v-checkbox>
-                  <a style="color:bule" href="./居民供水合同.pdf" target="_blank">《居民供水合同》</a>
+                  <a style="color:bule" href="/居民供水合同.pdf" target="_blank">《居民供水合同》</a>
                 </div>
               </v-col>
             </v-row>
@@ -310,7 +310,7 @@ export default {
     if (!tvExist) {
       this.data.ldgh.push(this.tv)
     }
-    if (this.versionType.indexOf('盐城测试') != -1) {
+    if (this.versionType.indexOf('盐城') != -1) {
       this.showXieyi()
     }
   },
