@@ -261,11 +261,11 @@ export default {
 				],
 
 				fangshi:[{
-					text:'按时间',
+					text:'按时间委托',
 					value:'80011'
 				},
 				
-					{text:'按事件',
+					{text:'按事件委托',
 					value:'80012'
 				}
 				],

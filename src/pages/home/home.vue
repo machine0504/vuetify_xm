@@ -107,6 +107,16 @@
 							  <span class="icon-text banjian">土地出让金录入</span>
 							</v-col>
 						</template>
+						<!-- 我的不动产 -->
+					    <v-col :cols="cols" align="center" justify="center" md="2"  @click="seeHome" v-if="grInfo.dwinfo &&(grInfo.dwinfo.dwlb=='有房家庭'||grInfo.dwinfo.dwlb=='有房单位')">
+							<v-img
+								width="40"
+								height="40"
+								:src="require('../../assets/myhouse.svg')"
+								lazy-src="../../assets/loading.gif"
+							></v-img>
+							<span class="icon-text banjian">我的不动产</span>
+						</v-col>
 						<!-- 查询图标 -->
 						<template v-if="$bitconfig.showES()">
 							<v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow" @click="eslist">
@@ -385,7 +395,6 @@ export default {
 						await this.$bit.router.push(decodeURIComponent(_topath_));
 					} else {
 						await this.useInitFn();
-						await this.confirmFunc();
 					}
 				})
 				.catch(err => {});
@@ -482,27 +491,8 @@ export default {
 		// }
 	},
 	methods: {
-		confirmFunc() {
-			//弹出 提醒用户去查看房屋
-			if (
-				JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭') != -1 &&
-				(this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('铜陵') == -1 && this.versionType.indexOf('连云港') == -1)
-			) {
-				if (sessionStorage.getItem('confrimHouse') != '1' || sessionStorage.getItem('confrimHouse') == null) {
-					sessionStorage.setItem('confrimHouse', '1');
-					this.$confirm('是否需要查看您的房屋信息?', [
-						{ text: '否' },
-						{
-							text: '是',
-							onPress: () => {
-								this.$router.push({
-									path: '/user/myhouses'
-								});
-							}
-						}
-					]);
-				}
-			}
+		seeHome(){
+			this.$router.push('/user/myhouses')
 		},
 		async test() {
 			// let token = this.$bit.storage.getItem("isToken");
