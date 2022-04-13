@@ -29,7 +29,7 @@
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="isShowXieyi&&isBuyer&&versionType.indexOf( '盐城' ) != -1">
                 <div style="display: flex; align-items: center;magin-bottom:10px">
                   <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" label="我已阅读业务须知与合同条款，并同意" @change="checkXieyi()" v-model="sftyxy" :rules="[v => v==true || '请先同意相关协议']"></v-checkbox>
-                  <a style="color:bule" href="/居民供水合同.pdf" target="_blank">《居民供水合同》</a>
+                  <a style="color:bule" href="/ii/居民供水合同.pdf" target="_blank">《居民供水合同》</a>
                 </div>
               </v-col>
             </v-row>
