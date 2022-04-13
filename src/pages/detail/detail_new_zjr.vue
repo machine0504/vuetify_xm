@@ -104,7 +104,36 @@
 							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<jdGr2 notitle @changge_jd='changeJD' :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :changeInfo="true" :forceNoChange='forceNoInfo'></jdGr2>
+							<jdGr2 notitle @changge_jd='changeJD' :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :changeInfo="true" :forceNoChange='forceNoInfo'>
+								<!-- <template v-slot:default="slotProps">
+									<template v-for='ql in modulesData.jd_ql.syq'>
+										<v-row  :key='ql.zjhm' v-if='ql.zjhm==slotProps.gr.zjhm' class="pa-0 ma-0">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													noDefault
+													required
+													auto-grow
+													label="共有情况"
+													:items="tempSelectList.gyqk"
+													itemValue="dicvalue"
+													itemText="dickey"
+													v-model='ql.gyqk'
+													:rules="formRules.NOEmpty"
+												></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" v-if="ql.gyqk == '按份共有'" cols="12" sm="12" md="6" lg="4">
+												<bit-input
+													required
+													auto-grow
+													label="共有份额"
+													:rules="formRules.NOEmpty"
+													v-model='ql.gyfe'
+												></bit-input>
+											</v-col>
+										</v-row>
+									</template>
+								</template> -->
+							</jdGr2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -265,12 +294,12 @@ import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
 import scan from '@/components/modules/scan.vue';
-
+import { formRules } from '@/common/validate-rules.js';
 import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
+	components: { hd2,jdGr2,jdF2,jdQl2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
 	data() {
 		return {
 			tabArr:[],
@@ -281,6 +310,7 @@ export default {
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
 			pageConfig: null,
+			formRules:formRules,
 			configName:{},
 			ywbh: '',
 			ywxh: '',
@@ -318,6 +348,7 @@ export default {
 			forceNoInfo:false,
 			//活动页签需要单独判断 更内容在申请阶段仅允许活动页签和买卖合同保存信息
 			hdforceNoInfo:false,
+			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 		};
 	},
 	async activated() {
@@ -836,13 +867,13 @@ export default {
 										fn: async () => {
 											if(this.formValidateFn()){
 												let shareConfig={
-														config1: `扫码前往电子签字页面:`,
+														config1: `扫码确认买卖业务信息:`,
 														config2: '有待签署的文件',
 														config11: '业务编号:',
 														config22: this.ywbh,
 														config3: `请您确认签字信息是否无误`
 													}
-												this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+												this.$bit.shareCodeFn(shareConfig, '/detail_new_zjr', `ywbh=${this.ywbh}`,false)
 											}
 										}
 									},

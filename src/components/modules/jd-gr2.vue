@@ -49,9 +49,10 @@
 									</div>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<span class="tip-span" v-if="gr.grlb == '受让方'&&$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
-										<v-row class="pa-0 ma-0">
+										
 											<!-- 权利人 -->
 											<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
+												<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-select
 														v-if="isStaff=='是'||isAgent=='是'||zjrModel"
@@ -231,13 +232,14 @@
 														itemText="dicValue"
 													></bit-select>
 												</v-col>
+												
 												<!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 													<bit-radio
 														:disabled="!canEdit(gr)&&+gr.sfyx!=1"
 														:required="canEdit(gr)||+gr.sfyx==1"
 														auto-grow 
-														label="房屋套次" 
+														label="家庭住房套数" 
 														v-model="gr.jtzfts" 
 														:items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" 
 														itemValue="dicKey" 
@@ -246,6 +248,8 @@
 														hint="不含本次交易房屋"
 													></bit-radio>
 												</v-col>
+												</v-row>
+												<slot :gr="gr"></slot>
 												<!-- 家庭成员 -->
 												<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel||confirm.jddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
 													<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
@@ -254,7 +258,7 @@
 													<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
 												</template>
 											</template>
-										</v-row>
+										
 									</v-card-text>
 								</v-card>
 							</div>

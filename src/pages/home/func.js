@@ -353,13 +353,16 @@ function userRouter(res, grlb, typeArray, shzt) {
                                             Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
                             } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
-                                    let shareConfig = {
-                                        config3: `请分享二维码给卖方授权`
+                                    if(window.baseConfig.versionType.indexOf('重庆') !== -1){
+                                        Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:sunItem.ywdyxh})
+                                    }else{
+                                        let shareConfig = {
+                                            config3: `请分享二维码给卖方授权`
+                                        }
+                                        //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
+                                         Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`); 
                                     }
-                                    //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
-                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
                                 } else {
-
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
                                     console.log(sunItem.hddyymxh)
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);

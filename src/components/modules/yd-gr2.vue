@@ -82,7 +82,7 @@
 													:disabled="!canEdit() && +gr.sfyx != 1"
 													:required="canEdit() || gr.sfyx == 1"
 													auto-grow
-													label="房屋套次"
+													label="家庭住房套数"
 													v-model="gr.jtzfts"
 													:items="[{ dicKey: '1', dicValue: '一套' }, { dicKey: '2', dicValue: '二套' }, { dicKey: '3', dicValue: '三套及以上' }]"
 													itemValue="dicKey"
