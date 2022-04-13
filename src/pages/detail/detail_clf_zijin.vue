@@ -967,7 +967,7 @@ export default {
                         ]
                     }
                 }
-            }else if(this.ywdy.hddy.hdmc == "发起结算"&&this.isChongQing){
+            }else if(this.ywdy.hddy.hdmc == "发起结算"){
                 if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
@@ -997,7 +997,15 @@ export default {
                                 str: `发起结算`,
                                 color: '#FF9652',
                                 fn: async () =>{
-                                    this.jiesuan = true
+                                    if(this.isChongQing){
+                                        this.jiesuan = true
+                                    }else{
+                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(rest=>{
+                                            this.$loading.hide()
+                                            this.$message.success("发起结算成功!");
+                                            this.$bit.router.replace("/index");
+                                        })
+                                    }
                                 }
                             },
                         ]
