@@ -841,7 +841,8 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											if(!this.$refs['tab_htwh_0'][0].validate()){
-												this.tab = 'tab_htwh_0'
+												
+												this.tab = 'index_htwh'
 												this.$message.error('请等待经纪机构填写完成合同')
 												return false
 											}

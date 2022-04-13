@@ -218,7 +218,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName" :forceNoChange='forceNoInfo'></zjjg>
+							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName" :forceNoChange='forceNoInfo' :showInfo="true"></zjjg>
 						</v-tab-item>
 					</template>
 				</template>
@@ -873,7 +873,7 @@ export default {
 														config22: this.ywbh,
 														config3: `请您确认签字信息是否无误`
 													}
-												this.$bit.shareCodeFn(shareConfig, '/detail_new_zjr', `ywbh=${this.ywbh}`,false)
+												this.$bit.shareCodeFn(shareConfig, '/detail_new_zjr', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
 											}
 										}
 									},

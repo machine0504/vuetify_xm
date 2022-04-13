@@ -249,6 +249,7 @@
 													></bit-radio>
 												</v-col>
 												</v-row>
+												<!-- 添加一个插槽 重庆需要整合将登权利合将登个人 -->
 												<slot :gr="gr"></slot>
 												<!-- 家庭成员 -->
 												<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel||confirm.jddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
