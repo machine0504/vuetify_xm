@@ -243,6 +243,12 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
+							<template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('连云港')!=-1">
+								<div class="pa-2 paddingbox">
+									<span>资料下载：</span>
+									<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
+								</div>
+							</template>
 							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load>
 						</v-tab-item>
 					</template>
@@ -298,6 +304,7 @@ export default {
 	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan,crj },
 	data() {
 		return {
+			allurl:'',
 			tabArr:[],
 			tab:'',
 			updateContractContent,
@@ -352,6 +359,53 @@ export default {
 		},
 	},
 	methods: {
+		exportWord(index){
+			this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`
+			this.allurl = this.allurl + index
+			this.systemJudge();
+		},
+		systemJudge(){
+			function checkMobile() {
+				var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+						"Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+						"MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+						"Opera Mini", "Opera Mobi",
+						"Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+						"SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+						"Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+				var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+				var user_agent = navigator.userAgent.toString();
+				for (let i = 0; i < pda_user_agent_list.length; i++) {
+					if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+						return true;
+					}
+				}
+				var appName = navigator.appName.toString();
+				for (let i = 0; i < pda_app_name_list.length; i++) {
+					if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+						return true;
+					}
+				}
+				return false;
+			}
+			if (checkMobile()) {
+				//移动端------
+				let u = navigator.userAgent;
+				let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+				let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+				if(isAndroid){
+					//这个是安卓操作系统
+					window.location.href = this.allurl;
+				}
+				if(isIOS){
+				  //这个是ios操作系统
+				  this.dialog_xiazai = true;//使用复制链接的方法
+				}
+			}else {
+				//pc端------------
+				window.open(this.allurl);
+			}
+		},
 		//放弃资金托管显示确认书
 		giveupclick(data){
 			this.giveupzjtg=data

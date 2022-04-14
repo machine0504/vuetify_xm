@@ -517,23 +517,18 @@ export default {
 				grqch: this.grInfo.grqch,
 				grzjhm: this.grInfo.zjhm
 			};
-			await http_noLoadingAndErrorMsg
-				.post('/adiAllPost/bdc-dzzz-zzxx', obj)
-				.then(res => {
-					if(res.data){
-            this.cardImgArr = res.data;
+			try{
+                let res =  await http_noLoadingAndErrorMsg.post('/adiAllPost/bdc-dzzz-zzxx', obj)
+				console.log(res)
+				this.cardImgArr = res.dataList;
+			}catch(e){
+                this.$confirm('该用户无宗地图，不动产权证，房屋分层分户图，个人房产证，宗地图等相关电子证照信息', [
+					{
+						text: '知道了'
 					}
-					
-				})
-				.catch(err => {
-					if (err.indexOf('未查询到相关的zs信息') > 0) {
-						this.$confirm('该用户无宗地图，不动产权证，房屋分层分户图，个人房产证，宗地图等相关电子证照信息', [
-							{
-								text: '知道了'
-							}
-						]);
-					}
-				});
+				]);
+			}
+			
 			this.getimg();
 		},
 		saveData(data, filename) {
@@ -688,13 +683,12 @@ export default {
 		//查看电子证照方法
 		showCardImg(item) {
 			this.showImg = true;
-
+            console.log(item)
 			if (item.fileFormat == 'pdf') {
 				//if(item.certificateType=='不动产权证'){
 				this.showImgBox = false;
 				let blob = this.base64ToArrayBuffer(item.base64);
 				let that = this;
-				setTimeout(() => {
 					this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
 						data: blob
 					});
@@ -705,15 +699,15 @@ export default {
 							this.shouwImgSrc = item.base64;
 						}
 					}, 100);
-				}, 0);
-				//}
-				// else{
-				//    this.showImgBox = true
-				// this.shouwImgSrc = item.base64
-				// }
+				
 			} else {
+				if( item.imgSrc){
+					this.shouwImgSrc = item.imgSrc;
+				}else{
+                    this.shouwImgSrc = item.base64;
+				}
 				this.showImgBox = true;
-				this.shouwImgSrc = item.imgSrc;
+				
 			}
 		},
 

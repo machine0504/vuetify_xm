@@ -146,30 +146,30 @@ export default {
 					if(item.userNumber == this.grInfo.zjhm){
 						isshow =true
 						this.href  =  item.signUrl
-						// if((this.$route.query.yjnr!=''&&
-						//     this.$route.query.yjnr!=null&&
-						//     this.$route.query.yjnr!=undefined)||this.signusertype==2){
-						// 	this.isLoad = false
-						// }else{
-						// 	//如果是重庆电子且不是签章的情况下 签字签需要人脸识别成功才能签字
-						// 	if(this.isChongQing){
-						// 		window.bitPlugins.bitKyc({
-						// 			grqch: this.grInfo.grqch, //姓名
-						// 			zjhm:  this.grInfo.zjhm, //身份证号
-						// 		}).then(res=>{
-						// 			if (res.msg == "活体核验成功") {
-						// 				this.$message.success("人脸识别成功");
-						// 				this.isLoad = false
-						// 			} else {
-						// 				this.$message.error(res.msg);
-						// 			}
-						// 		})
-						// 	}else{
-						// 		this.isLoad = false
-						// 	}
-                            
-						// }  
-						this.isLoad = false
+						if((this.$route.query.yjnr!=''&&
+						    this.$route.query.yjnr!=null&&
+						    this.$route.query.yjnr!=undefined)||this.signusertype==2){
+							this.isLoad = false
+						}else{
+							//如果是重庆电子且不是签章的情况下 签字签需要人脸识别成功才能签字
+							if(this.isChongQing){
+								// window.bitPlugins.bitKyc({
+								// 	grqch: this.grInfo.grqch, //姓名
+								// 	zjhm:  this.grInfo.zjhm, //身份证号
+								// }).then(res=>{
+								// 	if (res.msg == "活体核验成功") {
+								// 		this.$message.success("人脸识别成功");
+								// 		this.isLoad = false
+								// 	} else {
+								// 		this.$message.error(res.msg);
+								// 	}
+								// })
+								this.isLoad = false
+							}else{
+								this.isLoad = false
+							}
+						}  
+						//this.isLoad = false
 					}
 			})
          

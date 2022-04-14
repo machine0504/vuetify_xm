@@ -202,19 +202,19 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="有无抵押" ></bit-input>
+												<bit-input v-model='ycDataInfo.wt_ywdy' disabled auto-grow label="有无抵押" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="有无限制" ></bit-input>
+												<bit-input v-model='ycDataInfo.wt_ywcf' disabled auto-grow label="有无限制" ></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="有无存量房预告" ></bit-input>
+												<bit-input v-model='ycDataInfo.wt_ywyg' disabled auto-grow label="有无存量房预告" ></bit-input>
 											</v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="有无租赁" ></bit-input>
+												<bit-input v-model='ycDataInfo.wt_ywzl' disabled auto-grow label="有无租赁" ></bit-input>
 											</v-col>
 											 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="有无网签" ></bit-input>
+												<bit-input v-model='ycDataInfo.wt_ywwq' disabled auto-grow label="有无网签" ></bit-input>
 											</v-col>
 											
 										</v-row>
@@ -320,7 +320,7 @@
 					<span>{{ht.mc}}</span>
 					<span class="bit-hidden">{{initTabFn(`index_htwh`)}}</span>
 				</v-tab>
-				<v-tab-item :value="`index_htwh${index}`" :key="'index_htwh' + index">
+				<v-tab-item :eager='showTabItem' :value="`index_htwh${index}`" :key="'index_htwh' + index">
 					<template v-if="ht.lj.indexOf('editContractCol') != -1">
 						<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
 					</template>
@@ -470,7 +470,16 @@ export default {
 				bcyjnr:'',
 
 				canedit:false,
-				showstr:'重庆市房屋买卖合同签订之日止'
+				showstr:'重庆市房屋买卖合同签订之日止',
+
+				ycDataInfo:{
+					wt_ywdy:'',
+					wt_ywcf:'',
+					wt_ywyg:'',
+					wt_ywzl:'',
+					wt_ywwq:'',
+				},
+				showTabItem:false,
         }
     },
 	watch:{
@@ -503,6 +512,7 @@ export default {
 			this.$loading.show()
 			await this.initConfirm()
 	        if(this.ywdy.hddy.hdwzh == '首活动'&&(!this.showsubmit)&&this.versionType.indexOf('重庆')>=0){
+				this.showTabItem = true
 				this.$loading.show()
                 this.newQianZi(async()=>{
 					this.$loading.show()
@@ -518,6 +528,7 @@ export default {
 					}
 			    })
 		    }else{
+				this.showTabItem = true
 				this.$loading.show()
 				let fareninfo = await this.$api.getDwInfo({ dwqch:this.infoObj.zjr[0].dwxx.dwqch, zjhm: this.infoObj.zjr[0].dwxx.zjhm }, { errorHandle: false })
 				this.$loading.show()
@@ -556,6 +567,7 @@ export default {
 			    callback()
 			}
 		},
+		//初始同意信息
 		initConfirm(){
 			return new Promise((resolve,reject)=>{
                 this.$http.post('/v2/business/getRightHolderConfirmData',{ ywbh: this.$route.query.ywbh},{bitload:false}).then(res=>{
@@ -595,7 +607,7 @@ export default {
 				let jdyd = '将登'
 				let sfkbj = 0
 				
-				if(this.ywdy.hddy.hdwzh == '首活动'&&this.qianZhangObj.status=='0'){
+				if(this.ywdy.hddy.hdwzh == '首活动'&&this.showsubmit){
 					sfkbj = 1
 				}
                 this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,jdyd,sfkbj}).then(res=>{
@@ -609,17 +621,39 @@ export default {
 			})
 			
 		},
+		//初始化tab数组
         initTabFn(refTab){
 			if(this.tabArr.indexOf(refTab)==-1){
 				this.tabArr.push(refTab);
 			}
 			return '';
 		},
+		//获取附件
 		getFileList(){
 			this.$http.get('/file/getYwZjLb/upload?ywbh='+this.$route.query.ywbh+'').then(res=>{
 				this.zjlbData = res.total;
 			})
 		},
+		//初始化业务信息
+		getYcInfo(){
+			this.$http.get(`v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源委托`).then(res=>{
+                res.forEach(obj=>{
+					for(let key in this.ycDataInfo){
+						if(obj.name==key){
+							if(obj.data=='否'){
+                                this.ycDataInfo[key] = '无'
+							}else if(obj.data=='是'){
+								this.ycDataInfo[key] = '有'
+							}else{
+                                this.ycDataInfo[key]  = obj.data
+							} 
+							 
+						}
+					}
+				})
+			})
+		},
+		//初始业务信息
 		async initInfo(){
 			return new Promise((resolve,reject)=>{
 				this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
@@ -679,7 +713,6 @@ export default {
 				let codeUrl = encodeURIComponent(wxtext);
 			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
 		},
-		
 		//按钮判断
 		btnTypeFn(){
 			if(this.ywdy.hddy.hdwzh == '首活动'&&this.showsubmit){
@@ -701,26 +734,13 @@ export default {
 											this.$loading.show()
 											await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 											await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
-											let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
-											await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}).then(async qianzhang=>{
+											await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
 												this.$loading.show()
-												if(qianzhang.isExist&&qianzhangdata.type=='fail'){
-													if(qianzhang.signData.isFinish){
-														await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-														await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-													}
+												if(res.type=='fail'){
+													this.$loading.hide()
+													this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
 												}
-												await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
-													this.$loading.show()
-													if(res.type=='fail'){
-														this.$loading.hide()
-														this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
-													}else{
-														
-													}
-												})
 											})
-											
 										}
 									}]
 								}
@@ -801,6 +821,7 @@ export default {
 									this.infoObj.jd_ql.syq[0].sm =  this.yjnr 
 								}
 								this.$loading.show()
+								this.$refs['tab_htwh_0'][0].saveHtNolog()
 								await this.$http.get(`/v2/business/change/ywbh/item?ywbh=${this.ywbh}&item=${this.infoObj.hd.ywxlxh}`)
                                 this.$api.saveData(this.infoObj).then((res) => {
 									this.$loading.hide()
@@ -819,6 +840,12 @@ export default {
 										str: `同意协议信息`,
 										color: '#FF9652',
 										fn: async () => {
+											if(!this.$refs['tab_htwh_0'][0].validate()){
+												
+												this.tab = 'index_htwh'
+												this.$message.error('请等待经纪机构填写完成合同')
+												return false
+											}
 											this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(res=>{
 												this.$message.success('授权成功')
 												this.$router.push('/index')
@@ -861,43 +888,7 @@ export default {
 			    }
 			}
 			
-			if(this.ywdy.hddy.hdmc == "办结"&&this.infoObj.hd.zt==1&&window.baseConfig.versionType.indexOf('重庆')>=0){
-                this.btnType ={
-					backFn:'否',
-					btns:[
-						{
-							str: `存量房买卖申请`,
-							color: '#FF9652',
-							fn: async () => {
-								let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+this.ywbh)
-								if(!issubmit){
-									this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-									return false
-								}
-								this.$confirm('确认发起存量房买卖申请', [
-									{ text: '取消' ,onPress:()=>{}},
-									{ text: '确定' ,onPress:async ()=>{ this.clfmmShenQing()}},
-									]);
-							}
-						},
-						{
-							str: `存量房买卖+抵押申请`,
-							color: '#FF9652',
-							fn: async () => {
-								let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+this.ywbh)
-								if(!issubmit){
-									this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-									return false
-								}
-								this.$confirm('确认发起存量房买卖+抵押申请', [
-									{ text: '取消' ,onPress:()=>{}},
-									{ text: '确定' ,onPress:async ()=>{this.clfmmdyShenQing()}},
-								]);
-							}
-						},
-					]
-				}
-			}  
+		
 				
             this.isLoad = false;
 			this.$loading.hide()
@@ -908,78 +899,7 @@ export default {
 			},0)
 		
 		},
-		clfmmShenQing(){
-			this.$loading.show()
-			let data = {}
-			data.hd = {
-				ywxlxh:'18233'
-			}
-			data.businessinfo= {entrust:this.ywbh}
-            data.ywxh = '15991'
-			data.yd_gr  =  this.infoObj.jd_gr
-			data.yd_f  =  this.infoObj.jd_f
-			data.yd_ql  =  this.infoObj.jd_ql
-			data.yd_gr.forEach(item=>{
-				if(item.qllb=='所有权'){
-					item.js='出让方'
-					item.grlb = '出让方'
-				}
-				if(item.qllb=='抵押权'){
-					item.js='抵押人'
-					item.grlb = '抵押人'
-				}
-				if(item.qllb=='用益权'){
-					item.js='出租方'
-					item.grlb = '出租方'
-				}
-				if(item.qllb=='限制权'){
-					item.js='被限制方'
-					item.grlb = '被限制方'
-				}
-			})
-			data.zjr = this.infoObj.zjr
-			
-			this.$api.saveData(data).then(async res=>{
-				this.$loading.show()
-				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
-			})
-		},
-
-		clfmmdyShenQing(){
-			this.$loading.show()
-			let data = {}
-			data.hd = {
-				ywxlxh:'17789'
-			}
-			data.businessinfo= {entrust:this.ywbh}
-            data.ywxh = '17869'
-			data.yd_gr  =  this.infoObj.jd_gr
-			data.yd_f  =  this.infoObj.jd_f
-			data.yd_ql  =  this.infoObj.jd_ql
-			data.yd_gr.forEach(item=>{
-				if(item.qllb=='所有权'){
-					item.js='出让方'
-					item.grlb = '出让方'
-				}
-				if(item.qllb=='抵押权'){
-					item.js='抵押人'
-					item.grlb = '抵押人'
-				}
-				if(item.qllb=='用益权'){
-					item.js='出租方'
-					item.grlb = '出租方'
-				}
-				if(item.qllb=='限制权'){
-					item.js='被限制方'
-					item.grlb = '被限制方'
-				}
-			})
-			data.zjr = this.infoObj.zjr
-			this.$api.saveData(data).then(async res=>{
-				this.$loading.show()
-				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
-			})
-		},
+		
     }
 
 	

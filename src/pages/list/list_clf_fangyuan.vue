@@ -30,9 +30,14 @@
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
-					<v-btn @click="shenqing(item)"    class="ml-1 l0"  color="primary" >
+					<v-btn @click="clfmmShenQing(item)" v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
+					    存量房买卖
+					</v-btn>
+					<v-btn @click="clfmmdyShenQing(item)" v-else-if="ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')>=0"   class="ml-1 l0"  color="primary" >
+					    存量房买卖抵
+					</v-btn>
+					<v-btn @click="shenqing(item)"  v-else  class="ml-1 l0"  color="primary" >
 					    申请房源发布
-					
 					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -85,12 +90,15 @@
            
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+			getywdy:{},
             }
 		},
-		created() {
+		async created() {
+			this.ywdy = await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh })
 		    this.searchFn()
 		},
-        mounted(){
+        async mounted(){
+		    
             this.$refs.resultRef.style.height = `calc(100% - ${110}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
         },
@@ -98,12 +106,10 @@
 
 		},
 		methods: {
+		
             //搜索时点击的方法
             searchDataFn(){
-				
                 this.$loading.show()
-			
-				
 			    this.pageInfo={
                     currPageNo : 1,
 				    pageSize : 20,
@@ -120,32 +126,62 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    
-                    this.$http.get(`/query/house/entrust?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=${this.pageInfo.currPageNo}`).then(res=>{
-                        this.$loading.hide()
-                        this.listLoad= false
-                        if(res.rows.length<20){
-                            this.$message.error('已无更多数据')
+					let url = ''
+					if(
+						this.ywdy.hddy.sjywmc.indexOf('存量房转移')>=0|| this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')>=0
+					){
+						url = '/query/list/do/merchandise'
+					}else{
+						url = '/query/house/entrust'
+					}
+					this.$http.get(`${url}?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=${this.pageInfo.currPageNo}`).then(res=>{
+						this.$loading.hide()
+						this.listLoad= false
+						if(res.rows.length<20){
+							this.$message.error('已无更多数据')
 							this.listData = [...this.listData,...res.rows]
 							this.showLIstMore = true
-                        }
-                        if(this.pageInfo.currPageNo==1){
-                            this.listData = res.rows
-                        }else{
-                            this.listData = [...this.listData,...res.rows]
-                        }
-                    })
+						}
+						if(this.pageInfo.currPageNo==1){
+							this.listData = res.rows
+						}else{
+							this.listData = [...this.listData,...res.rows]
+						}
+					})
                 }
             },
 			
             //初始化
 			async searchFn(){
-                this.$http.get(
-                    `/query/house/entrust?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=1`).then(res=>{
-                        this.listData = res
+               let url = ''
+				if(
+					this.ywdy.hddy.sjywmc.indexOf('存量房转移')>=0|| this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')>=0
+				){
+					url = '/query/list/do/merchandise'
+				}else{
+					url = '/query/house/entrust'
+				}
+				this.$http.get(`${url}?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=${this.pageInfo.currPageNo}`).then(res=>{
+					this.listData = res
                 })
 			},
-
+             //缓存数据保存
+			huancun(){
+				let key = ['fb_scjy','fb_thbi','fb_cqnx']
+				let huancunArr = []
+				key.forEach(key=>{
+					let obj = {
+						ywbh:'',
+						type:'房源发布',
+						name:key,
+						data:'',
+						id:'',
+						sm:"房源发布",
+					}
+					huancunArr.push(obj)
+				})
+				return huancunArr
+			},
             async shenqing(item){
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
@@ -164,12 +200,116 @@
 				data.zjr = weituo.zjr
 				this.$loading.show()
 				this.$api.saveData(data).then(async res=>{
+					//房源发布的梯户比例 上次交易 
+					let hunacundata = this.huancun()
+					hunacundata.forEach(data=>{data.ywbh = res})
+					this.$loading.show()
+					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
 					this.$loading.show()
 					this.$router.push({path:'/detail_clf_fbyw',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
 				})
             },
 		
+			//存量房买卖业务申请
+		async clfmmShenQing(item){
+			this.$loading.show()
+			let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+			if(!issubmit){
+				this.$loading.hide()
+				this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+				return false
+			}
+			this.$loading.show()
+			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+			this.$loading.show()
 			
+			let data = {}
+			data.hd = {
+				ywxlxh:'18233'
+			}
+			data.businessinfo= {entrust:item.ywbh}
+            data.ywxh = '15991'
+			data.yd_gr  =  infoObj.jd_gr
+			// infoObj.jd_gr.forEach(item=>{
+            //     if(item.dwlb=='经纪企业'){}else{
+			// 		data.yd_gr.push(item)
+			// 	}
+			// })
+			data.yd_f  =  infoObj.jd_f
+			data.yd_ql  =  infoObj.jd_ql
+			data.yd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+					item.js='出让方'
+					item.grlb = '出让方'
+				}
+				if(item.qllb=='抵押权'){
+					item.js='抵押人'
+					item.grlb = '抵押人'
+				}
+				if(item.qllb=='用益权'){
+					item.js='出租方'
+					item.grlb = '出租方'
+				}
+				if(item.qllb=='限制权'){
+					item.js='被限制方'
+					item.grlb = '被限制方'
+				}
+			})
+			data.zjr = infoObj.zjr
+			this.$api.saveData(data).then(async res=>{
+				this.$loading.show()
+				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
+			})
+		},
+
+		//存量房买卖加抵押申请
+		async clfmmdyShenQing(item){
+			this.$loading.show()
+			let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+			if(!issubmit){
+				this.$loading.hide()
+				this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+				return false
+			}
+			this.$loading.show()
+			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+			this.$loading.show()
+			let data = {}
+			data.hd = {
+				ywxlxh:'17789'
+			}
+			data.businessinfo= {entrust:item.ywbh}
+            data.ywxh = '17869'
+			data.yd_gr  = infoObj.jd_gr
+			data.yd_gr = data.yd_gr.filter(item=>{
+				item.dwlb!='经纪企业'
+			})
+			data.yd_f  =  infoObj.jd_f
+			data.yd_ql  =  infoObj.jd_ql
+			data.yd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+					item.js='出让方'
+					item.grlb = '出让方'
+				}
+				if(item.qllb=='抵押权'){
+					item.js='抵押人'
+					item.grlb = '抵押人'
+				}
+				if(item.qllb=='用益权'){
+					item.js='出租方'
+					item.grlb = '出租方'
+				}
+				if(item.qllb=='限制权'){
+					item.js='被限制方'
+					item.grlb = '被限制方'
+				}
+			})
+			data.zjr = infoObj.zjr
+			this.$api.saveData(data).then(async res=>{
+				this.$loading.show()
+				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
+			})
+		},
 		    
 		
       
