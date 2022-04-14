@@ -230,6 +230,11 @@
 			data.businessinfo= {entrust:item.ywbh}
             data.ywxh = '15991'
 			data.yd_gr  =  infoObj.jd_gr
+			// infoObj.jd_gr.forEach(item=>{
+            //     if(item.dwlb=='经纪企业'){}else{
+			// 		data.yd_gr.push(item)
+			// 	}
+			// })
 			data.yd_f  =  infoObj.jd_f
 			data.yd_ql  =  infoObj.jd_ql
 			data.yd_gr.forEach(item=>{
@@ -276,6 +281,9 @@
 			data.businessinfo= {entrust:item.ywbh}
             data.ywxh = '17869'
 			data.yd_gr  = infoObj.jd_gr
+			data.yd_gr = data.yd_gr.filter(item=>{
+				item.dwlb!='经纪企业'
+			})
 			data.yd_f  =  infoObj.jd_f
 			data.yd_ql  =  infoObj.jd_ql
 			data.yd_gr.forEach(item=>{
