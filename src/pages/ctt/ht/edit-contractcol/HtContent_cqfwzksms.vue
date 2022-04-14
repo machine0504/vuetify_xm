@@ -21,7 +21,7 @@
 									</v-col>
 								</v-row>
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" >
 										<bit-select required label="是否存在不动产转移预告登记、异议登记或居住权登记情形" v-model="htnr.sfygdj.ycsjz" :items="ygdj"></bit-select>
 									</v-col>
 								</v-row>
