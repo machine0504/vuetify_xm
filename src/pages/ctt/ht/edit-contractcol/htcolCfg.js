@@ -78,7 +78,7 @@ let htnr_yaclf= {
         djdzfksm:{ycsjmc:'定金抵做房款说明',ycsjz:''},
         fklx:{ycsjmc:'付款方式',ycsjz:''},
         ycxfkrq:{ycsjmc:'一次性付款时间',ycsjz:''},
-        ycxfkje:{ycsjmc:'一次性付款金额',ycsjz:''},
+        /* ycxfkje:{ycsjmc:'一次性付款金额',ycsjz:''}, */
         fqkzfsj1:{ycsjmc:'分期付款时间',ycsjz:''},
         fqkfkqs:{ycsjmc:'分期付款期数',ycsjz:''},
         fqkzfje1:{ycsjmc:'首期款付款金额',ycsjz:''},
@@ -107,6 +107,8 @@ let htnr_yaclf= {
         ydqtsx:{ycsjmc:'双方约定其他事项',ycsjz:''}
 }
 let htnr_cqclf= {
+		mffwqdfs:{ycsjmc:'卖方房屋取得方式',ycsjz:'买卖'},
+		fwqtqdfs:{ycsjmc:'房屋其他取得方式',ycsjz:''},
         cjfs:{ycsjmc:'成交方式',ycsjz:'自行成交'},
         /* jjfwhtbh:{ycsjmc:'居间服务合同编号',ycsjz:''}, */
 		jjjgbazsh:{ycsjmc:'房地产经纪机构备案证书号',ycsjz:''},
@@ -114,7 +116,7 @@ let htnr_cqclf= {
 		dyqr:{ycsjmc:'抵押权人',ycsjz:''},
 		dyhtdjh:{ycsjmc:'抵押合同登记号',ycsjz:''},
 		dydjrq:{ycsjmc:'抵押登记日期',ycsjz:''},
-		dyzslb:{ycsjmc:'抵押证明/证书类型',ycsjz:''},
+		dyzslb:{ycsjmc:'抵押证明/证书类型',ycsjz:'房屋他项权证书号'},
 		dyzmzsh:{ycsjmc:'抵押证明/证书号',ycsjz:''},
 		dywyd:{ycsjmc:'抵押物约定',ycsjz:''},
 		sddyclfs:{ycsjmc:'已设定的抵押处理方式',ycsjz:''},
@@ -155,7 +157,7 @@ let htnr_cqclf= {
 		zydjsqr:{ycsjmc:'转移登记申请人',ycsjz:'甲乙双方共同'},
 		zydjsqrqtqksm:{ycsjmc:'转移登记申请人其他情况',ycsjz:''},
         sfcdfs:{ycsjmc:'税费承担方式',ycsjz:'由甲乙双方按规定各自承担'},
-        gzcdsm:{ycsjmc:'甲乙方各自承担说明',ycsjz:''},
+        gzcdsm:{ycsjmc:'税费承担方式说明',ycsjz:''},
 		fwjfrq:{ycsjmc:'房屋交付日期',ycsjz:''},
         fwlxsx:{ycsjmc:'房屋履行手续',ycsjz:''},
         fwlxsxItem1:{ycsjmc:'房屋履行手续1',ycsjz:''},
@@ -163,7 +165,6 @@ let htnr_cqclf= {
         fwlxsxItem3:{ycsjmc:'房屋履行手续3',ycsjz:''},
         fwlxsxItem4:{ycsjmc:'房屋履行手续4',ycsjz:''},
         fwlxsxItem5:{ycsjmc:'房屋履行手续5',ycsjz:''},
-		fwlxsxItem6:{ycsjmc:'房屋履行手续6',ycsjz:''},
 		fwlxsxbc:{ycsjmc:'房屋履行手续补充',ycsjz:''},
         jfwyzr:{ycsjmc:'甲方违约责任',ycsjz:''},
         jfwyrq:{ycsjmc:'甲方违约日期',ycsjz:''},
@@ -178,7 +179,7 @@ let htnr_cqclf= {
         yftfrq:{ycsjmc:'乙方退房日期',ycsjz:''},
         yftfwyj:{ycsjmc:'乙方退房违约金',ycsjz:''},
         yftfwyjbl:{ycsjmc:'乙方退房违约金比例',ycsjz:'一'},
-        qtwyzrbcsm:{ycsjmc:'乙方违约责任第二种',ycsjz:''},
+        yfwyzrdez:{ycsjmc:'乙方违约责任第二种',ycsjz:''},
 		xgwyzrs:{ycsjmc:'相关违约责任(四)',ycsjz:''},
         zydjwyqk:{ycsjmc:'转移登记违约情况',ycsjz:'1'},
         zydjwyqkqt:{ycsjmc:'转移登记违约情况其它',ycsjz:''},
@@ -190,7 +191,7 @@ let htnr_cqclf= {
         yfzffkbl:{ycsjmc:'乙方支付房款比例',ycsjz:'一'},
         zyjjfs:{ycsjmc:'争议解决方式',ycsjz:'向人民法院起诉'},
         zyjjfsqt:{ycsjmc:'争议解决方式其它',ycsjz:''},
-        ssqjyzz:{ycsjmc:'谁收取交易资金',ycsjz:''},
+        /* ssqjyzz:{ycsjmc:'谁收取交易资金',ycsjz:''}, */
         jyzz:{ycsjmc:'交易资金',ycsjz:''},
         ssqjyzz1:{ycsjmc:'第二个谁收取交易资金',ycsjz:''},
         jyzz1:{ycsjmc:'第二笔交易资金',ycsjz:''},

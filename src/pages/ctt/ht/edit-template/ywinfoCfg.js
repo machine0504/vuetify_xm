@@ -371,6 +371,8 @@ let htcolItems_zjjgmzxy= [
 ]
 
 let htcolItems_cqclf=[
+	{name:'卖方房屋取得方式',id:'htcol#mffwqdfs'},
+	{name:'房屋其他取得方式',id:'htcol#fwqtqdfs'},
     {name:'成交方式',id:'htcol#cjfs'},
     /* {name:'居间服务合同编号',id:'htcol#jjfwhtbh'}, */
 	{name:'房地产经纪机构备案证书号',id:'htcol#jjjgbazsh'},
@@ -424,7 +426,8 @@ let htcolItems_cqclf=[
     {name:'转移登记日期',id:'htcol#zydjrq'},
 	{name:'转移登记申请人',id:'htcol#zydjsqr'},
 	{name:'转移登记申请人其他情况',id:'htcol#zydjsqrqtqksm'},
-    {name:'税费承担方式',id:'htcol#sfcdfs'},
+    {name:'税费承担方式',id:'htcol#gzcdsm'},
+	{name:'税费承担方式说明',id:'htcol#sfcdfs'},
     {name:'房屋交付日期',id:'htcol#fwjfrq'},
     {name:'房屋履行手续',id:'htcol#fwlxsx'},
 	{name:'房屋履行手续补充',id:'htcol#fwlxsxbc'},
@@ -1695,11 +1698,11 @@ let translateBaseData = (data,htlx) => {
             htcolResult.djdx=digitUppercase(htcolResult.dj)
         }
         if(htcolResult.fkfs=="一次性付款"){
-            htcolResult.fkfs="（1）"
+            htcolResult.fkfs="1"
         }else if(htcolResult.fkfs=="分期付款"){
-            htcolResult.fkfs="（2）"
-        }else if(htcolResult.fkfs=="按揭付款"){
-            htcolResult.fkfs="（3）"
+            htcolResult.fkfs="2"
+        }else if(htcolResult.fkfs=="贷款方式付款"){
+            htcolResult.fkfs="3"
         }
         if(htcolResult.ycxfkje!=""){
             htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
