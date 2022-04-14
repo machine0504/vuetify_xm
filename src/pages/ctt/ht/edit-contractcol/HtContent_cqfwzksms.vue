@@ -14,13 +14,15 @@
 										<bit-select required label="是否存在租赁备案情况" v-model="htnr.sfzlba.ycsjz" :items="zlba"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required label="是否存在不动产转移预告登记、异议登记或居住权登记情形" v-model="htnr.sfygdj.ycsjz" :items="ygdj"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="是否存在抵押权登记情形" v-model="htnr.sfdydj.ycsjz" :items="dydj"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="是否存在查封登记或者其他限制处分的记录" v-model="htnr.sfcfdj.ycsjz" :items="cfdj"></bit-select>
+									</v-col>
+								</v-row>
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select required label="是否存在不动产转移预告登记、异议登记或居住权登记情形" v-model="htnr.sfygdj.ycsjz" :items="ygdj"></bit-select>
 									</v-col>
 								</v-row>
 							</v-card-text>
