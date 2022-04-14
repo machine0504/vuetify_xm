@@ -127,9 +127,13 @@
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
-														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
-															<span>查询监管账户到款信息</span>
-														</v-btn> -->
+													</div>
+													<div v-if="ywdy.hddy.llywmc.indexOf('价格会商')!=-1 && lc.zt == '0' && lc.hdmc == ht.jd ">
+														<template v-for="(htBt, htBtIndex) in ht.wj">
+													        <v-btn v-if="htBt.mc && htBt.mc.indexOf('价格自律会商统计表')!=-1"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+																<span>{{ htBt.mc }}</span>
+															</v-btn>
+														</template>
 													</div>
 												</div>
 												<div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
