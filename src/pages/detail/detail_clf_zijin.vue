@@ -1013,7 +1013,7 @@ export default {
                 }
                 this.btnType.btns.push(
                     {
-                        str: `申请更正数据`,
+                        str: `申请变更数据`,
                         color: '#1E88E5',
                         fn: async () =>{
                             this.$loading.show()
@@ -1160,7 +1160,7 @@ export default {
                 resolve(fujianvalidate)
             })
         },
-        //需要电子签名签字的提交管理部门
+        //公共提交管理部门
         async QianZiSubmitFn(){
             if(this.beihai){
                 try{

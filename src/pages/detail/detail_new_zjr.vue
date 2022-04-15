@@ -105,34 +105,6 @@
 						</v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
 							<jdGr2 notitle @changge_jd='changeJD' :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :changeInfo="true" :forceNoChange='forceNoInfo'>
-								<!-- <template v-slot:default="slotProps">
-									<template v-for='ql in modulesData.jd_ql.syq'>
-										<v-row  :key='ql.zjhm' v-if='ql.zjhm==slotProps.gr.zjhm' class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-select
-													noDefault
-													required
-													auto-grow
-													label="共有情况"
-													:items="tempSelectList.gyqk"
-													itemValue="dicvalue"
-													itemText="dickey"
-													v-model='ql.gyqk'
-													:rules="formRules.NOEmpty"
-												></bit-select>
-											</v-col>
-											<v-col class="pa-0 px-2" v-if="ql.gyqk == '按份共有'" cols="12" sm="12" md="6" lg="4">
-												<bit-input
-													required
-													auto-grow
-													label="共有份额"
-													:rules="formRules.NOEmpty"
-													v-model='ql.gyfe'
-												></bit-input>
-											</v-col>
-										</v-row>
-									</template>
-								</template> -->
 							</jdGr2>
 						</v-tab-item>
 					</template>

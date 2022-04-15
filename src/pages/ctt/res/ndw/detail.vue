@@ -15,6 +15,7 @@
 								<bit-res-dw @changedw='dwChangeFile' :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-dw>
 							</v-card-text>
 							<div >
+								<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
 								<template v-if="zjlbData && zjlbData.length>0" >
 									<up-load :ywbh="yw_obj.ywbh" :zjlbData="zjlbData"></up-load>
 								</template>
@@ -35,6 +36,7 @@
 		<div v-if="dialog.flag">
 			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" :handle="handle"></bit-res-txyj>
 		</div>
+		<xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 	</div>
 </template>
 
@@ -48,9 +50,9 @@
 		zy_queryFkxx
 	} from '@/apis/ctt-yw/zy.js'
 	import upLoad from '@/components/uploads/zjdata';
-
+	import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 	export default {
-		components: {upLoad},
+		components: {upLoad,xuanfukuang},
 		data: () => ({
 			isAdd:true,//是否新建
 			panel: 0,
@@ -78,6 +80,7 @@
 			handle:"",
 
 			filelist:[],
+			fujianshowbox:false,
 		}),
 		created() {
 			this.$getTop()

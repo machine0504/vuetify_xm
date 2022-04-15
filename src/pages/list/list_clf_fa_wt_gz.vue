@@ -37,13 +37,13 @@
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
 					<v-btn @click="shenqing(item)" v-if='ywxh==80090'   class="ml-1 l0"  color="primary" >
-					    申请房源委托更正
+					    申请房源委托变更
 					</v-btn>
                     <v-btn @click="clfshenq(item)" v-else-if='ywxh==80290'   class="ml-1 l0"  color="primary" >
-					    申请买卖业务更正
+					    申请买卖业务变更
 					</v-btn>
                     <v-btn @click="shenqing(item)" v-else   class="ml-1 l0"  color="primary" >
-					    申请房源发布更正
+					    申请房源发布变更
 					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
