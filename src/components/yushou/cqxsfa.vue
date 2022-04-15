@@ -259,9 +259,9 @@ export default {
 		this.youhui = []
 		let o = 1
 		for(let i=0;i<99;i++){
-			o = o - 0.01
+			o = (o*1000 - 10)/1000
 		    let obj = {
-                text :0+'',
+                text :o+'',
 				value:o +''
 			}
 			this.youhui.unshift(obj)

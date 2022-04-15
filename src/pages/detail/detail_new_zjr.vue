@@ -104,8 +104,8 @@
 							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<jdGr2 notitle @changge_jd='changeJD' :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :changeInfo="true" :forceNoChange='forceNoInfo'>
-							</jdGr2>
+							<jd_xx notitle @changge_jd='changeJD' :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :changeInfo="true" :forceNoChange='forceNoInfo'>
+							</jd_xx>
 						</v-tab-item>
 					</template>
 				</template>
@@ -113,7 +113,7 @@
 			
 			<!-- 将登权利 -->
 			<!-- 首次抵押时，显示分组名称为：抵押权；二次抵押时，显示分组名称为：新抵押权。 -->
-			<template v-if="pageConfig && pageConfig.sort.length > 0">
+			<!-- <template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'jd_ql'&&((ywdy.hddy.hdczqllb=='所有权'&&modulesData.jd_ql.syq.length>0)||(ywdy.hddy.hdczqllb=='抵押权'&&modulesData.jd_ql.dyq.length>0)||(ywdy.hddy.hdczqllb=='用益权'&&modulesData.jd_ql.yyq.length>0)||(ywdy.hddy.hdczqllb=='限制权'&&modulesData.jd_ql.xzq.length>0))">
 						<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
@@ -127,7 +127,7 @@
 						</v-tab-item>
 					</template>
 				</template>
-			</template>
+			</template> -->
 			
 			
 			
@@ -251,8 +251,8 @@
 </template>
 <script>
 import hd2 from '@/components/modules/hd2.vue';
-import jdGr2 from '@/components/modules/jd-gr2.vue';
-import jdQl2 from '@/components/modules/jd-ql2.vue';
+import jd_xx from '@/components/modules/jd_xx.vue';
+// import jdQl2 from '@/components/modules/jd-ql2.vue';
 import jdF2 from '@/components/modules/jd-f2.vue';
 import ydF2 from '@/components/modules/yd-f2.vue';
 import ydGr2 from '@/components/modules/yd-gr2.vue';
@@ -271,7 +271,7 @@ import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-con
 
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdF2,jdQl2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
+	components: { hd2,jd_xx,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
 	data() {
 		return {
 			tabArr:[],
@@ -349,12 +349,7 @@ export default {
 		this.hiddenLoadFn(false);
 		next();
 	},
-	watch:{
-		'modulesData.hd.ywxlxh'(nVal,oVal){
-			console.log(nVal,oVal)
-			this.ywxlChangeFn(nVal);
-		}
-	},
+	
 	methods: {
 		//放弃资金托管显示确认书
 		giveupclick(data){
@@ -541,6 +536,12 @@ export default {
                             this.grlb = jd.grlb
 						}
 					}
+					 this.modulesData.jd_ql.syq.forEach(syq=>{
+						if(syq.grqch==jd.grqch&&syq.zjhm==jd.zjhm){
+							jd.ql_gyqk = syq.gyqk 
+							jd.ql_gyfe = syq.gyfe 
+						}
+					})
                 })
 
                 this.modulesData.yd_gr.forEach(yd=>{
@@ -606,37 +607,7 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//业务细类change
-		async ywxlChangeFn(e){
-			if (!this.isLoad&&this.ywbh) {
-				console.log('业务细类change')
-				await this.$loading.show();
-				this.hiddenLoadFn(true);
-				this.isLoad = true;
-				this.tabArr = [];
-				//切换业务细类后重新保存并获取证件列表
-				this.modulesData.ywbh = this.ywbh;
-				await this.$api.saveData(this.modulesData).then(async res1=>{
-					this.ywbh = res1;
-					//获取合同
-					await this.getPageConfigFn(async () => {
-						await this.getDetailDataFn(async ()=>{
-							await this.getRightHolderConfirmData(async ()=>{
-								await this.getHtFn(async ()=>{
-									await this.getZjlbFn(async()=>{
-										this.btnTypeFn();
-									});
-								})
-							});
-						})
-					},e);
-					
-				}).catch(async err => {
-					this.isLoad = false;
-					await this.$loading.hide();
-				});
-			}
-		},
+		
 		//如果添加了将登人那么必须要先保存信息才能提交管理部门
 		changeJD(){
 			this.btnType = {
@@ -686,14 +657,24 @@ export default {
                                         }
                                     }
                                 })
-                                
+                                //将绑定在jd_gr上面的数值传给将登ql
+								this.modulesData.jd_gr.forEach(item=>{
+                                    if(item.qllb=='所有权'){
+                                        //如果在将登权利里面存在将登个人的信息则不为这个人添加将登信息
+                                        this.modulesData.jd_ql.syq.forEach(syq=>{
+                                            if(syq.grqch==item.grqch&&syq.zjhm==item.zjhm){
+                                                syq.gyqk = item.ql_gyqk
+											    syq.gyfe = item.ql_gyfe
+                                            }
+                                        })
+                                    }
+                                })
                                 this.$loading.show()
                                 this.saveHtcol();//保存合同字段
                                 this.$api.saveData(this.modulesData).then(res=>{
                                     this.$loading.hide()
                                     this.$message.success('保存信息成功')
                                     this.$loading.show()
-									
                                     this.saveInit();
                                 })
                             }
@@ -766,6 +747,17 @@ export default {
 													if(addql){
 														this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,item);
 													}
+												}
+											})
+											//将存在将登个人上面的值转到将登ql上面
+											this.modulesData.jd_gr.forEach(item=>{
+												if(item.qllb=='所有权'){
+													this.modulesData.jd_ql.syq.forEach(syq=>{
+														if(syq.grqch==item.grqch&&syq.zjhm==item.zjhm){
+															syq.gyqk = item.ql_gyqk
+															syq.gyfe = item.ql_gyfe
+														}
+													})
 												}
 											})
 											//this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'签章签字'})
@@ -1212,7 +1204,6 @@ export default {
 
 			}
 		},
-
 		//分享二维码按钮方法
         shareCodeBtnFn(){
             this.btnType = {

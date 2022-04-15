@@ -307,7 +307,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='卖方银行账号'
+                                    label='卖方银行卡号'
                                     v-model="data.zjjg.ydzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
@@ -341,7 +341,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='买方银行账号'
+                                    label='买方银行卡号'
                                     v-model="data.zjjg.jdzhxx.yhzh"
                                 ></bit-input>
                             </v-col>

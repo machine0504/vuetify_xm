@@ -138,7 +138,7 @@ export default {
 	line-height: 22px;
 	.l {
 		white-space: nowrap;
-		letter-spacing: 5px;
+		letter-spacing: 2px;
 	}
 	.r {
 		word-break: break-all;

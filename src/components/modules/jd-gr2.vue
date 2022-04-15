@@ -237,7 +237,7 @@
 														:disabled="!canEdit(gr)&&+gr.sfyx!=1"
 														:required="canEdit(gr)||+gr.sfyx==1"
 														auto-grow 
-														label="房屋套次" 
+														label="家庭住房套数" 
 														v-model="gr.jtzfts" 
 														:items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" 
 														itemValue="dicKey" 
