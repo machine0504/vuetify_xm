@@ -371,21 +371,35 @@ let htcolItems_zjjgmzxy= [
 ]
 
 let htcolItems_cqclf=[
+	{name:'卖方房屋取得方式',id:'htcol#mffwqdfs'},
+	{name:'房屋其他取得方式',id:'htcol#fwqtqdfs'},
     {name:'成交方式',id:'htcol#cjfs'},
-    {name:'居间服务合同编号',id:'htcol#jjfwhtbh'},
+    /* {name:'居间服务合同编号',id:'htcol#jjfwhtbh'}, */
+	{name:'房地产经纪机构备案证书号',id:'htcol#jjjgbazsh'},
     {name:'抵押情况',id:'htcol#dyqk'},
-    {name:'抵押注销日期',id:'htcol#dyzxrq'},
-    {name:'租赁情况',id:'htcol#zlqk'},
+	{name:'抵押权人',id:'htcol#dyqr'},
+	{name:'抵押合同登记号',id:'htcol#dyhtdjh'},
+	{name:'抵押登记日期',id:'htcol#dydjrq'},
+	{name:'抵押证明/证书类型',id:'htcol#dyzslb'},
+	{name:'抵押证明/证书号',id:'htcol#dyzmzsh'},
+	{name:'抵押物约定',id:'htcol#dywyd'},
+	{name:'已设定的抵押处理方式',id:'htcol#sddyclfs'},
+	{name:'抵押登记注销日期',id:'htcol#dydjzxrq'},
+	{name:'设定抵押权其他说明',id:'htcol#sddyqt'},
+	{name:'出租/居住权/户籍情况',id:'htcol#czjzhjqk'},
+    /* {name:'租赁情况',id:'htcol#zlqk'},
     {name:'户籍情况',id:'htcol#hjqk'},
     {name:'户籍迁出日期',id:'htcol#hjqcrq'},
-    {name:'户籍违约金额',id:'htcol#hjwyje'},
+    {name:'户籍违约金额',id:'htcol#hjwyje'}, */
     {name:'定金',id:'htcol#dj'},
     {name:'定金大写',id:'htcol#djdx'},
-    {name:'定金付款时间',id:'htcol#djfksj'},
+    /* {name:'定金付款时间',id:'htcol#djfksj'}, */
     {name:'付款方式',id:'htcol#fkfs'},
     {name:'一次性付款日期',id:'htcol#ycxfkrq'},
-    {name:'一次性付款金额',id:'htcol#ycxfkje'},
-    {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'},
+    /* {name:'一次性付款金额',id:'htcol#ycxfkje'},
+    {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'}, */
+	{name:'乙方付款时间',id:'htcol#yffksj'},
+	{name:'分期付款期数',id:'htcol#fqfkqs'},
     {name:'分期款支付时间1',id:'htcol#fqkzfsj1'},
     {name:'分期款支付金额1',id:'htcol#fqkzfje1'},
     {name:'分期款支付金额1大写',id:'htcol#fqkzfje1dx'},
@@ -393,14 +407,27 @@ let htcolItems_cqclf=[
     {name:'分期款支付金额2',id:'htcol#fqkzfje2'},
     {name:'分期款支付金额2大写',id:'htcol#fqkzfje2dx'},
 	{name:'付款方式其他',id:'htcol#fkfsqt'},
+	{name:'贷款方式',id:'htcol#dkfs'},
+	{name:'其它贷款方式',id:'htcol#qtdkfs'},
+	{name:'首付款金额占比',id:'htcol#sfkjezb'},
     {name:'首付款日期',id:'htcol#sfkrq'},
     {name:'首付款金额',id:'htcol#sfkje'},
     {name:'首付款金额大写',id:'htcol#sfkjedx'},
-    {name:'贷款金额',id:'htcol#dkje'},
-    {name:'贷款金额大写',id:'htcol#dkjedx'},
-    {name:'贷款违约方案',id:'htcol#dkwyfa'},
+    {name:'余款金额',id:'htcol#dkje'},
+    {name:'余款金额大写',id:'htcol#dkjedx'},
+	{name:'未获取贷款处理方式',id:'htcol#wsdkclfs'},
+	{name:'未获取贷款尾款支付截止日期',id:'htcol#wkzfjzrq'},
+	{name:'未获取贷款尾款退还截止日期',id:'htcol#wkthjzrq'},
+	{name:'未获取贷款房屋权属变更登记日期',id:'htcol#fwqsbgdjrq'},
+	{name:'未获取贷款交付房屋截至日期',id:'htcol#jfjzrq'},
+	{name:'未获取贷款其它约定',id:'htcol#wsdkqtyd'},
+	{name:'付款划转方式',id:'htcol#fkhzfs'},
+    /* {name:'贷款违约方案',id:'htcol#dkwyfa'}, */
     {name:'转移登记日期',id:'htcol#zydjrq'},
-    {name:'税费承担方式',id:'htcol#sfcdfs'},
+	{name:'转移登记申请人',id:'htcol#zydjsqr'},
+	{name:'转移登记申请人其他情况',id:'htcol#zydjsqrqtqksm'},
+    {name:'税费承担方式',id:'htcol#gzcdsm'},
+	{name:'税费承担方式说明',id:'htcol#sfcdfs'},
     {name:'房屋交付日期',id:'htcol#fwjfrq'},
     {name:'房屋履行手续',id:'htcol#fwlxsx'},
 	{name:'房屋履行手续补充',id:'htcol#fwlxsxbc'},
@@ -418,6 +445,7 @@ let htcolItems_cqclf=[
     {name:'乙方退房违约金',id:'htcol#yftfwyj'},
     {name:'乙方退房违约金比例',id:'htcol#yftfwyjbl'},
     {name:'乙方违约责任第二种',id:'htcol#yfwyzrdez'},
+    {name:'相关违约责任(四)',id:'htcol#xgwyzrs'},
     {name:'转移登记违约情况',id:'htcol#zydjwyqk'},
     {name:'转移登记违约情况其它',id:'htcol#zydjwyqkqt'},
     {name:'甲方退房通知书日期',id:'htcol#jftftzsrq'},
@@ -1598,9 +1626,9 @@ let translateBaseData = (data,htlx) => {
     }else  if(window.baseConfig.versionType.indexOf('重庆') !== -1){
         if(htcolResult.cjfs!=""){
             if(htcolResult.cjfs=='自行成交'){
-                htcolResult.cjfs='（1）'
+                htcolResult.cjfs='（一）'
             }else{
-                htcolResult.cjfs='（2）'
+                htcolResult.cjfs='（二）'
             }
         }
         if(htcolResult.dyqk!=""){
@@ -1610,6 +1638,13 @@ let translateBaseData = (data,htlx) => {
                 htcolResult.dyqk='2'
             }
         }
+		if(htcolResult.sddyclfs=="需办理抵押权注销登记"){
+		    htcolResult.sddyclfs="（1）"
+		}else if(htcolResult.sddyclfs=="无需办理抵押权注销登记"){
+		    htcolResult.sddyclfs="（2）"
+		}else if(htcolResult.sddyclfs=="其它"){
+		    htcolResult.sddyclfs="（3）"
+		}
         if(htcolResult.zlqk!=""){
             if(htcolResult.zlqk=='甲方未将该房屋出租'){
                 htcolResult.zlqk='1'
@@ -1663,11 +1698,11 @@ let translateBaseData = (data,htlx) => {
             htcolResult.djdx=digitUppercase(htcolResult.dj)
         }
         if(htcolResult.fkfs=="一次性付款"){
-            htcolResult.fkfs="（1）"
+            htcolResult.fkfs="1"
         }else if(htcolResult.fkfs=="分期付款"){
-            htcolResult.fkfs="（2）"
-        }else if(htcolResult.fkfs=="按揭付款"){
-            htcolResult.fkfs="（3）"
+            htcolResult.fkfs="2"
+        }else if(htcolResult.fkfs=="贷款方式付款"){
+            htcolResult.fkfs="3"
         }
         if(htcolResult.ycxfkje!=""){
             htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)

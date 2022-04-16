@@ -105,26 +105,26 @@
 							</div>
 
                             <div  v-if='iszjr' class="bit-title">
-										<bit-title title="经纪人信息"></bit-title>
+										<bit-title title="经办人信息"></bit-title>
 							</div>
 							<div v-if='iszjr' class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="经纪人全称" v-model='jingjiren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="经办人全称" v-model='jingjiren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input   disabled auto-grow label="经纪人身份证号码" v-model='jingjiren.zjhm'></bit-input>
+												<bit-input   disabled auto-grow label="经办人身份证号码" v-model='jingjiren.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
+												<bit-input disabled auto-grow label="经办人资格证书编号" ></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  disabled auto-grow label="经纪人地址" v-model='jingjiren.dz'></bit-input>
+												<bit-input  disabled auto-grow label="经办人地址" v-model='jingjiren.dz'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  disabled auto-grow label="经纪人电话号码" v-model='jingjiren.lxdh'></bit-input>
+												<bit-input  disabled auto-grow label="经办人电话号码" v-model='jingjiren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -140,24 +140,26 @@
                         <bit-title title="房屋信息"></bit-title>
                     </div>
                     <div class="modules-content">
+                        <v-form ref='form_fb' lazy-validation>
                         <v-card outlined>
                             <v-card-text class="pa-1 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].hxjg"  label="户型结构" disabled></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].chx"  label="房屋朝向" :disabled='!canEdit'></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].zxsp" label="装修情况" :disabled='!canEdit'></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select auto-grow  v-model="data.jd_f.zhlist[0].sfydt"  :items="$selectList.boolean" :noDefault='true'  item-text="dickey"  item-value="dicvalue"  label="配备电梯" :disabled='!canEdit'></bit-select></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  label="产权年限" disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].chx"  label="房屋朝向" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].zxsp" label="装修情况" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select auto-grow  v-model="data.jd_f.zhlist[0].sfydt" :rules="formRules.NOEmpty"  :items="$selectList.boolean" :noDefault='true'  item-text="dickey"  item-value="dicvalue"  label="配备电梯" :disabled='!canEdit'></bit-select></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model='ycDataInfo.fb_cqnx'  label="产权年限" disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].fh" label="楼栋门牌" disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.djzqxh "   label="所在区域" disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].qsc"    label="所在楼层" disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].jqrq"    label="建筑年代" disabled></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].bkslb"    label="房屋状态" :disabled='!canEdit'></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow      label="梯户比例" :disabled='!canEdit'></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow      label="上次交易" disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model="data.jd_f.zhlist[0].hlist[0].bkslb" :rules="formRules.NOEmpty"    label="房屋状态" :disabled='!canEdit'></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model='ycDataInfo.fb_thbi'    label="梯户比例" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model='ycDataInfo.fb_scjy'     label="上次交易" disabled></bit-input></v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
+                        </v-form>
                     </div>
                    
                 </v-tab-item>
@@ -218,11 +220,12 @@ export default {
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
-        console.log(this.$selectList.boolean)
+      
         this.$loading.show()
         this.getYwdy()
         this.getfujian()
         this.getConfirm()
+        this.getYcInfo()
         this.$loading.show()
 
         this.getdata(async ()=>{
@@ -287,10 +290,30 @@ export default {
             shareUrl:'',
             showcrod:false,
 
-           jsstring:"卖方"
+           jsstring:"卖方",
+           ycDataInfo:{
+              fb_scjy:"",
+              fb_thbi:"",
+              fb_cqnx:"",
+           },
+           ycDataArr:[]
         }
     },
     methods:{
+        //初始化业务信息
+		getYcInfo(){
+			this.$http.get(`v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源发布`).then(res=>{
+                this.ycDataArr = res
+                this.ycDataArr.forEach(obj=>{
+					for(let key in this.ycDataInfo){
+						if(obj.name==key){
+                            this.ycDataInfo[key]  = obj.data
+							
+						}
+					}
+				})
+			})
+		},
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
@@ -359,19 +382,32 @@ export default {
                     {str: `保存`,
                     color: '#FF9652',
                     fn: async () =>{
-                        
+                        this.ycDataArr.forEach(obj=>{
+                            for(let key in this.ycDataInfo){
+                                if(obj.name==key){
+                                    obj.data = this.ycDataInfo[key]
+                                }
+                            }
+                        })
+                        this.$loading.show()
+                        await this.$http.post('/v2/business/save/pre/store',[...this.ycDataArr])
                         this.$loading.show()
                         this.$api.saveData(this.data).then((res) => {
                             this.$loading.show()
+                            this.getYcInfo()
                             this.getdata()
                             this.$message.success('保存成功')
-                            
                         });
                     }
                     },
                     {str: `提交信息`,
                     color: '#FF9652',
                     fn: async () =>{
+                        if(!this.$refs.form_fb.validate()){
+                            this.tab = 'tab_fang'
+                            this.$message.error('请将信息填写完整')
+                            return false
+                        }
                         //验证附件是否上传完毕
                         let fujianBoolean = await this.validatefile()
                         if(!fujianBoolean){
@@ -379,9 +415,20 @@ export default {
                             this.tab = 'tab_fujian'
                             return false
                         }
+                        
+                        this.ycDataArr.forEach(obj=>{
+                            for(let key in this.ycDataInfo){
+                                if(obj.name==key){
+                                    obj.data = this.ycDataInfo[key]
+                                }
+                            }
+                        })
                         this.$loading.show()
-                        // this.$loading.show()
-                        // await this.$api.saveData(this.data)
+                        //缓存数据保存
+                        await this.$http.post('/v2/business/save/pre/store',[...this.ycDataArr])
+                        this.$loading.show()
+                        //填写信息保存
+                        await this.$api.saveData(this.data)
                         this.$loading.show()
                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                             await this.$loading.hide();

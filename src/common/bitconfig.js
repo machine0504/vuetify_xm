@@ -30,6 +30,10 @@ const WY_LIST_NO = ['北海','盐城'];
 //ES配置
 const ES_LIST = ['体验区','全部'];
 const ES_LIST_NO = [];
+//显示微信
+const WX_LIST = ['体验区','全部'];
+const WX_LIST_NO = ['盐城'];
+
 
 //================//
 //===== 方法 =====//
@@ -112,14 +116,20 @@ const showWY = ()=>{
 }
 //ES配置
 const showES = ()=>{
-	console.log(containVersionTypeFn(ES_LIST,ES_LIST_NO))
 	if(containVersionTypeFn(ES_LIST,ES_LIST_NO)){
 		return true;
 	}else{
 		return false;
 	}
 }
-
+//显示微信
+const showWX = ()=>{
+	if(containVersionTypeFn(WX_LIST,WX_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
 
 export default{
 	showZFTC,
@@ -129,5 +139,6 @@ export default{
 	showJYZXZ,
 	showJZDYCCZR,
 	showWY,
-	showES
+	showES,
+	showWX
 }

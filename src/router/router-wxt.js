@@ -696,4 +696,10 @@ export default [
 			auth: true
 		}
 	}, 
+	// 2022-4-13 新增宝鸡平台服务页面
+	{
+		path: '/service_platform',
+		name: 'service_platform',
+		component: ( ) => import( '@/pages/service_platform/baoji/index' )
+	}, 
 ]

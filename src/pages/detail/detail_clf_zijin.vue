@@ -307,7 +307,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='卖方银行账号'
+                                    label='卖方银行卡号'
                                     v-model="data.zjjg.ydzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
@@ -341,7 +341,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='买方银行账号'
+                                    label='买方银行卡号'
                                     v-model="data.zjjg.jdzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
@@ -1013,7 +1013,7 @@ export default {
                 }
                 this.btnType.btns.push(
                     {
-                        str: `申请更正数据`,
+                        str: `申请变更数据`,
                         color: '#1E88E5',
                         fn: async () =>{
                             this.$loading.show()
@@ -1160,7 +1160,7 @@ export default {
                 resolve(fujianvalidate)
             })
         },
-        //需要电子签名签字的提交管理部门
+        //公共提交管理部门
         async QianZiSubmitFn(){
             if(this.beihai){
                 try{

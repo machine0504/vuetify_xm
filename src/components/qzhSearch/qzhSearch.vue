@@ -44,7 +44,7 @@ export default {
         anniu:{
             type:String,
 			default:()=>{
-				return '选择房源'
+				return '查询'
 			}
         },
         showbtn:{

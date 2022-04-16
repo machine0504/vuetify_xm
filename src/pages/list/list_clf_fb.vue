@@ -286,20 +286,20 @@ export default {
 		//申请业务
 		async goApplyFn(item){
 			//申请之前先校验是否 有存量房买卖业务
-			// let yzData = {};
-			// yzData.ywxh = 15991;
-			// yzData.fwxx = [
-			// 	{
-			// 	...item
-			// 	}
-			// ]
-			// try{
-			// 	this.$loading.show()
-            //      await this.$http.post('/v2/business/validateCanDone', yzData)
-			// }catch(e){
-			// 	this.$loading.hide()
-            //     return false
-			// }
+			let yzData = {};
+			yzData.ywxh = 15991;
+			yzData.fwxx = [
+				{
+				...item
+				}
+			]
+			try{
+				this.$loading.show()
+                 await this.$http.post('/v2/business/validateCanDone', yzData)
+			}catch(e){
+				this.$loading.hide()
+                return false
+			}
 			
 			this.$loading.show()
 			//调用张凯的接口    但是不支持房源发布业务
@@ -354,20 +354,20 @@ export default {
 					savedata.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
 				}
 
-
-				
 				//默认改变业务系类
 				await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${savedata.hd.ywxlxh}`)
+				this.$loading.show()
 				this.$api.saveData(savedata).then(async res=>{
+					this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)
 					this.$loading.show()
 					//保存缓存数据
 					let housedata = await this.$http.get("/query/query/adi/house?ywbh="+res)
 					let hunacundata = this.huancun(housedata)
 					hunacundata.forEach(data=>{
 						data.ywbh = res
+						data.sm = '房源委托'
 					})
 					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
-					await this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)
 					this.$loading.hide()
 					this.$router.push({path:'/detail_clf_wt',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
 				})

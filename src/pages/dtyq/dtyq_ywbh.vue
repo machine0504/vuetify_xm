@@ -1298,7 +1298,13 @@ export default {
                     Zxharr.push(item.zxh+'')
                 })
                 this.$loading.show()
-                this.$http.post('/file/file/relate/adjuncts',{ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
+                let uintName = ''
+                this.data.jd_gr.forEach(item=>{
+                    if(item.dwlb=='开发企业'){
+                        uintName = item.dwqch
+                    }
+                })
+                this.$http.post('/file/file/relate/adjuncts',{uintName:uintName,ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
                     this.xiangguanfujian = res.data
                     if (callback) {
                         callback();
