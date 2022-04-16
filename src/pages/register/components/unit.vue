@@ -13,7 +13,7 @@
             data-cy="grqch"
           ></v-text-field>
         </v-col>
-        <!-- <v-col cols="12" sm="6">
+        <v-col cols="12" sm="6">
           <v-select
             label="证件类别"
             v-model="zjValue"
@@ -23,22 +23,36 @@
             dense
             prepend-icon="mdi-smart-card-outline">
           </v-select>
-        </v-col> -->
-        <v-col cols="12" sm="6">
-          <v-text-field
-            dense
-            prepend-icon="mdi-badge-account-horizontal-outline"
-            label="居民身份证"
-            maxlength="18"
-            :counter="18"
-            clearable
-            color="#9575cd"
-            :rules="Idrules"
-            @change="IdcardTest"
-            v-model="Idcard"
-            data-cy="Idcard"
-          ></v-text-field>
         </v-col>
+        <template v-if="zjValue=='居民身份证'">
+          <v-col cols="12" sm="6">
+            <v-text-field
+              dense
+              prepend-icon="mdi-badge-account-horizontal-outline"
+              label="证件号码"
+              maxlength="18"
+              :counter="18"
+              clearable
+              color="#9575cd"
+              :rules="Idrules"
+              @change="IdcardTest"
+              v-model="Idcard"
+            ></v-text-field>
+          </v-col>
+        </template>
+        <template v-else>
+          <v-col cols="12" sm="6">
+            <v-text-field
+              dense
+              prepend-icon="mdi-badge-account-horizontal-outline"
+              label="证件号码"
+              clearable
+              color="#9575cd"
+              :rules="Idrules1"
+              v-model="Idcard"
+            ></v-text-field>
+          </v-col>
+        </template>
         <v-col cols="12" sm="6">
           <v-text-field
             dense
@@ -127,7 +141,7 @@
       </v-row>
     </v-form>
     <v-row justify="center">
-      <v-btn v-if="sfsmrz==0" class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage2" data-cy="register">
+      <v-btn v-if="sfsmrz==0||zjValue!='居民身份证'" class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage2" data-cy="register">
         注册
       </v-btn>
       <v-btn v-else class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
@@ -174,6 +188,7 @@ export default {
       checkbox: false,
       valid: true,
       items: [],
+      Idrules1: [v => !!v || "证件号码不能为空"],
       Idrules: [
         v => !!v || "身份证不能为空",
         v =>
@@ -256,7 +271,7 @@ export default {
       await this.$http
         .post("/v1/user/register", {
           grqch: this.grqch,
-          zjlb: "居民身份证",
+          zjlb: this.zjValue,
           zjhm: this.Idcard.toLocaleUpperCase(),
           lxdh: this.lxdh,
           dlzh: this.lxdh,
@@ -339,23 +354,26 @@ export default {
             //   //这个是ios操作系统
             // }
               //cordova -----
-            let Cordova = window.cordova;
-            if(Cordova){
-              this.faceConfirm();//人脸识别
+            if(this.zjValue=='居民身份证'){
+              let Cordova = window.cordova;
+              if(Cordova){
+                this.faceConfirm();//人脸识别
+              }else{
+                this.$router.push({//face++
+                  path: "/registerFace",
+                  query: {
+                    grqch: this.grqch,
+                    zjlb: this.zjValue,
+                    zjhm: this.Idcard.toLocaleUpperCase(),
+                    lxdh: this.lxdh,
+                    dlzh: this.lxdh,
+                    dlmm: this.dlmm
+                  }
+                });
+              }
             }else{
-              this.$router.push({//face++
-                path: "/registerFace",
-                query: {
-                  grqch: this.grqch,
-                  zjlb: "居民身份证",
-                  zjhm: this.Idcard.toLocaleUpperCase(),
-                  lxdh: this.lxdh,
-                  dlzh: this.lxdh,
-                  dlmm: this.dlmm
-                }
-              });
+              this.faceConfirmOk()
             }
-            
           });
       }
     },
@@ -384,7 +402,7 @@ export default {
       await this.$http
         .post("/v1/user/register", {
           grqch: this.grqch,
-          zjlb: "居民身份证",
+          zjlb: this.zjValue,
           zjhm: this.Idcard.toLocaleUpperCase(),
           lxdh: this.lxdh,
           wxno: this.wxno,
@@ -422,17 +440,16 @@ export default {
         });
     },
     IdcardTest() {
-      this.$http
-        .post(
-          "/v1/user/register/exist",
-          {
-            type: "idcard",
-            data: this.Idcard.toLocaleUpperCase()
-          }
-        )
-        .then(res => {
-          console.log(res);
-        })
+      this.$http.post(
+        "/v1/user/register/exist",
+        {
+          type: "idcard",
+          data: this.Idcard.toLocaleUpperCase()
+        }
+      )
+      .then(res => {
+        console.log(res);
+      })
     },
     //发生验证码
     sendCode() {

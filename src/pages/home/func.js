@@ -754,7 +754,7 @@ function menuNum(typeArray){
 //从左上角移入图标到主页的方法
 function setMenuName(){
     //1.添加存量房抵押到首页(由于其它地方此菜单名称可能有不同,所以暂没有全部添加)
-    if(window.baseConfig.versionType.indexOf('宝鸡') !== -1){
+    if(window.baseConfig.versionType.indexOf('宝鸡') !== -1||window.baseConfig.versionType.indexOf('马鞍山') !== -1){
         let name='存量房抵押'
         return name
     }else{

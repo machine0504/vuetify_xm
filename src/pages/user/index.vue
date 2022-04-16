@@ -138,8 +138,10 @@ export default {
             this.$http.get("/sys/login/logout").then((res) => {
               let deviceNo = localStorage.getItem("deviceNo");
               let deviceType = localStorage.getItem("deviceType");
+              let dlzh=localStorage.getItem('dlzh')
               this.$bit.storage.clear();
               this.$bit.session.clear();
+              localStorage.setItem('dlzh',dlzh)
               localStorage.setItem("deviceNo", deviceNo);
               localStorage.setItem("deviceType", deviceType);
               this.$router.push("/login");
