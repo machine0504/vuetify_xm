@@ -81,7 +81,6 @@ import preview from "@/components/preview/vue-photo-preview.js";
 import Vue from "vue";
 import "@/components/preview/skin.css";
 import externalDevices from "@/components/externalDevices/externalDevices.vue";
-import adhesive from '@/common/adhesiveImg.js'
 var options = {
   fullscreenEl: false, //关闭全屏按钮
 };
