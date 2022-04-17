@@ -386,7 +386,10 @@ let htcolItems_cqclf=[
 	{name:'已设定的抵押处理方式',id:'htcol#sddyclfs'},
 	{name:'抵押登记注销日期',id:'htcol#dydjzxrq'},
 	{name:'设定抵押权其他说明',id:'htcol#sddyqt'},
-	{name:'出租/居住权/户籍情况',id:'htcol#czjzhjqk'},
+	{name:'出租情况',id:'htcol#czqk'},
+	{name:'居住权情况',id:'htcol#jzqqk'},
+	{name:'户籍情况',id:'htcol#hjqk'},
+	{name:'付款条件',id:'htcol#fktj'},
     /* {name:'租赁情况',id:'htcol#zlqk'},
     {name:'户籍情况',id:'htcol#hjqk'},
     {name:'户籍迁出日期',id:'htcol#hjqcrq'},
@@ -1652,13 +1655,7 @@ let translateBaseData = (data,htlx) => {
                 htcolResult.zlqk='2'
             }
         }
-        if(htcolResult.hjqk!=""){
-            if(htcolResult.hjqk=='该房屋未附着户籍'){
-                htcolResult.hjqk='1'
-            }else{
-                htcolResult.hjqk='2'
-            }
-        }
+        
         if(htcolResult.dkwyfa!=""){
             if(htcolResult.dkwyfa=='乙方自行筹齐剩余房价款，以现金形式支付给甲方'){
                 htcolResult.dkwyfa='（1）'
@@ -1670,23 +1667,10 @@ let translateBaseData = (data,htlx) => {
             htcolResult.sfcdfs="（一）"
         }else if(htcolResult.sfcdfs=="由乙方一并承担"){
             htcolResult.sfcdfs="（二）"
-        }else if(htcolResult.sfcdfs=="由甲乙双方按规定各自承担"){
+        }else if(htcolResult.sfcdfs=="由甲乙双方按约定各自承担"){
             htcolResult.sfcdfs="（三）"
         }
-        if(htcolResult.jfwyzr!=""){
-            if(htcolResult.jfwyzr=='其它'){
-                htcolResult.jfwyzr='2'
-            }else{
-                htcolResult.jfwyzr='1'
-            }
-        }
-        if(htcolResult.yfwyzr!=""){
-            if(htcolResult.yfwyzr=='其它'){
-                htcolResult.yfwyzr='2'
-            }else{
-                htcolResult.yfwyzr='1'
-            }
-        }
+
         if(htcolResult.zyjjfs=="向人民法院起诉"){
             htcolResult.zyjjfs="1"
         }else if(htcolResult.zyjjfs=="向重庆仲裁委员会申请仲裁"){
