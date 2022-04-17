@@ -28,14 +28,14 @@
 										<v-row class="pa-0 ma-0">
 											<!-- 权利人 -->
 											<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														disabled 
 														auto-grow 
 														label="角色" 
 														v-model="gr.grlb" 
 													></bit-input>
-												</v-col>
+												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
 														:disabled="!canEdit(gr)" 
@@ -80,14 +80,14 @@
 														:rules="(canEdit(gr,'lxdh')&&isStaff!='是')?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
 													<bit-input
 														:disabled="!canEdit(gr,'wxno')" 
 														auto-grow 
 														label="微信号" 
 														v-model="gr.wxno"
 													></bit-input>
-												</v-col>
+												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEdit(gr,'dz')" 

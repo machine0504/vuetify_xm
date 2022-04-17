@@ -363,5 +363,20 @@ export default [
 		name: 'list_dt_gengzheng',
 		component: ( ) => import( '@/pages/dtyq/list_dt_gengzheng.vue' ),
 	},
+	{
+		path: '/fywt_sq',
+		name: 'fywt_sq',
+		component: ( ) => import( '@/pages/cq_clf/fywt_sq.vue' ),
+	},
+	{
+		path: '/fwwt_xq',
+		name: 'fwwt_xq',
+		component: ( ) => import( '@/pages/cq_clf/fwwt_xq.vue' ),
+	},
+	{
+		path: '/fwfb_xq',
+		name: 'fwfb_xq',
+		component: ( ) => import( '@/pages/cq_clf/fwfb_xq.vue' ),
+	},
 	
 ] 

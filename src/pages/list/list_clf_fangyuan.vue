@@ -37,7 +37,7 @@
 					    存量房买卖抵
 					</v-btn>
 					<v-btn @click="shenqing(item)"  v-else  class="ml-1 l0"  color="primary" >
-					    申请房源发布
+					    房源发布
 					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -163,6 +163,7 @@
 				}
 				this.$http.get(`${url}?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=${this.pageInfo.currPageNo}`).then(res=>{
 					this.listData = res
+					this.listData.push({})
                 })
 			},
              //缓存数据保存
@@ -184,13 +185,13 @@
 			},
             async shenqing(item){
 				this.$loading.show()
-                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                let weituo =  await this.$api.queryDetailData({ywbh:'2022041600033'})
 				let data = {}
 				data.hd = {}
 				data.ywxh = this.$route.query.ywxh;
                 data.hd.ywxlxh =  '80032';
               
-				data.ssywbh = item.ywbh
+				data.ssywbh = '2022041600033'
 				data.jd_gr  =  weituo.jd_gr.filter(item=>{
 					return item.qllb=='所有权'
 				})
@@ -206,7 +207,7 @@
 					this.$loading.show()
 					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
 					this.$loading.show()
-					this.$router.push({path:'/detail_clf_fbyw',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
 				})
             },
 		

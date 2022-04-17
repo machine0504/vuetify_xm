@@ -55,11 +55,28 @@ export default {
 			shareConfig: null,
 			shareContent: '',
 			shareUrl: '',
-			versionType:window.baseConfig.versionType
+			versionType:window.baseConfig.versionType,
+
+			see:null
 		};
+	},
+	watch:{
+	'$route' (to, from) {
+		if(this.see){
+			this.see.close()
+			console.log('已经关闭sse')
+		}
+		},
+	},
+	beforeDestroy(){
+		if(this.see){
+			this.see.close()
+			console.log('已经关闭sse')
+		}
 	},
 	async created() {
 		this.deviceType = this.$bit.deviceType;
+
 		window.scrollTo(0, 50);
 		if (this.$route.query.share) {
 			this.shareContent = decodeURIComponent(this.$route.query.share);
@@ -69,6 +86,7 @@ export default {
 		if (this.$route.query.shareType) {
 			this.shareConfig = JSON.parse(this.$bit.session.getItem(this.$route.query.shareType));
 		}
+		this.newsse()
 	},
 	async beforeRouteLeave(to, from, next) {
 		if (this.$route.query.shareType) {
@@ -77,6 +95,25 @@ export default {
 		next();
 	},
 	methods: {
+		newsse(){
+			let url = window.baseConfig.baseUrl + `/message-push/message/sse/connect/${this.shareConfig.config2}/${this.shareConfig.config22}`
+			this.sse = new EventSource(url)
+			this.sse.onopen = function (event) { // 与服务器连接成功回调
+			    console.log('成功与服务器连接')
+			}
+			this.sse.onerror = function (error) { // 监听错误
+			    console.log(error)
+			}
+			this.sse.onmessage  = function (e) { // 监听消息
+			console.log(e)
+			    if(e.data=='房源委托授权'){
+					//this.$router.push({path:'/fwwt_xq',query:{ywbh:this.shareConfig.config22,ywxh:80020}})
+				}
+				if(e.data=='房源委托拒绝'){
+					this.$router.push({path:'/fwwt_xq',query:{ywbh:this.shareConfig.config22,ywxh:80020}})
+				}
+			}
+		},
 		returnIndex(){//返回首页
 			this.$router.replace('/index');
 		},
