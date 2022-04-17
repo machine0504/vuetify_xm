@@ -163,6 +163,7 @@
 </template>
 
 <script>
+import axios from 'axios';
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import htyl from '@/pages/pdfView/pdfView.vue';
@@ -367,9 +368,7 @@ export default {
                 }
                 else if(this.acceptObj&&this.acceptObj.yjnr=='2'){
                     if(this.grInfo.dqdwlb=='有房家庭'){
-                        this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#FF9652',fn:async()=>{
-                            
-                        }})
+                        this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#FF9652',fn:async()=>{}})
                     }
                     if(this.grInfo.dqdwlb=='经纪企业'){
                         this.canEdit = true
@@ -411,7 +410,9 @@ export default {
                                 if(this.acceptObj&&this.acceptObj.yjnr=='0'){
                                     type = 'modify'
                                 }
-                                await this.$http.post('/message/sse/message/dispatcher/send',{type:'房源委托',ywbh:this.ywbh,message:'房源委托拒绝'})
+                                let urltext = window.baseConfig.baseUrl
+                                let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
+                                axios.post(urlsend,{type:'fywt',ywbh:this.ywbh,message:'fywtno'}) 
                                 await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:type,yjnr:'2'})
                                 this.$message.success('回退信息成功')
                                 this.isLoad = true

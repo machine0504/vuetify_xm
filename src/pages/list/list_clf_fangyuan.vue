@@ -185,13 +185,13 @@
 			},
             async shenqing(item){
 				this.$loading.show()
-                let weituo =  await this.$api.queryDetailData({ywbh:'2022041600033'})
+                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
 				data.hd = {}
 				data.ywxh = this.$route.query.ywxh;
                 data.hd.ywxlxh =  '80032';
               
-				data.ssywbh = '2022041600033'
+				data.ssywbh = item.ywbh
 				data.jd_gr  =  weituo.jd_gr.filter(item=>{
 					return item.qllb=='所有权'
 				})

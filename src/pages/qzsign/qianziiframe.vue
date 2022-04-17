@@ -88,6 +88,7 @@
 </template>
 
 <script>
+import axios from 'axios';
 export default {
     name:'qianziiframe',
     data(){
@@ -217,7 +218,9 @@ export default {
                             this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'}).then(async res=>{
 								this.$message.success('房源委托办理完毕')
 								this.$loading.show()
-								await this.$http.post('/message/sse/message/dispatcher/send',{type:'房源委托',ywbh:this.ywbh,message:'房源委托授权'})
+								let urltext = window.baseConfig.baseUrl
+                                let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
+                                axios.post(urlsend,{type:'fywt',ywbh:this.ywbh,message:'fywtsubmit'}) 
 								this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 								
 							})

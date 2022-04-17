@@ -86,7 +86,12 @@ export default {
 		if (this.$route.query.shareType) {
 			this.shareConfig = JSON.parse(this.$bit.session.getItem(this.$route.query.shareType));
 		}
-		this.newsse()
+		try{
+            this.newsse()
+		}catch(e){
+			console.log(e)
+		}
+		
 	},
 	async beforeRouteLeave(to, from, next) {
 		if (this.$route.query.shareType) {
@@ -96,7 +101,10 @@ export default {
 	},
 	methods: {
 		newsse(){
-			let url = window.baseConfig.baseUrl + `/message-push/message/sse/connect/${this.shareConfig.config2}/${this.shareConfig.config22}`
+			let that = this
+			let urltext = window.baseConfig.baseUrl
+			let type = this.configsse()
+			let url = urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${type}/${this.shareConfig.config22}`
 			this.sse = new EventSource(url)
 			this.sse.onopen = function (event) { // 与服务器连接成功回调
 			    console.log('成功与服务器连接')
@@ -105,13 +113,17 @@ export default {
 			    console.log(error)
 			}
 			this.sse.onmessage  = function (e) { // 监听消息
-			console.log(e)
-			    if(e.data=='房源委托授权'){
-					//this.$router.push({path:'/fwwt_xq',query:{ywbh:this.shareConfig.config22,ywxh:80020}})
+			    if(e.data=='fywtsubmit'){
+					this.$router.push({path:'/fwwt_xq',query:{ywbh:that.shareConfig.config22,ywxh:80020}})
 				}
-				if(e.data=='房源委托拒绝'){
-					this.$router.push({path:'/fwwt_xq',query:{ywbh:this.shareConfig.config22,ywxh:80020}})
+				if(e.data=='fywtno'){
+					that.$router.push({path:'/fwwt_xq',query:{ywbh:that.shareConfig.config22,ywxh:80020}})
 				}
+			}
+		},
+		configsse(){
+			if(this.shareConfig.config2){
+				return 'fywt'
 			}
 		},
 		returnIndex(){//返回首页
