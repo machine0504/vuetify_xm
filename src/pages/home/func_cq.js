@@ -1106,6 +1106,40 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('签委托书')!=-1){
                         zj_arr[0].data[k]=v
                         zj_arr[0].data[k].name='签委托书'
+                        zj_arr[0].data[k].fn = async ()=>{
+                            let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
+                            let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
+                            let data =  await Vue.prototype.$bit.modulesDataFn({})
+                            let zjr = {
+                                qllb: '',
+                                grlb: '代理人',
+                                grqch: grInfo.grqch,
+                                zjlb: grInfo.zjlb,
+                                zjhm: grInfo.zjhm,
+                                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                                dz: grInfo.dz ? grInfo.dz : '',
+                                grxh:grInfo.grxh,
+                                js:'代理人',
+                                zjrlb:'代理人',
+                                sfyd:'将登',
+                                dwxx:{
+                                    dwqch: dw.dwqch,
+                                    zjlb: dw.zjlb,
+                                    zjhm: dw.zjhm,
+                                    dz: dw.dz ? dw.dz : '',
+                                    dwxh: dw.dwxh,
+                                    js:'经纪企业',
+                                    lxdh: dw.lxdh ? dw.lxdh : '',
+                                    dwlb:"经纪企业"
+                                }
+                            }
+                            data.zjr.push(zjr)
+                            data.ywxh = 80020
+                            data.hd.ywxlxh = '80011'
+                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
+                            await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
+                            Vue.prototype.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
+                        }
                     }
                 })
             }
@@ -1114,6 +1148,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('发布房源')!=-1){
                         zj_arr[0].data[k]=v
                         zj_arr[0].data[k].name='发布房源'
+                        zj_arr[0].data[k].fn= ()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
+                        }
                     }
                 })
             }
@@ -1122,6 +1159,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('按揭买卖')!=-1){
                         zj_arr[0].data[k]=v
                         zj_arr[0].data[k].name='按揭买卖'
+                        zj_arr[0].data[k].fn= ()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:17869})
+                        }
                     }
                 })
             }
@@ -1130,6 +1170,10 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('全款买卖')!=-1){
                         zj_arr[0].data[k]=v
                         zj_arr[0].data[k].name='全款买卖'
+                        zj_arr[0].data[k].fn= ()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:15991})
+                        }
+                        
                     }
                 })
             }

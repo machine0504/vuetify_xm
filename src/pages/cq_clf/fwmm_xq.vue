@@ -103,6 +103,9 @@ export default {
                             }
                         })
                     })
+                    if( this.modulesData.jd_gr.length<=0){
+                        this.addGrFn()
+                    }
                     reslove()
                 })
             })
@@ -246,7 +249,7 @@ export default {
 			}
 		},
         changeJD(){
-
+            this.addGrFn()
         },
         saveinfo(){
             this.$loading.show()
@@ -267,6 +270,27 @@ export default {
 			}catch (err){
 
 			}
+		},
+
+        //将登
+		addGrFn(gr){
+            this.datainfo.jd_gr.push({
+                qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
+                grlb:'受让方',
+                grqch: gr.grqch?gr.grqch:'',
+                zjlb: gr.zjlb?gr.zjlb:'居民身份证',
+                zjhm: gr.zjhm?gr.zjhm:'',
+                lxdh: gr.lxdh?gr.lxdh:'',
+                hj: gr.hj?gr.hj:'',
+                wxno: gr.wxno?gr.wxno:'',
+                dz: gr.dz?gr.dz:'',
+                mz: gr.mz?gr.mz:'',
+                gj: gr.gj?gr.gj:'',
+                sshy: gr.sshy?gr.sshy:'',
+                fzjg: gr.fzjg?gr.fzjg:'',
+                sfyx: '1'
+            })
+			
 		},
     }
 }

@@ -27,13 +27,13 @@
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
-					<v-btn @click="clfmmShenQing(item)" v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
+					<v-btn @click="clfmmShenQing(item)" v-if="ywdy.hddy.sjywmc.indexOf('买卖')>=0"   class="ml-1 l0"  color="primary" >
 					    存量房买卖(全款)
 					</v-btn>
-					<v-btn @click="clfmmdyShenQing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
+					<v-btn @click="clfmmdyShenQing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('买卖')>=0"   class="ml-1 l0"  color="primary" >
 					    存量房买卖(贷款)
 					</v-btn>
-					<v-btn @click="shenqing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')<0"   class="ml-1 l0"  color="primary" >
+					<v-btn @click="shenqing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('买卖')<0"   class="ml-1 l0"  color="primary" >
 					    房源发布
 					</v-btn>
 				</template>
@@ -305,7 +305,7 @@
 			data.zjr = infoObj.zjr
 			this.$api.saveData(data).then(async res=>{
 				this.$loading.show()
-				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
+				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'17869'}})
 			})
 		},
 		    
