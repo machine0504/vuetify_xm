@@ -377,6 +377,7 @@ import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 
 import upLoad from '@/components/uploads/zjdata';
+import {http_no_response} from '@/common/http';
 
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
@@ -784,6 +785,10 @@ export default {
 				}
 			})
 		},
+		ywPdfPushTrigger() {
+		    let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=6400&id=52111&ywbh=${this.ywbh}&mustupload=true`
+		    http_no_response.post(pdfUrl)
+		},
 		//视图幢转换成为逻辑幢
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
@@ -810,6 +815,7 @@ export default {
 				return false 
 				
 			}
+			
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
 				this.ywbh = res;
 				this.$message.success('保存成功');
@@ -930,6 +936,9 @@ export default {
 										// }
 										this.zhuanginfo(()=>{
 											this.$loading.show()
+											if(window.baseConfig.versionType.indexOf('盐城') != -1){
+												this.ywPdfPushTrigger();
+											}
                                             this.$api.submitData({ywxh:this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(res => {
 												this.$message.success('提交付款成功');
 												this.$loading.hide()
