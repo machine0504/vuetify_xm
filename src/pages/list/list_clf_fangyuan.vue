@@ -216,12 +216,12 @@
 			//存量房买卖业务申请
 		async clfmmShenQing(item){
 			this.$loading.show()
-			// let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
-			// if(!issubmit){
-			// 	this.$loading.hide()
-			// 	this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-			// 	return false
-			// }
+			let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+			if(!issubmit){
+				this.$loading.hide()
+				this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+				return false
+			}
 			this.$loading.show()
 			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
 			this.$loading.show()
@@ -256,7 +256,6 @@
 			})
 			
 			data.zjr = infoObj.zjr
-			data.zjr[0].dwlb = '经纪企业'
 			this.$api.saveData(data).then(async res=>{
 				this.$loading.show()
 				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
@@ -266,12 +265,12 @@
 		//存量房买卖加抵押申请
 		async clfmmdyShenQing(item){
 			this.$loading.show()
-			// let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
-			// if(!issubmit){
-			// 	this.$loading.hide()
-			// 	this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-			// 	return false
-			// }
+			let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+			if(!issubmit){
+				this.$loading.hide()
+				this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+				return false
+			}
 			this.$loading.show()
 			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
 			this.$loading.show()
