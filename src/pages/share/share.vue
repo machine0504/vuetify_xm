@@ -113,9 +113,19 @@ export default {
 			    console.log(error)
 			}
 			this.sse.onmessage  = function (e) { // 监听消息
+			    console.log(e)
 			    if(e.data=='fywtsubmit'){
-					this.$router.push({path:'/list_clf_fangyuan',query:{ywxh:15991}})
-				}
+					that.$confirm('房源委托已办理成功,是否继续办理买卖业务!', [
+						{text: '取消',onPress: async () => {
+									that.$bit.router.replace('/index');
+								}
+						},
+						{text: '确定',onPress: async () => {
+									that.$router.push({path:'/list_clf_fangyuan',query:{ywxh:15991,showbtn:true}})
+								}
+						}
+						]);
+					}
 				if(e.data=='fywtno'){
 					that.$router.push({path:'/fwwt_xq',query:{ywbh:that.shareConfig.config22,ywxh:80020}})
 				}

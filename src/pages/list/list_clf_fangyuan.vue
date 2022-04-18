@@ -28,12 +28,12 @@
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
 					<v-btn @click="clfmmShenQing(item)" v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
-					    存量房买卖
+					    存量房买卖(贷款)
 					</v-btn>
-					<v-btn @click="clfmmdyShenQing(item)" v-else-if="ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')>=0"   class="ml-1 l0"  color="primary" >
-					    存量房买卖抵
+					<v-btn @click="clfmmdyShenQing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
+					    存量房买卖(全款)
 					</v-btn>
-					<v-btn @click="shenqing(item)"  v-else  class="ml-1 l0"  color="primary" >
+					<v-btn @click="shenqing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')<0"   class="ml-1 l0"  color="primary" >
 					    房源发布
 					</v-btn>
 				</template>
@@ -88,10 +88,16 @@
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			getywdy:{},
+
+			showbtn:false,
             }
 		},
 		async created() {
 			this.ywdy = await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh })
+			if(this.$route.query.showbtn){
+                this.showbtn =  this.$route.query.showbtn
+			}
+			
 		    this.searchFn()
 		},
         async mounted(){
