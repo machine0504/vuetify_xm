@@ -671,6 +671,7 @@ export default {
                                 })
                                 this.$loading.show()
                                 this.saveHtcol();//保存合同字段
+								this.modulesData.zjr.dwlb = '经纪企业'
                                 this.$api.saveData(this.modulesData).then(res=>{
                                     this.$loading.hide()
                                     this.$message.success('保存信息成功')

@@ -28,10 +28,10 @@
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
 					<v-btn @click="clfmmShenQing(item)" v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
-					    存量房买卖(贷款)
+					    存量房买卖(全款)
 					</v-btn>
 					<v-btn @click="clfmmdyShenQing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
-					    存量房买卖(全款)
+					    存量房买卖(贷款)
 					</v-btn>
 					<v-btn @click="shenqing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')<0"   class="ml-1 l0"  color="primary" >
 					    房源发布
@@ -216,12 +216,12 @@
 			//存量房买卖业务申请
 		async clfmmShenQing(item){
 			this.$loading.show()
-			let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
-			if(!issubmit){
-				this.$loading.hide()
-				this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-				return false
-			}
+			// let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+			// if(!issubmit){
+			// 	this.$loading.hide()
+			// 	this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+			// 	return false
+			// }
 			this.$loading.show()
 			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
 			this.$loading.show()
@@ -233,11 +233,7 @@
 			data.businessinfo= {entrust:item.ywbh}
             data.ywxh = '15991'
 			data.yd_gr  =  infoObj.jd_gr
-			// infoObj.jd_gr.forEach(item=>{
-            //     if(item.dwlb=='经纪企业'){}else{
-			// 		data.yd_gr.push(item)
-			// 	}
-			// })
+			
 			data.yd_f  =  infoObj.jd_f
 			data.yd_ql  =  infoObj.jd_ql
 			data.yd_gr.forEach(item=>{
@@ -258,7 +254,9 @@
 					item.grlb = '被限制方'
 				}
 			})
+			
 			data.zjr = infoObj.zjr
+			data.zjr[0].dwlb = '经纪企业'
 			this.$api.saveData(data).then(async res=>{
 				this.$loading.show()
 				this.$router.push({path:'/detail_new_zjr',query:{ywbh:res,ywxh:'15991'}})
@@ -268,12 +266,12 @@
 		//存量房买卖加抵押申请
 		async clfmmdyShenQing(item){
 			this.$loading.show()
-			let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
-			if(!issubmit){
-				this.$loading.hide()
-				this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-				return false
-			}
+			// let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+			// if(!issubmit){
+			// 	this.$loading.hide()
+			// 	this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+			// 	return false
+			// }
 			this.$loading.show()
 			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
 			this.$loading.show()

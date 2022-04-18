@@ -73,11 +73,11 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEdit(gr,'lxdh')" 
-														:required="canEdit(gr)&&isStaff!='是'"
+														:required="canEdit(gr)"
 														auto-grow 
 														label="电话号码" 
 														v-model="gr.lxdh"
-														:rules="(canEdit(gr,'lxdh')&&isStaff!='是')?formRules.NOEmpty:[]"
+														:rules="(canEdit(gr,'lxdh'))?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
 												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
@@ -251,9 +251,9 @@ export default {
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
-        if(this.data.jd.gr.length<=0){
-            this.addGrFn()
-        }
+        // if(this.data.jd.gr.length<=0){
+        //     //this.addGrFn()
+        // }
         await this.getGrlbDicFn(this.ywdy.hddy);
 		
 	

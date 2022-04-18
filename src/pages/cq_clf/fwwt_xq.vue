@@ -184,10 +184,8 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
-        //哪些城市需要走电子签名签字
-        if(this.versionType.indexOf('重庆')>=0){
-            this.needscan = true
-        }
+        
+        
         this.getYcInfo()
         //获取回显信息
 	    await this.initYw()
@@ -224,8 +222,8 @@ export default {
 					wt_ywzl:'',
 					wt_ywwq:'',
 				},
-
-            needscan:false,
+            //电子签章签字的判断
+            needscan:this.$bit.isScanBegin(),
 
             userInfo:[],
             canEdit:false,

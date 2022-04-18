@@ -3782,6 +3782,14 @@ const returnAddressDataFn = ( area ) => {
 
 	return returnAreaData;
 }
+//判断是否要走电子签名签章的流程
+const isScanBegin = ()=>{
+    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+		return true
+	}else{
+        return false
+	}
+}
 const kaiqiDianZi = ( ywbha, callback ) => {
 
 	Vue.prototype.$loading.show( )
@@ -4126,6 +4134,7 @@ export default {
 	returnAddressDataFn,
 	DianZiQianZi,
 	kaiqiDianZi,
+	isScanBegin,
 	sqzxrValidateFn,
 	returnArrStringFn
 }
