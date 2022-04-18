@@ -52,6 +52,7 @@ export default {
     dqversion: "",
     fwversion: "",
     cordova: "",
+    versionType: window.baseConfig.versionType,
   }),
   async created() {
     this.dqversion = this.$store.getters["appBar/get"].version.dqversion;
@@ -69,6 +70,7 @@ export default {
         },
         // { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+        // { text: "切换单位", icon :"mdi-account-convert", to: "/user/changeunit"},
         {
           text: "我的房屋",
           icon: "mdi-folder-home-outline",
@@ -103,7 +105,7 @@ export default {
         res.dqdwlb.indexOf("消费者") !== -1
           ? "游客"
           : res.dqdwlb.indexOf("有房家庭") !== -1
-          ? "购房家庭和有房家庭"
+          ? "个人"
           : res.dqdwlb.indexOf("有房单位") !== -1
           ? "购房企业和有房企业"
           : res.dqdwlb.indexOf("住建/房管") !== -1
