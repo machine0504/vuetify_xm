@@ -1,6 +1,5 @@
 <template>
 	<div class='yewu-box'>
-	
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" >
@@ -10,10 +9,8 @@
                                 搜索
                             </v-btn>
 					</div>
-					
 				</div>
 			</div>
-			
 		    <div class="result-area" ref="resultRef">
 			<v-data-table
 				class="bit-table-2"
@@ -163,7 +160,6 @@
 				}
 				this.$http.get(`${url}?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=${this.pageInfo.currPageNo}`).then(res=>{
 					this.listData = res
-					this.listData.push({})
                 })
 			},
              //缓存数据保存

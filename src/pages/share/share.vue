@@ -114,7 +114,7 @@ export default {
 			}
 			this.sse.onmessage  = function (e) { // 监听消息
 			    if(e.data=='fywtsubmit'){
-					this.$router.push({path:'/fwwt_xq',query:{ywbh:that.shareConfig.config22,ywxh:80020}})
+					this.$router.push({path:'/list_clf_fangyuan',query:{ywxh:15991}})
 				}
 				if(e.data=='fywtno'){
 					that.$router.push({path:'/fwwt_xq',query:{ywbh:that.shareConfig.config22,ywxh:80020}})

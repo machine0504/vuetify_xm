@@ -250,7 +250,6 @@ export default {
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
 		},
-
         //获取业务信息
 		initYw(){
 			return new Promise((reslove,reject)=>{
@@ -431,7 +430,7 @@ export default {
                                         if(this.acceptObj&&this.acceptObj.yjnr=='0'){
                                             type = 'modify'
                                         }
-                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'1'})
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:type,yjnr:'1'})
                                          this.$loading.show()
                                         this.BeginnewQianZi(()=>{
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
@@ -479,7 +478,6 @@ export default {
 				})
 			})
 		},
-
          //生成二维码的方法
 		initerweima(){
                 let wxtext = ''
