@@ -425,7 +425,7 @@ export default {
                                 color: '#1976d2',
                                 fn: async () =>{
                                     //判断是否需要电子签名签字
-                                    if(!this.needscan){
+                                    if(this.needscan){
                                         this.$loading.show()
                                         let type = 'add'
                                         if(this.acceptObj&&this.acceptObj.yjnr=='0'){
