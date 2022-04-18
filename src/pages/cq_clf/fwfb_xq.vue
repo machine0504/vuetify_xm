@@ -1,0 +1,286 @@
+<template>
+    <div class="page" v-if='!isLoad'>
+        <div class='page-content'>
+            <div class="bit-title" >
+                <div class="bit-title">
+                    <bit-title title="不动产信息"></bit-title>
+                </div>
+                <v-form ref="submitform" lazy-validation>
+                <v-card outlined >
+                    <v-card-text class="pa-1 pb-3 pt-1"  >
+                        <v-row class="pa-0 ma-0"  >
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow  v-model="saveObj.jd_f.zhlist[0].hlist[0].chx"  label="房屋朝向" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow  v-model="saveObj.jd_f.zhlist[0].hlist[0].zxsp" label="装修情况" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow  v-model="saveObj.jd_f.zhlist[0].hlist[0].bkslb" :rules="formRules.NOEmpty"    label="房屋状态" :disabled='!canEdit'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow  v-model='ycDataInfo.fb_thbi'    label="梯户比例" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+                </v-card>
+                </v-form>
+            </div>
+            <div class="bit-title" v-if="grInfo.dqdwlb=='经纪企业'">
+                <div class="bit-title">
+                    <bit-title title="委托人信息"></bit-title>
+                </div>
+                <v-card outlined >
+                    <v-card-text class="pa-1 pb-3 pt-1"  >
+                        <template v-for='item in userInfo' >
+                            <v-row class="pa-0 ma-0" :key='item.zjhm' >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="姓名" v-model='item.grqch'></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="身份证号码" v-model='item.zjhm'></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
+                                </v-col>
+                            </v-row>
+                        </template>
+                    </v-card-text>
+                </v-card>
+            </div>
+
+            <div class="bit-title" v-if="grInfo.dqdwlb=='有房家庭'">
+                <div class="bit-title">
+                    <bit-title title="经办人信息"></bit-title>
+                </div>
+                <v-card outlined >
+                    <v-card-text class="pa-1 pb-3 pt-1"  >
+                        <v-row class="pa-0 ma-0"  >
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="企业名称" v-model='saveObj.zjr[0].dwqch'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                <bit-input disabled auto-grow label="企业信用代码" v-model='saveObj.zjr[0].dwxx.zjhm'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="经办人姓名" v-model='saveObj.zjr[0].grqch'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input   disabled auto-grow label="经办人身份证号码" v-model='saveObj.zjr[0].zjhm'></bit-input>
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+                </v-card>
+            </div>
+            <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1">
+                <div class="bit-title">
+                    <bit-title title="房源核验二维码(微信)"></bit-title>
+                </div>
+                <div  ref ='qrCodeUrl' class='id-box'>
+                    <img :src='shareUrl'>
+                </div>
+            </div>
+            
+        </div>
+        <btn ref="btn" :btnType="btnType"></btn>
+    </div>
+</template>
+
+<script>
+import { formRules } from '@/common/validate-rules.js';
+import btn from '@/components/modules/btn';
+export default {
+    name:'fywt_sq',
+    components:{
+        btn
+    },
+    async mounted(){
+        
+        this.$loading.show()
+        //获取ywdy
+		this.ywbh = this.$route.query.ywbh
+		this.ywxh = this.$route.query.ywxh
+		this.ywdy = await this.getYwdy()
+        this.getYcInfo()
+        //获取回显信息
+	    await this.initYw()
+        //按钮生成
+        this.btnTypeFn()
+    },
+    data(){
+        return {
+            versionType: window.baseConfig.versionType,
+            saveObj:{},
+            formRules:formRules,
+            ywbh:'',
+            ywxh:'',
+            ywdy:{},
+            btnType:{},
+            isLoad:true,
+            showstr:'重庆市房屋买卖合同签订之日止',
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+
+            ycDataArr:[],
+            ycDataInfo:{
+              fb_scjy:"",
+              fb_thbi:"",
+              fb_cqnx:"",
+           },
+
+            canEdit:false,
+            userInfo:[],
+        }
+    },
+    methods:{
+        //获取业务定义数组
+		getYwdy(){
+			return this.$api.getYwdy({ ywmcxh: this.ywxh })
+		},
+        //初始化业务信息
+		getYcInfo(){
+            this.$http.get(`v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源发布`).then(res=>{
+                this.ycDataArr = res
+                this.ycDataArr.forEach(obj=>{
+                    for(let key in this.ycDataInfo){
+                        if(obj.name==key){
+                            this.ycDataInfo[key]  = obj.data
+                            
+                        }
+                    }
+                })
+            })
+        },
+        //获取业务信息
+		initYw(){
+			return new Promise((reslove,reject)=>{
+                this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+                    this.saveObj =  res
+                    this.saveObj.jd_gr.forEach(item=>{
+						    if(item.qllb =='所有权'){
+								this.userInfo.push(item)
+							}
+						})
+                    reslove()
+                })
+            })
+		},
+        //生产按钮，以及页面样式大小生成
+		btnTypeFn(){
+            if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
+                this.canEdit = true;
+                this.btnType = {
+					backFn:'否',
+					btns:[
+                        {
+							str: `保存信息`,
+							color: '#FF9652',
+							fn: async () => {
+                                if(this.$refs.submitform.validate()){
+                                    this.ycDataArr.forEach(obj=>{
+                                        for(let key in this.ycDataInfo){
+                                            if(obj.name==key){
+                                                obj.data = this.ycDataInfo[key]
+                                            }
+                                        }
+                                    })
+                                    this.$loading.show()
+                                    //缓存数据保存
+                                    await this.$http.post('/v2/business/save/pre/store',[...this.ycDataArr])
+                                    //填写信息保存
+                                    await this.$api.saveData(this.saveObj)
+                                    this.$message.success('保存信息成功')
+                                }else{
+                                    this.$message.error('必填信息未填写完整，或格式错误')
+                                }
+                            
+							}
+						},
+						{
+							str: `发布信息`,
+							color: '#FF9652',
+							fn: async () => {
+                                if(this.$refs.submitform.validate()){
+                                   this.ycDataArr.forEach(obj=>{
+                                        for(let key in this.ycDataInfo){
+                                            if(obj.name==key){
+                                                obj.data = this.ycDataInfo[key]
+                                            }
+                                        }
+                                    })
+                                    this.$loading.show()
+                                    //缓存数据保存
+                                    await this.$http.post('/v2/business/save/pre/store',[...this.ycDataArr])
+                                    this.$loading.show()
+                                    //填写信息保存
+                                    await this.$api.saveData(this.saveObj)
+                                    this.$loading.show()
+                                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                        await this.$loading.hide();
+                                        await this.$message.success("成功!");
+                                        this.$bit.router.replace("/index");
+                                    })
+                                }else{
+                                    this.$message.error('必填信息未填写完整，或格式错误')
+                                }
+                            
+							}
+						}
+					]
+			    }
+            }
+            if(this.saveObj.hd.hdwzh=='尾活动'&&this.saveObj.hd.zt==1){
+                this.initerweima()
+            }
+            this.isLoad = false;
+		    this.$loading.hide()
+			
+		},
+        //生成二维码的方法
+		initerweima(){
+                let wxtext = ''
+				if(window.baseConfig.versionType.indexOf('重庆')>=0){
+					wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
+				}
+				else if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
+                    wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+                    
+				}else if(window.baseConfig.versionType.indexOf('北海')>=0){
+                    wxtext = 'http://180.142.131.11:30003/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+
+				}else if(window.baseConfig.versionType.indexOf('北海测试')>=0){
+                    wxtext = 'http://180.142.131.11:30003/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+				}
+				else {
+					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
+				}
+				let codeUrl = encodeURIComponent(wxtext);
+			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
+		},
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.page{
+	box-sizing: border-box;
+	width: 100%;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+    padding: 10px;
+}
+.page-content{
+    height: calc(100% - 60px);
+}
+</style>>
+

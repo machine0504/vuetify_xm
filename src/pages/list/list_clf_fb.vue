@@ -285,21 +285,21 @@ export default {
 		},
 		//申请业务
 		async goApplyFn(item){
-			//申请之前先校验是否 有存量房买卖业务
-			let yzData = {};
-			yzData.ywxh = 15991;
-			yzData.fwxx = [
-				{
-				...item
-				}
-			]
-			try{
-				this.$loading.show()
-                 await this.$http.post('/v2/business/validateCanDone', yzData)
-			}catch(e){
-				this.$loading.hide()
-                return false
-			}
+			// //申请之前先校验是否 有存量房买卖业务
+			// let yzData = {};
+			// yzData.ywxh = 15991;
+			// yzData.fwxx = [
+			// 	{
+			// 	...item
+			// 	}
+			// ]
+			// try{
+			// 	this.$loading.show()
+            //      await this.$http.post('/v2/business/validateCanDone', yzData)
+			// }catch(e){
+			// 	this.$loading.hide()
+            //     return false
+			// }
 			
 			this.$loading.show()
 			//调用张凯的接口    但是不支持房源发布业务
@@ -369,7 +369,7 @@ export default {
 					})
 					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
 					this.$loading.hide()
-					this.$router.push({path:'/detail_clf_wt',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
+					this.$router.push({path:'/fwwt_xq',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
 				})
 			    
 

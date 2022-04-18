@@ -350,7 +350,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                             data.hd.ywxlxh = '80011'
                                             let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
                                             await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
-                                            Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
+                                            Vue.prototype.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
                             } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     if(window.baseConfig.versionType.indexOf('重庆') !== -1){

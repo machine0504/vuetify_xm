@@ -1,6 +1,5 @@
 <template>
 	<div class='yewu-box'>
-	
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" >
@@ -10,10 +9,8 @@
                                 搜索
                             </v-btn>
 					</div>
-					
 				</div>
 			</div>
-			
 		    <div class="result-area" ref="resultRef">
 			<v-data-table
 				class="bit-table-2"
@@ -31,13 +28,13 @@
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
 					<v-btn @click="clfmmShenQing(item)" v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
-					    存量房买卖
+					    存量房买卖(贷款)
 					</v-btn>
-					<v-btn @click="clfmmdyShenQing(item)" v-else-if="ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')>=0"   class="ml-1 l0"  color="primary" >
-					    存量房买卖抵
+					<v-btn @click="clfmmdyShenQing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')>=0"   class="ml-1 l0"  color="primary" >
+					    存量房买卖(全款)
 					</v-btn>
-					<v-btn @click="shenqing(item)"  v-else  class="ml-1 l0"  color="primary" >
-					    申请房源发布
+					<v-btn @click="shenqing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）')<0"   class="ml-1 l0"  color="primary" >
+					    房源发布
 					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -91,10 +88,16 @@
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			getywdy:{},
+
+			showbtn:false,
             }
 		},
 		async created() {
 			this.ywdy = await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh })
+			if(this.$route.query.showbtn){
+                this.showbtn =  this.$route.query.showbtn
+			}
+			
 		    this.searchFn()
 		},
         async mounted(){
@@ -206,7 +209,7 @@
 					this.$loading.show()
 					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
 					this.$loading.show()
-					this.$router.push({path:'/detail_clf_fbyw',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
 				})
             },
 		

@@ -16,7 +16,9 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.mffwqdfs.ycsjz=='其他'">
 									   <bit-input required auto-grow label="房屋其他取得方式" v-model="htnr.fwqtqdfs.ycsjz"></bit-input>
 									</v-col>
-									
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									  <bit-input required uppercase auto-grow label="成交价格" v-model="htnr.cjjg.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-select required label="成交方式" disabled v-model="htnr.cjfs.ycsjz" :items="cjfs" :rules="formRules.NOEmpty" @change="cjfschange"></bit-select>
 									</v-col>
@@ -57,10 +59,18 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sddyclfs.ycsjz=='其它'">
 									   <bit-input required auto-grow label="设定抵押权其他说明" v-model="htnr.sddyqt.ycsjz" hint="已设定抵押权其他说明"></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 									   <bit-input required auto-grow label="出租/居住权/户籍情况" v-model="htnr.czjzhjqk.ycsjz" hint="关于出租情况、居住权情况、户籍情况"></bit-input>
+									</v-col> -->
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+									   <bit-select required label="出租情况" v-model="htnr.czqk.ycsjz" :items="czqk" :rules="formRules.NOEmpty" ></bit-select>
+									</v-col> 
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+									   <bit-select required label="居住权情况" v-model="htnr.jzqqk.ycsjz" :items="jzqqk" :rules="formRules.NOEmpty" ></bit-select>
 									</v-col>
-									
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+									   <bit-select required label="户籍情况" v-model="htnr.hjqk.ycsjz" :items="hjqk" :rules="formRules.NOEmpty" ></bit-select>
+									</v-col>
 									
 									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-select required label="户籍情况" v-model="htnr.hjqk.ycsjz" :items="hjqk" :rules="formRules.NOEmpty" @change="hjqkchange"></bit-select>
@@ -166,18 +176,13 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									   <bit-select required label="付款划转方式" v-model="htnr.fkhzfs.ycsjz" :items="fkhzfs" :rules="formRules.NOEmpty"></bit-select>
 									</v-col>
-									<!-- <v-col  class="pa-0 px-2" cols="12"  v-if="htnr.fkfs.ycsjz=='贷款方式付款'">
-										<div style="font-size:16px;color:#ff5252;font-weight:bold;margin:16px 0">乙方未能获得贷款处理方式</div>
-										<div>如乙方未能获得上述贷款或少于乙方申请的贷款金额，双方当事人同意按照下列第<input type="text" v-model="htnr.wsdkclfs.ycsjz"  @change="wsdkclfschange"/>种方式处理：</div>
-										<div>1、甲乙方应当于<input type="text" v-model="htnr.wkzfjzrq.ycsjz"  />前向甲方支付剩余房价款；</div>
-										<div>2、甲方有权解除合同，并于<input type="text" v-model="htnr.wkthjzrq.ycsjz"  />前向乙方退还已付房价款，
-											乙方于<input type="text" v-model="htnr.fwqsbgdjrq.ycsjz"  />前将房屋权属变更登记为甲方。
-											若房屋已交付的，乙方还应于<input type="text" v-model="htnr.jfjzrq.ycsjz"  />前将房屋交还于甲方。</div>
-										<div>3、其它约定:<input type="text" v-model="htnr.wsdkqtyd.ycsjz"/></div>
-									</v-col> -->
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input v-model="htnr.fktj.ycsjz"  auto-grow label="付款条件" ></bit-input>
+									</v-col>
 									
 									<v-col  class="pa-0 px-2" cols="12"  v-if="htnr.fkfs.ycsjz=='贷款方式付款'">
-										<div style="font-size:16px;color:#ff5252;font-weight:bold;margin:16px 0">如乙方未能获得上述贷款或少于乙方申请的贷款金额，双方当事人同意按照下列第<input type="text" v-model="htnr.wsdkclfs.ycsjz"  @change="wsdkclfschange"/>种方式处理：</div>
+										<div style="font-size:16px;color:#ff5252;font-weight:bold;margin:16px 0">如乙方未能获得上述贷款或少于乙方申请的贷款金额，双方当事人同意按照下列第<input type="text"  v-model="htnr.wsdkclfs.ycsjz" @change="wsdkclfschange" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-3]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-3]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
 										<div style="font-size:16px;">1、甲乙方应当于以下截止日期前向甲方支付剩余房价款；
 										<bit-date  date :today="false"  label="贷款尾款支付截止日期" v-model="htnr.wkzfjzrq.ycsjz" ></bit-date></div>
 										<div style="font-size:16px;">2、甲方有权解除合同，并于以下截止日期前向乙方退还已付房价款，
@@ -187,9 +192,8 @@
 												若房屋已交付的，乙方还应于以下截止日期前将房屋交还于甲方。
 												<bit-date  date :today="false"  label="房屋交还截至日期" v-model="htnr.jfjzrq.ycsjz" ></bit-date>
 												</div>
-										<div style="font-size:16px;">3、其它约定:<bit-input label="未获取贷款其他约定" v-model="htnr.wsdkqtyd.ycsjz"  ></bit-input></div>
+										<div style="font-size:16px;">3、其它约定:<bit-input  label="未获取贷款其他约定" v-model="htnr.wsdkqtyd.ycsjz"  ></bit-input></div>
 									</v-col>
-									
 									
 									<!-- <v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="贷款违约方案" v-model="htnr.dkwyfa.ycsjz" :items="dkql" :rules="formRules.NOEmpty" hint="乙方因自身原因未获得银行批准"></bit-select>
@@ -203,7 +207,32 @@
 			<template>
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="房屋交付、转移登记与违约责任"></bit-title>
+						<bit-title title="转移登记"></bit-title>
+					</div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3 pt-1">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date required auto-grow date :today="false" label="转移登记日期" v-model="htnr.zydjrq.ycsjz" :rules="formRules.NOEmpty"
+										 hint="过户日期"></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+									   <bit-select required label="转移登记申请人" v-model="htnr.zydjsqr.ycsjz" :items="zydjsqr" :rules="formRules.NOEmpty" hint="申请办理房屋权属转移登记人员" @change="zydjsqrchange"></bit-select>
+									</v-col>
+									<v-col v-if="htnr.zydjsqr.ycsjz=='其他情况说明'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input v-model="htnr.zydjsqrqtqksm.ycsjz" required auto-grow label="转移登记申请人其他情况" ></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
+			<template>
+				<div class="modules-div">
+					<div class="bit-title">
+						<bit-title title="房屋交付"></bit-title>
 					</div>
 					<div class="modules-content">
 						<v-card outlined>
@@ -212,18 +241,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="房屋交付日期" v-model="htnr.fwjfrq.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date required auto-grow date :today="false" label="转移登记日期" v-model="htnr.zydjrq.ycsjz" :rules="formRules.NOEmpty"
-										 hint="过户日期"></bit-date>
-									</v-col>
-									
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-									   <bit-select required label="转移登记申请人" v-model="htnr.zydjsqr.ycsjz" :items="zydjsqr" :rules="formRules.NOEmpty" hint="申请办理房屋权属转移登记人员" @change="zydjsqrchange"></bit-select>
-									</v-col>
-									<v-col v-if="htnr.zydjsqr.ycsjz=='其他情况说明'" class="pa-0 px-2" cols="12">
-										<bit-input v-model="htnr.zydjsqrqtqksm.ycsjz" required auto-grow label="转移登记申请人其他情况" ></bit-input>
-									</v-col>
-									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="房屋交付履行手续" v-model="htnr.fwlxsx.ycsjz" disabled></bit-input>
 										<template>
@@ -237,41 +254,59 @@
 									<v-col v-if="htnr.fwlxsx.ycsjz.indexOf('五')>=0" class="pa-0 px-2" cols="12">
 										<bit-input v-model="htnr.fwlxsxbc.ycsjz" required auto-grow label="房屋交付履行手续补充" ></bit-input>
 									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
+			<template>
+				<div class="modules-div">
+					<div class="bit-title">
+						<bit-title title="违约责任"></bit-title>
+					</div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3 pt-1">
+								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12">
-										<bit-select required label="甲方违约责任" v-model="htnr.jfwyzr.ycsjz" :items="jfwyzr" :rules="formRules.NOEmpty" hint="甲方逾期交房的违约责任" @change="jfwychange"></bit-select>
-									</v-col>
-									<v-col v-if="htnr.jfwyzr.ycsjz=='按逾期时间，分别处理（（1）和（2）不作累加）'" class="pa-0 px-2" cols="12">
+										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(一)甲方逾期交房的违约责任</div>
+										<div>甲方未按本合同约定将该房屋交付乙方的，按下列第<input type="text"  v-model="htnr.jfwyzr.ycsjz" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
+										<div>1、按逾期时间，分别处理【（1）和（2）不作累加】</div>
 										<div>(1)逾期在<input type="text" v-model="htnr.jfwyrq.ycsjz" />日之内，自交付期限届满次日起至实际交付之日止，甲方按日计算向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfwyjbl.ycsjz"/>的违约金，合同继续履行；</div>
 										<div>(2)逾期超过上款约定时间的，乙方有权退房。乙方退房的，甲方应自退房通知送达之日起<input type="text" v-model="htnr.jftfrq.ycsjz" />日内退还已付房价款，并按已付房价款金额的<input type="text" v-model="htnr.jftfwyj.ycsjz" />%向乙方支付违约金。
-										乙方要求继续履行合同的，合同继续履行，自本合同第九条约定的最后交付期限次日起至实际交付日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jftfwyjbl.ycsjz" />的违约金。</div>
+										乙方要求继续履行合同的，合同继续履行，自本合同第九条约定的最后交付期限次日起至实际交付日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jftfwyjbl.ycsjz" />的违约金。</div> 
+										<div>2、甲方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.jfwyzrdez.ycsjz"/></div>
 									</v-col>
-									<v-col v-if="htnr.jfwyzr.ycsjz=='其它'" class="pa-0 px-2" cols="12">
-										<bit-input required  auto-grow label="其它约定事项(甲方)" v-model="htnr.jfwyzrdez.ycsjz" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
+									
 									<v-col class="pa-0 px-2" cols="12">
-										<bit-select required label="乙方违约责任" v-model="htnr.yfwyzr.ycsjz" :items="yfwyzr" :rules="formRules.NOEmpty" hint="乙方逾期付款的违约责任" @change="yfwychange"></bit-select>
-									</v-col>
-									<v-col v-if="htnr.yfwyzr.ycsjz=='按逾期时间，分别处理（（1）和（2）不作累加）'" class="pa-0 px-2" cols="12">
+										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(二)乙方逾期付款的违约责任</div>
+										<div>乙方未按付款约定时间付款的，按照下列第<input type="text"  v-model="htnr.yfwyzr.ycsjz" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
+										<div>1、按逾期时间，分别处理【（1）和（2）不作累加】</div>
 										<div>(1)逾期在<input type="text" v-model="htnr.yfwyrq.ycsjz" />日之内，自约定应付房价款期限届满次日起至实际支付之日止，乙方按日向甲方支付未付部分房价款万分之<input type="text" v-model="htnr.yfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
-										<div>(2)期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="text" v-model="htnr.yftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="text" v-model="htnr.yftfwyj.ycsjz" />%向甲方支付违约金，甲方退还乙方全部已付房价款。
+										<div>(2)逾期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="text" v-model="htnr.yftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="text" v-model="htnr.yftfwyj.ycsjz" />%向甲方支付违约金，甲方退还乙方全部已付房价款。
 										甲方不解除合同的，合同继续履行，自本合同约定的未付房价款期限次日起至实际支付未付部分房价款之日止，乙方按日向甲方支付逾期未付房价款万分之<input type="text" v-model="htnr.yftfwyjbl.ycsjz" />的违约金。</div>
-									</v-col>
-									<v-col v-if="htnr.yfwyzr.ycsjz=='其它'" class="pa-0 px-2" cols="12">
-										<bit-input required  auto-grow label="其它约定事项(乙方)" v-model="htnr.yfwyzrdez.ycsjz" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
-									
-									<v-col class="pa-0 px-2" cols="12" >
-										<bit-input required  auto-grow label="相关违约责任(四)" v-model="htnr.xgwyzrs.ycsjz"  hint="其他违约责任补充说明"></bit-input>
+										<div>2、乙方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.yfwyzrdez.ycsjz"/></div>
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12">
-										<div style="font-size:16px;color:#ff5252;font-weight:bold;margin:16px 0">未按约定办理房屋权属转移登记的违约责任</div>
-										<div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="text" v-model="htnr.zydjwyqk.ycsjz"  @change="zydjwychange"/>种方式处理：</div>
+										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(三)未按约定办理房屋权属转移登记的违约责任</div>
+										<div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="text"  v-model="htnr.zydjwyqk.ycsjz" @change="zydjwychange" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
 										<div>1、因甲方责任导致的，乙方有权退房；乙方退房的，甲方应当自退房书面通知送达之日起<input type="text" v-model="htnr.jftftzsrq.ycsjz"/>日内退还乙方全部已付房价款，并向乙方支付已付房价款<input type="text" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；乙方不退房的，自本合同第七条约定的期限届满
 										次日起至实际办理申请日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfzffkbl.ycsjz" />的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起<input type="text" v-model="htnr.yftftzsrq.ycsjz" />日内退还乙方全部已付房价款，
 										乙方应当向甲方支付已付房价款<input type="text" v-model="htnr.yfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之<input type="text" v-model="htnr.yfzffkbl.ycsjz" />的违约金。</div>
-										<div>2、其它约定:<input type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
+										<div>2、其它约定:<input class="smallInput" type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
 									</v-col>
+									
+									<v-col class="pa-0 px-2" cols="12">
+										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(四)其他违约责任</div>
+										<div><input class="smallInput"  type="text" v-model="htnr.xgwyzrs.ycsjz"/></div>
+									</v-col>
+									
+	
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -291,7 +326,7 @@
 										<bit-select required label="税费承担方式" v-model="htnr.sfcdfs.ycsjz" :items="sffs" @change="sfcdfschange"></bit-select>
 									</v-col>
 									
-									<v-col v-if="htnr.sfcdfs.ycsjz=='由甲乙双方按规定各自承担'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="htnr.sfcdfs.ycsjz=='由甲乙双方按约定各自承担'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="税费承担方式说明" v-model="htnr.gzcdsm.ycsjz" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
 									
@@ -327,6 +362,7 @@
 			return {
 				formRules,
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+				yjnrList: ['1','2'],
 				fwqdfs:['买卖','受赠','继承','拆迁安置','其他'],
 				cjfs:['自行成交','经纪成交'],
 				dyqk:['该房屋未设定抵押权','该房屋已设定抵押权'],
@@ -335,7 +371,10 @@
 				zydjsqr:['甲乙双方共同','其他情况说明'],
 				sddyclfs:['需办理抵押权注销登记','无需办理抵押权注销登记','其它'],
 				zlqk:['甲方未将该房屋出租','甲方已将该房屋出租：【乙方为该房屋承租人】【乙方已知晓该房屋已出租且承租人已放弃优先购买权】'],
-				hjqk:['该房屋未附着户籍','该房屋已附着户籍'],
+				czqk:['有','无'],
+				jzqqk:['有','无'],
+				hjqk:['有','无'],
+				/* hjqk:['该房屋未附着户籍','该房屋已附着户籍'], */
 				fkfs: ['一次性付款', '分期付款', '贷款方式付款'],
 				dkfs: ['商业贷款', '公积金贷款', '其它'],
 				dkql:['乙方自行筹齐剩余房价款，以现金形式支付给甲方','乙方继续申请其他银行贷款，至贷款批准，其间产生的费用由乙方自行负担'],
@@ -346,7 +385,7 @@
 				fwjf5:'（五）其他',
 				jfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
 				yfwyzr:['按逾期时间，分别处理（（1）和（2）不作累加）','其它'],
-				sffs: ['由甲方一并承担','由乙方一并承担', '由甲乙双方按规定各自承担'],
+				sffs: ['由甲方一并承担','由乙方一并承担', '由甲乙双方按约定各自承担'],
 				zyfs: ['向人民法院起诉', '向重庆仲裁委员会申请仲裁','其它'],
 			};
 		},
@@ -504,14 +543,7 @@
 					}
 				}
 			},
-			hjqkchange(){
-				if(this.htnr.hjqk.ycsjz != ""){
-					if(this.htnr.hjqk.ycsjz=='该房屋未附着户籍'){
-						this.htnr.hjqcrq.ycsjz=''
-						this.htnr.hjwyje.ycsjz=''
-					}
-				}
-			},
+
 			jfwychange(){
 				if(this.htnr.jfwyzr.ycsjz != ""){
 					if(this.htnr.jfwyzr.ycsjz=='其它'){
@@ -636,5 +668,11 @@
 		color:#000;
 		font-weight: bold;
 		font-size: 18px;
+	}
+	.smallInput {
+		width: 100%;
+		font-size:13px;
+		color:#000;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.4);
 	}
 </style>

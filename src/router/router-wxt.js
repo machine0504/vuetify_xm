@@ -418,16 +418,7 @@ export default [
 			auth: true
 		}
 	},
-	{
-		path: '/detail_clf_wt',
-		name: 'detail_clf_wt',
-		component: () => import('@/pages/detail/detail_clf_wt'),
-		meta: {
-
-			auth: true
-		}
-	},
-
+	
 	{
 		path: '/detail_staff',
 		name: 'detail_staff',
