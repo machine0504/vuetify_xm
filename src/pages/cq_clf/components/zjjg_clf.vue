@@ -254,6 +254,10 @@ export default {
 				return {};
 			}
 		},
+		caneditinfo:{
+			type: Boolean,
+			default: true
+		},
 	},
 	
 	data() {
@@ -321,6 +325,7 @@ export default {
 			}
 			else if(e=='自愿放弃资金托管'){
 				this.dialog=true
+				this.time = 5
 				let timer=setInterval(() => {
 					if(this.time==0){
 						clearInterval(timer)
@@ -456,8 +461,16 @@ export default {
 				this.data.zjjg.jdzhxx.grxh='';
 			}
 		},
-		canEdit(){
-			return true
+		canEdit(gr,zd){
+			if(this.data.hd.hdmc=='申请'){
+                if(this.caneditinfo){
+                    return true
+                }else{
+                  return  false
+                }
+            }else{
+                return false
+            }
 		},
 	
 	}

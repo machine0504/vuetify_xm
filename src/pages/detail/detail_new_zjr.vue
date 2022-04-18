@@ -70,7 +70,7 @@
 					<template v-if="sort.module == 'yd_ql'&&(ywdy.hddy.hdczqllb!='抵押权'||(ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'))">
 						<v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
 							<span v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'">老抵押权</span>
-							<span v-else>{{configName.group_yd_ql_name}}</span>
+							<span v-else>卖方物权</span>
 							<span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
@@ -85,7 +85,7 @@
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'yd_gr'">
 						<v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<span>{{configName.group_yd_gr_name}}</span>
+							<span>卖方</span>
 							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
@@ -100,7 +100,7 @@
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'jd_gr'">
 						<v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<span>{{configName.group_jd_gr_name}}</span>
+							<span>买方</span>
 							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
@@ -190,7 +190,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName" :forceNoChange='forceNoInfo' :showInfo="true"></zjjg>
+							<zjjg_clf @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" :configName="configName" :caneditinfo='!forceNoInfo' :showInfo="true"></zjjg_clf>
 						</v-tab-item>
 					</template>
 				</template>
@@ -265,13 +265,14 @@ import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
+import zjjg_clf from '../cq_clf//components/zjjg_clf.vue';
 import scan from '@/components/modules/scan.vue';
 import { formRules } from '@/common/validate-rules.js';
 import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jd_xx,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
+	components: { hd2,jd_xx,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,scan,zjjg_clf },
 	data() {
 		return {
 			tabArr:[],

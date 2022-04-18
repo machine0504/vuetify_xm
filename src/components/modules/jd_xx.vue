@@ -24,7 +24,7 @@
 										</template>	
 									</div>
 									<v-card-text class="pa-1 pb-3 pt-1">
-										<span class="tip-span" >根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
+										
 										<v-row class="pa-0 ma-0">
 											<!-- 权利人 -->
 											<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">

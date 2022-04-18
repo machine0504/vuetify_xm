@@ -240,8 +240,6 @@ export default {
 		
 	},
 	methods: {
-		
-	    
 		validate() {
 			if(this.$refs.form_family_members_staff&&this.$refs.form_family_members_staff[0]){
 				return this.$refs.form_jd_xx.validate()&&this.$refs.form_family_members_staff[0].validate();
