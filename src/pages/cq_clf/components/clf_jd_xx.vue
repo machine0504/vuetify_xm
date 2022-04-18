@@ -24,7 +24,6 @@
 										</template>	
 									</div>
 									<v-card-text class="pa-1 pb-3 pt-1">
-										<span class="tip-span" >根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
 										<v-row class="pa-0 ma-0">
 											<!-- 权利人 -->
 											<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
@@ -73,11 +72,10 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEdit(gr,'lxdh')" 
-														:required="canEdit(gr)&&isStaff!='是'"
+														:required="canEdit(gr)"
 														auto-grow 
 														label="电话号码" 
 														v-model="gr.lxdh"
-														:rules="(canEdit(gr,'lxdh')&&isStaff!='是')?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
 												
@@ -103,21 +101,6 @@
 														itemText="dicValue"
 													></bit-select>
 												</v-col>
-												<!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
-												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-													<bit-radio
-														:disabled="!canEdit(gr)&&+gr.sfyx!=1"
-														:required="canEdit(gr)||+gr.sfyx==1"
-														auto-grow 
-														label="房屋套次" 
-														v-model="gr.jtzfts" 
-														:items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" 
-														itemValue="dicKey" 
-														itemText="dicValue"
-														:rules="canEdit(gr)?formRules.NOEmpty:[]"
-														hint="不含本次交易房屋"
-													></bit-radio>
-												</v-col> -->
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                      <bit-select 
                                                         :disabled="!canEdit(gr)"
@@ -143,8 +126,6 @@
                                                         :rules="formRules.gyfeRules">
                                                      </bit-input>
                                                 </v-col>
-												
-											
 											</template>
 										</v-row>
 									</v-card-text>
@@ -225,15 +206,9 @@ export default {
 		};
 	},
 	async created() {
-	
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
-       
-       
-		
-	
-	
 	},
 	
 	async mounted() {

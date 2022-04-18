@@ -6,9 +6,16 @@
                 <clf_jd_xx ref='jd_xx' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></clf_jd_xx>
             </div>
             <!-- //录入买卖合同 -->
-            <div v-show='status==2'>
-                <htwh ref='htwh' v-if='!infoCanEdit' :isComponent="true" :urlStr="htwh[0].lj" ></htwh>
-                <htyl v-else :isComponent="true" :urlStr="htwh[0].lj"></htyl>
+            <div v-if='status==2'>
+                <template v-if="htwh.length>0&&htwh[0].lj.indexOf('editContractCol') != -1">
+                    <htcol :isComponent="true" :urlStr="htwh[0].lj" ref="htwh"></htcol>
+                </template>
+                <template v-else-if="htwh.length>0&&htwh[0].lj.indexOf('editContract') != -1">
+                    <htwh :isComponent="true" :urlStr="htwh[0].lj" ref="htwh"></htwh>
+                </template>
+                <template v-if="false">
+                    <htyl :isComponent="true" :urlStr="htwh[0].lj"></htyl>
+                </template>
             </div>
             <!-- //录入资金监管对应信息 -->
             <div v-if='status==3'>
@@ -28,10 +35,11 @@ import zjjg_clf from './components/zjjg_clf.vue'
 import btn from '@/components/modules/btn';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
+import htcol from '@/pages/ctt/ht/edit-contract';
 export default {
     name:'fwmm_xq',
     components:{
-        btn,clf_jd_xx,zjjg_clf,htwh,htyl
+        btn,clf_jd_xx,zjjg_clf,htwh,htyl,htcol
     },
     async mounted(){
       
@@ -127,6 +135,7 @@ export default {
                                 }
                             
                                 if(this.$refs.jd_xx&&this.$refs.jd_xx&&this.$refs.jd_xx.validate){
+                                    this.$message.error('请将信息填写完整')
                                     if(!this.$refs.jd_xx.validate()){
                                         return false
                                     }
@@ -158,44 +167,35 @@ export default {
                                         })
                                     }
                                 })
-                                //this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'签章签字'})
+                               
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(res=>{
                                     this.$message.success('保存信息成功')
                                     this.$loading.show()
-                                    
+                                    this.status = 2
+                                    this.btnTypeFn()
                                 })
                             }
                             })
                         }
-                        if(this.status==2){
-                            
-                        }
-                        if(this.status==3){
+                        if(this.status==2||this.status==3){
+                             this.btnType.btns.push({str: `上一步`,color: '#FF9652',
+                                fn:()=>{
+                                    this.status = this.status - 1
+                                    this.saveinfo(()=>{
+                                        this.status==4
+                                    })
+                                }
+                            })
                             this.btnType.btns.push({str: `下一步`,color: '#FF9652',
-                                    fn:()=>{
-                                        if(this.$refs.htwh&&this.$refs.htwh&&this.$refs.htwh.validate){
-                                            if(!this.$refs.htwh.validate()){
-                                                return false
-                                            }
-                                        }
-                                        this.saveinfo(()=>{
-                                            this.status==2
-                                        })
-                                    }
-                                })
-                                 this.btnType.btns.push({str: `上一步`,color: '#FF9652',
-                                    fn:()=>{
-                                        if(this.$refs.htwh&&this.$refs.htwh&&this.$refs.htwh.validate){
-                                            if(!this.$refs.htwh.validate()){
-                                                return false
-                                            }
-                                        }
-                                        this.saveinfo(()=>{
-                                            this.status==4
-                                        })
-                                    }
-                                })
+                                fn:()=>{
+                                    this.status = this.status + 1
+                                    this.saveinfo(()=>{
+                                        this.status==2
+                                    })
+                                }
+                            })
+                           
                         }
                         if(this.status==4){}
                         
@@ -252,6 +252,19 @@ export default {
             this.addGrFn()
         },
         saveinfo(){
+            if(this.$refs.htwh&&this.$refs.htwh&&this.$refs.htwh.validate&&this.status==2){
+                if(!this.$refs.htwh.validate()){
+                    this.$message.error('请将合同填写完整')
+                    return false
+                }
+            }
+            if(this.$refs.zjjg_clf&&this.$refs.zjjg_clf&&this.$refs.zjjg_clf.validate&&this.status==3){
+                if(!this.$refs.zjjg_clf.validate()){
+                    this.$message.error('资金监管信息填写完整')
+                    return false
+                }
+            }
+            
             this.$loading.show()
             this.saveHtcol();//保存合同字段
             this.$api.saveData(this.modulesData).then(res=>{
@@ -271,10 +284,10 @@ export default {
 
 			}
 		},
-
         //将登
-		addGrFn(gr){
-            this.datainfo.jd_gr.push({
+		addGrFn(){
+            let gr = {}
+            this.modulesData.jd_gr.push({
                 qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
                 grlb:'受让方',
                 grqch: gr.grqch?gr.grqch:'',

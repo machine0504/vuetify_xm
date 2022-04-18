@@ -28,10 +28,10 @@
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
 					<v-btn @click="clfmmShenQing(item)" v-if="ywdy.hddy.sjywmc.indexOf('买卖')>=0"   class="ml-1 l0"  color="primary" >
-					    存量房买卖(全款)
+					    全款买卖
 					</v-btn>
 					<v-btn @click="clfmmdyShenQing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('买卖')>=0"   class="ml-1 l0"  color="primary" >
-					    存量房买卖(贷款)
+					    按揭买卖
 					</v-btn>
 					<v-btn @click="shenqing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('买卖')<0"   class="ml-1 l0"  color="primary" >
 					    房源发布
