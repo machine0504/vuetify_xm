@@ -292,30 +292,30 @@ export default {
 	async created() {
 		
 		
+	},
+	async mounted() {
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
 		//深拷贝
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.data.zjjg))
 		this.firstval=this.zyzjjg[0].value
-		
-		
-		if(this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
-			this.firstval='自愿接受资金托管'
-		}else{
-			if(!this.canEdit()){
-				this.zjjgxz=false
-				this.firstval='自愿放弃资金托管'
-				this.dialog=true
-				this.zjtg_jd_agree=true
-			}
+		console.log(this.data)
+		if(this.data.zjjg&&this.data.zjjg.jgxx){
+			
+		} else{
+               this.data.zjjg.jgxx = {}
+		}
+		if(!this.canEdit()){
+			this.zjjgxz=false
+			this.firstval='自愿放弃资金托管'
+			this.dialog=true
+			this.zjtg_jd_agree=true
 		}
 		await this.getDwListByDwlb();
 		await this.ydDataFn();
 		await this.jdDataFn();
-		
 	},
-	mounted() {},
 	methods: {
 		//radio选择值
 		selectType(e){

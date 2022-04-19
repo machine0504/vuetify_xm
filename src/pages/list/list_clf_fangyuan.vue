@@ -265,12 +265,12 @@
 		//存量房买卖加抵押申请
 		async clfmmdyShenQing(item){
 			this.$loading.show()
-			let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
-			if(!issubmit){
-				this.$loading.hide()
-				this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-				return false
-			}
+			// let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+			// if(!issubmit){
+			// 	this.$loading.hide()
+			// 	this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+			// 	return false
+			// }
 			this.$loading.show()
 			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
 			this.$loading.show()

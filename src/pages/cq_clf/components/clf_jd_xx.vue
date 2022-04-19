@@ -4,7 +4,7 @@
 		<div class="modules-div"  >
 			<v-form ref="form_jd_xx" lazy-validation>
 				<div class="bit-title">
-					<bit-title :title="'转入方'">
+					<bit-title :title="'录入买方信息(当前步骤:1/总步骤:5)'">
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
 							<template v-if="canEdit()">
