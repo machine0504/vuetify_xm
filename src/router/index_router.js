@@ -1,7 +1,7 @@
 export default [{
     path: '/index',
     name: 'index',
-    component: () =>window.baseConfig.versionType.indexOf( '连云港' ) != -1?import('../pages/home/home_lyg'):import('../pages/home/home')
+    component: () =>window.baseConfig.versionType.indexOf( '连云港' ) != -1?import('../pages/home/home_lyg'):window.baseConfig.versionType.indexOf( '重庆' ) != -1?import('../pages/home/home_cq'):import('../pages/home/home')
 },
 {
     path: '/filecard',

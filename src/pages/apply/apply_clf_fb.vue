@@ -91,26 +91,23 @@
 							</div>
 
 							<div class="bit-title">
-										<bit-title title="经纪人信息"></bit-title>
+										<bit-title title="经办人信息"></bit-title>
 							</div>
 							<div class="modules-content">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="经纪人全称" v-model='jingjiren.grqch'></bit-input>
+												<bit-input disabled auto-grow label="经办人全称" v-model='jingjiren.grqch'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input   disabled auto-grow label="经纪人身份证号码" v-model='jingjiren.zjhm'></bit-input>
+												<bit-input   disabled auto-grow label="经办人身份证号码" v-model='jingjiren.zjhm'></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="经纪人资格证书编号" ></bit-input>
+												<bit-input disabled auto-grow label="经办人资格证书编号" ></bit-input>
 											</v-col>
-											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  disabled auto-grow label="经纪人地址" v-model='jingjiren.dz'></bit-input>
-											</v-col> -->
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input  disabled auto-grow label="经纪人电话号码" v-model='jingjiren.lxdh'></bit-input>
+												<bit-input  disabled auto-grow label="经办人电话号码" v-model='jingjiren.lxdh'></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -412,7 +409,7 @@ export default {
 								}
 								 this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
 										let shareConfig={
-											config1: `经纪人${ this.grInfo.grqch}邀请您授权房源委托:`,
+											config1: `经办人${ this.grInfo.grqch}邀请您授权:`,
 											config2: '房源委托',
 											config11: '业务编号:',
 											config22: this.ywbh,

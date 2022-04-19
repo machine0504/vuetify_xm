@@ -32,7 +32,7 @@
 					<span style="width: 0 !important;"></span>
                     
 					<v-btn @click="shenqing(item)"    class="ml-1 l0"  color="primary" >
-					    申请更正数据
+					    申请变更数据
 					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->

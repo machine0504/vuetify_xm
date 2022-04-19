@@ -29,13 +29,13 @@
 									</template>
 								</div>
 								<v-card-text class="pa-1 pb-3 pt-1">
-									<span class="tip-span" v-if="gr.grlb == '出让方' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)">
+									<span class="tip-span" v-if="versionType.indexOf('重庆')<0&&gr.grlb == '出让方' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)">
 										根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。
 									</span>
 									<v-row class="pa-0 ma-0">
 										<!-- 权利人 -->
 										<template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
 												<bit-select disabled auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -77,7 +77,7 @@
 												></bit-select>
 											</v-col>
 											<!-- 房屋套次  20210319 根据实际情况 已登含本次交易房屋-->
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 												<bit-radio
 													:disabled="!canEdit() && +gr.sfyx != 1"
 													:required="canEdit() || gr.sfyx == 1"
@@ -91,10 +91,10 @@
 												></bit-radio>
 											</v-col>
 											<!-- 家庭成员 -->
-											<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||confirm.yddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
+											<template v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||confirm.yddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
 												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
 											</template>
-											<template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
+											<template v-else-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
 												<familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
 											</template>
 										</template>

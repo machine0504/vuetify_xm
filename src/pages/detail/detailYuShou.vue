@@ -2297,11 +2297,11 @@ export default {
 			}
 		},
 		quickCreate(value){
-			
 			this.$refs.form_piliang.validate()
 			if (this.valid_piliang) {
 				let changeData = {
 					hxh:[],
+					hdjdydm:[]
 				}
 				for(let i = 0; this.choosedArr.length > i; i++){
 					for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
@@ -2314,6 +2314,7 @@ export default {
 							this.choosedArr[i].hlist[j].tmdj = this.roundFun((this.nsdj * this.choosedArr[i].hlist[j].jzmj)/this.choosedArr[i].hlist[j].tnjzmj,2);
 						}
 						changeData.hxh.push(this.choosedArr[i].hlist[j].hxh)
+						changeData.hdjdydm.push(this.choosedArr[i].hlist[j].hdjdydm)
 					}
 					this.choosedArr[i].hlist=[];
 				}
@@ -2340,19 +2341,19 @@ export default {
 			if (this.valid_piliang) {
 				let changeData = {
 					hxh:[],
+					hdjdydm:[]
 				}
 				for(let i = 0; this.choosedArr.length > i; i++){
 					for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
 						if(this.choosedArr[i].hlist[j].nsdj){
-							if(this.zdxj<(this.choosedArr[i].hlist[j].nsdj)*0.85){
-								this.$message.error('最低限价('+this.zdxj+')应该大于拟售单价（发改委备案价）('+this.choosedArr[i].hlist[j].nsdj+')的85%！ZYX');
-							}else if(this.zdxj > this.choosedArr[i].hlist[j].nsdj){
+							if(this.zdxj > this.choosedArr[i].hlist[j].nsdj){
 								this.$message.error('最低限价('+this.zdxj+')应该小于拟售单价（发改委备案价）('+this.choosedArr[i].hlist[j].nsdj+')！ZYX');
 							}else{
 								for(let i = 0; this.choosedArr.length > i; i++){
 									for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
 										this.choosedArr[i].hlist[j].zdxj = this.zdxj;
 										changeData.hxh.push(this.choosedArr[i].hlist[j].hxh)
+										changeData.hdjdydm.push(this.choosedArr[i].hlist[j].hdjdydm)
 									}
 									this.choosedArr[i].hlist=[];
 								}

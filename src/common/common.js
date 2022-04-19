@@ -3435,7 +3435,7 @@ const dealImage = async ( base64, w, callback ) => {
 //图片合并方法
 /**
  * 合并多张图片，返回新的图片
- * @param {Array} list 图片url数组
+ * @param {Array} list 图片url/base64数组 传入url数组可能存在跨域的问题
  * @param {Number} cwith 画布宽度 默认500
  * @param {Number} cheight 画布高度 默认500
  */
@@ -3451,7 +3451,7 @@ const mergeImgs = ( list, cwith = 500, cheight = 500 ) => {
 		canvas.height = cheight * list.length
 		const context = canvas.getContext( '2d' )
 		list.map( ( item, index ) => {
-			const img = new Image( )
+			const img = new Image()
 			img.src = item
 			// 跨域
 			img.crossOrigin = 'Anonymous'
@@ -3776,6 +3776,14 @@ const returnAddressDataFn = ( area ) => {
 	}
 
 	return returnAreaData;
+}
+//判断是否要走电子签名签章的流程
+const isScanBegin = ()=>{
+    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+		return true
+	}else{
+        return false
+	}
 }
 const kaiqiDianZi = ( ywbha, callback ) => {
 
@@ -4156,6 +4164,7 @@ export default {
 	returnAddressDataFn,
 	DianZiQianZi,
 	kaiqiDianZi,
+	isScanBegin,
 	sqzxrValidateFn,
 	returnArrStringFn,
 	zjjgComFn

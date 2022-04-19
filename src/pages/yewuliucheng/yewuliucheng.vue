@@ -101,6 +101,10 @@
 						   <bit-input auto-grow label="合同状态" v-model="item.htzt" disabled></bit-input>
 						</v-col>
 					    
+						<!-- //测绘成果备案新建展示 -->
+						<v-col v-if="(item.sjywmc=='测绘成果备案新建')" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="坐落" v-model="item.zzl" disabled></bit-input>
+						</v-col>
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
@@ -737,7 +741,7 @@
 						   await this.$loading.hide();
                       this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh});
 					}else{
-                      this.$bit.router.push('/detail_clf_wt', { ywbh: item.ywbh,  ywxh: item.hddyxh });
+                      this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh,  ywxh: item.hddyxh });
 					}
 				} else if (item.llywmc.indexOf('房源发布') != -1) {
 					this.$bit.router.push('/detail_clf_fbyw', { ywbh: item.ywbh, ywxh: item.hddyxh });

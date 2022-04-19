@@ -1,0 +1,543 @@
+<template>
+    <div class="page" v-if='!isLoad'>
+        <div class='pdf-button'>
+            <v-btn v-if='!showpdf' dark  @click='showpdf = !showpdf' depressed color="primary">预览协议</v-btn>
+            <v-btn v-if='showpdf' dark  @click='showpdf = !showpdf' depressed color="success">返回</v-btn>
+        </div>
+        <div class='page-content' v-show='!showpdf'>
+            <div class="bit-title">
+                <bit-title title="委托协议"></bit-title>
+            </div>
+            <v-card outlined>
+                <v-card-text class="pa-1 pb-3 pt-1">
+                    <v-form ref="submitform" lazy-validation>
+                        <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input
+                                    auto-grow
+                                    disabled
+                                    label="业务编号"
+                                    v-model='ywbh'
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select
+                                    required
+                                    label="委托方式"
+                                    :noDefault='true'
+                                    :items="fangshi" :disabled='!canEdit' v-model='saveObj.hd.ywxlxh'  item-text="text" item-value="value"
+                                ></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-date :disabled='!canEdit' :today="false" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
+                            </v-col>
+                            <v-col v-if="saveObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-date :disabled='!canEdit' :today="false" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
+                            </v-col>
+                            <v-col v-if="saveObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input
+                                    required
+                                    :disabled='!canEdit'
+                                    uppercase
+                                    auto-grow
+                                    label="委托售价"
+                                    suffix="元"
+                                    :rules="formRules.moneyRules"
+                                    v-model='saveObj.jd_ql.syq[0].cjjg'
+                                    :noDefault='true'
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select
+                                    required
+                                    :disabled='!canEdit'
+                                    label="争议解决方式"
+                                    :noDefault='true'
+                                    :items="zhengyi" v-model='yjnr'  item-text="text" item-value="value"
+                                ></bit-select>
+                            </v-col>
+                            <v-col v-if="yjnr=='其他'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input
+                                    required
+                                    :disabled='!canEdit'
+                                    label="争议解决方式补充"
+                                    :noDefault='true'
+                                    :rules="formRules.NOEmpty"
+                                    v-model='bcyjnr'
+                                ></bit-input>
+                            </v-col>
+                        </v-row>
+                    </v-form>
+                </v-card-text>
+            </v-card>
+
+            <div class="bit-title" v-if="grInfo.dqdwlb=='经纪企业'">
+                <div class="bit-title">
+                    <bit-title title="委托人信息"></bit-title>
+                </div>
+                <v-card outlined >
+                    <v-card-text class="pa-1 pb-3 pt-1"  >
+                        <template v-for='item in userInfo' >
+                            <v-row class="pa-0 ma-0" :key='item.zjhm' >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="姓名" v-model='item.grqch'></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="身份证号码" v-model='item.zjhm'></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
+                                </v-col>
+                            </v-row>
+                        </template>
+                    </v-card-text>
+                </v-card>
+            </div>
+
+            <div class="bit-title" v-if="grInfo.dqdwlb=='有房家庭'">
+                <div class="bit-title">
+                    <bit-title title="经办人信息"></bit-title>
+                </div>
+                <v-card outlined >
+                    <v-card-text class="pa-1 pb-3 pt-1"  >
+                        <v-row class="pa-0 ma-0"  >
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="企业名称" v-model='saveObj.zjr[0].dwqch'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                <bit-input disabled auto-grow label="企业信用代码" v-model='saveObj.zjr[0].dwxx.zjhm'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="经办人姓名" v-model='saveObj.zjr[0].grqch'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input   disabled auto-grow label="经办人身份证号码" v-model='saveObj.zjr[0].zjhm'></bit-input>
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+                </v-card>
+            </div>
+
+            <div class="bit-title" >
+                <div class="bit-title">
+                    <bit-title title="不动产信息"></bit-title>
+                </div>
+                <v-card outlined >
+                    <v-card-text class="pa-1 pb-3 pt-1"  >
+                        <v-row class="pa-0 ma-0"  >
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+                </v-card>
+            </div>
+
+            <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1">
+                <div class="bit-title">
+                    <bit-title title="房源核验二维码(微信)"></bit-title>
+                </div>
+                <div  ref ='qrCodeUrl' class='id-box'>
+                    <img :src='shareUrl'>
+                </div>
+            </div>
+        </div>
+        
+        <div class='page-content-pdf' v-show='showpdf'>
+            <template  v-for="(ht, index) in ht">
+			    <htyl :key="'index_htyl' + index" :isComponent="true" :urlStr="ht.lj"></htyl>
+			</template>
+        </div>
+
+        <btn ref="btn" v-show='!showpdf' :btnType="btnType"></btn>
+    </div>
+</template>
+
+<script>
+import axios from 'axios';
+import { formRules } from '@/common/validate-rules.js';
+import btn from '@/components/modules/btn';
+import htyl from '@/pages/pdfView/pdfView.vue';
+export default {
+    name:'fywt_xq',
+    components:{
+        btn,htyl
+    },
+    async mounted(){
+        if(this.versionType.indexOf('重庆')>=0){
+			this.zhengyi[0] = {
+					text:'向重庆仲裁委员会申请仲裁',
+					value:'向重庆仲裁委员会申请仲裁'
+				}
+		}
+        this.$loading.show()
+        //获取ywdy
+		this.ywbh = this.$route.query.ywbh
+		this.ywxh = this.$route.query.ywxh
+		this.ywdy = await this.getYwdy()
+        
+        
+        this.getYcInfo()
+        //获取回显信息
+	    await this.initYw()
+        this.initHT()
+        //判断卖方是否同意
+        this.init()
+    },
+    data(){
+        return {
+            versionType: window.baseConfig.versionType,
+            saveObj:{},
+            zhengyi:[{text:'向仲裁委员会申请仲裁',value:'向仲裁委员会申请仲裁'},
+                    {text:'向房屋所在地人民法院提起诉讼',value:'向房屋所在地人民法院提起诉讼'},
+                    {text:'其他',value:'其他'}],
+            fangshi:[{text:'按时间委托',value:'80011'},
+                    {text:'按事件委托',value:'80012'}],
+            formRules:formRules,
+            
+            ywbh:'',
+            ywxh:'',
+            ywdy:{},
+            btnType:{},
+            isLoad:true,
+            showstr:'重庆市房屋买卖合同签订之日止',
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+
+            qzIsBegin:{},
+            qianziobj:{},
+
+            ycDataInfo:{
+					wt_ywdy:'',
+					wt_ywcf:'',
+					wt_ywyg:'',
+					wt_ywzl:'',
+					wt_ywwq:'',
+				},
+            //电子签章签字的判断
+            needscan:this.$bit.isScanBegin(),
+
+            userInfo:[],
+            canEdit:false,
+            
+            showpdf:false,
+            ht:null,
+            shareUrl:'',
+        }
+    },
+    methods:{
+        async init(){
+            this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+            if(this.ywdy.hddy.hdwzh == '首活动'&&this.needscan){
+                this.newQianZi(()=>{
+                    this.btnTypeFn()
+                })
+            }else{
+                    this.btnTypeFn()
+            }
+        },
+        //获取业务定义数组
+		getYwdy(){
+			return this.$api.getYwdy({ ywmcxh: this.ywxh })
+		},
+        //获取业务信息
+		initYw(){
+			return new Promise((reslove,reject)=>{
+                this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
+                        this.saveObj = res
+                        if(this.saveObj.jd_ql.syq.length==0){
+                            this.saveObj.jd_ql.syq.push({
+                                qlqsrq:null,
+                                qljsrq:null,
+                                cjjg:null,
+                                sm:null,
+                            })
+                        }
+                        let yijianarr = []
+                        this.zhengyi.forEach(item=>{
+                            yijianarr.push(item.text)
+                        })
+                        if(this.saveObj.jd_ql.syq[0].sm==''||
+                            this.saveObj.jd_ql.syq[0].sm==null||
+                            this.saveObj.jd_ql.syq[0].sm==undefined){
+                            this.yjnr = ''
+                            this.bcyjnr = ''
+                        }
+                        else if(yijianarr.indexOf(this.saveObj.jd_ql.syq[0].sm)>=0){
+                                this.yjnr = this.saveObj.jd_ql.syq[0].sm
+                                this.bcyjnr = ''
+                        }else{
+                            this.yjnr = '其他'  
+                            this.bcyjnr = this.saveObj.jd_ql.syq[0].sm
+                        }
+
+                        this.saveObj.jd_gr.forEach(item=>{
+						    if(item.qllb =='所有权'){
+								this.userInfo.push(item)
+							}
+						})
+                        reslove()
+                })
+            })
+		},
+        //合同维护
+		initHT(){
+            let dqwqlb = this.ywdy.hddy.hdczqllb;
+            let jdyd = '将登'
+            let sfkbj = 0
+            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,jdyd,sfkbj}).then(res=>{
+                this.ht = res.htyl
+            })
+		},
+        ////如果签章签字开始了再调用上传电子文件上传
+		async newQianZi(callback){
+                this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+                if(this.qzIsBegin.isExist){
+                    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                }
+			if(callback){
+			    callback()
+			}
+		},
+        //开始一个新的签字任务
+		async BeginnewQianZi(callback){
+                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+			if(callback){
+			    callback()
+			}
+		},
+        //生产按钮，以及页面样式大小生成
+		btnTypeFn(){
+            //房源委托的流程分为签字和不电子签字  电子签字则在电子签字成功之后自动提交流程 不签字则在同意之后直接提交流程
+            this.isLoad = true
+			if(this.ywdy.hddy.hdwzh=='首活动'&&this.saveObj.hd.hdwzh=='首活动'){
+                this.btnType = {backFn:'否',btns:[]}
+                //判断用户是否同意
+                if(this.acceptObj&&this.acceptObj.yjnr=='1'){
+                    if(this.grInfo.dqdwlb=='有房家庭'){
+                        if(!this.qianziobj.isFinish){
+                            this.btnType.btns.push({str: `前往电子签字页面`,color: '#FF9652',fn:async()=>{
+                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                            }})
+                        }
+                    }
+                    if(this.grInfo.dqdwlb=='经纪企业'){
+                        if(this.needscan){
+                            if(!this.qianziobj.isFinish){
+                                this.btnType.btns.push({str: `分享签字二维码`,color: '#FF9652',fn:async()=>{
+                                    let shareConfig={
+                                        config1: `扫码前往确认信息:`,
+                                        config2: '有待签署的文件',
+                                        config11: '业务编号:',
+                                        config22: this.ywbh,
+                                        config3: `请您确认签字信息是否无误`
+                                        }
+                                this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                                }})
+                            }
+                        }else{
+                            this.btnType.btns.push({str: `提交管理部门`,color: '#FF9652',fn:async()=>{
+                                this.$api.submitData({
+                                    ywbh: this.$route.query.ywbh,
+                                    yijian: '同意',
+                                    ywxh: this.$route.query.ywxh
+                                    }).then(res=>{
+                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
+                                        this.$message.success('房源委托成功')
+                                        this.$router.push({path:"/index"})
+                                    })
+                            }})
+                        }
+                        
+                    }
+                }
+                else if(this.acceptObj&&this.acceptObj.yjnr=='2'){
+                    if(this.grInfo.dqdwlb=='有房家庭'){
+                        this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#FF9652',fn:async()=>{}})
+                    }
+                    if(this.grInfo.dqdwlb=='经纪企业'){
+                        this.canEdit = true
+                        this.btnType.btns.push({
+                            str: `修改信息`,
+							color: '#1976d2',
+                            fn:async()=>{
+                               if(this.yjnr=='其他'){
+                                    if(this.bcyjnr==''||this.bcyjnr==null||this.bcyjnr==undefined){
+										this.$message.error('请将争议解决方式补充填写完成')
+										return false
+									}
+								}
+								if(this.yjnr == '其他'){
+									this.saveObj.jd_ql.syq[0].sm = this.bcyjnr
+								}else{
+									this.saveObj.jd_ql.syq[0].sm =  this.yjnr 
+								}
+								this.$loading.show()
+								await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'0'})
+								await this.$http.get(`/v2/business/change/ywbh/item?ywbh=${this.ywbh}&item=${this.saveObj.hd.ywxlxh}`)
+                                this.$loading.show()
+                                this.$api.saveData(this.saveObj).then((res) => {
+                                    this.isLoad = true
+									this.init()
+									this.$message.success('保存成功')
+								}); 
+                            }
+                        })
+                    }
+                }
+                else if(!this.acceptObj||this.acceptObj.yjnr=='0'){
+                    if(this.grInfo.dqdwlb=='有房家庭'){
+                        this.btnType.btns.push({
+                            str: `不同意`,
+							color: '#f54743',
+                            fn:async()=>{
+                                let type = 'add'
+                                if(this.acceptObj&&this.acceptObj.yjnr=='0'){
+                                    type = 'modify'
+                                }
+                                let urltext = window.baseConfig.baseUrl
+                                let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
+                                axios.post(urlsend,{type:'fywt',ywbh:this.ywbh,message:'fywtno'}) 
+                                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:type,yjnr:'2'})
+                                this.$message.success('回退信息成功')
+                                this.isLoad = true
+                                this.init()
+                            }
+                        })
+                        this.btnType.btns.push(
+                            {
+                                str: this.needscan?'同意并签字':'同意并提交',
+                                color: '#1976d2',
+                                fn: async () =>{
+                                    //判断是否需要电子签名签字
+                                    if(this.needscan){
+                                        this.$loading.show()
+                                        let type = 'add'
+                                        if(this.acceptObj&&this.acceptObj.yjnr=='0'){
+                                            type = 'modify'
+                                        }
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:type,yjnr:'1'})
+                                         this.$loading.show()
+                                        this.BeginnewQianZi(()=>{
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                                        })
+                                    }else{
+                                        this.$loading.show()
+                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(res=>{
+                                            this.$loading.show()
+                                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
+                                            this.$message.success('房源委托成功')
+                                            this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+                                        })
+                                    }
+                                    
+                                }
+                            }
+                        )
+                    }
+                    if(this.grInfo.dqdwlb=='经纪企业'){
+                       this.btnType.btns.push({str: `请等待卖方查看协议信息`,color: '#FF9652',fn:async()=>{}})
+                    }
+                }
+            }
+            this.isLoad = false;
+            this.initerweima()
+		    this.$loading.hide()
+			
+		},
+        //初始化业务信息
+		getYcInfo(){
+			this.$http.get(`v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源委托`).then(res=>{
+                res.forEach(obj=>{
+					for(let key in this.ycDataInfo){
+						if(obj.name==key){
+							if(obj.data=='否'){
+                                this.ycDataInfo[key] = '无'
+							}else if(obj.data=='是'){
+								this.ycDataInfo[key] = '有'
+							}else{
+                                this.ycDataInfo[key]  = obj.data
+							} 
+							 
+						}
+					}
+				})
+			})
+		},
+         //生成二维码的方法
+		initerweima(){
+                let wxtext = ''
+				if(window.baseConfig.versionType.indexOf('重庆')>=0){
+					wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
+				}
+				else if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
+                    wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+                    
+				}else if(window.baseConfig.versionType.indexOf('北海')>=0){
+                    wxtext = 'http://180.142.131.11:30003/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+
+				}else if(window.baseConfig.versionType.indexOf('北海测试')>=0){
+                    wxtext = 'http://180.142.131.11:30003/ii/#/queryCqHouse?ywbh=' +  this.ywbh
+				}
+				else {
+					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
+				}
+				let codeUrl = encodeURIComponent(wxtext);
+			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
+		},
+
+
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.pdf-button{
+    position: fixed;
+    top: 70px;
+    right: 30px;
+    
+    z-index:20;
+}
+.page{
+	box-sizing: border-box;
+	width: 100%;
+	position: fixed;
+    height: 100%;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+    padding: 10px;
+}
+.page-content{
+    height: calc(100% - 120px);
+    overflow-y: scroll;
+    
+}
+.page-content-pdf{
+    height: calc(100% - 60px);
+    
+    
+}
+.id-box{
+    width: 100px;
+    height: 100px;
+    img{
+        width: 100px;
+    height: 100px;
+    }
+}
+</style>>
+

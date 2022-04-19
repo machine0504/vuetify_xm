@@ -430,7 +430,7 @@ export default {
 				});
 			}else{
 				await this.$loading.hide()
-				await this.$confirm('获取登录信息失败,请退出重新进入!',[{text:'知道了'}])
+				await this.$confirm('获取登录信息失败,请退出重新进入',[{text:'知道了'}])
 			}
 		},
 		//获取个人信息
@@ -636,7 +636,7 @@ export default {
 		},
 		//移除成员
 		async detach() {
-			if (this.dqdwlb.indexOf('有房家庭') !== -1 || this.dqdwlb.indexOf('研发人员') !== -1 || this.dqdwlb.indexOf('体验用户') !== -1) {
+			if (this.dqdwlb.indexOf('有房家庭') !== -1 || this.dqdwlb.indexOf('研发人员') !== -1 || this.dqdwlb.indexOf('体验用户') !== -1||this.dqdwlb.indexOf('公积金') !== -1) {
 				console.log(this.index);
 				this.$confirm('确认移除成员.014MDX', [
 					{ text: '取消' },

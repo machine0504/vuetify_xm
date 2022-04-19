@@ -88,6 +88,7 @@
 </template>
 
 <script>
+import axios from 'axios';
 export default {
     name:'qianziiframe',
     data(){
@@ -200,15 +201,35 @@ export default {
 			if(e.data&&e.data.name=="onSubmitSuccess"){
 				if(this.$route.query.yjnr!=''&&this.$route.query.yjnr!=null&&this.$route.query.yjnr!=undefined){
                     this.$loading.show()
+					let yjnr = ''
+					if(this.$route.query.yjnr=='房源委托'){
+                        yjnr = '同意'
+					}else{
+                        yjnr = this.$route.query.yjnr
+					}
 					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
 					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 					let data =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
 					this.$loading.show()
-					this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian: this.$route.query.yjnr }).then(res=>{
+					this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(res=>{
 						this.$loading.hide();
-						this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
-							this.$router.replace('/yewuliucheng?ywxh='+data.ywxh)
-						}},]);
+						if(this.$route.query.yjnr=='房源委托'){
+							this.$loading.show()
+                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'}).then(async res=>{
+								this.$message.success('房源委托办理完毕')
+								this.$loading.show()
+								let urltext = window.baseConfig.baseUrl
+                                let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
+                                axios.post(urlsend,{type:'fywt',ywbh:this.ywbh,message:'fywtsubmit'}) 
+								this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+								
+							})
+						}else{
+                            this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
+								this.$router.replace('/yewuliucheng?ywxh='+data.ywxh)
+							}},]);
+						}
+						
 					})
 				}
 			}

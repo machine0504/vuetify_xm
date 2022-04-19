@@ -38,10 +38,6 @@
 							</div>
 							<div class="lyg_app_rank_name">排名</div>
 						</div>
-						<!-- <v-btn icon style="color: #fff;letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity" v-if="!isLyg">
-							<v-icon style="color: #fff;" size="20">mdi-database-marker</v-icon>
-							{{ dqCity }}
-						</v-btn> -->
 						<div class="lyg_app_rank">
 							<div>
 								<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon></v-btn>
@@ -60,6 +56,12 @@
 								<v-btn icon style="margin: 0 1px;" @click="openqy"><v-icon style="color: #fff;">mdi-face-agent</v-icon></v-btn>
 							</div>
 							<div class="lyg_app_rank_name">客服</div>
+						</div>
+						<div class="lyg_app_rank">
+							<div>
+								<v-btn icon style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;">mdi-account</v-icon></v-btn>
+							</div>
+							<div class="lyg_app_rank_name">我的</div>
 						</div>
 					</template>
 					<template v-if="+appBar.logoType > 1">
@@ -334,7 +336,7 @@ export default {
 		else{
 			this.helpDoc=false
 		}
-		if(this.dqCity.indexOf('连云港')!=-1){
+		if(this.dqCity.indexOf('连云港')!=-1||this.dqCity.indexOf('重庆')!=-1){
 			this.class_bar='lianyungang'
 			this.class_grqch='lianyungang_grqch'
 		}
@@ -350,7 +352,9 @@ export default {
 		},
 		dqselect(data,data1){
 			this.dqjs=data
-			console.log(this.dqjs)
+			if(this.dqjs.indexOf('有房家庭')!=-1){
+				this.dqjs='个人'
+			}
 			this.grqch=data1
 		},
 		appshowdata(){replace
@@ -1208,7 +1212,7 @@ export default {
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		font-family: Times New Roman, Times, serif;
-		width: 45vw;
+		width: 30vw;
 	}
 }
 </style>

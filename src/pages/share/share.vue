@@ -55,11 +55,28 @@ export default {
 			shareConfig: null,
 			shareContent: '',
 			shareUrl: '',
-			versionType:window.baseConfig.versionType
+			versionType:window.baseConfig.versionType,
+
+			see:null
 		};
+	},
+	watch:{
+	'$route' (to, from) {
+		if(this.see){
+			this.see.close()
+			console.log('已经关闭sse')
+		}
+		},
+	},
+	beforeDestroy(){
+		if(this.see){
+			this.see.close()
+			console.log('已经关闭sse')
+		}
 	},
 	async created() {
 		this.deviceType = this.$bit.deviceType;
+
 		window.scrollTo(0, 50);
 		if (this.$route.query.share) {
 			this.shareContent = decodeURIComponent(this.$route.query.share);
@@ -69,6 +86,12 @@ export default {
 		if (this.$route.query.shareType) {
 			this.shareConfig = JSON.parse(this.$bit.session.getItem(this.$route.query.shareType));
 		}
+		try{
+            this.newsse()
+		}catch(e){
+			console.log(e)
+		}
+		
 	},
 	async beforeRouteLeave(to, from, next) {
 		if (this.$route.query.shareType) {
@@ -77,6 +100,42 @@ export default {
 		next();
 	},
 	methods: {
+		newsse(){
+			let that = this
+			let urltext = window.baseConfig.baseUrl
+			let type = this.configsse()
+			let url = urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${type}/${this.shareConfig.config22}`
+			this.sse = new EventSource(url)
+			this.sse.onopen = function (event) { // 与服务器连接成功回调
+			    console.log('成功与服务器连接')
+			}
+			this.sse.onerror = function (error) { // 监听错误
+			    console.log(error)
+			}
+			this.sse.onmessage  = function (e) { // 监听消息
+			    console.log(e)
+			    if(e.data=='fywtsubmit'){
+					that.$confirm('房源委托已办理成功,是否继续办理买卖业务!', [
+						{text: '取消',onPress: async () => {
+									that.$bit.router.replace('/index');
+								}
+						},
+						{text: '确定',onPress: async () => {
+									that.$router.push({path:'/list_clf_fangyuan',query:{ywxh:15991,showbtn:true}})
+								}
+						}
+						]);
+					}
+				if(e.data=='fywtno'){
+					that.$router.push({path:'/fwwt_xq',query:{ywbh:that.shareConfig.config22,ywxh:80020}})
+				}
+			}
+		},
+		configsse(){
+			if(this.shareConfig.config2){
+				return 'fywt'
+			}
+		},
 		returnIndex(){//返回首页
 			this.$router.replace('/index');
 		},
@@ -138,7 +197,7 @@ export default {
 	line-height: 22px;
 	.l {
 		white-space: nowrap;
-		letter-spacing: 5px;
+		letter-spacing: 2px;
 	}
 	.r {
 		word-break: break-all;

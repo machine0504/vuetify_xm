@@ -115,6 +115,10 @@ export default {
       carmerShow: false,
       //
       lb: window.baseConfig.lb,
+      //是否调用图片合成方法
+      mergeImg:true,
+      base64z:'',
+      base64f:''
     };
   },
   components: { externalDevices },
@@ -370,9 +374,11 @@ export default {
           if (this.imgzf == 1) {
             this.imgsrczobj = res;
             this.imgsrczok = true;
+            this.base64z=dataURL
           } else {
             this.imgsrcfobj = res;
             this.imgsrcfok = true;
+            this.base64f=dataURL
           }
           this.$previewRefresh();
         });
@@ -464,6 +470,7 @@ export default {
                     this.imgsrczok = true;
                     this.dzzj = true;
                     this.submitBtn = true;
+                    this.mergeImg=false
                     this.$previewRefresh();
                   });
               }
@@ -477,7 +484,24 @@ export default {
           }
         });
     },
-    nextStep() {
+    async nextStep() {
+      //图片合成方法
+      if(this.mergeImg){
+        await this.$bit.mergeImgs(["data:image/jpeg;base64,"+this.base64z,"data:image/jpeg;base64,"+this.base64f]).then(async res=>{
+          await this.$http.post("/file/upload", {
+              zjxh: this.wjxh,
+              ywbh: this.ywbh,
+              zjmc: this.wjmc,
+              czzt: this.grInfo.grqch,
+              czztdm: this.grInfo.zjhm,
+              imgdata: res,
+              sjly: "现场拍摄"
+            }).then(async res1 => {
+                await this.$http.get(`/file/delete?id=${this.imgsrczobj.wjxh}`).then(res2 => {})
+                await this.$http.get(`/file/delete?id=${this.imgsrcfobj.wjxh}`).then(res3 => {})
+              })
+            })
+      }
       // 创建自定义事件
       var event = document.createEvent("HTMLEvents");
       // 初始化testEvent事件

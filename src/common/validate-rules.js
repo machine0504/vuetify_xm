@@ -386,12 +386,12 @@ export const zdxjJYbn = ( zj,dj,zdxj,mj) => {
 		v => {
 			zj = zj?zj:0;
 			zdxj = zdxj?zdxj:0;
-			return v/mj>=zdxj||`房屋销售均价应大于等于最低限价${zdxj}`
+			return v/mj>=zdxj||`合同单价应大于等于最低限价${zdxj}`
 		},
 		v => {
 			zj = zj?zj:0;
 			dj = dj?dj:0;
-			return v/mj<=dj||`房屋销售均价应小于等于拟售单价${dj}`
+			return v/mj<=dj||`合同单价应小于等于拟售单价${dj}`
 		},
 	]
 }
@@ -401,12 +401,12 @@ export const nsdjJYbn = ( zj,dj,mj) => {
 	return [
 		v => {
 			zj = zj?zj:0;
-			return v/mj<=dj||`房屋销售均价应小于等于拟售单价${dj}`
+			return v/mj<=dj||`合同单价应小于等于拟售单价${dj}`
 		},
 		v => {
 			zj = zj?zj:0;
 			dj = dj?dj:0;
-			return v/mj>=dj*0.85||`房屋销售均价不能低于发改委备案单价${dj}的85％`
+			return v/mj>=dj*0.85||`合同单价不能低于发改委备案单价${dj}的85％`
 		}
 	]
 	

@@ -140,6 +140,10 @@ export default {
 		};
 	},
 	created() {
+		//判断缓存里面是否存有当前的dlzh
+		if(JSON.parse(this.$bit.storage.getItem('dlzh'))){
+			this.username=this.$bit.storage.getItem('dlzh')
+		}
 		if (window.baseConfig.versionUrl) {
 			this.$http.get(window.baseConfig.versionUrl).then(res => {
 				this.downUrl = res.downUrl;
@@ -233,6 +237,7 @@ export default {
 										let deviceType = localStorage.getItem('deviceType');
 										await this.$bit.storage.clear();
 										await this.$bit.session.clear();
+										await this.$bit.storage.setItem('dlzh',this.username)
 										await this.$bit.storage.setItem('deviceNo', deviceNo);
 										await this.$bit.storage.setItem('deviceType', deviceType);
 										await this.$bit.storage.setItem('isLogin', true);
@@ -295,6 +300,7 @@ export default {
 							let deviceType = localStorage.getItem('deviceType');
 							await this.$bit.storage.clear();
 							await this.$bit.session.clear();
+							await this.$bit.storage.setItem('dlzh',this.username)
 							await this.$bit.storage.setItem('deviceNo', deviceNo);
 							await this.$bit.storage.setItem('deviceType', deviceType);
 							await this.$bit.storage.setItem('isLogin', true);

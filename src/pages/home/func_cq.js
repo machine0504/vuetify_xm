@@ -1,0 +1,1416 @@
+//1.开发企业
+import Vue from 'vue'
+let company_arr = [
+    {
+        name: '业务办理',
+        data: [
+            {
+                name: '项目管理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格会商',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格再会商',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '进度勘察',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '预售方案',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '印章管理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '权限管理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$bit.router.push('/user/myunit')
+                 }
+            },
+            {
+                name: '模板下载',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            }]
+    },
+    {
+        name: '综合查询',
+        data: [{
+            name: '我的业务', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                if(Vue.prototype.$bitconfig.showES()){
+                    Vue.prototype.$bit.router.push('/list_history')
+                }else{
+                    Vue.prototype.$bit.router.push('/list_lsjl')
+                }
+            }
+        }, {
+            name: '业务统计', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                    text:'知道了'
+                }])
+            }
+        }]
+    }
+]
+//2.个人
+let gr_arr = [
+    {
+        name: '业务办理',
+        data: [
+            {
+                name: '发布房源',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            // {
+            //     name: '网签合同',
+            //     show:false,
+            //     src: (function () {
+            //         return require("../../assets/icon1.svg")
+            //     })(),
+            //     fn: () => { }
+            // },
+            {
+                name: '按揭买卖',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '全款买卖',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '资金监管',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { 
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                }
+            },
+            {
+                name: '添加单位',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$bit.router.push('/unitregister')
+                 }
+            }]
+    },
+    {
+        name: '综合查询',
+        data: [{
+            name: '我的业务', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                if(Vue.prototype.$bitconfig.showES()){
+                    Vue.prototype.$bit.router.push('/list_history')
+                }else{
+                    Vue.prototype.$bit.router.push('/list_lsjl')
+                }
+            }
+        }, {
+            name: '我的房屋', 
+            show:true,
+            src: (function () {
+                return require("../../assets/房屋查询.svg")
+            })(), 
+            fn: () => { 
+                Vue.prototype.$bit.router.push('/user/myhouses')
+            }
+        }, {
+            name: '我的资金', 
+            show:true,
+            src: (function () {
+                return require("../../assets/收付款.svg")
+            })(), 
+            fn: () => { 
+                Vue.prototype.$bit.router.push('/list_collection_pay')
+            }
+        }]
+    }
+]
+//3.经纪机构
+let zj_arr = [
+    {
+        name: '业务办理',
+        data: [
+            {
+                name: '签委托书',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '发布房源',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '按揭买卖',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '全款买卖',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '资金监管',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { 
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                }
+            },
+            {
+                name: '印章管理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { 
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                }
+            },
+            {
+                name: '权限管理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$bit.router.push('/user/myunit')
+                 }
+            }]
+    },
+    {
+        name: '综合查询',
+        data: [{
+            name: '我的业务', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                if(Vue.prototype.$bitconfig.showES()){
+                    Vue.prototype.$bit.router.push('/list_history')
+                }else{
+                    Vue.prototype.$bit.router.push('/list_lsjl')
+                }
+            }
+        }, {
+            name: '业务统计', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                    text:'知道了'
+                }])
+            }
+        }]
+    }
+]
+//4.住建
+let zhuj_arr = [
+    {
+        name: '商品房业务办理',
+        data: [
+            {
+                name: '项目管理-一审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '项目管理|宗地新建-一审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '项目管理|幢新建-一审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格会商-一审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格会商-二审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格会商-归档',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格再会商-一审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {}
+            },
+            {
+                name: '进度勘察-受理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '进度勘察-现场签字确认1',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '进度勘察-现场签字确认2',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '进度勘察-归档',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '预售方案-一审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '预售方案-二审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '预售方案-三审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '模板上传',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            }]
+    },
+    {
+        name: '存量房业务办理',
+        data: [{
+            name: '发起限制', 
+            show:true,
+            src: (function () {
+                return require("../../assets/icon1.svg")
+            })(), 
+            fn: () => {
+                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                    text:'知道了'
+                }])
+             }
+        }]
+    },
+    {
+        name: '综合业务办理',
+        data: [{
+            name: '单位审批', 
+            show:false,
+            src: (function () {
+                return require("../../assets/icon1.svg")
+            })(), 
+            fn: () => { }
+        },
+        {
+            name: '权限管理', 
+            show:true,
+            src: (function () {
+                return require("../../assets/icon1.svg")
+            })(), 
+            fn: () => { 
+                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                    text:'知道了'
+                }])
+            }
+        }]
+    },
+    {
+        name: '综合业务查询',
+        data: [{
+            name: '我的业务', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                if(Vue.prototype.$bitconfig.showES()){
+                    Vue.prototype.$bit.router.push('/list_history')
+                }else{
+                    Vue.prototype.$bit.router.push('/list_lsjl')
+                }
+            }
+        },
+        {
+            name: '业务统计', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                    text:'知道了'
+                }])
+            }
+        }]
+    }
+]
+//5.担保企业
+let db_arr = [
+    {
+        name: '业务办理',
+        data: [
+            {
+                name: '按揭买卖',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '全款买卖',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '结算初核',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                 }
+            },
+            {
+                name: '资金校验',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { 
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                }
+            },
+            {
+                name: '权限管理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$bit.router.push('/user/myunit')
+                 }
+            }]
+    },
+    {
+        name: '综合查询',
+        data: [{
+            name: '我的业务', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                if(Vue.prototype.$bitconfig.showES()){
+                    Vue.prototype.$bit.router.push('/list_history')
+                }else{
+                    Vue.prototype.$bit.router.push('/list_lsjl')
+                }
+            }
+        }, {
+            name: '业务统计', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                    text:'知道了'
+                }])
+            }
+        }]
+    }
+]
+//6.其它暂未归类的单位
+let qt_qrr = [
+    {
+        name: '业务办理',
+        data: []
+    },
+    {
+        name: '综合查询',
+        data: [
+            {
+                name: '我的业务', 
+                show:true,
+                src: (function () {
+                    return require("../../assets/办件查询.svg")
+                })(), 
+                fn: () => { 
+                    if(Vue.prototype.$bitconfig.showES()){
+                        Vue.prototype.$bit.router.push('/list_history')
+                    }else{
+                        Vue.prototype.$bit.router.push('/list_lsjl')
+                    }
+                }
+            }
+        ]
+    }
+]
+//添加菜单+路由 
+/*开发企业，银行，法院，有房家庭*/
+function menuRouter(res, dwlb, typeArray, shzt) {
+    console.log(res)
+    res.forEach((item, i) => {
+        for (let sunItem of item.children) {
+            if (sunItem.xtmc === '一体化') {
+                try {
+                    typeArray.push({
+                        name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
+                        fn: () => {
+                            if (shzt === '已审核') {
+                                console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
+                                if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                    if (sunItem.xtmc == '一体化') {
+                                        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
+                                    }
+                                }else if (sunItem.llywmc.indexOf('现房') != -1) {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
+                                } else if (sunItem.llywmc.indexOf('期房') != -1) {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
+                                } else if (sunItem.llywmc.indexOf('存量房') != -1) {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                }
+                            
+                                Vue.prototype.$bit.router.push(
+                                    sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                                    true
+                                );
+                            }
+                            else {
+                                if (dwlb == '银行') {
+                                    Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
+                                        { text: '知道啦' }
+                                    ])
+                                } else {
+                                    Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                        { text: '知道啦' }
+                                    ])
+                                }
+                            }
+                        },
+                        show: true,
+                        src: (function () {
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                                return require("../../assets/iconYanCheng.png")
+                            } else {
+                                return require("../../assets/icon1.svg")
+                            }
+                        }()),
+                        hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                    });
+                } catch (e) {
+                    console.log(e)
+                }
+            }
+            else {
+                try {
+                    typeArray.push({
+                        name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
+                        fn: () => {
+                            if (shzt === '已审核') {
+                                Vue.prototype.$bit.router.push(
+                                    sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                                    true
+                                );
+                            }
+                            else {
+                                Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }
+                        },
+                        show: true,
+                        src: (function () {
+                            if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                                return require("../../assets/iconYanCheng.png")
+                            } else {
+                                return require("../../assets/icon1.svg")
+                            }
+                        }()),
+                        hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                    });
+                } catch (e) {
+                    console.log(e)
+                }
+            }
+        }
+    });
+    // // 新增代码
+    // if(window.baseConfig.versionType.indexOf('连云港') == -1){
+    //     //连云港拆迁安置房图标放在交房即发证后面
+    //     if (dwlb.indexOf('有房家庭') !== -1 && window.baseConfig.versionType.indexOf('盐城') == -1) {
+    //         typeArray.push({
+    //             name: '拆迁安置房办证',
+    //             fn: () => {
+    //                 Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297')
+    //             },
+    //             show: true,
+    //             src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon1.svg'),
+    //             hdczqllb:'所有权'
+    //         })
+    //     }
+    // }
+    return typeArray
+}
+//体验师
+function menuRouter1(res, grlb, typeArray, shzt) {
+    res.forEach((item, i) => {
+        for (let sunItem of item.children) {
+            if (sunItem.xtmc === '一体化') {
+                typeArray.push({
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
+                    fn: () => {
+                        if (shzt === '已审核') {
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        }
+                        else {
+                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                { text: '知道啦' }
+                            ])
+                        }
+                    },
+                    show: true,
+                    src: (function () {
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon1.svg")
+                        }
+                    }()),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                });
+            }
+            else {
+                typeArray.push({
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
+                    fn: () => {
+                        if (shzt === '已审核') {
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        }
+                        else {
+                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                { text: '知道啦' }
+                            ])
+                        }
+                    },
+                    show: true,
+                    src: (function () {
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon1.svg")
+                        }
+                    }()),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                });
+            }
+        }
+    });
+    return typeArray
+}
+//其它
+function menuRouter2(res, typeArray, shzt) {
+   
+    res.forEach((item, i) => {
+        for (let sunItem of item.children) {
+            if (sunItem.xtmc === '一体化') {
+                typeArray.push({
+                    name: sunItem.sjywmc,
+                    fn: () => {
+                        if (shzt === '已审核') {
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                            );
+                        }
+                        else {
+                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                { text: '知道啦' }
+                            ])
+                        }
+                    },
+                    show: true,
+                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon1.svg'),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                });
+            } else {
+                typeArray.push({
+                    name: sunItem.sjywmc + '-' + sunItem.hdmc,//业务名称+步骤
+                    fn: () => {
+                        if (shzt === '已审核') {
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                            );
+                        }
+                        else {
+                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                { text: '知道啦' }
+                            ])
+                        }
+                    },
+                    show: true,
+                    src: window.baseConfig.versionType.indexOf('盐城') != -1 ? require('../../assets/iconYanCheng.png') : require('../../assets/icon1.svg'),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                });
+            }
+        }
+    });
+    return typeArray
+}
+//添加菜单+路由 
+/*住建-资规*/
+function menuRouter3(res, typeArray, shzt) {
+    let grInfo = JSON.parse(localStorage.getItem('_userinfo'));
+    res.forEach((item, i) => {
+            for (let sunItem of item.children) {
+                typeArray.push({
+                    //资规展示
+                    name: grInfo.dwinfo.dwlb.indexOf('资规') != -1?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
+                    // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
+                    fn: () => {
+                        if (shzt === '已审核') {
+                            if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                if (sunItem.xtmc == '一体化') {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
+                                }
+                            }
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                            );
+                        }
+                        else {
+                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                { text: '知道啦' }
+                            ])
+                        }
+                    },
+                    show: true,
+                    src: (function () {
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon1.svg")
+                        }
+                    })(),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                });
+            }
+    });
+    return typeArray
+}
+//资规展示菜单名称修改
+function staffEdit(data){
+    switch(data){
+        case '存量房转移（买卖）':
+            return '二手房买卖(买家全款)'
+        case '期房买卖抵(买卖)':
+            return '商品期房预告抵押权预告登记(贷款)'
+        case '期房买卖':
+            return '商品期房预告登记(全款)'
+        case '存量房买卖抵(买卖)':
+            return '二手房买卖(买家贷款)'
+        default:
+            return data;
+    }
+}
+//添加菜单+路由 
+/*消费者*/
+function userRouter(res, grlb, typeArray, shzt) {
+    console.log(res);
+    res.forEach( (item, i) => {
+        //消费者
+        for (let sunItem of item.children) {
+            if (sunItem.xtmc === '一体化') {
+                typeArray.push({
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[1],
+                    fn: async () => {
+                        if (shzt === '已审核') {
+                            console.log(sunItem)
+                            
+                            console.log(sunItem.llywmc.indexOf('房源发布'))
+                            let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
+                            if (sunItem.llywmc.indexOf('现房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给开发企业授权`
+                                    }
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_xf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+                                } else {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
+                                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                                }
+                            } else if (sunItem.llywmc.indexOf('期房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给开发企业授权`
+                                    }
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_qf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+                                } else {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
+                                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                                }
+                            } else if (sunItem.llywmc.indexOf('房源委托')!=-1){
+                                //由于房源发布点击按钮就要生成ywbh
+                                        let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
+                                        let data =  await Vue.prototype.$bit.modulesDataFn({})
+                                            let zjr = {
+                                                qllb: '',
+                                                grlb: '代理人',
+                                                grqch: grInfo.grqch,
+                                                zjlb: grInfo.zjlb,
+                                                zjhm: grInfo.zjhm,
+                                                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                                                dz: grInfo.dz ? grInfo.dz : '',
+                                                grxh:grInfo.grxh,
+                                                js:'代理人',
+                                                zjrlb:'代理人',
+                                                dwxx:{
+                                                    dwqch: dw.dwqch,
+                                                    zjlb: dw.zjlb,
+                                                    zjhm: dw.zjhm,
+                                                    dz: dw.dz ? dw.dz : '',
+                                                    dwxh: dw.dwxh,
+                                                    js:'经纪企业',
+                                                    lxdh: dw.lxdh ? dw.lxdh : '',
+                                                }
+                                            }
+                                          
+                                            data.zjr.push(zjr)
+                                            data.ywxh = 80020
+                                            data.hd.ywxlxh = '80010'
+                                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80010,optId:grInfo.grxh})
+                                            await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
+                                            Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
+                                         
+                                   
+                            } else if (sunItem.llywmc.indexOf('存量房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给卖方授权`
+                                    }
+                                    //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}`);
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${sunItem.ywdyxh}&type=middleman`);
+                                } else {
+
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                    console.log(sunItem.hddyymxh)
+                                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                                }
+                            } 
+                        }
+                        else {
+                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                { text: '知道啦' }
+                            ])
+                        }
+                    },
+                    show: true,
+                    src: (function () {
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon1.svg")
+                        }
+                    }()),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                });
+            }
+            else {
+                typeArray.push({
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
+                    fn: () => {
+                        if (shzt === '已审核') {
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        }
+                        else {
+                            Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                { text: '知道啦' }
+                            ])
+                        }
+                    },
+                    show: true,
+                    src: (function () {
+                        if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+                            return require("../../assets/iconYanCheng.png")
+                        } else {
+                            return require("../../assets/icon1.svg")
+                        }
+                    }()),
+                    hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
+                });
+            }
+        }
+    });
+    return typeArray
+}
+//拼音排序
+function spellRow(typeArray) {
+    typeArray = typeArray.sort((a, b) => {
+        return a.name.localeCompare(b.name, "zh-CN");
+    });
+    return typeArray
+}
+//临时显示图标
+function showMenu( typeArray,roles,dwlb) {
+    console.log(8888,typeArray,dwlb)
+    if(dwlb.indexOf('开发企业')!=-1){
+        typeArray.forEach(v=>{
+            if(v.name=='项目管理'){
+                company_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('项目管理')!=-1){
+                        company_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='价格会商'){
+                company_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格会商')!=-1){
+                        company_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='价格再会商'){
+                company_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格再会商')!=-1){
+                        company_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='进度勘察'){
+                company_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('进度勘察')!=-1){
+                        company_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='预售方案'){
+                company_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('预售方案')!=-1){
+                        company_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name.indexOf('业务签章')!=-1){
+                company_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('印章管理')!=-1){
+                        company_arr[0].data[k]=v
+                        company_arr[0].data[k].name='印章管理'
+                    }
+                })
+            }
+            if(v.name.indexOf('模板')!=-1){
+                company_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('模板下载')!=-1){
+                        company_arr[0].data[k]=v
+                        company_arr[0].data[k].name='模板下载'
+                    }
+                })
+            }
+        })
+        //不为普通成员
+        if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
+            //保留权限管理菜单
+            company_arr[0].data.forEach((v,i)=>{
+                if(v.name=='权限管理'){
+                    company_arr[0].data[i].show=true
+                }
+            })
+        }
+        return company_arr
+    }else if(dwlb.indexOf('有房家庭')!=-1){
+        typeArray.forEach(v=>{
+            if(v.name=='房源发布'){
+                gr_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('发布房源')!=-1){
+                        gr_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='存量房买卖抵(买卖)'){
+                gr_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('按揭买卖')!=-1){
+                        gr_arr[0].data[k]=v
+                        gr_arr[0].data[k].name='按揭买卖'
+                    }
+                })
+            }
+            if(v.name=='存量房转移（买卖）'){
+                gr_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('全款买卖')!=-1){
+                        gr_arr[0].data[k]=v
+                        gr_arr[0].data[k].name='全款买卖'
+                    }
+                })
+            }
+        })
+        return gr_arr
+    }else if(dwlb.indexOf('经纪企业')!=-1){
+        typeArray.forEach(v=>{
+            if(v.name=='房源委托'){
+                zj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('签委托书')!=-1){
+                        zj_arr[0].data[k]=v
+                        zj_arr[0].data[k].name='签委托书'
+                        zj_arr[0].data[k].fn = async ()=>{
+                            let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
+                            let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
+                            let data =  await Vue.prototype.$bit.modulesDataFn({})
+                            let zjr = {
+                                qllb: '',
+                                grlb: '代理人',
+                                grqch: grInfo.grqch,
+                                zjlb: grInfo.zjlb,
+                                zjhm: grInfo.zjhm,
+                                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                                dz: grInfo.dz ? grInfo.dz : '',
+                                grxh:grInfo.grxh,
+                                js:'代理人',
+                                zjrlb:'代理人',
+                                sfyd:'将登',
+                                dwxx:{
+                                    dwqch: dw.dwqch,
+                                    zjlb: dw.zjlb,
+                                    zjhm: dw.zjhm,
+                                    dz: dw.dz ? dw.dz : '',
+                                    dwxh: dw.dwxh,
+                                    js:'经纪企业',
+                                    lxdh: dw.lxdh ? dw.lxdh : '',
+                                    dwlb:"经纪企业"
+                                }
+                            }
+                            data.zjr.push(zjr)
+                            data.ywxh = 80020
+                            data.hd.ywxlxh = '80011'
+                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
+                            await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
+                            Vue.prototype.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
+                        }
+                    }
+                })
+            }
+            if(v.name=='房源发布'){
+                zj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('发布房源')!=-1){
+                        zj_arr[0].data[k]=v
+                        zj_arr[0].data[k].name='发布房源'
+                        zj_arr[0].data[k].fn= ()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
+                        }
+                    }
+                })
+            }
+            if(v.name=='存量房买卖抵(买卖)'){
+                zj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('按揭买卖')!=-1){
+                        zj_arr[0].data[k]=v
+                        zj_arr[0].data[k].name='按揭买卖'
+                        zj_arr[0].data[k].fn= ()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:17869})
+                        }
+                    }
+                })
+            }
+            if(v.name=='存量房转移（买卖）'){
+                zj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('全款买卖')!=-1){
+                        zj_arr[0].data[k]=v
+                        zj_arr[0].data[k].name='全款买卖'
+                        zj_arr[0].data[k].fn= ()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:15991})
+                        }
+                        
+                    }
+                })
+            }
+            if(v.name.indexOf('业务签章')!=-1){
+                zj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('印章管理')!=-1){
+                        zj_arr[0].data[k]=v
+                        zj_arr[0].data[k].name='印章管理'
+                    }
+                })
+            }
+        })
+        //不为普通成员
+        if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
+            //保留权限管理菜单
+            zj_arr[0].data.forEach((v,i)=>{
+                if(v.name=='权限管理'){
+                    zj_arr[0].data[i].show=true
+                }
+            })
+        }
+        return zj_arr
+    }else if(dwlb.indexOf('住建')!=-1){
+        typeArray.forEach(v=>{
+            if(v.name=='项目管理-一审'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('项目管理-一审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='项目管理|宗地新建-一审'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('项目管理|宗地新建-一审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='项目管理|幢新建-一审'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('项目管理|幢新建-一审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='价格会商-一审'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格会商-一审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='价格会商-二审'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格会商-二审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name.indexOf('价格会商-归档')!=-1){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格会商-归档')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='价格再会商-一审'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格再会商-一审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='进度勘察-受理'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('进度勘察-受理')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='进度勘察-现场签字确认1'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('进度勘察-现场签字确认1')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='进度勘察-现场签字确认2'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('进度勘察-现场签字确认2')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name.indexOf('进度勘察-归档')!=-1){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('进度勘察-归档')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name.indexOf('预售方案-一审')!=-1){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('预售方案-一审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='预售方案-二审'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('预售方案-二审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name.indexOf('预售方案-三审')!=-1){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('预售方案-三审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name.indexOf('单位新建-审核')!=-1){
+                zhuj_arr[2].data.forEach((m,k)=>{
+                    if(m.name.indexOf('单位审批')!=-1){
+                        zhuj_arr[2].data[k]=v
+                        zhuj_arr[2].data[k].name='单位审批'
+                    }
+                })
+            }
+            if(v.name.indexOf('模板')!=-1){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('模板下载')!=-1){
+                        zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].name='模板下载'
+                    }
+                })
+            }
+        })
+        //不为普通成员
+        if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
+            //保留权限管理菜单
+            zhuj_arr[2].data.forEach((v,i)=>{
+                if(v.name=='权限管理'){
+                    zhuj_arr[2].data[i].show=true
+                }
+            })
+        }
+        return zhuj_arr
+    }else if(dwlb.indexOf('担保企业')!=-1){
+        typeArray.forEach(v=>{
+            if(v.name=='存量房买卖抵(买卖)'){
+                db_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('按揭买卖')!=-1){
+                        db_arr[0].data[k]=v
+                        db_arr[0].data[k].name='按揭买卖'
+                    }
+                })
+            }
+            if(v.name=='存量房转移（买卖）'){
+                db_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('全款买卖')!=-1){
+                        db_arr[0].data[k]=v
+                        db_arr[0].data[k].name='全款买卖'
+                    }
+                })
+            }
+        })
+        //不为普通成员
+        if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
+            //保留权限管理菜单
+            db_arr[0].data.forEach((v,i)=>{
+                if(v.name=='权限管理'){
+                    db_arr[0].data[i].show=true
+                }
+            })
+        }
+        return db_arr
+    }else {
+        return qt_qrr
+    }
+}
+//首页左上角 菜单归类
+function menuGroup(typeArray){
+  let map = {}, resDest = [];//map为标杆对象（可以理解为归类工具）,resDest为处理后 最终满足需求的数据集合，resDest[i].data即为该大类下的数据
+  for(let i = 0; i < typeArray.length; i++){
+    let ai = typeArray[i];
+    if(!map[ai.hdczqllb]){
+      //此处push插入的数据结构可根据需求，自我定制
+      resDest.push({
+        name: ai.hdczqllb,//按“hdczqllb”属性，将该属性值相同的归为一类
+        data: [ai]//该大类下的数据list 需要什么数据就放入什么
+      });
+      map[ai.hdczqllb] = ai;
+    }else{
+      for(let j = 0; j < resDest.length; j++){
+        let dj = resDest[j];
+        if(dj.name== ai.hdczqllb){
+          dj.data.push(ai);
+          break;
+        }
+      }
+    }
+  }
+  return resDest 
+}
+//首页左上角 分组排序
+function menuNum(typeArray){
+    let arrData=menuGroup(typeArray)
+    let arr=[]
+    arrData.forEach(v=>{
+        if(v.name.indexOf('所有权')!==-1){
+            arr.push(v)
+        }
+    })
+    arrData.forEach(v=>{
+        if(v.name.indexOf('抵押权')!==-1&&v.name.indexOf('所有权')==-1){
+            arr.push(v)
+        }
+    })
+    arrData.forEach(v=>{
+        if(v.name.indexOf('用益权')!==-1){
+            arr.push(v)
+        }
+    })
+    arrData.forEach(v=>{
+        if(v.name.indexOf('限制权')!==-1){
+            arr.push(v)
+        }
+    })
+    arrData.forEach(v=>{
+        if(v.name.indexOf('其它')!==-1){
+            arr.push(v)
+        }
+    })
+    return arr
+}
+export {
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu,menuNum
+}
