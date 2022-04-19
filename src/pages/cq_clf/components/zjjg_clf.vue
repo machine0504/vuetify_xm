@@ -2,6 +2,9 @@
 	<!-- 资金托管 -->
 	<div class="modules-div" v-if="show">
 		<v-form ref="form_zjjg" lazy-validation>
+			<v-btn v-if="zjjgxz" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+				预览
+			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金托管</div>
 			<v-radio-group v-model="firstval" @change="selectType(firstval)" :disabled="!canEdit()" dense style="margin-left:26px">
 				<v-radio :value="item.value" v-for="(item,i) in zyzjjg" :key="i" color="red">
@@ -334,6 +337,13 @@ export default {
 				}, 1000);
 				// this.zjjgxz=false
 			}
+		},
+		//04.19增加资金监管协议预览
+		printHt(){
+			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52171&ywbh=${this.ywbh}`
+			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+			console.log(allUrl)
+			this.$router.push(allUrl) 
 		},
 		btnRefuse(){
 			this.zjjgxz=false
