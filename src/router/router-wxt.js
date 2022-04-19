@@ -239,6 +239,13 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/list_zhx',
+		name: 'list_zhx',
+		component: () => import('@/pages/list/list_zhx.vue'),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/view_xm',
 		name: 'view_xm',
 		component: () => import('@/pages/viewLpb/view_xm.vue'),

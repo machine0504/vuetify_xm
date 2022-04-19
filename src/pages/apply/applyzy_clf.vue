@@ -728,7 +728,7 @@ export default {
 			}
 		},
 		//按钮判断
-		btnTypeFn(){
+		async btnTypeFn(){
 			//存量房买卖
 			//存量房主发起 存量房主->买方确认->存量房主提交
 			this.btnType = {};
