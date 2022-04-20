@@ -2,11 +2,11 @@
     <div class="page" v-if='!isLoad'>
         <div class='page-content'>
             <!-- //录入转入方 -->
-            <div v-show='status==1'>
+            <div v-show="status=='1'">
                 <clf_jd_xx ref='jd_xx' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></clf_jd_xx>
             </div>
             <!-- //录入买卖合同 -->
-            <div class='page-content-box' v-show='status==2'>
+            <div class='page-content-box' v-show="status=='2'">
                 <bit-title :title="'录入买卖合同信息(当前步骤:2/总步骤:5)'">
                 </bit-title>
                 <template v-if="htwh.length>0&&htwh[0].lj.indexOf('editContractCol') != -1">
@@ -20,16 +20,31 @@
                 </template>
             </div>
             <!-- //录入资金监管对应信息 -->
-            <div v-show='status==3'>
+            <div v-show="status=='3'">
                 <bit-title :title="'录入资金监管信息(当前步骤:3/总步骤:5)'">
                 </bit-title>
                  <zjjg_clf  ref='zjjg_clf' :data="modulesData" :canEdit ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
-            <div v-show='status==4'>
+            <div v-show="status=='4'&&!qzIsBegin.isExist">
                 <bit-title v-if='this.qzIsBegin&&this.qzIsBegin.isExist'  :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'"></bit-title>
                 <bit-title v-else :title="'上传相关资料(当前步骤:4/总步骤:5)'"></bit-title>
                 <up-load :ywbh="ywbh"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
+            </div>
+
+            <!-- //预览合同信息 -->
+            <div v-show="status=='5'">
+                <bit-title :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'">
+                </bit-title>
+                <template v-if="htyl.length>0&&htyl[0].lj.indexOf('editContractCol') != -1">
+                    <htcol :isComponent="true" :urlStr="htyl[0].lj" ref="htyl"></htcol>
+                </template>
+                <template v-else-if="htyl.length>0&&htyl[0].lj.indexOf('editContract') != -1">
+                    <htwh :isComponent="true" :urlStr="htyl[0].lj" ></htwh>
+                </template>
+                <template v-if="false">
+                    <htyl :isComponent="true" :urlStr="htyl[0].lj"></htyl>
+                </template>
             </div>
         </div>
         <div></div>
@@ -57,14 +72,23 @@ export default {
 		this.ywxh = this.$route.query.ywxh
         this.getFileList()
 		this.ywdy = await this.getYwdy()
+        this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh,optType:"query"})
         //获取回显信息
 	    await this.initYw()
+        this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+        if(!(this.statusObj&&this.statusObj.yjnr)){
+            await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:1})
+            this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+            this.status = this.statusObj.yjnr
+        }else{
+            this.status = this.statusObj.yjnr
+        }
         this.infoCanEdit = true
         //根据是否电子签名签章来判断流程
         if(this.needscan){
             this.newQianZi(()=>{
                 this.getHtFn(()=>{
-                     this.btnTypeFn()
+                    this.btnTypeFn()
                 })
                
             })
@@ -76,7 +100,6 @@ export default {
     },
     async mounted(){
       
-        
     },
     data(){
         return {
@@ -94,11 +117,15 @@ export default {
             infoCanEdit:false,
 
             htwh:[],
+            htyl:[],
             //电子签章签字的判断
             needscan:this.$bit.isScanBegin(),
             qzIsBegin:{},
             qianziobj:{},
+            statusObj:{},
             fileList:[],
+
+            zjjgIsCreate:{},
         }
     },
     methods:{
@@ -125,8 +152,9 @@ export default {
                             }
                         })
                     })
-                    
-                    
+                    if(this.modulesData.jd_gr.length<=0){
+                        this.addGrFn()
+                    }
                     reslove()
                 })
             })
@@ -139,27 +167,12 @@ export default {
         },
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
-            //当前页面状态判断
-            if( this.modulesData.jd_gr.length<=0){
-                this.addGrFn()
-            }else{
-                this.status = 2
-            }
-            if(this.$refs.htwh&&this.$refs.htwh.validate&&this.$refs.htwh.validate()){
-                this.status = 3
-            }
-            if(this.$refs.zjjg_clf&&this.$refs.zjjg_clf.validate&&this.$refs.zjjg_clf.validate){
-                this.status = 4
-            }
-            if(this.qzIsBegin.isExist){
-                this.status = 4
-            }
 			this.btnType = {backFn:'否',btns:[]}
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 //需要电子签名签章的流程
                 if(this.grInfo.dwinfo.dwlb=='经纪企业'){
                     if(!this.qzIsBegin.isExist){
-                        if(this.status==1){
+                        if(this.status=='1'){
                             this.btnType.btns.push({str: `下一步`,color: '#FF9652',
                             fn: async () => {
                                 //保存转入方
@@ -201,64 +214,64 @@ export default {
                                         })
                                     }
                                 })
+                              
                                
                                 this.$loading.show()
-                                this.$api.saveData(this.modulesData).then(res=>{
-                                    this.$message.success('保存信息成功')
+                                this.$api.saveData(this.modulesData).then(async res=>{
                                     this.$loading.show()
+                                    await this.initYw()
+                                    this.$loading.show()
+                                    await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1})
                                     this.status = 2
                                     this.btnTypeFn()
                                 })
                             }
                             })
                         }
-                        if(this.status==2||this.status==3){
+                        if(this.status=='2'||this.status=='3'){
                             this.btnType.btns.push({str: `上一步`,color: '#FF9652',
                                 fn:()=>{
                                     this.noValidateSave(()=>{
-                                        this.status = this.status - 1
                                         this.btnTypeFn()
                                     })
                                 }
                             })
                             this.btnType.btns.push({str: `下一步`,color: '#FF9652',
-                                fn:()=>{
-                                    
+                                fn:async ()=>{
                                     this.saveinfo(()=>{
-                                        this.status = this.status + 1
                                         this.btnTypeFn()
                                     })
                                 }
                             })
                            
                         }
-                        if(this.status==4){
+                        if(this.status=='4'){
                             this.btnType.btns.push({str: `上一步`,color: '#FF9652',
                                 fn:()=>{
                                     this.noValidateSave(()=>{
-                                        this.status = this.status - 1
                                         this.btnTypeFn()
                                     })
                                 }
                             })
                             this.btnType.btns.push({str: this.needscan?'开始电子签名':'分享给买卖双方扫码同意',color: '#FF9652',
                                 fn:()=>{
-                                    this.saveinfo(()=>{
-                                        this.BeginnewQianZi(()=>{
-                                            this.newQianZi(()=>{
-                                                this.btnTypeFn()
-                                            })
-                                        })
-                                    })
+                                   this.StatusFourFn()
                                 }
                             })
                         }
-                        
                     }else{
                         if(!this.qianziobj.isFinish ){
-                            this.btnType.btns.push({str: `重新填写信息`,color: '#FF9652',
-                                fn:()=>{
-                                    
+                            this.btnType.btns.push({str: `上一步`,color: '#FF9652',
+                                fn:async ()=>{
+                                    this.$loading.show()
+                                    await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                    this.newQianZi(()=>{
+                                        this.getHtFn(()=>{
+                                            this.noValidateSave(()=>{
+                                                 this.btnTypeFn()
+                                            })
+                                        })
+                                    })
                                 }
                             })
                             this.btnType.btns.push({str: `分享签字二维码`,color: '#FF9652',
@@ -270,23 +283,32 @@ export default {
                                         config22: this.ywbh,
                                         config3: `请您确认签字信息是否无误`
                                     }
-                                    this.$bit.shareCodeFn(shareConfig, '/detail_new_zjr', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                                    this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }
                             })
                         }
                     }
                 }
+
+                if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                    if(!this.qzIsBegin.isExist){
+                        this.btnType.btns.push({str: `请等待经纪企业填写相关信息`,color: '#FF9652',fn:()=>{}})
+                    }else{
+                        this.btnType.btns.push({str: `前往电子签名`,color: '#FF9652',fn:()=>{
+                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+                        }})
+                    }
+                }
             }
-            this.isLoad = false;
-		    this.$loading.hide()
-			
+            this.isLoad = false
+            this.$loading.hide()
 		},
         //根据ywbh获取合同
 		async getHtFn(callback) {
 			this.htwh = [];
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
-			let ydjd = '';
+			let ydjd = '已登';
             let sfkbj = 1
 			if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
 				ydjd += '已登';
@@ -297,6 +319,10 @@ export default {
 			if(!this.infoCanEdit){
 				sfkbj = 0
 			}
+            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                sfkbj = 0
+                this.status = 5
+            }
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
 					if (res.htwh) {
 						this.htwh = res.htwh ? res.htwh : [];
@@ -315,6 +341,7 @@ export default {
 		async newQianZi(callback){
                 this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
                 if(this.qzIsBegin.isExist){
+                    this.infoCanEdit =  false
                     await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
 				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
@@ -335,31 +362,31 @@ export default {
         changeJD(){
             this.addGrFn()
         },
-        saveinfo(callback){
-            
-            if(!this.$refs.htwh.validate()&&this.status==2){
+        //下一步调用方法
+        async saveinfo(callback){
+            if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
                 this.$message.error('请将合同填写完整')
                 return false
             }
-            
-           
             if(!this.$refs.zjjg_clf.validate()&&this.status==3){
                 this.$message.error('资金监管信息填写完整')
                 return false
             }
-            
-            
             this.$loading.show()
             this.saveHtcol();//保存合同字段
-            this.$api.saveData(this.modulesData).then(res=>{
+            this.$api.saveData(this.modulesData).then(async res=>{
+                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1})
+                this.status = (parseInt( this.status) + 1)+''
                 if(callback){
                     callback()
                 }
             })
         },
-        noValidateSave(callback){
+        async noValidateSave(callback){
             this.saveHtcol();//保存合同字段
-            this.$api.saveData(this.modulesData).then(res=>{
+            this.$api.saveData(this.modulesData).then(async res=>{
+                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)-1})
+                this.status = (parseInt( this.status) - 1)+''
                 if(callback){
                     callback()
                 }
@@ -399,6 +426,56 @@ export default {
             })
 			
 		},
+        //状态为4的情况需要单独起方法
+        StatusFourFn(){
+            if(this.modulesData.zjjg.jgzhmc){
+                if(this.needQianZi){
+                    this.BeginnewQianZi(()=>{
+                        this.newQianZi(()=>{
+                            this.getHtFn(()=>{
+                                this.saveinfo(()=>{
+                                    this.btnTypeFn()
+                                })
+                            })
+                            
+                        })
+                    })
+                }
+
+            }else{
+                this.$confirm('开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
+                    {
+                        text:'取消',
+                        onPress:()=>{
+                        }
+                    },
+                    {
+                        text:'确定',
+                        onPress: ()=>{
+                            this.$loading.show()
+                            this.$api.getXnzzh({ywbh: this.ywbh}).then(async res=>{
+                                this.$message.success('生成监管子账号成功')
+                                this.$loading.show()
+                                await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,optType:"query"})
+                                //生成监管子账号之后再发起签章签字任务
+                                if(this.needQianZi){
+                                    this.BeginnewQianZi(()=>{
+                                        this.newQianZi(()=>{
+                                            this.getHtFn(()=>{
+                                                this.saveinfo(()=>{
+                                                    this.btnTypeFn()
+                                                })
+                                            })
+                                            
+                                        })
+                                    })
+                                }
+                            })
+                        }
+                    },
+                ])
+            }
+        },
     }
 }
 </script>
@@ -417,6 +494,7 @@ export default {
 .page-content{
     height: calc(100% - 120px);
      overflow-y: scroll;
+     overflow-x: hidden;
 }
 
 </style>>

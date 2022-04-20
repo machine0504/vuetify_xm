@@ -383,5 +383,10 @@ export default [
 		name: 'fwmm_xq',
 		component: ( ) => import( '@/pages/cq_clf/fwmm_xq.vue' ),
 	},
+	{
+		path: '/third_login_cq_pc',
+		name: 'third-login-cq-pc',
+		component: ( ) => import( '@/pages/thirdLogin/third-login-cq-pc.vue' ),
+	},
 	
 ] 

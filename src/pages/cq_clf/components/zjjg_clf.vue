@@ -2,7 +2,7 @@
 	<!-- 资金托管 -->
 	<div class="modules-div" v-if="show">
 		<v-form ref="form_zjjg" lazy-validation>
-			<v-btn v-if="zjjgxz" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+			<v-btn v-if="zjjgxz&& (data.zjjg && data.zjjg.zjjgywbh)" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
 				预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金托管</div>
@@ -140,7 +140,7 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'买方开卡银行'"
+											:label="'卖方开卡银行'"
 											v-model="data.zjjg.jdzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
@@ -309,11 +309,15 @@ export default {
 		} else{
                this.data.zjjg.jgxx = {}
 		}
-		if(!this.canEdit()){
-			this.zjjgxz=false
-			this.firstval='自愿放弃资金托管'
-			this.dialog=true
-			this.zjtg_jd_agree=true
+		if(this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
+			this.firstval='自愿接受资金托管'
+		}else{
+			if(!this.canEdit()){
+				this.zjjgxz=false
+				this.firstval='自愿放弃资金托管'
+				this.dialog=true
+				this.zjtg_jd_agree=true
+			}
 		}
 		await this.getDwListByDwlb();
 		await this.ydDataFn();
@@ -340,7 +344,7 @@ export default {
 		},
 		//04.19增加资金监管协议预览
 		printHt(){
-			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52171&ywbh=${this.ywbh}`
+			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52171&ywbh=${this.data.zjjg.zjjgywbh}`
 			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
 			console.log(allUrl)
 			this.$router.push(allUrl) 
@@ -473,6 +477,9 @@ export default {
 		},
 		canEdit(gr,zd){
 			if(this.data.hd.hdmc=='申请'){
+				if(this.data.zjjg.jgzhmc){
+					return false
+				}
                 if(this.caneditinfo){
                     return true
                 }else{

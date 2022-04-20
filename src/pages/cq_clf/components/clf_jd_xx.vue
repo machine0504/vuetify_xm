@@ -175,11 +175,7 @@ export default {
 		},
 	},
     watch:{
-		datainfo:function(){
-            if(this.datainfo.jd.gr.length<=0){
-				this.addGrFn()
-			}
-		},
+		
 	},
 	data() {
 		return {

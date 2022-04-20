@@ -212,7 +212,7 @@ router.beforeEach(async (to, from, next)=>{
 	}else if(to.path == '/dfqgovlogin'){
 		next();
 	}
-	else if(to.path == '/govlogin'||to.path == '/queryCqHouse'){
+	else if(to.path == '/govlogin'||to.path == '/queryCqHouse'||to.path=='/third_login_cq_pc'){
         next();
 	}else if(to.path.indexOf('/govlogintext')!=-1||to.path.indexOf('/govlogintuser')!=-1){
         next();
