@@ -700,4 +700,16 @@ export default [
 		name: 'service_platform',
 		component: ( ) => import( '@/pages/service_platform/baoji/index' )
 	}, 
+	// 2022-4-20 新增登录日志查看界面
+	{
+		path: '/login_log',
+		name: 'login_log',
+		component: ( ) => import( '@/pages/log/login_log' )
+	}, 
+	// 2022-4-20 新增收缴证件查看界面
+	{
+		path: '/certificate_collection',
+		name: 'certificate_collection',
+		component: ( ) => import( '@/pages/log/certificate_collection' )
+	}, 
 ]
