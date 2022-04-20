@@ -88,7 +88,6 @@ export default {
         { text: '介质类别', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjlb' },
         { text: '说明', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'shm' },
         { text: '模板名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'mbmc' },
-        { text: '证件路径', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjlj' },
         { text: '理论业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'llywmc' },
         { text: '实际业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
       ]
