@@ -45,7 +45,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input></v-col>
 											<template v-if="isStaff=='是'">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="电话号码" v-model="gr.lxdh"
+													<bit-input :disabled="!canEdit(gr,'lxdh') && +gr.sfyx != 1" auto-grow label="电话号码" v-model="gr.lxdh"
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
@@ -786,7 +786,7 @@ export default {
 				}
 			})
 		},
-		canEdit() {
+		canEdit(gr,zd) {
 			//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
 			if(this.forceNoChange){
 				return false
@@ -795,11 +795,15 @@ export default {
 			if(this.data.hd.type=='revoke'){
 				return false;
 			} else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
-        if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
-          return true;
-        } else {
-          return false;
-        }
+				if(zd&&(zd=='lxdh'||zd=='wxno')){
+					if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
+					  return true;
+					} else {
+					  return false;
+					}
+				}else{
+					return false;
+				}
       } else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				if(this.confirm.dlr=='是'){
 					return false;

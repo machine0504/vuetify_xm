@@ -441,11 +441,11 @@ export default {
 			xzqHeaders:[
 				{ text: '业务编号', align: 'center',class: 'bit-table-header font', value: 'ywbh' },
 				{ text: '业务类别', align: 'center',class: 'bit-table-header font', value: 'ywlb' },
-				{ text: '被限制人', align: 'center',class: 'bit-table-header font', value: 'yd' },
-				{ text: '限制人', align: 'center',class: 'bit-table-header font', value: 'jd' },
+				{ text: '被限制/被解除限制人', align: 'center',class: 'bit-table-header font', value: 'yd' },
+				{ text: '限制/解除限制人', align: 'center',class: 'bit-table-header font', value: 'jd' },
 				{ text: '经办人', align: 'center',class: 'bit-table-header font', value: 'jbr' },
-				{ text: '限制时间', align: 'center nowrap',class: 'bit-table-header font', value: 'qlqsrq' },
-				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'xzyy' },
+				{ text: '限制/解除限制时间', align: 'center nowrap',class: 'bit-table-header font', value: 'qlqsrq' },
+				{ text: '限制/解除限制原因', align: 'center',class: 'bit-table-header font', value: 'xzyy' },
 			],
 			dyqHeaders:[
 				{ text: '业务编号', align: 'center',class: 'bit-table-header font', value: 'ywbh' },

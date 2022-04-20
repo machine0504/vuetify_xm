@@ -13,7 +13,9 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         fn: () => {
                             if (shzt === '已审核') {
                                 console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
-                                if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
+																	
+																}else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                     if (sunItem.xtmc == '一体化') {
                                         sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                     }
@@ -222,7 +224,9 @@ function menuRouter3(res, typeArray, shzt) {
                     // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
-                            if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                            if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
+                            	
+                            }else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                 if (sunItem.xtmc == '一体化') {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                 }
@@ -284,7 +288,9 @@ function userRouter(res, grlb, typeArray, shzt) {
                         if (shzt === '已审核') {
                             console.log(sunItem)
                             let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
-                            if (sunItem.llywmc.indexOf('现房') != -1) {
+                            if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
+                            	
+                            }else if (sunItem.llywmc.indexOf('现房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给开发企业授权`

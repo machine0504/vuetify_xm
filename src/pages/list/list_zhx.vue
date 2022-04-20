@@ -413,14 +413,22 @@ export default {
 							zxyy:'',
 							ywxlxh:this.ywdy.ywxl[0].ywdyxh
 						},
-						jd_f:{...res.jd_f,zhlist:zhlist},
-						yd_f:res.yd_f,
+						jd_f:null,
+						yd_f:null,
 						jd_gr:res.jd_gr,
 						jd_ql:res.jd_ql,
 						yd_gr:res.yd_gr,
-						yd_ql:res.yd_gr,
+						yd_ql:res.yd_ql,
 						ssywbh:this.selectYWBH
 					}
+					if(res.yd_f){
+						postData.yd_f = {...res.yd_f,zhlist:zhlist};
+					}
+					if(res.jd_f){
+						postData.yd_f = {...res.jd_f,zhlist:zhlist};
+					}
+					
+					
 					//生成业务
 					console.log('申请数据：',postData)
 					
