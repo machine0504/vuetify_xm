@@ -60,6 +60,7 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import upLoad from '@/components/uploads/zjdata';
+import {http_no_response} from '@/common/http';
 export default {
     name:'fwmm_xq',
     components:{
@@ -72,7 +73,6 @@ export default {
 		this.ywxh = this.$route.query.ywxh
         this.getFileList()
 		this.ywdy = await this.getYwdy()
-        this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh,optType:"query"})
         //获取回显信息
 	    await this.initYw()
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
@@ -254,7 +254,12 @@ export default {
                                 }
                             })
                             this.btnType.btns.push({str: this.needscan?'开始电子签名':'分享给买卖双方扫码同意',color: '#FF9652',
-                                fn:()=>{
+                                fn:async ()=>{
+                                    let fujianBoolean = await this.validatefile()
+                                    if(!fujianBoolean){
+                                        this.$message.error('附件未上传完成')
+                                        return false
+                                    }
                                    this.StatusFourFn()
                                 }
                             })
@@ -372,6 +377,7 @@ export default {
                 this.$message.error('资金监管信息填写完整')
                 return false
             }
+            this.ywPdfPushTrigger()
             this.$loading.show()
             this.saveHtcol();//保存合同字段
             this.$api.saveData(this.modulesData).then(async res=>{
@@ -476,6 +482,24 @@ export default {
                 ])
             }
         },
+
+        //附件验证
+        async validatefile(){
+            return new Promise((resolve,reject)=>{
+                let  fujianvalidate = true
+                     this.fileList.forEach(item=>{
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'){
+                            fujianvalidate = false
+                        }
+                    })
+                resolve(fujianvalidate)
+            })
+        },
+
+        ywPdfPushTrigger() {
+		    let pdfUrl =`${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=HTMB-MMHT-CLFW-ZX&mustupload=true`
+            http_no_response.post(pdfUrl)
+		},
     }
 }
 </script>

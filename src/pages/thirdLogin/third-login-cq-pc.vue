@@ -3,6 +3,7 @@
 </template>
 
 <script>
+import { http_noLoadingAndErrorMsg } from '../../common/http';
 export default {
     name:'third-login-cq-pc',
     async mounted(){
@@ -23,13 +24,23 @@ export default {
         //登陆之后 有目标路由就跳往目标路由
         //获取用户信息
         this.$loading.show()
-        await this.$api.getGrInfo().then(async res => {
-            //存到vuex
-            res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-            await this.$store.commit('userInfo/set', res);
-            this.$router.replace('/list_clf_gr_fb?ywxh=80033');
-            
-        });
+        try{
+            await http_noLoadingAndErrorMsg.get('/v1/user/getSession').then(async res => {
+                //存到vuex
+                res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                await this.$store.commit('userInfo/set', res);
+                this.$router.replace('/list_clf_gr_fb?ywxh=80033');
+                
+            });
+        }catch(e){
+            this.$confirm('您的登录令牌有误', [
+					{
+						text: '知道了'
+					}
+				]);
+            this.$loading.hide()
+        }
+        
     },
 }
 </script>

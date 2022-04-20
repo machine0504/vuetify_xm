@@ -16,7 +16,7 @@ import extDevice from './ext-device-demo'
 import stats from './router-stats'
 import advice from './advice'
 import halfdayNews from './halfdayNews'
-
+import { http_noLoadingAndErrorMsg } from '../common/http';
 Vue.use(Router)
 let router = new Router({
 	routes: [{
@@ -196,13 +196,14 @@ router.beforeEach(async (to, from, next)=>{
 			}else{
 				path = to.path
 			}
-      quanxian =  await Vue.prototype.$http.post('/qx/canUsePage', { hddyymxh: path},{ bitload: false });
+      	quanxian =  await http_noLoadingAndErrorMsg.post('/qx/canUsePage', { hddyymxh: path},{ bitload: false });
 		}
 	}catch(e){
+		console.log(e)
 		quanxian = true
 	}
 
-	if(quanxian==false){
+	if(quanxian&&quanxian.data==false){
 		Vue.prototype.$message.error('您无相关权限')
 		Vue.prototype.$loading.hide()
 	}
