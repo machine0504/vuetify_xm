@@ -1,10 +1,9 @@
 <template>
 	<div class="page-list px-4 py-3" v-if="!isLoad">
-	
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv" >
-				<div class="r">
+				<div class="r" v-if="this.versionType.indexOf('重庆')<0">
 					<bit-input v-if='false' class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 					<bit-input v-if='false' class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					<bit-input class="search-input" required v-model="searchData.djywzmzshm" auto-grow label="不动产权证号" placeholder="请输入28位不动产单元号"></bit-input>
@@ -12,7 +11,9 @@
 						<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 						搜索
 					</v-btn>
+				
 				</div>
+				<qzhSearch v-if="this.versionType.indexOf('重庆')>=0" @qzhSearchClicj='searchClick'></qzhSearch>
 			</div>
 		</template>
 		<!-- 查询结果 -->
@@ -95,9 +96,10 @@
 <script>
 import btn from '@/components/modules/btn';
 import { nameExit } from '@/pages/apply/name';
+import qzhSearch from '@/components/qzhSearch/qzhSearch'
 export default {
 	name: 'list_clf',
-	components: {btn},
+	components: {btn,qzhSearch},
 	data() {
 		return {
 			nameExit,
@@ -144,6 +146,10 @@ export default {
 		next();
 	},
 	methods: {
+		searchClick(string){
+            this.searchData.djywzmzshm = string
+			this.searchFn()
+		},
 		//上拉加载
 		async pullLoadingFn(){
 			if(this.listLoad==false){

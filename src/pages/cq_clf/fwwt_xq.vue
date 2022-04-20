@@ -428,6 +428,8 @@ export default {
                                         if(this.acceptObj&&this.acceptObj.yjnr=='0'){
                                             type = 'modify'
                                         }
+                                        //确定房主
+                                        this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'})
                                         await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:type,yjnr:'1'})
                                          this.$loading.show()
                                         this.BeginnewQianZi(()=>{
@@ -478,19 +480,13 @@ export default {
 		},
          //生成二维码的方法
 		initerweima(){
+                let urltext = window.baseConfig.baseUrl
+            	let url = urltext.split('/ii-ui')[0] 
                 let wxtext = ''
-				if(window.baseConfig.versionType.indexOf('重庆')>=0){
-					wxtext = 'http://fwgl.zfcxjw.cq.gov.cn:6002/ii/#/queryCqHouse?ywbh='  + this.ywbh
+				if(window.baseConfig.versionType.indexOf('重庆')>=0||window.baseConfig.versionType.indexOf('北海')>=0){
+					wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
 				}
-				else if(window.baseConfig.versionType.indexOf('重庆测试')>=0){
-                    wxtext = 'http://172.30.41.105/ii/#/queryCqHouse?ywbh=' +  this.ywbh
-                    
-				}else if(window.baseConfig.versionType.indexOf('北海')>=0){
-                    wxtext = 'http://180.142.131.11:30003/ii/#/queryCqHouse?ywbh=' +  this.ywbh
-
-				}else if(window.baseConfig.versionType.indexOf('北海测试')>=0){
-                    wxtext = 'http://180.142.131.11:30003/ii/#/queryCqHouse?ywbh=' +  this.ywbh
-				}
+				
 				else {
 					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
 				}
