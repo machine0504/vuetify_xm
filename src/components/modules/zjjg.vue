@@ -611,7 +611,12 @@ export default {
 		},
 		//11.25增加资金监管协议预览
 		printHt(){
-			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.data.ssywbh}`
+			let pdfUrl;
+			if(window.baseConfig.versionType.indexOf('北海') !=-1){
+				pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.ywbh}`
+			}else{
+				pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.ywbh}`
+			}
 			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
 			console.log(allUrl)
 			this.$router.push(allUrl) 
