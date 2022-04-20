@@ -10,7 +10,7 @@
 							</div>
 							<v-card-text class="pb-0">
 								<v-row>
-									<v-col cols="12" sm="6" class="py-0">
+									<v-col v-if="versionType.indexOf('重庆')<0" cols="12" sm="6" class="py-0">
 										<bit-select required label="省名称" v-model="obj.lxs" :items="sheng" 
 										 item-text="dickey" @change="shengchange" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
@@ -70,6 +70,7 @@
 					sheng:[],
 					shi:[],
 					qx:[],
+					versionType: window.baseConfig.versionType,
 				}
 			},
 			computed:{
@@ -77,6 +78,10 @@
 			created() {
 				this.sheng = JSON.parse(localStorage.getItem('allXZQH'))
 				this.$ctt_getXzqh()
+				if(this.versionType.indexOf('重庆')>=0){
+					this.obj.lxs = '500000'
+					this.shengchange(500000)
+				}
 			},
 			methods: {
 				/**

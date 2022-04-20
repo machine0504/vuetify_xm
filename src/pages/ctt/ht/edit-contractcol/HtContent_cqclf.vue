@@ -624,7 +624,6 @@
 						this.htnr.fqkzfsj2.ycsjz = ""
 						this.htnr.fqkzfje2.ycsjz = ""
 						this.htnr.fkfsqt.ycsjz = ""
-						this.htnr.ydfkqtfs.ycsjz = ""
 						this.htnr.sfkrq.ycsjz = ""
 						this.htnr.sfkje.ycsjz = ""
 						this.htnr.dkje.ycsjz = ""
@@ -633,7 +632,6 @@
 					}else if( this.htnr.fkfs.ycsjz == "分期付款" ){
 						this.htnr.ycxfkrq.ycsjz = ""
 						this.htnr.ycxfkje.ycsjz = ""
-						this.htnr.ydfkqtfs.ycsjz = ""
 						this.htnr.sfkrq.ycsjz = ""
 						this.htnr.sfkje.ycsjz = ""
 						this.htnr.dkje.ycsjz = ""

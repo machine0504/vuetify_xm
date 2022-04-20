@@ -2531,10 +2531,10 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			modulesData.ywbh = ywbh;
 			if ( modulesData.jd_ql && modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' ) {
 				modulesData.jd_ql.syq.forEach( val => {
-					val.cjjg = val.cjjg ? val.cjjg : modulesData.yd_ql.syq[ 0 ].cjjg;
-					val.pgjg = val.pgjg ? val.pgjg : modulesData.yd_ql.syq[ 0 ].pgjg;
-					val.htsxrq = val.htsxrq ? val.htsxrq : modulesData.yd_ql.syq[ 0 ].htsxrq;
-					val.sm = val.sm ? val.sm : modulesData.yd_ql.syq[ 0 ].sm;
+					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].cjjg:'');
+					val.pgjg = val.pgjg ? val.pgjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].pgjg:'');
+					val.htsxrq = val.htsxrq ? val.htsxrq : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].htsxrq:'')
+					val.sm = val.sm ? val.sm : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].sm:'')
 				} )
 			}
 			//限制  现在支持将登一个人
@@ -2638,7 +2638,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 
 //限售
 const xszcFn = async ( data, hddy, callback ) => {
-	if ( hddy.hdczqllb == '所有权' ) {
+	if ( hddy.hdczqllb == '所有权' &&data.yd_f&&data.yd_f.zhlist.length>0&&data.yd_f.zhlist[ 0 ].hlist&&data.yd_f.zhlist[ 0 ].hlist[ 0 ].hdjdydm) {
 		let qlrArr = data.yd_gr.filter( ( val ) => {
 			return val.grlb == '出让方'
 		} )
@@ -2869,18 +2869,13 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 let throttleMark = 0;
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
+	await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 		if ( hddy.sjywmc.indexOf( '现房买卖' ) != -1 || hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) != -1 ) {
 			await DianZiQianZi( ywbh )
 			Vue.prototype.$loading.show( )
 		}
 	}
-	// if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-	// 	if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 ) {
-	// 		await DianZiQianZi( ywbh )
-	// 		Vue.prototype.$loading.show( )
-	// 	}
-	// }
 	return new Promise( ( resolve, reject ) => {
 		sfczValidateFn( modulesData, hddy, async ( ) => {
 			//20210623提交前查询子账户  存量房
@@ -3002,10 +2997,10 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 									await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
 								}
 							}
-
+	
 						} )
 					} )
-
+	
 				} )
 			} )
 		} )
@@ -3782,6 +3777,14 @@ const returnAddressDataFn = ( area ) => {
 
 	return returnAreaData;
 }
+//判断是否要走电子签名签章的流程
+const isScanBegin = ()=>{
+    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+		return true
+	}else{
+        return false
+	}
+}
 const kaiqiDianZi = ( ywbha, callback ) => {
 
 	Vue.prototype.$loading.show( )
@@ -4055,6 +4058,41 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 	}
 	return returnStr;
 }
+
+
+//存量房资金监管
+//20220419 北海重庆
+//提交管理部门之前 
+//1.根据七大段的zjjg来判断是否需要资金监管
+//2.需要时，查询是否已创建、已到账，未创建则创建
+
+//创建存量资金监管业务：/clfzjjg/createZjjgByMmywbh  post传买卖业务号{ywbh:XXX}  ;  
+//查询是否创建了资金监管业务： /clfzjjg/ checkZjjgByMmywbh post传买卖业务号{ywbh:XXX}
+ const zjjgComFn = (modulesData, ywxh, ywbh, hddy)=>{
+	 let dqArr = ['重庆','北海'];
+	 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
+	 return new Promise(async (resolve, reject)=>{
+		 if(hddy.llywmc.indexOf('存量房')!=-1&&dqArr.indexOf(versionType)!=-1){
+		 		 Vue.prototype.$loading.hide( )
+		 		 //查询是否创建了资金监管业务
+		 		 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
+					 if(res.zjjgYwbh){
+						 //已创建
+						 resolve()
+					 }else{
+						 //未创建
+						 Vue.prototype.$http.post('clfzjjg/createZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res1=>{
+						 	resolve()
+						 })
+					 }
+		 		 })
+		 }else{
+		 		 resolve();
+		 }
+	 })
+ }
+
+
 export default {
 	sm2EncryptionFn,
 	session,
@@ -4126,6 +4164,8 @@ export default {
 	returnAddressDataFn,
 	DianZiQianZi,
 	kaiqiDianZi,
+	isScanBegin,
 	sqzxrValidateFn,
-	returnArrStringFn
+	returnArrStringFn,
+	zjjgComFn
 }

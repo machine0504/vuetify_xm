@@ -378,5 +378,15 @@ export default [
 		name: 'fwfb_xq',
 		component: ( ) => import( '@/pages/cq_clf/fwfb_xq.vue' ),
 	},
+	{
+		path: '/fwmm_xq',
+		name: 'fwmm_xq',
+		component: ( ) => import( '@/pages/cq_clf/fwmm_xq.vue' ),
+	},
+	{
+		path: '/third_login_cq_pc',
+		name: 'third-login-cq-pc',
+		component: ( ) => import( '@/pages/thirdLogin/third-login-cq-pc.vue' ),
+	},
 	
 ] 

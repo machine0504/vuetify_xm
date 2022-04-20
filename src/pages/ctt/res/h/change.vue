@@ -154,6 +154,9 @@
 						// 	this.$message.error('变更后序号'+(i+1)+'的户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
 						// 	return false
 						// }
+						if(obj.zl == this.oldItems[i].zl && obj.fh != this.oldItems[i].fh){
+							obj.zl = null
+						}
 					}
 					
 					let pData = {

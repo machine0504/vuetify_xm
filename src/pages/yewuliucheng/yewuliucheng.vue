@@ -101,6 +101,10 @@
 						   <bit-input auto-grow label="合同状态" v-model="item.htzt" disabled></bit-input>
 						</v-col>
 					    
+						<!-- //测绘成果备案新建展示 -->
+						<v-col v-if="(item.sjywmc=='测绘成果备案新建')" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="坐落" v-model="item.zzl" disabled></bit-input>
+						</v-col>
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">

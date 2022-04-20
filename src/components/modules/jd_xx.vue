@@ -24,7 +24,7 @@
 										</template>	
 									</div>
 									<v-card-text class="pa-1 pb-3 pt-1">
-										<span class="tip-span" >根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
+										
 										<v-row class="pa-0 ma-0">
 											<!-- 权利人 -->
 											<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
@@ -73,11 +73,11 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEdit(gr,'lxdh')" 
-														:required="canEdit(gr)&&isStaff!='是'"
+														:required="canEdit(gr)"
 														auto-grow 
 														label="电话号码" 
 														v-model="gr.lxdh"
-														:rules="(canEdit(gr,'lxdh')&&isStaff!='是')?formRules.NOEmpty:[]"
+														:rules="(canEdit(gr,'lxdh'))?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
 												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
@@ -251,9 +251,9 @@ export default {
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
-        if(this.data.jd.gr.length<=0){
-            this.addGrFn()
-        }
+        // if(this.data.jd.gr.length<=0){
+        //     //this.addGrFn()
+        // }
         await this.getGrlbDicFn(this.ywdy.hddy);
 		
 	

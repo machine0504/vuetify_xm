@@ -239,6 +239,13 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/list_zhx',
+		name: 'list_zhx',
+		component: () => import('@/pages/list/list_zhx.vue'),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/view_xm',
 		name: 'view_xm',
 		component: () => import('@/pages/viewLpb/view_xm.vue'),
@@ -692,5 +699,17 @@ export default [
 		path: '/service_platform',
 		name: 'service_platform',
 		component: ( ) => import( '@/pages/service_platform/baoji/index' )
+	}, 
+	// 2022-4-20 新增登录日志查看界面
+	{
+		path: '/login_log',
+		name: 'login_log',
+		component: ( ) => import( '@/pages/log/login_log' )
+	}, 
+	// 2022-4-20 新增收缴证件查看界面
+	{
+		path: '/certificate_collection',
+		name: 'certificate_collection',
+		component: ( ) => import( '@/pages/log/certificate_collection' )
 	}, 
 ]
