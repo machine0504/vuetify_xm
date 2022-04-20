@@ -72,6 +72,8 @@ export default {
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //判断屏幕大小 向下兼容5s等小屏设备
+    // var str = "今天是星期" + "日一二三四五六".charAt(new Date().getDay());
+    // console.log(str)
     if (document.body.clientWidth <= 320) {
       this.cols = 4
     } else {
