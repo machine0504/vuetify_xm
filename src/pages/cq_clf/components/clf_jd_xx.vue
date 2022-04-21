@@ -1,6 +1,6 @@
 <template>
 	<!-- 将登人 -->
-	<div>
+	<div >
 		<div class="modules-div"  >
 			<v-form ref="form_jd_xx" lazy-validation>
 				<div class="bit-title">
@@ -13,7 +13,7 @@
 						</template>
 					</bit-title>
 				</div>
-				<template v-if="datainfo.jd_gr.length > 0">
+				<template v-if="datainfo&&datainfo.jd_gr&&datainfo.jd_gr.length > 0">
 					<template v-for="(gr, index) in datainfo.jd_gr">
 						<template v-if="gr.qllb == ywdy.hddy.hdczqllb&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
 							<div class="modules-content" :key="'index_jd_gr' + index">
@@ -27,14 +27,6 @@
 										<v-row class="pa-0 ma-0">
 											<!-- 权利人 -->
 											<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
-												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-														disabled 
-														auto-grow 
-														label="角色" 
-														v-model="gr.grlb" 
-													></bit-input>
-												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
 														:disabled="!canEdit(gr)" 
@@ -78,7 +70,6 @@
 														v-model="gr.lxdh"
 													></bit-input>
 												</v-col>
-												
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEdit(gr,'dz')" 
@@ -89,8 +80,8 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
 													<bit-select
-														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)"
-														:required="(!canEdit(gr)&&+gr.sfyx!=1)"
+														:disabled="(!canEdit(gr))"
+														:required="(canEdit(gr))"
 														noDefault
 														auto-grow 
 														label="是否持证" 
@@ -150,7 +141,6 @@ import { formRules } from '@/common/validate-rules.js';
 export default {
 	name: 'clf_jd_xx',
 	props: {
-		
 		datainfo: {
 			type: Object,
 			default: () => {
@@ -261,15 +251,13 @@ export default {
 	
 		//修改
 		canEdit(gr,zd){
-			if(this.datainfo.hd.hdmc=='申请'){
-                if(this.caneditinfo){
-                    return true
-                }else{
-                  return  false
-                }
-            }else{
-                return false
-            }
+			
+			if(this.caneditinfo){
+				return true
+			}else{
+				return  false
+			}
+            
 		},
 		
 	
