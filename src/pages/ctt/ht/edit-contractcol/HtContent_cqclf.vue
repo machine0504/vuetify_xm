@@ -17,7 +17,7 @@
 									   <bit-input required auto-grow label="房屋其他取得方式" v-model="htnr.fwqtqdfs.ycsjz"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									  <bit-input required uppercase auto-grow label="成交价格" v-model="htnr.cjjg.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									  <bit-input  @input="watchMoney"  required uppercase auto-grow label="成交价格" v-model="htnr.cjjg.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-select required label="成交方式" disabled v-model="htnr.cjfs.ycsjz" :items="cjfs" :rules="formRules.NOEmpty" @change="cjfschange"></bit-select>
@@ -354,6 +354,7 @@
 		formRules
 	} from '@/common/validate-rules.js';
 	export default {
+		inject: ["clfthis"],
 		props: {
 			value: Object,
 			paramData: Object
@@ -415,6 +416,14 @@
 			}
 		},
 		methods: {
+			//添加一个成交价格监听事件
+			watchMoney(e){
+				try{
+					this.clfthis.modulesData.yd_ql.syq[0].cjjg = e
+				}catch(e){
+
+				}
+			},
 			//房屋交付手续
 			checkItem1(e){
 				if(e){

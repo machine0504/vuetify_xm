@@ -147,6 +147,11 @@ export default {
     components:{
         btn,clf_jd_xx,zjjg_clf,htwh,htyl,htcol,upLoad,people_info,house_info
     },
+    provide() {
+        return {
+        clfthis: this
+        }
+    },
     async created(){
         this.$loading.show()
         //获取ywdy
@@ -361,8 +366,11 @@ export default {
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
                                             await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                            this.infoCanEdit = true
+                                            this.qzIsBegin = {}
                                             this.getHtFn(()=>{
                                                 this.noValidateSave(()=>{
+                                                    this.isEdit = true
                                                     this.btnTypeFn()
                                                 })
                                             })
@@ -484,6 +492,7 @@ export default {
                 this.$loading.show()
                 this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
                 await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                this.infoCanEdit = false
 			if(callback){
 			    callback()
 			}
@@ -561,11 +570,13 @@ export default {
             if(this.modulesData.zjjg.jgzhmc){
                 if(this.needscan&&!this.qzIsBegin.isExist){
                     this.BeginnewQianZi(async ()=>{
-                        this.qzIsBegin = {isExist:true}
-                        this.isEdit = false
-                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1})
-                        this.status = (parseInt( this.status) + 1)+''
-                        this.btnTypeFn()
+                        this.getHtFn(async ()=>{
+                            this.qzIsBegin = {isExist:true}
+                            this.isEdit = false
+                            await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1})
+                            this.status = (parseInt( this.status) + 1)+''
+                            this.btnTypeFn()
+                        })
                     })
                 }
             }else{
@@ -583,15 +594,16 @@ export default {
                                 await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
                             }
                             //生成监管子账号之后再发起签章签字任务
-                            this.$message.success('生成监管子账号成功')
                             this.$loading.show()
                             if(this.needscan){
                                 this.BeginnewQianZi(async ()=>{
-                                    this.isEdit = false
-                                    this.qzIsBegin = {isExist:true}
-                                    await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1})
-                                    this.status = (parseInt( this.status) + 1)+''
-                                    this.btnTypeFn()
+                                    this.getHtFn(async ()=>{
+                                        this.isEdit = false
+                                        this.qzIsBegin = {isExist:true}
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1})
+                                        this.status = (parseInt( this.status) + 1)+''
+                                        this.btnTypeFn()
+                                    })
                                 })
                             }
                            
