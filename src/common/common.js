@@ -4076,7 +4076,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 		 Vue.prototype.$loading.hide( )
 		 		 //查询是否创建了资金监管业务
 		 		 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
-					 if(res.zjjgYwbh){
+					 if(res.zjjgYwbh&&res.zjjgXnzzh){
 						 //已创建
 						 resolve()
 					 }else{
