@@ -1011,7 +1011,8 @@ export default {
                         ]
                     }
                 }
-                this.btnType.btns.push(
+                if(this.isChongQing){
+                    this.btnType.btns.push(
                     {
                         str: `申请变更数据`,
                         color: '#1E88E5',
@@ -1036,7 +1037,8 @@ export default {
                         }
                     }
                 )
-            }else if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
+                }
+           }else if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns:[

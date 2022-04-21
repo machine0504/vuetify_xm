@@ -61,14 +61,14 @@
 												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
 													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
 														<template v-for="(htBt, htBtIndex) in ht.wj">
-                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0 "  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc.indexOf('自律会商统计表')==-1"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+																<span>{{ htBt.mc }}</span>
+															</v-btn>
+															<v-btn v-if="isChongQing && htBt.mc.indexOf('自律会商统计表')!=-1 && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
-														
-														<!-- <v-btn style="margin:5px;" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) &&(lc.hdmc=='申请') && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)')" dark small color="indigo" @click="goQueryDKxx()">
-															<span>查询监管账户到款信息</span>
-														</v-btn> -->
+								
 													</div>
 												</div>
 												<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
@@ -128,9 +128,9 @@
 															</v-btn>
 														</template>
 													</div>
-													<div v-if="ywdy.hddy.llywmc.indexOf('价格会商')!=-1 && lc.zt == '0' && lc.hdmc == ht.jd ">
+													<div v-if="ywdy.hddy.sjywmc.indexOf('价格会商')!=-1 && lc.zt == '0' && lc.hdmc == ht.jd && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))">
 														<template v-for="(htBt, htBtIndex) in ht.wj">
-													        <v-btn v-if="htBt.mc && htBt.mc.indexOf('价格自律会商统计表')!=-1"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+													        <v-btn v-if="htBt.mc && htBt.mc.indexOf('自律会商统计表')!=-1"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
@@ -404,7 +404,7 @@ export default {
 			grInfo: JSON.parse(localStorage.getItem('_userinfo')),
 			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
-			showFileList:['商品房预售方案备案申请审批表','重庆市中心城区商品住房销售价格自律会商统计表'],
+			showFileList:['商品房预售方案备案申请审批表'],
 		};
 	},
 	async mounted() {
@@ -746,8 +746,8 @@ export default {
 							})
 						}
 					})
+					
 				}
-				
 			});
 		},
 		//获取流程 申请 受理 交款 审批 出证

@@ -6,7 +6,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            if (sunItem.xtmc === '一体化') {
+            if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
                 try {
                     typeArray.push({
                         name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
@@ -112,7 +112,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
 function menuRouter1(res, grlb, typeArray, shzt) {
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            if (sunItem.xtmc === '一体化') {
+            if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
                 typeArray.push({
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
                     fn: () => {
@@ -169,7 +169,7 @@ function menuRouter2(res, typeArray, shzt) {
    
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            if (sunItem.xtmc === '一体化') {
+            if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
                 typeArray.push({
                     name: sunItem.sjywmc,
                     fn: () => {
@@ -220,7 +220,7 @@ function menuRouter3(res, typeArray, shzt) {
             for (let sunItem of item.children) {
                 typeArray.push({
                     //资规展示
-                    name: grInfo.dwinfo.dwlb.indexOf('资规') != -1?staffEdit(sunItem.sjywmc,sunItem.hdmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
+                    name: grInfo.dwinfo.dwlb.indexOf('资规') != -1&&sunItem.hdmc=='申请'?staffEdit(sunItem.sjywmc,sunItem.hdmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
@@ -266,10 +266,6 @@ function staffEdit(data,hdmc){
             return '现房买卖抵'
         case '存量房买卖抵(买卖)':
             return '存量房买卖抵'
-        case '期房限制备案新建':
-            return data+'-'+hdmc
-        case '期房限制备案注销':
-            return data+'-'+hdmc
         default:
             return data;
     }
@@ -281,7 +277,7 @@ function userRouter(res, grlb, typeArray, shzt) {
     res.forEach( (item, i) => {
         //消费者
         for (let sunItem of item.children) {
-            if (sunItem.xtmc === '一体化') {
+            if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
                 typeArray.push({
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[1],
                     fn: async () => {

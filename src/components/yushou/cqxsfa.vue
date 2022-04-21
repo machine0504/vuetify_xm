@@ -59,7 +59,7 @@
 						<v-card-text class="pa-2 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" :rules="formRules.NOEmpty" disabled auto-grow clearable v-model="zh.lh"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  label="精装修交付样板房坐落" :rules="formRules.NOEmpty" :disabled="!canEdit" clearable v-model="zh.jfybfzl" ></bit-input></v-col>
+								<v-col v-if="(zh.sfcpzfjf+'')==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  label="精装修交付样板房坐落" :rules="formRules.NOEmpty" :disabled="!canEdit" clearable v-model="zh.jfybfzl" ></bit-input></v-col>
 								<!-- 判断是否进行价格会商 -->
 								<v-col class="pa-0 px-2" v-if="jiagehuishangzhuang.indexOf(zh.zxh.toString())>=0&&(zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0)" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅建筑面积"  @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.bcxszzmj'   suffix ="㎡" disabled clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" v-if="jiagehuishangzhuang.indexOf(zh.zxh.toString())<=0&&(zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0)" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅建筑面积"  @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.bcxszzmj'   suffix ="㎡"  :disabled="!canEdit"   clearable  ></bit-input></v-col>

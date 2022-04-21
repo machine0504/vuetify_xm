@@ -425,7 +425,7 @@ export default [
 			auth: true
 		}
 	},
-	
+
 	{
 		path: '/detail_staff',
 		name: 'detail_staff',
@@ -531,7 +531,7 @@ export default [
 			keepAlive: true,
 		}
 	},
-	
+
 	//数据展示
 	{
 		path: '/data_view',
@@ -688,28 +688,34 @@ export default [
 	{
 		path: '/detail_new_zjr',
 		name: 'detail_new_zjr',
-		component: ( ) => import( '@/pages/detail/detail_new_zjr' ),
+		component: () => import('@/pages/detail/detail_new_zjr'),
 		meta: {
 			keepAlive: true,
 			auth: true
 		}
-	}, 
+	},
 	// 2022-4-13 新增宝鸡平台服务页面
 	{
 		path: '/service_platform',
 		name: 'service_platform',
-		component: ( ) => import( '@/pages/service_platform/baoji/index' )
-	}, 
+		component: () => import('@/pages/service_platform/baoji/index')
+	},
 	// 2022-4-20 新增登录日志查看界面
 	{
 		path: '/login_log',
 		name: 'login_log',
-		component: ( ) => import( '@/pages/log/login_log' )
-	}, 
+		component: () => import('@/pages/log/login_log')
+	},
 	// 2022-4-20 新增收缴证件查看界面
 	{
 		path: '/certificate_collection',
 		name: 'certificate_collection',
-		component: ( ) => import( '@/pages/log/certificate_collection' )
-	}, 
+		component: () => import('@/pages/log/certificate_collection')
+	},
+	// 2022-4-21 新增税费资金查看界面
+	{
+		path: '/tax_fund',
+		name: 'tax_fund',
+		component: () => import('@/pages/log/tax_fund')
+	},
 ]
