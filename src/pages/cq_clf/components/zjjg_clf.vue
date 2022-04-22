@@ -2,7 +2,7 @@
 	<!-- 资金托管 -->
 	<div class="modules-div" v-if="show">
 		<v-form ref="form_zjjg" lazy-validation>
-			<v-btn v-if="zjjgxz&& (data.zjjg && data.zjjg.zjjgywbh)" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+			<v-btn v-if="zjjgxz&& (datainfo.zjjg && datainfo.zjjg.zjjgywbh)" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
 				预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金托管</div>
@@ -15,16 +15,16 @@
 			</v-radio-group>
 			<template v-if="zjjgxz">
 				<div class="modules-content">
-					<v-card outlined>
+					<v-card  outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
-								<template>
+								<template >
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!canEdit()"
 											:required="required"
 											label="托管银行" 
-											v-model="data.zjjg.jgxx.dwxh"
+											v-model="datainfo.zjjg.jgxx.dwxh"
 											:items="jgyhData"
 											itemText="dwqch"
 											itemValue="dwxh"
@@ -41,7 +41,7 @@
                                             uppercase
                                             label="托管金额" 
                                             suffix="元"
-                                            v-model="data.zjjg.jgxx.cjjg"
+                                            v-model="datainfo.zjjg.jgxx.cjjg"
                                             :rules="required?formRules.NOEmpty:[]"
                                             @blur="jgpd"
                                         ></bit-input>
@@ -50,7 +50,7 @@
 										<bit-input
 											:disabled="true"
 											label="托管子账号户名" 
-											v-model="data.zjjg.jgzhmc"
+											v-model="datainfo.zjjg.jgzhmc"
 											auto-grow
 										></bit-input>
 									</v-col>
@@ -58,7 +58,7 @@
 										<bit-input
 											:disabled="true"
 											label="托管子账号" 
-											v-model="data.zjjg.jgzzh"
+											v-model="datainfo.zjjg.jgzzh"
 											auto-grow
 										></bit-input>
 									</v-col>
@@ -66,7 +66,7 @@
 										<bit-input
 											:disabled="true"
 											label="托管子账号余额" 
-											v-model="data.zjjg.zzhye"
+											v-model="datainfo.zjjg.zzhye"
 											auto-grow 
 											uppercase
 											suffix="元"
@@ -76,7 +76,7 @@
 										<bit-input
 											:disabled="true"
 											label="利息金额" 
-											v-model="data.zjjg.lxje"
+											v-model="datainfo.zjjg.lxje"
 											auto-grow 
 											uppercase
 											suffix="元"
@@ -89,7 +89,7 @@
 											:disabled="!canEdit()"
 											:required="required"
 											:label="'卖方开户名称'" 
-											v-model="data.zjjg.ydzhxx.grqch"
+											v-model="datainfo.zjjg.ydzhxx.grqch"
 											:items="yd_gr_data"
 											itemText="grqch"
 											itemValue="grqch"
@@ -104,7 +104,7 @@
 											:required="required"
 											auto-grow 
 											:label="'卖方开卡银行'"  
-											v-model="data.zjjg.ydzhxx.khyh"
+											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
@@ -115,7 +115,7 @@
 											:required="required"
 											auto-grow 
 											:label="'卖方储蓄卡号'"  
-											v-model="data.zjjg.ydzhxx.yhzh"
+											v-model="datainfo.zjjg.ydzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
@@ -126,7 +126,7 @@
 											:disabled="!canEdit()"
 											:required="required"
 											:label="'买方开户名称'"
-											v-model="data.zjjg.jdzhxx.grqch"
+											v-model="datainfo.zjjg.jdzhxx.grqch"
 											:items="jd_gr_data"
 											itemText="grqch"
 											itemValue="grqch"
@@ -140,8 +140,8 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'卖方开卡银行'"
-											v-model="data.zjjg.jdzhxx.khyh"
+											:label="'买方开卡银行'"
+											v-model="datainfo.zjjg.jdzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
@@ -153,8 +153,8 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'卖方储蓄卡号'"
-											v-model="data.zjjg.jdzhxx.yhzh"
+											:label="'买方储蓄卡号'"
+											v-model="datainfo.zjjg.jdzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
@@ -241,7 +241,7 @@ import { nameExit } from '@/pages/apply/name';
 export default {
 	name: 'zjjg_clf',
 	props: {
-		data: {
+		datainfo: {
 			type: Object,
 			default: () => {
 				return {};
@@ -262,7 +262,11 @@ export default {
 			default: true
 		},
 	},
-	
+	watch:{
+		datainfo:function(){
+			this.jdDataFn()
+		},
+	},
 	data() {
 		return {
 			//北海资金托管默认要选择方式
@@ -300,16 +304,12 @@ export default {
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
+		await this.getDwListByDwlb();
+	
 		//深拷贝
-		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.data.zjjg))
+		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
-		console.log(this.data)
-		if(this.data.zjjg&&this.data.zjjg.jgxx){
-			
-		} else{
-               this.data.zjjg.jgxx = {}
-		}
-		if(this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
+		if(this.datainfo.zjjg&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
 			this.firstval='自愿接受资金托管'
 		}else{
 			if(!this.canEdit()){
@@ -319,7 +319,7 @@ export default {
 				this.zjtg_jd_agree=true
 			}
 		}
-		await this.getDwListByDwlb();
+		
 		await this.ydDataFn();
 		await this.jdDataFn();
 	},
@@ -344,7 +344,7 @@ export default {
 		},
 		//04.19增加资金监管协议预览
 		printHt(){
-			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52171&ywbh=${this.data.zjjg.zjjgywbh}`
+			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52171&ywbh=${this.datainfo.zjjg.zjjgywbh}`
 			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
 			console.log(allUrl)
 			this.$router.push(allUrl) 
@@ -352,7 +352,7 @@ export default {
 		btnRefuse(){
 			this.zjjgxz=false
 			this.dialog=false
-			this.data.zjjg=this.origin_data_zjjg
+			this.datainfo.zjjg=this.origin_data_zjjg
 			this.$emit('giveup',false)
 		},
 		btnRefuseJD(){
@@ -368,23 +368,23 @@ export default {
 		jgpd(){
 			if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1&&window.baseConfig.versionType.indexOf("盐城") != -1){
 				//王剑峰20220408-002 增加校验：监管金额要大于等于贷款金额 目前只针对盐城
-				if(Number(this.data.zjjg.jgxx.cjjg)<Number(this.$parent.$parent.$children[4].$children[0].htnr.dkje.ycsjz)){
+				if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.$parent.$parent.$children[4].$children[0].htnr.dkje.ycsjz)){
 					this.$confirm('托管金额需大于等于贷款价格!',[
 						{
 							text:'知道了',
 							onPress:()=>{
-								this.data.zjjg.jgxx.cjjg=''
+								this.datainfo.zjjg.jgxx.cjjg=''
 							}
 						}
 					])
 				}
 			}else{
-				if(Number(this.data.zjjg.jgxx.cjjg)>Number(this.data.yd_ql.syq[0].cjjg)){
+				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
 					this.$confirm('托管金额不能大于成交价格!',[
 						{
 							text:'知道了',
 							onPress:()=>{
-								this.data.zjjg.jgxx.cjjg=''
+								this.datainfo.zjjg.jgxx.cjjg=''
 							}
 						}
 					])
@@ -412,82 +412,84 @@ export default {
 		},
 		
 		async ydDataFn(){
-			this.yd_gr_data =  this.data.yd_gr.filter(val=>{
+			this.yd_gr_data =  this.datainfo.yd_gr.filter(val=>{
 				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){
 					return val;
 				}
 			})
 		},
 		async jdDataFn(){
-			this.jd_gr_data =  this.data.jd_gr.filter(val=>{
-				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
+			this.jd_gr_data =  this.datainfo.jd_gr.filter(val=>{
+				if(val.grqch!=''&&val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
 					return val;
 				}
 			})
+			console.log(this.jd_gr_data)
 		},
 		yhChange(e){
-			console.log(e)
 			if(e){
 				this.jgyhData.forEach(val=>{
 					if(val.dwxh==e){
 						this.required = true;
-						this.data.zjjg.jgxx.dwxh=val.dwxh;
-						this.data.zjjg.jgxx.dwqch=val.dwqch;
+						this.datainfo.zjjg.jgxx.dwxh=val.dwxh;
+						this.datainfo.zjjg.jgxx.dwqch=val.dwqch;
 					}
 				})
 			}else{
 				this.required = false;
-				this.data.zjjg.jgxx = {};
-				this.data.zjjg.ydzhxx = {};
-				this.data.zjjg.jdzhxx = {};
+				this.datainfo.zjjg.jgxx = {};
+				this.datainfo.zjjg.ydzhxx = {};
+				this.datainfo.zjjg.jdzhxx = {};
 			}
 		},
 		ydChange(e){
 			if(e){
 				this.yd_gr_data.forEach(val=>{
 					if(val.grqch==e){
-						this.data.zjjg.ydzhxx.grqch=val.grqch;
-						this.data.zjjg.ydzhxx.zjhm=val.zjhm;
-						this.data.zjjg.ydzhxx.zjlb=val.zjlb;
-						this.data.zjjg.ydzhxx.grxh=val.grxh;
+						this.datainfo.zjjg.ydzhxx.grqch=val.grqch;
+						this.datainfo.zjjg.ydzhxx.zjhm=val.zjhm;
+						this.datainfo.zjjg.ydzhxx.zjlb=val.zjlb;
+						this.datainfo.zjjg.ydzhxx.grxh=val.grxh;
 					}
 				})
 			}else{
-				this.data.zjjg.ydzhxx.grqch='';
-				this.data.zjjg.ydzhxx.zjhm='';
-				this.data.zjjg.ydzhxx.zjlb='';
+				this.datainfo.zjjg.ydzhxx.grqch='';
+				this.datainfo.zjjg.ydzhxx.zjhm='';
+				this.datainfo.zjjg.ydzhxx.zjlb='';
 			}
 		},
 		jdChange(e){
-			if(e){
-				this.jd_gr_data.forEach(val=>{
-					if(val.grqch==e){
-						this.data.zjjg.jdzhxx.grqch=val.grqch;
-						this.data.zjjg.jdzhxx.zjhm=val.zjhm;
-						this.data.zjjg.jdzhxx.zjlb=val.zjlb;
-						this.data.zjjg.jdzhxx.grxh=val.grxh;
-					}
-				})
+			if(this.datainfo.zjjg&&this.datainfo.zjjg.jdzhxx&&this.datainfo.zjjg.jdzhxx.grqch){
+				if(e){
+					this.jd_gr_data.forEach(val=>{
+						if(val.grqch==e){
+							this.datainfo.zjjg.jdzhxx.grqch=val.grqch;
+							this.datainfo.zjjg.jdzhxx.zjhm=val.zjhm;
+							this.datainfo.zjjg.jdzhxx.zjlb=val.zjlb;
+							this.datainfo.zjjg.jdzhxx.grxh=val.grxh;
+						}
+					})
+				}else{
+					this.datainfo.zjjg.jdzhxx.grqch='';
+					this.datainfo.zjjg.jdzhxx.zjhm='';
+					this.datainfo.zjjg.jdzhxx.zjlb='';
+					this.datainfo.zjjg.jdzhxx.grxh='';
+				}
 			}else{
-				this.data.zjjg.jdzhxx.grqch='';
-				this.data.zjjg.jdzhxx.zjhm='';
-				this.data.zjjg.jdzhxx.zjlb='';
-				this.data.zjjg.jdzhxx.grxh='';
+				return false
 			}
+			
 		},
 		canEdit(gr,zd){
-			if(this.data.hd.hdmc=='申请'){
-				if(this.data.zjjg.jgzhmc){
-					return false
-				}
-                if(this.caneditinfo){
-                    return true
-                }else{
-                  return  false
-                }
-            }else{
-                return false
-            }
+			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
+				return false
+			}
+			if(this.caneditinfo){
+				return true
+			}else{
+				return  false
+			}
+            
 		},
 	
 	}

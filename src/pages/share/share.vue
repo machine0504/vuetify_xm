@@ -87,7 +87,9 @@ export default {
 			this.shareConfig = JSON.parse(this.$bit.session.getItem(this.$route.query.shareType));
 		}
 		try{
-            this.newsse()
+			if(this.versionType.indexOf('重庆')>=0){
+                this.newsse()
+			}
 		}catch(e){
 			console.log(e)
 		}

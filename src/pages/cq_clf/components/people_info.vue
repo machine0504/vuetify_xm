@@ -1,0 +1,97 @@
+<template>
+    <div>
+        <bit-title :title="'卖方信息'">
+        </bit-title>
+        <template v-for="(gr, index) in datainfo.yd_gr">
+            <template v-if="gr.qllb == '所有权'">
+                <div class="modules-content" :key="gr.zjhm+index+''">
+                    <v-card outlined>
+                        <v-card-text class="pa-1 pb-3 pt-1">
+                            <v-row class="pa-0 ma-0">
+                                <!-- 权利人 -->
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  :label="'姓名'"  v-model="gr.grqch"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled  auto-grow  label="证件名称" v-model="gr.zjlb" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input
+                                ></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                </div>
+            </template>
+        </template>
+        <bit-title :title="'买方信息'">
+        </bit-title>
+        <template v-for="(gr, index) in datainfo.jd_gr">
+            <template v-if="gr.qllb == '所有权'&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
+                <div class="modules-content" :key="'index_jd_gr' + index">
+                    <v-card outlined>
+                        <v-card-text class="pa-1 pb-3 pt-1">
+                            <v-row class="pa-0 ma-0">
+                                <!-- 权利人 -->
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  :label="'姓名'"  v-model="gr.grqch"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled  auto-grow  label="证件名称" v-model="gr.zjlb" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input
+                                ></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                </div>
+            </template>
+        </template>
+        <div class="bit-title">
+            <bit-title title="经办人信息"></bit-title>
+        </div>
+        <v-card outlined >
+            <v-card-text class="pa-1 pb-3 pt-1"  >
+                <v-row class="pa-0 ma-0"  >
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="企业名称" v-model='datainfo.zjr[0].dwqch'></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                        <bit-input disabled auto-grow label="企业信用代码" v-model='datainfo.zjr[0].dwxx.zjhm'></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="经办人姓名" v-model='datainfo.zjr[0].grqch'></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input   disabled auto-grow label="经办人身份证号码" v-model='datainfo.zjr[0].zjhm'></bit-input>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+        </v-card>
+    </div>
+</template>
+
+<script>
+export default {
+    name:'people_info',
+    props:{
+        datainfo: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+    },
+}
+</script>
+
+<style>
+
+</style>

@@ -134,7 +134,7 @@
 				<!-- 坐落 -->
 				<template v-slot:item.zl="{ item }">
 					
-					<template v-if="item.sjywmc.indexOf('预售许可')!=-1">
+					<template v-if="item.sjywmc.indexOf('预售许可')!=-1||item.sjywmc.indexOf('测绘成果备案')!=-1">
 						<span>{{item.zzl}}</span>
 					</template>
 					<template v-else-if="item.sjywmc.indexOf('存量房资金监管')!=-1">
