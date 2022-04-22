@@ -208,14 +208,20 @@
 							"zh1": this.newItems,
 						}]
 					}
+					if(this.newItems[0].zl == this.oldItems[0].zl && this.newItems[0].lh != this.oldItems[0].lh){
+						this.newItems[0].zl = this.oldItems[0].zl.replace(this.oldItems[0].lh,this.newItems[0].lh)
+					}
 					zyChange('zh1', postData).then(resp => {
 						if (resp && resp.zh1s && resp.zh1s.length>0) {
 							this.yw_obj = resp
 							this.ywbh = resp.ywbh
+							this.newItems = resp.zh1s[0].zh1
 							this.getZjlbFn();
 							let zh1s = resp.zh1s[0]
 							if(zh1s.zh1){
 								this.newItems[0].zxh = resp.zh1s[0].zh1[0].zxh
+								this.newItems[0].zddjdydm = this.newItems[0].zddjdydm.substr(0,19)
+								this.newItems[0].zhdjdydm = this.newItems[0].zhdjdydm.substr(0,24)
 							}
 						}
 						// 	this.ywbh = resp.ywbh

@@ -155,7 +155,7 @@
 						// 	return false
 						// }
 						if(obj.zl == this.oldItems[i].zl && obj.fh != this.oldItems[i].fh){
-							obj.zl = null
+							obj.zl = this.oldItems[i].zl.replace(this.oldItems[i].fh,this.newItems[i].fh)
 						}
 					}
 					
