@@ -149,6 +149,7 @@ export default {
            await this.$http.post('/qx/tree/getGrantMenus', {
               xtmc: this.$xtmc,
             }).then((res) => {
+              console.log(res)
                 if (e.dwinfo.dwlb === '住建/房管' || e.dwinfo.dwlb === '行政审批局' || e.dwinfo.dwlb === '资规局') {
                     this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
                     this.encapsulation(e,res)

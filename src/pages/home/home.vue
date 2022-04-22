@@ -8,7 +8,7 @@
 					<v-row>
 						<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in typeArray" :key="k" md="2" @click="item.fn">
 							<v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
-							<span class="icon-text">{{ item.name }}</span>
+							<span class="icon-text banjian">{{ item.name.indexOf('-查看')!=-1?item.name.split('-查看')[0]:item.name }}</span>
 						</v-col>
 						<!-- 交房即办证 -->
 						<template v-if="versionType.indexOf('铜陵') != -1 && $bit.isStaffFn() == '是'">
@@ -121,13 +121,13 @@
 						<template v-if="$bitconfig.showES()">
 							<v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow" @click="eslist">
 								<v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
-								<span class="icon-text banjian">{{ versionType.indexOf('盐城') != -1 ? '办件进度查询' : '办件查询' }}</span>
+								<span class="icon-text banjian">个人办件进度查询</span>
 							</v-col>
 						</template>
 						<template v-else>
 							<v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow" @click="mylist">
 								<v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
-								<span class="icon-text banjian">{{ versionType.indexOf('盐城') != -1 ? '办件进度查询' : '办件查询' }}</span>
+								<span class="icon-text banjian">个人办件进度查询</span>
 							</v-col>
 						</template>
 						<v-col
@@ -322,7 +322,8 @@ import {
 	showMenu4,
 	setting,
 	menuSorting,
-	menuNum
+	menuNum,
+	dwbjcx
 } from './func';
 export default {
 	components: {},
@@ -586,83 +587,119 @@ export default {
 				this.shzt = res[0].zt;
 			});
 			if (e.dwinfo !== undefined) {
-				if (e.dwinfo.dwlb === '住建/房管' || e.dwinfo.dwlb === '行政审批局') {
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
+					await this.$http.post('/qx/tree/getGrantMenus', {
 							xtmc: this.$xtmc
-						})
-						.then(res => {
+						}).then(res => {
+							let arrdata=[]
 							console.log(res);
-							this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							this.typeArray = showMenu1(this.typeArray, this.roles);
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '资规局') {
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							console.log(res);
-							this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							this.typeArray = showMenu2(this.typeArray, this.roles);
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '开发企业') {
-					//开发企业
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							//菜单+路由
-							console.log(res);
-							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							//临时显示图标
-							let menuarr;
-							if (this.versionType.indexOf('连云港') !== -1) {
-								//7.26 李祥要求开发企业只保留交房及办证
-								menuarr = [
-									'期房买卖抵(买卖)',
-									'期房买卖',
-									// "现房买卖",
-									// "现房买卖抵(买卖)",
-									'在建工程抵押',
-									'文档新建-填写',
-									'文档新建-反馈'
-								];
-							} else {
-								//9.28 重庆开发企业按照李祥要求展示
-								if (this.versionType.indexOf('重庆') != -1) {
-									menuarr = ['价格会商','价格再会商', '进度勘察', '项目管理', '业务签章-业务签章','模板上传', '预售方案', '单位新建-填写', '单位新建-反馈','个人新建-填写','个人新建-反馈'];
-								} else {
-									menuarr = ['期房买卖抵(买卖)', '期房买卖', '现房买卖', '现房买卖抵(买卖)', '在建工程抵押', '文档新建-填写', '文档新建-审核'];
-								}
+							if (e.dwinfo.dwlb === '住建/房管' || e.dwinfo.dwlb === '行政审批局') {
+										this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										this.typeArray = showMenu1(this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '资规局') {
+										this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										this.typeArray = showMenu2(this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '开发企业') {
+										//菜单+路由
+										this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										//临时显示图标
+										let menuarr;
+										if (this.versionType.indexOf('连云港') !== -1) {
+											//7.26 李祥要求开发企业只保留交房及办证
+											menuarr = [
+												'期房买卖抵(买卖)',
+												'期房买卖',
+												// "现房买卖",
+												// "现房买卖抵(买卖)",
+												'在建工程抵押',
+												'文档新建-填写',
+												'文档新建-反馈'
+											];
+										} else {
+											//9.28 重庆开发企业按照李祥要求展示
+											if (this.versionType.indexOf('重庆') != -1) {
+												menuarr = ['价格会商','价格再会商', '进度勘察', '项目管理', '业务签章-业务签章','模板上传', '预售方案', '单位新建-填写', '单位新建-反馈','个人新建-填写','个人新建-反馈'];
+											} else {
+												menuarr = ['期房买卖抵(买卖)', '期房买卖', '现房买卖', '现房买卖抵(买卖)', '在建工程抵押', '文档新建-填写', '文档新建-审核'];
+											}
+										}
+										this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '银行') {
+										this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										//临时显示图标
+										let menuarr = ['期房按揭', '期房买卖抵(买卖)', '存量房抵押', '存量房买卖抵(买卖)', '在建工程抵押', '文档新建-填写', '文档新建-审核'];
+										this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '权籍调查企业') {
+										this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
+										let arrdata = this.typeArray;
+										this.typeArray = showMenu3(this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '测绘企业') {
+										this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										this.typeArray = showMenu4(this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '法院') {
+										this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										//中文拼音排序
+										let menuarr = ['首次登记', '注销登记'];
+										this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '有房单位' || e.dwinfo.dwlb === '有房家庭') {
+										//菜单+路由
+										this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										//临时添加
+										let menuarr;
+										if (this.versionType.indexOf('北海') !== -1) {
+											menuarr = ['存量房转移（买卖）'];
+										}else if(this.versionType.indexOf('重庆') !== -1){
+											menuarr = ['单位新建-填写', '单位新建-反馈','存量房买卖抵(买卖)', '存量房转移（买卖）', ];
+										}else if(this.versionType.indexOf('连云港') !== -1){
+											//20220210 李祥通知 连云港 个人 不需要展示新购商品房(现房买卖)菜单
+											menuarr = ['存量房买卖抵(买卖)', '存量房转移（买卖）', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
+										}
+										else {
+											menuarr = ['存量房买卖抵(买卖)', '存量房转移（买卖）', '现房买卖抵(买卖)', '现房买卖', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
+										}
+										this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '经纪企业') {
+										//菜单+路由
+										this.typeArray = userRouter(res, e.grlb, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										//临时添加
+										let menuarr;
+										if (this.versionType.indexOf('北海') !== -1) {
+											menuarr = ['存量房转移（买卖）'];
+										}else if(this.versionType.indexOf('重庆') !== -1) {
+											menuarr = [ '存量房买卖抵(买卖)', '存量房转移（买卖）', '房源委托','房源发布','业务签章-业务签章']
+										}
+										else {
+											menuarr = ['期房买卖抵(买卖)', '期房买卖', '现房买卖', '现房买卖抵(买卖)', '存量房买卖抵(买卖)', '存量房转移（买卖）', '存量房抵押', '现房抵押'];
+										}
+										this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
+										this.$emit('homedata', testdata);
+							} else if (e.dwinfo.dwlb === '体验师') {
+										this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+										// //临时显示图标
+										let menuarr = ['卖抵期房', '买抵期房', '卖期房', '买期房', '卖抵现房', '买抵现房', '卖现房', '买现房', '转出抵存量房', '转入抵存量房', '转出存量房', '转入存量房'];
+										this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
+							} else if (e.dwinfo.dwlb === '房地产协会'){
+										//菜单+路由
+										this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+							} else if( e.dwinfo.dwlb === '保证企业'){
+										this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
 							}
-							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
+							else {
+										//菜单+路由
+										this.typeArray = menuRouter2(res, this.typeArray, this.shzt);
+										arrdata = this.typeArray;
+							}
+							//统一处理方法
 							//中文拼音排序
 							this.typeArray = spellRow(this.typeArray);
 							//菜单名称修改
@@ -671,7 +708,7 @@ export default {
 							//盐城菜单名称重排序
 							this.typeArray = menuSorting(this.typeArray);
 							arrdata = spellRow(arrdata);
-							if (this.versionType.indexOf('盐城') != -1) {
+							if (this.versionType.indexOf('盐城') != -1&&e.dwinfo.dwlb === '开发企业') {
 								// 盐城资金监管半路上车 8.20
 								arrdata.push({
 									fn: () => {
@@ -685,274 +722,12 @@ export default {
 							let testdata = [];
 							testdata = menuNum(arrdata);
 							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '银行') {
-					//银行
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							console.log(res);
-							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							//临时显示图标
-							let menuarr = ['期房按揭', '期房买卖抵(买卖)', '存量房抵押', '存量房买卖抵(买卖)', '在建工程抵押', '文档新建-填写', '文档新建-审核'];
-							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '权籍调查企业') {
-					//银行
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							this.typeArray = showMenu3(this.typeArray, this.roles);
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '测绘企业') {
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
-							this.typeArray = showMenu4(this.typeArray, this.roles);
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							let arrdata = this.typeArray;
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '法院') {
-					//法院
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							//中文拼音排序
-							let menuarr = ['首次登记', '注销登记'];
-							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '有房单位' || e.dwinfo.dwlb === '有房家庭') {
-					//有房单位/有房家庭
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							//菜单+路由
-							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							//临时添加
-							let menuarr;
-							if (this.versionType.indexOf('北海') !== -1) {
-								menuarr = ['存量房转移（买卖）'];
-							}else if(this.versionType.indexOf('重庆') !== -1){
-                                menuarr = ['单位新建-填写', '单位新建-反馈','存量房买卖抵(买卖)', '存量房转移（买卖）', ];
-							}else if(this.versionType.indexOf('连云港') !== -1){
-								//20220210 李祥通知 连云港 个人 不需要展示新购商品房(现房买卖)菜单
-								menuarr = ['存量房买卖抵(买卖)', '存量房转移（买卖）', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
+							let objdata=dwbjcx(arrdata)
+							if(objdata.name){
+								this.typeArray.push(objdata)
 							}
-							else {
-								menuarr = ['存量房买卖抵(买卖)', '存量房转移（买卖）', '现房买卖抵(买卖)', '现房买卖', e.dwinfo.dwlb === '有房家庭' ? '拆迁安置房办证' : ''];
-							}
-							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							this.typeArray = menuSorting(this.typeArray);
-							//连云港-将现房买卖移到现房买卖抵后面
-							// if (this.versionType.indexOf('连云港') != -1) {
-							// 	let newobj = null;
-							// 	let newarr = [];
-							// 	this.typeArray.forEach(v => {
-							// 		if (v.name === '新购商品房办证(全款)') {
-							// 			newobj = v;
-							// 		} else {
-							// 			newarr.push(v);
-							// 		}
-							// 	});
-							// 	newarr.push(newobj);
-							// 	this.typeArray = newarr;
-							// }
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '经纪企业') {
-					//经纪企业
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
+							console.log(5551223,this.typeArray)
 						})
-						.then(res => {
-							//菜单+路由
-							this.typeArray = userRouter(res, e.grlb, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							//临时添加
-							let menuarr;
-							if (this.versionType.indexOf('北海') !== -1) {
-								menuarr = ['存量房转移（买卖）'];
-							}else if(this.versionType.indexOf('重庆') !== -1) {
-								menuarr = [ '存量房买卖抵(买卖)', '存量房转移（买卖）', '房源委托','房源发布','业务签章-业务签章']
-							}
-							else {
-								menuarr = ['期房买卖抵(买卖)', '期房买卖', '现房买卖', '现房买卖抵(买卖)', '存量房买卖抵(买卖)', '存量房转移（买卖）', '存量房抵押', '现房抵押'];
-							}
-							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '体验师') {
-					//体验师
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							// //临时显示图标
-							let menuarr = ['卖抵期房', '买抵期房', '卖期房', '买期房', '卖抵现房', '买抵现房', '卖现房', '买现房', '转出抵存量房', '转入抵存量房', '转出存量房', '转入存量房'];
-							this.typeArray = showMenu(menuarr, this.typeArray, this.roles);
-							// //中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				} else if (e.dwinfo.dwlb === '房地产协会'){
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							//菜单+路由
-							this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-        
-		
-		        } else if( e.dwinfo.dwlb === '保证企业'){
-					//2022年3月7号  重庆李科  要求机构名称为保证企业
-                    await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							//菜单+路由
-							this.typeArray = menuRouter3(res, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-		}
-		else {
-					//其它
-					await this.$http
-						.post('/qx/tree/getGrantMenus', {
-							xtmc: this.$xtmc
-						})
-						.then(res => {
-							//菜单+路由
-							this.typeArray = menuRouter2(res, this.typeArray, this.shzt);
-							let arrdata = this.typeArray;
-							//中文拼音排序
-							this.typeArray = spellRow(this.typeArray);
-							//菜单名称修改
-							this.typeArray = setting(e.dwinfo.dwlb, this.typeArray);
-							arrdata = setting(e.dwinfo.dwlb, arrdata);
-							//盐城菜单名称重排序
-							this.typeArray = menuSorting(this.typeArray);
-							arrdata = spellRow(arrdata);
-							let testdata = [];
-							testdata = menuNum(arrdata);
-							this.$emit('homedata', testdata);
-						});
-				}
 			}
 		},
 		async useInitFn() {

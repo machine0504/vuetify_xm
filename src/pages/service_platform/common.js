@@ -8,7 +8,8 @@ export const BaoJi = {
             text: '互联网+一体化登陆',
             icon: require('./baoji/images/i1.png'),
             width: 36,
-            height: 36
+            height: 36,
+            // url:window.baseConfig.baseUrl.replace(/ii-ui/g,'ii/#/')
         },
         {
             bg: require('./baoji/images/m2.png'),

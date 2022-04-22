@@ -14,8 +14,11 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                             if (shzt === '已审核') {
                                 console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
                                 if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
-																	
-																}else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                                                        
+                                }else if(sunItem.hddyymxh.indexOf('list_history')!=-1){
+
+                                }
+                                else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                     if (sunItem.xtmc == '一体化') {
                                         sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                     }
@@ -226,7 +229,10 @@ function menuRouter3(res, typeArray, shzt) {
                         if (shzt === '已审核') {
                             if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
                             	
-                            }else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                            }else if(sunItem.hddyymxh.indexOf('list_history')!=-1){
+
+                            }
+                            else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                 if (sunItem.xtmc == '一体化') {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                 }
@@ -286,7 +292,10 @@ function userRouter(res, grlb, typeArray, shzt) {
                             let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
                             if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
                             	
-                            }else if (sunItem.llywmc.indexOf('现房') != -1) {
+                            }else if(sunItem.hddyymxh.indexOf('list_history')!=-1){
+
+                            }
+                            else if (sunItem.llywmc.indexOf('现房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给开发企业授权`
@@ -772,6 +781,19 @@ function setMenuName(){
         }
     }
 }
+//如若有单位办件查询 添加至首页
+function dwbjcx(res){
+    let jsonarr={}
+    res.forEach(v=>{
+        if(v.name.indexOf('单位办件进度查询')!=-1){
+            jsonarr=v
+        }
+    })
+    jsonarr.src=(function () {
+            return require("../../assets/worklist.svg")
+    }())
+    return jsonarr
+}
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting,menuNum
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu, showMenu1, showMenu2, showMenu3, showMenu4, setting,menuSorting,menuNum,dwbjcx
 }
