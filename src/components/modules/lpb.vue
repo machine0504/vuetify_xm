@@ -685,7 +685,7 @@ export default {
 		//获取房屋的信息和历史
 		async getHInfoAndHistoryFn(h){
 			await this.$loading.show();
-			await this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + h.hdjdydm,{bitload:false}),this.$http.post('/v2/business/getFwjyls',{hdjdydm:h.hdjdydm},{bitload:false})]).then(async res => {
+			await this.$http.all([this.$http.post('/v2/business/getTransactionInfo',{hdjdydm:h.hdjdydm,fbm:h.fbm} ),this.$http.post('/v2/business/getFwjyls',{hdjdydm:h.hdjdydm},{bitload:false})]).then(async res => {
 				await this.$loading.hide();
 				this.dialogInfoHistory.history = res[0].reverse();
 				this.dialogInfoHistory.xzqjl = res[1].xzq;

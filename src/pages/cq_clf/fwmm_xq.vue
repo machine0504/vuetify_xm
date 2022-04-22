@@ -263,7 +263,7 @@ export default {
 			this.btnType = {backFn:'否',btns:[]}
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 //需要电子签名签章的流程
-                if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
                     if(!this.qzIsBegin.isExist){
                         if(this.status=='1'){
                             this.btnType.btns.push({str: `下一步`,color: '#FF9652',
@@ -374,7 +374,6 @@ export default {
                                             })
                                         }},
                                     ])
-                                    
                                 }
                             })
                             this.btnType.btns.push({str: `分享签字二维码`,color: '#FF9652',
@@ -407,7 +406,7 @@ export default {
                         }
                     }
                 }
-                if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                if(this.grInfo.dwinfo.dwlb=='有房家庭' &&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'){
                     if(!this.qzIsBegin.isExist){
                         this.btnType.btns.push({str: `请等待经纪企业填写相关信息`,color: '#FF9652',fn:()=>{}})
                     }else{
@@ -433,11 +432,18 @@ export default {
 			if(this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
 				ydjd += '将登';
 			}
+
+            if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'){
+                sfkbj = 0
+                this.infoCanEdit = false
+                this.isEdit = false
+            }
 			if(!this.infoCanEdit){
 				sfkbj = 0
 			}
-            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+            if(this.qzIsBegin.isExist){
                 sfkbj = 0
+                this.infoCanEdit = false
                 this.isEdit = false
             }
             if(this.ywdy.hddy.hdwzh!='首活动'){
@@ -461,15 +467,10 @@ export default {
 		async newQianZi(callback){
              this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
                 if(this.qzIsBegin.isExist){
-                    this.infoCanEdit =  false
-                    this.isEdit = false
                     await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
 				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
 				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
                 }else{
-                    //为编辑状态添加兜底 
-                    this.infoCanEdit =  true
-                    this.isEdit = true
                     if(this.status!='1'&&this.status!='2'&&this.status!='3'&&this.status!='4'){
                         this.status = 1
                     }
@@ -513,7 +514,7 @@ export default {
             this.$loading.show()
             this.saveHtcol();//保存合同字段
             this.$api.saveData(this.modulesData).then(async res=>{
-                if(parseInt(this.status)+1<4){
+                if(parseInt(this.status)<4){
                     await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1})
                     this.status = (parseInt( this.status) + 1)+''
                 }

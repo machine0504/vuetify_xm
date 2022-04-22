@@ -697,6 +697,7 @@ export default {
     	this.$forceUpdate();
     },
 		clickFWXX(items2, index1, index2) {
+      console.log(items2)
 			if(this.isCheckMore&&items2.syq=='true'){
 				if(this.checkedArr.length>0){
 					let existIndex = this.checkedArr.findIndex(val => val.uuid === items2.uuid);
@@ -717,7 +718,7 @@ export default {
 				this.historyList = [];
 				this.showhistory = false;
 				this.$loading.show();
-				this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + items2.hdjdydm,{bitload:false}), this.$http.post("/businesslpb/getfwqyxx", { fbm: items2.fbm, hxh: items2.hxh, ...this.queryData },{bitload:false})]).then(async res => {
+				this.$http.all([this.$http.post('/v2/business/getTransactionInfo',{hdjdydm:items2.hdjdydm,fbm:items2.fbm} ), this.$http.post("/businesslpb/getfwqyxx", { fbm: items2.fbm, hxh: items2.hxh, ...this.queryData },{bitload:false})]).then(async res => {
 				  await this.$loading.hide();
 				  this.historyList = res[0];
 				  this.historyList.sort(this.arrSortHistory);
