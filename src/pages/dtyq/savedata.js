@@ -584,10 +584,8 @@ export let dateObj ={
          //当前的日期
         let nowDate =  newDe()
         let newdate = new Date(nowDate)
-        
         //验证的日期
         let valDa = new Date(date)
-    
         //先判断是否为补假日期  如果不是补假日期就判断是否为周六周天或者节假日
         if(bujia.indexOf(newDe(valDa))<0){
             if(valDa.getDay()==6||valDa.getDay()==0||fangjia.indexOf(newDe(valDa))>=0){
@@ -603,7 +601,7 @@ export let dateObj ={
                 let riqi = new Date(nowDate)
                 riqi.setDate(riqi.getDate()+i);
                 //如果两个日期之间存在一个补假的工作日  则判断可以选择
-                if(bujia.indexOf(newDe(valDa))>=0){
+                if(bujia.indexOf(newDe(riqi))>=0){
                     gongzuori = gongzuori + 1
                     break
                 //如果两个日期之间存在一个日期 不是周六周天以及放假日期
@@ -646,7 +644,7 @@ export function dataVa(date){
             let riqi = new Date(nowDate)
             riqi.setDate(riqi.getDate()+i);
             //如果两个日期之间存在一个补假的工作日  则判断可以选择
-            if(bujia.indexOf(newDe(valDa))>=0){
+            if(bujia.indexOf(newDe(riqi))>=0){
                 gongzuori = gongzuori + 1
                 break
             //如果两个日期之间存在一个日期 不是周六周天以及放假日期
