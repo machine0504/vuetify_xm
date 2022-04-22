@@ -140,7 +140,7 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'卖方开卡银行'"
+											:label="'买方开卡银行'"
 											v-model="datainfo.zjjg.jdzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
@@ -153,7 +153,7 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'卖方储蓄卡号'"
+											:label="'买方储蓄卡号'"
 											v-model="datainfo.zjjg.jdzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
