@@ -12,7 +12,13 @@
     <!-- 查询结果 -->
     <template>
       <div class="result-div mt-4 mt-md-8 mt-lg-10">
-        <v-treeview :items="listData" hoverable rounded></v-treeview>
+        <v-treeview :items="listData" hoverable rounded>
+          <template v-slot:prepend="{ item }">
+            <v-icon v-if="item.fjywdyxh" color="#1876d3">
+              mdi-brightness-1
+            </v-icon>
+          </template>
+        </v-treeview>
       </div>
     </template>
   </div>
@@ -49,15 +55,15 @@ export default {
       }).then(async res => {
         res.forEach(item => {
           item.name = item.hdmc
-          item.children = item.zjds.map(item => {
-            item.name = item.hdmc
-            return item
-          }).sort((a, b) => {
+          item.children = item.zjds.sort((a, b) => {
             if (a.fjywdyxh != b.fjywdyxh) {
               return a.fjywdyxh - b.fjywdyxh
             } else {
               return a.ywdyxh - b.ywdyxh
             }
+          }).map((item, index) => {
+            item.name = (index + 1) + '.' + item.hdmc
+            return item
           })
         })
         this.listData = res
