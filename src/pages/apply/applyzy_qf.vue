@@ -482,9 +482,12 @@ export default {
 							indexModulesData.hd.hdjdydmAbled = true;
 						}
 						//户列表增加拟售单价nsdj
-						if(this.paramData.nsdj){
-							indexModulesData.yd_f.zhlist[0].hlist[0].nsdj = this.paramData.nsdj;
-							console.log("增加拟售单价nsdj",this.paramData.nsdj)
+						if(data.nsdj){
+							indexModulesData.yd_f.zhlist[0].hlist[0].nsdj = data.nsdj;
+						}
+						//20220424户列表增加最低限价zdxj
+						if(data.zdxj){
+							indexModulesData.yd_f.zhlist[0].hlist[0].zdxj = data.zdxj;
 						}
 						
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
