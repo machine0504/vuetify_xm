@@ -152,7 +152,7 @@ let gr_arr = [
                     return require("../../assets/icon1.svg")
                 })(),
                 fn: () => {
-                    Vue.prototype.$bit.router.push('/unitregister')
+                    Vue.prototype.$bit.router.push('/ctt/res/ndw/list?ywdl=6518&ywxh=7643')
                  }
             }]
     },
