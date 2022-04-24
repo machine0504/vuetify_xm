@@ -280,6 +280,11 @@ export default {
                                         return false
                                     }
                                 }
+
+                                if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
+                                    this.$message.error('非单独所有时，买方至少应有两个人')
+                                    return false
+                                }
                                 
                                 //为添加的将登个人添加将登权利
                                 this.modulesData.jd_gr.forEach(item=>{

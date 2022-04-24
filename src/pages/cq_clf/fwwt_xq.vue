@@ -128,7 +128,7 @@
                 <v-card outlined >
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col @click='showHouse=true' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -159,18 +159,21 @@
         </div>
 
         <btn ref="btn" v-show='!showpdf' :btnType="btnType"></btn>
+
+        <house_dialog  :dialog='showHouse'  :data='saveObj.jd_f.zhlist[0].hlist[0]' @cancel='showHouse=false' ></house_dialog>
     </div>
 </template>
 
 <script>
 import axios from 'axios';
+ import house_dialog from './components/house_dialog.vue'
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
     name:'fywt_xq',
     components:{
-        btn,htyl
+        btn,htyl,house_dialog
     },
     async mounted(){
         if(this.versionType.indexOf('重庆')>=0){
@@ -231,6 +234,8 @@ export default {
             showpdf:false,
             ht:null,
             shareUrl:'',
+
+            showHouse:false,
         }
     },
     methods:{

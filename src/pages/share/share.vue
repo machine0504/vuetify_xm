@@ -107,9 +107,9 @@ export default {
 			let type = this.configsse()
 			let url  = ''
 			if(this.versionType.indexOf('测试')){
-                url = urltext.split('/ii-ui')[0] + `/message-push-prod/message/sse/connect/${type}/${this.shareConfig.config22}`
+                url = urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${type}/${this.shareConfig.config22}`
 			}else{
-                url = urltext.split('/ii-ui')[0] + `/message-push-test/message/sse/connect/${type}/${this.shareConfig.config22}`
+                url = urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${type}/${this.shareConfig.config22}`
 			}
 			this.sse = new EventSource(url)
 			this.sse.onopen = function (event) { // 与服务器连接成功回调

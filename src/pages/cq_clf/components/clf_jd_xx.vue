@@ -7,7 +7,7 @@
 					<bit-title :title="'录入买方信息(当前步骤:1/总步骤:5)'">
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
-							<template v-if="canEdit()">
+							<template v-if="caneditinfo&&datainfo.jd_gr[0].ql_gyqk!='单独所有'">
 								<v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 							</template>
 						</template>
@@ -18,10 +18,8 @@
 						<template v-if="gr.qllb == ywdy.hddy.hdczqllb&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
 							<div class="modules-content" :key="'index_jd_gr' + index">
 								<v-card outlined>
-									<div class="tool-btn-div" v-if="canEdit()">
-										<template v-if="canEdit()">
-											<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-										</template>	
+									<div class="tool-btn-div" v-if="caneditinfo&&jd_length>1">
+										<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 									</div>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -102,6 +100,7 @@
                                                         :items="tempSelectList.gyqk"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
+														@change="selectchange"
                                                         noDefault
                                                         >
                                                      </bit-select>
@@ -165,7 +164,18 @@ export default {
 		},
 	},
     watch:{
-		
+	    datainfo:{
+			handler(){
+				this.jd_length = 0
+                this.datainfo.jd_gr.forEach(item=>{
+					if(item.qllb==this.ywdy.hddy.hdczqllb){
+						this.jd_length = this.jd_length + 1
+					}
+				})
+			},
+			deep:true,
+			immediate:true,
+		},
 	},
 	data() {
 		return {
@@ -188,7 +198,8 @@ export default {
 			zjrModel:false,
 			
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-			externalDevices:null
+			externalDevices:null,
+			jd_length:0,
 		};
 	},
 	async created() {
@@ -248,7 +259,9 @@ export default {
             }	
 		},
 		
-	
+	    selectchange(){
+			 this.$forceUpdate();
+		},
 		//修改
 		canEdit(gr,zd){
 			
