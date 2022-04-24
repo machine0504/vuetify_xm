@@ -351,9 +351,10 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                     zjhm: dw.zjhm,
                                                     dz: dw.dz ? dw.dz : '',
                                                     dwxh: dw.dwxh,
-                                                    js:'经纪企业',
+                                                    js:dw.dwlb,
                                                     lxdh: dw.lxdh ? dw.lxdh : '',
-                                                    dwlb:"经纪企业"
+                                                   
+                                                    dwlb:dw.dwlb,
                                                 }
                                             }
                                             data.zjr.push(zjr)

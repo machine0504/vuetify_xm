@@ -321,10 +321,11 @@ export default {
 				this.hiddenLoadFn(true);
 				this.isLoad = true;
 				this.tabArr = [];
-				if(this.isXingTai){
-					this.$bit.kaiqiDianZi(this.ywbh)
-				}
+				
 				await this.getYwdyFn(async () => {
+					if(this.isXingTai){
+						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
+					}
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
 							await this.getRightHolderConfirmData(async ()=>{

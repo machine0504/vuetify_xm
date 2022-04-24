@@ -23,7 +23,7 @@
 										<bit-select
 											:disabled="!canEdit()"
 											:required="required"
-											label="托管银行" 
+											label="监管银行" 
 											v-model="datainfo.zjjg.jgxx.dwxh"
 											:items="jgyhData"
 											itemText="dwqch"
@@ -39,7 +39,7 @@
                                             :required="required"
                                             auto-grow 
                                             uppercase
-                                            label="托管金额" 
+                                            label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
                                             :rules="required?formRules.NOEmpty:[]"
@@ -49,7 +49,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号户名" 
+											label="监管账号户名" 
 											v-model="datainfo.zjjg.jgzhmc"
 											auto-grow
 										></bit-input>
@@ -57,7 +57,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号" 
+											label="监管账号" 
 											v-model="datainfo.zjjg.jgzzh"
 											auto-grow
 										></bit-input>
@@ -65,7 +65,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号余额" 
+											label="监管账号余额" 
 											v-model="datainfo.zjjg.zzhye"
 											auto-grow 
 											uppercase
@@ -99,17 +99,6 @@
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input
-											:disabled="!canEdit()"
-											:required="required"
-											auto-grow 
-											:label="'卖方开卡银行'"  
-											v-model="datainfo.zjjg.ydzhxx.khyh"
-											:rules="required?formRules.NOEmpty:[]"
-											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
-										></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -117,8 +106,21 @@
 											:label="'卖方储蓄卡号'"  
 											v-model="datainfo.zjjg.ydzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
+											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											:label="'卖方开卡银行'"  
+											v-model="datainfo.zjjg.ydzhxx.khyh"
+											:rules="required?formRules.NOEmpty:[]"
+											
+										></bit-input>
+									</v-col>
+									
 								</template>
 								<template v-if="jd_gr_data.length>0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -140,24 +142,26 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'买方开卡银行'"
-											v-model="datainfo.zjjg.jdzhxx.khyh"
+											:label="'买方储蓄卡号'"
+											v-model="datainfo.zjjg.jdzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
-											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
-										>
-										</bit-input>
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'买方储蓄卡号'"
-											v-model="datainfo.zjjg.jdzhxx.yhzh"
+											:label="'买方开卡银行'"
+											v-model="datainfo.zjjg.jdzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
-										></bit-input>
+											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+											
+										>
+										</bit-input>
 									</v-col>
+									
 								</template>	
 							</v-row>
 						</v-card-text>

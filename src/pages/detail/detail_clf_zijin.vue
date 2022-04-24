@@ -222,7 +222,7 @@
                                     dense
                                     chips
                                     no-data-text='搜索不到相关数据'
-                                    label="托管银行：" 
+                                    label="监管银行：" 
                                     :disabled='!canEdit'
                                     v-model="data.zjjg.jgxx.dwqch"
                                 ></v-autocomplete>
@@ -242,7 +242,7 @@
                                 :disabled='!canEdit'
                                 auto-grow 
                                 uppercase
-                                label="托管金额" 
+                                label="监管金额" 
                                 suffix="元"
                                 v-model="data.zjjg.jgxx.cjjg"
                             ></bit-input>
@@ -250,7 +250,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     disabled
-                                    label="托管子账号户名" 
+                                    label="监管账号户名" 
                                     v-model="data.zjjg.jgzhmc"
                                     auto-grow
                                 ></bit-input>
@@ -258,7 +258,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     disabled
-                                    label="托管子账号" 
+                                    label="监管账号" 
                                     v-model="data.zjjg.jgzzh"
                                     auto-grow
                                 ></bit-input>
@@ -266,7 +266,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     disabled
-                                    label="托管子账号余额" 
+                                    label="监管账号余额" 
                                     v-model="data.zjjg.zzhye"
                                     auto-grow 
                                     uppercase
@@ -292,6 +292,13 @@
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    :disabled='!canEdit'
+                                    label='卖方银行卡号'
+                                    v-model="data.zjjg.ydzhxx.yhzh"
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                  <v-autocomplete
                                     :disabled='!canEdit'
                                     label='卖方开户银行:'
@@ -304,18 +311,19 @@
                                     persistent-hint
                                 ></v-autocomplete>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    :disabled='!canEdit'
-                                    label='卖方银行卡号'
-                                    v-model="data.zjjg.ydzhxx.yhzh"
-                                ></bit-input>
-                            </v-col>
+                            
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
                                     label='买方开户名称'
                                     v-model="data.zjjg.jdzhxx.grqch"
+                                ></bit-input>
+                            </v-col>
+                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input
+                                    :disabled='!canEdit'
+                                    label='买方银行卡号'
+                                    v-model="data.zjjg.jdzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -338,13 +346,7 @@
                                     :message="'此结算账户用于买方向监管账户划付监管资金，以及监管中止或撤销时接收回退的监管资金'"
                                 ></bit-input> -->
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    :disabled='!canEdit'
-                                    label='买方银行卡号'
-                                    v-model="data.zjjg.jdzhxx.yhzh"
-                                ></bit-input>
-                            </v-col>
+                           
                         </v-row>
                     </v-card-text>
                     </v-card>
@@ -730,6 +732,7 @@ export default {
         //确认结算
         jiesuanpost(){
             this.$loading.show()
+            //校验是否完成过户
             http_no_response.get(`/validate/${this.ywbh}/${this.qzh}`).then(res=>{
                 if(res.data.data){
                     this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(rest=>{

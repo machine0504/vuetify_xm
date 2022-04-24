@@ -2106,10 +2106,10 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 									resolve( '1' )
 								}
-								// else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
-								// 	resolve( '1' )
-								// }
-								 else {
+								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+									resolve( '1' )
+								}
+								else {
 									Vue.prototype.$signature( {
 										ywbh: ywbh,
 										hddy: hddy
@@ -2187,9 +2187,9 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 							resolve( '1' )
 						} 
-						// else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
-						// 	resolve( '1' )
-						// } 
+						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+							resolve( '1' )
+						} 
 						else {
 							Vue.prototype.$signature( {
 								ywbh: ywbh,
@@ -3785,12 +3785,11 @@ const isScanBegin = ()=>{
         return false
 	}
 }
-const kaiqiDianZi = ( ywbha, callback ) => {
-
+const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 	Vue.prototype.$loading.show( )
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 ||
 		window.baseConfig.versionType.indexOf( '重庆' ) != -1
-		//||window.baseConfig.versionType.indexOf( '邢台' ) != -1
+		||window.baseConfig.versionType.indexOf( '邢台' ) != -1
 	) {
 		Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 			ywbh: ywbha
@@ -3802,7 +3801,7 @@ const kaiqiDianZi = ( ywbha, callback ) => {
 					callback( )
 				}
 			} else {
-				if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 || window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
+				if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1  ) {
 					Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 						ywbh: ywbha,
 						ywsfxyqz: '是'
@@ -3812,7 +3811,22 @@ const kaiqiDianZi = ( ywbha, callback ) => {
 							callback( )
 						}
 					} )
-				} else {
+				} else if( window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+                    if(ywdy&&ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1){
+						Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
+							ywbh: ywbha,
+							ywsfxyqz: '是'
+						} ).then( res1 => {
+							Vue.prototype.$loading.hide( )
+							if ( callback ) {
+								callback( )
+							}
+						} )
+					}else{
+						callback( )
+					}
+				}
+				else {
 					Vue.prototype.$loading.hide( )
 					Vue.prototype.$confirm( '是否启用电子签名/签章?', [ {
 							text: '否',
