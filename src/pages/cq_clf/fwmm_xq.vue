@@ -216,9 +216,12 @@ export default {
             zjjgIsCreate:{},
             tab:null,
             isEdit:true,
+
+            //校验
         }
     },
     methods:{
+       
         //获取业务定义数组
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })

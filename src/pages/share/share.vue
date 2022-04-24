@@ -113,7 +113,7 @@ export default {
 			}
 			this.sse = new EventSource(url)
 			this.sse.onopen = function (event) { // 与服务器连接成功回调
-			    console.log('成功与服务器连接')
+			    console.log(event)
 			}
 			this.sse.onerror = function (error) { // 监听错误
 			    console.log(error)
