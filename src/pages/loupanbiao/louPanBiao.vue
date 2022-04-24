@@ -256,6 +256,14 @@
                     {{itemsFWXX.nsdj}}元/㎡
                   </v-col>
                 </v-row>
+				<v-row v-if="zdxjIsappear" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+				  <v-col cols="5" class="text-left">
+				    最低限价：
+				  </v-col>
+				  <v-col cols="7" class="text-right">
+				    {{itemsFWXX.zdxj}}元/㎡
+				  </v-col>
+				</v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                   <v-col cols="5" class="text-left">
                     房屋坐落：
@@ -340,8 +348,10 @@ export default {
         syq: null,
         xzq: null,
         nsdj: null,
+		zdxj: null,
       },
       nsdjIsappear: false,
+	  zdxjIsappear: false,
       dialogm1: '',
       dialogFWXX: false,
       fwqyxxData: {
@@ -722,14 +732,17 @@ export default {
 				  await this.$loading.hide();
 				  this.historyList = res[0];
 				  this.historyList.sort(this.arrSortHistory);
-				
+				  console.log('最低限价res=========',res);
 				  this.fwqyxxData = res[1];
 				  this.dialogFWXX = true;
 				  this.itemsFWXX = items2;
-				  if (res.nsdj) {
+				  if (res[1].nsdj) {
 				    this.nsdjIsappear = true;
-				    this.itemsFWXX.nsdj = res.nsdj;
-				    console.log("拟售单价2", this.itemsFWXX.nsdj);
+				    this.itemsFWXX.nsdj = res[1].nsdj;
+				  }
+				  if (res[1].zdxj) {
+				    this.zdxjIsappear = true;
+				    this.itemsFWXX.zdxj = res[1].zdxj;
 				  }
 				})
 			}  

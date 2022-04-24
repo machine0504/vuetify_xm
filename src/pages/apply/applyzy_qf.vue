@@ -1901,7 +1901,7 @@ export default {
 						this.hiddenLoadFn(false);
 						//2022-03-08 邢台电子签名签章调用
 						if(this.isXingTai){
-                            this.$bit.kaiqiDianZi(this.ywbh)
+                            this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
 						}
 						await this.$loading.hide();
 						this.firstLoad = false;

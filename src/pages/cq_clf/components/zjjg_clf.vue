@@ -104,8 +104,11 @@
 											:required="required"
 											auto-grow 
 											:label="'卖方储蓄卡号'"  
+					                        :rules="sellerRulers"
 											v-model="datainfo.zjjg.ydzhxx.yhzh"
-											:rules="required?formRules.NOEmpty:[]"
+											:loading='!loading_seller'
+											@blur="validataSellerFn"
+											color="success"
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
@@ -117,7 +120,6 @@
 											:label="'卖方开卡银行'"  
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
-											
 										></bit-input>
 									</v-col>
 									
@@ -298,6 +300,13 @@ export default {
 			cordova:true,
 			versionType: window.baseConfig.versionType,  
 			grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+
+			loading_seller:true,
+			loding_Buyers:true,
+            
+			selle_ruler:true,
+			sellerRulers:[v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',v=>this.selle_ruler ]
+
 		};
 	},
 	async created() {
@@ -328,10 +337,35 @@ export default {
 		await this.jdDataFn();
 	},
 	methods: {
+		//校验资金监管账号信息
+        validataSellerFn(e){
+			//校验卖方账号信息
+            this.selle_ruler = false
+			console.log(e)
+			let obj = {
+                ckrxm:this.datainfo.zjjg.ydzhxx.grqch,
+				ckrsfzhm:'',
+				khyh:this.datainfo.zjjg.ydzhxx.khyh,
+				yhzh:this.datainfo.zjjg.ydzhxx.yhzh
+			}
+			this.datainfo.yd_gr.forEach(item=>{
+				if(item.qllb=='所有权'&&item.grqch==this.datainfo.zjjg.ydzhxx.grqch){
+                    obj.ckrsfzhm=item.zjhm
+				}
+			})
+			
+			
+            // this.$http.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+			// 	this.loading_seller = true
+			// })
+        
+            
+        },
 		//radio选择值
 		selectType(e){
 			if(e=='自愿接受资金托管'){
 				this.zjjgxz=true
+				this.datainfo.zjjg= JSON.parse(JSON.stringify(this.origin_data_zjjg)) 
 				this.$emit('giveup',false)
 			}
 			else if(e=='自愿放弃资金托管'){
@@ -354,9 +388,10 @@ export default {
 			this.$router.push(allUrl) 
 		},
 		btnRefuse(){
+			//放弃之后将jgxx置空防止保存到后台
 			this.zjjgxz=false
 			this.dialog=false
-			this.datainfo.zjjg=this.origin_data_zjjg
+			this.datainfo.zjjg.jgxx = {}
 			this.$emit('giveup',false)
 		},
 		btnRefuseJD(){
@@ -414,7 +449,6 @@ export default {
 		validate() {
 			return this.$refs.form_zjjg.validate();
 		},
-		
 		async ydDataFn(){
 			this.yd_gr_data =  this.datainfo.yd_gr.filter(val=>{
 				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){

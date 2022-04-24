@@ -15,6 +15,9 @@
          <v-tab  :value='2'>
 					<span>楼盘表</span>
 				</v-tab>
+        <!-- <v-tab  :value='3'>
+					<span>幢</span>
+				</v-tab> -->
          <v-tab  :value='3'>
 					<span>附件资料</span>
 				</v-tab>
@@ -109,12 +112,43 @@
 						</v-card>
 					</div>
            
-           <div class='tab-contenttwo' v-if="tab==2">
+          <div class='tab-contenttwo' v-if="tab==2">
              <v-row class="pa-0 ma-0" v-for='(item,i) in zhlist' :key="i+'loupan'">
 								<lpb type="read" :data="$bit.housesGroupFn(item.hlist)" tip="点击房号可查看详细" :tipzd="tipzd"></lpb>
 							</v-row>
-           </div>
-
+          </div>
+          <!-- <div class='tab-content' v-if="tab==3">
+						<v-card outlined v-for='zh in submitInfo.jd_f.zhlist' :key='zh.zhdjdydm'>
+					      <v-card-text class="pa-1 pb-3 pt-1">
+                  <v-row class="pa-0 ma-0">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input 
+                      disabled 
+                      auto-grow 
+                      label="区县" 
+                      v-model="zh.qx"
+                    ></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input 
+                      disabled 
+                      auto-grow 
+                      label="小区/院号" 
+                      v-model="zh.lh"
+                    ></bit-input>
+                      </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input 
+                      disabled 
+                      auto-grow 
+                      label="开发企业证件种类" 
+                      v-model="kaifaqiye.zjlb"
+                    ></bit-input>
+                    </v-col>
+                  </v-row>
+							</v-card-text>
+						</v-card>
+					</div> -->
           <div class='content' v-if="tab==3">
 						 <div class='info-box-item' v-for='(scwj,index) in wjxh' :key="index+'scwj'">
 							<div class='info-title'><span></span>已上传测绘数据</div>
@@ -127,6 +161,8 @@
               </div>
               <up-load :ywbh="ywbht" :zjlbData="zjlbData" :sfzupload="false"></up-load>
 					</div>	
+
+          
         </div>
         <div class='bottom-button'>
 		  	  <div v-if='ywxh==15761'>

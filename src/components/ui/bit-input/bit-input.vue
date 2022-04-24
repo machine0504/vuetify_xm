@@ -36,6 +36,7 @@
 			:maxlength="maxlength"
 			:type="type"
 			:data-cy="label=='业务编号'?'cy_ywbh':'ywbh'"
+			:loading='loading'
 		>
 			<template slot="append">
 				<slot name="bitappend"></slot>	
@@ -181,6 +182,10 @@ export default {
 		message:{
 			type: String,
 			default:''
+		},
+		loading:{
+			type: Boolean,
+			default: false
 		},
 		
 	},
