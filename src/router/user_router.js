@@ -148,4 +148,10 @@ export default [{
   name: 'qc_face',
   component: () => import('../pages/qzsign/qc_face')
 },
+//期房买卖合同注销退款
+{
+  path:'/refund',
+  name:'refund',
+  component: () => import('../pages/pay/refund')
+}
 ]
