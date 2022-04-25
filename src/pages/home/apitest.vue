@@ -13,6 +13,7 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test7">alert定位2</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test8">人脸测试2</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test9">人脸测试3</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test10">测试4</v-btn>
   </v-container>
 </template>
 <script>
@@ -425,6 +426,12 @@ export default {
 			// await this.$popPanel( '人脸识别未通过,补录现场照后可继续！', (res) => {
 			// 	alert(15555+JSON.stringify(res))
 			// } )
+		},
+		async test10(){
+			await this.$bit.inputDataPopFn([{text:'合同号',value:'JYYWZMHM',type:'input'}],{llywmc: "商品期房转移：网签资管备案|收款|预告登记新建"}).then(res=>{
+				console.log(res)
+			})
+			console.log(2222)
 		}
   },
 };

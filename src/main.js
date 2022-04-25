@@ -67,6 +67,10 @@ Vue.prototype.$bridge = Bridge
 import confirm from './components/confirm/index'
 Vue.use(confirm)
 
+//引入inputDialog组件
+import inputDialog from './components/inputDialog/index'
+Vue.use(inputDialog)
+
 //引入popPanel组件
 import popPanel from './components/popPanel/index'
 Vue.use(popPanel)

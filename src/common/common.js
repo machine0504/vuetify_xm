@@ -2531,10 +2531,10 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			modulesData.ywbh = ywbh;
 			if ( modulesData.jd_ql && modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' ) {
 				modulesData.jd_ql.syq.forEach( val => {
-					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].cjjg:'');
-					val.pgjg = val.pgjg ? val.pgjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].pgjg:'');
-					val.htsxrq = val.htsxrq ? val.htsxrq : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].htsxrq:'')
-					val.sm = val.sm ? val.sm : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].sm:'')
+					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].cjjg:'');
+					val.pgjg = val.pgjg ? val.pgjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].pgjg:'');
+					val.htsxrq = val.htsxrq ? val.htsxrq : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].htsxrq:'')
+					val.sm = val.sm ? val.sm : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].sm:'')
 				} )
 			}
 			//限制  现在支持将登一个人
@@ -4111,6 +4111,23 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 }
 	 })
  }
+ 
+ //20220425
+ //延安，马鞍山期房买卖/期房买卖抵，需要手动录入合同号
+ const inputDataPopFn = async (inputConfig,hddy,config)=>{
+	 console.log(inputConfig,hddy,config)
+	 let dqArr = ['延安'];
+	 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
+	 return new Promise((resolve, reject)=>{
+		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc==='商品期房转移：网签资管备案|收款|预告登记新建'){
+			 Vue.prototype.$inputDialog(inputConfig).then(res=>{
+				 console.log(res)
+			 })
+		 }else{
+			 resolve({});
+		 }
+	 })
+ }
 
 
 export default {
@@ -4187,5 +4204,6 @@ export default {
 	isScanBegin,
 	sqzxrValidateFn,
 	returnArrStringFn,
-	zjjgComFn
+	zjjgComFn,
+	inputDataPopFn
 }
