@@ -54,16 +54,6 @@ let company_arr = [
                 fn: () => { }
             },
             {
-                name: '权限管理',
-                show:false,
-                src: (function () {
-                    return require("../../assets/icon1.svg")
-                })(),
-                fn: () => {
-                    Vue.prototype.$bit.router.push('/user/myunit')
-                 }
-            },
-            {
                 name: '模板下载',
                 show:false,
                 src: (function () {
@@ -73,7 +63,7 @@ let company_arr = [
             }]
     },
     {
-        name: '综合查询',
+        name: '综合事项',
         data: [{
             name: '我的业务', 
             show:true,
@@ -89,16 +79,21 @@ let company_arr = [
             }
         }, {
             name: '业务统计', 
-            show:true,
+            show:false,
             src: (function () {
                 return require("../../assets/办件查询.svg")
             })(), 
-            fn: () => { 
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
-            }
-        }]
+            fn: () => { }
+        },{
+                name: '成员管理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/办件查询.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$bit.router.push('/user/myunit')
+                 }
+            }]
     }
 ]
 //2.个人
@@ -157,12 +152,12 @@ let gr_arr = [
                     return require("../../assets/icon1.svg")
                 })(),
                 fn: () => {
-                    Vue.prototype.$bit.router.push('/unitregister')
+                    Vue.prototype.$bit.router.push('/ctt/res/ndw/list?ywdl=6518&ywxh=7643')
                  }
             }]
     },
     {
-        name: '综合查询',
+        name: '综合事项',
         data: [{
             name: '我的业务', 
             show:true,
@@ -257,20 +252,10 @@ let zj_arr = [
                         text:'知道了'
                     }])
                 }
-            },
-            {
-                name: '权限管理',
-                show:false,
-                src: (function () {
-                    return require("../../assets/icon1.svg")
-                })(),
-                fn: () => {
-                    Vue.prototype.$bit.router.push('/user/myunit')
-                 }
             }]
     },
     {
-        name: '综合查询',
+        name: '综合事项',
         data: [{
             name: '我的业务', 
             show:true,
@@ -286,15 +271,20 @@ let zj_arr = [
             }
         }, {
             name: '业务统计', 
-            show:true,
+            show:false,
             src: (function () {
                 return require("../../assets/办件查询.svg")
             })(), 
-            fn: () => { 
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
-            }
+            fn: () => { }
+        },{
+            name: '成员管理',
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(),
+            fn: () => {
+                Vue.prototype.$bit.router.push('/user/myunit')
+             }
         }]
     }
 ]
@@ -440,30 +430,18 @@ let zhuj_arr = [
         }]
     },
     {
-        name: '综合业务办理',
+        name: '综合事项办理',
         data: [{
-            name: '单位审批', 
+            name: '单位审核', 
             show:false,
             src: (function () {
                 return require("../../assets/icon1.svg")
             })(), 
             fn: () => { }
-        },
-        {
-            name: '权限管理', 
-            show:true,
-            src: (function () {
-                return require("../../assets/icon1.svg")
-            })(), 
-            fn: () => { 
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
-            }
         }]
     },
     {
-        name: '综合业务查询',
+        name: '综合事项查询',
         data: [{
             name: '我的业务', 
             show:true,
@@ -480,14 +458,19 @@ let zhuj_arr = [
         },
         {
             name: '业务统计', 
-            show:true,
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { }
+        },{
+            name: '成员管理', 
+            show:false,
             src: (function () {
                 return require("../../assets/办件查询.svg")
             })(), 
             fn: () => { 
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
+                Vue.prototype.$bit.router.push('/user/myunit')
             }
         }]
     }
@@ -536,20 +519,10 @@ let db_arr = [
                         text:'知道了'
                     }])
                 }
-            },
-            {
-                name: '权限管理',
-                show:false,
-                src: (function () {
-                    return require("../../assets/icon1.svg")
-                })(),
-                fn: () => {
-                    Vue.prototype.$bit.router.push('/user/myunit')
-                 }
             }]
     },
     {
-        name: '综合查询',
+        name: '综合事项',
         data: [{
             name: '我的业务', 
             show:true,
@@ -565,26 +538,195 @@ let db_arr = [
             }
         }, {
             name: '业务统计', 
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { }
+        },{
+            name: '成员管理',
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(),
+            fn: () => {
+                Vue.prototype.$bit.router.push('/user/myunit')
+             }
+        }]
+    }
+]
+//6.保证企业
+let bz_arr = [
+    {
+        name: '业务办理',
+        data: [
+            {
+                name: '按揭买卖',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '全款买卖',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '结算初核',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                 }
+            },
+            {
+                name: '结算复核',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                 }
+            },
+            {
+                name: '资金校验',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { 
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                }
+            }]
+    },
+    {
+        name: '综合事项',
+        data: [{
+            name: '我的业务', 
             show:true,
             src: (function () {
                 return require("../../assets/办件查询.svg")
             })(), 
             fn: () => { 
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
+                if(Vue.prototype.$bitconfig.showES()){
+                    Vue.prototype.$bit.router.push('/list_history')
+                }else{
+                    Vue.prototype.$bit.router.push('/list_lsjl')
+                }
             }
+        }, {
+            name: '业务统计', 
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { }
+        },{
+            name: '成员管理',
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(),
+            fn: () => {
+                Vue.prototype.$bit.router.push('/user/myunit')
+             }
         }]
     }
 ]
-//6.其它暂未归类的单位
+//7.房地产协会
+let fdcxh_arr = [
+    {
+        name: '业务办理',
+        data: [
+            {
+                name: '价格会商-二审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格会商-归档',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格再会商-一审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },
+            {
+                name: '价格再会商-归档',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            }]
+    },
+    {
+        name: '综合事项',
+        data: [{
+            name: '我的业务', 
+            show:true,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                if(Vue.prototype.$bitconfig.showES()){
+                    Vue.prototype.$bit.router.push('/list_history')
+                }else{
+                    Vue.prototype.$bit.router.push('/list_lsjl')
+                }
+            }
+        }, {
+            name: '业务统计', 
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { }
+        },{
+            name: '成员管理',
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(),
+            fn: () => {
+                Vue.prototype.$bit.router.push('/user/myunit')
+             }
+        }]
+    }
+]
+//8.其它暂未归类的单位
 let qt_qrr = [
     {
         name: '业务办理',
         data: []
     },
     {
-        name: '综合查询',
+        name: '综合事项',
         data: [
             {
                 name: '我的业务', 
@@ -616,7 +758,10 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         fn: () => {
                             if (shzt === '已审核') {
                                 console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
-                                if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                if(sunItem.hddyymxh.indexOf('list_history')!=-1){
+
+                                }
+                                else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                     if (sunItem.xtmc == '一体化') {
                                         sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                     }
@@ -825,7 +970,10 @@ function menuRouter3(res, typeArray, shzt) {
                     // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
-                            if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                            if(sunItem.hddyymxh.indexOf('list_history')!=-1){
+
+                            }
+                            else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                 if (sunItem.xtmc == '一体化') {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                 }
@@ -885,7 +1033,10 @@ function userRouter(res, grlb, typeArray, shzt) {
                             
                             console.log(sunItem.llywmc.indexOf('房源发布'))
                             let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
-                            if (sunItem.llywmc.indexOf('现房') != -1) {
+                            if(sunItem.hddyymxh.indexOf('list_history')!=-1){
+
+                            }
+                            else if (sunItem.llywmc.indexOf('现房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给开发企业授权`
@@ -926,7 +1077,8 @@ function userRouter(res, grlb, typeArray, shzt) {
                                                     zjhm: dw.zjhm,
                                                     dz: dw.dz ? dw.dz : '',
                                                     dwxh: dw.dwxh,
-                                                    js:'经纪企业',
+                                                    dwlb:dw.dwlb,
+                                                    js:dw.dwlb,
                                                     lxdh: dw.lxdh ? dw.lxdh : '',
                                                 }
                                             }
@@ -1062,13 +1214,21 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('单位办件进度查询')!=-1){
+                company_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('业务统计')!=-1){
+                        company_arr[1].data[k]=v
+                        company_arr[1].data[k].name='业务统计'
+                    }
+                })
+            }
         })
         //不为普通成员
         if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
             //保留权限管理菜单
-            company_arr[0].data.forEach((v,i)=>{
-                if(v.name=='权限管理'){
-                    company_arr[0].data[i].show=true
+            company_arr[1].data.forEach((v,i)=>{
+                if(v.name=='成员管理'){
+                    company_arr[1].data[i].show=true
                 }
             })
         }
@@ -1186,13 +1346,21 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('单位办件进度查询')!=-1){
+                zj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('业务统计')!=-1){
+                        zj_arr[1].data[k]=v
+                        zj_arr[1].data[k].name='业务统计'
+                    }
+                })
+            }
         })
         //不为普通成员
         if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
             //保留权限管理菜单
-            zj_arr[0].data.forEach((v,i)=>{
-                if(v.name=='权限管理'){
-                    zj_arr[0].data[i].show=true
+            zj_arr[1].data.forEach((v,i)=>{
+                if(v.name=='成员管理'){
+                    zj_arr[1].data[i].show=true
                 }
             })
         }
@@ -1299,9 +1467,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name.indexOf('单位新建-审核')!=-1){
                 zhuj_arr[2].data.forEach((m,k)=>{
-                    if(m.name.indexOf('单位审批')!=-1){
+                    if(m.name.indexOf('单位审核')!=-1){
                         zhuj_arr[2].data[k]=v
-                        zhuj_arr[2].data[k].name='单位审批'
+                        zhuj_arr[2].data[k].name='单位审核'
                     }
                 })
             }
@@ -1313,13 +1481,21 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('单位办件进度查询')!=-1){
+                zhuj_arr[3].data.forEach((m,k)=>{
+                    if(m.name.indexOf('业务统计')!=-1){
+                        zhuj_arr[3].data[k]=v
+                        zhuj_arr[3].data[k].name='业务统计'
+                    }
+                })
+            }
         })
         //不为普通成员
         if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
             //保留权限管理菜单
-            zhuj_arr[2].data.forEach((v,i)=>{
-                if(v.name=='权限管理'){
-                    zhuj_arr[2].data[i].show=true
+            zhuj_arr[3].data.forEach((v,i)=>{
+                if(v.name=='成员管理'){
+                    zhuj_arr[3].data[i].show=true
                 }
             })
         }
@@ -1342,17 +1518,111 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('单位办件进度查询')!=-1){
+                company_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('业务统计')!=-1){
+                        company_arr[1].data[k]=v
+                        company_arr[1].data[k].name='业务统计'
+                    }
+                })
+            }
         })
         //不为普通成员
         if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
             //保留权限管理菜单
-            db_arr[0].data.forEach((v,i)=>{
-                if(v.name=='权限管理'){
-                    db_arr[0].data[i].show=true
+            db_arr[1].data.forEach((v,i)=>{
+                if(v.name=='成员管理'){
+                    db_arr[1].data[i].show=true
                 }
             })
         }
         return db_arr
+    }else if(dwlb.indexOf('保证企业')!=-1){
+        typeArray.forEach(v=>{
+            if(v.name=='存量房买卖抵(买卖)'){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('按揭买卖')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='按揭买卖'
+                    }
+                })
+            }
+            if(v.name=='存量房转移（买卖）'){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('全款买卖')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='全款买卖'
+                    }
+                })
+            }
+            if(v.name.indexOf('单位办件进度查询')!=-1){
+                bz_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('业务统计')!=-1){
+                        bz_arr[1].data[k]=v
+                        bz_arr[1].data[k].name='业务统计'
+                    }
+                })
+            }
+        })
+        //不为普通成员
+        if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
+            //保留权限管理菜单
+            bz_arr[1].data.forEach((v,i)=>{
+                if(v.name=='成员管理'){
+                    bz_arr[1].data[i].show=true
+                }
+            })
+        }
+        return bz_arr
+    }else if(dwlb.indexOf('房地产协会')!=-1){
+        typeArray.forEach(v=>{
+            if(v.name=='价格会商-二审'){
+                fdcxh_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格会商-二审')!=-1){
+                        fdcxh_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='价格会商-归档'){
+                fdcxh_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格会商-归档')!=-1){
+                        fdcxh_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='价格再会商-一审'){
+                fdcxh_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格再会商-一审')!=-1){
+                        fdcxh_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name=='价格再会商-归档'){
+                fdcxh_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格再会商-归档')!=-1){
+                        fdcxh_arr[0].data[k]=v
+                    }
+                })
+            }
+            if(v.name.indexOf('单位办件进度查询')!=-1){
+                fdcxh_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('业务统计')!=-1){
+                        fdcxh_arr[1].data[k]=v
+                        fdcxh_arr[1].data[k].name='业务统计'
+                    }
+                })
+            }
+        })
+        //不为普通成员
+        if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
+            //保留权限管理菜单
+            fdcxh_arr[1].data.forEach((v,i)=>{
+                if(v.name=='成员管理'){
+                    fdcxh_arr[1].data[i].show=true
+                }
+            })
+        }
+        return fdcxh_arr
     }else {
         return qt_qrr
     }

@@ -29,7 +29,6 @@
 					v-model="selected"
                     v-tablePullLoading:[listLoad]="pullLoadingFn"
 				>
-                
                 <template v-slot:item.select="{item}">
                     <template >
                         <v-btn  class="mb-1 ml-2 mt-1 " color="primary" @click='showzhuang(item)'>

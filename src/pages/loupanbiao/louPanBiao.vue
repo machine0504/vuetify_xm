@@ -256,6 +256,14 @@
                     {{itemsFWXX.nsdj}}元/㎡
                   </v-col>
                 </v-row>
+				<v-row v-if="zdxjIsappear" style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
+				  <v-col cols="5" class="text-left">
+				    最低限价：
+				  </v-col>
+				  <v-col cols="7" class="text-right">
+				    {{itemsFWXX.zdxj}}元/㎡
+				  </v-col>
+				</v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
                   <v-col cols="5" class="text-left">
                     房屋坐落：
@@ -340,8 +348,10 @@ export default {
         syq: null,
         xzq: null,
         nsdj: null,
+		zdxj: null,
       },
       nsdjIsappear: false,
+	  zdxjIsappear: false,
       dialogm1: '',
       dialogFWXX: false,
       fwqyxxData: {
@@ -697,6 +707,7 @@ export default {
     	this.$forceUpdate();
     },
 		clickFWXX(items2, index1, index2) {
+      console.log(items2)
 			if(this.isCheckMore&&items2.syq=='true'){
 				if(this.checkedArr.length>0){
 					let existIndex = this.checkedArr.findIndex(val => val.uuid === items2.uuid);
@@ -717,18 +728,21 @@ export default {
 				this.historyList = [];
 				this.showhistory = false;
 				this.$loading.show();
-				this.$http.all([this.$http.get('/v2/business/getTransactionInfo/' + items2.hdjdydm,{bitload:false}), this.$http.post("/businesslpb/getfwqyxx", { fbm: items2.fbm, hxh: items2.hxh, ...this.queryData },{bitload:false})]).then(async res => {
+				this.$http.all([this.$http.post('/v2/business/getTransactionInfo',{hdjdydm:items2.hdjdydm,fbm:items2.fbm} ), this.$http.post("/businesslpb/getfwqyxx", { fbm: items2.fbm, hxh: items2.hxh, ...this.queryData },{bitload:false})]).then(async res => {
 				  await this.$loading.hide();
 				  this.historyList = res[0];
 				  this.historyList.sort(this.arrSortHistory);
-				
+				  console.log('最低限价res=========',res);
 				  this.fwqyxxData = res[1];
 				  this.dialogFWXX = true;
 				  this.itemsFWXX = items2;
-				  if (res.nsdj) {
+				  if (res[1].nsdj) {
 				    this.nsdjIsappear = true;
-				    this.itemsFWXX.nsdj = res.nsdj;
-				    console.log("拟售单价2", this.itemsFWXX.nsdj);
+				    this.itemsFWXX.nsdj = res[1].nsdj;
+				  }
+				  if (res[1].zdxj) {
+				    this.zdxjIsappear = true;
+				    this.itemsFWXX.zdxj = res[1].zdxj;
 				  }
 				})
 			}  

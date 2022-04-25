@@ -15,7 +15,10 @@
          <v-tab  :value='2'>
 					<span>楼盘表</span>
 				</v-tab>
-         <v-tab  :value='3'>
+        <v-tab  :value='3'>
+					<span>幢</span>
+				</v-tab>
+         <v-tab  :value='4'>
 					<span>附件资料</span>
 				</v-tab>
         </v-tabs>
@@ -109,13 +112,64 @@
 						</v-card>
 					</div>
            
-           <div class='tab-contenttwo' v-if="tab==2">
+          <div class='tab-contenttwo' v-if="tab==2">
              <v-row class="pa-0 ma-0" v-for='(item,i) in zhlist' :key="i+'loupan'">
 								<lpb type="read" :data="$bit.housesGroupFn(item.hlist)" tip="点击房号可查看详细" :tipzd="tipzd"></lpb>
 							</v-row>
-           </div>
-
-          <div class='content' v-if="tab==3">
+          </div>
+          <div class='tab-content' v-if="tab==3">
+						<v-card outlined v-for='(zh,i) in zhlist' :key="i+'zhuang'">
+					      <v-card-text class="pa-1 pb-3 pt-1">
+                  <v-row class="pa-0 ma-0">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select  :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow label="区县" v-model="zh.zh_qh"></bit-select>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="小区/院号" v-model="zh.xqyh"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="路/街/巷" v-model="zh.ljx"></bit-input>
+                    </v-col>
+                    
+                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="自然幢号" v-model="zh.lh"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input>
+                    </v-col>
+                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="建筑物基本用途" v-model="zh.jzwjbyt"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="地上层数" v-model="zh.dscs"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="地下层数" v-model="zh.dxcs"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="总层数" v-model="zh.zhzcs"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="建筑结构" v-model="zh.jzjg"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="预测建筑面积" v-model="zh.jzmj"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="地上面积" v-model="zh.dsmj"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="地下面积" v-model="zh.dxmj"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="宗地代码" v-model="submitInfo.jd_f.zddjdydm"></bit-input>
+                    </v-col>
+                    
+                  </v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+          <div class='content' v-if="tab==4">
 						 <div class='info-box-item' v-for='(scwj,index) in wjxh' :key="index+'scwj'">
 							<div class='info-title'><span></span>已上传测绘数据</div>
                 <div class='info-file'>
@@ -127,6 +181,8 @@
               </div>
               <up-load :ywbh="ywbht" :zjlbData="zjlbData" :sfzupload="false"></up-load>
 					</div>	
+
+          
         </div>
         <div class='bottom-button'>
 		  	  <div v-if='ywxh==15761'>
@@ -216,6 +272,7 @@ export default {
        ywxh:'',
        zhlist:[],
        zjlbData:[],
+       zxqh:[],
 
        tipzd:[{
 				zd:'hdjdydm',
@@ -260,6 +317,18 @@ export default {
     this.initExcel(this.ywbht)
 	},
     methods:{
+      fnFlat(arr){
+        let arr1 = []
+        arr.forEach((val)=>{
+            if(val instanceof Array){
+                arr1 = arr1.concat(this.fnFlat(val))
+            }else{
+                arr1.push(val)
+            }
+          })
+        return arr1
+      },
+
     getfujian(){
       return new Promise((reslove,rej)=>{
         this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(async res => {
@@ -354,8 +423,35 @@ export default {
 		 getDetailDataFn() {
             this.listData= []
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
+            this.submitInfo = res
 				    this.kaifaqiye = res.jd_gr[0]
             this.zhlist = res.jd_f.zhlist
+            this.zhlist.forEach(item=>{
+              item.zhzcs = item.dscs+item.dxcs
+              item.zh_qh = (item.zhdjdydm+'').substring(0,6)
+              if( item.zh_qh+''=='130521'){
+                item.zh_qh = 130500
+              }
+              console.log(item.zh_qh)
+            })
+            let xaqhArr =  JSON.parse(localStorage.getItem('allXZQH'))
+            this.xzqh =[]
+            xaqhArr.forEach(item=>{
+              this.xzqh.push({
+                dicvalue:item.dicvalue,
+                dickey:item.dickey
+              })
+              item.shiList.forEach(shi=>{
+                  this.xzqh.push({
+                    dicvalue:shi.dicvalue,
+                    dickey:shi.dickey
+                  })
+                  shi.qxList.forEach(qx=>{
+                    this.xzqh.push(qx)
+                  })
+              })
+            })
+           
             this.hdxh = res.ywxh
             this.ishow = true
             this.$loading.hide()

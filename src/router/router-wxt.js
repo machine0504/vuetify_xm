@@ -718,4 +718,10 @@ export default [
 		name: 'tax_fund',
 		component: () => import('@/pages/log/tax_fund')
 	},
+	// 2022-4-24 新增业务流程查看界面
+	{
+		path: '/operation_flow',
+		name: 'operation_flow',
+		component: () => import('@/pages/log/operation_flow')
+	},
 ]

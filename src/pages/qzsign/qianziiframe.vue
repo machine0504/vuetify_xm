@@ -147,43 +147,50 @@ export default {
 					if(item.userNumber == this.grInfo.zjhm){
 						isshow =true
 						this.href  =  item.signUrl
-						if((this.$route.query.yjnr!=''&&
-						    this.$route.query.yjnr!=null&&
-						    this.$route.query.yjnr!=undefined)||this.signusertype==2){
-							this.isLoad = false
-						}else{
-							//如果是重庆电子且不是签章的情况下 签字签需要人脸识别成功才能签字
-							if(this.isChongQing){
-								// window.bitPlugins.bitKyc({
-								// 	grqch: this.grInfo.grqch, //姓名
-								// 	zjhm:  this.grInfo.zjhm, //身份证号
-								// }).then(res=>{
-								// 	if (res.msg == "活体核验成功") {
-								// 		this.$message.success("人脸识别成功");
-								// 		this.isLoad = false
-								// 	} else {
-								// 		this.$message.error(res.msg);
-								// 	}
-								// })
-								this.isLoad = false
-							}else{
-								this.isLoad = false
-							}
-						}  
-						//this.isLoad = false
 					}
-			})
+				})
          
-			if(!isshow){
-				this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
-						{
-							text:'知道了',
-							onPress:async ()=>{
-								this.$router.push('/index')
+				if(!isshow){
+					this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
+							{
+								text:'知道了',
+								onPress:async ()=>{
+									this.$router.push('/index')
+								}
 							}
-						}
-					])
-			}
+						])
+						return false
+				}
+				if(this.isChongQing){
+					if((this.$route.query.yjnr!=''&&
+						this.$route.query.yjnr!=null&&
+						this.$route.query.yjnr!=undefined)||this.signusertype==2){
+						this.isLoad = false
+					}else{
+						window.bitPlugins.bitKyc({
+							grqch: this.grInfo.grqch, //姓名
+							zjhm:  this.grInfo.zjhm, //身份证号
+						}).then(res=>{
+							console.log(res)
+							if (res.msg == "活体核验成功") {
+								this.$message.success("人脸识别成功");
+								this.isLoad = false
+							} 
+						}).catch(()=>{
+							this.$confirm(`人脸识别未通过`,[
+								{text:'取消退出',onPress:async ()=>{
+									this.$router.push('/index')
+								}},
+								{text:'再次识别',onPress:async ()=>{
+									this.init()
+								}},
+							])
+						})
+					}
+					
+				}else{
+                    this.isLoad = false
+				}
         	})
 		},
         qianzi(src){

@@ -21,7 +21,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input auto-grow  v-model='ycDataInfo.fb_thbi'    label="梯户比例" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -92,16 +92,19 @@
             
         </div>
         <btn ref="btn" :btnType="btnType"></btn>
+        <house_dialog  :dialog='showHouse'  :data='saveObj.jd_f.zhlist[0].hlist[0]' @cancel='showHouse=false' ></house_dialog>
     </div>
 </template>
 
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
+ import house_dialog from './components/house_dialog.vue'
+ 
 export default {
     name:'fywt_sq',
     components:{
-        btn
+        btn,house_dialog
     },
     async mounted(){
         
@@ -138,6 +141,7 @@ export default {
 
             canEdit:false,
             userInfo:[],
+            showHouse:false,
         }
     },
     methods:{

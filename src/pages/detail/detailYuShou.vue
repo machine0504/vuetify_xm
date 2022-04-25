@@ -45,6 +45,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
 											</v-col>
+											<v-col v-if="ywdy.ywdy.llywmc.indexOf('注销') !=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input required  auto-grow label="注销原因" :disabled="!canEdit_zx" v-model="ywData.jd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+											</v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -948,14 +951,6 @@
 		<!-- 17.pdf预览 -->
 		<div class="pa-2" v-if="Step == 14&&this.ywbh != '' && htyl && htyl.length > 0">
 			<v-form ref="form" lazy-validation>
-				<!-- <div class="modules-div">
-					<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
-					<div class="modules-content pa-2" style="margin-bottom: 0px;">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-						</v-btn>
-					</div>
-				</div> -->
 				<!-- 上传资料 拉取-->
 				<div class="modules-div">
 					<template v-if="zjlbData && zjlbData.length>0" >
@@ -966,7 +961,7 @@
 		</div>
 					
 		
-		<template v-if="canEdit">
+		<template v-if="ButtonIsHide">
 			<!-- 按钮 -->
 			<div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh">
 				<div class="btn-div">
@@ -1031,6 +1026,7 @@ import addRess from '@/components/address/index.vue';
 import xsfa from '@/components/yushou/xsfa.vue';
 import dyqk from '@/components/yushou/dyqk.vue';
 import zjjg from '@/components/yushou/zjjg.vue';
+import scanSubmit from '../qzsign/scanSubmit'
 // import ysjn from '@/components/yushou/ysjn.vue';
 // import yszldb from '@/components/yushou/yszldb.vue';
 import upLoad from '@/components/uploads/zjdata';
@@ -1053,7 +1049,7 @@ export default {
 			zh1Ix:null,
 			bcysmj:0,
 			bcysts:0,
-	
+			canEdit_zx:false,
 			lh:"", 
 			zxsp:null,
 			zxdj:null,
@@ -1110,6 +1106,7 @@ export default {
 			htwh:null,
 			isgetList:true,
 			canEdit:false,
+			ButtonIsHide:false,
 			//楼盘表
 			carouselModel: 0,
 			danyuanIndex:[],
@@ -1254,7 +1251,7 @@ export default {
 		},
 		//是否可编辑
 		canEditFn(){
-			if(this.ywdy.hddy.hdwzh==='首活动'&& this.ywdy.hddy.xtmc == '一体化' ){
+			if(this.ywdy.hddy.hdwzh==='首活动'&& this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1 ){
 				return true;
 			}else{
 				return false;
@@ -1262,9 +1259,9 @@ export default {
 		},
 		//是否显示导入导出按钮
 		canAppearImportBtn(){
-			if(window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh==='首活动'&& this.ywdy.hddy.xtmc == '一体化' ){
+			if(window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh==='首活动'&& this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1  ){
 				return true;
-			}else if(window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh !='首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管'){
+			}else if(window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh !='首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1 ){
 				return true;
 			}else{
 				return false;
@@ -1272,11 +1269,9 @@ export default {
 		},
 		//区域联动
 		areaChangeFn(data){
-			
 				this.jsxmData.sheng = data.sheng;
 				this.jsxmData.shi = data.shi;
 				this.jsxmData.qx = data.qx;
-		
 		},
 		//不动产单元号查询省/市/区县
 		async xzqhByBdcdyh(bdcdjdydm){
@@ -1351,11 +1346,20 @@ export default {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
 					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
-					if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
+					if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.ywdy.llywmc.indexOf("注销") !=-1 ){
+						this.canEdit_zx = true;
+						this.ButtonIsHide = true;
+					}
+					
+					if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1 ){
 						this.canEdit = true;
+						this.ButtonIsHide = true;
 					}else{
 						this.checkbox= true;
 						this.canEdit = false;
+					}
+					if(window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
 					}
 				}).catch(async err => {
 					await this.$loading.hide();
@@ -1425,6 +1429,7 @@ export default {
 					this.jdqlData = res1.jd_ql.syq;
 					this.jdrData = res1.jd_gr;
 					console.log("将登人信息",this.jdrData);
+					console.log("将登权力信息=======",this.jdqlData);
 					
 					let adwxx = {};
 					this.jdgrNum = 0;
@@ -1454,8 +1459,6 @@ export default {
 							this.zhlist[i].sfsxjgba='是';
 						}
 						this.zxhItems=this.zhlist;
-						console.log('bbbb',this.zxhItems)
-						//this.getZjjgInfo(this.zhlist[i].zxh,this.zhlist[i]);
 						this.getZjjgxxByZh1Info(adwxx.dwqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
 						
 						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
@@ -1515,21 +1518,7 @@ export default {
 							await this.$loading.hide();
 						});
 				},
-				//查询资金监管信息，自动赋值到本业务关联字段
-				async getZjjgInfo(zxh,zh_1) {
-					await this.$http.post("getZjjgxxByYwbh", {"zxh":zxh,"ywbh":this.ywbh}).then(async res => {
-						console.log("读取资金监管参数res",res);
-						if(res.zjjg){
-							zh_1.zjjgyhqch=res.zjjg.zjjgyhqch;
-							zh_1.jgzjzzh=res.zjjg.jgzjzzh;
-							zh_1.zjjgxybh=res.zjjg.zjjgxybh;
-						}
-						this.$loading.hide();
-						}).catch(async err => {
-							console.log("err");
-							await this.$loading.hide();
-						});
-				},
+
 				//查询资金监管信息
 				async getZjjgxxByZh1Info(dwqch,zxh,zl,zhdjdydm) {
 					let sendPost={
@@ -1554,7 +1543,6 @@ export default {
 		//保存业务
 		async saveFn(callback) {
 			await this.$loading.show();
-			console.log(this.ywData)
 			let aaa = JSON.parse(JSON.stringify(this.jdrDataz))
 			let r = 0;
 			console.log(aaa)
@@ -1651,6 +1639,7 @@ export default {
 			}
 			this.ywData.jd_f.zhlist = this.zhlist
 			
+			console.log('保存业务数据==============',this.ywData)
 			//保存抵押情况和资金监管
 			//1.保存数据
 			//2.保存 抵押情况
@@ -1906,27 +1895,51 @@ export default {
 		//提交
 		async submitFn(){
 			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
-				if(this.checkbox){
-					await this.$loading.show();
-					//保存提交
-					this.savesubmitFn();
-				}else{
-					this.Step = 13;
-					this.$message.error("请阅读预售行为承诺并勾选同意!");
+			if(this.ywdy.ywdy.llywmc.indexOf("注销") !=-1 ){
+				if (this.$refs.form.validate()) {
+					if (this.ywData.jd_ql.syq[0].sm) {
+						await this.$loading.show();
+						this.savesubmitFn();
+					} else {
+						this.Step = 0;
+						this.$message.error("请填写注销原因!");
+					}
+				} else {
+					await this.$bit.scrollToErr();
 				}
-			} else {
-				await this.$bit.scrollToErr();
+			}else{
+				if (this.$refs.form.validate()) {
+					if(this.checkbox){
+						await this.$loading.show();
+						//保存提交
+						this.savesubmitFn();
+					}else{
+						this.Step = 13;
+						this.$message.error("请阅读预售行为承诺并勾选同意!");
+					}
+				} else {
+					await this.$bit.scrollToErr();
+				}
 			}
 		},
 
 		async tiTiaoData(){
 			console.log("提交数据111111111111");
-			await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-				await this.$loading.hide();
-				await this.$message.success('提交成功!');
-				this.$bit.router.replace('/index');
-			}).catch(err=>{this.$loading.hide();});
+			if(window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+				scanSubmit(this.ywbh,()=>{
+					this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+						await this.$loading.hide();
+						await this.$message.success('提交成功!');
+						this.$bit.router.replace('/index');
+					}).catch(err=>{this.$loading.hide();});
+				})
+			}else{
+                this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+					await this.$loading.hide();
+					await this.$message.success('提交成功!');
+					this.$bit.router.replace('/index');
+				}).catch(err=>{this.$loading.hide();});
+			}
 			
 			/* if(window.baseConfig.versionType.indexOf("盐城") !== -1){
 				await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh},{bitload:false}).then(async res1=>{
@@ -2373,70 +2386,6 @@ export default {
 				// this.$message.error(this.$CT.ERR_NOT_NULL);
 			}
 		},
-		//查询回显
-				async detailxxxx(ywbh){
-					await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
-						console.log("queryDetailData");
-						console.log(res1);
-							this.ywxh = res1.ywxh;
-							this.ywbh = res1.ywbh;
-							
-							this.jdqlData = res1.jd_ql.syq;
-							this.jdrData = res1.jd_gr;
-							console.log("将登人信息",this.jdrData);
-							
-							let adwxx = {};
-							this.jdgrNum = 0;
-							for(let i = 0; this.jdrData.length > i; i++){
-								if(this.jdrData[i].qllb == "所有权"){
-									this.jdgrNum++;
-									adwxx.dwqch=this.jdrData[i].dwqch;
-									adwxx.zjlb=this.jdrData[i].zjlb;
-									adwxx.zjhm=this.jdrData[i].zjhm;
-								}
-							}
-							
-							this.zhlist = res1.jd_f.zhlist;
-							console.log('kk',this.zhlist)
-							
-							let hxx = {};
-							hxx.hdjdydm=res1.jd_f.zhlist[0].hlist[0].hdjdydm;
-							console.log("查询方法登记单元代码=========",hxx.hdjdydm);
-							var a;
-							for(let i = 0; this.zhlist.length > i; i++){
-								a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
-								console.log('aaa',a)
-								this.zhlist[i].hlist = a
-								this.zxhItems=this.zhlist;
-								console.log('bbbb',this.zxhItems)
-								this.getZjjgxxByZh1Info(adwxx.dwqch,this.zhlist[i].zxh,this.zhlist[i].zl,this.zhlist[i].zhdjdydm);
-								
-								for(let l = 0; this.zhlist[i].hlist.length > l; l++){
-									for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
-										for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
-											Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
-											Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"choose","true");
-											Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"syq","true");
-											this.bcysts++;
-											this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
-										}
-									}
-									this.danyuanIndex[i]=0
-									this.allChoose[i]=false
-								}
-							}
-							this.bcysmj=this.roundFun(this.bcysmj,2);
-							this.jsxmData=res1.jd_f;
-							this.listData = res1;
-							this.xzqhByBdcdyh(hxx.hdjdydm);
-							console.log("查询封装数据",this.listData);
-							this.$loading.hide();
-							this.ifShow = true;
-						}).catch(async err => {
-							console.log("err");
-							await this.$loading.hide();
-						});
-				},
 		
 	}
 };

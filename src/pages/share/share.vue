@@ -80,7 +80,6 @@ export default {
 		window.scrollTo(0, 50);
 		if (this.$route.query.share) {
 			this.shareContent = decodeURIComponent(this.$route.query.share);
-			console.log(this.shareContent)
 			this.getCodeUrlFn();
 		}
 		if (this.$route.query.shareType) {
@@ -106,10 +105,15 @@ export default {
 			let that = this
 			let urltext = window.baseConfig.baseUrl
 			let type = this.configsse()
-			let url = urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${type}/${this.shareConfig.config22}`
+			let url  = ''
+			if(this.versionType.indexOf('测试')){
+                url = urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${type}/${this.shareConfig.config22}`
+			}else{
+                url = urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${type}/${this.shareConfig.config22}`
+			}
 			this.sse = new EventSource(url)
 			this.sse.onopen = function (event) { // 与服务器连接成功回调
-			    console.log('成功与服务器连接')
+			    console.log(event)
 			}
 			this.sse.onerror = function (error) { // 监听错误
 			    console.log(error)

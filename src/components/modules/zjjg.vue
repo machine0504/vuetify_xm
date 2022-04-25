@@ -23,6 +23,34 @@
 						<v-card-text class="pa-1 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
 								<template>
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										 <v-autocomplete
+										    class="autocomplete"
+											:items="csdm"
+											itemText="dicvalue"
+											itemValue="dickey"
+											dense
+											chips
+											clearable
+											no-data-text='搜索不到相关数据'
+											label="开户行所在地:" 
+											placeholder="请输入关键字查找"
+											:disabled='!canEdit'
+											:rules="required?formRules.NOEmpty:[]"
+											v-model="dq"
+										></v-autocomplete>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!canEdit()"
+												:required="required"
+												auto-grow 
+												label="总行名称" 
+												v-model="zhmc"
+												:rules="required?formRules.NOEmpty:[]"
+												@blur="bankFn"
+											></bit-input>
+									</v-col> -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!canEdit()"
@@ -375,6 +403,9 @@ export default {
 			cordova:true,
 			versionType: window.baseConfig.versionType,  
 			grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+			csdm:JSON.parse(localStorage.getItem('tempSelectList')).csdm,
+			dq:'',
+			zhmc:''
 		};
 	},
 	async created() {
@@ -564,6 +595,23 @@ export default {
 						} else {
 							that.$message.error("请在app中进行操作.014MDX");
 						}
+					}
+				}
+			}
+		},
+		bankFn(){
+			if(this.dq&&this.zhmc){
+				alert(55)
+			}else{
+				if(!this.dq){
+					this.$confirm('请填入所在地区!',[{
+						text:'知道了'
+					}])
+				}else{
+					if(!this.zhmc){
+						this.$confirm('请填入总行名称!',[{
+							text:'知道了'
+						}])
 					}
 				}
 			}
@@ -793,4 +841,23 @@ export default {
 	.wrap_agree{
 		margin-bottom: 4px;
 	}
+.autocomplete::v-deep .v-list-item__action {
+	display: none !important;
+}
+.autocomplete::v-deep .v-label{
+    transform: none !important;
+    margin-top: 3px;
+    color:#ff5252 !important;
+	font-size: 16px;
+	font-weight: bold;
+	margin-left: 4px;
+
+}
+.autocomplete::v-deep .v-select__selections{
+    margin-left: 83px;
+}
+.autocomplete::v-deep .v-messages__message{
+    text-align: left !important;
+    font-size: 12px;
+}
 </style>

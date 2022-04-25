@@ -23,7 +23,7 @@
 										<bit-select
 											:disabled="!canEdit()"
 											:required="required"
-											label="托管银行" 
+											label="监管银行" 
 											v-model="datainfo.zjjg.jgxx.dwxh"
 											:items="jgyhData"
 											itemText="dwqch"
@@ -39,7 +39,7 @@
                                             :required="required"
                                             auto-grow 
                                             uppercase
-                                            label="托管金额" 
+                                            label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
                                             :rules="required?formRules.NOEmpty:[]"
@@ -49,7 +49,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号户名" 
+											label="监管账号户名" 
 											v-model="datainfo.zjjg.jgzhmc"
 											auto-grow
 										></bit-input>
@@ -57,7 +57,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号" 
+											label="监管账号" 
 											v-model="datainfo.zjjg.jgzzh"
 											auto-grow
 										></bit-input>
@@ -65,7 +65,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号余额" 
+											label="监管账号余额" 
 											v-model="datainfo.zjjg.zzhye"
 											auto-grow 
 											uppercase
@@ -99,24 +99,30 @@
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input
-											:disabled="!canEdit()"
-											:required="required"
-											auto-grow 
-											:label="'卖方开卡银行'"  
-											v-model="datainfo.zjjg.ydzhxx.khyh"
-											:rules="required?formRules.NOEmpty:[]"
-											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
-										></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
 											:label="'卖方储蓄卡号'"  
 											v-model="datainfo.zjjg.ydzhxx.yhzh"
-											:rules="required?formRules.NOEmpty:[]"
+										    :rules="sellerRulers"
+											:loading='!loading_seller'
+											@blur="validataSellerFn"
+											color="success"
+											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											:label="'卖方开卡银行'"  
+											v-model="datainfo.zjjg.ydzhxx.khyh"
+											:rules="sellerRulers"
+											:loading='!loading_seller'
+											@blur="validataSellerFn"
+											color="success"
 										></bit-input>
 									</v-col>
 								</template>
@@ -140,24 +146,32 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'卖方开卡银行'"
-											v-model="datainfo.zjjg.jdzhxx.khyh"
-											:rules="required?formRules.NOEmpty:[]"
-											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+											:label="'买方储蓄卡号'"
+											v-model="datainfo.zjjg.jdzhxx.yhzh"
+											:rules="buyersRulers"
+											:loading='!loding_Buyers'
+											@blur="validataBuyersFn"
+											color="success"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
-										>
-										</bit-input>
+										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
-											:label="'卖方储蓄卡号'"
-											v-model="datainfo.zjjg.jdzhxx.yhzh"
-											:rules="required?formRules.NOEmpty:[]"
-										></bit-input>
+											:label="'买方开卡银行'"
+											v-model="datainfo.zjjg.jdzhxx.khyh"
+											:rules="buyersRulers"
+											:loading='!loding_Buyers'
+											@blur="validataBuyersFn"
+											
+											color="success"
+											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+										>
+										</bit-input>
 									</v-col>
+									
 								</template>	
 							</v-row>
 						</v-card-text>
@@ -231,6 +245,7 @@
       </v-card>
     </v-dialog>
     </v-row>
+	
 	</div>
 </template>
 <script>
@@ -238,6 +253,7 @@
 
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
+import { http_no_response } from '../../../common/http';
 export default {
 	name: 'zjjg_clf',
 	props: {
@@ -294,6 +310,23 @@ export default {
 			cordova:true,
 			versionType: window.baseConfig.versionType,  
 			grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+
+			loading_seller:true,
+			selle_ruler:true,
+
+			Buyers_ruler:true,
+			loding_Buyers:true,
+
+			sellerRulers:[
+				v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',v=>this.selle_ruler||'请输入正确的银行卡号和对应的开卡银行名称',
+				    v=>this.loading_seller||'正在校验中',
+				],
+			buyersRulers:[
+				v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',v=>this.Buyers_ruler||'请输入正确的银行卡号和对应的开卡银行名称',
+				    v=>this.loding_Buyers||'正在校验中',
+				],
+			lsShow:false,
+
 		};
 	},
 	async created() {
@@ -324,10 +357,92 @@ export default {
 		await this.jdDataFn();
 	},
 	methods: {
+		//校验卖方的账号信息
+        validataSellerFn(e){
+			if(this.datainfo.zjjg.ydzhxx.khyh==''||this.datainfo.zjjg.ydzhxx.yhzh==''){
+                return false
+			}
+			this.loading_seller = false
+			this.$refs.form_zjjg.validate()
+			//校验卖方账号信息
+			let obj = {
+                ckrxm:this.datainfo.zjjg.ydzhxx.grqch,
+				ckrsfzhm:'',
+				khyh:this.datainfo.zjjg.ydzhxx.khyh,
+				yhkh:this.datainfo.zjjg.ydzhxx.yhzh,
+				zjlx:"",
+			}
+			this.datainfo.yd_gr.forEach(item=>{
+				if(item.qllb=='所有权'&&item.grqch==this.datainfo.zjjg.ydzhxx.grqch){
+                    obj.ckrsfzhm=item.zjhm
+					obj.zjlx = item.zjlb
+				}
+			})
+			try{
+				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+					if(res.data.type=='success'){
+						this.selle_ruler = true
+						this.loading_seller=true
+						if(res.data.data.state!='1'){
+                            this.$confirm(`请确认卡开银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
+								{text:'确定',onPress:async ()=>{}},
+							])
+						}
+					}else{
+						this.Buyers_ruler = false
+					}
+					this.$refs.form_zjjg.validate()
+				})
+			}catch(e){
+				
+			}
+        },
+		//校验买方的账号信息
+		validataBuyersFn(){
+			if(this.datainfo.zjjg.jdzhxx.khyh==''||this.datainfo.zjjg.jdzhxx.yhzh==''){
+                return false
+			}
+			this.loding_Buyers = false
+			this.$refs.form_zjjg.validate()
+			let obj = {
+                ckrxm:this.datainfo.zjjg.jdzhxx.grqch,
+				ckrsfzhm:'',
+				khyh:this.datainfo.zjjg.jdzhxx.khyh,
+				yhkh:this.datainfo.zjjg.jdzhxx.yhzh,
+				zjlx:"",
+			}
+			this.datainfo.jd_gr.forEach(item=>{
+				if(item.qllb=='所有权'&&item.grqch==this.datainfo.zjjg.jdzhxx.grqch){
+                    obj.ckrsfzhm=item.zjhm
+					obj.zjlx = item.zjlb
+				}
+			})
+			try{
+				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+					if(res.data.type=='success'){
+                        this.Buyers_ruler = true
+						this.loding_Buyers = true
+						if(res.data.data.state!='1'){
+                            this.$confirm(`请确认卡开银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
+								{text:'确定',onPress:async ()=>{}},
+							])
+						}
+					}else{
+						this.Buyers_ruler = false
+					}
+					this.$refs.form_zjjg.validate()
+				})
+			}catch(e){
+				
+			}
+			
+		},
+		
 		//radio选择值
 		selectType(e){
 			if(e=='自愿接受资金托管'){
 				this.zjjgxz=true
+				this.datainfo.zjjg= JSON.parse(JSON.stringify(this.origin_data_zjjg)) 
 				this.$emit('giveup',false)
 			}
 			else if(e=='自愿放弃资金托管'){
@@ -350,9 +465,10 @@ export default {
 			this.$router.push(allUrl) 
 		},
 		btnRefuse(){
+			//放弃之后将jgxx置空防止保存到后台
 			this.zjjgxz=false
 			this.dialog=false
-			this.datainfo.zjjg=this.origin_data_zjjg
+			this.datainfo.zjjg.jgxx = {}
 			this.$emit('giveup',false)
 		},
 		btnRefuseJD(){
@@ -410,7 +526,6 @@ export default {
 		validate() {
 			return this.$refs.form_zjjg.validate();
 		},
-		
 		async ydDataFn(){
 			this.yd_gr_data =  this.datainfo.yd_gr.filter(val=>{
 				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){

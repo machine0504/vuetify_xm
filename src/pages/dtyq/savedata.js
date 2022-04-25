@@ -541,7 +541,7 @@ export let saveInfo = (data,listdata)=>{
     })
 }
 
-
+//校验间隔工作方法需每年导入一次 国家放假补假安排
 const fangjia = [  '2022-01-01','2022-01-02','2022-01-03','2022-01-31',
                    '2022-02-01','2022-02-02','2022-02-03','2022-02-04','2022-02-05','2022-02-06',
                    '2022-04-03','2022-04-04','2022-04-05','2022-04-30', 
@@ -584,11 +584,8 @@ export let dateObj ={
          //当前的日期
         let nowDate =  newDe()
         let newdate = new Date(nowDate)
-        
         //验证的日期
         let valDa = new Date(date)
-    
-
         //先判断是否为补假日期  如果不是补假日期就判断是否为周六周天或者节假日
         if(bujia.indexOf(newDe(valDa))<0){
             if(valDa.getDay()==6||valDa.getDay()==0||fangjia.indexOf(newDe(valDa))>=0){
@@ -604,7 +601,7 @@ export let dateObj ={
                 let riqi = new Date(nowDate)
                 riqi.setDate(riqi.getDate()+i);
                 //如果两个日期之间存在一个补假的工作日  则判断可以选择
-                if(bujia.indexOf(valDa)>=0){
+                if(bujia.indexOf(newDe(riqi))>=0){
                     gongzuori = gongzuori + 1
                     break
                 //如果两个日期之间存在一个日期 不是周六周天以及放假日期
@@ -632,8 +629,6 @@ export function dataVa(date){
     
     //验证的日期
     let valDa = new Date(date)
-   
-
     //先判断是否为补假日期  如果不是补假日期就判断是否为周六周天或者节假日
     if(bujia.indexOf(newDe(valDa))<0){
         if(valDa.getDay()==6||valDa.getDay()==0||fangjia.indexOf(newDe(valDa))>=0){
@@ -649,7 +644,7 @@ export function dataVa(date){
             let riqi = new Date(nowDate)
             riqi.setDate(riqi.getDate()+i);
             //如果两个日期之间存在一个补假的工作日  则判断可以选择
-            if(bujia.indexOf(valDa)>=0){
+            if(bujia.indexOf(newDe(riqi))>=0){
                 gongzuori = gongzuori + 1
                 break
             //如果两个日期之间存在一个日期 不是周六周天以及放假日期

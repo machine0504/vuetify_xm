@@ -29,23 +29,23 @@
         <table class="table" cellspacing="0" cellpadding="0">
           <tr>
             <td class="zd">房源核验码</td>
-            <td class="val">{{ showObj.code }}</td>
+            <td class="val">{{ showObj.code&&showObj.code!=''?showObj.code:'/'}}</td>
           </tr>
           <tr>
             <td class="zd">权证编号</td>
-            <td class="val">{{ showObj.bdcqzh }}</td>
+            <td class="val">{{ showObj.bdcqzh&&showObj.bdcqzh!=''?showObj.bdcqzh:'/'  }}</td>
           </tr>
           <tr>
             <td class="zd">抵押情况</td>
-            <td class="val">{{ showObj.sfdy  }}</td>
+            <td class="val">{{ showObj.sfdy&&showObj.sfdy!=''?showObj.sfdy:'/'   }}</td>
           </tr>
           <tr>
             <td class="zd">限制情况</td>
-            <td class="val">{{ showObj.sfcf }}</td>
+            <td class="val">{{ showObj.sfcf&&showObj.sfcf!=''?showObj.sfcf:'/'   }}</td>
           </tr>
           <tr>
             <td class="zd">租赁情况</td>
-            <td class="val">{{ showObj.sfzl }}</td>
+            <td class="val">{{ showObj.sfzl&&showObj.sfzl!=''?showObj.sfcf:'/'   }}</td>
           </tr>
           <tr>
             <td class="zd">居住权</td>
@@ -53,11 +53,11 @@
           </tr>
           <tr>
             <td class="zd">面积</td>
-            <td class="val">{{ showObj.jzmj }}</td>
+            <td class="val">{{ showObj.jzmj&&showObj.jzmj!=''?showObj.jzmj:'/'  }}</td>
           </tr>
           <tr>
             <td class="zd">规划用途</td>
-            <td class="val">{{ showObj.ghyt }}</td>
+            <td class="val">{{showObj.ghyt&&showObj.ghyt!=''?showObj.ghyt:'/'  }}</td>
           </tr>
           <tr>
             <td class="zd">挂牌从业人员</td>
