@@ -146,7 +146,14 @@ export default {
 					this.canyuren = this.canyuren + ' ' + item.userName
 					if(item.userNumber == this.grInfo.zjhm){
 						isshow =true
-						this.href  =  item.signUrl
+						if(item.signUrl instanceof Array){
+							if(item.signUrl.length==1){
+                            this.href  = item.signUrl[0]
+							}
+						}else{
+                            this.href  =  item.signUrl
+						}
+						
 					}
 				})
          

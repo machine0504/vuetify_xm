@@ -10,16 +10,16 @@
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow  v-model="saveObj.jd_f.zhlist[0].hlist[0].chx"  label="房屋朝向" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input>
+                                <bit-select auto-grow :noDefault='true' required label="房屋朝向" v-model="saveObj.jd_f.zhlist[0].hlist[0].chx" :disabled='!canEdit' :items="$selectList.fwcx" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow  v-model="saveObj.jd_f.zhlist[0].hlist[0].zxsp" label="装修情况" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input>
+                                <bit-select auto-grow :noDefault='true' required label="装修情况" v-model="saveObj.jd_f.zhlist[0].hlist[0].zxsp" :disabled='!canEdit' :items="$selectList.zxqk" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow  v-model="saveObj.jd_f.zhlist[0].hlist[0].bkslb" :rules="formRules.NOEmpty"    label="房屋状态" :disabled='!canEdit'></bit-input>
+                                <bit-select auto-grow :noDefault='true' required label="房屋状态" v-model="saveObj.jd_f.zhlist[0].hlist[0].bkslb" :disabled='!canEdit' :items="$selectList.fwzt" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow  v-model='ycDataInfo.fb_thbi'    label="梯户比例" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-input>
+                                <bit-select auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_thbi" :disabled='!canEdit' :items="$selectList.thbl" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
