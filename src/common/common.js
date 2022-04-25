@@ -4072,7 +4072,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 	 let dqArr = ['重庆','北海'];
 	 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 	 return new Promise(async (resolve, reject)=>{
-		 if(hddy.llywmc.indexOf('存量房')!=-1&&dqArr.indexOf(versionType)!=-1){
+		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){
 		 		 Vue.prototype.$loading.hide( )
 		 		 //查询是否创建了资金监管业务
 		 		 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
