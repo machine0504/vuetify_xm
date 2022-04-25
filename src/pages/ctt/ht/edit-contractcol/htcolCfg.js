@@ -113,7 +113,7 @@ let htnr_cqclf= {
 		cjjg:{ycsjmc:'成交价格',ycsjz:''},
         /* jjfwhtbh:{ycsjmc:'居间服务合同编号',ycsjz:''}, */
 		jjjgbazsh:{ycsjmc:'房地产经纪机构备案证书号',ycsjz:''},
-        dyqk:{ycsjmc:'抵押情况',ycsjz:'该房屋未设定抵押权'},
+        dyqk:{ycsjmc:'抵押情况',ycsjz:''},
 		dyqr:{ycsjmc:'抵押权人',ycsjz:''},
 		dyhtdjh:{ycsjmc:'抵押合同登记号',ycsjz:''},
 		dydjrq:{ycsjmc:'抵押登记日期',ycsjz:''},

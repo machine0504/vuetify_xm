@@ -30,7 +30,7 @@
 									  <bit-input required auto-grow label="房地产经纪机构备案证书号" v-model="htnr.jjjgbazsh.ycsjz"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									  <bit-select required label="抵押情况" v-model="htnr.dyqk.ycsjz" :items="dyqk" :rules="formRules.NOEmpty" @change="dyqkchange"></bit-select>
+									  <bit-select required label="抵押情况" disabled v-model="htnr.dyqk.ycsjz" :items="dyqk" :rules="formRules.NOEmpty" @change="dyqkchange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
 									   <bit-input required auto-grow label="抵押权人" v-model="htnr.dyqr.ycsjz"></bit-input>
@@ -63,7 +63,7 @@
 									   <bit-input required auto-grow label="出租/居住权/户籍情况" v-model="htnr.czjzhjqk.ycsjz" hint="关于出租情况、居住权情况、户籍情况"></bit-input>
 									</v-col> -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-									   <bit-select required label="出租情况" v-model="htnr.czqk.ycsjz" :items="czqk" :rules="formRules.NOEmpty" ></bit-select>
+									   <bit-select required label="出租情况" disabled v-model="htnr.czqk.ycsjz" :items="czqk" :rules="formRules.NOEmpty" ></bit-select>
 									</v-col> 
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 									   <bit-select required label="居住权情况" v-model="htnr.jzqqk.ycsjz" :items="jzqqk" :rules="formRules.NOEmpty" ></bit-select>
@@ -411,9 +411,11 @@
 			if(this.grInfo.dqdwlb == "有房家庭"){
 				this.htnr.cjfs.ycsjz ='自行成交'
 				this.htnr.jjfwhtbh.ycsjz=''
+				
 			}else if(this.grInfo.dqdwlb == "经纪企业"){
 				this.htnr.cjfs.ycsjz ='经纪成交'
 			}
+		    this.getDyAndZlInfo();
 		},
 		methods: {
 			//添加一个成交价格监听事件
@@ -422,6 +424,42 @@
 					this.clfthis.modulesData.yd_ql.syq[0].cjjg = e
 				}catch(e){
 
+				}
+			},
+			getDyAndZlInfo() {
+				if(this.clfthis.modulesData){
+					let senddy_Post={
+						"YWBH":this.clfthis.modulesData.ywbh,
+						"HDJDYDM":this.clfthis.modulesData.yd_ql.syq[0].djdydm,
+						"GRQCH":this.clfthis.modulesData.yd_gr[0].grqch,
+						"bdcqzh":this.clfthis.modulesData.yd_ql.syq[0].djywzmzshm,
+						"ZJHM":this.clfthis.modulesData.yd_gr[0].zjhm
+					}
+					this.$http.post(`/adiAllPost/yth-get-bdc-fyhy`, senddy_Post).then(res => {
+						if(res){
+							if(res.sfdy=='是'){
+								this.htnr.dyqk.ycsjz ='该房屋已设定抵押权'
+							}else{
+								this.htnr.dyqk.ycsjz ='该房屋未设定抵押权'
+							}
+						}
+					})
+					let sendzl_Post={
+						"BDCQZH":this.clfthis.modulesData.yd_ql.syq[0].djywzmzshm,
+						"grqch":this.clfthis.modulesData.yd_gr[0].grqch,
+						"zjhm":this.clfthis.modulesData.yd_gr[0].zjhm
+					}
+					this.$http.post(`/adiAllPost/rent-check-fwzlba`, sendzl_Post).then(res => {
+						if(res.ZLBAXX && res.ZLBAXX.length>0){
+							res.ZLBAXX.forEach(val => {
+								if (val.HTZT =='已备案') {
+									this.htnr.czqk.ycsjz ='有';
+								}else{
+									this.htnr.czqk.ycsjz ='无';
+								}
+							});
+						}
+					})
 				}
 			},
 			//房屋交付手续
