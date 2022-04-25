@@ -38,7 +38,7 @@
                 <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
             </v-card-actions>
             </v-card>
-        </v-dialog>
+    </v-dialog>
 </template>
 
 <script>

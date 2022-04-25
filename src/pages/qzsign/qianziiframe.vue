@@ -154,18 +154,17 @@ export default {
 						}else{
 							//如果是重庆电子且不是签章的情况下 签字签需要人脸识别成功才能签字
 							if(this.isChongQing){
-								// window.bitPlugins.bitKyc({
-								// 	grqch: this.grInfo.grqch, //姓名
-								// 	zjhm:  this.grInfo.zjhm, //身份证号
-								// }).then(res=>{
-								// 	if (res.msg == "活体核验成功") {
-								// 		this.$message.success("人脸识别成功");
-								// 		this.isLoad = false
-								// 	} else {
-								// 		this.$message.error(res.msg);
-								// 	}
-								// })
-								this.isLoad = false
+								window.bitPlugins.bitKyc({
+									grqch: this.grInfo.grqch, //姓名
+									zjhm:  this.grInfo.zjhm, //身份证号
+								}).then(res=>{
+									if (res.msg == "活体核验成功") {
+										this.$message.success("人脸识别成功");
+										this.isLoad = false
+									} else {
+										this.$message.error(res.msg);
+									}
+								})
 							}else{
 								this.isLoad = false
 							}

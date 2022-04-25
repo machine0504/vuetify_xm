@@ -1026,6 +1026,7 @@ import addRess from '@/components/address/index.vue';
 import xsfa from '@/components/yushou/xsfa.vue';
 import dyqk from '@/components/yushou/dyqk.vue';
 import zjjg from '@/components/yushou/zjjg.vue';
+import scanSubmit from '../qzsign/scanSubmit'
 // import ysjn from '@/components/yushou/ysjn.vue';
 // import yszldb from '@/components/yushou/yszldb.vue';
 import upLoad from '@/components/uploads/zjdata';
@@ -1356,6 +1357,9 @@ export default {
 					}else{
 						this.checkbox= true;
 						this.canEdit = false;
+					}
+					if(window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
 					}
 				}).catch(async err => {
 					await this.$loading.hide();
@@ -1921,11 +1925,21 @@ export default {
 
 		async tiTiaoData(){
 			console.log("提交数据111111111111");
-			await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-				await this.$loading.hide();
-				await this.$message.success('提交成功!');
-				this.$bit.router.replace('/index');
-			}).catch(err=>{this.$loading.hide();});
+			if(window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+				scanSubmit(this.ywbh,()=>{
+					this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+						await this.$loading.hide();
+						await this.$message.success('提交成功!');
+						this.$bit.router.replace('/index');
+					}).catch(err=>{this.$loading.hide();});
+				})
+			}else{
+                this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
+					await this.$loading.hide();
+					await this.$message.success('提交成功!');
+					this.$bit.router.replace('/index');
+				}).catch(err=>{this.$loading.hide();});
+			}
 			
 			/* if(window.baseConfig.versionType.indexOf("盐城") !== -1){
 				await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh},{bitload:false}).then(async res1=>{

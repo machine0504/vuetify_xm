@@ -416,8 +416,22 @@ export default {
                 }
                 if(this.grInfo.dwinfo.dwlb=='有房家庭' &&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'){
                     if(!this.qzIsBegin.isExist){
+                       
                         this.btnType.btns.push({str: `请等待经纪企业填写相关信息`,color: '#FF9652',fn:()=>{}})
                     }else{
+                        this.btnType.btns.push({str: `不同意`,color: '#FF9652',fn:()=>{
+                            this.$confirm('不同意会导致其他业务参与人员的签字数据被清除',[
+                                        {text:'取消',onPress:()=>{}},
+                                        {text:'确定',onPress:async ()=>{
+                                            this.$loading.show()
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                            this.qzIsBegin = {}
+                                            this.getHtFn(()=>{
+                                                this.btnTypeFn()
+                                            })
+                                        }},
+                                    ])
+                        }})
                         this.btnType.btns.push({str: `前往电子签名`,color: '#FF9652',fn:()=>{
                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                         }})
@@ -622,7 +636,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.fileList.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
                             fujianvalidate = false
                         }
                     })

@@ -1,3 +1,4 @@
+import Vue from 'vue';
 export default async function scanSubmit(ywbh,callback){
 		let qianziywbh = ywbh
 		let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
