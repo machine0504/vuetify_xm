@@ -26,7 +26,7 @@
 									  <bit-input required auto-grow label="居间服务合同编号" v-model="htnr.jjfwhtbh.ycsjz"></bit-input>
 									</v-col> -->
 									
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.cjfs.ycsjz=='经纪成交'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isappear">
 									  <bit-input required auto-grow label="房地产经纪机构备案证书号" v-model="htnr.jjjgbazsh.ycsjz"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -362,6 +362,7 @@
 		data() {
 			return {
 				formRules,
+				isappear:false,
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				yjnrList: ['1','2'],
 				fwqdfs:['买卖','受赠','继承','拆迁安置','其他'],
@@ -408,12 +409,16 @@
 			// if(this.paramData){
 			// 	this.htnr.ywdy.ycsjz = this.paramData.houseArr[0].sfdy == "否" ? "无" : "有"
 			// }
-			if(this.grInfo.dqdwlb == "有房家庭"){
-				this.htnr.cjfs.ycsjz ='自行成交'
-				this.htnr.jjfwhtbh.ycsjz=''
-				
-			}else if(this.grInfo.dqdwlb == "经纪企业"){
-				this.htnr.cjfs.ycsjz ='经纪成交'
+			if(this.grInfo.dqdwlb){
+				if(this.grInfo.dqdwlb == "有房家庭"){
+					this.htnr.cjfs.ycsjz ='自行成交'
+					this.htnr.jjfwhtbh.ycsjz=''
+					this.htnr.jjjgbazsh.ycsjz=''
+				}else if(this.grInfo.dqdwlb == "经纪企业"){
+					console.log('当前登陆单位信息',this.grInfo);
+					this.htnr.cjfs.ycsjz ='经纪成交'
+					this.htnr.jjjgbazsh.ycsjz = this.grInfo.dwinfo.zzzjhm
+				}
 			}
 		    this.getDyAndZlInfo();
 		},
@@ -458,6 +463,8 @@
 									this.htnr.czqk.ycsjz ='无';
 								}
 							});
+						}else{
+							this.htnr.czqk.ycsjz ='无';
 						}
 					})
 				}
