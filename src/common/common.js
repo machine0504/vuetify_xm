@@ -2106,9 +2106,9 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 									resolve( '1' )
 								}
-								// else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
-								// 	resolve( '1' )
-								// }
+								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+									resolve( '1' )
+								}
 								else {
 									Vue.prototype.$signature( {
 										ywbh: ywbh,
@@ -2187,9 +2187,9 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 							resolve( '1' )
 						} 
-						// else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
-						// 	resolve( '1' )
-						// } 
+						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+							resolve( '1' )
+						} 
 						else {
 							Vue.prototype.$signature( {
 								ywbh: ywbh,
@@ -2531,10 +2531,10 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			modulesData.ywbh = ywbh;
 			if ( modulesData.jd_ql && modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' ) {
 				modulesData.jd_ql.syq.forEach( val => {
-					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].cjjg:'');
-					val.pgjg = val.pgjg ? val.pgjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].pgjg:'');
-					val.htsxrq = val.htsxrq ? val.htsxrq : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].htsxrq:'')
-					val.sm = val.sm ? val.sm : ((modulesData.yd_ql&&modulesData.yd_ql.syq)?modulesData.yd_ql.syq[ 0 ].sm:'')
+					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].cjjg:'');
+					val.pgjg = val.pgjg ? val.pgjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].pgjg:'');
+					val.htsxrq = val.htsxrq ? val.htsxrq : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].htsxrq:'')
+					val.sm = val.sm ? val.sm : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].sm:'')
 				} )
 			}
 			//限制  现在支持将登一个人
@@ -3818,7 +3818,7 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 						}
 					} )
 				} else if( window.baseConfig.versionType.indexOf( '邢台' ) != -1){
-                    if(ywdy&&ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1){
+                    if(ywdy&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
 						Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 							ywbh: ywbha,
 							ywsfxyqz: '是'
@@ -4092,7 +4092,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 	 let dqArr = ['重庆','北海'];
 	 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 	 return new Promise(async (resolve, reject)=>{
-		 if(hddy.llywmc.indexOf('存量房')!=-1&&dqArr.indexOf(versionType)!=-1){
+		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){
 		 		 Vue.prototype.$loading.hide( )
 		 		 //查询是否创建了资金监管业务
 		 		 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
@@ -4108,6 +4108,23 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 		 })
 		 }else{
 		 		 resolve();
+		 }
+	 })
+ }
+ 
+ //20220425
+ //延安，马鞍山期房买卖/期房买卖抵，需要手动录入合同号
+ const inputDataPopFn = async (inputConfig,hddy,config)=>{
+	 console.log(inputConfig,hddy,config)
+	 let dqArr = ['延安'];
+	 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
+	 return new Promise((resolve, reject)=>{
+		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc==='商品期房转移：网签资管备案|收款|预告登记新建'){
+			 Vue.prototype.$inputDialog(inputConfig).then(res=>{
+				 console.log(res)
+			 })
+		 }else{
+			 resolve({});
 		 }
 	 })
  }
@@ -4187,5 +4204,6 @@ export default {
 	isScanBegin,
 	sqzxrValidateFn,
 	returnArrStringFn,
-	zjjgComFn
+	zjjgComFn,
+	inputDataPopFn
 }

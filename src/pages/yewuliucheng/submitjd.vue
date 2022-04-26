@@ -54,7 +54,6 @@
 						class='tijiaoanniu' rounded 
 						@click='tijiao(1)'
                         style='margin-left:30px'
-                        
 					>
 					   签字/签章
 					</v-btn>

@@ -180,7 +180,16 @@ export default {
                 {dicvalue:'8',dickey:'第八期'},
                 {dicvalue:'9',dickey:'第九期'},
                 {dicvalue:'10',dickey:'第十期'},
-             
+                {dicvalue:'11',dickey:'第十一期'},
+                {dicvalue:'12',dickey:'第十二期'},
+                {dicvalue:'13',dickey:'第十三期'},
+                {dicvalue:'14',dickey:'第十四期'},
+                {dicvalue:'15',dickey:'第十五期'},
+                {dicvalue:'16',dickey:'第十六期'},
+                {dicvalue:'17',dickey:'第十七期'},
+                {dicvalue:'18',dickey:'第十八期'},
+                {dicvalue:'19',dickey:'第十九期'},
+                {dicvalue:'20',dickey:'第二十期'},
                 ]
 		};
 	},   
