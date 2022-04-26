@@ -153,5 +153,11 @@ export default [{
   path:'/refund',
   name:'refund',
   component: () => import('../pages/pay/refund')
+},
+//挂载单位
+{
+  path:'/user/gzunit',
+  name:'gzunit',
+  component: () => import('../pages/user/myunit/gzunit')
 }
 ]

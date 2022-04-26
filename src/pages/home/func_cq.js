@@ -189,6 +189,15 @@ let gr_arr = [
             fn: () => { 
                 Vue.prototype.$bit.router.push('/list_collection_pay')
             }
+        },{
+            name: 'API测试', 
+            show:false,
+            src: (function () {
+                return require("../../assets/办件查询.svg")
+            })(), 
+            fn: () => { 
+                Vue.prototype.$bit.router.push('/apitest')
+            }
         }]
     }
 ]
@@ -1259,6 +1268,14 @@ function showMenu( typeArray,roles,dwlb) {
                 })
             }
         })
+        let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+        if(grInfo.zjhm=='511321199702220594'||grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='513021198907262174'||grInfo.zjhm=='510311199505042331'){
+            gr_arr[1].data.forEach((v,i)=>{
+                if(v.name=='API测试'){
+                    gr_arr[1].data[i].show=true
+                }
+            })
+        }
         return gr_arr
     }else if(dwlb.indexOf('经纪企业')!=-1){
         typeArray.forEach(v=>{
