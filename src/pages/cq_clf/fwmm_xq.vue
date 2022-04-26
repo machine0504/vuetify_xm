@@ -221,7 +221,6 @@ export default {
         }
     },
     methods:{
-       
         //获取业务定义数组
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
@@ -251,6 +250,13 @@ export default {
                     if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx){}else{
                         this.modulesData.zjjg.jgxx = {}
                     }
+                    if(!(this.modulesData.zjjg&&this.modulesData.zjjg.ydzhxx)){
+                        this.modulesData.zjjg.ydzhxx = {}
+                    }
+                     if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jdzhxx)){
+                        this.modulesData.zjjg.jdzhxx = {}
+                    }
+                    
                     reslove()
                 })
             })
@@ -636,7 +642,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.fileList.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'){
                             fujianvalidate = false
                         }
                     })

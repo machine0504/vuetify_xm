@@ -2,7 +2,6 @@
 <div>
     <v-dialog v-model="isshow" max-width="800px">
         <v-card>
-            
         <div class="bit-title">
             <bit-title title="选择开户银行"></bit-title>
         </div>
@@ -43,7 +42,7 @@
         <v-card-actions>
             <v-col class="pt-0 d-flex justify-space-around" cols="12">
                 <v-btn x-large color="primary" @click="cancel">关闭</v-btn>
-                <v-btn x-large color="primary" @click="sureSelect">确认</v-btn>
+                <v-btn x-large color="primary" @click="searchFn">确认</v-btn>
             </v-col>
         </v-card-actions>
         </v-card>
@@ -53,21 +52,21 @@
 
 <script>
 export default {
-    name:'bank_dialog',
+    name:'bankselect',
     data(){
         return {
-            csdm:[],
+            csmd:[],
             bankArr:[],
             bankId:'',
             search:{
                 csdm:"",
                 yhmc:'',
             },
-            isShow:false,
+            isshow:false,
         }
     },
     props:{
-        dialog:{
+        showbank:{
 			type:Boolean,
 			default:()=>{
 				return false
@@ -75,45 +74,44 @@ export default {
 		},
     },
     watch:{
-        async dialog(nval){
-            if(this.dialog==true){
-                this.isShow = this.dialog
+        showbank:function(){
+            if(this.showbank==true){
+                this.isshow = this.showbank
             }
-           
         },
-        isShow(){
-            if(this.isShow == false){
+        isshow:function(){
+            if(this.isshow == false){
                 this.$emit("cancel"); 
             }
-                 
-            
         },
     },
-        
-    
     mounted(){
         let csdmArr = JSON.parse(localStorage.getItem('tempSelectList')).csdm;
-        csdmarr.forEach(item=>{
+        csdmArr.forEach(item=>{
             this.csmd.push(item.dicvalue)
         })
     },
     methods:{
         cancel(){
-            this.isShow = false
+            this.isshow = false
         },
-        sureSelect(){
-            
-        },
-        search(){
+        searchFn(){
             if(this.search.szd==''||this.search.zhmc==''){
                 return false
             }
             this.$http.post('/clfzjjg/getLhhInfo',{...this.search}).then(res=>{
-                this.bankArr = bankArr
+                this.bankArr = res
             })
         },
     },
 }
+    
+    
+    
+    
+    
+    
+
 </script>
 
 

@@ -112,7 +112,7 @@
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" @click='showbankdialog=true' cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -165,7 +165,6 @@
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
 											@blur="validataBuyersFn"
-											
 											color="success"
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 										>
@@ -245,17 +244,23 @@
       </v-card>
     </v-dialog>
     </v-row>
+
+	<!-- <bankselect :showbank='showbankdialog' @cancel='showbankdialog=false'></bankselect> -->
 	
 	</div>
 </template>
 <script>
-/*eslint-disable*/
+
 
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import { http_no_response } from '../../../common/http';
+// import bankselect from './bankselect.vue'
 export default {
 	name: 'zjjg_clf',
+	components:{
+		//bankselect
+	},
 	props: {
 		datainfo: {
 			type: Object,
@@ -326,6 +331,8 @@ export default {
 				    v=>this.loding_Buyers||'正在校验中',
 				],
 			lsShow:false,
+
+			showbankdialog:false,
 
 		};
 	},
