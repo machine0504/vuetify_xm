@@ -1,5 +1,5 @@
 <template>
-  <div class="bit-page-container" v-if="!isLoad">
+  <div class="bit-page-container">
     <div class="content-area pt-1 px-4 pb-3" ref="contentRef">
       <!-- 搜索区域 -->
       <div class="search-area" ref="searchRef">
@@ -25,10 +25,9 @@
       </div>
       <!-- 结果区域 -->
       <div class="result-area" ref="resultRef">
-
-        <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :height="resultRefH-1" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort v-tablePullLoading:[listLoad]="pullLoadingFn">
+        <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :mobile-breakpoint="959" fixed-header disable-filtering disable-sort v-tablePullLoading:[listLoad]="pullLoadingFn" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="tablePageData.currPageNo" :items-per-page.sync="tablePageData.pageSize" @update:items-per-page="changeItemPerPage" @update:page="changePageNum">
           <!-- 操作 -->
-          <template v-slot:item.input="{ item }">
+          <template v-slot:item.input=" { item }">
             <span style="width: 0 !important;"></span>
             <bit-input v-model="item.BDCDYDM" clearable :rules="formrules.bdcdydmrules" maxlength="28"></bit-input>
           </template>
@@ -38,6 +37,9 @@
           </template>
           <template v-slot:no-results>
             <bit-empty tip=""></bit-empty>
+          </template>
+          <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
+            {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
           </template>
         </v-data-table>
       </div>
@@ -122,6 +124,16 @@ export default {
         this.tablePageData.currPageNo++;
         await unit_matching.getListDataFn();
       }
+    },
+    async changeItemPerPage(val) {
+      this.tablePageData.pageSize = val === -1 ? this.itemsTotal : val;
+      this.pageNo = 1
+      await unit_matching.getListDataFn();
+    },
+    async changePageNum(val) {
+      this.tablePageData.currPageNo = val
+      await unit_matching.getListDataFn();
+
     },
     //搜索
     async searchFn() {
