@@ -107,12 +107,12 @@
 											v-model="datainfo.zjjg.ydzhxx.yhzh"
 										    :rules="sellerRulers"
 											:loading='!loading_seller'
-											@blur="validataSellerFn"
+											@change='changeInfo'
 											color="success"
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" @click='showbankdialog=true' cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -121,7 +121,6 @@
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="sellerRulers"
 											:loading='!loading_seller'
-											@blur="validataSellerFn"
 											color="success"
 										></bit-input>
 									</v-col>
@@ -150,12 +149,12 @@
 											v-model="datainfo.zjjg.jdzhxx.yhzh"
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
-											@blur="validataBuyersFn"
+											@change='changeInfo'
 											color="success"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col @click="showbankdialogFn('buy')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -164,8 +163,8 @@
 											v-model="datainfo.zjjg.jdzhxx.khyh"
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
-											@blur="validataBuyersFn"
 											color="success"
+											readonly
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 										>
 										</bit-input>
@@ -245,7 +244,7 @@
     </v-dialog>
     </v-row>
 
-	<!-- <bankselect :showbank='showbankdialog' @cancel='showbankdialog=false'></bankselect> -->
+	 <bankselect :title='titleString' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect> 
 	
 	</div>
 </template>
@@ -255,11 +254,11 @@
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import { http_no_response } from '../../../common/http';
-// import bankselect from './bankselect.vue'
+ import bankselect from './bankselect.vue'
 export default {
 	name: 'zjjg_clf',
 	components:{
-		//bankselect
+		bankselect
 	},
 	props: {
 		datainfo: {
@@ -333,6 +332,8 @@ export default {
 			lsShow:false,
 
 			showbankdialog:false,
+			buyOrSeller:'',
+			titleString:'',
 
 		};
 	},
@@ -364,6 +365,40 @@ export default {
 		await this.jdDataFn();
 	},
 	methods: {
+		changeInfo(){
+			this.$forceUpdate()
+		},
+		showbankdialogFn(string){
+			if(string=='buy'){
+				if(this.datainfo.zjjg.jdzhxx.yhzh==''||this.datainfo.zjjg.jdzhxx.yhzh==null||this.datainfo.zjjg.jdzhxx.yhzh==undefined){
+					this.$message.error('请先填写买方储蓄卡号')
+					return false
+				}else{
+                    this.showbankdialog=true
+			    	this.buyOrSeller='buy'
+					this.titleString = '买方'
+				}
+			}else if(string=='seller'){
+				if(this.datainfo.zjjg.ydzhxx.yhzh==''||this.datainfo.zjjg.ydzhxx.yhzh==null||this.datainfo.zjjg.ydzhxx.yhzh==undefined){
+					this.$message.error('请先填写卖方储蓄卡号')
+					return false
+				}else{
+					this.showbankdialog=true
+					this.buyOrSeller='seller'
+					this.titleString = '卖方'
+				}
+			}
+		},
+		//接受开户银行的信息
+		khyhFn(string){
+			if(this.buyOrSeller=='buy'){
+                this.datainfo.zjjg.jdzhxx.khyh = string
+				this.validataBuyersFn()
+			}else if(this.buyOrSeller=='seller'){
+                this.datainfo.zjjg.ydzhxx.khyh = string
+				this.validataSellerFn()
+			}
+		},
 		//校验卖方的账号信息
         validataSellerFn(e){
 			if(this.datainfo.zjjg.ydzhxx.khyh==''||this.datainfo.zjjg.ydzhxx.yhzh==''){
@@ -401,7 +436,9 @@ export default {
 					this.$refs.form_zjjg.validate()
 				})
 			}catch(e){
-				
+				this.selle_ruler = true
+				this.loading_seller=true
+				this.$refs.form_zjjg.validate()
 			}
         },
 		//校验买方的账号信息
@@ -440,7 +477,9 @@ export default {
 					this.$refs.form_zjjg.validate()
 				})
 			}catch(e){
-				
+				this.Buyers_ruler = true
+				this.loding_Buyers = true
+				this.$refs.form_zjjg.validate()
 			}
 			
 		},
