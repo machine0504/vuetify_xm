@@ -421,10 +421,10 @@ export default {
 						yd_ql:res.yd_ql,
 						ssywbh:this.selectYWBH
 					}
-					if(res.yd_f){
+					if(res.yd_f&&res.yd_f.zhlist&&res.yd_f.zhlist.length>0&&res.yd_f.zhlist[0].hlist&&res.yd_f.zhlist[0].hlist.length>0){
 						postData.yd_f = {...res.yd_f,zhlist:zhlist};
 					}
-					if(res.jd_f){
+					if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
 						postData.jd_f = {...res.jd_f,zhlist:zhlist};
 					}
 					
