@@ -146,7 +146,14 @@ export default {
 					this.canyuren = this.canyuren + ' ' + item.userName
 					if(item.userNumber == this.grInfo.zjhm){
 						isshow =true
-						this.href  =  item.signUrl
+						if(item.signUrl instanceof Array){
+							if(item.signUrl.length==1){
+                            this.href  = item.signUrl[0]
+							}
+						}else{
+                            this.href  =  item.signUrl
+						}
+						
 					}
 				})
          
@@ -167,25 +174,26 @@ export default {
 						this.$route.query.yjnr!=undefined)||this.signusertype==2){
 						this.isLoad = false
 					}else{
-						window.bitPlugins.bitKyc({
-							grqch: this.grInfo.grqch, //姓名
-							zjhm:  this.grInfo.zjhm, //身份证号
-						}).then(res=>{
-							console.log(res)
-							if (res.msg == "活体核验成功") {
-								this.$message.success("人脸识别成功");
-								this.isLoad = false
-							} 
-						}).catch(()=>{
-							this.$confirm(`人脸识别未通过`,[
-								{text:'取消退出',onPress:async ()=>{
-									this.$router.push('/index')
-								}},
-								{text:'再次识别',onPress:async ()=>{
-									this.init()
-								}},
-							])
-						})
+						this.isLoad = false
+						// window.bitPlugins.bitKyc({
+						// 	grqch: this.grInfo.grqch, //姓名
+						// 	zjhm:  this.grInfo.zjhm, //身份证号
+						// }).then(res=>{
+						// 	console.log(res)
+						// 	if (res.msg == "活体核验成功") {
+						// 		this.$message.success("人脸识别成功");
+						// 		this.isLoad = false
+						// 	} 
+						// }).catch(()=>{
+						// 	this.$confirm(`人脸识别未通过`,[
+						// 		{text:'取消退出',onPress:async ()=>{
+						// 			this.$router.push('/index')
+						// 		}},
+						// 		{text:'再次识别',onPress:async ()=>{
+						// 			this.init()
+						// 		}},
+						// 	])
+						// })
 					}
 					
 				}else{

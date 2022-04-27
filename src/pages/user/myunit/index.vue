@@ -41,18 +41,8 @@
 			</v-card-actions>
 			<v-card-actions>
 				<v-spacer></v-spacer>
-				<v-btn
-					color="blue darken-1"
-          data-cy="addunit"
-					dark
-					@click="
-						() => {
-							$router.push({ path: '/unitregister' });
-						}
-					"
-				>
-					新增单位
-				</v-btn>
+				<v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'">挂载单位</v-btn>
+				<v-btn color="blue darken-1" dark @click=" () => { $router.push({ path: '/unitregister' });}">新增单位</v-btn>
 				<v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'">录入未成年信息</v-btn>
 				<v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1">邀请成员</v-btn>
 				<v-btn color="blue darken-1" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
@@ -142,6 +132,57 @@
 				</v-list-item-group>
 			</v-list>
 		</v-card>
+		<v-dialog v-model="dialog" max-width="300px" persistent>
+			 <v-card>
+				<v-card-text style="padding:0px 12px">
+			    	<v-form ref="form_gz" lazy-validation v-model="valid_gz">
+						<v-row>
+							<v-col
+								cols="12"
+							>
+								<v-text-field
+								label="挂载单位全称"
+								prepend-icon="mdi-domain"
+								required
+								dense
+								:rules="Idrules"
+								v-model="gz_dwqch"
+								></v-text-field>
+							</v-col>
+							<v-col
+								cols="12"
+							>
+								<v-text-field
+								label="挂载单位统一社会信用代码"
+								prepend-icon="mdi-badge-account-horizontal-outline"
+								required
+								dense
+								:rules="Idrules"
+								v-model="gz_zjhm"
+								></v-text-field>
+							</v-col>
+						</v-row>
+					</v-form>
+        		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="blue darken-1"
+            text
+            @click="dialog = false"
+          >
+            取消
+          </v-btn>
+          <v-btn
+            color="blue darken-1"
+            text
+            @click="gzShare"
+          >
+            确认
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+		</v-dialog>
 	</v-container>
 	<!-- </v-touch> -->
 </template>
@@ -199,7 +240,12 @@ export default {
 			dqidArr: [],
 			//单位成员分页展示
 			currPageNo: 1,
-			pageTotal: 1
+			pageTotal: 1,
+			dialog:false,
+		    valid_gz: true,
+			Idrules: [v => !!v || "不能为空"],
+			gz_dwqch:'',
+			gz_zjhm:''
 		};
 	},
 	async mounted() {
@@ -208,6 +254,28 @@ export default {
 		})
 	},
 	methods: {
+		//挂载弹窗
+		mountUnit(){
+			this.dialog=true
+		},
+		//挂载分享
+		async gzShare(){
+			this.dialog=false
+			if (this.$refs.form_gz.validate()) {
+				let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+				let shareConfig = {
+				config4: `请所要挂载单位的(管理员/法定代表人)扫描此二维码`,
+				config3: `请使用APP应用扫描此二维码`
+			};
+			let sessionId = 'shareConfig_' + this.$bit.uuid();
+			await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+			await this.$loading.hide();
+			this.$bit.router.replace('/share', {
+				share: encodeURIComponent(`bitscan/user/gzunit?dwxh=${grInfo.dwinfo.dwxh}&gz_dwqch=${this.gz_dwqch}&gz_zjhm=${this.gz_zjhm}`),
+				shareType: sessionId
+			});
+			}
+		},
 		//初始化函数
 		async init() {
 			if(this.grInfo.grxh){
