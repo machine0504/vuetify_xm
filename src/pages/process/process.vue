@@ -268,6 +268,20 @@
 				<v-divider></v-divider>
 			</v-card>
 		</v-dialog>
+		<v-dialog v-model="dialog_img" fullscreen hide-overlay transition="fab-transition">
+			<v-card>
+				<v-toolbar dark color="primary">
+					<v-btn icon dark @click="closeimgDialog"><v-icon large>mdi-close</v-icon></v-btn>
+					<v-spacer></v-spacer>
+				</v-toolbar>
+				<v-list three-line subheader>
+					<v-row justify="start" class="wrap">
+						<v-img :src="imgUrl"></v-img>
+		            </v-row>
+				</v-list>
+				<v-divider></v-divider>
+			</v-card>
+		</v-dialog>
 	</div>
 </template>
 <script>
@@ -284,6 +298,8 @@ export default {
 			djsp: '',
 			allUrlBazm: null,
 			dialog: false,
+			dialog_img: false,
+			imgUrl: null,
 			isLoad: true,
 			paramData: null,
 			ywbh: '',
@@ -531,6 +547,9 @@ export default {
 		},
 		closeDialog() {
 			this.dialog = false;
+		},
+		closeimgDialog() {
+			this.dialog_img = false;
 		},
 		//查询子账号到账信息
 		goQueryDKxx() {
@@ -901,6 +920,10 @@ export default {
 		goPdfViewFn(url){
 			if(url!=null && url.indexOf("einvoice.jsczt.cn")!=-1){
 				window.location.href = url;
+			}else if(url.indexOf("downloadimgtopdf")!=-1){
+				this.imgUrl = window.baseConfig.baseUrl + url;
+				this.dialog_img = true;
+				//window.location.href = window.baseConfig.baseUrl + url;
 			}else{
 				this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
 			}
