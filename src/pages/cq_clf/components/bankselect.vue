@@ -3,7 +3,7 @@
     <v-dialog v-model="isshow" max-width="800px">
         <v-card>
         <div class="bit-title">
-            <bit-title title="选择开户银行"></bit-title>
+            <bit-title :title="'请选择'+title+'开卡银行'"></bit-title>
         </div>
         <v-card-text class="pb-0">
             <v-row>
@@ -11,25 +11,25 @@
                     <v-autocomplete
                         class='select_auto'
                         label='开户行所在地:'
-                        v-model="search.csdm"
+                        v-model="search.szd"
                         :items="csmd"
                         dense
                         chips
-                        @blur="search"
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="6" class="py-0">
                     <bit-input
-                        v-model="search.yhmc"
+                        v-model="search.zhmc"
                         label='总行名称'
-                        @blur="search"
+                        @blur="searchFn"
+                        auto-grow 
                     ></bit-input>
                 </v-col>
                 <v-col cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
-                        label='所属分行:'
+                        label='开户行网点:'
                         v-model="bankId"
                         :items="bankArr"
                         dense
@@ -42,7 +42,7 @@
         <v-card-actions>
             <v-col class="pt-0 d-flex justify-space-around" cols="12">
                 <v-btn x-large color="primary" @click="cancel">关闭</v-btn>
-                <v-btn x-large color="primary" @click="searchFn">确认</v-btn>
+                <v-btn x-large color="primary" @click="SearchEmit">确认</v-btn>
             </v-col>
         </v-card-actions>
         </v-card>
@@ -56,13 +56,14 @@ export default {
     data(){
         return {
             csmd:[],
-            bankArr:[],
+            bankArr:['光大银行'],
             bankId:'',
             search:{
-                csdm:"",
-                yhmc:'',
+                zhmc:"",
+                szd:'',
             },
             isshow:false,
+            
         }
     },
     props:{
@@ -70,6 +71,12 @@ export default {
 			type:Boolean,
 			default:()=>{
 				return false
+			}
+		},
+        title:{
+			type:String,
+			default:()=>{
+				return ''
 			}
 		},
     },
@@ -84,6 +91,7 @@ export default {
                 this.$emit("cancel"); 
             }
         },
+       
     },
     mounted(){
         let csdmArr = JSON.parse(localStorage.getItem('tempSelectList')).csdm;
@@ -99,9 +107,24 @@ export default {
             if(this.search.szd==''||this.search.zhmc==''){
                 return false
             }
-            this.$http.post('/clfzjjg/getLhhInfo',{...this.search}).then(res=>{
-                this.bankArr = res
-            })
+            try{
+                this.$http.post('/clfzjjg/getLhhInfo',{...this.search}).then(res=>{
+                    this.bankArr = res
+                })
+            }catch(e){
+                this.bankArr.push('测试银行')
+            }
+            
+            
+        },
+        SearchEmit(){
+            if(this.bankId==''||this.bankId==null||this.bankId==undefined){
+                this.$message.error('')
+                return false
+            }else{
+                this.$emit("bankid",this.bankId); 
+                this.isshow = false
+            }
         },
     },
 }
@@ -131,5 +154,8 @@ export default {
 ::v-deep .v-messages__message{
     text-align: left !important;
     font-size: 12px;
+}
+::v-deep .v-chip{
+    background: none !important;
 }
 </style>
