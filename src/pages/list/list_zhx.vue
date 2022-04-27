@@ -425,7 +425,7 @@ export default {
 						postData.yd_f = {...res.yd_f,zhlist:zhlist};
 					}
 					if(res.jd_f){
-						postData.yd_f = {...res.jd_f,zhlist:zhlist};
+						postData.jd_f = {...res.jd_f,zhlist:zhlist};
 					}
 					
 					
