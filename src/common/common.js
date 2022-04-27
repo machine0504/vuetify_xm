@@ -4101,7 +4101,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 						 resolve()
 					 }else{
 						 //未创建
-						 Vue.prototype.$http.post('clfzjjg/createZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res1=>{
+						 Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res1=>{
 						 	resolve()
 						 })
 					 }
