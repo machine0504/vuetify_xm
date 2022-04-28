@@ -15,6 +15,7 @@
 						搜索
 					</v-btn>
 				</div> -->
+				<qzhSearch v-if="this.versionType.indexOf('重庆')>=0" @qzhSearchClicj='searchClick'></qzhSearch>
 			</div>
 		</template>
 		<!-- 多选 -->
@@ -119,10 +120,11 @@
 </template>
 
 <script>
+import qzhSearch from '@/components/qzhSearch/qzhSearch'
 import { nameExit } from '@/pages/apply/name';
 export default {
 	name: 'list_clf',
-	components: {},
+	components: {qzhSearch},
 	data() {
 		return {
 			nameExit,
@@ -164,7 +166,9 @@ export default {
 			}
 		}
 		console.log(this.isMiddleman)
-		await this.init();
+        await this.init();
+		
+		
 	},
 	async beforeRouteEnter(to, from, next) {
 		next();
@@ -199,7 +203,13 @@ export default {
 			this.pageData.currPageNo = 1;
 			this.listData = [];
 			this.headerFn();
-			await this.getListDataFn(true);
+			if(this.versionType.indexOf('重庆')>=0){
+                this.isLoad = false;
+				await this.$loading.hide();
+			}else{
+				await this.getListDataFn(true);
+			}
+			
 		},
 		//初始化header
 		headerFn(){
@@ -214,6 +224,11 @@ export default {
 				{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', value: 'btns' }
 			];
+		},
+		//查询数据
+		searchClick(string){
+            this.searchData.djywzmzshm = string
+			this.searchFn()
 		},
 		//获取数据
 		async getListDataFn(btnFn){

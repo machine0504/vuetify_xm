@@ -426,7 +426,7 @@ export default {
 						this.selle_ruler = true
 						this.loading_seller=true
 						if(res.data.data.state!='1'){
-                            this.$confirm(`请确认卡开银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
+                            this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
 								{text:'确定',onPress:async ()=>{}},
 							])
 						}
@@ -467,7 +467,7 @@ export default {
                         this.Buyers_ruler = true
 						this.loding_Buyers = true
 						if(res.data.data.state!='1'){
-                            this.$confirm(`请确认卡开银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
+                            this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
 								{text:'确定',onPress:async ()=>{}},
 							])
 						}
