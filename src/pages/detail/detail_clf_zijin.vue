@@ -294,7 +294,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='卖方银行卡号'
+                                    label='卖方储蓄卡号'
                                     v-model="data.zjjg.ydzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
@@ -312,7 +312,7 @@
                                 ></v-autocomplete> -->
                                 <v-input
                                     :disabled='!canEdit'
-                                    label='卖方开户银行:'
+                                    label='卖方开卡银行:'
                                     v-model="data.zjjg.ydzhxx.khyh"
                                     :items="yinhangselect"
                                     dense
@@ -333,7 +333,7 @@
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='买方银行卡号'
+                                    label='买方储蓄卡号'
                                     v-model="data.zjjg.jdzhxx.yhzh"
                                 ></bit-input>
                             </v-col>
@@ -352,7 +352,7 @@
                                 ></v-autocomplete> -->
                                 <bit-input
                                     :disabled='!canEdit'
-                                    label='买方开户银行'
+                                    label='买方开卡银行'
                                     v-model="data.zjjg.jdzhxx.khyh"
                                     :message="'此结算账户用于买方向监管账户划付监管资金，以及监管中止或撤销时接收回退的监管资金'"
                                 ></bit-input>
