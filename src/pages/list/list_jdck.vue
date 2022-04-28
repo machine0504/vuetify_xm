@@ -156,13 +156,14 @@ export default {
             jghsobj.hd.ywxlxh =  21511;
             let ywbharr = []
             let zhuanghao = []
-           
+            let zxh = []
+            
             if(this.expanded.length>0){
                 this.expanded[0].zh1.forEach(item=>{
                     if(item.check==2){
                         //保存幢登记单元代码数组
                         zhuanghao.push(item.zhdjdydm)
-
+                        zxh.push(item.zxh+'')
                         //保存幢的ywbh
                         if(ywbharr.indexOf(item.ywbh)>-1){
                             
@@ -173,6 +174,13 @@ export default {
                 })
                 
                 if(ywbharr.length>0){
+                    let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'进度勘察'})
+                    if(zxhjiaoyan&&zxhjiaoyan!=''){
+                        this.$loading.hide()
+                        this.$confirm(zxhjiaoyan, [{ text: '知道了' ,onPress:()=>{}},]);
+                        return false
+                    }
+                    
                     this.$loading.show()
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     jghsobj.jd_gr  =  zongdiobj.jd_gr

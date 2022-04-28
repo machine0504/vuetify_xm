@@ -50,6 +50,7 @@
                         required
                         label="争议解决方式"
                         :noDefault='true'
+                        @change="selectchange"
                         :items="zhengyi" v-model='yjnr'  item-text="text" item-value="value"
                     ></bit-select>
                 </v-col>
@@ -117,6 +118,14 @@ export default {
         }
     },
     methods:{
+        selectchange(){
+            if(this.yjnr=='其他'){
+
+            }else{
+                this.bcyjnr = ''
+            }
+            this.$forceUpdate();
+        },
         //获取业务定义数组
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
