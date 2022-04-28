@@ -412,7 +412,7 @@ export default {
 
             }else{
               this.zhlist = res.yd_f.zhlist
-              this.submitInfo = res.jd_f.zhlist[0].zhdjdydm.substring(0,19)
+              this.submitInfo = res.yd_f.zhlist[0].zhdjdydm.substring(0,19)
             }
             this.zhlist.forEach(item=>{
               item.zhzcs = item.dscs+item.dxcs

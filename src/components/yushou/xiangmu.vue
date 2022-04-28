@@ -222,7 +222,19 @@ export default {
                    {text:'七期',value:7},
                    {text:'八期',value:8},
                    {text:'九期',value:9},
-                   {text:'十期',value:10},],
+                   {text:'十期',value:10},
+                   {text:'十一期',value:11},
+                    {text:'十二期',value:12},
+                    {text:'十三期',value:13},
+                    {text:'十四期',value:14},
+                    {text:'十五期',value:15},
+                    {text:'十六期',value:16},
+                    {text:'十七期',value:17},
+                    {text:'十八期',value:18},
+                    {text:'十九期',value:19},
+                    {text:'二十期',value:20},
+                   
+                   ],
 
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       validateRules: {
