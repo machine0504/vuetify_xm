@@ -677,7 +677,7 @@ export default [
 	{
 		path: '/unit_matching',
 		name: 'unit_matching',
-		component: () => import('@/pages/unit_matching/unit_matching.vue'),
+		component: () => import('@/pages/unit_matching/index.vue'),
 		meta: {
 			auth: true
 		}
@@ -738,5 +738,23 @@ export default [
 		path: '/operation_flow',
 		name: 'operation_flow',
 		component: () => import('@/pages/log/operation_flow')
+	},
+	// 2022-4-27 新增意见反馈列表界面
+	{
+		path: '/feedbackList',
+		name: 'feedbackList',
+		component: () => import('@/pages/feedback/list')
+	},
+	// 2022-4-27 新增意见反馈界面
+	{
+		path: '/feedback',
+		name: 'feedback',
+		component: () => import('@/pages/feedback/index')
+	},
+	// 2022-4-28 新增存量房买卖统计图表界面
+	{
+		path: '/business_statistics_clf',
+		name: 'business_statistics_clf',
+		component: () => import('@/pages/business_statistics/business_statistics_clf')
 	},
 ]

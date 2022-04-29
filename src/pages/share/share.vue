@@ -47,6 +47,7 @@
 </template>
 <script>
 /*eslint-disable*/
+import axios from 'axios';
 export default {
 	data() {
 		return {
@@ -60,20 +61,8 @@ export default {
 			see:null
 		};
 	},
-	watch:{
-	'$route' (to, from) {
-		if(this.see){
-			this.see.close()
-			console.log('已经关闭sse')
-		}
-		},
-	},
-	beforeDestroy(){
-		if(this.see){
-			this.see.close()
-			console.log('已经关闭sse')
-		}
-	},
+
+	
 	async created() {
 		this.deviceType = this.$bit.deviceType;
 
@@ -95,6 +84,21 @@ export default {
 		
 	},
 	async beforeRouteLeave(to, from, next) {
+		try{
+			if(this.see){
+				this.see.close()
+				let type = this.configsse()
+				let urltext = window.baseConfig.baseUrl
+				let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/close'
+				axios.post(urlsend,
+					{type:type,ywbh:this.shareConfig.config22},
+					{headers: {  'AITTUSERTOKEN':  window.localStorage.getItem('isToken') ?  window.localStorage.getItem('isToken') : ''}}
+				) 
+			}
+		}catch(e){
+			
+		}
+		
 		if (this.$route.query.shareType) {
 			await this.$bit.session.removeItem(this.$route.query.shareType);
 		}

@@ -89,7 +89,7 @@ export default {
                 return false
             }
             if(this.fangshi=='新不动产权证号'){
-                this.qzhsearchString = `渝(${this.data})${this.diqu}不动产权第${this.qzh}号`
+                this.qzhsearchString = `渝(${this.date})${this.diqu}不动产权第${this.qzh}号`
             }else{
                 this.qzhsearchString = this.jiuqzh
             }

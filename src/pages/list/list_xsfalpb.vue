@@ -168,6 +168,7 @@ export default {
 
          
             let zxharr = []
+            let zxh = []
 
             //用来关联其他业务的对象
             let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:''},
@@ -177,11 +178,18 @@ export default {
                 this.expanded[0].zh1.forEach(item=>{
                     jsonpostobj[0].allZh1List.push(item.zxh+'')
                         if(item.check==2){
+                            zxh.push(item.zxh+'')
                             jsonpostobj[0].pendingList.push(item.zxh+'')
                             zxharr.push(item)
                         }
                 })
                 if(zxharr.length>0){
+                    let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'预售方案'})
+                    if(zxhjiaoyan&&zxhjiaoyan!=''){
+                        this.$loading.hide()
+                        this.$confirm(zxhjiaoyan, [{ text: '知道了' ,onPress:()=>{}},]);
+                        return false
+                    }
                     this.$loading.show()
                     //拿项目管理的宗地的ywbh
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
@@ -204,46 +212,6 @@ export default {
                                data.jd_f.zhlist.push(item)
                             }
                         })
-                        // let obj1 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jgshzxh,ywmcxh:21411})
-                        // let objzhuang1 = {}
-                        // if(obj1.jsxm.length>0){
-                        //     obj1.jsxm[0].zd.forEach(zd=>{
-                        //         zd.zh1.forEach(zh=>{
-                        //             if(zh.zhdjdydm==zxharr[i].zhdjdydm){
-                        //                 objzhuang1 = zh
-                        //             }
-                        //         })
-                        //     })
-                        //     this.jghs.forEach(item=>{
-                        //         zhuangobj[item] = objzhuang1[item]
-                        //     })
-                        //     this.jghsjsxm.forEach(item=>{
-                        //         if(item=='sjly'){
-                        //             data.hd.sjly = obj1.jsxm[0][item]
-                        //         }else{
-                        //             data.jd_f[item] = obj1.jsxm[0][item]
-                        //         }
-                                
-                        //     })
-                        // }
-                        
-
-                        // let obj2 = await this.$http.post('/adiAllPost/ysfa-jghsjdkc-get',{zxh:zxharr[i].jdkczxh,ywmcxh:21511})
-                        // let objzhuang2 = {}
-                        // obj2.jsxm[0].zd.forEach(zd=>{
-                        //     zd.zh1.forEach(zh=>{
-                        //         if(zh.zhdjdydm==zxharr[i].zhdjdydm){
-                        //             objzhuang2 = zh
-                        //         }
-                        //     })
-                        // })
-                        // this.jdck.forEach(item=>{
-                        //     zhuangobj[item] = objzhuang2[item]
-                        // })
-                        // this.jsxm.forEach(item=>{
-                        //     data.jd_f[item] = obj2.jsxm[0][item]
-                        // })
-                        
                     }
                      this.$loading.show()
                      this.$api.saveData(data).then(async res => {

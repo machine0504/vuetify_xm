@@ -235,7 +235,10 @@ export default {
 								this.$loading.show()
 								let urltext = window.baseConfig.baseUrl
                                 let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
-                                axios.post(urlsend,{type:'fywt',ywbh:this.ywbh,message:'fywtsubmit'}) 
+                                axios.post(urlsend,
+									{type:'fywt',ywbh:this.ywbh,message:'fywtsubmit'},
+									{headers: {  'AITTUSERTOKEN':  window.localStorage.getItem('isToken') ?  window.localStorage.getItem('isToken') : ''}}
+								) 
 								this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 								
 							})

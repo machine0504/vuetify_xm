@@ -89,12 +89,15 @@
 			this.ywdl = this.paramObj.ywdl
 			this.ywdy = this.paramObj.ywdy
 			this.sjly = this.paramObj.sjly != "测绘成果备案新建" ? true : false
-			//初始化宗地数据
-			zy_querybycjrdwmc_all('jsxm').then(res => {
-				if (res && res.rows && res.rows.length > 0) {
-					this.jsxmItems = res.rows
-				}
-			})
+			console.log(this.sjly)
+			if(this.sjly){
+				//初始化宗地数据
+				zy_querybycjrdwmc_all('jsxm').then(res => {
+					if (res && res.rows && res.rows.length > 0) {
+						this.jsxmItems = res.rows
+					}
+				})
+			}
 
 			//资源列表过来的  或者业务列表的详细过来
 				if (this.paramObj.item) {                                                                                                                                                                 

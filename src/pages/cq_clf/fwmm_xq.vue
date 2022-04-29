@@ -336,6 +336,9 @@ export default {
                             })
                         }
                         if(this.status=='2'||this.status=='3'){
+                            if(this.status==3){
+                                this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:'0'})
+                            }
                             this.btnType.btns.push({str: `上一步`,color: '#FF9652',
                                 fn:()=>{
                                     this.noValidateSave(()=>{
@@ -515,7 +518,7 @@ export default {
                     await this.$api.queryhtpage({ ywbh:zjjg.zjjgYwbh})
                 }
                 this.$loading.show()
-                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:'0'})
                 this.$loading.show()
                 this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
                 await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})

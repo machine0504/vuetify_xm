@@ -11,7 +11,7 @@
                     <v-autocomplete
                         class='select_auto'
                         label='开户行所在地:'
-                        v-model="search.szd"
+                        v-model="search.csdm"
                         :items="csmd"
                         dense
                         chips
@@ -20,7 +20,7 @@
                 </v-col>
                 <v-col cols="12" sm="6" class="py-0">
                     <bit-input
-                        v-model="search.zhmc"
+                        v-model="search.yhmc"
                         label='总行名称'
                         @blur="searchFn"
                         auto-grow 
@@ -59,8 +59,8 @@ export default {
             bankArr:['光大银行'],
             bankId:'',
             search:{
-                zhmc:"",
-                szd:'',
+                yhmc:"",
+                csdm:'',
             },
             isshow:false,
             
@@ -84,6 +84,12 @@ export default {
         showbank:function(){
             if(this.showbank==true){
                 this.isshow = this.showbank
+                this.bankArr = []
+                this.search = {
+                    yhmc:"",
+                    csdm:'',
+                }
+                this.bankId = ''
             }
         },
         isshow:function(){
@@ -104,12 +110,17 @@ export default {
             this.isshow = false
         },
         searchFn(){
-            if(this.search.szd==''||this.search.zhmc==''){
+            if(this.search.csdm==''||this.search.yhmc==''){
                 return false
             }
             try{
-                this.$http.post('/clfzjjg/getLhhInfo',{...this.search}).then(res=>{
-                    this.bankArr = res
+                this.$loading.show()
+                //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
+                this.$http.post('/pay/getLhhInfo',{...this.search,hbdm:'111'}).then(res=>{
+                    res.forEach(item=>{
+                        this.bankArr.push(item.YHMC)
+                    })
+                    this.bankArr.push('光大银行')
                 })
             }catch(e){
                 this.bankArr.push('测试银行')

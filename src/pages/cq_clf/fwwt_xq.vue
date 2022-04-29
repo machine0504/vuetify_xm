@@ -56,6 +56,7 @@
                                     :disabled='!canEdit'
                                     label="争议解决方式"
                                     :noDefault='true'
+                                    @change="selectchange"
                                     :items="zhengyi" v-model='yjnr'  item-text="text" item-value="value"
                                 ></bit-select>
                             </v-col>
@@ -239,6 +240,14 @@ export default {
         }
     },
     methods:{
+        selectchange(){
+            if(this.yjnr=='其他'){
+
+            }else{
+                this.bcyjnr = ''
+            }
+             this.$forceUpdate();
+        },
         async init(){
             this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
             if(this.ywdy.hddy.hdwzh == '首活动'&&this.needscan){
