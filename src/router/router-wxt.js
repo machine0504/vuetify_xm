@@ -231,6 +231,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	},{
+		path: '/list_bz',
+		name: 'list_bz',
+		component: () => import('@/pages/list/list_bz.vue'),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/view_lpb',
 		name: 'view_lpb',
@@ -396,6 +403,14 @@ export default [
 		path: '/detail',
 		name: 'detail',
 		component: () => import('@/pages/detail/detail'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/detail_bz',
+		name: 'detail_bz',
+		component: () => import('@/pages/detail/detail_bz'),
 		meta: {
 			keepAlive: true,
 			auth: true

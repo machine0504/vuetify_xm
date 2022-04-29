@@ -320,7 +320,9 @@ export default {
 		//详情
 		async goDetailFn(item) {
 			await this.$loading.show();
-			if(item.llywmc.indexOf('测绘成果备案新建') != -1){
+			if(item.llywmc.indexOf('安置房标注') != -1){
+			  this.$bit.router.push('/detail_bz', { ywbh: item.ywbh,ywxh: item.hddyxh });
+			}else if(item.llywmc.indexOf('测绘成果备案新建') != -1){
 			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
