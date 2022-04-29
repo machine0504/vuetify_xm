@@ -757,4 +757,10 @@ export default [
 		name: 'business_statistics_clf',
 		component: () => import('@/pages/business_statistics/business_statistics_clf')
 	},
+	//20220429 一万五评价
+	{
+		path: '/yw_reviews',
+		name: 'yw_reviews',
+		component: () => import('@/pages/yw_reviews/index')
+	},
 ]

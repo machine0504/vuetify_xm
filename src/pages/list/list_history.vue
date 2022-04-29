@@ -126,6 +126,12 @@
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
+					<template v-if="zt==1">
+						<v-btn class="ml-1 l0" color="warning" @click="goReviewsFn(item)" >
+							我要评价
+							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 				</template>
 				<!-- 业务名称 -->
 				<template v-slot:item.sjywmc="{ item }">
@@ -415,6 +421,9 @@ export default {
 					}
 				}
 			}
+		},
+		goReviewsFn(item){
+			this.$bit.router.push('/yw_reviews', { ywbh: item.ywbh, ywxh: item.hddyxh });
 		}
 	}
 };
