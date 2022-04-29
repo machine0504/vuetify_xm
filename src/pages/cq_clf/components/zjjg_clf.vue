@@ -369,6 +369,12 @@ export default {
 			this.$forceUpdate()
 		},
 		showbankdialogFn(string){
+			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
+				return false
+			}
+			if(this.caneditinfo==false){
+				return false
+			}
 			if(string=='buy'){
 				if(this.datainfo.zjjg.jdzhxx.yhzh==''||this.datainfo.zjjg.jdzhxx.yhzh==null||this.datainfo.zjjg.jdzhxx.yhzh==undefined){
 					this.$message.error('请先填写买方储蓄卡号')
