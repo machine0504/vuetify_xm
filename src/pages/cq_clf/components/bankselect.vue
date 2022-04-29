@@ -121,6 +121,7 @@ export default {
                         this.bankArr.push(item.YHMC)
                     })
                     this.bankArr.push('光大银行')
+                     this.bankArr.push('重庆农村商业江北支行')
                 })
             }catch(e){
                 this.bankArr.push('测试银行')

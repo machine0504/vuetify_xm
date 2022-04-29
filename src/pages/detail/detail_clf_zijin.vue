@@ -310,17 +310,12 @@
                                     :hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
                                     persistent-hint
                                 ></v-autocomplete> -->
-                                <v-input
+                                <bit-input
                                     :disabled='!canEdit'
                                     label='卖方开卡银行:'
                                     v-model="data.zjjg.ydzhxx.khyh"
-                                    :items="yinhangselect"
-                                    dense
-                                    chips
-                                    no-data-text='搜索不到相关数据'
-                                    :hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
-                                    persistent-hint
-                                ></v-input>
+                                    :message="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
+                                ></bit-input>
                             </v-col>
                             
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
