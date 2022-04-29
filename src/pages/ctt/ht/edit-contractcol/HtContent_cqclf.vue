@@ -405,9 +405,6 @@
 		},
 
 		mounted() {
-			if(this.clfthis){}else{
-				this.clfthis = null
-			}
 			this.htnr = { ...this.htnr}
 			//有些页面没有注入这个值加捕获异常防止错误
 			try{
