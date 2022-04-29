@@ -224,6 +224,25 @@
 			// }
 			this.$loading.show()
 			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+			let validateObj = {
+				hdjdydm:'',
+				grqch:"",
+				zjhm:'',
+				bdcqzh:'',
+			}
+			infoObj.jd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+                    validateObj.grqch = item.grqch
+					validateObj.zjhm = item.zjhm
+				}
+			})
+			validateObj.hdjdydm = infoObj.jd_f.zhlist[0].hlist[0].hdjdydm
+			validateObj.bdcqzh = infoObj.jd_ql.syq[0].djywzmzshm
+			let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
+			if(!houseIsAccept.validate){
+				this.$message.error(houseIsAccept.result)
+				return false
+			}
 			this.$loading.show()
 			
 			let data = {}
@@ -273,6 +292,25 @@
 			}
 			this.$loading.show()
 			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+			let validateObj = {
+				hdjdydm:'',
+				grqch:"",
+				zjhm:'',
+				bdcqzh:'',
+			}
+			infoObj.jd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+                    validateObj.grqch = item.grqch
+					validateObj.zjhm = item.zjhm
+				}
+			})
+			validateObj.hdjdydm = infoObj.jd_f.zhlist[0].hlist[0].hdjdydm
+			validateObj.bdcqzh = infoObj.jd_ql.syq[0].djywzmzshm
+			let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
+			if(!houseIsAccept.validate){
+				this.$message.error(houseIsAccept.result)
+				return false
+			}
 			this.$loading.show()
 			let data = {}
 			data.hd = {
