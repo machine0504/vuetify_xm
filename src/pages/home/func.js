@@ -652,6 +652,12 @@ function menuSorting(menuArr){
         if(menuArr.length>0){
             menuArr.some((v,i)=>{
                 if(v.name=='商品房办证(转移登记)'){
+                    //解决王剑峰20220427-004问题
+                    if(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('有房家庭')!=-1){
+                        v.fn=()=>{
+                            Vue.prototype.$bit.router.push(`/list_xf?ywxh=15951&jfjfz=1&type=agent`);
+                        }
+                    }
                     newArr.push(v)
                     oldArr.splice(i,1)
                     return;
