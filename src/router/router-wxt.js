@@ -231,6 +231,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	},{
+		path: '/list_bz',
+		name: 'list_bz',
+		component: () => import('@/pages/list/list_bz.vue'),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/view_lpb',
 		name: 'view_lpb',
@@ -396,6 +403,14 @@ export default [
 		path: '/detail',
 		name: 'detail',
 		component: () => import('@/pages/detail/detail'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/detail_bz',
+		name: 'detail_bz',
+		component: () => import('@/pages/detail/detail_bz'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -662,7 +677,7 @@ export default [
 	{
 		path: '/unit_matching',
 		name: 'unit_matching',
-		component: () => import('@/pages/unit_matching/unit_matching.vue'),
+		component: () => import('@/pages/unit_matching/index.vue'),
 		meta: {
 			auth: true
 		}
@@ -723,5 +738,29 @@ export default [
 		path: '/operation_flow',
 		name: 'operation_flow',
 		component: () => import('@/pages/log/operation_flow')
+	},
+	// 2022-4-27 新增意见反馈列表界面
+	{
+		path: '/feedbackList',
+		name: 'feedbackList',
+		component: () => import('@/pages/feedback/list')
+	},
+	// 2022-4-27 新增意见反馈界面
+	{
+		path: '/feedback',
+		name: 'feedback',
+		component: () => import('@/pages/feedback/index')
+	},
+	// 2022-4-28 新增存量房买卖统计图表界面
+	{
+		path: '/business_statistics_clf',
+		name: 'business_statistics_clf',
+		component: () => import('@/pages/business_statistics/business_statistics_clf')
+	},
+	//20220429 一万五评价
+	{
+		path: '/yw_reviews',
+		name: 'yw_reviews',
+		component: () => import('@/pages/yw_reviews/index')
 	},
 ]

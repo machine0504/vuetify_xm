@@ -1,6 +1,22 @@
 
 const modulesConfig = [
 	{
+		"ywxh": "22415",
+		"llywmc": "安置房标注",
+		"sjywmc": "安置房标注",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "否"
+	},{
 		"ywxh": "16036",
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记注销",
 		"sjywmc": "现房抵押注销",

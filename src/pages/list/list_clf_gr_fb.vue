@@ -334,7 +334,7 @@ export default {
                 }
                 this.$api.saveData(data).then(async res=>{
 					this.$loading.show()
-					this.$router.push({path:'/detail_clf_fbyw',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
 				})
 			})
 			

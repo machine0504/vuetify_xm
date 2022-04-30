@@ -178,14 +178,14 @@
                         await this.$api.submitData({ywbh: res,yijian: '同意',ywxh: this.$route.query.ywxh})
                         this.$message.success('注销房源委托业务成功')
                     }else{
-                        this.$router.push({path:'/detail_clf_wt_delete',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+                        this.$router.push({path:'/fwwt_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
                     }
 					
 				})
             },
             goDetail(item){
                 this.$loading.show()
-                this.$router.push(`/detail_clf_wt?ywbh=${item.ywbh}&ywxh=80030`)
+                this.$router.push(`/fwwt_xq?ywbh=${item.ywbh}&ywxh=80030`)
             },
 		
 			

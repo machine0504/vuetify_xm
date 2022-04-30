@@ -53,26 +53,7 @@
 									>
                   </bit-input>
                   	</v-col>
-                    	<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  	<bit-input
-										auto-grow 
-										label="项目名称" 
-										value="申请"
-                    v-model='submitInfo.xmmc'
-                    :rules="formRules.NOEmpty"
-                
-									></bit-input>
-                      </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  	<bit-input
-										auto-grow 
-										label="建设工程规划许可证号" 
-										value="申请"
-                   
-                    v-model='submitInfo.jsgcghxkzh'
-                    :rules="formRules.NOEmpty"
-									  ></bit-input>
-                    </v-col> -->
+                 
 							    </v-row>
 							</v-card-text>
 						</v-card>
@@ -150,7 +131,7 @@
                       <bit-input disabled auto-grow label="总层数" v-model="zh.zhzcs"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="建筑结构" v-model="zh.jzjg"></bit-input>
+                      <bit-input disabled auto-grow label="建筑结构" v-model="zh.jzjg1"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input disabled auto-grow label="预测建筑面积" v-model="zh.jzmj"></bit-input>
@@ -162,7 +143,7 @@
                       <bit-input disabled auto-grow label="地下面积" v-model="zh.dxmj"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="宗地代码" v-model="submitInfo.jd_f.zddjdydm"></bit-input>
+                      <bit-input disabled auto-grow label="宗地代码" v-model="submitInfo"></bit-input>
                     </v-col>
                     
                   </v-row>
@@ -268,6 +249,7 @@ export default {
       wjxh:[],
        
       submitInfo:{},
+      zddm:'',
       isTongLing: window.baseConfig.versionType.indexOf('铜陵')!=-1,
        ywxh:'',
        zhlist:[],
@@ -423,16 +405,21 @@ export default {
 		 getDetailDataFn() {
             this.listData= []
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
-            this.submitInfo = res
 				    this.kaifaqiye = res.jd_gr[0]
-            this.zhlist = res.jd_f.zhlist
+            if(res.jd_f&&res.jd_f.zhlist){
+              this.zhlist = res.jd_f.zhlist
+              this.submitInfo = res.jd_f.zhlist[0].zhdjdydm.substring(0,19)
+
+            }else{
+              this.zhlist = res.yd_f.zhlist
+              this.submitInfo = res.yd_f.zhlist[0].zhdjdydm.substring(0,19)
+            }
             this.zhlist.forEach(item=>{
               item.zhzcs = item.dscs+item.dxcs
               item.zh_qh = (item.zhdjdydm+'').substring(0,6)
               if( item.zh_qh+''=='130521'){
                 item.zh_qh = 130500
               }
-              console.log(item.zh_qh)
             })
             let xaqhArr =  JSON.parse(localStorage.getItem('allXZQH'))
             this.xzqh =[]

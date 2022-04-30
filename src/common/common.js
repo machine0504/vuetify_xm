@@ -4089,9 +4089,9 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 //创建存量资金监管业务：/clfzjjg/createZjjgByMmywbh  post传买卖业务号{ywbh:XXX}  ;  
 //查询是否创建了资金监管业务： /clfzjjg/ checkZjjgByMmywbh post传买卖业务号{ywbh:XXX}
  const zjjgComFn = (modulesData, ywxh, ywbh, hddy)=>{
-	 let dqArr = ['重庆','北海'];
-	 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 	 return new Promise(async (resolve, reject)=>{
+		 let dqArr = ['重庆','北海'];
+		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){
 		 		 Vue.prototype.$loading.hide( )
 		 		 //查询是否创建了资金监管业务
@@ -4101,7 +4101,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 						 resolve()
 					 }else{
 						 //未创建
-						 Vue.prototype.$http.post('clfzjjg/createZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res1=>{
+						 Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res1=>{
 						 	resolve()
 						 })
 					 }
@@ -4114,14 +4114,17 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
  
  //20220425
  //延安，马鞍山期房买卖/期房买卖抵，需要手动录入合同号
- const inputDataPopFn = async (inputConfig,hddy,config)=>{
-	 console.log(inputConfig,hddy,config)
-	 let dqArr = ['延安'];
-	 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
+ const inputDataPopFn = async (hddy,inputConfig)=>{
 	 return new Promise((resolve, reject)=>{
-		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc==='商品期房转移：网签资管备案|收款|预告登记新建'){
-			 Vue.prototype.$inputDialog(inputConfig).then(res=>{
-				 console.log(res)
+		 if(inputConfig === void 0){
+			 inputConfig = [{text:'合同号',value:'jyywzmhm',type:'input'}]
+		 }
+		 let dqArr = ['延安','马鞍山'];
+		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
+		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){
+			 
+			 Vue.prototype.$inputDialog(inputConfig,res=>{
+				 resolve(res);
 			 })
 		 }else{
 			 resolve({});

@@ -32,6 +32,7 @@ let htnr_zjjgmzxy = {
         fqzjjgyy:{ycsjmc:'放弃资金监管原因',ycsjz:''},
         sfydsx:{ycsjmc:'双方约定事项',ycsjz:''},
 }
+
 let htnr_ycclf= {
         dj:{ycsjmc:'定金',ycsjz:''},
         wk:{ycsjmc:'尾款',ycsjz:'0'},
@@ -201,6 +202,12 @@ let htnr_cqclf= {
         jyzz1:{ycsjmc:'第二笔交易资金',ycsjz:''},
 }
 
+let htnr_spfjgxy = {
+        zjjgzhmc:{ycsjmc:'资金监管账户名称',ycsjz:''},
+        bzzzhmc:{ycsjmc:'保证子账户名称',ycsjz:''},
+        bzzzhzh:{ycsjmc:'保证子账户账号',ycsjz:''},
+}
+
 let htnr_cqfwzksms= {
         sfzlba:{ycsjmc:'是否存在租赁备案情况',ycsjz:''},
         sfdydj:{ycsjmc:'是否存在抵押权登记情形',ycsjz:''},
@@ -244,5 +251,6 @@ export {
         htnr_cqclf,
 		htnr_cqfwzksms,
 		htnr_xtcns,
+		htnr_spfjgxy,
 		htnr_zjjgmzxy
 }

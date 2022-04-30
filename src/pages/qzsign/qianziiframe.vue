@@ -174,25 +174,26 @@ export default {
 						this.$route.query.yjnr!=undefined)||this.signusertype==2){
 						this.isLoad = false
 					}else{
-						window.bitPlugins.bitKyc({
-							grqch: this.grInfo.grqch, //姓名
-							zjhm:  this.grInfo.zjhm, //身份证号
-						}).then(res=>{
-							console.log(res)
-							if (res.msg == "活体核验成功") {
-								this.$message.success("人脸识别成功");
-								this.isLoad = false
-							} 
-						}).catch(()=>{
-							this.$confirm(`人脸识别未通过`,[
-								{text:'取消退出',onPress:async ()=>{
-									this.$router.push('/index')
-								}},
-								{text:'再次识别',onPress:async ()=>{
-									this.init()
-								}},
-							])
-						})
+						this.isLoad = false
+						// window.bitPlugins.bitKyc({
+						// 	grqch: this.grInfo.grqch, //姓名
+						// 	zjhm:  this.grInfo.zjhm, //身份证号
+						// }).then(res=>{
+						// 	console.log(res)
+						// 	if (res.msg == "活体核验成功") {
+						// 		this.$message.success("人脸识别成功");
+						// 		this.isLoad = false
+						// 	} 
+						// }).catch(()=>{
+						// 	this.$confirm(`人脸识别未通过`,[
+						// 		{text:'取消退出',onPress:async ()=>{
+						// 			this.$router.push('/index')
+						// 		}},
+						// 		{text:'再次识别',onPress:async ()=>{
+						// 			this.init()
+						// 		}},
+						// 	])
+						// })
 					}
 					
 				}else{
@@ -234,7 +235,10 @@ export default {
 								this.$loading.show()
 								let urltext = window.baseConfig.baseUrl
                                 let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
-                                axios.post(urlsend,{type:'fywt',ywbh:this.ywbh,message:'fywtsubmit'}) 
+                                axios.post(urlsend,
+									{type:'fywt',ywbh:this.ywbh,message:'fywtsubmit'},
+									{headers: {  'AITTUSERTOKEN':  window.localStorage.getItem('isToken') ?  window.localStorage.getItem('isToken') : ''}}
+								) 
 								this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 								
 							})
@@ -308,4 +312,5 @@ export default {
 		border-radius: 5px;
 	}
 }
+
 </style>

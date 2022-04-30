@@ -1,0 +1,78 @@
+<template>
+  <div class="mask bit-inputDialog" v-if="isShow">
+		<v-card outlined width="90%" max-width="650" >
+			<v-card-title>
+				<span>请输入合同号</span>
+			</v-card-title>
+			<v-card-text>
+				<v-row >
+					<v-form ref="form_inputDialog" lazy-validation style="width: 100%;">
+						<template v-for="(item,index) in data">
+							<v-col :key="'bit_inputDialog_'+index" class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+								<bit-input auto-grow v-model="dialogData[item.value]" :rules="formRules.NOEmpty"></bit-input>
+							</v-col>
+						</template>
+					</v-form>
+				</v-row>
+			</v-card-text>
+			<v-card-actions style="display: flex;justify-content: center;align-items: center;">
+				<v-btn style="margin: 0 10px;color:#fff;background-color: #ff5252 !important;border-color: #ff5252 !important;" @click="closeFn({})">关闭</v-btn>
+				<v-btn style="margin: 0 10px;color:#fff;background-color: #1976d2 !important;border-color: #1976d2 !important;" @click="okFn">确定</v-btn>
+			</v-card-actions>
+		</v-card>
+  </div>
+</template>
+<script>
+/*eslint-disable*/
+import { formRules } from '@/common/validate-rules.js';
+export default {
+  name: "inputDialog",
+  data() {
+    return {
+			formRules,
+      data: [],
+      callBack: () => {},
+      isShow: false,
+			dialogData:{}
+    };
+  },
+  created() { },
+  methods: {
+		reset() {
+		  this.$refs.form_inputDialog.reset();
+		},
+		validate() {
+		  return this.$refs.form_inputDialog.validate();
+		},
+    //确定
+		okFn(){
+			if(this.validate()){
+				this.isShow = false;
+				this.callBack(this.dialogData);
+			}	
+		},
+		//返回
+		closeFn(res) {
+			this.isShow = false;
+		},
+
+  }
+};
+</script>
+<style scoped>
+.mask {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  z-index: 900;
+  left: 0px;
+  top: 0px;
+  background: rgba(0, 0, 0, 0.2);
+}
+.bit-inputDialog{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+}
+</style>

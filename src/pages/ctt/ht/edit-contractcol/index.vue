@@ -31,6 +31,7 @@
 		<HtContent_yaclf ref="childRules" v-if="collb=='yaclf'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
 		<HtContent_xtcns ref="childRules" v-if="collb=='xtcns'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
 		<HtContent_zjjgmzxy ref="childRules" v-if="collb=='zjjgmzxy'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
+        <HtContent_spfjgxy ref="childRules" v-if="collb=='spfjgxy'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
 
 		<template v-if="isyl=='true'">
 			<htwh  ref="childRules" :isComponent="true" :urlStr="htyllj"></htwh>
@@ -47,7 +48,8 @@
 		htnr_cqclf,
 		htnr_cqfwzksms,
 		htnr_xtcns,
-		htnr_zjjgmzxy
+		htnr_zjjgmzxy,
+		htnr_spfjgxy
 	} from './htcolCfg'
 	import HtContent_lygclf from './HtContent_lygclf'
 	import HtContent_ycclf from './HtContent_ycclf'
@@ -56,6 +58,7 @@
 	import HtContent_yaclf from './HtContent_yaclf'
 	import HtContent_xtcns from './HtContent_xtcns'
 	import HtContent_zjjgmzxy from './HtContent_zjjgmzxy'
+	import HtContent_spfjgxy from './HtContent_spfjgxy'
 	import {
 		queryContractColByYwbh,
 		saveContractColData,
@@ -89,6 +92,7 @@
 			HtContent_cqfwzksms,
 			HtContent_xtcns,
 			HtContent_zjjgmzxy,
+			HtContent_spfjgxy,
 			htwh
 		},
 		data() {
@@ -188,6 +192,8 @@
 							this.htnr = JSON.parse(JSON.stringify(htnr_xtcns));
 						} else if(this.collb == "zjjgmzxy"){
 							this.htnr = JSON.parse(JSON.stringify(htnr_zjjgmzxy));
+						} else if(this.collb == "spfjgxy"){
+							this.htnr = JSON.parse(JSON.stringify(htnr_spfjgxy));
 						}
 						else {
 							this.$message.error('collb参数错误'+" 006ZX")

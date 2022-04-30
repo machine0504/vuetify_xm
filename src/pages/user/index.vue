@@ -13,20 +13,20 @@
     <v-list shaped>
       <v-list-item-group color="primary">
         <v-list-item v-for="(item, i) in items" :key="i" :to="item.to">
-          <v-list-item-icon
-            ><v-icon v-text="item.icon" color="info"></v-icon
-          ></v-list-item-icon>
-          <v-list-item-content v-if="item.text === '退出登录'" @click="logout"
-            ><v-list-item-title v-text="item.text"></v-list-item-title
-          ></v-list-item-content>
-          <v-list-item-content v-else
-            ><v-list-item-title v-text="item.text"></v-list-item-title
-          ></v-list-item-content>
+          <v-list-item-icon>
+            <v-icon v-text="item.icon" color="info"></v-icon>
+          </v-list-item-icon>
+          <v-list-item-content v-if="item.text === '退出登录'" @click="logout">
+            <v-list-item-title v-text="item.text"></v-list-item-title>
+          </v-list-item-content>
+          <v-list-item-content v-else>
+            <v-list-item-title v-text="item.text"></v-list-item-title>
+          </v-list-item-content>
         </v-list-item>
         <v-list-item v-if="cordova && dqversion">
-          <v-list-item-icon
-            ><v-icon color="info">mdi-copyright</v-icon></v-list-item-icon
-          >
+          <v-list-item-icon>
+            <v-icon color="info">mdi-copyright</v-icon>
+          </v-list-item-icon>
           <v-list-item-content>
             <v-list-item-title v-if="dqversion < fwversion">{{
               dqversion + "→" + fwversion
@@ -59,7 +59,7 @@ export default {
     this.fwversion = this.$store.getters["appBar/get"].version.fwversion;
     this.cordova = window.cordova;
     //配置菜单
-    if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
+    if (this.cordova || this.$bit.deviceType == "PC" || window.baseConfig.lb.indexOf('测试') != -1) {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
@@ -76,6 +76,11 @@ export default {
           icon: "mdi-folder-home-outline",
           to: "/user/myhouses",
         },
+        {
+          text: "意见反馈",
+          icon: "mdi-message-text",
+          to: "/feedbackList",
+        },
         { text: "退出登录", icon: "mdi-handball", to: "" },
       ];
     } else {
@@ -89,6 +94,11 @@ export default {
         },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的房屋", icon: "mdi-cup-water", to: "/user/myhouses" },
+        {
+          text: "意见反馈",
+          icon: "mdi-message-text",
+          to: "/feedList",
+        },
         // { text: '退出登录', icon: 'mdi-handball', to: '' }
       ];
       // if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
@@ -105,14 +115,14 @@ export default {
         res.dqdwlb.indexOf("消费者") !== -1
           ? "游客"
           : res.dqdwlb.indexOf("有房家庭") !== -1
-          ? "个人"
-          : res.dqdwlb.indexOf("有房单位") !== -1
-          ? "购房企业和有房企业"
-          : res.dqdwlb.indexOf("住建/房管") !== -1
-          ? "住建/房管局"
-          : res.dqdwlb.indexOf("权籍调查企业") !== -1
-          ? "权调企业"
-          : res.dqdwlb;
+            ? "个人"
+            : res.dqdwlb.indexOf("有房单位") !== -1
+              ? "购房企业和有房企业"
+              : res.dqdwlb.indexOf("住建/房管") !== -1
+                ? "住建/房管局"
+                : res.dqdwlb.indexOf("权籍调查企业") !== -1
+                  ? "权调企业"
+                  : res.dqdwlb;
       //超级管理员
       if (res.grxh === 1) {
         this.items.push({
@@ -131,7 +141,7 @@ export default {
       this.$confirm("确定要退出登录.014MDX", [
         {
           text: "取消",
-          onPress: () => {},
+          onPress: () => { },
         },
         {
           text: "确定",
@@ -140,10 +150,10 @@ export default {
             this.$http.get("/sys/login/logout").then((res) => {
               let deviceNo = localStorage.getItem("deviceNo");
               let deviceType = localStorage.getItem("deviceType");
-              let dlzh=localStorage.getItem('dlzh')
+              let dlzh = localStorage.getItem('dlzh')
               this.$bit.storage.clear();
               this.$bit.session.clear();
-              localStorage.setItem('dlzh',dlzh)
+              localStorage.setItem('dlzh', dlzh)
               localStorage.setItem("deviceNo", deviceNo);
               localStorage.setItem("deviceType", deviceType);
               this.$router.push("/login");

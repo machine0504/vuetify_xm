@@ -139,6 +139,7 @@ let ydwItems = [
     {name: '小区院号', id: 'jdw#xqyh'},
     {name: '楼号', id: 'ydw#lh'},
     {name: '测绘机构', id: 'ydw#chdwmc'},
+	{name: '房屋序号', id: 'ydw#fwdm'},
 ]
 
 let jdqItems = [
@@ -368,6 +369,12 @@ let htcolItems_zjjgmzxy= [
     {name:'资金监管金额',id:'htcol#zjjgje'},
     {name:'放弃资金监管原因',id:'htcol#fqzjjgyy'},
     {name:'双方约定事项',id:'htcol#sfydsx'}
+]
+
+let htcolItems_spfjgxy =[
+    {name:'资金监管账户名称',id:'htcol#zjjgzhmc'},
+    {name:'保证子账户名称',id:'htcol#bzzzhmc'},
+    {name:'保证子账户账号',id:'htcol#bzzzhzh'}
 ]
 
 let htcolItems_cqclf=[
@@ -801,6 +808,14 @@ let htnr_zjjgmzxy = [
     },
 ]
 
+let htnr_spfjgxy = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_spfjgxy,
+    },
+]
+
 let htcol_cqclf = [
     {
         name: '合同字段',
@@ -1029,6 +1044,11 @@ export const applyItems = (keyword) => {
 		if(keyword.indexOf('免责') !== -1 && (window.baseConfig.versionType.indexOf('连云港') !== -1 || window.baseConfig.versionType.indexOf('邢台') !== -1)
 		    && syq[syq.length-1].name!="合同字段"){
 		    syq.push(...htnr_zjjgmzxy,)
+			return syq
+		}
+		if(keyword.indexOf('协议') !== -1 && window.baseConfig.versionType.indexOf('盐城') !== -1 
+		    && syq[syq.length-1].name!="合同字段"){
+		    syq.push(...htnr_spfjgxy,)
 			return syq
 		}
         if (keyword.indexOf('抵押') !== -1) {

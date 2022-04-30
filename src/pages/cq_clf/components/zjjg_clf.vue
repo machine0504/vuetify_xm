@@ -1,11 +1,11 @@
 <template>
-	<!-- 资金托管 -->
+	<!-- 资金监管 -->
 	<div class="modules-div" v-if="show">
 		<v-form ref="form_zjjg" lazy-validation>
 			<v-btn v-if="zjjgxz&& (datainfo.zjjg && datainfo.zjjg.zjjgywbh)" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
 				预览
 			</v-btn>
-			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金托管</div>
+			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金监管</div>
 			<v-radio-group v-model="firstval" @change="selectType(firstval)" :disabled="!canEdit()" dense style="margin-left:26px">
 				<v-radio :value="item.value" v-for="(item,i) in zyzjjg" :key="i" color="red">
 					<template v-slot:label>
@@ -107,12 +107,12 @@
 											v-model="datainfo.zjjg.ydzhxx.yhzh"
 										    :rules="sellerRulers"
 											:loading='!loading_seller'
-											@blur="validataSellerFn"
+											@change='changeInfo'
 											color="success"
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -121,7 +121,6 @@
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="sellerRulers"
 											:loading='!loading_seller'
-											@blur="validataSellerFn"
 											color="success"
 										></bit-input>
 									</v-col>
@@ -150,12 +149,12 @@
 											v-model="datainfo.zjjg.jdzhxx.yhzh"
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
-											@blur="validataBuyersFn"
+											@change='changeInfo'
 											color="success"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col @click="showbankdialogFn('buy')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -164,9 +163,8 @@
 											v-model="datainfo.zjjg.jdzhxx.khyh"
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
-											@blur="validataBuyersFn"
-											
 											color="success"
+											readonly
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 										>
 										</bit-input>
@@ -187,16 +185,16 @@
     >
       <v-card>
         <v-card-title>
-          <span class="text-h5">放弃资金托管-风险提示</span>
+          <span class="text-h5">放弃资金监管-风险提示</span>
         </v-card-title>
         <v-card-text>
-          <p style="text-indent:28px">房屋交易、资金托管的常规程序是：买方将足额交易资金存入托管账户→交易双方办理过户登记→转移登记完成→交易保证机构向卖方划付房款。</p>
+          <p style="text-indent:28px">房屋交易、资金监管的常规程序是：买方将足额交易资金存入监管账户→交易双方办理过户登记→转移登记完成→交易保证机构向卖方划付房款。</p>
 		  <p style="text-indent:28px">若交易双方不按照常规程序进行过户交易和资金划付，将自行承担以下风险责任：</p>
 		  <p style="text-indent:28px">（一）先过户再存入交易资金：若交易双方先办理产权过户再存入交易资金，有可能导致卖方无法收取房款；所产生的法律责任和纠纷由交易双方自行承担。</p>
 		  <p style="text-indent:28px">（二）买方办理贷款：买方办理贷款的，需办妥产权过户及抵押登记后银行方可发放贷款。卖方自愿先行办理过户，由买方办理贷款抵押手续，若买方不办理贷款或贷款因故无法办理，导致卖方无法收取尾款，由此产生的责任或风险由交易双方自行承担。</p>
 		  <p style="text-indent:28px">（三）买方自行付款给卖方再办理过户：买方自行支付房款给卖方后再办理过户，如果特殊原因导致过户无法完成，所产生的法律责任和纠纷由交易双方自行承担。</p>
 		  <p style="text-indent:28px">（四）签订“阴阳合同”：交易双方若以签订“阴阳合同”的方式，将与实际成交价不符的买卖合同进行网签备案登记，卖方或买方可能会以备案登记的合同价格作为交易价格主张权利，因此可能导致卖方无法收取实际成交价的售房尾款、或卖方要求买方支付高于实际成交价的房款。由此所产生的法律责任和纠纷由交易双方自行承担。</p>
-		  <p v-if="versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1" style="text-indent:28px;color: red;">（五）为了您的资金安全，请进行资金托管。主动放弃资金托管，产生的资金纠纷，需要自行承担，并且按要求填写交易资金免监管承诺书。</p>
+		  <p v-if="versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1" style="text-indent:28px;color: red;">（五）为了您的资金安全，请进行资金监管。主动放弃资金监管，产生的资金纠纷，需要自行承担，并且按要求填写交易资金免监管承诺书。</p>
 		</v-card-text>
 		<div class="wrap_btn">
 			<template v-if="!zjtg_jd_agree">
@@ -226,7 +224,7 @@
 						@click="btnAgree"
 						dark
 					>
-						选择资金托管
+						选择资金监管
 					</v-btn>
 				</div>
 			</template>
@@ -245,17 +243,23 @@
       </v-card>
     </v-dialog>
     </v-row>
+
+	 <bankselect :title='titleString' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect> 
 	
 	</div>
 </template>
 <script>
-/*eslint-disable*/
+
 
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import { http_no_response } from '../../../common/http';
+ import bankselect from './bankselect.vue'
 export default {
 	name: 'zjjg_clf',
+	components:{
+		bankselect
+	},
 	props: {
 		datainfo: {
 			type: Object,
@@ -285,7 +289,7 @@ export default {
 	},
 	data() {
 		return {
-			//北海资金托管默认要选择方式
+			//北海资金监管默认要选择方式
 			zjjgxz:true,
 			//
 			show:false,
@@ -298,13 +302,13 @@ export default {
 			
 		
 			// 9.26
-			zyzjjg:[{ text: '自愿接受资金托管', value: '自愿接受资金托管' }, { text: '自愿放弃资金托管', value: '自愿放弃资金托管' }],
+			zyzjjg:[{ text: '自愿接受资金监管', value: '自愿接受资金监管' }, { text: '自愿放弃资金监管', value: '自愿放弃资金监管' }],
 			firstval:'',
 			
 			
 			dialog:false,
 			time:5,
-			zjtg_jd_agree:false,//买方查看资金托管提示
+			zjtg_jd_agree:false,//买方查看资金监管提示
 			origin_data_zjjg:null,
 			externalDevices:null,
 			cordova:true,
@@ -327,6 +331,10 @@ export default {
 				],
 			lsShow:false,
 
+			showbankdialog:false,
+			buyOrSeller:'',
+			titleString:'',
+
 		};
 	},
 	async created() {
@@ -343,11 +351,11 @@ export default {
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
 		if(this.datainfo.zjjg&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
-			this.firstval='自愿接受资金托管'
+			this.firstval='自愿接受资金监管'
 		}else{
 			if(!this.canEdit()){
 				this.zjjgxz=false
-				this.firstval='自愿放弃资金托管'
+				this.firstval='自愿放弃资金监管'
 				this.dialog=true
 				this.zjtg_jd_agree=true
 			}
@@ -357,6 +365,46 @@ export default {
 		await this.jdDataFn();
 	},
 	methods: {
+		changeInfo(){
+			this.$forceUpdate()
+		},
+		showbankdialogFn(string){
+			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
+				return false
+			}
+			if(this.caneditinfo==false){
+				return false
+			}
+			if(string=='buy'){
+				if(this.datainfo.zjjg.jdzhxx.yhzh==''||this.datainfo.zjjg.jdzhxx.yhzh==null||this.datainfo.zjjg.jdzhxx.yhzh==undefined){
+					this.$message.error('请先填写买方储蓄卡号')
+					return false
+				}else{
+                    this.showbankdialog=true
+			    	this.buyOrSeller='buy'
+					this.titleString = '买方'
+				}
+			}else if(string=='seller'){
+				if(this.datainfo.zjjg.ydzhxx.yhzh==''||this.datainfo.zjjg.ydzhxx.yhzh==null||this.datainfo.zjjg.ydzhxx.yhzh==undefined){
+					this.$message.error('请先填写卖方储蓄卡号')
+					return false
+				}else{
+					this.showbankdialog=true
+					this.buyOrSeller='seller'
+					this.titleString = '卖方'
+				}
+			}
+		},
+		//接受开户银行的信息
+		khyhFn(string){
+			if(this.buyOrSeller=='buy'){
+                this.datainfo.zjjg.jdzhxx.khyh = string
+				this.validataBuyersFn()
+			}else if(this.buyOrSeller=='seller'){
+                this.datainfo.zjjg.ydzhxx.khyh = string
+				this.validataSellerFn()
+			}
+		},
 		//校验卖方的账号信息
         validataSellerFn(e){
 			if(this.datainfo.zjjg.ydzhxx.khyh==''||this.datainfo.zjjg.ydzhxx.yhzh==''){
@@ -384,7 +432,7 @@ export default {
 						this.selle_ruler = true
 						this.loading_seller=true
 						if(res.data.data.state!='1'){
-                            this.$confirm(`请确认卡开银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
+                            this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
 								{text:'确定',onPress:async ()=>{}},
 							])
 						}
@@ -394,7 +442,9 @@ export default {
 					this.$refs.form_zjjg.validate()
 				})
 			}catch(e){
-				
+				this.selle_ruler = true
+				this.loading_seller=true
+				this.$refs.form_zjjg.validate()
 			}
         },
 		//校验买方的账号信息
@@ -423,7 +473,7 @@ export default {
                         this.Buyers_ruler = true
 						this.loding_Buyers = true
 						if(res.data.data.state!='1'){
-                            this.$confirm(`请确认卡开银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
+                            this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
 								{text:'确定',onPress:async ()=>{}},
 							])
 						}
@@ -433,19 +483,21 @@ export default {
 					this.$refs.form_zjjg.validate()
 				})
 			}catch(e){
-				
+				this.Buyers_ruler = true
+				this.loding_Buyers = true
+				this.$refs.form_zjjg.validate()
 			}
 			
 		},
 		
 		//radio选择值
 		selectType(e){
-			if(e=='自愿接受资金托管'){
+			if(e=='自愿接受资金监管'){
 				this.zjjgxz=true
 				this.datainfo.zjjg= JSON.parse(JSON.stringify(this.origin_data_zjjg)) 
 				this.$emit('giveup',false)
 			}
-			else if(e=='自愿放弃资金托管'){
+			else if(e=='自愿放弃资金监管'){
 				this.dialog=true
 				this.time = 5
 				let timer=setInterval(() => {
@@ -485,7 +537,7 @@ export default {
 			if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1&&window.baseConfig.versionType.indexOf("盐城") != -1){
 				//王剑峰20220408-002 增加校验：监管金额要大于等于贷款金额 目前只针对盐城
 				if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.$parent.$parent.$children[4].$children[0].htnr.dkje.ycsjz)){
-					this.$confirm('托管金额需大于等于贷款价格!',[
+					this.$confirm('监管金额需大于等于贷款价格!',[
 						{
 							text:'知道了',
 							onPress:()=>{
@@ -496,7 +548,7 @@ export default {
 				}
 			}else{
 				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
-					this.$confirm('托管金额不能大于成交价格!',[
+					this.$confirm('监管金额不能大于成交价格!',[
 						{
 							text:'知道了',
 							onPress:()=>{
@@ -507,12 +559,12 @@ export default {
 				}
 			}
 		},
-		//获取资金托管银行
+		//获取资金监管银行
 		async getDwListByDwlb(){
 			await this.$loading.show();
 			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
 				if(window.baseConfig.versionType.indexOf('重庆')<0){
-                    this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
+                    this.jgyhData = [{dwqch:'请选择监管银行',khyh:'请选择监管银行',dwxh:''},...res];
 				}else{
 					this.jgyhData = res
 				}

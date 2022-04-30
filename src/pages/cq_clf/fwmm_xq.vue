@@ -221,7 +221,6 @@ export default {
         }
     },
     methods:{
-       
         //获取业务定义数组
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
@@ -251,6 +250,13 @@ export default {
                     if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx){}else{
                         this.modulesData.zjjg.jgxx = {}
                     }
+                    if(!(this.modulesData.zjjg&&this.modulesData.zjjg.ydzhxx)){
+                        this.modulesData.zjjg.ydzhxx = {}
+                    }
+                     if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jdzhxx)){
+                        this.modulesData.zjjg.jdzhxx = {}
+                    }
+                    
                     reslove()
                 })
             })
@@ -330,6 +336,9 @@ export default {
                             })
                         }
                         if(this.status=='2'||this.status=='3'){
+                            if(this.status==3){
+                                this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:'0'})
+                            }
                             this.btnType.btns.push({str: `上一步`,color: '#FF9652',
                                 fn:()=>{
                                     this.noValidateSave(()=>{
@@ -359,6 +368,25 @@ export default {
                                     let fujianBoolean = await this.validatefile()
                                     if(!fujianBoolean){
                                         this.$message.error('附件未上传完成')
+                                        return false
+                                    }
+                                    let validateObj = {
+                                        hdjdydm:'',
+                                        grqch:"",
+                                        zjhm:'',
+                                        bdcqzh:'',
+                                    }
+                                    this.modulesData.yd_gr.forEach(item=>{
+                                        if(item.qllb=='所有权'){
+                                            validateObj.grqch = item.grqch
+                                            validateObj.zjhm = item.zjhm
+                                        }
+                                    })
+                                    validateObj.hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
+                                    validateObj.bdcqzh = this.modulesData.yd_ql.syq[0].djywzmzshm
+                                    let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
+                                    if(!houseIsAccept.validate){
+                                        this.$message.error(houseIsAccept.result)
                                         return false
                                     }
                                    this.StatusFourFn()
@@ -509,7 +537,7 @@ export default {
                     await this.$api.queryhtpage({ ywbh:zjjg.zjjgYwbh})
                 }
                 this.$loading.show()
-                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:'0'})
                 this.$loading.show()
                 this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
                 await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
@@ -636,7 +664,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.fileList.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'){
                             fujianvalidate = false
                         }
                     })

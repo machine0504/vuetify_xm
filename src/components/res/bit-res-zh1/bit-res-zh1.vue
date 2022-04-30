@@ -15,7 +15,7 @@
 				<bit-input required label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="[...validateRules.NOEmpty,...validateRules.onlyNumberAndLetters,...validateRules.length(19)]" maxlength="19" :counter="19" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4" v-if="showJsxm">
+			<v-col :class="class_in" cols="12" sm="6" lg="4" v-if="(showJsxm && zh1.jsxmxh) || isAdd">
 				<!-- 从无到有，首次保存前的状态，前端可以选择项目，一旦保存，项目不能编辑 -->
 				<!-- <bit-select required label="建设项目" v-model="zh1.jsxmxh"  :items="jsxmItems" item-text="xmmc" item-value="xh" 
 				:disabled="!ifEdit" :rules="validateRules.NOEmpty"></bit-select> -->
@@ -317,7 +317,7 @@
 				})
 			},
 			jsxmItems(v) {
-				return this.$http.post("/businesszy/jsxm/querybycjrdwmc", {
+				this.$http.post("/businesszy/jsxm/querybycjrdwmc", {
 					query: {
 						issfyx: "1",
 						xmmc: v,

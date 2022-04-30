@@ -467,94 +467,98 @@ export default {
 				}else{
 					url = '/businesslpb/getHouseDetail';
 				}
-				await this.$http.post(url,data,{bitload:false}).then(async res => {
-						let indexModulesData = await this.$bit.modulesDataFn(res);
-						indexModulesData.ywxh = this.ywxh;
-						indexModulesData.businessinfo.wqxtywzt = val.ywxl?val.ywxl:'';
-						if(this.$route.query.ywxlxh){
-							indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
-							indexModulesData.hd.ywxlxhAbled = false;
-						}else{
-							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
-						}
-						//不动产单元号为空或部位28位可修改
-						if(!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm||indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
-							indexModulesData.hd.hdjdydmAbled = true;
-						}
-						//户列表增加拟售单价nsdj
-						if(data.nsdj){
-							indexModulesData.yd_f.zhlist[0].hlist[0].nsdj = data.nsdj;
-						}
-						//20220424户列表增加最低限价zdxj
-						if(data.zdxj){
-							indexModulesData.yd_f.zhlist[0].hlist[0].zdxj = data.zdxj;
-						}
-						
-						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-						indexModulesData.sfcjdyyw = val.sfcjdyyw;
-						//获取联系信息
-						console.log(111231323,indexModulesData)
-						await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
-							indexModulesData = resModulesData;
-							if(this.$bit.isKFQYFn()=='否'){
-								if(indexModulesData.hd.sfygdj=='否'&&indexModulesData.hd.sfjyba=='否'){
-									indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
-									indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
-								}else{
-									indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
+				await this.$loading.hide();
+				await this.$bit.inputDataPopFn(this.ywdy.hddy).then(async inputData=>{
+					await this.$loading.show();
+					await this.$http.post(url,{...data,...inputData},{bitload:false}).then(async res => {
+							let indexModulesData = await this.$bit.modulesDataFn(res);
+							indexModulesData.ywxh = this.ywxh;
+							indexModulesData.businessinfo.wqxtywzt = val.ywxl?val.ywxl:'';
+							if(this.$route.query.ywxlxh){
+								indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
+								indexModulesData.hd.ywxlxhAbled = false;
+							}else{
+								indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+							}
+							//不动产单元号为空或部位28位可修改
+							if(!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm||indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
+								indexModulesData.hd.hdjdydmAbled = true;
+							}
+							//户列表增加拟售单价nsdj
+							if(data.nsdj){
+								indexModulesData.yd_f.zhlist[0].hlist[0].nsdj = data.nsdj;
+							}
+							//20220424户列表增加最低限价zdxj
+							if(data.zdxj){
+								indexModulesData.yd_f.zhlist[0].hlist[0].zdxj = data.zdxj;
+							}
+							
+							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+							indexModulesData.sfcjdyyw = val.sfcjdyyw;
+							//获取联系信息
+							console.log(111231323,indexModulesData)
+							await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
+								indexModulesData = resModulesData;
+								if(this.$bit.isKFQYFn()=='否'){
+									if(indexModulesData.hd.sfygdj=='否'&&indexModulesData.hd.sfjyba=='否'){
+										indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
+										indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
+									}else{
+										indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
+									}
+								}else if(this.$bit.isKFQYFn()=='是'){
+									indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
 								}
-							}else if(this.$bit.isKFQYFn()=='是'){
-								indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
-							}
-							//初始化快递信息
-							indexModulesData = this.$bit.initKDXXFn(indexModulesData);
-							//获取房屋信息之后先保存一次,即先生成业务编号
-							console.log('初次保存的数据:',indexModulesData)
-							if (index == 0) {
-								this.modulesData = indexModulesData;
-							} else {
-								indexModulesData.glywbh = this.ywbh;
-							}
-							await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+								//初始化快递信息
+								indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+								//获取房屋信息之后先保存一次,即先生成业务编号
+								console.log('初次保存的数据:',indexModulesData)
 								if (index == 0) {
-									this.ywbh = res1;
-									//将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
-									this.$bit.session.setItem(`${this.paramId}`,JSON.stringify({...this.paramData,...{ywbh:this.ywbh}}))
+									this.modulesData = indexModulesData;
+								} else {
+									indexModulesData.glywbh = this.ywbh;
 								}
-								if (index == this.paramData.houseArr.length - 1) {
-									await this.getDetailDataFn(async () => {
-										await this.getRightHolderConfirmData(async ()=>{
-											//获取合同
-											await this.getHtFn(async () => {
-												await this.getZjlbFn(async () => {
-														//判断房屋是否存在
-														if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-															await this.$loading.hide();
-															await this.$confirm('无房屋信息!', [
-																{
-																	text: '知道了',
-																	onPress: () => {
-																		this.$bit.router.back();
+								await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+									if (index == 0) {
+										this.ywbh = res1;
+										//将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
+										this.$bit.session.setItem(`${this.paramId}`,JSON.stringify({...this.paramData,...{ywbh:this.ywbh}}))
+									}
+									if (index == this.paramData.houseArr.length - 1) {
+										await this.getDetailDataFn(async () => {
+											await this.getRightHolderConfirmData(async ()=>{
+												//获取合同
+												await this.getHtFn(async () => {
+													await this.getZjlbFn(async () => {
+															//判断房屋是否存在
+															if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+																await this.$loading.hide();
+																await this.$confirm('无房屋信息!', [
+																	{
+																		text: '知道了',
+																		onPress: () => {
+																			this.$bit.router.back();
+																		}
 																	}
-																}
-															]);
-															return false;
-														}
-														this.btnTypeFn();
+																]);
+																return false;
+															}
+															this.btnTypeFn();
+													});
 												});
-											});
-										})
-									});
+											})
+										});
+									}
+								})
+								if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)){
+									this.getzjjgzzhData(this.ywbh,this.ywxh);
 								}
-							})
-							if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)){
-								this.getzjjgzzhData(this.ywbh,this.ywxh);
-							}
+							});
+						})
+						.catch(async err => {
+							await this.$loading.hide();
 						});
-					})
-					.catch(async err => {
-						await this.$loading.hide();
-					});
+				})	
 			}
 		},
 		//根据业务编号获取资金监管子账户

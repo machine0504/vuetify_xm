@@ -428,7 +428,7 @@ export default {
 			// } )
 		},
 		async test10(){
-			await this.$bit.inputDataPopFn([{text:'合同号',value:'JYYWZMHM',type:'input'}],{llywmc: "商品期房转移：网签资管备案|收款|预告登记新建"}).then(res=>{
+			await this.$bit.inputDataPopFn([{text:'合同号',value:'JYYWZMHM',type:'input'}],{sjywmc:'期房买卖',hdczqllb:'所有权',llywmc: "商品期房转移：网签资管备案|收款|预告登记新建"}).then(res=>{
 				console.log(res)
 			})
 			console.log(2222)

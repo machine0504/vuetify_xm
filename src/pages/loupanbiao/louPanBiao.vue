@@ -1104,52 +1104,55 @@ export default {
       for (var index = 0; index < selected.length; index++) {
         let val = selected[index];
         let data = { ywxh: this.ywxh, ...val };
-        await this.$http.post('/spxf/business/house/info', data, { bitload: false }).then(async res => {
-          let indexModulesData = await this.$bit.modulesDataFn(res);
-          indexModulesData.ywxh = this.ywxh;
-          if (this.$route.query.ywxlxh) {
-            indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-            indexModulesData.hd.ywxlxhAbled = false;
-          } else {
-            indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-          }
-          indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-          indexModulesData.sfcjdyyw = val.sfcjdyyw;
-          //获取联系信息
-          console.log(111231323, indexModulesData)
-          await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
-            indexModulesData = resModulesData;
-            //添加当前人为中间人...
-            indexModulesData.zjr.push(zjrObj);
-            //添加代理人
-            if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
-              indexModulesData = this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
-            }
-            //初始化快递信息
-            indexModulesData = this.$bit.initKDXXFn(indexModulesData);
-            //获取房屋信息之后先保存一次,即先生成业务编号
-            console.log('初次保存的数据:', indexModulesData)
-            if (index == 0) {
-              this.modulesData = indexModulesData;
-            } else {
-              indexModulesData.glywbh = this.ywbh;
-            }
-            await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
-              if (index == 0) { this.ywbh = res1; }
-              if (index == selected.length - 1) {
-                await this.$loading.hide();
-                await this.$confirm('授权成功', [{
-                  text: '知道了', onPress: async () => {
-                    await this.$bit.router.replace('/list_lsjl');
-                  }
-                }])
-              }
-            })
-          });
-        })
-          .catch(async err => {
-            await this.$loading.hide();
-          });
+				await this.$loading.hide();
+				await this.$bit.inputDataPopFn(this.ywdy.hddy).then(async inputData=>{
+					await this.$loading.show();
+					await this.$http.post('/spxf/business/house/info', {...data,...inputData}, { bitload: false }).then(async res => {
+					  let indexModulesData = await this.$bit.modulesDataFn(res);
+					  indexModulesData.ywxh = this.ywxh;
+					  if (this.$route.query.ywxlxh) {
+					    indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+					    indexModulesData.hd.ywxlxhAbled = false;
+					  } else {
+					    indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+					  }
+					  indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+					  indexModulesData.sfcjdyyw = val.sfcjdyyw;
+					  //获取联系信息
+					  console.log(111231323, indexModulesData)
+					  await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+					    indexModulesData = resModulesData;
+					    //添加当前人为中间人...
+					    indexModulesData.zjr.push(zjrObj);
+					    //添加代理人
+					    if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+					      indexModulesData = this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
+					    }
+					    //初始化快递信息
+					    indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+					    //获取房屋信息之后先保存一次,即先生成业务编号
+					    console.log('初次保存的数据:', indexModulesData)
+					    if (index == 0) {
+					      this.modulesData = indexModulesData;
+					    } else {
+					      indexModulesData.glywbh = this.ywbh;
+					    }
+					    await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+					      if (index == 0) { this.ywbh = res1; }
+					      if (index == selected.length - 1) {
+					        await this.$loading.hide();
+					        await this.$confirm('授权成功', [{
+					          text: '知道了', onPress: async () => {
+					            await this.$bit.router.replace('/list_lsjl');
+					          }
+					        }])
+					      }
+					    })
+					  });
+					}).catch(async err => {
+						await this.$loading.hide();
+					});
+				})  
       }
     },
 		//注销生成业务

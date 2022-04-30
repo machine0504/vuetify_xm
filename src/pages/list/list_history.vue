@@ -126,6 +126,12 @@
 						详情
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
+					<template v-if="zt==1">
+						<v-btn class="ml-1 l0" color="warning" @click="goReviewsFn(item)" >
+							我要评价
+							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 				</template>
 				<!-- 业务名称 -->
 				<template v-slot:item.sjywmc="{ item }">
@@ -320,7 +326,9 @@ export default {
 		//详情
 		async goDetailFn(item) {
 			await this.$loading.show();
-			if(item.llywmc.indexOf('测绘成果备案新建') != -1){
+			if(item.llywmc.indexOf('安置房标注') != -1){
+			  this.$bit.router.push('/detail_bz', { ywbh: item.ywbh,ywxh: item.hddyxh });
+			}else if(item.llywmc.indexOf('测绘成果备案新建') != -1){
 			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: item.hddyxh });
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
@@ -413,6 +421,9 @@ export default {
 					}
 				}
 			}
+		},
+		goReviewsFn(item){
+			this.$bit.router.push('/yw_reviews', { ywbh: item.ywbh, ywxh: item.hddyxh });
 		}
 	}
 };

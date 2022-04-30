@@ -276,11 +276,10 @@
                     this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
 					this.$loading.show()
                     if(this.$route.query.ywxh==80090){
-                        this.$router.push({path:'/detail_clf_wt',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+                        this.$router.push({path:'/fwwt_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
                     }else{
-                        this.$router.push({path:'/detail_clf_fbyw',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+                        this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
                     }
-					
 				})
             },
 		

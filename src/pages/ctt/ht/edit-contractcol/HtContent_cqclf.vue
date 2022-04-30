@@ -106,7 +106,9 @@
 										<bit-date required auto-grow date :today="false" label="定金付款日期" v-model="htnr.djfksj.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col> -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required label="付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty" @change="fkfsChange"></bit-select>
+										<bit-input disabled v-if="clfthis&&clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0" required label="付款方式" v-model="htnr.fkfs.ycsjz"  :rules="formRules.NOEmpty" ></bit-input>
+										<bit-select v-else required label="付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty" @change="fkfsChange"></bit-select>
+										
 									</v-col>
 									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="true" label="付款时间" v-model="htnr.ycxfkrq.ycsjz" :disabled="htnr.fkfs.ycsjz !== '一次性付款'"
@@ -404,6 +406,17 @@
 
 		mounted() {
 			this.htnr = { ...this.htnr}
+			//有些页面没有注入这个值加捕获异常防止错误
+			try{
+				if(this.clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0){
+					this.htnr.fkfs.ycsjz ='贷款方式付款'
+					this.fkfs = [ '贷款方式付款']
+				}else{
+					this.fkfs = [ '一次性付款', '分期付款']
+				}
+			}catch(e){
+			}
+			
 		},
 		created() {
 			// if(this.paramData){
