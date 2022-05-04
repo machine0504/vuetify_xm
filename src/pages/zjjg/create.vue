@@ -397,7 +397,7 @@
 													<bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input uppercase auto-grow label="监管资金总金额" suffix="元" v-model="zh.jgzjzje2"></bit-input>
+													<bit-input :disabled="!canEditFn()" uppercase auto-grow label="监管资金总金额" suffix="元" v-model="zh.jgzjzje2"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
