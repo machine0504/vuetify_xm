@@ -178,12 +178,12 @@
 				</template>
 			</template>
 
-			<!-- 资金托管 -->
+			<!-- 资金监管 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1">
 					<template>
 						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
-							<span>资金托管</span>
+							<span>资金监管</span>
 							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">

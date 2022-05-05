@@ -1,9 +1,10 @@
 <template>
     <div class='iframe' v-if='!isLoad'>
-        <iframe width="100%" :src='this.href' height="100%" v-if='isChongQing||isXingTai'>
-
+		<!-- //重庆和邢台只有一个文件的时候可以直接开始签字 -->
+        <iframe width="100%" :src='this.href' height="100%" v-if='(isChongQing||isXingTai)&&!showTab'>
         </iframe>
-        <div  v-if='!isChongQing&&!isXingTai' class="result-area" ref="resultRef">
+
+        <div  v-if='!isChongQing&&!isXingTai&&!showTab' class="result-area" ref="resultRef">
 				<v-data-table
 				class="bit-table-2"
 				ref="bitTable2Ref"
@@ -30,7 +31,31 @@
 				</template>
 				</v-data-table>
         </div>
-
+        
+		<!-- //邢台多文件时采用tab标签页开始签字 -->
+		<v-tabs
+			v-model="tab"
+			class="bit-tabs"
+			v-if='showTab'
+			:class="{ vertical: $bit.deviceType == 'PC' }"
+			dark
+			center-active
+			:centered="false"
+			:vertical="$bit.deviceType == 'PC' ? true : false"
+			:grow="$bit.deviceType == 'PC' ? false : true"
+			:prev-icon="undefined"
+			:next-icon="undefined"
+		>
+		<template v-for='(src,index) in xingtaiqianzi'>
+			<v-tab :href="'#tab_yewu'+index"  :key="'tab_yewu'+index" title="业务">
+				<span>签字文件{{index+1}}</span>
+			</v-tab>
+			<v-tab-item  :value="'tab_yewu'+index" :key="'tab_yewu'+index">
+				<iframe width="100%" :src='src' height="100%" >
+        		</iframe>
+			</v-tab-item>
+		</template>
+		</v-tabs>
         <v-dialog  v-model="dialog_xiazai" max-width="290">
 			<v-card>
 				<v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开签章</v-card-title>
@@ -114,6 +139,10 @@ export default {
 			yjnr:"",
 
 			isXingTai: window.baseConfig.versionType.indexOf('邢台')!=-1,
+			tab:null,
+			xingtaiqianzi:[],
+			
+			showTab:false,
         }
     },
 	beforeDestroy(){
@@ -148,7 +177,10 @@ export default {
 						isshow =true
 						if(item.signUrl instanceof Array){
 							if(item.signUrl.length==1){
-                            this.href  = item.signUrl[0]
+                                this.href  = item.signUrl[0]
+							}else{
+								this.showTab = true
+                                this.xingtaiqianzi = item.signUrl
 							}
 						}else{
                             this.href  =  item.signUrl
@@ -311,6 +343,13 @@ export default {
 		cursor: pointer;
 		border-radius: 5px;
 	}
+}
+
+::v-deep .v-window-item{
+	height: 100% !important;
+}
+::v-deep .v-window__container{
+	overflow-y:hidden !important;
 }
 
 </style>

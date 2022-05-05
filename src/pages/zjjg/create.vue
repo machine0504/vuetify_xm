@@ -397,6 +397,9 @@
 													<bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" uppercase auto-grow label="监管资金总金额" suffix="元" v-model="zh.jgzjzje2"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEditFn()"
 														uppercase
@@ -417,9 +420,6 @@
 														v-model="zh.dxjgzj"
 														@change="jgzjzjeChangeFn"
 													></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :disabled="!canEditFn()" uppercase auto-grow label="监管资金总金额" suffix="元" v-model="zh.jgzjzje2"></bit-input>
 												</v-col>
 												<!-- 户数据 楼盘表 -->
 												<template>
@@ -447,6 +447,52 @@
 					</div>
 				</v-tab-item>
 			</template>
+			
+			<!-- 合同维护 -->					
+			<template v-if="versionType.indexOf('盐城')!=-1">
+				<template>
+					<template v-for="(ht, index) in htwh">
+						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
+							<span>{{ht.mc}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+							<template v-if="ht.lj.indexOf('editContractCol') != -1">
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+							</template>
+							<template v-else-if="ht.lj.indexOf('editContract') != -1">
+								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+							</template>
+							<template v-else>
+								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+							</template>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			
+			<!-- 合同预览 -->
+			<template v-if="versionType.indexOf('盐城')!=-1">
+				<template>
+					<template v-for="(ht, index) in htyl">
+						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+							<span>{{ht.mc}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+							<template v-if="ht.lj.indexOf('editContractCol') != -1">
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+							</template>
+							<template v-else-if="ht.lj.indexOf('editContract') != -1">
+								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+							</template>
+							<template v-else>
+								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+							</template>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
 			<!-- 附件 -->
 			<template>
 				<v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">
@@ -471,9 +517,12 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import upLoad from '@/components/uploads/zjdata';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
+import htwh from '@/pages/ctt/ht/edit-contract';
+import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { btn, lpb, addRess, upLoad },
+	components: { btn, lpb, addRess,htcol,htwh,htyl, upLoad },
 	data() {
 		return {
 			nameExit,
@@ -498,6 +547,8 @@ export default {
 				isFQR: '',
 				isJGYH: ''
 			},
+			htwh:[],
+			htyl:[],
 			type: null,
 			dwinfoData: {},
 			jldwList: [],
@@ -538,10 +589,11 @@ export default {
 					await this.queryDwListInfoByDwlb(async () => {
 						await this.getDetailDataFn(async () => {
 							await this.xzqhByBdcdyh(async () => {
-								console.log(this.ywData.yd_f.sheng,this.ywData.yd_f.shi,this.ywData.yd_f.qx)
 								await this.getRightHolderConfirmData(async () => {
-									await this.getZjlbFn(async () => {
-										this.btnTypeFn();
+									await this.getHtFn(async ()=>{
+										await this.getZjlbFn(async () => {
+											this.btnTypeFn();
+										});
 									});
 								});
 							});
@@ -558,6 +610,43 @@ export default {
 			if (callback) {
 				callback();
 			}
+		},
+		//根据ywbh获取合同
+		async getHtFn(callback) {
+			this.htwh = [];
+			this.htyl = [];
+			let dqwqlb = this.ywdy.hddy.hdczqllb;
+			let ydjd = '';
+			if(this.$bit.isYDFn(this.ywData,this.ywdy.hddy)=='是'){
+				ydjd += '已登';
+			}
+			if(this.$bit.isJDFn(this.ywData,this.ywdy.hddy)=='是'){
+				ydjd += '将登';
+			}
+			let sfkbj;
+			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
+				if(this.confirmData.isFQR=='是'){
+					sfkbj=1;
+				}else{
+					sfkbj=0;
+				}
+			}else{
+				sfkbj=0;
+			}
+			//let sfkbj = this.$bit.canEditYDFn(this.ywData,this.confirmData)?1:0;
+			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
+					if (res.htwh) {
+						this.htwh = res.htwh ? res.htwh : [];
+					}
+					if (res.htyl) {
+						this.htyl = res.htyl ? res.htyl : [];
+					}
+					if (callback) {
+						callback();
+					}
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//获取单位列表
 		async queryDwListInfoByDwlb(callback) {
@@ -970,6 +1059,7 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											console.log(this.ywData)
+											this.saveHtcol();//保存合同字段
 											await this.saveDataFn(async () => {
 												await this.$loading.hide();
 												await this.$confirm('保存成功', [
@@ -987,6 +1077,7 @@ export default {
 										str: `分享二维码给监管银行`,
 										color: '#FF9652',
 										fn: async () => {
+											this.saveHtcol();//保存合同字段
 											await this.saveDataFn(async () => {
 												await this.$loading.hide();
 												this.$bit.shareCodeFn(
@@ -1083,6 +1174,15 @@ export default {
 					callback();
 				}
 			});
+		},
+		async saveHtcol(){
+			try {
+				if(this.$refs['tab_htwh_0']){
+					this.$refs['tab_htwh_0'][0].saveHtNolog()
+				}
+			}catch (err){
+		
+			}
 		},
 		//注销原因验证
 		formValidateFn(validate){

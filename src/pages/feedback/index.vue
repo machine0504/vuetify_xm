@@ -5,12 +5,16 @@
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <p>问题描述</p>
-      <v-textarea solo label="请填写10个字以上的问题描述以便我们提供更好的帮助" v-model="content" rows="10" auto-grow :rules="content_rules" :disabled="disabled"></v-textarea>
+      <v-textarea solo label="请填写5个字以上的问题描述以便我们提供更好的帮助" v-model="content" rows="10" auto-grow :rules="content_rules" :disabled="disabled"></v-textarea>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <span>图片(选填，提供问题截图)</span>
     </v-col>
-    <up-load class="ml" :uploadAble="!disabled" :ywbh="yw.ywbh" :imgdata="imgList" wjmc="其他" wjxh="5312"></up-load>
+    <up-load class="ml" :uploadAble="!disabled" :ywbh="ywbh" :imgdata="imgList" wjmc="电子签名" wjxh="15"></up-load>
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="disabled&&hdnr">
+      <p>解决方案<span style="color:#999">（回答时间：{{hdsj}}）</span></p>
+      <v-textarea solo v-model="hdnr" rows="10" auto-grow :disabled="disabled"></v-textarea>
+    </v-col>
     <v-col class="d-flex justify-space-around" cols="12">
       <v-btn color="primary" @click="submit" v-if="!disabled">
         提交
@@ -33,12 +37,12 @@ export default {
       isLoad: false,
       disabled: false,
       classification: '',
-      classificationArr: ['分类1', '分类2', '分类3', '分类4',],
+      classificationArr: ['全部'],
       content: '',
       content_rules: [(v) => {
         if (v) {
-          if (v.length < 10) {
-            return '请填写不低于10个字的问题描述!'
+          if (v.length < 5) {
+            return '请填写不低于5个字的问题描述!'
           } else {
             return !!v
           }
@@ -46,9 +50,11 @@ export default {
           return '问题描述不能为空!'
         }
       }],
-      yw: '',
+      ywbh: '',
       imgList: [],
-      currentDate: ''
+      currentDate: '',
+      hdsj: '',
+      hdnr: ''
     }
   },
   async mounted() {
@@ -57,35 +63,20 @@ export default {
       this.disabled = true
       await this.getDetail()
     } else {
-      await this.createYw()
+      await this.getYwbh()
       await this.getCurrentDate()
     }
 
   },
   methods: {
-    //创建业务
-    async createYw() {
+    //获取业务编号
+    async getYwbh() {
       this.isLoad = true
       await this.$loading.show();
-      await this.$api.queryDetailData({ ywbh: 2021101300004 }).then(async res => {
-        res.hd = {}
-        res.businessinfo.ssqdfwfs = null
-        res.businessinfo.ssywbh = 2021101300004
-        res.ssywbh = 2021101300004
-        res.ywbh = null
-        res.ywxh = 15991
-        res.hd.ywxlxh = 16311
-        res.xgr = null
-        res.zjr = null
-        console.log(res)
-        await this.$api.saveData(res).then(async res1 => {
-          await this.$api.queryDetailData({ ywbh: res1 }).then(async res2 => {
-            this.yw = res2
-            this.isLoad = false
-            await this.$loading.hide();
-            console.log(this.yw)
-          })
-        })
+      await this.$http.post('/wyd/saveYjjy', {}).then(async res => {
+        this.ywbh = res.ywbh
+        this.isLoad = false
+        this.$loading.hide()
       })
     },
     async getCurrentDate() {
@@ -114,9 +105,20 @@ export default {
       this.currentDate = now_time
     },
     async submit() {
+      if (!this.classification) {
+        this.$message.error("请选择问题类型!")
+        return
+      }
+      if (!this.content) {
+        this.$message.error("问题描述不能为空!")
+        return
+      }
+      if (this.content.length < 5) {
+        this.$message.error("请填写不低于5个字的问题描述!")
+        return
+      }
       await this.$http.post('/wyd/saveYjjy', {
-        "ywbh": this.yw.ywbh,
-        "ywdyxh": this.yw.hd.ywxlxh,
+        "ywbh": this.ywbh,
         "txsj": this.currentDate,
         "wt": this.content,
         "wtfl": this.classification,
@@ -131,8 +133,10 @@ export default {
         if (res) {
           this.content = res.wt
           this.classification = res.wtfl
+          this.hdnr = res.jd
+          this.hdsj = res.jdsj
           await this.$api.getZjList({ ywbh: res.ywbh }).then((res) => {
-            this.imgList = res.total[7].uploadList
+            this.imgList = res.total[0].uploadList
             this.$forceUpdate();
           });
         }

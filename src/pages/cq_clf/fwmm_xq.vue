@@ -370,6 +370,25 @@ export default {
                                         this.$message.error('附件未上传完成')
                                         return false
                                     }
+                                    let validateObj = {
+                                        hdjdydm:'',
+                                        grqch:"",
+                                        zjhm:'',
+                                        bdcqzh:'',
+                                    }
+                                    this.modulesData.yd_gr.forEach(item=>{
+                                        if(item.qllb=='所有权'){
+                                            validateObj.grqch = item.grqch
+                                            validateObj.zjhm = item.zjhm
+                                        }
+                                    })
+                                    validateObj.hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
+                                    validateObj.bdcqzh = this.modulesData.yd_ql.syq[0].djywzmzshm
+                                    let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
+                                    if(!houseIsAccept.validate){
+                                        this.$message.error(houseIsAccept.result)
+                                        return false
+                                    }
                                    this.StatusFourFn()
                                 }
                             })

@@ -139,6 +139,7 @@ let ydwItems = [
     {name: '小区院号', id: 'jdw#xqyh'},
     {name: '楼号', id: 'ydw#lh'},
     {name: '测绘机构', id: 'ydw#chdwmc'},
+	{name: '房屋序号', id: 'ydw#fwdm'},
 ]
 
 let jdqItems = [
@@ -295,6 +296,26 @@ let zjtgItems = [
 	{name: '资金托管说明', id: 'zjtg#zjtgsm'},
 ]
 
+let spfzjjgxyItems = [
+	{name: '监管协议号 ', id: 'spfzjjgxy#jgxyh'},
+    {name: '甲方(监管部门) ', id: 'spfzjjgxy#jgbmmc'},
+    {name: '房地产开发企业', id: 'spfzjjgxy#kfqymc'},
+    {name: '监管银行', id: 'spfzjjgxy#jgyh1'},
+    {name: '行政区', id: 'spfzjjgxy#qx'},
+    {name: '项目坐落', id: 'spfzjjgxy#xmzl'},
+    {name: '项目名称', id: 'spfzjjgxy#xmmc'},
+    {name: '楼栋号', id: 'spfzjjgxy#lh'},
+    {name: '资金监管总金额', id: 'spfzjjgxy#jgzjzje2'},
+    {name: '资金监管总金额大写', id: 'spfzjjgxy#jgzjzje2dx'},
+    {name: '重点监管资金总额', id: 'spfzjjgxy#jgzjzje'},
+    {name: '重点监管资金总额大写', id: 'spfzjjgxy#jgzjzjedx'},
+    {name: '施工单位', id: 'spfzjjgxy#sgqy'},
+    {name: '监理单位', id: 'spfzjjgxy#jlqy'},
+	{name: '保证子账户开户行名称', id: 'spfzjjgxy#jgyh2'},
+	{name: '资金监管账户开户行名称', id: 'spfzjjgxy#jgyh3'},
+	{name: '资金监管账号', id: 'spfzjjgxy#jgzjzh'},
+]
+
 let jjjgItems = [
     {name: '经纪机构全称', id: 'jjjg#jjjgmc'},
     {name: '证件类别', id: 'jjjg#zjlb'},
@@ -368,6 +389,12 @@ let htcolItems_zjjgmzxy= [
     {name:'资金监管金额',id:'htcol#zjjgje'},
     {name:'放弃资金监管原因',id:'htcol#fqzjjgyy'},
     {name:'双方约定事项',id:'htcol#sfydsx'}
+]
+
+let htcolItems_spfjgxy =[
+    {name:'资金监管账户名称',id:'htcol#zjjgzhmc'},
+    {name:'保证子账户名称',id:'htcol#bzzzhmc'},
+    {name:'保证子账户账号',id:'htcol#bzzzhzh'}
 ]
 
 let htcolItems_cqclf=[
@@ -662,6 +689,11 @@ let syq = [
         id: 'zjtg',
         children: zjtgItems,
     },
+	{
+	    name: '监管协议信息',
+	    id: 'spfzjjgxy',
+	    children: spfzjjgxyItems,
+	},
     {
         name: '经济机构',
         id: 'jjjg',
@@ -798,6 +830,14 @@ let htnr_zjjgmzxy = [
         name: '合同字段',
         id: 'htcol',
         children: htcolItems_zjjgmzxy,
+    },
+]
+
+let htnr_spfjgxy = [
+    {
+        name: '合同字段',
+        id: 'htcol',
+        children: htcolItems_spfjgxy,
     },
 ]
 
@@ -1031,6 +1071,11 @@ export const applyItems = (keyword) => {
 		    syq.push(...htnr_zjjgmzxy,)
 			return syq
 		}
+		if(keyword.indexOf('协议') !== -1 && window.baseConfig.versionType.indexOf('盐城') !== -1 
+		    && syq[syq.length-1].name!="合同字段"){
+		    syq.push(...htnr_spfjgxy,)
+			return syq
+		}
         if (keyword.indexOf('抵押') !== -1) {
             return dyq
         }
@@ -1222,6 +1267,10 @@ let translateBaseData = (data,htlx) => {
     //资金托管
     let zjtgResult = data.zjtg || []
     zjtgResult = zjtgResult[0] || {}
+	
+	//商品房资金监管协议
+	let spfzjjgxyResult = data.spfzjjgxy || []
+	spfzjjgxyResult = spfzjjgxyResult[0] || {}
 
     //经纪机构
     let jjjgResult = data.jjjg || []
@@ -1721,6 +1770,7 @@ let translateBaseData = (data,htlx) => {
         ydq: ydqResult,
         hd: hdResult,
         zjtg: zjtgResult,
+		spfzjjgxy:spfzjjgxyResult,
         jjjg: jjjgResult,
         xsxx: xsxxResult,
 		ysxx: ysxxResult,

@@ -372,17 +372,28 @@
 				</v-tab-item>
 			</template>
 
-                <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
-					<span>附件</span>
-				</v-tab>
-                <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
-                   
-                <div v-if="zjlbData.length>0" class="modules-content" >
-                    <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                    <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
-                </div>
-        
-                </v-tab-item>
+            <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
+                <span>附件</span>
+            </v-tab>
+            <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
+                
+            <div v-if="zjlbData.length>0" class="modules-content" >
+                <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
+                <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
+            </div>
+    
+            </v-tab-item>
+
+            <v-tab  href="#tab_xgfujian"  key="tab_xgfujian" title="相关附件">
+                <span>买卖业务附件</span>
+            </v-tab>
+            <v-tab-item :eager='showTabItem' value="tab_xgfujian" key="tab_xgfujian">
+                
+            <div v-if="xiangguan.length>0" class="modules-content" >
+                <up-load  :ywbh="ywbh" :uploadAble="false" :zjlbData="xiangguan"></up-load>
+            </div>
+            <div v-else>买卖业务未上传相关附件</div>
+            </v-tab-item>
             </v-tabs>
 
         </div>
@@ -580,7 +591,9 @@ export default {
             //判断经纪人是否开始进行签字或者进行分享同意阶段
 			acceptObj:{},
 
-            yinhangselect:[]
+            yinhangselect:[],
+            //买卖业务附件
+            xiangguan:[],
         }
     },
     methods:{
@@ -604,10 +617,20 @@ export default {
             }
             
         },
+        getBuyFile(){
+            this.$api.getZjList({ ywbh: this.data.glywbh }).then(res=>{
+                this.xiangguan =  res.total
+                this.xiangguan = this.xiangguan.filter(file=>{
+                    return  file.uploadList.length && file.uploadList.length>0
+                })
+            })
+        },
         //获取业务数据
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
                 this.data = res
+                //这里获取一下买卖业务附件
+                this.getBuyFile()
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
                     this.canEdit = false;
                 }
@@ -1039,6 +1062,13 @@ export default {
                             ywdata.yd_f =  this.data.yd_f
                             ywdata.yd_gr =  this.data.yd_gr
                             ywdata.zjjg =  this.data.zjjg
+                            //  2022年04月29日  变更业务因为没有在zjjg节点最外层回显cjjg 与 dwxh  后端又需要这个字段数据所以单独组装保存
+                            try{
+                                ywdata.zjjg.cjjg =  ywdata.zjjg.jgxx.cjjg
+                                ywdata.zjjg.dwxh =  ywdata.zjjg.jgxx.dwxh
+                            }catch(e){
+
+                            }
                             ywdata.zjr =  this.data.zjr
                             this.$api.saveData(ywdata).then(res=>{
                                 this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'80250'});
@@ -1047,7 +1077,7 @@ export default {
                     }
                 )
                 }
-           }else if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
+            }else if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns:[
@@ -1091,6 +1121,12 @@ export default {
                                         this.data.zjjg.jgxx.dwxh = item.dwxh
                                 }
                             })
+                            try{
+                                this.data.zjjg.cjjg =  this.data.zjjg.jgxx.cjjg
+                                this.data.zjjg.dwxh =  this.data.zjjg.jgxx.dwxh
+                            }catch(e){
+
+                            }
                             this.$api.saveData(this.data).then(res=>{
                                 this.$message.success('保存信息成功')
                                 this.$loading.show()
@@ -1111,7 +1147,12 @@ export default {
                                     this.data.zjjg.jgxx.dwxh = item.dwxh
                                 }
                             })
-                            
+                            try{
+                                this.data.zjjg.cjjg =  this.data.zjjg.jgxx.cjjg
+                                this.data.zjjg.dwxh =  this.data.zjjg.jgxx.dwxh
+                            }catch(e){
+
+                            }
                             this.$api.saveData(this.data).then(res=>{
                                 this.$message.success('保存信息成功')
                                 this.$loading.show()
@@ -1142,7 +1183,12 @@ export default {
                                     this.data.zjjg.jgxx.dwxh = item.dwxh
                                 }
                             })
-                            
+                            try{
+                                this.data.zjjg.cjjg =  this.data.zjjg.jgxx.cjjg
+                                this.data.zjjg.dwxh =  this.data.zjjg.jgxx.dwxh
+                            }catch(e){
+
+                            }
                             this.$api.saveData(this.data).then(async res=>{
                                 await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'1'})
                                 this.getdata(()=>{

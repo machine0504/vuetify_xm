@@ -68,7 +68,7 @@ let company_arr = [
             name: '我的业务', 
             show:true,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/我的业务.png")
             })(), 
             fn: () => { 
                 if(Vue.prototype.$bitconfig.showES()){
@@ -102,7 +102,7 @@ let gr_arr = [
         name: '业务办理',
         data: [
             {
-                name: '发布房源',
+                name: '房源发布',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -137,7 +137,7 @@ let gr_arr = [
                 name: '资金监管',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/资金监管.png")
                 })(),
                 fn: () => { 
                     Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
@@ -149,7 +149,7 @@ let gr_arr = [
                 name: '添加单位',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/单位审核.png")
                 })(),
                 fn: () => {
                     Vue.prototype.$bit.router.push('/ctt/res/ndw/list?ywdl=6518&ywxh=7643')
@@ -162,7 +162,7 @@ let gr_arr = [
             name: '我的业务', 
             show:true,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/我的业务.png")
             })(), 
             fn: () => { 
                 if(Vue.prototype.$bitconfig.showES()){
@@ -175,7 +175,7 @@ let gr_arr = [
             name: '我的房屋', 
             show:true,
             src: (function () {
-                return require("../../assets/房屋查询.svg")
+                return require("../../assets/cq/我的房屋.png")
             })(), 
             fn: () => { 
                 Vue.prototype.$bit.router.push('/user/myhouses')
@@ -184,7 +184,7 @@ let gr_arr = [
             name: '我的资金', 
             show:true,
             src: (function () {
-                return require("../../assets/收付款.svg")
+                return require("../../assets/cq/我的资金.png")
             })(), 
             fn: () => { 
                 Vue.prototype.$bit.router.push('/list_collection_pay')
@@ -207,7 +207,7 @@ let zj_arr = [
         name: '业务办理',
         data: [
             {
-                name: '签委托书',
+                name: '房源委托',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -215,7 +215,7 @@ let zj_arr = [
                 fn: () => { }
             },
             {
-                name: '发布房源',
+                name: '房源发布',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -242,7 +242,7 @@ let zj_arr = [
                 name: '资金监管',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/资金监管.png")
                 })(),
                 fn: () => { 
                     Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
@@ -269,7 +269,7 @@ let zj_arr = [
             name: '我的业务', 
             show:true,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/我的业务.png")
             })(), 
             fn: () => { 
                 if(Vue.prototype.$bitconfig.showES()){
@@ -289,7 +289,7 @@ let zj_arr = [
             name: '成员管理',
             show:false,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/成员管理.png")
             })(),
             fn: () => {
                 Vue.prototype.$bit.router.push('/user/myunit')
@@ -429,7 +429,7 @@ let zhuj_arr = [
             name: '发起限制', 
             show:true,
             src: (function () {
-                return require("../../assets/icon1.svg")
+                return require("../../assets/cq/发起限制.png")
             })(), 
             fn: () => {
                 Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
@@ -455,7 +455,7 @@ let zhuj_arr = [
             name: '我的业务', 
             show:true,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/我的业务.png")
             })(), 
             fn: () => { 
                 if(Vue.prototype.$bitconfig.showES()){
@@ -476,7 +476,7 @@ let zhuj_arr = [
             name: '成员管理', 
             show:false,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/成员管理.png")
             })(), 
             fn: () => { 
                 Vue.prototype.$bit.router.push('/user/myunit')
@@ -509,7 +509,7 @@ let db_arr = [
                 name: '结算初核',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/结算初核.png")
                 })(),
                 fn: () => {
                     Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
@@ -521,7 +521,7 @@ let db_arr = [
                 name: '资金校验',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/资金校验.png")
                 })(),
                 fn: () => { 
                     Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
@@ -536,7 +536,7 @@ let db_arr = [
             name: '我的业务', 
             show:true,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/我的业务.png")
             })(), 
             fn: () => { 
                 if(Vue.prototype.$bitconfig.showES()){
@@ -556,7 +556,7 @@ let db_arr = [
             name: '成员管理',
             show:false,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/成员管理.png")
             })(),
             fn: () => {
                 Vue.prototype.$bit.router.push('/user/myunit')
@@ -589,7 +589,7 @@ let bz_arr = [
                 name: '结算初核',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/结算初核.png")
                 })(),
                 fn: () => {
                     Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
@@ -601,7 +601,7 @@ let bz_arr = [
                 name: '结算复核',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/结算复核.png")
                 })(),
                 fn: () => {
                     Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
@@ -613,7 +613,7 @@ let bz_arr = [
                 name: '资金校验',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/资金校验.png")
                 })(),
                 fn: () => { 
                     Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
@@ -628,7 +628,7 @@ let bz_arr = [
             name: '我的业务', 
             show:true,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/我的业务.png")
             })(), 
             fn: () => { 
                 if(Vue.prototype.$bitconfig.showES()){
@@ -648,7 +648,7 @@ let bz_arr = [
             name: '成员管理',
             show:false,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/成员管理.png")
             })(),
             fn: () => {
                 Vue.prototype.$bit.router.push('/user/myunit')
@@ -700,7 +700,7 @@ let fdcxh_arr = [
             name: '我的业务', 
             show:true,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/我的业务.png")
             })(), 
             fn: () => { 
                 if(Vue.prototype.$bitconfig.showES()){
@@ -720,7 +720,7 @@ let fdcxh_arr = [
             name: '成员管理',
             show:false,
             src: (function () {
-                return require("../../assets/办件查询.svg")
+                return require("../../assets/cq/成员管理.png")
             })(),
             fn: () => {
                 Vue.prototype.$bit.router.push('/user/myunit')
@@ -1176,6 +1176,9 @@ function showMenu( typeArray,roles,dwlb) {
                 company_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('项目管理')!=-1){
                         company_arr[0].data[k]=v
+                        company_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/项目管理.png")
+                        })()
                     }
                 })
             }
@@ -1183,6 +1186,9 @@ function showMenu( typeArray,roles,dwlb) {
                 company_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格会商')!=-1){
                         company_arr[0].data[k]=v
+                        company_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1190,6 +1196,9 @@ function showMenu( typeArray,roles,dwlb) {
                 company_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格再会商')!=-1){
                         company_arr[0].data[k]=v
+                        company_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1197,6 +1206,9 @@ function showMenu( typeArray,roles,dwlb) {
                 company_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('进度勘察')!=-1){
                         company_arr[0].data[k]=v
+                        company_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/进度勘察.png")
+                        })()
                     }
                 })
             }
@@ -1204,6 +1216,9 @@ function showMenu( typeArray,roles,dwlb) {
                 company_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('预售方案')!=-1){
                         company_arr[0].data[k]=v
+                        company_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/销售方案.png")
+                        })()
                     }
                 })
             }
@@ -1212,6 +1227,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('印章管理')!=-1){
                         company_arr[0].data[k]=v
                         company_arr[0].data[k].name='印章管理'
+                        company_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/印章管理.png")
+                        })()
                     }
                 })
             }
@@ -1220,6 +1238,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('模板下载')!=-1){
                         company_arr[0].data[k]=v
                         company_arr[0].data[k].name='模板下载'
+                        company_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/模板下载.png")
+                        })()
                     }
                 })
             }
@@ -1228,6 +1249,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('业务统计')!=-1){
                         company_arr[1].data[k]=v
                         company_arr[1].data[k].name='业务统计'
+                        company_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/业务统计.png")
+                        })()
                     }
                 })
             }
@@ -1238,6 +1262,9 @@ function showMenu( typeArray,roles,dwlb) {
             company_arr[1].data.forEach((v,i)=>{
                 if(v.name=='成员管理'){
                     company_arr[1].data[i].show=true
+                    company_arr[1].data[i].src=(function () {
+                        return require("../../assets/cq/成员管理.png")
+                    })()
                 }
             })
         }
@@ -1246,8 +1273,11 @@ function showMenu( typeArray,roles,dwlb) {
         typeArray.forEach(v=>{
             if(v.name=='房源发布'){
                 gr_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('发布房源')!=-1){
+                    if(m.name.indexOf('房源发布')!=-1){
                         gr_arr[0].data[k]=v
+                        gr_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/房源发布.png")
+                        })()
                     }
                 })
             }
@@ -1256,6 +1286,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('按揭买卖')!=-1){
                         gr_arr[0].data[k]=v
                         gr_arr[0].data[k].name='按揭买卖'
+                        gr_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/合同网签.png")
+                        })()
                     }
                 })
             }
@@ -1264,6 +1297,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('全款买卖')!=-1){
                         gr_arr[0].data[k]=v
                         gr_arr[0].data[k].name='全款买卖'
+                        gr_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/合同网签.png")
+                        })()
                     }
                 })
             }
@@ -1281,9 +1317,11 @@ function showMenu( typeArray,roles,dwlb) {
         typeArray.forEach(v=>{
             if(v.name=='房源委托'){
                 zj_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('签委托书')!=-1){
+                    if(m.name.indexOf('房源委托')!=-1){
                         zj_arr[0].data[k]=v
-                        zj_arr[0].data[k].name='签委托书'
+                        zj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/房源委托.png")
+                        })()
                         zj_arr[0].data[k].fn = async ()=>{
                             let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
                             let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
@@ -1323,9 +1361,11 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='房源发布'){
                 zj_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('发布房源')!=-1){
+                    if(m.name.indexOf('房源发布')!=-1){
                         zj_arr[0].data[k]=v
-                        zj_arr[0].data[k].name='发布房源'
+                        zj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/房源发布.png")
+                        })()
                         zj_arr[0].data[k].fn= ()=>{
                             Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
                         }
@@ -1337,6 +1377,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('按揭买卖')!=-1){
                         zj_arr[0].data[k]=v
                         zj_arr[0].data[k].name='按揭买卖'
+                        zj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/合同网签.png")
+                        })()
                         zj_arr[0].data[k].fn= ()=>{
                             Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:17869})
                         }
@@ -1348,6 +1391,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('全款买卖')!=-1){
                         zj_arr[0].data[k]=v
                         zj_arr[0].data[k].name='全款买卖'
+                        zj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/合同网签.png")
+                        })()
                         zj_arr[0].data[k].fn= ()=>{
                             Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:15991})
                         }
@@ -1360,6 +1406,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('印章管理')!=-1){
                         zj_arr[0].data[k]=v
                         zj_arr[0].data[k].name='印章管理'
+                        zj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/印章管理.png")
+                        })()
                     }
                 })
             }
@@ -1368,6 +1417,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('业务统计')!=-1){
                         zj_arr[1].data[k]=v
                         zj_arr[1].data[k].name='业务统计'
+                        zj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/业务统计.png")
+                        })()
                     }
                 })
             }
@@ -1388,6 +1440,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('项目管理-一审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/项目管理.png")
+                        })()
                     }
                 })
             }
@@ -1395,6 +1450,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('项目管理|宗地新建-一审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/项目管理.png")
+                        })()
                     }
                 })
             }
@@ -1402,6 +1460,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('项目管理|幢新建-一审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/项目管理.png")
+                        })()
                     }
                 })
             }
@@ -1409,6 +1470,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格会商-一审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1416,6 +1480,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格会商-二审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1423,6 +1490,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格会商-归档')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1430,6 +1500,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格再会商-一审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1437,6 +1510,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('进度勘察-受理')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/进度勘察.png")
+                        })()
                     }
                 })
             }
@@ -1444,6 +1520,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('进度勘察-现场签字确认1')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/进度勘察.png")
+                        })()
                     }
                 })
             }
@@ -1451,6 +1530,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('进度勘察-现场签字确认2')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/进度勘察.png")
+                        })()
                     }
                 })
             }
@@ -1458,6 +1540,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('进度勘察-归档')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/进度勘察.png")
+                        })()
                     }
                 })
             }
@@ -1465,6 +1550,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('预售方案-一审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/销售方案.png")
+                        })()
                     }
                 })
             }
@@ -1472,6 +1560,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('预售方案-二审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/销售方案.png")
+                        })()
                     }
                 })
             }
@@ -1479,6 +1570,9 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('预售方案-三审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/销售方案.png")
+                        })()
                     }
                 })
             }
@@ -1487,6 +1581,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('单位审核')!=-1){
                         zhuj_arr[2].data[k]=v
                         zhuj_arr[2].data[k].name='单位审核'
+                        zhuj_arr[2].data[k].src=(function () {
+                            return require("../../assets/cq/单位审核.png")
+                        })()
                     }
                 })
             }
@@ -1495,6 +1592,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('模板下载')!=-1){
                         zhuj_arr[0].data[k]=v
                         zhuj_arr[0].data[k].name='模板下载'
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/模板下载.png")
+                        })()
                     }
                 })
             }
@@ -1503,6 +1603,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('业务统计')!=-1){
                         zhuj_arr[3].data[k]=v
                         zhuj_arr[3].data[k].name='业务统计'
+                        zhuj_arr[3].data[k].src=(function () {
+                            return require("../../assets/cq/业务统计.png")
+                        })()
                     }
                 })
             }
@@ -1577,6 +1680,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('业务统计')!=-1){
                         bz_arr[1].data[k]=v
                         bz_arr[1].data[k].name='业务统计'
+                        bz_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/业务统计.png")
+                        })()
                     }
                 })
             }
@@ -1597,6 +1703,9 @@ function showMenu( typeArray,roles,dwlb) {
                 fdcxh_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格会商-二审')!=-1){
                         fdcxh_arr[0].data[k]=v
+                        fdcxh_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1604,6 +1713,9 @@ function showMenu( typeArray,roles,dwlb) {
                 fdcxh_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格会商-归档')!=-1){
                         fdcxh_arr[0].data[k]=v
+                        fdcxh_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1611,6 +1723,9 @@ function showMenu( typeArray,roles,dwlb) {
                 fdcxh_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格再会商-一审')!=-1){
                         fdcxh_arr[0].data[k]=v
+                        fdcxh_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1618,6 +1733,9 @@ function showMenu( typeArray,roles,dwlb) {
                 fdcxh_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格再会商-归档')!=-1){
                         fdcxh_arr[0].data[k]=v
+                        fdcxh_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
                     }
                 })
             }
@@ -1626,6 +1744,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('业务统计')!=-1){
                         fdcxh_arr[1].data[k]=v
                         fdcxh_arr[1].data[k].name='业务统计'
+                        fdcxh_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/业务统计.png")
+                        })()
                     }
                 })
             }
