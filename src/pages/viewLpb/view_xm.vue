@@ -125,28 +125,28 @@
 					<v-card outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-input disabled auto-grow label="项目名称" v-model="dialogData.xmmc"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 									<bit-input disabled auto-grow label="项目坐落" v-model="dialogData.xmzl"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 									<bit-input disabled auto-grow label="开发企业" v-model="dialogData.kfqy"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 									<bit-input disabled auto-grow label="土地使用权证号" v-model="dialogData.tdsyqzh"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 									<bit-input disabled auto-grow label="建设用地批准书号" v-model="dialogData.jsydpzsh"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-input disabled auto-grow label="建设用地规划许可证号" v-model="dialogData.jsydghxkzh"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-input disabled auto-grow label="建设工程规划许可证号" v-model="dialogData.jsgcghxkzh"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-input disabled auto-grow label="建筑工程施工许可证号" v-model="dialogData.jzgcsgxkzh"></bit-input>
 								</v-col>
 							</v-row>

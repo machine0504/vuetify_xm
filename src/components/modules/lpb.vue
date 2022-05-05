@@ -128,8 +128,8 @@
 													<span style="display: inline-block;margin-right: 6px;">:</span>
 												</span>
 												<span class="r" style="display: inline-block;" :style="{lineHeight:'45px'}">
-													<span style="display: flex;justify-content: flex-end;align-items: center;min-width: 120px;">
-														<bit-select noDefault v-model="dialogBzData.fwxz" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue"></bit-select>
+													<span style="display: flex;justify-content: flex-end;align-items: center;min-width: 140px;">
+														<bit-select noDefault width100 v-model="dialogBzData.fwxz" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue"></bit-select>
 													</span>
 												</span>
 											</div>
@@ -202,11 +202,11 @@
 														<span style="display: inline-block;white-space: nowrap;color: #333;">{{ tip.text }}</span>
 														<span style="display: inline-block;margin-right: 6px;">:</span>
 													</span>
-													<span class="r" style="display: inline-block;" :style="{lineHeight:(fwxzCanEdit&&tip.zd==='fwxz')?'45px':'28px'}">
+													<span class="r" style="display: inline-block;word-break: break-all;" :style="{lineHeight:(fwxzCanEdit&&tip.zd==='fwxz')?'45px':'28px'}">
 														<template v-if="(fwxzCanEdit&&tip.zd==='fwxz')">
 															<!-- 标注房屋性质 -->
-															<span style="display: flex;justify-content: flex-end;align-items: center;min-width: 120px;">
-																<bit-select noDefault v-model="tip.value" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue"></bit-select>
+															<span style="display: flex;justify-content: flex-end;align-items: center;min-width: 140px;">
+																<bit-select noDefault width100 v-model="tip.value" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue"></bit-select>
 															</span>
 														</template>
 														<template v-else>

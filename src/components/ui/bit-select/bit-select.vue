@@ -1,5 +1,5 @@
 <template>
-	<div class="select-container">
+	<div class="select-container" :style="{minWidth:width100?'100%':''}">
 		<v-select
 			class="bit-select-com"
 			:class="{ 'bit-required': required }"
@@ -98,7 +98,11 @@ export default {
 		returnItem: {
 			type: Boolean,
 			default: false
-		}
+		},
+		width100: {
+			type: Boolean,
+			default: false
+		},
 	},
 	data() {
 		return {
