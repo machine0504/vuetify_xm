@@ -55,7 +55,7 @@
 										<bit-select
 											:disabled="!canEdit()"
 											:required="required"
-											label="托管银行" 
+											label="监管银行" 
 											v-model="data.zjjg.jgxx.dwxh"
 											:items="jgyhData"
 											itemText="dwqch"
@@ -72,7 +72,7 @@
 												:required="required"
 												auto-grow 
 												uppercase
-												label="托管金额" 
+												label="监管金额" 
 												suffix="万元"
 												v-model="data.zjjg.jgxx.cjjg"
 												:rules="required?formRules.NOEmpty:[]"
@@ -85,7 +85,7 @@
 												:required="required"
 												auto-grow 
 												uppercase
-												label="托管金额" 
+												label="监管金额" 
 												suffix="元"
 												v-model="data.zjjg.jgxx.cjjg"
 												:rules="required?formRules.NOEmpty:[]"
@@ -96,7 +96,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号户名" 
+											label="监管子账号户名" 
 											v-model="data.zjjg.jgzhmc"
 											auto-grow
 										></bit-input>
@@ -104,7 +104,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号" 
+											label="监管子账号" 
 											v-model="data.zjjg.jgzzh"
 											auto-grow
 										></bit-input>
@@ -112,7 +112,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
-											label="托管子账号余额" 
+											label="监管子账号余额" 
 											v-model="data.zjjg.zzhye"
 											auto-grow 
 											uppercase
@@ -240,7 +240,7 @@
           <span class="text-h5">放弃资金监管-风险提示</span>
         </v-card-title>
         <v-card-text>
-          <p style="text-indent:28px">房屋交易、资金监管的常规程序是：买方将足额交易资金存入托管账户→交易双方办理过户登记→转移登记完成→交易保证机构向卖方划付房款。</p>
+          <p style="text-indent:28px">房屋交易、资金监管的常规程序是：买方将足额交易资金存入监管账户→交易双方办理过户登记→转移登记完成→交易保证机构向卖方划付房款。</p>
 		  <p style="text-indent:28px">若交易双方不按照常规程序进行过户交易和资金划付，将自行承担以下风险责任：</p>
 		  <p style="text-indent:28px">（一）先过户再存入交易资金：若交易双方先办理产权过户再存入交易资金，有可能导致卖方无法收取房款；所产生的法律责任和纠纷由交易双方自行承担。</p>
 		  <p style="text-indent:28px">（二）买方办理贷款：买方办理贷款的，需办妥产权过户及抵押登记后银行方可发放贷款。卖方自愿先行办理过户，由买方办理贷款抵押手续，若买方不办理贷款或贷款因故无法办理，导致卖方无法收取尾款，由此产生的责任或风险由交易双方自行承担。</p>
@@ -622,7 +622,7 @@ export default {
 			if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1&&window.baseConfig.versionType.indexOf("盐城") != -1){
 				//王剑峰20220408-002 增加校验：监管金额要大于等于贷款金额 目前只针对盐城
 				if(Number(this.data.zjjg.jgxx.cjjg)<Number(this.$parent.$parent.$children[4].$children[0].htnr.dkje.ycsjz)){
-					this.$confirm('托管金额需大于等于贷款价格!',[
+					this.$confirm('监管金额需大于等于贷款价格!',[
 						{
 							text:'知道了',
 							onPress:()=>{
@@ -633,7 +633,7 @@ export default {
 				}
 			}else{
 				if(Number(this.data.zjjg.jgxx.cjjg)>Number(this.data.yd_ql.syq[0].cjjg)){
-					this.$confirm('托管金额不能大于成交价格!',[
+					this.$confirm('监管金额不能大于成交价格!',[
 						{
 							text:'知道了',
 							onPress:()=>{
@@ -675,7 +675,7 @@ export default {
 			await this.$loading.show();
 			await this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
 				if(window.baseConfig.versionType.indexOf('重庆')<0){
-                    this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
+                    this.jgyhData = [{dwqch:'请选择监管银行',khyh:'请选择监管银行',dwxh:''},...res];
 				}else{
 					this.jgyhData = res
 				}
