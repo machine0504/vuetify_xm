@@ -86,7 +86,7 @@
             <span>我的预约</span>
           </div>
 
-          <div class="item" :class="{ isInfoActive: isActive == '统计报表' }" @click="checkTab(4)">
+          <div class="item" :class="{ isInfoActive: isActive == '统计报表' }" @click="checkTab(4)" v-if="grInfo.dwinfo.dwlb.indexOf('资规') != -1">
             <img v-if="isActive != '统计报表'" src="../../../assets/wdsq.png" />
             <img v-else src="../../../assets/shengqing-hover.png" />
             <span>统计报表</span>
@@ -157,11 +157,21 @@
             <v-data-table :headers="imgHeaders" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort class="elevation-1" no-data-text="无预约信息"></v-data-table>
           </div>
           <div class="right-second" v-if="isActive == '统计报表'">
+            <v-row>
+              <v-col cols="5">
+                <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
+              </v-col>
+              <v-col cols="5">
+                <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
+              </v-col>
+              <v-col cols="2">
+                <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="getstatisticsData">
+                  查询
+                </v-btn>
+              </v-col>
+            </v-row>
             <v-data-table :headers="statisticsHeaders" :items="statisticsArr" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort class="elevation-1" no-data-text="无统计数据">
             </v-data-table>
-            <div class="page">
-              <div class="button-s" @click="getstatisticsData">刷新</div>
-            </div>
           </div>
         </div>
       </div>
@@ -223,8 +233,8 @@ export default {
         { text: '预约地点', align: 'center', sortable: false, class: 'bit-table-header', width: '100px', value: '' }
       ],
       statisticsHeaders: [
-        { text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'bdcdjdydm' },
-        { text: '业务量', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'certificateType' },
+        { text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywmc' },
+        { text: '业务量', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywl' },
       ],
       listData: [],
 
@@ -278,7 +288,8 @@ export default {
       isFirstImg: true,
 
       isdfq: false,
-
+      startTime: '',
+      endTime: '',
       statisticsArr: [],
     };
   },
@@ -288,9 +299,6 @@ export default {
       this.$confirm('请先填写登录信息', [{ text: '确定' }]);
       this.$router.push('/govlogin');
     }
-
-
-
   },
   async mounted() {
     try {
@@ -307,12 +315,33 @@ export default {
     }
     this.init();
 
-
     this.showButtonUserFn();
     let res = JSON.parse(localStorage.getItem('_userinfo'));
     this.userdwlb = res.dqdwlb;
 
     this.initUserDw();
+  },
+  watch: {
+    startTime(val, oldVal) {
+      if (this.endTime) {
+        if (new Date(val).getTime() > new Date(this.endTime).getTime()) {
+          this.$nextTick(() => {
+            this.startTime = oldVal
+            this.$confirm(`开始时间不能晚于结束时间!`, [{ text: '知道了' }]);
+          })
+        }
+      }
+    },
+    endTime(val, oldVal) {
+      if (this.startTime) {
+        if (new Date(val).getTime() < new Date(this.startTime).getTime()) {
+          this.$nextTick(() => {
+            this.endTime = oldVal
+            this.$confirm(`结束时间不能早于开始时间!`, [{ text: '知道了' }]);
+          })
+        }
+      }
+    }
   },
   methods: {
     inuser() {
@@ -430,7 +459,6 @@ export default {
         }
       } else if (index == 4) {
         this.isActive = '统计报表';
-				this.getstatisticsData()
       } else {
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
         // this.isActive = '我的预约'
@@ -514,9 +542,34 @@ export default {
       this.getimg();
     },
     //获取业务量统计数据
-    getstatisticsData() {
+    async getstatisticsData() {
       this.$loading.show();
-      this.statisticsArr = [];
+      let res2 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
+        llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
+        beginTime: this.startTime,
+        endTime: this.endTime,
+      })
+      let res3 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
+        llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
+        beginTime: this.startTime,
+        endTime: this.endTime,
+      })
+      let res4 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
+        llywmc: ["商品期房抵押：网签资管备案|收款|预告登记新建"],
+        beginTime: this.startTime,
+        endTime: this.endTime,
+      })
+      console.log(res2, res3, res4)
+      this.statisticsArr = [{
+        ywmc: '预告预抵押合并登记',
+        ywl: res2[0].count
+      }, {
+        ywmc: '预购商品房预告登记',
+        ywl: res3[0].count
+      }, {
+        ywmc: '房屋抵押权首次登记',
+        ywl: res4[0].count
+      },];
       this.$loading.hide();
     },
     saveData(data, filename) {
