@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<v-btn @click="saveHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_3"
+		<!-- <v-btn @click="saveHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_3"
 		 color="primary" v-if="canedit=='true'&&isyl=='false'">
 			保存
 		</v-btn>
@@ -8,6 +8,11 @@
 		<v-btn v-if="isyl=='false' && collb !='xtcns' && collb !='zjjgmzxy'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
 		 color="green">
 			合同
+		</v-btn> -->
+		
+		<v-btn v-if="isyl=='false' && collb !='xtcns' && collb !='zjjgmzxy'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
+		 color="green">
+			预览
 		</v-btn>
 		
 		<v-btn v-if="isyl=='false' && collb=='xtcns'" @click="printHt" fixed fab top bottom right dark style="margin-top:100px;margin-right:-50px;" class="btn_fab_r_2"
