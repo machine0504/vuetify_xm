@@ -203,18 +203,26 @@ export default {
 		if(this.mathRound+''&&+this.mathRound>=0){
 			this.inputVal = ((Math.round(this.inputVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
 		}
-		if(this.uppercase&&this.inputVal){
-			if(this.suffix.indexOf('万元')!=-1){
-				this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
+		if(this.uppercase){
+			if(this.inputVal){
+				if(this.suffix.indexOf('万元')!=-1){
+					this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
+				}else{
+					this.tip = this.$bit.digitUppercase(this.inputVal+'');
+				}
 			}else{
-				this.tip = this.$bit.digitUppercase(this.inputVal+'');
-			}
+				this.tip = '';
+			}	
 		}
-		if(this.uppercasenum&&this.inputVal){
-			if(this.suffix.indexOf('万元')!=-1){
-				this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
+		if(this.uppercasenum){
+			if(this.inputVal){
+				if(this.suffix.indexOf('万元')!=-1){
+					this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
+				}else{
+					this.tip = this.$bit.numUppercase(this.inputVal+'');
+				}
 			}else{
-				this.tip = this.$bit.numUppercase(this.inputVal+'');
+				this.tip = '';
 			}
 		}
 	},
@@ -225,19 +233,29 @@ export default {
 			if(this.mathRound+''&&+this.mathRound>=0){
 				this.inputVal = ((Math.round(nVal*10*(+this.mathRound>0?+this.mathRound:0.1)))/(10*(+this.mathRound>0?+this.mathRound:0.1)))+'';
 			}
-			if(this.uppercase&&this.inputVal){
-				if(this.suffix.indexOf('万元')!=-1){
-					this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
+			if(this.uppercase){
+				if(this.inputVal){
+					if(this.suffix.indexOf('万元')!=-1){
+						this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
+					}else{
+						this.tip = this.$bit.digitUppercase(this.inputVal+'');
+					}
 				}else{
-					this.tip = this.$bit.digitUppercase(this.inputVal+'');
+					this.tip = '';
 				}
+				
 			}
-			if(this.uppercasenum&&this.inputVal){
-				if(this.suffix.indexOf('万元')!=-1){
-					this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
+			if(this.uppercasenum){
+				if(this.inputVal){
+					if(this.suffix.indexOf('万元')!=-1){
+						this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
+					}else{
+						this.tip = this.$bit.numUppercase(this.inputVal+'');
+					}
 				}else{
-					this.tip = this.$bit.numUppercase(this.inputVal+'');
+					this.tip = '';
 				}
+				
 			}
 		}
 	},
