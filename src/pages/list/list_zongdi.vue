@@ -305,7 +305,7 @@ export default {
             
             let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000&permitNum')
             if(!newIsFalse){
-                this.$message.error('系统中存在相同的宗地号码或用地规划许可证')
+                this.$message.error('系统中存在相同的宗地号码')
                 this.$loading.hide()()
                 return false
             }
