@@ -36,6 +36,9 @@
 					<v-btn @click="shenqing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('买卖')<0"   class="ml-1 l0"  color="primary" >
 					    房源发布
 					</v-btn>
+					<v-btn     class="ml-1 l0"  color="warning" >
+					    房源复核
+					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>

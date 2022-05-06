@@ -354,6 +354,11 @@ export default [
 		component: ( ) => import( '@/pages/list/list_clf_fa_wt_gz.vue' ),
 	},
 	{
+		path: '/list_fyxx',
+		name: 'list_fyxx',
+		component: ( ) => import( '@/pages/list/list_fyxx.vue' ),
+	},
+	{
 		path: '/list_zijin_query',
 		name: 'list_zijin_query',
 		component: ( ) => import( '@/pages/list/list_zijin_query.vue' ),
