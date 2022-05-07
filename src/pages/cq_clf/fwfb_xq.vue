@@ -10,6 +10,10 @@
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input v-if='saveObj&&saveObj.ssywbh' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
+                                <bit-input v-else required :rules="formRules.NOEmpty" :disabled='!canEdit' auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select auto-grow :noDefault='true' required label="房屋朝向" v-model="saveObj.jd_f.zhlist[0].hlist[0].chx" :disabled='!canEdit' :items="$selectList.fwcx" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

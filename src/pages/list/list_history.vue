@@ -390,7 +390,7 @@ export default {
                         this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh,ywxh: item.hddyxh });
 					}
 				} else if (item.llywmc.indexOf('房源发布') != -1) {
-					this.$bit.router.push('/detail_clf_fbyw', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}
 				else {
 					if (this.$bit.isStaffFn(item,item)==='是') {

@@ -130,7 +130,7 @@
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col @click='showHouse=true' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
+                                <bit-input disabled auto-grow label="坐落" append-icon="mdi-magnify" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
@@ -467,6 +467,10 @@ export default {
                        this.btnType.btns.push({str: `请等待卖方查看协议信息`,color: '#FF9652',fn:async()=>{}})
                     }
                 }
+            }else{
+                this.btnType = {backFn:'否',btns:[]}
+                this.btnType.btns.push({str: `房源复核`,color: '#FF9652',fn:async()=>{
+                }})
             }
             this.isLoad = false;
             this.initerweima()
