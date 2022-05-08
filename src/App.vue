@@ -6,7 +6,7 @@
 			<!-- appbar -->
             <!-- 暂时添加苏小登导航按钮 -->
             
-			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&dqCity.indexOf('重庆')==-1" height="60px">
+			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&($route.path=='/index'?dqCity.indexOf('重庆')!=-1?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
 				<div class="lyg_app_rank" v-if="$route.path==='/index'">
 					<div>
 						<v-app-bar-nav-icon style="color: #fff;" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
@@ -128,7 +128,7 @@
 				<keep-alive><router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view></keep-alive>
 				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"  @dqbotval="bottomVal" :key="$route.fullPath"></router-view>
 			</v-content>
-			  <v-bottom-navigation v-model="bot_val" app color="#3B94FF" grow height="85px" v-if="$store.state.tabload.tabload.show&&dqCity.indexOf('重庆')!=-1">
+			  <v-bottom-navigation v-model="bot_val" app color="#3B94FF" grow height="85px" v-if="$route.path=='/index'&&dqCity.indexOf('重庆')!=-1">
     			<v-btn @click="()=>{$router.replace('/index')}">
 					<span>首页</span>
 					<v-icon large>mdi-home</v-icon>

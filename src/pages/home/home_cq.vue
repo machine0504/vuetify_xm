@@ -13,7 +13,7 @@
       <span style="margin-right: 8px">|</span>
       <span>{{ grInfo.dqdwlb == '有房家庭' ? '个人' : grInfo.dqdwlb }}</span>
     </div>
-    <v-container fluid style="padding: 0 2.5%">
+    <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'">
       <v-row no-gutters>
         <v-col cols="12">
           <v-form>
@@ -25,22 +25,23 @@
                 elevation="4"
                 style="border-radius: 10px;"
               >
-                <div class="cont_clf">
+                <div class="cont_clf" :style="$bit.deviceType == 'Mobile'?'':'width:80%;margin-left:10%'">
                   <div class="group">
                     <div class="tag"></div>
                     <span class="text">{{ item.name }}</span>
                   </div>
-                  <v-row>
+                   <v-row>
                     <template v-if="item.data.length > 0">
                       <v-col
                         :cols="cols"
                         v-for="(item1, k) in item.data"
                         :key="k"
-                        md="2"
+                        md="3"
                         @click="item1.fn"
                         v-show="item1.show"
                         class="cont_col"
-                      >
+                        style="display: flex;justify-content: center;"
+                        >
                         <v-card
                           width="160px"
                           height="60px"
