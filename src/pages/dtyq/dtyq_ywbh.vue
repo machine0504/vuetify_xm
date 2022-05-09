@@ -628,9 +628,7 @@ export default {
 
                             let jiagehuishang = true
                             if(this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商'){
-                                if(this.data.jd_f.zhlist.length>1){
-                                    jiagehuishang = await this.priceLAW()
-                                }
+                                jiagehuishang = await this.priceLAW()
                             }
                             if(!jiagehuishang){
                                 this.$message.error('价格误差过大')

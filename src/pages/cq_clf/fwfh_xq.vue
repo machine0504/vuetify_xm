@@ -169,7 +169,7 @@ export default {
                                     this.$loading.show()
                                     await this.$api.saveData(this.saveObj)
                                     this.$message.success('保存信息成功')
-                                    this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.wyxh}).then(res=>{
+                                    this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.ywxh}).then(res=>{
                                         this.$message.success('房源复核提交成功')
                                         this.$router.push({path:"/index"})
                                     })
