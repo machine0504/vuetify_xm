@@ -111,15 +111,16 @@
 
 <script>
 
-import PDFJS from "pdfjs-dist";
-//import workerSrc from 'pdfjs-dist/build/pdf.worker.entry'
+import workerSrc from 'pdfjs-dist/build/pdf.worker.entry'
+const PDFJS = require('pdfjs-dist')
+PDFJS.workerSrc = workerSrc
 import axios from 'axios';
 import left from '../../assets/leftdown.png'
 import right from '../../assets/rightdown.png'
 export default {
     created() {
-        PDFJS.GlobalWorkerOptions.workerSrc = require("pdfjs-dist/build/pdf.worker.min.js");
-        //this.getPdfFile(this.pdfData.licenseId);
+       console.log(PDFJS)
+        
     },
 
 
@@ -145,6 +146,7 @@ export default {
     },
     data(){
         return {
+            PDFJS:null,
             showactive:0,
             showImgObj:{},
             activecontent:false,
