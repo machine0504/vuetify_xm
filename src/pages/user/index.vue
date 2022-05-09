@@ -106,9 +106,9 @@ export default {
       // }
     }
     //重庆移除返回首页按钮
-    if(this.versionType.indexOf('重庆')!=-1){
-      this.items.shift()
-    }
+    // if(this.versionType.indexOf('重庆')!=-1){
+    //   this.items.shift()
+    // }
     if (!this.$system()) {
       this.src = require("../../assets/userbg.jpg");
     }

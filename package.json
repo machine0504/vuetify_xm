@@ -24,6 +24,7 @@
 		"ol": "^6.3.1",
 		"ol-layerswitcher": "^3.6.0",
 		"pdfh5": "^1.3.19",
+		"pdfjs-dist": "^2.2.228",
 		"perfect-scrollbar": "^1.5.0",
 		"qrcodejs2": "0.0.2",
 		"qs": "^6.9.4",

@@ -391,6 +391,8 @@ export default {
 					}
 				} else if (item.llywmc.indexOf('房源发布') != -1) {
 					this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if (item.llywmc.indexOf('房源复核') != -1) {
+					this.$bit.router.push('/fwfh_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}
 				else {
 					if (this.$bit.isStaffFn(item,item)==='是') {
