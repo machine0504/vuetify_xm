@@ -231,7 +231,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		path: '/list_bz',
 		name: 'list_bz',
 		component: () => import('@/pages/list/list_bz.vue'),
@@ -762,5 +762,11 @@ export default [
 		path: '/yw_reviews',
 		name: 'yw_reviews',
 		component: () => import('@/pages/yw_reviews/index')
+	},
+	//2022-5-7 公示公告发布页面
+	{
+		path: '/notice',
+		name: 'notice',
+		component: () => import('@/pages/service_platform/notice')
 	},
 ]

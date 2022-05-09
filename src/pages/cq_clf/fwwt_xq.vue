@@ -469,7 +469,23 @@ export default {
                 }
             }else{
                 this.btnType = {backFn:'否',btns:[]}
+                this.$loading.show()
                 this.btnType.btns.push({str: `房源复核`,color: '#FF9652',fn:async()=>{
+                    let fuhe = {
+                        hd:{ywxlxh:''}
+                    } 
+                    fuhe.jd_f = this.saveObj.jd_f
+                    fuhe.jd_ql = this.saveObj.jd_ql
+                    fuhe.jd_gr = this.saveObj.jd_gr.filter(dw=>{
+                        return dw.dwlb!='经纪企业'
+                    })
+                    fuhe.jd_ql.syq[0].sm = ''
+                    fuhe.ywxh = 90080
+                    fuhe.hd.ywxlxh = '90070'
+                    this.$api.saveData(fuhe).then(res=>{
+                        this.$router.push({path:'/fwfh_xq',query:{ywbh:res,ywxh:90080}})
+                    })
+
                 }})
             }
             this.isLoad = false;

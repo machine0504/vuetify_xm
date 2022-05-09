@@ -239,11 +239,11 @@ export default [
 		name: 'maintain_btsw',
 		component: () => import('../pages/maintain/maintain_btsw')
 	},
-	{
-		path: '/pdfView2', 
-		name: 'pdfView2',
-		component: () => import('../pages/pdfView/pdfView2')
-	},
+	// {
+	// 	path: '/pdfView2', 
+	// 	name: 'pdfView2',
+	// 	component: () => import('../pages/pdfView/pdfView2')
+	// },
 	{
 		path: '/shareZf',
 		name: 'shareZf',
@@ -358,6 +358,7 @@ export default [
 		name: 'list_fyxx',
 		component: ( ) => import( '@/pages/list/list_fyxx.vue' ),
 	},
+	
 	{
 		path: '/list_zijin_query',
 		name: 'list_zijin_query',
@@ -382,6 +383,11 @@ export default [
 		path: '/fwfb_xq',
 		name: 'fwfb_xq',
 		component: ( ) => import( '@/pages/cq_clf/fwfb_xq.vue' ),
+	},
+	{
+		path: '/fwfh_xq',
+		name: 'fwfh_xq',
+		component: ( ) => import( '@/pages/cq_clf/fwfh_xq.vue' ),
 	},
 	{
 		path: '/fwmm_xq',

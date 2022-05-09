@@ -261,7 +261,7 @@ export default {
             trigger: 'axis'
           },
           xAxis: {
-            data: res.map(item => item.xzqh)
+            data: res.map(item => item.qxmc)
           },
           yAxis: [
             {

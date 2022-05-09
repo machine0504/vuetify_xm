@@ -105,6 +105,10 @@ export default {
       //   this.items.push({ text: "退出登录", icon: "mdi-handball", to: "" });
       // }
     }
+    //重庆移除返回首页按钮
+    // if(this.versionType.indexOf('重庆')!=-1){
+    //   this.items.shift()
+    // }
     if (!this.$system()) {
       this.src = require("../../assets/userbg.jpg");
     }

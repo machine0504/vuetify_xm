@@ -349,7 +349,6 @@ export default {
 			//await this.$loading.show();
 			let zhlist = this.dealHDataFn();
 			console.log("申请幢list",zhlist);
-			return false;
 			if(zhlist.length>0){
 				let choosedArr2 = [];
 				for(let i = 0; zhlist.length > i; i++){

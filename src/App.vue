@@ -6,7 +6,7 @@
 			<!-- appbar -->
             <!-- 暂时添加苏小登导航按钮 -->
             
-			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
+			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&($route.path=='/index'?dqCity.indexOf('重庆')!=-1?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
 				<div class="lyg_app_rank" v-if="$route.path==='/index'">
 					<div>
 						<v-app-bar-nav-icon style="color: #fff;" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
@@ -14,14 +14,6 @@
 					<div class="lyg_app_rank_name">更多</div>
 				</div>
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
-					<!-- <v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
-					<v-icon ripple="false" size="40" style="color:#fff;width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
-						mdi-chevron-left
-					</v-icon> -->
-					<!-- <div style="font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{dqjs}}</div> -->
-					<!-- <span style="cursor: pointer;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" >
-						{{ appBar.title }}
-					</span> -->
 					<div class="lyg_app_rank1">
 						<div>
 							<div class="lyg_app_name" @click="goUser($event)" :class="isYancheng?'yanCheng_grqch':class_grqch" >{{grqch}}</div>
@@ -132,10 +124,32 @@
 				</v-dialog>
 			</v-app-bar>
 			<!-- 路由 -->
-			<v-content v-if="routerShow" style="width: 100%;height: 100%;" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
+			<v-content v-if="routerShow" style="width: 100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
 				<keep-alive><router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view></keep-alive>
-				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" :key="$route.fullPath"></router-view>
+				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"  @dqbotval="bottomVal" :key="$route.fullPath"></router-view>
 			</v-content>
+			  <v-bottom-navigation v-model="bot_val" app color="#3B94FF" grow height="85px" v-if="$route.path=='/index'&&dqCity.indexOf('重庆')!=-1">
+    			<v-btn @click="()=>{$router.replace('/index')}">
+					<span>首页</span>
+					<v-icon large>mdi-home</v-icon>
+    			</v-btn>
+				<v-btn v-if="$bit.deviceType == 'Mobile'" @click="fnScan">
+      				<span>扫一扫</span>
+					<v-icon large>mdi-qrcode-scan</v-icon>
+    			</v-btn>
+				<v-btn v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
+					<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
+						capture="camera"
+						accept=".png, .jpg, .jpeg"
+					/>
+					<span>扫一扫</span>
+					<v-icon large>mdi-qrcode-scan</v-icon>
+				</v-btn>
+				<v-btn @click="()=>{$router.replace('/user')}">
+					<span>我</span>
+					<v-icon large>mdi-account</v-icon>
+    			</v-btn>
+  			</v-bottom-navigation>
 			<!-- 返回 -->
 			<div class="silde-tools" v-if="$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1">
 				<span class="tool" title="回到顶部"  @click.prevent="scrollToTopFn" v-if="isShowBackTop"><v-icon>mdi-arrow-collapse-up</v-icon></span>
@@ -213,6 +227,7 @@ export default {
 	},
 	data() {
 		return {
+		bot_val:0,
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 		//class类名变量
@@ -342,6 +357,9 @@ export default {
 		}
 	},
 	methods: {
+		bottomVal(data){
+			this.bot_val=data
+		},
        
 		//打开七鱼
 		openqy(){
