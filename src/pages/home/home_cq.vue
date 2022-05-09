@@ -17,7 +17,6 @@
       <v-row no-gutters>
         <v-col cols="12">
           <v-form>
-            {{JSON.stringify(typeArray)}}
             <template v-if="typeArray.length > 0">
               <div :style="$bit.deviceType == 'Mobile'?'margin-top:-20px;width:100%;height:auto':''" class="cont_card">
               <v-card
