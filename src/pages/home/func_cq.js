@@ -359,6 +359,14 @@ let zhuj_arr = [
                 fn: () => {}
             },
             {
+                name: '价格再会商-归档',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {}
+            },
+            {
                 name: '进度勘察-受理',
                 show:false,
                 src: (function () {
@@ -1169,7 +1177,6 @@ function spellRow(typeArray) {
 }
 //临时显示图标
 function showMenu( typeArray,roles,dwlb) {
-    console.log(8888,typeArray,dwlb)
     if(dwlb.indexOf('开发企业')!=-1){
         typeArray.forEach(v=>{
             if(v.name=='项目管理'){
@@ -1435,7 +1442,9 @@ function showMenu( typeArray,roles,dwlb) {
         }
         return zj_arr
     }else if(dwlb.indexOf('住建')!=-1){
-        typeArray.forEach(v=>{
+        console.log(444,typeArray,roles,dwlb)
+        typeArray.forEach((v,i)=>{
+            console.log(333,v,i)
             if(v.name=='项目管理-一审'){
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('项目管理-一审')!=-1){
@@ -1499,6 +1508,16 @@ function showMenu( typeArray,roles,dwlb) {
             if(v.name=='价格再会商-一审'){
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格再会商-一审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name=='价格再会商-归档'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格再会商-归档')!=-1){
                         zhuj_arr[0].data[k]=v
                         zhuj_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
@@ -1580,7 +1599,6 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[2].data.forEach((m,k)=>{
                     if(m.name.indexOf('单位审核')!=-1){
                         zhuj_arr[2].data[k]=v
-                        zhuj_arr[2].data[k].name='单位审核'
                         zhuj_arr[2].data[k].src=(function () {
                             return require("../../assets/cq/单位审核.png")
                         })()
@@ -1619,6 +1637,7 @@ function showMenu( typeArray,roles,dwlb) {
                 }
             })
         }
+        console.log(777,zhuj_arr)
         return zhuj_arr
     }else if(dwlb.indexOf('担保企业')!=-1){
         typeArray.forEach(v=>{

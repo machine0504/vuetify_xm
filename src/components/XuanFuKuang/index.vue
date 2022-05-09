@@ -97,10 +97,9 @@
                      <img   :src='showImgObj.zjlj' />
                 </div>
                 <div v-if="showimgOrPDF=='pdf'"   class='pdf-content' >
-                    <div class="pdfview" ref='pdfbox_item' @mousedown.stop="movepddf" >
-                        <div class='pdfboxview' v-for="(page,index) in pdfList" :key="page">
-                            <canvas class='pdf-canvas' :id="'pdfCanvas'  + index"></canvas>
-                        </div>
+                    <div class="dialog-img" ref="pdfbox" >
+                        <div v-show='showpdf'>PDF正在加载当中</div>
+                        <div class='pdfbox-item' ref='pdfbox_item' @mousedown.stop="movepddf" v-show='!showpdf' :id="`demo_${uuid}`"></div>
                     </div>
                 </div>
             </div>
@@ -110,19 +109,11 @@
 
 
 <script>
-//import Pdfh5 from 'pdfh5';
-import PDFJS from "pdfjs-dist";
-//import workerSrc from 'pdfjs-dist/build/pdf.worker.entry'
+import Pdfh5 from 'pdfh5';
 import axios from 'axios';
 import left from '../../assets/leftdown.png'
 import right from '../../assets/rightdown.png'
 export default {
-    created() {
-        PDFJS.GlobalWorkerOptions.workerSrc = require("pdfjs-dist/build/pdf.worker.min.js");
-        //this.getPdfFile(this.pdfData.licenseId);
-    },
-
-
     name:'xuanfukuang',
     props:{
         imgArr:{
@@ -169,14 +160,7 @@ export default {
             //pdf旋转数字数据
             pdfxuanzhuanjiaodu:0,
 
-            showfangda:false,
-
-            pdfList:[],
-            pdfDoc:null,
-
-            xuanzhuangStatus:0,
-            canvasWidth:720,
-            canvasHeight:1008,
+            showfangda:false
         }
     },
     methods:{
@@ -321,24 +305,27 @@ export default {
                 this.showimgOrPDF = str
                 this.showImgObj = item
                 if(str=='pdf'){
-                    this.showpdfwidth = 720
-                    this.canvasWidth =720
-                    this.canvasHeight=1008
+                    this.showpdfwidth = 560
+                    
                     this.showpdf = true
                     axios.get( window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
-                        responseType: 'arraybuffer'
-                     }).then(res=>{
-                           this.pdfList = []
-                           const content = res.data;
-                           let file = new Blob([content], {
-                            type: "application/pdf;charset-UTF-8"
-                            });
-                            const objectURL = URL.createObjectURL(file);
-                            this.pdfList.push(objectURL);
-                            this._loadFile(objectURL);
-
-                     })
-            
+                        responseType: 'arraybuffer',
+                        
+                    }).then(res => {
+                        let that = this
+                        this.pdfdata = res.data
+                        this.showpdf = false
+                        this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+                            data:   this.pdfdata,
+                        });
+                        this.pdfh5.on("success", function () {
+                            that.showpdfxuanzhun = true
+                            let odiv = that.$refs.pdfbox_item
+                            odiv.style.width = 560 +'px'
+                            odiv.style.height = 560 +'px'
+                        })
+                       
+                    });
                 }else{
                    
                 }
@@ -349,129 +336,46 @@ export default {
             }
             
         },
-        _renderPage(num,scaleNum) {
-            this.pdfDoc.getPage(num).then(page => {
-                let canvas = document.getElementById("pdfCanvas" + (num-1 ));
-                var vp = null
-                if(scaleNum){
-                     vp = page.getViewport({ scale: scaleNum });
-                }else{
-                     vp = page.getViewport({ scale: 2 });
-                }
-                
-                let ctx = canvas.getContext("2d");
-                let dpr = window.devicePixelRatio || 1;
-                let bsr =
-                ctx.webkitBackingStorePixelRatio ||
-                ctx.mozBackingStorePixelRatio ||
-                ctx.msBackingStorePixelRatio ||
-                ctx.oBackingStorePixelRatio ||
-                ctx.backingStorePixelRatio ||
-                1;
-                let ratio = dpr / bsr;
-                console.log(ratio)
-                let viewport = page.getViewport({
-                    scale: window.innerWidth / vp.width
-                });
-               
-                canvas.width = 720
-                canvas.height = 1008
-                canvas.style.width = 720 + "px";
-                canvas.style.height = 1008 + "px";
-
-                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-                let renderContext = {
-                canvasContext: ctx,
-                viewport: viewport
-                };
-                console.log(canvas, "------");
-                if (canvas) {
-                    page.render(renderContext);
-                }
-                if (this.pdfList > num) {
-                    this._renderPage(num + 1);
-                }else{
-                    this.showpdfxuanzhun = true
-                    this.$refs.pdfbox_item.style.width = 720 + 'px'
-                }
-            });
-        },
-        _loadFile(url) {
-        PDFJS.getDocument(url).promise.then(pdf => {
-            this.pdfDoc = pdf;
-            const pdfPages = this.pdfDoc.numPages;
-            this.pdfList = pdfPages;
-            this.$nextTick(() => {
-            this._renderPage(1);
-            });
-        });
-        },
-
+        
         pdfssuofang(str){
-            let pdfWidth = 0
-            if(this.xuanzhuangStatus==0||this.xuanzhuangStatus==3){
-                pdfWidth = 78.4
-            }else{
-                pdfWidth = 56
-            }
+            console.log(this.showpdfwidth)
             if(str=='add'){
                 let odiv = this.$refs.pdfbox_item
-                odiv.style.width = this.showpdfwidth + pdfWidth +'px'
-                let canvasArr = document.querySelectorAll('.pdf-canvas')
-                canvasArr.forEach(div=>{
-                    div.style.width = this.canvasWidth + 56 +'px'
-                    div.style.height =(this.canvasHeight + 56*1.4)+ 'px'
-                })
-                this.showpdfwidth = this.showpdfwidth + pdfWidth
-                this.canvasWidth = this.canvasWidth + 56
-                this.canvasHeight = this.canvasHeight + 56*1.4
+                odiv.style.width = this.showpdfwidth + 56 +'px'
+                this.showpdfwidth = this.showpdfwidth + 56
             }else{
-                if(this.showpdfwidth<=720){
-                    return this.$message.error('已经到最小')
-                }
                 let odiv = this.$refs.pdfbox_item
-                odiv.style.width = this.showpdfwidth - pdfWidth +'px'
-                let canvasArr = document.querySelectorAll('.pdf-canvas')
-                canvasArr.forEach(div=>{
-                    div.style.width = this.canvasWidth - 56 +'px'
-                    div.style.height = (this.canvasHeight - 56*1.4) + 'px'
-                })
-                this.showpdfwidth = this.showpdfwidth - pdfWidth
-                this.canvasWidth = this.canvasWidth - 56
-                this.canvasHeight = this.canvasHeight - 56*1.4
+                odiv.style.width = this.showpdfwidth - 56 +'px'
+                this.showpdfwidth = this.showpdfwidth - 56
             }
+            
+           
         },
+
         pdfxuanzhuan(str){
+            let documentArr = document.querySelectorAll('.pageContainer')
+            let docmentbox = document.querySelector('.pdfViewer')
+            
+            console.log(this.pdfh5)
             if(str=='right'){
-                if(this.xuanzhuangStatus==3){
-                    this.xuanzhuangStatus = 0
-                    this.pdfxuanzhuanjiaodu = this.xuanzhuangStatus*90
-                }else{
-                    this.pdfxuanzhuanjiaodu = (this.xuanzhuangStatus+1)*90
-                    this.xuanzhuangStatus = this.xuanzhuangStatus+1
-                }
+            this.pdfxuanzhuanjiaodu = this.pdfxuanzhuanjiaodu + 90
             }else{
-                if(this.xuanzhuangStatus==0){
-                    this.xuanzhuangStatus = 3
-                    this.pdfxuanzhuanjiaodu = this.xuanzhuangStatus*90
-                }else{
-                    this.pdfxuanzhuanjiaodu =  (this.xuanzhuangStatus-1) * 90
-                    this.xuanzhuangStatus =this.xuanzhuangStatus-1
-                }
+                this.pdfxuanzhuanjiaodu =  this.pdfxuanzhuanjiaodu - 90
             }
-            //外层盒子长宽互换
-            if(this.xuanzhuangStatus==0||this.xuanzhuangStatus==3){
-                this.$refs.pdfbox_item.style.width = this.showpdfwidth/1.4  +'px'
-                this.showpdfwidth = this.showpdfwidth/1.4
-            }else{
-                this.$refs.pdfbox_item.style.width = this.showpdfwidth*1.4  +'px'
-                this.showpdfwidth = this.showpdfwidth*1.4
-            }
-            let documentArr = document.querySelectorAll('.pdf-canvas')
             documentArr.forEach(node=>{
                 node.style.transform=  `rotate(${this.pdfxuanzhuanjiaodu}deg)`
+               
             })
+            
+            
+            
+            
+               
+                
+               
+                
         },
+
         imgfangda(e){
         
             let y =  e.deltaY>0 ? '向下' : '向上'
@@ -507,6 +411,7 @@ export default {
            
                 
         },
+
         rightimg(){
             this.xuanzhuang = this.xuanzhuang + 90
             let odiv = this.$refs.showimg
@@ -736,7 +641,7 @@ export default {
         width: 100%;
         height: 100%;
         overflow: hidden;
-        position: relative;
+        position: absolute;
        
     }
     .mdi-button{
@@ -784,24 +689,5 @@ export default {
     .transform0{
          transform: rotate(0deg);
     }
-    .pdfboxview{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        
-      
-    }
-    .pdfview{
-        width:730px;
-        height: 600px;
-        overflow-y: scroll;
-        overflow-x: hidden;
-        position: absolute;
-        top:0px;
-        left: 0px;
-        box-shadow:0 10px 16px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
-    }
-    .pdf-canvas{
-        width: 100%;
-    }
+    
 </style>

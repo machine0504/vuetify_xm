@@ -1102,7 +1102,8 @@ const returnQLRLenFn = ( modulesData, hddy ) => {
 		jdLen: 0,
 		ydLen: 0,
 		jdSqzxrLen: 0,
-		jdSdrLen: 0
+		jdSdrLen: 0,
+		jdjcxzfLen:0
 	}
 	let indexQL = '';
 	modulesData.yd_gr.forEach( val => {
@@ -1113,6 +1114,9 @@ const returnQLRLenFn = ( modulesData, hddy ) => {
 	modulesData.jd_gr.forEach( val => {
 		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '受让方' || val.grlb == '抵押权人' || val.grlb == '承租方' || val.grlb == '限制方' ) ) {
 			returnQLRLenObj.jdLen++;
+		}
+		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '解除限制方' ) ) {
+			returnQLRLenObj.jdjcxzfLen++;
 		}
 		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '申请执行人' ) ) {
 			returnQLRLenObj.jdSqzxrLen++;
@@ -2646,6 +2650,8 @@ const xszcFn = async ( data, hddy, callback ) => {
 			return val.grlb == '出让方'
 		} )
 		Vue.prototype.$api.checkxszc( {
+			llywmc:hddy.llywmc,
+			sjywmc:hddy.sjywmc,
 			bdcdyh: data.yd_f.zhlist[ 0 ].hlist[ 0 ].hdjdydm,
 			qlr: qlrArr
 		} ).then( res => {

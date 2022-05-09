@@ -1,6 +1,7 @@
 <!-- 上传资料 -->
 <template>
   <div>
+                  <v-form  ref="form_upload" lazy-validation>
     <div v-if="!uploadState || !uploadEdit">
       <div class="bit-title" v-if="!notitle">
         <bit-title title="附件资料">
@@ -93,11 +94,17 @@
               "><span style="font-size: 16px">获取电子证照</span>
             </v-btn>
             <v-btn class="add-btn" color="primary" depressed text @click="getWsxxFn()" v-if="
-						  (versionType.indexOf('连云港') !== -1||versionType.indexOf('盐城') !== -1)  &&
-						    up.wjmc=='税票' &&
-						    uploadEdit&&zjEdit(up.wjmc)
+						  versionType.indexOf('连云港') !== -1&&up.wjmc=='税票' && uploadEdit&&zjEdit(up.wjmc)
 						  "><span style="font-size: 16px">获取电子税票</span>
             </v-btn>
+            <!-- 王剑峰20220412-001 -->
+            <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&($route.query.ywxh=='15951'||$route.query.ywxh=='17709')">
+              <span style="color:red">是否已经缴纳契税:</span>
+                <v-radio-group row dense @change="ycQsGet" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit">
+                  <v-radio label="是" value="是"></v-radio>
+                  <v-radio label="否" value="否"></v-radio>
+                </v-radio-group>
+            </template>
             <v-btn class="add-btn" depressed text color="primary" @click="getDataList(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1">
               <span style="font-size: 16px">拉取资料</span>
             </v-btn>
@@ -194,10 +201,12 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+  </v-form>
   </div>
 </template>
 <script>
 import axios from "axios";
+import { formRules } from '@/common/validate-rules.js';
 import { getZjList } from "@/common/getZjList";
 export default {
   name: "uploads",
@@ -246,7 +255,10 @@ export default {
       paramData: {},
       currentDataItem: {},
       dataInfoList: [],
-      setDataList: []
+      setDataList: [],
+      //是否已经缴纳契税
+      sfjnqs:null,
+      formRules
     };
   },
   props: {
@@ -292,7 +304,12 @@ export default {
     }
   },
   async created() {
-    console.log(this.$bit.deviceType)
+  /*判断是否已经上传了完税证明*/
+  this.zjlbData.forEach(v=>{
+    if(v.wjmc=='完税证明'&&v.uploadList.length>0){
+      this.sfjnqs='是'
+    }
+  })
 	if(this.ywbh){
     if(this.versionType.indexOf('重庆')<0){
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
@@ -419,6 +436,28 @@ export default {
   },
   methods: {
     /*eslint-disable*/
+    reset() {
+      this.$refs.form_upload.reset();
+    },
+    validate() {
+      return this.$refs.form_upload.validate();
+    },
+    //盐城完税证明获取
+    async ycQsGet(){
+      if(this.sfjnqs=='是'){
+        await this.$http.post('/blsc/swWsxxGet', { ywbh: this.ywbh }).then(async res => {
+          await this.refresh();
+        }).catch(err=>{
+          this.$confirm('未能获取您的电子完税证明信息,请于线下窗口处理',[{
+            text:'知道了',
+            onPress:()=>{
+              this.sfjnqs=null
+              this.$router.push('/index')
+            }
+          }])
+        })
+      }
+    },
     //扫码上传
     scanUpload() {
       this.uploadState = true

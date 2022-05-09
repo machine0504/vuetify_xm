@@ -239,11 +239,11 @@ export default [
 		name: 'maintain_btsw',
 		component: () => import('../pages/maintain/maintain_btsw')
 	},
-	{
-		path: '/pdfView2', 
-		name: 'pdfView2',
-		component: () => import('../pages/pdfView/pdfView2')
-	},
+	// {
+	// 	path: '/pdfView2', 
+	// 	name: 'pdfView2',
+	// 	component: () => import('../pages/pdfView/pdfView2')
+	// },
 	{
 		path: '/shareZf',
 		name: 'shareZf',
