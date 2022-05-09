@@ -1268,8 +1268,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-//pdfh5样式展示
-@import '../pdfView/pdfh5.css';
 ::v-deep .viewerContainer{
 	height: auto !important;
 	overflow: visible !important;

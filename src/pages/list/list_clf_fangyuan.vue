@@ -36,7 +36,7 @@
 					<v-btn @click="shenqing(item)"  v-if="ywdy.hddy.sjywmc.indexOf('买卖')<0"   class="ml-1 l0"  color="primary" >
 					    房源发布
 					</v-btn>
-					<v-btn     class="ml-1 l0"  color="warning" >
+					<v-btn @click='shenqingfh(item)'   class="ml-1 l0"  color="warning" >
 					    房源复核
 					</v-btn>
 				</template>
@@ -349,7 +349,26 @@
 				this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'17869'}})
 			})
 		},
-		    
+		
+		//房源复核申请
+		async shenqingfh(item){
+			this.$loading.show()
+			let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+			let fuhe = {
+				hd:{ywxlxh:''}
+			} 
+			fuhe.jd_f = infoObj.jd_f
+			fuhe.jd_ql = infoObj.jd_ql
+			fuhe.jd_gr = infoObj.jd_gr.filter(dw=>{
+				return dw.dwlb!='经纪企业'
+			})
+			fuhe.jd_ql.syq[0].sm = ''
+			fuhe.ywxh = 90080
+			fuhe.hd.ywxlxh = '90070'
+			this.$api.saveData(fuhe).then(res=>{
+				this.$router.push({path:'/fwfh_xq',query:{ywbh:res,ywxh:90080}})
+			})
+		},
 		
       
 		

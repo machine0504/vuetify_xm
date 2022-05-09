@@ -11,7 +11,7 @@
     </header>
     <section class="section">
       <div class="item-box">
-        <div class="item" v-for="(item,index) in data.itemArr" :key="'item' + index" :style="index+1%4==0? 'margin-right:0':''" @click="tiaozhuan(item.url)">
+        <div class="item" v-for="(item,index) in data.itemArr" :key="'item' + index" :style="index+1%4==0? 'margin-right:0':''" @click="tiaozhuan(item)">
           <div class="item-icon" :style="'background:url(' + item.bg + ') no-repeat center;'">
             <div class="icon">
               <img :width="item.width" :height="item.height" :src="item.icon" />
@@ -54,20 +54,31 @@ import { BaoJi } from '../common.js'
 export default {
   data() {
     return {
-      data: BaoJi,
-      selectType: 1
+      data: '',
+      selectType: 1,
+      grInfo: JSON.parse(localStorage.getItem('_userinfo'))
     }
+  },
+  created() {
+    this.data = BaoJi
   },
   methods: {
     changeType(type) {
       this.selectType = type
     },
-    tiaozhuan(url) {
-      if (!url) {
+    tiaozhuan(item) {
+      if (!item.url) {
+        this.$message.error('功能开发中！')
         return
       }
+      if (item.text == '公示公告' || item.text == '表格下载') {
+        if (!this.grInfo) {
+          this.$message.error('请先登录！')
+          return
+        }
+      }
       const link = document.createElement('a')
-      link.href = url
+      link.href = item.url
       link.target = '_blank'
       document.body.appendChild(link)
       link.click()

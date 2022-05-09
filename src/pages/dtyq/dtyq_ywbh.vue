@@ -1448,6 +1448,23 @@ export default {
                 this.$message.error('附件未上传完成')
                 return false
             }
+            let tdcrht = ''
+            this.tabArr.forEach(yq=>{
+                if(yq.yqbt=='项目'){
+                    yq.fzxxList.forEach(fz=>{
+                        fz.ziduanList.forEach(zd=>{
+                            if(zd.zdzwmc=='土地出让合同编号'){
+                                tdcrht = zd.modelVal
+                            }
+                        })
+                    })
+                }
+            })
+            let validateTd = await this.$http.get('/validate/validate/land/contract?landId='+tdcrht)
+            if(validateTd&&validateTd.length>0){
+                this.$message.error('当前土地出让合同编号存在已申请的项目管理业务')
+                return false
+            }
              //给幢上添加唯一的代码值
             if(this.ymms=='项目管理'){
                 let queryNum = 0
