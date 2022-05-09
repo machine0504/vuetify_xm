@@ -41,7 +41,7 @@
 			</v-card-actions>
 			<v-card-actions>
 				<v-spacer></v-spacer>
-				<v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'">挂载单位</v-btn>
+				<v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'">挂载到上级单位</v-btn>
 				<v-btn color="blue darken-1" dark @click=" () => { $router.push({ path: '/unitregister' });}">新增单位</v-btn>
 				<v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'">录入未成年信息</v-btn>
 				<v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1">邀请成员</v-btn>
@@ -141,7 +141,7 @@
 								cols="12"
 							>
 								<v-text-field
-								label="挂载单位全称"
+								label="上级单位全称"
 								prepend-icon="mdi-domain"
 								required
 								dense
@@ -153,7 +153,7 @@
 								cols="12"
 							>
 								<v-text-field
-								label="挂载单位统一社会信用代码"
+								label="上级单位统一社会信用代码"
 								prepend-icon="mdi-badge-account-horizontal-outline"
 								required
 								dense

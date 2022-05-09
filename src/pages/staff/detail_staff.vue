@@ -238,14 +238,14 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="zjlbData.length > 0">
 					<template>
-						<v-tab :href="`#tab_zjlb_0`" :title="'上传资料'">
+						<v-tab :href="`#tab_zjlb_0`" :title="'上传资料'" :key="'index_zjlb0'">
 							<span>上传资料</span>
 							<span class="bit-hidden">{{ initTabFn(`tab_zjlb_0`) }}</span>
 						</v-tab>
-						<v-tab-item :value="`tab_zjlb_0`">
+						<v-tab-item :value="`tab_zjlb_0`" :key="'index_zjlb0'">
 							<!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
 							<up-load
-								:href="`tab_zjlb_0`"
+								:ref="`tab_zjlb_0`"
 								:ywbh="ywbh"
 								:zjlbData="zjlbData"
 								:ywxlxh="modulesData.hd.ywxlxh"
