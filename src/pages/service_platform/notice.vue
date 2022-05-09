@@ -1,6 +1,7 @@
 <template>
   <div>
-    <up-load v-show="false" class="ml" :ywbh="ywbh" :imgdata="imgList" wjmc="电子签名" wjxh="15"></up-load>
+    <up-load v-if="ywbh" v-show="false" class="ml" :ywbh="ywbh" :imgdata="imgList" wjmc="电子签名" wjxh="15"></up-load>
+    <bit-input label="标题" v-model="form.ycsjmc" style="width:80%;margin:auto;"></bit-input>
     <quill-editor ref="QuillEditor" v-model="form.content" :options="editorOption" style="width:80%;height:600px;margin:auto;margin-bottom:80px;margin-top:20px" />
     <v-col class="d-flex justify-space-around" cols="12">
       <v-btn color="primary" @click="submit">
@@ -87,8 +88,10 @@ export default {
     return {
       form: {
         content: '',
+        ycsjmc: ''
       },
-      ywbh: '2022050700239',
+      ywbh: '',
+      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       imgList: [],
       editorOption: {
         theme: 'snow',
@@ -138,6 +141,7 @@ export default {
   },
   mounted() {
     this.initTitle()
+    this.getYwbh()
   },
   methods: {
     initTitle() {
@@ -148,13 +152,27 @@ export default {
         tip.setAttribute('title', item.title)
       }
     },
+    getYwbh() {
+      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/savegsgg', {
+        ywbh: this.ywbh,
+        ycsj: this.form.content,
+        ycsjmc: this.form.ycsjmc,
+        cjgr: this.grInfo.grxh,
+        cjgrmc: this.grInfo.grqch,
+      }).then(res => {
+        console.log(res)
+      })
+    },
     submit() {
       console.log(this.form.content);
-      this.$http.post('/web/savegsgg', {
+      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/savegsgg', {
         ywbh: this.ywbh,
-        ycsj: this.form.content
-      }).then(res=>{
-        
+        ycsj: this.form.content,
+        ycsjmc: this.form.ycsjmc,
+        cjgr: this.grInfo.grxh,
+        cjgrmc: this.grInfo.grqch,
+      }).then(res => {
+
       })
     },
     back() {
