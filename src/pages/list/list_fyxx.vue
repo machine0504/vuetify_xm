@@ -66,27 +66,28 @@
 			
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
-                currPageNo : 1,
+                currentPage : 1,
 				pageSize : 20,
             },
 			query:'',
 			ywxh:'',
 			//为了脱敏所以坐落不显示房子的真实坐落  仅显示项目名称
             headers:[
-				{ text: '座落 ', align: 'center', value: 'xmmc' },
+				{ text: '座落 ', align: 'center', value: 'jsxmZl' },
                 { text: '户型', align: 'center', value: 'hx' },
-				{ text: '建筑面积', align: 'center', value: 'jzmj' },
-                { text: '楼层', align: 'center', value: 'mylc' },
-                { text: '朝向', align: 'center', value: 'chx' },
-				{ text: '装修', align: 'center', value: 'zxsp' },
-				{ text: '售价', align: 'center', value: 'cjjg' },
-				{ text: '联系人', align: 'center', value: 'cjrmc' },
-				{ text: '经纪企业名称', align: 'center', value: 'cjrdwmc' },
+				{ text: '建筑面积', align: 'center', value: 'mj' },
+                { text: '楼层', align: 'center', value: 'lc' },
+                { text: '朝向', align: 'center', value: 'cx' },
+				{ text: '装修', align: 'center', value: 'zx' },
+				{ text: '售价', align: 'center', value: 'sj' },
+				{ text: '联系人电话', align: 'center', value: 'telephone' },
+				{ text: '经纪企业名称', align: 'center', value: 'brokerage' },
 				{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 			],
            
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+			showLIstMore:false,
             }
 		},
 		created() {
@@ -105,7 +106,7 @@
             searchDataFn(){
                 this.$loading.show()
 			    this.pageInfo={
-                    currPageNo : 1,
+                    currentPage : 1,
 				    pageSize : 20,
                 }
             },
@@ -115,17 +116,34 @@
                     this.$message.error('已无更多数据')
 					return false
 				}
+				if(!this.listLoad){
+                    this.listLoad= true
+                    this.pageInfo.currentPage =  this.pageInfo.currentPage + 1
+                    this.$http.post('/query/house/pub/info',{...this.pageInfo}).then(res=>{
+                        this.$loading.hide()
+                        this.listLoad= false
+						
+                        if(res.rows.length<20){
+							this.showLIstMore = true
+                        }
+                        if(this.pageInfo.currentPage==1){
+                            this.yewuItems = res
+                        }else{
+                            this.yewuItems = [...this.yewuItems,...res]
+                        }
+                })
+                }
             },
 			
             //初始化
 			async searchFn(){
-                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.query, hddyxh:this.ywxh, zt:1,xtmc:"交易"}).then(res=>{
-					this.listData = res.rows
+                this.$http.post('/query/house/pub/info',{...this.pageInfo}).then(res=>{
+					this.listData = res
 				})
 			},
 			goDetail(item){
                 this.$loading.show()
-                this.$router.push(`/fwfb_xq?ywbh=${item.ywbh}&ywxh=${this.ywxh}`)
+                this.$router.push(`/fwfb_xq?ywbh=${item.ywbh}&ywxh=${80030}`)
             },
 
 			
