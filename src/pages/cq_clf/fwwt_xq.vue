@@ -12,6 +12,16 @@
                 <v-card-text class="pa-1 pb-3 pt-1">
                     <v-form ref="submitform" lazy-validation>
                         <v-row class="pa-0 ma-0">
+                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input
+                                    required
+                                    :disabled="ywdy.hddy.hdwzh=='首活动'"
+                                    label="注销原因"
+                                    :noDefault='true'
+                                    :rules="formRules.NOEmpty"
+                                    v-model='saveObj.jd_ql.syq[0].sm'
+                                ></bit-input>
+                            </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input
                                     auto-grow
@@ -37,7 +47,7 @@
                             <v-col v-if="saveObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input
                                     required
                                     :disabled='!canEdit'
@@ -70,6 +80,7 @@
                                     v-model='bcyjnr'
                                 ></bit-input>
                             </v-col>
+                            
                         </v-row>
                     </v-form>
                 </v-card-text>
@@ -383,6 +394,7 @@ export default {
                     }
                     if(this.grInfo.dqdwlb=='经纪企业'){
                         this.canEdit = true
+                        if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){this.canEdit = false}
                         this.btnType.btns.push({
                             str: `修改信息`,
 							color: '#1976d2',
@@ -454,7 +466,7 @@ export default {
                                         this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(res=>{
                                             this.$loading.show()
                                             this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
-                                            this.$message.success('房源委托成功')
+                                            this.$message.success('提交业务成功')
                                             this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
                                         })
                                     }
@@ -470,23 +482,33 @@ export default {
             }else{
                 this.btnType = {backFn:'否',btns:[]}
                 this.$loading.show()
-                this.btnType.btns.push({str: `房源复核`,color: '#FF9652',fn:async()=>{
-                    let fuhe = {
-                        hd:{ywxlxh:''}
-                    } 
-                    fuhe.jd_f = this.saveObj.jd_f
-                    fuhe.jd_ql = this.saveObj.jd_ql
-                    fuhe.jd_gr = this.saveObj.jd_gr.filter(dw=>{
-                        return dw.dwlb!='经纪企业'
-                    })
-                    fuhe.jd_ql.syq[0].sm = ''
-                    fuhe.ywxh = 90080
-                    fuhe.hd.ywxlxh = '90070'
-                    this.$api.saveData(fuhe).then(res=>{
-                        this.$router.push({path:'/fwfh_xq',query:{ywbh:res,ywxh:90080}})
-                    })
-
-                }})
+                if(this.grInfo.dqdwlb=='有房家庭'){
+                    this.btnType.btns.push({str: `房源复核`,color: '#FF9652',fn:async()=>{
+                        this.$confirm(`确认发起房源复核申请业务?`, [
+                            { text: '暂不申请' },
+                            {
+                                text: '确认申请',
+                                onPress: async () => {
+                                    let fuhe = {
+                                        hd:{ywxlxh:''}
+                                    } 
+                                    fuhe.jd_f = this.saveObj.jd_f
+                                    fuhe.jd_ql = this.saveObj.jd_ql
+                                    fuhe.jd_gr = this.saveObj.jd_gr.filter(dw=>{
+                                        return dw.dwlb!='经纪企业'
+                                    })
+                                    fuhe.jd_ql.syq[0].sm = ''
+                                    fuhe.ywxh = 90080
+                                    fuhe.hd.ywxlxh = '90070'
+                                    this.$api.saveData(fuhe).then(res=>{
+                                        this.$router.push({path:'/fwfh_xq',query:{ywbh:res,ywxh:90080}})
+                                    })
+                                }
+                            }
+                        ]);
+                    }})
+                }
+                
             }
             this.isLoad = false;
             this.initerweima()

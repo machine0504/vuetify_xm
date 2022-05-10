@@ -165,17 +165,20 @@
 
           
         </div>
-        <div class='bottom-button'>
-		  	  <div v-if='ywxh==15761'>
-        
-          <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed' v-if='isTongLing'>
-                    赋码
-          </v-btn>
-          <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
-                    提交管理部门审核
-          </v-btn>
-         
-		      </div>  
+        <div class='bottom-button' v-if="ywdy.hddy.hdwzh=='首活动'">
+		  	  <div v-if="ywxh==15761&&ywdy.hddy.sjywmc.indexOf('注销')<=0">
+            <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" depressed @click='submitEncodeed' v-if='isTongLing'>
+                      赋码
+            </v-btn>
+            <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submitNem'>
+                      提交管理部门审核
+            </v-btn>
+		      </div> 
+          <div v-else>
+            <v-btn  class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='submit'>
+              提交管理部门审核
+            </v-btn>
+          </div>
 		    </div>
 
         
@@ -289,12 +292,14 @@ export default {
       
     },
 	
-	 async mounted(){
+	async mounted(){
     this.$loading.show()
     await this.getfujian()
 	  this.ywbht = this.$route.query.ywbh
     this.ywxh = this.$route.query.ywxh
-    
+    //获取业务定义
+    this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh })
+   
 	  this.getDetailDataFn()
     this.initExcel(this.ywbht)
 	},
@@ -350,6 +355,14 @@ export default {
       }
        
     },
+    submit(){
+      this.$loading.show()
+      this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.ywxh}).then(res=>{
+        this.$message.success('提交成功')
+        this.$router.push({path:"/index"})
+      })
+      
+    },
      exportExclefILE(){
        
        if(this.wjxh.wjxh!=undefined){}else{
@@ -402,7 +415,7 @@ export default {
 			this.dialogFWXX =true
 		},
     
-		 getDetailDataFn() {
+		getDetailDataFn() {
             this.listData= []
             this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
 				    this.kaifaqiye = res.jd_gr[0]
