@@ -1802,11 +1802,11 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name.indexOf('模板')!=-1){
                 zhuj_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('模板下载')!=-1){
+                    if(m.name.indexOf('模板上传')!=-1){
                         zhuj_arr[0].data[k]=v
-                        zhuj_arr[0].data[k].name='模板下载'
+                        zhuj_arr[0].data[k].name='模板上传'
                         zhuj_arr[0].data[k].src=(function () {
-                            return require("../../assets/cq/模板下载.png")
+                            return require("../../assets/cq/模板上传.png")
                         })()
                     }
                 })
