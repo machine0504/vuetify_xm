@@ -638,9 +638,13 @@ const modulesDataFn = async ( data, hddy ) => {
 			val.grlb = '承租方';
 			val.js = '承租方';
 		}
-		if ( val.qllb == '限制权' && val.grlb.indexOf( '代理' ) == -1 ) {
+		if ( val.qllb == '限制权' && val.grlb.indexOf( '代理' ) == -1&&val.grlb.indexOf('解除限制方')==-1&&val.js.indexOf('解除限制方')==-1 ) {
 			val.grlb = '限制方';
 			val.js = '限制方';
+		}
+		if ( val.qllb == '限制权' && (val.grlb=='解除限制方'||val.js=='解除限制方') ) {
+			val.grlb = '解除限制方';
+			val.js = '解除限制方';
 		}
 	} )
 	console.log( 9999, returnModulesData )
@@ -1103,7 +1107,8 @@ const returnQLRLenFn = ( modulesData, hddy ) => {
 		ydLen: 0,
 		jdSqzxrLen: 0,
 		jdSdrLen: 0,
-		jdjcxzfLen:0
+		jdjcxzfLen:0,
+		jdJcxzfSqzxrLen:0
 	}
 	let indexQL = '';
 	modulesData.yd_gr.forEach( val => {
@@ -1120,6 +1125,9 @@ const returnQLRLenFn = ( modulesData, hddy ) => {
 		}
 		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '申请执行人' ) ) {
 			returnQLRLenObj.jdSqzxrLen++;
+		}
+		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '解除限制方申请执行人' ) ) {
+			returnQLRLenObj.jdJcxzfSqzxrLen++;
 		}
 		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '送达人员' ) ) {
 			returnQLRLenObj.jdSdrLen++;
@@ -1230,7 +1238,7 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 //添加权利 将登 
 const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 	console.log( '添加权利 将登', grData )
-	if ( hddy.llywmc.indexOf( '注销' ) != -1 ) {
+	if ( hddy.llywmc.indexOf( '注销' ) != -1&&hddy.hdczqllb!='限制权') {
 		return modulesData;
 	} else {
 		if ( grData == void 0 ) {
@@ -2536,7 +2544,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//组装数据
 			modulesData.ywxh = ywxh;
 			modulesData.ywbh = ywbh;
-			if ( modulesData.jd_ql && modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' ) {
+			if ( modulesData.jd_ql && modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1) {
 				modulesData.jd_ql.syq.forEach( val => {
 					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].cjjg:'');
 					val.pgjg = val.pgjg ? val.pgjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].pgjg:'');
@@ -2545,7 +2553,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 				} )
 			}
 			//限制  现在支持将登一个人
-			if ( modulesData.jd_ql && modulesData.jd_ql.xzq.length > 0 && hddy.hdczqllb == '限制权' ) {
+			if ( modulesData.jd_ql && modulesData.jd_ql.xzq.length > 0 && hddy.hdczqllb == '限制权'&&hddy.llywmc.indexOf('注销')==-1 ) {
 				modulesData.jd_ql.xzq.forEach( val => {
 					val.htsxrq = modulesData.jd_ql.xzq[ 0 ].htsxrq;
 					val.qlqsrq = modulesData.jd_ql.xzq[ 0 ].qlqsrq;
