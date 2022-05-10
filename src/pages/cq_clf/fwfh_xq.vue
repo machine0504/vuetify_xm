@@ -10,7 +10,22 @@
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty"  auto-grow label="房屋复核情况" v-model='saveObj.jd_ql.syq[0].sm'></bit-input>
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'  auto-grow label="房屋复核情况" v-model='saveObj.jd_ql.syq[0].sm'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'  auto-grow label="产权来源" v-model='ycDataInfo.fh_cqly'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'   auto-grow label="首次购房性质" v-model='ycDataInfo.fh_scgfxz'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
+                                <bit-select :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true' :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  auto-grow label="是否抵押" v-model='ycDataInfo.fh_ywdy'></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
+                                <bit-select :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true' :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  auto-grow label="是否查封" v-model='ycDataInfo.fh_ywcf'></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'   auto-grow label="联系电话" v-model='ycDataInfo.fh_lxdh'></bit-input>
                             </v-col>
                         </v-row>
                     </v-card-text>
@@ -51,9 +66,9 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="身份证号码" v-model='item.zjhm'></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
-                                </v-col>
+                                </v-col> -->
                             </v-row>
                         </template>
                     </v-card-text>
@@ -71,6 +86,7 @@
 
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import { saveInfoFn } from './commonFn.js';
 import btn from '@/components/modules/btn';
 import house_dialog from './components/house_dialog.vue'
 import upLoad from '@/components/uploads/zjdata';
@@ -87,6 +103,7 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
+        this.getYcInfo()
         this.getFileList()
 	    await this.initYw()
         //按钮生成
@@ -111,6 +128,14 @@ export default {
             userInfo:[],
             showHouse:false,
             fileList:[],
+            ycDataArr:[],
+            ycDataInfo:{
+                fh_cqly:'',
+                fh_scgfxz:'',
+                fh_ywdy:'',
+                fh_ywcf:'',
+                fh_lxdh:'',
+            },
         }
     },
     methods:{
@@ -132,6 +157,19 @@ export default {
                 })
             })
 		},
+        //初始化业务信息
+		getYcInfo(){
+            this.$http.get(`v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源复核`).then(res=>{
+                this.ycDataArr = res
+                this.ycDataArr.forEach(obj=>{
+                    for(let key in this.ycDataInfo){
+                        if(obj.name==key){
+                            this.ycDataInfo[key]  = obj.data
+                        }
+                    }
+                })
+            })
+        },
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
             if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
@@ -144,11 +182,12 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
-                                    //填写信息保存
                                     this.$loading.show()
-                                    await this.$api.saveData(this.saveObj)
-                                    this.$loading.hide()
-                                    this.$message.success('保存信息成功')
+                                    saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                        this.$loading.hide()
+                                        this.$message.success('保存信息成功')
+                                    })
+                
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')
                                 }
@@ -165,13 +204,13 @@ export default {
                                         this.$message.error('附件未上传完成')
                                         return false
                                     }
-                                    //填写信息保存
                                     this.$loading.show()
-                                    await this.$api.saveData(this.saveObj)
-                                    this.$message.success('保存信息成功')
-                                    this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.ywxh}).then(res=>{
-                                        this.$message.success('房源复核提交成功')
-                                        this.$router.push({path:"/index"})
+                                    saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                        this.$loading.show()
+                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.ywxh}).then(res=>{
+                                            this.$message.success('房源复核提交成功')
+                                            this.$router.push({path:"/index"})
+                                        })
                                     })
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')
@@ -195,11 +234,28 @@ export default {
                 this.fileList = res.total
             })
         },
+        //保存预存数据且保存业务数据
+        async savedataInfo(callback){
+            this.ycDataArr.forEach(obj=>{
+                for(let key in this.ycDataInfo){
+                    if(obj.name==key){
+                        obj.data = this.ycDataInfo[key]
+                    }
+                }
+            })
+            //缓存数据保存
+            await this.$http.post('/v2/business/save/pre/store',[...this.ycDataArr])
+            this.$loading.show()
+            await this.$api.saveData(this.saveObj)
+            if(callback){
+                callback()
+            }
+        },
         async validatefile(){
             return new Promise((resolve,reject)=>{
                 let  fujianvalidate = true
                      this.fileList.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='身份证'){
                             fujianvalidate = false
                         }
                     })
