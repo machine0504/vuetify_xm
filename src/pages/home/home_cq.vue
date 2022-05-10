@@ -185,7 +185,6 @@ export default {
       let testdata = []
       testdata = menuNum(arrdata)
       this.$emit('homedata', testdata)
-      console.log(6666,this.typeArray)
     },
     //角色菜单
     async rolesData(e) {

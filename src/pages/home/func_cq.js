@@ -599,11 +599,7 @@ var bz_arr = [
                 src: (function () {
                     return require("../../assets/cq/结算初核.png")
                 })(),
-                fn: () => {
-                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                        text:'知道了'
-                    }])
-                 }
+                fn: () => {}
             },
             {
                 name: '结算复核',
@@ -611,11 +607,7 @@ var bz_arr = [
                 src: (function () {
                     return require("../../assets/cq/结算复核.png")
                 })(),
-                fn: () => {
-                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                        text:'知道了'
-                    }])
-                 }
+                fn: () => {}
             },
             {
                 name: '资金校验',
@@ -1877,6 +1869,9 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('按揭买卖')!=-1){
                         bz_arr[0].data[k]=v
                         bz_arr[0].data[k].name='按揭买卖'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/合同网签.png")
+                        })()
                     }
                 })
             }
@@ -1885,6 +1880,31 @@ function showMenu( typeArray,roles,dwlb) {
                     if(m.name.indexOf('全款买卖')!=-1){
                         bz_arr[0].data[k]=v
                         bz_arr[0].data[k].name='全款买卖'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/合同网签.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name=='存量房资金监管-结算一审'){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('结算初核')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='结算初核'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/结算初核.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name=='存量房资金监管-结算二审'){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('结算复核')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='结算复核'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/结算复核.png")
+                        })()
                     }
                 })
             }
