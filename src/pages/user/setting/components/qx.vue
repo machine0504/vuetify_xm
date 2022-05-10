@@ -4,7 +4,7 @@
     <v-stepper-step :complete="step > 1" step="1">选择系统名称</v-stepper-step>
     <v-stepper-content step="1">
       <v-radio-group v-model="xtmcVal" row @change="selectXtmc">
-        <v-radio  v-for="(item, i) in xtmc" :key="i"
+        <v-radio  v-for="(item, i) in xtmc" :key="i+'_xtmc'"
           :label="item"
           :value="item"
         ></v-radio>
@@ -20,7 +20,7 @@
                 企业
               </v-chip>
               <v-row>
-                <v-col :cols="cols" v-for="(item, i) in qyitems" :key="i">
+                <v-col :cols="cols" v-for="(item, i) in qyitems" :key="i+'_qyitems'">
                   <v-radio
                     :label="item.dickey"
                     :value="item.dickey"
@@ -34,7 +34,7 @@
                 政府
               </v-chip>
               <v-row>
-                <v-col :cols="cols" v-for="(item, i) in zfitems" :key="i">
+                <v-col :cols="cols" v-for="(item, i) in zfitems" :key="i+'_zfitems'">
                   <v-radio
                     :label="item.dickey"
                     :value="item.dickey"
@@ -48,7 +48,7 @@
                 社团
               </v-chip>
               <v-row>
-                <v-col :cols="cols" v-for="(item, i) in mbitems" :key="i">
+                <v-col :cols="cols" v-for="(item, i) in mbitems" :key="i+'_mbitems'">
                   <v-radio
                     :label="item.dickey
                     "
@@ -64,7 +64,7 @@
                 消费者
               </v-chip>
               <v-row>
-                <v-col :cols="cols" v-for="(item, i) in xfzitems" :key="i">
+                <v-col :cols="cols" v-for="(item, i) in xfzitems" :key="i+'_xfzitems'">
                   <v-radio
                     :label="item.dickey"
                     :value="item.dickey"
@@ -84,21 +84,6 @@
     <v-stepper-step :complete="step > 3" step="3">选择单位名称</v-stepper-step>
 
     <v-stepper-content step="3">
-        <!-- <v-autocomplete
-        class="autocomplete"
-        :items="csdm"
-        itemText="dicvalue"
-        itemValue="dickey"
-        dense
-        chips
-        clearable
-        no-data-text='搜索不到相关数据'
-        label="开户行所在地:" 
-        placeholder="请输入关键字查找"
-        :disabled='!canEdit'
-        :rules="required?formRules.NOEmpty:[]"
-        v-model="dq"
-      ></v-autocomplete> -->
       <v-autocomplete
         v-model="search_dwxh"
         itemText="dwqch"
@@ -155,54 +140,6 @@
       </v-btn>
     </v-stepper-content>
   </v-stepper>
-    <!-- <div class="xtmc_wrap">
-      <div class="xtmc_item">
-        <span>系统名称:</span>
-      </div>
-      <v-tabs
-        fixed-tabs
-        background-color="primary"
-        dark
-        height="64"
-        style="width: 80%"
-      >
-        <v-tab v-for="(item, i) in xtmc" :key="i" @click="selectXtmc(item)">{{
-          item
-        }}</v-tab>
-      </v-tabs>
-    </div>
-    <div class="xtmc_wrap">
-      <div class="xtmc_item1">
-        <span>单位类别:</span>
-      </div>
-      <v-tabs
-        style="width:80%"
-        fixed-tabs
-        background-color="success"
-        dark
-        height="64"
-        next-icon="mdi-arrow-right-bold-box-outline"
-        prev-icon="mdi-arrow-left-bold-box-outline"
-        show-arrows
-      >
-        <v-tab v-for="(item, i) in dwlb" :key="i" @click="selectDwlb(item)">{{
-          item
-        }}</v-tab>
-      </v-tabs>
-    </div>
-    <v-card max-height="500" style="overflow: auto">
-      <v-treeview
-        selectable
-        selected-color="red"
-        :items="items"
-        hoverable
-        rounded
-        v-model="itemKey"
-        @input="selectData"
-        :search="search"
-        :filter="filter"
-      ></v-treeview>
-    </v-card> -->
     <v-btn color="primary" @click="sureData" class="fab_btn" fab small
       >保存</v-btn
     >

@@ -188,17 +188,17 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="zjlbData.length > 0">
 					<template>
-						<v-tab :href="`#tab_zjlb_0`">
+						<v-tab :href="`#tab_zjlb_0`" :key="'index_zjlb0'">
 							<span>上传资料</span>
 							<span class="bit-hidden">{{ initTabFn(`tab_zjlb_0`) }}</span>
 						</v-tab>
-						<v-tab-item :value="`tab_zjlb_0`">
-							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load>
+						<v-tab-item :value="`tab_zjlb_0`" :key="'index_zjlb0'">
+							<up-load notitle :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
 			</template>
-
+			
 			<!-- ems -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="$bitconfig.showEMS()">

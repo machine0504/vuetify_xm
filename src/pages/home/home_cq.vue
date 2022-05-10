@@ -7,11 +7,11 @@
     ></div>
     <div
       class="content_name_dwlb"
-      style="position: absolute; top: 40px; left: 15%"
+      style="position: absolute; top: 40px; left: 10%"
     >
       <span style="margin-right: 8px">{{ grInfo.grqch }}</span>
       <span style="margin-right: 8px">|</span>
-      <span>{{ grInfo.dqdwlb == '有房家庭' ? '个人' : grInfo.dqdwlb }}</span>
+      <span>{{ grInfo.dqdwlb == '有房家庭' ? '个人' : grInfo.dqdwlb=='住建/房管'?'交易中心':grInfo.dqdwlb }}</span>
     </div>
     <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'">
       <v-row no-gutters>
@@ -22,8 +22,7 @@
               <v-card
                 v-for="(item, i) in typeArray"
                 :key="i"
-                elevation="4"
-                style="border-radius: 10px;"
+                style="border-radius: 10px;box-shadow: 0px 1px 6px 1px rgba(0, 0, 0, 0.16);"
               >
                 <div class="cont_clf" :style="$bit.deviceType == 'Mobile'?'':'width:80%;margin-left:10%'">
                   <div class="group">
@@ -45,11 +44,11 @@
                         <v-card
                           width="160px"
                           height="60px"
-                          elevation="8"
                           style="
                             display: flex;
                             align-items: center;
                             border-radius: 10px;
+                            box-shadow: 0px 1px 6px 1px rgba(0, 0, 0, 0.16);
                           "
                         >
                           <div>
@@ -124,9 +123,7 @@ export default {
       this.$bit.storage.getItem('isLogin')
     ) {
       await this.$loading.show()
-      await this.$api
-        .getGrInfo()
-        .then(async (res) => {
+      await this.$api.getGrInfo().then(async (res) => {
           this.roles = res.roles
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb
           //存到vuex
@@ -179,14 +176,14 @@ export default {
   },
   methods: {
     //角色菜单统一封装方法
-    encapsulation(e, res) {
+    encapsulation(e) {
       let arrdata = this.typeArray
-      console.log(564454,this.typeArray)
       this.typeArray = showMenu(this.typeArray, this.roles, e.dwinfo.dwlb)
       arrdata = spellRow(arrdata)
       let testdata = []
       testdata = menuNum(arrdata)
       this.$emit('homedata', testdata)
+      console.log(6666,this.typeArray)
     },
     //角色菜单
     async rolesData(e) {
@@ -194,11 +191,9 @@ export default {
         this.shzt = res[0].zt
       })
       if (e.dwinfo !== undefined) {
-        await this.$http
-          .post('/qx/tree/getGrantMenus', {
+        await this.$http.post('/qx/tree/getGrantMenus', {
             xtmc: this.$xtmc,
-          })
-          .then((res) => {
+          }).then((res) => {
             console.log(res)
             if (
               e.dwinfo.dwlb === '住建/房管' ||
@@ -206,7 +201,7 @@ export default {
               e.dwinfo.dwlb === '资规局'
             ) {
               this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
-              this.encapsulation(e, res)
+              
             } else if (
               e.dwinfo.dwlb === '开发企业' ||
               e.dwinfo.dwlb === '银行' ||
@@ -223,7 +218,6 @@ export default {
                 this.typeArray,
                 this.shzt
               )
-              this.encapsulation(e, res)
             } else if (e.dwinfo.dwlb === '经纪企业') {
               //经纪企业
               this.typeArray = userRouter(
@@ -232,7 +226,6 @@ export default {
                 this.typeArray,
                 this.shzt
               )
-              this.encapsulation(e, res)
             } else if (e.dwinfo.dwlb === '体验师') {
               //体验师
               this.typeArray = menuRouter1(
@@ -241,15 +234,13 @@ export default {
                 this.typeArray,
                 this.shzt
               )
-              this.encapsulation(e, res)
             } else if (e.dwinfo.dwlb === '房地产协会') {
               this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
-              this.encapsulation(e, res)
             } else {
               //其它
               this.typeArray = menuRouter2(res, this.typeArray, this.shzt)
-              this.encapsulation(e, res)
             }
+            this.encapsulation(e)
           })
       }
     },
@@ -292,12 +283,10 @@ export default {
   width: 160px;
   max-width: 200px;
   height: 30px;
-  background: #a4c7f7;
+  background: #c3dcfc;
   border-radius: 8px 8px 8px 8px;
-  opacity: 0.5;
   text-align: center;
   z-index: 99;
-  opacity: 1;
   span {
     font-size: 18px;
     font-family: PingFang SC-Regular, PingFang SC;
@@ -307,11 +296,6 @@ export default {
   }
 }
 .icon-text {
-  // overflow: hidden; /*自动隐藏文字*/
-  // text-overflow: ellipsis; /*文字隐藏后添加省略号*/
-  // white-space: nowrap; /*强制不换行*/
-  // width: 100%;
-  // display: inline-block;
   font-size: 14px;
   font-family: PingFang SC-Medium, PingFang SC;
   font-weight: 500;
@@ -342,17 +326,20 @@ export default {
   align-items: center;
   // border-bottom: 1px solid #ccc;
   .tag {
-    width: 10px;
-    height: 26px;
+    width: 5px;
+    height: 22px;
     background: #73c5fe;
     border-radius: 3px 3px 3px 3px;
     opacity: 1;
     margin-right: 10px;
   }
   .text {
-    color: rgb(51, 51, 51);
     font-size: 16px;
-    font-weight: bolder;
+    font-family: PingFang SC-Semibold, PingFang SC;
+    font-weight: 600;
+    color: #707070;
+    line-height: 22px;
+    height: 22px;
     display: block;
   }
 }

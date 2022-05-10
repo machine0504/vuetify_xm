@@ -1,7 +1,7 @@
 
 import Vue from 'vue'
 //1.开发企业
-let company_arr = [
+var company_arr = [
     {
         name: '业务办理',
         data: [
@@ -97,7 +97,7 @@ let company_arr = [
     }
 ]
 //2.个人
-let gr_arr = [
+var gr_arr = [
     {
         name: '业务办理',
         data: [
@@ -202,7 +202,7 @@ let gr_arr = [
     }
 ]
 //3.经纪机构
-let zj_arr = [
+var zj_arr = [
     {
         name: '业务办理',
         data: [
@@ -298,7 +298,7 @@ let zj_arr = [
     }
 ]
 //4.住建
-let zhuj_arr = [
+var zhuj_arr = [
     {
         name: '商品房业务办理',
         data: [
@@ -352,6 +352,14 @@ let zhuj_arr = [
             },
             {
                 name: '价格再会商-一审',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {}
+            },
+            {
+                name: '价格再会商-归档',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -485,7 +493,7 @@ let zhuj_arr = [
     }
 ]
 //5.担保企业
-let db_arr = [
+var db_arr = [
     {
         name: '业务办理',
         data: [
@@ -565,7 +573,7 @@ let db_arr = [
     }
 ]
 //6.保证企业
-let bz_arr = [
+var bz_arr = [
     {
         name: '业务办理',
         data: [
@@ -657,7 +665,7 @@ let bz_arr = [
     }
 ]
 //7.房地产协会
-let fdcxh_arr = [
+var fdcxh_arr = [
     {
         name: '业务办理',
         data: [
@@ -729,7 +737,7 @@ let fdcxh_arr = [
     }
 ]
 //8.其它暂未归类的单位
-let qt_qrr = [
+var qt_qrr = [
     {
         name: '业务办理',
         data: []
@@ -970,6 +978,203 @@ function menuRouter2(res, typeArray, shzt) {
 //添加菜单+路由 
 /*住建-资规*/
 function menuRouter3(res, typeArray, shzt) {
+    //过渡解决方案
+    var zhuj_arr1=zhuj_arr = [
+        {
+            name: '商品房业务办理',
+            data: [
+                {
+                    name: '项目管理-一审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '项目管理|宗地新建-一审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '项目管理|幢新建-一审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '价格会商-一审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '价格会商-二审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '价格会商-归档',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '价格再会商-一审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => {}
+                },
+                {
+                    name: '价格再会商-归档',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => {}
+                },
+                {
+                    name: '进度勘察-受理',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '进度勘察-现场签字确认1',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '进度勘察-现场签字确认2',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '进度勘察-归档',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '预售方案-一审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '预售方案-二审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '预售方案-三审',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                },
+                {
+                    name: '模板上传',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/icon1.svg")
+                    })(),
+                    fn: () => { }
+                }]
+        },
+        {
+            name: '存量房业务办理',
+            data: [{
+                name: '发起限制', 
+                show:true,
+                src: (function () {
+                    return require("../../assets/cq/发起限制.png")
+                })(), 
+                fn: () => {
+                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
+                        text:'知道了'
+                    }])
+                 }
+            }]
+        },
+        {
+            name: '综合事项办理',
+            data: [{
+                name: '单位审核', 
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(), 
+                fn: () => { }
+            }]
+        },
+        {
+            name: '综合事项查询',
+            data: [{
+                name: '我的业务', 
+                show:true,
+                src: (function () {
+                    return require("../../assets/cq/我的业务.png")
+                })(), 
+                fn: () => { 
+                    if(Vue.prototype.$bitconfig.showES()){
+                        Vue.prototype.$bit.router.push('/list_history')
+                    }else{
+                        Vue.prototype.$bit.router.push('/list_lsjl')
+                    }
+                }
+            },
+            {
+                name: '业务统计', 
+                show:false,
+                src: (function () {
+                    return require("../../assets/办件查询.svg")
+                })(), 
+                fn: () => { }
+            },{
+                name: '成员管理', 
+                show:false,
+                src: (function () {
+                    return require("../../assets/cq/成员管理.png")
+                })(), 
+                fn: () => { 
+                    Vue.prototype.$bit.router.push('/user/myunit')
+                }
+            }]
+        }
+    ]
+    var zhuj_arr2=zhuj_arr1
+    zhuj_arr=zhuj_arr2
     let grInfo = JSON.parse(localStorage.getItem('_userinfo'));
     res.forEach((item, i) => {
             for (let sunItem of item.children) {
@@ -1169,7 +1374,6 @@ function spellRow(typeArray) {
 }
 //临时显示图标
 function showMenu( typeArray,roles,dwlb) {
-    console.log(8888,typeArray,dwlb)
     if(dwlb.indexOf('开发企业')!=-1){
         typeArray.forEach(v=>{
             if(v.name=='项目管理'){
@@ -1435,7 +1639,7 @@ function showMenu( typeArray,roles,dwlb) {
         }
         return zj_arr
     }else if(dwlb.indexOf('住建')!=-1){
-        typeArray.forEach(v=>{
+        typeArray.forEach((v,i)=>{
             if(v.name=='项目管理-一审'){
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('项目管理-一审')!=-1){
@@ -1499,6 +1703,16 @@ function showMenu( typeArray,roles,dwlb) {
             if(v.name=='价格再会商-一审'){
                 zhuj_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('价格再会商-一审')!=-1){
+                        zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/自律会商.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name=='价格再会商-归档'){
+                zhuj_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('价格再会商-归档')!=-1){
                         zhuj_arr[0].data[k]=v
                         zhuj_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
@@ -1580,7 +1794,6 @@ function showMenu( typeArray,roles,dwlb) {
                 zhuj_arr[2].data.forEach((m,k)=>{
                     if(m.name.indexOf('单位审核')!=-1){
                         zhuj_arr[2].data[k]=v
-                        zhuj_arr[2].data[k].name='单位审核'
                         zhuj_arr[2].data[k].src=(function () {
                             return require("../../assets/cq/单位审核.png")
                         })()
@@ -1821,5 +2034,5 @@ function menuNum(typeArray){
     return arr
 }
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu,menuNum
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, spellRow, userRouter, showMenu,menuNum,zhuj_arr
 }
