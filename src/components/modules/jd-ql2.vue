@@ -504,7 +504,7 @@
 				</template>
 				<template v-if="data.jd_ql.xzq.length > 0">
 					<div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.xzq,['grqch','zjhm'])" :key="'index_jd_ql_xzq' + index">
-						<v-card outlined>
+						<v-card outlined v-if="ql.grlb!=='解除限制方'&&ql.js!=='解除限制方'">
 							<!-- <div class="del-btn-div" v-if="canEdit()">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div> -->
@@ -525,7 +525,7 @@
 										></bit-select>
 									</v-col>
 									<template v-if="versionType.indexOf('邢台')!=-1">
-										<template v-if="data.hd.ywxlxh=='18352'">
+										<template v-if="data.hd.ywxlxh=='18352'||data.hd.ywxlxh=='18366'">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
@@ -537,7 +537,7 @@
 												></bit-input>
 											</v-col>
 										</template>
-										<template v-if="data.hd.ywxlxh=='18345'">
+										<template v-if="data.hd.ywxlxh=='18345'||data.hd.ywxlxh=='18359'">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input
 													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
@@ -682,8 +682,7 @@ export default {
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
 		};
 	},
-	created() {
-		console.log(5123,this.isStaff,this.ywdy.hddy.sjywmc)
+	created() {	
 	},
 	watch: {
 		data:{

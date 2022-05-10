@@ -260,7 +260,7 @@
 							</div>
 						</template>
 						<!-- 经办人 -->
-						<template v-if="gr.grlb.indexOf('代理')!=-1">
+						<template v-if="gr.grlb.indexOf('代理')!=-1&&gr.grlb.indexOf('解除限制')==-1">
 							<div class="modules-content"  :key="'index_jd_gr1' + index">
 								<v-card outlined>
 									<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
@@ -539,7 +539,7 @@
 					<!-- 代理人 -->
 					<template v-if="data.zjr.length>0">
 						<template v-for="(gr,index) in data.zjr">
-							<div class="modules-content" v-if="gr.zjrlb==='将登代理人'" :key="'index_jd_dlr' + index">
+							<div class="modules-content" v-if="gr.zjrlb==='将登代理人'&&gr.grlb.indexOf('解除限制')==-1" :key="'index_jd_dlr' + index">
 								<v-card outlined>
 									<div class="tool-btn-div" v-if="canEdit() && isStaff == '是'">
 										<template v-if="externalDevices">
@@ -1028,7 +1028,7 @@ export default {
 		async grlbChangeFn(gr){
 			if(this.confirm.isStaff=='是'){
 				if(gr.grlb.indexOf('代理')!==-1){
-					let newGr = Object.assign({},gr);
+					let newGr = Object.assign({},gr,{js:gr.grlb});
 					await this.delGrFn(gr);
 					this.data.zjr.push({...newGr,...{
 						zjrlb: '将登代理人',

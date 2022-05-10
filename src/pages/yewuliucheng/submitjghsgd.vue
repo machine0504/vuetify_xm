@@ -53,9 +53,10 @@
             </v-card-text>
             <v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn  class='huituianniu' rounded @click='zhidao' :disabled='showaccept'
-                    
-					 >
+                    <v-btn  class='huituianniu' rounded @click='huitui' >
+						回退
+					</v-btn>
+					<v-btn style='margin-left:30px'  class='huituianniu' rounded @click='zhidao' :disabled='showaccept'>
 						窗口指导
 					</v-btn>
                     <v-btn style='margin-left:30px' @click='enter'  disabled      class='xieshang' rounded >
@@ -257,12 +258,9 @@ export default {
         },
         huitui(){
             //价格会商回退需要一次回退到申请步骤
-                if(this.yjnr==''||this.yjnr==null||this.yjnr==undefined){
-                     this.$message.error('回退意见不能为空')
-                     return false
-                }
+               
                 this.$loading.show()
-                this.$http.post('/workflow/back',{hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                this.$http.post('/workflow/back',{hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:'价格会商二审回退'}).then(res=>{
                     this.$loading.show()
                     this.$http.post('/jgdzqz/ywht',{ywbh:this.ywbh}).then(res=>{
                         this.$loading.hide()
