@@ -80,13 +80,28 @@ export default {
         { text: '序号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'xh' },
         { text: '问题描述', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'wt', },
         { text: '填写日期', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'txsj' },
-        { text: '问题类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'wtfl' },
+        { text: '单位类别', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'wtfl' },
         { text: '操作', value: 'btns', align: 'center', class: 'bit-table-header', sortable: false }
       ]
     },
     async getList() {
       await this.$loading.show();
-      this.$http.post("/wyd/findByParam", {}).then(async res => {
+      let obj = {}
+
+      if (this.grInfo.dqdwlb.indexOf('住建/房管局') == -1 &&
+        this.grInfo.dqdwlb.indexOf('资规局') == -1 &&
+        this.grInfo.dqdwlb.indexOf('行政审批局') == -1 &&
+        this.grInfo.dqdwlb.indexOf('税务局') == -1 &&
+        this.grInfo.dqdwlb.indexOf('公积金中心') == -1) {
+        obj = {
+          txrxh: this.grInfo.grxh
+        }
+      } else {
+        obj = {
+          wtfl: this.grInfo.dqdwlb
+        }
+      }
+      this.$http.post("/wyd/findByParam", obj).then(async res => {
         this.listData = res
         await this.$loading.hide();
       })
