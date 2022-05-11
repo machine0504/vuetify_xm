@@ -77,6 +77,12 @@ export default {
           return
         }
       }
+      if (item.url.indexOf('http') == -1) {
+        window.open(this.$router.resolve({
+          path: item.url
+        }).href, '_blank')
+        return
+      }
       const link = document.createElement('a')
       link.href = item.url
       link.target = '_blank'

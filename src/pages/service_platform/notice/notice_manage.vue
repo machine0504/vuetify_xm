@@ -5,7 +5,7 @@
     <quill-editor ref="QuillEditor" v-model="form.content" :options="editorOption" style="width:80%;height:600px;margin:auto;margin-bottom:80px;margin-top:20px" />
     <v-col class="d-flex justify-space-around" cols="12">
       <v-btn color="primary" @click="submit">
-        提交
+        {{$route.query.ywbh? '保存':'提交'}}
       </v-btn>
       <v-btn color="primary" @click="back">
         返回
@@ -141,11 +141,14 @@ export default {
   },
   mounted() {
     this.initTitle()
-    this.getYwbh()
+    if (this.$route.query.ywbh) {
+      this.getDetail()
+    } else {
+      this.getYwbh()
+    }
   },
   methods: {
     initTitle() {
-      // document.getElementsByClassName('ql-editor')[0].dataset.placeholder = ''
       for (let item of titleConfig) {
         let tip = document.querySelector('.quill-editor ' + item.Choice)
         if (!tip) continue
@@ -160,11 +163,34 @@ export default {
         cjgr: this.grInfo.grxh,
         cjgrmc: this.grInfo.grqch,
       }).then(res => {
-        console.log(res)
+        if (res.code == 200) {
+          this.ywbh = res.data.ywbh
+        } else {
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    //获取公告详情
+    getDetail() {
+      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/getgsgg', {
+        ywbh: this.$route.query.ywbh,
+      }).then(res => {
+        if (res.code == 200) {
+          this.form.content = res.data.ycsjz
+          this.form.ycsjmc = res.data.ycsjmc
+        } else {
+          this.$message.error(res.msg)
+        }
       })
     },
     submit() {
       console.log(this.form.content);
+      if (!this.form.content) {
+        this.$message.error('公告内容不能为空！')
+      }
+      if (!this.form.ycsjmc) {
+        this.$message.error('公告标题不能为空！')
+      }
       this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/savegsgg', {
         ywbh: this.ywbh,
         ycsj: this.form.content,
@@ -172,7 +198,11 @@ export default {
         cjgr: this.grInfo.grxh,
         cjgrmc: this.grInfo.grqch,
       }).then(res => {
-
+        if (res.code == 200) {
+          this.$message.success(res.msg)
+        } else {
+          this.$message.error(res.msg)
+        }
       })
     },
     back() {
