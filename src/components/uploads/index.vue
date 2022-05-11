@@ -661,7 +661,7 @@ export default {
       } else {
         //高拍仪
         if (this.carmerShow) {
-          this.$parent.GrabImage().then(async (res) => {
+          this.$parent.$parent.GrabImage().then(async (res) => {
             this.carmerData = res.images[0].base64;
             //文件上传
             await this.wordOcr(this.wjmc, this.ywbh, this.carmerData);
