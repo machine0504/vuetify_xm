@@ -143,15 +143,15 @@
 					this.$http.get(`${url}?entrustUserName=${this.grInfo.grqch}&unitName=${this.grInfo.dwinfo.dwqch}&size=20&currentPage=${this.pageInfo.currPageNo}`).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
-						if(res.rows.length<20){
+						if(res.length<20){
 							this.$message.error('已无更多数据')
-							this.listData = [...this.listData,...res.rows]
+							this.listData = [...this.listData,...res]
 							this.showLIstMore = true
 						}
 						if(this.pageInfo.currPageNo==1){
-							this.listData = res.rows
+							this.listData = res
 						}else{
-							this.listData = [...this.listData,...res.rows]
+							this.listData = [...this.listData,...res]
 						}
 					})
                 }
