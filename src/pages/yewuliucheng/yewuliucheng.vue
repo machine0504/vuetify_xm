@@ -195,7 +195,7 @@
 		<submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
 		<yushoufangan :dialog='showyushoufangan' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showyushoufangan=false'></yushoufangan>
 	    <submitjghsgd :dialog='showsubmitjghsgd' :qianzhangArray='qianzhangkeywordArr' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitjghsgd=false'></submitjghsgd>
-
+        <fuhe :dialog='showsubmitfuhe' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitfuhe=false'></fuhe>
 		<!-- 特殊的按钮弹窗 -->
 		<jinchuzhang :dialog='liushuidio' :jyzjls='jyzjlsarr'   @cancel="liushuidio=false"></jinchuzhang>
 	</div>
@@ -211,6 +211,7 @@
 	import submitjghsgd from './submitjghsgd.vue'
 	import qianziqianzhang from './qianzhang.js'
 	import jinchuzhang from './jinchuzhang.vue'
+	import fuhe from './fuhe.vue'
 	
     
 	export default {
@@ -222,7 +223,7 @@
 			yushoufangan,
 			submitjghsgd,
 			jinchuzhang,
-		
+		    fuhe
 		},
 		computed: {
 			listcomputed: function () {
@@ -286,6 +287,7 @@
 			showsubmitJD:false,
 			showyushoufangan:false,
 			showsubmitjghsgd:false,
+			showsubmitfuhe:false,
 			
 			submitywbh:"",
 			checkbox: false,
@@ -640,6 +642,11 @@
 			this.showsubmitjghsgd = true
 			return false
 		}
+		//形态房源复核需要打开的页面
+		if(this.ywxh=='90090'){
+			this.showsubmitfuhe = true
+			return false
+		}
 		
 
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
@@ -736,15 +743,12 @@
 				} 
 				 else if (item.llywmc.indexOf('现售许可') != -1) {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-				} else if(item.llywmc.indexOf("房源委托")!=-1){
-					if(item.zl==null){
-						   await this.$loading.hide();
-                      this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh});
-					}else{
-                      this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh,  ywxh: item.hddyxh });
-					}
+				} else if(item.llywmc.indexOf("房源复核")!=-1){
+                    this.$bit.router.push('/fwfh_xq', { ywbh: item.ywbh,  ywxh: item.hddyxh });
+				}else if(item.llywmc.indexOf("房源委托")!=-1){
+                    this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh,  ywxh: item.hddyxh });
 				} else if (item.llywmc.indexOf('房源发布') != -1) {
-					this.$bit.router.push('/detail_clf_fbyw', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}
 				else {
 					if (this.$bit.isStaffFn(item,item)==='是') {

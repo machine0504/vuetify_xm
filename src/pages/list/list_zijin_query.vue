@@ -1,4 +1,4 @@
-<template>
+clfzjjg-get-wjkxx<template>
 	<div class='yewu-box'>
 	
 			<div class="search-area" ref="searchRef">
@@ -47,9 +47,7 @@
                     <v-btn @click="goDetail(item)"    class="ml-1 l0"  color="primary" >
 					    详情
 					</v-btn>
-					<!-- <v-btn @click="clickshenqing(item)"    class="ml-1 l0"  color="primary" >
-					  
-					</v-btn> -->
+				
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
@@ -202,20 +200,7 @@
                     }
                 })
             },
-            clickshenqing(item){
-                let obj = item
-                if(this.grInfo.dwinfo.dwlb=='经纪企业'){
-                    this.shenqing(obj)
-                }
-                if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-                    this.$confirm(`是否注销业务编号为${item.ywbh}的房源委托业务`, 
-                    [{ text: '确认' ,onPress:()=>{
-                        this.shenqing(obj)
-                    }},
-                     { text: '取消' ,onPress:()=>{}}
-                    ]);
-                }
-            },
+         
 
             
             goDetail(item){

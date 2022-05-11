@@ -1020,7 +1020,28 @@ export default {
                             },
                         ]
                     }
-                }else{
+                }else if(this.data.zjjg.zzhye!=this.zjjg.jgxx.cjjg){
+                    this.btnType = {
+                        tip: `请确认以上信息,如实无误!`,
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: `发起结算`,
+                                color: '#607d8b',
+                                fn: async () =>{
+                                    this.$confirm('监管资金异常无法发起结算',[{
+                                        text:'确定',
+                                            onPress:()=>{
+                                            
+                                            }
+                                    }])
+                                
+                                }
+                            },
+                        ]
+                    }
+                }
+                else{
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
                         backFn:'否',

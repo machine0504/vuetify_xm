@@ -42,10 +42,10 @@
                 </v-col>
                 <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销') >= 0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <bit-input
-                    :disabled="ywdy.hddy.hdwzh == '首活动'"
+                    :disabled="ywdy.hddy.hdwzh != '首活动'"
                     auto-grow
                     label="注销原因"
-                    v-model="saveInfo.jd_ql.syq[0].sm"
+                    v-model="saveInfo.hd.zxyy"
                     :rules="formRules.NOEmpty"
                   >
                   </bit-input>

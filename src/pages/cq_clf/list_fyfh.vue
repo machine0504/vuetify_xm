@@ -356,7 +356,7 @@ export default {
 	
 	    //缓存数据保存
 		huancun(item){
-			let key = ['fh_cqly','fh_scgfxz','fh_ywdy','fh_ywcf','fh_lxdh']
+			let key = ['fh_cqly','fh_scgfxz','fh_ywdy','fh_ywcf','fh_lxdh','fh_sfcb']
 			let huancunArr = []
 			key.forEach(key=>{
 				let obj = {
