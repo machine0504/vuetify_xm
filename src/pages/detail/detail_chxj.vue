@@ -434,14 +434,7 @@ export default {
              if(this.fileBI==''){this.$message.error("请等待后台解析资料完毕"); return false}
                 let form = {uploadFile:this.fileBI,ywxh:15761,syqr:this.zh.kfqy,ywbh:''}
                 this.$http.post('/chcgba/chsjda',form).then(res=>{
-                let aaa =location.href+'?ywbh='+ res.ywbh
-                     this.$router.push({
-                         path:'/detail_chxjsl',
-                         query:{
-                             ywbh :res.ywbh,
-                             ywxh:15761,
-                         }
-                     })
+                    this.$router.push({path:'/detail_chxjsl',query:{ywbh :res.ywbh,ywxh:15761,}})
                })
         },
         saveData(data, filename) {
