@@ -1,4 +1,4 @@
-clfzjjg-get-wjkxx<template>
+<template>
 	<div class='yewu-box'>
 	
 			<div class="search-area" ref="searchRef">
