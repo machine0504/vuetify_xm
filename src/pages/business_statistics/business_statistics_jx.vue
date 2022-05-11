@@ -15,19 +15,13 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <div id="datechart" class="mychart"></div>
-      </v-col>
-      <v-col cols="12">
         <div id="bmchart" class="mychart"></div>
       </v-col>
       <v-col cols="12">
-        <div id="ywlbchart" class="mychart"></div>
+        <div id="rychart" class="mychart"></div>
       </v-col>
       <v-col cols="12">
-        <div id="bdclbchart" class="mychart"></div>
-      </v-col>
-      <v-col cols="12">
-        <div id="ytchart" class="mychart"></div>
+        <div id="datechart" class="mychart"></div>
       </v-col>
     </v-row>
   </v-container>
@@ -80,87 +74,68 @@ export default {
       }
       this.drawDate()
       this.drawBm()
-      this.drawYwlb()
-      this.drawBdclb()
-      this.drawYt()
+      this.drawRy()
     },
     drawDate() {
       var datechart = echarts.init(document.getElementById('datechart'))
-      this.$http.post('/bms/bigData/queryYwCountByType', {
-        "type": "rq",
+      this.$http.post('/bms/bigData/queryJxCountByType', {
+        "type": "sj",
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
         datechart.setOption({
           title: {
-            text: '日期'
+            text: '时间'
           },
           tooltip: {
             trigger: 'axis'
           },
           legend: {
-            data: ['价格', '面积', '办件量', '套数']
+            data: ['平均办件时间', '退件量', '办件量', '超期件数']
           },
           xAxis: {
-            data: res.map(item => item.wcsj)
+            data: res.map(item => item.sj)
           },
           yAxis: [
             {
               type: 'value',
-              name: '金额',
+              name: '件数',
               position: 'left',
-              axisLabel: {
-                formatter: function (value, index) {
-                  // value大于10000时除以10000并拼接万
-                  if (value >= 10000) {
-                    value = value / 10000 + "万";
-                  } else if (value < 10000) {
-                    value;
-                  }
-                  return value;
-                }
-              }
-            },
-            {
-              type: 'value',
-              name: '面积',
-              position: 'right',
               offset: 80, // y轴位置的偏移量
             },
             {
               type: 'value',
-              name: '办件量/套数',
+              name: '时间/h',
               position: 'right',
             },
           ],
-
           series: [
             {
-              name: '价格',
-              type: 'bar',
-              data: res.map(item => item.jg),
-              yAxisIndex: 0,
+              name: '平均办件时间',
+              type: 'line',
+              data: res.map(item => item.pjsj),
+              yAxisIndex: 1,
               color: 'red'
             },
             {
-              name: '面积',
+              name: '退件量',
               type: 'bar',
-              data: res.map(item => item.mj),
-              yAxisIndex: 1,
+              data: res.map(item => item.tjl),
+              yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },
             {
-              name: '套数',
+              name: '超期件数',
               type: 'bar',
-              data: res.map(item => item.ts),
-              yAxisIndex: 2,
+              data: res.map(item => item.cqjs),
+              yAxisIndex: 0,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
               type: 'bar',
               data: res.map(item => item.bjl),
-              yAxisIndex: 2,
+              yAxisIndex: 0,
               color: '#299E58'
             },
           ]
@@ -173,7 +148,7 @@ export default {
     },
     drawBm() {
       var bmchart = echarts.init(document.getElementById('bmchart'))
-      this.$http.post('/bms/bigData/queryYwCountByType', {
+      this.$http.post('/bms/bigData/queryJxCountByType', {
         "type": "bm",
         "beginTime": this.startTime,
         "endTime": this.endTime
@@ -186,7 +161,7 @@ export default {
             trigger: 'axis'
           },
           legend: {
-            data: ['价格', '面积', '办件量', '套数']
+            data: ['平均办件时间', '退件量', '办件量', '超期件数']
           },
           xAxis: {
             data: res.map(item => item.bm)
@@ -194,60 +169,43 @@ export default {
           yAxis: [
             {
               type: 'value',
-              name: '金额',
+              name: '件数',
               position: 'left',
-              axisLabel: {
-                formatter: function (value, index) {
-                  // value大于10000时除以10000并拼接万
-                  if (value >= 10000) {
-                    value = value / 10000 + "万";
-                  } else if (value < 10000) {
-                    value;
-                  }
-                  return value;
-                }
-              }
-            },
-            {
-              type: 'value',
-              name: '面积',
-              position: 'right',
               offset: 80, // y轴位置的偏移量
             },
             {
               type: 'value',
-              name: '办件量/套数',
+              name: '时间/h',
               position: 'right',
             },
           ],
-
           series: [
             {
-              name: '价格',
-              type: 'bar',
-              data: res.map(item => item.jg),
-              yAxisIndex: 0,
+              name: '平均办件时间',
+              type: 'line',
+              data: res.map(item => item.pjsj),
+              yAxisIndex: 1,
               color: 'red'
             },
             {
-              name: '面积',
+              name: '退件量',
               type: 'bar',
-              data: res.map(item => item.mj),
-              yAxisIndex: 1,
+              data: res.map(item => item.tjl),
+              yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },
             {
-              name: '套数',
+              name: '超期件数',
               type: 'bar',
-              data: res.map(item => item.ts),
-              yAxisIndex: 2,
+              data: res.map(item => item.cqjs),
+              yAxisIndex: 0,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
               type: 'bar',
               data: res.map(item => item.bjl),
-              yAxisIndex: 2,
+              yAxisIndex: 0,
               color: '#299E58'
             },
           ]
@@ -258,14 +216,14 @@ export default {
       })
 
     },
-    drawYwlb() {
-      var ywlbchart = echarts.init(document.getElementById('ywlbchart'))
-      this.$http.post('/bms/bigData/queryYwCountByType', {
-        "type": "ywlb",
+    drawRy() {
+      var rychart = echarts.init(document.getElementById('rychart'))
+      this.$http.post('/bms/bigData/queryJxCountByType', {
+        "type": "ry",
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
-        ywlbchart.setOption({
+        rychart.setOption({
           title: {
             text: '业务类别'
           },
@@ -273,248 +231,57 @@ export default {
             trigger: 'axis'
           },
           legend: {
-            data: ['价格', '面积', '办件量', '套数']
+            data: ['平均办件时间', '退件量', '办件量', '超期件数']
           },
           xAxis: {
-            data: res.map(item => item.ywlb)
+            data: res.map(item => item.ry)
           },
           yAxis: [
             {
               type: 'value',
-              name: '金额',
+              name: '件数',
               position: 'left',
-              axisLabel: {
-                formatter: function (value, index) {
-                  // value大于10000时除以10000并拼接万
-                  if (value >= 10000) {
-                    value = value / 10000 + "万";
-                  } else if (value < 10000) {
-                    value;
-                  }
-                  return value;
-                }
-              }
-            },
-            {
-              type: 'value',
-              name: '面积',
-              position: 'right',
               offset: 80, // y轴位置的偏移量
             },
             {
               type: 'value',
-              name: '办件量/套数',
+              name: '时间/h',
               position: 'right',
             },
           ],
-
           series: [
             {
-              name: '价格',
-              type: 'bar',
-              data: res.map(item => item.jg),
-              yAxisIndex: 0,
+              name: '平均办件时间',
+              type: 'line',
+              data: res.map(item => item.pjsj),
+              yAxisIndex: 1,
               color: 'red'
             },
             {
-              name: '面积',
+              name: '退件量',
               type: 'bar',
-              data: res.map(item => item.mj),
-              yAxisIndex: 1,
+              data: res.map(item => item.tjl),
+              yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },
             {
-              name: '套数',
+              name: '超期件数',
               type: 'bar',
-              data: res.map(item => item.ts),
-              yAxisIndex: 2,
+              data: res.map(item => item.cqjs),
+              yAxisIndex: 0,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
               type: 'bar',
               data: res.map(item => item.bjl),
-              yAxisIndex: 2,
-              color: '#299E58'
-            },
-          ]
-        })
-        window.addEventListener('resize', () => {
-          ywlbchart.resize()
-        })
-      })
-
-    },
-    drawBdclb() {
-      var bdclbchart = echarts.init(document.getElementById('bdclbchart'))
-      this.$http.post('/bms/bigData/queryYwCountByType', {
-        "type": "bdclb",
-        "beginTime": this.startTime,
-        "endTime": this.endTime
-      }).then(async res => {
-        bdclbchart.setOption({
-          title: {
-            text: '不动产类别'
-          },
-          tooltip: {
-            trigger: 'axis'
-          },
-          legend: {
-            data: ['价格', '面积', '办件量', '套数']
-          },
-          xAxis: {
-            data: res.map(item => item.bdclb)
-          },
-          yAxis: [
-            {
-              type: 'value',
-              name: '金额',
-              position: 'left',
-              axisLabel: {
-                formatter: function (value, index) {
-                  // value大于10000时除以10000并拼接万
-                  if (value >= 10000) {
-                    value = value / 10000 + "万";
-                  } else if (value < 10000) {
-                    value;
-                  }
-                  return value;
-                }
-              }
-            },
-            {
-              type: 'value',
-              name: '面积',
-              position: 'right',
-              offset: 80, // y轴位置的偏移量
-            },
-            {
-              type: 'value',
-              name: '办件量/套数',
-              position: 'right',
-            },
-          ],
-
-          series: [
-            {
-              name: '价格',
-              type: 'bar',
-              data: res.map(item => item.jg),
               yAxisIndex: 0,
-              color: 'red'
-            },
-            {
-              name: '面积',
-              type: 'bar',
-              data: res.map(item => item.mj),
-              yAxisIndex: 1,
-              color: 'rgb(63,218,213)'
-            },
-            {
-              name: '套数',
-              type: 'bar',
-              data: res.map(item => item.ts),
-              yAxisIndex: 2,
-              color: 'rgb(25,118,210)'
-            },
-            {
-              name: '办件量',
-              type: 'bar',
-              data: res.map(item => item.bjl),
-              yAxisIndex: 2,
               color: '#299E58'
             },
           ]
         })
         window.addEventListener('resize', () => {
-          bdclbchart.resize()
-        })
-      })
-
-    },
-    drawYt() {
-      var ytchart = echarts.init(document.getElementById('ytchart'))
-      this.$http.post('/bms/bigData/queryYwCountByType', {
-        "type": "yt",
-        "beginTime": this.startTime,
-        "endTime": this.endTime
-      }).then(async res => {
-        ytchart.setOption({
-          title: {
-            text: '用途'
-          },
-          tooltip: {
-            trigger: 'axis'
-          },
-          legend: {
-            data: ['价格', '面积', '办件量', '套数']
-          },
-          xAxis: {
-            data: res.map(item => item.yt)
-          },
-          yAxis: [
-            {
-              type: 'value',
-              name: '金额',
-              position: 'left',
-              axisLabel: {
-                formatter: function (value, index) {
-                  // value大于10000时除以10000并拼接万
-                  if (value >= 10000) {
-                    value = value / 10000 + "万";
-                  } else if (value < 10000) {
-                    value;
-                  }
-                  return value;
-                }
-              }
-            },
-            {
-              type: 'value',
-              name: '面积',
-              position: 'right',
-              offset: 80, // y轴位置的偏移量
-            },
-            {
-              type: 'value',
-              name: '办件量/套数',
-              position: 'right',
-            },
-          ],
-
-          series: [
-            {
-              name: '价格',
-              type: 'bar',
-              data: res.map(item => item.jg),
-              yAxisIndex: 0,
-              color: 'red'
-            },
-            {
-              name: '面积',
-              type: 'bar',
-              data: res.map(item => item.mj),
-              yAxisIndex: 1,
-              color: 'rgb(63,218,213)'
-            },
-            {
-              name: '套数',
-              type: 'bar',
-              data: res.map(item => item.ts),
-              yAxisIndex: 2,
-              color: 'rgb(25,118,210)'
-            },
-            {
-              name: '办件量',
-              type: 'bar',
-              data: res.map(item => item.bjl),
-              yAxisIndex: 2,
-              color: '#299E58'
-            },
-          ]
-        })
-        window.addEventListener('resize', () => {
-          ytchart.resize()
+          rychart.resize()
         })
       })
 
