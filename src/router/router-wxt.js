@@ -763,10 +763,40 @@ export default [
 		name: 'yw_reviews',
 		component: () => import('@/pages/yw_reviews/index')
 	},
-	//2022-5-7 公示公告发布页面
+	//2022-5-7 公示公告发布页面（管理）
+	{
+		path: '/notice_manage',
+		name: 'notice_manage',
+		component: () => import('@/pages/service_platform/notice/notice_manage')
+	},
+	//2022-5-11 公示公告列表页面（管理）
+	{
+		path: '/noticeList_manage',
+		name: 'noticeList_manage',
+		component: () => import('@/pages/service_platform/notice/noticeList_manage')
+	},
+	//2022-5-11 公示公告详情页面（用户）
 	{
 		path: '/notice',
 		name: 'notice',
-		component: () => import('@/pages/service_platform/notice')
+		component: () => import('@/pages/service_platform/notice/notice')
+	},
+	//2022-5-11 公示公告列表页面（用户）
+	{
+		path: '/noticeList',
+		name: 'noticeList',
+		component: () => import('@/pages/service_platform/notice/noticeList')
+	},
+	//2022-5-11 业务统计页面
+	{
+		path: '/business_statistics_yw',
+		name: 'business_statistics_yw',
+		component: () => import('@/pages/business_statistics/business_statistics_yw')
+	},
+	//2022-5-11 绩效统计页面
+	{
+		path: '/business_statistics_jx',
+		name: 'business_statistics_jx',
+		component: () => import('@/pages/business_statistics/business_statistics_jx')
 	},
 ]

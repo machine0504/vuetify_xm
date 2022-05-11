@@ -20,7 +20,7 @@
               ">关闭高拍仪</v-btn>
             <v-btn color="primary" @click="highCarmer" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
-                  grInfo.dqdwlb.indexOf('住建') != -1) &&
+                grInfo.dqdwlb.indexOf('住建') != -1) &&
                 $bit.deviceType == 'PC' &&
                 uploadEdit&&
                 !carmerShow &&

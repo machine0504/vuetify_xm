@@ -9,7 +9,7 @@ export const BaoJi = {
             icon: require('./baoji/images/i1.png'),
             width: 36,
             height: 36,
-            url:window.baseConfig.baseUrl.replace(/ii-ui/g,'ii/#/')
+            url: window.baseConfig.baseUrl.replace(/ii-ui/g, 'ii/#/')
         },
         {
             bg: require('./baoji/images/m2.png'),
@@ -25,7 +25,7 @@ export const BaoJi = {
             icon: require('./baoji/images/i3.png'),
             width: 28,
             height: 36,
-            // url: 'http://61.185.68.162/info1.asp?channel=%B9%AB%CA%BE%B9%AB%B8%E6'
+            url: '/noticeList'
         },
         {
             bg: require('./baoji/images/m4.png'),

@@ -128,14 +128,16 @@
 				<keep-alive><router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view></keep-alive>
 				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"  @dqbotval="bottomVal" :key="$route.fullPath"></router-view>
 			</v-content>
-			  <v-bottom-navigation v-model="bot_val" app color="#3B94FF" grow height="85px" v-if="$route.path=='/index'&&dqCity.indexOf('重庆')!=-1">
+			  <v-bottom-navigation @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="85px" v-if="$route.path=='/index'&&dqCity.indexOf('重庆')!=-1">
     			<v-btn @click="()=>{$router.replace('/index')}">
 					<span>首页</span>
-					<v-icon large>mdi-home</v-icon>
+					<!-- <v-icon large>mdi-home</v-icon> -->
+					<img :src="indexImg" alt="">
     			</v-btn>
 				<v-btn v-if="$bit.deviceType == 'Mobile'" @click="fnScan">
       				<span>扫一扫</span>
-					<v-icon large>mdi-qrcode-scan</v-icon>
+					<!-- <v-icon large>mdi-qrcode-scan</v-icon> -->
+					<img :src="scanImg" alt="">
     			</v-btn>
 				<v-btn v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
 					<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
@@ -143,11 +145,13 @@
 						accept=".png, .jpg, .jpeg"
 					/>
 					<span>扫一扫</span>
-					<v-icon large>mdi-qrcode-scan</v-icon>
+					<!-- <v-icon large>mdi-qrcode-scan</v-icon> -->
+					<img :src="scanImg" alt="">
 				</v-btn>
 				<v-btn @click="()=>{$router.replace('/user')}">
 					<span>我</span>
-					<v-icon large>mdi-account</v-icon>
+					<!-- <v-icon large>mdi-account</v-icon> -->
+					<img :src="userImg" alt="">
     			</v-btn>
   			</v-bottom-navigation>
 			<!-- 返回 -->
@@ -228,6 +232,9 @@ export default {
 	data() {
 		return {
 		bot_val:0,
+		indexImg:require('./assets/cq/index_c.png'),
+		scanImg:require('./assets/cq/scan.png'),
+		userImg:require('./assets/cq/user.png'),
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 		//class类名变量
@@ -357,8 +364,36 @@ export default {
 		}
 	},
 	methods: {
+		clickImg(){
+			if(this.bot_val==0){
+				this.indexImg=require('./assets/cq/index_c.png')
+				this.scanImg=require('./assets/cq/scan.png')
+				this.userImg=require('./assets/cq/user.png')
+			}else if(this.bot_val==1){
+				this.indexImg=require('./assets/cq/index.png')
+				this.scanImg=require('./assets/cq/scan_c.png')
+				this.userImg=require('./assets/cq/user.png')
+			}else if(this.bot_val==2){
+				this.indexImg=require('./assets/cq/index.png')
+				this.scanImg=require('./assets/cq/scan.png')
+				this.userImg=require('./assets/cq/user_c.png')
+			}
+		},
 		bottomVal(data){
 			this.bot_val=data
+			if(this.bot_val==0){
+				this.indexImg=require('./assets/cq/index_c.png')
+				this.scanImg=require('./assets/cq/scan.png')
+				this.userImg=require('./assets/cq/user.png')
+			}else if(this.bot_val==1){
+				this.indexImg=require('./assets/cq/index.png')
+				this.scanImg=require('./assets/cq/scan_c.png')
+				this.userImg=require('./assets/cq/user.png')
+			}else if(this.bot_val==2){
+				this.indexImg=require('./assets/cq/index.png')
+				this.scanImg=require('./assets/cq/scan.png')
+				this.userImg=require('./assets/cq/user_c.png')
+			}
 		},
        
 		//打开七鱼

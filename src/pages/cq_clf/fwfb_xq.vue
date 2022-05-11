@@ -39,9 +39,9 @@
                 </v-card>
                 </v-form>
             </div>
-            <div class="bit-title" v-if="grInfo.dqdwlb=='经纪企业'">
+            <div class="bit-title" >
                 <div class="bit-title">
-                    <bit-title title="委托人信息"></bit-title>
+                    <bit-title title="房主信息"></bit-title>
                 </div>
                 <v-card outlined >
                     <v-card-text class="pa-1 pb-3 pt-1"  >
@@ -62,7 +62,7 @@
                 </v-card>
             </div>
 
-            <div class="bit-title" v-if="grInfo.dqdwlb=='有房家庭'">
+            <div class="bit-title" v-if="grInfo.dqdwlb=='有房家庭'&&saveObj.zjr.length>0">
                 <div class="bit-title">
                     <bit-title title="经办人信息"></bit-title>
                 </div>
@@ -103,8 +103,8 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
- import house_dialog from './components/house_dialog.vue'
- 
+import house_dialog from './components/house_dialog.vue'
+import { saveInfoFn } from './commonFn.js';
 export default {
     name:'fywt_sq',
     components:{
@@ -193,19 +193,11 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
-                                    this.ycDataArr.forEach(obj=>{
-                                        for(let key in this.ycDataInfo){
-                                            if(obj.name==key){
-                                                obj.data = this.ycDataInfo[key]
-                                            }
-                                        }
-                                    })
                                     this.$loading.show()
-                                    //缓存数据保存
-                                    await this.$http.post('/v2/business/save/pre/store',[...this.ycDataArr])
-                                    //填写信息保存
-                                    await this.$api.saveData(this.saveObj)
-                                    this.$message.success('保存信息成功')
+                                    saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                        this.$loading.hide()
+                                        this.$message.success('保存信息成功')
+                                    })
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')
                                 }
@@ -217,24 +209,13 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
-                                   this.ycDataArr.forEach(obj=>{
-                                        for(let key in this.ycDataInfo){
-                                            if(obj.name==key){
-                                                obj.data = this.ycDataInfo[key]
-                                            }
-                                        }
-                                    })
-                                    this.$loading.show()
-                                    //缓存数据保存
-                                    await this.$http.post('/v2/business/save/pre/store',[...this.ycDataArr])
-                                    this.$loading.show()
-                                    //填写信息保存
-                                    await this.$api.saveData(this.saveObj)
-                                    this.$loading.show()
-                                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                        await this.$loading.hide();
-                                        await this.$message.success("成功!");
-                                        this.$bit.router.replace("/index");
+                                   this.$loading.show()
+                                    saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                            await this.$loading.hide();
+                                            await this.$message.success("成功!");
+                                            this.$bit.router.replace("/index");
+                                        })
                                     })
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')

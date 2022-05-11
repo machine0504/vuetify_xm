@@ -22,7 +22,7 @@
               <v-card
                 v-for="(item, i) in typeArray"
                 :key="i"
-                style="border-radius: 10px;box-shadow: 0px 1px 6px 1px rgba(0, 0, 0, 0.16);"
+                style="border-radius: 10px;"
               >
                 <div class="cont_clf" :style="$bit.deviceType == 'Mobile'?'':'width:80%;margin-left:10%'">
                   <div class="group">
@@ -48,7 +48,6 @@
                             display: flex;
                             align-items: center;
                             border-radius: 10px;
-                            box-shadow: 0px 1px 6px 1px rgba(0, 0, 0, 0.16);
                           "
                         >
                           <div>
@@ -105,6 +104,9 @@ export default {
     }
   },
   async created() {
+    // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
+    //   console.log(512,res)
+    // })
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -183,7 +185,6 @@ export default {
       let testdata = []
       testdata = menuNum(arrdata)
       this.$emit('homedata', testdata)
-      console.log(6666,this.typeArray)
     },
     //角色菜单
     async rolesData(e) {

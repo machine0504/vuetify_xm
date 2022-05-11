@@ -414,7 +414,8 @@ export default {
         await this.$http.post('/qx/management/grant/grantMenusForDw',{
             ssdwlb: this.dwVal,
             dwxh:this.search_dwxh,
-            ywdyxhs:this.newarr
+            ywdyxhs:this.newarr,
+            xtmc:this.xtmcVal
         }).then(res=>{
             this.$message.success("授权成功");
             this.$router.replace("/index");
@@ -461,7 +462,8 @@ export default {
                this.$http.post('/qx/management/grant/grantMenusForDw',{
                   ssdwlb: this.dwVal,
                   dwxh:this.search_dwxh,
-                  ywdyxhs:allArr
+                  ywdyxhs:allArr,
+                  xtmc:this.xtmcVal
               }).then(res=>{
                   this.$message.success("授权成功");
                   this.$router.replace("/index");

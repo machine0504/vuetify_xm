@@ -361,7 +361,11 @@ export default {
 					this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)
 					this.$loading.show()
 					//保存缓存数据
-					let housedata = await this.$http.get("/query/query/adi/house?ywbh="+res)
+					let housedata = {}
+					if(this.versionType.indexOf('重庆')>=0){
+                        housedata = await this.$http.get("/query/query/adi/house?ywbh="+res)
+					}
+					
 					let hunacundata = this.huancun(housedata)
 					hunacundata.forEach(data=>{
 						data.ywbh = res
@@ -394,13 +398,13 @@ export default {
 			})
 			huancunArr.forEach(data=>{
 				if(data.name=='wt_ywdy'){
-					data.data = item.sfdy
+					data.data = item.sfdy? item.sfdy:''
 				}
 				if(data.name=='wt_ywcf'){
-					data.data = item.sfcf
+					data.data = item.sfcf? item.sfcf:''
 				}
 				if(data.name=='wt_ywzl'){
-					data.data = item.sfzl 
+					data.data = item.sfzl ? item.sfzl:''
 				}
 				if(data.name=='wt_ywyg'||data.name=='wt_ywwq'){
 					data.data = '无'

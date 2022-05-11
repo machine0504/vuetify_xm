@@ -161,6 +161,19 @@
 						<span>{{item.zl}}</span>
 					</template>
 				</template>
+			
+				<!-- 当前步骤 -->
+				<template v-slot:item.hdmc="{ item }">
+					<template v-if="(item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1)&&item.yjnr&&item.yjnr!=''">
+						<span v-if="item.yjnr.indexOf('已通过')>=0">{{item.hdmc}}(通过)</span>
+						<span v-else-if="item.yjnr.indexOf('未通过')>=0">{{item.hdmc}}(未通过)</span>
+						<span v-else>{{item.hdmc}}</span>
+					</template>
+					<template v-else>
+						<span>{{item.hdmc}}</span>
+					</template>
+					
+				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
 					<bit-empty tip=""></bit-empty>

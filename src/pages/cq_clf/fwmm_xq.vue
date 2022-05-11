@@ -444,7 +444,6 @@ export default {
                 }
                 if(this.grInfo.dwinfo.dwlb=='有房家庭' &&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'){
                     if(!this.qzIsBegin.isExist){
-                       
                         this.btnType.btns.push({str: `请等待经纪企业填写相关信息`,color: '#FF9652',fn:()=>{}})
                     }else{
                         this.btnType.btns.push({str: `不同意`,color: '#FF9652',fn:()=>{
@@ -645,6 +644,14 @@ export default {
                             //生成监管子账号之后再发起签章签字任务
                             this.$loading.show()
                             await this.initYw()
+                            if(!this.modulesData.zjjg.jgzzh||this.modulesData.zjjg.jgzzh==''){
+                                this.$confirm('未能成功生成监管子账号',[
+                                    {text:'确定',onPress:async ()=>{
+                                        this.$bit.router.replace("/index");
+                                    }},
+                                ])
+                                return false
+                            }
                             if(this.needscan){
                                 this.BeginnewQianZi(async ()=>{
                                     this.getHtFn(async ()=>{

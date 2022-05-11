@@ -1,7 +1,7 @@
 <template>
   <v-row class="pa-0 ma-0" v-if="!isLoad">
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
-      <bit-select noDefault label="问题类型" v-model="classification" :items="classificationArr" :disabled="disabled"></bit-select>
+      <bit-select noDefault label="单位类别" v-model="classification" :items="classificationArr" :disabled="disabled"></bit-select>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <p>问题描述</p>
@@ -37,7 +37,7 @@ export default {
       isLoad: false,
       disabled: false,
       classification: '',
-      classificationArr: ['全部'],
+      classificationArr: ['住建/房管局','资规局','行政审批局','税务局','公积金中心'],
       content: '',
       content_rules: [(v) => {
         if (v) {
@@ -106,7 +106,7 @@ export default {
     },
     async submit() {
       if (!this.classification) {
-        this.$message.error("请选择问题类型!")
+        this.$message.error("请选择问题对应单位类别!")
         return
       }
       if (!this.content) {
