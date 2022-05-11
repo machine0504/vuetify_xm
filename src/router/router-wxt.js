@@ -793,4 +793,10 @@ export default [
 		name: 'business_statistics_yw',
 		component: () => import('@/pages/business_statistics/business_statistics_yw')
 	},
+	//2022-5-11 绩效统计页面
+	{
+		path: '/business_statistics_jx',
+		name: 'business_statistics_jx',
+		component: () => import('@/pages/business_statistics/business_statistics_jx')
+	},
 ]

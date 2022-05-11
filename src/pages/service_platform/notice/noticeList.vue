@@ -39,7 +39,7 @@ export default {
     getNoticeList() {
       this.$loading.show()
       this.isLoad = true
-      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/getgsgg', {
+      this.$http.post('/web/getgsgg', {
         pagesize: 30,
         currpageno: this.currpageno
       }).then(res => {

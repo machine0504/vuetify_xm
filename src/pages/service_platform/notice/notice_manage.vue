@@ -156,7 +156,7 @@ export default {
       }
     },
     getYwbh() {
-      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/savegsgg', {
+      this.$http.post('/web/savegsgg', {
         ywbh: this.ywbh,
         ycsj: this.form.content,
         ycsjmc: this.form.ycsjmc,
@@ -172,7 +172,7 @@ export default {
     },
     //获取公告详情
     getDetail() {
-      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/getgsgg', {
+      this.$http.post('/web/getgsgg', {
         ywbh: this.$route.query.ywbh,
       }).then(res => {
         if (res.code == 200) {
@@ -191,7 +191,7 @@ export default {
       if (!this.form.ycsjmc) {
         this.$message.error('公告标题不能为空！')
       }
-      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/savegsgg', {
+      this.$http.post('/web/savegsgg', {
         ywbh: this.ywbh,
         ycsj: this.form.content,
         ycsjmc: this.form.ycsjmc,

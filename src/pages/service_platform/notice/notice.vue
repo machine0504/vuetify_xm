@@ -30,7 +30,7 @@ export default {
   methods: {
     //获取公告详情
     getDetail() {
-      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/getgsgg', {
+      this.$http.post('/web/getgsgg', {
         ywbh: this.$route.query.ywbh,
       }).then(res => {
         if (res.code == 200) {

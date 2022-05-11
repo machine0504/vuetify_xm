@@ -57,7 +57,7 @@ export default {
     },
     async getList() {
       await this.$loading.show();
-      this.$http.post('http://2794970ge4.51vip.biz:32104/ii-ui/web/getgsgg', {
+      this.$http.post('/web/getgsgg', {
         pagesize: this.pagesize,
         currpageno: this.currpageno
       }).then(async res => {
