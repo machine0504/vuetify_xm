@@ -1417,7 +1417,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 				...data
 			} );
 		}
-		console.log( 1111 )
+		console.log( 1111,modulesData )
 		return modulesData;
 	}
 }

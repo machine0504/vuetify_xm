@@ -15,7 +15,7 @@
 					<div class="modules-content"></div>
 				</template>
 				<template v-if="data.jd_ql.xzq.length > 0">
-					<div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.xzq,['grqch','zjhm'])" :key="'index_jd_ql_xzq' + index">
+					<div class="modules-content" v-for="(ql, index) in data.jd_ql.xzq" :key="'index_jd_ql_xzq' + index">
 						<v-card outlined v-if="ql.js==='解除限制方'||ql.grlb==='解除限制方'">
 							<div class="del-btn-div" v-if="canEdit()">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -209,7 +209,7 @@ export default {
 					this.data.jd_ql.xzq.forEach(ql=>{
 						let yx = false;
 						this.data.jd_gr.forEach(gr=>{
-							if((gr.grlb=='解除限制方'||gr.grlb=='限制方')&&gr.zjhm==ql.zjhm){
+							if((gr.grlb=='解除限制方'||gr.grlb=='限制方'||gr.js=='解除限制方'||gr.js=='限制方')&&gr.zjhm==ql.zjhm){
 								yx = true;
 							}
 						});
@@ -264,6 +264,7 @@ export default {
 		//添加权利
 		addQlFn(){
 			this.data = this.$bit.addJDQLFn(this.data,this.ywdy.hddy,{},{grlb:'解除限制方',js:'解除限制方',qllb:'限制权'});
+			this.$forceUpdate();
 		},
 		//删除权利
 		async delQlFn(ql){
