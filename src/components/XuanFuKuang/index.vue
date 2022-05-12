@@ -97,9 +97,10 @@
                      <img   :src='showImgObj.zjlj' />
                 </div>
                 <div v-if="showimgOrPDF=='pdf'"   class='pdf-content'  >
-                    <div v-show='!showpdf'>PDF正在加载当中</div>
+                   <div v-if='showzhezhao' class='zhezhao'></div>
                     <!-- <div class='pdfbox-item' ref='pdfbox_item' @mousedown.stop="movepddf" v-show='!showpdf' :id="`demo_${uuid}`"></div> -->
-                    <pdf   :rotate="pdfxuanzhuanjiaodu"  v-for="i in numPages" :key="i+'pdf'"  :src="pdfurl" :page="i"></pdf>
+                    <!-- <pdf   :rotate="pdfxuanzhuanjiaodu"  v-for="i in numPages" :key="i+'pdf'"  :src="pdfurl" :page="i"></pdf> -->
+                    <iframe :src="pdfurltest" width="100%" height="100%"></iframe>
                 </div>
             </div>
         </div>
@@ -109,12 +110,12 @@
 
 <script>
 import axios from 'axios';
-import pdf from 'vue-pdf'
+//import pdf from 'vue-pdf'
 import left from '../../assets/leftdown.png'
 import right from '../../assets/rightdown.png'
 export default {
     name:'xuanfukuang',
-    components:{pdf},
+    components:{},
     props:{
         imgArr:{
             type:Array,
@@ -163,7 +164,8 @@ export default {
             showfangda:false,
             numPages:[],
             pdfurl:'',
-           
+            pdfurltest:'',
+            showzhezhao:false,
         }
     },
     methods:{
@@ -187,7 +189,7 @@ export default {
         },
         //放大缩小盒子
         moreContent(e){
-            
+            this.showzhezhao = true
             let odiv = this.$refs.xuanfu
             let disX = e.clientX 
             let disY = e.clientY
@@ -215,6 +217,7 @@ export default {
                 
             }
             document.onmouseup = (e) => {
+                this.showzhezhao = false
                 document.onmousemove = null;
                 document.onmouseup = null;
             };
@@ -243,16 +246,16 @@ export default {
                 document.onmouseup = null;
             };
         },
-        //vue-pdf预览方法
-        getNumPages(url) {
-            var loadingTask = pdf.createLoadingTask(url)
-            loadingTask.promise.then(pdf => {
-                this.pdfurl = loadingTask
-                this.numPages = pdf.numPages
-                this.showpdf = true
-                 this.showpdfxuanzhun = true
-            })
-		},
+        // //vue-pdf预览方法
+        // getNumPages(url) {
+        //     var loadingTask = pdf.createLoadingTask(url)
+        //     loadingTask.promise.then(pdf => {
+        //         this.pdfurl = loadingTask
+        //         this.numPages = pdf.numPages
+        //         this.showpdf = true
+        //          this.showpdfxuanzhun = true
+        //     })
+		// },
 
 
         moveimg(e){
@@ -329,18 +332,21 @@ export default {
                     this.numPages = []
                     this.showpdf = false
                     this.showpdfwidth = 560
-                    axios.get( window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
-                        responseType: 'arraybuffer'
-                     }).then(res=>{
-                           this.pdfList = []
-                           const content = res.data;
-                           let file = new Blob([content], {
-                            type: "application/pdf;charset-UTF-8"
-                            });
-                            const objectURL = URL.createObjectURL(file);
+                    let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+                    let pdfUrl =window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+                    this.pdfurltest = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl)
+                    // axios.get( window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
+                    //     responseType: 'arraybuffer'
+                    //  }).then(res=>{
+                    //        this.pdfList = []
+                    //        const content = res.data;
+                    //        let file = new Blob([content], {
+                    //         type: "application/pdf;charset-UTF-8"
+                    //         });
+                    //         const objectURL = URL.createObjectURL(file);
                           
-                            this.getNumPages(objectURL)
-                     })
+                    //         this.getNumPages(objectURL)
+                    //  })
                     
                 }else{
                    
@@ -626,7 +632,7 @@ export default {
         height: 100%;
         overflow: hidden;
         position: absolute;
-        overflow-y: scroll;
+        
        
     }
     .mdi-button{
@@ -674,5 +680,13 @@ export default {
     .transform0{
          transform: rotate(0deg);
     }
-    
+.zhezhao{
+    z-index: 10000;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    opacity:0,
+}
 </style>

@@ -128,14 +128,14 @@
 				<keep-alive><router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view></keep-alive>
 				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"  @dqbotval="bottomVal" :key="$route.fullPath"></router-view>
 			</v-content>
-			  <v-bottom-navigation @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="85px" v-if="$route.path=='/index'&&dqCity.indexOf('重庆')!=-1">
+			  <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="85px" v-if="$route.path=='/index'&&dqCity.indexOf('重庆')!=-1">
     			<v-btn @click="()=>{$router.replace('/index')}">
-					<span>首页</span>
+					<span style="display:block;margin-top:4px">首页</span>
 					<!-- <v-icon large>mdi-home</v-icon> -->
 					<img :src="indexImg" alt="">
     			</v-btn>
 				<v-btn v-if="$bit.deviceType == 'Mobile'" @click="fnScan">
-      				<span>扫一扫</span>
+      				<span style="display:block;margin-top:4px">扫一扫</span>
 					<!-- <v-icon large>mdi-qrcode-scan</v-icon> -->
 					<img :src="scanImg" alt="">
     			</v-btn>
@@ -144,12 +144,12 @@
 						capture="camera"
 						accept=".png, .jpg, .jpeg"
 					/>
-					<span>扫一扫</span>
+					<span style="display:block;margin-top:4px">扫一扫</span>
 					<!-- <v-icon large>mdi-qrcode-scan</v-icon> -->
 					<img :src="scanImg" alt="">
 				</v-btn>
 				<v-btn @click="()=>{$router.replace('/user')}">
-					<span>我</span>
+					<span style="display:block;margin-top:4px">我</span>
 					<!-- <v-icon large>mdi-account</v-icon> -->
 					<img :src="userImg" alt="">
     			</v-btn>
@@ -232,9 +232,9 @@ export default {
 	data() {
 		return {
 		bot_val:0,
-		indexImg:require('./assets/cq/index_c.png'),
-		scanImg:require('./assets/cq/scan.png'),
-		userImg:require('./assets/cq/user.png'),
+		indexImg:require('./assets/cq/index_c.svg'),
+		scanImg:require('./assets/cq/scan.svg'),
+		userImg:require('./assets/cq/user.svg'),
 		isBaoJi: window.baseConfig.versionType.indexOf('宝鸡')!=-1,
 		isYancheng: window.baseConfig.versionType.indexOf('盐城')!=-1,
 		//class类名变量
@@ -366,33 +366,33 @@ export default {
 	methods: {
 		clickImg(){
 			if(this.bot_val==0){
-				this.indexImg=require('./assets/cq/index_c.png')
-				this.scanImg=require('./assets/cq/scan.png')
-				this.userImg=require('./assets/cq/user.png')
+				this.indexImg=require('./assets/cq/index_c.svg')
+				this.scanImg=require('./assets/cq/scan.svg')
+				this.userImg=require('./assets/cq/user.svg')
 			}else if(this.bot_val==1){
-				this.indexImg=require('./assets/cq/index.png')
-				this.scanImg=require('./assets/cq/scan_c.png')
-				this.userImg=require('./assets/cq/user.png')
+				this.indexImg=require('./assets/cq/index.svg')
+				this.scanImg=require('./assets/cq/scan_c.svg')
+				this.userImg=require('./assets/cq/user.svg')
 			}else if(this.bot_val==2){
-				this.indexImg=require('./assets/cq/index.png')
-				this.scanImg=require('./assets/cq/scan.png')
-				this.userImg=require('./assets/cq/user_c.png')
+				this.indexImg=require('./assets/cq/index.svg')
+				this.scanImg=require('./assets/cq/scan.svg')
+				this.userImg=require('./assets/cq/user_c.svg')
 			}
 		},
 		bottomVal(data){
 			this.bot_val=data
 			if(this.bot_val==0){
-				this.indexImg=require('./assets/cq/index_c.png')
-				this.scanImg=require('./assets/cq/scan.png')
-				this.userImg=require('./assets/cq/user.png')
+				this.indexImg=require('./assets/cq/index_c.svg')
+				this.scanImg=require('./assets/cq/scan.svg')
+				this.userImg=require('./assets/cq/user.svg')
 			}else if(this.bot_val==1){
-				this.indexImg=require('./assets/cq/index.png')
-				this.scanImg=require('./assets/cq/scan_c.png')
-				this.userImg=require('./assets/cq/user.png')
+				this.indexImg=require('./assets/cq/index.svg')
+				this.scanImg=require('./assets/cq/scan_c.svg')
+				this.userImg=require('./assets/cq/user.svg')
 			}else if(this.bot_val==2){
-				this.indexImg=require('./assets/cq/index.png')
-				this.scanImg=require('./assets/cq/scan.png')
-				this.userImg=require('./assets/cq/user_c.png')
+				this.indexImg=require('./assets/cq/index.svg')
+				this.scanImg=require('./assets/cq/scan.svg')
+				this.userImg=require('./assets/cq/user_c.svg')
 			}
 		},
        
@@ -1268,4 +1268,11 @@ export default {
 		width: 30vw;
 	}
 }
+.bottom_btn{
+	.v-btn__content{
+		justify-content: end;
+		padding: 0 0 32px 0;
+	}
+}
+
 </style>

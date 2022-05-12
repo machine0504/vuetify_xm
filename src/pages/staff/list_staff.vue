@@ -60,19 +60,19 @@
               <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
               <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
             </template>
-						<div>
-							<template>
-							  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1" v-if="ywdy.hddy.sjywmc!==('存量房买卖合同注销')">
-							    <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
-							    读卡
-							  </v-btn>
-							</template>
-							<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn2">
-							  <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-							  搜索
-							</v-btn>
-						</div>
-            
+            <div>
+              <template>
+                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1" v-if="ywdy.hddy.sjywmc!==('存量房买卖合同注销')">
+                  <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
+                  读卡
+                </v-btn>
+              </template>
+              <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn2">
+                <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                搜索
+              </v-btn>
+            </div>
+
           </div>
         </template>
       </div>
@@ -202,7 +202,7 @@ export default {
       versionType: window.baseConfig.versionType,
       isLoad: true,
       listLoad: true,
-			selectDivShow:false,
+      selectDivShow: false,
       pageData: {
         currPageNo: 1, //当前页
         pageSize: 20, //每页显示多少
@@ -367,9 +367,9 @@ export default {
         if (this.ywdy.ywxl.length == 0) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
-				if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
-				  this.selectDivShow = true;
-				}
+        if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
+          this.selectDivShow = true;
+        }
         if (callback) {
           callback();
         }
@@ -416,7 +416,7 @@ export default {
     //期房获取数据
     async getListDataQFFn(searchObj, connect) {
       let url;
-			url = '/businesslpb/getLpbZh1';
+      url = '/businesslpb/getLpbZh1';
       await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.zh1.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
@@ -430,8 +430,8 @@ export default {
     },
     //现房获取数据
     async getListDataXFFn(searchObj, connect) {
-			let url;
-			url = '/spxf/business/house/list';
+      let url;
+      url = '/spxf/business/house/list';
       await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
@@ -553,26 +553,37 @@ export default {
       //2022-3-16 存量房买卖合同注销申请
       if (this.ywdy.hddy.sjywmc == '存量房买卖合同注销') {
         if (item.ywbh) {
-          //获取详情
-          await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res => {
-            //组装数据生成新业务
-            res.hd = {}
-            res.businessinfo.ssqdfwfs = null
-            res.businessinfo.ssywbh = item.ywbh
-            res.ssywbh = item.ywbh
-            res.ywbh = null
-            res.ywxh = this.ywxh
-            res.hd.ywxlxh = 16311
-            res.xgr = null
-            res.zjr = null
-            await this.$api.saveData(res).then(async res1 => {
-              if (res1) {
-                this.$bit.router.push(`detail_staff?ywbh=${res1}&ywxh=${this.ywxh}`);
-              }
-            })
+          this.$loading.show()
+          //判断能否注销
+          await this.$http.get(`/validate/validate/can/cancel?ywbh=${item.ywbh}`).then(async res => {
+            if (res) {
+              //获取详情
+              await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res => {
+                //组装数据生成新业务
+                res.hd = {}
+                res.businessinfo.ssqdfwfs = null
+                res.businessinfo.ssywbh = item.ywbh
+                res.ssywbh = item.ywbh
+                res.ywbh = null
+                res.ywxh = this.ywxh
+                res.hd.ywxlxh = 16311
+                res.xgr = null
+                res.zjr = null
+                console.log(res)
+                this.$loading.show()
+                await this.$api.saveData(res).then(async res1 => {
+                  console.log(res1)
+                  if (res1) {
+                    this.$bit.router.push(`detail_clf?ywbh=${res1}&ywxh=${this.ywxh}`);
+                  }
+                })
+              })
+            } else {
+              this.$message.error('申请失败！')
+            }
           })
         }
-				return
+        return
       }
       let yzData = {};
       yzData.ywxh = this.ywxh;
@@ -755,12 +766,12 @@ export default {
             this.dwlistDialog = true;
           }
         } else {
-					//20220406 期房限制备案 查询不到信息时调用‘/businesslpb/getLpbZh1’
-					if(this.ywdy.hddy.llywmc.indexOf('期房限制备案')!=-1){
-						await this.getListDataQFFn({xmmc:keyWord});
-					}else{
-						await this.$message.warning('未查询到数据,请更换关键词!');
-					}  
+          //20220406 期房限制备案 查询不到信息时调用‘/businesslpb/getLpbZh1’
+          if (this.ywdy.hddy.llywmc.indexOf('期房限制备案') != -1) {
+            await this.getListDataQFFn({ xmmc: keyWord });
+          } else {
+            await this.$message.warning('未查询到数据,请更换关键词!');
+          }
         }
 
       });

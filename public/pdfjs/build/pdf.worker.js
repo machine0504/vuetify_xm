@@ -29228,8 +29228,8 @@ function (_Annotation2) {
 
     if (data.fieldType === 'Sig') {
       data.fieldValue = null;
-
-      _this3.setFlags(_util.AnnotationFlag.HIDDEN);
+      //2022年5月11日注释这一行 保证电子签章的显示 
+      // _this3.setFlags(_util.AnnotationFlag.HIDDEN);
     }
 
     return _this3;
