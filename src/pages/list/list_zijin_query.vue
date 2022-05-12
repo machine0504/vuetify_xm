@@ -208,6 +208,7 @@
                 }
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
                 tk.jd_gr = zjjg.jd_gr
+                tk.jd_ql =zjjg.jd_ql
                 tk.yd_f = zjjg.yd_f
                 tk.yd_gr = zjjg.yd_gr
                 tk.zjr = zjjg.zjr
