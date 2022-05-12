@@ -200,6 +200,7 @@ export default {
       }).then(res => {
         if (res.code == 200) {
           this.$message.success(res.msg)
+          this.back()
         } else {
           this.$message.error(res.msg)
         }

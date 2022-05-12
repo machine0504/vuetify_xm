@@ -71,12 +71,6 @@ export default {
         this.$message.error('功能开发中！')
         return
       }
-      if (item.text == '公示公告' || item.text == '表格下载') {
-        if (!this.grInfo) {
-          this.$message.error('请先登录！')
-          return
-        }
-      }
       if (item.url.indexOf('http') == -1) {
         window.open(this.$router.resolve({
           path: item.url

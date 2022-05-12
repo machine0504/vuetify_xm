@@ -225,7 +225,7 @@ export default {
       }).then(async res => {
         rychart.setOption({
           title: {
-            text: '业务类别'
+            text: '人员'
           },
           tooltip: {
             trigger: 'axis'
