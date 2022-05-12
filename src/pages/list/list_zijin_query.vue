@@ -45,9 +45,7 @@
                     <v-btn @click="goDetail(item)"    class="ml-1 l0"  color="primary" >
 					    详情
 					</v-btn>
-                    <v-btn v-if="(item.sjdzje  - item.ycxfkje)>0&&grInfo.dqdwlb=='住建/房管'" @click='applyTk(item)'   class="ml-1 l0"  color="primary" >
-					    发起退款
-					</v-btn>
+                   
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
