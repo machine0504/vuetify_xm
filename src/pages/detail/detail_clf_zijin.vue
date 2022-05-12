@@ -351,7 +351,17 @@
                                     v-model="data.zjjg.jdzhxx.khyh"
                                     :message="'此结算账户用于买方向监管账户划付监管资金，以及监管中止或撤销时接收回退的监管资金'"
                                 ></bit-input>
+                                
                             </v-col>
+                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('退款')>0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input 
+                                    :disabled='!canEdit'
+                                    label='退款金额'
+                                    v-model="tuikuanjine"
+                                    suffix="元"
+                                ></bit-input>
+                            </v-col>
+                            
                            
                         </v-row>
                     </v-card-text>
@@ -384,7 +394,7 @@
     
             </v-tab-item>
 
-            <v-tab  href="#tab_xgfujian"  key="tab_xgfujian" title="相关附件">
+            <v-tab v-if="ywdy.hddy.sjywmc.indexOf('退款')<0"  href="#tab_xgfujian"  key="tab_xgfujian" title="相关附件">
                 <span>买卖业务附件</span>
             </v-tab>
             <v-tab-item :eager='showTabItem' value="tab_xgfujian" key="tab_xgfujian">
@@ -502,7 +512,7 @@ export default {
         this.getDwListByDwlb()
         this.getDwSelect()
         this.$loading.show()
-
+        
        
         this.$loading.show()
         if(this.isChongQing){
@@ -594,6 +604,7 @@ export default {
             yinhangselect:[],
             //买卖业务附件
             xiangguan:[],
+            tuikuanjine:'',
         }
     },
     methods:{
@@ -627,8 +638,13 @@ export default {
         },
         //获取业务数据
         getdata(callback){
-            this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+            this.$api.queryDetailData({ywbh:this.ywbh}).then(async rest=>{
+                let res = rest
+                if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
+                    res = await this.$api.queryDetailData({ywbh:res.ssywbh})
+                }
                 this.data = res
+                this.tuikuanjine = this.data.zjjg.zzhye - this.data.zjjg.jgxx.cjjg 
                 //这里获取一下买卖业务附件
                 this.getBuyFile()
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
@@ -747,10 +763,11 @@ export default {
                     if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                         this.canEdit = true;
                         this.showTabItem = true
-                        if(this.ywdy.hddy.llywmc.indexOf('注销')>=0){
+                        if(this.ywdy.hddy.llywmc.indexOf('注销')>=0||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
                             this.canEdit = false;
                         }
-                       
+
+                        
                     } else {
                         this.canEdit = false;
                     }
@@ -792,6 +809,23 @@ export default {
             }
             
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
+                //如果是变更业务
+                if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
+                    this.btnType = {
+                        tip: `请确认以上信息,如实无误!`,
+                        btns:[{str: `发起退款`,color: '#FF9652',backFn:'否',fn: async () =>{
+                             this.$loading.show()
+                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                await this.$loading.hide();
+                                await this.$message.success("成功!");
+                                this.$bit.router.replace("/index");
+                            })
+                        }} ]
+                    }
+                    this.$loading.hide()
+                    this.ifShow = false
+                    return false
+                }
                 //如果是变更且未开始电子签名签章任务
                 if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist&&this.needQianZi){
                     this.canEdit = true;
@@ -1020,26 +1054,61 @@ export default {
                             },
                         ]
                     }
-                }else if(this.data.zjjg.zzhye!=this.zjjg.jgxx.cjjg){
-                    this.btnType = {
+                }else if(this.data.zjjg.zzhye!=this.data.zjjg.jgxx.cjjg){
+                    if(this.data.zjjg.zzhye>this.data.zjjg.jgxx.cjjg){
+                        this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
                         backFn:'否',
                         btns:[
                             {
-                                str: `发起结算`,
+                                str: `退款`,
                                 color: '#607d8b',
                                 fn: async () =>{
-                                    this.$confirm('监管资金异常无法发起结算',[{
-                                        text:'确定',
-                                            onPress:()=>{
-                                            
-                                            }
-                                    }])
+                                   this.$loading.show()
+                                    let tk = {
+                                        ywxh:'800150',
+                                        hd:{ywxlxh:'800140'}
+                                    }
+                                    let zjjg = await this.$api.queryDetailData({ ywbh: this.ywbh })
+                                    tk.jd_gr = zjjg.jd_gr
+                                    tk.jd_ql =zjjg.jd_ql
+                                    tk.yd_f = zjjg.yd_f
+                                    tk.yd_gr = zjjg.yd_gr
+                                    tk.zjr = zjjg.zjr
+                                    tk.zjjg = zjjg.zjjg
+                                    tk.yd_ql = zjjg.yd_ql
+                                    tk.ssywbh = this.ywbh
+                                    this.$api.saveData(tk).then(async res=>{
+                                        this.$loading.show()
+                                        this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800150'}})
+                                    }) 
                                 
                                 }
                             },
                         ]
                     }
+                    }else{
+                        this.btnType = {
+                            tip: `请确认以上信息,如实无误!`,
+                            backFn:'否',
+                            btns:[
+                                {
+                                    str: `发起结算`,
+                                    color: '#607d8b',
+                                    fn: async () =>{
+                                        this.$confirm('监管资金异常无法发起结算',[{
+                                            text:'确定',
+                                                onPress:()=>{
+                                                
+                                                }
+                                        }])
+                                    
+                                    }
+                                },
+                            ]
+                        }
+                    }
+                    
                 }
                 else{
                     this.btnType = {
