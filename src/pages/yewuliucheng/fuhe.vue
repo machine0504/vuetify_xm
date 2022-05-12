@@ -10,6 +10,9 @@
                     <bit-select  auto-grow :rules="validateRules.NOEmpty"  :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   label="是否抵押" v-model='ycDataInfo.fh_ywdy'></bit-select>
                     <bit-select  auto-grow :rules="validateRules.NOEmpty"  :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   label="是否查封" v-model='ycDataInfo.fh_ywcf'></bit-select>
                     <bit-select  auto-grow :rules="validateRules.NOEmpty"  :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   label="经济适用房是否超标" v-model='ycDataInfo.fh_sfcb'></bit-select>
+                    <bit-input   auto-grow :rules="validateRules.NOEmpty"  label="房屋坐落" v-model='ycDataInfo.fh_zl'></bit-input>
+                    <bit-input   auto-grow :rules="validateRules.NOEmpty"  label="房屋建筑面积" v-model='ycDataInfo.fh_mj'></bit-input>
+                    <bit-input   auto-grow :rules="validateRules.NOEmpty"  label="房屋规划用途" v-model='ycDataInfo.fh_ghyt'></bit-input>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -80,7 +83,7 @@ export default {
             sqdjsj :'',
             ypysmj:'',
             sjly:'',
-            
+            dataObj:{zl:'',},
             validateRules: {
 				...validateRules
 			},
@@ -92,6 +95,9 @@ export default {
                 fh_ywdy:'',
                 fh_ywcf:'',
                 fh_sfcb:'',
+                fh_zl:'',
+                fh_mj:'',
+                fh_ghyt:'',
             },
             
         }

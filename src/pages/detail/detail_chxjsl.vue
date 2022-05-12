@@ -512,7 +512,7 @@ export default {
     getDetailDataFn() {
       this.listData = [];
       this.$api.queryDetailData({ ywbh: this.ywbht }).then((res) => {
-        this.isLoad = false
+        
         this.saveInfo = res;
         this.kaifaqiye = res.jd_gr[0];
         if (res.jd_f && res.jd_f.zhlist) {
@@ -548,7 +548,7 @@ export default {
         });
 
         this.hdxh = res.ywxh;
-        this.ishow = true;
+        this.isLoad = false
         this.$loading.hide();
 
       });
