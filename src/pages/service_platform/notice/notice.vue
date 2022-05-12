@@ -1,12 +1,12 @@
 <template>
   <div class="flex">
     <v-col cols="12" sm="12" md="8" lg="6">
-      <h1 class="title">{{this.form.ycsjmc}}</h1>
+      <p class="title">{{this.form.ycsjmc}}</p>
       <p class="time">发布时间：{{timeCheck(this.form.cjsj)}}</p>
       <div class="box" v-html="form.ycsjz"></div>
       <div class="flex-r">
         <span class="txt ml" @click="print">|打印本页</span>
-        <span class="txt ml" @click="close">|关闭窗口</span>
+        <!-- <span class="txt ml" @click="close">|关闭窗口</span> -->
       </div>
     </v-col>
   </div>
@@ -49,8 +49,23 @@ export default {
       window.print();
     },
     close() {
-      console.log(window.close)
-      window.close()
+      var userAgent = navigator.userAgent;
+      if (userAgent.indexOf("MSIE") > 0) {
+        if (userAgent.indexOf("MSIE 6.0") > 0) {
+          window.opener = null;
+          window.close();
+        } else {
+          window.open("", "_top");
+          window.top.close();
+        }
+      } else if (userAgent.indexOf("Firefox") != -1 || userAgent.indexOf("Chrome") != -1) {
+        window.location.href = "about:blank "; //火狐默认状态非window.open的页面window.close是无效的
+        //window.history.go(-2);
+      } else {
+        window.opener = null;
+        window.open("about:blank", "_self");
+        window.close();
+      }
     }
   }
 };
@@ -63,12 +78,13 @@ export default {
 .title {
   text-align: center;
   margin-top: 50px;
+  font-weight: bold;
 }
 .time {
   text-align: center;
   margin-top: 20px;
   color: #ff3300;
-  font-size: 12px;
+  font-size: 15px;
 }
 .box {
   width: 80%;
@@ -86,7 +102,7 @@ export default {
   display: flex;
   justify-content: flex-end;
   margin-top: 100px;
-  font-size: 12px;
+  font-size: 15px;
 }
 .ml {
   margin-left: 5px;

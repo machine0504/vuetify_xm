@@ -11,6 +11,9 @@
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="edit(item)">
               编辑
             </v-btn>
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="del(item)">
+              删除
+            </v-btn>
           </template>
           <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
             {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
@@ -81,6 +84,33 @@ export default {
       } else {
         this.$router.push(`/notice_manage`)
       }
+    },
+    del(item) {
+      this.$confirm("确认删除?", [{
+        text: "取消",
+        onPress: () => {
+
+        }
+      },
+      {
+        text: "确认",
+        onPress: () => {
+          this.$loading.show();
+          this.$http.post('/web/deletegsgg', {
+            ywbh: item.ywbh
+          }).then(res => {
+            if (res.code == 200) {
+              this.$message.success('删除成功！')
+              this.$loading.hide();
+              this.getList()
+            } else {
+              this.$message.error('删除失败,' + res.msg)
+              this.$loading.hide();
+            }
+          })
+        }
+      }
+      ]);
     },
     //改变每页多少条
     changeItemPerPage(val) {

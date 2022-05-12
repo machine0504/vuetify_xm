@@ -111,7 +111,7 @@ export default {
   justify-content: space-between;
   align-items: center;
   margin-top: 5px;
-  font-size: 12px;
+  font-size: 15px;
 }
 .txt {
   cursor: pointer;
@@ -124,7 +124,7 @@ export default {
   display: flex;
   justify-content: flex-end;
   margin-top: 20px;
-  font-size: 12px;
+  font-size: 15px;
 }
 .ml {
   margin-left: 5px;
