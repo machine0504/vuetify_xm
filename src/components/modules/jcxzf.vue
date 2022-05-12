@@ -665,43 +665,23 @@ export default {
 		},
 		//将登
 		addGrFn(gr){
-			if(this.zjrModel){
-				this.data.jd_gr.unshift({
-					qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
-					grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
-					grqch: gr.grqch?gr.grqch:'',
-					zjlb: gr.zjlb?gr.zjlb:'居民身份证',
-					zjhm: gr.zjhm?gr.zjhm:'',
-					lxdh: gr.lxdh?gr.lxdh:'',
-					hj: gr.hj?gr.hj:'',
-					wxno: gr.wxno?gr.wxno:'',
-					dz: gr.dz?gr.dz:'',
-					mz: gr.mz?gr.mz:'',
-					gj: gr.gj?gr.gj:'',
-					sshy: gr.sshy?gr.sshy:'',
-					fzjg: gr.fzjg?gr.fzjg:'',
-					sfyx: '1'
-				})
-			}else{
-				this.data.jd_gr.push({
-					qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
-					grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
-					grqch: gr.grqch?gr.grqch:'',
-					zjlb: gr.zjlb?gr.zjlb:'居民身份证',
-					zjhm: gr.zjhm?gr.zjhm:'',
-					lxdh: gr.lxdh?gr.lxdh:'',
-					hj: gr.hj?gr.hj:'',
-					wxno: gr.wxno?gr.wxno:'',
-					dz: gr.dz?gr.dz:'',
-					mz: gr.mz?gr.mz:'',
-					gj: gr.gj?gr.gj:'',
-					sshy: gr.sshy?gr.sshy:'',
-					fzjg: gr.fzjg?gr.fzjg:'',
-					sfyx: '1'
-				})
-			}
-			//重庆添加一个触发事件
-			//this.$emit('changge_jd')	
+			this.data.jd_gr.push({
+				qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
+				grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
+				js: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
+				grqch: gr.grqch?gr.grqch:'',
+				zjlb: gr.zjlb?gr.zjlb:'居民身份证',
+				zjhm: gr.zjhm?gr.zjhm:'',
+				lxdh: gr.lxdh?gr.lxdh:'',
+				hj: gr.hj?gr.hj:'',
+				wxno: gr.wxno?gr.wxno:'',
+				dz: gr.dz?gr.dz:'',
+				mz: gr.mz?gr.mz:'',
+				gj: gr.gj?gr.gj:'',
+				sshy: gr.sshy?gr.sshy:'',
+				fzjg: gr.fzjg?gr.fzjg:'',
+				sfyx: '1'
+			})	
 		},
 		//将登 删除
 		async delGrFn(gr){
