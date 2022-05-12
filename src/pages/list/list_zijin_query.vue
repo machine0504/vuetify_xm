@@ -203,8 +203,8 @@
             async applyTk(item){
                 this.$loading.show()
                 let tk = {
-                    ywxh:'800116',
-                    hd:{ywxlxh:'800115'}
+                    ywxh:'800150',
+                    hd:{ywxlxh:'800140'}
                 }
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
                 tk.jd_gr = zjjg.jd_gr
@@ -213,9 +213,10 @@
                 tk.zjr = zjjg.zjr
                 tk.zjjg = zjjg.zjjg
                 tk.yd_ql = zjjg.yd_ql
+                tk.ssywbh = item.ywbh
                 this.$api.saveData(tk).then(async res=>{
                     this.$loading.show()
-                    this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800116'}})
+                    this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800150'}})
 			    })
             },
             goDetail(item){
