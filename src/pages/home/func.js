@@ -1,5 +1,18 @@
 
 import Vue from 'vue'
+//忽略拦截
+function routerInterceptIgnoreFn(routerStr){
+	let routerInterceptIgnoreArr = ['list_history','list_zhx','list_bz'];
+	for (let item of routerInterceptIgnoreArr) {
+		console.log(routerStr,routerStr.indexOf(item))
+		if(routerStr.indexOf(item)!=-1){
+			return true;
+			break;
+		}
+	}
+	return false;
+}
+
 //添加菜单+路由 
 /*开发企业，银行，法院，有房家庭*/
 function menuRouter(res, dwlb, typeArray, shzt) {
@@ -13,12 +26,9 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                         fn: () => {
                             if (shzt === '已审核') {
                                 console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
-                                if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
+                                if(routerInterceptIgnoreFn(sunItem.hddyymxh)){
                                                                         
-                                }else if(sunItem.hddyymxh.indexOf('list_history')!=-1){
-
-                                }
-                                else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                }else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                     if (sunItem.xtmc == '一体化') {
                                         sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                     }
@@ -227,12 +237,9 @@ function menuRouter3(res, typeArray, shzt) {
                     // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     fn: () => {
                         if (shzt === '已审核') {
-                            if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
-                            	
-                            }else if(sunItem.hddyymxh.indexOf('list_history')!=-1){
-
-                            }
-                            else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                            if(routerInterceptIgnoreFn(sunItem.hddyymxh)){
+                                                                    
+                            }else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
                                 if (sunItem.xtmc == '一体化') {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
                                 }
@@ -290,12 +297,9 @@ function userRouter(res, grlb, typeArray, shzt) {
                         if (shzt === '已审核') {
                             console.log(sunItem)
                             let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
-                            if(sunItem.hddyymxh.indexOf('list_zhx')!=-1){
-                            	
-                            }else if(sunItem.hddyymxh.indexOf('list_history')!=-1){
-
-                            }
-                            else if (sunItem.llywmc.indexOf('现房') != -1) {
+                            if(routerInterceptIgnoreFn(sunItem.hddyymxh)){
+                                                                    
+                            }else if (sunItem.llywmc.indexOf('现房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给开发企业授权`

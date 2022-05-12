@@ -19,15 +19,13 @@
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
-						<!-- <template>
-							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
-						</template>
 						<template>
+							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" req :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
 							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
-						</template> -->
+						</template>
 					</div>
 				</div>
 			</div>
@@ -113,6 +111,7 @@ export default {
 			nameExit,
 			jdrData:[{}],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			isStaff:this.$bit.isStaffFn(),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
 			paramId:null,
@@ -179,7 +178,7 @@ export default {
 				this.searchData.grqch = this.grInfo.grqch;
 				this.searchData.zjhm = this.grInfo.zjhm;
 				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-			}else{
+			}else if(this.isStaff!='是'){
 				this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
@@ -190,7 +189,13 @@ export default {
 			await this.headersFn();
 			await this.pageSetAreaShowFn();
 			await this.getYwdyFn(async ()=>{
-				await this.getListDataFn();
+				if(this.isStaff!='是'){
+					await this.getListDataFn();
+				}else{
+					this.listLoad = false;
+					this.isLoad = false;
+					await this.$loading.hide();
+				}
 				let timer = setTimeout(()=>{
 					clearTimeout(timer);
 					this.pageSetAreaHeightFn();
@@ -211,8 +216,19 @@ export default {
 					text2:'',
 				},
 				searchArea:{
-					show:false,
-					keywordArr:[]
+					show:this.isStaff=='是',
+					keywordArr:[
+						{
+							label:'全称',
+							value:'grqch',
+							type:'input'
+						},
+						{
+							label:'证件号码',
+							value:'zjhm',
+							type:'input'
+						}
+					]
 				},
 				switchArea:{
 					show:false
@@ -311,22 +327,11 @@ export default {
 		}, 
 		//获取列表数据
 		async getListDataFn(btnFn){
-			/* await this.$http.post('/getZhListByJsxmxh', { ...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
-				if(this.tablePageData.currPageNo==1){
-					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
-				}else{
-					this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-				}
-				this.listLoad = false;
-				this.isLoad = false;
-				await this.$loading.hide();
-			})	
-			 */
 			let url = '';
 			let getListData = {};
 			if(this.$route.query.ywxh){
 				url = '/getZhListByLoginUser';
-				getListData={grqch:this.grInfo.dwinfo.dwqch ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
+				getListData={...this.searchData,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
 			}else if(this.paramData){
 				url = '/getZhListByJsxmxh';
 				getListData={...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
@@ -362,7 +367,7 @@ export default {
 				await this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 					await this.$loading.hide();
 					await this.$message.success('业务生成成功!');
-					await this.$bit.router.push('/detail_bz', { ywbh: this.ywbh, ywxh: this.ywxh })
+					await this.$bit.router.push('/detail_bz', { ywbh: res1, ywxh: this.ywxh })
 				})
 			}else{
 				await this.$loading.hide();
