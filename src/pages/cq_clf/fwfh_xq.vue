@@ -28,7 +28,7 @@
                                 <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'   auto-grow label="联系电话" v-model='ycDataInfo.fh_lxdh'></bit-input>
                             </v-col>
                             <v-col v-if='this.ywdy.hddy.hdmc == "办结"' class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'   auto-grow label="经济适用房是否超标" v-model='ycDataInfo.fh_sfcb'></bit-input>
+                                <bit-select :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   auto-grow label="经济适用房是否超标" v-model='ycDataInfo.fh_sfcb'></bit-select>
                             </v-col>
                         </v-row>
                     </v-card-text>
