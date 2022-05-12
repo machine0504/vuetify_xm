@@ -94,8 +94,9 @@ export default {
                 this.isshow = this.showbank
                 this.bankArr = []
                 this.search = {
-                    yhmc:"",
+                    zhmc:"",
                     csdm:'',
+                    hbdm:'',
                 }
                 this.bankId = ''
             }
@@ -136,7 +137,7 @@ export default {
                 this.search.zhmc
                 this.$loading.show()
                 //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
-                this.$http.post('/pay/getLhhInfo',{...this.search,yhmc:this.search.zhmc}).then(res=>{
+                this.$http.post('/pay/getLhhInfo',{...this.search}).then(res=>{
                     res.forEach(item=>{
                         this.bankArr.push(item.YHMC)
                     })
