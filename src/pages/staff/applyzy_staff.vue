@@ -493,7 +493,15 @@ export default {
         let data = { ...this.paramData, ywxh: this.ywxh, ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } };
         let url;
         if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-          url = '/businesslpb/getHouseDetail';
+          if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+          	if(this.ywdy.hddy.hdczqllb=='抵押权'){
+          		url = '/zxyw/business/dyzx/info';
+          	}else{
+          		url = '/zxyw/business/house/info'; 
+          	}
+          }else{
+          	url = '/businesslpb/getHouseDetail'; 
+          }
         } else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
           if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
             url = '/zxyw/business/house/info';

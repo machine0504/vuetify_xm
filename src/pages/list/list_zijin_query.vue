@@ -1,6 +1,5 @@
 <template>
 	<div class='yewu-box'>
-	
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" >
@@ -12,7 +11,6 @@
 					</div>
 				</div>
 			</div>
-			
 		    <div class="result-area" ref="resultRef">
 			<v-data-table
 				class="bit-table-2"
@@ -47,9 +45,9 @@
                     <v-btn @click="goDetail(item)"    class="ml-1 l0"  color="primary" >
 					    详情
 					</v-btn>
-					<!-- <v-btn @click="clickshenqing(item)"    class="ml-1 l0"  color="primary" >
-					  
-					</v-btn> -->
+                    <v-btn v-if="(item.sjdzje  - item.ycxfkje)>0&&grInfo.dqdwlb=='住建/房管'" @click='applyTk(item)'   class="ml-1 l0"  color="primary" >
+					    发起退款
+					</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
@@ -138,7 +136,6 @@
                 { text: '超期天数', align: 'center', value: 'xcday' },
                 { text: '卖方联系人', align: 'center', value: 'zcfmc' },
                 { text: '买方联系人', align: 'center', value: 'zrfmc' },
-             
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'100px' }
             ],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -146,8 +143,6 @@
                 currPageNo : 1,
 				pageSize : 20,
             },
-
-           
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 
@@ -188,6 +183,7 @@
 			async searchFn(){
                  this.$http.post('/adiAllPost/clfzjjg-get-wjkxx',{a:'a'}).then(res=>{
                         this.listData = res.cqxx
+                        
                 })
 			},
             payinfo(item){
@@ -202,22 +198,26 @@
                     }
                 })
             },
-            clickshenqing(item){
-                let obj = item
-                if(this.grInfo.dwinfo.dwlb=='经纪企业'){
-                    this.shenqing(obj)
-                }
-                if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-                    this.$confirm(`是否注销业务编号为${item.ywbh}的房源委托业务`, 
-                    [{ text: '确认' ,onPress:()=>{
-                        this.shenqing(obj)
-                    }},
-                     { text: '取消' ,onPress:()=>{}}
-                    ]);
-                }
-            },
+         
 
-            
+            async applyTk(item){
+                this.$loading.show()
+                let tk = {
+                    ywxh:'800116',
+                    hd:{ywxlxh:'800115'}
+                }
+                let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
+                tk.jd_gr = zjjg.jd_gr
+                tk.yd_f = zjjg.yd_f
+                tk.yd_gr = zjjg.yd_gr
+                tk.zjr = zjjg.zjr
+                tk.zjjg = zjjg.zjjg
+                tk.yd_ql = zjjg.yd_ql
+                this.$api.saveData(tk).then(async res=>{
+                    this.$loading.show()
+                    this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800116'}})
+			    })
+            },
             goDetail(item){
                 this.$loading.show()
                 this.$router.push(`/detail_clf_zijin?ywbh=${item.zjjgywbh}&ywxh=${item.ywmcxh}`)

@@ -68,10 +68,19 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
-						楼盘表
-						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn>
+					<template v-if="item.llywmc&&item.llywmc.indexOf('测绘成果备案')!=-1">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="chcgzxFn(item)">
+							注销
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
+					<template v-else>
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
+							楼盘表
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
+					
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
@@ -236,7 +245,7 @@ export default {
 					tip:'',
 					btns:[
 						{
-							text:'申请',
+							text:'注销',
 							fn:async ()=>{
 								await this.applyFn();
 							}
@@ -275,6 +284,7 @@ export default {
 		headersFn(){
 			this.headers = [
 				{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },
+				{ text: '业务', align: 'center', value: 'sjywmc' },
 				{ text: '坐落', align: 'center', value: 'zl' },
 				{ text: '权利人', align: 'center', value: 'qlr' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' },
@@ -330,6 +340,9 @@ export default {
 			  if (this.ywdy.ywxl.length == 0) {
 			    this.ywdy.ywxl.push(this.ywdy.hddy);
 			  }
+				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1){
+					this.pageSetData.btnArea.show = false;
+				}
 			  if (callback) {
 			    callback();
 			  }
@@ -444,9 +457,36 @@ export default {
 			}
 			
 		},
+		//测绘成果备案注销 生成业务
+		async chcgzxFn(item){
+			await this.$loading.show();
+			await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res=>{
+				let postData = {
+					hd:{
+						zxyy:'',
+						ywxlxh:this.ywdy.ywxl[0].ywdyxh
+					},
+					jd_f:res.jd_f,
+					yd_f:res.yd_f,
+					jd_gr:res.jd_gr,
+					jd_ql:res.jd_ql,
+					yd_gr:res.yd_gr,
+					yd_ql:res.yd_ql,
+					ssywbh:item.ywbh
+				}
+				//生成业务
+				console.log('申请数据：',postData)	
+				await this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+					await this.$loading.hide();
+					await this.$message.success('业务生成成功!');
+					await this.goDetailFn({...this.ywdy.hddy,...{ywbh:res1}})
+				})
+				await this.$loading.hide();
+			})
+		},
 		//详情
 		async goDetailFn(item) {
-			if(item.llywmc.indexOf('测绘成果备案新建') != -1){
+			if(item.llywmc.indexOf('测绘成果备案') != -1){
 			  this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh,ywxh: this.ywxh });
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){

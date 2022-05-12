@@ -638,11 +638,11 @@ const modulesDataFn = async ( data, hddy ) => {
 			val.grlb = '承租方';
 			val.js = '承租方';
 		}
-		if ( val.qllb == '限制权' && val.grlb.indexOf( '代理' ) == -1&&val.grlb.indexOf('解除限制方')==-1&&val.js.indexOf('解除限制方')==-1 ) {
+		if ( val.qllb == '限制权' && val.grlb.indexOf( '代理' ) == -1&&val.grlb.indexOf('解除限制方')==-1&&(!val.js||(val.js&&val.js.indexOf('解除限制方')==-1)) ) {
 			val.grlb = '限制方';
 			val.js = '限制方';
 		}
-		if ( val.qllb == '限制权' && (val.grlb=='解除限制方'||val.js=='解除限制方') ) {
+		if ( val.qllb == '限制权' && (val.grlb=='解除限制方'||(val.js&&val.js=='解除限制方')) ) {
 			val.grlb = '解除限制方';
 			val.js = '解除限制方';
 		}
@@ -1417,7 +1417,7 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 				...data
 			} );
 		}
-		console.log( 1111 )
+		console.log( 1111,modulesData )
 		return modulesData;
 	}
 }

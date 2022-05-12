@@ -90,9 +90,7 @@
             
         </div>
         <div class='button-box'>
-            <!-- <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" color="darken-1"  @click='getDetailDataFn'>
-            图表预览
-          </v-btn> -->
+          
             <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='uploadNew' >
     		测绘新建			
     		</v-btn>
@@ -333,66 +331,10 @@ export default {
     },
     mounted(){
        
-    //    this.listData = this.$bit.housesGroupFn(res.lpb).dy;
-    //     this.danYuanHao = this.listData[this.danyuanIndex].dy;
-        
-        
-        // if( this.ywbht!==''&&this.ywbht!=undefined){
-        //     this.getDetailDataFn()
-        // }
+   
     },
     methods:{ 
-         getDetailDataFn() {
-             this.$loading.show()
-              this.listData= []
-              this.$api.queryDetailData({ ywbh: this.ywbht }).then(res=>{
-                let arr = res.jd_f.zhlist[0].hlist
-                let obj ={
-                    c:[]
-                }
-                let qsc = 10000
-                let data =[]
-                arr.forEach((item,index)=>{
-                    if(qsc == 10000){
-                         qsc = item.qsc
-                         data.push(item)
-                    }else if(item.qsc == qsc){
-                         data.push(item)
-                    } else {
-                        let objtt = {
-                            h:[]
-                        }
-                        data.forEach(item=>{
-                            objtt.h.push(item)
-                        })
-                        obj.c.push(objtt)
-                        qsc = item.qsc
-                        data = []
-                        data.push(item)
-                    }
-                   
-                })
-                let objttt = {
-                            h:[]
-                        }
-                        data.forEach(item=>{
-                            objttt.h.push(item)
-                        })
-                        obj.c.push(objttt)
-               
-               let objcc = {
-                   c:[]
-               }
-               for(let i=0;i<obj.c.length;i++){
-                   objcc.c.push(obj.c[obj.c.length-i-1])
-               }
-               this.listData.push(objcc)
-               this.ishow = true
-               this.btnTypeFn()
-               this.$loading.hide()
-            })
-        },
-       
+        
         dwQuery(v) {
                
 				this.autocompleteList = this.$http.post("/organization/query", {
