@@ -9,9 +9,9 @@
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
     >
-      <span style="margin-right: 8px">{{ grInfo.grqch }}</span>
+      <span style="margin-right: 8px;margin-left: 22px;">{{ grInfo.grqch }}</span>
       <span style="margin-right: 8px">|</span>
-      <span>{{ grInfo.dqdwlb == '有房家庭' ? '个人' : grInfo.dqdwlb=='住建/房管'?'交易中心':grInfo.dqdwlb }}</span>
+            <span style="margin-right: 22px;">{{ grInfo.dqdwlb == '有房家庭' ? '个人' : grInfo.dqdwlb=='住建/房管'?grInfo.dwinfo.dwqch.indexOf('交易中心')!=-1?'交易中心':'区住建委':grInfo.dqdwlb }}</span>
     </div>
     <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'">
       <v-row no-gutters>
@@ -22,14 +22,14 @@
               <v-card
                 v-for="(item, i) in typeArray"
                 :key="i"
-                style="border-radius: 10px;"
+                style="border-radius: 10px;box-shadow: 0px 1px 6px 1px rgba(0, 0, 0, 0.16);"
               >
                 <div class="cont_clf" :style="$bit.deviceType == 'Mobile'?'':'width:80%;margin-left:10%'">
                   <div class="group">
                     <div class="tag"></div>
                     <span class="text">{{ item.name }}</span>
                   </div>
-                   <v-row>
+                   <v-row style="padding:0 0 8px 0">
                     <template v-if="item.data.length > 0">
                       <v-col
                         :cols="cols"
@@ -51,7 +51,7 @@
                           "
                         >
                           <div>
-                            <v-img
+                            <v-img v-if="item1.src"
                               width="40"
                               height="40"
                               :src="item1.src"
@@ -88,6 +88,8 @@ import {
   userRouter,
   showMenu,
   menuNum,
+  addBlackCard,
+  getData
 } from './func_cq'
 export default {
   components: {},
@@ -181,6 +183,7 @@ export default {
     encapsulation(e) {
       let arrdata = this.typeArray
       this.typeArray = showMenu(this.typeArray, this.roles, e.dwinfo.dwlb)
+      this.typeArray = addBlackCard(this.typeArray)
       arrdata = spellRow(arrdata)
       let testdata = []
       testdata = menuNum(arrdata)
@@ -196,6 +199,7 @@ export default {
             xtmc: this.$xtmc,
           }).then((res) => {
             console.log(res)
+            getData()
             if (
               e.dwinfo.dwlb === '住建/房管' ||
               e.dwinfo.dwlb === '行政审批局' ||
@@ -281,8 +285,9 @@ export default {
   background-size: cover;
 }
 .content_name_dwlb {
-  width: 160px;
-  max-width: 200px;
+  // width: 160px;
+  max-width: 220px;
+  min-width: 160px;
   height: 30px;
   background: #c3dcfc;
   border-radius: 8px 8px 8px 8px;

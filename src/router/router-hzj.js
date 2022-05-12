@@ -171,31 +171,7 @@ export default [
 			auth: true
 		}
 	},
-	{
-		path: '/detail_xmgl',
-		name: 'detail_xmgl',
-		component: () => import('@/pages/detail/detail_xmgl'),
-		meta: {
-			
-			auth: true
-		}
-	},
-	{
-		path: '/list_xmgl',
-		name: 'list_xmgl',
-		component: ( ) => import( '@/pages/list/list_xmgl.vue' ),
-		meta: {
-			auth: true
-		}
-	},
-	{
-		path: '/list_dwgl',
-		name: 'list_dwgl',
-		component: ( ) => import( '@/pages/list/list_dwgl.vue' ),
-		meta: {
-			auth: true
-		}
-	},
+
 	{
 		path: '/detail_clf_fbyw',
 		name: 'detail_clf_fbyw',

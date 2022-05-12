@@ -395,6 +395,7 @@ export default {
                     this.showTabItem = true
                     if(this.qianZhangObj.status=='1'||this.qianZhangObj.status=='2'){
                         this.canEdit = false;
+                        this.showTabItem = false
                     }
                     if(this.ywdy.hddy.sjywmc.indexOf('项目管理')>=0){
                         this.canEdit = true;
@@ -407,7 +408,6 @@ export default {
                 
                 if((this.ywxh=='21417'||this.ywxh=='80038')&&(this.grInfo.dwinfo.dwlb=='住建/房管'||this.grInfo.dwinfo.dwlb=='房地产协会')&&this.$route.query.change){
                     this.canEdit = true;
-                    //this.showTabItem = true
                 }
 
                 if(this.ywdy.hddy.sjywmc=='价格会商变更'){
@@ -1460,6 +1460,11 @@ export default {
             })
             let validateTd = await this.$http.get('/validate/validate/land/contract?landId='+tdcrht)
             if(validateTd&&validateTd.length>0){
+                validateTd = validateTd.filter(item=>{
+                    return item!=this.ywbh
+                })
+            }
+            if(validateTd&&validateTd.length>0&&this.ywdy.hddy.sjywmc=='项目管理'){
                 this.$message.error('当前土地出让合同编号存在已申请的项目管理业务')
                 return false
             }
