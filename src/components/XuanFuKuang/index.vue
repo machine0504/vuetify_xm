@@ -97,7 +97,7 @@
                      <img   :src='showImgObj.zjlj' />
                 </div>
                 <div v-if="showimgOrPDF=='pdf'"   class='pdf-content'  >
-                   
+                   <div v-if='showzhezhao' class='zhezhao'></div>
                     <!-- <div class='pdfbox-item' ref='pdfbox_item' @mousedown.stop="movepddf" v-show='!showpdf' :id="`demo_${uuid}`"></div> -->
                     <!-- <pdf   :rotate="pdfxuanzhuanjiaodu"  v-for="i in numPages" :key="i+'pdf'"  :src="pdfurl" :page="i"></pdf> -->
                     <iframe :src="pdfurltest" width="100%" height="100%"></iframe>
@@ -165,7 +165,7 @@ export default {
             numPages:[],
             pdfurl:'',
             pdfurltest:'',
-           
+            showzhezhao:false,
         }
     },
     methods:{
@@ -189,7 +189,7 @@ export default {
         },
         //放大缩小盒子
         moreContent(e){
-            
+            this.showzhezhao = true
             let odiv = this.$refs.xuanfu
             let disX = e.clientX 
             let disY = e.clientY
@@ -217,6 +217,7 @@ export default {
                 
             }
             document.onmouseup = (e) => {
+                this.showzhezhao = false
                 document.onmousemove = null;
                 document.onmouseup = null;
             };
@@ -679,5 +680,13 @@ export default {
     .transform0{
          transform: rotate(0deg);
     }
-    
+.zhezhao{
+    z-index: 10000;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    opacity:0,
+}
 </style>

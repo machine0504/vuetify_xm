@@ -380,9 +380,6 @@
                     else{
                             this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
                     }
-                }else if (item.llywmc.indexOf('项目管理') != -1) {
-                    await this.$loading.hide()
-                    this.$bit.router.push('/detail_xmgl', { ywbh: item.ywbh, ywxh: item.hddyxh });
                 }else if (item.llywmc.indexOf('预售方案') != -1) {
                     await this.$loading.hide()
                     this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.hddyxh });

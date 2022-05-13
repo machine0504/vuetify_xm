@@ -45,9 +45,7 @@
                     <v-btn @click="goDetail(item)"    class="ml-1 l0"  color="primary" >
 					    详情
 					</v-btn>
-                    <v-btn v-if="(item.sjdzje  - item.ycxfkje)>0&&grInfo.dqdwlb=='住建/房管'" @click='applyTk(item)'   class="ml-1 l0"  color="primary" >
-					    发起退款
-					</v-btn>
+                   
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
@@ -203,19 +201,21 @@
             async applyTk(item){
                 this.$loading.show()
                 let tk = {
-                    ywxh:'800116',
-                    hd:{ywxlxh:'800115'}
+                    ywxh:'800150',
+                    hd:{ywxlxh:'800140'}
                 }
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
                 tk.jd_gr = zjjg.jd_gr
+                tk.jd_ql =zjjg.jd_ql
                 tk.yd_f = zjjg.yd_f
                 tk.yd_gr = zjjg.yd_gr
                 tk.zjr = zjjg.zjr
                 tk.zjjg = zjjg.zjjg
                 tk.yd_ql = zjjg.yd_ql
+                tk.ssywbh = item.ywbh
                 this.$api.saveData(tk).then(async res=>{
                     this.$loading.show()
-                    this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800116'}})
+                    this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800150'}})
 			    })
             },
             goDetail(item){

@@ -149,7 +149,7 @@
 			<!-- 解除限制方 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_gr'&&ywdy.hddy.hdczqllb == '限制权'&&versionType.indexOf('邢台')!=-1">
+					<template v-if="sort.module == 'jd_gr'&&ywdy.hddy.hdczqllb == '限制权'&&ywdy.hddy.llywmc.indexOf('注销')!=-1&&versionType.indexOf('邢台')!=-1">
 						<v-tab :href="`#tab_jcxzf_${index}`" :key="'index_jcxzf' + index" title="解除限制方">
 							<span>解除限制方</span>
 							<span class="bit-hidden">{{ initTabFn(`tab_jcxzf_${index}`) }}</span>
@@ -163,7 +163,7 @@
 			<!-- 解除限制权-->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_ql'&&ywdy.hddy.hdczqllb == '限制权'&&versionType.indexOf('邢台')!=-1">
+					<template v-if="sort.module == 'jd_ql'&&ywdy.hddy.hdczqllb == '限制权'&&ywdy.hddy.llywmc.indexOf('注销')!=-1&&versionType.indexOf('邢台')!=-1">
 						<v-tab :href="`#tab_jcxzq_${index}`" :key="'index_jcxzq' + index" title="解除限制权">
 							<span>解除限制权</span>
 							<span class="bit-hidden">{{ initTabFn(`tab_jcxzq_${index}`) }}</span>

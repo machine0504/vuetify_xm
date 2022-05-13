@@ -343,6 +343,9 @@ export default {
 					hunacundata.forEach(data=>{
 						data.ywbh = res
 						data.sm = '房源复核'
+						if(data.name=='fh_zl'){data.data=savedata.jd_f.zhlist[0].hlist[0].zl}
+						if(data.name=='fh_mj'){data.data=savedata.jd_f.zhlist[0].hlist[0].jzmj}
+						if(data.name=='fh_ghyt'){data.data=savedata.jd_f.zhlist[0].hlist[0].ghyt}
 					})
 					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
 					this.$loading.hide()
@@ -356,7 +359,7 @@ export default {
 	
 	    //缓存数据保存
 		huancun(item){
-			let key = ['fh_cqly','fh_scgfxz','fh_ywdy','fh_ywcf','fh_lxdh','fh_sfcb']
+			let key = ['fh_cqly','fh_scgfxz','fh_ywdy','fh_ywcf','fh_lxdh','fh_sfcb','fh_zl','fh_mj','fh_ghyt']
 			let huancunArr = []
 			key.forEach(key=>{
 				let obj = {
