@@ -27,6 +27,9 @@
                             <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
                                 <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'   auto-grow label="联系电话" v-model='ycDataInfo.fh_lxdh'></bit-input>
                             </v-col>
+                            <v-col v-if='this.ywdy.hddy.hdmc == "办结"' class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
+                                <bit-select :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"   auto-grow label="经济适用房是否超标" v-model='ycDataInfo.fh_sfcb'></bit-select>
+                            </v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
@@ -40,13 +43,13 @@
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="坐落" append-icon="mdi-magnify" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
+                                <bit-input disabled auto-grow label="坐落" append-icon="mdi-magnify" v-model='ycDataInfo.fh_zl'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
+                                <bit-input disabled auto-grow label="建筑面积" v-model='ycDataInfo.fh_mj'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
+                                <bit-input disabled auto-grow label="规划用途" v-model='ycDataInfo.fh_ghyt'></bit-input>
                             </v-col>
                         </v-row>
                     </v-card-text>
@@ -135,6 +138,10 @@ export default {
                 fh_ywdy:'',
                 fh_ywcf:'',
                 fh_lxdh:'',
+                fh_sfcb:'',
+                fh_zl:'',
+                fh_mj:'',
+                fh_ghyt:'',
             },
         }
     },

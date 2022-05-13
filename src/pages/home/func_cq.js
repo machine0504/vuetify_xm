@@ -445,9 +445,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格会商'){
                 company_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格会商')!=-1){
+                    if(m.name.indexOf('自律会商')!=-1){
                         company_arr[0].data[k]=v
-                        company_arr[0].data[k].name='价格会商'
+                        company_arr[0].data[k].name='自律会商'
                         company_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -456,9 +456,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格再会商'){
                 company_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格再会商')!=-1){
+                    if(m.name.indexOf('自律再会商')!=-1){
                         company_arr[0].data[k]=v
-                        company_arr[0].data[k].name='价格再会商'
+                        company_arr[0].data[k].name='自律再会商'
                         company_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -743,8 +743,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格会商-一审'){
                 zhuj_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格会商-一审')!=-1){
+                    if(m.name.indexOf('自律会商-一审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].name='自律会商-一审'
                         zhuj_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -753,8 +754,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格会商-二审'){
                 zhuj_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格会商-二审')!=-1){
+                    if(m.name.indexOf('自律会商-二审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].name='自律会商-二审'
                         zhuj_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -763,8 +765,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name.indexOf('价格会商-归档')!=-1){
                 zhuj_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格会商-归档')!=-1){
+                    if(m.name.indexOf('自律会商-归档')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].name='自律会商-归档'
                         zhuj_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -773,8 +776,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格再会商-一审'){
                 zhuj_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格再会商-一审')!=-1){
+                    if(m.name.indexOf('自律再会商-一审')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].name='自律再会商-一审'
                         zhuj_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -783,8 +787,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格再会商-归档'){
                 zhuj_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格再会商-归档')!=-1){
+                    if(m.name.indexOf('自律再会商-归档')!=-1){
                         zhuj_arr[0].data[k]=v
+                        zhuj_arr[0].data[k].name='自律再会商-归档'
                         zhuj_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -1058,8 +1063,9 @@ function showMenu( typeArray,roles,dwlb) {
         typeArray.forEach(v=>{
             if(v.name=='价格会商-二审'){
                 fdcxh_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格会商-二审')!=-1){
+                    if(m.name.indexOf('自律会商-二审')!=-1){
                         fdcxh_arr[0].data[k]=v
+                        fdcxh_arr[0].data[k].name='自律会商-二审'
                         fdcxh_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -1068,8 +1074,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格会商-归档'){
                 fdcxh_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格会商-归档')!=-1){
+                    if(m.name.indexOf('自律会商-归档')!=-1){
                         fdcxh_arr[0].data[k]=v
+                        fdcxh_arr[0].data[k].name='自律会商-归档'
                         fdcxh_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -1078,8 +1085,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格再会商-一审'){
                 fdcxh_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格再会商-一审')!=-1){
+                    if(m.name.indexOf('自律再会商-一审')!=-1){
                         fdcxh_arr[0].data[k]=v
+                        fdcxh_arr[0].data[k].name='自律再会商-一审'
                         fdcxh_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -1088,8 +1096,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name=='价格再会商-归档'){
                 fdcxh_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('价格再会商-归档')!=-1){
+                    if(m.name.indexOf('自律再会商-归档')!=-1){
                         fdcxh_arr[0].data[k]=v
+                        fdcxh_arr[0].data[k].name='自律再会商-归档'
                         fdcxh_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/自律会商.png")
                         })()
@@ -1261,7 +1270,7 @@ function getData(){
                     fn: () => { }
                 },
                 {
-                    name: '价格会商',
+                    name: '自律会商',
                     show:false,
                     src: (function () {
                         return require("../../assets/icon1.svg")
@@ -1269,7 +1278,7 @@ function getData(){
                     fn: () => { }
                 },
                 {
-                    name: '价格再会商',
+                    name: '自律再会商',
                     show:false,
                     src: (function () {
                         return require("../../assets/icon1.svg")
@@ -1432,7 +1441,15 @@ function getData(){
                         text:'知道了'
                     }])
                 }
-            }]
+            },
+            {
+                name: '添加单位',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },]
     },
     {
         name: '综合事项',
@@ -1614,7 +1631,7 @@ function getData(){
                 fn: () => { }
             },
             {
-                name: '价格会商-一审',
+                name: '自律会商-一审',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -1622,7 +1639,7 @@ function getData(){
                 fn: () => { }
             },
             {
-                name: '价格会商-二审',
+                name: '自律会商-二审',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -1630,7 +1647,7 @@ function getData(){
                 fn: () => { }
             },
             {
-                name: '价格会商-归档',
+                name: '自律会商-归档',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -1638,7 +1655,7 @@ function getData(){
                 fn: () => { }
             },
             {
-                name: '价格再会商-一审',
+                name: '自律再会商-一审',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -1646,7 +1663,7 @@ function getData(){
                 fn: () => {}
             },
             {
-                name: '价格再会商-归档',
+                name: '自律再会商-归档',
                 show:false,
                 src: (function () {
                     return require("../../assets/icon1.svg")
@@ -1978,7 +1995,7 @@ function getData(){
             name: '业务办理',
             data: [
                 {
-                    name: '价格会商-二审',
+                    name: '自律会商-二审',
                     show:false,
                     src: (function () {
                         return require("../../assets/icon1.svg")
@@ -1986,7 +2003,7 @@ function getData(){
                     fn: () => { }
                 },
                 {
-                    name: '价格会商-归档',
+                    name: '自律会商-归档',
                     show:false,
                     src: (function () {
                         return require("../../assets/icon1.svg")
@@ -1994,7 +2011,7 @@ function getData(){
                     fn: () => { }
                 },
                 {
-                    name: '价格再会商-一审',
+                    name: '自律再会商-一审',
                     show:false,
                     src: (function () {
                         return require("../../assets/icon1.svg")
@@ -2002,7 +2019,7 @@ function getData(){
                     fn: () => { }
                 },
                 {
-                    name: '价格再会商-归档',
+                    name: '自律再会商-归档',
                     show:false,
                     src: (function () {
                         return require("../../assets/icon1.svg")

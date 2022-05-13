@@ -77,12 +77,10 @@ export default {
 		//初始化建设项目数据
 		zy_querybycjrdwmc_all('jsxm').then(res => {
 			if (res && res.rows && res.rows.length > 0) {
-				for (let i in res.rows){
-					res.rows[i].xh+=''
-				}
 				this.jsxmItems = res.rows
 			}
 		})
+		console.log(this.jsxmItems)
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zxh || this.paramObj.ywbh){
 			this.getZdAndYw()

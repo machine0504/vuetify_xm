@@ -134,6 +134,11 @@ export default {
           icon: "mdi-youtube-studio",
           to: "/user/setting",
         });
+        this.items.push({
+          text: "菜单设置",
+          icon: "mdi-folder",
+          to: "/user/menu",
+        })
       }
     } else {
       this.$router.push("/");

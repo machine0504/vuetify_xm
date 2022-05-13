@@ -19,8 +19,23 @@
 				<!-- 从无到有，首次保存前的状态，前端可以选择项目，一旦保存，项目不能编辑 -->
 				<!-- <bit-select required label="建设项目" v-model="zh1.jsxmxh"  :items="jsxmItems" item-text="xmmc" item-value="xh" 
 				:disabled="!ifEdit" :rules="validateRules.NOEmpty"></bit-select> -->
-				<bit-autocomplete required label="建设项目" v-model="zh1.jsxmxh" select :items="jsxmItems"
-				 item-text="xmmc" item-value="xh" :rules="validateRules.NOEmpty" auto-grow :disabled="!ifEdit"></bit-autocomplete>
+				<!-- <div class="input-container" ref="inputRef"> -->
+					<v-autocomplete
+						no-data-text='暂无匹配数据'
+						ref="input"
+						class="bit-input-com bit-required input-container"
+						prefix="建设项目"
+					    v-model="zh1.jsxmxh"
+						:items="jsxmItems"
+						item-text="xmmc"
+						item-value="xh"
+						clearable
+						placeholder="请输入建设项目名称"
+						:rules="validateRules.NOEmpty" 
+						auto-grow 
+						:disabled="!ifEdit"></v-autocomplete>
+				<!-- </div> -->
+				
 			</v-col>
 			<!-- 所有权人新字段 -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -256,12 +271,12 @@
 				type: Boolean,
 				default: false
 			},
-			// jsxmItems: {
-			// 	type: Array,
-			// 	default: function() {
-			// 		return []
-			// 	}
-			// },
+			jsxmItems: {
+				type: Array,
+				default: function() {
+					return []
+				}
+			},
 			zdxhItems: {
 				type: Array,
 				default: function() {
@@ -309,6 +324,7 @@
 			if (this.grInfo.dqdwlb == '测绘企业' && this.isAdd) { //测绘企业时，默认测绘机构为自己
 				this.zh1.chdwmc = this.grInfo.dwinfo.dwqch;
 			}
+			console.log(this.jsxmItems)
 		},
 		methods: {
 			dwQuery(v) {
@@ -316,14 +332,16 @@
 					dwqch: v
 				})
 			},
-			jsxmItems(v) {
-				this.$http.post("/businesszy/jsxm/querybycjrdwmc", {
-					query: {
-						issfyx: "1",
-						xmmc: v,
-					}
-				})
-			},
+			// jsxmItems(v) {
+			// 	return this.$http.post("/businesszy/jsxm/querybycjrdwmc", {
+			// 		query: {
+			// 			issfyx: "1",
+			// 			xmmc: v,
+			// 		}
+			// 	}).then(res=>{
+			// 		return res.rows
+			// 	})
+			// },
 			kfdwQuery(v) {
 				return this.$http.post("businesszy/queryByDwlb", {
 					dwlb: '开发企业',
@@ -343,4 +361,9 @@
 	}
 </script>
 <style lang="scss" scoped>
+.input-container {
+	position: relative;
+	padding: 0;
+	margin-bottom: 2px;
+}
 </style>

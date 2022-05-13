@@ -140,7 +140,34 @@
 					</template>
 				</template>
 			</template>
-			
+			<!-- 解除限制方 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'jd_gr'&&ywdy.hddy.hdczqllb == '限制权'&&ywdy.hddy.llywmc.indexOf('注销')!=-1&&versionType.indexOf('邢台')!=-1">
+						<v-tab :href="`#tab_jcxzf_${index}`" :key="'index_jcxzf' + index" title="解除限制方">
+							<span>解除限制方</span>
+							<span class="bit-hidden">{{ initTabFn(`tab_jcxzf_${index}`) }}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_jcxzf_${index}`" :key="'index_jcxzf' + index">
+							<jcxzf :ref="`tab_jcxzf_${index}`" title="解除限制方" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jcxzf>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+			<!-- 解除限制权-->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-for="(sort, index) in pageConfig.sort">
+					<template v-if="sort.module == 'jd_ql'&&ywdy.hddy.hdczqllb == '限制权'&&ywdy.hddy.llywmc.indexOf('注销')!=-1&&versionType.indexOf('邢台')!=-1">
+						<v-tab :href="`#tab_jcxzq_${index}`" :key="'index_jcxzq' + index" title="解除限制权">
+							<span>解除限制权</span>
+							<span class="bit-hidden">{{ initTabFn(`tab_jcxzq_${index}`) }}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_jcxzq_${index}`" :key="'index_jcxzq' + index">
+							<jcxzq :ref="`tab_jcxzq_${index}`" title="解除限制权" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jcxzq>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
@@ -228,7 +255,9 @@
 <script>
 import hd2 from '@/components/modules/hd2.vue';
 import jdGr2 from '@/components/modules/jd-gr2.vue';
+import jcxzf from '@/components/modules/jcxzf.vue';
 import jdQl2 from '@/components/modules/jd-ql2.vue';
+import jcxzq from '@/components/modules/jcxzq.vue';
 import jdF2 from '@/components/modules/jd-f2.vue';
 import ydF2 from '@/components/modules/yd-f2.vue';
 import ydGr2 from '@/components/modules/yd-gr2.vue';
@@ -245,7 +274,7 @@ import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contr
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
+	components: { hd2,jdGr2,jcxzf,jdQl2,jcxzq,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
 	data() {
 		return {
 			tabArr:[],

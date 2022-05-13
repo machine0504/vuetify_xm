@@ -15,16 +15,21 @@
                         :items="csmd"
                         dense
                         chips
+                        @change="searchFn"
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="6" class="py-0">
-                    <bit-input
-                        v-model="search.yhmc"
+                    <v-autocomplete
+                        class='select_auto'
                         label='总行名称'
-                        @blur="searchFn"
-                        auto-grow 
-                    ></bit-input>
+                        v-model="search.zhmc"
+                        :items="zhmc" 
+                        dense
+                        chips
+                        @change="searchFn"
+                        no-data-text='搜索不到相关数据'
+                    ></v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="6" class="py-0">
                     <v-autocomplete
@@ -56,11 +61,14 @@ export default {
     data(){
         return {
             csmd:[],
+            zhmc:[],
+            zhmcArr:[],
             bankArr:['光大银行'],
             bankId:'',
             search:{
-                yhmc:"",
+                zhmc:"",
                 csdm:'',
+                hbdm:'',
             },
             isshow:false,
             
@@ -86,8 +94,9 @@ export default {
                 this.isshow = this.showbank
                 this.bankArr = []
                 this.search = {
-                    yhmc:"",
+                    zhmc:"",
                     csdm:'',
+                    hbdm:'',
                 }
                 this.bankId = ''
             }
@@ -101,29 +110,37 @@ export default {
     },
     mounted(){
         let csdmArr = JSON.parse(localStorage.getItem('tempSelectList')).csdm;
+        this.zhmcArr = JSON.parse(localStorage.getItem('tempSelectList')).hbdm; 
         csdmArr.forEach(item=>{
             this.csmd.push(item.dicvalue)
         })
+        this.zhmcArr.forEach(item=>{
+            this.zhmc.push(item.dickey)
+        })
+        
     },
     methods:{
         cancel(){
             this.isshow = false
         },
         searchFn(){
-            if(this.search.csdm==''||this.search.yhmc==''){
+            this.bankArr = []
+            if(this.search.csdm==''||this.search.csdm==undefined||this.search.zhmc==''||this.search.zhmc==undefined){
                 return false
             }
             try{
+                this.zhmcArr.forEach(item=>{
+                    if(item.dickey==this.search.zhmc){
+                        this.search.hbdm = item.dicvalue
+                    }
+                })
+                this.search.zhmc
                 this.$loading.show()
                 //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
-                this.$http.post('/pay/getLhhInfo',{...this.search,hbdm:'111'}).then(res=>{
+                this.$http.post('/pay/getLhhInfo',{...this.search}).then(res=>{
                     res.forEach(item=>{
                         this.bankArr.push(item.YHMC)
                     })
-                    this.bankArr.push('光大银行')
-                    this.bankArr.push('重庆农村商业江北支行')
-                    this.bankArr.push('建行深圳分行营业部')
-                     
                 })
             }catch(e){
                 this.bankArr.push('测试银行')
@@ -162,8 +179,8 @@ export default {
     color:none !important;
 
 }
-::v-deep .v-select__selections{
-    margin-left: 100px;
+::v-deep .v-label{
+     position: static !important;
 }
 ::v-deep .v-messages__message{
     text-align: left !important;
