@@ -274,6 +274,23 @@ export default {
 			this.pageData.currPageNo = 1;
 			await this.getListDataFn()
 		},
+		 //缓存数据保存
+		huancun(){
+			let key = ['fb_scjy','fb_thbi','fb_cqnx']
+			let huancunArr = []
+			key.forEach(key=>{
+				let obj = {
+					ywbh:'',
+					type:'房源发布',
+					name:key,
+					data:'',
+					id:'',
+					sm:"房源发布",
+				}
+				huancunArr.push(obj)
+			})
+			return huancunArr
+		},
 		//申请业务
 		async goApplyFn(item){
 			this.$loading.show()
@@ -333,6 +350,10 @@ export default {
                     data.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
                 }
                 this.$api.saveData(data).then(async res=>{
+					let hunacundata = this.huancun()
+					hunacundata.forEach(data=>{data.ywbh = res})
+					this.$loading.show()
+					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
 					this.$loading.show()
 					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
 				})
