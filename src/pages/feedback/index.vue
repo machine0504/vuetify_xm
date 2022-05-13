@@ -153,9 +153,11 @@ export default {
 @media screen and (max-width: 960px) {
   .ml {
     margin-left: 0 !important;
+    width: 100%;
   }
 }
 .ml {
   margin-left: 25%;
+  width: 100%;
 }
 </style>
