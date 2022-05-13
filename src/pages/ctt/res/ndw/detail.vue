@@ -78,9 +78,10 @@
 				flag:false
 			},
 			handle:"",
-
+			versionType: window.baseConfig.versionType,
 			filelist:[],
 			fujianshowbox:false,
+			
 		}),
 		created() {
 			this.$getTop()
@@ -97,7 +98,6 @@
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.dwxh || this.paramObj.ywbh){
 				this.getZdAndYw()
-				console.log('获取证件资料0===========',this.paramObj.ywbh);
 				this.getZjlbFn(this.paramObj.ywbh)
 			}else{
 				this.checkIfEdit()
@@ -117,21 +117,13 @@
 					this.$setAppBar("单位详情")
 				}
 			},
-			getZjlbFn(ywbh,callback) {
-				console.log('获取证件资料1===========',ywbh);
-				this.$loading.show();
-				this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
-					console.log('获取证件资料2===========',ywbh);
-					    //缓存一个文件数组
-						this.filelist = JSON.parse(JSON.stringify(res.total))
+			async getZjlbFn(ywbh) {
+				await this.$loading.show();
+				await this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
 						this.zjlbData = res.total;
-						
 						this.$loading.hide();
 						this.fileSort()
 						this.$forceUpdate();
-						if(callback){
-							callback()
-						}
 					}).catch(async err => {
 						this.$loading.hide();
 					});
@@ -361,6 +353,40 @@
 			},
 			
 			/**
+			 * 20220507重庆需求,对经纪机构和租赁企业的备案通过市租赁平台进行核验
+			 */
+			async validateZlxx() {
+				let  Zlvalidate = false;
+				let dwlb;
+				if(this.bussinfoItems[0].dwlb.indexOf("经纪")!=-1){
+					dwlb='02';
+				}else if(this.bussinfoItems[0].dwlb.indexOf("租赁")!=-1){
+					dwlb='01';
+				}else{
+					dwlb='99';
+				}
+				let sendzl_Post={
+					"DWQCH":this.bussinfoItems[0].dwqch,
+					"ZJHM":this.bussinfoItems[0].zjhm,
+					"DWLB":dwlb
+				}
+				await this.$http.post("/adiAllPost/rent-check-jjjgzzba", sendzl_Post).then(async res => {
+					if(res.ZZBAXX && res.ZZBAXX.length>0){
+							res.ZZBAXX.forEach( val => {
+								console.log('租赁接口返回信息',val);
+								if (val.ZT =='已备案') {
+									console.log('已备案');
+									Zlvalidate = true;
+								}
+							});
+						}
+					}).catch(async err => {
+						console.log("err");
+						await this.$loading.hide();
+					});
+				return  Zlvalidate;
+			},
+			/**
 			 * 20220214重庆需求,保存后提交并增加附件校验
 			 */
 			async shenpi(handle) {
@@ -370,10 +396,23 @@
 					this.$message.error('请先上传附件')
 					return false;
 				}else{
-					this.click_item.ywxh = this.ywxh;
-					this.click_item.ywbh = this.yw_obj.ywbh;
-					this.click_item.handle = handle;
-					this.dialog.flag = true;
+					if(this.versionType.indexOf('重庆') !== -1 && (this.bussinfoItems[0].dwlb=='租赁企业' || this.bussinfoItems[0].dwlb=='经纪企业')){
+						let zlbzBoolean = await this.validateZlxx();
+						if(!zlbzBoolean){
+							this.$message.error('请先到租赁平台核验备案信息')
+							return false;
+						}else{
+							this.click_item.ywxh = this.ywxh;
+							this.click_item.ywbh = this.yw_obj.ywbh;
+							this.click_item.handle = handle;
+							this.dialog.flag = true;
+						}
+					}else{
+						this.click_item.ywxh = this.ywxh;
+						this.click_item.ywbh = this.yw_obj.ywbh;
+						this.click_item.handle = handle;
+						this.dialog.flag = true;
+					}
 				}
 			},
 			async validatefile(){
