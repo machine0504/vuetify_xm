@@ -124,7 +124,7 @@
 				</v-dialog>
 			</v-app-bar>
 			<!-- 路由 -->
-			<v-content v-if="routerShow" style="width: 100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
+			<v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
 				<keep-alive><router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view></keep-alive>
 				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"  @dqbotval="bottomVal" :key="$route.fullPath"></router-view>
 			</v-content>
