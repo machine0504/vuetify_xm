@@ -799,4 +799,16 @@ export default [
 		name: 'business_statistics_jx',
 		component: () => import('@/pages/business_statistics/business_statistics_jx')
 	},
+	//2022-5-11 查档证明申请页面
+	{
+		path: '/file_search_apply',
+		name: 'file_search_apply',
+		component: () => import('@/pages/fileSearch/index')
+	},
+	//2022-5-11 查档证明列表页面
+	{
+		path: '/file_search_list',
+		name: 'file_search_list',
+		component: () => import('@/pages/fileSearch/list')
+	},
 ]

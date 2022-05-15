@@ -1,6 +1,6 @@
 <template>
   <div class="page-list pa-4">
-    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail()">
+    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail()" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1">
       新增
     </v-btn>
     <!-- 查询结果 -->

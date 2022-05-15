@@ -799,3 +799,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-pay-radio.v-input--radio-group.v-input--radio-group--row .v-radio{
 	margin: 3px 5px;
 }
+
+.theme--light.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled){
+	background-color: #fff;
+}
