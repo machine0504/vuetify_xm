@@ -565,7 +565,7 @@ export default {
         },
         //按钮判断
         btnTypeFn() {
-            if(this.ywdy.hddy.hdwzh == "首活动"){
+            if(this.ywdy.hddy.hdwzh == "首活动"&&this.data.hd.hdmc=='申请'){
                 if(this.ymms=='项目管理'||this.ymms=='单位管理'||this.ywdy.hddy.sjywmc=='价格会商变更'){
                 this.btnType = {
                 tip: "请确认以上信息,如实无误!",

@@ -397,7 +397,7 @@ export default {
                         if(!this.qianziobj.isFinish ){
                             this.btnType.btns.push({str: `上一步`,color: '#FF9652',
                                 fn:async ()=>{
-                                    this.$confirm('返回上一步将删除买卖双方电子签字数据,是否返回上一步',[
+                                    this.$confirm('返回上一步将删除电子签字数据,是否返回上一步',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
@@ -644,6 +644,7 @@ export default {
                             //生成监管子账号之后再发起签章签字任务
                             this.$loading.show()
                             await this.initYw()
+
                             if(!this.modulesData.zjjg.jgzzh||this.modulesData.zjjg.jgzzh==''){
                                 this.$confirm('未能成功生成监管子账号',[
                                     {text:'确定',onPress:async ()=>{

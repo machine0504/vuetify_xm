@@ -39,6 +39,12 @@
                 </template>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
+                    <v-btn @click="sendmessage(item)" disabled v-if='item.isSendMesg'    class="ml-1 l0"  color="primary" >
+					    已发送
+					</v-btn>
+                    <v-btn @click="sendmessage(item)" v-if='!item.isSendMesg&&item.chae<0'    class="ml-1 l0"  color="primary" >
+					    交款短信
+					</v-btn>
                     <v-btn @click="payinfo(item)"    class="ml-1 l0"  color="primary" >
 					    进出账流水
 					</v-btn>
@@ -108,11 +114,10 @@
 	
 	
 
-    
+    import axios from 'axios';
 	export default {
         name:'list_zijin_query',
 		components: {
-		
 		},
 		data(){
             return {
@@ -159,6 +164,20 @@
 
 		},
 		methods: {
+            async sendmessage(item){
+                this.$loading.show()
+                let ipdizhi  = ''
+                try{
+                    let ip = await axios.get('https://api.ipify.org/?format=json')
+                    ipdizhi = ip.data.ip
+                }catch(e){
+                    ipdizhi = '183.66.171.75'
+                }
+                this.$http.post('send/mesg/money/less',{phoneNumber:item.zcflxdh,ywbh:item.zjjgywbh,money:item.ycxfkje,smsCode:'',ip:ipdizhi}).then(res=>{
+                    this.$message.success('退款信息发送成功')
+                    this.searchFn()
+                })
+            },
             //搜索时点击的方法
             searchDataFn(){
 				
@@ -179,14 +198,17 @@
 			
             //初始化
 			async searchFn(){
-                 this.$http.post('/adiAllPost/clfzjjg-get-wjkxx',{a:'a'}).then(res=>{
-                        this.listData = res.cqxx
+                 this.$http.get('/query/ledger').then(res=>{
+                        this.listData = res
+                        this.listData.forEach(element => {
+                            element.chae =  element.sjdzje  - element.ycxfkje
+                        });
                         
                 })
 			},
             payinfo(item){
                 this.$loading.show();
-                this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh: item.zjjgywbh }).then(async res => {
+                this.$http.get('/pay/queryJyzjls').then(async res => {
                     if (res && res.ls && res.ls.length > 0) {
                         this.jyzjls = res.ls;
                         this.lsShow = true;
@@ -197,6 +219,8 @@
                 })
             },
          
+           
+
 
             async applyTk(item){
                 this.$loading.show()
