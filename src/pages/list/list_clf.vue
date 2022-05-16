@@ -461,7 +461,7 @@ export default {
         if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
           item.sfcjdyyw = '是';
         }
-        await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
+        //await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
           //抵押注销
           if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
             await this.createDYZXYWFn(item)
@@ -471,10 +471,14 @@ export default {
             if (this.$route.query.ywxlxh) {
               this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}` + (this.sjly ? ('&sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             } else {
+              if(window.baseConfig.versionType.indexOf('重庆')>=0){
+                this.createGRMM(item)
+                return false
+              }
               this.$bit.router.push('/applyzy_clf' + (this.sjly ? ('?sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             }
           }
-        })
+        //})
       } else {
         await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
       }
@@ -784,7 +788,31 @@ export default {
             await this.$loading.hide();
           });
       }
-    }
+    },
+    //个人发起直接生成业务
+    createGRMM(item){
+      this.$loading.show()
+      let val = item
+      let data = { ywxh: this.ywxh,houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc }}
+      this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res=>{
+        let indexModulesData = await this.$bit.modulesDataFn(res)
+        if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+          indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
+        }
+        indexModulesData.ywxh = this.ywxh;
+        if(this.sjly){
+          indexModulesData.hd.sjly =this.sjly;
+        }
+        indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;	
+        indexModulesData.sfcjdyyw = item.sfcjdyyw;
+        this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData)=>{
+          indexModulesData = resModulesData;
+          indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+          let ywbh = await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'')
+          this.$router.replace(`fwmm_xq?ywbh=${ywbh}&ywxh=${this.ywxh}`)
+        })
+      })
+    },
   }
 };
 </script>

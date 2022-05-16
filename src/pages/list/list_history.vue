@@ -357,8 +357,8 @@ export default {
 				}else if(item.llywmc.indexOf('资金监管付款')!=-1){
 					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('宗地更正') != -1||item.llywmc.indexOf('幢更正') != -1||item.llywmc.indexOf('项目更正') != -1){
-                            await this.$loading.hide()
-							this.$bit.router.push('/detail_gengzheng', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					await this.$loading.hide()
+					this.$bit.router.push('/detail_gengzheng', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}
 				else if (item.llywmc.indexOf('预售许可') != -1) {
 					if(item.sjywmc.indexOf('单位管理')!=-1){
@@ -420,7 +420,11 @@ export default {
 							if(item.sjywmc.indexOf('抵(抵押)') >0){
                                 this.$bit.router.push('/detail_diya', { ywbh: item.ywbh, ywxh: item.hddyxh });
 							}else{
-								this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+								if(this.versionType.indexOf('重庆')!=-1){
+									this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+								}else{
+									this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+								}
 							}
 						}else{
                             this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });

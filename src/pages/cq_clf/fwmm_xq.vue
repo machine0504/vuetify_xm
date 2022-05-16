@@ -48,7 +48,7 @@
             </div>
         </div>
         <!-- 业务详情预览状态 -->
-        <div v-if='!isEdit' :class="{'page-content-two':ywdy.hddy.hdwzh!='首活动'}" class='page-content' >
+        <div v-if="!isEdit" :class="{'page-content-two':ywdy.hddy.hdwzh!='首活动'}" class='page-content' >
             <v-tabs
                 ref="bitTabs"
                 v-model="tab"
@@ -116,7 +116,7 @@
                 <v-tab href="#tab_zjjg" key="tab_zjjg">
                     <span>资金监管</span>
                 </v-tab>
-                <v-tab-item :eager='false' value="tab_zjjg" key="tab_zjjg">
+                <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
                     <zjjg_clf  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></zjjg_clf>
                 </v-tab-item>
 
@@ -181,6 +181,20 @@ export default {
                
             })
         }else{
+            this.rightConfirmData = this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
+            this.rightConfirmData.items.forEach(gr=>{
+            if(gr.qllb=='所有权'){
+                if(gr.grqch==this.grInfo.grqch&&gr.zjhm==this.grInfo.zjhm){
+                    if(gr.qlrsfty=='同意'){
+                        this.loginUser = true
+                    }
+                }
+                if(gr.qlrsfty!='同意'){
+                    this.submitISshow = false
+                }
+            }
+            
+        })
             this.getHtFn(()=>{
                 this.btnTypeFn()
             })
@@ -217,7 +231,12 @@ export default {
             tab:null,
             isEdit:true,
 
-            //校验
+            //资金监管组件渲染方式
+            zjjgShow:false,
+            //不需要电子签名签章
+            rightConfirmData:{},
+            showsubmit:true,
+            loginUser:false,
         }
     },
     methods:{
@@ -269,11 +288,19 @@ export default {
         },
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+            //如果样式为展示状态  已经开始电子签章签字
+            if(!this.isEdit&&this.qzIsBegin.isExist){
+                if(this.modulesData.zjjg.jgzhmc&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
+                    this.zjjgShow = false
+                }else{
+                    this.zjjgShow = true
+                }
+            }
 			this.btnType = {backFn:'否',btns:[]}
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 //需要电子签名签章的流程
                 if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
-                    if(!this.qzIsBegin.isExist){
+                    if(!this.qzIsBegin.isExist||!this.needscan){
                         if(this.status=='1'){
                             this.btnType.btns.push({str: `下一步`,color: '#FF9652',
                             fn: async () => {
@@ -393,11 +420,52 @@ export default {
                                 }
                             })
                         }
+                        if(this.status=='5'){
+                            if(this.showsubmit){
+                                this.btnType.btns.push({str: `提交管理部门`,color: '#FF9652',
+                                    fn:async ()=>{
+                                        this.$loading.show()
+                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                            await this.$loading.hide();
+                                            await this.$message.success("提交成功!");
+                                            this.$bit.router.replace("/index");
+                                        })
+                                    }
+                                })
+                            }else{
+                                this.btnType.btns.push({str: `上一步`,color: '#FF9652',
+                                    fn:async ()=>{
+                                        this.$loading.show()
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)-1})
+                                        this.status = (parseInt( this.status) - 1)+''
+                                        this.infoCanEdit = true
+                                        this.qzIsBegin = {}
+                                        this.getHtFn(()=>{
+                                            this.isEdit = true
+                                            this.btnTypeFn()
+                                        })
+                                    }
+                                })
+                                this.btnType.btns.push({str: `邀请买卖双方扫码同意`,color: '#FF9652',
+                                    fn:()=>{
+                                        let shareConfig={
+                                            config1: `扫码确认买卖业务信息:`,
+                                            config2: '有待确认的信息',
+                                            config11: '业务编号:',
+                                            config22: this.ywbh,
+                                            config3: `请您确认信息是否无误`
+                                        }
+                                        this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                                    }
+                                })
+                        
+                            }
+                        }
                     }else{
                         if(!this.qianziobj.isFinish ){
                             this.btnType.btns.push({str: `上一步`,color: '#FF9652',
                                 fn:async ()=>{
-                                    this.$confirm('返回上一步将删除买卖双方电子签字数据,是否返回上一步',[
+                                    this.$confirm('返回上一步将删除电子签字数据,是否返回上一步',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
@@ -425,7 +493,7 @@ export default {
                                 }
                             })
                         }else{
-                             this.btnType.btns.push({str: `提交管理部门`,color: '#FF9652',
+                            this.btnType.btns.push({str: `提交管理部门`,color: '#FF9652',
                                 fn:async ()=>{
                                     this.$loading.show()
                                     await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
@@ -444,7 +512,7 @@ export default {
                 }
                 if(this.grInfo.dwinfo.dwlb=='有房家庭' &&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'){
                     if(!this.qzIsBegin.isExist){
-                        this.btnType.btns.push({str: `请等待经纪企业填写相关信息`,color: '#FF9652',fn:()=>{}})
+                        this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#FF9652',fn:()=>{}})
                     }else{
                         this.btnType.btns.push({str: `不同意`,color: '#FF9652',fn:()=>{
                             this.$confirm('不同意会导致其他业务参与人员的签字数据被清除',[
@@ -490,7 +558,7 @@ export default {
 			if(!this.infoCanEdit){
 				sfkbj = 0
 			}
-            if(this.qzIsBegin.isExist){
+            if(this.qzIsBegin.isExist||this.status==5){
                 sfkbj = 0
                 this.infoCanEdit = false
                 this.isEdit = false
@@ -530,8 +598,14 @@ export default {
 		},
         //开始一个新的签字任务
 		async BeginnewQianZi(callback){
+            if(!this.needscan){
+                if(callback){
+                    callback()
+                }
+                return false
+            }
                 this.$loading.show()
-                if(this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
+                if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
                     let zjjg = await this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh})
                     await this.$api.queryhtpage({ ywbh:zjjg.zjjgYwbh})
                 }
@@ -551,10 +625,10 @@ export default {
         },
         //下一步调用方法
         async saveinfo(callback){
-            if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
-                this.$message.error('请将合同填写完整')
-                return false
-            }
+            // if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
+            //     this.$message.error('请将合同填写完整')
+            //     return false
+            // }
             if(!this.$refs.zjjg_clf.validate()&&this.status==3){
                 this.$message.error('资金监管信息填写完整')
                 return false
@@ -617,6 +691,7 @@ export default {
 			
 		},
         //状态为4的情况需要单独起方法
+        //还需要判断是否需要电子签名签章
         StatusFourFn(){
             if(this.modulesData.zjjg.jgzhmc&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
                 if(this.needscan&&!this.qzIsBegin.isExist){
@@ -630,40 +705,57 @@ export default {
                     })
                 }
             }else{
-                this.$confirm('开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
-                    {text:'取消',onPress:()=>{}},
-                    {
-                        text:'确定',
-                        onPress: async ()=>{
-                            this.$loading.show()
-                            //生成资金监管业务编号
-                            let zjjg = await this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh})
-                            if(!zjjg.zjjgYwbh){
-                                await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
-                            }
-                            //生成监管子账号之后再发起签章签字任务
-                            this.$loading.show()
-                            await this.initYw()
-                            if(!this.modulesData.zjjg.jgzzh||this.modulesData.zjjg.jgzzh==''){
-                                this.$confirm('未能成功生成监管子账号',[
-                                    {text:'确定',onPress:async ()=>{
-                                        this.$bit.router.replace("/index");
-                                    }},
-                                ])
-                                return false
-                            }
-                            if(this.needscan){
-                                this.BeginnewQianZi(async ()=>{
-                                    this.getHtFn(async ()=>{
-                                        this.isEdit = false
-                                        this.btnTypeFn()
+                 //先判断是否选择了资金监管
+                if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg){
+                    this.$confirm(this.needscan?'开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？':'下一步将生成监管子账号,生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
+                        {text:'取消',onPress:()=>{}},
+                        {
+                            text:'确定',
+                            onPress: async ()=>{
+                                this.$loading.show()
+                                //生成资金监管业务编号
+                                let zjjg = await this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh})
+                                if(!zjjg.zjjgYwbh){
+                                    await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
+                                }
+                                //生成监管子账号之后再发起签章签字任务
+                                this.$loading.show()
+                                await this.initYw()
+
+                                if(!this.modulesData.zjjg.jgzzh||this.modulesData.zjjg.jgzzh==''){
+                                    this.$confirm('未能成功生成监管子账号',[
+                                        {text:'确定',onPress:async ()=>{
+                                            this.$bit.router.replace("/index");
+                                        }},
+                                    ])
+                                    return false
+                                }
+                                if(this.needscan){
+                                    this.BeginnewQianZi(async ()=>{
+                                        this.getHtFn(async ()=>{
+                                            this.$loading.show()
+                                            await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1})
+                                            this.status = (parseInt( this.status) + 1)+''
+                                            this.isEdit = false
+                                            this.btnTypeFn()
+                                        })
                                     })
-                                })
+                                }
                             }
-                           
-                        }
-                    },
-                ])
+                        },
+                    ])
+                }else{
+                    if(this.needscan){
+                        this.BeginnewQianZi(async ()=>{
+                            this.getHtFn(async ()=>{
+                                this.isEdit = false
+                                this.btnTypeFn()
+                            })
+                        })
+                    }
+                }
+               
+               
             }
         },
         //附件验证

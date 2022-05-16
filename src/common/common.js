@@ -1019,7 +1019,9 @@ const isStaffFn = ( modulesData, hddy ) => {
 	}
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 ) {
 		isStaffStr = '是'
-	} else if ( ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
+	}else if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公证' ) != -1){
+		isStaffStr = '是'
+	}else if ( ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
 		let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
 		if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
 			sjywmcArr.push('现房抵押');
@@ -2686,7 +2688,8 @@ const xszcFn = async ( data, hddy, callback ) => {
 //查询子账户
 const getXnzzh = async ( ywbh, hddy, callback ) => {
 	//重庆在存量房提交管理部门时 不获取监管资金子账号
-	if ( hddy.llywmc.indexOf( '存量房' ) != -1 && window.baseConfig.versionType.indexOf( '重庆' ) < 0&&window.baseConfig.versionType.indexOf( '北海' ) < 0 ) {
+	//20220514 除了盐城 其他地方不再调用
+	if ( hddy.llywmc.indexOf( '存量房' ) != -1 && (window.baseConfig.versionType.indexOf( '盐城' )!=-1)) {
 		Vue.prototype.$api.getXnzzh( {
 			ywbh: ywbh
 		} ).then( res => {
@@ -4159,7 +4162,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 //查询是否创建了资金监管业务： /clfzjjg/ checkZjjgByMmywbh post传买卖业务号{ywbh:XXX}
  const zjjgComFn = (modulesData, ywxh, ywbh, hddy)=>{
 	 return new Promise(async (resolve, reject)=>{
-		 let dqArr = ['重庆','北海'];
+		 let dqArr = ['重庆','北海','体验区'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){
 		 		 Vue.prototype.$loading.hide( )

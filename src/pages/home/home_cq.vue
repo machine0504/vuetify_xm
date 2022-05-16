@@ -9,9 +9,9 @@
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
     >
-      <span style="margin-right: 8px;margin-left: 22px;">{{ grInfo.grqch }}</span>
-      <span style="margin-right: 8px">|</span>
-            <span style="margin-right: 22px;">{{ grInfo.dqdwlb == '有房家庭' ? '个人' : grInfo.dqdwlb=='住建/房管'?grInfo.dwinfo.dwqch.indexOf('交易中心')!=-1?'交易中心':'区住建委':grInfo.dqdwlb }}</span>
+      <span class="grqch_span">{{ grInfo.grqch }}</span>
+      <span class="line_span">|</span>
+      <span class="dwqch_span">{{ grInfo.dqdwlb == '有房家庭' ? '个人' :grInfo.dwinfo.dwqch}}</span>
     </div>
     <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'">
       <v-row no-gutters>
@@ -286,19 +286,41 @@ export default {
 }
 .content_name_dwlb {
   // width: 160px;
-  max-width: 220px;
-  min-width: 160px;
-  height: 30px;
+  // max-width: 220px;
+  // min-width: 180px;
+  width: 185px;
+  height: auto;
   background: #c3dcfc;
   border-radius: 8px 8px 8px 8px;
-  text-align: center;
+  // text-align: center;
   z-index: 99;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5px;
   span {
-    font-size: 18px;
     font-family: PingFang SC-Regular, PingFang SC;
     font-weight: 400;
     color: #fff;
-    line-height: 30px;
+    height: auto;
+    text-align: center;
+    display: block;
+
+  }
+  .grqch_span{
+    font-size: 16px;
+    width: 35%;
+    overflow: hidden; /*自动隐藏文字*/
+    text-overflow: ellipsis; /*文字隐藏后添加省略号*/
+    white-space: nowrap; /*强制不换行*/
+  }
+  .line_span{
+    font-size: 18px;
+    margin: 0 6px;
+  }
+  .dwqch_span{
+    font-size: 14px;
+    width: 65%;
   }
 }
 .icon-text {

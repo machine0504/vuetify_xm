@@ -354,6 +354,7 @@ export default {
 			this.firstval='自愿接受资金监管'
 		}else{
 			if(!this.canEdit()){
+				this.time = 5
 				this.zjjgxz=false
 				this.firstval='自愿放弃资金监管'
 				this.dialog=true
@@ -428,17 +429,18 @@ export default {
 			})
 			try{
 				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+					this.loading_seller=true
 					if(res.data.type=='success'){
 						this.selle_ruler = true
-						this.loading_seller=true
 						if(res.data.data.state!='1'){
                             this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
 								{text:'确定',onPress:async ()=>{}},
 							])
 						}
 					}else{
-						this.Buyers_ruler = false
+						this.selle_ruler = false
 					}
+					console.log(this.selle_ruler)
 					this.$refs.form_zjjg.validate()
 				})
 			}catch(e){
@@ -469,9 +471,9 @@ export default {
 			})
 			try{
 				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+					this.loding_Buyers = true
 					if(res.data.type=='success'){
                         this.Buyers_ruler = true
-						this.loding_Buyers = true
 						if(res.data.data.state!='1'){
                             this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
 								{text:'确定',onPress:async ()=>{}},

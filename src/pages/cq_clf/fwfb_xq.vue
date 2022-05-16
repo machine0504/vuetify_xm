@@ -87,6 +87,12 @@
             </div>
             <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1">
                 <div class="bit-title">
+                    <bit-title title="房源核验码"></bit-title>
+                </div>
+                <div  >
+                    FYHY{{ywbh}}
+                </div>
+                <div class="bit-title">
                     <bit-title title="房源核验二维码(微信)"></bit-title>
                 </div>
                 <div  ref ='qrCodeUrl' class='id-box'>
