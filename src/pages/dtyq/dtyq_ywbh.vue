@@ -1302,7 +1302,7 @@ export default {
                         uintName = item.dwqch
                     }
                 })
-                this.$http.post('/file/file/relate/adjuncts',{uintName:uintName,ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
+                this.$http.post('/file/file/relate/adjuncts',{jsxmxh:this.data.jd_f.zhlist[0].jsxmxh,uintName:uintName,ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
                     this.xiangguanfujian = res.data
                     if (callback) {
                         callback();
