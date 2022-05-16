@@ -6,7 +6,7 @@
     <!-- 查询结果 -->
     <template>
       <div class="result-div mt-4 mt-md-8 mt-lg-10">
-        <v-data-table class="bit-table" :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+        <v-data-table class="bit-table" :headers="headers" :items="listData" no-data-text="未查询到任何数据" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
           <template v-slot:item.wt="{ item }">
             <span>{{item.wt? item.wt.length>20? item.wt.slice(0,60)+'...':item.wt:''}}</span>
           </template>
