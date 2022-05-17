@@ -30,7 +30,7 @@
             <div v-show="status=='4'">
                 <bit-title v-if='this.qzIsBegin&&this.qzIsBegin.isExist'  :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'"></bit-title>
                 <bit-title v-else :title="'上传相关资料(当前步骤:4/总步骤:5)'"></bit-title>
-                <up-load :ywbh="ywbh"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
+                <up-load :ywbh="ywbh" :sfzupload='false' :data='modulesData'  :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
             </div>
             <!-- //预览合同信息 -->
             <div v-show="status=='5'">
@@ -99,7 +99,7 @@
                         <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
                             <span>{{ht.mc}}</span>
                         </v-tab>
-                        <v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <v-tab-item :eager='false' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
                             <template v-if="ht.lj.indexOf('editContractCol') != -1">
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
                             </template>
@@ -183,6 +183,7 @@ export default {
         }else{
         //根据权力人是否同意来判断流程
             this.rightConfirmData = await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
+            this.confirmData = this.$bit.confirmDataFn(this.rightConfirmData,this.modulesData,this.ywdy.hddy);
             this.rightConfirmData.items.forEach(gr=>{
                 if(gr.qllb=='所有权'){
                     if(gr.grqch==this.grInfo.grqch&&gr.zjhm==this.grInfo.zjhm){
@@ -240,6 +241,7 @@ export default {
             loginUser:false,
             grlb:'',
             sfyd:"",
+            confirmData:{},
         }
     },
     methods:{
@@ -404,7 +406,11 @@ export default {
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
                                     if(!fujianBoolean){
-                                        this.$message.error('附件未上传完成')
+                                        if(window.baseConfig.versionType.indexOf('连云港')>=0){
+                                            this.$message.error('请上传不动产权证、户口簿、婚姻证明、房产分户图、宗地图等附件资料')
+                                        }else{
+                                            this.$message.error('附件资料未上传完成')
+                                        }
                                         return false
                                     }
                                     let validateObj = {
@@ -479,7 +485,6 @@ export default {
                                         this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                     }
                                 })
-                        
                             }
                         }
                     }else{
@@ -588,7 +593,7 @@ export default {
                                                 this.btnTypeFn()
                                             })
                                         }},
-                                    ])
+                            ])
                         }})
                         this.btnType.btns.push({str: `前往电子签名`,color: '#FF9652',fn:()=>{
                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
@@ -688,10 +693,10 @@ export default {
         },
         //下一步调用方法
         async saveinfo(callback){
-            // if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
-            //     this.$message.error('请将合同填写完整')
-            //     return false
-            // }
+            if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
+                this.$message.error('请将合同填写完整')
+                return false
+            }
             if(!this.$refs.zjjg_clf.validate()&&this.status==3){
                 this.$message.error('资金监管信息填写完整')
                 return false
@@ -834,13 +839,24 @@ export default {
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{
-                let  fujianvalidate = true
-                     this.fileList.forEach(item=>{
+                if(window.baseConfig.versionType.indexOf('连云港')>=0){
+                    let  fujianvalidate = true
+                    this.fileList.forEach(item=>{
+                        if(item.uploadList.length<1&&(item.wjmc=='不动产权证'||item.wjmc=='户口簿'||item.wjmc=='房产分户图、宗地图')){
+                            fujianvalidate = false
+                        }
+                    })
+                    resolve(fujianvalidate)
+                }else{
+                    let  fujianvalidate = true
+                    this.fileList.forEach(item=>{
                         if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='现场照'&&item.wjmc!='居民身份证'){
                             fujianvalidate = false
                         }
                     })
-                resolve(fujianvalidate)
+                    resolve(fujianvalidate)
+                }
+                
             })
         },
         statusChange(str){
@@ -888,6 +904,8 @@ export default {
     overflow-y: scroll;
     overflow-x: hidden;
 }
-
-</style>>
+::v-deep .v-window-item{
+    height: 100%;
+}
+</style>
 

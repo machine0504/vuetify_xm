@@ -9,7 +9,7 @@
 			</div>
 			<v-card class="mb-6" v-for="(zhItem,i) in oldItems" :key="i">
 				<v-card-text>
-					<bit-res-zh1 :zh1="zhItem" :showJsxm="sjly"></bit-res-zh1>
+					<bit-res-zh1 :zh1="zhItem" :showJsxm="sjly" :jsxmItems="jsxmItems"></bit-res-zh1>
 				</v-card-text>
 			</v-card>
 		</template>

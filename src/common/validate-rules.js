@@ -129,7 +129,7 @@ export const mobileRules = [
 //邮政编码
 export const postcodeRules = [
 	v => !!v || '邮政编码不能为空',
-	v => /^[1-9][0-9]{5}$/.test( v ) || '邮政编码格式不正确'
+	v => /^[0-9]{6}$/.test( v ) || '邮政编码格式不正确'
 ]
 
 //登陆密码

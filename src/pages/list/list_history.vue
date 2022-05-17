@@ -423,9 +423,11 @@ export default {
 								}else{
 									this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 								}
-							}else{
+							}
+							if(item.sjywmc.indexOf('存量房买卖抵(买卖)')>=0||item.sjywmc.indexOf('存量房转移（买卖）')>=0){
 								this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
-								
+							}else{
+								this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 							}
 						}else{
                             this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
