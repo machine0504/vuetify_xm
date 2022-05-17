@@ -203,7 +203,11 @@ export default {
     isBuyer: {
       type: Boolean,
       default: false
-    }
+    },
+    isNewApply: {
+      type: Boolean,
+      default: false
+    },
   },
   components: {},
   data() {
@@ -214,6 +218,7 @@ export default {
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
+      
       water: {
         type: 'water',
         accountNo: '',
@@ -424,6 +429,10 @@ export default {
       })
     },
     canEdit() {
+      if (this.isNewApply) {
+        console.log('22222')
+        return true
+      }
       if (this.data.hd.type == 'revoke') {
         return false;
       } else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1 && this.data.hd.jfjfz && this.data.hd.jfjfz == '是') {
@@ -445,7 +454,7 @@ export default {
           } else {
             return false;
           }
-        } else {
+        }  else {
           return this.$bit.canEditYDFn(this.data, this.confirm);
         }
       }

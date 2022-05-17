@@ -4,7 +4,10 @@
         <div v-if='isEdit'  class='page-content'>
             <!-- //录入转入方 -->
             <div v-show="status=='1'">
+                <bit-title :title="titleStr">
+                </bit-title>
                 <clf_jd_xx ref='jd_xx' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></clf_jd_xx>
+                <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('连云港')>=0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
             </div>
             <!-- //录入买卖合同 -->
             <div class='page-content-box' v-show="status=='2'">
@@ -24,7 +27,7 @@
             <div v-show="status=='3'">
                 <bit-title :title="'录入资金监管信息(当前步骤:3/总步骤:5)'">
                 </bit-title>
-                 <zjjg_clf  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></zjjg_clf>
+                 <zjjg_clf  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
@@ -119,6 +122,13 @@
                 <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
                     <zjjg_clf  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></zjjg_clf>
                 </v-tab-item>
+                
+                <v-tab v-if="versionType.indexOf('连云港')>=0" href="#tab_gh" key="tab_gh">
+                    <span>水 电 气 有线电视</span>
+                </v-tab>
+                <v-tab-item :eager='zjjgShow' value="tab_gh" key="tab_gh">
+                    <gh2  notitle  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
+                </v-tab-item>
 
                 <v-tab href="#tab_fujian" key="tab_fujian">
                     <span>附件</span>
@@ -142,10 +152,12 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import upLoad from '@/components/uploads/zjdata';
+import gh2 from '@/components/modules/gh2.vue';
+import gh from '@/components/modules/gh.vue';
 export default {
     name:'fwmm_xq',
     components:{
-        btn,clf_jd_xx,zjjg_clf,htwh,htyl,htcol,upLoad,people_info,house_info
+        btn,clf_jd_xx,zjjg_clf,htwh,htyl,htcol,upLoad,people_info,house_info,gh2
     },
     provide() {
         return {
@@ -170,7 +182,12 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-
+        
+        if(this.versionType.indexOf('重庆')>=0){
+            this.titleStr = '录入买方信息(当前步骤:1/总步骤:5)'
+		}else{
+            this.titleStr = '录入相关信息(当前步骤:1/总步骤:5)'
+		}
         this.infoCanEdit = true
         //根据是否电子签名签章来判断流程
         if(this.needscan){
@@ -242,6 +259,8 @@ export default {
             grlb:'',
             sfyd:"",
             confirmData:{},
+
+            titleStr:'',
         }
     },
     methods:{
@@ -450,13 +469,17 @@ export default {
                         }
                         if(this.status=='5'){
                             if(this.showsubmit){
-                                this.btnType.btns.push({str: `提交管理部门`,color: '#FF9652',
+                                this.btnType.btns.push({str: this.ywdy.hddy.sjywmc.indexOf('抵')>=0?'提交,并开始抵押业务':'提交管理部门',color: '#FF9652',
                                     fn:async ()=>{
                                         this.$loading.show()
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             await this.$loading.hide();
-                                            await this.$message.success("提交成功!");
-                                            this.$bit.router.replace("/index");
+                                            if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+                                                await this.$confirm('提交成功,请买方继续完成抵押业务!',[{text:'知道了',onPress:async()=>{this.$bit.router.replace("/index")}}])
+                                            }else{
+                                                await this.$message.success("提交成功!");
+                                                this.$bit.router.replace("/index");
+                                            }
                                         })
                                     }
                                 })
