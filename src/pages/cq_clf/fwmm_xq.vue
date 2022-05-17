@@ -181,6 +181,7 @@ export default {
                
             })
         }else{
+        //根据权力人是否同意来判断流程
             this.rightConfirmData = await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
             this.rightConfirmData.items.forEach(gr=>{
                 if(gr.qllb=='所有权'){
@@ -299,8 +300,8 @@ export default {
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
             //如果样式为展示状态  已经开始电子签章签字
-            if(!this.isEdit&&(this.qzIsBegin.isExist||this.status==5)){
-                if(this.modulesData.zjjg.jgzhmc&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
+            if(!this.isEdit&&this.ywdy.hddy.hdwzh=='首活动'&&(this.qzIsBegin.isExist||this.status==5)){
+                if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
                     this.zjjgShow = false
                 }else{
                     this.zjjgShow = true
@@ -428,11 +429,15 @@ export default {
                                     if(this.needscan){
                                         this.StatusFourFn()
                                     }else{
-                                        await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-                                            await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb}).then(async res4=>{
-                                                this.StatusFourFn()
+                                        if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                                            await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                                await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb}).then(async res4=>{
+                                                    this.StatusFourFn()
+                                                })
                                             })
-                                        })
+                                        }else{
+                                            this.StatusFourFn()
+                                        }
                                     }
                                 }
                             })
@@ -540,15 +545,15 @@ export default {
                             this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#FF9652',fn:()=>{}})
                         }else{
                             if(!this.loginUser){
-                                this.btnType.btns.push({
-                                    str: `不同意`,color: '#FF9652',backFn:'否',fn: async () =>{
-                                        this.$loading.show()
-                                        await this.statusChange('reduce')
-                                        this.getHtFn(()=>{
-                                            this.btnTypeFn()
-                                        })
-                                    }
-                                })
+                                // this.btnType.btns.push({
+                                //     str: `不同意`,color: '#FF9652',backFn:'否',fn: async () =>{
+                                //         this.$loading.show()
+                                //         await this.statusChange('reduce')
+                                //         this.getHtFn(()=>{
+                                //             this.btnTypeFn()
+                                //         })
+                                //     }
+                                // })
                                 this.btnType.btns.push({
                                     str: `同意`,color: '#FF9652',backFn:'否',fn: async () =>{
                                         await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
