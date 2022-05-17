@@ -2,7 +2,7 @@ export default [{
   //个人中心
   path: '/user',
   name: 'user',
-  component: () => import('../pages/user/index'),
+  component: () => import('../pages/user/index')
 },
 {
   path: '/user/resetpassword',

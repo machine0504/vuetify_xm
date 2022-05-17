@@ -1,7 +1,7 @@
 <!-- 上传资料 -->
 <template>
   <div>
-                  <v-form  ref="form_upload" lazy-validation>
+  <v-form  ref="form_upload" lazy-validation>
     <div v-if="!uploadState || !uploadEdit">
       <div class="bit-title" v-if="!notitle">
         <bit-title title="附件资料">

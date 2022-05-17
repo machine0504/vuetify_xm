@@ -1,7 +1,7 @@
 <template>
   <div class="content_bg" style="position: relative">
     <div
-    ><v-img width="100%" height="240px" :src="topBannerImg"></v-img></div>
+    ><v-img width="100%" :height="$bit.deviceType == 'Mobile'?'240px':'300px'" :src="topBannerImg"></v-img></div>
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
