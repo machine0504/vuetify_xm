@@ -75,6 +75,25 @@
                 </v-row>
             </v-card-text>
         </v-card>
+
+        <div v-if="versionType.indexOf('重庆')<0" class="bit-title">
+            <bit-title :title="'成交价格'"></bit-title>
+        </div>
+        <v-card v-if="versionType.indexOf('重庆')<0" outlined>
+            <v-card-text class="pa-1 pb-3 pt-1">
+                <v-row class="pa-0 ma-0">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                    <bit-input 
+                        disabled
+                        auto-grow 
+                        :label="'成交价格'"  
+                        v-model="datainfo.yd_ql.syq[0].cjjg"
+                        suffix="元"
+                    ></bit-input>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+        </v-card>
     </div>
 </template>
 
@@ -89,6 +108,13 @@ export default {
 			}
 		},
     },
+    data() {
+		return {
+		
+			versionType:window.baseConfig.versionType,
+		
+		};
+	},
 }
 </script>
 
