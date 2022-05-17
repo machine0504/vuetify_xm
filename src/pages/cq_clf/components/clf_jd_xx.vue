@@ -4,7 +4,7 @@
 		<div class="modules-div"  >
 			<v-form ref="form_jd_xx" lazy-validation>
 				<div class="bit-title">
-					<bit-title :title="'录入买方信息(当前步骤:1/总步骤:5)'">
+					<bit-title :title="titleStr">
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
 							<template v-if="caneditinfo&&datainfo.jd_gr[0].ql_gyqk!='单独所有'">
@@ -204,7 +204,7 @@ export default {
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			allOpts:[],
 			grlbOpts:[],
-            
+            titleStr:'',
 			
 			dkfs:'',
 			gjjDwxx:{
@@ -223,6 +223,11 @@ export default {
 		};
 	},
 	async created() {
+		if(this.versionType.indexOf('重庆')>=0){
+            this.titleStr = '录入买方信息(当前步骤:1/总步骤:5)'
+		}else{
+            this.titleStr = '录入相关信息(当前步骤:1/总步骤:5)'
+		}
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
