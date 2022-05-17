@@ -81,6 +81,40 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <v-dialog
+      v-model="editDialog"
+      transition="dialog-bottom-transition"
+      max-width="600"
+    >
+      <v-card>
+        <v-card-text>
+          <v-form v-model="valid" lazy-validation ref="form">
+            <v-row>
+              <v-col cols="12">
+                <v-text-field
+                  prepend-icon="mdi-folder"
+                  placeholder="请输入分组名称"
+                  v-model="fzmc"
+                  :rules="rules"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12">
+                <v-text-field
+                  prepend-icon="mdi-format-list-numbered"
+                  placeholder="请输入分组展示顺序号"
+                  v-model="fzzssxh"
+                  :rules="rules"
+                ></v-text-field>
+              </v-col>
+            </v-row>
+          </v-form>
+        </v-card-text>
+        <v-card-actions class="justify-end">
+          <v-btn @click="addGroup" small color="success">确认</v-btn>
+          <v-btn @click="addDialog = false" small color="error">取消</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 <script>
@@ -91,6 +125,7 @@ export default {
       groupList: [],
       model: 0,
       addDialog: false,
+      editDialog:false,
       valid: true,
       fzmc: '',
       fzzssxh: '',
