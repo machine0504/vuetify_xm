@@ -4,6 +4,8 @@
         <div v-if='isEdit'  class='page-content'>
             <!-- //录入转入方 -->
             <div v-show="status=='1'">
+                <bit-title :title="titleStr">
+                </bit-title>
                 <clf_jd_xx ref='jd_xx' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></clf_jd_xx>
                 <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('连云港')>=0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
             </div>
@@ -180,7 +182,12 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-
+        
+        if(this.versionType.indexOf('重庆')>=0){
+            this.titleStr = '录入买方信息(当前步骤:1/总步骤:5)'
+		}else{
+            this.titleStr = '录入相关信息(当前步骤:1/总步骤:5)'
+		}
         this.infoCanEdit = true
         //根据是否电子签名签章来判断流程
         if(this.needscan){
@@ -252,6 +259,8 @@ export default {
             grlb:'',
             sfyd:"",
             confirmData:{},
+
+            titleStr:'',
         }
     },
     methods:{
