@@ -163,7 +163,7 @@ export default {
       drawer:false,
       panel:0,
       allData:[],
-      topBannerImg:require('../../assets/cq/home_pc.png'),
+      topBannerImg:require('../../assets/cq/home_pc.svg'),
     }
   },
   async created() {
@@ -182,7 +182,7 @@ export default {
       this.cols = 6
     }
     if(this.$bit.deviceType == 'Mobile'){
-      this.topBannerImg=require('../../assets/cq/home_mobile.png')
+      this.topBannerImg=require('../../assets/cq/home_mobile.svg')
     }
     this.$emit('dqbotval',0)
     //判断是否登录没有登录跳往登录页
@@ -337,18 +337,18 @@ export default {
   height: calc(100vh - 60px);
   background-color: #fff;
 }
-.content_img_pc {
-  background-image: url('../../assets/cq/home_pc.png');
-  width: 100%;
-  height: 240px;
-  background-size: cover;
-}
-.content_img_mobile {
-  background-image: url('../../assets/cq/home_mobile.png');
-  width: 100%;
-  height: 240px;
-  background-size: cover;
-}
+// .content_img_pc {
+//   background-image: url('../../assets/cq/home_pc.png');
+//   width: 100%;
+//   height: 240px;
+//   background-size: cover;
+// }
+// .content_img_mobile {
+//   background-image: url('../../assets/cq/home_mobile.png');
+//   width: 100%;
+//   height: 240px;
+//   background-size: cover;
+// }
 .content_name_dwlb {
   // width: 160px;
   // max-width: 220px;
