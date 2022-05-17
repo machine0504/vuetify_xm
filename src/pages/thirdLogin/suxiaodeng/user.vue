@@ -294,6 +294,7 @@ export default {
     };
   },
   async created() {
+    this.$bit.storage.setItem('isfromSxd', 0)
     this.$loading.show()
     if (!localStorage.getItem('isLogin')) {
       this.$confirm('请先填写登录信息', [{ text: '确定' }]);
@@ -420,7 +421,7 @@ export default {
         pushData = ['不动产登记资料查询', '预告预抵押合并登记', '预购商品房预告登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记'];
       }
       if (res.dqdwlb == '有房家庭') {
-        pushData = ['不动产登记资料查询', '有房无房查询', '未成年人不动产查询', '不动产证书状态查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记', '房屋抵押权首次登记'];
+        pushData = ['房屋抵押权首次登记', '不动产登记资料查询', '有房无房查询', '未成年人不动产查询', '不动产证书状态查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记'];
       }
       if (res.dqdwlb == '银行') {
         pushData = ['不动产登记资料查询', '抵押权注销登记', '预抵押注销登记'];
@@ -494,6 +495,7 @@ export default {
       if (item.text == '预约') {
         this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
       } else {
+        this.$bit.storage.setItem('isfromSxd', 1)
         this.$router.push({
           path: item.router,
           query: item.query

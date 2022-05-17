@@ -11,7 +11,7 @@
                     <v-autocomplete
                         class='select_auto'
                         label='开户行所在地:'
-                        v-model="search.csdm"
+                        v-model="search.csmc"
                         :items="csmd"
                         dense
                         chips
@@ -67,7 +67,7 @@ export default {
             bankId:'',
             search:{
                 zhmc:"",
-                csdm:'',
+                csmc:'',
                 hbdm:'',
             },
             isshow:false,
@@ -95,7 +95,7 @@ export default {
                 this.bankArr = []
                 this.search = {
                     zhmc:"",
-                    csdm:'',
+                    csmc:'',
                     hbdm:'',
                 }
                 this.bankId = ''
@@ -109,14 +109,19 @@ export default {
        
     },
     mounted(){
-        let csdmArr = JSON.parse(localStorage.getItem('tempSelectList')).csdm;
-        this.zhmcArr = JSON.parse(localStorage.getItem('tempSelectList')).hbdm; 
-        csdmArr.forEach(item=>{
-            this.csmd.push(item.dicvalue)
-        })
-        this.zhmcArr.forEach(item=>{
-            this.zhmc.push(item.dickey)
-        })
+        try{
+            let csdmArr = JSON.parse(localStorage.getItem('tempSelectList')).csdm;
+            this.zhmcArr = JSON.parse(localStorage.getItem('tempSelectList')).hbdm; 
+            csdmArr.forEach(item=>{
+                this.csmd.push(item.dicvalue)
+            })
+            this.zhmcArr.forEach(item=>{
+                this.zhmc.push(item.dickey)
+            })
+        }catch(e){
+            
+        }
+        
         
     },
     methods:{
@@ -125,7 +130,7 @@ export default {
         },
         searchFn(){
             this.bankArr = []
-            if(this.search.csdm==''||this.search.csdm==undefined||this.search.zhmc==''||this.search.zhmc==undefined){
+            if(this.search.csmc==''||this.search.csmc==undefined||this.search.zhmc==''||this.search.zhmc==undefined){
                 return false
             }
             try{
@@ -139,7 +144,7 @@ export default {
                 //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
                 this.$http.post('/pay/getLhhInfo',{...this.search}).then(res=>{
                     res.forEach(item=>{
-                        this.bankArr.push(item.YHMC)
+                        this.bankArr.push(item.yhmc)
                     })
                 })
             }catch(e){

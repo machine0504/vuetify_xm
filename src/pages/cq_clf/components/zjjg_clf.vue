@@ -46,7 +46,7 @@
                                             @blur="jgpd"
                                         ></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
 											label="监管账号户名" 
@@ -54,7 +54,7 @@
 											auto-grow
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
 											label="监管账号" 
@@ -62,7 +62,7 @@
 											auto-grow
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
 											label="监管账号余额" 
@@ -98,7 +98,7 @@
 											@change="ydChange"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -112,7 +112,7 @@
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -121,6 +121,17 @@
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="sellerRulers"
 											:loading='!loading_seller'
+											color="success"
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" v-else cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											:label="'卖方开卡银行'"  
+											v-model="datainfo.zjjg.ydzhxx.khyh"
+											:rules="formRules.NOEmpty"
 											color="success"
 										></bit-input>
 									</v-col>
@@ -154,7 +165,7 @@
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col @click="showbankdialogFn('buy')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('buy')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -166,6 +177,18 @@
 											color="success"
 											readonly
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+										>
+										</bit-input>
+									</v-col>
+									<v-col v-else  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											:label="'买方开卡银行'"
+											v-model="datainfo.zjjg.jdzhxx.khyh"
+											:rules="formRules.NOEmpty"
+											color="success"
 										>
 										</bit-input>
 									</v-col>
@@ -354,6 +377,7 @@ export default {
 			this.firstval='自愿接受资金监管'
 		}else{
 			if(!this.canEdit()){
+				this.time = 5
 				this.zjjgxz=false
 				this.firstval='自愿放弃资金监管'
 				this.dialog=true
@@ -428,17 +452,18 @@ export default {
 			})
 			try{
 				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+					this.loading_seller=true
 					if(res.data.type=='success'){
 						this.selle_ruler = true
-						this.loading_seller=true
 						if(res.data.data.state!='1'){
                             this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
 								{text:'确定',onPress:async ()=>{}},
 							])
 						}
 					}else{
-						this.Buyers_ruler = false
+						this.selle_ruler = false
 					}
+					console.log(this.selle_ruler)
 					this.$refs.form_zjjg.validate()
 				})
 			}catch(e){
@@ -469,9 +494,9 @@ export default {
 			})
 			try{
 				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+					this.loding_Buyers = true
 					if(res.data.type=='success'){
                         this.Buyers_ruler = true
-						this.loding_Buyers = true
 						if(res.data.data.state!='1'){
                             this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
 								{text:'确定',onPress:async ()=>{}},
