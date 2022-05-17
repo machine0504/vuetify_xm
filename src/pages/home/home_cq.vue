@@ -1,10 +1,7 @@
 <template>
   <div class="content_bg" style="position: relative">
     <div
-      :class="
-        $bit.deviceType == 'Mobile' ? 'content_img_mobile' : 'content_img_pc'
-      "
-    ></div>
+    ><v-img width="100%" height="240px" :src="topBannerImg"></v-img></div>
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
@@ -165,7 +162,8 @@ export default {
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       drawer:false,
       panel:0,
-      allData:[]
+      allData:[],
+      topBannerImg:require('../../assets/cq/home_pc.png'),
     }
   },
   async created() {
@@ -182,6 +180,9 @@ export default {
       this.cols = 6
     } else {
       this.cols = 6
+    }
+    if(this.$bit.deviceType == 'Mobile'){
+      this.topBannerImg=require('../../assets/cq/home_mobile.png')
     }
     this.$emit('dqbotval',0)
     //判断是否登录没有登录跳往登录页
