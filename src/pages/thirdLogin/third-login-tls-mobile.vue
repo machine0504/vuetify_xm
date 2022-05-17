@@ -19,6 +19,8 @@ export default {
 			//有token
 			if (queObj.token) {
 				let _wstToken = queObj.token;
+				//存入token到缓存中 以便人脸识别时候调用
+				localStorage.setItem('_wstToken',_wstToken)
 				this.token = _wstToken;
 				delete queObj.token;
 				//单点登录

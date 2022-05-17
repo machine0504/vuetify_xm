@@ -866,6 +866,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('存量房资金监管退款')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('资金监管-退款')!=-1){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='资金监管-退款'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/资金监管.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('单位新建-审核')!=-1){
                 zhuj_arr[2].data.forEach((m,k)=>{
                     if(m.name.indexOf('单位注册')!=-1){
@@ -1773,6 +1784,13 @@ function getData(){
                     text:'知道了'
                 }])
              }
+        },{
+            name: '资金监管-退款', 
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/资金监管.png")
+            })(), 
+            fn: () => {}
         }]
     },
     {
