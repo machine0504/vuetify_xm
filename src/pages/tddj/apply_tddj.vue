@@ -1,7 +1,7 @@
 <template>
     <div class="page" v-if='!isLoad'>
         <div  :class="{'page-content-two':ywdy.hddy.hdwzh!='首活动'}" class='page-content' >
-            <div class="bit-title">
+            <div @click='testsave' class="bit-title">
                 <bit-title :title="'录入权力人信息'">
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
@@ -102,7 +102,7 @@
                 <bit-title :title="'录入不动产信息'">
                 </bit-title>
             </div>
-            <div class="modules-content" :key="'index_jd_gr' + index">
+            <div v-if="datainfo&&datainfo.jd_f" class="modules-content" :key="'index_jd_gr' + index">
                 <v-card outlined>
                     <v-card-text class="pa-1 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
@@ -158,13 +158,26 @@ export default {
     name:'apply_tddj',
     data(){
         return {
-            isLoad:false,
+            isLoad:true,
             datainfo:{},
             caneditinfo:false,
             tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
         }
     },
+    async mounted(){
+        this.ywxh = this.$route.query.ywxh
+        this.ywdy = await this.getYwdy()
+        if (this.ywdy.ywxl.length == 0) {
+          this.ywdy.ywxl.push(this.ywdy.hddy);
+        }
+        this.isLoad = false
+
+    },
     methods:{
+        //获取业务定义数组
+		getYwdy(){
+			return this.$api.getYwdy({ ywmcxh: this.ywxh })
+		},
         //修改
 		canEdit(){
 			if(this.caneditinfo){
@@ -177,6 +190,7 @@ export default {
 			 this.$forceUpdate();
 		},
         addGrFn(){
+            let gr = {}
             this.datainfo.jd_gr.push({
                 qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
                 grlb:'受让方',
@@ -206,6 +220,21 @@ export default {
                 await this.$message.warning('至少需要一个权利人!');
             }	
 		},
+
+        testsave(){
+            let saveobj = {
+                ywxh:this.ywxh,
+                hd:{
+                    ywxlxh:this.ywdy.ywxl[0].ywdyxh
+                },
+                jd_f:{
+                    zddjdydm:'202020303030BB09876F'
+                },
+                jd_gr:[],
+                jd_ql:{},
+            }
+            this.$api.saveData(saveobj)
+        },
     },
 }
 </script>

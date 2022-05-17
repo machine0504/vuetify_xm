@@ -406,7 +406,11 @@ export default {
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
                                     if(!fujianBoolean){
-                                        this.$message.error('附件未上传完成')
+                                        if(window.baseConfig.versionType.indexOf('连云港')>=0){
+                                            this.$message.error('请上传不动产权证、户口簿、婚姻证明、房产分户图、宗地图等附件资料')
+                                        }else{
+                                            this.$message.error('附件资料未上传完成')
+                                        }
                                         return false
                                     }
                                     let validateObj = {
@@ -689,10 +693,10 @@ export default {
         },
         //下一步调用方法
         async saveinfo(callback){
-            // if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
-            //     this.$message.error('请将合同填写完整')
-            //     return false
-            // }
+            if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
+                this.$message.error('请将合同填写完整')
+                return false
+            }
             if(!this.$refs.zjjg_clf.validate()&&this.status==3){
                 this.$message.error('资金监管信息填写完整')
                 return false
@@ -835,13 +839,24 @@ export default {
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{
-                let  fujianvalidate = true
-                     this.fileList.forEach(item=>{
+                if(window.baseConfig.versionType.indexOf('连云港')>=0){
+                    let  fujianvalidate = true
+                    this.fileList.forEach(item=>{
+                        if(item.uploadList.length<1&&(item.wjmc=='不动产权证'||item.wjmc=='户口簿'||item.wjmc=='房产分户图、宗地图')){
+                            fujianvalidate = false
+                        }
+                    })
+                    resolve(fujianvalidate)
+                }else{
+                    let  fujianvalidate = true
+                    this.fileList.forEach(item=>{
                         if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='现场照'&&item.wjmc!='居民身份证'){
                             fujianvalidate = false
                         }
                     })
-                resolve(fujianvalidate)
+                    resolve(fujianvalidate)
+                }
+                
             })
         },
         statusChange(str){
