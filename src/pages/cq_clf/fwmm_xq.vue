@@ -30,7 +30,7 @@
             <div v-show="status=='4'">
                 <bit-title v-if='this.qzIsBegin&&this.qzIsBegin.isExist'  :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'"></bit-title>
                 <bit-title v-else :title="'上传相关资料(当前步骤:4/总步骤:5)'"></bit-title>
-                <up-load :ywbh="ywbh"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
+                <up-load :ywbh="ywbh" :data='modulesData'  :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
             </div>
             <!-- //预览合同信息 -->
             <div v-show="status=='5'">
@@ -99,7 +99,7 @@
                         <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
                             <span>{{ht.mc}}</span>
                         </v-tab>
-                        <v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <v-tab-item :eager='false' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
                             <template v-if="ht.lj.indexOf('editContractCol') != -1">
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
                             </template>
@@ -183,6 +183,7 @@ export default {
         }else{
         //根据权力人是否同意来判断流程
             this.rightConfirmData = await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
+            this.confirmData = this.$bit.confirmDataFn(this.rightConfirmData,this.modulesData,this.ywdy.hddy);
             this.rightConfirmData.items.forEach(gr=>{
                 if(gr.qllb=='所有权'){
                     if(gr.grqch==this.grInfo.grqch&&gr.zjhm==this.grInfo.zjhm){
@@ -240,6 +241,7 @@ export default {
             loginUser:false,
             grlb:'',
             sfyd:"",
+            confirmData:{},
         }
     },
     methods:{
@@ -479,7 +481,6 @@ export default {
                                         this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                     }
                                 })
-                        
                             }
                         }
                     }else{
@@ -588,7 +589,7 @@ export default {
                                                 this.btnTypeFn()
                                             })
                                         }},
-                                    ])
+                            ])
                         }})
                         this.btnType.btns.push({str: `前往电子签名`,color: '#FF9652',fn:()=>{
                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
@@ -888,6 +889,8 @@ export default {
     overflow-y: scroll;
     overflow-x: hidden;
 }
-
-</style>>
+::v-deep .v-window-item{
+    height: 100%;
+}
+</style>
 
