@@ -1,7 +1,7 @@
 <template>
   <v-container fluid style="padding:0">
     <header class="head">
-      <div class="head-box">
+      <div class="head-box" v-if="city.indexOf('邢台')==-1">
         <img :src="data.logo" />
         <div class="title-box">
           <p class="title-en">service platform</p>
@@ -23,7 +23,7 @@
         </div>
       </div>
     </section>
-    <div class="side-box">
+    <div class="side-box" v-if="city.indexOf('邢台')==-1">
       <div class="side-left">
         <img width="76" height="76" :src="selectType==1? data.codeApp:data.codeGzh" />
         <p>{{selectType==1?'扫码下载APP':'扫码关注公众号'}}</p>
@@ -35,32 +35,37 @@
       </div>
     </div>
     <footer class="foot">
-      <div class="f-flex">
+      <div class="f-flex" v-if="city.indexOf('邢台')==-1">
         <p>主管：{{data.cityName}}自然资源和规划局</p>
         <p>主办：{{data.cityName}}不动产登记中心</p>
       </div>
-      <div class="f-flex">
+      <div class="f-flex" v-if="city.indexOf('邢台')==-1">
         <p>备案号：<a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">{{data.beian}}</a></p>
         <p>联系地址：{{data.contactAddress}}</p>
       </div>
-      <div class="f-flex">
+      <div class="f-flex" v-if="city.indexOf('邢台')==-1">
         <p>技术支持：西安必特思维软件有限公司</p>
       </div>
     </footer>
   </v-container>
 </template>
 <script>
-import { BaoJi } from '../common.js'
+import { BaoJi, XingTai } from '../common.js'
 export default {
   data() {
     return {
       data: '',
       selectType: 1,
-      grInfo: JSON.parse(localStorage.getItem('_userinfo'))
+      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      city: window.baseConfig.versionType
     }
   },
   created() {
-    this.data = BaoJi
+    if (this.city.indexOf('宝鸡') != -1) {
+      this.data = BaoJi
+    } else if (this.city.indexOf('邢台') != -1) {
+      this.data = XingTai
+    }
   },
   methods: {
     changeType(type) {
