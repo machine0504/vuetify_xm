@@ -82,7 +82,6 @@
 						color: #1976d2;
 						margin-left:20px;
 					" 
-          v-if="isBaoJi||isXingTai"
           @click="goPlatformService">
           平台服务
         </a>
