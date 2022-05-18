@@ -10,9 +10,8 @@
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <span>上传资料</span>
     </v-col>
-    <!-- <up-load class="ml" :uploadAble="!disabled" :ywbh="ywbh" :imgdata="imgList" wjmc="身份证" wjxh="82002"></up-load> -->
     <template v-if="zjlbData.length>0">
-      <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled"></up-load>
+      <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled" :sfzupload="false"></up-load>
     </template>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="type == 1||type == 3">
       <span>查档结果</span>
