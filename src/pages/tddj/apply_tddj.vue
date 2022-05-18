@@ -238,7 +238,7 @@ export default {
         ]}
         this.isLoad = false
         this.caneditinfo = true
-
+        console.log('1111')
     },
     methods:{
         //获取业务定义数组
