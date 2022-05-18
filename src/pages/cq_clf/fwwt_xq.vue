@@ -186,7 +186,7 @@
 </template>
 
 <script>
-import axios from 'axios';
+
  import house_dialog from './components/house_dialog.vue'
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
@@ -406,7 +406,7 @@ export default {
                 //判断用户是否同意
                 if(this.acceptObj.yjnr=='2'){
                     if(this.grInfo.dqdwlb=='有房家庭'){
-                        this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#FF9652',fn:async()=>{}})
+                        this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#1976d2',fn:async()=>{}})
                     }
                     if(this.grInfo.dqdwlb=='经纪企业'){
                         this.canEdit = true
@@ -464,7 +464,7 @@ export default {
                         )
                         if(this.needscan){
                             if(this.qianZhangObj.status!='2'){
-                                this.btnType.btns.push({str: `请等待经纪企业签章完毕`,color: '#FF9652',fn:async()=>{}})
+                                this.btnType.btns.push({str: `请等待经纪企业签章完毕`,color: '#1976d2',fn:async()=>{}})
                             }else{
                                 
                                 this.btnType.btns.push(
@@ -505,27 +505,31 @@ export default {
                             )
                         }
                     }
-                    if(this.qianZhangObj.status=='0'){
-                        if(this.grInfo.dqdwlb=='经纪企业'){
-                            this.btnType.btns.push({str: `开始签章`,color: '#FF9652',fn:async()=>{
-                                    this.$loading.show()
-                                    this.newQianZhang()
-                                }}
-                            )   
-                        }
-                    }else if(this.qianZhangObj.status=='1'){
-                        this.btnType.btns.push({str: `请等待签章完毕`,color: '#FF9652',fn:async()=>{}})
-                    }else if(this.qianZhangObj.status=='2'){
-                        this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#FF9652',fn:async()=>{
-                            let shareConfig={
-                                config1: `扫码前往确认信息:`,
-                                config2: '有待签署的文件',
-                                config11: '业务编号:',
-                                config22: this.ywbh,
-                                config3: `请您确认签字信息是否无误`
+                    if(this.grInfo.dqdwlb=='经纪企业'){
+                        if(this.qianZhangObj.status=='0'){
+                            if(this.grInfo.dqdwlb=='经纪企业'){
+                                this.btnType.btns.push({str: `开始签章`,color: '#FF9652',fn:async()=>{
+                                        this.$loading.show()
+                                        this.newQianZhang()
+                                    }}
+                                )   
                             }
-                            this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
-                        }})
+                        }else if(this.qianZhangObj.status=='1'){
+                            this.btnType.btns.push({str: `请等待签章完毕`,color: '#FF9652',fn:async()=>{}})
+                        }else if(this.qianZhangObj.status=='2'){
+                            
+                            this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#FF9652',fn:async()=>{
+                                let shareConfig={
+                                    config1: `扫码前往确认信息:`,
+                                    config2: '有待签署的文件',
+                                    config11: '业务编号:',
+                                    config22: this.ywbh,
+                                    config3: `请您确认签字信息是否无误`
+                                }
+                                this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                            }})
+                            
+                        }
                     }
                 }
             }else{

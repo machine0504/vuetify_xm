@@ -18,7 +18,7 @@
                         <div class="modules-content" :key="'index_jd_gr' + index">
 							<v-card outlined>
                                 <div class="tool-btn-div" v-if="caneditinfo&&datainfo.jd_gr.length>1">
-                                    <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                    <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                                 </div>
                                 <v-card-text class="pa-1 pb-3 pt-1">
                                     <v-row class="pa-0 ma-0">
@@ -28,7 +28,7 @@
                                                 :required="canEdit()"
                                                 auto-grow 
                                                 :label="'权利人姓名(名称)'"  
-                                                v-model="gr.grqch"
+                                                v-model="gr.dwqch"
                                                 :rules="canEdit()?formRules.NOEmpty:[]"
                                             ></bit-input>
                                         </v-col>
@@ -163,9 +163,21 @@
                                     :disabled="!canEdit()" 
                                     :required="canEdit()"
                                     auto-grow 
-                                    :label="'土地使用期限'" 
-                                     :today="false" 
-                                     :rules="canEdit()?formRules.NOEmpty:[]"
+                                    :label="'土地使用权利起始期限'" 
+                                    :today="false" 
+                                    v-model='datainfo.jd_f.qsrq'
+                                    :rules="canEdit()?formRules.NOEmpty:[]"
+                                ></bit-date>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-date 
+                                    :disabled="!canEdit()" 
+                                    :required="canEdit()"
+                                    auto-grow 
+                                    :label="'土地使用权利结束期限'" 
+                                    :today="false" 
+                                    v-model='datainfo.jd_f.zzrq'
+                                    :rules="canEdit()?formRules.NOEmpty:[]"
                                 ></bit-date>
                             </v-col>
                         </v-row>
@@ -199,6 +211,7 @@ export default {
             caneditinfo:false,
             tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
             btnType:{},
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
         }
     },
     async mounted(){
@@ -208,7 +221,13 @@ export default {
         this.datainfo.hd = {
             ywxlxh:this.ywdy.ywxl.ywdyxh
         }
+        
         this.addGrFn()
+        if(this.grInfo.dwinfo.dwlb=='开发企业'){
+            this.datainfo.jd_gr[0].zjhm = this.grInfo.dwinfo.zjhm
+            this.datainfo.jd_gr[0].dwqch = this.grInfo.dwinfo.dwqch
+            this.datainfo.jd_gr[0].lxdh = this.grInfo.lxdh
+        }
         if (this.ywdy.ywxl.length == 0) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
@@ -257,16 +276,12 @@ export default {
             })
             this.datainfo.jd_ql.syq.push({})
 		},
-        async delGrFn(gr){
-			await this.$loading.show();
-            if(this.$bit.returnQLRLenFn(this.datainfo,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
-                
-                this.datainfo.jd_gr.splice(this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
-                await this.$loading.hide();
+        async delGrFn(index){
+			if(this.datainfo.jd_gr.length>1){
+                this.datainfo.jd_gr.splice(index,1)
             }else{
-                await this.$loading.hide();
-                await this.$message.warning('至少需要一个权利人!');
-            }	
+                this.$message.error('至少需要一个权利人')
+            }
 		},
         //生产按钮，以及页面样式大小生成
 	    savaDataFn(){

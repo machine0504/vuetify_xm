@@ -7,10 +7,10 @@
 							 item-text="dwqch" item-value="dwxh" clearable  auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="父级单位名称" v-model="dw.fjdwqch" disabled auto-grow></bit-input>				 
 		</v-col> -->
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" >
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-			<bit-select :noDefault='true' required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.xzqhItem"
+			<bit-select :noDefault='true' required label="行政区划"  readonly  v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.xzqhItem"
 			item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">

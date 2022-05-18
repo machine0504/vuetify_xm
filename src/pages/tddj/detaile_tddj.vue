@@ -254,16 +254,12 @@ export default {
             })
             
 		},
-        async delGrFn(gr){
-			await this.$loading.show();
-            if(this.$bit.returnQLRLenFn(this.datainfo,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
-                
-                this.datainfo.jd_gr.splice(this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
-                await this.$loading.hide();
+        async delGrFn(index){
+			if(this.datainfo.jd_gr.length>1){
+                this.datainfo.jd_gr.splice(index,1)
             }else{
-                await this.$loading.hide();
-                await this.$message.warning('至少需要一个权利人!');
-            }	
+                this.$message.error('至少需要一个权利人')
+            }
 		},
         //生产按钮，以及页面样式大小生成
 	    savaDataFn(callback){
