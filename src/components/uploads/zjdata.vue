@@ -637,6 +637,7 @@ export default {
       //中介操作
       if (
         this.confirm.isJJr == "是" ||
+         this.confirm.newmm == '是' ||
         this.grInfo.dqdwlb.indexOf("资规") != -1 ||
         this.grInfo.dqdwlb.indexOf("住建") != -1
       ) {

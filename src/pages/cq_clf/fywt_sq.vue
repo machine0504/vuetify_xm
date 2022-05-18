@@ -88,6 +88,9 @@ export default {
 				}
 		}
         this.$loading.show()
+        let reg = new RegExp('测试','g')
+        let chengshi = this.versionType.replace(reg,'') 
+        this.showstr = `${chengshi}市房屋买卖合同签订之日止`
         //获取ywdy
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh

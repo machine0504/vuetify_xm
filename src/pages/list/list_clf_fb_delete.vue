@@ -172,7 +172,8 @@
                         await this.$api.submitData({ywbh: res,yijian: '同意',ywxh: this.$route.query.ywxh})
                         this.$message.success('生成注销房源发布业务成功')
                     }else{
-                        this.$router.push({path:'/detail_clf_fb_delete',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+						this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                        this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
                     }
 					
 				})
