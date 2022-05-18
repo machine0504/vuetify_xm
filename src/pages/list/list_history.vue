@@ -389,9 +389,9 @@ export default {
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
 					this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else if (item.llywmc.indexOf('房源委托注销') != -1) {
-					this.$bit.router.push('/detail_clf_wt_delete', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}  else if (item.llywmc.indexOf('房源发布注销') != -1) {
-					this.$bit.router.push('/detail_clf_fb_delete', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} 
 				 else if (item.llywmc.indexOf('现售许可') != -1) {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });

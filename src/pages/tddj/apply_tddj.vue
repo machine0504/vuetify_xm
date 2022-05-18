@@ -1,7 +1,7 @@
 <template>
     <div class="page" v-if='!isLoad'>
         <div  :class="{'page-content-two':ywdy.hddy.hdwzh!='首活动'}" class='page-content' >
-            <div @click='testsave' class="bit-title">
+            <div  class="bit-title">
                 <bit-title :title="'录入权力人信息'">
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
@@ -11,12 +11,13 @@
                     </template>
                 </bit-title>
             </div>
+            <v-form ref="submitform" lazy-validation>
             <template v-if="datainfo&&datainfo.jd_gr&&datainfo.jd_gr.length > 0">
 				<template v-for="(gr, index) in datainfo.jd_gr">
                     <template v-if="gr.qllb == ywdy.hddy.hdczqllb&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
                         <div class="modules-content" :key="'index_jd_gr' + index">
 							<v-card outlined>
-                                <div class="tool-btn-div" v-if="caneditinfo&&jd_length>1">
+                                <div class="tool-btn-div" v-if="caneditinfo&&datainfo.jd_gr.length>1">
                                     <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                                 </div>
                                 <v-card-text class="pa-1 pb-3 pt-1">
@@ -26,7 +27,7 @@
                                                 :disabled="!canEdit()" 
                                                 :required="canEdit()"
                                                 auto-grow 
-                                                :label="'权力人姓名(名称)'"  
+                                                :label="'权利人姓名(名称)'"  
                                                 v-model="gr.grqch"
                                                 :rules="canEdit()?formRules.NOEmpty:[]"
                                             ></bit-input>
@@ -61,7 +62,7 @@
                                             required 
                                             auto-grow 
                                             label="共有情况" 
-                                            v-model="gr.ql_gyqk"
+                                            v-model="datainfo.jd_ql.syq[index].gyqk"
                                             :items="tempSelectList.gyqk"
                                             itemValue="dicvalue" 
                                             itemText="dickey"
@@ -76,7 +77,7 @@
                                                 required 
                                                 auto-grow 
                                                 label="共有份额"
-                                                v-model="gr.ql_gyfe"
+                                                v-model="datainfo.jd_ql.syq[index].gyfe"
                                                 suffix="%"
                                                 :rules="formRules.gyfeRules">
                                                 </bit-input>
@@ -102,7 +103,7 @@
                 <bit-title :title="'录入不动产信息'">
                 </bit-title>
             </div>
-            <div v-if="datainfo&&datainfo.jd_f" class="modules-content" :key="'index_jd_gr' + index">
+            <div v-if="datainfo&&datainfo.jd_f" class="modules-content" >
                 <v-card outlined>
                     <v-card-text class="pa-1 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
@@ -118,59 +119,106 @@
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input 
-                                    disabled 
+                                    :disabled="!canEdit()" 
+                                    :required="canEdit()"
                                     auto-grow 
                                     :label="'不动产单元号'"  
                                     v-model="datainfo.jd_f.zddjdydm"
+                                    :rules="canEdit()?formRules.NOEmpty:[]"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input 
-                                    disabled 
+                                    :disabled="!canEdit()" 
+                                    :required="canEdit()"
                                     auto-grow 
-                                    :label="'用途'"  
+                                    :label="'不动产权证书号'"  
+                                    v-model="datainfo.jd_f.zddjdydm"
+                                    :rules="canEdit()?formRules.NOEmpty:[]"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input 
-                                    disabled 
+                                    :disabled="!canEdit()" 
+                                    :required="canEdit()"
+                                    auto-grow 
+                                    :label="'用途'"
+                                    v-model="datainfo.jd_f.tdyt"
+                                    :rules="canEdit()?formRules.NOEmpty:[]"
+                                ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input 
+                                    :disabled="!canEdit()" 
+                                    :required="canEdit()"
                                     auto-grow 
                                     :label="'面积'"  
+                                    v-model="datainfo.jd_f.jzmj"
+                                    :rules="canEdit()?formRules.NOEmpty:[]"
+                                   
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input 
-                                    disabled 
+                                <bit-date 
+                                    :disabled="!canEdit()" 
+                                    :required="canEdit()"
                                     auto-grow 
-                                    :label="'土地使用期限'"  
-                                ></bit-input>
+                                    :label="'土地使用期限'" 
+                                     :today="false" 
+                                     :rules="canEdit()?formRules.NOEmpty:[]"
+                                ></bit-date>
                             </v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
             </div>
+            </v-form>
         </div>
+        <btn ref="btn"  :btnType="btnType"></btn>
+        
     </div>
 </template>
 
 <script>
+import btn from '@/components/modules/btn';
+import { formRules } from '@/common/validate-rules.js';
 export default {
     name:'apply_tddj',
+    components:{btn},
     data(){
         return {
             isLoad:true,
-            datainfo:{},
+            datainfo:{
+                jd_gr:[],
+                jd_f:{},
+                jd_ql:{
+                    syq:[]
+                }
+            },
+            formRules,
             caneditinfo:false,
             tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
+            btnType:{},
         }
     },
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywdy = await this.getYwdy()
+        this.datainfo.ywxh = this.ywxh
+        this.datainfo.hd = {
+            ywxlxh:this.ywdy.ywxl.ywdyxh
+        }
+        this.addGrFn()
         if (this.ywdy.ywxl.length == 0) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
+        this.btnType = {backFn:'否',btns:[
+            {str: `保存`,color: '#FF9652',fn:async()=>{
+                this.savaDataFn()
+            }}
+        ]}
         this.isLoad = false
+        this.caneditinfo = true
 
     },
     methods:{
@@ -195,7 +243,7 @@ export default {
                 qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
                 grlb:'受让方',
                 grqch: gr.grqch?gr.grqch:'',
-                zjlb: gr.zjlb?gr.zjlb:'居民身份证',
+                zjlb: gr.zjlb?gr.zjlb:'统一社会信用代码',
                 zjhm: gr.zjhm?gr.zjhm:'',
                 lxdh: gr.lxdh?gr.lxdh:'',
                 hj: gr.hj?gr.hj:'',
@@ -207,12 +255,12 @@ export default {
                 fzjg: gr.fzjg?gr.fzjg:'',
                 sfyx: '1'
             })
+            this.datainfo.jd_ql.syq.push({})
 		},
         async delGrFn(gr){
 			await this.$loading.show();
             if(this.$bit.returnQLRLenFn(this.datainfo,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
-                gr.sfyx = '0';
-                this.datainfo.zjr.splice(this.datainfo.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.datainfo.zjr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+                
                 this.datainfo.jd_gr.splice(this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
                 await this.$loading.hide();
             }else{
@@ -220,21 +268,22 @@ export default {
                 await this.$message.warning('至少需要一个权利人!');
             }	
 		},
-
-        testsave(){
-            let saveobj = {
-                ywxh:this.ywxh,
-                hd:{
-                    ywxlxh:this.ywdy.ywxl[0].ywdyxh
-                },
-                jd_f:{
-                    zddjdydm:'202020303030BB09876F'
-                },
-                jd_gr:[],
-                jd_ql:{},
+        //生产按钮，以及页面样式大小生成
+	    savaDataFn(){
+            if(this.datainfo.jd_gr.length<=0){
+                this.$message.error('至少需要一个转入方')
+                return false
             }
-            this.$api.saveData(saveobj)
+            if(!this.$refs.submitform.validate()){
+                this.$message.error('请将信息填写完整')
+                return false
+            }
+            this.$loading.show()
+            this.$api.saveData(this.datainfo).then(async res=>{
+                this.$router.push('/detaile_tddj',{ywbh:res,ywxh:this.ywxh})
+            })
         },
+      
     },
 }
 </script>
@@ -266,4 +315,23 @@ export default {
 ::v-deep .v-window-item{
     height: 100%;
 }
+.tool-btn-div{
+		width: 100%;
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		margin-bottom: -4px;
+		padding:2px 9px 0 ;
+	}
+	.del-btn {
+		position: relative;
+		min-width: initial !important;
+		padding: 0 !important;
+		margin-left: 5px;
+	}
+    .add-btn {
+		min-width: initial !important;
+		padding: 0 !important;
+		margin-right: 4px;
+	}
 </style>

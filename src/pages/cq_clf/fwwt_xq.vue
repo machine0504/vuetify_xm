@@ -209,6 +209,9 @@ export default {
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
         
+        let reg = new RegExp('测试','g')
+        let chengshi = this.versionType.replace(reg,'') 
+        this.showstr = `${chengshi}市房屋买卖合同签订之日止`
         
         this.getYcInfo()
         //获取回显信息
@@ -270,6 +273,10 @@ export default {
         },
         async init(){
             this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+            if(!(this.acceptObj&&this.acceptObj.yjnr)){
+                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:0})
+                this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+            }
             if(this.ywdy.hddy.hdwzh == '首活动'&&this.needscan){
                 this.newQianZi(()=>{
                     this.btnTypeFn()
@@ -438,14 +445,11 @@ export default {
                             str: `不同意`,
 							color: '#f54743',
                             fn:async()=>{
-                                let type = 'add'
-                                if(this.acceptObj&&this.acceptObj.yjnr=='0'){
-                                    type = 'modify'
-                                }
+                               
                                 let urltext = window.baseConfig.baseUrl
                                 let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
                                 axios.post(urlsend,{type:'fywt',ywbh:this.ywbh,message:'fywtno'}) 
-                                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:type,yjnr:'2'})
+                                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:'2'})
                                 this.$message.success('回退信息成功')
                                 this.isLoad = true
                                 this.init()
@@ -459,13 +463,9 @@ export default {
                                     //判断是否需要电子签名签字
                                     if(this.needscan){
                                         this.$loading.show()
-                                        let type = 'add'
-                                        if(this.acceptObj&&this.acceptObj.yjnr=='0'){
-                                            type = 'modify'
-                                        }
                                         //确定房主
                                         this.$bit.ywConfirm(this.$route.query.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'})
-                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:type,yjnr:'1'})
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:'1'})
                                          this.$loading.show()
                                         this.BeginnewQianZi(()=>{
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
