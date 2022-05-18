@@ -93,7 +93,7 @@ export default {
       }).then(async res => {
         datechart.setOption({
           title: {
-            text: '日期'
+            text: '业务统计(日期)'
           },
           tooltip: {
             trigger: 'axis'
@@ -180,7 +180,7 @@ export default {
       }).then(async res => {
         bmchart.setOption({
           title: {
-            text: '部门'
+            text: '业务统计(部门)'
           },
           tooltip: {
             trigger: 'axis'
@@ -267,7 +267,7 @@ export default {
       }).then(async res => {
         ywlbchart.setOption({
           title: {
-            text: '业务类别'
+            text: '业务统计(业务类别)'
           },
           tooltip: {
             trigger: 'axis'
@@ -354,7 +354,7 @@ export default {
       }).then(async res => {
         bdclbchart.setOption({
           title: {
-            text: '不动产类别'
+            text: '业务统计((不动产类别)'
           },
           tooltip: {
             trigger: 'axis'
@@ -441,7 +441,7 @@ export default {
       }).then(async res => {
         ytchart.setOption({
           title: {
-            text: '用途'
+            text: '业务统计(房屋用途)'
           },
           tooltip: {
             trigger: 'axis'

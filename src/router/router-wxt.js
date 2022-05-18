@@ -811,4 +811,22 @@ export default [
 		name: 'file_search_list',
 		component: () => import('@/pages/fileSearch/list')
 	},
+	//2022-5-18 房屋上市检测与预警页面
+	{
+		path: '/business_statistics_ssjc',
+		name: 'business_statistics_ssjc',
+		component: () => import('@/pages/business_statistics/business_statistics_ssjc')
+	},
+	//2022-5-18 房屋存量检测与预警页面
+	{
+		path: '/business_statistics_cljc',
+		name: 'business_statistics_cljc',
+		component: () => import('@/pages/business_statistics/business_statistics_cljc')
+	},
+	//2022-5-18 房屋供应变化趋势页面
+	{
+		path: '/business_statistics_gygx',
+		name: 'business_statistics_gygx',
+		component: () => import('@/pages/business_statistics/business_statistics_gygx')
+	},
 ]
