@@ -199,6 +199,19 @@
 					</v-card>
 				</div>
 			</template>
+			<template v-if="!zjjgxz && versionType.indexOf('连云港')!=-1">
+				<div class="modules-content">
+					<template v-if="htlj.indexOf('editContractCol') != -1">
+						<htcol :isComponent="true" :urlStr="htlj" ></htcol>
+					</template>
+					<template v-else-if="htlj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="htlj" ></htwh>
+					</template>
+					<template v-else>
+						<htyl :isComponent="true" :urlStr="htlj"></htyl>
+					</template>
+				</div>
+			</template>
 		</v-form>
 	<v-row justify="center">
     <v-dialog
@@ -272,8 +285,9 @@
 	</div>
 </template>
 <script>
-
-
+import  htcol  from '@/pages/ctt/ht/edit-contractcol';
+import  htwh  from '@/pages/ctt/ht/edit-contract';
+import  htyl from '@/pages/pdfView/pdfView.vue';
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import { http_no_response } from '../../../common/http';
@@ -281,7 +295,7 @@ import { http_no_response } from '../../../common/http';
 export default {
 	name: 'zjjg_clf',
 	components:{
-		bankselect
+		bankselect,htcol,htwh,htyl
 	},
 	props: {
 		datainfo: {
@@ -299,6 +313,18 @@ export default {
 			default: () => {
 				return {};
 			}
+		},
+		htwh: {
+		  type: Array,
+		  default: () => {
+		    return [];
+		  },
+		},
+		htyl: {
+		  type: Array,
+		  default: () => {
+		    return [];
+		  },
 		},
 		caneditinfo:{
 			type: Boolean,
@@ -327,7 +353,7 @@ export default {
 			// 9.26
 			zyzjjg:[{ text: '自愿接受资金监管', value: '自愿接受资金监管' }, { text: '自愿放弃资金监管', value: '自愿放弃资金监管' }],
 			firstval:'',
-			
+			htlj:'',
 			
 			dialog:false,
 			time:5,
@@ -362,7 +388,6 @@ export default {
 	},
 	async created() {
 		
-		
 	},
 	async mounted() {
 		if(this.$root.$children[0].$refs.externalDevices){
@@ -384,9 +409,24 @@ export default {
 				this.zjtg_jd_agree=true
 			}
 		}
-		
+		//接收父组件合同信息传参赋值
+		if(this.htwh){
+			for(let i = 0; this.htwh.length > i; i++){
+				if(this.htwh[i].mc.indexOf('放弃资管')!=-1){
+					this.htlj=this.htwh[i].lj;
+				}
+			}
+		}
+		if(this.htyl){
+			for(let i = 0; this.htyl.length > i; i++){
+				if(this.htyl[i].mc.indexOf('放弃资管')!=-1){
+					this.htlj=this.htyl[i].lj;
+				}
+			}
+		}
 		await this.ydDataFn();
 		await this.jdDataFn();
+
 	},
 	methods: {
 		changeInfo(){
@@ -616,7 +656,7 @@ export default {
 					return val;
 				}
 			})
-			console.log(this.jd_gr_data)
+			console.log('jd_gr_data=========',this.jd_gr_data)
 		},
 		yhChange(e){
 			if(e){

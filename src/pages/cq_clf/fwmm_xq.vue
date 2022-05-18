@@ -27,7 +27,7 @@
             <div v-show="status=='3'">
                 <bit-title :title="'录入资金监管信息(当前步骤:3/总步骤:5)'">
                 </bit-title>
-                 <zjjg_clf  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></zjjg_clf>
+                 <zjjg_clf  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
@@ -79,7 +79,7 @@
                 </v-tab-item>
 
                 <template v-for="(ht, index) in htwh">
-                    <template>
+                    <template v-if="ht.mc!='自愿放弃资管确认书'">
                         <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
                             <span>{{ht.mc}}</span>
                         </v-tab>
@@ -98,7 +98,7 @@
 				</template>
 
                 <template v-for="(ht, index) in htyl">
-                    <template >
+                    <template v-if="ht.mc!='自愿放弃资管确认书'">
                         <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
                             <span>{{ht.mc}}</span>
                         </v-tab>
@@ -120,7 +120,7 @@
                     <span>资金监管</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
-                    <zjjg_clf  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></zjjg_clf>
+                    <zjjg_clf  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
                 </v-tab-item>
                 
                 <v-tab v-if="versionType.indexOf('连云港')>=0" href="#tab_gh" key="tab_gh">
@@ -395,7 +395,16 @@ export default {
                         }
                         if(this.status=='2'||this.status=='3'){
                             if(this.status==3){
-                                this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:'0'})
+								let sfkbj=0;
+								console.log('判断合同============');
+								if(this.htwh && this.modulesData.hd.hdwzh=='首活动'){
+									for(let i = 0; this.htwh.length > i; i++){
+										if(this.htwh[i].mc.indexOf('放弃资管')!=-1){
+											sfkbj=1;
+										}
+									}
+								}
+                                this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:sfkbj})
                             }
                             this.btnType.btns.push({str: `上一步`,color: '#FF9652',
                                 fn:()=>{
