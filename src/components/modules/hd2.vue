@@ -318,7 +318,8 @@ export default {
 	    return [];
 	  } else {
 		if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
-		    if(this.data.yd_f.zhlist[0].hlist[0].zdxj){
+			//吴同20220517-004,规划用途”为“车库等”不需要进行85折的校验。
+		    if(this.data.yd_f.zhlist[0].hlist[0].zdxj && this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
 				if(this.versionType.indexOf('盐城')!=-1 ){
 					return [...this.formRules.moneyRules, ...this.formRules.zdxjJYbn(this.data.yd_ql.syq[0].cjjg,
 					this.data.yd_f.zhlist[0].hlist[0].nsdj,

@@ -2,9 +2,9 @@
   <div class="content">
     <div>
       <v-img
-        src="../../assets/cq/user_page_bg.svg"
+        :src="topImg"
         width="100%"
-        height="180px"
+        :height="$bit.deviceType == 'PC'?'200px':'180px'"
       ></v-img>
     </div>
     <div class="content_ren">
@@ -59,9 +59,13 @@ export default {
       fwversion: '',
       cordova: '',
       versionType: window.baseConfig.versionType,
+      topImg:require('../../assets/cq/user_page_bg.svg')
     }
   },
   created() {
+      if(this.$bit.deviceType == 'PC'){
+          this.topImg=require('../../assets/cq/user_page_bg_pc.svg')
+      }
     this.dwlb =
       this.grInfo.dqdwlb.indexOf('消费者') !== -1
         ? '游客'
@@ -123,9 +127,9 @@ export default {
       // }
     }
     //重庆移除返回首页按钮
-    // if(this.versionType.indexOf('重庆')!=-1){
-    //   this.items.shift()
-    // }
+    if(this.versionType.indexOf('重庆')!=-1){
+      this.items.shift()
+    }
     //超级管理员
     if (this.grInfo.grxh === 1) {
       this.items.push({

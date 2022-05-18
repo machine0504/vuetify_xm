@@ -557,6 +557,10 @@ export default {
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '已登将登';
 			let sfkbj = this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动' ? 1 : 0;
+			//莫可衡20220517-003,获取监管子账户后，合同的所有内容都不允许进行更改；
+			if(this.versionType.indexOf('北海')!=-1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh !=""){
+				sfkbj = 0;
+			}
 			await this.$api
 				.queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb, ydjd, sfkbj })
 				.then(async res => {
@@ -599,6 +603,10 @@ export default {
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '已登将登';
 			let sfkbj = this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动' && this.$route.query.type !== 'revoke' ? 1 : 0;
+			//莫可衡20220517-003,获取监管子账户后，合同的所有内容都不允许进行更改；
+			if(this.versionType.indexOf('北海')!=-1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh !=""){
+				sfkbj = 0;
+			}
 			await this.$api
 				.queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb, ydjd, sfkbj })
 				.then(async res => {
