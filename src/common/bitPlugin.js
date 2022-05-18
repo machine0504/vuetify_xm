@@ -219,30 +219,15 @@ const pluginsFn = (versionType) => {
 									Vue.prototype.$http.post('/wstRlsb/accessCheck',{
 										accessToken:res1.accessToken
 									}).then(res2=>{
-										res1.cameraImage = res1.facePhoto;
+										if(res1.facePhoto){
+											res1.cameraImage = res1.facePhoto;//res1.facePhoto需要再申请备案
+										}
 										res1.msg = '活体核验成功';
-										//9.18 人脸识别通过不通过调接口存取状态 张永胜
-										Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-											ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-											grqch:kycObj.grqch,
-											zjhm:kycObj.zjhm,
-											rzbd:1,//1是通过 0是不通过
-											cwyy:res1
-										}).then(res3=>{
-											resolve(res1)
-										})
+										resolve(res1)
 									})
 								},
 								fail: function () {
-									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-										ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-										grqch:kycObj.grqch,
-										zjhm:kycObj.zjhm,
-										rzbd:0,//1是通过 0是不通过
-										cwyy:'活体核验失败!'
-									}).then(res=>{
-										reject('活体核验失败!')
-									})
+									reject('活体核验失败!')
 								}
 							});
 						} else {

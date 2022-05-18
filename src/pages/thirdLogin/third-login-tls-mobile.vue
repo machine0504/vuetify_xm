@@ -66,7 +66,7 @@ export default {
 						}
 						
 					}
-					let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
+					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				}).catch(async err=>{});
@@ -106,7 +106,7 @@ export default {
 						}
 						
 					}
-					let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
+					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				} else {

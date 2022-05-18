@@ -4,7 +4,7 @@
       <v-btn color="success" small @click="addDialog = true">新增分组</v-btn>
     </div>
     <v-card class="mx-auto" v-if="groupList.length > 0">
-      <v-card-title class="text-h2">分组名称+展示顺序号</v-card-title>
+      <v-card-title class="text-h2">菜单分组名称+菜单分组展示顺序号</v-card-title>
       <v-list flat>
         <v-list-item-group v-model="model" color="#6595f4">
           <v-list-item v-for="(item, i) in groupList" :key="i">
@@ -20,9 +20,18 @@
             <v-chip
               small
               text-color="white"
+              color="#6595f4"
+              @click="selectMenu"
+              style="margin-right: 16px"
+            >
+              设置菜单
+            </v-chip>
+            <v-chip
+              small
+              text-color="white"
               color="orange"
               style="margin-right: 16px"
-              @click="editGroup(item.fzmc, item.zssxh, item.xh)"
+              @click="openEditDialog(item.fzmc, item.zssxh, item.xh)"
             >
               修改
             </v-chip>
@@ -34,14 +43,6 @@
               style="margin-right: 16px"
             >
               删除
-            </v-chip>
-            <v-chip
-              small
-              text-color="white"
-              color="#6595f4"
-              @click="selectMenu"
-            >
-              选择菜单
             </v-chip>
           </v-list-item>
         </v-list-item-group>
@@ -93,7 +94,7 @@
               <v-col cols="12">
                 <v-text-field
                   prepend-icon="mdi-folder"
-                  placeholder="请输入分组名称"
+                  placeholder="请编辑分组名称"
                   v-model="fzmc"
                   :rules="rules"
                 ></v-text-field>
@@ -101,7 +102,7 @@
               <v-col cols="12">
                 <v-text-field
                   prepend-icon="mdi-format-list-numbered"
-                  placeholder="请输入分组展示顺序号"
+                  placeholder="请编辑分组展示顺序号"
                   v-model="fzzssxh"
                   :rules="rules"
                 ></v-text-field>
@@ -110,8 +111,8 @@
           </v-form>
         </v-card-text>
         <v-card-actions class="justify-end">
-          <v-btn @click="addGroup" small color="success">确认</v-btn>
-          <v-btn @click="addDialog = false" small color="error">取消</v-btn>
+          <v-btn @click="editGroup" small color="success">确认</v-btn>
+          <v-btn @click="editDialog = false" small color="error">取消</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -125,59 +126,76 @@ export default {
       groupList: [],
       model: 0,
       addDialog: false,
-      editDialog:false,
+      editDialog: false,
       valid: true,
       fzmc: '',
       fzzssxh: '',
+      fzxh:'',
       rules: [(v) => !!v || '不能为空'],
     }
   },
   created() {
-    /*获取分组列表*/
-    this.$http.post('/ywdyfz/getList', {}).then((res) => {
-      console.log(res)
-      this.groupList = res
-    })
+    this.getGroupList()
   },
   methods: {
+    /*获取分组列表*/
+    async getGroupList() {
+      await this.$http.post('/ywdyfz/getList', {}).then((res) => {
+        console.log(res)
+        this.groupList = res
+      })
+    },
+    /*打开编辑对话框*/
+    openEditDialog(fzmc, zssxh, xh){
+        this.editDialog=true
+        this.fzmc=fzmc
+        this.fzzssxh=zssxh
+        this.fzxh=xh
+    },
     /*添加分组*/
-    addGroup() {
+    async addGroup() {
       if (this.$refs.form.validate()) {
-        this.$http
+        await this.$http
           .post('/ywdyfz/add', {
             fzmc: this.fzmc,
             zssxh: this.fzzssxh,
           })
-          .then((res) => {
+          .then(async (res) => {
             this.addDialog = false
-            console.log(res)
+            await this.getGroupList()
           })
       }
     },
     /*修改分组*/
-    editGroup(fzmc, zssxh, xh) {
-      this.$http
+    async editGroup() {
+      await this.$http
         .post('/ywdyfz/update', {
-          fzmc: fzmc,
-          zssxh: zssxh,
-          xh: xh,
+          fzmc: this.fzmc,
+          zssxh: this.fzzssxh,
+          xh: this.fzxh,
         })
-        .then((res) => {
-          console.log(res)
+        .then(async (res) => {
+          this.fzmc=''
+          this.fzzssxh=''
+          this.fzxh=''
+          this.editDialog=false
+          await this.getGroupList()
         })
     },
     /*删除分组*/
-    deleteGroup(xh) {
-      this.$http
+    async deleteGroup(xh) {
+      await this.$http
         .post('/ywdyfz/delete', {
           xh: xh,
         })
-        .then((res) => {
-          console.log(res)
+        .then(async (res) => {
+          await this.getGroupList()
         })
     },
     /*跳转设置菜单界面*/
-    selectMenu() {},
+    selectMenu() {
+        this.$router.push('/user/selectmenu')
+    },
   },
 }
 </script>

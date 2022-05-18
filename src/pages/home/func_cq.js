@@ -877,6 +877,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('房源复核')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('房源复核')!=-1){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='房源复核'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/房源复核.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('单位新建-审核')!=-1){
                 zhuj_arr[2].data.forEach((m,k)=>{
                     if(m.name.indexOf('单位注册')!=-1){
@@ -1753,15 +1764,11 @@ function getData(){
              }
         },{
             name: '房源复核', 
-            show:true,
+            show:false,
             src: (function () {
                 return require("../../assets/cq/房源复核.png")
             })(), 
-            fn: () => {
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
-             }
+            fn: () => {}
         },{
             name: '合同备案', 
             show:true,

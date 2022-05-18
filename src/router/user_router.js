@@ -66,6 +66,10 @@ export default [{
   name: 'menu',
   component: () => import('../pages/user/menu/index')
 },{
+  path: '/user/selectmenu',
+  name: 'myunit',
+  component: () => import('../pages/user/menu/selectmenu')
+},{
   path: '/user/changeunit',
   name: 'myunit',
   component: () => import('../pages/user/changeunit/index')
