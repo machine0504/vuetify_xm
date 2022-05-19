@@ -29,7 +29,7 @@
             搜索
           </v-btn>
         </div>
-				<div class="r" v-if="ywxlxh&&ywxlxh=='17819'">
+				<div class="r" v-if="ywxlxh&&(ywxlxh=='17819'||ywxlxh=='18283')">
 				  <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 				  <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 				  <bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
@@ -257,7 +257,7 @@ export default {
 						//20220517 判决将登发起 
 						//查询条件为原权利人之一姓名+证件号码+坐落（判断三个信息均与系统完全匹配）、判决书编号（目前只要求不为空，后期有共享接口再进行信息核验）
             if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
-							if(this.ywxlxh&&this.ywxlxh==='17819'){
+							if(this.ywxlxh&&(this.ywxlxh==='17819'||this.ywxlxh==='18283')){
 								this.searchData.grqch = '';
 								this.searchData.zjhm = '';
 								this.searchData.dqdwlb = '';
@@ -286,7 +286,7 @@ export default {
             } else {
               //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
               if (this.versionType.indexOf('重庆') < 0) {
-								if(this.ywxlxh&&this.ywxlxh==='17819'){
+								if(this.ywxlxh&&(this.ywxlxh==='17819'||this.ywxlxh==='18283')){
 									this.listLoad = false;
 									this.btnTypeFn();
 								}else{
@@ -408,7 +408,7 @@ export default {
     //搜索
     async searchFn() {
       await document.activeElement.blur();
-			if(this.ywxlxh&&this.ywxlxh==='17819'){
+			if(this.ywxlxh&&(this.ywxlxh==='17819'||this.ywxlxh==='18283')){
 				if (!this.searchData.grqch) {
 				  await this.$message.warning('请输入全称');
 				  return false;
@@ -513,7 +513,7 @@ export default {
         }
         //await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
           
-          if(this.ywxlxh&&this.ywxlxh==='17819'){
+          if(this.ywxlxh&&(this.ywxlxh==='17819'||this.ywxlxh==='18283')){
 						//判决
 						await this.createPJYWFn(item)
 					}else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
@@ -880,7 +880,7 @@ export default {
 				if(this.$route.query.ywxlxh){
 					indexModulesData.hd.ywxlxh = this.ywxlxh;
 					indexModulesData.hd.ywxlxhAbled = false;
-					if(this.ywxlxh=='17819'){
+					if((this.ywxlxh==='17819'||this.ywxlxh==='18283')){
 						indexModulesData.hd.pjsbh =  this.searchData.pjsbh;
 					}
 				}else{

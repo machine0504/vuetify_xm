@@ -117,6 +117,16 @@
 							></v-img>
 							<span class="icon-text banjian">我的不动产</span>
 						</v-col>
+						<!-- 法院判决 -->
+						<v-col :cols="cols" align="center" justify="center" md="2"  @click="$bit.router.push('/list_clf?ywxh=15991&ywxlxh=18283')" v-if="versionType.indexOf('铜陵') != -1&&grInfo.dwinfo &&(grInfo.dwinfo.dwlb=='有房家庭'||grInfo.dwinfo.dwlb=='有房单位')">
+							<v-img
+								width="40"
+								height="40"
+								src="../../assets/icon.png"
+								lazy-src="../../assets/loading.gif"
+							></v-img>
+							<span class="icon-text banjian">法院判决</span>
+						</v-col>
 						<!-- 查询图标 -->
 						<template v-if="$bitconfig.showES()">
 							<v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow" @click="eslist">
