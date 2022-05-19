@@ -380,5 +380,10 @@ export default [
 		name: 'third-login-cq-pc',
 		component: ( ) => import( '@/pages/thirdLogin/third-login-cq-pc.vue' ),
 	},
+	{
+		path: '/apply_tddj',
+		name: 'apply_tddj',
+		component: ( ) => import( '@/pages/tddj/apply_tddj.vue' ),
+	},
 	
 ] 

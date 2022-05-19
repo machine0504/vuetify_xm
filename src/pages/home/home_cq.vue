@@ -1,10 +1,7 @@
 <template>
   <div class="content_bg" style="position: relative">
     <div
-      :class="
-        $bit.deviceType == 'Mobile' ? 'content_img_mobile' : 'content_img_pc'
-      "
-    ></div>
+    ><v-img width="100%" :height="$bit.deviceType == 'Mobile'?'240px':'300px'" :src="topBannerImg"></v-img></div>
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
@@ -12,6 +9,9 @@
       <span class="grqch_span">{{ grInfo.grqch }}</span>
       <span class="line_span">|</span>
       <span class="dwqch_span">{{ grInfo.dqdwlb == '有房家庭' ? '个人' :grInfo.dwinfo.dwqch}}</span>
+    </div>
+    <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="drawer = !drawer">
+      <img src="../../assets/cq/more_icon.svg" alt="">
     </div>
     <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'">
       <v-row no-gutters>
@@ -75,6 +75,63 @@
       </v-row>
     </v-container>
     <div style="width:100%;height:85px"></div>
+    <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
+					<v-card>
+						<v-toolbar dark color="primary">
+						<v-btn icon dark @click="drawer = false">
+							<v-icon style="color: #fff;">mdi-close</v-icon>
+						</v-btn>
+						</v-toolbar>
+						<v-expansion-panels accordion focusable v-model="panel">
+							<v-expansion-panel
+								v-for="(item,i) in allData" :key="i">
+								<v-expansion-panel-header>{{item.name}}
+									<template v-slot:actions>
+										<v-icon color="primary">$expand</v-icon>
+									</template>
+								</v-expansion-panel-header>
+								<v-expansion-panel-content>
+									<v-expansion-panels focusable accordion v-if="item.data[0].data">
+									<v-expansion-panel
+										v-for="(item1,i) in item.data" :key="i">
+										<v-expansion-panel-header>{{item1.name}}
+											<template v-slot:actions>
+												<v-icon color="primary">$expand</v-icon>
+											</template>
+										</v-expansion-panel-header>
+										<v-expansion-panel-content>
+											<v-list rounded dense>
+											<v-list-item-group  color="primary">
+												<v-list-item v-for="(item2, i) in item1.data" :key="i" @click="()=>{drawer=false;item2.fn()}">
+												<v-list-item-icon>
+													<v-icon color="primary">mdi-home</v-icon>
+												</v-list-item-icon>
+												<v-list-item-content>
+													<v-list-item-title v-text="item2.name"></v-list-item-title>
+												</v-list-item-content>
+												</v-list-item>
+											</v-list-item-group>
+											</v-list>
+										</v-expansion-panel-content>
+									</v-expansion-panel>
+									</v-expansion-panels>
+									<v-list rounded dense v-else>
+									<v-list-item-group  color="primary">
+										<v-list-item v-for="(item1, i) in item.data" :key="i" @click="()=>{drawer=false;item1.fn()}">
+										<v-list-item-icon>
+											<v-icon color="primary">mdi-home</v-icon>
+										</v-list-item-icon>
+										<v-list-item-content>
+											<v-list-item-title v-text="item1.name"></v-list-item-title>
+										</v-list-item-content>
+										</v-list-item>
+									</v-list-item-group>
+									</v-list>
+								</v-expansion-panel-content>
+							</v-expansion-panel>
+						</v-expansion-panels>
+					</v-card>
+				</v-dialog>
   </div>
 </template>
 <script>
@@ -103,6 +160,10 @@ export default {
       //根据roleid 判断用户角色
       roles: null,
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      drawer:false,
+      panel:0,
+      allData:[],
+      topBannerImg:require('../../assets/cq/home_pc.svg'),
     }
   },
   async created() {
@@ -119,6 +180,9 @@ export default {
       this.cols = 6
     } else {
       this.cols = 6
+    }
+    if(this.$bit.deviceType == 'Mobile'){
+      this.topBannerImg=require('../../assets/cq/home_mobile.svg')
     }
     this.$emit('dqbotval',0)
     //判断是否登录没有登录跳往登录页
@@ -187,7 +251,8 @@ export default {
       arrdata = spellRow(arrdata)
       let testdata = []
       testdata = menuNum(arrdata)
-      this.$emit('homedata', testdata)
+      this.allData=testdata
+      // this.$emit('homedata', testdata)
     },
     //角色菜单
     async rolesData(e) {
@@ -272,18 +337,18 @@ export default {
   height: calc(100vh - 60px);
   background-color: #fff;
 }
-.content_img_pc {
-  background-image: url('../../assets/cq/home_pc.png');
-  width: 100%;
-  height: 240px;
-  background-size: cover;
-}
-.content_img_mobile {
-  background-image: url('../../assets/cq/home_mobile.png');
-  width: 100%;
-  height: 240px;
-  background-size: cover;
-}
+// .content_img_pc {
+//   background-image: url('../../assets/cq/home_pc.png');
+//   width: 100%;
+//   height: 240px;
+//   background-size: cover;
+// }
+// .content_img_mobile {
+//   background-image: url('../../assets/cq/home_mobile.png');
+//   width: 100%;
+//   height: 240px;
+//   background-size: cover;
+// }
 .content_name_dwlb {
   // width: 160px;
   // max-width: 220px;
@@ -305,7 +370,6 @@ export default {
     height: auto;
     text-align: center;
     display: block;
-
   }
   .grqch_span{
     font-size: 16px;

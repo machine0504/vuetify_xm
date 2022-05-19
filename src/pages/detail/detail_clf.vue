@@ -538,6 +538,10 @@ export default {
 				ydjd += '将登';
 			}
 			let sfkbj = this.$bit.canEditYDFn(this.modulesData,this.confirmData)?1:0;
+		    //莫可衡20220517-003,获取监管子账户后，合同的所有内容都不允许进行更改；
+			if(this.versionType.indexOf('北海')!=-1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh !=""){
+				sfkbj = 0;
+			}
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
 					if (res.htwh) {
 						this.htwh = res.htwh ? res.htwh : [];

@@ -109,14 +109,19 @@ export default {
        
     },
     mounted(){
-        let csdmArr = JSON.parse(localStorage.getItem('tempSelectList')).csdm;
-        this.zhmcArr = JSON.parse(localStorage.getItem('tempSelectList')).hbdm; 
-        csdmArr.forEach(item=>{
-            this.csmd.push(item.dicvalue)
-        })
-        this.zhmcArr.forEach(item=>{
-            this.zhmc.push(item.dickey)
-        })
+        try{
+            let csdmArr = JSON.parse(localStorage.getItem('tempSelectList')).csdm;
+            this.zhmcArr = JSON.parse(localStorage.getItem('tempSelectList')).hbdm; 
+            csdmArr.forEach(item=>{
+                this.csmd.push(item.dicvalue)
+            })
+            this.zhmcArr.forEach(item=>{
+                this.zhmc.push(item.dickey)
+            })
+        }catch(e){
+            
+        }
+        
         
     },
     methods:{

@@ -197,44 +197,81 @@ const pluginsFn = (versionType) => {
 
 	//铜陵市 皖事通
 	if (versionType.indexOf('铜陵') != -1) {
-		//人脸识别-改为发送验证码
-		// plugins.bitKyc = async (kycObj) => {
-		// 	return new Promise((resolve, reject) => {
-		// 		if (window.croods) {
-		// 			window.croods.customPlugin({
-		// 				action: 'ALIFacePlugin.faceConfirmParam',
-		// 				params: { name: kycObj.grqch, code: kycObj.zjhm },
-		// 				success: function (res) {
-		// 					if (res.flag + '' == 'true') {
-		// 						res.msg = '活体核验成功';
-		// 						resolve(res)
-		// 					} else {
-		// 						res.msg = '活体核验失败';
-		// 						reject(res)
-		// 					}
-		// 				},
-		// 				fail: function (msg) {
-		// 					reject(msg)
-		// 				}
-		// 			});
-		// 		} else {
-		// 			reject('croods 不存在')
-		// 		}
-		// 	})
-		// };
-		//人脸识别-改为发送验证码 2021.08.06 缪代旭 皖事通人脸识别调用不起 改为发送验证码
+		//人脸识别-最新对接 202205015
 		plugins.bitKyc = async (kycObj) => {
+		// ios端引用方式
+		// window.hydra=window.croods = require('../../public/jsSDK/wst_hydra_1.0.1').croods
 			return new Promise((resolve, reject) => {
-				Vue.prototype.$sendCode().then(res => {
-					if (res) {
-						let resobj = {
-							msg: '活体核验成功'
+				if(localStorage.getItem('_wstToken')){
+					let objdata={}
+					objdata.token=localStorage.getItem('_wstToken')
+					//如何是PC端需要使用人脸识别 需生成二维码 皖事通扫描二维码 暂不开放 不知道PC与皖事通的通信是如何进行的
+					// if(Vue.prototype.$bit.deviceType=='PC'){
+					// 	objdata.isApp=false
+					// }
+					Vue.prototype.$http.post('/wstRlsb/getFaceToken',objdata).then(res=>{
+						console.log(res)
+						if (window.hydra) {
+							window.hydra.customPlugin({
+								action: 'WstFacePlugin.faceConfirmParams',
+								params: { fvtoken:res.data.fvtoken,key:res.data.key},
+								success: function (res1) {
+									Vue.prototype.$http.post('/wstRlsb/accessCheck',{
+										accessToken:res1.accessToken
+									}).then(res2=>{
+										if(res1.facePhoto){
+											res1.cameraImage = res1.facePhoto;//res1.facePhoto需要再申请备案
+										}
+										res1.msg = '活体核验成功';
+										resolve(res1)
+									})
+								},
+								fail: function () {
+									reject('活体核验失败!')
+								}
+							});
+						} else {
+							reject('hydra 不存在')
 						}
-						resolve(resobj)
-					}
-				})
+					})
+				}else{
+					reject('_wstToken不存在!')
+				}
+				// if (window.croods) {
+				// 	window.croods.customPlugin({
+				// 		action: 'ALIFacePlugin.faceConfirmParam',
+				// 		params: { name: kycObj.grqch, code: kycObj.zjhm },
+				// 		success: function (res) {
+				// 			if (res.flag + '' == 'true') {
+				// 				res.msg = '活体核验成功';
+				// 				resolve(res)
+				// 			} else {
+				// 				res.msg = '活体核验失败';
+				// 				reject(res)
+				// 			}
+				// 		},
+				// 		fail: function (msg) {
+				// 			reject(msg)
+				// 		}
+				// 	});
+				// } else {
+				// 	reject('croods 不存在')
+				// }
 			})
 		};
+		//人脸识别-改为发送验证码 2021.08.06 缪代旭 皖事通人脸识别调用不起 改为发送验证码
+		// plugins.bitKyc = async (kycObj) => {
+		// 	return new Promise((resolve, reject) => {
+		// 		Vue.prototype.$sendCode().then(res => {
+		// 			if (res) {
+		// 				let resobj = {
+		// 					msg: '活体核验成功'
+		// 				}
+		// 				resolve(resobj)
+		// 			}
+		// 		})
+		// 	})
+		// };
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise((resolve, reject) => {

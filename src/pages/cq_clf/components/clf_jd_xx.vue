@@ -4,7 +4,7 @@
 		<div class="modules-div"  >
 			<v-form ref="form_jd_xx" lazy-validation>
 				<div class="bit-title">
-					<bit-title :title="'录入买方信息(当前步骤:1/总步骤:5)'">
+					<bit-title :title="'录入买方信息'">
 						<template slot="btn">
 							<!-- 代理人模式 所有权-->
 							<template v-if="caneditinfo&&datainfo.jd_gr[0].ql_gyqk!='单独所有'">
@@ -72,11 +72,13 @@
 													<bit-input
 														:disabled="!canEdit(gr,'dz')" 
 														auto-grow 
+														:required="(canEdit(gr))"
 														label="联系地址" 
+														:rules="formRules.NOEmpty"
 														v-model="gr.dz"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
+												<v-col v-if="versionType.indexOf('重庆')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 													<bit-select
 														:disabled="(!canEdit(gr))"
 														:required="(canEdit(gr))"
@@ -127,6 +129,26 @@
 					</template>
 					
 				</template>
+				<div v-if="versionType.indexOf('重庆')<0" class="bit-title">
+					<bit-title :title="'成交价格'"></bit-title>
+				</div>
+				<v-card v-if="versionType.indexOf('重庆')<0" outlined>
+					<v-card-text class="pa-1 pb-3 pt-1">
+						<v-row class="pa-0 ma-0">
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+							<bit-input 
+								:disabled="!canEdit()" 
+								:required="canEdit()"
+								auto-grow 
+								:label="'成交价格'"  
+								v-model="datainfo.yd_ql.syq[0].cjjg"
+								:rules="canEdit()?formRules.NOEmpty:[]"
+								suffix="元"
+							></bit-input>
+							</v-col>
+						</v-row>
+					</v-card-text>
+				</v-card>
 			</v-form>
 		</div>
 	
@@ -184,7 +206,7 @@ export default {
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			allOpts:[],
 			grlbOpts:[],
-            
+            titleStr:'',
 			
 			dkfs:'',
 			gjjDwxx:{
@@ -203,6 +225,7 @@ export default {
 		};
 	},
 	async created() {
+		
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}

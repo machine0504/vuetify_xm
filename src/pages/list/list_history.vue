@@ -389,9 +389,9 @@ export default {
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
 					this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else if (item.llywmc.indexOf('房源委托注销') != -1) {
-					this.$bit.router.push('/detail_clf_wt_delete', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}  else if (item.llywmc.indexOf('房源发布注销') != -1) {
-					this.$bit.router.push('/detail_clf_fb_delete', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} 
 				 else if (item.llywmc.indexOf('现售许可') != -1) {
 					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -406,7 +406,7 @@ export default {
 					if (this.$bit.isStaffFn(item,item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					} else if (((item.xgrdwjs&&item.xgrdwjs.indexOf('经纪企业') != -1)||(item.xgr&&item.xgr.yd_xgr&&item.xgr.yd_xgr.dwlb.indexOf('经纪企业') != -1)) && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
-						if(this.versionType.indexOf('重庆')!=-1){
+						if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('连云港')!=-1){
                             this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 						}else{
                             this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -416,15 +416,18 @@ export default {
 					} else if (item.llywmc.indexOf('期房') != -1) {
 						this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					} else if (item.llywmc.indexOf('存量房') != -1) {
-						if(this.versionType.indexOf('重庆')!=-1){
+						if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('连云港')!=-1){
 							if(item.sjywmc.indexOf('抵(抵押)') >0){
-                                this.$bit.router.push('/detail_diya', { ywbh: item.ywbh, ywxh: item.hddyxh });
-							}else{
 								if(this.versionType.indexOf('重庆')!=-1){
-									this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+                                    this.$bit.router.push('/detail_diya', { ywbh: item.ywbh, ywxh: item.hddyxh });
 								}else{
 									this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 								}
+							}
+							if(item.sjywmc.indexOf('存量房买卖抵(买卖)')>=0||item.sjywmc.indexOf('存量房转移（买卖）')>=0){
+								this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+							}else{
+								this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
 							}
 						}else{
                             this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });

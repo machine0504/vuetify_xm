@@ -327,7 +327,13 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
-                            } else if (sunItem.llywmc.indexOf('房源委托')!=-1){
+                            } else if (sunItem.llywmc.indexOf('房源发布注销')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:sunItem.ywdyxh})
+                            }else if (sunItem.llywmc.indexOf('房源委托注销')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_wt_delete',{ywxh:sunItem.ywdyxh})
+                            }else if (sunItem.llywmc.indexOf('房源发布变更')!=-1||sunItem.llywmc.indexOf('房源委托变更')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:sunItem.ywdyxh})
+                            }else if (sunItem.llywmc.indexOf('房源委托')!=-1){
                                 //由于房源发布点击按钮就要生成ywbh
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
@@ -862,6 +868,28 @@ function showMenu( typeArray,roles,dwlb) {
                         zhuj_arr[0].data[k]=v
                         zhuj_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/销售方案.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name.indexOf('存量房资金监管退款')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('资金监管-退款')!=-1){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='资金监管-退款'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/资金监管.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name.indexOf('房源复核')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('房源复核')!=-1){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='房源复核'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/房源复核.png")
                         })()
                     }
                 })
@@ -1742,15 +1770,11 @@ function getData(){
              }
         },{
             name: '房源复核', 
-            show:true,
+            show:false,
             src: (function () {
                 return require("../../assets/cq/房源复核.png")
             })(), 
-            fn: () => {
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
-             }
+            fn: () => {}
         },{
             name: '合同备案', 
             show:true,
@@ -1773,6 +1797,13 @@ function getData(){
                     text:'知道了'
                 }])
              }
+        },{
+            name: '资金监管-退款', 
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/资金监管.png")
+            })(), 
+            fn: () => {}
         }]
     },
     {

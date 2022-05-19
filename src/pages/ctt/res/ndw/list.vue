@@ -2,14 +2,32 @@
 	<v-container fluid>
 		<div class="bit-title">
 			<bit-title :title="$CT.TITLE_YWCL">
-				<template slot="btn">
+				<!-- <template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
 						<span style="line-height: 20px;">刷新</span>
 					</v-btn>
-				</template>
+				</template> -->
 			</bit-title>
 		</div>
+		<template v-if="ywxh==7648" >
+			<div class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" >
+						<template>
+							<bit-input class="search-input" v-model="searchData" auto-grow  placeholder="请输入..." clearable></bit-input>
+						</template>
+						<v-card-actions class="d-flex justify-space-around">
+							<v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary" >
+							    <v-icon  size="20" style="width: 35px; margin-top: 4px; margin-left:-10px;text-align:center;">mdi-magnify</v-icon>
+							    搜索
+							</v-btn>
+						</v-card-actions>
+			              
+					</div>
+				</div>
+			</div>
+		</template>
 		<div>
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
@@ -106,6 +124,7 @@
 
 	export default {
 		data: () => ({
+			versionType:window.baseConfig.versionType,
 			ywdl: null,
 			ywxh: null,
 			dwqch:null,
@@ -114,6 +133,7 @@
 			ziyuanItems: [],
 			selectedItems: [],
 			ywdy:'',
+			searchData:"",
 			click_item:{},
 			dialog:{
 				flag:false
@@ -133,7 +153,11 @@
 			}else{
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
-				this.yewuFresh();
+				if(this.versionType.indexOf('重庆') != -1){
+					this.searchDataFn();
+				}else{
+					this.yewuFresh();
+				}
 				if(this.ywxh == 7643 || this.ywxh == 7653 || this.ywxh == 7663 || this.ywxh == 7673 || this.ywxh == 7683){
 					this.ziyuanFresh();
 				}
@@ -166,6 +190,23 @@
 				} else {
 					this.$setAppBar("单位")
 				}
+			},
+			//搜索时点击的方法
+			searchDataFn(){
+			    this.$loading.show()
+			    this.pageInfo={
+			        currPageNo : 1,
+				    pageSize : 20,
+			    },
+			    this.$http.post('/bms/search/pageSearch',{query:this.searchData,"currPageNo": 1, "pageSize": 20, hddyxh:this.ywxh, zt:0}).then(res=>{
+			        this.$loading.hide()
+					this.yewuItems = []
+			        this.yewuItems = res.rows
+					this.pagetotel  = res.total
+					if(res.rows.length>0){
+						this.pageInfoIndex = 1
+					}
+			    })
 			},
 			//业务待处理列表
 			yewuFresh() {
@@ -343,4 +384,40 @@
     align-items: center;
     background: #fff;
 }
+
+
+@media screen and (min-width: 1750px) {
+	.search-div {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: nowrap;
+		flex-direction: column;
+		margin-top: 6px;
+		.r {
+			width: 80%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: nowrap;
+			padding: 0 8px;
+			margin-bottom: 10px;
+			.search-input {
+				flex: 2;
+				margin-right: 20px;
+			}
+		}
+	}
+}
+@media screen and (max-width: 961px) {
+	.search-div {
+		margin-top: 6px;
+		.r {
+			text-align: right;
+		}
+	}
+}
+
+
 </style>

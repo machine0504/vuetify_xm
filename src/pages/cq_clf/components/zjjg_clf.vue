@@ -46,7 +46,7 @@
                                             @blur="jgpd"
                                         ></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
 											label="监管账号户名" 
@@ -54,7 +54,7 @@
 											auto-grow
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
 											label="监管账号" 
@@ -62,7 +62,7 @@
 											auto-grow
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
 											label="监管账号余额" 
@@ -98,7 +98,7 @@
 											@change="ydChange"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -112,7 +112,7 @@
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -121,6 +121,17 @@
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="sellerRulers"
 											:loading='!loading_seller'
+											color="success"
+										></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" v-else cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											:label="'卖方开卡银行'"  
+											v-model="datainfo.zjjg.ydzhxx.khyh"
+											:rules="formRules.NOEmpty"
 											color="success"
 										></bit-input>
 									</v-col>
@@ -154,7 +165,7 @@
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col @click="showbankdialogFn('buy')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('buy')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -169,11 +180,36 @@
 										>
 										</bit-input>
 									</v-col>
+									<v-col v-else  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											:label="'买方开卡银行'"
+											v-model="datainfo.zjjg.jdzhxx.khyh"
+											:rules="formRules.NOEmpty"
+											color="success"
+										>
+										</bit-input>
+									</v-col>
 									
 								</template>	
 							</v-row>
 						</v-card-text>
 					</v-card>
+				</div>
+			</template>
+			<template v-if="!zjjgxz && versionType.indexOf('连云港')!=-1">
+				<div class="modules-content">
+					<template v-if="htlj.indexOf('editContractCol') != -1">
+						<htcol :isComponent="true" :urlStr="htlj" ></htcol>
+					</template>
+					<template v-else-if="htlj.indexOf('editContract') != -1">
+						<htwh :isComponent="true" :urlStr="htlj" ></htwh>
+					</template>
+					<template v-else>
+						<htyl :isComponent="true" :urlStr="htlj"></htyl>
+					</template>
 				</div>
 			</template>
 		</v-form>
@@ -249,8 +285,9 @@
 	</div>
 </template>
 <script>
-
-
+import  htcol  from '@/pages/ctt/ht/edit-contractcol';
+import  htwh  from '@/pages/ctt/ht/edit-contract';
+import  htyl from '@/pages/pdfView/pdfView.vue';
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import { http_no_response } from '../../../common/http';
@@ -258,7 +295,7 @@ import { http_no_response } from '../../../common/http';
 export default {
 	name: 'zjjg_clf',
 	components:{
-		bankselect
+		bankselect,htcol,htwh,htyl
 	},
 	props: {
 		datainfo: {
@@ -276,6 +313,18 @@ export default {
 			default: () => {
 				return {};
 			}
+		},
+		htwh: {
+		  type: Array,
+		  default: () => {
+		    return [];
+		  },
+		},
+		htyl: {
+		  type: Array,
+		  default: () => {
+		    return [];
+		  },
 		},
 		caneditinfo:{
 			type: Boolean,
@@ -304,7 +353,7 @@ export default {
 			// 9.26
 			zyzjjg:[{ text: '自愿接受资金监管', value: '自愿接受资金监管' }, { text: '自愿放弃资金监管', value: '自愿放弃资金监管' }],
 			firstval:'',
-			
+			htlj:'',
 			
 			dialog:false,
 			time:5,
@@ -339,7 +388,6 @@ export default {
 	},
 	async created() {
 		
-		
 	},
 	async mounted() {
 		if(this.$root.$children[0].$refs.externalDevices){
@@ -361,9 +409,24 @@ export default {
 				this.zjtg_jd_agree=true
 			}
 		}
-		
+		//接收父组件合同信息传参赋值
+		if(this.htwh){
+			for(let i = 0; this.htwh.length > i; i++){
+				if(this.htwh[i].mc.indexOf('放弃资管')!=-1){
+					this.htlj=this.htwh[i].lj;
+				}
+			}
+		}
+		if(this.htyl){
+			for(let i = 0; this.htyl.length > i; i++){
+				if(this.htyl[i].mc.indexOf('放弃资管')!=-1){
+					this.htlj=this.htyl[i].lj;
+				}
+			}
+		}
 		await this.ydDataFn();
 		await this.jdDataFn();
+
 	},
 	methods: {
 		changeInfo(){
@@ -593,7 +656,7 @@ export default {
 					return val;
 				}
 			})
-			console.log(this.jd_gr_data)
+			console.log('jd_gr_data=========',this.jd_gr_data)
 		},
 		yhChange(e){
 			if(e){

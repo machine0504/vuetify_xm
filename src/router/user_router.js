@@ -2,7 +2,7 @@ export default [{
   //个人中心
   path: '/user',
   name: 'user',
-  component: () => import('../pages/user/index'),
+  component: () => window.baseConfig.versionType.indexOf( '重庆' ) != -1?import('../pages/user/index_cq'):import('../pages/user/index')
 },
 {
   path: '/user/resetpassword',
@@ -65,6 +65,10 @@ export default [{
   path: '/user/menu',
   name: 'menu',
   component: () => import('../pages/user/menu/index')
+},{
+  path: '/user/selectmenu',
+  name: 'myunit',
+  component: () => import('../pages/user/menu/selectmenu')
 },{
   path: '/user/changeunit',
   name: 'myunit',

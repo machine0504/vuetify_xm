@@ -807,10 +807,12 @@ function setMenuName(){
     }
 }
 //如若有单位办件查询 添加至首页
-function dwbjcx(res){
+function dwbjcx(res,roles){
+    console.log(55555,res)
     let jsonarr={}
     res.forEach(v=>{
-        if(v.name.indexOf('单位办件进度查询')!=-1){
+        //普通成员全部菜单展示在首页
+        if(v.name.indexOf('单位办件进度查询')!=-1&&roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
             jsonarr=v
         }
     })

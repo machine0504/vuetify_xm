@@ -26,13 +26,15 @@ export default {
 				this.$store.commit('isLogin', false);
 				let DLStr = `?DLSHI=${window.dlshi?window.dlshi:''}&DLQX=${window.dlqx?window.dlqx:''}`;
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}${DLStr}`,{errorHandle:false}).then(async res => {
+					//存入token到缓存中 以便人脸识别时候调用
+					this.$bit.storage.setItem('_wstToken',_wstToken)
 					this.$bit.storage.setItem('isLogin', true);
 					this.$bit.storage.setItem('isToken', res.token);
 					this.$bit.storage.setItem('_fromLogin', '/third-login-tls-pc'+this.$bit.transformObjToUrl(this.$route.query));
 					this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
-					let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
+					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				}).catch(async err=>{
@@ -42,7 +44,7 @@ export default {
 				//没有token
 				//已登录
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
-					let replaceUrl = '/user/myunit' + this.$bit.transformObjToUrl(queObj);
+					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)
 					await this.$bit.router.replace(replaceUrl);
 				} else {

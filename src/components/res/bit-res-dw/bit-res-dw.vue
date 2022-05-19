@@ -10,8 +10,8 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-			<bit-select :noDefault='true' required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$selectList.sshqx"
-			item-text="dickey" item-value="dicvalue" readonly :rules="validateRules.NOEmpty"></bit-select>
+			<bit-select :noDefault='true' required label="行政区划"  readonly  v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.xzqhItem"
+			item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required :noDefault='true' label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
@@ -212,8 +212,8 @@
 						dwlb = item.dickey
 					}
 				})
-				console.log(dwlb)
-				this.$emit('changedw',dwlb)
+
+				this.$emit('changedwt',dwlb)
 			},
 			autocompleteQuery(v){
 			    return this.$http.post("/organization/query", {

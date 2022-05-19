@@ -109,7 +109,7 @@ export default {
         //套数
         taoshuchart.setOption({
           title: {
-            text: '套数/天'
+            text: '存量房套数走势图'
           },
           tooltip: {
             trigger: 'axis'
@@ -135,7 +135,7 @@ export default {
         //面积
         mianjichart.setOption({
           title: {
-            text: '面积/天'
+            text: '存量房面积走势图'
           },
           tooltip: {
             trigger: 'axis'
@@ -161,7 +161,7 @@ export default {
         //价格
         jiagechart.setOption({
           title: {
-            text: '价格/天'
+            text: '存量房价格走势图'
           },
           tooltip: {
             trigger: 'axis'
@@ -208,7 +208,7 @@ export default {
         //均价
         junjiachart.setOption({
           title: {
-            text: this.classification.indexOf('期房') ? '商品房均价/月' : '存量房均价/月'
+            text: this.classification.indexOf('期房') ? '商品房均价走势图' : '存量房均价走势图'
           },
           tooltip: {
             trigger: 'axis'
@@ -255,7 +255,7 @@ export default {
         //均价面积
         mianjijunjiachart.setOption({
           title: {
-            text: '均价面积/区划'
+            text: '各区划均价面积对比图'
           },
           tooltip: {
             trigger: 'axis'

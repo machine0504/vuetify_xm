@@ -85,7 +85,7 @@ export default {
       }).then(async res => {
         datechart.setOption({
           title: {
-            text: '时间'
+            text: '绩效统计(时间)'
           },
           tooltip: {
             trigger: 'axis'
@@ -155,7 +155,7 @@ export default {
       }).then(async res => {
         bmchart.setOption({
           title: {
-            text: '部门'
+            text: '绩效统计(部门)'
           },
           tooltip: {
             trigger: 'axis'
@@ -225,7 +225,7 @@ export default {
       }).then(async res => {
         rychart.setOption({
           title: {
-            text: '人员'
+            text: '绩效统计(人员)'
           },
           tooltip: {
             trigger: 'axis'

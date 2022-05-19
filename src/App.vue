@@ -133,7 +133,7 @@
         </keep-alive>
         <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath"></router-view>
       </v-content>
-      <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="$route.path=='/index'&&dqCity.indexOf('重庆')!=-1">
+      <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user')&&dqCity.indexOf('重庆')!=-1">
         <v-btn @click="()=>{$router.replace('/index')}">
           <span style="display:block;margin-top:4px">首页</span>
           <!-- <v-icon large>mdi-home</v-icon> -->

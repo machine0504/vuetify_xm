@@ -722,7 +722,7 @@ export default {
 							let testdata = [];
 							testdata = menuNum(arrdata);
 							this.$emit('homedata', testdata);
-							let objdata=dwbjcx(arrdata)
+							let objdata=dwbjcx(arrdata,this.roles)
 							if(objdata.name){
 								this.typeArray.push(objdata)
 							}

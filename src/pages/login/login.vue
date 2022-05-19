@@ -82,7 +82,6 @@
 						color: #1976d2;
 						margin-left:20px;
 					" 
-          v-if="isBaoJi"
           @click="goPlatformService">
           平台服务
         </a>
@@ -98,6 +97,7 @@ export default {
   data() {
     return {
       isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
+      isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       hasCordova: false,
       dialog: false,

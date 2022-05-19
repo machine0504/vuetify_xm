@@ -232,6 +232,17 @@
 						// this.processHtData[i].fab = false;
 						Vue.set(this.processHtData[i], "fab", false);
 					}
+					//莫可衡20220512-006,使用“存量房网签备案登记申请表”，为了避免前台用错，所以需要把“申请表”给去掉
+					if(window.baseConfig.versionType.indexOf('北海') !=-1){
+						if(this.yw_obj.sjywmc.indexOf('存量房')!=-1 ){
+							let fileFilterArr = ['申请表']
+							this.processHtData.forEach(item=>{
+								item.wj = item.wj.filter(wjmc=>{
+									return  fileFilterArr.indexOf(wjmc.mc)<0
+								})
+							})
+						}
+					}
 					//判断申请表或者受理单是否显示
 					if(window.baseConfig.versionType.indexOf('邢台') !=-1){
 						if(this.yw_obj.sjywmc.indexOf('期房买卖')!=-1 || this.yw_obj.sjywmc.indexOf('在建工程')!=-1){

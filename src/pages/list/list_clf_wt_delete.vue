@@ -178,6 +178,7 @@
                         await this.$api.submitData({ywbh: res,yijian: '同意',ywxh: this.$route.query.ywxh})
                         this.$message.success('注销房源委托业务成功')
                     }else{
+						this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$router.push({path:'/fwwt_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
                     }
 					
