@@ -540,6 +540,9 @@ export default {
 				if (this.fwqyxxData.ywxl.indexOf('限制') != -1) {
 				  return false;
 				}
+				if (this.fwqyxxData.ywxl.indexOf('抵押') != -1) {
+				  return false;
+				}
         if (this.hddyData.sjywmc.indexOf('更内容') != -1) {
           if ((this.fwqyxxData.ywxl.indexOf('已备案') != -1) || (this.fwqyxxData.ywxl.indexOf('已认购') != -1)) {
             return true;
