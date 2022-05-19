@@ -808,8 +808,8 @@ export default [
 	},
 	//2022-5-11 查档证明列表页面
 	{
-		path: '/file_search_list',
-		name: 'file_search_list',
+		path: '/fileSearchList',
+		name: 'fileSearchList',
 		component: () => import('@/pages/fileSearch/list')
 	},
 	//2022-5-18 房屋上市检测与预警页面
