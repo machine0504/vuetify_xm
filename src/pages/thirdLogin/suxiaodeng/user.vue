@@ -86,7 +86,7 @@
             <span>我的预约</span>
           </div>
 
-          <div class="item" :class="{ isInfoActive: isActive == '统计报表' }" @click="checkTab(4)" v-if="grInfo.dwinfo.dwlb.indexOf('资规') != -1">
+          <div class="item" :class="{ isInfoActive: isActive == '统计报表' }" @click="checkTab(4)"  v-if="grInfo.dwinfo.dwlb.indexOf('资规') != -1">
             <img v-if="isActive != '统计报表'" src="../../../assets/wdsq.png" />
             <img v-else src="../../../assets/shengqing-hover.png" />
             <span>统计报表</span>
@@ -548,11 +548,13 @@ export default {
       this.$loading.show();
       let res2 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
         llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
+        sjywmc: ["期房买卖抵(买卖)"],
         beginTime: this.startTime,
         endTime: this.endTime,
       })
       let res3 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
         llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
+        sjywmc: ["期房买卖"],
         beginTime: this.startTime,
         endTime: this.endTime,
       })
