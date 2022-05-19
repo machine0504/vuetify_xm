@@ -289,7 +289,8 @@ const pluginsFn = (versionType) => {
 						action: "ServicePermissionPlugin.scan",
 						params: { reason:"获取扫一扫的信息" },
 						success: function (res) {
-							res.text = res.scanContent;
+							alert(JSON.stringify(res))
+							res.text = res
 							resolve(res);
 						},
 						fail: function (msg) {
