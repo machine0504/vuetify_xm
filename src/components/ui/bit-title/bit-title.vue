@@ -42,6 +42,13 @@ export default {
 	align-items: center;
 	line-height: 44px;
 	//background-image: linear-gradient(to right, #fff, #4c9ed9, #fff);
+	&.bit-title-xm{
+		line-height: 30px;
+		height: 30px;
+		.l .stripe{
+			height: 20px;
+		}
+	}
 	.line{
 		border-bottom: solid 1px #ECEEEF;
 		width: 100%;

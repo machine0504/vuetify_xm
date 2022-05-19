@@ -327,9 +327,21 @@ export default {
 					this.data.yd_f.zhlist[0].hlist[0].jzmj)];
 				}
 			}else{
-				return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
-				this.data.yd_f.zhlist[0].hlist[0].nsdj,
-				this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+				if(this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
+					if(this.versionType.indexOf('盐城')!=-1 ){
+						return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
+						this.data.yd_f.zhlist[0].hlist[0].nsdj,
+						this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+					}else{
+						return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
+						this.data.yd_f.zhlist[0].hlist[0].nsdj,
+						this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+					}
+				}else{
+					return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
+					this.data.yd_f.zhlist[0].hlist[0].nsdj,
+					this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+				}
 			}
 	    } else {
 	      return [...this.formRules.moneyRules];

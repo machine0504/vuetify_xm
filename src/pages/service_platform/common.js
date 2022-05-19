@@ -80,7 +80,7 @@ export const BaoJi = {
 
 export const XingTai = {
     logo: require('./baoji/images/LOGO.png'),
-    cityName: "邢台市",
+    cityName: "其他",
     itemArr: [
         {
             bg: require('./baoji/images/m3.png'),

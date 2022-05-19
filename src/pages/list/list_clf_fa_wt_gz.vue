@@ -271,6 +271,7 @@
 				this.$loading.show()
 				this.$api.saveData(data).then(async res=>{
                     this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                    await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:res,optType:'add',yjnr:2})
 					this.$loading.show()
                     if(this.$route.query.ywxh==80090){
                         this.$router.push({path:'/fwwt_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})

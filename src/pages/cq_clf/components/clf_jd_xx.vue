@@ -72,11 +72,13 @@
 													<bit-input
 														:disabled="!canEdit(gr,'dz')" 
 														auto-grow 
+														:required="(canEdit(gr))"
 														label="联系地址" 
+														:rules="formRules.NOEmpty"
 														v-model="gr.dz"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
+												<v-col v-if="versionType.indexOf('重庆')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 													<bit-select
 														:disabled="(!canEdit(gr))"
 														:required="(canEdit(gr))"

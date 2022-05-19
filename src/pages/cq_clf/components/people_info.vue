@@ -4,7 +4,7 @@
         </bit-title>
         <template v-for="(gr, index) in datainfo.yd_gr">
             <template v-if="gr.qllb == '所有权'">
-                <div class="modules-content" :key="gr.zjhm+index+''">
+                <div class="modules-content padding-margin" :key="gr.zjhm+index+''">
                     <v-card outlined>
                         <v-card-text class="pa-1 pb-3 pt-1">
                             <v-row class="pa-0 ma-0">
@@ -23,7 +23,9 @@
                                 </v-col>
                             </v-row>
                         </v-card-text>
+                        <familyMembers v-if="versionType.indexOf('重庆')<0" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="ywdy.hddy.hdwzh=='首活动'"></familyMembers>
                     </v-card>
+                    
                 </div>
             </template>
         </template>
@@ -31,7 +33,7 @@
         </bit-title>
         <template v-for="(gr, index) in datainfo.jd_gr">
             <template v-if="gr.qllb == '所有权'&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
-                <div class="modules-content" :key="'index_jd_gr' + index">
+                <div class="modules-content padding-margin" :key="'index_jd_gr' + index">
                     <v-card outlined>
                         <v-card-text class="pa-1 pb-3 pt-1">
                             <v-row class="pa-0 ma-0">
@@ -50,7 +52,10 @@
                                 </v-col>
                             </v-row>
                         </v-card-text>
+                      <familyMembers v-if="versionType.indexOf('重庆')<0" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="ywdy.hddy.hdwzh=='首活动'"></familyMembers>
                     </v-card>
+                  
+                  
                 </div>
             </template>
         </template>
@@ -98,10 +103,26 @@
 </template>
 
 <script>
+import familyMembers from '@/components/modules/familyMembers.vue';
 export default {
     name:'people_info',
+    components:{
+        familyMembers
+    },
     props:{
         datainfo: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+        ywbh:{
+            type: String,
+			default: () => {
+				return '';
+			}
+        },
+        ywdy: {
 			type: Object,
 			default: () => {
 				return {};
@@ -110,14 +131,14 @@ export default {
     },
     data() {
 		return {
-		
 			versionType:window.baseConfig.versionType,
-		
 		};
 	},
 }
 </script>
 
 <style>
-
+.padding-margin{
+    margin-bottom: 10px;
+}
 </style>

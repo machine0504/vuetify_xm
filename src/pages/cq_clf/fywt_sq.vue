@@ -25,10 +25,10 @@
                     ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-date :today="false" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
+                        <bit-date :today="false" :allowed-dates="datetestobj.alloweddate" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
                 </v-col>
                 <v-col v-if="saveObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-date :today="false" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
+                        <bit-date :today="false" :allowed-dates="datetestobj.alloweddate" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
                 </v-col>
                 <v-col v-if="saveObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
@@ -118,6 +118,22 @@ export default {
             isLoad:true,
             showstr:'重庆市房屋买卖合同签订之日止',
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+            datetestobj:{
+                alloweddate :date=>{
+                    let nowvalDa = new Date()
+                    let valDa = new Date(date)
+                    let riqicha = nowvalDa - valDa
+                    if(riqicha<86400000){
+                        return true
+                    }
+                    if(valDa>=nowvalDa){
+                        return true}
+                    else{
+                        return false
+                    }
+                    
+                }
+            }
         }
     },
     methods:{

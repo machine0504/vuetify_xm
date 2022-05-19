@@ -12,7 +12,7 @@
 					<v-form ref="form" v-model="valid">
 						<v-card class="mb-5 blue lighten-5" v-for="(dwItem,i) in bussinfoItems" :key="i">
 							<v-card-text>
-								<bit-res-dw @changedw='dwChangeFile' :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-dw>
+								<bit-res-dw @changedwt='dwChangeFile' :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-dw>
 							</v-card-text>
 							<div >
 								<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
@@ -97,8 +97,10 @@
 			this.setTitle()
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.dwxh || this.paramObj.ywbh){
-				this.getZdAndYw()
-				this.getZjlbFn(this.paramObj.ywbh)
+				this.getZdAndYw(()=>{
+                    this.getZjlbFn(this.paramObj.ywbh)
+				})
+				
 			}else{
 				this.checkIfEdit()
 			}
@@ -121,8 +123,10 @@
 				await this.$loading.show();
 				await this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
 						this.zjlbData = res.total;
+						this.filelist = JSON.parse(JSON.stringify(res.total))
 						this.$loading.hide();
 						this.fileSort()
+						this.dwChangeFile( this.bussinfoItems[0].dwlb)
 						this.$forceUpdate();
 					}).catch(async err => {
 						this.$loading.hide();
@@ -130,7 +134,7 @@
 			},
 			//根据单位类别来改变附件数组
 			dwChangeFile(e){
-				if(this.filelist.length<=0||this.zjlbData<=0){
+				if(this.filelist.length<=0&&this.zjlbData.length<=0){
 					return false
 				}
 				if(e=='开发企业'){
@@ -181,8 +185,10 @@
                     this.zjlbData = this.zjlbData.filter(item=>{
 						return item.wjmc!='《房地产开发资质等级证书》'&& item.wjmc!='经纪机构备案证明'
 					})
+					console.log(this.zjlbData)
 					this.$forceUpdate();
 				}
+				
 				
 			
 			},
@@ -208,7 +214,7 @@
 				})
 			},
 			//查询数据
-			getZdAndYw(){
+			getZdAndYw(callback){
 				let postData = {}
 				if(this.paramObj.dwxh){
 					if(this.paramObj.type==='zyfk'){
@@ -241,6 +247,7 @@
 						if(resp && resp.dw && resp.dw.length>0){
 							this.bussinfoItems = resp.dw
 						}
+						if(callback){callback()}
 						this.getDwfrInfo(this.paramObj.ywbh);
 						this.checkIfEdit();
 					})

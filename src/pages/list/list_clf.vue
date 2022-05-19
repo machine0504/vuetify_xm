@@ -29,6 +29,16 @@
             搜索
           </v-btn>
         </div>
+				<div class="r" v-if="ywxlxh&&(ywxlxh=='17819'||ywxlxh=='18283')">
+				  <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+				  <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+				  <bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
+				  <bit-input class="search-input" required v-model="searchData.pjsbh" auto-grow label="判决书编号" placeholder="请输入判决书编号"></bit-input>
+				  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+				    <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+				    搜索
+				  </v-btn>
+				</div>
       </div>
     </template>
     <!-- 多选 -->
@@ -151,6 +161,7 @@ export default {
       showSelect: false,
       selected: [],
       ywxh: '',
+			ywxlxh:'',
       ywdy: {},
       searchData: {
         grqch: '',
@@ -214,6 +225,9 @@ export default {
       if (this.$route.query.ywxh) {
         await this.$loading.show();
         this.ywxh = this.$route.query.ywxh;
+				if(this.$route.query.ywxlxh){
+					this.ywxlxh = this.$route.query.ywxlxh;
+				}
         console.log('初始化...')
         this.pageData.currPageNo = 1;
         this.listData = [];
@@ -240,10 +254,19 @@ export default {
             }
           } else {
             //存量房 已登发起
+						//20220517 判决将登发起 
+						//查询条件为原权利人之一姓名+证件号码+坐落（判断三个信息均与系统完全匹配）、判决书编号（目前只要求不为空，后期有共享接口再进行信息核验）
             if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
-              this.searchData.grqch = this.grInfo.grqch;
-              this.searchData.zjhm = this.grInfo.zjhm;
-              this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+							if(this.ywxlxh&&(this.ywxlxh==='17819'||this.ywxlxh==='18283')){
+								this.searchData.grqch = '';
+								this.searchData.zjhm = '';
+								this.searchData.dqdwlb = '';
+							}else{
+								this.searchData.grqch = this.grInfo.grqch;
+								this.searchData.zjhm = this.grInfo.zjhm;
+								this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+							}
+              
             } else {
               this.searchData.grqch = this.grInfo.dwinfo.dwqch;
               this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
@@ -263,11 +286,16 @@ export default {
             } else {
               //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
               if (this.versionType.indexOf('重庆') < 0) {
-                await this.getListDataFn(true);
+								if(this.ywxlxh&&(this.ywxlxh==='17819'||this.ywxlxh==='18283')){
+									this.listLoad = false;
+									this.btnTypeFn();
+								}else{
+									await this.getListDataFn(true);
+								}
+                
               } else {
                 this.isLoad = false;
                 await this.$loading.hide();
-
               }
 
             }
@@ -320,10 +348,14 @@ export default {
     //根据ywxh获取业务定义
     async getYwdyFn(callback) {
       await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
-        this.ywdy = res;
+				this.ywdy = res;
+        if(this.ywxlxh){
+					this.ywdy.ywxl = this.ywdy.ywxl.filter(val=>{return val.ywdyxh == this.ywxlxh});
+				}
         if (this.ywdy.ywxl.length == 0) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
+				console.log(222,this.ywdy)
         if (callback) {
           callback();
         }
@@ -376,6 +408,24 @@ export default {
     //搜索
     async searchFn() {
       await document.activeElement.blur();
+			if(this.ywxlxh&&(this.ywxlxh==='17819'||this.ywxlxh==='18283')){
+				if (!this.searchData.grqch) {
+				  await this.$message.warning('请输入全称');
+				  return false;
+				}
+				if (!this.searchData.zjhm) {
+				  await this.$message.warning('请输入证件号码');
+				  return false;
+				}
+				if (!this.searchData.zl) {
+				  await this.$message.warning('请输入坐落');
+				  return false;
+				}
+				if (!this.searchData.pjsbh) {
+				  await this.$message.warning('请输入判决书编号');
+				  return false;
+				}
+			}
       if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
         if (!this.searchData.grqch) {
           await this.$message.warning('请输入全称');
@@ -461,9 +511,13 @@ export default {
         if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
           item.sfcjdyyw = '是';
         }
-        await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-          //抵押注销
-          if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
+        //await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
+          
+          if(this.ywxlxh&&(this.ywxlxh==='17819'||this.ywxlxh==='18283')){
+						//判决
+						await this.createPJYWFn(item)
+					}else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
+						//抵押注销
             await this.createDYZXYWFn(item)
           } else if (callback) {
             callback();
@@ -471,14 +525,14 @@ export default {
             if (this.$route.query.ywxlxh) {
               this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}` + (this.sjly ? ('&sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             } else {
-              if(window.baseConfig.versionType.indexOf('重庆')>=0||window.baseConfig.versionType.indexOf('连云港')>=0){
+              if(window.baseConfig.versionType.indexOf('重庆')>=0){
                 this.createGRMM(item)
                 return false
               }
               this.$bit.router.push('/applyzy_clf' + (this.sjly ? ('?sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             }
           }
-        })
+        //})
       } else {
         await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
       }
@@ -790,11 +844,11 @@ export default {
       }
     },
     //个人发起直接生成业务
-    createGRMM(item){
-      this.$loading.show()
+    async createGRMM(item){
+      await this.$loading.show()
       let val = item
       let data = { ywxh: this.ywxh,houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc }}
-      this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res=>{
+      await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res=>{
         let indexModulesData = await this.$bit.modulesDataFn(res)
         if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
           indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
@@ -813,6 +867,41 @@ export default {
         })
       })
     },
+		async createPJYWFn(item){
+			await this.$loading.show();
+			let val = item
+			let data = { ywxh: this.ywxh,houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc }}
+			await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(async res=>{
+			  let indexModulesData = await this.$bit.modulesDataFn(res)
+			  //添加当前人为将登
+				indexModulesData = await this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
+				indexModulesData = await this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy);
+			  indexModulesData.ywxh = this.ywxh;
+				if(this.$route.query.ywxlxh){
+					indexModulesData.hd.ywxlxh = this.ywxlxh;
+					indexModulesData.hd.ywxlxhAbled = false;
+					if((this.ywxlxh==='17819'||this.ywxlxh==='18283')){
+						indexModulesData.hd.pjsbh =  this.searchData.pjsbh;
+					}
+				}else{
+					indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+				}	
+			  if(this.sjly){
+			    indexModulesData.hd.sjly =this.sjly;
+			  }
+			  indexModulesData.sfcjdyyw = item.sfcjdyyw;
+			  this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData)=>{
+			    indexModulesData = resModulesData;
+			    indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+					console.log('初次保存的数据:',indexModulesData)
+			    await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res=>{
+						await this.$loading.hide();
+						await this.$message.success('业务生成成功!');
+						this.$router.replace(`detail_clf?ywbh=${res}&ywxh=${this.ywxh}`)
+					})
+			  })
+			})
+		}
   }
 };
 </script>
