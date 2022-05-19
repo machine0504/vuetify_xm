@@ -41,10 +41,10 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-date :disabled='!canEdit' :allowed-dates="datetestobj.alloweddate" :today="false" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
                             </v-col>
-                            <v-col v-if="saveObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if="saveObj.hd.ywxlxh=='80011'||saveObj.hd.ywxlxh=='80081'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-date :disabled='!canEdit' :allowed-dates="datetestobj.alloweddate" :today="false" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
                             </v-col>
-                            <v-col v-if="saveObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if="saveObj.hd.ywxlxh=='80012'||saveObj.hd.ywxlxh=='80082'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
                             </v-col>
                             <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -208,7 +208,15 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
-        
+        if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
+            this.fangshi=[
+                    {text:'按时间委托',value:'80081'},
+                    {text:'按事件委托',value:'80082'}]
+        }else{
+            this.fangshi=[
+                    {text:'按时间委托',value:'80011'},
+                    {text:'按事件委托',value:'80012'}]
+        }
         let reg = new RegExp('测试','g')
         let chengshi = this.versionType.replace(reg,'') 
         this.showstr = `${chengshi}市房屋买卖合同签订之日止`
@@ -228,7 +236,9 @@ export default {
                     {text:'向房屋所在地人民法院提起诉讼',value:'向房屋所在地人民法院提起诉讼'},
                     {text:'其他',value:'其他'}],
             fangshi:[{text:'按时间委托',value:'80011'},
-                    {text:'按事件委托',value:'80012'}],
+                    {text:'按事件委托',value:'80012'},
+                    {text:'按时间委托',value:'80081'},
+                    {text:'按事件委托',value:'80082'}],
             formRules:formRules,
             
             ywbh:'',
@@ -473,13 +483,19 @@ export default {
                                         color: '#1976d2',
                                         fn: async () =>{
                                             //判断是否需要电子签名签字
+                                            let str = '房源委托'
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+                                                str = '房源委托注销'
+                                            }else if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
+                                                str = '房源委托变更'
+                                            }
                                             this.$loading.show()
                                             if(this.qzIsBegin.isExist){
-                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:str}})
                                             }else{
                                                 this.$loading.show()
                                                 this.BeginnewQianZi(()=>{
-                                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:str}})
                                                 })
                                             }
                                         }
