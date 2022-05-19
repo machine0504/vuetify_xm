@@ -287,7 +287,7 @@ const pluginsFn = (versionType) => {
 					// });
 					croods.customPlugin({
 						action: "ServicePermissionPlugin.scan",
-						params: { reason:"" },
+						params: { reason:"获取扫一扫的信息" },
 						success: function (res) {
 							res.text = res.scanContent;
 							resolve(res);
