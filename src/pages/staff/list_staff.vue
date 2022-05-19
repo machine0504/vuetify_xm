@@ -449,6 +449,7 @@ export default {
       this.dwlistDialog = false;
       this.searchData.grqch = item.grqch;
       this.searchData.zjhm = item.zjhm;
+			this.pageData.currPageNo = 1;
       await this.$loading.show();
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
         await this.getListDataCLFFn(this.searchData);
@@ -512,6 +513,7 @@ export default {
       存量房买卖合同注销 住建通过姓名 身份证号 不动产单元号搜索业务进行操作
       */
       if (this.ywdy.hddy.sjywmc == '存量房买卖合同注销') {
+				this.pageData.currPageNo = 1;
         await this.getListDataFn1()
         return
       }
@@ -768,6 +770,7 @@ export default {
         } else {
           //20220406 期房限制备案 查询不到信息时调用‘/businesslpb/getLpbZh1’
           if (this.ywdy.hddy.llywmc.indexOf('期房限制备案') != -1) {
+						this.pageData.currPageNo = 1;
             await this.getListDataQFFn({ xmmc: keyWord });
           } else {
             await this.$message.warning('未查询到数据,请更换关键词!');

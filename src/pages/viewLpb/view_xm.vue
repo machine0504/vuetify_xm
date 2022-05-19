@@ -116,45 +116,306 @@
 			</div>
 		</div>
 		<!-- 弹出框 -->
-		<v-dialog v-model="dialogShow" scrollable max-width="80%" content-class="bit_xm_dialog">
-			<div class="dialog_xm_container" ref="containerRef">
-				<div class="dialog_xm_tabs">
-					<span>项目详情</span>
+		<v-dialog v-model="dialogShow" persistent scrollable max-width="80%" content-class="bit_info_dialog">
+			<div class="bit_dialog_info_container" ref="containerRef">
+				<div class="bit_dialog_info_tabs">
+					<v-tabs
+						v-model="tab"
+						class="bit-tabs"
+						dark
+						center-active
+						:centered="false"
+						:grow="false"
+						:prev-icon="undefined"
+						:next-icon="undefined"
+					  >
+						
+						<!-- 项目信息 -->
+						<template>
+							<v-tab :href="`#tab_xmxx`">
+								<span>项目信息</span>
+							</v-tab>
+							<v-tab-item  :value="`tab_xmxx`"  style="padding: 0;">
+								<template>
+									<v-card outlined style="border: none;" class="px-3">
+										<template v-for="(xmxx,index) in dialogData.xmxx">
+											<v-card outlined class="mt-2 mb-3" :key="'xmxx_index_'+index">
+												<v-card-text class="pa-1 pb-3 pt-0">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="项目名称" v-model="xmxx.xmmc"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="建设项目编码" v-model="xmxx.jsxmbm"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+															<bit-input disabled auto-grow label="项目座落" v-model="xmxx.xmzl"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="宣传推广名" v-model="xmxx.xmtgmc"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="所在区县" v-model="xmxx.xzqhmc"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="所在街道(乡镇)" v-model="xmxx.jd"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="板块(片区)" v-model="xmxx.pq"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="项目开工时间" v-model="xmxx.kgrq"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="计划建设周期" v-model="xmxx.jhjszq" suffix="年"></bit-input>
+														</v-col>	
+													</v-row>
+												</v-card-text>
+											</v-card>
+										</template>
+									</v-card>
+								</template>
+							</v-tab-item>
+						</template>
+						
+						<!-- 企业信息 -->
+						<template>
+							<v-tab :href="`#tab_kfqyxx`">
+								<span>企业信息</span>
+							</v-tab>
+							<v-tab-item  :value="`tab_kfqyxx`"  style="padding: 0;">
+								<template>
+									<v-card outlined style="border: none;" class="px-3">
+										<template v-for="(kfqyxx,index) in dialogData.kfqyxx">
+											<v-card outlined class="mt-2 mb-3" :key="'kfqyxx_index_'+index">
+												<v-card-text class="pa-1 pb-3 pt-0">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="开发企业名称" v-model="kfqyxx.kfqymc"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="统一社会信用代码" v-model="kfqyxx.tyshxydm"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="成立日期" v-model="kfqyxx.clrq"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="登记机关" v-model="kfqyxx.djjg"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="开发企业资质等级" v-model="kfqyxx.kfzzdj"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="资质证书编号" v-model="kfqyxx.zzzsbh"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="有效期" v-model="kfqyxx.yxq"></bit-input>
+														</v-col>
+													</v-row>
+												</v-card-text>
+											</v-card>
+										</template>
+									</v-card>
+								</template>
+							</v-tab-item>
+						</template>
+						
+						<!-- 立项信息 -->
+						<template>
+							<v-tab :href="`#tab_lxxx`">
+								<span>立项信息</span>
+							</v-tab>
+							<v-tab-item  :value="`tab_lxxx`"  style="padding: 0;">
+								<template>
+									<v-card outlined style="border: none;" class="px-3">
+										<template v-for="(lxxx,index) in dialogData.lxxx">
+											<v-card outlined class="mt-2 mb-3" :key="'lxxx_index_'+index">
+												<v-card-text class="pa-1 pb-3 pt-0">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="项目概算" v-model="lxxx.xmgs"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="资金渠道" v-model="lxxx.zjqd"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="项目立项批文编号" v-model="lxxx.pzlxwh"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="批准机关" v-model="lxxx.pzjg"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="批准时间" v-model="lxxx.pzrq"></bit-input>
+														</v-col>										
+													</v-row>
+												</v-card-text>
+											</v-card>
+										</template>
+									</v-card>
+								</template>
+							</v-tab-item>
+						</template>
+						
+						<!-- 土地信息 -->
+						<template>
+							<v-tab :href="`#tab_tdxx`">
+								<span>土地信息</span>
+							</v-tab>
+							<v-tab-item :value="`tab_tdxx`"  style="padding: 0;">
+								<template>
+									<v-card outlined style="border: none;" class="px-3">
+										<template v-for="(tdxx,index) in dialogData.tdxx">
+											<v-card outlined class="mt-2 mb-3" :key="'tdxx_index_'+index">
+												<v-card-text class="pa-1 pb-3 pt-0">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="土地不动产权证编号" v-model="tdxx.tdbdcqzbh"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="土地不动产单元号" v-model="tdxx.tdbdcdyh"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="土地取得方式" v-model="tdxx.tdqdfs"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="用地面积" v-model="tdxx.ydmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="土地用途" v-model="tdxx.tdyt"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="四至范围" v-model="tdxx.szfw"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="土地出让合同号" v-model="tdxx.tdcrhth"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="出让地块规划设计条件编号" v-model="tdxx.crdkghsjtjbh"></bit-input>
+														</v-col>
+													</v-row>
+												</v-card-text>
+											</v-card>
+										</template>
+									</v-card>
+								</template>
+							</v-tab-item>
+						</template>
+						
+						<!-- 用地规划信息 -->
+						<template>
+							<v-tab :href="`#tab_ydghxx`">
+								<span>用地规划信息</span>
+							</v-tab>
+							<v-tab-item  :value="`tab_ydghxx`"  style="padding: 0;">
+								<template>
+									<v-card outlined style="border: none;" class="px-3">
+										<template v-for="(ydghxx,index) in dialogData.ydghxx">
+											<v-card outlined class="mt-2 mb-3" :key="'ydghxx_index_'+index">
+												<v-card-text class="pa-1 pb-3 pt-0">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="建设用地规划证号" v-model="ydghxx.jsydghxkzh"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="发证日期" v-model="ydghxx.fzrq"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="土地污染治理情况" v-model="ydghxx.tdwrzlqk"></bit-input>
+														</v-col>	
+													</v-row>
+												</v-card-text>
+											</v-card>
+										</template>	
+									</v-card>
+								</template>
+							</v-tab-item>
+						</template>
+						
+						<!-- 地块经济技术指标 -->
+						<template>
+							<v-tab :href="`#tab_dkjjjszb`">
+								<span>地块经济技术指标</span>
+							</v-tab>
+							<v-tab-item  :value="`tab_dkjjjszb`"  style="padding: 0;">
+								<template>
+									<v-card outlined style="border: none;" class="px-3">
+										<template v-for="(dkjjjszb,index) in dialogData.dkjjjszb">
+											<v-card outlined class="mt-2 mb-3" :key="'dkjjjszb_index_'+index">
+												<v-card-text class="pa-1 pb-3 pt-0">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="总建筑面积" v-model="dkjjjszb.zjzmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="其中地上面积" v-model="dkjjjszb.qzdsjzmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="其中地下面积(不含人防)" v-model="dkjjjszb.qzdxjzmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="其中人防面积" v-model="dkjjjszb.qzrfjzmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="住宅面积" v-model="dkjjjszb.zzmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="商业面积" v-model="dkjjjszb.symj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="办公面积" v-model="dkjjjszb.bgmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="物业管理用房面积" v-model="dkjjjszb.wyglyfmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="业主活动用房面积" v-model="dkjjjszb.zyzhdyfmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="养老用房面积" v-model="dkjjjszb.ylyfmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="社区管理用房面积" v-model="dkjjjszb.sqglyfmj" suffix="平方米"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="机动车位总数" v-model="dkjjjszb.jdcwzs" suffix="个"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="其中地上机动车位数" v-model="dkjjjszb.qzdsjdcws" suffix="个"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="其中地下机动车位数" v-model="dkjjjszb.qzdxjdcws" suffix="个"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="非机动车停车数" v-model="dkjjjszb.fjdctcs" suffix="个"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="规划户数" v-model="dkjjjszb.ghhs" suffix="户"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="规划幢数" v-model="dkjjjszb.ghzs" suffix="幢"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="容积率" v-model="dkjjjszb.rjl" suffix="%"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="绿地率" v-model="dkjjjszb.ldl" suffix="%"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="装配式建筑比例" v-model="dkjjjszb.zpsjzml" suffix="%"></bit-input>
+														</v-col>	
+													</v-row>
+												</v-card-text>
+											</v-card>
+										</template>
+									</v-card>
+								</template>
+							</v-tab-item>
+						</template>
+						
+					</v-tabs>
 				</div>
-				<div class="dialog_xm_content">
-					<v-card outlined>
-						<v-card-text class="pa-1 pb-3 pt-1">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-									<bit-input disabled auto-grow label="项目名称" v-model="dialogData.xmmc"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled auto-grow label="项目坐落" v-model="dialogData.xmzl"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled auto-grow label="开发企业" v-model="dialogData.kfqy"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled auto-grow label="土地使用权证号" v-model="dialogData.tdsyqzh"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled auto-grow label="建设用地批准书号" v-model="dialogData.jsydpzsh"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-									<bit-input disabled auto-grow label="建设用地规划许可证号" v-model="dialogData.jsydghxkzh"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-									<bit-input disabled auto-grow label="建设工程规划许可证号" v-model="dialogData.jsgcghxkzh"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-									<bit-input disabled auto-grow label="建筑工程施工许可证号" v-model="dialogData.jzgcsgxkzh"></bit-input>
-								</v-col>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-				<div class="dialog_xm_btn">
-					<v-btn color="primary" @click="dialogCloseFn">知道了</v-btn>
+				<div class="bit_dialog_info_btn">
+					<v-btn color="primary" style="margin: 0 10px;" @click="dialogCloseFn">知道了</v-btn>
 				</div>
 			</div>
 		</v-dialog>
@@ -195,8 +456,16 @@ export default {
 			ywxh:'',
 			expanded:[],
 			singleExpand:true,
+			tab:'tab_xmxx',
 			dialogShow:false,
-			dialogData:{},
+			dialogData:{
+				xmxx:[],
+				kfqyxx:[],
+				lxxx:[],
+				tdxx:[],
+				ydghxx:[],
+				dkjjjszb:[],
+			},
 			addressData:{
 				sheng:{
 					text:'',
@@ -383,8 +652,14 @@ export default {
 		},
 		//详情
 		async detailFn(item){
-			this.dialogData = item;
-			this.dialogShow = true;
+			//获取项目信息
+			await this.$loading.show();
+			await this.$http.post('/businesslpb/getlpbxmxx',{xmmc:item.xmmc},{ bitload: false }).then(async res=>{
+				this.tab = 'tab_xmxx';
+				this.dialogShow = true;
+				this.dialogData = {...res};
+				await this.$loading.hide();
+			})
 		},
 		//关闭dialog
 		dialogCloseFn(){

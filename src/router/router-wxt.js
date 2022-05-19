@@ -449,7 +449,8 @@ export default [
 			keepAlive: true,
 			auth: true
 		}
-	}, {
+	},
+	{
 		path: '/detail_zjr',
 		name: 'detail_zjr',
 		component: () => import('@/pages/detail/detail_zjr'),
