@@ -276,9 +276,20 @@ const pluginsFn = (versionType) => {
 		plugins.bitScan = async () => {
 			return new Promise((resolve, reject) => {
 				if (window.croods) {
-					window.croods.scanQRCode({
+					// window.croods.scanQRCode({
+					// 	success: function (res) {
+					// 		res.text = res.result;
+					// 		resolve(res);
+					// 	},
+					// 	fail: function (msg) {
+					// 		reject(msg)
+					// 	}
+					// });
+					croods.customPlugin({
+						action: "ServicePermissionPlugin.scan",
+						params: { reason:"" },
 						success: function (res) {
-							res.text = res.result;
+							res.text = res.scanContent;
 							resolve(res);
 						},
 						fail: function (msg) {
