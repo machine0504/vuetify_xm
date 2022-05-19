@@ -73,7 +73,7 @@
 			ywxh:'',
 			//为了脱敏所以坐落不显示房子的真实坐落  仅显示项目名称
             headers:[
-				{ text: '座落 ', align: 'center', value: 'jsxmZl' },
+				{ text: '座落 ', align: 'center', value: 'hzl' },
                 { text: '户型', align: 'center', value: 'hx' },
 				{ text: '建筑面积', align: 'center', value: 'mj' },
                 { text: '楼层', align: 'center', value: 'lc' },

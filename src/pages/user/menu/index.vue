@@ -20,8 +20,16 @@
             <v-chip
               small
               text-color="white"
-              color="#6595f4"
-              @click="selectMenu"
+              color="success"
+              style="margin-right: 16px"
+            >
+              定义菜单
+            </v-chip>
+            <v-chip
+              small
+              text-color="white"
+              color="primary"
+              @click="selectMenu(item.xh)"
               style="margin-right: 16px"
             >
               设置菜单
@@ -33,7 +41,7 @@
               style="margin-right: 16px"
               @click="openEditDialog(item.fzmc, item.zssxh, item.xh)"
             >
-              修改
+              修改分组
             </v-chip>
             <v-chip
               small
@@ -42,7 +50,7 @@
               @click="deleteGroup(item.xh)"
               style="margin-right: 16px"
             >
-              删除
+              删除分组
             </v-chip>
           </v-list-item>
         </v-list-item-group>
@@ -193,8 +201,8 @@ export default {
         })
     },
     /*跳转设置菜单界面*/
-    selectMenu() {
-        this.$router.push('/user/selectmenu')
+    selectMenu(hdfzxh) {
+        this.$router.push(`/user/selectmenu?hdfzxh=${hdfzxh}`)
     },
   },
 }
