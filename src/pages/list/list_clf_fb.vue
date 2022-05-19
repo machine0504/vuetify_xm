@@ -326,6 +326,9 @@ export default {
 							dwlb:'有房家庭',
 							qllb:'所有权'
 						}
+						if(geren.zjhm==this.grInfo.zjhm){
+							geren.lxdh = this.grInfo.lxdh
+						}
 						savedata.jd_gr.push(geren)
 						let qlobj = {
 							cjjg:syqobj.cjjg,
@@ -346,7 +349,8 @@ export default {
 						zjhm: this.grInfo.zjhm,
 						dwlb:'有房家庭',
 						js:'受让方',
-						qllb:'所有权'
+						qllb:'所有权',
+						lxdh: this.grInfo.lxdh,
 					}
 					savedata.jd_gr.push(weituodw)
 					savedata.jd_ql.syq[0].grqch = this.grInfo.grqch

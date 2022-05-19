@@ -276,10 +276,20 @@ const pluginsFn = (versionType) => {
 		plugins.bitScan = async () => {
 			return new Promise((resolve, reject) => {
 				if (window.croods) {
-					window.croods.scanQRCode({
+					// window.croods.scanQRCode({
+					// 	success: function (res) {
+					// 		res.text = res.result;
+					// 		resolve(res);
+					// 	},
+					// 	fail: function (msg) {
+					// 		reject(msg)
+					// 	}
+					// });
+					croods.customPlugin({
+						action: "ServicePermissionPlugin.scan",
+						params: { reason:"获取扫一扫的信息" },
 						success: function (res) {
-							res.text = res.result;
-							resolve(res);
+							resolve({text:res.scanContent,result:res.scanContent});
 						},
 						fail: function (msg) {
 							reject(msg)
