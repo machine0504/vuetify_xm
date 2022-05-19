@@ -422,6 +422,11 @@ export const qtjgJYbn = ( zj,dj,mj) => {
 	]
 	
 }
+//不动产单元号校验
+export const bdcdyhRules = [
+	v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',
+	v=>/^[0-9]{12}[A-Z]{2}[0-9]{5}$/.test(v)||'请输入正确不动产单元号'
+]
 
 export const formRules = {
 	NOEmpty,
@@ -463,7 +468,8 @@ export const formRules = {
 	aGEbn,
 	nsdjJYbn,
 	zdxjJYbn,
-	qtjgJYbn
+	qtjgJYbn,
+	bdcdyhRules
 }
 
 export default {
@@ -506,5 +512,6 @@ export default {
 	aGEbn,
 	nsdjJYbn,
 	zdxjJYbn,
-	qtjgJYbn
+	qtjgJYbn,
+	bdcdyhRules
 }

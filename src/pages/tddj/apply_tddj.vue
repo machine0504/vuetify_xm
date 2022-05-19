@@ -134,7 +134,7 @@
                                     auto-grow 
                                     :label="'不动产权证书号'"  
                                     v-model="datainfo.jd_f.zddjdydm"
-                                    :rules="canEdit()?formRules.NOEmpty:[]"
+                                    :rules="canEdit()?formRules.bdcdyhRules:[]"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -207,6 +207,7 @@ export default {
                     syq:[]
                 }
             },
+          
             formRules,
             caneditinfo:false,
             tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
@@ -294,6 +295,10 @@ export default {
                 return false
             }
             this.$loading.show()
+            this.datainfo.jd_gr.forEach((item,index)=>{
+                this.datainfo.jd_ql.syq[index].dwqch = item.dwqch
+                this.datainfo.jd_ql.syq[index].zjhm = item.zjhm
+            })
             this.$api.saveData(this.datainfo).then(async res=>{
                 this.$router.push('/detaile_tddj',{ywbh:res,ywxh:this.ywxh})
             })

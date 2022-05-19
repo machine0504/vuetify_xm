@@ -134,7 +134,7 @@
                                     auto-grow 
                                     :label="'不动产权证书号'"  
                                     v-model="datainfo.jd_f.zddjdydm"
-                                    :rules="canEdit()?formRules.NOEmpty:[]"
+                                    :rules="canEdit()?formRules.bdcdyhRules:[]"
                                 ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

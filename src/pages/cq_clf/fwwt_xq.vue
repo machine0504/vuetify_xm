@@ -12,7 +12,7 @@
                 <v-card-text class="pa-1 pb-3 pt-1">
                     <v-form ref="submitform" lazy-validation>
                         <v-row class="pa-0 ma-0">
-                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <!-- <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input
                                     required
                                     :disabled="ywdy.hddy.hdwzh=='首活动'"
@@ -21,7 +21,7 @@
                                     :rules="formRules.NOEmpty"
                                     v-model='saveObj.jd_ql.syq[0].sm'
                                 ></bit-input>
-                            </v-col>
+                            </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input
                                     auto-grow
@@ -314,7 +314,7 @@ export default {
             this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
             if(!(this.acceptObj&&this.acceptObj.yjnr)){
                 await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:0})
-                this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+                this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
             }
             if(this.ywdy.hddy.hdwzh == '首活动'&&this.needscan){
                 this.newQianZiZhang(()=>{

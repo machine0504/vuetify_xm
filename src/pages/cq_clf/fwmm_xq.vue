@@ -68,7 +68,7 @@
                     <span>参与者</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_user" key="tab_user">
-                    <people_info :datainfo="modulesData"></people_info>
+                    <people_info :ywdy="ywdy" :ywbh='ywbh' :datainfo="modulesData"></people_info>
                 </v-tab-item>
 
                 <v-tab href="#tab_house" key="tab_house">
@@ -579,7 +579,7 @@ export default {
                     //这里是不需要电子签名签字的按钮
                     if(!this.needscan){
                         if(this.status!=5){
-                            this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#FF9652',fn:()=>{}})
+                            this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请填写家庭信息,无误后等待经纪填写信息':'请填写家庭信息,无误后等待卖方填写信息',color: '#FF9652',fn:()=>{}})
                         }else{
                             if(!this.loginUser){
                                 // this.btnType.btns.push({
