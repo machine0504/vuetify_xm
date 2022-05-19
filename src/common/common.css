@@ -589,7 +589,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 }
 .bit_lpb_dialog{
 	height: 70% !important;
-	min-width: 355px;
+	min-width: 320px;
 }
 .bit_xm_dialog{
 	background-color: #fff;
@@ -610,11 +610,11 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
-	padding: 10px 10px 0;
+	padding: 10px 10px 10px;
 }
 .bit_xm_dialog .dialog_xm_container .dialog_xm_content{
 	width: 100%;
-	padding: 10px;
+	padding:0 10px;
 	flex: 1;
 	overflow: hidden;
 	overflow-y: scroll;
@@ -802,4 +802,26 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 
 .theme--light.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled){
 	background-color: #fff;
+}
+
+.bit_info_dialog{
+	height: 70% !important;
+	min-width: 320px;
+}
+.bit_dialog_info_container{
+	width: 100%;
+	height: 100%;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+}
+.bit_dialog_info_container .bit_dialog_info_tabs{
+	flex: 1;
+	overflow: hidden;
+}
+.bit_dialog_info_container .bit_dialog_info_btn{
+	min-height: 50px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }

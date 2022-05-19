@@ -396,7 +396,7 @@ export const zdxjJYbn = ( zj,dj,zdxj,mj) => {
 	]
 }
 
-//拟售单价校验
+//拟售单价和85折校验
 export const nsdjJYbn = ( zj,dj,mj) => {
 	return [
 		v => {
@@ -411,6 +411,22 @@ export const nsdjJYbn = ( zj,dj,mj) => {
 	]
 	
 }
+
+//拟售单价校验
+export const qtjgJYbn = ( zj,dj,mj) => {
+	return [
+		v => {
+			zj = zj?zj:0;
+			return v/mj<=dj||`合同单价应小于等于拟售单价${dj}`
+		},
+	]
+	
+}
+//不动产单元号校验
+export const bdcdyhRules = [
+	v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',
+	v=>/^[0-9]{12}[A-Z]{2}[0-9]{5}$/.test(v)||'请输入正确不动产单元号'
+]
 
 export const formRules = {
 	NOEmpty,
@@ -451,7 +467,9 @@ export const formRules = {
 	intNullRules,
 	aGEbn,
 	nsdjJYbn,
-	zdxjJYbn
+	zdxjJYbn,
+	qtjgJYbn,
+	bdcdyhRules
 }
 
 export default {
@@ -493,5 +511,7 @@ export default {
 	intNullRules,
 	aGEbn,
 	nsdjJYbn,
-	zdxjJYbn
+	zdxjJYbn,
+	qtjgJYbn,
+	bdcdyhRules
 }

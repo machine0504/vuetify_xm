@@ -1001,7 +1001,7 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					Zxharr.push(item.zxh+'')
 				})
-				this.$http.post('/file/file/relate/adjuncts',{jsxmxh:this.data.jd_f.zhlist[0].jsxmxh,ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
+				this.$http.post('/file/file/relate/adjuncts',{jsxmxh:this.ywData.jd_f.zhlist[0].jsxmxh,ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
 				    this.xiangguanfile = res.data
 				})

@@ -575,7 +575,7 @@ export default {
             shourang:{},
             jianguan:{},
 
-            jianguantext:"自愿接受资金托管",
+            jianguantext:"自愿接受资金监管",
 
             jgyhData:[],
 
@@ -740,10 +740,10 @@ export default {
                 })
             })
         },
-        //获取资金托管银行
+        //获取资金监管银行
 		getDwListByDwlb(){
 			 this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(async res=>{
-				this.jgyhData = [{dwqch:'请选择托管银行',khyh:'请选择托管银行',dwxh:''},...res];
+				this.jgyhData = [{dwqch:'请选择监管银行',khyh:'请选择监管银行',dwxh:''},...res];
                 this.yinhangArrtext = []
                 this.jgyhData.forEach(item=>{
                     this.yinhangArrtext.push(item.dwqch)
