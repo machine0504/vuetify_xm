@@ -217,6 +217,7 @@ export default {
                                 if(this.$refs.submitform.validate()){
                                    this.$loading.show()
                                     saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                         this.$loading.show()
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             await this.$loading.hide();
                                             await this.$message.success("成功!");
