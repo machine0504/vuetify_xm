@@ -364,6 +364,9 @@ export default {
             this.$api.saveData(this.datainfo).then(async res=>{
                 this.$loading.hide()
                 this.$message.success('保存信息成功')
+                if(callback){
+                    callback()
+                }
             })
         },
         btnTypeFn(){
@@ -383,6 +386,7 @@ export default {
                     fn: async () =>{
                         this.$loading.show();
                         this.savaDataFn(()=>{
+                            this.$loading.show()
                             this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
                                 this.$loading.hide();
                                 this.$message.success("提交成功!");
