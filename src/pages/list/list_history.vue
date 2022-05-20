@@ -403,6 +403,12 @@ export default {
 					this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('房源复核') != -1) {
 					this.$bit.router.push('/fwfh_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if (item.llywmc.indexOf('单位新建') != -1) {
+					this.$bit.router.push('/ctt/res/ndw/yw/detail',{
+						ywbh:item.ywbh,
+						ywdl:6518,
+						ywxh:item.hddyxh,
+					},true)
 				}
 				else {
 					if (this.$bit.isStaffFn(item,item)==='是') {
