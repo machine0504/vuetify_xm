@@ -547,6 +547,7 @@ export default {
     async getstatisticsData() {
       this.$loading.show();
       let res1 = await http_noLoadingAndErrorMsg.post('/bms/bigData/getSearchClickCount', {
+        qxmc:this.isdfq? '大丰区':'盐城市',
         beginTime: this.startTime,
         endTime: this.endTime,
       })
