@@ -308,11 +308,17 @@ export default {
       console.log(dfq)
       if (dfq == 'true') {
         this.isdfq = true
+        /*注意routerArr*/
+        this.routerArr[1].query.isdfq=this.isdfq
       } else {
         this.isdfq = false
+        /*注意routerArr*/
+        this.routerArr[1].query.isdfq=this.isdfq
       }
     } catch (error) {
       this.isdfq = false
+      /*注意routerArr*/
+      this.routerArr[1].query.isdfq=this.isdfq
     }
     this.init();
 
