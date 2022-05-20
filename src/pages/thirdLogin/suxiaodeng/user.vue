@@ -86,7 +86,7 @@
             <span>我的预约</span>
           </div>
 
-          <div class="item" :class="{ isInfoActive: isActive == '统计报表' }" @click="checkTab(4)"  v-if="grInfo.dwinfo.dwlb.indexOf('资规') != -1">
+          <div class="item" :class="{ isInfoActive: isActive == '统计报表' }" @click="checkTab(4)" v-if="grInfo.dwinfo.dwlb.indexOf('资规') != -1">
             <img v-if="isActive != '统计报表'" src="../../../assets/wdsq.png" />
             <img v-else src="../../../assets/shengqing-hover.png" />
             <span>统计报表</span>
@@ -552,6 +552,10 @@ export default {
     //获取业务量统计数据
     async getstatisticsData() {
       this.$loading.show();
+      let res1 = await http_noLoadingAndErrorMsg.post('/bms/bigData/getSearchClickCount', {
+        beginTime: this.startTime,
+        endTime: this.endTime,
+      })
       let res2 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
         llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
         sjywmc: ["期房买卖抵(买卖)"],
@@ -570,16 +574,20 @@ export default {
         endTime: this.endTime,
       })
       console.log(res2, res3, res4)
-      this.statisticsArr = [{
-        ywmc: '预告预抵押合并登记',
-        ywl: res2[0].count
-      }, {
-        ywmc: '预购商品房预告登记',
-        ywl: res3[0].count
-      }, {
-        ywmc: '房屋抵押权首次登记',
-        ywl: res4[0].count
-      },];
+      this.statisticsArr = [
+        {
+          ywmc: '不动产登记资料查询',
+          ywl: res1
+        }, {
+          ywmc: '预告预抵押合并登记',
+          ywl: res2[0].count
+        }, {
+          ywmc: '预购商品房预告登记',
+          ywl: res3[0].count
+        }, {
+          ywmc: '房屋抵押权首次登记',
+          ywl: res4[0].count
+        },];
       this.$loading.hide();
     },
     saveData(data, filename) {

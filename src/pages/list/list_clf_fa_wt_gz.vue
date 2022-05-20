@@ -1,6 +1,5 @@
 <template>
 	<div class='yewu-box'>
-	
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" >
@@ -13,7 +12,6 @@
 					
 				</div>
 			</div>
-			
 		    <div class="result-area" ref="resultRef">
 			<v-data-table
 				class="bit-table-2"

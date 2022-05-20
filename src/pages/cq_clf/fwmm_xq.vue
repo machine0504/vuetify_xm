@@ -736,6 +736,7 @@ export default {
             
             this.$loading.show()
             this.saveHtcol();//保存合同字段
+			this.saveFQJGHtcol();//保存放弃资金监管信息。
             this.$api.saveData(this.modulesData).then(async res=>{
                 if(parseInt(this.status)<4){
                     await this.statusChange('add')
@@ -747,6 +748,7 @@ export default {
         },
         async noValidateSave(callback){
             this.saveHtcol();//保存合同字段
+			this.saveFQJGHtcol();//保存放弃资金监管信息。
             this.$api.saveData(this.modulesData).then(async res=>{
                 await this.statusChange('reduce')
                 if(callback){
@@ -763,6 +765,19 @@ export default {
                 if(callback){
                     callback()
                 }
+			}catch (err){
+
+			}
+		},
+		//保存放弃监管合同信息
+		async saveFQJGHtcol(callback){
+			try {
+				if(this.$refs['zjjg_clf']){
+					this.$refs['zjjg_clf'].saveFQJGHtcol()
+				}
+				 if(callback){
+					 callback()
+				 }
 			}catch (err){
 
 			}

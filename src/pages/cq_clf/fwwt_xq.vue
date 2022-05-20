@@ -154,7 +154,7 @@
                 </v-card>
             </div>
 
-            <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1">
+            <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1&&ywdy.hddy.sjywmc.indexOf('注销')<0">
                 
                 <div class="bit-title">
                     <bit-title title="房源核验码"></bit-title>
@@ -187,12 +187,14 @@
 
 <script>
 
- import house_dialog from './components/house_dialog.vue'
+import house_dialog from './components/house_dialog.vue'
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import htyl from '@/pages/pdfView/pdfView.vue';
+import cq_qianzimixin from './cq_qianzimixin.js'
 export default {
     name:'fywt_xq',
+    mixins: [cq_qianzimixin],
     components:{
         btn,htyl,house_dialog
     },
@@ -249,9 +251,6 @@ export default {
             showstr:'重庆市房屋买卖合同签订之日止',
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 
-            qzIsBegin:{},
-            qianziobj:{},
-
             ycDataInfo:{
 					wt_ywdy:'',
 					wt_ywcf:'',
@@ -289,29 +288,6 @@ export default {
         }
     },
     methods:{
-        //判断签章状体
-		async newQianZiZhang(callback){
-			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
-			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
-			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
-				if(qianzhang.signData.isFinish){ 
-				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-				}
-			}
-			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
-			if(this.qianZhangObj.status=='2'){
-				this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
-                if(this.qzIsBegin.isExist){
-                    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
-                }
-			}
-			if(callback){
-			    callback()
-			}
-		},
         selectchange(){
             if(this.yjnr=='其他'){
 
@@ -386,26 +362,6 @@ export default {
             this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,jdyd,sfkbj}).then(res=>{
                 this.ht = res.htyl
             })
-		},
-        async newQianZhang(){
-            await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-            await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
-            await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
-                this.$loading.show()
-                if(res.type=='fail'){
-                    this.$loading.hide()
-                    this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
-                }
-            })
-        },
-        //开始一个新的签字任务
-		async BeginnewQianZi(callback){
-                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
-			if(callback){
-			    callback()
-			}
 		},
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
@@ -618,8 +574,6 @@ export default {
 				let codeUrl = encodeURIComponent(wxtext);
 			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
 		},
-
-
     }
 }
 </script>
