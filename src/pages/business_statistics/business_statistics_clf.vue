@@ -102,14 +102,14 @@ export default {
       var mianjichart = echarts.init(document.getElementById('mianjichart'))
       var jiagechart = echarts.init(document.getElementById('jiagechart'))
       this.$http.post('/bms/bigData/querySumTsCjjgJzmjByDay', {
-        "sjywmc": "存量房买卖抵(买卖)",
+        "sjywmc": this.classification,
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
         //套数
         taoshuchart.setOption({
           title: {
-            text: '存量房套数走势图'
+            text: this.classification.indexOf('期房') != -1 ? '商品房套数走势图' : '存量房套数走势图'
           },
           tooltip: {
             trigger: 'axis'
@@ -135,7 +135,7 @@ export default {
         //面积
         mianjichart.setOption({
           title: {
-            text: '存量房面积走势图'
+            text: this.classification.indexOf('期房') != -1 ? '商品房面积走势图' : '存量房面积走势图'
           },
           tooltip: {
             trigger: 'axis'
@@ -161,7 +161,7 @@ export default {
         //价格
         jiagechart.setOption({
           title: {
-            text: '存量房价格走势图'
+            text: this.classification.indexOf('期房') != -1 ? '商品房价格走势图' : '存量房价格走势图'
           },
           tooltip: {
             trigger: 'axis'
@@ -208,7 +208,7 @@ export default {
         //均价
         junjiachart.setOption({
           title: {
-            text: this.classification.indexOf('期房') ? '商品房均价走势图' : '存量房均价走势图'
+            text: this.classification.indexOf('期房') != -1 ? '商品房均价走势图' : '存量房均价走势图'
           },
           tooltip: {
             trigger: 'axis'

@@ -578,7 +578,7 @@ export default {
       this.statisticsArr = [
         {
           ywmc: '不动产登记资料查询',
-          ywl: res1
+          ywl: res1.count
         }, {
           ywmc: '预告预抵押合并登记',
           ywl: res2[0].count
