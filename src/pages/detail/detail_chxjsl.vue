@@ -292,6 +292,7 @@
 import { formRules } from "@/common/validate-rules.js";
 import lpb from "@/components/modules/lpb.vue";
 import upLoad from "@/components/uploads/zjdata";
+import {http_no_response} from '@/common/http'
 export default {
   name: "detail_chxjsl",
   components: {
@@ -322,7 +323,6 @@ export default {
         zjlb: "",
       },
       hdxh: "",
-    
       wjxh: [],
 
       submitInfo: {},
@@ -383,6 +383,7 @@ export default {
 
     this.getDetailDataFn();
     this.initExcel(this.ywbht);
+	this.ywPdfPushTrigger();
   },
   methods: {
     fnFlat(arr) {
@@ -416,6 +417,11 @@ export default {
           this.wjxh = res;
         });
     },
+	//根据ywbh获取输出信息
+	ywPdfPushTrigger() {
+		let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=18&id=2800&ywbh=${this.ywbht}`
+		http_no_response.post(pdfUrl)
+	},
     //将数据提交给管理部门
     async submitNem() {
       let that = this;
