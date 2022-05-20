@@ -1,9 +1,25 @@
 
 const modulesConfig = [
 	{
+		"ywxh": "22425",
+		"llywmc": "预售资金监管标注",
+		"sjywmc": "预售资金监管标注",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "否"
+	},{
 		"ywxh": "22415",
-		"llywmc": "安置房标注",
-		"sjywmc": "安置房标注",
+		"llywmc": "房屋性质标注",
+		"sjywmc": "房屋性质标注",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",

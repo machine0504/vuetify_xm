@@ -47,7 +47,6 @@
 											auto-grow 
 											label="不动产单元号" 
 											v-model="f.hdjdydm"
-											:rules="formRules.length(28)"
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

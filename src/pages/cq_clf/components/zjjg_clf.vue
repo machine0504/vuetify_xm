@@ -202,7 +202,7 @@
 			<template v-if="!zjjgxz && versionType.indexOf('连云港')!=-1">
 				<div class="modules-content">
 					<template v-if="htlj.indexOf('editContractCol') != -1">
-						<htcol :isComponent="true" :urlStr="htlj" ></htcol>
+						<htcol :isComponent="true" :urlStr="htlj" ref="htwh"></htcol>
 					</template>
 					<template v-else-if="htlj.indexOf('editContract') != -1">
 						<htwh :isComponent="true" :urlStr="htlj" ></htwh>
@@ -431,6 +431,19 @@ export default {
 	methods: {
 		changeInfo(){
 			this.$forceUpdate()
+		},
+		//保存合同信息
+		async saveFQJGHtcol(callback){
+			try {
+				if(this.$refs['htwh']){
+					this.$refs['htwh'].saveHtNolog()
+				}
+		 if(callback){
+			 callback()
+		 }
+			}catch (err){
+
+			}
 		},
 		showbankdialogFn(string){
 			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){

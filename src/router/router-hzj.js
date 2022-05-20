@@ -385,5 +385,10 @@ export default [
 		name: 'apply_tddj',
 		component: ( ) => import( '@/pages/tddj/apply_tddj.vue' ),
 	},
+	{
+		path: '/detaile_tddj',
+		name: 'detaile_tddj',
+		component: ( ) => import( '@/pages/tddj/detaile_tddj.vue' ),
+	},
 	
 ] 
