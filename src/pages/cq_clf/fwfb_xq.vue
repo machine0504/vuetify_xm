@@ -85,7 +85,7 @@
                     </v-card-text>
                 </v-card>
             </div>
-            <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1">
+            <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1&&ywdy.hddy.sjywmc.indexOf('注销')<0">
                 <div class="bit-title">
                     <bit-title title="房源核验码"></bit-title>
                 </div>
@@ -111,8 +111,10 @@ import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import house_dialog from './components/house_dialog.vue'
 import { saveInfoFn } from './commonFn.js';
+import cq_qianzimixin from './cq_qianzimixin.js'
 export default {
     name:'fywt_sq',
+    mixins: [cq_qianzimixin],
     components:{
         btn,house_dialog
     },
@@ -125,9 +127,18 @@ export default {
 		this.ywdy = await this.getYwdy()
         this.getYcInfo()
         //获取回显信息
-	    await this.initYw()
+        if(this.needscan){
+            this.newQianZiZhang(async ()=>{
+                await this.initYw()
+                this.btnTypeFn()
+            })
+        }else{
+            await this.initYw()
+            this.btnTypeFn()
+        }
+	    
         //按钮生成
-        this.btnTypeFn()
+        
     },
     data(){
         return {
@@ -152,6 +163,8 @@ export default {
             canEdit:false,
             userInfo:[],
             showHouse:false,
+            //电子签章签字的判断
+            needscan:this.$bit.isScanBegin(),
         }
     },
     methods:{
@@ -167,7 +180,6 @@ export default {
                     for(let key in this.ycDataInfo){
                         if(obj.name==key){
                             this.ycDataInfo[key]  = obj.data
-                            
                         }
                     }
                 })
@@ -191,47 +203,128 @@ export default {
 		btnTypeFn(){
             if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                 this.canEdit = true;
-                this.btnType = {
-					backFn:'否',
-					btns:[
-                        {
-							str: `保存信息`,
-							color: '#FF9652',
-							fn: async () => {
-                                if(this.$refs.submitform.validate()){
-                                    this.$loading.show()
-                                    saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
-                                        this.$loading.hide()
-                                        this.$message.success('保存信息成功')
-                                    })
-                                }else{
-                                    this.$message.error('必填信息未填写完整，或格式错误')
+                if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+                    this.canEdit = false
+                    this.btnType = { backFn:'否',btns:[]}
+                    if(this.needscan){
+                        if(this.grInfo.dqdwlb=='有房家庭'){
+                            if(this.qianZhangObj.status!='2'){
+                                this.btnType.btns.push({color: '#FF9652',str: `等待经纪企业签章完成`,})
+                            }else {
+                                this.btnType.btns.push({
+                                    color: '#FF9652',str: `前往电子签字页面`,
+                                    fn:()=>{
+                                        this.$loading.show()
+                                        if(this.qzIsBegin.isExist){
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                                        }else{
+                                            this.$loading.show()
+                                            this.BeginnewQianZi(()=>{
+                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                                            })
+                                        }
+                                    }
+                                })
+                            }
+                        }else if(this.grInfo.dqdwlb=='经纪企业'){
+                            if(this.qianZhangObj.status=='0'){
+                                this.btnType.btns.push({
+                                    color: '#FF9652',str: `开始签章`,
+                                    fn:()=>{
+                                        this.$loading.show()
+                                        this.newQianZhang()
+                                    }
+                                })
+                            }else if(this.qianZhangObj.status=='1'){
+                                this.btnType.btns.push({color: '#FF9652',str: `请等待签章人员签章完成`,})
+                            }else {
+                                this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#FF9652',fn:async()=>{
+                                let shareConfig={
+                                    config1: `扫码前往确认信息:`,
+                                    config2: '有待签署的文件',
+                                    config11: '业务编号:',
+                                    config22: this.ywbh,
+                                    config3: `请您确认签字信息是否无误`
                                 }
-                            
-							}
-						},
-						{
-							str: `发布信息`,
-							color: '#FF9652',
-							fn: async () => {
-                                if(this.$refs.submitform.validate()){
-                                   this.$loading.show()
-                                    saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
-                                         this.$loading.show()
+                                this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                            }})
+                            }
+                        }
+                    }else{
+                        if(this.grInfo.dqdwlb=='有房家庭'){
+                            this.btnType.btns.push(
+                                {
+                                    str: `同意并注销`,
+                                    color: '#FF9652',
+                                    fn: async () => {
+                                        this.$loading.show()
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             await this.$loading.hide();
                                             await this.$message.success("成功!");
                                             this.$bit.router.replace("/index");
                                         })
-                                    })
-                                }else{
-                                    this.$message.error('必填信息未填写完整，或格式错误')
+                                    }
                                 }
-                            
-							}
-						}
-					]
-			    }
+                            ) 
+                        }else{
+                            this.btnType.btns.push({
+                                color: '#FF9652',str: `邀请卖方核实信息并提交`,
+                                fn:()=>{
+                                    let shareConfig={
+                                        config1: `扫码前往确认信息:`,
+                                        config2: '有待提交的业务',
+                                        config11: '业务编号:',
+                                        config22: this.ywbh,
+                                        config3: `请您确认业务信息是否无误`
+                                    }
+                                    this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                                }
+                            })
+                        }
+                    }
+                }else{
+                    this.btnType = {
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: `保存信息`,
+                                color: '#FF9652',
+                                fn: async () => {
+                                    if(this.$refs.submitform.validate()){
+                                        this.$loading.show()
+                                        saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                            this.$loading.hide()
+                                            this.$message.success('保存信息成功')
+                                        })
+                                    }else{
+                                        this.$message.error('必填信息未填写完整，或格式错误')
+                                    }
+                                
+                                }
+                            },
+                            {
+                                str: `发布信息`,
+                                color: '#FF9652',
+                                fn: async () => {
+                                    if(this.$refs.submitform.validate()){
+                                    this.$loading.show()
+                                        saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                            this.$loading.show()
+                                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                                await this.$loading.hide();
+                                                await this.$message.success("成功!");
+                                                this.$bit.router.replace("/index");
+                                            })
+                                        })
+                                    }else{
+                                        this.$message.error('必填信息未填写完整，或格式错误')
+                                    }
+                                
+                                }
+                            }
+                        ]
+                    }
+                }
             }
             if(this.saveObj.hd.hdwzh=='尾活动'&&this.saveObj.hd.zt==1){
                 this.initerweima()

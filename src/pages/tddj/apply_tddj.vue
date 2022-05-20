@@ -1,6 +1,21 @@
 <template>
     <div class="page" v-if='!isLoad'>
         <div  :class="{'page-content-two':ywdy.hddy.hdwzh!='首活动'}" class='page-content' >
+            <bit-title :title="'业务信息'">
+            </bit-title>
+            
+            <v-card outlined>
+                <v-card-text class="pa-1 pb-3 pt-1">
+                    <v-row class="pa-0 ma-0">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input disabled :required="canEdit()" :label="'业务编号'"  v-model="str"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input>
+                        </v-col>
+                    </v-row>
+                </v-card-text>
+            </v-card>
             <div  class="bit-title">
                 <bit-title :title="'录入权力人信息'">
                     <template slot="btn">
@@ -27,16 +42,15 @@
                                                 :disabled="!canEdit()" 
                                                 :required="canEdit()"
                                                 auto-grow 
-                                                :label="'权利人姓名(名称)'"  
+                                                :label="'权利人名称'"  
                                                 v-model="gr.dwqch"
                                                 :rules="canEdit()?formRules.NOEmpty:[]"
                                             ></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-select
-                                                :disabled="!canEdit()" 
+                                                disabled 
                                                 noDefault
-                                                :required="canEdit()" 
                                                 auto-grow 
                                                 label="证件种类" 
                                                 v-model="gr.zjlb" 
@@ -62,7 +76,7 @@
                                             required 
                                             auto-grow 
                                             label="共有情况" 
-                                            v-model="datainfo.jd_ql.syq[index].gyqk"
+                                            v-model="gr.ql_gyqk"
                                             :items="tempSelectList.gyqk"
                                             itemValue="dicvalue" 
                                             itemText="dickey"
@@ -77,7 +91,7 @@
                                                 required 
                                                 auto-grow 
                                                 label="共有份额"
-                                                v-model="datainfo.jd_ql.syq[index].gyfe"
+                                                v-model="gr.ql_gyfe"
                                                 suffix="%"
                                                 :rules="formRules.gyfeRules">
                                                 </bit-input>
@@ -112,7 +126,7 @@
                                     :disabled="!canEdit()" 
                                     :required="canEdit()"
                                     auto-grow 
-                                    :label="'房屋/土地坐落'"  
+                                    :label="'土地坐落'"  
                                     v-model="datainfo.jd_f.zl"
                                     :rules="canEdit()?formRules.NOEmpty:[]"
                                 ></bit-input>
@@ -124,19 +138,19 @@
                                     auto-grow 
                                     :label="'不动产单元号'"  
                                     v-model="datainfo.jd_f.zddjdydm"
-                                    :rules="canEdit()?formRules.NOEmpty:[]"
+                                    :rules="canEdit()?formRules.bdcdyhRules:[]"
                                 ></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input 
                                     :disabled="!canEdit()" 
                                     :required="canEdit()"
                                     auto-grow 
                                     :label="'不动产权证书号'"  
                                     v-model="datainfo.jd_f.zddjdydm"
-                                    :rules="canEdit()?formRules.bdcdyhRules:[]"
+                                    :rules="canEdit()?formRules.NOEmpty:[]"
                                 ></bit-input>
-                            </v-col>
+                            </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input 
                                     :disabled="!canEdit()" 
@@ -153,8 +167,9 @@
                                     :required="canEdit()"
                                     auto-grow 
                                     :label="'面积'"  
-                                    v-model="datainfo.jd_f.jzmj"
+                                    v-model="datainfo.jd_f.zdmj"
                                     :rules="canEdit()?formRules.NOEmpty:[]"
+                                    suffix ="㎡"
                                    
                                 ></bit-input>
                             </v-col>
@@ -205,9 +220,10 @@ export default {
                 jd_f:{},
                 jd_ql:{
                     syq:[]
-                }
+                },
+                hd:{},
             },
-          
+            str:'保存后自动回显',
             formRules,
             caneditinfo:false,
             tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
@@ -220,7 +236,7 @@ export default {
         this.ywdy = await this.getYwdy()
         this.datainfo.ywxh = this.ywxh
         this.datainfo.hd = {
-            ywxlxh:this.ywdy.ywxl.ywdyxh
+            ywxlxh:this.ywdy.ywxl[0].ywdyxh
         }
         
         this.addGrFn()
@@ -239,7 +255,7 @@ export default {
         ]}
         this.isLoad = false
         this.caneditinfo = true
-        console.log('1111')
+        
     },
     methods:{
         //获取业务定义数组
@@ -298,9 +314,12 @@ export default {
             this.datainfo.jd_gr.forEach((item,index)=>{
                 this.datainfo.jd_ql.syq[index].dwqch = item.dwqch
                 this.datainfo.jd_ql.syq[index].zjhm = item.zjhm
+                this.datainfo.jd_ql.syq[index].gyqk   = item.ql_gyqk  
+                this.datainfo.jd_ql.syq[index].gyfe = item.ql_gyfe
             })
             this.$api.saveData(this.datainfo).then(async res=>{
-                this.$router.push('/detaile_tddj',{ywbh:res,ywxh:this.ywxh})
+                this.$router.push({path:'/detaile_tddj',query:{ywbh:res,ywxh:this.ywxh}})
+                
             })
         },
       

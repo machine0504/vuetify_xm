@@ -251,6 +251,7 @@
 			shenpi(item, handle) {
 				this.click_item = item;
 				this.click_item.handle = handle;
+				this.click_item.ywxh = this.ywxh;
 				this.dialog.flag = true;
 			},
 			doFresh(flag){

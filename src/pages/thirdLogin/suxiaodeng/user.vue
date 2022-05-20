@@ -308,11 +308,17 @@ export default {
       console.log(dfq)
       if (dfq == 'true') {
         this.isdfq = true
+        /*注意routerArr*/
+        this.routerArr[1].query.isdfq=this.isdfq
       } else {
         this.isdfq = false
+        /*注意routerArr*/
+        this.routerArr[1].query.isdfq=this.isdfq
       }
     } catch (error) {
       this.isdfq = false
+      /*注意routerArr*/
+      this.routerArr[1].query.isdfq=this.isdfq
     }
     this.init();
 
@@ -547,22 +553,26 @@ export default {
     async getstatisticsData() {
       this.$loading.show();
       let res1 = await http_noLoadingAndErrorMsg.post('/bms/bigData/getSearchClickCount', {
+        qxmc:this.isdfq? '大丰区':'盐城市',
         beginTime: this.startTime,
         endTime: this.endTime,
       })
       let res2 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
+        qxmc:this.isdfq? ['大丰区']:['亭湖区','开发区','盐都区','盐南新区',],
         llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
         sjywmc: ["期房买卖抵(买卖)"],
         beginTime: this.startTime,
         endTime: this.endTime,
       })
       let res3 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
+        qxmc:this.isdfq? ['大丰区']:['亭湖区','开发区','盐都区','盐南新区',],
         llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
         sjywmc: ["期房买卖"],
         beginTime: this.startTime,
         endTime: this.endTime,
       })
       let res4 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
+        qxmc:this.isdfq? ['大丰区']:['亭湖区','开发区','盐都区','盐南新区',],
         llywmc: ["商品期房抵押：网签资管备案|收款|预告登记新建"],
         beginTime: this.startTime,
         endTime: this.endTime,
@@ -571,7 +581,7 @@ export default {
       this.statisticsArr = [
         {
           ywmc: '不动产登记资料查询',
-          ywl: res1
+          ywl: res1.count
         }, {
           ywmc: '预告预抵押合并登记',
           ywl: res2[0].count

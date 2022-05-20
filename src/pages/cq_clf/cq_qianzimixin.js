@@ -1,0 +1,56 @@
+export default{
+    data(){
+        return {
+            qianZhangObj:{},
+            qzIsBegin:{},
+            //电子签章签字的判断
+            needscan:this.$bit.isScanBegin(),
+        }
+    },
+    methods:{
+        async newQianZiZhang(callback){
+			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+				if(qianzhang.signData.isFinish){ 
+				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+				}
+			}
+			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(this.qianZhangObj.status=='2'){
+				this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+                if(this.qzIsBegin.isExist){
+                    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                }
+			}
+			if(callback){
+			    callback()
+			}
+		},
+        //创建一个新的签章
+        async newQianZhang(){
+            await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+            await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+            await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+                this.$loading.show()
+                if(res.type=='fail'){
+                    this.$loading.hide()
+                    this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                }
+            })
+        },
+        //开始一个新的签字任务
+		async BeginnewQianZi(callback){
+            await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+            await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+            this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+            await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+        if(callback){
+            callback()
+        }
+    },
+    },
+}

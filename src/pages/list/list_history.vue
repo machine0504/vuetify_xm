@@ -346,6 +346,8 @@ export default {
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
 					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if (item.llywmc.indexOf('出让国有建设用地使用权首次登记') != -1) {
+					this.$bit.router.push('/detaile_tddj', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('存量房资金监管') != -1) {
 					this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('存量房买卖更内容') != -1) {
@@ -401,6 +403,12 @@ export default {
 					this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('房源复核') != -1) {
 					this.$bit.router.push('/fwfh_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if (item.llywmc.indexOf('单位新建') != -1) {
+					this.$bit.router.push('/ctt/res/ndw/yw/detail',{
+						ywbh:item.ywbh,
+						ywdl:6518,
+						ywxh:item.hddyxh,
+					},true)
 				}
 				else {
 					if (this.$bit.isStaffFn(item,item)==='是') {
