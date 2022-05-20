@@ -553,6 +553,7 @@ export default {
     async getstatisticsData() {
       this.$loading.show();
       let res1 = await http_noLoadingAndErrorMsg.post('/bms/bigData/getSearchClickCount', {
+        qxmc:this.isdfq? ['大丰区']:['亭湖区','开发区','盐都区','盐南新区',],
         beginTime: this.startTime,
         endTime: this.endTime,
       })
@@ -577,7 +578,7 @@ export default {
       this.statisticsArr = [
         {
           ywmc: '不动产登记资料查询',
-          ywl: res1
+          ywl: res1.count
         }, {
           ywmc: '预告预抵押合并登记',
           ywl: res2[0].count
