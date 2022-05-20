@@ -220,13 +220,13 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
 													<bit-select
 														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit())"
-														:required="(!(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit()))"
+														:required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit()"
 														noDefault
 														auto-grow 
 														label="是否持证" 
 														v-model="gr.sfcz" 
 														:items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" 
-														:rules="(!(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit()))?formRules.NOEmpty:[]"
+														:rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit())?formRules.NOEmpty:[]"
 														itemValue="dicKey" 
 														itemText="dicValue"
 													></bit-select>
@@ -1384,7 +1384,9 @@ export default {
 		//是否持证 是否可修改
 		//交房及办证  未提交前 发起人可修改
 		sfczCanEdit(){
-			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.confirm.jd_hasty!='是'){
 						return true;

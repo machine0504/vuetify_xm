@@ -790,6 +790,9 @@ export default {
 				this.tab = 'tab_fwxx';
 				this.dialogInfoHistory.show = true;
 				this.dialogInfoHistory.info = {...res};
+				if(!this.dialogInfoHistory.info.fwxx||this.dialogInfoHistory.info.fwxx.length==0){
+					this.dialogInfoHistory.info.fwxx = [{}]
+				}
 				if(!this.dialogInfoHistory.info.jgbaxx||this.dialogInfoHistory.info.jgbaxx.length==0){
 					this.dialogInfoHistory.info.jgbaxx = [{}]
 				}
