@@ -3354,6 +3354,9 @@ const canEditYDFn = ( data, confirm ) => {
 //存量房 所有权：存量房主  抵押权：银行  用益权：租主 限制权： 法院
 //====20201211 修改人====
 const canEditFn = ( data, confirm, ywdy ) => {
+	console.log(data)
+	console.log(confirm)
+	console.log(ywdy)
 	let canEditBoolean = false;
 	if ( data.hd.hdwzh == '首活动' && ywdy.hddy.hdwzh == '首活动' && data.hd.wqzt != '已网签' ) {
 		if ( ywdy.hddy.hdczqllb == '所有权' ) {

@@ -273,6 +273,7 @@ export default {
             return false;
           }
         } else {
+          console.log(zd)
           return this.$bit.canEditFn(this.data, this.confirm, this.ywdy);
         }
       }

@@ -173,7 +173,7 @@
 			},
              //缓存数据保存
 			huancun(){
-				let key = ['fb_scjy','fb_thbi','fb_cqnx']
+				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc']
 				let huancunArr = []
 				key.forEach(key=>{
 					let obj = {

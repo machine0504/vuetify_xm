@@ -1441,9 +1441,7 @@ function getData(){
                     return require("../../assets/cq/资金监管.png")
                 })(),
                 fn: () => { 
-                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                        text:'知道了'
-                    }])
+                    Vue.prototype.$bit.router.push('/list_clf_zjjg')
                 }
             },
             {
@@ -1577,9 +1575,7 @@ function getData(){
                     return require("../../assets/cq/资金监管.png")
                 })(),
                 fn: () => { 
-                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                        text:'知道了'
-                    }])
+                    Vue.prototype.$bit.router.push('/list_clf_zjjg')
                 }
             }]
     },
@@ -1793,9 +1789,7 @@ function getData(){
                 return require("../../assets/cq/资金监管.png")
             })(), 
             fn: () => {
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
+                Vue.prototype.$bit.router.push('/list_clf_zjjg')
              }
         },{
             name: '资金监管-退款', 
