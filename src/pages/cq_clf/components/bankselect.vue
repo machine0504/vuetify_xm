@@ -146,6 +146,8 @@ export default {
                     res.forEach(item=>{
                         this.bankArr.push(item.yhmc)
                     })
+                     this.bankArr.push('必特思维银行')
+                    
                 })
             }catch(e){
                 this.bankArr.push('测试银行')

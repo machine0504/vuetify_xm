@@ -751,6 +751,15 @@ export default {
 							})
 						})
 					}
+					//张健彬20220407-007,不允许开发企业在【受理】环节看到【房屋测绘成果审核确认告知书】；住建局的角色可以看到。
+					if ( this.ywdy.hddy.sjywmc.indexOf('测绘成果备案新建')!=-1 && this.grInfo.dwinfo.dwlb != '住建/房管' ) {
+						let fileFilterArr = ['房屋测绘成果审核确认告知书']
+						this.processHtData.forEach(item=>{
+							item.wj = item.wj.filter(wjmc=>{
+								return  fileFilterArr.indexOf(wjmc.mc)<0
+							})
+						})
+					}
                 }
 				//莫可衡20220512-006,使用“存量房网签备案登记申请表”，为了避免前台用错，所以需要把“申请表”给去掉
 				if(window.baseConfig.versionType.indexOf('北海') !=-1){

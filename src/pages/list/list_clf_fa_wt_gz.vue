@@ -226,6 +226,11 @@
                 data.businessinfo={
                     ssywbh:item.ywbh
                 }
+                if(maimai.zjr.length>0&&this.grInfo.dwinfo.dwlb=='有房家庭'){
+                    this.$loading.hide()
+                    this.$message.error('该业务更正仅能经纪人发起')
+                    return false
+                }
                 data.ssywbh = item.ywbh
 
                 data.ywxh = this.$route.query.ywxh;

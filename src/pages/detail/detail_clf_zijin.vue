@@ -273,7 +273,7 @@
                                     suffix="元"
                                 ></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input
                                     disabled
                                     label="利息金额" 
