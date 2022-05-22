@@ -425,10 +425,10 @@ export const qtjgJYbn = ( zj,dj,mj) => {
 
 //合同价格校验
 export const htjgJYbn = (htjg,cjjg) => {
+	cjjg = cjjg?parseFloat(cjjg):0;
+	htjg = htjg?parseFloat(htjg):0;
 	return [
 		v => {
-			cjjg = cjjg?cjjg:0;
-			htjg = htjg?htjg:0;
 			return htjg <= cjjg || `该金额${htjg}不能超过成交价格${cjjg}`
 		},
 	]
