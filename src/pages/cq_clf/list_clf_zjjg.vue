@@ -30,16 +30,19 @@
             </template>
             <template v-slot:item.btns="{ item}">
                 <span style="width: 0 !important;"></span>
-                <v-btn @click="biangeng(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
+                <v-btn  @click="goYSFAPdfViewFn(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
+                    协议预览
+                </v-btn>
+                <v-btn v-if="item.hdmc!='申请'" @click="biangeng(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
                     申请变更
                 </v-btn>
                 <v-btn @click="tuikuan(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
                     申请退款
                 </v-btn>
-                <v-btn @click="liushui(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
+                <v-btn v-if="item.hdmc!='申请'" @click="liushui(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
                     银行流水
                 </v-btn>
-                <v-btn @click='jiesuanshenqing(item)' style='margin-top:5px'  class="ml-1 l0"  color="primary" >
+                <v-btn v-if="item.hdmc=='发起结算'" @click='jiesuanshenqing(item)' style='margin-top:5px'  class="ml-1 l0"  color="primary" >
                     发起结算
                 </v-btn>
                 <v-btn @click='xiangqing(item)'  style='margin-top:5px'  class="ml-1 l0"  color="warning" >
@@ -72,7 +75,7 @@
             </template>
             <template v-slot:item.btns="{ item}">
                 <span style="width: 0 !important;"></span>
-                <v-btn     class="ml-1 l0"  color="primary" >
+                <v-btn  @click="goYSFAPdfViewFn(item)"   class="ml-1 l0"  color="primary" >
                     查看买卖合同
                 </v-btn>
                 <v-btn @click="createzjjg(item)"    class="ml-1 l0"  color="primary" >
@@ -379,10 +382,10 @@
             },
             //申请退款
             async tuikuan(item){
-                // if(item.zzhye<item.jgzjzje){
-                //     this.$message.error('入金金额小于监管金额,无法申请退款')
-                //     return false
-                // }
+                if(item.zzhye<item.jgzjzje){
+                    this.$message.error('入金金额小于监管金额,无法申请退款')
+                    return false
+                }
                 this.$loading.show()
                 let tk = {
                     ywxh:'800150',
@@ -418,11 +421,12 @@
             },
             //发起结算
             async jiesuanshenqing(item){
+                this.jiaoyaoywbh = {}
                 if(this.isChongQing){
                     this.jiesuan = true
-                    this.jiaoyaoywbh = item.ywbh
+                    this.jiaoyaoywbh = item
                 }else{
-                    this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: "同意" }).then(rest=>{
+                    this.$api.submitData({ hdxh: item.hddyxh, ywbh: item.ywbh, yijian: "同意" }).then(rest=>{
                         this.$loading.hide()
                         this.$message.success("发起结算成功!");
                         this.$bit.router.replace("/index");
@@ -440,9 +444,9 @@
             jiesuanpost(){
                 this.$loading.show()
                 //校验是否完成过户
-                http_no_response.get(`/validate/${this.jiaoyaoywbh}/${this.qzh}`).then(res=>{
+                http_no_response.get(`/validate/${this.jiaoyaoywbh.ywbh}/${this.qzh}`).then(res=>{
                     if(res.data.data){
-                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.jiaoyaoywbh, yijian: "同意" }).then(rest=>{
+                        this.$api.submitData({ hdxh: this.jiaoyaoywbh.hddyxh, ywbh: this.jiaoyaoywbh.ywbh, yijian: "同意" }).then(rest=>{
                             this.$loading.hide()
                             this.$message.success("发起结算成功!");
                             this.$bit.router.replace("/index");
@@ -499,8 +503,34 @@
                     this.zt =1
                 }
             },
+
+           
 		
-		
+		    goYSFAPdfViewFn(item){
+                let url =''
+                let str= ''
+                if(item.sjywmc.indexOf('存量房资金监管')>=0){
+                    str='交易服务协议'
+                }else{
+                    str='买卖合同'
+                }
+                console.log(item)
+                console.log(str)
+                this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh }).then(async res => {
+                    let processHtData = res;
+                    if(processHtData.length>0){
+                        for(let i = 0; processHtData.length > i; i++) {
+                            for (let j = 0; processHtData[i].wj.length > j; j++) {
+                                if(processHtData[i].wj[j].mc.indexOf(str)!=-1){
+                                    url=processHtData[i].wj[j].lj;
+                                }
+                            }
+                        }
+                        console.log(url)
+                        this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+                    }
+                });
+            },
 		
       
 		
@@ -558,5 +588,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
 }
 </style>
