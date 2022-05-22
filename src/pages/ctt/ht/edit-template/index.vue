@@ -1467,7 +1467,7 @@ export default {
             if(this.isEditable){
                 if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1){
                     this.caninput=true
-                    //this.isEditable=false
+                    this.isEditable=false
                 }
 
             }
