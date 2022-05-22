@@ -1065,6 +1065,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('存量房资金监管退款')!=-1){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('资金监管-退款')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='资金监管-退款'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/资金监管.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('单位办件进度查询')!=-1){
                 bz_arr[1].data.forEach((m,k)=>{
                     if(m.name.indexOf('业务统计')!=-1){
@@ -1983,6 +1994,13 @@ function getData(){
                     src: (function () {
                         return require("../../assets/cq/资金校验.png")
                     })(),
+                    fn: () => {}
+                },{
+                    name: '资金监管-退款', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
                     fn: () => {}
                 }]
         },
