@@ -414,19 +414,20 @@ let htcolItems_cqclf=[
 	{name:'已设定的抵押处理方式',id:'htcol#sddyclfs'},
 	{name:'抵押登记注销日期',id:'htcol#dydjzxrq'},
 	{name:'设定抵押权其他说明',id:'htcol#sddyqt'},
-	{name:'出租情况',id:'htcol#czqk'},
+	/* {name:'出租情况',id:'htcol#czqk'}, */
 	{name:'居住权情况',id:'htcol#jzqqk'},
-	{name:'户籍情况',id:'htcol#hjqk'},
+	/* {name:'户籍情况',id:'htcol#hjqk'}, */
 	{name:'付款条件',id:'htcol#fktj'},
-    /* {name:'租赁情况',id:'htcol#zlqk'},
+    {name:'租赁情况',id:'htcol#zlqk'},
+	{name:'甲方出租情况说明',id:'htcol#jfczqksm'},
     {name:'户籍情况',id:'htcol#hjqk'},
     {name:'户籍迁出日期',id:'htcol#hjqcrq'},
-    {name:'户籍违约金额',id:'htcol#hjwyje'}, */
+    {name:'户籍违约金额',id:'htcol#hjwyje'},
     {name:'定金',id:'htcol#dj'},
     {name:'定金大写',id:'htcol#djdx'},
     /* {name:'定金付款时间',id:'htcol#djfksj'}, */
     {name:'付款方式',id:'htcol#fkfs'},
-    {name:'一次性付款日期',id:'htcol#ycxfkrq'},
+	{name:'一次性付款时间或条件',id:'htcol#ycxsjtj'},
     /* {name:'一次性付款金额',id:'htcol#ycxfkje'},
     {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'}, */
 	{name:'乙方付款时间',id:'htcol#yffksj'},
@@ -437,15 +438,20 @@ let htcolItems_cqclf=[
     {name:'分期款支付时间2',id:'htcol#fqkzfsj2'},
     {name:'分期款支付金额2',id:'htcol#fqkzfje2'},
     {name:'分期款支付金额2大写',id:'htcol#fqkzfje2dx'},
+	{name:'分期款支付时间3',id:'htcol#fqkzfsj3'},
+	{name:'分期款支付金额3',id:'htcol#fqkzfje3'},
+	{name:'分期款支付金额3大写',id:'htcol#fqkzfje3dx'},
 	{name:'付款方式其他',id:'htcol#fkfsqt'},
 	{name:'贷款方式',id:'htcol#dkfs'},
 	{name:'其它贷款方式',id:'htcol#qtdkfs'},
-	{name:'首付款金额占比',id:'htcol#sfkjezb'},
-    {name:'首付款日期',id:'htcol#sfkrq'},
+	/* {name:'首付款金额占比',id:'htcol#sfkjezb'}, */
+	{name:'首付款付款时间或条件',id:'htcol#sfksjtj'},
     {name:'首付款金额',id:'htcol#sfkje'},
     {name:'首付款金额大写',id:'htcol#sfkjedx'},
     {name:'余款金额',id:'htcol#dkje'},
     {name:'余款金额大写',id:'htcol#dkjedx'},
+	{name:'贷款截止日期',id:'htcol#dkjzrq'},
+	{name:'付款时间或付款条件',id:'htcol#fksjhfktj'},
 	{name:'未获取贷款处理方式',id:'htcol#wsdkclfs'},
 	{name:'未获取贷款尾款支付截止日期',id:'htcol#wkzfjzrq'},
 	{name:'未获取贷款尾款退还截止日期',id:'htcol#wkthjzrq'},
@@ -1691,6 +1697,13 @@ let translateBaseData = (data,htlx) => {
                 htcolResult.dyqk='2'
             }
         }
+		if(htcolResult.hjqk!=""){
+		    if(htcolResult.hjqk=='该房屋未附着户籍'){
+		        htcolResult.hjqk='1'
+		    }else{
+		        htcolResult.hjqk='2'
+		    }
+		}
 		if(htcolResult.sddyclfs=="需办理抵押权注销登记"){
 		    htcolResult.sddyclfs="（1）"
 		}else if(htcolResult.sddyclfs=="无需办理抵押权注销登记"){
@@ -1713,12 +1726,14 @@ let translateBaseData = (data,htlx) => {
                 htcolResult.dkwyfa='（2）'
             }
         }
-        if(htcolResult.sfcdfs=="由甲方一并承担"){
+        if(htcolResult.sfcdfs=="由甲乙双方按照相关法律规定承担"){
             htcolResult.sfcdfs="（一）"
-        }else if(htcolResult.sfcdfs=="由乙方一并承担"){
+        }else if(htcolResult.sfcdfs=="由甲方一并承担"){
             htcolResult.sfcdfs="（二）"
-        }else if(htcolResult.sfcdfs=="由甲乙双方按约定各自承担"){
+        }else if(htcolResult.sfcdfs=="由乙方一并承担"){
             htcolResult.sfcdfs="（三）"
+        }else if(htcolResult.sfcdfs=="由甲乙双方按约定各自承担"){
+            htcolResult.sfcdfs="（四）"
         }
 
         if(htcolResult.zyjjfs=="向人民法院起诉"){
@@ -1747,6 +1762,9 @@ let translateBaseData = (data,htlx) => {
         if(htcolResult.fqkzfje2!=""){
             htcolResult.fqkzfje2dx=digitUppercase(htcolResult.fqkzfje2)
         }
+		if(htcolResult.fqkzfje3!=""){
+		    htcolResult.fqkzfje3dx=digitUppercase(htcolResult.fqkzfje3)
+		}
         if(htcolResult.sfkje!=""){
             htcolResult.sfkjedx=digitUppercase(htcolResult.sfkje)
         }

@@ -416,7 +416,7 @@ export default {
                             this.btnType.btns.push({str: `下一步`,color: '#FF9652',
                                 fn:async ()=>{
                                     this.saveinfo(()=>{
-                                        this.btnTypeFn()
+                                        this.btnTypeFn();
                                     })
                                 }
                             })
@@ -760,7 +760,7 @@ export default {
 		async saveHtcol(callback){
 			try {
 				if(this.$refs['htwh']){
-					this.$refs['htwh'].saveHtNolog()
+					this.$refs['htwh'].printHt()
 				}
                 if(callback){
                     callback()
