@@ -429,7 +429,7 @@ export const htjgJYbn = (htjg,cjjg) => {
 		v => {
 			cjjg = cjjg?cjjg:0;
 			htjg = htjg?htjg:0;
-			return v <= htjg || `该金额${htjg}不能超过成交价格${cjjg}`
+			return htjg <= cjjg || `该金额${htjg}不能超过成交价格${cjjg}`
 		},
 	]
 	
