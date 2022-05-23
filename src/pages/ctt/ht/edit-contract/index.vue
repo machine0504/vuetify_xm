@@ -256,7 +256,8 @@ export default {
             htzt: '',
             htbb: '',
             grInfo:{},
-            pageContentId:''
+            pageContentId:'',
+			versionType: window.baseConfig.versionType
         }
     },
 		async mounted(){
@@ -366,29 +367,54 @@ export default {
 							this.wdlb='BBSC-XWBL-QBMM-JD';
 						}
 				        getWdListByWdlbforYw(this.wdlb, this.ywbh,this.jcqf,this.htbh).then(data => {
-				            console.log(data)
+				            console.log('返回的合同模板222',data)
 				
 				            if (!(data instanceof Array) || data.length === 0) {
 				                this.errorMsg = '没有可用的合同模版'+" 006ZX"
 				                this.isShowTemplateSelectDialog = true
 				            } else {
 				                this.htTemplateList = data
-				                if (data.length > 0&&this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
-				                    if(this.htTemplateList[0].wdbm.indexOf("XFFW")!=-1){
-				                        this.wdlb=this.wdlb.replace('XFQF','XFFW');
-				                    }
-				                }
-				                if (data.length === 1) {
-				                    this.templateId = this.htTemplateList[0].wdbm
-				                    this.htlx = this.templateId
-				                    this.wdmc = this.htTemplateList[0].wdmc
-				                    this.isShowTemplateSelectDialog = false
-				
-				                    //原有合同初始化
-				                    this.contractInitOnMounted()
-				                } else {
-				                    this.isShowTemplateSelectDialog = true
-				                }
+								//张健彬20220429-002,买卖合同模板只能选择本开发企业建立的
+								if(this.versionType.indexOf("邢台")!=-1 && this.wdlb.indexOf("HTMB-MMHT-QFFW-ZX")!=-1){
+									this.htTemplateList=[];
+									if(data.length> 0){
+										for(let i = 0; data.length > i; i++) {
+											if(data[i].bzmc=='审核' && data[i].cjrdwxh==this.grInfo.dwinfo.dwxh){
+												this.htTemplateList.push(data[i]);
+											}
+										}
+										if(this.htTemplateList.length=== 1){
+											this.templateId = this.htTemplateList[0].wdbm
+											this.htlx = this.templateId
+											this.wdmc = this.htTemplateList[0].wdmc
+											this.isShowTemplateSelectDialog = false
+															
+											//原有合同初始化
+											this.contractInitOnMounted()
+										}else if (this.htTemplateList.length > 1){
+											this.isShowTemplateSelectDialog = true
+										}else{
+											this.errorMsg = '没有可用的合同模版,请先新建模板'+" 006ZX"
+										}
+									}
+								}else{
+									if (data.length > 0&&this.wdlb.indexOf("HTMB-MMHT-XFQF")!=-1){
+									    if(this.htTemplateList[0].wdbm.indexOf("XFFW")!=-1){
+									        this.wdlb=this.wdlb.replace('XFQF','XFFW');
+									    }
+									}
+									if (data.length === 1) {
+									    this.templateId = this.htTemplateList[0].wdbm
+									    this.htlx = this.templateId
+									    this.wdmc = this.htTemplateList[0].wdmc
+									    this.isShowTemplateSelectDialog = false
+													
+									    //原有合同初始化
+									    this.contractInitOnMounted()
+									} else {
+									    this.isShowTemplateSelectDialog = true
+									}
+								}
 				            }
 				        }).catch(() => {
 				            this.errorMsg = '没有可用的合同模版'+" 006ZX"
@@ -551,12 +577,23 @@ export default {
                         this.tmpInputHistory = historyList.privateData[inputId] || []
                     }
                 }
+				
                 this.tmpIsUseHistory = inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY;
 
                 this.tmpInputConfig = inputConfig
-                this.editInputValueDialog = true
-
-
+				
+				//张健彬20220512-004，邢台环境期房买卖合同输入框为读取历史数据的不允许再次编辑
+				if(window.baseConfig.versionType.indexOf('邢台') != -1 && this.htlx.indexOf("HTMB-MMHT-QFFW-ZX")!=-1) {
+					if(this.tmpIsUseHistory){
+						this.editInputValueDialog = false
+					}else{
+						this.editInputValueDialog = true
+				    }
+				}else{
+					this.editInputValueDialog = true
+				}
+				
+                //this.editInputValueDialog = true
             }
         },
         /**
@@ -1774,8 +1811,10 @@ export default {
 
                 //保存后依然带入申请数据
                 await this.initHtContentInputText(ywInfo.htnr, this.ywInfo, true)
+				
                 //缓存一份原始的html,保存时使用
                 this.originHtml = ywInfo.htnr
+				
             } else {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
