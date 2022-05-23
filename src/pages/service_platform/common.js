@@ -1,7 +1,19 @@
 /*平台服务页面配置*/
-export const BaoJi = {
+let imgs = {
     logo: require('./baoji/images/LOGO.png'),
-    cityName: "宝鸡市",
+    app: require('./baoji/images/app.png'),
+    appSelect: require('./baoji/images/app-select.png'),
+    gzh: require('./baoji/images/gzh.png'),
+    gzhSelect: require('./baoji/images/gzh-select.png'),
+    codeGzh: require('./baoji/images/code-gzh.png'),
+    codeApp: require('./baoji/images/code-app.png'),
+}
+export const BaoJi = {
+    ...imgs,
+    zhuguan: '宝鸡市自然资源和规划局',
+    zhuban: '宝鸡市不动产登记中心',
+    beian: "陕ICP备17010090号-1",
+    contactAddress: "陕西省宝鸡市金台区陈仓园市民中心",
     itemArr: [
         {
             bg: require('./baoji/images/m1.png'),
@@ -68,19 +80,15 @@ export const BaoJi = {
             url: 'http://61.185.68.162/bit-xxzs/xmlpzs/webissue.asp'
         },
     ],
-    app: require('./baoji/images/app.png'),
-    appSelect: require('./baoji/images/app-select.png'),
-    gzh: require('./baoji/images/gzh.png'),
-    gzhSelect: require('./baoji/images/gzh-select.png'),
-    codeGzh: require('./baoji/images/code-gzh.png'),
-    codeApp: require('./baoji/images/code-app.png'),
-    beian: "陕ICP备17010090号-1",
-    contactAddress: "陕西省宝鸡市金台区陈仓园市民中心"
+
 }
 
-export const XingTai = {
-    logo: require('./baoji/images/LOGO.png'),
-    cityName: "其他",
+export const Currency = {
+    ...imgs,
+    zhuguan: '',
+    zhuban: '',
+    beian: "",
+    contactAddress: "",
     itemArr: [
         {
             bg: require('./baoji/images/m3.png'),
@@ -99,12 +107,4 @@ export const XingTai = {
             // url: 'http://61.185.68.162/info1.asp?channel=%B1%ED%B8%F1%CF%C2%D4%D8'
         },
     ],
-    app: require('./baoji/images/app.png'),
-    appSelect: require('./baoji/images/app-select.png'),
-    gzh: require('./baoji/images/gzh.png'),
-    gzhSelect: require('./baoji/images/gzh-select.png'),
-    codeGzh: require('./baoji/images/code-gzh.png'),
-    codeApp: require('./baoji/images/code-app.png'),
-    beian: "陕ICP备17010090号-1",
-    contactAddress: "陕西省宝鸡市金台区陈仓园市民中心"
 }

@@ -82,8 +82,9 @@
 						color: #1976d2;
 						margin-left:20px;
 					" 
+          v-if="!isBaoJi"
           @click="goPlatformService">
-          平台服务
+          信息公示
         </a>
       </div>
     </v-container>

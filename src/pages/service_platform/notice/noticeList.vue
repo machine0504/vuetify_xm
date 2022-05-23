@@ -1,40 +1,99 @@
 <template>
-  <div class="flex">
-    <v-col cols="12" sm="12" md="8" lg="6" v-if="!isLoad">
-      <div class="box">
-        <p style="text-align:center;font-weight:bold">公示公告</p>
-        <div class="item" v-for="(item,index) in listData" :key="'item' + index">
-          <span class="txt" @click="toDetail(item.ywbh)">{{item.ycsjmc||'-'}}</span><span>[ {{timeCheck(item.cjsj)}} ]</span>
-        </div>
-        <div class="flex-r">
-          <p>共有<font color="#FF2D00">[{{total}}]</font>条信息 分<font color="#FF2D00">{{pageTotal}}</font>页 <font color="#FF2D00">30</font>条/页 当前第<font color="#FF2D00">{{currpageno}}</font>页 </p>
-          <span class="txt ml" @click="first">首页</span>
-          <span class="txt ml" @click="prev">上页</span>
-          <span class="txt ml" @click="next">下页</span>
-          <span class="txt ml" @click="last">尾页</span>
+  <v-container fluid style="padding:0">
+    <header class="head">
+      <div class="head-box">
+        <img :src="data.logo" />
+        <div class="title-box">
+          <p class="title-en">service platform</p>
+          <p class="title-cn">{{city}}不动产公共服务平台</p>
         </div>
       </div>
-    </v-col>
-  </div>
+    </header>
+    <section class="section">
+      <div class="flex">
+        <v-col cols="12" sm="12" md="8" lg="8" v-if="!isLoad">
+          <v-data-table :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort class="elevation-1" no-data-text="暂无数据">
+            <template v-slot:item.ycsjmc="{ item }">
+              <span class="txt" @click="toDetail(item.ywbh)">{{item.ycsjmc||'-'}}</span>
+            </template>
+          </v-data-table>
+          <div class="flex-r">
+            <div class="ml btn" @click="first">首页</div>
+            <div class="ml btn" @click="prev">上一页</div>
+            <div class="ml btn" @click="next">下一页</div>
+            <div class="ml btn" @click="last">尾页</div>
+            <span class="ml-x">总共&nbsp;&nbsp;{{pageTotal}}&nbsp;&nbsp;页</span>
+            <div class="ml-30 flex1">转到第&nbsp;&nbsp; <bit-input v-model="page" hint='' style="width:50px;"></bit-input>&nbsp;&nbsp;页</div>
+            <div class="ml btn" @click="tiaozhuan">跳转</div>
+          </div>
+        </v-col>
+      </div>
+    </section>
+    <div class="side-box">
+      <div class="side-left">
+        <img width="76" height="76" :src="selectType==1? data.codeApp:data.codeGzh" />
+        <p>{{selectType==1?'扫码下载APP':'扫码关注公众号'}}</p>
+      </div>
+      <div class="side-right">
+        <img width="32" height="32" :src="selectType==1?data.appSelect:data.app" @click="changeType(1)" />
+        <div class="line"></div>
+        <img width="32" height="32" :src="selectType==2?data.gzhSelect:data.gzh" @click="changeType(2)" />
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="f-flex">
+        <p v-if="data.zhuguan">主管：{{data.zhuguan}}</p>
+        <p v-if="data.zhuban">主办：{{data.zhuban}}</p>
+      </div>
+      <div class="f-flex">
+        <p v-if="data.beian">备案号：<a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">{{data.beian}}</a></p>
+        <p v-if="data.contactAddress">联系地址：{{data.contactAddress}}</p>
+      </div>
+      <div class="f-flex">
+        <p>技术支持：西安必特思维软件有限公司</p>
+      </div>
+    </footer>
+  </v-container>
 </template>
 <script>
-
+import { BaoJi, Currency } from '../common.js'
 export default {
   name: "Editor",
   data() {
     return {
-      isLoad: true,
+      data: '',
+      selectType: 1,
+      city: window.baseConfig.versionType,
+      isLoad: false,
       listData: [],
+      headers: [
+        {
+          text: "公示公告", align: 'left', value: "ycsjmc"
+        },
+        {
+          text: "公布时间", align: 'right', value: "cjsj"
+        }
+      ],
       currpageno: 1,
       total: 0,
       pageTotal: 0,
+      page: 1
     }
   },
-
+  created() {
+    if (this.city.indexOf('宝鸡') != -1) {
+      this.data = BaoJi
+    } else {
+      this.data = Currency
+    }
+  },
   mounted() {
     this.getNoticeList()
   },
   methods: {
+    changeType(type) {
+      this.selectType = type
+    },
     //获取公告列表
     getNoticeList() {
       this.$loading.show()
@@ -92,41 +151,313 @@ export default {
       }
       this.currpageno = this.pageTotal
       this.getNoticeList()
+    },
+    tiaozhuan() {
+      this.currpageno = this.page || 1
+      this.getNoticeList()
     }
+
   },
 };
 </script>
-<style scoped>
-.flex {
+<style lang="scss" scoped>
+.flex1 {
   display: flex;
   justify-content: center;
-}
-.box {
-  margin: auto;
-  width: 100%;
-  padding-top: 50px;
-}
-.item {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-top: 5px;
-  font-size: 15px;
 }
-.txt {
-  cursor: pointer;
+::v-deep .v-data-table th {
+  font-size: 18px !important;
 }
-.txt:hover {
-  color: red;
-  text-decoration: underline;
+@media screen and (min-width: 960px) {
+  .head {
+    width: 100%;
+    height: 200px;
+    background: url("../baoji/images/head-bg.png") no-repeat center;
+    user-select: none;
+    .head-box {
+      width: 65%;
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      margin: auto;
+      padding-top: 30px;
+      img {
+        width: 100px;
+        height: 100px;
+      }
+      .title-box {
+        height: 100px;
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        margin-left: 20px;
+        padding-bottom: 5px;
+        .title-en {
+          font-size: 30px;
+          line-height: 36px;
+          font-weight: 400;
+          color: #ffffff;
+          margin-bottom: 0px;
+          letter-spacing: 3px;
+        }
+        .title-cn {
+          font-size: 35px;
+          line-height: 48px;
+          font-weight: bold;
+          color: #ffffff;
+          letter-spacing: 5px;
+          margin-bottom: 0px;
+        }
+      }
+    }
+  }
+
+  .section {
+    width: 100%;
+    min-height: calc(100vh - 350px);
+    padding: 20px 0 0 0;
+    .flex {
+      display: flex;
+      justify-content: center;
+    }
+    .txt {
+      cursor: pointer;
+    }
+    .txt:hover {
+      color: red;
+      text-decoration: underline;
+    }
+    .flex-r {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+    .btn {
+      border: 1px solid #dddddd;
+      border-radius: 4px 4px 4px 4px;
+      padding: 5px 15px;
+      cursor: pointer;
+    }
+    .ml {
+      margin-left: 5px;
+    }
+    .ml-x {
+      margin-left: 30px;
+    }
+    .ml-30 {
+      margin-left: 30px;
+    }
+  }
+
+  .side-box {
+    position: fixed;
+    right: 5%;
+    bottom: 10%;
+    width: 190px;
+    height: 130px;
+    background-color: #fff;
+    display: flex;
+    .side-left {
+      width: 130px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 14px 0;
+      border-right: 1px solid #dcdcdc;
+      p {
+        color: #333333;
+        font-size: 12px;
+        margin-bottom: 0;
+      }
+    }
+    .side-right {
+      width: 60px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 0 16px 0;
+      .line {
+        width: 30px;
+        height: 0px;
+        border: 1px solid #dcdcdc;
+      }
+      img {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .foot {
+    width: 100%;
+    height: 150px;
+    box-sizing: border-box;
+    background: #d8d6d6;
+    padding-top: 27px;
+    .f-flex {
+      width: 65%;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 15px;
+      p {
+        text-align: center;
+        color: #333333;
+        font-weight: 400;
+        font-size: 16px;
+        margin-right: 20px;
+        margin-bottom: 0;
+      }
+    }
+  }
 }
-.flex-r {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 20px;
-  font-size: 15px;
-}
-.ml {
-  margin-left: 5px;
+@media screen and (max-width: 959px) {
+  .head {
+    width: 100%;
+    height: 150px;
+    background: url("../baoji/images/head-bg.png") no-repeat center;
+    user-select: none;
+    .head-box {
+      width: 90%;
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      margin: auto;
+      padding-top: 30px;
+      img {
+        width: 75px;
+        height: 75px;
+      }
+      .title-box {
+        height: 75px;
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        margin-left: 20px;
+        padding-bottom: 5px;
+        .title-en {
+          font-size: 18px;
+          line-height: 18px;
+          font-weight: 400;
+          color: #ffffff;
+          margin-bottom: 0px;
+          letter-spacing: 3px;
+        }
+        .title-cn {
+          font-size: 24px;
+          font-weight: bold;
+          line-height: 28px;
+          color: #ffffff;
+          letter-spacing: 5px;
+          margin-bottom: 0px;
+          margin-top: 5px;
+        }
+      }
+    }
+  }
+
+  .section {
+    width: 100%;
+    min-height: calc(100vh - 300px);
+    padding: 20px 0 0 0;
+    .flex {
+      display: flex;
+      justify-content: center;
+    }
+    .txt {
+      cursor: pointer;
+    }
+    .txt:hover {
+      color: red;
+      text-decoration: underline;
+    }
+    .flex-r {
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+    .btn {
+      border: 1px solid #dddddd;
+      border-radius: 4px 4px 4px 4px;
+      padding: 5px 15px;
+      cursor: pointer;
+    }
+    .ml {
+      margin-left: 5px;
+    }
+    .ml-x {
+      margin-left: 10px;
+    }
+    .ml-30 {
+      margin-left: 30px;
+    }
+  }
+
+  .side-box {
+    position: fixed;
+    right: 5%;
+    bottom: 10%;
+    width: 190px;
+    height: 130px;
+    background-color: #fff;
+    display: flex;
+    .side-left {
+      width: 130px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 14px 0;
+      border-right: 1px solid #dcdcdc;
+      p {
+        color: #333333;
+        font-size: 12px;
+        margin-bottom: 0;
+      }
+    }
+    .side-right {
+      width: 60px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 0 16px 0;
+      .line {
+        width: 30px;
+        height: 0px;
+        border: 1px solid #dcdcdc;
+      }
+      img {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .foot {
+    width: 100%;
+    height: 150px;
+    box-sizing: border-box;
+    background: #d8d6d6;
+    padding-top: 18px;
+    p {
+      text-align: center;
+      margin-bottom: 5px;
+      color: #333333;
+      font-weight: 400;
+      font-size: 14px;
+    }
+  }
 }
 </style>
