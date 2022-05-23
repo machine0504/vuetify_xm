@@ -627,7 +627,7 @@ export default {
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
-			if(this.confirmData.isFQR=='是'){
+			if(this.confirmData.isFQR=='是'&&this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动'){
 				this.btnType = {
 					tip: `请确认以上信息,如实无误!`,
 					btns:[
@@ -635,13 +635,17 @@ export default {
 							str: `提交管理部门审核`,
 							color: '#FF9652',
 							fn: async () => {
-								await this.$loading.show();
-								await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-									await this.$loading.hide();
-									await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
-										await this.$bit.router.replace('/list_lsjl');
-									}}])
-								})
+								if(this.formValidateFn()){
+									await this.$loading.show();
+									await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+										await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+											await this.$loading.hide();
+											await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+												await this.$bit.router.replace('/list_lsjl');
+											}}])
+										})
+									})	
+								}
 							}
 						}
 					]

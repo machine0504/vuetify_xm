@@ -15,9 +15,23 @@
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
               </v-col>
-              <!-- 业务细类不可选 -->
+              <!-- 业务细类 -->
               <template>
-                <!-- 业务细类不可选 -->
+								<template v-if="ywdy.hddy.llywmc.indexOf('标注')!=-1">
+								  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								    <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+								  </v-col>
+									<template v-if="ywdy.hddy.llywmc.indexOf('房屋性质')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select noDefault :disabled="!bzCanEdit()" required auto-grow label="房屋性质" v-model="data.hd.fwxz" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+										</v-col>
+									</template>
+									<template v-if="ywdy.hddy.llywmc.indexOf('资金监管')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input :disabled="!bzCanEdit()" required auto-grow label="取消资金监管原因" v-model="data.hd.yy" :rules="formRules.NOEmpty"></bit-input>
+										</v-col>
+									</template>	
+								</template>
                 <template v-if="ywdy.hddy.llywmc.indexOf('期房')==-1&&data.hd.ywxlxhAbled==false">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
@@ -28,22 +42,17 @@
                      <bit-input disabled auto-grow label="业务细类名称" :value="chhongqingmc"></bit-input>
                   </v-col>
                 </template>
-                <template v-else>
-									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1&&ywdy.hddy.hdczqllb=='抵押权'">
+                <template v-else-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+									<template v-if="ywdy.hddy.hdczqllb=='抵押权'">
 									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									    <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 									  </v-col>
 									</template>
-									<template v-else-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1&&ywdy.hddy.hdczqllb=='限制权'&&versionType.indexOf('邢台')!=-1">
+									<template v-if="ywdy.hddy.hdczqllb=='限制权'&&versionType.indexOf('邢台')!=-1">
 									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									    <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 									  </v-col>
 									</template>
-									<template v-else>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										  <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-										</v-col>
-									</template> 
                 </template>
               </template>
               <!-- 拆迁安置 -->
@@ -196,6 +205,7 @@ export default {
       nameExit,
 			editZdArr:['cjjg'],
 			versionType:window.baseConfig.versionType,
+			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
@@ -286,6 +296,14 @@ export default {
         return false;
       }
     },
+		//标注 房屋性质 监管原因 是否可编辑
+		bzCanEdit(){
+			if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+			  return true;
+			} else {
+			  return false;
+			}
+		},
     //首付款校验
     sfkRules(dw) {
       if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
