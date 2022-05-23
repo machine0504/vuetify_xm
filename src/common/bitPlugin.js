@@ -273,13 +273,13 @@ const pluginsFn = (versionType) => {
 		// 	})
 		// };
 		//获取电子证照-龙长红-20220523
-		plugins.dzzz = async () => {
+		plugins.dzzz = async (CertificateType) => {
 			return new Promise((resolve,reject)=>{
 				let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
 				Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken',{
 					userNumber: grInfo.zjhm,
 					userName: grInfo.grqch,
-					CertificateType: grInfo.zjlb
+					CertificateType: CertificateType
 				}).then(res=>{
 					if (window.hydra) {
 						window.hydra.customPlugin({
