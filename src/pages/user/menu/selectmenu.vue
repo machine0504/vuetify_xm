@@ -13,6 +13,9 @@
         :filter="filter"
       ></v-treeview>
     </v-card>
+    <div class="img_content">
+        <img  v-for="(item,i) in imagesNameArr" :key="i" :src="require('@/assets/cq/' + imagesNameArr[i])" width="40px" height="40px">
+    </div>
   </v-container>
 </template>
 <script>
@@ -23,6 +26,7 @@ export default {
       newarr: [],
       itemKey: [],
       search: null,
+      imagesNameArr:[]
     }
   },
   computed: {
@@ -31,10 +35,22 @@ export default {
     },
   },
   async created() {
-    // await this.getMenu()
-    await this.selectSystem()
+     await this.getMenu()
+    //await this.selectSystem()
+    //await this.getImgList()
   },
   methods: {
+    getImgList(){
+        let requireModule = require.context(
+            "@/assets/cq",
+            false,
+            /\.png$/
+        );
+
+for (var i = 0; i < requireModule.keys().length; i++) {
+    this.imagesNameArr .push(requireModule.keys()[i].substr(2, requireModule.keys()[i].length));
+}
+    },
     //查询当前分组下面的，和所有未被分组的菜单
     async getMenu() {
       if (this.$route.query.hdfzxh) {
@@ -107,3 +123,12 @@ export default {
   },
 }
 </script>
+<style scoped>
+.img_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+</style>
