@@ -148,31 +148,23 @@
                 <div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                     <v-col cols="5" class="text-left">交易金额：</v-col>
-                    <v-col cols="7" class="text-right">{{ls.xzhbqfs}}元</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jyje}}元</v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                     <v-col cols="5" class="text-left">交易时间：</v-col>
-                    <v-col cols="7" class="text-right">{{ls.jyfqsj}}</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jysj}}</v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                     <v-col cols="5" class="text-left">交易类型：</v-col>
                     <v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left">交易状态：</v-col>
-                    <v-col cols="7" class="text-right">{{ls.jyzt}}</v-col>
-                </v-row>
-                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                     <v-col cols="5" class="text-left">银行流水号：</v-col>
                     <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left">资金性质：</v-col>
-                    <v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
-                </v-row>
-                <v-row cols="12" align="start" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left">交易渠道：</v-col>
-                    <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
+                    <v-col cols="5" class="text-left">实际交易金额：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.sjjyje}}</v-col>
                 </v-row>
                 </div>
             </v-card-text>
@@ -242,7 +234,7 @@
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
             headerszjjg:[
-                { text: '业务编号(网签)', align: 'center', value: 'ywbh' },
+                { text: '业务编号', align: 'center', value: 'ywbh' },
                 { text: '业务创建时间', align: 'center', value: 'cjsj' },
                 { text: '房屋坐落', align: 'center', value: 'zl' },
                 { text: '成交价格', align: 'center', value: 'cjjg' },
@@ -250,7 +242,7 @@
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
             headerstk:[
-                { text: '业务编号（退款）', align: 'center', value: 'ywbh' },
+                { text: '业务编号', align: 'center', value: 'ywbh' },
                 { text: '业务创建时间', align: 'center', value: 'cjsj' },
                 { text: '房屋坐落', align: 'center', value: 'zl' },
                 { text: '退款金额', align: 'center', value: 'tuikuan' },
@@ -408,9 +400,9 @@
             //查看流水
             async liushui(item){
                 this.$loading.show();
-                this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh: item.ywbh }).then(async res => {
-                    if (res && res.ls && res.ls.length > 0) {
-                        this.jyzjls = res.ls;
+                this.$http.post('/clfzjjg/queryZjjyJymx', { ywbh: item.ywbh }).then(async res => {
+                    if (res && res.jymx && res.jymx.length > 0) {
+                        this.jyzjls = res.jymx;
                         this.$loading.hide();
                         this.lsShow = true;
                     } else {
