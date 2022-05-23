@@ -63,7 +63,7 @@
 				<!-- 权利人 -->
 				<template v-slot:item.qlr="{item}">
 					<template >
-						<span>{{item.dwqch}}</span>
+						<span>{{item.grqch?item.grqch:item.dwqch}}</span>
 					</template>
 				</template>
 				<!-- 操作 -->
@@ -453,7 +453,7 @@ export default {
 				})
 			}else{
 				await this.$loading.hide();
-				await this.$message.warning('请先选择房屋!s');
+				await this.$message.warning('请先选择房屋!');
 			}
 			
 		},

@@ -657,7 +657,12 @@ export default {
 			await this.$http.post('/businesslpb/getlpbxmxx',{xmmc:item.xmmc},{ bitload: false }).then(async res=>{
 				this.tab = 'tab_xmxx';
 				this.dialogShow = true;
-				this.dialogData = {...res};
+				this.dialogData.xmxx = res.xmxx?res.xmxx:[];
+				this.dialogData.kfqyxx = res.kfqyxx?res.kfqyxx:[];
+				this.dialogData.lxxx = res.lxxx?res.lxxx:[];
+				this.dialogData.tdxx = res.tdxx?res.tdxx:[];
+				this.dialogData.ydghxx = res.ydghxx?res.ydghxx:[];
+				this.dialogData.dkjjjszb = res.dkjjjszb?res.dkjjjszb:[];
 				await this.$loading.hide();
 			})
 		},

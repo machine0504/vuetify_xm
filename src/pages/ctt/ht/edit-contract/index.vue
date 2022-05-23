@@ -375,7 +375,7 @@ export default {
 				            } else {
 				                this.htTemplateList = data
 								//张健彬20220429-002,买卖合同模板只能选择本开发企业建立的
-								if(this.versionType.indexOf("邢台")!=-1 && this.wdlb.indexOf("HTMB-MMHT-QFFW-ZX")!=-1){
+								if(this.versionType.indexOf("邢台")!=-1 && this.grInfo.dwinfo.dwlb=='开发企业' && this.wdlb.indexOf("HTMB-MMHT-QFFW-ZX")!=-1){
 									this.htTemplateList=[];
 									if(data.length> 0){
 										for(let i = 0; data.length > i; i++) {

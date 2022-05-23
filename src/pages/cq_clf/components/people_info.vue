@@ -1,5 +1,22 @@
 <template>
     <div>
+        <div v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" class="bit-title">
+            <bit-title :title="'成交价格'"></bit-title>
+        </div>
+        <v-card v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" outlined>
+            <v-card-text class="pa-1 pb-3 pt-1">
+                <v-row class="pa-0 ma-0">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                    <bit-input 
+                        disabled
+                        auto-grow 
+                        :label="'注销原因'"  
+                        v-model="datainfo.hd.zxyy"
+                    ></bit-input>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+        </v-card>
         <bit-title :title="'卖方信息'">
         </bit-title>
         <template v-for="(gr, index) in datainfo.yd_gr">

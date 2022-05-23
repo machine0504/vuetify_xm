@@ -127,7 +127,6 @@ let htnr_cqclf= {
 		/* czqk:{ycsjmc:'出租情况',ycsjz:''}, */
 		jzqqk:{ycsjmc:'居住权情况',ycsjz:''},
 		/* hjqk:{ycsjmc:'户籍情况',ycsjz:''}, */
-		fktj:{ycsjmc:'付款条件',ycsjz:''},
         zlqk:{ycsjmc:'租赁情况',ycsjz:''},
 		jfczqksm:{ycsjmc:'甲方出租情况说明',ycsjz:''},
         hjqk:{ycsjmc:'户籍情况',ycsjz:''},
