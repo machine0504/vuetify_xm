@@ -248,10 +248,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									   <bit-select required label="付款划转方式" v-model="htnr.fkhzfs.ycsjz" :items="fkhzfs" :rules="formRules.NOEmpty"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input v-model="htnr.fktj.ycsjz"  auto-grow label="付款条件" ></bit-input>
-									</v-col>
-									
 									<!-- 新增 -->
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="true" label="贷款截止日期" :allowed-dates="datetestobj.alloweddate" v-model="htnr.dkjzrq.ycsjz" hint="乙方获取上述贷款的截止日期"

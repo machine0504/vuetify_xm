@@ -789,13 +789,13 @@ export default {
 			await this.$http.post('/businesslpb/getlpbfwxx',{fbm:h.fbm},{ bitload: false }).then(async res=>{
 				this.tab = 'tab_fwxx';
 				this.dialogInfoHistory.show = true;
-				this.dialogInfoHistory.info = {...res};
-				if(!this.dialogInfoHistory.info.fwxx||this.dialogInfoHistory.info.fwxx.length==0){
-					this.dialogInfoHistory.info.fwxx = [{}]
-				}
-				if(!this.dialogInfoHistory.info.jgbaxx||this.dialogInfoHistory.info.jgbaxx.length==0){
-					this.dialogInfoHistory.info.jgbaxx = [{}]
-				}
+				this.dialogInfoHistory.info.fwxx = res.fwxx?res.fwxx:[];
+				this.dialogInfoHistory.info.jgbaxx = res.jgbaxx?res.jgbaxx:[];
+				this.dialogInfoHistory.info.fwjyxx = res.fwjyxx?res.fwjyxx:[];
+				this.dialogInfoHistory.info.zjjgxx = res.zjjgxx?res.zjjgxx:[];
+				this.dialogInfoHistory.info.djxx = res.djxx?res.djxx:[];
+				this.dialogInfoHistory.info.xzxzxx = res.xzxzxx?res.xzxzxx:[];
+				this.dialogInfoHistory.info.wxzjxx = res.wxzjxx?res.wxzjxx:[];
 				await this.$loading.hide();
 				setTimeout(async()=>{
 					this.containerRefOffsetHeight = this.$refs.containerRef.offsetHeight;

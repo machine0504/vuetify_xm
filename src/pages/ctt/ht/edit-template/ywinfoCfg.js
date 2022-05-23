@@ -417,7 +417,6 @@ let htcolItems_cqclf=[
 	/* {name:'出租情况',id:'htcol#czqk'}, */
 	{name:'居住权情况',id:'htcol#jzqqk'},
 	/* {name:'户籍情况',id:'htcol#hjqk'}, */
-	{name:'付款条件',id:'htcol#fktj'},
     {name:'租赁情况',id:'htcol#zlqk'},
 	{name:'甲方出租情况说明',id:'htcol#jfczqksm'},
     {name:'户籍情况',id:'htcol#hjqk'},

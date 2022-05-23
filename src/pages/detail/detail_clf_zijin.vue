@@ -651,6 +651,7 @@ export default {
                 this.getBuyFile()
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
                     this.canEdit = false;
+                    this.showTabItem = false
                 }
                 this.grlb = ''
                 this.sfyd = ''

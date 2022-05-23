@@ -598,7 +598,7 @@ export default {
 			//放弃之后将jgxx置空防止保存到后台
 			this.zjjgxz=false
 			this.dialog=false
-			this.datainfo.zjjg.jgxx = {}
+			this.datainfo.zjjg = {}
 			this.$emit('giveup',false)
 		},
 		btnRefuseJD(){

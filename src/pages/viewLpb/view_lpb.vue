@@ -610,7 +610,11 @@ export default {
 			await this.$http.post('/businesslpb/getlpbzh1xx',{zhdjdydm:item.zhdjdydm},{ bitload: false }).then(async res=>{
 				this.tab = 'tab_ghxx';
 				this.dialogShow = true;
-				this.dialogData = {...res};
+				this.dialogData.ghxx = res.ghxx?res.ghxx:[];
+				this.dialogData.jsxx = res.jsxx?res.jsxx:[];
+				this.dialogData.mjychxx = res.mjychxx?res.mjychxx:[];
+				this.dialogData.jgbaxx = res.jgbaxx?res.jgbaxx:[];
+				this.dialogData.ysxx = res.ysxx?res.ysxx:[];
 				await this.$loading.hide();
 			})
 		},
