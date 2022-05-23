@@ -47,3 +47,9 @@ Vue.directive('tablePullLoading', {
 		el.querySelector('.v-data-table__wrapper').removeEventListener('scroll',function(){},false)
 	}
 })
+
+
+  
+  
+  
+  

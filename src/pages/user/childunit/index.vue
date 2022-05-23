@@ -1,0 +1,131 @@
+<template>
+  <v-container fluid v-if="zdwcy.length > 0">
+    <template>
+      <v-card
+        elevation="12"
+        style="margin-bottom: 16px"
+        v-for="(item, i) in zdwcy"
+        :key="i"
+      >
+        <v-card-title>
+          <v-checkbox @change="checkFn($event,i)" :value="i!=checkObj.num?false:checkObj.data"></v-checkbox><span class="headline">{{ item.dwqch }}</span></v-card-title
+        >
+        <v-card-text>
+          <v-expansion-panels popout focusable :disabled="i!=checkObj.num?true:!checkObj.data">
+            <v-expansion-panel
+              v-for="(item1, k) in item.dwcy"
+              :key="k"
+              @click="sureMember(i,k,item1.grxh)"
+            >
+              <v-expansion-panel-header>
+                {{ item1.grqch }}
+                <span>{{ item1.js }}</span>
+              </v-expansion-panel-header>
+              <v-expansion-panel-content>
+                <v-row>
+                  <v-col cols="12" sm="6"
+                    ><v-text-field
+                      dense
+                      disabled
+                      v-model="item1.js"
+                      prepend-icon="mdi-podium"
+                      label="个人类别"
+                    ></v-text-field
+                  ></v-col>
+                  <v-col cols="12" sm="6"
+                    ><v-text-field
+                      dense
+                      disabled
+                      v-model="item1.grxh"
+                      prepend-icon="mdi-book-open-outline"
+                      label="个人序号"
+                    ></v-text-field
+                  ></v-col>
+                  <v-col cols="12" sm="6"
+                    ><v-text-field
+                      dense
+                      disabled
+                      v-model="item1.lxdh"
+                      prepend-icon="mdi-tablet-android"
+                      label="联系电话"
+                    ></v-text-field
+                  ></v-col>
+                </v-row>
+              </v-expansion-panel-content>
+            </v-expansion-panel>
+          </v-expansion-panels>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="primary"
+            @click="getMenus(item.dwxh)"
+            :disabled="i!=btnObj.num?true:btnObj.dis">权限管理</v-btn
+          >
+        </v-card-actions>
+      </v-card>
+    </template>
+  </v-container>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      //子单位成员
+      zdwcy: [],
+      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      //子单位成员个人序号
+      zdwgrxh: '',
+      disabled: true,
+      checkbox: false,
+      checkObj:{},
+      btnObj:{}
+    }
+  },
+  async created() {
+    //获取子单位
+    await this.$http
+      .post('/organization/getChildDw', {
+        fjdwxh: this.grInfo.dwxh,
+      })
+      .then((res) => {
+        if (res) {
+          this.zdwcy = res
+        }
+      })
+  },
+  methods: {
+    getMenus(dwxh) {
+      this.$router.push(
+        `/user/myunit/treeview?grxh=${this.zdwgrxh}&dwxh=${dwxh}`
+      )
+    },
+    //选中成员
+    sureMember(i,k,grxh) {
+      this.zdwgrxh = grxh
+      if(this.btnObj.index==k&&this.btnObj.num==i){
+          this.btnObj.dis=!this.btnObj.dis
+      }else{
+          this.btnObj.dis=false
+          this.btnObj.num=i
+          this.btnObj.index=k
+      }
+      this.$forceUpdate()
+    },
+    checkFn(e,i){
+        if(this.checkObj.num!=i){
+            this.btnObj.dis=true
+        }else{
+            if(!e){
+                this.btnObj.dis=true
+            }else{
+                this.btnObj.dis=false
+            }
+        }
+        this.checkObj.data=e
+        this.checkObj.num=i
+        this.$forceUpdate()
+    },
+  },
+}
+</script>

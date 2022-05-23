@@ -1,11 +1,11 @@
 <template>
   <v-container fluid style="padding:0">
     <header class="head">
-      <div class="head-box" v-if="city.indexOf('宝鸡')!=-1">
+      <div class="head-box">
         <img :src="data.logo" />
         <div class="title-box">
           <p class="title-en">service platform</p>
-          <p class="title-cn">{{data.cityName}}不动产公共服务平台</p>
+          <p class="title-cn">{{city}}不动产公共服务平台</p>
         </div>
       </div>
     </header>
@@ -23,7 +23,7 @@
         </div>
       </div>
     </section>
-    <div class="side-box" v-if="city.indexOf('宝鸡')!=-1">
+    <div class="side-box">
       <div class="side-left">
         <img width="76" height="76" :src="selectType==1? data.codeApp:data.codeGzh" />
         <p>{{selectType==1?'扫码下载APP':'扫码关注公众号'}}</p>
@@ -35,28 +35,27 @@
       </div>
     </div>
     <footer class="foot">
-      <div class="f-flex" v-if="city.indexOf('宝鸡')!=-1">
-        <p>主管：{{data.cityName}}自然资源和规划局</p>
-        <p>主办：{{data.cityName}}不动产登记中心</p>
+      <div class="f-flex">
+        <p v-if="data.zhuguan">主管：{{data.zhuguan}}</p>
+        <p v-if="data.zhuban">主办：{{data.zhuban}}</p>
       </div>
-      <div class="f-flex" v-if="city.indexOf('宝鸡')!=-1">
-        <p>备案号：<a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">{{data.beian}}</a></p>
-        <p>联系地址：{{data.contactAddress}}</p>
+      <div class="f-flex">
+        <p v-if="data.beian">备案号：<a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">{{data.beian}}</a></p>
+        <p v-if="data.contactAddress">联系地址：{{data.contactAddress}}</p>
       </div>
-      <div class="f-flex" v-if="city.indexOf('宝鸡')!=-1">
+      <div class="f-flex">
         <p>技术支持：西安必特思维软件有限公司</p>
       </div>
     </footer>
   </v-container>
 </template>
 <script>
-import { BaoJi, XingTai } from '../common.js'
+import { BaoJi, Currency } from '../common.js'
 export default {
   data() {
     return {
       data: '',
       selectType: 1,
-      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       city: window.baseConfig.versionType
     }
   },
@@ -64,7 +63,7 @@ export default {
     if (this.city.indexOf('宝鸡') != -1) {
       this.data = BaoJi
     } else {
-      this.data = XingTai
+      this.data = Currency
     }
   },
   methods: {
@@ -79,12 +78,12 @@ export default {
       if (item.url.indexOf('http') == -1) {
         window.open(this.$router.resolve({
           path: item.url
-        }).href, '_blank')
+        }).href, '_self')
         return
       }
       const link = document.createElement('a')
       link.href = item.url
-      link.target = '_blank'
+      link.target = '_self'
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)

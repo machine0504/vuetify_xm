@@ -66,6 +66,7 @@
 														auto-grow 
 														label="电话号码" 
 														v-model="gr.lxdh"
+														@input='changelxdh(gr,index)'
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -73,7 +74,7 @@
 														:disabled="!canEdit(gr,'dz')" 
 														auto-grow 
 														:required="(canEdit(gr))"
-														label="联系地址" 
+														label="地址" 
 														:rules="formRules.NOEmpty"
 														v-model="gr.dz"
 													></bit-input>
@@ -235,6 +236,12 @@ export default {
 		
 	},
 	methods: {
+		changelxdh(gr){
+			let lxdh = gr.lxdh.replace(/\D/g,'')
+			this.$nextTick(()=>{
+				gr.lxdh = lxdh
+			})
+		},
 		validate() {
 			if(this.$refs.form_family_members_staff&&this.$refs.form_family_members_staff[0]){
 				return this.$refs.form_jd_xx.validate()&&this.$refs.form_family_members_staff[0].validate();

@@ -422,6 +422,19 @@ export const qtjgJYbn = ( zj,dj,mj) => {
 	]
 	
 }
+
+//合同价格校验
+export const htjgJYbn = (htjg,cjjg) => {
+	cjjg = cjjg?parseFloat(cjjg):0;
+	htjg = htjg?parseFloat(htjg):0;
+	return [
+		v => {
+			return htjg <= cjjg || `该金额${htjg}不能超过成交价格${cjjg}`
+		},
+	]
+	
+}
+
 //不动产单元号校验
 export const bdcdyhRules = [
 	v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',
@@ -469,7 +482,8 @@ export const formRules = {
 	nsdjJYbn,
 	zdxjJYbn,
 	qtjgJYbn,
-	bdcdyhRules
+	bdcdyhRules,
+	htjgJYbn
 }
 
 export default {
@@ -513,5 +527,6 @@ export default {
 	nsdjJYbn,
 	zdxjJYbn,
 	qtjgJYbn,
-	bdcdyhRules
+	bdcdyhRules,
+	htjgJYbn
 }

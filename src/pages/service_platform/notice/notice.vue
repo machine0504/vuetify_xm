@@ -1,26 +1,72 @@
 <template>
-  <div class="flex">
-    <v-col cols="12" sm="12" md="8" lg="6">
-      <p class="title">{{this.form.ycsjmc}}</p>
-      <p class="time">发布时间：{{timeCheck(this.form.cjsj)}}</p>
-      <div class="box" v-html="form.ycsjz"></div>
-      <div class="flex-r">
-        <span class="txt ml" @click="print">|打印本页</span>
-        <!-- <span class="txt ml" @click="close">|关闭窗口</span> -->
+  <v-container fluid style="padding:0">
+    <header class="head">
+      <div class="head-box">
+        <img :src="data.logo" />
+        <div class="title-box">
+          <p class="title-en">service platform</p>
+          <p class="title-cn">{{city}}不动产公共服务平台</p>
+        </div>
       </div>
-    </v-col>
-  </div>
+    </header>
+    <section class="section">
+      <div class="flex">
+        <v-col cols="12" sm="12" md="8" lg="8">
+          <p class="title">{{this.form.ycsjmc}}</p>
+          <p class="time">发布时间：{{timeCheck(this.form.cjsj)}}</p>
+          <div class="box" v-html="form.ycsjz"></div>
+          <div class="flex-r">
+            <div class="ml btn" @click="print">打印本页</div>
+            <div class="ml btn" @click="back">返回</div>
+          </div>
+        </v-col>
+      </div>
+    </section>
+    <div class="side-box">
+      <div class="side-left">
+        <img width="76" height="76" :src="selectType==1? data.codeApp:data.codeGzh" />
+        <p>{{selectType==1?'扫码下载APP':'扫码关注公众号'}}</p>
+      </div>
+      <div class="side-right">
+        <img width="32" height="32" :src="selectType==1?data.appSelect:data.app" @click="changeType(1)" />
+        <div class="line"></div>
+        <img width="32" height="32" :src="selectType==2?data.gzhSelect:data.gzh" @click="changeType(2)" />
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="f-flex">
+        <p v-if="data.zhuguan">主管：{{data.zhuguan}}</p>
+        <p v-if="data.zhuban">主办：{{data.zhuban}}</p>
+      </div>
+      <div class="f-flex">
+        <p v-if="data.beian">备案号：<a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">{{data.beian}}</a></p>
+        <p v-if="data.contactAddress">联系地址：{{data.contactAddress}}</p>
+      </div>
+      <div class="f-flex">
+        <p>技术支持：西安必特思维软件有限公司</p>
+      </div>
+    </footer>
+  </v-container>
 </template>
 <script>
+import { BaoJi, Currency } from '../common.js'
 export default {
-
   name: "Editor",
   data() {
     return {
+      data: '',
+      selectType: 1,
+      city: window.baseConfig.versionType,
       form: {},
       ywbh: '',
-      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
-    };
+    }
+  },
+  created() {
+    if (this.city.indexOf('宝鸡') != -1) {
+      this.data = BaoJi
+    } else {
+      this.data = Currency
+    }
   },
   mounted() {
     if (this.$route.query.ywbh) {
@@ -48,63 +94,321 @@ export default {
     print() {
       window.print();
     },
-    close() {
-      var userAgent = navigator.userAgent;
-      if (userAgent.indexOf("MSIE") > 0) {
-        if (userAgent.indexOf("MSIE 6.0") > 0) {
-          window.opener = null;
-          window.close();
-        } else {
-          window.open("", "_top");
-          window.top.close();
-        }
-      } else if (userAgent.indexOf("Firefox") != -1 || userAgent.indexOf("Chrome") != -1) {
-        window.location.href = "about:blank "; //火狐默认状态非window.open的页面window.close是无效的
-        //window.history.go(-2);
-      } else {
-        window.opener = null;
-        window.open("about:blank", "_self");
-        window.close();
-      }
+    back() {
+      this.$router.back()
     }
   }
 };
 </script>
-<style scoped>
-.flex {
-  display: flex;
-  justify-content: center;
+<style lang="scss" scoped>
+@media screen and (min-width: 960px) {
+  .head {
+    width: 100%;
+    height: 200px;
+    background: url("../baoji/images/head-bg.png") no-repeat center;
+    user-select: none;
+    .head-box {
+      width: 65%;
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      margin: auto;
+      padding-top: 30px;
+      img {
+        width: 100px;
+        height: 100px;
+      }
+      .title-box {
+        height: 100px;
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        margin-left: 20px;
+        padding-bottom: 5px;
+        .title-en {
+          font-size: 30px;
+          line-height: 36px;
+          font-weight: 400;
+          color: #ffffff;
+          margin-bottom: 0px;
+          letter-spacing: 3px;
+        }
+        .title-cn {
+          font-size: 35px;
+          line-height: 48px;
+          font-weight: bold;
+          color: #ffffff;
+          letter-spacing: 5px;
+          margin-bottom: 0px;
+        }
+      }
+    }
+  }
+
+  .section {
+    width: 100%;
+    min-height: calc(100vh - 350px);
+    padding: 20px 0 0 0;
+    .flex {
+      display: flex;
+      justify-content: center;
+    }
+    .title {
+      text-align: center;
+      margin-top: 50px;
+      font-weight: bold;
+    }
+    .time {
+      text-align: center;
+      margin-top: 20px;
+      color: #ff3300;
+      font-size: 15px;
+    }
+    .box {
+      width: 80%;
+      margin: auto;
+      margin-top: 50px;
+    }
+    .txt {
+      cursor: pointer;
+    }
+    .txt:hover {
+      color: red;
+      text-decoration: underline;
+    }
+    .flex-r {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 50px;
+      font-size: 15px;
+    }
+    .btn {
+      border: 1px solid #dddddd;
+      border-radius: 4px 4px 4px 4px;
+      padding: 5px 15px;
+      cursor: pointer;
+    }
+    .ml {
+      margin-left: 5px;
+    }
+  }
+
+  .side-box {
+    position: fixed;
+    right: 5%;
+    bottom: 10%;
+    width: 190px;
+    height: 130px;
+    background-color: #fff;
+    display: flex;
+    .side-left {
+      width: 130px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 14px 0;
+      border-right: 1px solid #dcdcdc;
+      p {
+        color: #333333;
+        font-size: 12px;
+        margin-bottom: 0;
+      }
+    }
+    .side-right {
+      width: 60px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 0 16px 0;
+      .line {
+        width: 30px;
+        height: 0px;
+        border: 1px solid #dcdcdc;
+      }
+      img {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .foot {
+    width: 100%;
+    height: 150px;
+    box-sizing: border-box;
+    background: #d8d6d6;
+    padding-top: 27px;
+    .f-flex {
+      width: 65%;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 15px;
+      p {
+        text-align: center;
+        color: #333333;
+        font-weight: 400;
+        font-size: 16px;
+        margin-right: 20px;
+        margin-bottom: 0;
+      }
+    }
+  }
 }
-.title {
-  text-align: center;
-  margin-top: 50px;
-  font-weight: bold;
-}
-.time {
-  text-align: center;
-  margin-top: 20px;
-  color: #ff3300;
-  font-size: 15px;
-}
-.box {
-  width: 80%;
-  margin: auto;
-  margin-top: 50px;
-}
-.txt {
-  cursor: pointer;
-}
-.txt:hover {
-  color: red;
-  text-decoration: underline;
-}
-.flex-r {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 100px;
-  font-size: 15px;
-}
-.ml {
-  margin-left: 5px;
+@media screen and (max-width: 959px) {
+  .head {
+    width: 100%;
+    height: 150px;
+    background: url("../baoji/images/head-bg.png") no-repeat center;
+    user-select: none;
+    .head-box {
+      width: 90%;
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      margin: auto;
+      padding-top: 30px;
+      img {
+        width: 75px;
+        height: 75px;
+      }
+      .title-box {
+        height: 75px;
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        margin-left: 20px;
+        padding-bottom: 5px;
+        .title-en {
+          font-size: 18px;
+          line-height: 18px;
+          font-weight: 400;
+          color: #ffffff;
+          margin-bottom: 0px;
+          letter-spacing: 3px;
+        }
+        .title-cn {
+          font-size: 24px;
+          font-weight: bold;
+          line-height: 28px;
+          color: #ffffff;
+          letter-spacing: 5px;
+          margin-bottom: 0px;
+          margin-top: 5px;
+        }
+      }
+    }
+  }
+
+  .section {
+    width: 100%;
+    min-height: calc(100vh - 300px);
+    padding: 20px 0 0 0;
+    .flex {
+      display: flex;
+      justify-content: center;
+    }
+    .title {
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .time {
+      text-align: center;
+      margin-top: 20px;
+      color: #ff3300;
+      font-size: 15px;
+    }
+    .box {
+      width: 80%;
+      margin: auto;
+      margin-top: 30px;
+    }
+    .txt {
+      cursor: pointer;
+    }
+    .txt:hover {
+      color: red;
+      text-decoration: underline;
+    }
+    .flex-r {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 50px;
+      font-size: 15px;
+    }
+    .btn {
+      border: 1px solid #dddddd;
+      border-radius: 4px 4px 4px 4px;
+      padding: 5px 15px;
+      cursor: pointer;
+    }
+    .ml {
+      margin-left: 5px;
+    }
+  }
+
+  .side-box {
+    position: fixed;
+    right: 5%;
+    bottom: 10%;
+    width: 190px;
+    height: 130px;
+    background-color: #fff;
+    display: flex;
+    .side-left {
+      width: 130px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 14px 0;
+      border-right: 1px solid #dcdcdc;
+      p {
+        color: #333333;
+        font-size: 12px;
+        margin-bottom: 0;
+      }
+    }
+    .side-right {
+      width: 60px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 0 16px 0;
+      .line {
+        width: 30px;
+        height: 0px;
+        border: 1px solid #dcdcdc;
+      }
+      img {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .foot {
+    width: 100%;
+    height: 150px;
+    box-sizing: border-box;
+    background: #d8d6d6;
+    padding-top: 18px;
+    p {
+      text-align: center;
+      margin-bottom: 5px;
+      color: #333333;
+      font-weight: 400;
+      font-size: 14px;
+    }
+  }
 }
 </style>

@@ -39,6 +39,10 @@
 				<v-spacer></v-spacer>
 				<v-btn color="blue darken-1" dark @click="editfr">更改法定代表人</v-btn>
 			</v-card-actions>
+			<v-card-actions v-if="!fjdwxh&&isHaveChildUnit&&(memberShow || adminshow)">
+				<v-spacer></v-spacer>
+				<v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/childunit')}">我的子单位</v-btn>
+			</v-card-actions>
 			<v-card-actions>
 				<v-spacer></v-spacer>
 				<v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'">挂载到上级单位</v-btn>
@@ -68,12 +72,12 @@
 			</v-card-text>
 			<v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length === 1">
 				<v-spacer></v-spacer>
-				<v-btn color="primary" :disabled="disabled" :dark="!disabled" v-if="memberShow && !adminshow && !usershow" @click="authorRity">权限管理</v-btn>
+				<v-btn color="primary" :disabled="disabled" :dark="!disabled" v-if="memberShow && !adminshow && !usershow&& !fjdwxh" @click="authorRity">权限管理</v-btn>
 				<v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled" v-if="memberShow && !adminshow && !usershow">移除成员</v-btn>
 			</v-card-actions>
 			<v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length > 1">
 				<v-spacer></v-spacer>
-				<v-btn color="primary" :disabled="disabled" :dark="!disabled" @click="authorRity">权限管理</v-btn>
+				<v-btn color="primary" :disabled="disabled" :dark="!disabled" @click="authorRity" v-if="!fjdwxh">权限管理</v-btn>
 				<v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled">移除成员</v-btn>
 			</v-card-actions>
 			<v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length === 1">
@@ -245,12 +249,24 @@ export default {
 		    valid_gz: true,
 			Idrules: [v => !!v || "不能为空"],
 			gz_dwqch:'',
-			gz_zjhm:''
+			gz_zjhm:'',
+			//如果fjdwxh有值 表示是子单位 不展示权限管理按钮
+			fjdwxh:null,
+			//是否存在子单位
+			isHaveChildUnit:false,
 		};
 	},
 	async mounted() {
 		await this.getGrInfoFn(async ()=>{
 			await this.init();
+			//获取子单位
+			await this.$http.post('/organization/getChildDw',{
+				fjdwxh:this.dwxh
+			}).then(res=>{
+				if(res){
+					this.isHaveChildUnit=true
+				}
+			})
 		})
 	},
 	methods: {
@@ -298,6 +314,7 @@ export default {
 					this.hdzt = res[0].zt;
 					this.isadmin = res[0].isadmin;
 					this.dqdwlb = res[0].dwlb;
+					this.fjdwxh = res[0].fjdwxh;
 				});
 				if (this.$route.query.dwxh) {
 					let grxh = '';

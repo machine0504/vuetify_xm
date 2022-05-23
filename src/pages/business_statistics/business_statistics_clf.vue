@@ -48,10 +48,10 @@ export default {
       classification: '',
       classificationArr: [{
         name: '存量房',
-        value: '存量房买卖抵(买卖)'
+        value: '存量房转移：网签资管备案|收款|登记新建'
       }, {
         name: '商品房',
-        value: '期房买卖抵(买卖)'
+        value: '商品期房转移：网签资管备案|收款|预告登记新建'
       }],
       qxList: []
     }
@@ -102,7 +102,7 @@ export default {
       var mianjichart = echarts.init(document.getElementById('mianjichart'))
       var jiagechart = echarts.init(document.getElementById('jiagechart'))
       this.$http.post('/bms/bigData/querySumTsCjjgJzmjByDay', {
-        "sjywmc": this.classification,
+        "llywmc": this.classification,
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
@@ -201,7 +201,7 @@ export default {
     drawZhexiantu() {
       var junjiachart = echarts.init(document.getElementById('junjiachart'))
       this.$http.post('/bms/bigData/queryAvgByMounth', {
-        "sjywmc": this.classification,
+        "llywmc": this.classification,
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
@@ -248,7 +248,7 @@ export default {
     drawZhexianzhuzhuangtu() {
       var mianjijunjiachart = echarts.init(document.getElementById('mianjijunjiachart'))
       this.$http.post('/bms/bigData/queryCountMjAvgJgByMounthXzqh', {
-        "sjywmc": "存量房买卖抵(买卖)",
+        "llywmc": "存量房买卖抵(买卖)",
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
