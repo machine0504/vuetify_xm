@@ -153,7 +153,7 @@
 			}else{
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
-				if(this.versionType.indexOf('重庆') != -1){
+				if(this.versionType.indexOf('重庆') != -1 && this.ywxh == 7648){
 					this.searchDataFn();
 				}else{
 					this.yewuFresh();
