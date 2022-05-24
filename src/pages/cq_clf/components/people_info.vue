@@ -1,7 +1,7 @@
 <template>
     <div>
         <div v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" class="bit-title">
-            <bit-title :title="'成交价格'"></bit-title>
+            <bit-title :title="'注销原因'"></bit-title>
         </div>
         <v-card v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" outlined>
             <v-card-text class="pa-1 pb-3 pt-1">
