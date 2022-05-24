@@ -1,6 +1,13 @@
 <template>
-  <v-container fluid>
-    <v-card max-height="500" style="overflow: auto; margin-bottom: 24px">
+  <v-container fluid >
+    <!-- <div style="color:orange;font-size:18px">选择系统名称:</div>
+    <v-radio-group v-model="xtmcVal" row @change="selectXtmc">
+        <v-radio  v-for="(item, i) in xtmc" :key="i+'_xtmc'"
+          :label="item"
+          :value="item"
+        ></v-radio>
+      </v-radio-group> -->
+    <v-card style="overflow: auto; margin-bottom: 24px">
       <v-treeview
         selectable
         selected-color="primary"
@@ -13,6 +20,9 @@
         :filter="filter"
       ></v-treeview>
     </v-card>
+      <v-btn color="success" fab class="fab_btn" @click="saveData" small>
+        保存
+      </v-btn>
     <div class="img_content">
         <img  v-for="(item,i) in imagesNameArr" :key="i" :src="require('@/assets/cq/' + imagesNameArr[i])" width="40px" height="40px">
     </div>
@@ -26,7 +36,9 @@ export default {
       newarr: [],
       itemKey: [],
       search: null,
-      imagesNameArr:[]
+      imagesNameArr:[],
+      // xtmc:['所有','一体化','交易','公共'],
+      // xtmcVal:'一体化'
     }
   },
   computed: {
@@ -36,7 +48,6 @@ export default {
   },
   async created() {
      await this.getMenu()
-    //await this.selectSystem()
     //await this.getImgList()
   },
   methods: {
@@ -67,8 +78,8 @@ for (var i = 0; i < requireModule.keys().length; i++) {
                 value.ywdyxh +
                 '|' +
                 value.llywmc +
-                '|' +
-                value.xtmc
+                '(' +
+                value.xtmc+')'
               delete value.ywdyxh
               delete value.hdmc
               value.children.forEach((val) => {
@@ -80,32 +91,6 @@ for (var i = 0; i < requireModule.keys().length; i++) {
             })
           })
       }
-    },
-    async selectSystem(val = "一体化") {
-      await this.$http.get(`/qx/menus/all?xtmc=${val}`).then((res) => {
-        this.items = res;
-        console.log(1,this.items)
-        this.items.forEach((value) => {
-          value.id = value.ywdyxh;
-          value.name =
-            value.hdmc +
-            "|" +
-            value.ywdyxh +
-            "|" +
-            value.llywmc +
-            "|" +
-            value.xtmc;
-          delete value.ywdyxh;
-          delete value.hdmc;
-          value.children.forEach((val) => {
-            val.id = val.ywdyxh;
-            val.name = val.hdmc;
-            delete val.ywdyxh;
-            delete val.hdmc;
-          });
-        });
-        console.log(2,this.items)
-      });
     },
     //选中数据
     selectData(e) {
@@ -120,6 +105,20 @@ for (var i = 0; i < requireModule.keys().length; i++) {
       this.newarr = newarr.concat(e)
       this.newarr = [...new Set(this.newarr)]
     },
+    //保存用户数据
+    saveData() {
+        this.$http.post('/qx/groupMenus', {
+            hdfzxh: this.$route.query.hdfzxh,
+            ywdyxhs: this.newarr,
+          })
+          .then((res) => {
+            this.$message.success('授权成功')
+            this.$router.push('/user/menu')
+          })
+    },
+    selectXtmc(){
+
+    }
   },
 }
 </script>
@@ -130,5 +129,9 @@ for (var i = 0; i < requireModule.keys().length; i++) {
     align-items: center;
     flex-wrap: wrap;
 }
-
+.fab_btn {
+  position: fixed;
+  top: 160px;
+  right: 100px;
+}
 </style>

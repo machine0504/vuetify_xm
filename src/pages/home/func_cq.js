@@ -883,6 +883,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('存量房资金监管报表')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('存量房资金监管报表')!=-1){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='存量房资金监管报表'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/通用.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('房源复核')!=-1){
                 zhuj_arr[1].data.forEach((m,k)=>{
                     if(m.name.indexOf('房源复核')!=-1){
@@ -1815,6 +1826,13 @@ function getData(){
             show:false,
             src: (function () {
                 return require("../../assets/cq/资金监管.png")
+            })(), 
+            fn: () => {}
+        },{
+            name: '存量房资金监管报表', 
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/通用.png")
             })(), 
             fn: () => {}
         }]
