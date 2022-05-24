@@ -95,6 +95,8 @@
 											itemValue="grqch"
 											:rules="required?formRules.NOEmpty:[]"
 											noDefault
+											:append-icon="'mdi-camera'"
+											@click:append="ydBank"
 											@change="ydChange"
 										></bit-select>
 									</v-col>
@@ -149,6 +151,8 @@
 											:rules="required?formRules.NOEmpty:[]"
 											noDefault
 											@change="jdChange"
+											:append-icon="'mdi-camera'"
+											@click:append="jdBank"
 										></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -285,6 +289,7 @@
 	</div>
 </template>
 <script>
+/*eslint-disable*/
 import  htcol  from '@/pages/ctt/ht/edit-contractcol';
 import  htwh  from '@/pages/ctt/ht/edit-contract';
 import  htyl from '@/pages/pdfView/pdfView.vue';
@@ -735,6 +740,55 @@ export default {
 				return  false
 			}
             
+		},
+		//读取已登银行卡信息
+		ydBank(){
+			this.cameraFunc('yd')
+		},
+		//读取将登银行卡信息
+		jdBank(){
+			this.cameraFunc('jd')
+		},
+		//拍照事件
+	    cameraFunc(type){
+			let cordova = window.cordova;
+			const that = this;
+			if (cordova) {
+				navigator.camera.getPicture(takeSuccess, onFail, {
+				quality: 50, //像素质量[0,100]
+				destinationType: Camera.DestinationType.DATA_URL,
+				});
+				//成功回调
+				async function takeSuccess(imageData) {
+					await that.$bit.dealImage(
+						"data:image/jpeg;base64," + imageData,
+						1400,
+						(dataurl) => {
+							that.bankOcr(dataurl,type)
+						}
+					);
+				}
+				//失败回调
+				function onFail(message) {
+					that.$message.error("拍照失败.014MDX");
+				}
+			} else {
+				that.$message.error("请在app中进行操作.014MDX");
+			}
+		},
+		//调用OCR-银行卡接口
+		async bankOcr(dataurl,type){
+			await this.$http.post("/idcardorc/backCardOrc", {
+				backCard: dataurl,
+			}).then(res=>{
+				if(type=='yd'){
+					this.datainfo.zjjg.ydzhxx.khyh=res.bank
+					this.datainfo.zjjg.ydzhxx.yhzh=res.number
+				}else{
+					this.datainfo.zjjg.jdzhxx.khyh=res.bank
+					this.datainfo.zjjg.jdzhxx.yhzh=res.number
+				}
+			})
 		},
 	
 	}

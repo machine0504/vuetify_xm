@@ -815,6 +815,7 @@ export default {
                 //如果是变更业务
                 if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
                     this.btnType = {
+                        backFn:'否',
                         tip: `请确认以上信息,如实无误!`,
                         btns:[{str: `发起退款`,color: '#FF9652',backFn:'否',fn: async () =>{
                              this.$loading.show()
@@ -1173,6 +1174,7 @@ export default {
             }else if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
+                    backFn:'否',
                     btns:[
                         {
                             str: `进出账流水`,

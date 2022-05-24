@@ -830,4 +830,16 @@ export default [
 		name: 'business_statistics_gygx',
 		component: () => import('@/pages/business_statistics/business_statistics_gygx')
 	},
+	//2022-5-24 表格下载列表页面（管理）
+	{
+		path: '/tableList_manage',
+		name: 'tableList_manage',
+		component: () => import('@/pages/service_platform/table/tableList_manage')
+	},
+	//2022-5-24 表格下载列表页面（用户）
+	{
+		path: '/tableList',
+		name: 'tableList',
+		component: () => import('@/pages/service_platform/table/tableList')
+	},
 ]

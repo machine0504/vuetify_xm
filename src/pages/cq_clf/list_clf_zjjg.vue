@@ -29,25 +29,27 @@
                 <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
             </template>
             <template v-slot:item.btns="{ item}">
-                <span style="width: 0 !important;"></span>
-                <v-btn  @click="goYSFAPdfViewFn(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
-                    协议预览
-                </v-btn>
-                <v-btn v-if="item.hdmc!='申请'" @click="biangeng(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
-                    申请变更
-                </v-btn>
-                <v-btn @click="tuikuan(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
-                    申请退款
-                </v-btn>
-                <v-btn v-if="item.hdmc!='申请'" @click="liushui(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
-                    银行流水
-                </v-btn>
-                <v-btn v-if="item.hdmc=='发起结算'" @click='jiesuanshenqing(item)' style='margin-top:5px'  class="ml-1 l0"  color="primary" >
-                    发起结算
-                </v-btn>
-                <v-btn @click='xiangqing(item)'  style='margin-top:5px'  class="ml-1 l0"  color="warning" >
-                    查看详情
-                </v-btn>
+                <div style="text-align:right">
+                    <v-btn   @click="goYSFAPdfViewFn(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
+                        协议预览
+                    </v-btn>
+                    <v-btn  v-if="item.hdmc!='申请'" @click="biangeng(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
+                        申请变更
+                    </v-btn>
+                    <v-btn @click="tuikuan(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
+                        申请退款
+                    </v-btn>
+                    <v-btn v-if="item.hdmc!='申请'" @click="liushui(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
+                        银行流水
+                    </v-btn>
+                    <v-btn v-if="item.hdmc=='发起结算'" @click='jiesuanshenqing(item)' style='margin-top:5px'  class="ml-1 l0"  color="primary" >
+                        发起结算
+                    </v-btn>
+                    <v-btn @click='xiangqing(item)'  style='margin-top:5px'  class="ml-1 l0"  color="primary" >
+                        查看详情
+                    </v-btn>
+                </div>
+               
             </template>
             <!-- 未获取到或匹配到数据 -->
             <template v-slot:no-data>
@@ -309,8 +311,12 @@
 					let url = ''
                     if(this.zt==0){
                         url='/bms/search/pageQueryCQzjjgList'
-                    }else if(this.zt==1){}else{}
-					this.$http.post(url,{...this.pageInfo}).then(res=>{
+                    }else if(this.zt==1){
+                        url='/bms/search/pageQueryCQNonZjjgList'
+                    }else{
+                        url='/bms/search/pageQueryCQzjjgTKList'
+                    }
+					this.$http.post(url,{...this.pageInfo,non:false}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -333,7 +339,7 @@
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
-                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo,non:false}).then(res=>{
                         this.listData = res.rows
                     })
                 }
@@ -592,5 +598,8 @@
 	border-color: #f54743 !important;
 	color:#fff;
 	border-radius: 3px;
+}
+th{
+    text-align: center !important;
 }
 </style>
