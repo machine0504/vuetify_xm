@@ -1588,7 +1588,15 @@ function getData(){
                 fn: () => { 
                     Vue.prototype.$bit.router.push('/list_clf_zjjg')
                 }
-            }]
+            },
+            {
+                name: '印章管理',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { }
+            },]
     },
     {
         name: '综合事项',

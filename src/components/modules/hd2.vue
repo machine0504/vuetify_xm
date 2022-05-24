@@ -32,7 +32,7 @@
 										</v-col>
 									</template>	
 								</template>
-                <template v-if="ywdy.hddy.llywmc.indexOf('期房')==-1&&data.hd.ywxlxhAbled==false">
+                <template v-else-if="ywdy.hddy.llywmc.indexOf('期房')==-1&&data.hd.ywxlxhAbled==false">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                   </v-col>
@@ -54,6 +54,13 @@
 									  </v-col>
 									</template>
                 </template>
+								<template v-else>
+									<template>
+									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									    <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+									  </v-col>
+									</template>
+								</template>
               </template>
               <!-- 拆迁安置 -->
               <template v-if="+data.hd.ywxlxh == 18297">
