@@ -30,8 +30,14 @@
             </template>
             <template v-slot:item.btns="{ item}">
                 <span style="width: 0 !important;"></span>
-                <v-btn @click='wqfaqi(item)'  style='margin-top:5px'   class="ml-1 l0"  color="primary" >
-                    发起网签
+                <v-btn @click="clfmmShenQing(item)"    class="ml-1 l0"  color="primary" >
+					全款买卖
+                </v-btn>
+                <v-btn @click="clfmmdyShenQing(item)"    class="ml-1 l0"  color="primary" >
+                    按揭买卖
+                </v-btn>
+                 <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
+                    详情
                 </v-btn>
             </template>
             <!-- 未获取到或匹配到数据 -->
@@ -59,16 +65,17 @@
                 <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
             </template>
             <template v-slot:item.btns="{ item}">
-                <span style="width: 0 !important;"></span>
-                <v-btn  @click='wqbiangeng(item)'   class="ml-1 l0"  color="primary" >
+                <div style="text-align:right">
+                <v-btn v-if="item.hdmc!='申请'"  @click='wqbiangeng(item)'   class="ml-1 l0"  color="primary" >
                     网签变更
                 </v-btn>
-                <v-btn   class="ml-1 l0"  color="primary" >
+                <v-btn v-if="item.hdmc!='申请'"  @click='wqzhuxiao(item)'  class="ml-1 l0"  color="primary" >
                     网签注销
                 </v-btn>
-                 <v-btn     class="ml-1 l0"  color="primary" >
+                 <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
                     详情
                 </v-btn>
+                </div>
             </template>
             <!-- 未获取到或匹配到数据 -->
             <template v-slot:no-data>
@@ -177,7 +184,7 @@
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
 					let url = ''
                     if(this.zt==0){
-                        url='/bms/search/pageQueryCQNonZjjgList'
+                        url='/bms/search/pageQueryCQWeituoList'
                     }else if(this.zt==1){
                         url='/bms/search/pageQueryCQNonZjjgList'
                     }
@@ -200,7 +207,7 @@
             //初始化
 			async searchFn(){
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
@@ -211,9 +218,181 @@
               
 				this.listData = []
 			},
-        
-            wqfaqi(item){
-               
+            async fbshenqing(item){
+				this.$loading.show()
+                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+				let data = {}
+				data.hd = {}
+				data.ywxh = '80033';
+                data.hd.ywxlxh =  '80032';
+              
+				data.ssywbh = item.ywbh
+				data.jd_gr  =  weituo.jd_gr.filter(item=>{
+					return item.qllb=='所有权'
+				})
+                data.jd_f  =  weituo.jd_f
+                data.jd_ql  =  weituo.jd_ql
+				data.zjjg   =    weituo.zjjg
+				data.zjr = weituo.zjr
+				this.$loading.show()
+				this.$api.saveData(data).then(async res=>{
+					//房源发布的梯户比例 上次交易 
+					let hunacundata = this.huancun()
+					hunacundata.forEach(data=>{data.ywbh = res})
+					this.$loading.show()
+					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
+					this.$loading.show()
+					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+				})
+            },
+              //缓存数据保存
+			huancun(){
+				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc']
+				let huancunArr = []
+				key.forEach(key=>{
+					let obj = {
+						ywbh:'',
+						type:'房源发布',
+						name:key,
+						data:'',
+						id:'',
+						sm:"房源发布",
+					}
+					huancunArr.push(obj)
+				})
+				return huancunArr
+			},
+			//存量房买卖业务申请
+            async clfmmShenQing(item){
+                this.$loading.show()
+                // let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+                // if(!issubmit){
+                // 	this.$loading.hide()
+                // 	this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+                // 	return false
+                // }
+                this.$loading.show()
+                let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+                let validateObj = {
+                    hdjdydm:'',
+                    grqch:"",
+                    zjhm:'',
+                    bdcqzh:'',
+                }
+                infoObj.jd_gr.forEach(item=>{
+                    if(item.qllb=='所有权'){
+                        validateObj.grqch = item.grqch
+                        validateObj.zjhm = item.zjhm
+                    }
+                })
+                validateObj.hdjdydm = infoObj.jd_f.zhlist[0].hlist[0].hdjdydm
+                validateObj.bdcqzh = infoObj.jd_ql.syq[0].djywzmzshm
+                let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
+                if(!houseIsAccept.validate){
+                    this.$message.error(houseIsAccept.result)
+                    return false
+                }
+                this.$loading.show()
+                
+                let data = {}
+                data.hd = {
+                    ywxlxh:'18233'
+                }
+                data.businessinfo= {entrust:item.ywbh}
+                data.ywxh = '15991'
+                data.yd_gr  =  infoObj.jd_gr
+                
+                data.yd_f  =  infoObj.jd_f
+                data.yd_ql  =  infoObj.jd_ql
+                data.yd_gr.forEach(item=>{
+                    if(item.qllb=='所有权'){
+                        item.js='出让方'
+                        item.grlb = '出让方'
+                    }
+                    if(item.qllb=='抵押权'){
+                        item.js='抵押人'
+                        item.grlb = '抵押人'
+                    }
+                    if(item.qllb=='用益权'){
+                        item.js='出租方'
+                        item.grlb = '出租方'
+                    }
+                    if(item.qllb=='限制权'){
+                        item.js='被限制方'
+                        item.grlb = '被限制方'
+                    }
+                })
+                
+                data.zjr = infoObj.zjr
+                this.$api.saveData(data).then(async res=>{
+                    this.$loading.show()
+                    this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'15991'}})
+                })
+            },
+            //存量房买卖加抵押申请
+            async clfmmdyShenQing(item){
+                this.$loading.show()
+                let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
+                if(!issubmit){
+                    this.$loading.hide()
+                    this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
+                    return false
+                }
+                this.$loading.show()
+                let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+                let validateObj = {
+                    hdjdydm:'',
+                    grqch:"",
+                    zjhm:'',
+                    bdcqzh:'',
+                }
+                infoObj.jd_gr.forEach(item=>{
+                    if(item.qllb=='所有权'){
+                        validateObj.grqch = item.grqch
+                        validateObj.zjhm = item.zjhm
+                    }
+                })
+                validateObj.hdjdydm = infoObj.jd_f.zhlist[0].hlist[0].hdjdydm
+                validateObj.bdcqzh = infoObj.jd_ql.syq[0].djywzmzshm
+                let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
+                if(!houseIsAccept.validate){
+                    this.$message.error(houseIsAccept.result)
+                    return false
+                }
+                this.$loading.show()
+                let data = {}
+                data.hd = {
+                    ywxlxh:'17789'
+                }
+                data.businessinfo= {entrust:item.ywbh}
+                data.ywxh = '17869'
+                data.yd_gr  = infoObj.jd_gr
+            
+                data.yd_f  =  infoObj.jd_f
+                data.yd_ql  =  infoObj.jd_ql
+                data.yd_gr.forEach(item=>{
+                    if(item.qllb=='所有权'){
+                        item.js='出让方'
+                        item.grlb = '出让方'
+                    }
+                    if(item.qllb=='抵押权'){
+                        item.js='抵押人'
+                        item.grlb = '抵押人'
+                    }
+                    if(item.qllb=='用益权'){
+                        item.js='出租方'
+                        item.grlb = '出租方'
+                    }
+                    if(item.qllb=='限制权'){
+                        item.js='被限制方'
+                        item.grlb = '被限制方'
+                    }
+                })
+                data.zjr = infoObj.zjr
+                this.$api.saveData(data).then(async res=>{
+                    this.$loading.show()
+                    this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'17869'}})
+                })
             },
             async wqbiangeng(item){
                 let res =  await this.$http.all([this.$http.post('/query/have/mortgage',[item.ywbh]),
@@ -257,6 +436,8 @@
                 }
             },
             async wqzhuxiao(item){
+                //第一个校验是否有抵押业务
+                //第二个校验是否有 过户
                 let res =  await this.$http.all([this.$http.post('/query/have/mortgage',[item.ywbh]),
                                                 this.$http.post('/validate/validate/house/byType',{ywbh:item.ywbh,type:'买卖业务'})
                                             ])
@@ -280,16 +461,20 @@
                     data.hd.ywxlxh = 16311
                     data.ywxh ='16316'
                     data.zjr = maimai.zjr
+                    this.$loading.show()
                     this.$api.saveData(data).then(async res=>{
                         this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
                         this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                     })
                 }else{
+                    this.$loading.hide()
                     this.$message.error('该业务无法申请注销')
                 }
             },
-		
+		    detail(item){
+                this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+            },
 		    goYSFAPdfViewFn(item){
                 let url =''
                 let str= ''

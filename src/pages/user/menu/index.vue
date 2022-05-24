@@ -22,6 +22,7 @@
               text-color="white"
               color="success"
               style="margin-right: 16px"
+              @click="editMenu(item.xh)"
             >
               定义菜单
             </v-chip>
@@ -203,6 +204,10 @@ export default {
     /*跳转设置菜单界面*/
     selectMenu(hdfzxh) {
         this.$router.push(`/user/selectmenu?hdfzxh=${hdfzxh}`)
+    },
+        /*跳转定义菜单界面*/
+    editMenu(hdfzxh) {
+        this.$router.push(`/user/editMenu?hdfzxh=${hdfzxh}`)
     },
   },
 }

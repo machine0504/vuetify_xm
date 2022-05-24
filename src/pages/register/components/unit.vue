@@ -88,7 +88,7 @@
             @click="sendCode"
           >{{noteCodeText}}</v-btn>
         </v-col>
-        <v-col cols="12" sm="6" v-if="!baoji&&chongqing">
+        <v-col cols="12" sm="6" v-if="wx_show">
           <v-text-field
             dense
             prepend-icon="mdi-wechat"
@@ -147,23 +147,14 @@
       <v-btn v-else class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
         提交并人脸核验
       </v-btn>
-      <!-- <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
-        注册注册
-        <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
-      </v-btn> -->
     </v-row>
     <v-row justify="center">
-      <v-btn text  @click="
-            () => {
-              $router.go(-1);
-            }
-          " color="primary">已有帐号去登录</v-btn>
+      <v-btn text  @click="() => {$router.go(-1)}" color="primary">已有帐号去登录</v-btn>
     </v-row>
   </v-container>
 </template>
 <script>
 /*eslint-disable*/
-import Vue from 'vue';
 import { loginApi } from "../../../apis/login-login";
 export default {
   data() {
@@ -218,9 +209,8 @@ export default {
       timer: "",
       smrz_uuid:"",
       smrz_auth:"",
-      //宝鸡 不需要注册微信号
-      baoji:false,
-      chongqing:false,
+      //宝鸡 重庆 不需要注册微信号
+      wx_show:true,
     };
   },
   computed: {
@@ -238,32 +228,19 @@ export default {
   },
   async created() {
     this.zjValue=this.zjitems[0].dickey
-			await this.$api
-				.getYwdy({
+			await this.$api.getYwdy({
 					ywmcxh: 16217
-				})
-				.then(async res => {
+				}).then(async res => {
           this.sfsmrz = res.hddy.sfsmrz;
-				})
-				.catch(async err => {
+				}).catch(async err => {
           this.$message.error(err);
         });
-        if(window.baseConfig.versionType.indexOf('宝鸡')!==-1){
-          this.baoji=true
-        }else{
-          this.baoji=false
+        if(window.baseConfig.versionType.indexOf('宝鸡')!==-1||window.baseConfig.versionType.indexOf('重庆')!==-1){
+          this.wx_show=false
         }
-         if(window.baseConfig.versionType.indexOf('重庆')!==-1){
-          this.chongqing=false
-        }else{
-          this.chongqing=true
-        }
-        // ////////
-        // this.sfsmrz=1
   },
   methods: {
     seeAgreement() {
-      // console.log(123)
       this.$router.replace('/agreement?id=1')
     },
     async goPage2() {//不需要短信验证和实名认证
@@ -327,48 +304,40 @@ export default {
     },
     goPage() {//需要短信验证和实名认证
       if (this.$refs.form.validate()) {
-        this.$http
-          .post("/v1/user/account/forget/register/check", {
-            phoneNumByToken: this.lxdh,
-            type: 'register',
-            userCode:this.code
-          })
-          .then(res => {
-            console.log(res);
-
-
-            //人脸识别-----------
-              //ios or android-----
-            let u = navigator.userAgent;
-            let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-            let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-            // if(isAndroid){
-            //     //这个是安卓操作系统
-            // }
-            // if(isIOS){
-            //   //这个是ios操作系统
-            // }
-              //cordova -----
-            if(this.zjValue=='居民身份证'){
-              let Cordova = window.cordova;
-              if(Cordova){
-                this.faceConfirm();//人脸识别
+          this.$http.post("/v1/user/account/forget/register/check", {
+              phoneNumByToken: this.lxdh,
+              type: 'register',
+              userCode:this.code
+            }).then(res => {
+              // if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+              //   alert(1)
+              // }
+                //cordova -----
+              if(this.zjValue=='居民身份证'){
+                if(window.cordova){
+              // if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+              //   alert(2)
+              // }
+                  this.faceConfirm();//人脸识别
+                }else{
+              // if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+              //   alert(3)
+              // }
+                  this.$router.push({//face++
+                    path: "/registerFace",
+                    query: {
+                      grqch: this.grqch,
+                      zjlb: this.zjValue,
+                      zjhm: this.Idcard.toLocaleUpperCase(),
+                      lxdh: this.lxdh,
+                      dlzh: this.lxdh,
+                      dlmm: this.dlmm
+                    }
+                  });
+                }
               }else{
-                this.$router.push({//face++
-                  path: "/registerFace",
-                  query: {
-                    grqch: this.grqch,
-                    zjlb: this.zjValue,
-                    zjhm: this.Idcard.toLocaleUpperCase(),
-                    lxdh: this.lxdh,
-                    dlzh: this.lxdh,
-                    dlmm: this.dlmm
-                  }
-                });
+                this.faceConfirmOk()
               }
-            }else{
-              this.faceConfirmOk()
-            }
           });
       }
     },
@@ -378,8 +347,6 @@ export default {
           grqch: this.grqch,//姓名
           zjhm: this.Idcard.toLocaleUpperCase()//身份证号
         }).then(res=>{
-          // alert(res)
-          // res = JSON.parse(res);//字符串转对象
           if(res.msg == "活体核验成功"){
             this.smrz_uuid = res.data.smrz_uuid;
             this.smrz_auth = res.data.smrz_auth;
@@ -388,14 +355,12 @@ export default {
             this.$message.error(res.msg);
           }
         }).catch(err=>{
-          // alert(res)
           this.$message.error(err);
         })
     },
     //人脸识别成功
     async faceConfirmOk(){
-      await this.$http
-        .post("/v1/user/register", {
+      await this.$http.post("/v1/user/register", {
           grqch: this.grqch,
           zjlb: this.zjValue,
           zjhm: this.Idcard.toLocaleUpperCase(),
@@ -407,11 +372,9 @@ export default {
           smrz: 1,
           smrz_uuid: this.smrz_uuid,
           smrz_auth: this.smrz_auth
-        })
-        .then( res => {
+        }).then( res => {
           this.$message.success("注册成功!");
-          loginApi({ account: this.lxdh, password: this.dlmm })
-            .then(res => {
+          loginApi({ account: this.lxdh, password: this.dlmm }).then(res => {
               localStorage["isLogin"] = true;
               localStorage["isToken"] = JSON.parse(res).token;
               let isLogin = Boolean(localStorage["isLogin"]);
@@ -425,24 +388,20 @@ export default {
                   firstlogin: 1
                 }
               })
-            })
-            .catch(err => {
+            }).catch(err => {
               this.$message.error(err);
             });
-        })
-        .catch(err => {
+        }).catch(err => {
           this.$message.error(err);
         });
     },
     IdcardTest() {
-      this.$http.post(
-        "/v1/user/register/exist",
+      this.$http.post("/v1/user/register/exist",
         {
           type: "idcard",
           data: this.Idcard.toLocaleUpperCase()
         }
-      )
-      .then(res => {
+      ).then(res => {
         console.log(res);
       })
     },

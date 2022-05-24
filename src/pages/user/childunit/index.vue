@@ -1,6 +1,12 @@
 <template>
-  <v-container fluid v-if="zdwcy.length > 0">
-    <template>
+  <v-container fluid>
+    <v-text-field
+      v-model="searchDwqch"
+      placeholder="请输入单位名称关键词/支持模糊搜索"
+      append-icon="mdi-account-search"
+      @click:append="searchDw"
+    ></v-text-field>
+    <template v-if="zdwcy.length > 0">
       <v-card
         elevation="12"
         style="margin-bottom: 16px"
@@ -8,14 +14,22 @@
         :key="i"
       >
         <v-card-title>
-          <v-checkbox @change="checkFn($event,i)" :value="i!=checkObj.num?false:checkObj.data"></v-checkbox><span class="headline">{{ item.dwqch }}</span></v-card-title
+          <v-checkbox
+            @change="checkFn($event, i)"
+            :value="i != checkObj.num ? false : checkObj.data"
+          ></v-checkbox
+          ><span class="headline">{{ item.dwqch }}</span></v-card-title
         >
         <v-card-text>
-          <v-expansion-panels popout focusable :disabled="i!=checkObj.num?true:!checkObj.data">
+          <v-expansion-panels
+            popout
+            focusable
+            :disabled="i != checkObj.num ? true : !checkObj.data"
+          >
             <v-expansion-panel
               v-for="(item1, k) in item.dwcy"
               :key="k"
-              @click="sureMember(i,k,item1.grxh)"
+              @click="sureMember(i, k, item1.grxh)"
             >
               <v-expansion-panel-header>
                 {{ item1.grqch }}
@@ -60,7 +74,8 @@
           <v-btn
             color="primary"
             @click="getMenus(item.dwxh)"
-            :disabled="i!=btnObj.num?true:btnObj.dis">权限管理</v-btn
+            :disabled="i != btnObj.num ? true : btnObj.dis"
+            >权限管理</v-btn
           >
         </v-card-actions>
       </v-card>
@@ -78,8 +93,9 @@ export default {
       zdwgrxh: '',
       disabled: true,
       checkbox: false,
-      checkObj:{},
-      btnObj:{}
+      checkObj: {},
+      btnObj: {},
+      searchDwqch: '',
     }
   },
   async created() {
@@ -91,6 +107,10 @@ export default {
       .then((res) => {
         if (res) {
           this.zdwcy = res
+          if(sessionStorage.getItem('zdwcy')){
+            sessionStorage.removeItem('zdwcy')
+          }
+          sessionStorage.setItem('zdwcy', JSON.stringify(this.zdwcy))
         }
       })
   },
@@ -101,30 +121,44 @@ export default {
       )
     },
     //选中成员
-    sureMember(i,k,grxh) {
+    sureMember(i, k, grxh) {
       this.zdwgrxh = grxh
-      if(this.btnObj.index==k&&this.btnObj.num==i){
-          this.btnObj.dis=!this.btnObj.dis
-      }else{
-          this.btnObj.dis=false
-          this.btnObj.num=i
-          this.btnObj.index=k
+      if (this.btnObj.index == k && this.btnObj.num == i) {
+        this.btnObj.dis = !this.btnObj.dis
+      } else {
+        this.btnObj.dis = false
+        this.btnObj.num = i
+        this.btnObj.index = k
       }
       this.$forceUpdate()
     },
-    checkFn(e,i){
-        if(this.checkObj.num!=i){
-            this.btnObj.dis=true
-        }else{
-            if(!e){
-                this.btnObj.dis=true
-            }else{
-                this.btnObj.dis=false
-            }
+    checkFn(e, i) {
+      if (this.checkObj.num != i) {
+        this.btnObj.dis = true
+      } else {
+        if (!e) {
+          this.btnObj.dis = true
+        } else {
+          this.btnObj.dis = false
         }
-        this.checkObj.data=e
-        this.checkObj.num=i
-        this.$forceUpdate()
+      }
+      this.checkObj.data = e
+      this.checkObj.num = i
+      this.$forceUpdate()
+    },
+    //删选单位
+    searchDw() {
+      if (this.searchDwqch) {
+        let objArr = []
+        JSON.parse(sessionStorage.getItem('zdwcy')).forEach((v) => {
+          if (v.dwqch.indexOf(this.searchDwqch) != -1) {
+            objArr.push(v)
+          }
+        })
+        this.zdwcy = objArr
+      } else {
+        this.zdwcy=JSON.parse(sessionStorage.getItem('zdwcy'))
+      }
     },
   },
 }

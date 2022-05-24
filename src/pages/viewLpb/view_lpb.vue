@@ -403,11 +403,11 @@ export default {
 			tab:'tab_ghxx',
 			dialogShow:false,
 			dialogData:{
-				ghxx:[],
-				jsxx:[],
-				mjychxx:[],
-				jgbaxx:[],
-				ysxx:[],
+				ghxx:[{}],
+				jsxx:[{}],
+				mjychxx:[{}],
+				jgbaxx:[{}],
+				ysxx:[{}],
 			},
 			tipzd:[
 				{text:'房号',zd:'fh'},
@@ -610,11 +610,11 @@ export default {
 			await this.$http.post('/businesslpb/getlpbzh1xx',{zhdjdydm:item.zhdjdydm},{ bitload: false }).then(async res=>{
 				this.tab = 'tab_ghxx';
 				this.dialogShow = true;
-				this.dialogData.ghxx = res.ghxx?res.ghxx:[];
-				this.dialogData.jsxx = res.jsxx?res.jsxx:[];
-				this.dialogData.mjychxx = res.mjychxx?res.mjychxx:[];
-				this.dialogData.jgbaxx = res.jgbaxx?res.jgbaxx:[];
-				this.dialogData.ysxx = res.ysxx?res.ysxx:[];
+				this.dialogData.ghxx = (res.ghxx&&res.ghxx.length>0)?res.ghxx:[{}];
+				this.dialogData.jsxx = (res.jsxx&&res.jsxx.length>0)?res.jsxx:[{}];
+				this.dialogData.mjychxx = (res.mjychxx&&res.mjychxx.length>0)?res.mjychxx:[{}];
+				this.dialogData.jgbaxx = (res.jgbaxx&&res.jgbaxx.length>0)?res.jgbaxx:[{}];
+				this.dialogData.ysxx = (res.ysxx&&res.ysxx.length>0)?res.ysxx:[{}];
 				await this.$loading.hide();
 			})
 		},

@@ -358,7 +358,7 @@
 						<!-- 行政限制信息 -->
 						<template>
 							<v-tab :href="`#tab_xzxzxx`">
-								<span>行政限制信息</span>
+								<span>限制信息</span>
 							</v-tab>
 							<v-tab-item  :value="`tab_xzxzxx`"  style="padding: 0;">
 								<v-data-table
@@ -488,8 +488,8 @@ export default {
 			dialogInfoHistory:{
 				show: false,
 				info: {
-					fwxx:[],
-					jgbaxx:[],
+					fwxx:[{}],
+					jgbaxx:[{}],
 					fwjyxx:[],
 					zjjgxx:[],
 					djxx:[],
@@ -556,11 +556,15 @@ export default {
 			],
 			xzxzxxHeaders:[
 				{ text: '限制业务名称', align: 'center',class: 'bit-table-header font', value: 'ywxl' },
+				{ text: '限制标的', align: 'center',class: 'bit-table-header font', value: 'fwzl' },
+				{ text: '限制机关', align: 'center',class: 'bit-table-header font', value: 'cfjg' },
+				{ text: '限制文号', align: 'center',class: 'bit-table-header font', value: 'cfwh' },
+				{ text: '申请执行人', align: 'center',class: 'bit-table-header font', value: 'sqzxr' },
 				{ text: '操作人', align: 'center',class: 'bit-table-header font', value: 'czr' },
 				{ text: '操作时间', align: 'center',class: 'bit-table-header font', value: 'czsj' },
 				{ text: '状态', align: 'center',class: 'bit-table-header font', value: 'zt' },
 				{ text: '附记', align: 'center',class: 'bit-table-header font', value: 'fj' },
-				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'xzyy' },
+				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'cfyy' },
 			],
 			wxzjxxHeaders:[
 				{ text: '合同编号', align: 'center',class: 'bit-table-header font', value: 'htbh' },
@@ -789,8 +793,8 @@ export default {
 			await this.$http.post('/businesslpb/getlpbfwxx',{fbm:h.fbm},{ bitload: false }).then(async res=>{
 				this.tab = 'tab_fwxx';
 				this.dialogInfoHistory.show = true;
-				this.dialogInfoHistory.info.fwxx = res.fwxx?res.fwxx:[];
-				this.dialogInfoHistory.info.jgbaxx = res.jgbaxx?res.jgbaxx:[];
+				this.dialogInfoHistory.info.fwxx = (res.fwxx&&res.fwxx.length>0)?res.fwxx:[{}];
+				this.dialogInfoHistory.info.jgbaxx = (res.jgbaxx&&res.jgbaxx.length>0)?res.jgbaxx:[{}];
 				this.dialogInfoHistory.info.fwjyxx = res.fwjyxx?res.fwjyxx:[];
 				this.dialogInfoHistory.info.zjjgxx = res.zjjgxx?res.zjjgxx:[];
 				this.dialogInfoHistory.info.djxx = res.djxx?res.djxx:[];

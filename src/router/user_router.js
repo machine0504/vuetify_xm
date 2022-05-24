@@ -63,7 +63,7 @@ export default [{
   component: () => import('../pages/user/myunit/index')
 },{
   path: '/user/childunit',
-  name: 'myunit',
+  name: 'childunit',
   component: () => import('../pages/user/childunit/index')
 },{
   path: '/user/menu',
@@ -71,11 +71,15 @@ export default [{
   component: () => import('../pages/user/menu/index')
 },{
   path: '/user/selectmenu',
-  name: 'myunit',
+  name: 'selectmenu',
   component: () => import('../pages/user/menu/selectmenu')
 },{
+  path: '/user/editmenu',
+  name: 'editmenu',
+  component: () => import('../pages/user/menu/editmenu')
+},{
   path: '/user/changeunit',
-  name: 'myunit',
+  name: 'changeunit',
   component: () => import('../pages/user/changeunit/index')
 },{
   path: '/user/myunit/wcndata',
