@@ -358,7 +358,7 @@
 						<!-- 行政限制信息 -->
 						<template>
 							<v-tab :href="`#tab_xzxzxx`">
-								<span>行政限制信息</span>
+								<span>限制信息</span>
 							</v-tab>
 							<v-tab-item  :value="`tab_xzxzxx`"  style="padding: 0;">
 								<v-data-table
@@ -488,8 +488,8 @@ export default {
 			dialogInfoHistory:{
 				show: false,
 				info: {
-					fwxx:[],
-					jgbaxx:[],
+					fwxx:[{}],
+					jgbaxx:[{}],
 					fwjyxx:[],
 					zjjgxx:[],
 					djxx:[],
@@ -789,8 +789,8 @@ export default {
 			await this.$http.post('/businesslpb/getlpbfwxx',{fbm:h.fbm},{ bitload: false }).then(async res=>{
 				this.tab = 'tab_fwxx';
 				this.dialogInfoHistory.show = true;
-				this.dialogInfoHistory.info.fwxx = res.fwxx?res.fwxx:[];
-				this.dialogInfoHistory.info.jgbaxx = res.jgbaxx?res.jgbaxx:[];
+				this.dialogInfoHistory.info.fwxx = (res.fwxx&&res.fwxx.length>0)?res.fwxx:[{}];
+				this.dialogInfoHistory.info.jgbaxx = (res.jgbaxx&&res.jgbaxx.length>0)?res.jgbaxx:[{}];
 				this.dialogInfoHistory.info.fwjyxx = res.fwjyxx?res.fwjyxx:[];
 				this.dialogInfoHistory.info.zjjgxx = res.zjjgxx?res.zjjgxx:[];
 				this.dialogInfoHistory.info.djxx = res.djxx?res.djxx:[];

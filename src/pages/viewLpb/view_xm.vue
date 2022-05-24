@@ -459,12 +459,12 @@ export default {
 			tab:'tab_xmxx',
 			dialogShow:false,
 			dialogData:{
-				xmxx:[],
-				kfqyxx:[],
-				lxxx:[],
-				tdxx:[],
-				ydghxx:[],
-				dkjjjszb:[],
+				xmxx:[{}],
+				kfqyxx:[{}],
+				lxxx:[{}],
+				tdxx:[{}],
+				ydghxx:[{}],
+				dkjjjszb:[{}],
 			},
 			addressData:{
 				sheng:{
@@ -657,12 +657,12 @@ export default {
 			await this.$http.post('/businesslpb/getlpbxmxx',{xmmc:item.xmmc},{ bitload: false }).then(async res=>{
 				this.tab = 'tab_xmxx';
 				this.dialogShow = true;
-				this.dialogData.xmxx = res.xmxx?res.xmxx:[];
-				this.dialogData.kfqyxx = res.kfqyxx?res.kfqyxx:[];
-				this.dialogData.lxxx = res.lxxx?res.lxxx:[];
-				this.dialogData.tdxx = res.tdxx?res.tdxx:[];
-				this.dialogData.ydghxx = res.ydghxx?res.ydghxx:[];
-				this.dialogData.dkjjjszb = res.dkjjjszb?res.dkjjjszb:[];
+				this.dialogData.xmxx = (res.xmxx&&res.xmxx.length>0)?res.xmxx:[{}];
+				this.dialogData.kfqyxx = (res.kfqyxx&&res.kfqyxx.length>0)?res.kfqyxx:[{}];
+				this.dialogData.lxxx = (res.lxxx&&res.lxxx.length>0)?res.lxxx:[{}];
+				this.dialogData.tdxx = (res.tdxx&&res.tdxx.length>0)?res.tdxx:[{}];
+				this.dialogData.ydghxx = (res.ydghxx&&res.ydghxx.length>0)?res.ydghxx:[{}];
+				this.dialogData.dkjjjszb = (res.dkjjjszb&&res.dkjjjszb.length>0)?res.dkjjjszb:[{}];
 				await this.$loading.hide();
 			})
 		},
