@@ -100,7 +100,8 @@ export default {
       this.isLoad = true
       this.$http.post('/web/getgsgg', {
         pagesize: 30,
-        currpageno: this.currpageno
+        currpageno: this.currpageno,
+        ywdyxh:''
       }).then(res => {
         if (res.code == 200) {
           console.log(res)

@@ -45,7 +45,7 @@ export const BaoJi = {
             icon: require('./baoji/images/i4.png'),
             width: 33,
             height: 34,
-            // url: 'http://61.185.68.162/info1.asp?channel=%B1%ED%B8%F1%CF%C2%D4%D8'
+            url: '/tableList'
         },
         {
             bg: require('./baoji/images/m5.png'),
@@ -104,7 +104,7 @@ export const Currency = {
             icon: require('./baoji/images/i4.png'),
             width: 33,
             height: 34,
-            // url: 'http://61.185.68.162/info1.asp?channel=%B1%ED%B8%F1%CF%C2%D4%D8'
+            url: '/tableList'
         },
     ],
 }
