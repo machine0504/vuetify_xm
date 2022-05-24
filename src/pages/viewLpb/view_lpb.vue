@@ -341,15 +341,15 @@
 															<bit-input disabled auto-grow label="发证时间" v-model="ysxx.fzrq"></bit-input>
 														</v-col>
 														<v-row class="pa-0 ma-0">
-														  <v-col cols="5" class="text-left" >
-														    预售许可方案及变更信息：
-														  </v-col>
-														  <v-col cols="5" class="text-right">
-														    <v-btn  color="blue darken-1" text @click="goYSFAPdfViewFn(ysxx.ysxkfabgxx)">{{ysxx.ysxkfabgxx}}</v-btn>
-														  </v-col>
+														    <v-col cols="5" class="text-left" style="font-size: 1.025rem;margin-top: 5px;">
+																预售许可方案及变更信息：
+														    </v-col>
+														    <v-col cols="1" class="text-right" style="margin-top:-1px;">
+																<v-btn  color="blue darken-1" text @click="goYSFAPdfViewFn(ysxx.ysxkfabgxx)">{{ysxx.ysxkfabgxx}}</v-btn>
+														    </v-col>
 														</v-row>
 														<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-															<bit-input disabled auto-grow label="预售许可方案及变更信息" v-model="ysxx.ysxkfabgxx" @click="goYSFAPdfViewFn(ysxx.ysxkfabgxx)"></bit-input>
+															<bit-input disabled auto-grow label="预售许可方案及变更信息" v-model="ysxx.ysxkfabgxx"></bit-input>
 														</v-col> -->
 													</v-row>
 												</v-card-text>
