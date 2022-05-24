@@ -17,7 +17,7 @@
 							<div >
 								<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
 								<template v-if="zjlbData && zjlbData.length>0" >
-									<up-load :ywbh="yw_obj.ywbh" :zjlbData="zjlbData"></up-load>
+									<up-load :ywbh="yw_obj.ywbh" :zjlbData="zjlbData" :refreshOrupload='false'></up-load>
 								</template>
 							</div>
 						</v-card>
