@@ -203,6 +203,7 @@ export default {
       isLoad: true,
       listLoad: true,
       selectDivShow: false,
+			xmmc:'',
       pageData: {
         currPageNo: 1, //当前页
         pageSize: 20, //每页显示多少
@@ -417,7 +418,7 @@ export default {
     async getListDataQFFn(searchObj, connect) {
       let url;
       url = '/businesslpb/getLpbZh1';
-      await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+      await this.$http.post(url, { ...searchObj,xmmc:this.xmmc, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.zh1.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
         } else {
@@ -756,6 +757,7 @@ export default {
     //ES查询单位列表
     async getDwListByESFn(keyWord) {
       await this.$http.post('bms/search/queryDwListInEs', { dwqchXmmc: keyWord, currPageNo: 1, pageSize: 10000 }).then(async response => {
+				this.xmmc = '';
         if (response && response.rows && response.rows.length > 0) {
           let res = [];
           response.rows.forEach(val => {
@@ -775,8 +777,9 @@ export default {
         } else {
           //20220406 期房限制备案 查询不到信息时调用‘/businesslpb/getLpbZh1’
           if (this.ywdy.hddy.llywmc.indexOf('期房限制备案') != -1) {
+						this.xmmc = keyWord;
             this.pageData.currPageNo = 1;
-            await this.getListDataQFFn({ xmmc: keyWord });
+            await this.getListDataQFFn({ xmmc: this.xmmc });
           } else {
             await this.$message.warning('未查询到数据,请更换关键词!');
           }
