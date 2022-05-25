@@ -731,6 +731,7 @@ export default {
 				this.historyList = [];
 				this.showhistory = false;
 				this.$loading.show();
+				//this.$http.post('/businesslpb/getlpbfwxx',{fbm:items2.fbm},{ bitload: false })
 				this.$http.all([this.$http.post('/v2/business/getTransactionInfo',{hdjdydm:items2.hdjdydm,fbm:items2.fbm},{bitload:false} ), this.$http.post("/businesslpb/getfwqyxx", { fbm: items2.fbm, hxh: items2.hxh, ...this.queryData },{bitload:false})]).then(async res => {
 				  await this.$loading.hide();
 				  this.historyList = res[0];

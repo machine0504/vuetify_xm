@@ -370,7 +370,7 @@ export default {
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						this.$loading.show();
-						this.$bit.router.push('/detailYuShou', { ywbh: res, ywxh: this.ywxh,ssywbh:item.ywbh });
+						this.$bit.router.push('/detailYuShou_zx', { ywbh: res, ywxh: this.ywxh});
 					}).catch(async err => {
 						 this.$loading.hide();
 					});
