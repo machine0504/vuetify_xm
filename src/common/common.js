@@ -1197,7 +1197,7 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 				) {
 					modulesData.jd_gr.push( {
 						qllb: hddy.hdczqllb,
-						grlb: retrunGRLBFn( hddy ).jd + '受托代理',
+						grlb: retrunGRLBFn( hddy ).jd + '法定代理',
 						grqch: grInfo.grqch ? grInfo.grqch : '',
 						zjlb: grInfo.zjlb ? grInfo.zjlb : '',
 						zjhm: grInfo.zjhm ? grInfo.zjhm : '',

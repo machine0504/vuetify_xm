@@ -645,6 +645,12 @@ export default {
     async getDetailDataFn(callback) {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
         this.modulesData = await this.$bit.modulesDataFn(res);
+				if(this.grInfo.dwinfo.dwlb=='银行'&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
+					if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
+						this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy);
+						this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,this.grInfo);
+					}
+				}
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
       })
       if (callback) {
