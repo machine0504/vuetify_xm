@@ -33,6 +33,12 @@
             <div v-show="status=='4'">
                 <bit-title v-if='this.qzIsBegin&&this.qzIsBegin.isExist'  :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'"></bit-title>
                 <bit-title v-else :title="'上传相关资料(当前步骤:4/总步骤:5)'"></bit-title>
+				<template v-if="ywdy.hddy.llywmc.indexOf('存量房转移') != -1&&versionType.indexOf('连云港')!=-1">
+					<div class="pa-2 paddingbox">
+						<span>资料下载：</span>
+						<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
+					</div>
+				</template>
                 <up-load :ywbh="ywbh" :sfzupload='false' :data='modulesData'  :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
             </div>
             <!-- //预览合同信息 -->
@@ -134,6 +140,12 @@
                     <span>附件</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_fujian" key="tab_fujian">
+					<template v-if="ywdy.hddy.llywmc.indexOf('存量房转移') != -1&&versionType.indexOf('连云港')!=-1">
+						<div class="pa-2 paddingbox">
+							<span>资料下载：</span>
+							<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
+						</div>
+					</template>
                     <up-load :ywbh="ywbh"  :uploadAble="false" :zjlbData="fileList"></up-load>
                 </v-tab-item>
             </v-tabs>
