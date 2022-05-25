@@ -343,11 +343,9 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:80090})
                             }else if(sunItem.llywmc.indexOf('房源发布')!=-1){
                                 if (grInfo.dwinfo.dwlb == '经纪企业'){
-                                    Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
+                                    Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
                                 }
-                            } else if(sunItem.llywmc.indexOf('房源委托注销')!=-1){
-                                Vue.prototype.$bit.router.push('/list_clf_wt_delete',{ywxh:80048})
-                            }
+                            } 
                             else if (sunItem.llywmc.indexOf('房源委托')!=-1){
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
@@ -384,7 +382,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                             } else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     if(window.baseConfig.versionType.indexOf('重庆') !== -1){
-                                        Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:sunItem.ywdyxh})
+                                        Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:sunItem.ywdyxh})
                                     }else{
                                         let shareConfig = {
                                             config3: `请分享二维码给卖方授权`

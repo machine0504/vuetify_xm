@@ -333,7 +333,7 @@ export default {
                 //需要电子签名签章的流程
                 if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
                     if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
-                        this.btnType.btns.push({str: `保存`,color: '#FF9652',
+                        this.btnType.btns.push({str: `保存`,color: '#1976d2',
                             fn:()=>{
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(res=>{
@@ -341,7 +341,7 @@ export default {
                                 })
                             }
                         })
-                        this.btnType.btns.push({str: `开始电子签名`,color: '#FF9652',
+                        this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',
                             fn:async ()=>{
                                 if(this.modulesData.hd.zxyy==''||this.modulesData.hd.zxyy==undefined||this.modulesData.hd.zxyy==null){
                                     this.$message.error('请先填写注销原因')
@@ -363,7 +363,7 @@ export default {
                     }
                     if(!this.qzIsBegin.isExist||!this.needscan){
                         if(this.status=='1'){
-                            this.btnType.btns.push({str: `下一步`,color: '#FF9652',
+                            this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
                                 //保存转入方
                                 if(this.modulesData.jd_gr.length<=0){
@@ -435,14 +435,14 @@ export default {
 								}
                                 this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:sfkbj})
                             }
-                            this.btnType.btns.push({str: `上一步`,color: '#FF9652',
+                            this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                                 fn:()=>{
                                     this.noValidateSave(()=>{
                                         this.btnTypeFn()
                                     })
                                 }
                             })
-                            this.btnType.btns.push({str: `下一步`,color: '#FF9652',
+                            this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                                 fn:async ()=>{
                                     if(this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
                                         this.$loading.show()
@@ -457,14 +457,14 @@ export default {
                            
                         }
                         if(this.status=='4'){
-                            this.btnType.btns.push({str: `上一步`,color: '#FF9652',
+                            this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                                 fn:()=>{
                                     this.noValidateSave(()=>{
                                         this.btnTypeFn()
                                     })
                                 }
                             })
-                            this.btnType.btns.push({str: this.needscan?'开始电子签名':'分享给买卖双方扫码同意',color: '#FF9652',
+                            this.btnType.btns.push({str: this.needscan?'开始电子签名':'分享给买卖双方扫码同意',color: '#1976d2',
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
                                     if(!fujianBoolean){
@@ -515,7 +515,7 @@ export default {
                         }
                         if(this.status=='5'){
                             if(this.showsubmit){
-                                this.btnType.btns.push({str: this.ywdy.hddy.sjywmc.indexOf('抵')>=0?'提交,并开始抵押业务':'提交管理部门',color: '#FF9652',
+                                this.btnType.btns.push({str: this.ywdy.hddy.sjywmc.indexOf('抵')>=0?'提交,并开始抵押业务':'提交管理部门',color: '#1976d2',
                                     fn:async ()=>{
                                         this.$loading.show()
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
@@ -530,7 +530,7 @@ export default {
                                     }
                                 })
                             }else{
-                                this.btnType.btns.push({str: `上一步`,color: '#FF9652',
+                                this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                                     fn:async ()=>{
                                         this.$loading.show()
                                         await this.statusChange('reduce')
@@ -542,7 +542,7 @@ export default {
                                         })
                                     }
                                 })
-                                this.btnType.btns.push({str: `邀请买卖双方扫码同意`,color: '#FF9652',
+                                this.btnType.btns.push({str: `邀请买卖双方扫码同意`,color: '#1976d2',
                                     fn:()=>{
                                         let shareConfig={
                                             config1: `扫码确认买卖业务信息:`,
@@ -558,7 +558,7 @@ export default {
                         }
                     }else{
                         if(!this.qianziobj.isFinish ){
-                            this.btnType.btns.push({str: `上一步`,color: '#FF9652',
+                            this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                                 fn:async ()=>{
                                     this.$confirm('返回上一步将删除电子签字数据,是否返回上一步',[
                                         {text:'取消',onPress:()=>{}},
@@ -578,7 +578,7 @@ export default {
                                     ])
                                 }
                             })
-                            this.btnType.btns.push({str: `分享签字二维码`,color: '#FF9652',
+                            this.btnType.btns.push({str: `分享签字二维码`,color: '#1976d2',
                                 fn:()=>{
                                     let shareConfig={
                                         config1: `扫码确认买卖业务信息:`,
@@ -591,13 +591,13 @@ export default {
                                 }
                             })
                             if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-                                this.btnType.btns.push({str: `前往电子签名`,color: '#FF9652',fn:()=>{
+                                this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
                                     this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                                 }})
                             }
                             
                         }else{
-                            this.btnType.btns.push({str: `提交管理部门`,color: '#FF9652',
+                            this.btnType.btns.push({str: `提交管理部门`,color: '#1976d2',
                                 fn:async ()=>{
                                     this.$loading.show()
                                     await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
@@ -631,7 +631,7 @@ export default {
                                 //     }
                                 // })
                                 this.btnType.btns.push({
-                                    str: `同意`,color: '#FF9652',backFn:'否',fn: async () =>{
+                                    str: `同意`,color: '#1976d2',backFn:'否',fn: async () =>{
                                         await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
                                             await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb}).then(async res4=>{
                                                 await this.$loading.hide();
@@ -650,9 +650,9 @@ export default {
                     }
                     
                     if(!this.qzIsBegin.isExist){
-                        this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#FF9652',fn:()=>{}})
+                        this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#808080',fn:()=>{}})
                     }else{
-                        this.btnType.btns.push({str: `不同意`,color: '#FF9652',fn:()=>{
+                        this.btnType.btns.push({str: `不同意`,color: '#1976d2',fn:()=>{
                             this.$confirm('不同意会导致其他业务参与人员的签字数据被清除',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
@@ -666,7 +666,7 @@ export default {
                                         }},
                             ])
                         }})
-                        this.btnType.btns.push({str: `前往电子签名`,color: '#FF9652',fn:()=>{
+                        this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                         }})
                     }

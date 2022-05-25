@@ -199,7 +199,7 @@ export default {
 					btns:[
 						{
 							str: `分享二维码给卖方`,
-							color: '#FF9652',
+							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
                                     if(this.yjnr == '其他'){
