@@ -2577,11 +2577,18 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			}
 
 			//如果资金监管没有选择监管银行表示不资金监管
-			if ( modulesData.zjjg && modulesData.zjjg.jgxx && ( modulesData.zjjg.jgxx.dwxh == '' || modulesData.zjjg.jgxx.dwxh == null || modulesData.zjjg.jgxx.dwxh == undefined ) ) {
-				modulesData.zjjg.jgxx = {};
-				modulesData.zjjg.ydzhxx = {};
-				modulesData.zjjg.jdzhxx = {};
-				//modulesData.zjjg={};
+			if ( modulesData.zjjg && modulesData.zjjg.jgxx) {
+				if(modulesData.zjjg.jgxx.dwxh == '' || modulesData.zjjg.jgxx.dwxh == null || modulesData.zjjg.jgxx.dwxh == undefined){
+					modulesData.zjjg.jgxx = {};
+					modulesData.zjjg.ydzhxx = {};
+					modulesData.zjjg.jdzhxx = {};
+				}
+				if(modulesData.zjjg.ydzhxx&&modulesData.zjjg.ydzhxx.zjhm){
+					modulesData.hd.clfzjjgYhkhYdZjhm = modulesData.zjjg.ydzhxx.zjhm;
+				}
+				if(modulesData.zjjg.jdzhxx&&modulesData.zjjg.jdzhxx.zjhm){
+					modulesData.hd.clfzjjgYhkhJdZjhm = modulesData.zjjg.jdzhxx.zjhm;
+				}
 			}
 			//联动过户
 			if ( modulesData.ldgh ) {
