@@ -1,6 +1,6 @@
 <template>
   <div class="page-list pa-4">
-    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail()" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1">
+    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail()" v-if="grInfo.dqdwlb.indexOf('住建') == -1&&grInfo.dqdwlb.indexOf('资规') == -1">
       新增
     </v-btn>
     <!-- 查询结果 -->
@@ -14,7 +14,7 @@
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)">
               查看详情
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('住建') != -1">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('住建') != -1||grInfo.dqdwlb.indexOf('资规') != -1">
               回答
             </v-btn>
           </template>

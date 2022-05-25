@@ -29,39 +29,39 @@
               <!-- <v-btn icon color="primary" @click="refresh">
               <v-icon>mdi-cached</v-icon>
             </v-btn> -->
-          </template>
-        </bit-title>
-      </div>
-      <template v-if="$bit.deviceType != 'PC'&&uploadEdit">
-        <v-btn icon color="primary" @click="refresh" style="position: fixed; top: 140px; right: 30px">
-          <v-icon>mdi-cached</v-icon>
-        </v-btn>
-      </template>
-      <template v-if="$bit.deviceType == 'PC'&&uploadEdit&&refreshOrupload">
-        <v-tooltip bottom>
-          <template v-slot:activator="{ on, attrs }">
-            <v-icon color="primary" @click="refresh" dark v-bind="attrs" v-on="on" style="position: fixed; top: 140px; right: 70px">
-              mdi-cached
-            </v-icon>
-          </template>
-          <span>刷新</span>
-        </v-tooltip>
-      </template>
-      <template>
-      </template>
-      <template v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1&&uploadEdit&&refreshOrupload">
-        <v-tooltip bottom>
-          <template v-slot:activator="{ on, attrs }">
-            <v-icon color="primary" @click="scanUpload" v-bind="attrs" v-on="on" dark style="position: fixed; top: 140px; right: 30px">
-              mdi-cellphone-android
-            </v-icon>
-          </template>
-          <span>扫码上传</span>
-        </v-tooltip>
-      </template>
-      <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
-        <template v-if="up.wjmc !== '电子签名'">
-          <span style="
+            </template>
+          </bit-title>
+        </div>
+        <template v-if="$bit.deviceType != 'PC'&&uploadEdit">
+          <v-btn icon color="primary" @click="refresh" style="position: fixed; top: 140px; right: 30px">
+            <v-icon>mdi-cached</v-icon>
+          </v-btn>
+        </template>
+        <template v-if="$bit.deviceType == 'PC'&&uploadEdit&&refreshOrupload">
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on, attrs }">
+              <v-icon color="primary" @click="refresh" dark v-bind="attrs" v-on="on" style="position: fixed; top: 140px; right: 70px">
+                mdi-cached
+              </v-icon>
+            </template>
+            <span>刷新</span>
+          </v-tooltip>
+        </template>
+        <template>
+        </template>
+        <template v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1&&uploadEdit&&refreshOrupload">
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on, attrs }">
+              <v-icon color="primary" @click="scanUpload" v-bind="attrs" v-on="on" dark style="position: fixed; top: 140px; right: 30px">
+                mdi-cellphone-android
+              </v-icon>
+            </template>
+            <span>扫码上传</span>
+          </v-tooltip>
+        </template>
+        <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
+          <template v-if="up.wjmc !== '电子签名'">
+            <span style="
               color: #f0ad4e;
               font-size: 14px;
               display: block;
@@ -97,6 +97,7 @@
               versionType.indexOf('铜陵') !== -1  && 
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
+                 && $bit.deviceType == 'Mobile'
               "><span style="font-size: 16px">人脸获取</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="getWsxxFn()" v-if="
@@ -270,8 +271,8 @@ export default {
   props: {
     //是否展示刷新和扫码上传
     refreshOrupload: {
-      type:Boolean,
-      default:true
+      type: Boolean,
+      default: true
     },
     zjlbData: {
       type: Array,
@@ -753,6 +754,7 @@ export default {
     renlian(wjmc, wjxh, index) {
       window.bitPlugins.dzzz(this.zjName(wjmc)).then(res => {
         this.$http.post('/adiAllPost/dsj-dzzz-authTokenZzxz', {
+          CertificateType: this.zjName(wjmc),
           accessToken: res.accessToken,
           fvtoken: res.fvtoken,
         }).then(res => {
