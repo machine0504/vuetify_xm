@@ -314,11 +314,7 @@ export default [
 		name: 'queryListInfo',
 		component: ( ) => import( '@/pages/yewuliucheng/queryListInfo.vue' ),
 	},
-	{
-		path: '/list_clf_wt_delete',
-		name: 'list_clf_wt_delete',
-		component: ( ) => import( '@/pages/list/list_clf_wt_delete.vue' ),
-	},
+	
 	{
 		path: '/list_clf_fb_delete',
 		name: 'list_clf_fb_delete',
@@ -351,6 +347,18 @@ export default [
 		path: '/list_clf_zjwt',
 		name: 'list_clf_zjwt',
 		component: ( ) => import( '@/pages/cq_clf/list_clf_zjwt.vue' ),
+	
+	},
+	{
+		path: '/list_clf_fyhy',
+		name: 'list_clf_fyhy',
+		component: ( ) => import( '@/pages/cq_clf/list_clf_fyhy.vue' ),
+	
+	},
+	{
+		path: '/list_clf_zjfb',
+		name: 'list_clf_zjfb',
+		component: ( ) => import( '@/pages/cq_clf/list_clf_zjfb.vue' ),
 	
 	},
 	{

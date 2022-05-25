@@ -26,7 +26,7 @@
                                 <bit-select auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_thbi" :disabled='!canEdit' :items="$selectList.thbl" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_xqmc" :disabled='!canEdit'   :rules="formRules.NOEmpty"></bit-input>
+                                <bit-input auto-grow :noDefault='true' required label="小区名称" v-model="ycDataInfo.fb_xqmc" :disabled='!canEdit'   :rules="formRules.NOEmpty"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
@@ -213,10 +213,10 @@ export default {
                     if(this.needscan){
                         if(this.grInfo.dqdwlb=='有房家庭'){
                             if(this.qianZhangObj.status!='2'){
-                                this.btnType.btns.push({color: '#FF9652',str: `等待经纪企业签章完成`,})
+                                this.btnType.btns.push({color: '#808080',str: `等待经纪企业签章完成`,})
                             }else {
                                 this.btnType.btns.push({
-                                    color: '#FF9652',str: `前往电子签字页面`,
+                                    color: '#1976d2',str: `前往电子签字页面`,
                                     fn:()=>{
                                         this.$loading.show()
                                         if(this.qzIsBegin.isExist){
@@ -233,16 +233,16 @@ export default {
                         }else if(this.grInfo.dqdwlb=='经纪企业'){
                             if(this.qianZhangObj.status=='0'){
                                 this.btnType.btns.push({
-                                    color: '#FF9652',str: `开始签章`,
+                                    color: '#1976d2',str: `开始签章`,
                                     fn:()=>{
                                         this.$loading.show()
                                         this.newQianZhang()
                                     }
                                 })
                             }else if(this.qianZhangObj.status=='1'){
-                                this.btnType.btns.push({color: '#FF9652',str: `请等待签章人员签章完成`,})
+                                this.btnType.btns.push({color: '#808080',str: `请等待签章人员签章完成`,})
                             }else {
-                                this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#FF9652',fn:async()=>{
+                                this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#1976d2',fn:async()=>{
                                 let shareConfig={
                                     config1: `扫码前往确认信息:`,
                                     config2: '有待签署的文件',
@@ -259,7 +259,7 @@ export default {
                             this.btnType.btns.push(
                                 {
                                     str: `同意并注销`,
-                                    color: '#FF9652',
+                                    color: '#1976d2',
                                     fn: async () => {
                                         this.$loading.show()
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
@@ -272,7 +272,7 @@ export default {
                             ) 
                         }else{
                             this.btnType.btns.push({
-                                color: '#FF9652',str: `邀请卖方核实信息并提交`,
+                                color: '#1976d2',str: `邀请卖方核实信息并提交`,
                                 fn:()=>{
                                     let shareConfig={
                                         config1: `扫码前往确认信息:`,
@@ -292,7 +292,7 @@ export default {
                         btns:[
                             {
                                 str: `保存信息`,
-                                color: '#FF9652',
+                                color: '#1976d2',
                                 fn: async () => {
                                     if(this.$refs.submitform.validate()){
                                         this.$loading.show()
@@ -308,7 +308,7 @@ export default {
                             },
                             {
                                 str: `发布信息`,
-                                color: '#FF9652',
+                                color: '#1976d2',
                                 fn: async () => {
                                     if(this.$refs.submitform.validate()){
                                     this.$loading.show()

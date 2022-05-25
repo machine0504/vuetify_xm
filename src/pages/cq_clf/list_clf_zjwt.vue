@@ -35,9 +35,6 @@
                 <v-btn v-if="item.hdmc!='申请'"  @click='zhuxiaoshenqing(item)'  class="ml-1 l0"  color="primary" >
                     房源委托注销
                 </v-btn>
-                 <v-btn v-if="item.hdmc!='申请'" @click='fbshenqing(item)'  class="ml-1 l0"  color="primary" >
-                    申请房源发布
-                </v-btn>
                 <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
                     详情
                 </v-btn>
@@ -288,7 +285,7 @@
                     this.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
             },
 		    detail(item){
-                this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                this.$router.push({path:'fwwt_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
 		    goYSFAPdfViewFn(item){
                 let url =''

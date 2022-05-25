@@ -137,7 +137,7 @@
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
                 currPageNo : 1,
-				pageSize : 20,
+				pageSize : 200,
             },
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
@@ -188,7 +188,7 @@
                     }else if(this.zt==1){
                         url='/bms/search/pageQueryCQNonZjjgList'
                     }
-					this.$http.post(url,{...this.pageInfo}).then(res=>{
+					this.$http.post(url,{...this.pageInfo,nonWq:'true'}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -207,7 +207,7 @@
             //初始化
 			async searchFn(){
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,nonWq:'true'}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
@@ -298,12 +298,14 @@
                 data.hd = {
                     ywxlxh:'18233'
                 }
-                data.businessinfo= {entrust:item.ywbh}
+                //20220524 houtai 要求存关联业务编号
+           
                 data.ywxh = '15991'
                 data.yd_gr  =  infoObj.jd_gr
                 
                 data.yd_f  =  infoObj.jd_f
                 data.yd_ql  =  infoObj.jd_ql
+                 data.glywbh = item.ywbh
                 data.yd_gr.forEach(item=>{
                     if(item.qllb=='所有权'){
                         item.js='出让方'
@@ -364,12 +366,12 @@
                 data.hd = {
                     ywxlxh:'17789'
                 }
-                data.businessinfo= {entrust:item.ywbh}
                 data.ywxh = '17869'
                 data.yd_gr  = infoObj.jd_gr
             
                 data.yd_f  =  infoObj.jd_f
                 data.yd_ql  =  infoObj.jd_ql
+                data.glywbh = item.ywbh
                 data.yd_gr.forEach(item=>{
                     if(item.qllb=='所有权'){
                         item.js='出让方'
