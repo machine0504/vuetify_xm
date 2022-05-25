@@ -851,6 +851,13 @@ export default {
     },
     //个人发起直接生成业务
     async createGRMM(item) {
+      //校验房屋是否有查封抵押 或者不在申请人名下
+      let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
+      if(!validate.isPass){
+				this.$loading.hide()
+				this.$message.error(validate.mesg)
+          return false
+			}
       await this.$loading.show()
       let val = item
       let data = { ywxh: this.ywxh, houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }

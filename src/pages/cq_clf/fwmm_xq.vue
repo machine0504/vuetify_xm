@@ -165,7 +165,6 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import upLoad from '@/components/uploads/zjdata';
 import gh2 from '@/components/modules/gh2.vue';
-import gh from '@/components/modules/gh.vue';
 export default {
     name:'fwmm_xq',
     components:{

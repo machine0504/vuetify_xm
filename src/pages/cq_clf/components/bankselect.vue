@@ -64,6 +64,7 @@ export default {
             zhmc:[],
             zhmcArr:[],
             bankArr:['光大银行'],
+            bankArrObj:[],
             bankId:'',
             search:{
                 zhmc:"",
@@ -143,10 +144,11 @@ export default {
                 this.$loading.show()
                 //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
                 this.$http.post('/pay/getLhhInfo',{...this.search}).then(res=>{
+                    this.bankArrObj = res
                     res.forEach(item=>{
                         this.bankArr.push(item.yhmc)
                     })
-                     this.bankArr.push('必特思维银行')
+                    this.bankArr.push('必特思维银行')
                     
                 })
             }catch(e){
@@ -160,8 +162,14 @@ export default {
                 this.$message.error('')
                 return false
             }else{
-                this.$emit("bankid",this.bankId); 
-                this.isshow = false
+                this.bankArrObj.forEach(item=>{
+                    if(item.yhmc==this.bankId){
+                        this.$emit("bankid",item); 
+                        this.isshow = false
+                    }
+                    
+                })
+                
             }
         },
     },

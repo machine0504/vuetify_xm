@@ -403,7 +403,14 @@ export default {
 		//深拷贝
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
+		try{
+            this.datainfo.hd.clfzjjgYhkhJdZjhm =this.datainfo.zjjg.jdzhxx.zjhm
+			this.datainfo.hd.clfzjjgYhkhYdZjhm =this.datainfo.zjjg.ydzhxx.zjhm
+		}catch(e){
+
+		}
 		if(this.datainfo.zjjg&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
+		    
 			this.firstval='自愿接受资金监管'
 		}else{
 			if(!this.canEdit()){
@@ -478,12 +485,14 @@ export default {
 			}
 		},
 		//接受开户银行的信息
-		khyhFn(string){
+		khyhFn(obj){
 			if(this.buyOrSeller=='buy'){
-                this.datainfo.zjjg.jdzhxx.khyh = string
+                this.datainfo.zjjg.jdzhxx.khyh = obj.yhmc
+				this.datainfo.hd.clfzjjgYhkhJdLianHangHao = obj.lhh
 				this.validataBuyersFn()
 			}else if(this.buyOrSeller=='seller'){
-                this.datainfo.zjjg.ydzhxx.khyh = string
+                this.datainfo.zjjg.ydzhxx.khyh = obj.yhmc
+				this.datainfo.hd.clfzjjgYhkhYdLianHangHao = obj.lhh
 				this.validataSellerFn()
 			}
 		},
@@ -700,6 +709,7 @@ export default {
 						this.datainfo.zjjg.ydzhxx.zjhm=val.zjhm;
 						this.datainfo.zjjg.ydzhxx.zjlb=val.zjlb;
 						this.datainfo.zjjg.ydzhxx.grxh=val.grxh;
+						this.datainfo.hd.clfzjjgYhkhYdZjhm =this.datainfo.zjjg.ydzhxx.zjhm
 					}
 				})
 			}else{
@@ -717,6 +727,7 @@ export default {
 							this.datainfo.zjjg.jdzhxx.zjhm=val.zjhm;
 							this.datainfo.zjjg.jdzhxx.zjlb=val.zjlb;
 							this.datainfo.zjjg.jdzhxx.grxh=val.grxh;
+							this.datainfo.hd.clfzjjgYhkhJdZjhm =this.datainfo.zjjg.jdzhxx.zjhm
 						}
 					})
 				}else{
