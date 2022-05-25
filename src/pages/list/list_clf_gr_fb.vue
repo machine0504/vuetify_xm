@@ -367,26 +367,7 @@ export default {
 		
 	
 	
-		//获取经纪人信息
-		async getZJRDataFn(callback){
-			let info =  	await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
-			info.yd_gr.forEach(item=>{
-				if(item.js=='经纪企业'){
-                    this.zjrData.dwqch = item.dwqch
-					item.grxx.forEach(gr=>{
-                        if(gr.grlb=='代理人'){
-							this.zjrData.grqch = gr.grqch
-						}
-					})
-				}
-				
-			})
-				if (callback) {
-					callback();
-				}
-			
-			
-		},
+	
 		
 	}
 };

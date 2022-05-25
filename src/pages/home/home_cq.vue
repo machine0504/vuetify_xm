@@ -271,7 +271,7 @@ export default {
               e.dwinfo.dwlb === '资规局'
             ) {
               this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
-              
+              console.log(this.typeArray,3333)
             } else if (
               e.dwinfo.dwlb === '开发企业' ||
               e.dwinfo.dwlb === '银行' ||

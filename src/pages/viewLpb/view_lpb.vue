@@ -340,9 +340,17 @@
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 															<bit-input disabled auto-grow label="发证时间" v-model="ysxx.fzrq"></bit-input>
 														</v-col>
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<v-row class="pa-0 ma-0">
+														    <v-col cols="5" class="text-left" style="font-size: 1.025rem;margin-top: 5px;">
+																预售许可方案及变更信息：
+														    </v-col>
+														    <v-col cols="1" class="text-right" style="margin-top:-1px;">
+																<v-btn  color="blue darken-1" text @click="goYSFAPdfViewFn(ysxx.ysxkfabgxx)">{{ysxx.ysxkfabgxx}}</v-btn>
+														    </v-col>
+														</v-row>
+														<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 															<bit-input disabled auto-grow label="预售许可方案及变更信息" v-model="ysxx.ysxkfabgxx"></bit-input>
-														</v-col>
+														</v-col> -->
 													</v-row>
 												</v-card-text>
 											</v-card>
@@ -617,6 +625,25 @@ export default {
 				this.dialogData.ysxx = (res.ysxx&&res.ysxx.length>0)?res.ysxx:[{}];
 				await this.$loading.hide();
 			})
+		},
+		//查看预售方案
+		async goYSFAPdfViewFn(ywbh){
+			if(ywbh!='' && ywbh!=null){
+				let url = '/export/file/download?id=1202&ywbh='+ywbh;
+				await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: ywbh }).then(async res => {
+					let processHtData = res;
+					if(processHtData.length>0){
+						for(let i = 0; processHtData.length > i; i++) {
+							for (let j = 0; processHtData[i].wj.length > j; j++) {
+								if(processHtData[i].wj[j].mc=='预售方案'){
+									url=processHtData[i].wj[j].lj;
+								}
+							}
+						}
+					}
+				});
+				this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+			}
 		},
 		//关闭dialog
 		dialogCloseFn(){

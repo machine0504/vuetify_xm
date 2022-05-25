@@ -309,31 +309,26 @@ export default {
               type: 'register',
               userCode:this.code
             }).then(res => {
-              // if(window.baseConfig.versionType.indexOf('重庆')!==-1){
-              //   alert(1)
-              // }
                 //cordova -----
               if(this.zjValue=='居民身份证'){
                 if(window.cordova){
-              // if(window.baseConfig.versionType.indexOf('重庆')!==-1){
-              //   alert(2)
-              // }
                   this.faceConfirm();//人脸识别
                 }else{
-              // if(window.baseConfig.versionType.indexOf('重庆')!==-1){
-              //   alert(3)
-              // }
-                  this.$router.push({//face++
-                    path: "/registerFace",
-                    query: {
-                      grqch: this.grqch,
-                      zjlb: this.zjValue,
-                      zjhm: this.Idcard.toLocaleUpperCase(),
-                      lxdh: this.lxdh,
-                      dlzh: this.lxdh,
-                      dlmm: this.dlmm
-                    }
-                  });
+                  if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+                    this.faceConfirm();//人脸识别
+                  }else{
+                    this.$router.push({//face++
+                      path: "/registerFace",
+                      query: {
+                        grqch: this.grqch,
+                        zjlb: this.zjValue,
+                        zjhm: this.Idcard.toLocaleUpperCase(),
+                        lxdh: this.lxdh,
+                        dlzh: this.lxdh,
+                        dlmm: this.dlmm
+                      }
+                    });
+                  }
                 }
               }else{
                 this.faceConfirmOk()
