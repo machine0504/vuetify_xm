@@ -868,7 +868,7 @@ export default {
       this.isShowList = 2
     },
     getDataDetali() {
-      this.$api.getAdi('dsj-dzzz-hqdzzz', this.paramData).then(res => {
+      this.$api.getAdi('dsj-dzzz-hqdzzz-post', {...this.paramData,adiMethod:'post'}).then(res => {
         if (res.dataList) {
           this.dataInfoList = res.dataInfoList
           this.setDataList = res.dataList
