@@ -94,7 +94,7 @@
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="renlian(up.wjmc, up.wjxh, index)" v-if="
-              versionType.indexOf('铜陵') !== -1  &&
+              versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'Mobile'  && 
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">人脸获取</span>
