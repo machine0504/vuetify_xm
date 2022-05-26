@@ -329,8 +329,6 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 }
                             } else if (sunItem.llywmc.indexOf('房源发布注销')!=-1){
                                 Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:sunItem.ywdyxh})
-                            }else if (sunItem.llywmc.indexOf('房源发布变更')!=-1||sunItem.llywmc.indexOf('房源委托变更')!=-1){
-                                Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:sunItem.ywdyxh})
                             }else if (sunItem.llywmc.indexOf('房源委托')!=-1){
                                 //由于房源发布点击按钮就要生成ywbh
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})

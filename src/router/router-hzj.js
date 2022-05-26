@@ -362,11 +362,6 @@ export default [
 	
 	},
 	{
-		path: '/list_clf_fa_wt_gz',
-		name: 'list_clf_fa_wt_gz',
-		component: ( ) => import( '@/pages/list/list_clf_fa_wt_gz.vue' ),
-	},
-	{
 		path: '/list_fyxx',
 		name: 'list_fyxx',
 		component: ( ) => import( '@/pages/list/list_fyxx.vue' ),
