@@ -88,16 +88,15 @@
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
-              versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'Mobile' &&
+              versionType.indexOf('铜陵') !== -1  &&
                 zjSet(up.wjmc) && 
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="renlian(up.wjmc, up.wjxh, index)" v-if="
-              versionType.indexOf('铜陵') !== -1  && 
+              versionType.indexOf('铜陵') !== -1  &&
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
-                 && $bit.deviceType == 'Mobile'
               "><span style="font-size: 16px">人脸获取</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="getWsxxFn()" v-if="
