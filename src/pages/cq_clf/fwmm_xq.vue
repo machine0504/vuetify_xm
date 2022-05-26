@@ -885,7 +885,20 @@ export default {
                                 //生成资金监管业务编号
                                 if(this.versionType.indexOf('重庆')>=0){
                                     //20220523 该接口经确认可重复调用
-                                    await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
+                                    let zjjgywbh = await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
+                                    this.$api.queryDetailData({ ywbh:zjjgywbh }).then(res=>{
+                                        try{
+                                            if(res.zjjg.jgzzh){
+                                                res.hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
+                                                res.hd.clfzjjgYhkhJdLianHangHao = this.modulesData.hd.clfzjjgYhkhJdLianHangHao 
+                                                res.hd.clfzjjgYhkhYdLianHangHao = this.modulesData.hd.clfzjjgYhkhYdLianHangHao
+                                                this.$api.saveData(res)
+                                            }
+                                        }catch(e){
+                                         
+                                        }
+                                        
+                                    })
                                 }
                                 //生成监管子账号之后再发起签章签字任务
                                 this.$loading.show()
