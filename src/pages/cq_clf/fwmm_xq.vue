@@ -165,7 +165,6 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import upLoad from '@/components/uploads/zjdata';
 import gh2 from '@/components/modules/gh2.vue';
-import gh from '@/components/modules/gh.vue';
 export default {
     name:'fwmm_xq',
     components:{
@@ -886,7 +885,20 @@ export default {
                                 //生成资金监管业务编号
                                 if(this.versionType.indexOf('重庆')>=0){
                                     //20220523 该接口经确认可重复调用
-                                    await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
+                                    let zjjgywbh = await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
+                                    this.$api.queryDetailData({ ywbh:zjjgywbh }).then(res=>{
+                                        try{
+                                            if(res.zjjg.jgzzh){
+                                                res.hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
+                                                res.hd.clfzjjgYhkhJdLianHangHao = this.modulesData.hd.clfzjjgYhkhJdLianHangHao 
+                                                res.hd.clfzjjgYhkhYdLianHangHao = this.modulesData.hd.clfzjjgYhkhYdLianHangHao
+                                                this.$api.saveData(res)
+                                            }
+                                        }catch(e){
+                                         
+                                        }
+                                        
+                                    })
                                 }
                                 //生成监管子账号之后再发起签章签字任务
                                 this.$loading.show()
@@ -939,6 +951,53 @@ export default {
                 }
             }
         },
+		exportWord(index){
+			this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`
+			this.allurl = this.allurl + index
+			this.systemJudge();
+		},
+		systemJudge(){
+			function checkMobile() {
+				var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+						"Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+						"MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+						"Opera Mini", "Opera Mobi",
+						"Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+						"SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+						"Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+				var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+				var user_agent = navigator.userAgent.toString();
+				for (let i = 0; i < pda_user_agent_list.length; i++) {
+					if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+						return true;
+					}
+				}
+				var appName = navigator.appName.toString();
+				for (let i = 0; i < pda_app_name_list.length; i++) {
+					if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+						return true;
+					}
+				}
+				return false;
+			}
+			if (checkMobile()) {
+				//移动端------
+				let u = navigator.userAgent;
+				let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+				let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+				if(isAndroid){
+					//这个是安卓操作系统
+					window.location.href = this.allurl;
+				}
+				if(isIOS){
+				  //这个是ios操作系统
+				  this.dialog_xiazai = true;//使用复制链接的方法
+				}
+			}else {
+				//pc端------------
+				window.open(this.allurl);
+			}
+		},
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{

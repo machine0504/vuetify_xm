@@ -353,6 +353,12 @@
             //申请变更业务
             async biangeng(item){
 				this.$loading.show()
+                let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
+                if(!validate.isPass){
+                    this.$loading.hide()
+                    this.$message.error(validate.mesg)
+                    return false
+                }
                 let data =  await this.$api.queryDetailData({ ywbh: item.ywbh })
                 let ywdata = {
                     hd:{}
