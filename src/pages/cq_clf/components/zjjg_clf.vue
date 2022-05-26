@@ -33,7 +33,7 @@
 											@change="yhChange"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')<0||versionType.indexOf('重庆')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input
                                             :disabled="!canEdit()"
                                             :required="required"
@@ -45,6 +45,34 @@
                                             :rules="required?formRules.NOEmpty:[]"
                                             @blur="jgpd"
                                         ></bit-input>
+									</v-col>
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input
+                                            :disabled="!canEdit()"
+                                            :required="required"
+                                            auto-grow 
+                                            uppercase
+                                            label="首付款监管金额" 
+                                            suffix="元"
+                                            v-model="datainfo.zjjg.jgxx.cjjg"
+                                            :rules="required?formRules.NOEmpty:[]"
+                                            @blur="jgpd"
+                                        ></bit-input>
+									</v-col>
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-select
+                                            :disabled="!canEdit()"
+                                            :required="required"
+                                            auto-grow 
+                                            uppercase
+                                            label="是否监管按揭款" 
+                                            v-model="datainfo.hd.clfzjjgSfjgajk"
+                                            :rules="required?formRules.NOEmpty:[]"
+                                            :items="$selectList.boolean" 
+											item-text="dickey" 
+											item-value="dicvalue"
+											:noDefault='true'
+                                        ></bit-select>
 									</v-col>
 									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
