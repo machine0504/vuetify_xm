@@ -169,7 +169,8 @@
                 <bit-input v-if="key=='certificateType'" :key="index" v-model="paramData[key]" disabled></bit-input>
               </template>
               <template v-for="(value,key,index) in selectItem">
-                <bit-input v-if="key!='jgbmArr'&&key!='jgbm'&&key!='certificateType'" :key="index" v-model="paramData[key]" :placeholder="'请输入' + value"></bit-input>
+                <bit-input v-if="key!='jgbmArr'&&key!='jgbm'&&key!='certificateType'&&key!='imgBase64_file'" :key="index" v-model="paramData[key]" :placeholder="'请输入' + value"></bit-input>
+                <input :key="index" v-if="key=='imgBase64_file'" placeholder="请选择人像文件" type="file" accept="image/*" capture="camera" @change="onRenXiangChange" />
                 <v-select v-if="key=='jgbm'" :key="index" :items="selectItem.jgbmArr" noDefault item-text="gzjgmc" item-value="gzjgbm" v-model="paramData[key]" label="请选择公证机构"></v-select>
               </template>
             </template>
@@ -846,6 +847,14 @@ export default {
         this.dataList = res.data
         this.TLDialog1 = true
       })
+    },
+    onRenXiangChange(event) {
+      let reader = new FileReader();
+      reader.readAsDataURL(event.target.files[0]);
+      const that = this;
+      reader.onload = async function () {
+        that.paramData['imgBase64_file'] = this.result.split(',')[1]
+      }
     },
     // 铜陵拉取资料列表选择后输入对应参数
     setParams(item) {
