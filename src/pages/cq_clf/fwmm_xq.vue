@@ -435,6 +435,11 @@ export default {
                         }
                         if(this.status=='2'||this.status=='3'){
                             if(this.status==3){
+                                try{
+                                    this.datainfo.hd.clfzjjgYhkhJdZjhm =this.datainfo.zjjg.jdzhxx.zjhm
+			                        this.datainfo.hd.clfzjjgYhkhYdZjhm =this.datainfo.zjjg.ydzhxx.zjhm
+                                }catch(e){}
+                               
 								let sfkbj=0;
 								console.log('判断合同============');
 								if(this.htwh && this.modulesData.hd.hdwzh=='首活动'){
@@ -447,7 +452,12 @@ export default {
                                 this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:sfkbj})
                             }
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',
-                                fn:()=>{
+                                fn:async ()=>{
+                                    if(this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
+                                        this.$loading.show()
+                                        await this.$http.get('/v2/business/delete/fund/'+this.ywbh)
+                                        
+                                    }
                                     this.noValidateSave(()=>{
                                         this.btnTypeFn()
                                     })
@@ -722,6 +732,7 @@ export default {
             if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
                  this.isEdit = false
             }
+            this.$loading.show()
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
 					if (res.htwh) {
 						this.htwh = res.htwh ? res.htwh : [];
@@ -888,12 +899,14 @@ export default {
                                     let zjjgywbh = await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
                                     this.$api.queryDetailData({ ywbh:zjjgywbh }).then(res=>{
                                         try{
-                                            if(res.zjjg.jgzzh){
+                                            if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                                 res.hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
-                                                res.hd.clfzjjgYhkhJdLianHangHao = this.modulesData.hd.clfzjjgYhkhJdLianHangHao 
-                                                res.hd.clfzjjgYhkhYdLianHangHao = this.modulesData.hd.clfzjjgYhkhYdLianHangHao
-                                                this.$api.saveData(res)
                                             }
+                                            res.hd.clfzjjgYhkhJdLianHangHao = this.modulesData.hd.clfzjjgYhkhJdLianHangHao 
+                                            res.hd.clfzjjgYhkhYdLianHangHao = this.modulesData.hd.clfzjjgYhkhYdLianHangHao
+                                            res.hd.clfzjjgYhkhJdZjhm = this.modulesData.hd.clfzjjgYhkhJdZjhm 
+                                            res.hd.clfzjjgYhkhYdZjhm = this.modulesData.hd.clfzjjgYhkhYdZjhm
+                                            this.$api.saveData(res)
                                         }catch(e){
                                          
                                         }

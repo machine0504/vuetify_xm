@@ -417,5 +417,9 @@ export default [
 		name: 'detaile_tddj',
 		component: ( ) => import( '@/pages/tddj/detaile_tddj.vue' ),
 	},
-	
+	{
+		path: '/ycsksb',
+		name: 'ycsksb',
+		component: ( ) => import( '@/pages/pay/ycsksb.vue' ),
+	},
 ] 
