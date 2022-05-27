@@ -45,7 +45,7 @@
                 <v-btn v-if="item.hdmc!='申请'&&zt==1"  @click='wqzhuxiao(item)'  class="ml-1 l0"  color="primary" >
                     网签注销
                 </v-btn>
-                 <v-btn @click='detail(item)' v-if="zt==1"  class="ml-1 l0"  color="primary" >
+                 <v-btn @click='detail2(item)' v-if="zt==1"  class="ml-1 l0"  color="primary" >
                     详情
                 </v-btn>
             </template>
@@ -87,7 +87,7 @@
                 <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn>
                 <v-btn v-if="zt==1"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
                 <v-btn v-if="zt==1"  :disabled="item.hdmc=='申请'"  @click='wqzhuxiao(item)'    color="primary" >网签注销</v-btn>
-                <v-btn @click='detail(item)' v-if="zt==1"    color="primary" >详情</v-btn>
+                <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
 				</v-card-actions>
             </v-card>
         </div>
@@ -562,6 +562,9 @@
                
             },
 		    detail(item){
+                this.$router.push({path:'fwwt_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+            },
+            detail2(item){
                 this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
 		    goYSFAPdfViewFn(item){

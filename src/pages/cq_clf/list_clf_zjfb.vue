@@ -43,7 +43,7 @@
                     <v-btn @click="fbshenqing"  v-if='zt==1'  class="ml-1 l0"  color="primary" >
                         房源发布注销
                     </v-btn>
-                    <v-btn @click='detail(item)' v-if='zt==1' class="ml-1 l0"  color="primary" >
+                    <v-btn @click='detail2(item)' v-if='zt==1' class="ml-1 l0"  color="primary" >
                         详情
                     </v-btn>
                 </template>
@@ -83,7 +83,7 @@
                     <v-btn @click='detail(item)' v-if='zt==0'   color="primary" >详情</v-btn>
                     <v-btn @click="fbbiangeng" v-if='zt==1'      color="primary" >房源发布变更</v-btn>
                     <v-btn @click="fbshenqing"  v-if='zt==1'  color="primary" >房源发布注销</v-btn>
-                    <v-btn @click='detail(item)' v-if='zt==1'   color="primary" >详情</v-btn>
+                    <v-btn @click='detail2(item)' v-if='zt==1'   color="primary" >详情</v-btn>
 				</v-card-actions>
             </v-card>
         </div>
@@ -317,7 +317,10 @@
 				})  
             },
 		    detail(item){
-                this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                this.$router.push({path:'fwwt_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+            },
+            detail2(item){
+                this.$router.push({path:'fwfb_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
 		    goYSFAPdfViewFn(item){
                 let url =''
