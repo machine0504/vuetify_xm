@@ -11,7 +11,7 @@
                 </div>    
             </div>
         </div>
-        <div class="result-area" ref="resultRef">
+        <div v-show='false' class="result-area" ref="resultRef">
         <v-data-table
             class="bit-table-2"
             :headers="headers"
@@ -23,59 +23,31 @@
             v-tablePullLoading:[listLoad]="pullLoadingFn"
             disable-filtering
             disable-sort
-            v-if='zt==0'
+             
             >
             <template v-slot:item.cjsj="{ item }">
                 <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
             </template>
             <template v-slot:item.btns="{ item}">
-                <span style="width: 0 !important;"></span>
-                <v-btn @click="clfmmShenQing(item)"    class="ml-1 l0"  color="primary" >
+                <v-btn @click="clfmmShenQing(item)" v-if="zt==0"   class="ml-1 l0"  color="primary" >
 					全款买卖
                 </v-btn>
-                <v-btn @click="clfmmdyShenQing(item)"    class="ml-1 l0"  color="primary" >
+                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0"    class="ml-1 l0"  color="primary" >
                     按揭买卖
                 </v-btn>
-                 <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
+                 <v-btn @click='detail(item)' v-if="zt==0"  class="ml-1 l0"  color="primary" >
                     详情
                 </v-btn>
-            </template>
-            <!-- 未获取到或匹配到数据 -->
-            <template v-slot:no-data>
-                <bit-empty tip=""></bit-empty>
-            </template>
-            <template v-slot:no-results>
-                <bit-empty tip=""></bit-empty>
-            </template>
-        </v-data-table>
-        <v-data-table
-            class="bit-table-2"
-            :headers="headerswq"
-            :items="listData"
-            hide-default-footer
-            fixed-header
-            disable-pagination
-            :height="resultRefH-1"
-            v-tablePullLoading:[listLoad]="pullLoadingFn"
-            disable-filtering
-            disable-sort
-            v-if='zt==1'
-            >
-             <template v-slot:item.cjsj="{ item }">
-                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
-            </template>
-            <template v-slot:item.btns="{ item}">
-                <div style="text-align:right">
-                <v-btn v-if="item.hdmc!='申请'"  @click='wqbiangeng(item)'   class="ml-1 l0"  color="primary" >
+
+                <v-btn v-if="item.hdmc!='申请'&&zt==1"  @click='wqbiangeng(item)'   class="ml-1 l0"  color="primary" >
                     网签变更
                 </v-btn>
-                <v-btn v-if="item.hdmc!='申请'"  @click='wqzhuxiao(item)'  class="ml-1 l0"  color="primary" >
+                <v-btn v-if="item.hdmc!='申请'&&zt==1"  @click='wqzhuxiao(item)'  class="ml-1 l0"  color="primary" >
                     网签注销
                 </v-btn>
-                 <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
+                 <v-btn @click='detail(item)' v-if="zt==1"  class="ml-1 l0"  color="primary" >
                     详情
                 </v-btn>
-                </div>
             </template>
             <!-- 未获取到或匹配到数据 -->
             <template v-slot:no-data>
@@ -85,7 +57,39 @@
                 <bit-empty tip=""></bit-empty>
             </template>
         </v-data-table>
-       
+        </div>
+
+        <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+            <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
+                <v-card-text class="py-0">
+                    <v-row>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务创建时间" v-model="item.cjsj2" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
+						</v-col>
+                      
+                    </v-row>
+                </v-card-text>
+                <v-card-actions class="d-flex justify-space-around">
+                <v-btn @click="clfmmShenQing(item)" v-if="zt==0"     color="primary" >全款买卖</v-btn>
+                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0"    color="primary" >按揭买卖</v-btn>
+                <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn>
+                <v-btn v-if="zt==1"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
+                <v-btn v-if="zt==1"  :disabled="item.hdmc=='申请'"  @click='wqzhuxiao(item)'    color="primary" >网签注销</v-btn>
+                <v-btn @click='detail(item)' v-if="zt==1"    color="primary" >详情</v-btn>
+				</v-card-actions>
+            </v-card>
         </div>
 	    <v-bottom-navigation  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
             <v-btn>
@@ -125,15 +129,6 @@
                 { text: '当前步骤', align: 'center', value: 'hdmc' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
-            headerswq:[
-                { text: '业务编号', align: 'center', value: 'ywbh' },
-                { text: '业务创建时间', align: 'center', value: 'cjsj' },
-                { text: '房屋坐落', align: 'center', value: 'zl' },
-                { text: '成交价格', align: 'center', value: 'cjjg' },
-                { text: '当前步骤', align: 'center', value: 'hdmc' },
-                { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
-            ],
-        
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
                 currPageNo : 1,
@@ -145,16 +140,51 @@
             showLIstMore:false,
             }
 		},
+        watch: {
+			listData: function () {
+			    this.listData.forEach(item=>{
+                    let sj  = this.$bit.bitDateFormat(item.cjsj)
+                    item.cjsj2 = (sj+'').substring(0,10)
+                    if(item.fyfb==true){
+                         item.fyfb2='是'
+                    }else{
+                         item.fyfb2='否'
+                    }
+                   
+                })
+			}
+		},
 		async created() {
-		    this.searchFn()
+		    this.searchFndata()
 		},
         async mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
+            this.$refs.scroll.style.height = `calc(100% - ${120}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
         },
 		
 		methods: {
             searchFndata(){
+                if(this.zt==0){
+                    this.headers=[
+                        { text: '业务编号 ', align: 'center', value: 'ywbh' },
+                        { text: '业务创建时间', align: 'center', value: 'cjsj' },
+                        { text: '房屋坐落', align: 'center', value: 'zl' },
+                        { text: '成交价格', align: 'center', value: 'cjjg' },
+                        { text: '当前步骤', align: 'center', value: 'hdmc' },
+                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                    ]
+                }else{
+                    this.headers=[
+                        { text: '业务编号', align: 'center', value: 'ywbh' },
+                        { text: '业务创建时间', align: 'center', value: 'cjsj' },
+                        { text: '房屋坐落', align: 'center', value: 'zl' },
+                        { text: '成交价格', align: 'center', value: 'cjjg' },
+                        { text: '当前步骤', align: 'center', value: 'hdmc' },
+                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                    ]
+                }
+                this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
                     currPageNo : 1,
@@ -419,11 +449,12 @@
                 let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
                 if(res.haveMortgage!=true&&validate.isPass){
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                    let zjjgywbh = maimai.zjjg.zjjgywbh
+                    
                     let data = {}
                     data.hd = {}
-                    data.businessinfo={
-                        ssywbh:item.ywbh
-                    }
+                    data.ssywbh = item.ywbh
+                    
                     if(maimai.zjr.length>0&&this.grInfo.dwinfo.dwlb=='有房家庭'){
                         this.$loading.hide()
                         this.$message.error('该业务更正仅能经纪人发起')
@@ -453,42 +484,82 @@
                     this.$message.error('该业务无法申请变更')
                 }
             },
+            
+           
             async wqzhuxiao(item){
                 //第一个校验是否有抵押业务
                 //第二个校验是否有 过户
+                this.$loading.show()
                 let res =  await this.$http.all([this.$http.post('/query/have/mortgage',[item.ywbh]),
                                                 this.$http.post('/validate/validate/house/byType',{ywbh:item.ywbh,type:'买卖业务'})
                                             ])
                 if(res[0][0].haveMortgage!=true&&res[1].result){
                     let data = {}
                     data.hd = {}
-                    data.businessinfo={
-                        ssywbh:item.ywbh
-                    }
+                    data.ssywbh = item.ywbh
+                    data.hd.ywxlxh = 16311
+                    data.ywxh ='16316'
+                    
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                    let zjjgywbh =  ''
+                    if(maimai.zjjg&&maimai.zjjg.zjjgywbh){
+                        zjjgywbh = maimai.zjjg.zjjgywbh
+                    }
+                    
+                    data.hd.clfzjjgYhkhJdZjhm =maimai.hd.clfzjjgYhkhJdZjhm
+			        data.hd.clfzjjgYhkhYdZjhm =maimai.hd.clfzjjgYhkhYdZjhm 
+                    data.hd.clfzjjgYhkhJdLianHangHao =maimai.hd.clfzjjgYhkhJdLianHangHao
+                    data.hd.clfzjjgYhkhYdLianHangHao =maimai.hd.clfzjjgYhkhYdLianHangHao
                     data.jd_gr  =  maimai.jd_gr
                     data.jd_f  =  maimai.jd_f
                     data.jd_ql  =  maimai.jd_ql
-                    
                     data.yd_gr  =  maimai.yd_gr
                     data.yd_f  =  maimai.yd_f
                     data.yd_ql  =  maimai.yd_ql
-
                     data.zjjg =  maimai.zjjg
-
-                    data.hd.ywxlxh = 16311
-                    data.ywxh ='16316'
                     data.zjr = maimai.zjr
+
                     this.$loading.show()
                     this.$api.saveData(data).then(async res=>{
-                        this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
+                        let mmzxywbh = res
+                        if(zjjgywbh!=''&&zjjgywbh!=null&&zjjgywbh!=undefined){
+                            await this.zjjgzhuxiao(zjjgywbh,mmzxywbh)
+                        }
                         this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                     })
                 }else{
                     this.$loading.hide()
                     this.$message.error('该业务无法申请注销')
                 }
+            },
+            //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以
+            zjjgzhuxiao(zjjgywbh,mmzxywbh){
+                return new Promise(resolve=>{
+                    this.$api.queryDetailData({ywbh:zjjgywbh}).then(zjjg=>{
+                        let data = {}
+                        data.glywbh = mmzxywbh
+                        data.hd = {}
+                        data.ssywbh =zjjgywbh
+                        data.hd.ywxlxh = 80092
+                        data.ywxh ='80093'
+                        data.hd.clfzjjgYhkhJdZjhm =zjjg.hd.clfzjjgYhkhJdZjhm
+                        data.hd.clfzjjgYhkhYdZjhm =zjjg.hd.clfzjjgYhkhYdZjhm 
+                        data.hd.clfzjjgYhkhJdLianHangHao =zjjg.hd.clfzjjgYhkhJdLianHangHao
+                        data.hd.clfzjjgYhkhYdLianHangHao =zjjg.hd.clfzjjgYhkhYdLianHangHao
+                        data.jd_gr  =  zjjg.jd_gr
+                        data.jd_f  =  zjjg.jd_f
+                        data.jd_ql  =  zjjg.jd_ql
+                        data.yd_gr  =  zjjg.yd_gr
+                        data.yd_f  =  zjjg.yd_f
+                        data.yd_ql  =  zjjg.yd_ql
+                        data.zjjg =  zjjg.zjjg
+                        data.zjr = zjjg.zjr
+                        this.$api.saveData(data)
+                        resolve()
+                    })
+                })
+               
             },
 		    detail(item){
                 this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
@@ -531,7 +602,6 @@
 <style lang="scss" scoped>
 .yewu-box{
     display: flex;
-    padding: 10px 10px;
     flex-direction:column;
     height: 100%;
     box-sizing: border-box;
@@ -540,7 +610,9 @@
     width: 100%;
 	overflow: hidden;
 	overflow-y: scroll;
-    padding-bottom:40px ;
+    padding-bottom:60px ;
+    padding-left: 10px;
+    padding-right: 10px;
 }
 .table-div::-webkit-scrollbar {
   display: none;
