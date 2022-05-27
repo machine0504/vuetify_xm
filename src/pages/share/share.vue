@@ -131,7 +131,7 @@ export default {
 								}
 						},
 						{text: '确定',onPress: async () => {
-									that.$router.push({path:'/list_clf_fangyuan',query:{ywxh:15991,showbtn:true}})
+								
 								}
 						}
 						]);

@@ -1,6 +1,6 @@
 <template>
   <div class="page-list pa-4">
-    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail()" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1">
+    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail()" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1||grInfo.dqdwlb.indexOf('开发企业') != -1||grInfo.dqdwlb.indexOf('银行') != -1">
       新增
     </v-btn>
     <!-- 查询结果 -->
@@ -11,22 +11,22 @@
             <span>{{item.wt? item.wt.length>20? item.wt.slice(0,60)+'...':item.wt:''}}</span>
           </template>
           <template v-slot:item.btns="{ item }">
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1&&item.zt == 1">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1||grInfo.dqdwlb.indexOf('开发企业') != -1||grInfo.dqdwlb.indexOf('银行') != -1&&item.zt == 1">
               详情
             </v-btn>
-            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1&&item.zt == 0&&item.ywmcxh=='82004'">
+            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1||grInfo.dqdwlb.indexOf('开发企业') != -1||grInfo.dqdwlb.indexOf('银行') != -1&&item.zt == 0&&item.ywmcxh=='82004'">
               办理中...
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="edit(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1&&item.zt == 0&&item.ywmcxh=='82002'">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="edit(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1||grInfo.dqdwlb.indexOf('开发企业') != -1||grInfo.dqdwlb.indexOf('银行') != -1&&item.zt == 0&&item.ywmcxh=='82002'">
               修改
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1&&item.ywmcxh=='82002'&&item.zt == 0">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') != -1||grInfo.dqdwlb.indexOf('开发企业') != -1||grInfo.dqdwlb.indexOf('银行') != -1&&item.ywmcxh=='82002'&&item.zt == 0">
               提交
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') == -1&&item.zt == 0">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('资规') != -1&&item.zt == 0">
               详情
             </v-btn>
-            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('有房家庭') == -1&&item.zt == 1">
+            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('资规') != -1&&item.zt == 1">
               办结
             </v-btn>
           </template>
@@ -55,7 +55,7 @@ export default {
     async init() {
       window.scrollTo(0, 0);
       this.listData = [];
-      if (this.grInfo.dqdwlb.indexOf('有房家庭') != -1) {
+      if (this.grInfo.dqdwlb.indexOf('有房家庭') != -1||this.grInfo.dqdwlb.indexOf('开发企业') != -1||this.grInfo.dqdwlb.indexOf('银行') != -1) {
         this.listTypeFn();
       } else {
         this.listTypeFn2();
@@ -82,17 +82,17 @@ export default {
     async getList() {
       await this.$loading.show();
       let obj = {}
-      if (this.grInfo.dqdwlb.indexOf('有房家庭') != -1) {
+      if (this.grInfo.dqdwlb.indexOf('资规') != -1) {
+        this.$http.post("/wyd/getYjTjdCdzmList", {}).then(async res => {
+          this.listData = res
+          await this.$loading.hide();
+        })
+      } else {
         obj = {
           txrxh: this.grInfo.grxh,
           ywdyxh: 82002
         }
         this.$http.post("/wyd/getCdzmListByTxrxh", obj).then(async res => {
-          this.listData = res
-          await this.$loading.hide();
-        })
-      } else {
-        this.$http.post("/wyd/getYjTjdCdzmList", {}).then(async res => {
           this.listData = res
           await this.$loading.hide();
         })

@@ -33,7 +33,7 @@
 											@change="yhChange"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')<0||versionType.indexOf('重庆')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input
                                             :disabled="!canEdit()"
                                             :required="required"
@@ -45,6 +45,34 @@
                                             :rules="required?formRules.NOEmpty:[]"
                                             @blur="jgpd"
                                         ></bit-input>
+									</v-col>
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input
+                                            :disabled="!canEdit()"
+                                            :required="required"
+                                            auto-grow 
+                                            uppercase
+                                            label="首付款监管金额" 
+                                            suffix="元"
+                                            v-model="datainfo.zjjg.jgxx.cjjg"
+                                            :rules="required?formRules.NOEmpty:[]"
+                                            @blur="jgpd"
+                                        ></bit-input>
+									</v-col>
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-select
+                                            :disabled="!canEdit()"
+                                            :required="required"
+                                            auto-grow 
+                                            uppercase
+                                            label="是否监管按揭款" 
+                                            v-model="datainfo.hd.clfzjjgSfjgajk"
+                                            :rules="required?formRules.NOEmpty:[]"
+                                            :items="$selectList.boolean" 
+											item-text="dickey" 
+											item-value="dicvalue"
+											:noDefault='true'
+                                        ></bit-select>
 									</v-col>
 									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
@@ -404,6 +432,7 @@ export default {
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
 		if(this.datainfo.zjjg&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
+		    
 			this.firstval='自愿接受资金监管'
 		}else{
 			if(!this.canEdit()){
@@ -478,12 +507,14 @@ export default {
 			}
 		},
 		//接受开户银行的信息
-		khyhFn(string){
+		khyhFn(obj){
 			if(this.buyOrSeller=='buy'){
-                this.datainfo.zjjg.jdzhxx.khyh = string
+                this.datainfo.zjjg.jdzhxx.khyh = obj.yhmc
+				this.datainfo.hd.clfzjjgYhkhJdLianHangHao = obj.lhh
 				this.validataBuyersFn()
 			}else if(this.buyOrSeller=='seller'){
-                this.datainfo.zjjg.ydzhxx.khyh = string
+                this.datainfo.zjjg.ydzhxx.khyh = obj.yhmc
+				this.datainfo.hd.clfzjjgYhkhYdLianHangHao = obj.lhh
 				this.validataSellerFn()
 			}
 		},
@@ -700,6 +731,7 @@ export default {
 						this.datainfo.zjjg.ydzhxx.zjhm=val.zjhm;
 						this.datainfo.zjjg.ydzhxx.zjlb=val.zjlb;
 						this.datainfo.zjjg.ydzhxx.grxh=val.grxh;
+						this.datainfo.hd.clfzjjgYhkhYdZjhm =this.datainfo.zjjg.ydzhxx.zjhm
 					}
 				})
 			}else{
@@ -717,6 +749,7 @@ export default {
 							this.datainfo.zjjg.jdzhxx.zjhm=val.zjhm;
 							this.datainfo.zjjg.jdzhxx.zjlb=val.zjlb;
 							this.datainfo.zjjg.jdzhxx.grxh=val.grxh;
+							this.datainfo.hd.clfzjjgYhkhJdZjhm =this.datainfo.zjjg.jdzhxx.zjhm
 						}
 					})
 				}else{

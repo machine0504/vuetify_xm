@@ -1197,7 +1197,7 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 				) {
 					modulesData.jd_gr.push( {
 						qllb: hddy.hdczqllb,
-						grlb: retrunGRLBFn( hddy ).jd + '受托代理',
+						grlb: retrunGRLBFn( hddy ).jd + '法定代理',
 						grqch: grInfo.grqch ? grInfo.grqch : '',
 						zjlb: grInfo.zjlb ? grInfo.zjlb : '',
 						zjhm: grInfo.zjhm ? grInfo.zjhm : '',
@@ -2577,11 +2577,18 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			}
 
 			//如果资金监管没有选择监管银行表示不资金监管
-			if ( modulesData.zjjg && modulesData.zjjg.jgxx && ( modulesData.zjjg.jgxx.dwxh == '' || modulesData.zjjg.jgxx.dwxh == null || modulesData.zjjg.jgxx.dwxh == undefined ) ) {
-				modulesData.zjjg.jgxx = {};
-				modulesData.zjjg.ydzhxx = {};
-				modulesData.zjjg.jdzhxx = {};
-				//modulesData.zjjg={};
+			if ( modulesData.zjjg && modulesData.zjjg.jgxx) {
+				if(modulesData.zjjg.jgxx.dwxh == '' || modulesData.zjjg.jgxx.dwxh == null || modulesData.zjjg.jgxx.dwxh == undefined){
+					modulesData.zjjg.jgxx = {};
+					modulesData.zjjg.ydzhxx = {};
+					modulesData.zjjg.jdzhxx = {};
+				}
+				if(modulesData.zjjg.ydzhxx&&modulesData.zjjg.ydzhxx.zjhm){
+					modulesData.hd.clfzjjgYhkhYdZjhm = modulesData.zjjg.ydzhxx.zjhm;
+				}
+				if(modulesData.zjjg.jdzhxx&&modulesData.zjjg.jdzhxx.zjhm){
+					modulesData.hd.clfzjjgYhkhJdZjhm = modulesData.zjjg.jdzhxx.zjhm;
+				}
 			}
 			//联动过户
 			if ( modulesData.ldgh ) {
@@ -3863,6 +3870,17 @@ const isScanBegin = ()=>{
         return false
 	}
 }
+//参数列表 参数1 校验业务类型 参数2 不动产权证号 参数3业务编号
+const  cqvalidateHouse = (type,bdcqzh,ywbh)=>{
+    return new Promise((resolove)=>{
+		let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+		let parameter = JSON.stringify({grqch:grInfo.grqch,zjhm:grInfo.zjhm,bdcqzh:bdcqzh})
+		Vue.prototype.$http.post('/validate/validate/byContext',{ywbh:ywbh,type:type,parameter:parameter}).then(res=>{
+			resolove(res)
+		})
+	})
+}
+
 const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 	Vue.prototype.$loading.show( )
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 ||
@@ -4275,6 +4293,7 @@ export default {
 	scanValidateFn,
 	returnAddressDataFn,
 	DianZiQianZi,
+	cqvalidateHouse,
 	kaiqiDianZi,
 	isScanBegin,
 	sqzxrValidateFn,

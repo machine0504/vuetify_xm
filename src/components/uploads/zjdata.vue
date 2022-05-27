@@ -29,39 +29,39 @@
               <!-- <v-btn icon color="primary" @click="refresh">
               <v-icon>mdi-cached</v-icon>
             </v-btn> -->
-          </template>
-        </bit-title>
-      </div>
-      <template v-if="$bit.deviceType != 'PC'&&uploadEdit">
-        <v-btn icon color="primary" @click="refresh" style="position: fixed; top: 140px; right: 30px">
-          <v-icon>mdi-cached</v-icon>
-        </v-btn>
-      </template>
-      <template v-if="$bit.deviceType == 'PC'&&uploadEdit&&refreshOrupload">
-        <v-tooltip bottom>
-          <template v-slot:activator="{ on, attrs }">
-            <v-icon color="primary" @click="refresh" dark v-bind="attrs" v-on="on" style="position: fixed; top: 140px; right: 70px">
-              mdi-cached
-            </v-icon>
-          </template>
-          <span>刷新</span>
-        </v-tooltip>
-      </template>
-      <template>
-      </template>
-      <template v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1&&uploadEdit&&refreshOrupload">
-        <v-tooltip bottom>
-          <template v-slot:activator="{ on, attrs }">
-            <v-icon color="primary" @click="scanUpload" v-bind="attrs" v-on="on" dark style="position: fixed; top: 140px; right: 30px">
-              mdi-cellphone-android
-            </v-icon>
-          </template>
-          <span>扫码上传</span>
-        </v-tooltip>
-      </template>
-      <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
-        <template v-if="up.wjmc !== '电子签名'">
-          <span style="
+            </template>
+          </bit-title>
+        </div>
+        <template v-if="$bit.deviceType != 'PC'&&uploadEdit">
+          <v-btn icon color="primary" @click="refresh" style="position: fixed; top: 140px; right: 30px">
+            <v-icon>mdi-cached</v-icon>
+          </v-btn>
+        </template>
+        <template v-if="$bit.deviceType == 'PC'&&uploadEdit&&refreshOrupload">
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on, attrs }">
+              <v-icon color="primary" @click="refresh" dark v-bind="attrs" v-on="on" style="position: fixed; top: 140px; right: 70px">
+                mdi-cached
+              </v-icon>
+            </template>
+            <span>刷新</span>
+          </v-tooltip>
+        </template>
+        <template>
+        </template>
+        <template v-if="$bit.deviceType == 'PC'&&grInfo.dqdwlb.indexOf('资规')==-1&&grInfo.dqdwlb.indexOf('住建')==-1&&uploadEdit&&refreshOrupload">
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on, attrs }">
+              <v-icon color="primary" @click="scanUpload" v-bind="attrs" v-on="on" dark style="position: fixed; top: 140px; right: 30px">
+                mdi-cellphone-android
+              </v-icon>
+            </template>
+            <span>扫码上传</span>
+          </v-tooltip>
+        </template>
+        <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
+          <template v-if="up.wjmc !== '电子签名'">
+            <span style="
               color: #f0ad4e;
               font-size: 14px;
               display: block;
@@ -88,13 +88,13 @@
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
-              versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'Mobile' &&
+              versionType.indexOf('铜陵') !== -1  &&
                 zjSet(up.wjmc) && 
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="renlian(up.wjmc, up.wjxh, index)" v-if="
-              versionType.indexOf('铜陵') !== -1  && 
+              versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'Mobile'  && 
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">人脸获取</span>
@@ -168,7 +168,8 @@
                 <bit-input v-if="key=='certificateType'" :key="index" v-model="paramData[key]" disabled></bit-input>
               </template>
               <template v-for="(value,key,index) in selectItem">
-                <bit-input v-if="key!='jgbmArr'&&key!='jgbm'&&key!='certificateType'" :key="index" v-model="paramData[key]" :placeholder="'请输入' + value"></bit-input>
+                <bit-input v-if="key!='jgbmArr'&&key!='jgbm'&&key!='certificateType'&&key!='imgBase64_file'" :key="index" v-model="paramData[key]" :placeholder="'请输入' + value"></bit-input>
+                <input :key="index" v-if="key=='imgBase64_file'" placeholder="请选择人像文件" type="file" accept="image/*" capture="camera" @change="onRenXiangChange" />
                 <v-select v-if="key=='jgbm'" :key="index" :items="selectItem.jgbmArr" noDefault item-text="gzjgmc" item-value="gzjgbm" v-model="paramData[key]" label="请选择公证机构"></v-select>
               </template>
             </template>
@@ -270,8 +271,8 @@ export default {
   props: {
     //是否展示刷新和扫码上传
     refreshOrupload: {
-      type:Boolean,
-      default:true
+      type: Boolean,
+      default: true
     },
     zjlbData: {
       type: Array,
@@ -753,6 +754,7 @@ export default {
     renlian(wjmc, wjxh, index) {
       window.bitPlugins.dzzz(this.zjName(wjmc)).then(res => {
         this.$http.post('/adiAllPost/dsj-dzzz-authTokenZzxz', {
+          CertificateType: this.zjName(wjmc),
           accessToken: res.accessToken,
           fvtoken: res.fvtoken,
         }).then(res => {
@@ -845,6 +847,14 @@ export default {
         this.TLDialog1 = true
       })
     },
+    onRenXiangChange(event) {
+      let reader = new FileReader();
+      reader.readAsDataURL(event.target.files[0]);
+      const that = this;
+      reader.onload = async function () {
+        that.paramData['imgBase64_file'] = this.result.split(',')[1]
+      }
+    },
     // 铜陵拉取资料列表选择后输入对应参数
     setParams(item) {
       for (let key in item) {
@@ -858,7 +868,7 @@ export default {
       this.isShowList = 2
     },
     getDataDetali() {
-      this.$api.getAdi('dsj-dzzz-hqdzzz', this.paramData).then(res => {
+      this.$api.getAdi('dsj-dzzz-hqdzzz-post', {...this.paramData,adiMethod:'post'}).then(res => {
         if (res.dataList) {
           this.dataInfoList = res.dataInfoList
           this.setDataList = res.dataList

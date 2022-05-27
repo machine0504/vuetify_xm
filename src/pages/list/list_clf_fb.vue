@@ -286,13 +286,10 @@ export default {
 		//申请业务
 		async goApplyFn(item){
 			//申请之前先校验是否 有存量房买卖业务
-			let yzData = {};
-			yzData.ywxh = 15991;
-			yzData.fwxx = [
-				{
-				...item
-				}
-			]
+			let yzData = {
+				ywxh:'15991',
+				fwxx:[{...item}]
+			};
 			try{
 				this.$loading.show()
                  await this.$http.post('/v2/business/validateCanDone', yzData)
@@ -300,6 +297,14 @@ export default {
 				this.$loading.hide()
                 return false
 			}
+			//校验房屋是否有查封抵押 或者不在申请人名下
+		 	let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
+			if(!validate.isPass){
+				this.$loading.hide()
+				this.$message.error(validate.mesg)
+                return false
+			}
+			
 			this.$loading.show()
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}

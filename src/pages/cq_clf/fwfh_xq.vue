@@ -186,7 +186,7 @@ export default {
 					btns:[
                         {
 							str: `保存信息`,
-							color: '#FF9652',
+							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
                                     this.$loading.show()
@@ -203,7 +203,7 @@ export default {
 						},
                         {
 							str: `提交管理部门`,
-							color: '#FF9652',
+							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
                                     let fujianBoolean = await this.validatefile()

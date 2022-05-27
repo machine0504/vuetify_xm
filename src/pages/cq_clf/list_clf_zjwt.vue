@@ -27,16 +27,19 @@
             <template v-slot:item.cjsj="{ item }">
                 <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
             </template>
+            <template v-slot:item.fyfb="{ item }">
+                <span>{{item.fyfb=='true'?'是':'否'}}</span>
+            </template>
             <template v-slot:item.btns="{item}">
                 <div style="text-align:right">
+                <v-btn v-if="item.hdmc!='申请'" @click="fabu(item)"  class="ml-1 l0"  color="primary" >
+					房源发布
+                </v-btn>
                 <v-btn v-if="item.hdmc!='申请'" @click="baingeng(item)"  class="ml-1 l0"  color="primary" >
 					房源委托变更
                 </v-btn>
                 <v-btn v-if="item.hdmc!='申请'"  @click='zhuxiaoshenqing(item)'  class="ml-1 l0"  color="primary" >
                     房源委托注销
-                </v-btn>
-                 <v-btn v-if="item.hdmc!='申请'" @click='fbshenqing(item)'  class="ml-1 l0"  color="primary" >
-                    申请房源发布
                 </v-btn>
                 <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
                     详情
@@ -82,6 +85,7 @@
                 { text: '房屋坐落', align: 'center', value: 'zl' },
                 { text: '成交价格', align: 'center', value: 'cjjg' },
                 { text: '当前步骤', align: 'center', value: 'hdmc' },
+                { text: '房源是否发布', align: 'center', value: 'fyfb' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
           
@@ -288,7 +292,7 @@
                     this.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
             },
 		    detail(item){
-                this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                this.$router.push({path:'fwwt_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
 		    goYSFAPdfViewFn(item){
                 let url =''
@@ -314,6 +318,27 @@
                         this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
                     }
                 });
+            },
+            async fabu(item){
+                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+				let data = {}
+				data.hd = {}
+                data.hd.ywxlxh =  '80120'
+				data.ywxh = '80130'
+				data.ssywbh = item.ywbh
+				data.jd_gr  =  weituo.jd_gr
+                data.jd_f  =  weituo.jd_f
+                data.jd_ql  =  weituo.jd_ql
+				data.zjjg   =    weituo.zjjg
+				data.zjr = weituo.zjr
+				this.$loading.show()
+				this.$api.saveData(data).then(async res=>{
+                    this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                    await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:res,optType:'add',yjnr:2})
+					this.$loading.show()
+                     this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+                    
+				})
             },
 		
       

@@ -423,7 +423,7 @@
 										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
 											<!-- 颜色表 -->
 											<div >
-												<div  class="color-div" ref="colorDiv" v-if="canEdit">
+												<div  class="color-div" ref="colorDiv" v-if= "canAppearImportBtn()" >
 													<v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 													  <v-row align="center" justify="center" cols="4" >
 														  <div class='a-upload'>

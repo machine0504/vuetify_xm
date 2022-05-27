@@ -329,10 +329,6 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 }
                             } else if (sunItem.llywmc.indexOf('房源发布注销')!=-1){
                                 Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:sunItem.ywdyxh})
-                            }else if (sunItem.llywmc.indexOf('房源委托注销')!=-1){
-                                Vue.prototype.$bit.router.push('/list_clf_wt_delete',{ywxh:sunItem.ywdyxh})
-                            }else if (sunItem.llywmc.indexOf('房源发布变更')!=-1||sunItem.llywmc.indexOf('房源委托变更')!=-1){
-                                Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:sunItem.ywdyxh})
                             }else if (sunItem.llywmc.indexOf('房源委托')!=-1){
                                 //由于房源发布点击按钮就要生成ywbh
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
@@ -617,7 +613,7 @@ function showMenu( typeArray,roles,dwlb) {
                             return require("../../assets/cq/房源发布.png")
                         })()
                         zj_arr[0].data[k].fn= ()=>{
-                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:80033})
+                            Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
                         }
                     }
                 })
@@ -631,7 +627,7 @@ function showMenu( typeArray,roles,dwlb) {
                             return require("../../assets/cq/合同网签.png")
                         })()
                         zj_arr[0].data[k].fn= ()=>{
-                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:17869})
+                             Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:17869})   
                         }
                     }
                 })
@@ -645,7 +641,7 @@ function showMenu( typeArray,roles,dwlb) {
                             return require("../../assets/cq/合同网签.png")
                         })()
                         zj_arr[0].data[k].fn= ()=>{
-                            Vue.prototype.$bit.router.push('/list_clf_fangyuan',{ywxh:15991})
+                            Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:17869})  
                         }
                         
                     }
@@ -1404,9 +1400,7 @@ function getData(){
                     return require("../../assets/cq/核验异议.png")
                 })(),
                 fn: () => { 
-                    Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                        text:'知道了'
-                    }])
+                    Vue.prototype.$bit.router.push('/list_clf_fyhy')
                 }
             },
             {

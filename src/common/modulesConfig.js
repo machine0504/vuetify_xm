@@ -236,7 +236,7 @@ const modulesConfig = [
 	}, {
 		"ywxh": "15796",
 		"llywmc": "商品期房转移：网签资管备案|收款|预告登记注销",
-		"sjywmc": "期房买卖合同注销",
+		"sjywmc": "期房买卖注销",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",
