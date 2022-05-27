@@ -1,0 +1,433 @@
+import Vue from "vue"
+//给菜单添加点击事件
+function menuAddClickFn(menu,shzt) {
+    if(menu.length>0){
+        let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
+        menu.forEach(v=>{
+            if(v.children.length>0){
+                v.children.forEach(m=>{
+                    m.hdczqllb=m.hdczqllb?m.hdczqllb=='无'?'其它':m.hdczqllb:'其它'
+                    m.fn=async ()=>{
+                        if (shzt === '已审核') {
+                            if(m.hddyymxh.indexOf('list_history')!=-1){
+
+                            }
+                            else if (m.llywmc.indexOf('现房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给开发企业授权`
+                                    }
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_xf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
+                                } else {
+                                    m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
+                                    Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
+                                }
+                            } else if (m.llywmc.indexOf('期房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给开发企业授权`
+                                    }
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_qf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
+                                } else {
+                                    m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
+                                    Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
+                                }
+                            } else if (m.llywmc.indexOf('房源发布注销')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:m.ywdyxh})
+                            }else if (m.llywmc.indexOf('房源委托注销')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_wt_delete',{ywxh:m.ywdyxh})
+                            }else if (m.llywmc.indexOf('房源发布变更')!=-1||m.llywmc.indexOf('房源委托变更')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:m.ywdyxh})
+                            }else if (m.llywmc.indexOf('房源委托')!=-1){
+                                //由于房源发布点击按钮就要生成ywbh
+                                        let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
+                                        let data =  await Vue.prototype.$bit.modulesDataFn({})
+                                            let zjr = {
+                                                qllb: '',
+                                                grlb: '代理人',
+                                                grqch: grInfo.grqch,
+                                                zjlb: grInfo.zjlb,
+                                                zjhm: grInfo.zjhm,
+                                                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                                                dz: grInfo.dz ? grInfo.dz : '',
+                                                grxh:grInfo.grxh,
+                                                js:'代理人',
+                                                zjrlb:'代理人',
+                                                dwxx:{
+                                                    dwqch: dw.dwqch,
+                                                    zjlb: dw.zjlb,
+                                                    zjhm: dw.zjhm,
+                                                    dz: dw.dz ? dw.dz : '',
+                                                    dwxh: dw.dwxh,
+                                                    dwlb:dw.dwlb,
+                                                    js:dw.dwlb,
+                                                    lxdh: dw.lxdh ? dw.lxdh : '',
+                                                }
+                                            }
+                                          
+                                            data.zjr.push(zjr)
+                                            data.ywxh = 80020
+                                            data.hd.ywxlxh = '80010'
+                                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80010,optId:grInfo.grxh})
+                                            await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
+                                            Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
+                                         
+                                   
+                            } else if (m.llywmc.indexOf('存量房') != -1) {
+                                if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                    let shareConfig = {
+                                        config3: `请分享二维码给卖方授权`
+                                    }
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
+                                } else {
+                                    m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
+                                    console.log(m.hddyymxh)
+                                    Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
+                                }
+                            } 
+                        }
+                        else {
+                            if (grInfo.dwinfo.dwlb == '银行') {
+                                Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            } else {
+                                Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }
+                        }
+                    }
+                })
+            }
+        })
+        //把分组菜单和未分组菜单剥离
+        let objmenu={
+            menusGroup:[],
+            menusNoGroup:[]
+        }
+        menu.forEach(v=>{
+            if(v.fzmc!='未分组'){
+                objmenu.menusGroup.push(v)
+            }else{
+                objmenu.menusNoGroup=v.children
+            }
+        })
+        return objmenu
+    }
+}
+
+//首页左上角 菜单归类
+function menuGroup(menu){
+    //盐城资金监管协议半路上车
+    let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+    if (window.baseConfig.versionType.indexOf('盐城') != -1&&grInfo.dqdwlb === '开发企业'){
+        let zjjgblsc={
+            hdzsmc:'商品房资金监管协议(半路上车)',
+            sjywmc:'商品房资金监管协议(半路上车)',
+            hdmc:'申请',
+            fn:()=>{
+                Vue.prototype.$bit.router.push('/list_zjjg_blsc', true);
+            },
+            hdtb:'通用.png',
+            hdczqllb:'准所有权'
+        }
+        menu.push(zjjgblsc)
+    }
+    let map = {}, resDest = [];//map为标杆对象（可以理解为归类工具）,resDest为处理后 最终满足需求的数据集合，resDest[i].data即为该大类下的数据
+    for(let i = 0; i < menu.length; i++){
+      let ai = menu[i];
+      if(!map[ai.hdczqllb]){
+        //此处push插入的数据结构可根据需求，自我定制
+        resDest.push({
+          name: ai.hdczqllb,//按“hdczqllb”属性，将该属性值相同的归为一类
+          data: [ai]//该大类下的数据list 需要什么数据就放入什么
+        });
+        map[ai.hdczqllb] = ai;
+      }else{
+        for(let j = 0; j < resDest.length; j++){
+          let dj = resDest[j];
+          if(dj.name== ai.hdczqllb){
+            dj.data.push(ai);
+            break;
+          }
+        }
+      }
+    }
+    console.log(5656655,resDest)
+    return resDest 
+}
+//将未被分组的菜单罗列到更多中
+function menuAddToMore(menu){
+      let arrData=menuGroup(menu)
+      let arr=[]
+      arrData.forEach(v=>{
+          if(v.name.indexOf('所有权')!==-1){
+              arr.push(v)
+          }
+      })
+      arrData.forEach(v=>{
+          if(v.name.indexOf('抵押权')!==-1&&v.name.indexOf('所有权')==-1){
+              arr.push(v)
+          }
+      })
+      arrData.forEach(v=>{
+          if(v.name.indexOf('用益权')!==-1){
+              arr.push(v)
+          }
+      })
+      arrData.forEach(v=>{
+          if(v.name.indexOf('限制权')!==-1){
+              arr.push(v)
+          }
+      })
+      arrData.forEach(v=>{
+          if(v.name.indexOf('其它')!==-1){
+              arr.push(v)
+          }
+      })
+      return arr
+}
+//自定义菜单添加进对应分组
+function customMenuAddGroup(menu){
+    let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+    //交房即发证添加进<商品房业务办理>分组
+    //交房即发证(全款)
+    let jfjfz_qk={
+        hdzsmc:dealCustomMenu('交房即发证(全款)'),
+        sjywmc:'交房即发证(全款)',
+        hdtb:'通用.png',
+        fn:()=>{
+            if (Vue.prototype.$bit.isStaffFn() === '是') {
+                Vue.prototype.$bit.router.push(`/list_staff?ywxh=15951&jfjfz=1`);
+            } else {
+                Vue.prototype.$bit.router.push(`/list_xf?ywxh=15951&jfjfz=1&type=agent`);
+            }
+        },
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //交房即发证(贷款)
+    let jfjfz_dk={
+        hdzsmc:dealCustomMenu('交房即发证(贷款)'),
+        sjywmc:'交房即发证(贷款)',
+        hdtb:'通用.png',
+        fn:()=>{
+            if (Vue.prototype.$bit.isStaffFn() === '是') {
+                Vue.prototype.$bit.router.push(`/list_staff?ywxh=17709&jfjfz=1`);
+            } else {
+                Vue.prototype.$bit.router.push(`/list_xf?ywxh=17709&jfjfz=1&type=agent`);
+            }
+        },
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //盐城公积金提取
+    let ycgjjtq={
+        hdzsmc:'公积金提取',
+        sjywmc:'公积金提取',
+        fn:()=>{
+            window.location.href = 'http://61.177.252.162:80/mobileApp/weixin/clound/myycfund.jsp';
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //铜陵土地出让金录入
+    let tltdcrj={
+        hdzsmc:'土地出让金录入',
+        sjywmc:'土地出让金录入',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_tdcrj');
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //连云港拆迁安置房
+    let lygcqaz={
+        hdzsmc:'拆迁安置房办证',
+        sjywmc:'拆迁安置房办证',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297');
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //铜陵法院判决
+    let tlfypj={
+        hdzsmc:'法院判决',
+        sjywmc:'法院判决',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_clf?ywxh=15991&ywxlxh=18283')
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //个人-办件查询
+    let grbjcx={
+        hdzsmc:'我的业务',
+        sjywmc:'我的业务',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_history');
+        },
+        hdtb:'我的业务.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //个人-我的不动产
+    let grfccx={
+        hdzsmc:'我的房屋',
+        sjywmc:'我的房屋',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/user/myhouses')
+        },
+        hdtb:'我的房屋.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //收/付款
+    let grsfk={
+        hdzsmc:'我的资金',
+        sjywmc:'我的资金',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_collection_pay');
+        },
+        hdtb:'我的资金.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //API测试
+    let apitest={
+        hdzsmc:'API测试',
+        sjywmc:'API测试',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/apitest');
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //预售许可反馈
+    let ysxkfk={
+        hdzsmc:'预售许可反馈',
+        sjywmc:'预售许可反馈',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_yslsjl');
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    let objArr=menu
+    //如果没有以下这三个分组 创建分组 为了放自定义菜单
+    let arr=[]
+    objArr.forEach(v=>{
+        arr.push(v.fzmc)
+    })
+    if(arr.indexOf('商品房业务办理')==-1){
+        objArr.push({children:[],fzmc:'商品房业务办理'})
+    }
+    if(arr.indexOf('存量房业务办理')==-1){
+        objArr.push({children:[],fzmc:'存量房业务办理'})
+    }
+    if(arr.indexOf('综合事项')==-1){
+        objArr.push({children:[],fzmc:'综合事项'})
+    }
+    let allArr=objArr
+    if(allArr.length>0){
+        allArr.forEach((v,i)=>{
+            if(v.fzmc=='商品房业务办理'){
+                if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') != -1){
+                    menu[i].children.push(jfjfz_qk)
+                    menu[i].children.push(jfjfz_dk)
+                }
+                if(window.baseConfig.versionType.indexOf('连云港') != -1&&grInfo.dqdwlb=='有房家庭'){
+                    menu[i].children.push(lygcqaz)
+                }
+            }
+            else if(v.fzmc=='存量房业务办理'){
+                if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
+                    menu[i].children.push(tlfypj)
+                }
+            }
+            else if(v.fzmc=='综合事项'){
+                menu[i].children.push(grbjcx)
+                if(window.baseConfig.versionType.indexOf('盐城') != -1 && Vue.prototype.$bit.deviceType == 'Mobile' && grInfo.dqdwlb === '有房家庭'){
+                    menu[i].children.push(ycgjjtq)
+                }
+                if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&Vue.prototype.$bit.isStaffFn()=='是'){
+                    menu[i].children.push(tltdcrj)
+                }
+                if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位'){
+                    menu[i].children.push(grfccx)
+                }
+                if(grInfo.dqdwlb.indexOf('住建/房管') == -1){
+                    menu[i].children.push(grsfk)
+                }
+                if((grInfo.dqdwlb == '开发企业'||(grInfo.dqdwlb == '住建/房管'&&window.baseConfig.versionType.indexOf('邢台') != -1)) && window.baseConfig.versionType.indexOf('重庆') == -1){
+                    menu[i].children.push(ysxkfk)
+                }
+                if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
+                    menu[i].children.push(apitest)
+                }
+            }
+        })
+    }
+    return menu
+}
+//处理自定义菜单添加逻辑
+function dealCustomMenu(name){
+    if(name=='交房即发证(全款)'){
+        if(window.baseConfig.versionType.indexOf('铜陵') != -1){
+            name='新购商品房办证(已预告)'
+            return name
+        }else{
+            return name
+        }
+    }else if(name=='交房即发证(贷款)'){
+        if(window.baseConfig.versionType.indexOf('铜陵') != -1){
+            name='预购商品房预告预抵转商品房所有权抵押权登记'
+            return name
+        }else{
+            return name
+        }
+    }
+}
+//菜单展示自动补全白色背景
+function menuAddBlackBg(menu){
+    let data={
+        fn:()=>{}
+    }
+    let showArr=menu
+    showArr.forEach((v,k)=>{
+        if(document.body.clientWidth>960){
+            if(v.children.length>0){
+                let num=(v.children.length)%4
+                if(num!=0){
+                    let len=4-(v.data.length)%4
+                    if(len>0){
+                        for(let i=0;i<len;i++){
+                            menu[k].children.push(data)
+                        }
+                    }
+                }
+            }
+        }else{
+            if(v.children.length>0){
+                let len=(v.children.length)%2
+                if(len>0){
+                    for(let i=0;i<len;i++){
+                        menu[k].children.push(data)
+                    }
+                }
+            }
+        }
+    })
+    return menu
+}
+export{
+    menuAddClickFn,menuAddToMore,customMenuAddGroup,menuAddBlackBg
+}

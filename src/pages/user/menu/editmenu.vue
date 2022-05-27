@@ -1,107 +1,196 @@
 <template>
-    <v-container fluid></v-container>
+  <v-container fluid>
+    <template v-if="menuArr.length > 0">
+      <div class="menu_title">序号|实际业务名称|业务定义序号|理论业务名称|(系统名称)</div>
+      <div v-for="(item, i) in menuArr" :key="i" class="menu_name">
+        <div>
+          <span class="xh">{{ i+1 }}|</span><span>{{ item.sjywmc }}|</span
+          ><span>{{ item.ywdyxh }}|</span
+          ><span>{{ item.llywmc }}</span
+          ><span>({{ item.xtmc }})</span>
+          <div style="display: flex">
+            <v-text-field
+              placeholder="修改菜单展示名称"
+              v-model="item.hdzsmc"
+              style="width: 50%"
+              label="菜单展示名称"
+            ></v-text-field>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                width: 50%;
+                justify-content: space-around;
+              "
+            >
+              <span style="display: block">菜单展示图标,点击图标进行替换:</span>
+              <img
+                style="display: block"
+                :src="item.hdtb?
+                  item.hdtb.indexOf('.png') != -1
+                    ? require('@/assets/cq/' + item.hdtb)
+                    : require('@/assets/cq/通用.png'): require('@/assets/cq/通用.png')
+                "
+                alt=""
+                width="60px"
+                height="60px"
+                @click="openDialog(i)"
+              />
+              <v-chip
+                small
+                text-color="white"
+                color="error"
+                style="display: block"
+                @click="deleteMenu(item.ywdyxh)"
+              >
+                删除菜单
+              </v-chip>
+            </div>
+          </div>
+        </div>
+      </div>
+      <v-dialog v-model="dialog" max-width="800px" persistent>
+        <v-card>
+          <v-card-title>请选择要替换的菜单图标</v-card-title>
+          <v-card-text style="padding: 0px 12px">
+            <v-row>
+              <v-col
+                cols="2"
+                align="center"
+                justify="center"
+                v-for="(item, k) in imagesNameArr"
+                :key="k"
+                @click="selectHdtb(k,item)"
+                :class="selectImgIndex==k?'change_color':''"
+              >
+                <v-img
+                  width="40"
+                  height="40"
+                  :src="require('@/assets/cq/' + item)"
+                ></v-img>
+                <span>{{ item.split('.')[0] }}</span>
+              </v-col>
+            </v-row>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="success" text @click="updateHdtb"> 确认 </v-btn>
+            <v-btn color="error" text @click="dialog = false">
+              取消
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+    </template>
+    <v-btn color="primary" fab class="fab_btn" @click="saveData">
+      保存
+    </v-btn>
+  </v-container>
 </template>
 <script>
 export default {
-    data(){
-        return{
-            menuArr:[]
-        }
+  data() {
+    return {
+      menuArr: [],
+      imagesNameArr: [],
+      dialog: false,
+      selectMenuIndex:-1,
+      selectImgIndex:-1,
+      selectImgName:''
+    }
+  },
+  created() {
+    this.getFjMenu()
+    this.getImgList()
+  },
+  methods: {
+    getFjMenu() {
+      this.$http
+        .post('/qx/getFjMenusByGroupid', {
+          hdfzxh: this.$route.query.hdfzxh,
+          xtmc: '',
+        })
+        .then((res) => {
+          console.log(res)
+          if (res.length > 0) {
+            this.menuArr = res
+          }
+        })
     },
-    created(){
-        this.$http.post('/qx/getMenusByGroupid',{
-            hdfzxh:this.$route.query.hdfzxh
+    getImgList() {
+      let requireModule = require.context('@/assets/cq', false, /\.png$/)
+      for (var i = 0; i < requireModule.keys().length; i++) {
+        this.imagesNameArr.push(
+          requireModule.keys()[i].substr(2, requireModule.keys()[i].length)
+        )
+      }
+    },
+    deleteMenu(ywdyxh) {
+      let ywdy = []
+      ywdy.push(ywdyxh)
+      this.$http
+        .post('/qx/makeMenusNotGroupedByFjywdyxh', {
+          hdfzxh: this.$route.query.hdfzxh,
+          fjywdyxhs: ywdy,
+        })
+        .then((res) => {
+          this.$message.success('删除成功')
+          this.getFjMenu()
+          this.$forceUpdate()
+        })
+    },
+    openDialog(menuIndex){
+        this.dialog=true
+        this.selectMenuIndex=menuIndex
+    },
+    selectHdtb(imgIndex,imgName){
+        this.selectImgIndex=imgIndex
+        this.selectImgName=imgName
+        this.$forceUpdate()
+    },
+    updateHdtb(){
+        this.menuArr[this.selectMenuIndex].hdtb=this.selectImgName
+        this.dialog=false
+    },
+    saveData(){
+        let objArr=[]
+        let obj={}
+        this.menuArr.forEach(v=>{
+            obj={
+                fjywdyxh:v.ywdyxh,
+                hdzsmc:v.hdzsmc,
+                hdtb:v.hdtb
+            }
+            objArr.push(obj)
+        })
+        this.$http.post('/qx/updataMenusByFjywdyxh',{
+            ywdys:objArr
         }).then(res=>{
-            console.log(res)
-            if(res.length>0){}
-    //     res.forEach((item, i) => {
-    //     for (let sunItem of item.children) {
-    //         if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
-    //             try {
-    //                 typeArray.push({
-    //                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
-    //                     fn: () => {
-    //                         if (shzt === '已审核') {
-    //                             console.log(77788899,Vue.prototype.$bit.isStaffFn({},sunItem),sunItem.sjywmc)
-    //                             if(routerInterceptIgnoreFn(sunItem.hddyymxh)){
-                                                                        
-    //                             }else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
-    //                                 if (sunItem.xtmc == '一体化') {
-    //                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
-    //                                 }
-    //                             }else if (sunItem.llywmc.indexOf('现房') != -1) {
-    //                                 sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_xf');
-    //                             } else if (sunItem.llywmc.indexOf('期房') != -1&&sunItem.llywmc.indexOf('更内容') == -1) {
-    //                                 sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
-    //                             } else if (sunItem.llywmc.indexOf('存量房') != -1) {
-    //                                 sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
-    //                             }
-                            
-    //                             Vue.prototype.$bit.router.push(
-    //                                 sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
-    //                                 true
-    //                             );
-    //                         }
-    //                         else {
-    //                             if (dwlb == '银行') {
-    //                                 Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
-    //                                     { text: '知道啦' }
-    //                                 ])
-    //                             } else {
-    //                                 Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
-    //                                     { text: '知道啦' }
-    //                                 ])
-    //                             }
-    //                         }
-    //                     },
-    //                     show: true,
-    //                     src: (function () {
-    //                         if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-    //                             return require("../../assets/iconYanCheng.png")
-    //                         } else {
-    //                             return require("../../assets/icon.png")
-    //                         }
-    //                     }()),
-    //                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
-    //                 });
-    //             } catch (e) {
-    //                 console.log(e)
-    //             }
-    //         }
-    //         else {
-    //             try {
-    //                 typeArray.push({
-    //                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
-    //                     fn: () => {
-    //                         if (shzt === '已审核') {
-    //                             Vue.prototype.$bit.router.push(
-    //                                 sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
-    //                                 true
-    //                             );
-    //                         }
-    //                         else {
-    //                             Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
-    //                                 { text: '知道啦' }
-    //                             ])
-    //                         }
-    //                     },
-    //                     show: true,
-    //                     src: (function () {
-    //                         if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-    //                             return require("../../assets/iconYanCheng.png")
-    //                         } else {
-    //                             return require("../../assets/icon.png")
-    //                         }
-    //                     }()),
-    //                     hdczqllb:item.hdczqllb?item.hdczqllb=='无'?'其它':item.hdczqllb:'其它'
-    //                 });
-    //             } catch (e) {
-    //                 console.log(e)
-    //             }
-    //         }
-    //     }
-    // });
+            this.$message.success('保存成功')
+            this.$router.push('/user/menu')
         })
     }
+  },
 }
 </script>
+<style scoped>
+.menu_title {
+  font-size: 20px;
+  letter-spacing: 5px;
+  font-weight: 500;
+}
+.menu_name .xh {
+  font-size: 18px;
+  color: orange;
+}
+.change_color{
+    background: #1976D2;
+    border-radius: 50%;
+    color: white;
+}
+.fab_btn {
+  position: fixed;
+  top: 90px;
+  right: 100px;
+}
+</style>

@@ -151,23 +151,6 @@
 							<v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
 							<span class="icon-text">{{ versionType.indexOf('重庆') != -1 ? '销售计划反馈' : '预售许可反馈' }}</span>
 						</v-col>
-						<!-- 住建房管的交易类查询图标 -->
-						<!-- <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="showTransactionQuery"
-              @click="transactionQuerylist"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/worklist.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">查询1</span>
-            </v-col> -->
 						<v-col
 							:cols="cols"
 							align="center"
@@ -389,6 +372,7 @@ export default {
 		} else {
 			this.height = 150;
 		}
+		this.$emit('newpage',false)
 		//判断是否登录没有登录跳往登录页
 		if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
 			await this.$loading.show();

@@ -24,7 +24,7 @@
               style="margin-right: 16px"
               @click="editMenu(item.xh)"
             >
-              定义菜单
+              修改菜单
             </v-chip>
             <v-chip
               small
@@ -33,7 +33,7 @@
               @click="selectMenu(item.xh)"
               style="margin-right: 16px"
             >
-              设置菜单
+              添加菜单
             </v-chip>
             <v-chip
               small
