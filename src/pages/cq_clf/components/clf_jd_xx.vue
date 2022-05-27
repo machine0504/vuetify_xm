@@ -294,13 +294,11 @@ export default {
 		},
 		//修改
 		canEdit(gr,zd){
-			
 			if(this.caneditinfo){
 				return true
 			}else{
 				return  false
 			}
-            
 		},
 		
 	

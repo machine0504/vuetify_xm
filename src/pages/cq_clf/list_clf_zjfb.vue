@@ -11,80 +11,84 @@
                 </div>    
             </div>
         </div>
-        <div class="result-area" ref="resultRef">
-        <v-data-table
-            class="bit-table-2"
-            :headers="headers"
-            :items="listData"
-            hide-default-footer
-            fixed-header
-            disable-pagination
-            :height="resultRefH-1"
-            v-tablePullLoading:[listLoad]="pullLoadingFn"
-            disable-filtering
-            disable-sort
-            v-if='zt==0'
-            >
-            <template v-slot:item.cjsj="{ item }">
-                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
-            </template>
-            <template v-slot:item.btns="{ item}">
-                <span style="width: 0 !important;"></span>
-                <v-btn @click="fbshenqing(item)"    class="ml-1 l0"  color="primary" >
-					申请房源发布
-                </v-btn>
-                 <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
-                    详情
-                </v-btn>
-            </template>
-            <!-- 未获取到或匹配到数据 -->
-            <template v-slot:no-data>
-                <bit-empty tip=""></bit-empty>
-            </template>
-            <template v-slot:no-results>
-                <bit-empty tip=""></bit-empty>
-            </template>
-        </v-data-table>
-        <v-data-table
-            class="bit-table-2"
-            :headers="headerswq"
-            :items="listData"
-            hide-default-footer
-            fixed-header
-            disable-pagination
-            :height="resultRefH-1"
-            v-tablePullLoading:[listLoad]="pullLoadingFn"
-            disable-filtering
-            disable-sort
-            v-if='zt==1'
-            >
-             <template v-slot:item.cjsj="{ item }">
-                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
-            </template>
-            <template v-slot:item.btns="{ item}">
-                <div style="text-align:right">
-                <v-btn @click="fbbiangeng"    class="ml-1 l0"  color="primary" >
-					房源发布变更
-                </v-btn>
-                <v-btn @click="fbshenqing"    class="ml-1 l0"  color="primary" >
-					房源发布注销
-                </v-btn>
-                 <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
-                    详情
-                </v-btn>
-                </div>
-            </template>
-            <!-- 未获取到或匹配到数据 -->
-            <template v-slot:no-data>
-                <bit-empty tip=""></bit-empty>
-            </template>
-            <template v-slot:no-results>
-                <bit-empty tip=""></bit-empty>
-            </template>
-        </v-data-table>
-       
+        <div v-show='false' class="result-area" ref="resultRef">
+            <v-data-table
+                class="bit-table-2"
+                :headers="headers"
+                :items="listData"
+                hide-default-footer
+                fixed-header
+                disable-pagination
+                :height="resultRefH-1"
+                v-tablePullLoading:[listLoad]="pullLoadingFn"
+                disable-filtering
+                disable-sort
+                
+                >
+                <template v-slot:item.cjsj="{ item }">
+                    <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
+                </template>
+                <template v-slot:item.btns="{ item}">
+                    <span style="width: 0 !important;"></span>
+                    <v-btn @click="fbshenqing(item)"  v-if='zt==0'  class="ml-1 l0"  color="primary" >
+                        申请房源发布
+                    </v-btn>
+                    <v-btn @click='detail(item)' v-if='zt==0' class="ml-1 l0"  color="primary" >
+                        详情
+                    </v-btn>
+
+                    <v-btn @click="fbbiangeng" v-if='zt==1'    class="ml-1 l0"  color="primary" >
+                        房源发布变更
+                    </v-btn>
+                    <v-btn @click="fbshenqing"  v-if='zt==1'  class="ml-1 l0"  color="primary" >
+                        房源发布注销
+                    </v-btn>
+                    <v-btn @click='detail(item)' v-if='zt==1' class="ml-1 l0"  color="primary" >
+                        详情
+                    </v-btn>
+                </template>
+                <!-- 未获取到或匹配到数据 -->
+                <template v-slot:no-data>
+                    <bit-empty tip=""></bit-empty>
+                </template>
+                <template v-slot:no-results>
+                    <bit-empty tip=""></bit-empty>
+                </template>
+            </v-data-table>
         </div>
-	    <v-bottom-navigation  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
+        <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+            <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
+                <v-card-text class="py-0">
+                    <v-row>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务创建时间" v-model="item.cjsj2" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
+						</v-col>
+                      
+                    </v-row>
+                </v-card-text>
+                <v-card-actions class="d-flex justify-space-around">
+                    <v-btn @click="fbshenqing(item)"  v-if='zt==0'    color="primary" >申请房源发布</v-btn>
+                    <v-btn @click='detail(item)' v-if='zt==0'   color="primary" >详情</v-btn>
+                    <v-btn @click="fbbiangeng" v-if='zt==1'      color="primary" >房源发布变更</v-btn>
+                    <v-btn @click="fbshenqing"  v-if='zt==1'  color="primary" >房源发布注销</v-btn>
+                    <v-btn @click='detail(item)' v-if='zt==1'   color="primary" >详情</v-btn>
+				</v-card-actions>
+            </v-card>
+        </div>
+        <!-- //底部切换栏 -->
+	    <v-bottom-navigation  v-model="zt" @change="searchDataFn()" fixed color="blue lighten-1">
             <v-btn>
                 <span>进行中</span>
                 <v-icon>mdi-clipboard-arrow-right</v-icon>
@@ -142,29 +146,56 @@
             showLIstMore:false,
             }
 		},
+        watch: {
+			listData: function () {
+			    this.listData.forEach(item=>{
+                    let sj  = this.$bit.bitDateFormat(item.cjsj)
+                    item.cjsj2 = (sj+'').substring(0,10)
+                    if(item.fyfb==true){
+                         item.fyfb2='是'
+                    }else{
+                         item.fyfb2='否'
+                    }
+                   
+                })
+			}
+		},
 		async created() {
-		    this.searchFn()
+		    this.searchDataFn()
 		},
         async mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
+              this.$refs.scroll.style.height = `calc(100% - ${120}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
         },
 		
 		methods: {
-            searchFndata(){
+            searchDataFn(){
+                if(this.zt==0){
+                    this.headers=[
+                        { text: '业务编号 ', align: 'center', value: 'ywbh' },
+                        { text: '业务创建时间', align: 'center', value: 'cjsj' },
+                        { text: '房屋坐落', align: 'center', value: 'zl' },
+                        { text: '成交价格', align: 'center', value: 'cjjg' },
+                        { text: '当前步骤', align: 'center', value: 'hdmc' },
+                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                    ]
+                }else{
+                    this.headers=[
+                        { text: '业务编号', align: 'center', value: 'ywbh' },
+                        { text: '业务创建时间', align: 'center', value: 'cjsj' },
+                        { text: '房屋坐落', align: 'center', value: 'zl' },
+                        { text: '成交价格', align: 'center', value: 'cjjg' },
+                        { text: '当前步骤', align: 'center', value: 'hdmc' },
+                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                    ]
+                }
+                this.$loading.show()
+                this.showLIstMore = false
                 this.listData = []
-                this.pageInfo = {
+                this.pageInfo={
                     currPageNo : 1,
                     pageSize : 20,
-                }
-                this.searchFn()
-            },
-            //搜索时点击的方法
-            searchDataFn(){
-                this.$loading.show()
-			    this.pageInfo={
-                    currPageNo : 1,
-				    pageSize : 20,
                 }
                 this.searchFn()
             },
@@ -189,7 +220,6 @@
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
-							this.$message.error('已无更多数据')
 							this.listData = [...this.listData,...res.rows]
 							this.showLIstMore = true
 						}
@@ -203,18 +233,21 @@
             },
             //初始化
 			async searchFn(){
-                this.listData = []
                 if(this.zt==0){
                     this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,non:'true'}).then(res=>{
                         this.listData = res.rows
+                        if(res.rows.length<20){
+                            this.showLIstMore = true
+                        }
                     })
                 }else if(this.zt==1){
                     this.$http.post('/bms/search/pageQueryCQFyfbList',{... this.pageInfo}).then(res=>{
                         this.listData = res.rows
+                        if(res.rows.length<20){
+                            this.showLIstMore = true
+                        }
                     })
                 }
-              
-				this.listData = []
 			},
             async fbshenqing(item){
 				this.$loading.show()
@@ -324,7 +357,7 @@
 <style lang="scss" scoped>
 .yewu-box{
     display: flex;
-    padding: 10px 10px;
+    
     flex-direction:column;
     height: 100%;
     box-sizing: border-box;
@@ -333,7 +366,9 @@
     width: 100%;
 	overflow: hidden;
 	overflow-y: scroll;
-    padding-bottom:40px ;
+    padding-bottom:60px ;
+    padding-left: 10px;
+    padding-right: 10px;
 }
 .table-div::-webkit-scrollbar {
   display: none;
