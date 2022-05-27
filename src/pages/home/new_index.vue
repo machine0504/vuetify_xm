@@ -221,11 +221,16 @@ export default {
           this.shzt = res[0].zt
         })
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
+          try{
           let objmenu=menuAddClickFn(res,this.shzt)
-          this.menusGroup=menuAddBlackBg(objmenu.menusGroup)
-          this.menusGroup=customMenuAddGroup(this.menusGroup)
+          this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
           this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
           this.$forceUpdate()
+          }catch(err){
+            this.$confirm(err,[{
+              text:'知道了'
+            }])
+          }
       })
     },
     //有目标页跳转目标页

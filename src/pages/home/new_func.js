@@ -340,7 +340,7 @@ function customMenuAddGroup(menu){
     if(allArr.length>0){
         allArr.forEach((v,i)=>{
             if(v.fzmc=='商品房业务办理'){
-                if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') != -1){
+                if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') == -1){
                     menu[i].children.push(jfjfz_qk)
                     menu[i].children.push(jfjfz_dk)
                 }
