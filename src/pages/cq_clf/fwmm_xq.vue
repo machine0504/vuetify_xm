@@ -233,6 +233,22 @@ export default {
     async mounted(){
       
     },
+    watch:{
+        qzIsBegin:{
+            handler: function (newval, oldVal) {
+                
+            },
+            deep: true
+        },
+        sttus:{
+            handler: function (newval, oldVal) {
+                this.btnTypeFn()
+            },
+            
+        },
+
+
+    },
     data(){
         return {
             versionType: window.baseConfig.versionType,
@@ -430,7 +446,6 @@ export default {
                                     await this.initYw()
                                     this.$loading.show()
                                     await this.statusChange('add')
-                                    this.btnTypeFn()
                                 })
                             }
                             })
@@ -443,17 +458,16 @@ export default {
                                 }catch(e){
 
                                 }
-                               
-								let sfkbj=0;
-								console.log('判断合同============');
-								if(this.htwh && this.modulesData.hd.hdwzh=='首活动'){
-									for(let i = 0; this.htwh.length > i; i++){
-										if(this.htwh[i].mc.indexOf('放弃资管')!=-1){
-											sfkbj=1;
-										}
-									}
-								}
-                                this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:sfkbj})
+								// let sfkbj=0;
+								// console.log('判断合同============');
+								// if(this.htwh && this.modulesData.hd.hdwzh=='首活动'){
+								// 	for(let i = 0; this.htwh.length > i; i++){
+								// 		if(this.htwh[i].mc.indexOf('放弃资管')!=-1){
+								// 			sfkbj=1;
+								// 		}
+								// 	}
+								// }
+                                // this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:sfkbj})
                             }
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                                 fn:async ()=>{
@@ -462,9 +476,7 @@ export default {
                                         await this.$http.get('/v2/business/delete/fund/'+this.ywbh)
                                         
                                     }
-                                    this.noValidateSave(()=>{
-                                        this.btnTypeFn()
-                                    })
+                                    this.noValidateSave()
                                 }
                             })
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
@@ -474,21 +486,13 @@ export default {
                                         await this.$http.get('/v2/business/delete/fund/'+this.ywbh)
                                         
                                     }
-                                    this.saveinfo(()=>{
-                                        this.btnTypeFn();
-                                    })
+                                    this.saveinfo()
                                 }
                             })
                            
                         }
                         if(this.status=='4'){
-                            this.btnType.btns.push({str: `上一步`,color: '#1976d2',
-                                fn:()=>{
-                                    this.noValidateSave(()=>{
-                                        this.btnTypeFn()
-                                    })
-                                }
-                            })
+                            this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{this.noValidateSave()}})
                             this.btnType.btns.push({str: this.needscan?'开始电子签名':'分享给买卖双方扫码同意',color: '#1976d2',
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
