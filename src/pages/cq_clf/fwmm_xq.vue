@@ -801,8 +801,11 @@ export default {
             }
             
             this.$loading.show()
-            this.saveHtcol();//保存合同字段
-			this.saveFQJGHtcol();//保存放弃资金监管信息。
+            if(this.status==2){
+                this.saveHtcol();//保存合同字段
+                this.saveFQJGHtcol();//保存放弃资金监管信息。
+            }
+            
             this.$api.saveData(this.modulesData).then(async res=>{
                 if(parseInt(this.status)<4){
                     await this.statusChange('add')
@@ -813,14 +816,15 @@ export default {
             })
         },
         async noValidateSave(callback){
-            this.saveHtcol();//保存合同字段
-			this.saveFQJGHtcol();//保存放弃资金监管信息。
-            this.$api.saveData(this.modulesData).then(async res=>{
-                await this.statusChange('reduce')
-                if(callback){
-                    callback()
-                }
-            })
+            if(this.status==2){
+                this.saveHtcol();//保存合同字段
+                this.saveFQJGHtcol();//保存放弃资金监管信息。
+            }
+            this.statusChange('reduce')
+             if(callback){
+                callback()
+            }
+            this.$api.saveData(this.modulesData)
         },
        //保存合同信息
 		async saveHtcol(callback){
@@ -895,22 +899,29 @@ export default {
                                 //生成资金监管业务编号
                                 if(this.versionType.indexOf('重庆')>=0){
                                     //20220523 该接口经确认可重复调用
-                                    let zjjgywbh = await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh})
-                                    this.$api.queryDetailData({ ywbh:zjjgywbh }).then(res=>{
-                                        try{
-                                            if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
-                                                res.hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
-                                            }
-                                            res.hd.clfzjjgYhkhJdLianHangHao = this.modulesData.hd.clfzjjgYhkhJdLianHangHao 
-                                            res.hd.clfzjjgYhkhYdLianHangHao = this.modulesData.hd.clfzjjgYhkhYdLianHangHao
-                                            res.hd.clfzjjgYhkhJdZjhm = this.modulesData.hd.clfzjjgYhkhJdZjhm 
-                                            res.hd.clfzjjgYhkhYdZjhm = this.modulesData.hd.clfzjjgYhkhYdZjhm
-                                            this.$api.saveData(res)
-                                        }catch(e){
-                                         
-                                        }
-                                        
-                                    })
+                                    let hd  = {
+                                        clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
+                                        clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
+                                        clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
+                                        clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
+                                    }
+                                    if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+                                        hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
+                                    }
+                                    try{
+                                        await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
+                                    }catch(e){
+                                        this.$loading.hide()
+                                        this.$confirm('生成监管信息失败',[
+                                            {text:'确定',onPress:async ()=>{
+                                                this.$loading.show()
+                                                await this.initYw()
+                                                this.$loading.hide()
+                                            }},
+                                        ])
+                                    }
+                                    
+                                    
                                 }
                                 //生成监管子账号之后再发起签章签字任务
                                 this.$loading.show()
@@ -1041,7 +1052,8 @@ export default {
                         resolove()
                     })
                 }else{
-                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)-1}).then(res=>{
+                     this.status = parseInt(this.status)-1
+                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)}).then(res=>{
                         this.status = res.yjnr
                         resolove()
                     })

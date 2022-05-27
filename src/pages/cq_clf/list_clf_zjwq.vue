@@ -449,11 +449,12 @@
                 let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
                 if(res.haveMortgage!=true&&validate.isPass){
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                    let zjjgywbh = maimai.zjjg.zjjgywbh
+                    
                     let data = {}
                     data.hd = {}
-                    data.businessinfo={
-                        ssywbh:item.ywbh
-                    }
+                    data.ssywbh = item.ywbh
+                    
                     if(maimai.zjr.length>0&&this.grInfo.dwinfo.dwlb=='有房家庭'){
                         this.$loading.hide()
                         this.$message.error('该业务更正仅能经纪人发起')
@@ -483,6 +484,8 @@
                     this.$message.error('该业务无法申请变更')
                 }
             },
+            
+           
             async wqzhuxiao(item){
                 //第一个校验是否有抵押业务
                 //第二个校验是否有 过户
@@ -493,11 +496,16 @@
                 if(res[0][0].haveMortgage!=true&&res[1].result){
                     let data = {}
                     data.hd = {}
-                    data.businessinfo={ssywbh:item.ywbh}
+                    data.ssywbh = item.ywbh
                     data.hd.ywxlxh = 16311
                     data.ywxh ='16316'
-
+                    
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                    let zjjgywbh =  ''
+                    if(maimai.zjjg&&maimai.zjjg.zjjgywbh){
+                        zjjgywbh = maimai.zjjg.zjjgywbh
+                    }
+                    
                     data.hd.clfzjjgYhkhJdZjhm =maimai.hd.clfzjjgYhkhJdZjhm
 			        data.hd.clfzjjgYhkhYdZjhm =maimai.hd.clfzjjgYhkhYdZjhm 
                     data.hd.clfzjjgYhkhJdLianHangHao =maimai.hd.clfzjjgYhkhJdLianHangHao
@@ -513,14 +521,45 @@
 
                     this.$loading.show()
                     this.$api.saveData(data).then(async res=>{
-                        this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
+                        let mmzxywbh = res
+                        if(zjjgywbh!=''&&zjjgywbh!=null&&zjjgywbh!=undefined){
+                            await this.zjjgzhuxiao(zjjgywbh,mmzxywbh)
+                        }
                         this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                     })
                 }else{
                     this.$loading.hide()
                     this.$message.error('该业务无法申请注销')
                 }
+            },
+            //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以
+            zjjgzhuxiao(zjjgywbh,mmzxywbh){
+                return new Promise(resolve=>{
+                    this.$api.queryDetailData({ywbh:zjjgywbh}).then(zjjg=>{
+                        let data = {}
+                        data.glywbh = mmzxywbh
+                        data.hd = {}
+                        data.ssywbh =zjjgywbh
+                        data.hd.ywxlxh = 80092
+                        data.ywxh ='80093'
+                        data.hd.clfzjjgYhkhJdZjhm =zjjg.hd.clfzjjgYhkhJdZjhm
+                        data.hd.clfzjjgYhkhYdZjhm =zjjg.hd.clfzjjgYhkhYdZjhm 
+                        data.hd.clfzjjgYhkhJdLianHangHao =zjjg.hd.clfzjjgYhkhJdLianHangHao
+                        data.hd.clfzjjgYhkhYdLianHangHao =zjjg.hd.clfzjjgYhkhYdLianHangHao
+                        data.jd_gr  =  zjjg.jd_gr
+                        data.jd_f  =  zjjg.jd_f
+                        data.jd_ql  =  zjjg.jd_ql
+                        data.yd_gr  =  zjjg.yd_gr
+                        data.yd_f  =  zjjg.yd_f
+                        data.yd_ql  =  zjjg.yd_ql
+                        data.zjjg =  zjjg.zjjg
+                        data.zjr = zjjg.zjr
+                        this.$api.saveData(data)
+                        resolve()
+                    })
+                })
+               
             },
 		    detail(item){
                 this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
