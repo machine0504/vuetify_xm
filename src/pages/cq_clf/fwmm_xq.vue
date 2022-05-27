@@ -240,8 +240,9 @@ export default {
             },
             deep: true
         },
-        sttus:{
+        status:{
             handler: function (newval, oldVal) {
+                console.log(this.status)
                 this.btnTypeFn()
             },
             

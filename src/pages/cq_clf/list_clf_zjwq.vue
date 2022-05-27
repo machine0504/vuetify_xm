@@ -522,9 +522,8 @@
                     this.$loading.show()
                     this.$api.saveData(data).then(async res=>{
                         this.$loading.show()
-                        let mmzxywbh = res
                         if(zjjgywbh!=''&&zjjgywbh!=null&&zjjgywbh!=undefined){
-                            await this.zjjgzhuxiao(zjjgywbh,mmzxywbh)
+                            await this.zjjgzhuxiao(zjjgywbh)
                         }
                         this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                     })
@@ -534,13 +533,12 @@
                 }
             },
             //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以
-            zjjgzhuxiao(zjjgywbh,mmzxywbh){
+            zjjgzhuxiao(zjjgywbh){
                 return new Promise(resolve=>{
                     this.$api.queryDetailData({ywbh:zjjgywbh}).then(zjjg=>{
                         let data = {}
-                        data.glywbh = mmzxywbh
                         data.hd = {}
-                        data.ssywbh =zjjgywbh
+                        data.ssywbh = zjjgywbh
                         data.hd.ywxlxh = 80092
                         data.ywxh ='80093'
                         data.hd.clfzjjgYhkhJdZjhm =zjjg.hd.clfzjjgYhkhJdZjhm
@@ -555,8 +553,10 @@
                         data.yd_ql  =  zjjg.yd_ql
                         data.zjjg =  zjjg.zjjg
                         data.zjr = zjjg.zjr
-                        this.$api.saveData(data)
-                        resolve()
+                        this.$api.saveData(data).then(res=>{
+                            resolve(res)
+                        })
+                        
                     })
                 })
                
