@@ -370,6 +370,7 @@
                 data.zjr = infoObj.zjr
                 this.$api.saveData(data).then(async res=>{
                     this.$loading.show()
+                    this.$bit.biangengguanxi(res,'存量房转移（买卖）')
                     this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'15991'}})
                 })
             },
@@ -440,6 +441,7 @@
                 })
                 data.zjr = infoObj.zjr
                 this.$api.saveData(data).then(async res=>{
+                    this.$bit.biangengguanxi(res,'存量房买卖抵(买卖)')
                     this.$loading.show()
                     this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'17869'}})
                 })
@@ -476,6 +478,7 @@
                     data.zjjg =  maimai.zjjg
                     data.zjr = maimai.zjr
                     this.$api.saveData(data).then(async res=>{
+                        
                         this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
                         this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
@@ -522,8 +525,11 @@
                     this.$loading.show()
                     this.$api.saveData(data).then(async res=>{
                         this.$loading.show()
+                        this.$bit.biangengguanxi(res,'存量房买卖合同注销')
                         if(zjjgywbh!=''&&zjjgywbh!=null&&zjjgywbh!=undefined){
-                            await this.zjjgzhuxiao(zjjgywbh)
+                            let zjjgzxywbh = await this.zjjgzhuxiao(zjjgywbh)
+                            this.$api.queryhtpage({ ywbh:zjjgzxywbh})
+                            await this.$http.post('/v2/business/save/pre/store',[{ywbh:res,type:'存量房网签注销',name:'clfzjjgzxywbh',data:zjjgzxywbh,sm:'存量房网签注销',}])
                         }
                         this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                     })
@@ -536,24 +542,24 @@
             zjjgzhuxiao(zjjgywbh){
                 return new Promise(resolve=>{
                     this.$api.queryDetailData({ywbh:zjjgywbh}).then(zjjg=>{
-                        let data = {}
-                        data.hd = {}
-                        data.ssywbh = zjjgywbh
-                        data.hd.ywxlxh = 80092
-                        data.ywxh ='80093'
-                        data.hd.clfzjjgYhkhJdZjhm =zjjg.hd.clfzjjgYhkhJdZjhm
-                        data.hd.clfzjjgYhkhYdZjhm =zjjg.hd.clfzjjgYhkhYdZjhm 
-                        data.hd.clfzjjgYhkhJdLianHangHao =zjjg.hd.clfzjjgYhkhJdLianHangHao
-                        data.hd.clfzjjgYhkhYdLianHangHao =zjjg.hd.clfzjjgYhkhYdLianHangHao
-                        data.jd_gr  =  zjjg.jd_gr
-                        data.jd_f  =  zjjg.jd_f
-                        data.jd_ql  =  zjjg.jd_ql
-                        data.yd_gr  =  zjjg.yd_gr
-                        data.yd_f  =  zjjg.yd_f
-                        data.yd_ql  =  zjjg.yd_ql
-                        data.zjjg =  zjjg.zjjg
-                        data.zjr = zjjg.zjr
-                        this.$api.saveData(data).then(res=>{
+                        let datat = {}
+                        datat.hd = {}
+                        datat.ssywbh = zjjgywbh
+                        datat.hd.ywxlxh = 80092
+                        datat.ywxh ='80093'
+                        datat.hd.clfzjjgYhkhJdZjhm =zjjg.hd.clfzjjgYhkhJdZjhm
+                        datat.hd.clfzjjgYhkhYdZjhm =zjjg.hd.clfzjjgYhkhYdZjhm 
+                        datat.hd.clfzjjgYhkhJdLianHangHao =zjjg.hd.clfzjjgYhkhJdLianHangHao
+                        datat.hd.clfzjjgYhkhYdLianHangHao =zjjg.hd.clfzjjgYhkhYdLianHangHao
+                        datat.jd_gr  =  zjjg.jd_gr
+                        datat.jd_f  =  zjjg.jd_f
+                        datat.jd_ql  =  zjjg.jd_ql
+                        datat.yd_gr  =  zjjg.yd_gr
+                        datat.yd_f  =  zjjg.yd_f
+                        datat.yd_ql  =  zjjg.yd_ql
+                        datat.zjjg =  zjjg.zjjg
+                        datat.zjr = zjjg.zjr
+                        this.$api.saveData(datat).then(res=>{
                             resolve(res)
                         })
                         

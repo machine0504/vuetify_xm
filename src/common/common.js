@@ -3880,6 +3880,12 @@ const  cqvalidateHouse = (type,bdcqzh,ywbh)=>{
 		})
 	})
 }
+//创建变更注销之间的关系
+const biangengguanxi = (ywbh,sjywmc)=>{
+    return new Promise(resolove=>{
+        Vue.prototype.$http.post('/v2/business/create/sup/trade',{ywbh:ywbh,name:sjywmc})
+    })
+}
 
 const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 	Vue.prototype.$loading.show( )
@@ -4300,6 +4306,7 @@ export default {
 	returnAddressDataFn,
 	DianZiQianZi,
 	cqvalidateHouse,
+	biangengguanxi,
 	kaiqiDianZi,
 	isScanBegin,
 	sqzxrValidateFn,
