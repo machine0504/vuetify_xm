@@ -37,10 +37,10 @@
                         详情
                     </v-btn>
 
-                    <v-btn @click="fbbiangeng" v-if='zt==1'    class="ml-1 l0"  color="primary" >
+                    <v-btn @click="fbbiangeng(item)" v-if='zt==1'    class="ml-1 l0"  color="primary" >
                         房源发布变更
                     </v-btn>
-                    <v-btn @click="fbshenqing"  v-if='zt==1'  class="ml-1 l0"  color="primary" >
+                    <v-btn @click="fbshenqing(item)"  v-if='zt==1'  class="ml-1 l0"  color="primary" >
                         房源发布注销
                     </v-btn>
                     <v-btn @click='detail2(item)' v-if='zt==1' class="ml-1 l0"  color="primary" >
@@ -79,10 +79,10 @@
                     </v-row>
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
-                    <v-btn @click="fbshenqing(item)"  v-if='zt==0'    color="primary" >申请房源发布</v-btn>
+                    <v-btn @click="fbshenqing(item)"  v-if='zt==0' :disabled="item.hdmc=='申请'"   color="primary" >申请房源发布</v-btn>
                     <v-btn @click='detail(item)' v-if='zt==0'   color="primary" >详情</v-btn>
-                    <v-btn @click="fbbiangeng" v-if='zt==1'      color="primary" >房源发布变更</v-btn>
-                    <v-btn @click="fbshenqing"  v-if='zt==1'  color="primary" >房源发布注销</v-btn>
+                    <v-btn @click="fbbiangeng(item)" v-if='zt==1'      color="primary" >房源发布变更</v-btn>
+                    <v-btn @click="zhuxiao(item)"  v-if='zt==1'  color="primary" >房源发布注销</v-btn>
                     <v-btn @click='detail2(item)' v-if='zt==1'   color="primary" >详情</v-btn>
 				</v-card-actions>
             </v-card>
@@ -293,7 +293,29 @@
 				})
 				return huancunArr
 			},
-			
+			async zhuxiao(item){
+                console.log(item)
+                this.$loading.show()
+                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+				let data = {}
+				data.hd = {}
+				data.ywxh = '80044';
+                data.hd.ywxlxh =  '80043';
+              
+				data.ssywbh = item.ywbh
+				data.jd_gr  =  weituo.jd_gr
+                data.jd_f  =  weituo.jd_f
+                data.jd_ql  =  weituo.jd_ql
+				data.zjjg   =    weituo.zjjg
+				data.zjr = weituo.zjr
+				this.$loading.show()
+				this.$api.saveData(data).then(async res=>{
+					this.$loading.show()
+                    await this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                    this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:'80044'}})
+				})
+              
+            },
             async fbbiangeng(item){
               this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
@@ -312,7 +334,7 @@
                     this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                     await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:res,optType:'add',yjnr:2})
 					this.$loading.show()
-                     this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+                     this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:80130}})
                     
 				})  
             },

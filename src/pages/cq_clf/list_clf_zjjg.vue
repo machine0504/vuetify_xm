@@ -350,7 +350,6 @@
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
-                    
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
 					let url = ''
                     if(this.zt==0){
@@ -360,7 +359,7 @@
                     }else{
                         url='/bms/search/pageQueryCQzjjgTKList'
                     }
-					this.$http.post(url,{...this.pageInfo,non:false}).then(res=>{
+					this.$http.post(url,{...this.pageInfo}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -384,7 +383,7 @@
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
-                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo,non:false}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo}).then(res=>{
                         this.listData = res.rows
                     })
                 }
@@ -517,12 +516,13 @@
                 }
                 ywdata.ywxh = '18655'
                 ywdata.hd.ywxlxh = '18651'
-                ywdata.ssywbh = item.ywbh
-                ywdata.businessinfo = {}
-                ywdata.businessinfo.ssywbh = item.ywbh
+                ywdata.glywbh = item.ywbh
                 ywdata.jd_gr = data.jd_gr
+                ywdata.jd_ql = data.jd_ql
                 ywdata.yd_f =  data.yd_f
                 ywdata.yd_gr = data.yd_gr
+                ywdata.yd_ql = data.yd_ql
+                ywdata.zjr =  data.zjr
                 ywdata.zjjg =  data.zjjg
                 //  2022年04月29日  变更业务因为没有在zjjg节点最外层回显cjjg 与 dwxh  后端又需要这个字段数据所以单独组装保存
                 try{
@@ -531,7 +531,7 @@
                 }catch(e){
 
                 }
-                ywdata.zjr =  data.zjr
+          
                 this.$api.saveData(ywdata).then(res=>{
                     this.$bit.biangengguanxi(res,'存量房资金监管')
                     this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});
