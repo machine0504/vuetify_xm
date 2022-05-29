@@ -822,7 +822,7 @@ export default {
 		async saveHtcol(callback){
 			try {
 				if(this.$refs['htwh']){
-					this.$refs['htwh'].printHt()
+					this.$refs['htwh'].saveprintHt()
 				}
                 if(callback){
                     callback()
