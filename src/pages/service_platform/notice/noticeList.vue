@@ -101,11 +101,14 @@ export default {
       this.$http.post('/web/getgsgg', {
         pagesize: 30,
         currpageno: this.currpageno,
-        ywdyxh:''
+        ywdyxh: 22515
       }).then(res => {
         if (res.code == 200) {
           console.log(res)
-          this.listData = res.data.rows.rows
+          this.listData = res.data.rows.rows.map(item => {
+            item.cjsj = this.timeCheck(item.cjsj)
+            return item
+          })
           this.total = res.data.rows.total
           this.pageTotal = res.data.rows.pageTotal
           this.isLoad = false
@@ -121,9 +124,10 @@ export default {
       return newDate
     },
     toDetail(ywbh) {
-      window.open(this.$router.resolve({
-        path: '/notice?ywbh=' + ywbh
-      }).href, '_blank')
+      this.$router.push('/notice?ywbh=' + ywbh)
+      // window.open(this.$router.resolve({
+      //   path: '/notice?ywbh=' + ywbh
+      // }).href, '_self')
     },
     first() {
       if (this.currpageno == 1) {
