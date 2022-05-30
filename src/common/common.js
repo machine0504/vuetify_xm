@@ -4191,7 +4191,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 						let hd  = {
 							clfzjjgYhkhJdLianHangHao:modulesData.hd.clfzjjgYhkhJdLianHangHao ,
 							clfzjjgYhkhYdLianHangHao: modulesData.hd.clfzjjgYhkhYdLianHangHao ,
-							clfzjjgYhkhJdZjhm: tmodulesData.hd.clfzjjgYhkhJdZjhm ,
+							clfzjjgYhkhJdZjhm: modulesData.hd.clfzjjgYhkhJdZjhm ,
 							clfzjjgYhkhYdZjhm: modulesData.hd.clfzjjgYhkhYdZjhm ,
 						}
 						Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh,hd:{...hd}},{ bitload: false }).then(async res1=>{

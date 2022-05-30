@@ -5,6 +5,7 @@ export default{
             qzIsBegin:{},
             //电子签章签字的判断
             needscan:this.$bit.isScanBegin(),
+            qianziobj:{},
         }
     },
     methods:{
