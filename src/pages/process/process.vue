@@ -773,6 +773,18 @@ export default {
 					}
 				}
 				
+				//吴冰20220525-003,使用“一窗受理申请表”，所以需要把“申请表”给去掉
+				if(window.baseConfig.versionType.indexOf('连云港') !=-1){
+					if(this.ywdy.hddy.sjywmc.indexOf('存量房')!=-1 ){
+						let fileFilterArr = ['申请表']
+						this.processHtData.forEach(item=>{
+							item.wj = item.wj.filter(wjmc=>{
+								return  fileFilterArr.indexOf(wjmc.mc)<0
+							})
+						})
+					}
+				}
+				
 				if(window.baseConfig.versionType.indexOf('重庆') !=-1){
 					let fileFilterArr = ['申请表','商品房预售方案备案申请审批表']
 					this.processHtData.forEach(item=>{
