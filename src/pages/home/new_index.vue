@@ -117,6 +117,7 @@ export default {
   data() {
     return {
       //用户ID
+      versionType: window.baseConfig.versionType,
       cols: 3,
       typeArray: [],
       //当前单位审核状态
@@ -149,8 +150,25 @@ export default {
     } else {
       this.cols = 6
     }
-    if(this.$bit.deviceType == 'Mobile'){
-      this.topBannerImg=require('../../assets/cq/ty_home_mobile.svg')
+    if(this.versionType.indexOf('重庆')!=-1){
+      if(this.$bit.deviceType == 'Mobile'){
+        this.topBannerImg=require('../../assets/cq/home_mobile.svg')
+      }else{
+        this.topBannerImg=require('../../assets/cq/home_pc.svg')
+      }
+    }
+    else if(this.versionType.indexOf('盐城')!=-1){
+      if(this.$bit.deviceType == 'Mobile'){
+        this.topBannerImg=require('../../assets/cq/yc_home_mobile.svg')
+      }else{
+        this.topBannerImg=require('../../assets/cq/yc_home_pc.svg')
+      }
+    }else{
+      if(this.$bit.deviceType == 'Mobile'){
+        this.topBannerImg=require('../../assets/cq/ty_home_mobile.svg')
+      }else{
+        this.topBannerImg=require('../../assets/cq/ty_home_pc.svg')
+      }
     }
     this.$emit('dqbotval',0)
     //给app.vue传递值表示是新版界面 
