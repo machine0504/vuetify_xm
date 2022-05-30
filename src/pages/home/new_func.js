@@ -11,8 +11,7 @@ function menuAddClickFn(menu,shzt) {
                         if (shzt === '已审核') {
                             if(m.hddyymxh.indexOf('list_history')!=-1){
 
-                            }
-                            else if (m.llywmc.indexOf('现房') != -1) {
+                            }else if (m.llywmc.indexOf('现房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给开发企业授权`
@@ -22,7 +21,7 @@ function menuAddClickFn(menu,shzt) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
                                     Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
                                 }
-                            } else if (m.llywmc.indexOf('期房') != -1) {
+                            }else if (m.llywmc.indexOf('期房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给开发企业授权`
@@ -32,7 +31,7 @@ function menuAddClickFn(menu,shzt) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
                                     Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
                                 }
-                            } else if (m.llywmc.indexOf('房源发布注销')!=-1){
+                            }else if (m.llywmc.indexOf('房源发布注销')!=-1){
                                 Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:m.ywdyxh})
                             }else if (m.llywmc.indexOf('房源委托注销')!=-1){
                                 Vue.prototype.$bit.router.push('/list_clf_wt_delete',{ywxh:m.ywdyxh})
@@ -73,7 +72,7 @@ function menuAddClickFn(menu,shzt) {
                                             Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
                                          
                                    
-                            } else if (m.llywmc.indexOf('存量房') != -1) {
+                            }else if (m.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给卖方授权`
@@ -81,9 +80,13 @@ function menuAddClickFn(menu,shzt) {
                                     Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
                                 } else {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
-                                    console.log(m.hddyymxh)
                                     Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
                                 }
+                            }else{
+                                Vue.prototype.$bit.router.push(
+                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                    true
+                                );
                             } 
                         }
                         else {
@@ -154,7 +157,6 @@ function menuGroup(menu){
         }
       }
     }
-    console.log(5656655,resDest)
     return resDest 
 }
 //将未被分组的菜单罗列到更多中

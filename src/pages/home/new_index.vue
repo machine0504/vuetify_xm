@@ -224,6 +224,7 @@ export default {
           try{
           let objmenu=menuAddClickFn(res,this.shzt)
           this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
+          // console.log(5412,this.menusGroup[1].children[2].fn())
           this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
           this.$forceUpdate()
           }catch(err){
