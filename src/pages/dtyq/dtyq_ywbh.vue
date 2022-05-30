@@ -1458,7 +1458,7 @@ export default {
                     })
                 }
             })
-            let validateTd = await this.$http.get('/validate/validate/land/contract?landId='+tdcrht)
+            let validateTd = await this.$http.post('/validate/validate/land/contract',{landId:tdcrht})
             if(validateTd&&validateTd.length>0){
                 validateTd = validateTd.filter(item=>{
                     return item!=this.ywbh

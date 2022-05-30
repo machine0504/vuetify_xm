@@ -44,13 +44,25 @@ export default{
         },
         //开始一个新的签字任务
 		async BeginnewQianZi(callback){
-            await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-            await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
-            this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-            await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
-        if(callback){
-            callback()
-        }
-    },
+                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                if(callback){
+                    callback()
+                }
+        },
+        //判断签字是否完成
+		async newQianZi(callback){
+            this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+            if(this.qzIsBegin.isExist){
+                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+            }
+            if(callback){
+                callback()
+            }   
+        },
     },
 }

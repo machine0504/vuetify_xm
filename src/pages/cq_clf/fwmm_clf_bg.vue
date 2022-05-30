@@ -1,0 +1,342 @@
+<template>
+    <div class="page" v-if='!isLoad'>
+        <div v-if="!isEdit" :class="{'page-content-two':ywdy.hddy.hdwzh!='首活动'}" class='page-content' >
+            <v-tabs
+                ref="bitTabs"
+                v-model="tab"
+                class="bit-tabs"
+                dark
+                center-active
+                :centered="false"
+                :grow="false"
+                :prev-icon="undefined"
+                :next-icon="undefined"
+                v-if='!isEdit'
+            >
+                <v-tab href="#tab_user" key="tab_user">
+                    <span>参与者</span>
+                </v-tab>
+                <v-tab-item :eager='false' value="tab_user" key="tab_user">
+                    <people_info :caneditinfo ='false' :ywdy="ywdy" :ywbh='ywbh' :datainfo="modulesData"></people_info>
+                </v-tab-item>
+
+                 <v-tab href="#tab_house" key="tab_house">
+                    <span>房屋信息</span>
+                </v-tab>
+                <v-tab-item :eager='false' value="tab_house" key="tab_house">
+                    <house_info :datainfo="modulesData"></house_info>
+                </v-tab-item>
+
+          
+                <v-tab v-if="!qzIsBegin.isExist&&canEditInfo" :href="`#tab_htwh_`" :key="'index_htwh' ">
+                    <span>买卖合同</span>
+                </v-tab>
+                <v-tab-item :value="`tab_htwh`" :key="'index_htwh' ">
+                    <template v-if="htwh.length>0&&htwh[0].lj.indexOf('editContractCol') != -1">
+                        <htcol :isComponent="true" :urlStr="htwh[0].lj" ref="htwh"></htcol>
+                    </template>
+                    <template v-else-if="htwh.length>0&&htwh[0].lj.indexOf('editContract') != -1">
+                        <htwh :isComponent="true" :urlStr="htwh[0].lj" ></htwh>
+                    </template>
+                    <template v-if="false">
+                        <htyl :isComponent="true" :urlStr="htwh[0].lj"></htyl>
+                    </template>
+                </v-tab-item>
+
+                <template v-for="(ht, index) in nohtwh">
+                    <template v-if="ht.mc!='自愿放弃资管确认书'&&qzIsBegin.isExist">
+                        <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
+                            <span>{{ht.mc}}</span>
+                        </v-tab>
+                        <v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+                            <template v-if="ht.lj.indexOf('editContractCol') != -1">
+                                <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+                            </template>
+                            <template v-else-if="ht.lj.indexOf('editContract') != -1">
+                                <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+                            </template>
+                            <template v-else>
+                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                            </template>
+                        </v-tab-item>
+                    </template>
+				</template>
+
+                <template v-for="(ht, index) in nohtyl">
+                    <template v-if="ht.mc!='自愿放弃资管确认书'&&qzIsBegin.isExist">
+                        <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+                            <span>{{ht.mc}}</span>
+                        </v-tab>
+                        <v-tab-item :eager='false' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                            <template v-if="ht.lj.indexOf('editContractCol') != -1">
+                                <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+                            </template>
+                            <template v-else-if="ht.lj.indexOf('editContract') != -1">
+                                <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+                            </template>
+                            <template v-else>
+                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                            </template>
+                        </v-tab-item>
+                    </template>
+                </template>
+                
+
+                <v-tab href="#tab_zjjg" key="tab_zjjg">
+                    <span>资金监管</span>
+                </v-tab>
+                <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
+                    <zjjg_clf  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='canEditInfo' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  ></zjjg_clf>
+                </v-tab-item>
+
+                 <v-tab href="#tab_fujian" key="tab_fujian">
+                    <span>附件</span>
+                </v-tab>
+                <v-tab-item :eager='false' value="tab_fujian" key="tab_fujian">
+                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&ywdy.hddy.sjywmc.indexOf('注销')>=0"  :sfzupload='false' :zjlbData="fileList"></up-load>
+                </v-tab-item>
+            </v-tabs>
+        </div>
+        <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'" :btnType="btnType"></btn>
+    </div>
+</template>
+
+<script>
+
+import people_info from './components/people_info.vue'
+import house_info from './components/house_info.vue'
+import zjjg_clf from './components/zjjg_clf.vue'
+import btn from '@/components/modules/btn';
+import htwh from '@/pages/ctt/ht/edit-contract';
+import htyl from '@/pages/pdfView/pdfView.vue';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
+import upLoad from '@/components/uploads/zjdata';
+import cq_qianzimixin from './cq_qianzimixin.js'
+export default {
+    name:'fwmm_clf_bg',
+    mixins: [cq_qianzimixin],
+    components:{
+        btn,zjjg_clf,htwh,htyl,htcol,upLoad,people_info,house_info
+    },
+    data(){
+        return {
+
+            btnType:{},
+            fileList:[],
+            modulesData:{},
+            ywdy:{},
+            ywbh:'',
+            ywxh:'',
+
+            canEditInfo:false,
+            showButton:false,
+            
+            sfyd:'',
+            grlb:'',
+            
+            nohtwh:null,
+            nohtyl:null,
+            htwh:null,
+            htyl:null,
+
+            isLoad:true,
+        }
+    },
+    async mounted(){
+        this.ywbh = this.$route.query.ywbh
+        this.ywxh = this.$route.query.ywxh
+        this.$loading.show()
+        this.ywdy = await this.getYwdy()
+        await this.initYw()
+        if(this.needscan){
+            this.newQianZi(()=>{
+                this.$loading.show()
+                this.getHtFn(()=>{
+                    this.btnTypeFn()
+                })
+               
+            })
+        }
+    },
+    provide() {
+        return {
+        clfthis: this
+        }
+    },
+    methods:{
+        //获取业务定义数组
+		getYwdy(){
+			return this.$api.getYwdy({ ywmcxh: this.ywxh })
+		},
+        //获取业务信息
+		initYw(){
+			return new Promise((reslove,reject)=>{
+                this.$api.queryDetailData({ ywbh: this.ywbh }).then(res=>{
+                    this.modulesData = res
+                    this.modulesData.jd_gr.forEach(jd=>{
+                        if(jd.qllb=='所有权'){
+                            if(jd.grqch==this.grInfo.grqch&&jd.zjhm==this.grInfo.zjhm){
+                                this.sfyd = '将登'
+                                this.grlb = jd.grlb
+                                this.showButton = true
+                            }
+                        }
+                        this.modulesData.jd_ql.syq.forEach(syq=>{
+                            if(syq.grqch==jd.grqch&&syq.zjhm==jd.zjhm){
+                                    jd.ql_gyqk = syq.gyqk 
+                                    jd.ql_gyfe = syq.gyfe 
+                                }
+                        })
+                    })
+                    this.modulesData.yd_gr.forEach(yd=>{
+                        if(yd.qllb=='所有权'){
+                            if(yd.grqch==this.grInfo.grqch&&yd.zjhm==this.grInfo.zjhm){
+                                this.sfyd = '已登'
+                                this.grlb = yd.grlb
+                                this.showButton = true
+                            }
+                        }
+                    })
+                    if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx)){
+                        this.modulesData.zjjg.jgxx = {}
+                    }
+                    if(!(this.modulesData.zjjg&&this.modulesData.zjjg.ydzhxx)){
+                        this.modulesData.zjjg.ydzhxx = {}
+                    }
+                     if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jdzhxx)){
+                        this.modulesData.zjjg.jdzhxx = {}
+                    }
+                    
+                    
+                    reslove()
+                })
+            })
+		},
+        async getHtFn(callback) {
+			this.htwh = [];
+			this.htyl = [];
+            this.nohtwh = []
+            this.nohtyl = []
+            this.$loading.show()
+            let resArr = await Promise.all([this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb:'所有权',ydjd:this.ydjd,sfkbj:1}),
+                               this.$api.queryhtpage({ywbh: `${this.ywbh}`,qwqlb:'所有权',ydjd:this.ydjd,sfkbj:0})])
+            if(resArr[0].htwh){
+                this.htwh = resArr[0].htwh ? resArr[0].htwh : [];
+            }   
+            if(resArr[0].htyl){
+                this.htyl = resArr[0].htyl ? resArr[0].htyl : [];
+            }
+            if(resArr[1].htwh){
+                this.nohtwh = resArr[1].htwh ? resArr[1].htwh : [];
+            }   
+            if(resArr[1].htyl){
+                this.nohtyl = resArr[1].htyl ? resArr[1].htyl : [];
+            }                             
+			if (callback) {
+                callback();
+            }
+		},
+
+        btnTypeFn(){
+            this.btnType = {backFn:'否',btns:[]}
+            if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'&&!this.qzIsBegin.isExist&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+                this.canEditInfo = true
+            }else{
+                this.canEditInfo = false
+            }
+            if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+                if(this.needscan){
+                    if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
+                        if(this.qzIsBegin.isExist){
+                            this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{
+                                    this.$confirm('回到上一步会导致其他业务参与人员的签字数据被清除',[
+                                                {text:'取消',onPress:()=>{}},
+                                                {text:'确定',onPress:async ()=>{
+                                                    this.$loading.show()
+                                                    await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                                    this.qzIsBegin = {}
+                                                    this.btnTypeFn()
+                                                    this.$loading.hide()
+                                                }},
+                                    ])
+                                }})
+                            this.btnType.btns.push({str: `分享签字二维码`,color: '#1976d2',
+                                fn:()=>{
+                                    let shareConfig={
+                                        config1: `扫码确认买卖业务信息:`,
+                                        config2: '有待签署的文件',
+                                        config11: '业务编号:',
+                                        config22: this.ywbh,
+                                        config3: `请您确认签字信息是否无误`
+                                    }
+                                    this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                                }
+                            })
+                        }else{
+                            this.btnType.btns.push({str: `保存`,color: '#1976d2',fn:()=>{
+                               this.$loading.show()
+                               this.saveHtcol()
+                               this.$api.saveData(this.modulesData)
+                               this.$loading.hide()
+                            }})
+                            this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',fn:async ()=>{
+                                if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
+                                    this.$message.error('请将合同填写完整')
+                                    return false
+                                }
+                               this.$loading.show()
+                               await this.saveHtcol()
+                               await this.$api.saveData(this.modulesData)
+                               this.BeginnewQianZi(()=>{
+                                    this.qzIsBegin = {
+                                       isExist :true
+                                    }
+                                   this.btnTypeFn()
+                               })
+                            }})
+                        }
+                    }else{
+                        if(this.qzIsBegin.isExist){
+                            if(!this.qianziobj.isFinish ){
+                                this.btnType.btns.push({str: `不同意`,color: '#1976d2',fn:()=>{
+                                    this.$confirm('不同意会导致其他业务参与人员的签字数据被清除',[
+                                                {text:'取消',onPress:()=>{}},
+                                                {text:'确定',onPress:async ()=>{
+                                                    this.$loading.show()
+                                                    await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                                    this.qzIsBegin = {}
+                                                    this.btnTypeFn()
+                                                }},
+                                    ])
+                                }})
+                                this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
+                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'买卖变更业务签字'}})
+                                }})
+                            }
+                        }else{
+                            this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#808080',fn:()=>{}})
+                        }
+                    }     
+                }
+            }
+            this.isLoad = false
+            this.$loading.hide()
+            return false
+        },
+        //保存合同信息
+		async saveHtcol(){
+			try {
+				if(this.$refs['htwh']){
+					this.$refs['htwh'].saveHtNolog()
+				}
+			}catch (err){
+
+			}
+		},
+    },
+}
+</script>
+
+<style>
+
+</style>
