@@ -2,6 +2,7 @@
   <div>
     <up-load v-if="ywbh" v-show="false" class="ml" :ywbh="ywbh" :imgdata="imgList" wjmc="电子签名" wjxh="15"></up-load>
     <bit-input label="标题" v-model="form.ycsjmc" style="width:80%;margin:auto;"></bit-input>
+    <bit-select noDefault label="信息类别" v-model="form.sjlb" :items="sjlbArr" style="width:80%;margin:auto;"></bit-select>
     <quill-editor ref="QuillEditor" v-model="form.content" :options="editorOption" style="width:80%;height:600px;margin:auto;margin-bottom:80px;margin-top:20px" />
     <v-col class="d-flex justify-space-around" cols="12">
       <v-btn color="primary" @click="submit">
@@ -88,8 +89,10 @@ export default {
     return {
       form: {
         content: '',
-        ycsjmc: ''
+        ycsjmc: '',
+        sjlb: ''
       },
+      sjlbArr: ['全部'],
       ywbh: '',
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       imgList: [],
@@ -142,6 +145,7 @@ export default {
   mounted() {
     this.initTitle()
     if (this.$route.query.ywbh) {
+      this.ywbh = this.$route.query.ywbh
       this.getDetail()
     } else {
       this.getYwbh()
@@ -162,6 +166,8 @@ export default {
         ycsjmc: this.form.ycsjmc,
         cjgr: this.grInfo.grxh,
         cjgrmc: this.grInfo.grqch,
+        sjlb: this.form.sjlb,
+        ywdyxh: 22515
       }).then(res => {
         if (res.code == 200) {
           this.ywbh = res.data.ywbh
@@ -178,6 +184,7 @@ export default {
         if (res.code == 200) {
           this.form.content = res.data.ycsjz
           this.form.ycsjmc = res.data.ycsjmc
+          this.form.sjlb = res.data.ycsjlb
         } else {
           this.$message.error(res.msg)
         }
@@ -191,12 +198,17 @@ export default {
       if (!this.form.ycsjmc) {
         this.$message.error('公告标题不能为空！')
       }
+      if (!this.form.sjlb) {
+        this.$message.error('信息类别不能为空！')
+      }
       this.$http.post('/web/savegsgg', {
         ywbh: this.ywbh,
         ycsj: this.form.content,
         ycsjmc: this.form.ycsjmc,
         cjgr: this.grInfo.grxh,
         cjgrmc: this.grInfo.grqch,
+        sjlb: this.form.sjlb,
+        ywdyxh: 22515
       }).then(res => {
         if (res.code == 200) {
           this.$message.success(res.msg)
@@ -207,6 +219,13 @@ export default {
       })
     },
     back() {
+      //新增返回时删除改业务
+      if (!this.$route.query.ywbh) {
+        this.$http.post('/web/deletegsgg', {
+          ywbh: this.ywbh
+        }).then(res => {
+        })
+      }
       this.$router.back()
     }
   },

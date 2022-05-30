@@ -37,9 +37,13 @@ export default {
       pagesize: 15,
       total: 0,
       pageTotal: 0,
+      ywxh: ''
     };
   },
   async mounted() {
+    if (this.$route.query.ywxh) {
+      this.ywxh = this.$route.query.ywxh;
+    }
     await this.init();
   },
   methods: {
@@ -62,7 +66,8 @@ export default {
       await this.$loading.show();
       this.$http.post('/web/getgsgg', {
         pagesize: this.pagesize,
-        currpageno: this.currpageno
+        currpageno: this.currpageno,
+        ywdyxh: 22515
       }).then(async res => {
         this.listData = res.data.rows.rows.map(item => {
           item.cjsj = this.timeCheck(item.cjsj)
