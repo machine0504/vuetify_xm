@@ -17,6 +17,11 @@ async function saveInfoFn(ywData,ycData,ycArr,callback){
         callback()
     }
 }
+function biangengguanxi(ywbh,sjywmc){
+    return new Promise(resolove=>{
+        Vue.prototype.$http.post('/create/sup/trade',{ywbh:ywbh,name:sjywmc})
+    })
+}
 export  {
     saveInfoFn
 }

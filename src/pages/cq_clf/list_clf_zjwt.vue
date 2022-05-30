@@ -41,8 +41,8 @@
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
                     <v-btn  @click="fabu(item)" :disabled="item.hdmc=='申请'"   color="primary" >房源发布</v-btn>
-                    <v-btn  @click="baingeng(item)"   :disabled="item.hdmc=='申请'"  color="primary" >房源委托变更</v-btn>
-                    <v-btn  @click="baingeng(item)"   :disabled="item.hdmc=='申请'" color="primary" >房源委托注销</v-btn>
+                    <v-btn  @click="biangeng(item)"   :disabled="item.hdmc=='申请'"  color="primary" >房源委托变更</v-btn>
+                    <v-btn  @click="zhuxiaoshenqing(item)"   :disabled="item.hdmc=='申请'" color="primary" >房源委托注销</v-btn>
                     <v-btn  @click='detail(item)'      color="primary" >详情</v-btn>
 				</v-card-actions>
             </v-card>
@@ -232,7 +232,7 @@
 					
 				})
             },
-            async baingeng(item){
+            async biangeng(item){
                 this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
@@ -320,24 +320,30 @@
                 });
             },
             async fabu(item){
+                	this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
 				data.hd = {}
-                data.hd.ywxlxh =  '80120'
-				data.ywxh = '80130'
+				data.ywxh = '80033';
+                data.hd.ywxlxh =  '80032';
+              
 				data.ssywbh = item.ywbh
-				data.jd_gr  =  weituo.jd_gr
+				data.jd_gr  =  weituo.jd_gr.filter(item=>{
+					return item.qllb=='所有权'
+				})
                 data.jd_f  =  weituo.jd_f
                 data.jd_ql  =  weituo.jd_ql
 				data.zjjg   =    weituo.zjjg
 				data.zjr = weituo.zjr
 				this.$loading.show()
 				this.$api.saveData(data).then(async res=>{
-                    this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
-                    await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:res,optType:'add',yjnr:2})
+					//房源发布的梯户比例 上次交易 
+					let hunacundata = this.huancun()
+					hunacundata.forEach(data=>{data.ywbh = res})
 					this.$loading.show()
-                     this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
-                    
+					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
+					this.$loading.show()
+					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:80033}})
 				})
             },
 		

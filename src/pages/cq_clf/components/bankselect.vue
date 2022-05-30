@@ -162,13 +162,19 @@ export default {
                 this.$message.error('')
                 return false
             }else{
-                this.bankArrObj.forEach(item=>{
-                    if(item.yhmc==this.bankId){
-                        this.$emit("bankid",item); 
-                        this.isshow = false
-                    }
-                    
-                })
+                if(this.bankId=='必特思维银行'){
+                    this.$emit("bankid",{lhh: "999999999999",
+                                        yhmc: "必特思维银行"}); 
+                    this.isshow = false
+                }else{
+                    this.bankArrObj.forEach(item=>{
+                        if(item.yhmc==this.bankId){
+                            this.$emit("bankid",item); 
+                            this.isshow = false
+                        }
+                    })
+                }
+                
                 
             }
         },
