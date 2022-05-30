@@ -451,8 +451,6 @@
                 let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
                 if(res.haveMortgage!=true&&validate.isPass){
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
-                    let zjjgywbh = maimai.zjjg.zjjgywbh
-                    
                     let data = {}
                     data.hd = {}
                     data.ssywbh = item.ywbh
@@ -464,7 +462,7 @@
                     }
                     data.ssywbh = item.ywbh
 
-                    data.ywxh = this.$route.query.ywxh;
+                    data.ywxh = '80270';
                     data.hd.ywxlxh =  '80280';
 
                     data.jd_gr  =  maimai.jd_gr
@@ -481,7 +479,7 @@
                         
                         this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
-                        this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
+                        this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80270}})
                     })
                 }else{
                     this.$message.error('该业务无法申请变更')

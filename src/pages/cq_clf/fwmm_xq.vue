@@ -207,6 +207,10 @@ export default {
         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
             this.isEdit = false
         }
+
+        if(this.status=='5'){
+            this.isEdit = false
+        }
         this.infoCanEdit = true
         //不是发起人
         if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'){
@@ -252,16 +256,14 @@ export default {
     watch:{
         qzIsBegin:{
             handler: function (newval, oldVal) {
-                console.log(this.qzIsBegin)
                 if(this.qzIsBegin.isExist){
                     this.isEdit = false
                 }else {
                     try{
-                        if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.ywdy.hddy.sjywmc.indexOf('注销')<0){
-                            this.isEdit = true
-                            this.infoCanEdit = true
+                        if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.status!='5'){
+                           this.isEdit = true
+                        this.infoCanEdit = true
                         }}catch(e){}
-                    
                 }
 
             },
@@ -271,21 +273,24 @@ export default {
             handler: function (newval, oldVal) {
                 if(this.isLoad){
                     return false
-                }
-                this.btnTypeFn()
-                if(this.status==5){
-                    this.isEdit = false
-                }
-                if(oldVal=='5'){
-                    if(newval=='4'){
-                      try{
-                        if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.ywdy.hddy.sjywmc.indexOf('注销')<0){
-                            this.isEdit = true
-                            this.infoCanEdit = true
+                }else{
+                    this.btnTypeFn()
+                    if(oldVal=='5'){
+                        if(newval=='4'){
+                        try{
+                            if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.ywdy.hddy.sjywmc.indexOf('注销')<0){
+                                this.isEdit = true
+                                this.infoCanEdit = true
+                    
+                            }
+                        }catch(e){}
                         }
-                      }catch(e){}
+                    }
+                    if(this.status=='5'){
+                        this.isEdit = false
                     }
                 }
+                
             },
             
         },
@@ -354,7 +359,7 @@ export default {
                             if(jd.grqch==this.grInfo.grqch&&jd.zjhm==this.grInfo.zjhm){
                                 this.sfyd = '将登'
                                 this.grlb = jd.grlb
-                                this.showButton = true
+                                this.showButtonFamily = true
                             }
                         }
                         this.modulesData.jd_ql.syq.forEach(syq=>{
@@ -369,7 +374,7 @@ export default {
                             if(yd.grqch==this.grInfo.grqch&&yd.zjhm==this.grInfo.zjhm){
                                 this.sfyd = '已登'
                                 this.grlb = yd.grlb
-                                this.showButton = true
+                                this.showButtonFamily = true
                             }
                         }
                     })
@@ -523,7 +528,7 @@ export default {
                         }
                         if(this.status=='4'){
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{this.noValidateSave()}})
-                            this.btnType.btns.push({str: this.needscan?'开始电子签名':'分享给买卖双方扫码同意',color: '#1976d2',
+                            this.btnType.btns.push({str: this.needscan?'开始电子签名':'开始邀请买卖双方扫码',color: '#1976d2',
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
                                     if(!fujianBoolean){
@@ -901,8 +906,7 @@ export default {
                                         hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
                                     }
                                     try{
-                                        let zjjgywbh = await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
-                                        this.$bit.biangengguanxi(zjjgywbh,'存量房资金监管')
+                                        await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
                                     }catch(e){
                                         this.$loading.hide()
                                         this.$confirm('生成监管信息失败',[
@@ -918,6 +922,7 @@ export default {
                                 this.$loading.show()
                                 await this.initYw()
                                 if(!this.modulesData.zjjg.jgzzh||this.modulesData.zjjg.jgzzh==''){
+                                     this.$loading.hide()
                                     this.$confirm('未能成功生成监管子账号',[
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.hide()
