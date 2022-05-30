@@ -11,7 +11,7 @@
                 </div>    
             </div>
         </div>
-        <div class="result-area" ref="resultRef">
+        <div v-show='false' class="result-area" ref="resultRef">
         <v-data-table
             class="bit-table-2"
             :headers="headers"
@@ -23,23 +23,26 @@
             v-tablePullLoading:[listLoad]="pullLoadingFn"
             disable-filtering
             disable-sort
-            v-if='zt==0'
             >
             <template v-slot:item.cjsj="{ item }">
                 <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
             </template>
+             <template v-slot:item.tuikuan="{ item }">
+                <span>{{item.zzhye-item.jgzjzje}}</span>
+            </template>
             <template v-slot:item.btns="{ item}">
                 <div style="text-align:right">
+                    <div  v-if='zt==0'>
                     <v-btn   @click="goYSFAPdfViewFn(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
                         协议预览
                     </v-btn>
                     <v-btn  v-if="item.hdmc!='申请'" @click="biangeng(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
                         申请变更
                     </v-btn>
-                    <v-btn @click="tuikuan(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
+                    <v-btn @click="tuikuan(item)" v-if="grInfo.dwinfo.dwlb=='有房家庭'"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
                         申请退款
                     </v-btn>
-                    <v-btn v-if="item.hdmc!='申请'" @click="liushui(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
+                    <v-btn v-if="item.hdmc!='申请'&&grInfo.dwinfo.dwlb=='有房家庭'"  @click="liushui(item)"  style='margin-top:5px'    class="ml-1 l0"  color="primary" >
                         银行流水
                     </v-btn>
                     <v-btn v-if="item.hdmc=='发起结算'" @click='jiesuanshenqing(item)' style='margin-top:5px'  class="ml-1 l0"  color="primary" >
@@ -48,6 +51,21 @@
                     <v-btn @click='xiangqing(item)'  style='margin-top:5px'  class="ml-1 l0"  color="primary" >
                         查看详情
                     </v-btn>
+                    </div>
+                    <div v-if='zt==1'>
+                    <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'   class="ml-1 l0"  color="primary" >
+                      查看买卖合同
+                    </v-btn>
+                    <v-btn @click="createzjjg(item)"   v-if='zt==1'  class="ml-1 l0"  color="primary" >
+                        发起资金监管
+                    </v-btn>
+                    <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'   class="ml-1 l0"  color="primary" >
+                        详情
+                    </v-btn>
+                    </div>
+                    <div v-if='zt==2'>
+                        <v-btn   @click="xiangqing(item)"   class="ml-1 l0"  color="primary" >详情</v-btn>
+                    </div>
                 </div>
                
             </template>
@@ -59,75 +77,61 @@
                 <bit-empty tip=""></bit-empty>
             </template>
         </v-data-table>
-        <v-data-table
-            class="bit-table-2"
-            :headers="headerszjjg"
-            :items="listData"
-            hide-default-footer
-            fixed-header
-            disable-pagination
-            :height="resultRefH-1"
-            v-tablePullLoading:[listLoad]="pullLoadingFn"
-            disable-filtering
-            disable-sort
-            v-if='zt==1'
-            >
-             <template v-slot:item.cjsj="{ item }">
-                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
-            </template>
-            <template v-slot:item.btns="{ item}">
-                <span style="width: 0 !important;"></span>
-                <v-btn  @click="goYSFAPdfViewFn(item)"   class="ml-1 l0"  color="primary" >
-                    查看买卖合同
-                </v-btn>
-                <v-btn @click="createzjjg(item)"    class="ml-1 l0"  color="primary" >
-                    发起资金监管
-                </v-btn>
-                 <v-btn @click="maimaixiangqing(item)"    class="ml-1 l0"  color="primary" >
-                    详情
-                </v-btn>
-            </template>
-            <!-- 未获取到或匹配到数据 -->
-            <template v-slot:no-data>
-                <bit-empty tip=""></bit-empty>
-            </template>
-            <template v-slot:no-results>
-                <bit-empty tip=""></bit-empty>
-            </template>
-        </v-data-table>
-        <v-data-table
-            class="bit-table-2"
-            :headers="headerstk"
-            :items="listData"
-            hide-default-footer
-            fixed-header
-            disable-pagination
-            :height="resultRefH-1"
-            v-tablePullLoading:[listLoad]="pullLoadingFn"
-            disable-filtering
-            disable-sort
-            v-if='zt==2'
-            >
-             <template v-slot:item.cjsj="{ item }">
-                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
-            </template>
-             <template v-slot:item.tuikuan="{ item }">
-                <span>{{item.zzhye-item.jgzjzje}}</span>
-            </template>
-            <template v-slot:item.btns="{  item}">
-                <span style="width: 0 !important;"></span>
-                 <v-btn   @click="xiangqing(item)"   class="ml-1 l0"  color="primary" >
-                    详情
-                </v-btn>
-            </template>
-            <!-- 未获取到或匹配到数据 -->
-            <template v-slot:no-data>
-                <bit-empty tip=""></bit-empty>
-            </template>
-            <template v-slot:no-results>
-                <bit-empty tip=""></bit-empty>
-            </template>
-        </v-data-table>
+        </div>
+        <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+            <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
+                <v-card-text class="py-0">
+                    <v-row>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务创建时间" v-model="item.cjsj2" disabled></bit-input>
+						</v-col>
+
+                         <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="监管银行" v-model="item.jgyhqc" disabled></bit-input>
+						</v-col>
+                         <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="监管金额" v-model="item.jgzjzje" disabled></bit-input>
+						</v-col>
+                         <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="入金金额" v-model="item.zzhye" disabled></bit-input>
+						</v-col>
+
+                        <v-col v-if='zt==1||zt==2' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+                        <v-col v-if='zt==1' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
+						</v-col>
+                         <v-col v-if='zt==2' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="退款金额" v-model="item.tuikuan2" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
+						</v-col>
+                      
+                    </v-row>
+                </v-card-text>
+                <v-card-actions class="d-flex justify-space-around">
+                   
+                    <v-btn v-if='zt==0'   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
+                    <v-btn v-if='zt==0'   :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >申请变更</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" :disabled="item.hdmc=='申请'" @click="tuikuan(item)"     color="primary" >申请退款</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  @click="liushui(item)" :disabled="item.hdmc=='申请'"    color="primary" >银行流水</v-btn>
+                    <v-btn v-if="zt==0" @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >发起结算</v-btn>
+                    <v-btn @click='xiangqing(item)' v-if='zt==0'    color="primary" >查看详情</v-btn>
+                   
+                    
+                    <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'     color="primary" >查看买卖合同</v-btn>
+                    <v-btn @click="createzjjg(item)"   v-if='zt==1'   color="primary" >发起资金监管</v-btn>
+                    <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'   color="primary" >详情</v-btn>
+
+                    <v-btn   @click="xiangqing(item)" v-if='zt==2'    color="primary" >详情</v-btn>
+                 
+				</v-card-actions>
+            </v-card>
         </div>
 	    <v-bottom-navigation  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
 				<v-btn>
@@ -142,7 +146,8 @@
 					<span>退款业务</span>
 					<v-icon>mdi-cash-multiple</v-icon>
 				</v-btn>
-		   </v-bottom-navigation>
+		</v-bottom-navigation>
+
 	    <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
             <v-card>
             <v-card-title></v-card-title>
@@ -270,6 +275,15 @@
             showLIstMore:false,
             }
 		},
+        watch: {
+			listData: function () {
+			    this.listData.forEach(item=>{
+                    let sj  = this.$bit.bitDateFormat(item.cjsj)
+                    item.cjsj2 = (sj+'').substring(0,10)
+                    item.tuikuan2 = item.zzhye-item.jgzjzje
+                })
+			}
+		},
 		async created() {
 		    this.searchFn()
 		},
@@ -280,6 +294,36 @@
 		
 		methods: {
             searchFndata(){
+                if(this.zt==0){
+                    this.headers=[
+                        { text: '业务编号 ', align: 'center', value: 'ywbh' },
+                        { text: '业务创建时间', align: 'center', value: 'cjsj' },
+                        { text: '监管银行', align: 'center', value: 'jgyhqc' },
+                        { text: '监管金额', align: 'center', value: 'jgzjzje' },
+                        { text: '入金金额', align: 'center', value: 'zzhye' },
+                        { text: '当前步骤', align: 'center', value: 'hdmc' },
+                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                    ]
+                }else if(this.zt==1){
+                    this.headers=[
+                        { text: '业务编号', align: 'center', value: 'ywbh' },
+                        { text: '业务创建时间', align: 'center', value: 'cjsj' },
+                        { text: '房屋坐落', align: 'center', value: 'zl' },
+                        { text: '成交价格', align: 'center', value: 'cjjg' },
+                        { text: '当前步骤', align: 'center', value: 'hdmc' },
+                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                    ]
+                }else{
+                    this.headers=[
+                        { text: '业务编号', align: 'center', value: 'ywbh' },
+                        { text: '业务创建时间', align: 'center', value: 'cjsj' },
+                        { text: '房屋坐落', align: 'center', value: 'zl' },
+                        { text: '退款金额', align: 'center', value: 'tuikuan' },
+                        { text: '当前步骤', align: 'center', value: 'hdmc' },
+                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                    ]
+                }
+                this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
                     currPageNo : 1,
@@ -306,7 +350,6 @@
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
-                    
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
 					let url = ''
                     if(this.zt==0){
@@ -316,7 +359,7 @@
                     }else{
                         url='/bms/search/pageQueryCQzjjgTKList'
                     }
-					this.$http.post(url,{...this.pageInfo,non:false}).then(res=>{
+					this.$http.post(url,{...this.pageInfo}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -334,12 +377,13 @@
             },
             //初始化
 			async searchFn(){
+                this.listData = []
                 if(this.zt==0){
                     this.$http.post('/bms/search/pageQueryCQzjjgList',{... this.pageInfo}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
-                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo,non:false}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo}).then(res=>{
                         this.listData = res.rows
                     })
                 }
@@ -348,7 +392,6 @@
                         this.listData = res.rows
                     })
                 }
-				this.listData = []
 			},
             //申请变更业务
             async biangeng(item){
@@ -473,12 +516,13 @@
                 }
                 ywdata.ywxh = '18655'
                 ywdata.hd.ywxlxh = '18651'
-                ywdata.ssywbh = item.ywbh
-                ywdata.businessinfo = {}
-                ywdata.businessinfo.ssywbh = item.ywbh
+                ywdata.glywbh = item.ywbh
                 ywdata.jd_gr = data.jd_gr
+                ywdata.jd_ql = data.jd_ql
                 ywdata.yd_f =  data.yd_f
                 ywdata.yd_gr = data.yd_gr
+                ywdata.yd_ql = data.yd_ql
+                ywdata.zjr =  data.zjr
                 ywdata.zjjg =  data.zjjg
                 //  2022年04月29日  变更业务因为没有在zjjg节点最外层回显cjjg 与 dwxh  后端又需要这个字段数据所以单独组装保存
                 try{
@@ -487,8 +531,9 @@
                 }catch(e){
 
                 }
-                ywdata.zjr =  data.zjr
+          
                 this.$api.saveData(ywdata).then(res=>{
+                    this.$bit.biangengguanxi(res,'存量房资金监管')
                     this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});
                 })
             },
@@ -548,7 +593,6 @@
 <style lang="scss" scoped>
 .yewu-box{
     display: flex;
-    padding: 10px 10px;
     flex-direction:column;
     height: 100%;
     box-sizing: border-box;
@@ -558,6 +602,8 @@
 	overflow: hidden;
 	overflow-y: scroll;
     padding-bottom:40px ;
+    padding-left: 10px;
+    padding-right: 10px;
 }
 .table-div::-webkit-scrollbar {
   display: none;

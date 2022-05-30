@@ -10,6 +10,7 @@
 						<v-row>
 							<v-col cols="12" sm="6" v-if="memberShow || adminshow"><v-text-field label="单位类别" dense prepend-icon="mdi-podium" v-model="dwlb" disabled></v-text-field></v-col>
 							<v-col cols="12" sm="6"><v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain" v-model="dwqch"></v-text-field></v-col>
+							<v-col cols="12" sm="6"  v-if="fjdwqch"><v-text-field label="父级单位名称" disabled dense prepend-icon="mdi-domain" v-model="fjdwqch"></v-text-field></v-col>
 							<v-col cols="12" sm="6">
 								<v-text-field v-if="grInfo.dwinfo" :label="grInfo.dwinfo.zjlb" disabled dense prepend-icon="mdi-badge-account-horizontal-outline" v-model="zjhm"></v-text-field>
 							</v-col>
@@ -39,7 +40,7 @@
 				<v-spacer></v-spacer>
 				<v-btn color="blue darken-1" dark @click="editfr">更改法定代表人</v-btn>
 			</v-card-actions>
-			<v-card-actions v-if="!fjdwxh&&isHaveChildUnit&&(memberShow || adminshow)">
+			<v-card-actions v-if="isHaveChildUnit&&(memberShow || adminshow)">
 				<v-spacer></v-spacer>
 				<v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/childunit')}">我的子单位</v-btn>
 			</v-card-actions>
@@ -252,8 +253,10 @@ export default {
 			gz_zjhm:'',
 			//如果fjdwxh有值 表示是子单位 不展示权限管理按钮
 			fjdwxh:null,
+			fjdwqch:null,
 			//是否存在子单位
-			isHaveChildUnit:false,
+			isHaveChildUnit:false
+
 		};
 	},
 	async mounted() {
@@ -315,6 +318,7 @@ export default {
 					this.isadmin = res[0].isadmin;
 					this.dqdwlb = res[0].dwlb;
 					this.fjdwxh = res[0].fjdwxh;
+					this.fjdwqch = res[0].fjdwqch;
 				});
 				if (this.$route.query.dwxh) {
 					let grxh = '';

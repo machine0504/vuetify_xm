@@ -12,6 +12,7 @@
         style="margin-bottom: 16px"
         v-for="(item, i) in zdwcy"
         :key="i"
+        :disabled="fjdwxh"
       >
         <v-card-title>
           <v-checkbox
@@ -33,7 +34,7 @@
             >
               <v-expansion-panel-header>
                 {{ item1.grqch }}
-                <span>{{ item1.js }}</span>
+                <span>({{ item1.js }})</span>
               </v-expansion-panel-header>
               <v-expansion-panel-content>
                 <v-row>
@@ -96,10 +97,11 @@ export default {
       checkObj: {},
       btnObj: {},
       searchDwqch: '',
+      //fjdwxh有值 表示是其它单位的子单位
+      fjdwxh:false
     }
   },
   async created() {
-    //获取子单位
     await this.$http
       .post('/organization/getChildDw', {
         fjdwxh: this.grInfo.dwxh,
@@ -113,6 +115,11 @@ export default {
           sessionStorage.setItem('zdwcy', JSON.stringify(this.zdwcy))
         }
       })
+      await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res => {
+          if(res[0].fjdwxh){
+            this.fjdwxh=true
+          }
+			});
   },
   methods: {
     getMenus(dwxh) {

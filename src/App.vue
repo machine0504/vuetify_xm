@@ -6,7 +6,7 @@
       <!-- appbar -->
       <!-- 暂时添加苏小登导航按钮 -->
 
-      <v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&($route.path=='/index'?dqCity.indexOf('重庆')!=-1?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
+      <v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&(($route.path=='/index'||$route.path=='/new_index')?(dqCity.indexOf('重庆')!=-1 || is_new_page)?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
         <div class="lyg_app_rank" v-if="$route.path==='/index'">
           <div>
             <v-app-bar-nav-icon style="color: #fff;" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
@@ -131,9 +131,9 @@
         <keep-alive>
           <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
         </keep-alive>
-        <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath"></router-view>
+        <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
       </v-content>
-      <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user')&&dqCity.indexOf('重庆')!=-1">
+      <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)">
         <v-btn @click="()=>{$router.replace('/index')}">
           <span style="display:block;margin-top:4px">首页</span>
           <!-- <v-icon large>mdi-home</v-icon> -->
@@ -236,6 +236,7 @@ export default {
   },
   data() {
     return {
+      is_new_page:false,
       bot_val: 0,
       indexImg: require('./assets/cq/index_c.svg'),
       scanImg: require('./assets/cq/scan.svg'),
@@ -405,6 +406,9 @@ export default {
         this.scanImg = require('./assets/cq/scan.svg')
         this.userImg = require('./assets/cq/user_c.svg')
       }
+    },
+    newPageFn(data){
+      this.is_new_page=data
     },
 
     //打开七鱼

@@ -256,7 +256,11 @@
 			},
 			doFresh(flag){
 				if(flag){
-					this.yewuFresh();
+					if(this.versionType.indexOf('重庆') != -1 && this.ywxh == 7648){
+						this.searchDataFn();
+					}else{
+						this.yewuFresh();
+					}
 				}
 			},
 			//业务删除

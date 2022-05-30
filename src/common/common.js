@@ -3880,6 +3880,12 @@ const  cqvalidateHouse = (type,bdcqzh,ywbh)=>{
 		})
 	})
 }
+//创建变更注销之间的关系
+const biangengguanxi = (ywbh,sjywmc)=>{
+    return new Promise(resolove=>{
+        Vue.prototype.$http.post('/v2/business/create/sup/trade',{ywbh:ywbh,name:sjywmc})
+    })
+}
 
 const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 	Vue.prototype.$loading.show( )
@@ -4190,10 +4196,16 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 						 //已创建
 						 resolve()
 					 }else{
-						 //未创建
-						 Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res1=>{
-						 	resolve()
-						 })
+						 //未创建 保存预存数据到资金监管业务当中去
+						let hd  = {
+							clfzjjgYhkhJdLianHangHao:modulesData.hd.clfzjjgYhkhJdLianHangHao ,
+							clfzjjgYhkhYdLianHangHao: modulesData.hd.clfzjjgYhkhYdLianHangHao ,
+							clfzjjgYhkhJdZjhm: tmodulesData.hd.clfzjjgYhkhJdZjhm ,
+							clfzjjgYhkhYdZjhm: modulesData.hd.clfzjjgYhkhYdZjhm ,
+						}
+						Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh,hd:{...hd}},{ bitload: false }).then(async res1=>{
+						resolve()
+						})
 					 }
 		 		 })
 		 }else{
@@ -4294,6 +4306,7 @@ export default {
 	returnAddressDataFn,
 	DianZiQianZi,
 	cqvalidateHouse,
+	biangengguanxi,
 	kaiqiDianZi,
 	isScanBegin,
 	sqzxrValidateFn,

@@ -8,7 +8,7 @@
                 <v-row class="pa-0 ma-0">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                     <bit-input 
-                        disabled
+                        :disabled="!caneditinfo"
                         auto-grow 
                         :label="'注销原因'"  
                         v-model="datainfo.hd.zxyy"
@@ -49,7 +49,7 @@
         <bit-title :title="'买方信息'">
         </bit-title>
         <template v-for="(gr, index) in datainfo.jd_gr">
-            <template v-if="gr.qllb == '所有权'&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
+            <template v-if="gr.qllb == '所有权'&&(gr.grlb == '受让方'||gr.grlb == '出让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
                 <div class="modules-content padding-margin" :key="'index_jd_gr' + index">
                     <v-card outlined>
                         <v-card-text class="pa-1 pb-3 pt-1">
@@ -144,6 +144,10 @@ export default {
 			default: () => {
 				return {};
 			}
+		},
+        caneditinfo:{
+			type: Boolean,
+			default: true
 		},
     },
     data() {

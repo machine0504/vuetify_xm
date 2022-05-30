@@ -11,7 +11,7 @@
                 </div>    
             </div>
         </div>
-        <div class="result-area" ref="resultRef">
+        <div v-show='false' class="result-area" ref="resultRef">
         <v-data-table
             class="bit-table-2"
             :headers="headers"
@@ -44,6 +44,32 @@
         </v-data-table>
      
        
+        </div>
+        <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+            <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
+                <v-card-text class="py-0">
+                    <v-row>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务创建时间" v-model="item.cjsj2" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋面积" v-model="item.jzmj" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
+						</v-col>
+                    </v-row>
+                </v-card-text>
+                <v-card-actions class="d-flex justify-space-around">
+                    <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >详情</v-btn>
+				</v-card-actions>
+            </v-card>
         </div>
 	    <div class='button-area'>
             <v-btn   @click='fyfhshenqing'   class="ml-1 l0"  color="primary" >
@@ -88,11 +114,20 @@
             showLIstMore:false,
             }
 		},
+         watch: {
+			listData: function () {
+			    this.listData.forEach(item=>{
+                    let sj  = this.$bit.bitDateFormat(item.cjsj)
+                    item.cjsj2 = (sj+'').substring(0,10)
+                })
+			}
+		},
 		async created() {
 		    this.searchFndata()
 		},
         async mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
+            this.$refs.scroll.style.height = `calc(100% - ${120}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
         },
 		
@@ -171,7 +206,7 @@
 <style lang="scss" scoped>
 .yewu-box{
     display: flex;
-    padding: 10px 10px;
+  
     flex-direction:column;
     height: 100%;
     box-sizing: border-box;
@@ -180,7 +215,9 @@
     width: 100%;
 	overflow: hidden;
 	overflow-y: scroll;
-    padding-bottom:40px ;
+    padding-bottom:60px ;
+    padding-left: 10px;
+    padding-right: 10px;
 }
 .table-div::-webkit-scrollbar {
   display: none;

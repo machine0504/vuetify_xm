@@ -3,6 +3,12 @@ export default [{
     name: 'index',
     component: () =>window.baseConfig.versionType.indexOf( '连云港' ) != -1?import('../pages/home/home_lyg'):window.baseConfig.versionType.indexOf( '重庆' ) != -1?import('../pages/home/home_cq'):import('../pages/home/home')
 },
+//最新版首页
+{
+    path: '/new_index',
+    name: 'new_index',
+    component: () => import('../pages/home/new_index'), 
+},
 {
     path: '/filecard',
     name: 'filecard',

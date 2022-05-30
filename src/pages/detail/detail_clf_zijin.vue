@@ -610,7 +610,6 @@ export default {
         }
     },
     methods:{
-        
         //查询单位数据
         dwQuery(e){
             console.log(e)
@@ -646,7 +645,10 @@ export default {
                     res = await this.$api.queryDetailData({ywbh:res.ssywbh})
                 }
                 this.data = res
-                this.tuikuanjine = this.data.zjjg.zzhye - this.data.zjjg.jgxx.cjjg 
+                if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
+                    this.tuikuanjine = this.data.zjjg.zzhye - this.data.zjjg.jgxx.cjjg 
+                }
+              
                 //这里获取一下买卖业务附件
                 this.getBuyFile()
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
@@ -755,6 +757,7 @@ export default {
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData =  res.total
             })
+             this.zjlbData = []
         },
         getYwdy() {
             return new Promise((resolve,reject)=>{
@@ -1299,7 +1302,6 @@ export default {
             this.$loading.hide()
             this.ifShow = false
         },
-        
         //附件验证
         async validatefile(){
             return new Promise((resolve,reject)=>{
