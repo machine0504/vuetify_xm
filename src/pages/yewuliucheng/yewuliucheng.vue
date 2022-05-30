@@ -502,11 +502,6 @@
 			},
 			//提交  
 			async tijiao(item) {
-				if(this.versionType.indexOf('邢台') != -1 && this.ywxh==10155  && item.llywmc.indexOf("抵押") != -1 && item.llywmc.indexOf("新建") != -1){
-					//根据ywbh获取输出信息
-					let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=20&id=1252&ywbh=${item.ywbh}&mustupload=true`
-					http_no_response.post(pdfUrl)
-				}
 				//这里加一个预售许可受理步骤的特殊提交
 				if(this.ywxh==15782){
 					if(this.versionType.indexOf('邢台') != -1){
@@ -547,7 +542,8 @@
 							this.dialog = false
 							//这里等待0.5秒  让后台流程代码走完再刷新列表
 							setTimeout(() => {
-								this.searchFn()
+								this.searchFn();
+								this.ywPdfPushTrigger(item);
 							}, 500);
 							this.$message.success('审核成功')
 						})
@@ -558,6 +554,25 @@
                  
                   
             },
+			//根据ywbh获取输出信息
+			ywPdfPushTrigger(item) {
+				if(this.versionType.indexOf('邢台') != -1 && this.ywxh==10155 ){
+					//根据ywbh获取输出信息
+					this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh }).then(res => {
+						let processHtData = res;
+						if(processHtData.length>0){
+							for(let i = 0; processHtData.length > i; i++) {
+								for (let j = 0; processHtData[i].wj.length > j; j++) {
+									if(processHtData[i].wj[j].mc=='抵押交易确认书'){
+										let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=20&id=1252&ywbh=${item.ywbh}&mustupload=true`;
+										http_no_response.post(pdfUrl);
+									}
+								}
+							}
+						}
+					});
+				}
+			},
 			
 			//签章点击方法
 			async qianZiQianZhang(item){
