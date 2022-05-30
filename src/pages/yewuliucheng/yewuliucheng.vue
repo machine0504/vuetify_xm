@@ -502,7 +502,7 @@
 			},
 			//提交  
 			async tijiao(item) {
-				if(this.versionType.indexOf('邢台') != -1 && this.click_item.hdmc == '受理' && this.llywmc.indexOf("抵押") != -1 && this.llywmc.indexOf("新建") != -1){
+				if(this.versionType.indexOf('邢台') != -1 && this.ywxh==10155  && item.llywmc.indexOf("抵押") != -1 && item.llywmc.indexOf("新建") != -1){
 					//根据ywbh获取输出信息
 					let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=20&id=1252&ywbh=${item.ywbh}&mustupload=true`
 					http_no_response.post(pdfUrl)
