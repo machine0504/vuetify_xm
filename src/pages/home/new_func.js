@@ -193,7 +193,8 @@ function menuAddToMore(menu){
 //自定义菜单添加进对应分组
 function customMenuAddGroup(menu){
     let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
-    //交房即发证添加进<商品房业务办理>分组
+    //目前首页自定义的菜单
+
     //交房即发证(全款)
     let jfjfz_qk={
         hdzsmc:dealCustomMenu('交房即发证(全款)'),
@@ -325,6 +326,7 @@ function customMenuAddGroup(menu){
     }
     let objArr=menu
     //如果没有以下这三个分组 创建分组 为了放自定义菜单
+
     let arr=[]
     objArr.forEach(v=>{
         arr.push(v.fzmc)
@@ -335,8 +337,8 @@ function customMenuAddGroup(menu){
     if(arr.indexOf('存量房业务办理')==-1){
         objArr.push({children:[],fzmc:'存量房业务办理'})
     }
-    if(arr.indexOf('综合事项')==-1){
-        objArr.push({children:[],fzmc:'综合事项'})
+    if(arr.indexOf('综合事项查询')==-1){
+        objArr.push({children:[],fzmc:'综合事项查询'})
     }
     let allArr=objArr
     if(allArr.length>0){
@@ -355,7 +357,7 @@ function customMenuAddGroup(menu){
                     menu[i].children.push(tlfypj)
                 }
             }
-            else if(v.fzmc=='综合事项'){
+            else if(v.fzmc=='综合事项查询'){
                 menu[i].children.push(grbjcx)
                 if(window.baseConfig.versionType.indexOf('盐城') != -1 && Vue.prototype.$bit.deviceType == 'Mobile' && grInfo.dqdwlb === '有房家庭'){
                     menu[i].children.push(ycgjjtq)
@@ -378,6 +380,14 @@ function customMenuAddGroup(menu){
             }
         })
     }
+    //移除分组中 为空的children
+    let spliceArr=[]
+    menu.forEach((v,i)=>{
+        if(v.children.length>0){
+            spliceArr.push(v)
+        }
+    })
+    menu=spliceArr
     return menu
 }
 //处理自定义菜单添加逻辑
