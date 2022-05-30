@@ -419,7 +419,7 @@ export default {
     },
 	//根据ywbh获取输出信息
 	ywPdfPushTrigger() {
-		let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=18&id=2800&ywbh=${this.ywbht}`
+		let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=18&id=2800&ywbh=${this.ywbht}&mustupload=true`
 		http_no_response.post(pdfUrl)
 	},
     //将数据提交给管理部门
