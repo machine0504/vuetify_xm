@@ -546,6 +546,11 @@ export default {
       this.$bit.router.push('/goThreePage', { payUrl: url });
     },
     goTaxDeclaration() {
+      if(this.isyancheng){
+        this.$loading.show()
+        this.$router.push({path:'/ycsksb',query:{ywbh:this.shengBaoYwbh,ywxh:this.$route.query.ywxh}})
+        return false
+      }
       if (this.skClick) {
         this.skClick = false;
         Vue.prototype.$loading.show();

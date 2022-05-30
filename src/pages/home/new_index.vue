@@ -1,41 +1,42 @@
 <template>
   <div class="content_bg" style="position: relative">
     <div
-      :class="
-        $bit.deviceType == 'Mobile' ? 'content_img_mobile' : 'content_img_pc'
-      "
-    ></div>
+    ><v-img width="100%" :height="$bit.deviceType == 'Mobile'?'240px':'300px'" :src="topBannerImg"></v-img></div>
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
     >
-      <span style="margin-right: 8px">{{ grInfo.grqch }}</span>
-      <span style="margin-right: 8px">|</span>
-      <span>{{ grInfo.dqdwlb == '有房家庭' ? '个人' : grInfo.dqdwlb=='住建/房管'?'交易中心':grInfo.dqdwlb }}</span>
+      <span class="grqch_span">{{ grInfo.grqch }}</span>
+      <span class="line_span">|</span>
+      <span class="dwqch_span">{{ grInfo.dqdwlb == '有房家庭' ? '个人' :grInfo.dwinfo.dwqch}}</span>
+    </div>
+    <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="drawer = !drawer">
+      <img src="../../assets/cq/more_icon.svg" alt="">
     </div>
     <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'">
       <v-row no-gutters>
         <v-col cols="12">
           <v-form>
-            <template v-if="typeArray.length > 0">
+            <template v-if="menusGroup.length > 0">
               <div :style="$bit.deviceType == 'Mobile'?'margin-top:-20px;width:100%;height:auto':''" class="cont_card">
               <v-card
-                v-for="(item, i) in typeArray"
+                v-for="(item, i) in menusGroup"
                 :key="i"
-                style="border-radius: 10px;"
+                style="border-radius: 10px;box-shadow: 0px 1px 6px 1px rgba(0, 0, 0, 0.16);"
               >
-                <div class="cont_clf" :style="$bit.deviceType == 'Mobile'?'':'width:80%;margin-left:10%'" v-if="item.fzmc!='未分组'">
+                <div class="cont_clf" :style="$bit.deviceType == 'Mobile'?'':'width:80%;margin-left:10%'">
                   <div class="group">
                     <div class="tag"></div>
                     <span class="text">{{ item.fzmc }}</span>
                   </div>
-                   <v-row>
+                   <v-row style="padding:0 0 8px 0">
                     <template v-if="item.children.length > 0">
                       <v-col
                         :cols="cols"
                         v-for="(item1, k) in item.children"
                         :key="k"
                         md="3"
+                        @click="item1.fn"
                         class="cont_col"
                         style="display: flex;justify-content: center;"
                         >
@@ -49,16 +50,16 @@
                           "
                         >
                           <div>
-                            <v-img
+                            <v-img v-if="item1.hdtb"
                               width="40"
                               height="40"
-                              :src="require('@/assets'+item1.hdtb+'.png')"
+                              :src="require('@/assets/cq/' + item1.hdtb)"
                               lazy-src="../../assets/loading.gif"
                               style="margin-left:15px"
                             ></v-img>
                           </div>
-                          <span class="icon-text" style="display: block">{{
-                            item1.hdzsmc
+                          <span class="icon-text" style="display: block" v-if="item1.sjywmc">{{
+                            (item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.xtmc == '一体化'&&item1.hdmc=='申请'?'':'-'+item1.hdmc)
                           }}</span>
                         </v-card>
                       </v-col>
@@ -73,25 +74,50 @@
       </v-row>
     </v-container>
     <div style="width:100%;height:85px"></div>
+    <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
+					<v-card>
+						<v-toolbar dark color="primary">
+						<v-btn icon dark @click="drawer = false">
+							<v-icon style="color: #fff;">mdi-close</v-icon>
+						</v-btn>
+						</v-toolbar>
+						<v-expansion-panels accordion focusable v-model="panel">
+							<v-expansion-panel
+								v-for="(item,i) in menusNoGroup" :key="i">
+								<v-expansion-panel-header>{{item.name}}
+									<template v-slot:actions>
+										<v-icon color="primary">$expand</v-icon>
+									</template>
+								</v-expansion-panel-header>
+								<v-expansion-panel-content>
+									<v-list rounded dense>
+									<v-list-item-group  color="primary">
+										<v-list-item v-for="(item1, i) in item.data" :key="i" @click="()=>{drawer=false;item1.fn()}">
+										<v-list-item-icon>
+											<v-icon color="primary">mdi-home</v-icon>
+										</v-list-item-icon>
+										<v-list-item-content>
+											<v-list-item-title v-text="item1.sjywmc+'-'+item1.hdmc"></v-list-item-title>
+										</v-list-item-content>
+										</v-list-item>
+									</v-list-item-group>
+									</v-list>
+								</v-expansion-panel-content>
+							</v-expansion-panel>
+						</v-expansion-panels>
+					</v-card>
+		</v-dialog>
   </div>
 </template>
 <script>
 /* eslint-disable */
-import {
-  menuRouter,
-  menuRouter1,
-  menuRouter2,
-  menuRouter3,
-  spellRow,
-  userRouter,
-  showMenu,
-  menuNum,
-} from './func_cq'
+import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func'
 export default {
   components: {},
   data() {
     return {
       //用户ID
+      versionType: window.baseConfig.versionType,
       cols: 3,
       typeArray: [],
       //当前单位审核状态
@@ -99,9 +125,20 @@ export default {
       //根据roleid 判断用户角色
       roles: null,
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      drawer:false,
+      panel:0,
+      allData:[],
+      topBannerImg:require('../../assets/cq/ty_home_pc.svg'),
+      //获取有分组的菜单
+      menusGroup:[],
+      //获取未被分组的菜单
+      menusNoGroup:[]
     }
   },
   async created() {
+    // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
+    //   console.log(512,res)
+    // })
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -113,7 +150,29 @@ export default {
     } else {
       this.cols = 6
     }
+    if(this.versionType.indexOf('重庆')!=-1){
+      if(this.$bit.deviceType == 'Mobile'){
+        this.topBannerImg=require('../../assets/cq/home_mobile.svg')
+      }else{
+        this.topBannerImg=require('../../assets/cq/home_pc.svg')
+      }
+    }
+    else if(this.versionType.indexOf('盐城')!=-1){
+      if(this.$bit.deviceType == 'Mobile'){
+        this.topBannerImg=require('../../assets/cq/yc_home_mobile.svg')
+      }else{
+        this.topBannerImg=require('../../assets/cq/yc_home_pc.svg')
+      }
+    }else{
+      if(this.$bit.deviceType == 'Mobile'){
+        this.topBannerImg=require('../../assets/cq/ty_home_mobile.svg')
+      }else{
+        this.topBannerImg=require('../../assets/cq/ty_home_pc.svg')
+      }
+    }
     this.$emit('dqbotval',0)
+    //给app.vue传递值表示是新版界面 
+    this.$emit('newpage',true)
     //判断是否登录没有登录跳往登录页
     if (
       this.$bit.storage.getItem('isToken') &&
@@ -172,83 +231,26 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
   methods: {
-    //角色菜单统一封装方法
-    async encapsulation(e) {
-      // let arrdata = this.typeArray
-      // this.typeArray = showMenu(this.typeArray, this.roles, e.dwinfo.dwlb)
-      // arrdata = spellRow(arrdata)
-      // let testdata = []
-      // testdata = menuNum(arrdata)
-      // this.$emit('homedata', testdata)
-      // console.log(6666,this.typeArray)
-      this.typeArray=[]
-          await this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
-      this.typeArray=res
-      console.log(6666,this.typeArray)
-    })
-    },
-    //角色菜单
-    async rolesData(e) {
-      await this.$http.get('/v1/user/getDqdwlbByGrxh').then((res) => {
-        this.shzt = res[0].zt
-      })
-      if (e.dwinfo !== undefined) {
-        await this.$http.post('/qx/tree/getGrantMenus', {
-            xtmc: this.$xtmc,
-          }).then((res) => {
-            console.log(res)
-            if (
-              e.dwinfo.dwlb === '住建/房管' ||
-              e.dwinfo.dwlb === '行政审批局' ||
-              e.dwinfo.dwlb === '资规局'
-            ) {
-              this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
-              
-            } else if (
-              e.dwinfo.dwlb === '开发企业' ||
-              e.dwinfo.dwlb === '银行' ||
-              e.dwinfo.dwlb === '权籍调查企业' ||
-              e.dwinfo.dwlb === '测绘企业' ||
-              e.dwinfo.dwlb === '法院' ||
-              e.dwinfo.dwlb === '有房单位' ||
-              e.dwinfo.dwlb === '有房家庭'
-            ) {
-              //开发企业
-              this.typeArray = menuRouter(
-                res,
-                e.dwinfo.dwlb,
-                this.typeArray,
-                this.shzt
-              )
-            } else if (e.dwinfo.dwlb === '经纪企业') {
-              //经纪企业
-              this.typeArray = userRouter(
-                res,
-                e.grlb,
-                this.typeArray,
-                this.shzt
-              )
-            } else if (e.dwinfo.dwlb === '体验师') {
-              //体验师
-              this.typeArray = menuRouter1(
-                res,
-                e.dwinfo.dwlb,
-                this.typeArray,
-                this.shzt
-              )
-            } else if (e.dwinfo.dwlb === '房地产协会') {
-              this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
-            } else {
-              //其它
-              this.typeArray = menuRouter2(res, this.typeArray, this.shzt)
-            }
-            this.encapsulation(e)
-          })
-      }
-    },
     async useInitFn() {
-      let res = JSON.parse(localStorage.getItem('_userinfo'))
-      await this.rolesData(res)
+      await this.getMenus()
+    },
+    async getMenus(){
+        await this.$http.get('/v1/user/getDqdwlbByGrxh').then((res) => {
+          this.shzt = res[0].zt
+        })
+      	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
+          console.log(5555,res)
+          try{
+          let objmenu=menuAddClickFn(res,this.shzt)
+          this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
+          this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
+          this.$forceUpdate()
+          }catch(err){
+            this.$confirm(err,[{
+              text:'知道了'
+            }])
+          }
+      })
     },
     //有目标页跳转目标页
     topathFn() {
@@ -269,32 +271,38 @@ export default {
   height: calc(100vh - 60px);
   background-color: #fff;
 }
-.content_img_pc {
-  background-image: url('../../assets/cq/home_pc.png');
-  width: 100%;
-  height: 240px;
-  background-size: cover;
-}
-.content_img_mobile {
-  background-image: url('../../assets/cq/home_mobile.png');
-  width: 100%;
-  height: 240px;
-  background-size: cover;
-}
 .content_name_dwlb {
-  width: 160px;
-  max-width: 200px;
-  height: 30px;
+  width: 185px;
+  height: auto;
   background: #c3dcfc;
   border-radius: 8px 8px 8px 8px;
-  text-align: center;
   z-index: 99;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5px;
   span {
-    font-size: 18px;
     font-family: PingFang SC-Regular, PingFang SC;
     font-weight: 400;
     color: #fff;
-    line-height: 30px;
+    height: auto;
+    text-align: center;
+    display: block;
+  }
+  .grqch_span{
+    font-size: 16px;
+    width: 35%;
+    overflow: hidden; /*自动隐藏文字*/
+    text-overflow: ellipsis; /*文字隐藏后添加省略号*/
+    white-space: nowrap; /*强制不换行*/
+  }
+  .line_span{
+    font-size: 18px;
+    margin: 0 6px;
+  }
+  .dwqch_span{
+    font-size: 14px;
+    width: 65%;
   }
 }
 .icon-text {
@@ -326,7 +334,6 @@ export default {
   height: 30px;
   display: flex;
   align-items: center;
-  // border-bottom: 1px solid #ccc;
   .tag {
     width: 5px;
     height: 22px;

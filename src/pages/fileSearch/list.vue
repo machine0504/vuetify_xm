@@ -55,7 +55,7 @@ export default {
     async init() {
       window.scrollTo(0, 0);
       this.listData = [];
-      if (this.tijiaogrInfo.dqdwlb.indexOf('有房家庭') != -1||this.tijiaogrInfo.dqdwlb.indexOf('开发企业') != -1||this.tijiaogrInfo.dqdwlb.indexOf('银行') != -1) {
+      if (this.grInfo.dqdwlb.indexOf('有房家庭') != -1||this.grInfo.dqdwlb.indexOf('开发企业') != -1||this.grInfo.dqdwlb.indexOf('银行') != -1) {
         this.listTypeFn();
       } else {
         this.listTypeFn2();

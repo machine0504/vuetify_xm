@@ -3017,11 +3017,12 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 											throttleMark = 0;
 											resolve( res4 );
 										} ).catch( err => {
-											// if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb=='II测试服务器'){
-											// 	if(hddy.sjywmc.indexOf('现房买卖')!=-1||hddy.sjywmc.indexOf('期房买卖')!=-1){
-											// 		Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
-											// 	}
-											// }
+											//这里添加删除电子签章接口
+											if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
+												if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 && hddy.sjywmc!='期房买卖抵(抵押)'  ) {
+													Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
+												}
+											}
 											throttleMark = 0;
 											Vue.prototype.$loading.hide( );
 											reject( err );
@@ -3880,6 +3881,12 @@ const  cqvalidateHouse = (type,bdcqzh,ywbh)=>{
 		})
 	})
 }
+//创建变更注销之间的关系
+const biangengguanxi = (ywbh,sjywmc)=>{
+    return new Promise(resolove=>{
+        Vue.prototype.$http.post('/v2/business/create/sup/trade',{ywbh:ywbh,name:sjywmc})
+    })
+}
 
 const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 	Vue.prototype.$loading.show( )
@@ -4023,23 +4030,13 @@ const DianZiQianZi = ( ywbh, callback ) => {
 				return false
 			} else {
 				//上传需要电子签字的文件
-				let res = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
-					ywbh: qianziywbh,
-					signusertype: 1
-				} )
-				await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {
-					ywbh: qianziywbh,
-					flowId: res.flowId
-				} )
+				let res = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: qianziywbh,signusertype: 1} )
+				await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {ywbh: qianziywbh,flowId: res.flowId} )
 				if ( res.isJumpOther ) {
 					//在需要第三方签字的情况下  先判断是否签字完成  
 					if ( res.isFinish ) {
 						Vue.prototype.$loading.show( )
-						await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
-							ywbh: qianziywbh
-						}, {
-							bitload: false
-						} )
+						await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: qianziywbh}, {bitload: false} )
 						Vue.prototype.$loading.show( )
 						//签字已经完成
 						resolve( )
@@ -4183,22 +4180,25 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 let dqArr = ['重庆','北海','体验区'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){
-		 		 if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwqch||modulesData.zjjg.jgxx.cjjg)){
-					 //查询是否创建了资金监管业务
-					 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
-						 if(res.zjjgYwbh&&res.zjjgXnzzh){
-							 //已创建
-							 resolve()
-						 }else{
-							 //未创建
-							 Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res1=>{
-								resolve()
-							 })
-						 }
-					 })
-				 }else{
-					  resolve();
-				 }
+		 		 Vue.prototype.$loading.hide( )
+		 		 //查询是否创建了资金监管业务
+		 		 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
+					 if(res.zjjgYwbh&&res.zjjgXnzzh){
+						 //已创建
+						 resolve()
+					 }else{
+						 //未创建 保存预存数据到资金监管业务当中去
+						let hd  = {
+							clfzjjgYhkhJdLianHangHao:modulesData.hd.clfzjjgYhkhJdLianHangHao ,
+							clfzjjgYhkhYdLianHangHao: modulesData.hd.clfzjjgYhkhYdLianHangHao ,
+							clfzjjgYhkhJdZjhm: modulesData.hd.clfzjjgYhkhJdZjhm ,
+							clfzjjgYhkhYdZjhm: modulesData.hd.clfzjjgYhkhYdZjhm ,
+						}
+						Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh,hd:{...hd}},{ bitload: false }).then(async res1=>{
+						resolve()
+						})
+					 }
+		 		 })
 		 }else{
 		 		 resolve();
 		 }
@@ -4297,6 +4297,7 @@ export default {
 	returnAddressDataFn,
 	DianZiQianZi,
 	cqvalidateHouse,
+	biangengguanxi,
 	kaiqiDianZi,
 	isScanBegin,
 	sqzxrValidateFn,

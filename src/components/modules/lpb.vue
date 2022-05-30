@@ -453,7 +453,11 @@ export default {
 			default: () => {
 				return [];
 			}
-		}
+		},
+		initBlooean: {
+			type: Boolean,
+			default:true
+		},
 	},
 	data() {
 		return {
@@ -578,16 +582,18 @@ export default {
 			this.fwxzCanEdit = true;
 		}
 		//初始化选中状态
-		this.data.sfyx = false;
-		this.data.dy.forEach(dy=>{
-			dy.sfyx = '0'
-			dy.c.forEach(c=>{
-				c.sfyx = '0'
-				c.h.forEach(h=>{
-					h.sfyx = '0'
+		if(this.initBlooean){
+			this.data.sfyx = false;
+			this.data.dy.forEach(dy=>{
+				dy.sfyx = '0'
+				dy.c.forEach(c=>{
+					c.sfyx = '0'
+					c.h.forEach(h=>{
+						h.sfyx = '0'
+					})
 				})
 			})
-		})
+		}
 		let timer = setTimeout(async () => {
 			clearTimeout(timer);
 			this.rWidth = this.$refs.fDivScrollRef.offsetWidth;

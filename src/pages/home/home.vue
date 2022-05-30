@@ -3,8 +3,8 @@
 		<v-row no-gutters>
 			<v-col cols="12">
 				<v-form>
-					<v-img v-if="isYancheng" @click="test" src="../../assets/bannerYanCheng7.png" width="100%" :height="height"></v-img>
-					<v-img v-else @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
+					<v-img v-if="isYancheng" src="../../assets/bannerYanCheng7.png" width="100%" :height="height"></v-img>
+					<v-img v-else src="../../assets/banner.png" width="100%" :height="height"></v-img>
 					<v-row>
 						<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in typeArray" :key="k" md="2" @click="item.fn">
 							<v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
@@ -151,23 +151,6 @@
 							<v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
 							<span class="icon-text">{{ versionType.indexOf('重庆') != -1 ? '销售计划反馈' : '预售许可反馈' }}</span>
 						</v-col>
-						<!-- 住建房管的交易类查询图标 -->
-						<!-- <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="showTransactionQuery"
-              @click="transactionQuerylist"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/worklist.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">查询1</span>
-            </v-col> -->
 						<v-col
 							:cols="cols"
 							align="center"
@@ -389,6 +372,7 @@ export default {
 		} else {
 			this.height = 150;
 		}
+		this.$emit('newpage',false)
 		//判断是否登录没有登录跳往登录页
 		if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
 			await this.$loading.show();
@@ -467,75 +451,10 @@ export default {
 		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 	},
 	async mounted() {
-		// if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
-		//   delete this.$route.params.firstlogin;
-		//   this.$confirm("是否需要查看您的房屋信息?", [
-		//     { text: "否" },
-		//     {
-		//       text: "是",
-		//       onPress: () => {
-		//         this.$router.push({
-		//           path:"/user/myhouses"
-		//         });
-		//       },
-		//     },
-		//   ]);
-		// }
-		// await this.getTempSelectList();
-		//每次登录弹出提示，是否需要切换体验师
-		// if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
-		//   if (sessionStorage["roles"] === undefined) {
-		//     sessionStorage["roles"] = true;
-		//     this.$confirm("您可以切换为体验用户,体验业务申请的功能", [
-		//       { text: "暂不需要" },
-		//       {
-		//         text: "好的,切换",
-		//         onPress: () => {
-		//           this.loginFn({
-		//             account: "exp123",
-		//             password: "123456",
-		//           });
-		//         },
-		//       },
-		//     ]);
-		//   }
-		// }
 	},
 	methods: {
 		seeHome(){
 			this.$router.push('/user/myhouses')
-		},
-		async test() {
-			// let token = this.$bit.storage.getItem("isToken");
-			// console.log(token);
-			// let url = "http://dzswj.shaanxi.chinatax.gov.cn:8002/app/redirect.do?FxAppId=6a996d4f6bf841908956da18640fa1c3&redirectUrl=http%3A%2F%2Fdzswj.shaanxi.chinatax.gov.cn%3A8002%2Fstatic%2Fpages%2Fsxgs%2Ffcjysb.html%3Fgdslxdm%3D1%26zwbz%3DY" + "&token=" + token;
-			// this.$bit.router.push('/goThreePage',{payUrl: url});
-			// window.bitPlugins.bitKyc({
-			//   grqch: "黄祖江",//姓名
-			//   zjhm: "510121199602046718"//身份证号
-			// }).then(res=>{
-			//   alert("res")
-			//   alert(JSON.stringify(res))
-			// }).catch(err=>{
-			//   alert("err")
-			//   alert(err)
-			//   // this.$message.error(res);
-			// })
-			// sc.share(
-			//   {
-			//     image: 'http://yth.bit-service.com:30780/ii-ui/common/QRCode?content=http%3A%2F%2Fyth.bit-service.com%3A30988%2Fdownload%2Fhtml%2Findex.html%3Fscheme_param%3Dbitscan%252Fvalidatecode%253Fywbh%253D2020090200001%2526ywxh%253D15911%2526autofill%253Djd_dyq',
-			//     title: 'title111',
-			//     content: 'content222',
-			//     shareUrl: 'http://yth.bit-service.com:30780/ii-ui/common/QRCode?content=http%3A%2F%2Fyth.bit-service.com%3A30988%2Fdownload%2Fhtml%2Findex.html%3Fscheme_param%3Dbitscan%252Fvalidatecode%253Fywbh%253D2020090200001%2526ywxh%253D15911%2526autofill%253Djd_dyq'
-			//   },
-			//   function(res) {
-			//     if (res.code === 0) {
-			//       // 成功
-			//     } else {
-			//       // 失败
-			//     }
-			//   }
-			// );
 		},
 		onFileSystemSuccess(fileSystem) {
 			let _this = this;

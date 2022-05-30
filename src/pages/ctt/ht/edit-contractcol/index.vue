@@ -155,6 +155,17 @@
 				}
                 //console.info("111111")
 			},
+			saveprintHt() {
+				let data = {}
+				data.ywbh = this.ywbh
+				data.wdlb = this.wdlb
+				data.htnr = { ...this.htnr }
+				//发送请求
+				saveContractColData(data).then((res) => {
+					this.isyl="true"
+				})
+			    //console.info("111111")
+			},
 			fanhuiHt() {
 				this.isyl="false"
 				//console.info("22222")

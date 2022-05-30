@@ -8,48 +8,44 @@
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
+                    <v-btn style='margin-left:5px'  color="primary" @click="searchFndata"><v-icon size="18">mdi-refresh</v-icon>
+                        <span style="line-height: 20px;">刷新</span>
+				    </v-btn>
                 </div>    
             </div>
         </div>
-        <div class="result-area" ref="resultRef">
-        <v-data-table
-            class="bit-table-2"
-            :headers="headers"
-            :items="listData"
-            hide-default-footer
-            fixed-header
-            disable-pagination
-            :height="resultRefH-1"
-            v-tablePullLoading:[listLoad]="pullLoadingFn"
-            disable-filtering
-            disable-sort
-            >
-            <template v-slot:item.cjsj="{ item }">
-                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
-            </template>
-            <template v-slot:item.btns="{item}">
-                <div style="text-align:right">
-                <v-btn v-if="item.hdmc!='申请'" @click="baingeng(item)"  class="ml-1 l0"  color="primary" >
-					房源委托变更
-                </v-btn>
-                <v-btn v-if="item.hdmc!='申请'"  @click='zhuxiaoshenqing(item)'  class="ml-1 l0"  color="primary" >
-                    房源委托注销
-                </v-btn>
-                <v-btn @click='detail(item)'  class="ml-1 l0"  color="primary" >
-                    详情
-                </v-btn>
-                </div>
-            </template>
-            <!-- 未获取到或匹配到数据 -->
-            <template v-slot:no-data>
-                <bit-empty tip=""></bit-empty>
-            </template>
-            <template v-slot:no-results>
-                <bit-empty tip=""></bit-empty>
-            </template>
-        </v-data-table>
-     
-       
+      
+        <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+            <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
+                <v-card-text class="py-0">
+                    <v-row>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务创建时间" v-model="item.cjsj2" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房源是否发布" v-model="item.fyfb2" disabled></bit-input>
+						</v-col>
+                    </v-row>
+                </v-card-text>
+                <v-card-actions class="d-flex justify-space-around">
+                    <v-btn  @click="fabu(item)" :disabled="item.hdmc=='申请'"   color="primary" >房源发布</v-btn>
+                    <v-btn  @click="biangeng(item)"   :disabled="item.hdmc=='申请'"  color="primary" >房源委托变更</v-btn>
+                    <v-btn  @click="zhuxiaoshenqing(item)"   :disabled="item.hdmc=='申请'" color="primary" >房源委托注销</v-btn>
+                    <v-btn  @click='detail(item)'      color="primary" >详情</v-btn>
+				</v-card-actions>
+            </v-card>
         </div>
 	    <div class='button-area'>
             <v-btn   @click='shenqingwt'   class="ml-1 l0"  color="primary" >
@@ -72,13 +68,14 @@
 			ywbh: "",
 			zt: 0,
 			listData: [],
-	        resultRefH:0,
+	       
 			headers:[
                 { text: '业务编号 ', align: 'center', value: 'ywbh' },
                 { text: '业务创建时间', align: 'center', value: 'cjsj' },
                 { text: '房屋坐落', align: 'center', value: 'zl' },
                 { text: '成交价格', align: 'center', value: 'cjjg' },
                 { text: '当前步骤', align: 'center', value: 'hdmc' },
+                { text: '房源是否发布', align: 'center', value: 'fyfb' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
           
@@ -97,11 +94,21 @@
 		async created() {
 		    this.searchFndata()
 		},
-        async mounted(){
-            this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
-            this.resultRefH = this.$refs.resultRef.offsetHeight
-        },
-		
+       
+		watch: {
+			listData: function () {
+			    this.listData.forEach(item=>{
+                    let sj  = this.$bit.bitDateFormat(item.cjsj)
+                    item.cjsj2 = (sj+'').substring(0,10)
+                    if(item.fyfb==true){
+                         item.fyfb2='是'
+                    }else{
+                         item.fyfb2='否'
+                    }
+                   
+                })
+			}
+		},
 		methods: {
             searchFndata(){
                 this.listData = []
@@ -151,7 +158,7 @@
                 this.listData = []
                 this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo}).then(res=>{
                     this.listData = res.rows
-                    console.log(this.listData)
+                    
                 })
 			},
             async fbshenqing(item){
@@ -225,7 +232,7 @@
 					
 				})
             },
-            async baingeng(item){
+            async biangeng(item){
                 this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
@@ -312,6 +319,33 @@
                     }
                 });
             },
+            async fabu(item){
+                	this.$loading.show()
+                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+				let data = {}
+				data.hd = {}
+				data.ywxh = '80033';
+                data.hd.ywxlxh =  '80032';
+              
+				data.ssywbh = item.ywbh
+				data.jd_gr  =  weituo.jd_gr.filter(item=>{
+					return item.qllb=='所有权'
+				})
+                data.jd_f  =  weituo.jd_f
+                data.jd_ql  =  weituo.jd_ql
+				data.zjjg   =    weituo.zjjg
+				data.zjr = weituo.zjr
+				this.$loading.show()
+				this.$api.saveData(data).then(async res=>{
+					//房源发布的梯户比例 上次交易 
+					let hunacundata = this.huancun()
+					hunacundata.forEach(data=>{data.ywbh = res})
+					this.$loading.show()
+					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
+					this.$loading.show()
+					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:80033}})
+				})
+            },
 		
       
 		
@@ -325,7 +359,7 @@
 <style lang="scss" scoped>
 .yewu-box{
     display: flex;
-    padding: 10px 10px;
+   
     flex-direction:column;
     height: 100%;
     box-sizing: border-box;
@@ -335,6 +369,9 @@
 	overflow: hidden;
 	overflow-y: scroll;
     padding-bottom:40px ;
+    height: calc(100% - 120px);
+    padding-left: 10px;
+    padding-right: 10px;
 }
 .table-div::-webkit-scrollbar {
   display: none;
@@ -347,6 +384,7 @@
     align-items: center;
     flex-wrap: nowrap;
     flex-direction: column;
+     box-shadow: 0 1px 10px 0px rgb(0 0 0 / 12%), 0 4px 5px 0 rgb(0 0 0 / 14%), 0 1px 10px 0 rgb(0 0 0 / 12%);
     .r {
         width: 80%;
         display: flex;
@@ -367,6 +405,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 1px 10px 0px rgb(0 0 0 / 12%), 0 4px 5px 0 rgb(0 0 0 / 14%), 0 1px 10px 0 rgb(0 0 0 / 12%);
+
 }
 .tijiaoanniu{
 	background:#1d87d1 !important;

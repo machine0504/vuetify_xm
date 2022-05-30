@@ -403,6 +403,11 @@ export default [
 		component: ( ) => import( '@/pages/cq_clf/fwmm_xq.vue' ),
 	},
 	{
+		path: '/fwmm_clf_bg',
+		name: 'fwmm_clf_bg',
+		component: ( ) => import( '@/pages/cq_clf/fwmm_clf_bg.vue' ),
+	},
+	{
 		path: '/third_login_cq_pc',
 		name: 'third-login-cq-pc',
 		component: ( ) => import( '@/pages/thirdLogin/third-login-cq-pc.vue' ),
@@ -417,5 +422,9 @@ export default [
 		name: 'detaile_tddj',
 		component: ( ) => import( '@/pages/tddj/detaile_tddj.vue' ),
 	},
-	
+	{
+		path: '/ycsksb',
+		name: 'ycsksb',
+		component: ( ) => import( '@/pages/pay/ycsksb.vue' ),
+	},
 ] 
