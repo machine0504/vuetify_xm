@@ -508,9 +508,9 @@ export default {
 
         await this.getYwdy()
         await this.initHT()
-        if(this.ywxh!=this.data.ywxh){
-            this.$router.replace(`/detail_clf_zijin?ywbh=${this.ywbh}&ywxh=${this.data.ywxh}`)
-        }
+        // if(this.ywxh!=this.data.ywxh){
+        //     this.$router.replace(`/detail_clf_zijin?ywbh=${this.ywbh}&ywxh=${this.data.ywxh}`)
+        // }
 
         this.getfujian()
         this.getDwListByDwlb()
