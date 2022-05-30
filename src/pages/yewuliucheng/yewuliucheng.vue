@@ -212,7 +212,7 @@
 	import qianziqianzhang from './qianzhang.js'
 	import jinchuzhang from './jinchuzhang.vue'
 	import fuhe from './fuhe.vue'
-	
+	import {http_no_response} from '@/common/http'
     
 	export default {
         name:'yewuliucheng',
@@ -502,6 +502,11 @@
 			},
 			//提交  
 			async tijiao(item) {
+				if(this.versionType.indexOf('邢台') != -1 && this.click_item.hdmc == '受理' && this.llywmc.indexOf("抵押") != -1 && this.llywmc.indexOf("新建") != -1){
+					//根据ywbh获取输出信息
+					let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=20&id=1252&ywbh=${item.ywbh}&mustupload=true`
+					http_no_response.post(pdfUrl)
+				}
 				//这里加一个预售许可受理步骤的特殊提交
 				if(this.ywxh==15782){
 					if(this.versionType.indexOf('邢台') != -1){
