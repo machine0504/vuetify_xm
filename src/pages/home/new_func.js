@@ -119,7 +119,6 @@ function menuAddClickFn(menu,shzt) {
         return objmenu
     }
 }
-
 //首页左上角 菜单归类
 function menuGroup(menu){
     //盐城资金监管协议半路上车
