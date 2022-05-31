@@ -774,6 +774,7 @@ export default {
             this.$loading.show()
             if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
                 let zjjg = await this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh})
+                 this.$loading.show()
                 await this.$api.queryhtpage({ ywbh:zjjg.zjjgYwbh})
             }
             this.$loading.show()
@@ -906,6 +907,7 @@ export default {
                                         hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
                                     }
                                     try{
+                                        this.$loading.show()
                                         await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
                                     }catch(e){
                                         this.$loading.hide()
@@ -932,6 +934,7 @@ export default {
                                     return false
                                 }
                                 if(this.needscan){
+                                    this.$loading.show()
                                     this.BeginnewQianZi(async ()=>{
                                         this.$loading.show()
                                         await this.statusChange('add')

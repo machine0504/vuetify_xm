@@ -242,9 +242,9 @@ export default {
       //这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
 			if(this.forceNoChange){
 				return false
-			}
-      
-      if (this.data.hd.type == 'revoke') {
+			}else if(this.data.hd.ywxlxhAbled==false){
+				return false;
+			}else if (this.data.hd.type == 'revoke') {
         return false;
       } else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
         return false;
