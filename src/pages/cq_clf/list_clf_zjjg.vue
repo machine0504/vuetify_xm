@@ -56,7 +56,7 @@
                     <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'   class="ml-1 l0"  color="primary" >
                       查看买卖合同
                     </v-btn>
-                    <v-btn @click="createzjjg(item)"   v-if='zt==1'  class="ml-1 l0"  color="primary" >
+                    <v-btn @click="getZJJG(item)"   v-if='zt==1'  class="ml-1 l0"  color="primary" >
                         发起资金监管
                     </v-btn>
                     <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'   class="ml-1 l0"  color="primary" >
@@ -125,7 +125,7 @@
                    
                     
                     <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'     color="primary" >查看买卖合同</v-btn>
-                    <v-btn @click="createzjjg(item)"   v-if='zt==1'   color="primary" >发起资金监管</v-btn>
+                    <v-btn @click="getZJJG(item)"   v-if='zt==1'   color="primary" >发起资金监管</v-btn>
                     <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'   color="primary" >详情</v-btn>
 
                     <v-btn   @click="xiangqing(item)" v-if='zt==2'    color="primary" >详情</v-btn>
@@ -207,12 +207,60 @@
 			</v-card>
 		</v-dialog>
 		
+        <v-dialog v-model="jianguan" max-width="99%">
+            <v-form ref="form_zjjg" lazy-validation>
+			<v-card >
+				<v-card-title class="headline">
+					请先填写监管信息
+				</v-card-title>
+				<v-card-text v-if='datainfo&&datainfo.zjjg&&datainfo.zjjg.jgxx'>
+					<v-row class="pa-0 ma-0">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select
+                                label="监管银行" 
+                                v-model="datainfo.zjjg.jgxx.dwxh"
+                                :items="jgyh"
+                                itemText="dwqch"
+                                itemValue="dwxh"
+                                :noDefault='true'
+                                @change="yhChange"
+                                :rules="formRules.NOEmpty"
+                            ></bit-select>
+                        </v-col>
+                        <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input
+                                auto-grow 
+                                uppercase
+                                label="监管金额" 
+                                suffix="元"
+                                v-model="datainfo.zjjg.jgxx.cjjg"
+                                @blur="jgpd"
+                                :rules="formRules.NOEmpty"
+                            ></bit-input>
+                        </v-col>
+                    </v-row>
+				</v-card-text>
+				<v-card-actions>
+					<!-- v-if="ywxh!=21418&&ywxh!=80039" -->
+					<v-spacer></v-spacer>
+					<v-btn  class='huituianniu'  color="#f54743" rounded
+					@click="jianguan=false;qzh=''">
+						取消
+					</v-btn>
+                    <v-btn  class='tijiaoanniu'  color="#f54743" rounded
+					@click="createzjjg">
+						确定
+					</v-btn>
+				</v-card-actions>
+			</v-card>
+            </v-form >
+		</v-dialog>
 	</div>
 </template>
 
 <script>
 	
-	
+	import { formRules } from '@/common/validate-rules.js';
     import qzhSearch from '@/components/qzhSearch/qzhSearch'
     import {http_no_response} from '@/common/http'
 	export default {
@@ -228,7 +276,7 @@
 			zt: 0,
 			
 			listData: [],
-          
+            formRules,
 			searchData:"",
 	        resultRefH:0,
 			headers:[
@@ -273,6 +321,8 @@
             jiesuan:false,
             jiaoyaoywbh:'',
             showLIstMore:false,
+            jianguan:false,
+            datainfo:null,
             }
 		},
         watch: {
@@ -286,6 +336,7 @@
 		},
 		async created() {
 		    this.searchFn()
+            this.jgyh =  await this.$api.getDwListByDwlb({dwlb:'监管银行'})
 		},
         async mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
@@ -507,36 +558,7 @@
                     }
                 })
             },
-            //创建资金监管业务
-            async createzjjg(item){
-                this.$loading.show()
-                let data =  await this.$api.queryDetailData({ ywbh: item.ywbh })
-                let ywdata = {
-                    hd:{}
-                }
-                ywdata.ywxh = '18655'
-                ywdata.hd.ywxlxh = '18651'
-                ywdata.glywbh = item.ywbh
-                ywdata.jd_gr = data.jd_gr
-                ywdata.jd_ql = data.jd_ql
-                ywdata.yd_f =  data.yd_f
-                ywdata.yd_gr = data.yd_gr
-                ywdata.yd_ql = data.yd_ql
-                ywdata.zjr =  data.zjr
-                ywdata.zjjg =  data.zjjg
-                //  2022年04月29日  变更业务因为没有在zjjg节点最外层回显cjjg 与 dwxh  后端又需要这个字段数据所以单独组装保存
-                try{
-                    ywdata.zjjg.cjjg =  ywdata.zjjg.jgxx.cjjg
-                    ywdata.zjjg.dwxh =  ywdata.zjjg.jgxx.dwxh
-                }catch(e){
-
-                }
-          
-                this.$api.saveData(ywdata).then(res=>{
-                    this.$bit.biangengguanxi(res,'存量房资金监管')
-                    this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});
-                })
-            },
+            
             //查看详情
             xiangqing(item){
                 this.$router.push({path:'detail_clf_zijin',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
@@ -552,8 +574,71 @@
                     this.zt =1
                 }
             },
-
-           
+         
+            async getZJJG(item){
+                this.$loading.show()
+                this.datainfo  =  {
+                    hd:{}
+                }
+                let data = await this.$api.queryDetailData({ ywbh: item.ywbh })
+                this.datainfo.ywxh = '18655'
+                this.datainfo.optUserID = this.grInfo.grxh
+                this.datainfo.hd.ywxlxh = '18651'
+                this.datainfo.glywbh = item.ywbh
+                this.datainfo.jd_gr = data.jd_gr
+                this.datainfo.jd_ql = data.jd_ql
+                this.datainfo.yd_f =  data.yd_f
+                this.datainfo.yd_gr = data.yd_gr
+                this.datainfo.yd_ql = data.yd_ql
+                this.datainfo.zjr =  data.zjr
+                this.datainfo.zjjg =  data.zjjg
+                this.datainfo.zjjg = {
+                    jgxx:{}
+                }
+                this.$loading.hide()
+                this.jianguan = true
+            },
+            yhChange(e){
+                if(e){
+                    this.jgyh.forEach(val=>{
+                        if(val.dwxh==e){
+                            this.required = true;
+                            this.datainfo.zjjg.jgxx.dwxh=val.dwxh;
+                            this.datainfo.zjjg.jgxx.dwqch=val.dwqch;
+                        }
+                    })
+                }else{
+                    this.datainfo.zjjg.jgxx = {};
+                    this.datainfo.zjjg.ydzhxx = {};
+                    this.datainfo.zjjg.jdzhxx = {};
+                }
+            },
+            jgpd(){
+                if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
+                    this.$confirm('监管金额不能大于成交价格!',[
+                        {
+                            text:'知道了',
+                            onPress:()=>{
+                                this.datainfo.zjjg.jgxx.cjjg=''
+                            }
+                        }
+                    ])
+                } 
+            },
+            //创建资金监管业务
+            async createzjjg(){
+                if(this.$refs.form_zjjg.validate()){
+                    this.$loading.show()
+                    this.$http.post('/v2/business/create/sub',this.datainfo).then(res=>{
+                        this.$bit.biangengguanxi(res,'存量房资金监管')
+                        this.$loading.show()
+                        this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});
+                    })
+                }else{
+                    this.$message.error('请先填写监管信息')
+                }
+               
+            },
 		
 		    goYSFAPdfViewFn(item){
                 let url =''

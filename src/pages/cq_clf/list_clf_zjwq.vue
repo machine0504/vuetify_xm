@@ -448,7 +448,7 @@
             },
             async wqbiangeng(item){
                 let res =  await this.$http.post('/query/have/mortgage',[item.ywbh])
-                let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
+                let validate = await this.$bit.cqvalidateHouse(4,'',item.ywbh)
                 if(res.haveMortgage!=true&&validate.isPass){
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
                     let data = {}

@@ -281,6 +281,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	},{
+		path: '/list_f',
+		name: 'list_f',
+		component: () => import('@/pages/list/list_f'),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/list_xf',
 		name: 'list_xf',

@@ -4180,25 +4180,29 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 let dqArr = ['重庆','北海','体验区'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){
-		 		 Vue.prototype.$loading.hide( )
-		 		 //查询是否创建了资金监管业务
-		 		 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
-					 if(res.zjjgYwbh&&res.zjjgXnzzh){
-						 //已创建
-						 resolve()
-					 }else{
-						 //未创建 保存预存数据到资金监管业务当中去
-						let hd  = {
-							clfzjjgYhkhJdLianHangHao:modulesData.hd.clfzjjgYhkhJdLianHangHao ,
-							clfzjjgYhkhYdLianHangHao: modulesData.hd.clfzjjgYhkhYdLianHangHao ,
-							clfzjjgYhkhJdZjhm: tmodulesData.hd.clfzjjgYhkhJdZjhm ,
-							clfzjjgYhkhYdZjhm: modulesData.hd.clfzjjgYhkhYdZjhm ,
-						}
-						Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh,hd:{...hd}},{ bitload: false }).then(async res1=>{
-						resolve()
-						})
-					 }
-		 		 })
+				 if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwqch||modulesData.zjjg.jgxx.cjjg)){
+					 //查询是否创建了资金监管业务
+					 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
+					 					 if(res.zjjgYwbh&&res.zjjgXnzzh){
+					 						 //已创建
+					 						 resolve()
+					 					 }else{
+					 						 //未创建 保存预存数据到资金监管业务当中去
+					 						let hd  = {
+					 							clfzjjgYhkhJdLianHangHao:modulesData.hd.clfzjjgYhkhJdLianHangHao ,
+					 							clfzjjgYhkhYdLianHangHao: modulesData.hd.clfzjjgYhkhYdLianHangHao ,
+					 							clfzjjgYhkhJdZjhm: modulesData.hd.clfzjjgYhkhJdZjhm ,
+					 							clfzjjgYhkhYdZjhm: modulesData.hd.clfzjjgYhkhYdZjhm ,
+					 						}
+					 						Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh,hd:{...hd}},{ bitload: false }).then(async res1=>{
+					 							resolve()
+					 						})
+					 					 }
+					 })
+				 }else{
+					 resolve();
+				 }
+		 		 
 		 }else{
 		 		 resolve();
 		 }
