@@ -3370,7 +3370,7 @@ const canEditFn = ( data, confirm, ywdy ) => {
 			}
 		}
 		if ( ywdy.hddy.hdczqllb == '抵押权' ) {
-			if ( confirm.isJDXgr == '是' && confirm.jd_xgrsfty != '同意' && confirm.jd_qlrsfty != '同意' ) {
+			if ( ((confirm.isYDXgr == '是'&&confirm.has_jd_xgr=='否')||confirm.isJDXgr == '是') && confirm.jd_xgrsfty != '同意' && confirm.jd_qlrsfty != '同意' ) {
 				canEditBoolean = true;
 			}
 		}
