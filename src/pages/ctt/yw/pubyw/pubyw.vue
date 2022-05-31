@@ -300,11 +300,6 @@
 				this.$refs.form.validate();
 				// console.log("yjnr",!!this.yjnr);
 				if (this.valid) {
-					if(this.click_item.hdwzh == '首活动' && this.versionType.indexOf('邢台') != -1 && this.llywmc.indexOf("抵押") != -1 && this.llywmc.indexOf("新建") != -1){
-						//根据ywbh获取输出信息
-						let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=20&id=1252&ywbh=${item.ywbh}&mustupload=true`
-						http_no_response.post(pdfUrl)
-					}
 					if(this.versionType.indexOf('盐城') > -1){
 						if(this.llywmc.indexOf('预售许可') > -1){
 							if(this.click_item.hdwzh == '首活动'){
@@ -327,7 +322,6 @@
 					}else{
 						this.tiTiaoData(item);
 					}
-					
 				} else {
 					this.$message.error(this.$CT.ERR_NULL_SPYJ);
 				}
@@ -337,7 +331,27 @@
 					this.$message.success(this.$CT.OPER_SUCCESS);
 					this.dialog = false;
 					this.doFresh();
+					this.ywPdfPushTrigger(item);
 				});
+			},
+			//根据ywbh获取输出信息
+			ywPdfPushTrigger(item) {
+				if(this.versionType.indexOf('邢台') != -1 && item.hdwzh == '首活动' ){
+					//根据ywbh获取输出信息
+					this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh }).then(res => {
+						let processHtData = res;
+						if(processHtData.length>0){
+							for(let i = 0; processHtData.length > i; i++) {
+								for (let j = 0; processHtData[i].wj.length > j; j++) {
+									if(processHtData[i].wj[j].mc=='抵押交易确认书'){
+										let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=20&id=1252&ywbh=${item.ywbh}&mustupload=true`;
+										http_no_response.post(pdfUrl);
+									}
+								}
+							}
+						}
+					});
+				}
 			},
 			//回退
 			huitui(item) {
