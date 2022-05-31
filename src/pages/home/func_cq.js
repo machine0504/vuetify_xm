@@ -932,7 +932,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name=='存量房资金监管-结算一审'){
+            if(v.name=='存量房资金监管-结算初核'){
                 db_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('结算初核')!=-1){
                         db_arr[0].data[k]=v
@@ -943,7 +943,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name=='存量房资金监管-结算二审'){
+            if(v.name=='存量房资金监管-结算复核'){
                 db_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('结算复核')!=-1){
                         db_arr[0].data[k]=v
@@ -1008,7 +1008,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name=='存量房资金监管-结算一审'){
+            if(v.name=='存量房资金监管-结算初核'){
                 bz_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('结算初核')!=-1){
                         bz_arr[0].data[k]=v
@@ -1019,7 +1019,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name=='存量房资金监管-结算二审'){
+            if(v.name=='存量房资金监管-结算复核'){
                 bz_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('结算复核')!=-1){
                         bz_arr[0].data[k]=v
