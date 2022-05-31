@@ -255,7 +255,7 @@
         <v-card-title>
           <span class="text-h5">放弃资金监管-风险提示</span>
         </v-card-title>
-        <v-card-text>
+        <v-card-text v-if="versionType.indexOf('重庆')<0">
           <p style="text-indent:28px">房屋交易、资金监管的常规程序是：买方将足额交易资金存入监管账户→交易双方办理过户登记→转移登记完成→交易保证机构向卖方划付房款。</p>
 		  <p style="text-indent:28px">若交易双方不按照常规程序进行过户交易和资金划付，将自行承担以下风险责任：</p>
 		  <p style="text-indent:28px">（一）先过户再存入交易资金：若交易双方先办理产权过户再存入交易资金，有可能导致卖方无法收取房款；所产生的法律责任和纠纷由交易双方自行承担。</p>
@@ -264,6 +264,13 @@
 		  <p style="text-indent:28px">（四）签订“阴阳合同”：交易双方若以签订“阴阳合同”的方式，将与实际成交价不符的买卖合同进行网签备案登记，卖方或买方可能会以备案登记的合同价格作为交易价格主张权利，因此可能导致卖方无法收取实际成交价的售房尾款、或卖方要求买方支付高于实际成交价的房款。由此所产生的法律责任和纠纷由交易双方自行承担。</p>
 		  <p v-if="versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1" style="text-indent:28px;color: red;">（五）为了您的资金安全，请进行资金监管。主动放弃资金监管，产生的资金纠纷，需要自行承担，并且按要求填写交易资金免监管承诺书。</p>
 		</v-card-text>
+		<v-card-text v-else>
+          <p style="text-indent:28px">您签订的《存量房买卖合同》（合同编号：XXX）选择放弃存量房交易资金监管服务，可能面临如下风险：</p>
+		  <p style="text-indent:28px">（一）买方风险：买方直接支付定金、购房款给卖方，可能出现卖方终止交易或不具备办理产权转移条件，导致买方购房款难以追回，权益无法保障。</p>
+		  <p style="text-indent:28px">（二）卖方风险：卖方在未收到全部房款时，即与买方办理产权转移，可能出现卖方无法收到剩余房款的风险，权益无法保障。</p>
+		</v-card-text>
+
+		
 		<div class="wrap_btn">
 			<template v-if="!zjtg_jd_agree">
 				<div class="wrap_refuse">
