@@ -118,7 +118,7 @@
                    
                     <v-btn v-if='zt==0'   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
                     <v-btn v-if='zt==0'   :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >申请变更</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" :disabled="item.hdmc=='申请'" @click="tuikuan(item)"     color="primary" >申请退款</v-btn>
+                    <v-btn @click="tuikuan(item)"     color="primary" >申请退款</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  @click="liushui(item)" :disabled="item.hdmc=='申请'"    color="primary" >银行流水</v-btn>
                     <v-btn v-if="zt==0" @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >发起结算</v-btn>
                     <v-btn @click='xiangqing(item)' v-if='zt==0'    color="primary" >查看详情</v-btn>
@@ -487,8 +487,9 @@
                 this.$loading.show()
                 let tk = {
                     ywxh:'800150',
-                    hd:{ywxlxh:' '}
+                    hd:{ywxlxh:'800140',clfzjjgtkcjjg:'',}
                 }
+                tk.hd.clfzjjgtkcjjg = item.zzhye -  item.jgzjzje 
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
                 tk.jd_gr = zjjg.jd_gr
                 tk.jd_ql =zjjg.jd_ql

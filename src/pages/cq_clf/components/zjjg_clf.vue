@@ -39,11 +39,24 @@
                                             :required="required"
                                             auto-grow 
                                             uppercase
+											v-if="ywdy.hddy.sjywmc.indexOf('更内容')<0"
                                             label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
                                             :rules="required?formRules.NOEmpty:[]"
                                             @blur="jgpd"
+                                        ></bit-input>
+										<bit-input
+                                            :disabled="!caneditinfo"
+                                            :required="required"
+                                            auto-grow 
+                                            uppercase
+											v-if="ywdy.hddy.sjywmc.indexOf('更内容')>=0"
+                                            label="监管金额" 
+                                            suffix="元"
+                                            v-model="datainfo.zjjg.jgxx.cjjg"
+                                            :rules="required?formRules.NOEmpty:[]"
+                                            @blur="jgpd2"
                                         ></bit-input>
 									</v-col>
 									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -370,6 +383,10 @@ export default {
 			type: Boolean,
 			default: true
 		},
+		sscjjg:{
+			type: [String, Number],
+			default: ''
+		}
 	},
 	watch:{
 		datainfo:function(){
@@ -669,7 +686,7 @@ export default {
 				}
 			}else{
 				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
-					this.$confirm('监管金额不能大于成交价格!',[
+					this.$confirm('监管金额不能小于买卖业务的监管!',[
 						{
 							text:'知道了',
 							onPress:()=>{
@@ -678,6 +695,29 @@ export default {
 						}
 					])
 				}
+			}
+		},
+		jgpd2(){
+			if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
+				this.$confirm('监管金额不能大于成交价格!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							this.datainfo.zjjg.jgxx.cjjg=''
+						}
+					}
+				])
+			}
+			console.log(Number(this.sscjjg))
+			if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sscjjg)){
+				this.$confirm('变更监管金额不能小于买卖业务监管金额!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							this.datainfo.zjjg.jgxx.cjjg=Number(this.sscjjg)
+						}
+					}
+				])
 			}
 		},
 		//获取资金监管银行

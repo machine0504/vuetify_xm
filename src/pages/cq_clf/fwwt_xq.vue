@@ -444,14 +444,14 @@ export default {
                                 this.btnType.btns.push({str: `开始电子签字`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
                                     this.BeginnewQianZi(()=>{
-                                        this.$router.push({path:"/qianziiframe"})
+                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                                     })
                                 }})
                             }
                             if(this.QianZiZhuangTai.status=='1'){
                                 this.btnType.btns.push({str: `前往电子签字`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
-                                    this.$router.push({path:"/qianziiframe"})
+                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                                 }})
                             }
                             if(this.QianZiZhuangTai.status=='2'){

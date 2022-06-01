@@ -215,20 +215,23 @@ export default {
                             if(this.qianZhangObj.status!='2'){
                                 this.btnType.btns.push({color: '#808080',str: `等待经纪企业签章完成`,})
                             }else {
-                                this.btnType.btns.push({
-                                    color: '#1976d2',str: `前往电子签字页面`,
-                                    fn:()=>{
-                                        this.$loading.show()
-                                        if(this.qzIsBegin.isExist){
-                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
-                                        }else{
+                                if(this.QianZiZhuangTai.status==0||this.QianZiZhuangTai.status==1){
+                                    this.btnType.btns.push({
+                                        color: '#1976d2',str: `前往电子签字页面`,
+                                        fn:()=>{
                                             this.$loading.show()
-                                            this.BeginnewQianZi(()=>{
+                                            if(this.QianZiZhuangTai.status==1){
                                                 this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
-                                            })
+                                            }else{
+                                                this.$loading.show()
+                                                this.BeginnewQianZi(()=>{
+                                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                                                })
+                                            }
                                         }
-                                    }
-                                })
+                                    })
+                                }
+                                
                             }
                         }else if(this.grInfo.dqdwlb=='经纪企业'){
                             if(this.qianZhangObj.status=='0'){

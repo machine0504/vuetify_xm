@@ -187,7 +187,7 @@ export default {
 									if(this.isTongLing){
 									this.dialog_xiazai = true
 									}else{
-                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
+										this.routerPush(item)
 									}
 									
 								}else{
@@ -211,7 +211,7 @@ export default {
 										
 									this.dialog_xiazai = true
 									}else{
-                                        this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
+                                        this.routerPush(item)
 									}
 								}else{
 									this.$message.success('该业务已被其他签章管理员受理')
@@ -233,7 +233,7 @@ export default {
 											this.dialog_xiazai = true
 										
 										}else{
-											this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
+											this.routerPush(item)
 										}
 									}else{
 										this.$message.success('该业务已被其他签章管理员受理')
@@ -255,7 +255,13 @@ export default {
 			document.execCommand("Copy"); // 执行浏览器复制命令
 			this.$message.success("链接复制成功!");
 		},
-
+		routerPush(item){
+			if(item.sjywmc.indexOf('房源委托')>=0){
+                this.$router.push(`/qianziiframe?yjnr='房源委托'&ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
+			}else{
+               this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
+			}
+		},
 	}
 };
 </script>
