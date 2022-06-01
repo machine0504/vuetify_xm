@@ -774,7 +774,7 @@ export default {
             this.$loading.show()
             if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
                 let zjjg = await this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh})
-                 this.$loading.show()
+                this.$loading.show()
                 await this.$api.queryhtpage({ ywbh:zjjg.zjjgYwbh})
             }
             this.$loading.show()

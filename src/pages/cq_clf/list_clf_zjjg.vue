@@ -487,7 +487,7 @@
                 this.$loading.show()
                 let tk = {
                     ywxh:'800150',
-                    hd:{ywxlxh:'800140'}
+                    hd:{ywxlxh:' '}
                 }
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
                 tk.jd_gr = zjjg.jd_gr

@@ -192,7 +192,7 @@
                     <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="xiangguanfujian"></up-load>
                 </v-tab-item>
             </template>
-            
+
 		</v-tabs>
 
 		<!-- 按钮 -->

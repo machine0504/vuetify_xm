@@ -2,6 +2,7 @@ export default{
     data(){
         return {
             qianZhangObj:{},
+            QianZiZhuangTai:{},
             qzIsBegin:{},
             //电子签章签字的判断
             needscan:this.$bit.isScanBegin(),
@@ -65,5 +66,31 @@ export default{
                 callback()
             }   
         },
+        //先签字后签章的流程
+        async QianZiQianZhang(callback){
+            let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
+                                       this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
+            if(resArr[0].isExist&&resArr[1].type=='fail'){
+                if(resArr[0].signData.isFinish){ 
+                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                    await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+                }
+            }
+			this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+            if(this.QianZiZhuangTai.status=='2'){
+				let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+                let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+                if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+                    if(qianzhang.signData.isFinish){ 
+                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                    await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+                    }
+                }
+                this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			}
+            if(callback){
+                callback()
+            }
+        }
     },
 }
