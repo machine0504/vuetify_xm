@@ -331,13 +331,13 @@ function customMenuAddGroup(menu){
         arr.push(v.fzmc)
     })
     if(arr.indexOf('商品房业务办理')==-1){
-        objArr.push({children:[],fzmc:'商品房业务办理'})
+        objArr.push({children:[],fzmc:'商品房业务办理',zssxh:0})
     }
     if(arr.indexOf('存量房业务办理')==-1){
-        objArr.push({children:[],fzmc:'存量房业务办理'})
+        objArr.push({children:[],fzmc:'存量房业务办理',zssxh:99998})
     }
     if(arr.indexOf('综合事项查询')==-1){
-        objArr.push({children:[],fzmc:'综合事项查询'})
+        objArr.push({children:[],fzmc:'综合事项查询',zssxh:99999})
     }
     let allArr=objArr
     if(allArr.length>0){
@@ -361,6 +361,11 @@ function customMenuAddGroup(menu){
                     menu[i].children.push(tlfypj)
                 }
             }
+            else if(v.fzmc=='预售许可业务办理'){
+                if((grInfo.dqdwlb == '开发企业'||(grInfo.dqdwlb == '住建/房管'&&window.baseConfig.versionType.indexOf('邢台') != -1)) && window.baseConfig.versionType.indexOf('重庆') == -1){
+                    menu[i].children.push(ysxkfk)
+                }
+            }
             else if(v.fzmc=='综合事项查询'){
                 menu[i].children.push(grbjcx)
                 if(window.baseConfig.versionType.indexOf('盐城') != -1 && Vue.prototype.$bit.deviceType == 'Mobile' && grInfo.dqdwlb === '有房家庭'){
@@ -374,9 +379,6 @@ function customMenuAddGroup(menu){
                 }
                 if(grInfo.dqdwlb.indexOf('住建/房管') == -1){
                     menu[i].children.push(grsfk)
-                }
-                if((grInfo.dqdwlb == '开发企业'||(grInfo.dqdwlb == '住建/房管'&&window.baseConfig.versionType.indexOf('邢台') != -1)) && window.baseConfig.versionType.indexOf('重庆') == -1){
-                    menu[i].children.push(ysxkfk)
                 }
                 if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
                     menu[i].children.push(apitest)
@@ -392,6 +394,7 @@ function customMenuAddGroup(menu){
         }
     })
     menu=spliceArr
+    menu=menusArraySort(menu,'zssxh')
     return menu
 }
 //处理自定义菜单添加逻辑
@@ -421,6 +424,13 @@ function dealCustomMenu(name){
             return name
         }
     }
+}
+function menusArraySort(array,key){
+    return array.sort((a,b)=>{
+        var x=a[key]
+        var y=b[key]
+        return ((x<y)?-1:((x>y)?1:0))
+      })
 }
 //菜单展示自动补全白色背景
 function menuAddBlackBg(menu){
