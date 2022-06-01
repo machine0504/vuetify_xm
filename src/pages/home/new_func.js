@@ -344,8 +344,13 @@ function customMenuAddGroup(menu){
         allArr.forEach((v,i)=>{
             if(v.fzmc=='商品房业务办理'){
                 if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') == -1){
-                    menu[i].children.push(jfjfz_qk)
-                    menu[i].children.push(jfjfz_dk)
+                    if(window.baseConfig.versionType.indexOf('盐城') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='资规局')){
+                        menu[i].children.push(jfjfz_qk)
+                        menu[i].children.push(jfjfz_dk)
+                    }else{
+                        menu[i].children.push(jfjfz_qk)
+                        menu[i].children.push(jfjfz_dk)
+                    }
                 }
                 if(window.baseConfig.versionType.indexOf('连云港') != -1&&grInfo.dqdwlb=='有房家庭'){
                     menu[i].children.push(lygcqaz)
@@ -395,14 +400,24 @@ function dealCustomMenu(name){
         if(window.baseConfig.versionType.indexOf('铜陵') != -1){
             name='新购商品房办证(已预告)'
             return name
-        }else{
+        }
+        else if(window.baseConfig.versionType.indexOf('盐城') != -1){
+            name='商品房办证(转移登记)'
+            return name
+        }
+        else{
             return name
         }
     }else if(name=='交房即发证(贷款)'){
         if(window.baseConfig.versionType.indexOf('铜陵') != -1){
             name='预购商品房预告预抵转商品房所有权抵押权登记'
             return name
-        }else{
+        }
+        else if(window.baseConfig.versionType.indexOf('盐城') != -1){
+            name='商品房办证(转移+抵押)'
+            return name
+        }
+        else{
             return name
         }
     }

@@ -4,7 +4,9 @@
       <v-btn color="success" small @click="addDialog = true">新增分组</v-btn>
     </div>
     <v-card class="mx-auto" v-if="groupList.length > 0">
-      <v-card-title class="text-h2">菜单分组名称+菜单分组展示顺序号</v-card-title>
+      <v-card-title class="text-h2"
+        >菜单分组名称+菜单分组展示顺序号</v-card-title
+      >
       <v-list flat>
         <v-list-item-group v-model="model" color="#6595f4">
           <v-list-item v-for="(item, i) in groupList" :key="i">
@@ -139,7 +141,7 @@ export default {
       valid: true,
       fzmc: '',
       fzzssxh: '',
-      fzxh:'',
+      fzxh: '',
       rules: [(v) => !!v || '不能为空'],
     }
   },
@@ -151,15 +153,23 @@ export default {
     async getGroupList() {
       await this.$http.post('/ywdyfz/getList', {}).then((res) => {
         console.log(res)
-        this.groupList = res
+        this.groupList = this.arraySort(res,'zssxh')       
+      })
+    },
+    /*自定义排序方法*/
+    arraySort(array,key) {
+      return array.sort((a,b)=>{
+        var x=a[key]
+        var y=b[key]
+        return ((x<y)?-1:((x>y)?1:0))
       })
     },
     /*打开编辑对话框*/
-    openEditDialog(fzmc, zssxh, xh){
-        this.editDialog=true
-        this.fzmc=fzmc
-        this.fzzssxh=zssxh
-        this.fzxh=xh
+    openEditDialog(fzmc, zssxh, xh) {
+      this.editDialog = true
+      this.fzmc = fzmc
+      this.fzzssxh = zssxh
+      this.fzxh = xh
     },
     /*添加分组*/
     async addGroup() {
@@ -184,10 +194,10 @@ export default {
           xh: this.fzxh,
         })
         .then(async (res) => {
-          this.fzmc=''
-          this.fzzssxh=''
-          this.fzxh=''
-          this.editDialog=false
+          this.fzmc = ''
+          this.fzzssxh = ''
+          this.fzxh = ''
+          this.editDialog = false
           await this.getGroupList()
         })
     },
@@ -203,11 +213,11 @@ export default {
     },
     /*跳转设置菜单界面*/
     selectMenu(hdfzxh) {
-        this.$router.push(`/user/selectmenu?hdfzxh=${hdfzxh}`)
+      this.$router.push(`/user/selectmenu?hdfzxh=${hdfzxh}`)
     },
-        /*跳转定义菜单界面*/
+    /*跳转定义菜单界面*/
     editMenu(hdfzxh) {
-        this.$router.push(`/user/editMenu?hdfzxh=${hdfzxh}`)
+      this.$router.push(`/user/editMenu?hdfzxh=${hdfzxh}`)
     },
   },
 }

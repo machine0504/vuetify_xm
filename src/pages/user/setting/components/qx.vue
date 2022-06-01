@@ -366,11 +366,15 @@ export default {
         xtmc:this.xtmcVal,
         dwxh:this.search_dwxh
       }).then(res=>{
+        if(res){
           res = res.filter((item) => {
             let list = this.items.map((v) => v.id);
             return !list.includes(item);
           });
           this.itemKey = [...new Set(res)];
+        }else{
+          this.itemKey=[]
+        }
       })
     },
     //选择系统名称
