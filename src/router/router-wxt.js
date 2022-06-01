@@ -721,6 +721,12 @@ export default [
 		name: 'login_log',
 		component: () => import('@/pages/log/login_log')
 	},
+	// 2022-06-01 新增平台操作日志查看界面
+	{
+		path: '/ptcz_log',
+		name: 'ptcz_log',
+		component: () => import('@/pages/log/ptcz_log')
+	},
 	// 2022-4-20 新增收缴证件查看界面
 	{
 		path: '/certificate_collection',
