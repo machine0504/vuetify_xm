@@ -17,7 +17,7 @@
 							<div >
 								<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
 								<template v-if="zjlbData && zjlbData.length>0" >
-									<up-load :ywbh="yw_obj.ywbh" :zjlbData="zjlbData" :refreshOrupload='false'></up-load>
+									<up-load :ywbh="yw_obj.ywbh" :uploadAble="uploadEdit" :zjlbData="zjlbData" :refreshOrupload='false'></up-load>
 								</template>
 							</div>
 						</v-card>
@@ -58,6 +58,8 @@
 			panel: 0,
 			//form表单校验结果
 			valid: true,
+			//上传图片是否可编辑
+			uploadEdit:true,
 			is_success: true,//默认不可编辑,不保存
 			is_show_btn: false,
 			is_btn_zx: false,
@@ -78,6 +80,7 @@
 				flag:false
 			},
 			handle:"",
+			grInfo:JSON.parse(localStorage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			filelist:[],
 			fujianshowbox:false,
@@ -265,14 +268,22 @@
 				Vue.prototype.if_entered_detail = true;
 				if(this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
 					if(this.ywxh == 7643){
-						this.is_success = false
-						this.is_show_btn=true
+						if(this.versionType.indexOf('重庆') !== -1 && this.grInfo.dwinfo.dwlb== "住建/房管"){
+							this.is_success = true
+							this.is_show_btn=false
+							this.uploadEdit=false
+						}else{
+							this.is_success = false
+							this.is_show_btn=true
+							this.uploadEdit=true
+						}
 					}else if(this.ywxh == 7653){
 						this.isAdd = false
 					}
 				}else if(this.ywxh == 7653){//注销first
 					this.is_btn_zx=true
 					this.isAdd = false
+					this.uploadEdit=false
 				}else if(this.ywxh == 7643 && !this.paramObj.type){//新建first
 					this.is_success = false
 					this.is_show_btn = true
@@ -299,6 +310,7 @@
 					this.is_success = true
 					this.is_show_btn = false
 					this.is_btn_zx = false
+					this.uploadEdit=false
 				}
 			},
 
