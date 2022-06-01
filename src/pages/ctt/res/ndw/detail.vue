@@ -122,11 +122,17 @@
 			async getZjlbFn(ywbh) {
 				await this.$loading.show();
 				await this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
-						this.zjlbData = res.total;
-						this.filelist = JSON.parse(JSON.stringify(res.total))
+						if(this.versionType.indexOf('重庆') != -1){
+							this.zjlbData = res.total;
+							this.filelist = JSON.parse(JSON.stringify(res.total))
+							this.fileSort()
+							this.dwChangeFile( this.bussinfoItems[0].dwlb)
+						}else{
+							this.zjlbData = res.total.filter(item=>{
+								return item.wjmc!='电子签名'
+							})
+						}
 						this.$loading.hide();
-						this.fileSort()
-						this.dwChangeFile( this.bussinfoItems[0].dwlb)
 						this.$forceUpdate();
 					}).catch(async err => {
 						this.$loading.hide();
@@ -182,7 +188,7 @@
 					this.$forceUpdate();
 				}
 			    else{
-                    this.zjlbData = this.zjlbData.filter(item=>{
+					this.zjlbData = this.zjlbData.filter(item=>{
 						return item.wjmc!='《房地产开发资质等级证书》'&& item.wjmc!='经纪机构备案证明'
 					})
 					console.log(this.zjlbData)
