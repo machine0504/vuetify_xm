@@ -658,6 +658,16 @@ function setting(dwlb, typeArray) {
             }
         }
     }
+    else if(window.baseConfig.versionType.indexOf('延安') !== -1){
+        typeArray.forEach((v,i) => {
+            if (v.name.indexOf('期房买卖抵') !== -1) {
+                v.name = '预告登记预抵押'
+            }
+            else if (v.name.indexOf('期房买卖') !== -1) {
+                v.name = '预告登记'
+            }
+        })
+    }
     return typeArray
 }
 //盐城菜单名称排序 20211102
