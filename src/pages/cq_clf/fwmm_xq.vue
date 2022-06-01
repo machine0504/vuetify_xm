@@ -31,7 +31,7 @@
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
-                <bit-title v-if='this.qzIsBegin&&this.qzIsBegin.isExist'  :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'"></bit-title>
+                <bit-title v-if='this.QianZiZhuangTai&&this.QianZiZhuangTai.status'  :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'"></bit-title>
                 <bit-title v-else :title="'上传相关资料(当前步骤:4/总步骤:5)'"></bit-title>
 				<template v-if="ywdy.hddy.llywmc.indexOf('存量房转移') != -1&&versionType.indexOf('连云港')!=-1">
 					<div class="pa-2 paddingbox">
@@ -165,11 +165,13 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import upLoad from '@/components/uploads/zjdata';
 import gh2 from '@/components/modules/gh2.vue';
+import cq_qianzimixin from './cq_qianzimixin.js'
 export default {
     name:'fwmm_xq',
     components:{
         btn,clf_jd_xx,zjjg_clf,htwh,htyl,htcol,upLoad,people_info,house_info,gh2
     },
+    mixins: [cq_qianzimixin],
     provide() {
         return {
         clfthis: this
@@ -254,9 +256,9 @@ export default {
       
     },
     watch:{
-        qzIsBegin:{
+        QianZiZhuangTai:{
             handler: function (newval, oldVal) {
-                if(this.qzIsBegin.isExist){
+                if(this.QianZiZhuangTai.status!=0){
                     this.isEdit = false
                 }else {
                     try{
@@ -319,7 +321,7 @@ export default {
             nohtyl:[],
             //电子签章签字的判断
             needscan:this.$bit.isScanBegin(),
-            qzIsBegin:{},
+            
             qianziobj:{},
             statusObj:{},
             fileList:[],
@@ -408,7 +410,7 @@ export default {
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 //业务发起人的按钮
                 if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
-                    if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&!this.qzIsBegin.isExist){
+                    if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.QianZiZhuangTai.status==0){
                         this.btnType.btns.push({str: `保存`,color: '#1976d2',
                             fn:()=>{
                                 this.$loading.show()
@@ -430,16 +432,16 @@ export default {
                                 }
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
-                                    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh,dqwqlb:'所有权',ydjd:'已登',sfkbj:'0'})
-                                    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-                                    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
-                                    this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
-                                    this.btnTypeFn()
+                                    this.$loading.show()
+                                    this.BeginnewQianZiMMZJJG(()=>{
+                                        this.btnTypeFn()
+                                    })
+                                    
                                 })
                             }
                         })
                     }
-                    else if(!this.qzIsBegin.isExist||!this.needscan){
+                    else if(this.QianZiZhuangTai.status==0||!this.needscan){
                         if(this.status=='1'){
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
@@ -614,61 +616,64 @@ export default {
                                 })
                             }
                         }
-                    }else{
-                        if(!this.qianziobj.isFinish ){
-                            this.btnType.btns.push({str: `上一步`,color: '#1976d2',
-                                fn:async ()=>{
-                                    this.$confirm('返回上一步将删除电子签字数据,是否返回上一步',[
-                                        {text:'取消',onPress:()=>{}},
-                                        {text:'确定',onPress:async ()=>{
-                                            this.$loading.show()
-                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-                                            this.qzIsBegin = {}
-                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')<0){
-                                                this.infoCanEdit = true
-                                                this.statusChange('reduce')
-                                            }else{
-                                                this.btnTypeFn()
-                                            }
-                                        }},
-                                    ])
-                                }
-                            })
-                            this.btnType.btns.push({str: `分享签字二维码`,color: '#1976d2',
-                                fn:()=>{
-                                    let shareConfig={
-                                        config1: `扫码确认买卖业务信息:`,
-                                        config2: '有待签署的文件',
-                                        config11: '业务编号:',
-                                        config22: this.ywbh,
-                                        config3: `请您确认签字信息是否无误`
-                                    }
-                                    this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
-                                }
-                            })
-                            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-                                this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
-                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'买卖业务签字'}})
-                                }})
-                            }
-                            
-                        }else{
-                            this.btnType.btns.push({str: `提交管理部门`,color: '#1976d2',
-                                fn:async ()=>{
-                                    this.$loading.show()
-                                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-					                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-                                    this.$loading.show()
-                                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                        await this.$loading.hide();
-                                        await this.$message.success("提交成功!");
-                                        this.$bit.router.replace("/index");
-                                    })
-                                }
-                            })
-                        
-                        }
                     }
+                    if(this.QianZiZhuangTai.status==1&&this.needscan){
+                        this.btnType.btns.push({str: `上一步`,color: '#1976d2',
+                            fn:async ()=>{
+                                this.$confirm('返回上一步将删除电子签字数据,是否返回上一步',[
+                                    {text:'取消',onPress:()=>{}},
+                                    {text:'确定',onPress:async ()=>{
+                                        this.$loading.show()
+                                        await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                        this.QianZiZhuangTai  = {
+                                            status : 0
+                                        }
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')<0){
+                                            this.infoCanEdit = true
+                                            this.statusChange('reduce')
+                                        }else{
+                                            this.btnTypeFn()
+                                        }
+                                    }},
+                                ])
+                            }
+                        })
+                        this.btnType.btns.push({str: `分享签字二维码`,color: '#1976d2',
+                            fn:()=>{
+                                let shareConfig={
+                                    config1: `扫码确认买卖业务信息:`,
+                                    config2: '有待签署的文件',
+                                    config11: '业务编号:',
+                                    config22: this.ywbh,
+                                    config3: `请您确认签字信息是否无误`
+                                }
+                                this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                            }
+                        })
+                        if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                            this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
+                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'买卖业务签字'}})
+                            }})
+                        }
+                        
+                    }
+                    if(this.QianZiZhuangTai.status==2&&this.needscan){
+                        this.btnType.btns.push({str: `提交管理部门`,color: '#1976d2',
+                            fn:async ()=>{
+                                this.$loading.show()
+                                await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+                                this.$loading.show()
+                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                    await this.$loading.hide();
+                                    await this.$message.success("提交成功!");
+                                    this.$bit.router.replace("/index");
+                                })
+                            }
+                        })
+                    
+                    }
+                    
                 }
                 //有房家庭同意按钮
                 if(this.grInfo.dwinfo.dwlb=='有房家庭' &&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'&&this.showButtonFamily){
@@ -696,16 +701,19 @@ export default {
                         this.$loading.hide()
                         return false
                     }
-                    if(!this.qzIsBegin.isExist){
+                    if(this.QianZiZhuangTai.status==0&&this.needscan){
                         this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#808080',fn:()=>{}})
-                    }else{
+                    }
+                    if(this.QianZiZhuangTai.status==1&&this.needscan){
                         this.btnType.btns.push({str: `不同意`,color: '#1976d2',fn:()=>{
                             this.$confirm('不同意会导致其他业务参与人员的签字数据被清除',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
                                             await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-                                            this.qzIsBegin = {}
+                                            this.QianZiZhuangTai  = {
+                                                status : 0
+                                            }
                                             if(this.ywdy.hddy.sjywmc.indexOf('注销')<0){
                                                 this.statusChange('reduce')
                                             }
@@ -753,24 +761,9 @@ export default {
                 callback();
             }
 		},
-        //判断签字是否完成
-		async newQianZi(callback){
-                this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
-                if(this.qzIsBegin.isExist){
-                    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
-                }else{
-                    if(this.status!='1'&&this.status!='2'&&this.status!='3'&&this.status!='4'){
-                        this.status = 1
-                    }
-                }
-			if(callback){
-			    callback()
-			}
-		},
+        
         //开始一个新的签字任务
-		async BeginnewQianZi(callback){
+		async BeginnewQianZiMMZJJG(callback){
             this.$loading.show()
             if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
                 let zjjg = await this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh})
@@ -782,7 +775,8 @@ export default {
             this.$loading.show()
             this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
             await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
-            this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+            await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
+            this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
             this.infoCanEdit = false
 			if(callback){
 			    callback()
@@ -880,8 +874,8 @@ export default {
         StatusFourFn(){
             //先判断是否已经生成了监管子账号
             if(this.modulesData.zjjg.jgzhmc){
-                if(this.needscan&&!this.qzIsBegin.isExist){
-                    this.BeginnewQianZi(async ()=>{
+                if(this.needscan&&this.QianZiZhuangTai.status==0){
+                    this.BeginnewQianZiMMZJJG(async ()=>{
                         await this.statusChange('add')
                     })
                 }
@@ -935,7 +929,7 @@ export default {
                                 }
                                 if(this.needscan){
                                     this.$loading.show()
-                                    this.BeginnewQianZi(async ()=>{
+                                    this.BeginnewQianZiMMZJJG(async ()=>{
                                         this.$loading.show()
                                         await this.statusChange('add')
                                     })
@@ -1051,7 +1045,7 @@ export default {
         //判断是否进入页面需要弹窗
         changeZjjg(){
              //如果样式为展示状态  已经开始电子签章签字
-            if(!this.isEdit&&this.ywdy.hddy.hdwzh=='首活动'&&(this.qzIsBegin.isExist||this.status==5)){
+            if(!this.isEdit&&this.ywdy.hddy.hdwzh=='首活动'&&(this.QianZiZhuangTai.status!=0||this.status==5)){
                 if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
                     this.zjjgShow = false
                 }else{
