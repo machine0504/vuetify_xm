@@ -344,9 +344,11 @@ function customMenuAddGroup(menu){
         allArr.forEach((v,i)=>{
             if(v.fzmc=='商品房业务办理'){
                 if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') == -1){
-                    if(window.baseConfig.versionType.indexOf('盐城') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='资规局')){
-                        menu[i].children.push(jfjfz_qk)
-                        menu[i].children.push(jfjfz_dk)
+                    if(window.baseConfig.versionType.indexOf('盐城') != -1){
+                        if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='资规局'){
+                            menu[i].children.push(jfjfz_qk)
+                            menu[i].children.push(jfjfz_dk)
+                        }
                     }else{
                         menu[i].children.push(jfjfz_qk)
                         menu[i].children.push(jfjfz_dk)
@@ -425,6 +427,7 @@ function dealCustomMenu(name){
         }
     }
 }
+//数组排序
 function menusArraySort(array,key){
     return array.sort((a,b)=>{
         var x=a[key]
