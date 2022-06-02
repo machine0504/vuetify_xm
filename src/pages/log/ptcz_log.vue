@@ -86,6 +86,7 @@ export default {
         { text: '操作者全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'czzqc' },
         { text: '操作者单位全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'czzdwqc' },
         { text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
+		{ text: '请求类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'qqurl' },
         { text: '操作结果', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'czjg' },
 		{ text: '操作时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'czsj' },
       ]
