@@ -421,7 +421,7 @@ export default {
                 }
                 else if(!this.acceptObj||this.acceptObj.yjnr=='0'){
                     if(this.grInfo.dqdwlb=='有房家庭'){
-                        if(!this.needscan||this.QianZiZhuangTai.status=='0'){
+                        if(!this.needscan||this.QianZiZhuangTai.status=='0'||this.QianZiZhuangTai.status=='1'){
                             this.btnType.btns.push(
                                 {
                                     str: '不同意',

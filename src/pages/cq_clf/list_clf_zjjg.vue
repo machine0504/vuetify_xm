@@ -106,7 +106,7 @@
 							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
 						</v-col>
                          <v-col v-if='zt==2' cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="退款金额" v-model="item.tuikuan2" disabled></bit-input>
+							<bit-input auto-grow label="退款金额" v-model="item.tkje" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
@@ -115,20 +115,22 @@
                     </v-row>
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
-                   
-                    <v-btn v-if='zt==0'   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
-                    <v-btn v-if='zt==0'   :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >申请变更</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" :disabled="item.hdmc=='申请'" @click="tuikuan(item)"     color="primary" >申请退款</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  @click="liushui(item)" :disabled="item.hdmc=='申请'"    color="primary" >银行流水</v-btn>
-                    <v-btn v-if="zt==0" @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >发起结算</v-btn>
-                    <v-btn @click='xiangqing(item)' v-if='zt==0'    color="primary" >查看详情</v-btn>
-                   
+                    <v-btn @click='xiangqing(item)' v-if='zt==0'    color="primary" >详情</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
+                    <!-- <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >我要变更</v-btn> -->
                     
-                    <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'     color="primary" >查看买卖合同</v-btn>
-                    <v-btn @click="getZJJG(item)"   v-if='zt==1'   color="primary" >发起资金监管</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
+                    <!-- <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >我要变更</v-btn> -->
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  @click="liushui(item)" :disabled="item.hdmc=='申请'"    color="primary" >银行流水</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" :disabled="item.hdmc=='申请'" @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
+                    
                     <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'   color="primary" >详情</v-btn>
-
+                    <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'     color="primary" >合同预览</v-btn>
+                    <v-btn @click="getZJJG(item)"   v-if='zt==1'   color="primary" >申请资金监管</v-btn>
+                    
                     <v-btn   @click="xiangqing(item)" v-if='zt==2'    color="primary" >详情</v-btn>
+                    <v-btn   @click="goProcessFn(item)" v-if='zt==2'    color="primary" >退款进度</v-btn>
                  
 				</v-card-actions>
             </v-card>
@@ -631,7 +633,6 @@
                 if(this.$refs.form_zjjg.validate()){
                     this.$loading.show()
                     this.$http.post('/v2/business/create/sub',this.datainfo).then(res=>{
-                        this.$bit.biangengguanxi(res,'存量房资金监管')
                         this.$loading.show()
                         this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});
                     })
@@ -667,7 +668,9 @@
                 });
             },
 		
-      
+            async goProcessFn(item) {
+			    this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		    },
 		
 
    

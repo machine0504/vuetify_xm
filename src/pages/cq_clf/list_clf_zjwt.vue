@@ -55,10 +55,11 @@
                     </v-row>
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
-                    <v-btn  @click="fabu(item)" :disabled="item.hdmc=='申请'"   color="primary" >房源发布</v-btn>
-                    <v-btn  @click="biangeng(item)"   :disabled="item.hdmc=='申请'"  color="primary" >房源委托变更</v-btn>
-                    <v-btn  @click="zhuxiaoshenqing(item)"   :disabled="item.hdmc=='申请'" color="primary" >房源委托注销</v-btn>
                     <v-btn  @click='detail(item)'      color="primary" >详情</v-btn>
+                    <v-btn  @click="biangeng(item)"   :disabled="item.hdmc=='申请'"  color="primary" >房源委托变更</v-btn>
+                    <v-btn  @click="zhuxiaoshenqing(item)"   :disabled="item.hdmc=='申请'" color="primary" >房源委托解除</v-btn>
+                    <v-btn  @click="fabu(item)" :disabled="item.hdmc=='申请'"   color="primary" >房源发布</v-btn>
+                    
 				</v-card-actions>
             </v-card>
         </div>

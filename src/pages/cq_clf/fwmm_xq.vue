@@ -407,6 +407,10 @@ export default {
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
 			this.btnType = {backFn:'否',btns:[]}
+            //添加容错 如果没有开始电子签章
+            if(this.QianZiZhuangTai.status==0&&this.status=='5'){
+                this.status = 1
+            }
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 //业务发起人的按钮
                 if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
@@ -579,7 +583,7 @@ export default {
                                 }
                             })
                         }
-                        if(this.status=='5'){
+                        if(this.status=='5'&&!this.needscan){
                             if(this.showsubmit){
                                 this.btnType.btns.push({str: this.ywdy.hddy.sjywmc.indexOf('抵')>=0?'提交,并开始抵押业务':'提交管理部门',color: '#1976d2',
                                     fn:async ()=>{
@@ -938,19 +942,27 @@ export default {
                         },
                     ])
                 }else{
-                    this.status = 5
-                    this.$loading.show()
-                    this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)})
-                    if(this.versionType.indexOf('连云港')>=0){
-                        let shareConfig={
-                            config1: `邀请买卖双方确认信息:`,
-                            config2: '有待确认的信息',
-                            config11: '业务编号:',
-                            config22: this.ywbh,
-                            config3: `请您确认信息是否无误`
+                    if(this.needscan){
+                        this.$loading.show()
+                        this.BeginnewQianZiMMZJJG(async ()=>{
+                            await this.statusChange('add')
+                        })
+                    }else{
+                        this.status = 5
+                        this.$loading.show()
+                        this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)})
+                        if(this.versionType.indexOf('连云港')>=0){
+                            let shareConfig={
+                                config1: `邀请买卖双方确认信息:`,
+                                config2: '有待确认的信息',
+                                config11: '业务编号:',
+                                config22: this.ywbh,
+                                config3: `请您确认信息是否无误`
+                            }
+                            this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                         }
-                        this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                     }
+                    
                 }
             }
         },

@@ -333,6 +333,8 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
+                            }else if(sunItem.sjywmc.indexOf('合同注销')!=-1){
+                                Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:80290})
                             }else if(sunItem.llywmc.indexOf('买卖更内容')!=-1){
                                 Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:80290})
                             }else if(sunItem.llywmc.indexOf('房源发布注销')!=-1){
