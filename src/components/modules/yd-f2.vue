@@ -125,6 +125,28 @@
 											v-model="f.qsc"
 										></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1">
+										<bit-input v-if="isStaff==='是'&&$bitconfig.showWY()"
+											:disabled="!canCjjgEdit()"
+											:required="canCjjgEdit()"
+											uppercase
+											auto-grow 
+											label="成交价格"
+											v-model="f.cjjg"
+											suffix="万元"
+											:rules="canCjjgEdit()?nsdjRules():[]"
+										></bit-input>
+										<bit-input v-else
+											:disabled="!canCjjgEdit()"
+											:required="canCjjgEdit()"
+											uppercase
+											auto-grow 
+											label="成交价格"
+											v-model="f.cjjg"
+											suffix="元"
+											:rules="canCjjgEdit()?nsdjRules():[]"
+										></bit-input>
+									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>	
@@ -235,7 +257,51 @@ export default {
 					return this.$bit.canEditYDFn(this.data,this.confirm);
 				}
 			}	
-		}
+		},
+		canCjjgEdit(){
+			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+				return true;
+			}else{
+				return false;
+			}
+		},
+		//拟售单价和最低限价校验
+		nsdjRules() {
+		  if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
+		    return [...this.formRules.moneyRules];
+		  } else {
+			if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
+				//吴同20220517-004,规划用途”为“车库等”不需要进行85折的校验。
+			    if(this.data.yd_f.zhlist[0].hlist[0].zdxj && this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
+					if(this.versionType.indexOf('盐城')!=-1 ){
+						return [...this.formRules.moneyRules, ...this.formRules.zdxjJYbn(this.data.yd_ql.syq[0].cjjg,
+						this.data.yd_f.zhlist[0].hlist[0].nsdj,
+						this.data.yd_f.zhlist[0].hlist[0].zdxj,
+						this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+					}
+				}else{
+					if(this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
+						if(this.versionType.indexOf('盐城')!=-1 ){
+							return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
+							this.data.yd_f.zhlist[0].hlist[0].nsdj,
+							this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+						}else{
+							return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
+							this.data.yd_f.zhlist[0].hlist[0].nsdj,
+							this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+						}
+					}else{
+						return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
+						this.data.yd_f.zhlist[0].hlist[0].nsdj,
+						this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+					}
+				}
+		    } else {
+		      return [...this.formRules.moneyRules];
+		    }
+		  }
+		},
+		
 	}
 };
 </script>
