@@ -12,8 +12,15 @@
             <v-text-field
               placeholder="修改菜单展示名称"
               v-model="item.hdzsmc"
-              style="width: 50%"
+              style="width: 30%"
               label="菜单展示名称"
+            ></v-text-field>
+            <div style="width:10%"></div>
+             <v-text-field
+              placeholder="修改菜单展示顺序号"
+              v-model="item.hdzssxh"
+              style="width: 10%"
+              label="菜单展示顺序号"
             ></v-text-field>
             <div
               style="
@@ -159,7 +166,8 @@ export default {
             obj={
                 fjywdyxh:v.ywdyxh,
                 hdzsmc:v.hdzsmc,
-                hdtb:v.hdtb
+                hdtb:v.hdtb,
+                hdzssxh:v.hdzssxh
             }
             objArr.push(obj)
         })

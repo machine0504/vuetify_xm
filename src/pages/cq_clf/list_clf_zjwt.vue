@@ -31,6 +31,21 @@
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
 						</v-col>
+                         <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="委托开始时间" v-model="item.qlqsrq" disabled></bit-input>
+						</v-col>
+                         <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="委托结束时间" v-model="item.qljsrq" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="卖方姓名" v-model="item.grqch" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="卖方联系电话" v-model="item.lxdh" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="委托机构" v-model="item.wtjg" disabled></bit-input>
+						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
@@ -74,6 +89,11 @@
                 { text: '业务创建时间', align: 'center', value: 'cjsj' },
                 { text: '房屋坐落', align: 'center', value: 'zl' },
                 { text: '成交价格', align: 'center', value: 'cjjg' },
+                { text: '委托开始日期', align: 'center', value: 'qlqsrq' },
+                { text: '委托结束日期', align: 'center', value: 'qljsrq' },
+                { text: '卖方姓名', align: 'center', value: 'grqch' },
+                { text: '卖方联系电话', align: 'center', value: 'lxdh' },
+                { text: '委托机构', align: 'center', value: 'wtjg' },
                 { text: '当前步骤', align: 'center', value: 'hdmc' },
                 { text: '房源是否发布', align: 'center', value: 'fyfb' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }

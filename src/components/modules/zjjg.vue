@@ -146,7 +146,7 @@
 											@change="ydChange"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -159,6 +159,7 @@
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
+									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
@@ -169,6 +170,20 @@
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
+									<!-- <v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											label="出卖人开户银行"  
+											v-model="data.zjjg.ydzhxx.khyh"
+											:rules="required?formRules.NOEmpty:[]"
+											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+											@click:append="ydBank"
+											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
+										></bit-input>
+									</v-col> -->
+
 								</template>
 								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry||showInfo">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -185,7 +200,7 @@
 											@change="jdChange"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
@@ -199,6 +214,7 @@
 										>
 										</bit-input>
 									</v-col>
+									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!(canEditJD()||canEdit())"
@@ -209,6 +225,20 @@
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
+									<!-- <v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('buy')" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											:disabled="!(canEditJD()||canEdit())"
+											:required="required"
+											auto-grow 
+											label="买受人开户银行"
+											v-model="data.zjjg.jdzhxx.khyh"
+											:rules="required?formRules.NOEmpty:[]"
+											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+											@click:append="jdBank"
+											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
+										>
+										</bit-input>
+									</v-col> -->
 								</template>	
 							</v-row>
 						</v-card-text>
@@ -295,7 +325,8 @@
       </v-card>
     </v-dialog>
   </v-row>
-	</div>
+   <bankselect :title='titleString' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect> 
+</div>
 </template>
 <script>
 /*eslint-disable*/
@@ -304,6 +335,7 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
+ import bankselect from '../../pages/cq_clf/components/bankselect.vue'
 export default {
 	name: 'zjjg',
 	props: {
@@ -374,7 +406,7 @@ export default {
 			default: false
 		},
 	},
-	components: {htcol,htwh,htyl},
+	components: {htcol,htwh,htyl,bankselect},
 	data() {
 		return {
 			//北海资金监管默认要选择方式
@@ -406,7 +438,11 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
 			csdm:JSON.parse(localStorage.getItem('tempSelectList')).csdm,
 			dq:'',
-			zhmc:''
+			zhmc:'',
+
+			showbankdialog:false,
+			buyOrSeller:'',
+			titleString:'',
 		};
 	},
 	async created() {
@@ -449,6 +485,43 @@ export default {
 	},
 	mounted() {},
 	methods: {
+		//接受开户银行的信息
+		khyhFn(obj){
+			if(this.buyOrSeller=='buy'){
+                this.data.zjjg.jdzhxx.khyh = obj.yhmc
+				this.data.hd.clfzjjgYhkhJdLianHangHao = obj.lhh
+			}else if(this.buyOrSeller=='seller'){
+                this.data.zjjg.ydzhxx.khyh = obj.yhmc
+				this.data.hd.clfzjjgYhkhYdLianHangHao = obj.lhh
+			}
+		},
+		showbankdialogFn(string){
+			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){
+				return false
+			}
+			if(!this.canEdit()){
+				return false
+			}
+			if(string=='buy'){
+				if(this.data.zjjg.jdzhxx.yhzh==''||this.data.zjjg.jdzhxx.yhzh==null||this.data.zjjg.jdzhxx.yhzh==undefined){
+					this.$message.error('请先填写买受人银行账号')
+					return false
+				}else{
+                    this.showbankdialog=true
+			    	this.buyOrSeller='buy'
+					this.titleString = '买受人'
+				}
+			}else if(string=='seller'){
+				if(this.data.zjjg.ydzhxx.yhzh==''||this.data.zjjg.ydzhxx.yhzh==null||this.data.zjjg.ydzhxx.yhzh==undefined){
+					this.$message.error('请先填写出卖人银行账号')
+					return false
+				}else{
+					this.showbankdialog=true
+					this.buyOrSeller='seller'
+					this.titleString = '出卖人'
+				}
+			}
+		},
 		//radio选择值
 		selectType(e){
 			if(e=='自愿接受资金监管'){

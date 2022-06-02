@@ -331,21 +331,28 @@ function customMenuAddGroup(menu){
         arr.push(v.fzmc)
     })
     if(arr.indexOf('商品房业务办理')==-1){
-        objArr.push({children:[],fzmc:'商品房业务办理'})
+        objArr.push({children:[],fzmc:'商品房业务办理',zssxh:0})
     }
     if(arr.indexOf('存量房业务办理')==-1){
-        objArr.push({children:[],fzmc:'存量房业务办理'})
+        objArr.push({children:[],fzmc:'存量房业务办理',zssxh:99998})
     }
     if(arr.indexOf('综合事项查询')==-1){
-        objArr.push({children:[],fzmc:'综合事项查询'})
+        objArr.push({children:[],fzmc:'综合事项查询',zssxh:99999})
     }
     let allArr=objArr
     if(allArr.length>0){
         allArr.forEach((v,i)=>{
             if(v.fzmc=='商品房业务办理'){
                 if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') == -1){
-                    menu[i].children.push(jfjfz_qk)
-                    menu[i].children.push(jfjfz_dk)
+                    if(window.baseConfig.versionType.indexOf('盐城') != -1){
+                        if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='资规局'){
+                            menu[i].children.push(jfjfz_qk)
+                            menu[i].children.push(jfjfz_dk)
+                        }
+                    }else{
+                        menu[i].children.push(jfjfz_qk)
+                        menu[i].children.push(jfjfz_dk)
+                    }
                 }
                 if(window.baseConfig.versionType.indexOf('连云港') != -1&&grInfo.dqdwlb=='有房家庭'){
                     menu[i].children.push(lygcqaz)
@@ -354,6 +361,11 @@ function customMenuAddGroup(menu){
             else if(v.fzmc=='存量房业务办理'){
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
                     menu[i].children.push(tlfypj)
+                }
+            }
+            else if(v.fzmc=='预售许可业务办理'){
+                if((grInfo.dqdwlb == '开发企业'||(grInfo.dqdwlb == '住建/房管'&&window.baseConfig.versionType.indexOf('邢台') != -1)) && window.baseConfig.versionType.indexOf('重庆') == -1){
+                    menu[i].children.push(ysxkfk)
                 }
             }
             else if(v.fzmc=='综合事项查询'){
@@ -370,9 +382,6 @@ function customMenuAddGroup(menu){
                 if(grInfo.dqdwlb.indexOf('住建/房管') == -1){
                     menu[i].children.push(grsfk)
                 }
-                if((grInfo.dqdwlb == '开发企业'||(grInfo.dqdwlb == '住建/房管'&&window.baseConfig.versionType.indexOf('邢台') != -1)) && window.baseConfig.versionType.indexOf('重庆') == -1){
-                    menu[i].children.push(ysxkfk)
-                }
                 if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
                     menu[i].children.push(apitest)
                 }
@@ -387,6 +396,7 @@ function customMenuAddGroup(menu){
         }
     })
     menu=spliceArr
+    menu=menusArraySort(menu,'zssxh')
     return menu
 }
 //处理自定义菜单添加逻辑
@@ -395,17 +405,35 @@ function dealCustomMenu(name){
         if(window.baseConfig.versionType.indexOf('铜陵') != -1){
             name='新购商品房办证(已预告)'
             return name
-        }else{
+        }
+        else if(window.baseConfig.versionType.indexOf('盐城') != -1){
+            name='商品房办证(转移登记)'
+            return name
+        }
+        else{
             return name
         }
     }else if(name=='交房即发证(贷款)'){
         if(window.baseConfig.versionType.indexOf('铜陵') != -1){
             name='预购商品房预告预抵转商品房所有权抵押权登记'
             return name
-        }else{
+        }
+        else if(window.baseConfig.versionType.indexOf('盐城') != -1){
+            name='商品房办证(转移+抵押)'
+            return name
+        }
+        else{
             return name
         }
     }
+}
+//数组排序
+function menusArraySort(array,key){
+    return array.sort((a,b)=>{
+        var x=a[key]
+        var y=b[key]
+        return ((x<y)?-1:((x>y)?1:0))
+      })
 }
 //菜单展示自动补全白色背景
 function menuAddBlackBg(menu){

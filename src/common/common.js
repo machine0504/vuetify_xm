@@ -2130,7 +2130,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 									resolve( '1' )
 								}
-								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc!= '期房买卖抵(抵押)' && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
 									resolve( '1' )
 								}
 								else {
@@ -2211,7 +2211,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 							resolve( '1' )
 						} 
-						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  && hddy.sjywmc!= '期房买卖抵(抵押)'&& hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
 							resolve( '1' )
 						} 
 						else {
@@ -2911,7 +2911,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		}
 	}
 	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 && hddy.sjywmc!='期房买卖抵(抵押)'  ) {
+		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1  ) {
 			await DianZiQianZi( ywbh )
 			Vue.prototype.$loading.show( )
 		}
@@ -3026,7 +3026,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 										} ).catch( err => {
 											//这里添加删除电子签章接口
 											if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-												if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 && hddy.sjywmc!='期房买卖抵(抵押)'  ) {
+												if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1   ) {
 													Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
 												}
 											}
@@ -3922,7 +3922,7 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 						}
 					} )
 				} else if( window.baseConfig.versionType.indexOf( '邢台' ) != -1){
-                    if(ywdy&&ywdy.hddy.sjywmc!='期房买卖抵(抵押)'&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
+                    if(ywdy&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
 						Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 							ywbh: ywbha,
 							ywsfxyqz: '是'
@@ -3987,49 +3987,31 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 const DianZiQianZi = ( ywbh, callback ) => {
 	return new Promise( async ( resolve, reject ) => {
 		let qianziywbh = ywbh
-		let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
-			ywbh: qianziywbh
-		} )
-		let shifouqianziqianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-queryUseSign', {
-			ywbh: qianziywbh
-		} )
+		let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: qianziywbh} )
+		let shifouqianziqianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-queryUseSign', {ywbh: qianziywbh} )
 		if ( !( shifoubaocun.ywsfxyqz && shifoubaocun.ywsfyjqz ) ) {
 			resolve( )
 		} else if ( shifouqianziqianzhang.sfbz == '否' ) {
 			resolve( )
 		} else {
-			await Vue.prototype.$api.queryhtpage( {
-				ywbh: qianziywbh
-			} )
+			await Vue.prototype.$api.queryhtpage( {ywbh: qianziywbh} )
 			//需要签章的文件注入签章列表
 			//await Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:qianziywbh,ywsfxyqz:'是'})
 			//查询是否有签章文件
-			let qianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-getSignTask', {
-				ywbh: qianziywbh
-			} )
-			let qianzhangdata = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {
-				ywbh: qianziywbh
-			} )
+			let qianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-getSignTask', {ywbh: qianziywbh} )
+			let qianzhangdata = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {ywbh: qianziywbh} )
 			if ( qianzhang.isExist && qianzhangdata.type == 'fail' ) {
 				//判断是否签章成果
 				if ( qianzhang.signData.isFinish ) {
 					//如果签章成果下载签章文件
-					await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
-						ywbh: qianziywbh
-					}, {
-						bitload: false
-					} )
+					await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: qianziywbh}, {bitload: false} )
 
 					//更新企业key的状态
-					await Vue.prototype.$http.post( '/jgdzqz/update/data', {
-						ywbh: qianziywbh
-					} )
+					await Vue.prototype.$http.post( '/jgdzqz/update/data', {ywbh: qianziywbh} )
 				}
 			}
 
-			let rest = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {
-				ywbh: qianziywbh
-			} )
+			let rest = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {ywbh: qianziywbh} )
 			if ( rest.type == 'fail' ) {
 				Vue.prototype.$confirm( rest.message, [ {
 					text: '知道了'
@@ -4060,20 +4042,14 @@ const DianZiQianZi = ( ywbh, callback ) => {
 					}
 				} else {
 					Vue.prototype.$loading.show( )
-					await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
-						ywbh: qianziywbh
-					}, {
-						bitload: false
-					} )
+					await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: qianziywbh}, {bitload: false} )
 					Vue.prototype.$loading.show( )
-
 					//不需要第三方签字的情况
 					resolve( )
 				}
 			}
 		}
 	} )
-
 }
 //扫码验证扫码人信息，并提示
 const scanValidateFn = async ( hddy, autofill ) => {

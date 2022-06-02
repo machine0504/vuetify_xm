@@ -39,11 +39,24 @@
                                             :required="required"
                                             auto-grow 
                                             uppercase
+											v-if="ywdy.hddy.sjywmc.indexOf('更内容')<0"
                                             label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
                                             :rules="required?formRules.NOEmpty:[]"
                                             @blur="jgpd"
+                                        ></bit-input>
+										<bit-input
+                                            :disabled="!caneditinfo"
+                                            :required="required"
+                                            auto-grow 
+                                            uppercase
+											v-if="ywdy.hddy.sjywmc.indexOf('更内容')>=0"
+                                            label="监管金额" 
+                                            suffix="元"
+                                            v-model="datainfo.zjjg.jgxx.cjjg"
+                                            :rules="required?formRules.NOEmpty:[]"
+                                            @blur="jgpd2"
                                         ></bit-input>
 									</v-col>
 									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -255,7 +268,7 @@
         <v-card-title>
           <span class="text-h5">放弃资金监管-风险提示</span>
         </v-card-title>
-        <v-card-text>
+        <v-card-text v-if="versionType.indexOf('重庆')<0">
           <p style="text-indent:28px">房屋交易、资金监管的常规程序是：买方将足额交易资金存入监管账户→交易双方办理过户登记→转移登记完成→交易保证机构向卖方划付房款。</p>
 		  <p style="text-indent:28px">若交易双方不按照常规程序进行过户交易和资金划付，将自行承担以下风险责任：</p>
 		  <p style="text-indent:28px">（一）先过户再存入交易资金：若交易双方先办理产权过户再存入交易资金，有可能导致卖方无法收取房款；所产生的法律责任和纠纷由交易双方自行承担。</p>
@@ -264,6 +277,13 @@
 		  <p style="text-indent:28px">（四）签订“阴阳合同”：交易双方若以签订“阴阳合同”的方式，将与实际成交价不符的买卖合同进行网签备案登记，卖方或买方可能会以备案登记的合同价格作为交易价格主张权利，因此可能导致卖方无法收取实际成交价的售房尾款、或卖方要求买方支付高于实际成交价的房款。由此所产生的法律责任和纠纷由交易双方自行承担。</p>
 		  <p v-if="versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1" style="text-indent:28px;color: red;">（五）为了您的资金安全，请进行资金监管。主动放弃资金监管，产生的资金纠纷，需要自行承担，并且按要求填写交易资金免监管承诺书。</p>
 		</v-card-text>
+		<v-card-text v-else>
+          <p style="text-indent:28px">您签订的《存量房买卖合同》选择放弃存量房交易资金监管服务，可能面临如下风险：</p>
+		  <p style="text-indent:28px">（一）买方风险：买方直接支付定金、购房款给卖方，可能出现卖方终止交易或不具备办理产权转移条件，导致买方购房款难以追回，权益无法保障。</p>
+		  <p style="text-indent:28px">（二）卖方风险：卖方在未收到全部房款时，即与买方办理产权转移，可能出现卖方无法收到剩余房款的风险，权益无法保障。</p>
+		</v-card-text>
+
+		
 		<div class="wrap_btn">
 			<template v-if="!zjtg_jd_agree">
 				<div class="wrap_refuse">
@@ -363,6 +383,10 @@ export default {
 			type: Boolean,
 			default: true
 		},
+		sscjjg:{
+			type: [String, Number],
+			default: ''
+		}
 	},
 	watch:{
 		datainfo:function(){
@@ -662,7 +686,7 @@ export default {
 				}
 			}else{
 				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
-					this.$confirm('监管金额不能大于成交价格!',[
+					this.$confirm('监管金额不能小于买卖业务的监管!',[
 						{
 							text:'知道了',
 							onPress:()=>{
@@ -671,6 +695,29 @@ export default {
 						}
 					])
 				}
+			}
+		},
+		jgpd2(){
+			if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
+				this.$confirm('监管金额不能大于成交价格!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							this.datainfo.zjjg.jgxx.cjjg=''
+						}
+					}
+				])
+			}
+			console.log(Number(this.sscjjg))
+			if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sscjjg)){
+				this.$confirm('变更监管金额不能小于买卖业务监管金额!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							this.datainfo.zjjg.jgxx.cjjg=Number(this.sscjjg)
+						}
+					}
+				])
 			}
 		},
 		//获取资金监管银行
@@ -694,14 +741,14 @@ export default {
 		},
 		async ydDataFn(){
 			this.yd_gr_data =  this.datainfo.yd_gr.filter(val=>{
-				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){
+				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){
 					return val;
 				}
 			})
 		},
 		async jdDataFn(){
 			this.jd_gr_data =  this.datainfo.jd_gr.filter(val=>{
-				if(val.grqch!=''&&val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
+				if(val.grqch!=''&&val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
 					return val;
 				}
 			})

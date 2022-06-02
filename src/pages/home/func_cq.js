@@ -932,7 +932,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name=='存量房资金监管-结算一审'){
+            if(v.name=='存量房资金监管-结算初核'){
                 db_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('结算初核')!=-1){
                         db_arr[0].data[k]=v
@@ -943,7 +943,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name=='存量房资金监管-结算二审'){
+            if(v.name=='存量房资金监管-结算复核'){
                 db_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('结算复核')!=-1){
                         db_arr[0].data[k]=v
@@ -1008,7 +1008,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name=='存量房资金监管-结算一审'){
+            if(v.name=='存量房资金监管-结算初核'){
                 bz_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('结算初核')!=-1){
                         bz_arr[0].data[k]=v
@@ -1019,7 +1019,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name=='存量房资金监管-结算二审'){
+            if(v.name=='存量房资金监管-结算复核'){
                 bz_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('结算复核')!=-1){
                         bz_arr[0].data[k]=v
@@ -1043,9 +1043,9 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name.indexOf('存量房资金监管退款-一审')!=-1){
                 bz_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('资金监管-退款一审')!=-1){
+                    if(m.name.indexOf('资金监管退款-一审')!=-1){
                         bz_arr[0].data[k]=v
-                        bz_arr[0].data[k].name='资金监管-退款一审'
+                        bz_arr[0].data[k].name='资金监管退款-一审'
                         bz_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/资金监管.png")
                         })()
@@ -1054,9 +1054,31 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name.indexOf('存量房资金监管退款-二审')!=-1){
                 bz_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('资金监管-退款二审')!=-1){
+                    if(m.name.indexOf('资金监管退款-二审')!=-1){
                         bz_arr[0].data[k]=v
-                        bz_arr[0].data[k].name='资金监管-退款二审'
+                        bz_arr[0].data[k].name='资金监管退款-二审'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/资金监管.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name.indexOf('存量房资金监管注销-一审')!=-1){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('资金监管注销-一审')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='资金监管注销-一审'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/资金监管.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name.indexOf('存量房资金监管注销-二审')!=-1){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('资金监管注销-二审')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='资金监管注销-二审'
                         bz_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/资金监管.png")
                         })()
@@ -1990,14 +2012,28 @@ function getData(){
                     })(),
                     fn: () => {}
                 },{
-                    name: '资金监管-退款一审', 
+                    name: '资金监管退款-一审', 
                     show:false,
                     src: (function () {
                         return require("../../assets/cq/资金监管.png")
                     })(), 
                     fn: () => {}
                 },{
-                    name: '资金监管-退款二审', 
+                    name: '资金监管退款-二审', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {}
+                },{
+                    name: '资金监管注销-一审', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {}
+                },{
+                    name: '资金监管注销-二审', 
                     show:false,
                     src: (function () {
                         return require("../../assets/cq/资金监管.png")

@@ -256,7 +256,7 @@ export default {
                         yjnr = this.$route.query.yjnr
 					}
 					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+					await Promise.all([this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh}),this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})])
 					let data =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
 					this.$loading.show()
 					this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(res=>{

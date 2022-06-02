@@ -462,7 +462,7 @@
                     }
                     data.ssywbh = item.ywbh
 
-                    data.ywxh = '80270';
+                    data.ywxh = '80290';
                     data.hd.ywxlxh =  '80280';
 
                     data.jd_gr  =  maimai.jd_gr
@@ -476,10 +476,10 @@
                     data.zjjg =  maimai.zjjg
                     data.zjr = maimai.zjr
                     this.$api.saveData(data).then(async res=>{
-                        
+                        this.$bit.biangengguanxi(res,'存量房买卖更内容')
                         this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
-                        this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80270}})
+                        this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80290}})
                     })
                 }else{
                     this.$message.error('该业务无法申请变更')
@@ -526,6 +526,7 @@
                         this.$bit.biangengguanxi(res,'存量房买卖合同注销')
                         if(zjjgywbh!=''&&zjjgywbh!=null&&zjjgywbh!=undefined){
                             let zjjgzxywbh = await this.zjjgzhuxiao(zjjgywbh)
+                            this.$bit.biangengguanxi(zjjgzxywbh,'存量房资金监管注销')
                             this.$api.queryhtpage({ ywbh:zjjgzxywbh})
                             await this.$http.post('/v2/business/save/pre/store',[{ywbh:res,type:'存量房网签注销',name:'clfzjjgzxywbh',data:zjjgzxywbh,sm:'存量房网签注销',}])
                         }

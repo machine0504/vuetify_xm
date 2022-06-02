@@ -359,7 +359,7 @@
                                 <bit-input 
                                     :disabled='!canEdit'
                                     label='退款金额'
-                                    v-model="tuikuanjine"
+                                    v-model="tuikuandata.hd.clfzjjgtkcjjg"
                                     suffix="元"
                                 ></bit-input>
                             </v-col>
@@ -608,7 +608,9 @@ export default {
             yinhangselect:[],
             //买卖业务附件
             xiangguan:[],
-            tuikuanjine:'',
+
+            tuikuandata:{},
+       
         }
     },
     methods:{
@@ -643,13 +645,11 @@ export default {
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(async rest=>{
                 let res = rest
+                this.tuikuandata = rest
                 if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
                     res = await this.$api.queryDetailData({ywbh:res.ssywbh})
                 }
                 this.data = res
-                if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
-                    this.tuikuanjine = this.data.zjjg.zzhye - this.data.zjjg.jgxx.cjjg 
-                }
               
                 //这里获取一下买卖业务附件
                 this.getBuyFile()
