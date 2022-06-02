@@ -278,7 +278,7 @@
 		  <p v-if="versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1" style="text-indent:28px;color: red;">（五）为了您的资金安全，请进行资金监管。主动放弃资金监管，产生的资金纠纷，需要自行承担，并且按要求填写交易资金免监管承诺书。</p>
 		</v-card-text>
 		<v-card-text v-else>
-          <p style="text-indent:28px">您签订的《存量房买卖合同》选择放弃存量房交易资金监管服务，可能面临如下风险：</p>
+          <p style="text-indent:28px">您签订的《重庆市房屋买卖合同》选择放弃存量房交易资金监管服务，可能面临如下风险：</p>
 		  <p style="text-indent:28px">（一）买方风险：买方直接支付定金、购房款给卖方，可能出现卖方终止交易或不具备办理产权转移条件，导致买方购房款难以追回，权益无法保障。</p>
 		  <p style="text-indent:28px">（二）卖方风险：卖方在未收到全部房款时，即与买方办理产权转移，可能出现卖方无法收到剩余房款的风险，权益无法保障。</p>
 		</v-card-text>

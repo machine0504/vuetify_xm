@@ -76,18 +76,8 @@
 				<template v-slot:item.sjywmc="{ item }">
 					<span>{{nameExit(item.sjywmc)}}</span>
 				</template>
-				<!-- 已登 -->
-				<template v-slot:item.yd="{ item }">
-					<span style="word-break: break-all;">{{$bit.returnArrStringFn(item.yd_gr,['grqch'])}}</span>
-				</template>
-				<!-- 将登 -->
-				<template v-slot:item.jd="{ item }">
-					<span style="word-break: break-all;">{{$bit.returnArrStringFn(item.jd_gr,['grqch'])}}</span>
-				</template>
-				<!-- 坐落 -->
-				<template v-slot:item.zl="{ item }">
-					<span>{{item.fwxx.zl}}</span>
-				</template>
+			
+			
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn(item)">
@@ -139,8 +129,7 @@ export default {
 			tablePageData: {
 				currPageNo: 1, //当前页
 				pageSize: 20, //每页显示多少
-				pageTotal: 0, //总页数
-				total: 0 //总数
+				
 			},
 			resultRefH:0,
 			resultRefW:0,
@@ -316,8 +305,8 @@ export default {
 		async getListDataFn(btnFn){
 			let url = '';
 			let getListData = {};
-			url = '/bgyw/business/bayw/list';
-			getListData={...this.tablePageData,...this.urlObj,...this.searchData}
+			url = '/bms/search/pageQueryBaywSimple';
+			getListData={...this.tablePageData}
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});

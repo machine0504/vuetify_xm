@@ -106,7 +106,7 @@
 							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
 						</v-col>
                          <v-col v-if='zt==2' cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="退款金额" v-model="item.tuikuan2" disabled></bit-input>
+							<bit-input auto-grow label="退款金额" v-model="item.tkje" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
@@ -115,7 +115,7 @@
                     </v-row>
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
-                    <v-btn @click='xiangqing(item)' v-if='zt==0'    color="primary" >查看详情</v-btn>
+                    <v-btn @click='xiangqing(item)' v-if='zt==0'    color="primary" >详情</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
                     <!-- <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >我要变更</v-btn> -->
                     
