@@ -30,22 +30,23 @@
                 </template>
                 <template v-slot:item.btns="{ item}">
                     <span style="width: 0 !important;"></span>
-                    <v-btn @click="fbshenqing(item)"  v-if='zt==0'  class="ml-1 l0"  color="primary" >
-                        申请房源发布
-                    </v-btn>
                     <v-btn @click='detail(item)' v-if='zt==0' class="ml-1 l0"  color="primary" >
                         详情
                     </v-btn>
-
+                    <v-btn @click="fbshenqing(item)"  v-if='zt==0'  class="ml-1 l0"  color="primary" >
+                        房源发布
+                    </v-btn>
+                    
+                    <v-btn @click='detail2(item)' v-if='zt==1' class="ml-1 l0"  color="primary" >
+                        详情
+                    </v-btn>
                     <v-btn @click="fbbiangeng(item)" v-if='zt==1'    class="ml-1 l0"  color="primary" >
                         房源发布变更
                     </v-btn>
                     <v-btn @click="fbshenqing(item)"  v-if='zt==1'  class="ml-1 l0"  color="primary" >
-                        房源发布注销
+                        房源发布解除
                     </v-btn>
-                    <v-btn @click='detail2(item)' v-if='zt==1' class="ml-1 l0"  color="primary" >
-                        详情
-                    </v-btn>
+                    
                 </template>
                 <!-- 未获取到或匹配到数据 -->
                 <template v-slot:no-data>
@@ -79,11 +80,13 @@
                     </v-row>
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
-                    <v-btn @click="fbshenqing(item)"  v-if='zt==0' :disabled="item.hdmc=='申请'"   color="primary" >申请房源发布</v-btn>
-                    <v-btn @click='detail(item)' v-if='zt==0'   color="primary" >详情</v-btn>
-                    <v-btn @click="fbbiangeng(item)" v-if='zt==1'      color="primary" >房源发布变更</v-btn>
-                    <v-btn @click="zhuxiao(item)"  v-if='zt==1'  color="primary" >房源发布注销</v-btn>
+                    <v-btn @click='detail(item)' v-if='zt==0'   color="primary" >委托详情</v-btn>
+                    <v-btn @click="fbshenqing(item)"  v-if='zt==0' :disabled="item.hdmc=='申请'"   color="primary" >房源发布</v-btn>
+                    
                     <v-btn @click='detail2(item)' v-if='zt==1'   color="primary" >详情</v-btn>
+                    <v-btn @click="fbbiangeng(item)" v-if='zt==1'      color="primary" >房源发布变更</v-btn>
+                    <v-btn @click="zhuxiao(item)"  v-if='zt==1'  color="primary" >房源发布解除</v-btn>
+                    
 				</v-card-actions>
             </v-card>
         </div>

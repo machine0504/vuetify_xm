@@ -82,16 +82,19 @@
                     </v-row>
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
-                <v-btn @click="clfmmShenQing(item)" v-if="zt==0"     color="primary" >全款买卖</v-btn>
-                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0"    color="primary" >按揭买卖</v-btn>
                 <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn>
-                <v-btn v-if="zt==1"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
-                <v-btn v-if="zt==1"  :disabled="item.hdmc=='申请'"  @click='wqzhuxiao(item)'    color="primary" >网签注销</v-btn>
+                <v-btn @click="clfmmShenQing(item)" v-if="zt==0"     color="primary" >全款合同网签</v-btn>
+                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0"    color="primary" >按揭合同网签</v-btn>
+                
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
+                <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
+                <v-btn v-if="zt==1&&versionType.indexOf('重庆')>=0"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
+                <v-btn v-if="zt==1"  :disabled="item.hdmc=='申请'"  @click='wqzhuxiao(item)'    color="primary" >网签解除</v-btn>
+                
 				</v-card-actions>
             </v-card>
         </div>
-	    <v-bottom-navigation  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
+	    <v-bottom-navigation v-if="versionType.indexOf('重庆')>=0"  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
             <v-btn>
                 <span>未网签</span>
                 <v-icon>mdi-clipboard-arrow-right</v-icon>
@@ -155,6 +158,9 @@
 			}
 		},
 		async created() {
+            if(this.versionType.indexOf('重庆')<0){
+                this.zt = 1
+            }
 		    this.searchFndata()
 		},
         async mounted(){
@@ -530,7 +536,12 @@
                             this.$api.queryhtpage({ ywbh:zjjgzxywbh})
                             await this.$http.post('/v2/business/save/pre/store',[{ywbh:res,type:'存量房网签注销',name:'clfzjjgzxywbh',data:zjjgzxywbh,sm:'存量房网签注销',}])
                         }
-                        this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
+                        if(this.versionType.indexOf('重庆')>=0){
+                            this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
+                        }else{
+                            this.$router.push({path:'/detail_clf',query:{ywbh:res,ywxh:16316}})
+                        }
+                       
                     })
                 }else{
                     this.$loading.hide()
