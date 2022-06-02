@@ -134,7 +134,7 @@
 											></bit-input>
 										</template>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount<2">
 										<template v-if="+data.hd.ywxlxh==18297">
 											<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 												<bit-input-2

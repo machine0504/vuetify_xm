@@ -647,6 +647,15 @@ const modulesDataFn = async ( data, hddy ) => {
 			val.js = '解除限制方';
 		}
 	} )
+	if(returnModulesData.yd_f&&returnModulesData.yd_f.zhlist){
+		let hCount = 0;
+		returnModulesData.yd_f.zhlist.forEach(zh=>{
+			if(zh.hlist&&zh.hlist.length>0){
+				hCount +=zh.hlist.length;
+			}
+		})
+		returnModulesData.hCount = hCount;
+	}
 	console.log( 9999, returnModulesData )
 	return returnModulesData;
 }
@@ -979,8 +988,6 @@ const isYDFn = ( modulesData, hddy ) => {
 						isYDStr = '是'
 					}
 				} else {
-					console.log( 7788855111, isYDStr, grInfo.dwinfo.dwqch, val.grqch )
-
 					if ( dwqchIndexOfFn( grInfo.dwinfo.dwqch, val.grqch ) ) {
 						isYDStr = '是'
 					}

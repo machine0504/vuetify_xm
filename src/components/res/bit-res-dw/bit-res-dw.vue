@@ -84,9 +84,9 @@
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.gddhhm" :disabled="!ifEdit" maxlength="15" :counter="15" label="固定电话" clearable  :rules="validateRules.fixedPhoneRules"></bit-input>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" clearable :rules="validateRules.mobileRules"  outlined dense></bit-input>
-			</v-col>
+			</v-col> -->
 			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" clearable :rules="validateRules.intRules" ></bit-input>
 			</v-col>

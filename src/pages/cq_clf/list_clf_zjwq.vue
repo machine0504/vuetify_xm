@@ -462,7 +462,7 @@
                     }
                     data.ssywbh = item.ywbh
 
-                    data.ywxh = '80270';
+                    data.ywxh = '80290';
                     data.hd.ywxlxh =  '80280';
 
                     data.jd_gr  =  maimai.jd_gr
@@ -479,7 +479,7 @@
                         this.$bit.biangengguanxi(res,'存量房买卖更内容')
                         this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
-                        this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80270}})
+                        this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80290}})
                     })
                 }else{
                     this.$message.error('该业务无法申请变更')
