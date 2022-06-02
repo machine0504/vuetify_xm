@@ -197,13 +197,7 @@ export default {
 			await this.headersFn();
 			await this.pageSetAreaShowFn();
 			await this.getYwdyFn(async ()=>{
-				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
-					await this.getListDataFn();
-				}else{
-					this.listLoad = false;
-					this.isLoad = false;
-					await this.$loading.hide();
-				}
+				await this.getListDataFn();
 				let timer = setTimeout(()=>{
 					clearTimeout(timer);
 					this.pageSetAreaHeightFn();
@@ -247,9 +241,8 @@ export default {
 					show:false
 				}
 			}
-			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
-				this.pageSetData.searchArea = false;
-			}	
+			this.pageSetData.searchArea = false;
+				
 			
 		},
 		//页面区域高度设置

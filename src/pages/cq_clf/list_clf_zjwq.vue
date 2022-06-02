@@ -376,7 +376,6 @@
                 data.zjr = infoObj.zjr
                 this.$api.saveData(data).then(async res=>{
                     this.$loading.show()
-                    this.$bit.biangengguanxi(res,'存量房转移（买卖）')
                     this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'15991'}})
                 })
             },
@@ -447,7 +446,6 @@
                 })
                 data.zjr = infoObj.zjr
                 this.$api.saveData(data).then(async res=>{
-                    this.$bit.biangengguanxi(res,'存量房买卖抵(买卖)')
                     this.$loading.show()
                     this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'17869'}})
                 })
@@ -482,7 +480,6 @@
                     data.zjjg =  maimai.zjjg
                     data.zjr = maimai.zjr
                     this.$api.saveData(data).then(async res=>{
-                        this.$bit.biangengguanxi(res,'存量房买卖更内容')
                         this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
                         this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80290}})
@@ -529,10 +526,8 @@
                     this.$loading.show()
                     this.$api.saveData(data).then(async res=>{
                         this.$loading.show()
-                        this.$bit.biangengguanxi(res,'存量房买卖合同注销')
                         if(zjjgywbh!=''&&zjjgywbh!=null&&zjjgywbh!=undefined){
                             let zjjgzxywbh = await this.zjjgzhuxiao(zjjgywbh)
-                            this.$bit.biangengguanxi(zjjgzxywbh,'存量房资金监管注销')
                             this.$api.queryhtpage({ ywbh:zjjgzxywbh})
                             await this.$http.post('/v2/business/save/pre/store',[{ywbh:res,type:'存量房网签注销',name:'clfzjjgzxywbh',data:zjjgzxywbh,sm:'存量房网签注销',}])
                         }

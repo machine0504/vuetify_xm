@@ -633,7 +633,6 @@
                 if(this.$refs.form_zjjg.validate()){
                     this.$loading.show()
                     this.$http.post('/v2/business/create/sub',this.datainfo).then(res=>{
-                        this.$bit.biangengguanxi(res,'存量房资金监管')
                         this.$loading.show()
                         this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});
                     })
