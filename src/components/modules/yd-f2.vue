@@ -259,7 +259,12 @@ export default {
 			}	
 		},
 		canCjjgEdit(){
-			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+			console.log(this.confirm)
+			if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
+			  return false;
+			}else if(this.confirm.yd_hasty=='是'||this.confirm.jd_hasty=='是'){
+				return false;
+			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 				return true;
 			}else{
 				return false;
