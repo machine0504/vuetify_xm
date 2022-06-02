@@ -724,6 +724,7 @@ export default {
 		},
 		//将登个人类别改变
 		async grlbChangeFn(gr){
+			gr.js = gr.grlb;
 			if(this.confirm.isStaff=='是'){
 				if(gr.grlb.indexOf('代理')!==-1){
 					let newGr = Object.assign({},gr,{js:gr.grlb});
