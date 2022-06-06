@@ -47,7 +47,7 @@
 			<v-card-actions>
 				<v-spacer></v-spacer>
 				<v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'">挂载到上级单位</v-btn>
-				<v-btn color="blue darken-1" dark @click=" () => { $router.push({ path: '/unitregister' });}">新增单位</v-btn>
+				<v-btn color="blue darken-1" dark @click=" () => { $router.push({ path: '/unitregister' });}" v-if="versionType.indexOf('邢台')==-1">新增单位</v-btn>
 				<v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'">录入未成年信息</v-btn>
 				<v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1">邀请成员</v-btn>
 				<v-btn color="blue darken-1" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
@@ -198,6 +198,7 @@
 export default {
 	data: () => {
 		return {
+			versionType:window.baseConfig.versionType,
 			//登录人个人序号
 			grInfo: {},
 			dwqch: '',
