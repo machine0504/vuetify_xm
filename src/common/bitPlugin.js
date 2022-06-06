@@ -196,7 +196,7 @@ const pluginsFn = (versionType) => {
 	}
 
 	//铜陵市 皖事通
-	if (versionType.indexOf('铜陵') != -1) {
+	if (versionType.indexOf('铜陵') != -1||versionType.indexOf('马鞍山') != -1) {
 		//人脸识别-最新对接 202205015
 		plugins.bitKyc = async (kycObj) => {
 		// ios端引用方式
