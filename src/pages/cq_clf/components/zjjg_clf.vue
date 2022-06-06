@@ -239,6 +239,14 @@
 									</v-col>
 									
 								</template>	
+								<v-col v-if="ywdy.hddy.sjywmc.indexOf('退款')>0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input 
+                                    :disabled='!canEdit'
+                                    label='退款金额'
+                                    v-model="tuikuandata.hd.clfzjjgtkcjjg"
+                                    suffix="元"
+                                ></bit-input>
+                            </v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -386,7 +394,13 @@ export default {
 		sscjjg:{
 			type: [String, Number],
 			default: ''
-		}
+		},
+		tuikuandata:{
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
 	},
 	watch:{
 		datainfo:function(){
@@ -740,6 +754,10 @@ export default {
 			return this.$refs.form_zjjg.validate();
 		},
 		async ydDataFn(){
+		if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
+				this.yd_gr_data =  this.datainfo.yd_gr
+				return false
+			}
 			this.yd_gr_data =  this.datainfo.yd_gr.filter(val=>{
 				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){
 					return val;
@@ -747,11 +765,16 @@ export default {
 			})
 		},
 		async jdDataFn(){
+			if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
+				this.jd_gr_data =  this.datainfo.jd_gr
+				return false
+			}
 			this.jd_gr_data =  this.datainfo.jd_gr.filter(val=>{
 				if(val.grqch!=''&&val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
 					return val;
 				}
 			})
+			
 			console.log('jd_gr_data=========',this.jd_gr_data)
 		},
 		yhChange(e){
