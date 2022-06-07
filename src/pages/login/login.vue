@@ -8,7 +8,7 @@
       <v-form ref="form" lazy-validation v-model="valid">
         <v-row>
           <v-col cols="12">
-            <v-text-field prepend-icon="mdi-account" name="login" v-model="username" :rules="usernameRules" label="账号" color="#9575cd"></v-text-field>
+            <v-text-field prepend-icon="mdi-cellphone" name="login" v-model="username" :rules="usernameRules" label="手机号" color="#9575cd"></v-text-field>
           </v-col>
         </v-row>
         <v-row>

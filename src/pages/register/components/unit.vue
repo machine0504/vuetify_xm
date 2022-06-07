@@ -130,7 +130,7 @@
       </v-row>
 
       <v-row justify="center" align="center">
-        <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green" data-cy="check">
+        <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green" @change="agreeFn">
           <template v-slot:label>
             <div @click.stop>
               是否同意?
@@ -240,6 +240,11 @@ export default {
         }
   },
   methods: {
+    agreeFn(e){
+      if(e){
+        this.$router.replace('/agreement?id=1')
+      }
+    },
     seeAgreement() {
       this.$router.replace('/agreement?id=1')
     },

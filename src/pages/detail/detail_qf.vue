@@ -580,7 +580,7 @@ export default {
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-					//注销
+					
 					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 						console.log('注销 已登');
 						if(this.confirmData.isYD=='是'){
@@ -701,7 +701,157 @@ export default {
 								}
 							}
 						}
-					}else if(this.confirmData.isYD=='是'){
+					}else if(this.ywdy.hddy.sjywmc.indexOf('更内容')!=-1){
+						if(this.confirmData.isYDXgr=='是'){
+							if(this.confirmData.isFQR=='是'){
+								if(this.confirmData.yd_qlrsfty=='同意'){
+									if(this.confirmData.jd_qlrsfty=='同意'){
+										if(isCA){
+                                            this.btnType = {
+												tip: `请确认以上信息,如实无误!`,
+												btns:[
+													{
+														str: `分享二维码给抵押权人`,
+														color: '#FF9652',
+														fn: async () => {
+															if(this.formValidateFn()){
+																await this.$loading.show();
+																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																	await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																		console.log('下手信息:',res);
+																		await this.$loading.hide();
+																		this.$bit.shareCodeFn({
+																			config1: '坐落:',
+																			config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+																			config11: '业务编号:',
+																			config22: res.ywbh,
+																			config3: `请抵押权人使用APP应用扫描此二维码`
+																		}, '/validatecode_qf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
+																	});
+																})
+															}	
+														}
+													}
+												]
+											}
+										}else{
+											this.btnType = {
+												tip: `请确认以上信息,如实无误!`,
+												btns:[
+													{
+														str: `提交管理部门审核`,
+														color: '#FF9652',
+														fn: async () => {
+															await this.$loading.show();
+															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																await this.$loading.hide();
+																await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+																	await this.$bit.router.replace('/list_history');
+																}}])
+															})
+														}
+													}
+												]
+											}
+										}
+										
+									}else{
+										console.log('0-9')
+										this.btnType = {
+											tip: `请确认以上信息,如实无误!`,
+											btns:[
+												{
+													str: `分享二维码给${this.configName.jdStr}`,
+													color: '#FF9652',
+													fn: async () => {
+														this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+													}
+												}
+											]
+										}
+									}	
+								}else{
+									if(this.confirmData.ydQlrLen==1){
+										console.log('1-9')
+										this.btnType = {
+											tip: `请确认以上信息,如实无误!`,
+											btns:[
+												{
+													str: `分享二维码给${this.configName.jdStr}`,
+													color: '#FF9652',
+													fn: async () => {
+														if(this.formValidateFn()){
+															if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		this.qianZiScan=true
+																		this.signType=0
+																		this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+																})
+															}else{
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$loading.show();
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res2=>{
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																			await this.$loading.hide();
+																			this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																		})
+																	})	
+																})	
+															}
+														}	
+													}
+												}
+											]
+										}
+									}else{
+										if(this.confirmData.yd_brsfty=='同意'){
+											console.log('2-9')
+											this.btnType = {
+												tip: `请确认以上信息,如实无误!`,
+												btns:[
+													{
+														str: `分享二维码给共有人`,
+														color: '#FF9652',
+														fn: async () => {
+															this.$bit.shareCodeFn(shareConfig1, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+														}
+													}
+												]
+											}
+										}else{
+											console.log('3-9')
+											this.btnType = {
+												tip: `请确认以上信息,如实无误!`,
+												btns:[
+													{
+														str: `分享二维码给共有人`,
+														color: '#FF9652',
+														fn: async () => {
+															if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		this.qianZiScan=true
+																		this.signType=0
+																		this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
+																})
+															}else{
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'所有权', grlb:'出让方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+																	})
+																})
+																
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					else if(this.confirmData.isYD=='是'){
 						//期房只有开发商发起 即已登发起
 						if(this.confirmData.isFQR=='是'){
 							//开发企业发起

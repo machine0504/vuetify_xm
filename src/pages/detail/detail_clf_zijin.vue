@@ -210,164 +210,7 @@
 					<span>资金监管</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
-                    <div class="bit-title">
-                        <bit-title title="资金监管"></bit-title>
-                    </div>
-                    <v-card outlined>
-                    <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row v-if='data.zjjg.jgxx&&data.zjjg.ydzhxx&&data.zjjg.jdzhxx' class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <v-autocomplete
-                                    :items="yinhangArrtext"
-                                    dense
-                                    chips
-                                    no-data-text='搜索不到相关数据'
-                                    label="监管银行：" 
-                                    :disabled='!canEdit'
-                                    v-model="data.zjjg.jgxx.dwqch"
-                                ></v-autocomplete>
-                            <!-- <bit-autocomplete
-                                 :disabled='!canEdit'
-                                label="托管银行"
-                                placeholder='请输入托管银行'
-                                auto-grow
-                                v-model="data.zjjg.jgxx.dwqch"
-                                :items="dwQuery"
-                                itemText="dwqch"
-                                itemValue="dwqch"
-                                ></bit-autocomplete> -->
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input
-                                :disabled='!canEdit'
-                                auto-grow 
-                                uppercase
-                                label="监管金额" 
-                                suffix="元"
-                                v-model="data.zjjg.jgxx.cjjg"
-                            ></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    disabled
-                                    label="监管账号户名" 
-                                    v-model="data.zjjg.jgzhmc"
-                                    auto-grow
-                                ></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    disabled
-                                    label="监管账号" 
-                                    v-model="data.zjjg.jgzzh"
-                                    auto-grow
-                                ></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    disabled
-                                    label="监管账号余额" 
-                                    v-model="data.zjjg.zzhye"
-                                    auto-grow 
-                                    uppercase
-                                    suffix="元"
-                                ></bit-input>
-                            </v-col>
-                            <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    disabled
-                                    label="利息金额" 
-                                    v-model="data.zjjg.lxje"
-                                    auto-grow 
-                                    uppercase
-                                    suffix="元"
-                                ></bit-input>
-                            </v-col>
-                            
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                   :disabled='!canEdit'
-                                    label='卖方开户名称'
-                                    v-model="data.zjjg.ydzhxx.grqch"
-                                ></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    :disabled='!canEdit'
-                                    label='卖方储蓄卡号'
-                                    v-model="data.zjjg.ydzhxx.yhzh"
-                                    :message="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
-                                ></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                 <!-- <v-autocomplete
-                                    :disabled='!canEdit'
-                                    label='卖方开户银行:'
-                                    v-model="data.zjjg.ydzhxx.khyh"
-                                    :items="yinhangselect"
-                                    dense
-                                    chips
-                                    no-data-text='搜索不到相关数据'
-                                    :hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
-                                    persistent-hint
-                                ></v-autocomplete> -->
-                                <bit-input
-                                    :disabled='!canEdit'
-                                    label='卖方开卡银行'
-                                    v-model="data.zjjg.ydzhxx.khyh"
-                                    
-                                ></bit-input>
-                            </v-col>
-                            
-                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    :disabled='!canEdit'
-                                    label='买方开户名称'
-                                    v-model="data.zjjg.jdzhxx.grqch"
-                                ></bit-input>
-                            </v-col>
-                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input
-                                    :disabled='!canEdit'
-                                    label='买方储蓄卡号'
-                                    v-model="data.zjjg.jdzhxx.yhzh"
-                                    :message="'此结算账户用于买方向监管账户划付监管资金，以及监管中止或撤销时接收回退的监管资金'"
-                                ></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <!-- <v-autocomplete
-                                    class='select_auto'
-                                    :disabled='!canEdit'
-                                    label='买方开户银行:'
-                                    v-model="data.zjjg.jdzhxx.khyh"
-                                    :hint="'此结算账户用于买方向监管账户划付监管资金，以及监管中止或撤销时接收回退的监管资金'"
-                                    :items="yinhangselect"
-                                    dense
-                                    chips
-                                    no-data-text='搜索不到相关数据'
-                                    persistent-hint
-                                ></v-autocomplete> -->
-                                <bit-input
-                                    :disabled='!canEdit'
-                                    label='买方开卡银行'
-                                    v-model="data.zjjg.jdzhxx.khyh"
-                                   
-                                ></bit-input>
-                                
-                            </v-col>
-                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('退款')>0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input 
-                                    :disabled='!canEdit'
-                                    label='退款金额'
-                                    v-model="tuikuandata.hd.clfzjjgtkcjjg"
-                                    suffix="元"
-                                ></bit-input>
-                            </v-col>
-                            
-                           
-                        </v-row>
-                    </v-card-text>
-                    </v-card>
+                     <zjjg_clf  ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
                 </v-tab-item>
 
               
@@ -496,9 +339,9 @@ import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import {http_no_response} from '@/common/http'
 import qzhSearch from '@/components/qzhSearch/qzhSearch'
-
+import zjjg_clf from '../cq_clf/components/zjjg_clf.vue'
 export default {
-    components: { btn,upLoad,xuanfukuang,htyl,qzhSearch},
+    components: { btn,upLoad,xuanfukuang,htyl,qzhSearch,zjjg_clf},
     name:'detail_clf_zijin',
     async mounted(){
         this.ywbh = this.$route.query.ywbh
@@ -650,7 +493,15 @@ export default {
                     res = await this.$api.queryDetailData({ywbh:res.ssywbh})
                 }
                 this.data = res
-              
+                // if(!(this.data.zjjg&&this.modulesData.zjjg.jgxx)){
+                //     this.data.zjjg.jgxx = {}
+                // }
+                if(!(this.data.zjjg&&this.data.zjjg.ydzhxx)){
+                    this.data.zjjg.ydzhxx = {}
+                }
+                    if(!(this.data.zjjg&&this.data.zjjg.jdzhxx)){
+                    this.data.zjjg.jdzhxx = {}
+                }
                 //这里获取一下买卖业务附件
                 this.getBuyFile()
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){

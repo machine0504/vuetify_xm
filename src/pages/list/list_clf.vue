@@ -517,7 +517,7 @@ export default {
         if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
           item.sfcjdyyw = '是';
         }
-        //await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
+        await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
 
         if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283')) {
           //判决
@@ -538,7 +538,7 @@ export default {
             this.$bit.router.push('/applyzy_clf' + (this.sjly ? ('?sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
           }
         }
-        //})
+        })
       } else {
         await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
       }
