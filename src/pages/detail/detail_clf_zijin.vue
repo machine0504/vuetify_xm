@@ -357,7 +357,7 @@ export default {
         this.getDwSelect()
         this.$loading.show()
         
-       
+       console.log('2022-06-07')
         this.$loading.show()
         if(this.isChongQing){
             this.needQianZi = true
