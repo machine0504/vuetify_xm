@@ -274,7 +274,6 @@ export default {
             }else{
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
-                await this.$http.post('/jgdzqz/update/data',{ywbh:this.ywbh})
                 this.$loading.show()
                 this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.hide()

@@ -256,8 +256,11 @@ export default {
                         yjnr = this.$route.query.yjnr
 					}
 					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-					await Promise.all([this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh}),this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})])
+					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 					let data =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+					if(data.hd.hdmc=='申请'){
+						await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+					}
 					this.$loading.show()
 					this.$api.submitData({ hdxh: data.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(res=>{
 						this.$loading.hide();
@@ -280,7 +283,6 @@ export default {
 								this.$router.replace('/yewuliucheng?ywxh='+data.ywxh)
 							}},]);
 						}
-						
 					})
 				}
 			}

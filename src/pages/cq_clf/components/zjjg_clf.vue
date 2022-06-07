@@ -241,7 +241,7 @@
 								</template>	
 								<v-col v-if="ywdy.hddy.sjywmc.indexOf('退款')>0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input 
-                                    :disabled='!canEdit'
+                                    disabled
                                     label='退款金额'
                                     v-model="tuikuandata.hd.clfzjjgtkcjjg"
                                     suffix="元"
@@ -641,7 +641,6 @@ export default {
 			}
 			
 		},
-		
 		//radio选择值
 		selectType(e){
 			if(e=='自愿接受资金监管'){
@@ -754,7 +753,7 @@ export default {
 			return this.$refs.form_zjjg.validate();
 		},
 		async ydDataFn(){
-		if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
+		if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
 				this.yd_gr_data =  this.datainfo.yd_gr
 				return false
 			}
@@ -765,7 +764,7 @@ export default {
 			})
 		},
 		async jdDataFn(){
-			if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
+			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
 				this.jd_gr_data =  this.datainfo.jd_gr
 				return false
 			}

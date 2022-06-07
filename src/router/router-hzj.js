@@ -181,22 +181,6 @@ export default [
 		}
 	},
 	{
-		path: '/detail_clf_wt_delete',
-		name: 'detail_clf_wt_delete',
-		component: ( ) => import( '@/pages/detail/detail_clf_wt_delete.vue' ),
-		meta: {
-			auth: true
-		}
-	},
-	{
-		path: '/detail_clf_fb_delete',
-		name: 'detail_clf_fb_delete',
-		component: ( ) => import( '@/pages/detail/detail_clf_fb_delete.vue' ),
-		meta: {
-			auth: true
-		}
-	},
-	{
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
