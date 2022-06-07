@@ -27,7 +27,7 @@
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
-                    <v-btn @click="goDetail(item)"    class="ml-1 l0"  color="primary" >
+                    <v-btn @click="goDetail(item)" v-if="versionType.indexOf('重庆')>=0"    class="ml-1 l0"  color="primary" >
 					    详情
 					</v-btn>
 				</template>

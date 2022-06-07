@@ -210,7 +210,7 @@
 					<span>资金监管</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
-                     <zjjg_clf  ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
+                     <zjjg_clf :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
                 </v-tab-item>
 
               
@@ -340,9 +340,11 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import {http_no_response} from '@/common/http'
 import qzhSearch from '@/components/qzhSearch/qzhSearch'
 import zjjg_clf from '../cq_clf/components/zjjg_clf.vue'
+import cq_qianzimixin from '../cq_clf/cq_qianzimixin.js'
 export default {
     components: { btn,upLoad,xuanfukuang,htyl,qzhSearch,zjjg_clf},
     name:'detail_clf_zijin',
+    mixins: [cq_qianzimixin],
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
@@ -512,21 +514,17 @@ export default {
                 this.sfyd = ''
                 //判断当前登录人的个人类别和是否已登
                 this.data.jd_gr.forEach(jd=>{
-                    jd.grxx.forEach(jd_gr=>{
-                        if(jd_gr.grqch==this.grInfo.grqch&&jd_gr.zjhm==this.grInfo.zjhm){
-                            this.sfyd = '将登'
-                            this.grlb = jd_gr.grlb
-                        }
-                    })
+                    if(jd.grqch==this.grInfo.grqch&&jd.zjhm==this.grInfo.zjhm){
+                        this.sfyd = '将登'
+                        this.grlb = jd.grlb
+                    }
                 })
 
                 this.data.yd_gr.forEach(yd=>{
-                    yd.grxx.forEach(yd_gr=>{
-                        if(yd_gr.grqch==this.grInfo.grqch&&yd_gr.zjhm==this.grInfo.zjhm){
-                            this.sfyd = '已登'
-                            this.grlb = yd_gr.grlb
-                        }
-                    })
+                    if(yd.grqch==this.grInfo.grqch&&yd.zjhm==this.grInfo.zjhm){
+                        this.sfyd = '已登'
+                        this.grlb = yd.grlb
+                    }
                 })
                 if(callback){
                     callback()
@@ -553,28 +551,8 @@ export default {
                 })
             })
         },
-        //如果签章签字开始了再调用上传电子文件上传
-		async newQianZi(callback){
-                this.qzIsBegin =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
-                if(this.qzIsBegin.isExist){
-                    this.canEdit = false;
-                    await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-				    this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-				    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
-                }
-			if(callback){
-			    callback()
-			}
-		},
-        //确认信息无误以后可以调用此方法开始电子签名
-        async BeginnewQianZi(callback){
-                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
-			if(callback){
-			    callback()
-			}
-		},
+        
+       
         //获取合同信息
         initHT(){
 			this.$loading.show()
@@ -752,7 +730,7 @@ export default {
                         }
                     }else{
                         //判断签字是否完成且判断是否需要第三方签字
-                        if(!this.qianziobj.isFinish){
+                        if(this.QianZiZhuangTai.status==1){
                             if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
@@ -804,7 +782,7 @@ export default {
                                 }
                             }
                             
-                        }else{
+                        }else if(this.QianZiZhuangTai.status==2){
                             if(this.grInfo.dwinfo.dwlb=='有房家庭'&&(this.data.zjr.length<=0||this.ywdy.hddy.llywmc.indexOf('注销')>=0)){
                                 this.btnType = {
                                     tip: `请确认以上信息,如实无误!`,
@@ -818,6 +796,27 @@ export default {
                                     btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]
                                 }
                             }
+                        }else{
+                            this.btnType = {
+                                tip: `请确认以上信息,如实无误!`,
+                                backFn:'否',
+                                btns:[
+                                    {tip: `请确认以上信息,如实无误!`,
+                                        str: `开始签字任务`,
+                                        color: '#FF9652',
+                                        fn: async () =>{
+                                        this.BeginnewQianZi(()=>{
+                                            this.$loading.show()
+                                            this.getdata(()=>{
+                                                this.$loading.show()
+                                                this.btnTypeFn()
+                                            })
+                                        })
+                                        }
+                                    },
+                                
+                                ]
+                            }  
                         }
                     }
                 }
@@ -1181,7 +1180,6 @@ export default {
                 this.$loading.show()
                 if(this.needQianZi){
                     await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
-                    await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
                 }
                 await this.$loading.hide();
                 await this.$message.success("成功!");
@@ -1380,9 +1378,7 @@ export default {
     color:none !important;
 
 }
-::v-deep .v-select__selections{
-    margin-left: 100px;
-}
+
 ::v-deep .v-messages__message{
     text-align: left !important;
     font-size: 12px;
