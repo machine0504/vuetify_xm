@@ -825,3 +825,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	justify-content: center;
 	align-items: center;
 }
+
+.bit-rating.v-rating .v-icon{
+	padding: 4px;
+}

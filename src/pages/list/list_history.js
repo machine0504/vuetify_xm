@@ -139,8 +139,6 @@ export default {
 					zjhm = item.xgr.yd_xgr.zjhm;
 				}	
 			}
-			console.log(dwlb,dwqch,grqch,zjhm)
-			console.log(dwlb == _this.grInfo.dwinfo.dwlb,dwqch == _this.grInfo.dwinfo.dwqch,grqch == _this.grInfo.grqch,zjhm == _this.grInfo.zjhm,grqch,zjhm)
 			if (grqch == _this.grInfo.grqch && zjhm == _this.grInfo.zjhm && dwlb == _this.grInfo.dwinfo.dwlb && dwqch == _this.grInfo.dwinfo.dwqch) {
 				isFQR = true;
 			}
