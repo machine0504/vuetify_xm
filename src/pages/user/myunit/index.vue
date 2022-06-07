@@ -511,6 +511,12 @@ export default {
 					hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
 					return preVal;
 				}, []);
+				//单位列表不展示游客角色
+				this.items.forEach((v,i)=>{
+					if(v.dwlb=='消费者'){
+						this.items.splice(i,1)
+					}
+				})
 				//角色切换
 				this.items.map((v, i) => {
 					if (v.dwxh === this.dwxh) {
