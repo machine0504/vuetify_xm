@@ -708,7 +708,6 @@ export default {
        
         //保存与回显数据
         async saveFn(callback){
-			//传回调是为了提交管理部门时先执行保存方法
 			 this.$loading.show()
 			 
 			 //判断是否存在以下三中企业
@@ -861,6 +860,12 @@ export default {
 			if(!jinDuKanChaJiaoYan){
 				this.$loading.hide()
 				 this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
+				return false
+			}
+			let jiage = await this.$http.post('/validate/validate/exists/price/consult',ids)
+			if(jiage&&jiage.length>0){
+				this.$loading.hide()
+				this.$confirm(`请等待业务中的幢自律会商或自律再会商完成`,[{ text: '知道了' ,onPress:()=>{}},])
 				return false
 			}
 			this.$loading.show()

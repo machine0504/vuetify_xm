@@ -26,7 +26,7 @@
                 </v-tab-item>
 
           
-                <v-tab v-if="canEditInfo" :href="`#tab_htwh_`" :key="'index_htwh' ">
+               <!-- <v-tab v-if="canEditInfo" :href="`#tab_htwh_`" :key="'index_htwh' ">
                     <span>买卖合同</span>
                 </v-tab>
                 <v-tab-item :value="`tab_htwh`" :key="'index_htwh' ">
@@ -39,8 +39,50 @@
                     <template v-if="false">
                         <htyl :isComponent="true" :urlStr="htwh[0].lj"></htyl>
                     </template>
-                </v-tab-item>
-
+                </v-tab-item> -->
+				
+				<!-- 合同维护 -->
+				<template v-for="(ht, index) in htwh">
+					<template v-if="ht.mc!='自愿放弃资管确认书'">
+						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
+							<span>{{ht.mc}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+							<template v-if="ht.lj.indexOf('editContractCol') != -1">
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+							</template>
+							<template v-else-if="ht.lj.indexOf('editContract') != -1">
+								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+							</template>
+							<template v-else>
+								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+							</template>
+						</v-tab-item>
+					</template>
+				</template>
+				
+				<!-- 合同预览 -->
+				<template v-for="(ht, index) in htyl">
+					<template v-if="ht.mc!='自愿放弃资管确认书' ">
+						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+							<span>{{ht.mc}}</span>
+							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+							<template v-if="ht.lj.indexOf('editContractCol') != -1">
+								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+							</template>
+							<template v-else-if="ht.lj.indexOf('editContract') != -1">
+								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+							</template>
+							<template v-else>
+								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+							</template>
+						</v-tab-item>
+					</template>
+				</template>
+				
+				
                 <template v-for="(ht, index) in nohtwh">
                     <template v-if="ht.mc!='自愿放弃资管确认书'&&canEditInfo==false">
                         <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -239,7 +281,7 @@ export default {
             }   
             if(resArr[1].htyl){
                 this.nohtyl = resArr[1].htyl ? resArr[1].htyl : [];
-            }                             
+            }    
 			if (callback) {
                 callback();
             }
@@ -336,16 +378,16 @@ export default {
             this.$loading.hide()
             return false
         },
-        //保存合同信息
+		//保存合同信息
 		async saveHtcol(){
 			try {
-				if(this.$refs['htwh']){
-					this.$refs['htwh'].saveHtNolog()
+				if(this.$refs['tab_htwh_0']){
+					this.$refs['tab_htwh_0'][0].saveprintHt()
 				}
 			}catch (err){
-
+		
 			}
-		},
+		} 
     },
 }
 </script>

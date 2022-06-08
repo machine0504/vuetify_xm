@@ -515,6 +515,17 @@ export default {
                                     }
                                 )
                             }
+                        }else{
+                            this.btnType.btns.push({str: `邀请卖方电子签字`,color: '#1976d2',fn:async()=>{
+                                    let shareConfig={
+                                        config1: `扫码前往确认信息:`,
+                                        config2: '有待签署的文件',
+                                        config11: '业务编号:',
+                                        config22: this.ywbh,
+                                        config3: `请您确认签字信息是否无误`
+                                    }
+                                    this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                                }})
                         }
                         
                     }

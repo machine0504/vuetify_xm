@@ -706,55 +706,24 @@ export default {
 							if(this.confirmData.isFQR=='是'){
 								if(this.confirmData.yd_qlrsfty=='同意'){
 									if(this.confirmData.jd_qlrsfty=='同意'){
-										if(isCA){
-                                            this.btnType = {
-												tip: `请确认以上信息,如实无误!`,
-												btns:[
-													{
-														str: `分享二维码给抵押权人`,
-														color: '#FF9652',
-														fn: async () => {
-															if(this.formValidateFn()){
-																await this.$loading.show();
-																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																	await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-																		console.log('下手信息:',res);
-																		await this.$loading.hide();
-																		this.$bit.shareCodeFn({
-																			config1: '坐落:',
-																			config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-																			config11: '业务编号:',
-																			config22: res.ywbh,
-																			config3: `请抵押权人使用APP应用扫描此二维码`
-																		}, '/validatecode_qf', `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
-																	});
-																})
-															}	
-														}
+										this.btnType = {
+											tip: `请确认以上信息,如实无误!`,
+											btns:[
+												{
+													str: `提交管理部门审核`,
+													color: '#FF9652',
+													fn: async () => {
+														await this.$loading.show();
+														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+															await this.$loading.hide();
+															await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+																await this.$bit.router.replace('/list_history');
+															}}])
+														})
 													}
-												]
-											}
-										}else{
-											this.btnType = {
-												tip: `请确认以上信息,如实无误!`,
-												btns:[
-													{
-														str: `提交管理部门审核`,
-														color: '#FF9652',
-														fn: async () => {
-															await this.$loading.show();
-															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
-																await this.$loading.hide();
-																await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
-																	await this.$bit.router.replace('/list_history');
-																}}])
-															})
-														}
-													}
-												]
-											}
+												}
+											]
 										}
-										
 									}else{
 										console.log('0-9')
 										this.btnType = {
@@ -850,8 +819,7 @@ export default {
 								}
 							}
 						}
-					}
-					else if(this.confirmData.isYD=='是'){
+					}else if(this.confirmData.isYD=='是'){
 						//期房只有开发商发起 即已登发起
 						if(this.confirmData.isFQR=='是'){
 							//开发企业发起
@@ -2045,7 +2013,6 @@ export default {
 			},0)
 			this.$loading.hide();
 		},
-		
 		//表单验证
 		formValidateFn(validate){
 			if(validate == void 0){validate = false}

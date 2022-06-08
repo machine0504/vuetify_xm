@@ -49,7 +49,7 @@
                         发起结算
                     </v-btn>
                     <v-btn @click='xiangqing(item)'  style='margin-top:5px'  class="ml-1 l0"  color="primary" >
-                        查看详情
+                        详情
                     </v-btn>
                     </div>
                     <div v-if='zt==1'>
@@ -561,7 +561,6 @@
                     }
                 })
             },
-            
             //查看详情
             xiangqing(item){
                 this.$router.push({path:'detail_clf_zijin',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
@@ -569,7 +568,6 @@
             maimaixiangqing(item){
                 this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
-          
             changezt(){
                 if(this.zt==1){
                     this.zt = 0
@@ -577,7 +575,6 @@
                     this.zt =1
                 }
             },
-         
             async getZJJG(item){
                 this.$loading.show()
                 this.datainfo  =  {
@@ -671,10 +668,6 @@
             async goProcessFn(item) {
 			    this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 		    },
-		
-
-   
-      
     }
 }
 </script>

@@ -408,7 +408,7 @@ export default {
 		btnTypeFn(){
 			this.btnType = {backFn:'否',btns:[]}
             //添加容错 如果没有开始电子签章
-            if(this.QianZiZhuangTai.status==0&&this.status=='5'){
+            if(this.QianZiZhuangTai.status==0&&this.status=='5'&&this.versionType.indexOf('重庆')>=0){
                 this.status = 1
             }
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
@@ -666,7 +666,6 @@ export default {
                             fn:async ()=>{
                                 this.$loading.show()
                                 await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-                                await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
                                 this.$loading.show()
                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                     await this.$loading.hide();
@@ -855,6 +854,11 @@ export default {
         //将登
 		addGrFn(){
             let gr = {}
+            this.modulesData.jd_gr.forEach(item=>{
+                if(item.qllb=='所有权'&&(gr.ql_gyqk==''||gr.ql_gyqk==undefined||gr.ql_gyqk==null)){
+                    gr.ql_gyqk = item.ql_gyqk
+                }
+            })
             this.modulesData.jd_gr.push({
                 qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
                 grlb:'受让方',
@@ -869,7 +873,8 @@ export default {
                 gj: gr.gj?gr.gj:'',
                 sshy: gr.sshy?gr.sshy:'',
                 fzjg: gr.fzjg?gr.fzjg:'',
-                sfyx: '1'
+                sfyx: '1',
+                ql_gyqk:gr.ql_gyqk?gr.ql_gyqk:'',
             })
 			
 		},
