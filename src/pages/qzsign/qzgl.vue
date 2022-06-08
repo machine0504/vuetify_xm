@@ -257,7 +257,7 @@ export default {
 		},
 		routerPush(item){
 			if(item.sjywmc.indexOf('房源委托')>=0){
-                this.$router.push(`/qianziiframe?yjnr='房源委托'&ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
+                this.$router.push(`/qianziiframe?yjnr=房源委托&ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
 			}else{
                this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
 			}

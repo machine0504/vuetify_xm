@@ -145,8 +145,8 @@
                     </div>
                   
                     <v-card outlined>
-                    <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row v-for='(gr,indext) in  data.yd_gr' :key="gr.zjhm+indext"    class="pa-0 ma-0">
+                    <v-card-text v-for='(dw,indext) in  data.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
+                        <v-row  v-for='(gr,index) in  dw.grxx'  :key="gr.zjhm+index"    class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
                             </v-col>
@@ -174,8 +174,8 @@
                     </div>
                   
                     <v-card outlined>
-                    <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row  v-for='(gr,indext) in  data.jd_gr' :key="gr.zjhm+indext" class="pa-0 ma-0">
+                    <v-card-text v-for='(dw,indext) in data.jd_gr' :key="dw.dwqch+indext" class="pa-2 pb-3 pt-1">
+                        <v-row v-for='(gr,indext) in dw.grxx' :key="gr.zjhm+indext"   class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
                             </v-col>
@@ -205,7 +205,7 @@
 					<span>资金监管</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
-                     <zjjg_clf :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
+                     <zjjg_clf :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
                 </v-tab-item>
 
               
@@ -450,6 +450,7 @@ export default {
             xiangguan:[],
 
             tuikuandata:{},
+            maimaidata:{}
        
         }
     },
@@ -488,6 +489,9 @@ export default {
                 this.tuikuandata = rest
                 if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
                     res = await this.$api.queryDetailData({ywbh:res.ssywbh})
+                }
+                if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
+                    this.maimaidata = await this.$api.queryDetailData({ywbh:res.glywbh})
                 }
                 this.data = res
                 // if(!(this.data.zjjg&&this.modulesData.zjjg.jgxx)){
@@ -1175,6 +1179,7 @@ export default {
                 this.$loading.show()
                 if(this.needQianZi){
                     await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+                    await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
                 }
                 await this.$loading.hide();
                 await this.$message.success("成功!");

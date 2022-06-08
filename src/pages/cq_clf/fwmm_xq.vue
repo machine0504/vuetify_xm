@@ -854,6 +854,11 @@ export default {
         //将登
 		addGrFn(){
             let gr = {}
+            this.modulesData.jd_gr.forEach(item=>{
+                if(item.qllb=='所有权'&&(gr.ql_gyqk==''||gr.ql_gyqk==undefined||gr.ql_gyqk==null)){
+                    gr.ql_gyqk = item.ql_gyqk
+                }
+            })
             this.modulesData.jd_gr.push({
                 qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
                 grlb:'受让方',
@@ -868,7 +873,8 @@ export default {
                 gj: gr.gj?gr.gj:'',
                 sshy: gr.sshy?gr.sshy:'',
                 fzjg: gr.fzjg?gr.fzjg:'',
-                sfyx: '1'
+                sfyx: '1',
+                ql_gyqk:gr.ql_gyqk?gr.ql_gyqk:'',
             })
 			
 		},

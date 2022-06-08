@@ -401,6 +401,12 @@ export default {
 				return {};
 			}
 		},
+		maimaidata:{
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
 	},
 	watch:{
 		datainfo:function(){
@@ -571,8 +577,8 @@ export default {
 				yhkh:this.datainfo.zjjg.ydzhxx.yhzh,
 				zjlx:"",
 			}
-			this.datainfo.yd_gr.forEach(item=>{
-				if(item.qllb=='所有权'&&item.grqch==this.datainfo.zjjg.ydzhxx.grqch){
+			this.yd_gr_data.forEach(item=>{
+				if(item.grqch==this.datainfo.zjjg.ydzhxx.grqch){
                     obj.ckrsfzhm=item.zjhm
 					obj.zjlx = item.zjlb
 				}
@@ -613,8 +619,8 @@ export default {
 				yhkh:this.datainfo.zjjg.jdzhxx.yhzh,
 				zjlx:"",
 			}
-			this.datainfo.jd_gr.forEach(item=>{
-				if(item.qllb=='所有权'&&item.grqch==this.datainfo.zjjg.jdzhxx.grqch){
+			this.jd_gr_data.forEach(item=>{
+				if(item.grqch==this.datainfo.zjjg.jdzhxx.grqch){
                     obj.ckrsfzhm=item.zjhm
 					obj.zjlx = item.zjlb
 				}
@@ -685,6 +691,19 @@ export default {
 		},
 		//9.26 zjjg选择
 		jgpd(){
+			if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
+				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.maimaidata.yd_ql.syq[0].cjjg)){
+					this.$confirm('监管金额不能大于成交价格!',[
+						{
+							text:'知道了',
+							onPress:()=>{
+								this.datainfo.zjjg.jgxx.cjjg=''
+							}
+						}
+					])
+				}
+				return false
+			}
 			if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1&&window.baseConfig.versionType.indexOf("盐城") != -1){
 				//王剑峰20220408-002 增加校验：监管金额要大于等于贷款金额 目前只针对盐城
 				if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.$parent.$parent.$children[4].$children[0].htnr.dkje.ycsjz)){
@@ -699,7 +718,7 @@ export default {
 				}
 			}else{
 				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
-					this.$confirm('监管金额不能小于买卖业务的监管!',[
+					this.$confirm('监管金额不能大于成交价格!',[
 						{
 							text:'知道了',
 							onPress:()=>{
@@ -753,8 +772,12 @@ export default {
 			return this.$refs.form_zjjg.validate();
 		},
 		async ydDataFn(){
-		if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
-				this.yd_gr_data =  this.datainfo.yd_gr
+			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
+				let gr = []
+				this.datainfo.yd_gr.forEach(dw=>{
+					gr  = [...gr,...dw.grxx]
+				})
+				this.yd_gr_data =  gr
 				return false
 			}
 			this.yd_gr_data =  this.datainfo.yd_gr.filter(val=>{
@@ -765,7 +788,11 @@ export default {
 		},
 		async jdDataFn(){
 			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
-				this.jd_gr_data =  this.datainfo.jd_gr
+				let gr = []
+				this.datainfo.jd_gr.forEach(dw=>{
+					gr  = [...gr,...dw.grxx]
+				})
+				this.jd_gr_data =  gr
 				return false
 			}
 			this.jd_gr_data =  this.datainfo.jd_gr.filter(val=>{
@@ -795,6 +822,8 @@ export default {
 		ydChange(e){
 			if(e){
 				this.yd_gr_data.forEach(val=>{
+					console.log(e)
+					console.log(val)
 					if(val.grqch==e){
 						this.datainfo.zjjg.ydzhxx.grqch=val.grqch;
 						this.datainfo.zjjg.ydzhxx.zjhm=val.zjhm;

@@ -74,7 +74,7 @@
 														:disabled="!canEdit(gr,'dz')" 
 														auto-grow 
 														:required="(canEdit(gr))"
-														label="地址" 
+														label="通讯地址" 
 														:rules="formRules.NOEmpty"
 														v-model="gr.dz"
 													></bit-input>
@@ -100,7 +100,7 @@
                                                         auto-grow 
                                                         label="共有情况" 
                                                         v-model="gr.ql_gyqk"
-                                                        :items="tempSelectList.gyqk"
+                                                        :items="gyqk"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
 														@change="selectchange"
@@ -195,7 +195,9 @@ export default {
 						this.jd_length = this.jd_length + 1
 					}
 				})
+				this.gyqkfn()
 			},
+			
 			deep:true,
 			immediate:true,
 		},
@@ -223,13 +225,23 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			externalDevices:null,
 			jd_length:0,
+			gyqk:[],
 		};
 	},
+	
 	async created() {
 		
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
+		this.jd_length = 0
+		this.datainfo.jd_gr.forEach(item=>{
+			if(item.qllb==this.ywdy.hddy.hdczqllb){
+				this.jd_length = this.jd_length + 1
+			}
+		})
+		console.log(this.jd_length)
+		this.gyqkfn()
 	},
 	
 	async mounted() {
@@ -273,7 +285,6 @@ export default {
 		//将登
 		addGrFn(gr){
             this.$emit('changge_jd')	
-			
 		},
 		//将登 删除
 		async delGrFn(gr){
@@ -300,7 +311,15 @@ export default {
 				return  false
 			}
 		},
-		
+		gyqkfn(){
+			if(this.jd_length>1){
+				this.gyqk = this.tempSelectList.gyqk.filter(item=>{
+					return item.dickey=='按份共有'||item.dickey=='共同共有'
+				})
+			}else{
+				this.gyqk = this.tempSelectList.gyqk
+			}
+		},
 	
 		
 		

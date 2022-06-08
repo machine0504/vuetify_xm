@@ -278,7 +278,10 @@ export default {
 								this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 								
 							})
-						}else{
+						}else if(data.hd.sjywmc.indexOf('存量房'>=0)){
+							this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+						}
+						else{
                             this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
 								this.$router.replace('/yewuliucheng?ywxh='+data.ywxh)
 							}},]);
