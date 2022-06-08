@@ -365,7 +365,7 @@ export default {
                                 ])
                             }})
                             this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
-                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'买卖变更业务签字'}})
+                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请变更'}})
                             }})
                         }
                         if(this.QianZiZhuangTai.status==0){

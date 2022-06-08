@@ -310,9 +310,14 @@ export default [
 		component: ( ) => import( '@/pages/cq_clf/list_fyfh.vue' ),
 	},
 	{
-		path: '/list_clf_cz',
-		name: 'list_clf_cz',
+		path: '/clf_cz',
+		name: 'clf_cz',
 		component: ( ) => import( '@/pages/cq_clf/list_clf_cz.vue' ),
+	},
+	{
+		path: '/fwcz_clf_cz',
+		name: 'fwcz_clf_cz',
+		component: ( ) => import( '@/pages/cq_clf/fwcz_clf_cz.vue' ),
 	},
 	{
 		path: '/list_clf_zjjg',

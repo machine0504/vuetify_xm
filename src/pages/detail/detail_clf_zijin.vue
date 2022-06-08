@@ -753,7 +753,7 @@ export default {
                                             str: `前往电子签字页面`,
                                             color: '#FF9652',
                                             fn: async () =>{
-                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请资金监管'}})
                                             }
                                         },
                                     ]
@@ -913,7 +913,7 @@ export default {
                         ]
                     }
                 }else if(this.data.zjjg.zzhye!=this.data.zjjg.jgxx.cjjg){
-                    if(this.data.zjjg.zzhye>this.data.zjjg.jgxx.cjjg){
+                    if(this.data.zjjg.zzhye>this.data.zjjg.jgxx.cjjg&&this.grInfo.dwinfo.dwlb=='有房家庭'){
                         this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
                         backFn:'否',
