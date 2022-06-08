@@ -429,6 +429,9 @@ export default {
       })
     },
     canEdit() {
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}
       if (this.isNewApply) {
         console.log('22222')
         return true

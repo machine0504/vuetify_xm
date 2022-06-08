@@ -968,7 +968,9 @@ export default {
 		
 		//修改
 		canEdit(gr,zd){
-			if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 			  return true;
 			} else {
 			  return false;

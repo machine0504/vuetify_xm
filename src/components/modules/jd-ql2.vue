@@ -955,6 +955,9 @@ export default {
 		//没有将登修改人的
 		
 		canEdit(ql,zd){
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}
 			if(this.forceNoChange){
 				return false
 			}
@@ -1023,7 +1026,9 @@ export default {
 		},
 		//20210424 对于只有备案、没有预告、没有预抵的情况:请把共有情况放开，可以由经纪人录入
 		gyqkCanEdit(ql){
-			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1){
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1){
 				return false;
 			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
