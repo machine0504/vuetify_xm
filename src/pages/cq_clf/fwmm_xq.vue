@@ -437,7 +437,7 @@ export default {
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
                                     this.$loading.show()
-                                    this.BeginnewQianZiMMZJJG(()=>{
+                                    this.BeginnewQianZi(()=>{
                                         this.btnTypeFn()
                                     })
                                     
