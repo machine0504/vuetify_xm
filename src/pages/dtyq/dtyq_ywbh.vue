@@ -105,6 +105,7 @@
                                                 :maxlength="zd.sm.maxlength"
                                                 :label="zd.zdzwmc"
                                                 v-model="zd.modelVal"
+                                                :hint="zd.sm.message"
                                             >
                                             </bit-input>
                                             </template>
@@ -1911,5 +1912,7 @@ export default {
 ::v-deep.v-text-field .v-label{
     color: #ff5252 !important;
 }
-
+::v-deep .v-messages__message{
+    color: #ff5252 !important;
+}
 </style>

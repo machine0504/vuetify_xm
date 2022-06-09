@@ -290,47 +290,50 @@ export default {
                         }
                     }
                 }else{
-                    this.btnType = {
-                        backFn:'否',
-                        btns:[
-                            {
-                                str: `保存信息`,
-                                color: '#1976d2',
-                                fn: async () => {
-                                    if(this.$refs.submitform.validate()){
-                                        this.$loading.show()
-                                        saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
-                                            this.$loading.hide()
-                                            this.$message.success('保存信息成功')
-                                        })
-                                    }else{
-                                        this.$message.error('必填信息未填写完整，或格式错误')
-                                    }
-                                
-                                }
-                            },
-                            {
-                                str: `发布信息`,
-                                color: '#1976d2',
-                                fn: async () => {
-                                    if(this.$refs.submitform.validate()){
-                                    this.$loading.show()
-                                        saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                    if((this.grInfo.dqdwlb=='经纪企业'&&this.saveObj.zjr&&this.saveObj.zjr.length>0)||(this.grInfo.dqdwlb=='有房家庭'&&this.saveObj.zjr.length<=0)){
+                        this.btnType = {
+                            backFn:'否',
+                            btns:[
+                                {
+                                    str: `保存信息`,
+                                    color: '#1976d2',
+                                    fn: async () => {
+                                        if(this.$refs.submitform.validate()){
                                             this.$loading.show()
-                                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                                await this.$loading.hide();
-                                                await this.$message.success("成功!");
-                                                this.$bit.router.replace("/index");
+                                            saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                                this.$loading.hide()
+                                                this.$message.success('保存信息成功')
                                             })
-                                        })
-                                    }else{
-                                        this.$message.error('必填信息未填写完整，或格式错误')
+                                        }else{
+                                            this.$message.error('必填信息未填写完整，或格式错误')
+                                        }
+                                    
                                     }
-                                
+                                },
+                                {
+                                    str: `发布信息`,
+                                    color: '#1976d2',
+                                    fn: async () => {
+                                        if(this.$refs.submitform.validate()){
+                                        this.$loading.show()
+                                            saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                                this.$loading.show()
+                                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                                    await this.$loading.hide();
+                                                    await this.$message.success("成功!");
+                                                    this.$bit.router.replace("/index");
+                                                })
+                                            })
+                                        }else{
+                                            this.$message.error('必填信息未填写完整，或格式错误')
+                                        }
+                                    
+                                    }
                                 }
-                            }
-                        ]
+                            ]
+                        }
                     }
+                    
                 }
             }
             if(this.saveObj.hd.hdwzh=='尾活动'&&this.saveObj.hd.zt==1){

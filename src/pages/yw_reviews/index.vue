@@ -20,7 +20,7 @@
 									<p style="font-size: 16px;margin: 0;white-space: nowrap;">满意度 : </p>
 									<v-rating class="bit-rating" v-model="rating" length="4" color="orange lighten-1" background-color="grey lighten-1" large></v-rating>
 								</div>
-								<span style="font-size: 14px;margin: 0;white-space: nowrap;">{{pjTransform(rating)}}</span>
+								<span style="font-size: 14px;margin: 0;white-space: nowrap;display: inline-block;margin-top: 4px;opacity: .7;">{{pjTransform(rating)}}</span>
 							</v-col>
 						</v-row>
 						<v-row class="pa-0 ma-0">
@@ -237,6 +237,7 @@ export default {
 			await this.$http.post('/wyd/saveEvaluation',{pjxx:[postData]},{ bitload: false }).then(async res => {
 				await this.getPjFn();
 				await this.$loading.hide();
+				await this.$message.success('提交成功,感谢您的评价!');
 			});
 		}
 				

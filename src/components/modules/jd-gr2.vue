@@ -1269,6 +1269,9 @@ export default {
 		
 		//修改
 		canEdit(gr,zd){
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else 
 			//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
 			if(this.forceNoChange){
 				return false
@@ -1361,7 +1364,9 @@ export default {
 		//家庭成员 是否可修改
 		//交房及办证  未提交前 发起人可修改
 		jtcyCanEdit(){
-			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
 			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
@@ -1384,7 +1389,9 @@ export default {
 		//是否持证 是否可修改
 		//交房及办证  未提交前 发起人可修改
 		sfczCanEdit(){
-			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
 			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
 				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){

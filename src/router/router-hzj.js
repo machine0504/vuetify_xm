@@ -181,22 +181,6 @@ export default [
 		}
 	},
 	{
-		path: '/detail_clf_wt_delete',
-		name: 'detail_clf_wt_delete',
-		component: ( ) => import( '@/pages/detail/detail_clf_wt_delete.vue' ),
-		meta: {
-			auth: true
-		}
-	},
-	{
-		path: '/detail_clf_fb_delete',
-		name: 'detail_clf_fb_delete',
-		component: ( ) => import( '@/pages/detail/detail_clf_fb_delete.vue' ),
-		meta: {
-			auth: true
-		}
-	},
-	{
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
@@ -324,6 +308,16 @@ export default [
 		path: '/list_fyfh',
 		name: 'list_fyfh',
 		component: ( ) => import( '@/pages/cq_clf/list_fyfh.vue' ),
+	},
+	{
+		path: '/clf_cz',
+		name: 'clf_cz',
+		component: ( ) => import( '@/pages/cq_clf/list_clf_cz.vue' ),
+	},
+	{
+		path: '/fwcz_clf_cz',
+		name: 'fwcz_clf_cz',
+		component: ( ) => import( '@/pages/cq_clf/fwcz_clf_cz.vue' ),
 	},
 	{
 		path: '/list_clf_zjjg',

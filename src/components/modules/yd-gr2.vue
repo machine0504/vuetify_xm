@@ -787,6 +787,9 @@ export default {
 			})
 		},
 		canEdit(gr,zd) {
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}
 			//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
 			if(this.forceNoChange){
 				return false
@@ -836,7 +839,9 @@ export default {
 		},
 		//债务人 是否能够编辑
 		canEdit1(){
-			if(this.data.hd.type=='revoke'){
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else if(this.data.hd.type=='revoke'){
 				return false;
 			} else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
         return false;

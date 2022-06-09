@@ -228,7 +228,9 @@ export default {
 			return this.$refs.form_yd_f2.validate();
 		},
 		canEdit(){
-			if(this.data.hd.type=='revoke'){
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
 				return false;
@@ -259,8 +261,9 @@ export default {
 			}	
 		},
 		canCjjgEdit(){
-			console.log(this.confirm)
-			if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
 			  return false;
 			}else if(this.confirm.yd_hasty=='是'||this.confirm.jd_hasty=='是'){
 				return false;
@@ -272,7 +275,9 @@ export default {
 		},
 		//拟售单价和最低限价校验
 		nsdjRules() {
-		  if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
+		  if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+		  	return [];
+		  }else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
 		    return [...this.formRules.moneyRules];
 		  } else {
 			if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {

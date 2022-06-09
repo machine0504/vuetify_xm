@@ -82,7 +82,7 @@
 						color: #1976d2;
 						margin-left:20px;
 					" 
-          v-if="!isBaoJi||!isChongQing"
+          v-if="!isBaoJi&&!isChongQing"
           @click="goPlatformService">
           信息公示
         </a>
