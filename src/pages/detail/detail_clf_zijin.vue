@@ -753,7 +753,7 @@ export default {
                                             str: `前往电子签字页面`,
                                             color: '#FF9652',
                                             fn: async () =>{
-                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请资金监管'}})
                                             }
                                         },
                                     ]
@@ -850,6 +850,10 @@ export default {
                                 str: `生成监管子账号`,
                                 color: '#FF9652',
                                 fn: async () =>{
+                                if(!this.$refs.zjjg_clf.validate()){
+                                    this.$message.error('资金监管信息填写完整')
+                                    return false
+                                }
                                 this.$confirm('监管子账号生成后，将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
                                     {
                                         text:'取消',
@@ -858,7 +862,14 @@ export default {
                                     },
                                     {
                                         text:'确定',
-                                        onPress:()=>{
+                                        onPress:async ()=>{
+                                            this.jgyhData.forEach(item=>{
+                                                if(item.dwqch == this.data.zjjg.jgxx.dwqch){
+                                                    this.data.zjjg.jgxx.dwxh = item.dwxh
+                                                }
+                                            })
+                                            this.$loading.show()
+                                            await this.$api.saveData(this.data)
                                             this.$loading.show()
                                             this.$api.getXnzzh({ywbh: this.ywbh}).then(res=>{
                                                 this.$message.success('生成监管子账号成功')
@@ -913,7 +924,7 @@ export default {
                         ]
                     }
                 }else if(this.data.zjjg.zzhye!=this.data.zjjg.jgxx.cjjg){
-                    if(this.data.zjjg.zzhye>this.data.zjjg.jgxx.cjjg){
+                    if(this.data.zjjg.zzhye>this.data.zjjg.jgxx.cjjg&&this.grInfo.dwinfo.dwlb=='有房家庭'){
                         this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
                         backFn:'否',

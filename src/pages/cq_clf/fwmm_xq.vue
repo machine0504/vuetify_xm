@@ -656,7 +656,7 @@ export default {
                         })
                         if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                             this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
-                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'买卖业务签字'}})
+                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
                             }})
                         }
                         
@@ -725,7 +725,7 @@ export default {
                             ])
                         }})
                         this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
-                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'买卖业务签字'}})
+                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
                         }})
                     }
                 }

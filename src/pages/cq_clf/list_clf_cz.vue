@@ -33,17 +33,18 @@
             <template v-slot:item.btns="{ item}">
                 <div style="text-align:right">
                     <div  v-if='zt==0'>
-                    <v-btn   @click="goYSFAPdfViewFn(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
+                    <v-btn   @click="applycz(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
                         发起冲正
                     </v-btn>
                     </div>
                     <div v-if='zt==1||zt==2'>
-                    <v-btn @click="xiangqing(item)"  v-if='zt==1'   class="ml-1 l0"  color="primary" >
-                        详情
-                    </v-btn>
-                    <v-btn @click="goProcessFn(item)"  v-if='zt==1'   class="ml-1 l0"  color="primary" >
-                        进度
-                    </v-btn>
+                        <v-btn @click="goProcessFn(item)"     class="ml-1 l0"  color="primary" >
+                            进度
+                        </v-btn>
+                        <!-- <v-btn @click="xiangqing(item)"     class="ml-1 l0"  color="primary" >
+                            详情
+                        </v-btn> -->
+                  
                     </div>
                     
                 </div>
@@ -121,14 +122,14 @@
         watch: {
 			listData: function () {
 			    this.listData.forEach(item=>{
-                    let sj  = this.$bit.bitDateFormat(item.cjsj)
-                    item.cjsj2 = (sj+'').substring(0,10)
-                    item.tuikuan2 = item.zzhye-item.jgzjzje
+                    let sj  = this.$bit.bitDateFormat(item.jyfqsj)
+                    item.jyfqsj2 = (sj+'').substring(0,10)
+                    
                 })
 			}
 		},
 		async created() {
-		    this.searchFn()
+		    this.searchFndata()
       
 		},
         async mounted(){
@@ -140,51 +141,51 @@
             searchFndata(){
                 if(this.zt==0){
                     this.headers=[
-                        { text: '监管银行 ', align: 'center', value: 'ywbh' },
-                        { text: '监管账号', align: 'center', value: 'cjsj' },
-                        { text: '监管业务编号', align: 'center', value: 'jgyhqc' },
-                        { text: '买方户名', align: 'center', value: 'jgzjzje' },
-                        { text: '买方预留卡号', align: 'center', value: 'zzhye' },
-                        { text: '付款人户名', align: 'center', value: 'jgzjzje' },
-                        { text: '付款人卡号', align: 'center', value: 'zzhye' },
-                        { text: '银行流水号', align: 'center', value: 'hdmc' },
-                        { text: '金额', align: 'center', value: 'zzhye' },
-                        { text: '付款时间', align: 'center', value: 'hdmc' },
-                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                        { text: '监管银行 ', align: 'center', value: 'khyh' },
+                        { text: '监管账号', align: 'center', value: 'xdzh' },
+                        { text: '监管业务编号', align: 'center', value: 'zjjgywbh' },
+                        { text: '买方户名', align: 'center', value: 'jdyhhm' },
+                        { text: '买方预留卡号', align: 'center', value: 'jdyhkh' },
+                        { text: '付款人户名', align: 'center', value: 'fkfyhhm' },
+                        { text: '付款人卡号', align: 'center', value: 'fkfyhkh' },
+                        { text: '银行流水号', align: 'center', value: 'jylsh' },
+                        { text: '金额', align: 'center', value: 'xzhbqfs' },
+                        { text: '付款时间', align: 'center', value: 'jyfqsj2' },
+                        { text: '操作', align: 'center ', value: 'btns'}
                     ]
                 }else if(this.zt==1){
                     this.headers=[
                         { text: '冲正业务编号', align: 'center', value: 'ywbh' },
                         { text: '业务创建时间', align: 'center', value: 'cjsj' },
-                        { text: '监管银行', align: 'center', value: 'zl' },
-                        { text: '监管账号', align: 'center', value: 'cjjg' },
-                        { text: '监管业务编号', align: 'center', value: 'hdmc' },
-                        { text: '买方户名', align: 'center', value: 'cjjg' },
-                        { text: '买方预留卡号', align: 'center', value: 'hdmc' },
-                        { text: '付款人户名', align: 'center', value: 'cjjg' },
-                        { text: '付款人卡号', align: 'center', value: 'hdmc' },
-                        { text: '银行流水号', align: 'center', value: 'cjjg' },
-                        { text: '金额', align: 'center', value: 'hdmc' },
-                        { text: '付款时间', align: 'center', value: 'cjjg' },
+                        { text: '监管银行', align: 'center', value: 'khyh' },
+                        { text: '监管账号', align: 'center', value: 'yhzh' },
+                        { text: '监管业务编号', align: 'center', value: 'ssywbh' },
+                        { text: '买方户名', align: 'center', value: 'jdyhhm' },
+                        { text: '买方预留卡号', align: 'center', value: 'jdyhkh' },
+                        { text: '付款人户名', align: 'center', value: 'fkfyhhm' },
+                        { text: '付款人卡号', align: 'center', value: 'fkfyhkh' },
+                        { text: '银行流水号', align: 'center', value: 'jylsh' },
+                        { text: '金额', align: 'center', value: 'xzhbqfs' },
+                        { text: '付款时间', align: 'center', value: 'jyfqsj2' },
                         { text: '当前步骤', align: 'center', value: 'hdmc' },
-                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                        { text: '操作', align: 'center ', value: 'btns' }
                     ]
                 }else{
                     this.headers=[
                         { text: '冲正业务编号', align: 'center', value: 'ywbh' },
                         { text: '业务创建时间', align: 'center', value: 'cjsj' },
-                        { text: '监管银行', align: 'center', value: 'zl' },
-                        { text: '监管账号', align: 'center', value: 'cjjg' },
-                        { text: '监管业务编号', align: 'center', value: 'hdmc' },
-                        { text: '买方户名', align: 'center', value: 'cjjg' },
-                        { text: '买方预留卡号', align: 'center', value: 'hdmc' },
-                        { text: '付款人户名', align: 'center', value: 'cjjg' },
-                        { text: '付款人卡号', align: 'center', value: 'hdmc' },
-                        { text: '银行流水号', align: 'center', value: 'cjjg' },
-                        { text: '金额', align: 'center', value: 'hdmc' },
-                        { text: '付款时间', align: 'center', value: 'cjjg' },
+                        { text: '监管银行', align: 'center', value: 'khyh' },
+                        { text: '监管账号', align: 'center', value: 'yhzh' },
+                        { text: '监管业务编号', align: 'center', value: 'ssywbh' },
+                        { text: '买方户名', align: 'center', value: 'jdyhhm' },
+                        { text: '买方预留卡号', align: 'center', value: 'jdyhkh' },
+                        { text: '付款人户名', align: 'center', value: 'fkfyhhm' },
+                        { text: '付款人卡号', align: 'center', value: 'fkfyhkh' },
+                        { text: '银行流水号', align: 'center', value: 'jylsh' },
+                        { text: '金额', align: 'center', value: 'xzhbqfs' },
+                        { text: '付款时间', align: 'center', value: 'jyfqsj2' },
                         { text: '当前步骤', align: 'center', value: 'hdmc' },
-                        { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+                        { text: '操作', align: 'center ', value: 'btns' }
                     ]
                 }
                 this.showLIstMore = false
@@ -216,14 +217,17 @@
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
 					let url = ''
+                    let zt = 0
                     if(this.zt==0){
                         url='/bms/search/pageQueryCQzjjgList'
                     }else if(this.zt==1){
-                        url='/bms/search/pageQueryCQNonZjjgList'
+                        url='/bms/search/pageQueryCQClfZjjgcz'
+                        zt = 0
                     }else{
-                        url='/bms/search/pageQueryCQzjjgTKList'
+                        url='/bms/search/pageQueryCQClfZjjgcz'
+                        zt = 1
                     }
-					this.$http.post(url,{...this.pageInfo}).then(res=>{
+					this.$http.post(url,{...this.pageInfo,zt:zt}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -243,16 +247,16 @@
 			async searchFn(){
                 this.listData = []
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQzjjgList',{... this.pageInfo}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQLsxx',{... this.pageInfo}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
-                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQClfZjjgcz',{... this.pageInfo,zt:0}).then(res=>{
                         this.listData = res.rows
                     })
                 }
                 else{
-                    this.$http.post('/bms/search/pageQueryCQzjjgTKList',{... this.pageInfo}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQClfZjjgcz',{... this.pageInfo,zt:1}).then(res=>{
                         this.listData = res.rows
                     })
                 }
@@ -260,10 +264,29 @@
             
             //查看详情
             xiangqing(item){
-                this.$router.push({path:'detail_clf_zijin',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                this.$router.push({path:'fwcz_clf_cz',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
           
-		
+		    applycz(item){
+                let data =  new Date()
+                let obj = {
+                    createDate:this.$bit.bitDateFormat(data),
+                    regulatedBankName:item.khyh,
+                    regulatedBankNum:item.xdzh,
+                    preYwbh:item.zjjgywbh,
+                    buyerAccountName:item.jdyhhm,
+                    buyerAccountNumber:item.jdyhkh,
+                    payerAccountName:item.fkfyhhm,
+                    payerAccountNumber:item.fkfyhkh,
+                    bankSerialNumber:item.jylsh,
+                    money:item.xzhbqfs,
+                    paymentDate:this.$bit.bitDateFormat(item.jyfqsj )
+                }
+                this.$http.post('/v2/business/create/justify',{...obj}).then(res=>{
+                    this.$router.push({path:'fwcz_clf_cz',query:{ywbh:res,ywxh:800700}})
+
+                })
+            },
             async goProcessFn(item) {
 			    this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
 		    },
@@ -332,7 +355,5 @@
 	color:#fff;
 	border-radius: 3px;
 }
-th{
-    text-align: center !important;
-}
+
 </style>

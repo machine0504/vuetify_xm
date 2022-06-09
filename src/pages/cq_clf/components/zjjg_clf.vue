@@ -151,6 +151,7 @@
 										    :rules="sellerRulers"
 											:loading='!loading_seller'
 											@change='changeInfo'
+											@input="changekahao('yd')"
 											color="success"
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
@@ -206,6 +207,7 @@
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
 											@change='changeInfo'
+											@input="changekahao('jd')"
 											color="success"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										></bit-input>
@@ -507,6 +509,20 @@ export default {
 
 	},
 	methods: {
+		changekahao(str){
+			if(str=='jd'){
+				let kahao = this.datainfo.zjjg.jdzhxx.yhzh.replace(/\D/g,'')
+				this.$nextTick(()=>{
+					this.datainfo.zjjg.jdzhxx.yhzh = kahao
+				})
+			}
+			if(str=='yd'){
+				let kahao = this.datainfo.zjjg.ydzhxx.yhzh.replace(/\D/g,'')
+				this.$nextTick(()=>{
+					this.datainfo.zjjg.ydzhxx.yhzh = kahao
+				})
+			}
+		},
 		changeInfo(){
 			this.$forceUpdate()
 		},

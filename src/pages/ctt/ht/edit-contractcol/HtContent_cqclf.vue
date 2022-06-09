@@ -536,7 +536,17 @@
 			//添加一个成交价格监听事件
 			watchMoney(e){
 				try{
-					this.clfthis.modulesData.yd_ql.syq[0].cjjg = e
+					this.clfthis.modulesData.yd_ql.syq.forEach(item=>{
+						item.cjjg = e
+					})
+					this.clfthis.modulesData.jd_ql.syq.forEach(item=>{
+						item.cjjg = e
+					})
+					this.clfthis.modulesData.yd_f.zhlist.forEach(item=>{
+						item.hlist.forEach(h=>{
+							h.cjjg = e
+						})
+					})
 				}catch(e){
 
 				}

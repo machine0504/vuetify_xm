@@ -396,6 +396,12 @@ export default {
 								await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'0'})
 								await this.$http.get(`/v2/business/change/ywbh/item?ywbh=${this.ywbh}&item=${this.saveObj.hd.ywxlxh}`)
                                 this.$loading.show()
+                                
+                                this.saveObj.yd_f.zhlist.forEach(item=>{
+                                    item.hlist.forEach(h=>{
+                                        h.cjjg = this.saveObj.jd_ql.syq[0].cjjg
+                                    })
+                                })
                                 this.$api.saveData(this.saveObj).then(async (res) => {
                                     if(this.needscan){
                                         this.BeginnewQianZi(()=>{
