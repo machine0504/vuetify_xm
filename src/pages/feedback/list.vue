@@ -94,11 +94,13 @@ export default {
         this.grInfo.dqdwlb.indexOf('税务局') == -1 &&
         this.grInfo.dqdwlb.indexOf('公积金中心') == -1) {
         obj = {
-          txrxh: this.grInfo.grxh
+          txrxh: this.grInfo.grxh,
+          ywdyxh:22315
         }
       } else {
         obj = {
-          wtfl: this.grInfo.dqdwlb
+          wtfl: this.grInfo.dqdwlb,
+          ywdyxh:22315
         }
       }
       this.$http.post("/wyd/findByParam", obj).then(async res => {
