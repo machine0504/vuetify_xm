@@ -437,7 +437,7 @@ export default {
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
                                     this.$loading.show()
-                                    this.BeginnewQianZiMMZJJG(()=>{
+                                    this.BeginnewQianZi(()=>{
                                         this.btnTypeFn()
                                     })
                                     
@@ -1095,7 +1095,7 @@ export default {
 .page-content-two{
     box-sizing: border-box;
     padding: 0px;
-    height: calc(100% - 60px);
+    height: calc(100% - 100px);
     overflow-y: scroll;
     overflow-x: hidden;
 }

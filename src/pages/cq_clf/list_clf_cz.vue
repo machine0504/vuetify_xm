@@ -247,7 +247,7 @@
 			async searchFn(){
                 this.listData = []
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQLsxx',{... this.pageInfo}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQLsxx',{... this.pageInfo,zt:0}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){

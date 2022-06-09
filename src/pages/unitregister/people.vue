@@ -705,6 +705,11 @@ export default {
         ])
       }
     },
+    // agreeFn(e){
+    //   if(e){
+    //     this.$router.replace("/agreement?id=2");
+    //   }
+    // },
     seeAgreement() {
       this.$router.replace("/agreement?id=2");
     },
