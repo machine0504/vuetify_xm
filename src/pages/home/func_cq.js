@@ -1077,6 +1077,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name=='不明款冲正'){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name=='不明款冲正'){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='不明款冲正-申请'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/资金监管.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('不明款冲正-一审')!=-1){
                 bz_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('不明款冲正-一审')!=-1){
@@ -2069,6 +2080,14 @@ function getData(){
                         return require("../../assets/cq/资金监管.png")
                     })(), 
                     fn: () => {}
+                },
+                {
+                    name: '不明款冲正',
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(),
+                    fn: () => { }
                 },
                 {
                     name: '不明款冲正-一审',
