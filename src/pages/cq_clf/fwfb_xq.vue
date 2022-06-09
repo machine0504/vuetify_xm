@@ -364,16 +364,13 @@ export default {
 
 <style lang="scss" scoped>
 .page{
-	box-sizing: border-box;
-	width: 100%;
-	position: fixed;
-	z-index: 4;
-	top: 60px;
-	left: 0;
+    height: 100%;
     padding: 10px;
 }
 .page-content{
     height: calc(100% - 60px);
+    overflow-y:scroll;
+    padding-bottom: 60px;
 }
 </style>>
 
