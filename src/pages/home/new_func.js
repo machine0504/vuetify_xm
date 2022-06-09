@@ -10,7 +10,10 @@ function menuAddClickFn(menu,shzt) {
                     m.fn=async ()=>{
                         if (shzt === '已审核') {
                             if(m.hddyymxh.indexOf('list_history')!=-1){
-
+                                Vue.prototype.$bit.router.push(
+                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                    true
+                                );
                             }else if (m.llywmc.indexOf('现房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
@@ -269,38 +272,38 @@ function customMenuAddGroup(menu){
         hdmc:'申请'
     }
     //个人-办件查询
-    let grbjcx={
-        hdzsmc:'我的业务',
-        sjywmc:'我的业务',
-        fn:()=>{
-            Vue.prototype.$bit.router.push('/list_history');
-        },
-        hdtb:'我的业务.png',
-        xtmc:'一体化',
-        hdmc:'申请'
-    }
+    // let grbjcx={
+    //     hdzsmc:'我的业务',
+    //     sjywmc:'我的业务',
+    //     fn:()=>{
+    //         Vue.prototype.$bit.router.push('/list_history');
+    //     },
+    //     hdtb:'我的业务.png',
+    //     xtmc:'一体化',
+    //     hdmc:'申请'
+    // }
     //个人-我的不动产
-    let grfccx={
-        hdzsmc:'我的房屋',
-        sjywmc:'我的房屋',
-        fn:()=>{
-            Vue.prototype.$bit.router.push('/user/myhouses')
-        },
-        hdtb:'我的房屋.png',
-        xtmc:'一体化',
-        hdmc:'申请'
-    }
+    // let grfccx={
+    //     hdzsmc:'我的房屋',
+    //     sjywmc:'我的房屋',
+    //     fn:()=>{
+    //         Vue.prototype.$bit.router.push('/user/myhouses')
+    //     },
+    //     hdtb:'我的房屋.png',
+    //     xtmc:'一体化',
+    //     hdmc:'申请'
+    // }
     //收/付款
-    let grsfk={
-        hdzsmc:'我的资金',
-        sjywmc:'我的资金',
-        fn:()=>{
-            Vue.prototype.$bit.router.push('/list_collection_pay');
-        },
-        hdtb:'我的资金.png',
-        xtmc:'一体化',
-        hdmc:'申请'
-    }
+    // let grsfk={
+    //     hdzsmc:'我的资金',
+    //     sjywmc:'我的资金',
+    //     fn:()=>{
+    //         Vue.prototype.$bit.router.push('/list_collection_pay');
+    //     },
+    //     hdtb:'我的资金.png',
+    //     xtmc:'一体化',
+    //     hdmc:'申请'
+    // }
     //API测试
     let apitest={
         hdzsmc:'API测试',
@@ -369,19 +372,19 @@ function customMenuAddGroup(menu){
                 }
             }
             else if(v.fzmc=='综合事项查询'){
-                menu[i].children.push(grbjcx)
+                // menu[i].children.push(grbjcx)
                 if(window.baseConfig.versionType.indexOf('盐城') != -1 && Vue.prototype.$bit.deviceType == 'Mobile' && grInfo.dqdwlb === '有房家庭'){
                     menu[i].children.push(ycgjjtq)
                 }
                 if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&Vue.prototype.$bit.isStaffFn()=='是'){
                     menu[i].children.push(tltdcrj)
                 }
-                if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位'){
-                    menu[i].children.push(grfccx)
-                }
-                if(grInfo.dqdwlb.indexOf('住建/房管') == -1){
-                    menu[i].children.push(grsfk)
-                }
+                // if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位'){
+                //     menu[i].children.push(grfccx)
+                // }
+                // if(grInfo.dqdwlb.indexOf('住建/房管') == -1){
+                //     menu[i].children.push(grsfk)
+                // }
                 if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
                     menu[i].children.push(apitest)
                 }
