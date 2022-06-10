@@ -149,6 +149,12 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
                             </v-col>
+                            <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
+                            </v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
