@@ -291,7 +291,8 @@ export default {
                     }
                 }else{
                     if((this.grInfo.dqdwlb=='经纪企业'&&this.saveObj.zjr&&this.saveObj.zjr.length>0)||(this.grInfo.dqdwlb=='有房家庭'&&this.saveObj.zjr.length<=0)){
-                        this.btnType = {
+                       this.canEdit = true;
+                       this.btnType = {
                             backFn:'否',
                             btns:[
                                 {
