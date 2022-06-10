@@ -341,7 +341,7 @@
 															<bit-input disabled auto-grow label="发证时间" v-model="ysxx.fzrq"></bit-input>
 														</v-col>
 														<v-row class="pa-0 ma-0">
-														    <v-col cols="5" class="text-left" style="font-size: 1.025rem;margin-top: 5px;">
+														    <v-col cols="5" class="text-left" style="font-size: 1.025rem;margin-top: 5px;white-space: nowrap;">
 																预售许可方案及变更信息：
 														    </v-col>
 														    <v-col cols="1" class="text-right" style="margin-top:-1px;">
