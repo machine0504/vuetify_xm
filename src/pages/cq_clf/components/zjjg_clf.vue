@@ -588,10 +588,12 @@ export default {
 			if(this.buyOrSeller=='buy'){
                 this.datainfo.zjjg.jdzhxx.khyh = obj.yhmc
 				this.datainfo.hd.clfzjjgYhkhJdLianHangHao = obj.lhh
+				this.datainfo.hd.clfzjjgYhkhJdYhmc =  obj.yhmc
 				this.validataBuyersFn()
 			}else if(this.buyOrSeller=='seller'){
                 this.datainfo.zjjg.ydzhxx.khyh = obj.yhmc
 				this.datainfo.hd.clfzjjgYhkhYdLianHangHao = obj.lhh
+				this.datainfo.hd.clfzjjgYhkhYdYhmc =  obj.yhmc
 				this.validataSellerFn()
 			}
 		},

@@ -275,8 +275,8 @@ export default {
 			await this.getListDataFn()
 		},
 		 //缓存数据保存
-		huancun(){
-			let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc']
+		huancun(item){
+			let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc','fb_ywdy','fb_ywcf']
 			let huancunArr = []
 			key.forEach(key=>{
 				let obj = {
@@ -286,6 +286,12 @@ export default {
 					data:'',
 					id:'',
 					sm:"房源发布",
+				}
+				if(key=='fb_ywdy'){
+					obj.data = item.sfdy
+				}
+				if(key=='fb_ywcf'){
+					obj.data = item.sfcf
 				}
 				huancunArr.push(obj)
 			})
@@ -354,7 +360,7 @@ export default {
                     data.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
                 }
                 this.$api.saveData(data).then(async res=>{
-					let hunacundata = this.huancun()
+					let hunacundata = this.huancun(item)
 					hunacundata.forEach(data=>{data.ywbh = res})
 					this.$loading.show()
 					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])

@@ -216,7 +216,6 @@ export default {
 					{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 					{ text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 					{ text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
-					{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
 					{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
 					{ text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
 					{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
@@ -285,6 +284,7 @@ export default {
 		},
 		//申请业务
 		async goApplyFn(item){
+			this.huancun(item)
 			//申请之前先校验是否 有存量房买卖业务
 			// let yzData = {
 			// 	ywxh:'15991',
@@ -369,12 +369,7 @@ export default {
 					this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)
 					this.$loading.show()
 					//保存缓存数据
-					let housedata = {}
-					if(this.versionType.indexOf('重庆')>=0){
-                        housedata = await this.$http.get("/query/query/adi/house?ywbh="+res)
-					}
-					
-					let hunacundata = this.huancun(housedata)
+					let hunacundata = this.huancun(item)
 					hunacundata.forEach(data=>{
 						data.ywbh = res
 						data.sm = '房源委托'
@@ -392,6 +387,7 @@ export default {
 	
 	    //缓存数据保存
 		huancun(item){
+			console.log(item)
 			let key = ['wt_ywdy','wt_ywcf','wt_ywyg','wt_ywzl','wt_ywwq']
 			let huancunArr = []
 			key.forEach(key=>{
@@ -418,7 +414,9 @@ export default {
 					data.data = '无'
 				}
 			})
+			console.log(huancunArr)
 			return huancunArr
+			
 			
 		},
 		//获取经纪人信息

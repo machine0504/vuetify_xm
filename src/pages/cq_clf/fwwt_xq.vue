@@ -149,6 +149,12 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
                             </v-col>
+                            <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
+                            </v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
@@ -199,6 +205,7 @@ export default {
         btn,htyl,house_dialog
     },
     async mounted(){
+        
         if(this.versionType.indexOf('重庆')>=0){
 			this.zhengyi[0] = {
 					text:'向重庆仲裁委员会申请仲裁',
@@ -226,6 +233,7 @@ export default {
         this.getYcInfo()
         //获取回显信息
 	    await this.initYw()
+        // this.$http.get(`/validate/validate/is/pub?hoseId=${this.saveObj.jd_f.zhlist[0].hlist[0].hdjdydm}&fbm=''`)
         this.initHT()
         //判断卖方是否同意
         this.init()

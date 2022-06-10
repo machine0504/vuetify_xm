@@ -1045,6 +1045,9 @@ const isStaffFn = ( modulesData, hddy ) => {
 				if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr.dwlb == '银行' ) {
 					isStaffStr = '是'
 				}
+				if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr.dwlb == '银行' ) {
+					isStaffStr = '是'
+				}
 			} else {
 				isStaffStr = '是'
 			}
