@@ -125,28 +125,30 @@
 											v-model="f.qsc"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1">
-										<bit-input v-if="isStaff==='是'&&$bitconfig.showWY()"
-											:disabled="!canCjjgEdit()"
-											:required="canCjjgEdit()"
-											uppercase
-											auto-grow 
-											label="成交价格"
-											v-model="f.cjjg"
-											suffix="万元"
-											:rules="canCjjgEdit()?nsdjRules():[]"
-										></bit-input>
-										<bit-input v-else
-											:disabled="!canCjjgEdit()"
-											:required="canCjjgEdit()"
-											uppercase
-											auto-grow 
-											label="成交价格"
-											v-model="f.cjjg"
-											suffix="元"
-											:rules="canCjjgEdit()?nsdjRules():[]"
-										></bit-input>
-									</v-col>
+									<template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1">
+											<bit-input v-if="isStaff==='是'&&$bitconfig.showWY()"
+												:disabled="!canCjjgEdit()"
+												:required="canCjjgEdit()"
+												uppercase
+												auto-grow 
+												label="成交价格"
+												v-model="f.cjjg"
+												suffix="万元"
+												:rules="canCjjgEdit()?nsdjRules():[]"
+											></bit-input>
+											<bit-input v-else
+												:disabled="!canCjjgEdit()"
+												:required="canCjjgEdit()"
+												uppercase
+												auto-grow 
+												label="成交价格"
+												v-model="f.cjjg"
+												suffix="元"
+												:rules="canCjjgEdit()?nsdjRules():[]"
+											></bit-input>
+										</v-col>
+									</template>	
 								</v-row>
 							</v-card-text>
 						</v-card>	

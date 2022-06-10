@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="page-zjjg" :class="{'page-zjjg-two':ywdy.hddy.hdwzh!='首活动'}" ref="pageZjjg" v-if="!ifShow">
+        <div class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动'&&ywdy.hddy.hdmc!='发起结算')}" ref="pageZjjg" v-if="!ifShow">
              <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -850,7 +850,7 @@ export default {
                                 str: `生成监管子账号`,
                                 color: '#FF9652',
                                 fn: async () =>{
-                                if(!this.$refs.zjjg_clf.validate()){
+                                if(!this.$refs.zjjg_clf.validate()&&this.status==3){
                                     this.$message.error('资金监管信息填写完整')
                                     return false
                                 }

@@ -206,11 +206,7 @@ router.beforeEach(async (to, from, next)=>{
 	if(quanxian&&quanxian.data==false){
 		Vue.prototype.$message.error('您无相关权限')
 		Vue.prototype.$loading.hide()
-	}
-	else if(to.path.indexOf('/list_qf')!=-1&&window.baseConfig.versionType.indexOf('邢台')!=-1){
-		next(to.fullPath.replace('list_qf','list_f'));
-	}
-	else if(to.query.tlxx_previewImg){
+	}else if(to.query.tlxx_previewImg){
 		console.log('铜陵一体机查看合同,放行')
 		next();
 	}else if(to.path == '/dfqgovlogin'){

@@ -312,13 +312,20 @@ export default {
 			}
 		},
 		gyqkfn(){
-			if(this.jd_length>1){
-				this.gyqk = this.tempSelectList.gyqk.filter(item=>{
-					return item.dickey=='按份共有'||item.dickey=='共同共有'
-				})
+			if(this.versionType.indexOf('重庆')>=0){
+				if(this.jd_length>1){
+					this.gyqk = this.tempSelectList.gyqk.filter(item=>{
+						return item.dickey=='按份共有'||item.dickey=='共同共有'
+					})
+				}else{
+					this.gyqk = this.tempSelectList.gyqk.filter(item=>{
+						return item.dickey!='其他共有'
+					})
+				}
 			}else{
-				this.gyqk = this.tempSelectList.gyqk
+                this.gyqk = this.tempSelectList.gyqk
 			}
+			
 		},
 	
 		

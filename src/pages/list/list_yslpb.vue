@@ -370,8 +370,8 @@ export default {
 				console.log("choosedArr2",choosedArr2)
 				this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
 					this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
-					if(this.ywxh=='15781'){
-						this.saveCreatYwFn()
+					if(this.ywxh=='15781' || this.ywxh=='41213'){//预售许可新建和预售方案新建
+						this.saveCreatYwFn();
 					}else if(this.ywxh=='18511'){//建设进度查勘新建
 						this.$bit.router.push('/applyys_jsjd', { ywxh: this.ywxh, zh1Arr: zhlist ,jsxmxx: this.jsxmxh}, true);
 					}else if(this.ywxh=='18605'){//幢价格会商新建
