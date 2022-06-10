@@ -322,6 +322,10 @@ export default {
       else {
         this.helpDoc = false
       }
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1) {
+        this.class_bar = 'lianyungang'
+        this.class_grqch = 'lianyungang_grqch'
+      }
     },
     $route: function (to, from) {
       //监听路由事件
