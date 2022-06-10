@@ -886,6 +886,7 @@ export default {
                 if(this.needscan&&this.QianZiZhuangTai.status==0){
                     this.BeginnewQianZiMMZJJG(async ()=>{
                         await this.statusChange('add')
+                        this.showScanFn()
                     })
                 }
             }else{
@@ -905,6 +906,14 @@ export default {
                                         clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
                                         clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
                                         clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
+
+                                        clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
+                                        clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
+                                        clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
+
+                                        clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
+                                        clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
+                                        clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
                                     }
                                     if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                         hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -941,6 +950,7 @@ export default {
                                     this.BeginnewQianZiMMZJJG(async ()=>{
                                         this.$loading.show()
                                         await this.statusChange('add')
+                                        this.showScanFn()
                                     })
                                 }
                             }
@@ -951,6 +961,7 @@ export default {
                         this.$loading.show()
                         this.BeginnewQianZiMMZJJG(async ()=>{
                             await this.statusChange('add')
+                            this.showScanFn()
                         })
                     }else{
                         this.status = 5
@@ -1069,6 +1080,16 @@ export default {
                     this.zjjgShow = true
                 }
             }
+        },
+        showScanFn(){
+            let shareConfig={
+                config1: `扫码确认买卖业务信息:`,
+                config2: '有待签署的文件',
+                config11: '业务编号:',
+                config22: this.ywbh,
+                config3: `请您确认签字信息是否无误`
+            }
+            this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
     }
 }
