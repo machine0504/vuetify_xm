@@ -205,6 +205,7 @@ export default {
         btn,htyl,house_dialog
     },
     async mounted(){
+        
         if(this.versionType.indexOf('重庆')>=0){
 			this.zhengyi[0] = {
 					text:'向重庆仲裁委员会申请仲裁',
@@ -232,6 +233,7 @@ export default {
         this.getYcInfo()
         //获取回显信息
 	    await this.initYw()
+        // this.$http.get(`/validate/validate/is/pub?hoseId=${this.saveObj.jd_f.zhlist[0].hlist[0].hdjdydm}&fbm=''`)
         this.initHT()
         //判断卖方是否同意
         this.init()
