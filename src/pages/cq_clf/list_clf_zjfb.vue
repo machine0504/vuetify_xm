@@ -255,6 +255,7 @@
             async fbshenqing(item){
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                 let weituoyc = await this.$http.get(`v2/business/get/pre/store?ywbh=${item.ywbh}&sm=房源委托`)
 				let data = {}
 				data.hd = {}
 				data.ywxh = '80033';
@@ -271,7 +272,7 @@
 				this.$loading.show()
 				this.$api.saveData(data).then(async res=>{
 					//房源发布的梯户比例 上次交易 
-					let hunacundata = this.huancun()
+					let hunacundata = this.huancun(weituoyc)
 					hunacundata.forEach(data=>{data.ywbh = res})
 					this.$loading.show()
 					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
@@ -280,8 +281,18 @@
 				})
             },
               //缓存数据保存
-			huancun(){
-				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc']
+			huancun(item){
+				let ywdy = ''
+                let ywcf = ''
+                item.forEach(item=>{
+                    if(item.name=='wt_ywcf'){
+                        ywcf = item.data
+                    }
+                    if(item.name=='wt_ywdy'){
+                        ywdy = item.data
+                    }
+                })
+				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc','fb_ywdy','fb_ywcf']
 				let huancunArr = []
 				key.forEach(key=>{
 					let obj = {
@@ -292,6 +303,12 @@
 						id:'',
 						sm:"房源发布",
 					}
+                    if(key=='fb_ywdy'){
+                        obj.data = ywdy
+                    }
+                    if(key=='fb_ywcf'){
+                        obj.data = ywcf
+                    }
 					huancunArr.push(obj)
 				})
 				return huancunArr
