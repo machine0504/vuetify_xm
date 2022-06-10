@@ -24,7 +24,7 @@ function menuAddClickFn(menu,shzt) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
                                     Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
                                 }
-                            }else if (m.llywmc.indexOf('期房') != -1) {
+                            }else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给开发企业授权`
