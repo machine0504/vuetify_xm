@@ -397,7 +397,7 @@ export default {
 								await this.$http.get(`/v2/business/change/ywbh/item?ywbh=${this.ywbh}&item=${this.saveObj.hd.ywxlxh}`)
                                 this.$loading.show()
                                 
-                                this.saveObj.yd_f.zhlist.forEach(item=>{
+                                this.saveObj.jd_f.zhlist.forEach(item=>{
                                     item.hlist.forEach(h=>{
                                         h.cjjg = this.saveObj.jd_ql.syq[0].cjjg
                                     })
