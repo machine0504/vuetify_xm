@@ -2,7 +2,7 @@ export default [{
   //个人中心
   path: '/user',
   name: 'user',
-  component: () => window.baseConfig.versionType.indexOf( '重庆' ) != -1||window.baseConfig.versionType.indexOf( '盐城' ) != -1?import('../pages/user/index_cq'):import('../pages/user/index')
+  component: () => window.baseConfig.versionType.indexOf( '重庆' ) != -1||(window.baseConfig.versionType.indexOf( '盐城' ) != -1&& window.baseConfig.lb.indexOf('测试') != -1)?import('../pages/user/index_cq'):import('../pages/user/index')
 },
 {
   path: '/user/resetpassword',
