@@ -468,12 +468,18 @@ export default {
 				this.zjtg_jd_agree=true
 			}
 		}
-        //接收父组件合同信息传参赋值
-		if(this.htwh || this.htyl){
+		//接收父组件合同信息传参赋值
+		if(this.htwh){
 			for(let i = 0; this.htwh.length > i; i++){
 				if(this.htwh[i].mc.indexOf('放弃资管')!=-1){
 					this.htlj=this.htwh[i].lj;
-					console.log('合同路径传参判断:=================3',this.htlj)
+				}
+			}
+		}
+		if(this.htyl){
+			for(let i = 0; this.htyl.length > i; i++){
+				if(this.htyl[i].mc.indexOf('放弃资管')!=-1){
+					this.htlj=this.htyl[i].lj;
 				}
 			}
 		}
