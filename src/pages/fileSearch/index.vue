@@ -1,20 +1,34 @@
 <template>
   <v-row class="pa-0 ma-0" v-if="!isLoad">
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
-      <bit-select noDefault label="查档证明类别" v-model="classification" :items="classificationArr" :disabled="disabled"></bit-select>
+      <bit-select noDefault label="查档类别" v-model="classification" :items="classificationArr" :disabled="disabled" itemValue="dicvalue" itemText="dickey"></bit-select>
+    </v-col>
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" @click="dia.text = !dia.text">
+      <bit-select noDefault label="查档范围" readonly v-model="range" :disabled="disabled" :items="$CT.xzqhItem" item-text="dickey" item-value="dicvalue"></bit-select>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
-      <p>描述(选填)</p>
-      <v-textarea solo label="请填写问题描述以便我们提供更好的帮助" v-model="content" rows="10" auto-grow :disabled="disabled"></v-textarea>
+      <bit-input label="权利人名称" v-model="qlrmc" disabled></bit-input>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
-      <span>上传资料</span>
+      <bit-input label="证件号" v-model="zjhm" disabled></bit-input>
+    </v-col>
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+      <bit-input label="联系方式" v-model="lxdh" disabled></bit-input>
+    </v-col>
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+      <bit-input label="产权证号" v-model="cqzh" :disabled="disabled"></bit-input>
+    </v-col>
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+      <familyMembers v-if="gr" :data="gr" :canEdit="!disabled"></familyMembers>
+    </v-col>
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+      <span>上传资料</span> <span @click="xiazai" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
     </v-col>
     <template v-if="zjlbData.length>0">
       <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled" :sfzupload="false"></up-load>
     </template>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="type == 1||type == 3">
-      <span>查档结果</span>
+      <span>查档结果</span> <span @click="xiazai2" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
     </v-col>
     <template v-if="sczlData.length>0 && (type == 1||type == 3)">
       <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="sczlData" :ywxlxh="82002" :uploadAble="!disabled"></up-load>
@@ -30,27 +44,42 @@
       <v-btn color="primary" @click="answer" v-if="!disabled&&type == 3">
         保存
       </v-btn>
+      <v-btn color="primary" @click="dahui" v-if="!disabled&&type == 3">
+        打回
+      </v-btn>
       <v-btn color="primary" @click="back">
         返回
       </v-btn>
     </v-col>
+    <bit-res-xzqh :ifEdit="!disabled" @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
   </v-row>
-
 </template>
 <script>
 import upLoad from '@/components/uploads/zjdata';
+import axios from "axios";
+import { gobackApi } from "@/apis/halfDayNews";
+import familyMembers from '@/components/modules/familyMembers_cdzm.vue';
 export default {
   name: '',
   components: {
-    upLoad
+    upLoad,
+    familyMembers,
   },
   data() {
     return {
       isLoad: false,
       disabled: false,
       classification: '',
-      classificationArr: ['单位住房调查', '征收(拆迁)调查', '公房出售', '户口外迁', '办理低保', '有房证明', '无抵押证明'],
-      content: '',
+      classificationArr: JSON.parse(this.$bit.storage.getItem('tempSelectList')).wyd_cdzm,
+      gr: '',
+      dia: {
+        text: false
+      },
+      range: '',
+      cqzh: '',
+      qlrmc: '',
+      zjhm: '',
+      lxdh: '',
       ywbh: '',
       zjlbData: [],
       currentDate: '',
@@ -58,6 +87,14 @@ export default {
       xh: '',
       sczlData: [],
       jd: '',
+    }
+  },
+  created() {
+    if (!this.$route.query.ywbh) {
+      this.gr = JSON.parse(localStorage.getItem('_userinfo'))
+      this.qlrmc = this.gr.grqch
+      this.zjhm = this.gr.zjhm
+      this.lxdh = this.gr.lxdh
     }
   },
   async mounted() {
@@ -109,6 +146,10 @@ export default {
         await this.$loading.hide();
       });
     },
+    getXzqhM(xzqh) {
+      this.range = xzqh.xzqhxh;
+      this.$forceUpdate();
+    },
     async getCurrentDate() {
       this.now_year = new Date().getFullYear();
       this.now_month = new Date().getMonth() + 1;
@@ -136,7 +177,15 @@ export default {
     },
     async submit() {
       if (!this.classification) {
-        this.$message.error("请选择查档证明类别!")
+        this.$message.error("请选择查档类别!")
+        return
+      }
+      if (!this.range) {
+        this.$message.error("请选择查档范围!")
+        return
+      }
+      if (!this.cqzh) {
+        this.$message.error("请输入产权证号!")
         return
       }
       let isUploaded = true
@@ -154,7 +203,8 @@ export default {
       await this.$http.post('/wyd/saveCdzm', {
         "ywbh": this.ywbh,
         "txsj": this.currentDate,
-        "wt": this.content,
+        "xzqhxh": this.range,
+        "cqzh": this.cqzh,
         "wtfl": this.classification,
         "xh": this.xh,
       }).then(async res => {
@@ -162,7 +212,7 @@ export default {
         this.back()
       })
     },
-    //获取问题详情
+    //获取详情
     async getDetail() {
       await this.$http.post(`/wyd/getCdzmByYwBh`, {
         ywbh: this.ywbh
@@ -170,9 +220,109 @@ export default {
         if (res) {
           console.log(res)
           this.classification = res.wtfl
-          this.content = res.wt
+          this.range = res.xzqhxh
+          this.cqzh = res.cqzh
+          this.gr = res.txr
+          this.qlrmc = this.gr.grqch
+          this.zjhm = this.gr.zjhm
+          this.lxdh = this.gr.lxdh
           this.xh = res.xh
           this.jd = res.jd
+          this.$forceUpdate()
+        }
+      })
+    },
+    async xiazai1() {
+      this.zjlbData.forEach(item1 => {
+        if (item1.wjmc != '电子签名') {
+          item1.uploadList.forEach((item, index) => {
+            var strFilter = ".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
+            let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
+            filanme = filanme.split('.')[1]
+            if (strFilter.indexOf(filanme) >= 0) {
+              let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+              var canvas = document.createElement('canvas');
+              var img = new Image();
+              img.crossOrigin = '';  //图片转canvas
+              img.onload = function () {
+                canvas.height = 0
+                canvas.width = 0
+                var context = canvas.getContext('2d');
+                context.drawImage(this, 0, 0, 0, 0);
+                document.body.appendChild(canvas);
+                const aLink = document.createElement('a')
+                aLink.download = `${item.wjmc + (index + 1)}.png`
+                aLink.href = canvas.toDataURL('image/png')
+                aLink.dispatchEvent(new MouseEvent('click', {}))
+              };
+              img.src = url
+            } else if (filanme == 'pdf' || filanme == 'PDF') {
+              let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: 'application/pdf;charset=UTF-8' })
+                let fileNamet = item.wjmc + (index + 1) + '.pdf'
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
+            }
+            else {
+              window.open(item.zjlj)
+            }
+          })
+        }
+      })
+    },
+    async xiazai2() {
+      this.sczlData.forEach(item1 => {
+        if (item1.wjmc != '电子签名') {
+          item1.uploadList.forEach((item, index) => {
+            var strFilter = ".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
+            let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
+            filanme = filanme.split('.')[1]
+            if (strFilter.indexOf(filanme) >= 0) {
+              let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+              var canvas = document.createElement('canvas');
+              var img = new Image();
+              img.crossOrigin = '';  //图片转canvas
+              img.onload = function () {
+                canvas.height = 0
+                canvas.width = 0
+                var context = canvas.getContext('2d');
+                context.drawImage(this, 0, 0, 0, 0);
+                document.body.appendChild(canvas);
+                const aLink = document.createElement('a')
+                aLink.download = `${item.wjmc + (index + 1)}.png`
+                aLink.href = canvas.toDataURL('image/png')
+                aLink.dispatchEvent(new MouseEvent('click', {}))
+              };
+              img.src = url
+            } else if (filanme == 'pdf' || filanme == 'PDF') {
+              let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: 'application/pdf;charset=UTF-8' })
+                let fileNamet = item.wjmc + (index + 1) + '.pdf'
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
+            }
+            else {
+              window.open(item.zjlj)
+            }
+          })
         }
       })
     },
@@ -187,8 +337,31 @@ export default {
           this.$loading.hide()
           this.back()
         })
-
       })
+    },
+    dahui() {
+      this.$confirm("是否确认打回，不予办理?", [{
+        text: "取消",
+        onPress: () => {
+        }
+      },
+      {
+        text: "确认",
+        onPress: () => {
+          this.$loading.show();
+          gobackApi({ hdxh: 82004, ywbh: this.ywbh, yijian: "打回，不予办理" }).then(res => {
+            this.$http.post('/wyd/thbyjdCdzm', {
+              xh: this.xh,
+              sm: "打回，不予办理"
+            }).then(async res => {
+              this.$message.success('打回成功')
+              this.$loading.hide()
+              this.back()
+            })
+          })
+        }
+      }
+      ]);
     },
     back() {
       this.$router.back()

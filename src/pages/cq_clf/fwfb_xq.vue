@@ -26,7 +26,7 @@
                                 <bit-select auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_thbi" :disabled='!canEdit' :items="$selectList.thbl" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow :noDefault='true' required label="小区名称" v-model="ycDataInfo.fb_xqmc" :disabled='!canEdit'   :rules="formRules.NOEmpty"></bit-input>
+                                <bit-input auto-grow :noDefault='true'  label="小区名称" v-model="saveObj.jd_f.zhlist[0].xmmc" disabled   :rules="formRules.NOEmpty"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
@@ -36,6 +36,9 @@
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled auto-grow label="户型" v-model='saveObj.jd_f.zhlist[0].hlist[0].hx'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="有无查封" v-model='ycDataInfo.fb_ywcf'></bit-input>
@@ -328,9 +331,20 @@ export default {
                                             saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
                                                 this.$loading.show()
                                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                                    await this.$loading.hide();
-                                                    await this.$message.success("成功!");
-                                                    this.$bit.router.replace("/index");
+                                                    if(this.versionType('重庆')>=0){
+                                                        this.$loading.show()
+                                                        this.$api.submitData({ hdxh: '80034', ywbh: this.ywbh, yijian: "同意" }).then(res=>{
+                                                            this.$loading.hide();
+                                                            this.$message.success("成功!");
+                                                            this.$bit.router.replace("/index");
+                                                        })
+                                                    }else{
+                                                        await this.$loading.hide();
+                                                        await this.$message.success("成功!");
+                                                        this.$bit.router.replace("/index");
+                                                    }
+                                                    
+                                                    
                                                 })
                                             })
                                         }else{
