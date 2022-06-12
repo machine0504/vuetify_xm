@@ -22,7 +22,7 @@
       <familyMembers v-if="gr" :data="gr" :canEdit="!disabled"></familyMembers>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
-      <span>上传资料</span> <span @click="xiazai" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
+      <span>上传资料</span> <span @click="xiazai1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
     </v-col>
     <template v-if="zjlbData.length>0">
       <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled" :sfzupload="false"></up-load>
