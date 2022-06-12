@@ -1,6 +1,5 @@
 /*平台服务页面配置*/
 let imgs = {
-    logo: require('./baoji/images/LOGO.png'),
     app: require('./baoji/images/app.png'),
     appSelect: require('./baoji/images/app-select.png'),
     gzh: require('./baoji/images/gzh.png'),
@@ -10,6 +9,8 @@ let imgs = {
 }
 export const BaoJi = {
     ...imgs,
+    logo: require('./baoji/images/LOGO.png'),
+    title:'宝鸡市不动产公共服务平台',
     zhuguan: '宝鸡市自然资源和规划局',
     zhuban: '宝鸡市不动产登记中心',
     beian: "陕ICP备17010090号-1",
@@ -85,6 +86,35 @@ export const BaoJi = {
 
 export const Currency = {
     ...imgs,
+    logo: require('./baoji/images/LOGO.png'),
+    zhuguan: '',
+    zhuban: '',
+    beian: "",
+    contactAddress: "",
+    itemArr: [
+        {
+            bg: require('./baoji/images/m3.png'),
+            text: '公示公告',
+            icon: require('./baoji/images/i3.png'),
+            width: 28,
+            height: 36,
+            url: '/noticeList'
+        },
+        {
+            bg: require('./baoji/images/m4.png'),
+            text: '表格下载',
+            icon: require('./baoji/images/i4.png'),
+            width: 33,
+            height: 34,
+            url: '/tableList'
+        },
+    ],
+}
+
+export const Beihai = {
+    ...imgs,
+    logo: require('./baoji/images/logo-beihai.png'),
+    title:'北海市房地产交易中心',
     zhuguan: '',
     zhuban: '',
     beian: "",
