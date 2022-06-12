@@ -401,10 +401,13 @@ const numUppercase = ( num ) => {
 }
 
 //房屋分组
-const housesGroupFn = ( data ) => {
+const housesGroupFn = ( data,hddy ) => {
 	if ( !data ) {
 		data = [ ]
 	}
+	if ( hddy == void 0 ) {
+		hddy = {}
+	};
 	//去重
 	let unique = function( arr ) {
 		for ( let j = 0, len = arr.length; j < len; j++ ) {
@@ -453,6 +456,7 @@ const housesGroupFn = ( data ) => {
 			}
 		}
 		let qLBlooean = returnQLBlooeanFn( data[ k ] );
+		let canSelect = returnCanSelectFn( data[ k ],hddy );
 		allCount++;
 		if ( qLBlooean.syq1 ) {
 			syqCount++;
@@ -471,7 +475,8 @@ const housesGroupFn = ( data ) => {
 		}
 		zhData.dy[ index_dy ].c[ index_c ].h.push( {
 			...data[ k ],
-			...qLBlooean
+			...qLBlooean,
+			canSelect
 		} )
 	}
 	//排序 单元从小到大
@@ -560,6 +565,64 @@ const returnQLBlooeanFn = ( h ) => {
 	}
 	return returnObj
 }
+//能否被选择
+const returnCanSelectFn = (h,hddy)=>{
+	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+	let dqCity = window.baseConfig.versionType;
+	if ( h == void 0 ) {
+		h = {}
+	};
+	if (hddy.hdczqllb == '所有权' || hddy.hdczqllb == '抵押权' || hddy.hdczqllb == '用益权') {
+		if (h.ywxl.indexOf('限制') != -1) {
+		  return false;
+		}
+		if (h.ywxl.indexOf('抵押') != -1) {
+		  return false;
+		}
+		if (hddy.sjywmc.indexOf('更内容') != -1) {
+		  if ((h.ywxl.indexOf('已备案') != -1) || (h.ywxl.indexOf('已认购') != -1)) {
+		    return true;
+		  } else {
+		    return false;
+		  }
+		}
+		if ((hddy.sjywmc.indexOf('期房买卖') != -1) && (hddy.sjywmc.indexOf('注销') != -1)) {
+		  if (h.ywxl.indexOf('已备案') != -1) {
+		    return true;
+		  } else {
+		    return false;
+		  }
+		}
+		if ((h.ywxl.indexOf('可售') != -1) && (h.syq != "true")) {
+		  return false;
+		}
+		if ((h.ywxl.indexOf('可售') != -1) && (h.xzq != "true")) {
+		  return false;
+		}
+		if (dqCity.indexOf('铜陵') != -1 || dqCity.indexOf('连云港') != -1 || dqCity.indexOf('宝鸡') != -1 || dqCity.indexOf('盐城') != -1) {
+		  if (h.ywxl.indexOf('已备案') != -1 || h.ywxl.indexOf('已网签') != -1) {
+		    return true;
+		  }
+		}
+		if (h.ywxl.indexOf('已认购') != -1 || h.ywxl.indexOf('可售') != -1) {
+		  return true;
+		}
+		return false;
+	}else if(hddy.hdczqllb == '限制权'){
+		if (grInfo.dwinfo.dwlb.indexOf('资规') != -1 || dwinfo.dwlb.indexOf('住建') != -1 || dwinfo.dwlb.indexOf('法院') != -1) {
+		  if(h.syq=='true'){
+				return true;
+			}else{
+				return false;
+			}
+		} else {
+		  return false;
+		}
+	}
+	return false;
+}
+
+
 //7 大块
 const modulesDataFn = async ( data, hddy ) => {
 	let returnModulesData = Object.assign( {}, data );

@@ -3,7 +3,7 @@
 		<div class="lpb-tool">
 			<div class="tip-div">
 				<span>{{ tip }}</span>
-				<template v-if="type === 'read_history'">
+				<template v-if="type === 'select'||type === 'read_history'">
 					<!-- 颜色表 -->
 					<div class="color-div">
 						<div class="color-div-item" style="margin-right: 30px;">
@@ -33,13 +33,12 @@
 				</template>
 			</div>
 			<div class="switch-div">
-				<template v-if="type === 'select'">
+				<template v-if="type === 'select'&&isCheckMore">
 					<bit-checkbox radio v-model="data.sfyx" :items="[{ text: '全选', value: '1' }]" @change="zhClickFn"></bit-checkbox>
 				</template>
-				<!-- <template v-if="type === 'read_history'">
-					<bit-checkbox v-if="selectModel" radio v-model="data.sfyx" :items="[{ text: '全选', value: '1' }]" @change="zhClickFn"></bit-checkbox>
-					<v-switch class="bit-list-switch ml-3" v-model="selectModel" label="批量模式" @change="selectModelChangeFn"></v-switch>
-				</template> -->
+				<template v-if="type === 'select'">
+					<v-switch class="bit-list-switch" :ripple="false" v-model="isCheckMore" :label="isCheckMore?'选择模式':'查看模式'" style="margin:0 0 3px 15px;height: 40px;line-height: 40px;"></v-switch>
+				</template>
 			</div>
 		</div>
 		<div class="lpb-div" :style="{ height: hei ? +hei + 'px' : 'auto' }">
@@ -68,17 +67,17 @@
 							<div :key="index1" class="r" :style="{ width:(data.dy[dyIndex].cHMaxNo*hMaxW>rWidth)?(data.dy[dyIndex].cHMaxNo*hMaxW+ 'px'):(rWidth+'px') }">
 								<template v-for="(h, index2) in c.h">
 									<template v-if="type === 'select'||type === 'read'||type === 'read_history'">
-										<template v-if="type === 'select'">
+										<!-- <template v-if="type === 'select'">
 											<span ref="hSpan" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1'}" @click="hClickFn(h)">
 												<span class="f">{{ h.fh }}</span>
 											</span>
-										</template>
+										</template> -->
 										<template v-if="type === 'read'">
 											<span ref="hSpan" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1'}" @click="hClickFn(h)">
 												<span class="f">{{ h.fh }}</span>
 											</span>
 										</template>
-										<template v-if="type === 'read_history'">
+										<template v-if="type === 'select'||type === 'read_history'">
 											<span ref="hSpan" :key="index2" class="f-span"  :class="{ hselect: h.sfyx == '1',wql:h.wql1,syq:h.syq1 }" @click="hClickFn(h)">
 												<span v-if="h.syq1&&!h.dyq1" class="dyq"></span>
 												<span v-if="h.syq1&&!h.yyq1" class="yyq"></span>
@@ -94,85 +93,6 @@
 				</div>
 			</div>
 		</div>
-		<div v-if="selectModel" class="lpb-btn" style="display: flex;justify-content: center;align-items: center;padding-top: 10px;">
-			<v-btn class="bit-button px-2 mx-2" color="primary" x-large min-width="110"  dark  @click="dialogBzData.show = true">
-				批注
-			</v-btn>
-		</div>
-		<!-- 弹出框 标注 -->
-		<v-dialog v-model="dialogBzData.show" persistent scrollable max-width="80%" content-class="bit_lpb_dialog">
-			<div class="dialog_info_his_container" ref="containerRef">
-				<div class="dialog_info_his_tabs">
-					<v-tabs
-						v-model="tab"
-						class="bit-tabs"
-						dark
-						center-active
-						:centered="false"
-						:grow="false"
-						:prev-icon="undefined"
-						:next-icon="undefined"
-					  >
-						<!-- 信息 -->
-						<template>
-							<v-tab :href="`#tab_info`">
-								<span>批量标注</span>
-							</v-tab>
-							<v-tab-item :eager='true' :value="`tab_info`"  style="padding: 0;">
-								<v-card class="ma-3">
-									<v-card-text class="py-3 px-4 pb-2">
-										<div class="tooltip-div">
-											<div class="item-div" style="display: flex;justify-content: space-between;align-items: flex-start;font-size: 16px;margin:4px 1px;">
-												<span class="l" style="display: flex;" :style="{lineHeight:'45px'}">
-													<span style="display: inline-block;white-space: nowrap;color: #333;">房屋性质</span>
-													<span style="display: inline-block;margin-right: 6px;">:</span>
-												</span>
-												<span class="r" style="display: inline-block;" :style="{lineHeight:'45px'}">
-													<span style="display: flex;justify-content: flex-end;align-items: center;min-width: 140px;">
-														<bit-select noDefault width100 v-model="dialogBzData.fwxz" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue"></bit-select>
-													</span>
-												</span>
-											</div>
-										</div>
-									</v-card-text>
-								</v-card>
-							</v-tab-item>
-						</template>
-						
-					</v-tabs>
-				</div>
-				<div class="dialog_info_his_btn">
-					<v-btn v-if="tab==='tab_info'&&fwxzCanEdit" color="primary" style="margin: 0 10px;" @click="saveTabIfoFn">保存</v-btn>
-					<v-btn color="error" style="margin: 0 10px;" @click="dialogBzData.close">关闭</v-btn>
-				</div>
-			</div>
-		</v-dialog>
-		<!-- 弹出框 -->
-		<v-dialog v-model="dialogData.show" persistent max-width="500px">
-			<v-card>
-				<v-card-text class="py-3 px-4 pb-2">
-					<div class="tooltip-div">
-						<template v-for="(tip, index3) in dialogData.data">
-							<div class="item-div" style="display: flex;justify-content: space-between;align-items: flex-start;font-size: 16px;margin:4px 1px;" :key="index3">
-								<span class="l" style="display: flex;">
-									<span style="display: inline-block;white-space: nowrap;color: #333;">{{ tip.text }}</span>
-									<span style="display: inline-block;margin-right: 6px;">:</span>
-								</span>
-								<span class="r" style="display: inline-block;">
-									<span>{{ tip.value }}</span>
-									<span v-if="tip.dw" style="color: #F0AD4E;">{{ tip.dw }}</span>
-								</span>
-							</div>
-						</template>
-					</div>
-				</v-card-text>
-				<v-card-actions>
-					<v-spacer></v-spacer>
-					<v-btn color="primary" @click="dialogData.close">知道了</v-btn>
-					<v-spacer></v-spacer>
-				</v-card-actions>
-			</v-card>
-		</v-dialog>
 		<!-- 户的信息和业务历史 -->
 		<v-dialog v-model="dialogInfoHistory.show" persistent scrollable max-width="80%" content-class="bit_info_dialog">
 			<div class="bit_dialog_info_container" ref="containerRef">
@@ -462,7 +382,6 @@ export default {
 	data() {
 		return {
 			containerRefOffsetHeight:0,
-			selectModel:false,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			dyIndex: 0,
@@ -471,6 +390,7 @@ export default {
 			hMaxNo:0,
 			tab:'tab_info',
 			show: true,
+			isCheckMore:false,
 			dialogBzData: {
 				show: false,
 				fwxz:'',
@@ -623,49 +543,40 @@ export default {
 		},
 		//户点击
 		async hClickFn(h) {
-			if (this.type === 'select') {
-				this.hSelectFn(h);
-			} else if (this.type === 'read') {
+			if (this.type === 'read') {
 				this.dialogData.data = this.tipzdArrFn(h);
 				this.dialogData.show = true;
-			} else if(this.type === 'read_history'){
-				if(this.selectModel){
+			} else if(this.type === 'select'||this.type === 'read_history'){
+				if(h.canSelect&&this.isCheckMore){
 					this.hSelectFn(h);
 				}else{
 					await this.getHInfoAndHistoryFn(h);
 				}
-				
 			}
 		},
 		//层点击
 		cClickFn(c) {
-			if (this.type === 'select') {
-				this.cSelectFn(c);
-			} else if (this.type === 'read') {
-			}else if (this.type === 'read_history') {
-				if(this.selectModel){
+			if (this.type === 'read') {
+			}else if (this.type === 'select'||this.type === 'read_history') {
+				if(this.isCheckMore){
 					this.cSelectFn(c);
-				}
+				}	
 			}
 		},
 		//单元点击
 		dyClickFn(dy) {
-			if (this.type === 'select') {
-				this.dySelectFn(dy);
-			} else if (this.type === 'read') {
-			}else if (this.type === 'read_history') {
-				if(this.selectModel){
+			if (this.type === 'read') {
+			}else if (this.type === 'select'||this.type === 'read_history') {
+				if(this.isCheckMore){
 					this.dySelectFn(dy);
 				}
 			}
 		},
 		//幢点击
 		zhClickFn(ev) {
-			if (this.type === 'select') {
-				this.zhSelectFn(ev);
-			} else if (this.type === 'read') {
-			}else if (this.type === 'read_history') {
-				if(this.selectModel){
+			if (this.type === 'read') {
+			}else if (this.type === 'select'||this.type === 'read_history') {
+				if(this.isCheckMore){
 					this.zhSelectFn(ev);
 				}
 			}
@@ -688,7 +599,9 @@ export default {
 				c.sfyx = '1';
 			}
 			c.h.forEach(val => {
-				val.sfyx = c.sfyx;
+				if(val.canSelect){
+					val.sfyx = c.sfyx;
+				}
 			});
 			this.ztJudgeFn();
 			this.$forceUpdate();
@@ -703,7 +616,9 @@ export default {
 			dy.c.forEach(val1 => {
 				val1.sfyx = dy.sfyx;
 				val1.h.forEach(val2 => {
-					val2.sfyx = dy.sfyx;
+					if(val2.canSelect){
+						val2.sfyx = dy.sfyx;
+					}	
 				});
 			});
 			this.ztJudgeFn();
@@ -720,7 +635,9 @@ export default {
 				val1.c.forEach(val2 => {
 					val2.sfyx = this.data.sfyx;
 					val2.h.forEach(val3 => {
-						val3.sfyx = this.data.sfyx;
+						if(val3.canSelect){
+							val3.sfyx = this.data.sfyx;
+						}	
 					});
 				});
 			});
@@ -734,20 +651,24 @@ export default {
 				let allC = true;
 				valDy.c.forEach(valC => {
 					let allH = true;
+					let cHasCanSelect = false;
 					valC.h.forEach(valH => {
-						if (valH.sfyx != '1') {
+						if(valH.canSelect){
+							cHasCanSelect = true;
+						}
+						if (valH.canSelect&&valH.sfyx != '1') {
 							valC.sfyx = '0';
 							valDy.sfyx = '0';
 							this.data.sfyx = '0';
 							allH = false;
 						}
 					});
-					if (allH) {
+					if (allH&&cHasCanSelect) {
 						valC.sfyx = '1';
 					} else {
 						valC.sfyx = '0';
 					}
-					if (valC.sfyx != '1') {
+					if (valC.sfyx != '1'&&cHasCanSelect) {
 						valDy.sfyx = '0';
 						this.data.sfyx = '0';
 						allC = false;
@@ -843,44 +764,6 @@ export default {
 			})
 			return returnData;
 		},
-		//房屋性质标注
-		async saveTabIfoFn(){
-			await this.$loading.show()
-			let fwxzStr,hdjdydmStr;
-			if(this.selectModel){
-				fwxzStr = this.dialogBzData.fwxz;
-				hdjdydmStr = this.dealHDataFn().map(val=>{return val.hdjdydm}).join(',');
-			}else{
-				fwxzStr = (this.dialogInfoHistory.info.filter(val=>{return val.zd&&val.zd=='fwxz'}))[0].value;
-				hdjdydmStr = `${this.dialogInfoHistory.fwxx.hdjdydm}`;
-			}
-			if(hdjdydmStr.length>0){
-				await this.$http.post('/resource/house/mark',{hdjdydm:hdjdydmStr,fwxz:fwxzStr},{bitload:false}).then(async res=>{
-					await this.$loading.hide();
-					await this.$message.success('保存成功!');
-				})
-			}else{
-				await this.$loading.hide();
-				await this.$message.warning('请先选择房屋!');
-			}
-			
-		},
-		//selectModelChangeFn
-		selectModelChangeFn(e){
-			if(e===false){
-				//初始化选中状态
-				this.data.sfyx = false;
-				this.data.dy.forEach(dy=>{
-					dy.sfyx = '0'
-					dy.c.forEach(c=>{
-						c.sfyx = '0'
-						c.h.forEach(h=>{
-							h.sfyx = '0'
-						})
-					})
-				})
-			}
-		}
 	}
 };
 </script>
