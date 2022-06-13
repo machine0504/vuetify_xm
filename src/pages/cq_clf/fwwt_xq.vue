@@ -233,7 +233,7 @@ export default {
         this.getYcInfo()
         //获取回显信息
 	    await this.initYw()
-        // this.$http.get(`/validate/validate/is/pub?hoseId=${this.saveObj.jd_f.zhlist[0].hlist[0].hdjdydm}&fbm=''`)
+        //this.$http.get(`/validate/validate/is/pub?hoseId=${this.saveObj.jd_f.zhlist[0].hlist[0].hdjdydm}&fbm=`)
         this.initHT()
         //判断卖方是否同意
         this.init()
