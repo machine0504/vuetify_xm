@@ -5,6 +5,7 @@
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
+      v-if="grInfo"
     >
       <span class="grqch_span">{{ grInfo.grqch }}</span>
       <span class="line_span">|</span>
@@ -124,7 +125,7 @@ export default {
       shzt: '',
       //根据roleid 判断用户角色
       roles: null,
-      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      grInfo: null,
       drawer:false,
       panel:0,
       allData:[],
@@ -200,6 +201,7 @@ export default {
       }
     }
     if (localStorage.getItem('_userinfo')) {
+      this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
       let dqjs = JSON.parse(localStorage.getItem('_userinfo')).dwinfo
         ? JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
             '有房家庭'
@@ -241,7 +243,7 @@ export default {
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
           console.log(5555,res)
           try{
-          let objmenu=menuAddClickFn(res,this.shzt)
+          let objmenu=menuAddClickFn(res,this.shzt,this.roles)
           this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
           this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
           this.$forceUpdate()

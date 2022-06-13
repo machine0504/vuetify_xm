@@ -714,45 +714,6 @@ export default {
 				return null;
 			}
 		},
-		//切换体验师
-		async loginFn(logData) {
-			await this.$loading.show();
-			await this.$http
-				.post('/sys/login/login', logData, { bitload: false })
-				.then(async res1 => {
-					await this.$bit.storage.clear();
-					await this.$bit.storage.setItem('isLogin', true);
-					await this.$bit.storage.setItem('isToken', res1);
-					await this.$store.commit('isLogin', true);
-					await this.$store.commit('isToken', res1);
-					let timer = setTimeout(async () => {
-						clearTimeout(timer);
-						await this.$api.getGrInfo().then(async res => {
-							res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-							//存到vuex
-							await this.$store.commit('userInfo/set', res);
-							await this.$loading.hide();
-							await this.$message.success('账号切换成功!');
-							window.location.reload();
-						});
-					}, 1000);
-				})
-				.catch(async err => {
-					await this.$loading.hide();
-					await this.$bit.storage.clear();
-					await this.$bit.session.clear();
-					await this.$confirm('账号切换失败,请重新登录!.014MDX', [
-						{
-							text: '知道了',
-							onPress: async () => {
-								if (window.baseConfig.versionType == '体验区') {
-									await this.$router.replace('/login');
-								}
-							}
-						}
-					]);
-				});
-		},
 		//存量房中介 15991
 		async clfzjrFn() {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));

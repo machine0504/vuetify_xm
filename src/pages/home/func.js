@@ -179,7 +179,6 @@ function menuRouter1(res, grlb, typeArray, shzt) {
 }
 //其它
 function menuRouter2(res, typeArray, shzt) {
-   
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
@@ -187,13 +186,13 @@ function menuRouter2(res, typeArray, shzt) {
                     name: sunItem.sjywmc,
                     fn: () => {
                         if (shzt === '已审核') {
-													if(routerInterceptIgnoreFn(sunItem.hddyymxh)){
-													                                        
-													}else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
-													    if (sunItem.xtmc == '一体化') {
-													        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
-													    }
-													}
+                            if(routerInterceptIgnoreFn(sunItem.hddyymxh)){
+                                                                    
+                            }else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                if (sunItem.xtmc == '一体化') {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
+                                }
+                            }
                             Vue.prototype.$bit.router.push(
                                 sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
@@ -213,13 +212,13 @@ function menuRouter2(res, typeArray, shzt) {
                     name: sunItem.sjywmc + '-' + sunItem.hdmc,//业务名称+步骤
                     fn: () => {
                         if (shzt === '已审核') {
-													if(routerInterceptIgnoreFn(sunItem.hddyymxh)){
-													                                        
-													}else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
-													    if (sunItem.xtmc == '一体化') {
-													        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
-													    }
-													}
+                            if(routerInterceptIgnoreFn(sunItem.hddyymxh)){
+                                                                    
+                            }else if (Vue.prototype.$bit.isStaffFn({},sunItem)=='是') {
+                                if (sunItem.xtmc == '一体化') {
+                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_staff');
+                                }
+                            }
                             Vue.prototype.$bit.router.push(
                                 sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );

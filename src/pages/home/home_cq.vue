@@ -5,6 +5,7 @@
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
+      v-if="grInfo"
     >
       <span class="grqch_span">{{ grInfo.grqch }}</span>
       <span class="line_span">|</span>
@@ -159,14 +160,14 @@ export default {
       shzt: '',
       //根据roleid 判断用户角色
       roles: null,
-      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      grInfo: null,
       drawer:false,
       panel:0,
       allData:[],
       topBannerImg:require('../../assets/cq/home_pc.svg'),
     }
   },
-  async created() {
+  async mounted() {
     // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
     //   console.log(512,res)
     // })
@@ -186,10 +187,7 @@ export default {
     }
     this.$emit('dqbotval',0)
     //判断是否登录没有登录跳往登录页
-    if (
-      this.$bit.storage.getItem('isToken') &&
-      this.$bit.storage.getItem('isLogin')
-    ) {
+    if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
       await this.$loading.show()
       await this.$api.getGrInfo().then(async (res) => {
           this.roles = res.roles
@@ -202,8 +200,7 @@ export default {
           } else {
             await this.useInitFn()
           }
-        })
-        .catch((err) => {})
+        }).catch((err) => {})
     } else {
       this.$bit.storage.clear()
       this.$bit.session.clear()
@@ -212,6 +209,7 @@ export default {
       }
     }
     if (localStorage.getItem('_userinfo')) {
+      this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
       let dqjs = JSON.parse(localStorage.getItem('_userinfo')).dwinfo
         ? JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
             '有房家庭'
