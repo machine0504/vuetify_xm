@@ -4239,7 +4239,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 //查询是否创建了资金监管业务： /clfzjjg/ checkZjjgByMmywbh post传买卖业务号{ywbh:XXX}
  const zjjgComFn = (modulesData, ywxh, ywbh, hddy)=>{
 	 return new Promise(async (resolve, reject)=>{
-		 let dqArr = ['重庆','北海','体验区'];
+		 let dqArr = ['盐城','重庆','北海','体验区'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){
 				 if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwqch||modulesData.zjjg.jgxx.cjjg)){
