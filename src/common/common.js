@@ -2613,7 +2613,6 @@ const ywConfirm = async ( ywbh, opt ) => {
 
 //业务保存
 const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
-	console.log(hddy)
 	await document.activeElement.blur( );
 	return new Promise( ( resolve, reject ) => {
 		gzfzcFn( modulesData.jd_gr, hddy, async ( ) => {
@@ -2678,7 +2677,6 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 				}catch(e){}
 			}
 			//如果是期房买卖更内容
-			console.log(hddy)
 			if(hddy.sjywmc.indexOf('期房开发企业更内容')>=0){
 				try{
                     modulesData.jd_f.zhlist.forEach(zh=>{
