@@ -153,7 +153,7 @@
                                 <bit-input disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
+                                <bit-input disabled auto-grow label="有无查封" v-model='ycDataInfo.wt_ywcf'></bit-input>
                             </v-col>
                         </v-row>
                     </v-card-text>
