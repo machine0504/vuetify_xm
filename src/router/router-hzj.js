@@ -323,10 +323,7 @@ export default [
 		path: '/list_clf_zjjg',
 		name: 'list_clf_zjjg',
 		component: ( ) => import( '@/pages/cq_clf/list_clf_zjjg.vue' ),
-		meta: {
-			keepAlive: true,
-			auth: true
-		}
+		
 	},
 	{
 		path: '/list_clf_zjwq',
