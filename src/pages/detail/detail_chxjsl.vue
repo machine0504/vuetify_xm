@@ -96,7 +96,7 @@
           :key="i + 'loupan'"
         >
           <lpb
-            type="read"
+            type="read_history"
             :data="$bit.housesGroupFn(item.hlist)"
             tip="点击房号可查看详细"
             :tipzd="tipzd"

@@ -264,7 +264,7 @@
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
-																	<lpb type="read" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="tipzd"></lpb>
+																	<lpb type="read_history" :data="$bit.housesGroupFn(zh.hlist)" tip="点击房号可查看详细" :tipzd="tipzd"></lpb>
 																</v-row>
 															</v-card-text>
 														</v-card>

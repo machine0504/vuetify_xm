@@ -733,7 +733,12 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
-														this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														this.$loading.show()
+														this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(res=>{
+															this.$loading.hide()
+                                                            this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														})
+														
 													}
 												}
 											]

@@ -2676,6 +2676,29 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 					
 				}catch(e){}
 			}
+			//如果是期房买卖更内容
+			if(hddy.sjywmc.indexOf('期房开发企业更内容')>=0){
+				try{
+                    modulesData.jd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							h.cjjg = modulesData.jd_ql.syq[0].cjjg
+						})
+					})
+                
+				}catch(e){
+					console.log(e)
+				}
+				try{
+                    modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							h.cjjg = modulesData.jd_ql.syq[0].cjjg
+						})
+					})
+                
+				}catch(e){
+					console.log(e)
+				}
+			}
 			//联动过户
 			if ( modulesData.ldgh ) {
 				modulesData.ldgh.forEach( ( val, index ) => {
@@ -4239,7 +4262,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 //查询是否创建了资金监管业务： /clfzjjg/ checkZjjgByMmywbh post传买卖业务号{ywbh:XXX}
  const zjjgComFn = (modulesData, ywxh, ywbh, hddy)=>{
 	 return new Promise(async (resolve, reject)=>{
-		 let dqArr = ['重庆','北海','体验区'];
+		 let dqArr = ['盐城','重庆','北海','体验区'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){
 				 if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwqch||modulesData.zjjg.jgxx.cjjg)){

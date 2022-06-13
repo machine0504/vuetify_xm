@@ -767,6 +767,8 @@
                     this.$bit.router.push('/fwfh_xq', { ywbh: item.ywbh,  ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf("房源委托")!=-1){
                     this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh,  ywxh: item.hddyxh });
+				}else if(item.llywmc.indexOf("不明款")!=-1){
+                    this.$bit.router.push('/fwcz_clf_cz', { ywbh: item.ywbh,  ywxh: item.hddyxh });
 				} else if (item.llywmc.indexOf('房源发布') != -1) {
 					this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}

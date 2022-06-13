@@ -35,7 +35,9 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
 									   <bit-input required auto-grow label="抵押权人" v-model="htnr.dyqr.ycsjz"></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
+									
+									<!-- 马玉杰20220608-003需要删除抵押部分信息 -->
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
 									   <bit-input required auto-grow label="抵押合同登记号" v-model="htnr.dyhtdjh.ycsjz"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
@@ -49,7 +51,8 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
 									   <bit-input required auto-grow label="抵押物约定" v-model="htnr.dywyd.ycsjz" hint="抵押人、抵押权人对抵押期间转让抵押物的约定"></bit-input>
-									</v-col>
+									</v-col> -->
+									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
 									  <bit-select required label="已设定的抵押处理方式" v-model="htnr.sddyclfs.ycsjz" :items="sddyclfs" :rules="formRules.NOEmpty" @change="sddyclfschange"></bit-select>
 									</v-col>
@@ -684,11 +687,6 @@
 				if(this.htnr.dyqk.ycsjz != ""){
 					if(this.htnr.dyqk.ycsjz=='该房屋未设定抵押权'){
 						this.htnr.dyqr.ycsjz=''
-						this.htnr.dyhtdjh.ycsjz=''
-						this.htnr.dydjrq.ycsjz=''
-						this.htnr.dyzslb.ycsjz=''
-						this.htnr.dyzmzsh.ycsjz=''
-						this.htnr.dywyd.ycsjz=''
 						this.htnr.sddyclfs.ycsjz=''
 						this.htnr.dydjzxrq.ycsjz=''
 						this.htnr.sddyqt.ycsjz=''

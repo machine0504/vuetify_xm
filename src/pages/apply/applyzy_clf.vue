@@ -332,7 +332,10 @@ export default {
 			grType:null,
 			signType:null,
 			//自愿放弃资金托管确认书
-			giveupzjtg:false
+			giveupzjtg:false,
+
+			//邢台需要校验是否房源发布
+			isHouseInfo:false,
 		};
 	},
 	async activated() {
@@ -456,6 +459,7 @@ export default {
 						if(this.paramData.ywbh){
 							this.ywbh = this.paramData.ywbh;
 							await this.getDetailDataFn(async () => {
+								await this.btnShowPass()
 								await this.getRightHolderConfirmData(async ()=>{
 									//获取合同
 									await this.getHtFn(async () => {
@@ -592,6 +596,7 @@ export default {
 								}
 								if (index == this.paramData.houseArr.length - 1) {
 									await this.getDetailDataFn(async () => {
+										await this.btnShowPass()
 										await this.getRightHolderConfirmData(async ()=>{
 											//获取合同
 											await this.getHtFn(async () => {
@@ -622,6 +627,20 @@ export default {
 						await this.$loading.hide();
 					});
 			}
+		},
+
+		//判断房屋是否通过房源发布
+		btnShowPass(){
+			return new Promise(resolove=>{
+				let hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
+				let fbm = this.modulesData.yd_f.zhlist[0].hlist[0].fbm
+			    this.$http.get(`/validate/validate/is/pub?hoseId=${hdjdydm}&fbm=${fbm}`).then(res=>{
+					console.log(res)
+					this.isHouseInfo = res.isPass
+					resolove()
+				})
+							
+			})
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
@@ -1509,7 +1528,13 @@ export default {
 				
 			}
 			
-			
+			//这里添加邢台存量房 房屋未完成房源发布则不允许保存数据
+			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&
+			   !this.isHouseInfo&&
+			   this.versionType.indexOf('邢台')>=0&&
+			   (this.modulesData.hd.ywxlxh=='18176'||this.modulesData.hd.ywxlxh=='17869')){
+                   this.btnType = {tip: `请确认以上信息,如实无误!`,backFn:'否',btns:[{   str: `请先完成房源发布`,color: '#808080',}]}
+			}
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{

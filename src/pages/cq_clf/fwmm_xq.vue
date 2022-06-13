@@ -804,6 +804,15 @@ export default {
                 this.saveHtcol();//保存合同字段
                 this.saveFQJGHtcol();//保存放弃资金监管信息。
             }
+            if(this.status=='3'){
+                this.modulesData.hd.clfzjjgYhkhJdHm  = this.modulesData.zjjg.jdzhxx.grqch
+                this.modulesData.hd.clfzjjgYhkhJdYhmc  = this.modulesData.zjjg.jdzhxx.khyh
+                this.modulesData.hd.clfzjjgYhkhJdYhkh  = this.modulesData.zjjg.jdzhxx.yhzh
+
+                this.modulesData.hd.clfzjjgYhkhYdHm = this.modulesData.zjjg.ydzhxx.grqch
+                this.modulesData.hd.clfzjjgYhkhYdYhmc = this.modulesData.zjjg.ydzhxx.khyh
+                this.modulesData.hd.clfzjjgYhkhYdYhkh = this.modulesData.zjjg.ydzhxx.yhzh
+            }
             
             this.$api.saveData(this.modulesData).then(async res=>{
                 if(parseInt(this.status)<4){
