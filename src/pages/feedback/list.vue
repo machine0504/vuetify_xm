@@ -14,7 +14,11 @@
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)">
               查看详情
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('住建') != -1||grInfo.dqdwlb.indexOf('资规') != -1">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="!item.jd&&(grInfo.dqdwlb.indexOf('住建') != -1 ||
+              grInfo.dqdwlb.indexOf('资规局') != -1 ||
+              grInfo.dqdwlb.indexOf('行政审批局') != -1 ||
+              grInfo.dqdwlb.indexOf('税务局') != -1 ||
+              grInfo.dqdwlb.indexOf('公积金中心') != -1)">
               回答
             </v-btn>
           </template>
@@ -87,20 +91,19 @@ export default {
     async getList() {
       await this.$loading.show();
       let obj = {}
-
-      if (this.grInfo.dqdwlb.indexOf('住建/房管局') == -1 &&
+      if (this.grInfo.dqdwlb.indexOf('住建') == -1 &&
         this.grInfo.dqdwlb.indexOf('资规局') == -1 &&
         this.grInfo.dqdwlb.indexOf('行政审批局') == -1 &&
         this.grInfo.dqdwlb.indexOf('税务局') == -1 &&
         this.grInfo.dqdwlb.indexOf('公积金中心') == -1) {
         obj = {
           txrxh: this.grInfo.grxh,
-          ywdyxh:22315
+          ywdyxh: 22315
         }
       } else {
         obj = {
-          wtfl: this.grInfo.dqdwlb,
-          ywdyxh:22315
+          wtfl: this.grInfo.dqdwlb.indexOf('住建') == -1 ? this.grInfo.dqdwlb : '住建/房管局',
+          ywdyxh: 22315
         }
       }
       this.$http.post("/wyd/findByParam", obj).then(async res => {
@@ -156,7 +159,9 @@ export default {
           "jd": this.content,
         }).then(async res => {
           this.$message.success(`提交成功`);
-          this.cancel()
+          this.currentQues = ''
+          this.dialog = false
+          this.getList()
         })
       } else {
         this.$message.error('解决方案不能为空！')
