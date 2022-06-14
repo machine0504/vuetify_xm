@@ -206,7 +206,7 @@ let htnr_cqclf= {
         jyzz:{ycsjmc:'交易资金',ycsjz:''},
         ssqjyzz1:{ycsjmc:'第二个谁收取交易资金',ycsjz:''},
         jyzz1:{ycsjmc:'第二笔交易资金',ycsjz:''},
-		/* htzfs:{ycsjmc:'合同份数',ycsjz:''}, */
+		htzfs:{ycsjmc:'合同份数',ycsjz:''},
 }
 
 let htnr_spfjgxy = {
