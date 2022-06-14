@@ -2664,15 +2664,15 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 				}
 				//这里需要往 预存数据表存储开户行卡号信息
 				try{
-					if(hddy.sjywmc.indexOf('存量房')>=0){
-						this.modulesData.hd.clfzjjgYhkhJdHm  = this.modulesData.zjjg.jdzhxx.grqch
-						this.modulesData.hd.clfzjjgYhkhJdYhmc  = this.modulesData.zjjg.jdzhxx.khyh
-						this.modulesData.hd.clfzjjgYhkhJdYhkh  = this.modulesData.zjjg.jdzhxx.yhzh
+					
+						modulesData.hd.clfzjjgYhkhJdHm  = modulesData.zjjg.jdzhxx.grqch
+						modulesData.hd.clfzjjgYhkhJdYhmc  = modulesData.zjjg.jdzhxx.khyh
+						modulesData.hd.clfzjjgYhkhJdYhkh  = modulesData.zjjg.jdzhxx.yhzh
 
-						this.modulesData.hd.clfzjjgYhkhYdHm = this.modulesData.zjjg.ydzhxx.grqch
-                        this.modulesData.hd.clfzjjgYhkhYdYhmc = this.modulesData.zjjg.ydzhxx.khyh
-                        this.modulesData.hd.clfzjjgYhkhYdYhkh = this.modulesData.zjjg.ydzhxx.yhzh
-					}
+						modulesData.hd.clfzjjgYhkhYdHm = modulesData.zjjg.ydzhxx.grqch
+                        modulesData.hd.clfzjjgYhkhYdYhmc = modulesData.zjjg.ydzhxx.khyh
+                        modulesData.hd.clfzjjgYhkhYdYhkh = modulesData.zjjg.ydzhxx.yhzh
+					
 					
 				}catch(e){}
 			}

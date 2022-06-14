@@ -717,7 +717,7 @@ export default {
 			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&
 			   !this.isHouseInfo&&
 			   this.versionType.indexOf('邢台')>=0&&
-			   (this.modulesData.hd.ywxlxh=='18176'||this.modulesData.hd.ywxlxh=='17869')){
+			   (this.modulesData.hd.ywxlxh=='18176'||this.modulesData.hd.ywxlxh=='17789')){
                    this.btnType = {tip: `请确认以上信息,如实无误!`,backFn:'否',btns:[{   str: `请先完成房源发布`,color: '#808080',}]}
 			}
 			
