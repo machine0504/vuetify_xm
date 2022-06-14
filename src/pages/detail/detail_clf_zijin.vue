@@ -222,9 +222,9 @@
 				</v-tab-item>
 			</template>
 
-            <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
+            <!-- <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
                 <span>附件</span>
-            </v-tab>
+            </v-tab> -->
             <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
                 
             <div v-if="zjlbData.length>0" class="modules-content" >

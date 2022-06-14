@@ -164,7 +164,7 @@ let htnr_cqclf= {
 		wsdkqtyd:{ycsjmc:'未获取贷款其它约定',ycsjz:''},
 		fkhzfs:{ycsjmc:'付款划转方式',ycsjz:''},
         /* dkwyfa:{ycsjmc:'贷款违约方案',ycsjz:''}, */
-        zydjrq:{ycsjmc:'转移登记日期',ycsjz:''},
+        zydjrq:{ycsjmc:'转移登记办理时限',ycsjz:''},
 		zydjsqr:{ycsjmc:'转移登记申请人',ycsjz:'甲乙双方共同'},
 		zydjsqrqtqksm:{ycsjmc:'转移登记申请人其他情况',ycsjz:''},
         sfcdfs:{ycsjmc:'税费承担方式',ycsjz:''},
@@ -206,6 +206,7 @@ let htnr_cqclf= {
         jyzz:{ycsjmc:'交易资金',ycsjz:''},
         ssqjyzz1:{ycsjmc:'第二个谁收取交易资金',ycsjz:''},
         jyzz1:{ycsjmc:'第二笔交易资金',ycsjz:''},
+		htzfs:{ycsjmc:'合同份数',ycsjz:''},
 }
 
 let htnr_spfjgxy = {

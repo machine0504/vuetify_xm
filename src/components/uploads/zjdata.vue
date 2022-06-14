@@ -81,6 +81,12 @@
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
+              <span style="
+              color: #f0ad4e;
+              font-size: 14px;
+              display: block;
+              margin-left: 10px;
+            " v-if=" versionType.indexOf('盐城') !== -1 &&uploadEdit&&zjTitle(up.wjmc)">{{zjTitle(up.wjmc)}}</span>
               <v-btn class="add-btn" color="primary" depressed text @click="getLYGmarry(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('连云港') !== -1 &&
                 zjSet(up.wjmc) &&
@@ -103,6 +109,10 @@
 						  versionType.indexOf('连云港') !== -1&&up.wjmc=='税票' && uploadEdit&&zjEdit(up.wjmc)
 						  "><span style="font-size: 16px">获取电子税票</span>
               </v-btn>
+              <v-btn class="add-btn" color="primary" depressed text @click="videoRecord" v-if="
+              up.wjmc=='视频询问' && uploadEdit && $bit.deviceType == 'Mobile'
+              "><span style="font-size: 16px">录制视频</span>
+              </v-btn>
               <!-- 王剑峰20220412-001 -->
               <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&($route.query.ywxh=='15951'||$route.query.ywxh=='17709')">
                 <span style="color:red">是否已经缴纳契税:</span>
@@ -114,9 +124,9 @@
               <v-btn class="add-btn" depressed text color="primary" @click="getDataList(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1">
                 <span style="font-size: 16px">拉取资料</span>
               </v-btn>
-
             </div>
-            <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload"></up-load>
+            <up-load v-if="up.wjmc!='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload"></up-load>
+            <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
           </template>
         </div>
         <template v-if="captureDeviceTlShow">
@@ -221,7 +231,8 @@ export default {
     upLoad: () => import("@/components/uploads/index"),
     captureDeviceTl: () =>
       import("@/components/captureDeviceTl/captureDeviceTl"),
-    zjupload: () => import("@/pages/staff/components/zjupload")
+    zjupload: () => import("@/pages/staff/components/zjupload"),
+    videoupload: () => import("@/components/uploads/video"),
   },
   data() {
     return {
@@ -447,6 +458,44 @@ export default {
     },
   },
   methods: {
+    videoRecord(){
+      console.log(this.$refs.videoupload)
+      this.$refs.videoupload[0].dialog = true
+    },
+    //视频录制结束后将视频路径赋值给video标签进行播放
+    videoChange() {
+      var file = document.getElementById('video-input').files[0];
+      console.log(file)
+      this.uploadMp4(file)
+      var url = URL.createObjectURL(file);
+      document.getElementById("video").src = url;
+    },
+    //点击button实现调起录制摄像头
+    onVideo() {
+      this.$refs.inputVideo.click();
+    },
+    uploadMp4(file) {
+      let reader = new FileReader();
+      reader.readAsDataURL(file);
+      const that = this;
+      reader.onload = async function () {
+        that.valueUrl = this.result;
+        await that.$http
+          .post("/file/upload", {
+            zjxh: 5291,
+            ywbh: that.ywbh,
+            zjmc: file.name,
+            imgdata: that.valueUrl.split(",")[1],
+            suffix: "mp4",
+            sjly: "现场拍摄",
+          })
+          .then((res) => {
+            // that.uoloadList.push(res);
+            // that.$refs.inputer.value = "";
+            that.$previewRefresh();
+          });
+      };
+    },
     /*eslint-disable*/
     reset() {
       this.$refs.form_upload.reset();
@@ -868,7 +917,7 @@ export default {
       this.isShowList = 2
     },
     getDataDetali() {
-      this.$api.getAdi('dsj-dzzz-hqdzzz-post', {...this.paramData,adiMethod:'post'}).then(res => {
+      this.$api.getAdi('dsj-dzzz-hqdzzz-post', { ...this.paramData, adiMethod: 'post' }).then(res => {
         if (res.dataList) {
           this.dataInfoList = res.dataInfoList
           this.setDataList = res.dataList
@@ -999,6 +1048,16 @@ export default {
         return this.disSfz
       } else {
         return true
+      }
+    },
+    //上次栏 旁边提示信息
+    zjTitle(wjmc){
+      if(wjmc.indexOf("现场照") != -1){
+        return '自动获取,无需上传'
+      }else if(wjmc.indexOf("购房发票") != -1){
+        return '请上传/拍摄完整清晰发票'
+      }else{
+        return false
       }
     },
     //获取税票
