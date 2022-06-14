@@ -40,7 +40,8 @@
 				<v-card-actions><bit-tip tip="温馨提示:请保存此二维码图片,以便后续使用" center></bit-tip></v-card-actions>
 			</v-row> -->
 			<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;margin-bottom:10px;">
-				<v-btn class="px-3" large dark color="#FF9652" @click="returnIndex">返回首页</v-btn>
+				<v-btn v-if='!shareConfig.buttonControl' class="px-3" large dark color="#FF9652" @click="returnIndex">返回首页</v-btn>
+				<v-btn v-if="shareConfig.buttonControl=='房源委托'" class="px-3" large dark color="#1976d2" @click="buttonControlClick">返回列表</v-btn>
 			</div>
 		</v-card>
 	</v-container>
@@ -74,6 +75,7 @@ export default {
 		if (this.$route.query.shareType) {
 			this.shareConfig = JSON.parse(this.$bit.session.getItem(this.$route.query.shareType));
 		}
+
 		try{
 			if(this.versionType.indexOf('重庆')>=0){
                 this.newsse()
@@ -105,6 +107,13 @@ export default {
 		next();
 	},
 	methods: {
+		buttonControlClick(){
+			if(this.shareConfig.buttonControl=='房源委托'){
+				this.$router.replace('/list_clf_zjwt')
+			}else if(this.shareConfig.buttonControl=='房源发布'){
+				this.$router.replace('/list_clf_zjfb？ywxh=80033')
+			}
+		},
 		newsse(){
 			let that = this
 			let urltext = window.baseConfig.baseUrl

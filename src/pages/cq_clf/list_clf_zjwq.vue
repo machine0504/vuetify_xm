@@ -83,8 +83,8 @@
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
                 <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn>
-                <v-btn @click="clfmmShenQing(item)" v-if="zt==0"     color="primary" >全款合同网签</v-btn>
-                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0"    color="primary" >按揭合同网签</v-btn>
+                <v-btn @click="clfmmShenQing(item)" v-if="zt==0&&ywxh=='15991'"     color="primary" >全款合同网签</v-btn>
+                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"    color="primary" >按揭合同网签</v-btn>
                 
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
@@ -141,6 +141,7 @@
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             lsShow:false,
             showLIstMore:false,
+            ywxh:'',
             }
 		},
         watch: {
@@ -158,6 +159,7 @@
 			}
 		},
 		async created() {
+            this.ywxh = this.$route.query.ywxh
             if(this.versionType.indexOf('重庆')<0){
                 this.zt = 1
             }

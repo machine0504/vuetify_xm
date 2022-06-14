@@ -847,10 +847,4 @@ export default [
 		name: 'tableList',
 		component: () => import('@/pages/service_platform/table/tableList')
 	},
-	//2022-6-7 视频录制页面
-	{
-		path: '/videoRecord',
-		name: 'videoRecord',
-		component: () => import('@/pages/videoRecord/index')
-	},
 ]

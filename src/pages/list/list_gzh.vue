@@ -263,7 +263,7 @@ export default {
 		//列表头部
 		headersFn(){
 			this.headers = [
-				{ text: '业务编号', align: 'center nowrap', value: 'ywbh'},
+				{ text: '业务编号', align: 'center nowrap', value: 'otherywbh'},
 				{ text: '业务名称', align: 'center', value: 'sjywmc' },
 				{ text: '转出方', align: 'center', value: 'yd' },
 				{ text: '转入方', align: 'center', value: 'jd' },
@@ -323,7 +323,7 @@ export default {
 		async applyFn(item){
 			await this.$loading.show();
 			//根据一体化YWBH 查询七大段
-			await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res=>{
+			await this.$api.queryDetailData({ ywbh: item.otherywbh }).then(async res=>{
 				let indexModulesData = await this.$bit.modulesDataFn({},this.ywdy.hddy);
 				let yd_gr = [];
 				let jd_gr = [];

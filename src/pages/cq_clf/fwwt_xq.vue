@@ -1,7 +1,8 @@
 <template>
     <div class="page" v-if='!isLoad'>
         <div class='pdf-button'>
-            <v-btn v-if='!showpdf' dark  @click='showpdf = !showpdf' depressed color="primary">预览协议</v-btn>
+            <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('变更')>=0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览确认单</v-btn>
+            <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('变更')<0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览确认单</v-btn>
             <v-btn v-if='showpdf' dark  @click='showpdf = !showpdf' depressed color="success">返回</v-btn>
         </div>
         <div class='page-content' v-show='!showpdf'>
@@ -418,7 +419,8 @@ export default {
                                                 config2: '有待签署的文件',
                                                 config11: '业务编号:',
                                                 config22: this.ywbh,
-                                                config3: `请您确认签字信息是否无误`
+                                                config3: `请您确认签字信息是否无误`,
+                                                buttonControl:'房源委托'
                                             }
                                             this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                         })
@@ -475,7 +477,8 @@ export default {
                                         config2: '有待签署的文件',
                                         config11: '业务编号:',
                                         config22: this.ywbh,
-                                        config3: `请您确认签字信息是否无误`
+                                        config3: `请您确认签字信息是否无误`,
+                                        buttonControl:'房源委托'
                                     }
                                     this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }})
@@ -536,7 +539,8 @@ export default {
                                         config2: '有待签署的文件',
                                         config11: '业务编号:',
                                         config22: this.ywbh,
-                                        config3: `请您确认签字信息是否无误`
+                                        config3: `请您确认签字信息是否无误`,
+                                        buttonControl:'房源委托'
                                     }
                                     this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }})
