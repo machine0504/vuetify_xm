@@ -1,7 +1,7 @@
 <template>
   <v-container>
     <v-form>
-      <input ref="inputVideo" type="file" name="video" id="video-input" accept="video/mp4" capture="camcorder" @change="uploadMp4" v-show="false" />
+      <input ref="inputVideo" type="file" name="video" id="video-input" accept="video/mp4" capture="user" @change="uploadMp4" v-show="false" />
       <v-row align="center">
         <v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
           <img src="../../assets/mp4.png" width="100" height="100" class="content" @click="download(item1,index1)" title="点击下载视频" />
