@@ -104,7 +104,7 @@
 						  "><span style="font-size: 16px">获取电子税票</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="videoRecord" v-if="
-              up.wjmc=='视频询问' && uploadEdit
+              up.wjmc=='视频询问' && uploadEdit && $bit.deviceType == 'Mobile'
               "><span style="font-size: 16px">录制视频</span>
               </v-btn>
               <!-- 王剑峰20220412-001 -->
