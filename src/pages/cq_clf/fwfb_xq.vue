@@ -333,7 +333,7 @@ export default {
                                             saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
                                                 this.$loading.show()
                                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                                    if(this.versionType('重庆')>=0){
+                                                    if(this.versionType.indexOf('重庆')>=0){
                                                         this.$loading.show()
                                                         this.$api.submitData({ hdxh: '80034', ywbh: this.ywbh, yijian: "同意" }).then(res=>{
                                                             this.$loading.hide();

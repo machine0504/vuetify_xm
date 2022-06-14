@@ -4,7 +4,7 @@
       <bit-select noDefault label="查档类别" v-model="classification" :items="classificationArr" :disabled="disabled" itemValue="dicvalue" itemText="dickey"></bit-select>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" @click="dia.text = !dia.text">
-      <bit-select noDefault label="查档范围" readonly v-model="range" :disabled="disabled" :items="$CT.xzqhItem" item-text="dickey" item-value="dicvalue"></bit-select>
+      <bit-select noDefault label="查档范围" v-model="range" :items="rangeArr" :disabled="disabled" itemValue="dicvalue" itemText="dickey"></bit-select>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <bit-input label="权利人名称" v-model="qlrmc" disabled></bit-input>
@@ -15,20 +15,20 @@
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <bit-input label="联系方式" v-model="lxdh" disabled></bit-input>
     </v-col>
-    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="classification!='无房证明'">
       <bit-input label="产权证号" v-model="cqzh" :disabled="disabled"></bit-input>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <familyMembers v-if="gr" :data="gr" :canEdit="!disabled"></familyMembers>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
-      <span>上传资料</span> <span @click="xiazai1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
+      <span>上传资料</span> <span @click="xiazai1" v-if="grInfo.dwinfo.dwlb.indexOf('资规')!=-1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
     </v-col>
     <template v-if="zjlbData.length>0">
-      <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled" :sfzupload="false"></up-load>
+      <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled&&(grInfo.dwinfo.dwlb.indexOf('资规')==-1)" :sfzupload="false"></up-load>
     </template>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="type == 1||type == 3">
-      <span>查档结果</span> <span @click="xiazai2" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
+      <span>查档结果</span> <span @click="xiazai2" v-if="grInfo.dwinfo.dwlb.indexOf('资规')==-1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
     </v-col>
     <template v-if="sczlData.length>0 && (type == 1||type == 3)">
       <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="sczlData" :ywxlxh="82002" :uploadAble="!disabled"></up-load>
@@ -51,7 +51,6 @@
         返回
       </v-btn>
     </v-col>
-    <bit-res-xzqh :ifEdit="!disabled" @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
   </v-row>
 </template>
 <script>
@@ -69,13 +68,12 @@ export default {
     return {
       isLoad: false,
       disabled: false,
+      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       classification: '',
       classificationArr: JSON.parse(this.$bit.storage.getItem('tempSelectList')).wyd_cdzm,
       gr: '',
-      dia: {
-        text: false
-      },
       range: '',
+      rangeArr: [],
       cqzh: '',
       qlrmc: '',
       zjhm: '',
@@ -98,6 +96,7 @@ export default {
     }
   },
   async mounted() {
+    this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '延安市')[0].qxList
     await this.getCurrentDate()
     console.log(this.$route.query.ywbh)
     if (this.$route.query.ywbh) {
@@ -184,9 +183,11 @@ export default {
         this.$message.error("请选择查档范围!")
         return
       }
-      if (!this.cqzh) {
-        this.$message.error("请输入产权证号!")
-        return
+      if (this.classification != '无房证明') {
+        if (!this.cqzh) {
+          this.$message.error("请输入产权证号!")
+          return
+        }
       }
       let isUploaded = true
       this.zjlbData.forEach((item, index) => {
@@ -241,21 +242,19 @@ export default {
             filanme = filanme.split('.')[1]
             if (strFilter.indexOf(filanme) >= 0) {
               let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-              var canvas = document.createElement('canvas');
-              var img = new Image();
-              img.crossOrigin = '';  //图片转canvas
-              img.onload = function () {
-                canvas.height = 0
-                canvas.width = 0
-                var context = canvas.getContext('2d');
-                context.drawImage(this, 0, 0, 0, 0);
-                document.body.appendChild(canvas);
-                const aLink = document.createElement('a')
-                aLink.download = `${item.wjmc + (index + 1)}.png`
-                aLink.href = canvas.toDataURL('image/png')
-                aLink.dispatchEvent(new MouseEvent('click', {}))
-              };
-              img.src = url
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: `application/${filanme};charset=UTF-8` })
+                let fileNamet = item.wjmc + (index + 1) + '.' + filanme
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
             } else if (filanme == 'pdf' || filanme == 'PDF') {
               let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
               this.$loading.show()
@@ -288,21 +287,19 @@ export default {
             filanme = filanme.split('.')[1]
             if (strFilter.indexOf(filanme) >= 0) {
               let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-              var canvas = document.createElement('canvas');
-              var img = new Image();
-              img.crossOrigin = '';  //图片转canvas
-              img.onload = function () {
-                canvas.height = 0
-                canvas.width = 0
-                var context = canvas.getContext('2d');
-                context.drawImage(this, 0, 0, 0, 0);
-                document.body.appendChild(canvas);
-                const aLink = document.createElement('a')
-                aLink.download = `${item.wjmc + (index + 1)}.png`
-                aLink.href = canvas.toDataURL('image/png')
-                aLink.dispatchEvent(new MouseEvent('click', {}))
-              };
-              img.src = url
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: `application/${filanme};charset=UTF-8` })
+                let fileNamet = item.wjmc + (index + 1) + '.' + filanme
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
             } else if (filanme == 'pdf' || filanme == 'PDF') {
               let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
               this.$loading.show()
@@ -352,7 +349,8 @@ export default {
           gobackApi({ hdxh: 82004, ywbh: this.ywbh, yijian: "打回，不予办理" }).then(res => {
             this.$http.post('/wyd/thbyjdCdzm', {
               xh: this.xh,
-              sm: "打回，不予办理"
+              sm: "打回，不予办理",
+              jd: this.jd
             }).then(async res => {
               this.$message.success('打回成功')
               this.$loading.hide()

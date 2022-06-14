@@ -114,6 +114,7 @@ export const Currency = {
 export const Beihai = {
     ...imgs,
     logo: require('./baoji/images/logo-beihai.png'),
+    codeGzh: require('./baoji/images/code-gzh-beihai.jpg'),
     title:'北海市房地产交易中心',
     zhuguan: '',
     zhuban: '',
