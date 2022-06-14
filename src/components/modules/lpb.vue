@@ -1,7 +1,7 @@
 <template>
 	<div class="lpb-container" :style="{ width: +wid ? +wid + 'px' : '100%' }" v-if="show">
 		<div class="lpb-tool">
-			<div class="tip-div">
+			<div class="tip-div" :style="{padding:$bit.deviceType=='Mobile'?'0':'0 10px'}">
 				<span>{{ tip }}</span>
 				<template v-if="type === 'select'||type === 'read_history'">
 					<!-- 颜色表 -->
@@ -52,7 +52,7 @@
 				</div>
 			</div>
 			<div class="lpb-div-content" :style="{ maxHeight: $bit.deviceType == 'PC' ? '550px' : '300px' }" @touchstart="swipeFn" @touchmove="swipeFn" @touchend="swipeFn">
-				<div class="lc-div" :class="{ mobile:$bit.deviceType=='Mobile' }" :style="{ minHeight: +hei - 57 + 'px' }">
+				<div class="lc-div" :class="{ mobile:$bit.deviceType=='Mobile' }" :style="{ minHeight: hei ? ($bit.deviceType=='Mobile'?(+hei+100 + 'px'):(+hei + 'px')) : 'auto' }">
 					<div class="l" :class="{ mobile:$bit.deviceType=='Mobile' }">
 						<template v-for="(c, index) in data.dy[dyIndex].c">
 							<span :key="index" class="lc-span" :class="{ mobile:$bit.deviceType=='Mobile',cselect: c.sfyx == '1' }" @click="cClickFn(c)">
@@ -61,8 +61,8 @@
 						</template>
 					</div>
 				</div>
-				<div class="f-div" :class="{ mobile:$bit.deviceType=='Mobile'}" :style="{minHeight: +hei - 57 + 'px' }">
-					<div class="f-div-scroll" :style="{ minHeight: +hei - 57 + 'px' }" ref="fDivScrollRef">
+				<div class="f-div" :class="{ mobile:$bit.deviceType=='Mobile'}" :style="{minHeight: hei ? ($bit.deviceType=='Mobile'?(+hei+100 + 'px'):(+hei + 'px')) : 'auto' }">
+					<div class="f-div-scroll" :style="{ minHeight: hei ? ($bit.deviceType=='Mobile'?(+hei+100 + 'px'):(+hei + 'px')) : 'auto' }" ref="fDivScrollRef">
 						<template v-for="(c, index1) in data.dy[dyIndex].c">
 							<!-- <div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }"> -->
 							<div :key="index1" class="r" :style="{ width:(data.dy[dyIndex].cHMaxNo*hMaxW>rWidth)?(data.dy[dyIndex].cHMaxNo*hMaxW+ 'px'):(rWidth+'px') }">
@@ -784,7 +784,6 @@ export default {
 	align-items: center;
 	flex-wrap: wrap;
 	.tip-div {
-		padding: 0 10px;
 		span {
 			line-height: 40px;
 			color: #f0ad4e;
@@ -1025,12 +1024,12 @@ export default {
 		display: flex;
 		justify-content: flex-start;
 		align-items: center;
-		margin-right: 25px;
+		margin-right: 14px;
 		span{
 			white-space: nowrap;
 		}
 		.color-div-item-span{
-			margin-left: 7px;
+			margin-left: 4px;
 			display: inline-block;
 			width: 60px;
 			height: 30px;
