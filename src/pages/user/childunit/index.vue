@@ -16,7 +16,7 @@
       >
         <v-card-title>
           <v-checkbox
-            @change="checkFn($event, i)"
+            @change="checkFn($event, i,item.dwxh)"
             :value="i != checkObj.num ? false : checkObj.data"
           ></v-checkbox
           ><span class="headline">{{ item.dwqch }}</span></v-card-title
@@ -26,15 +26,16 @@
             popout
             focusable
             :disabled="i != checkObj.num ? true : !checkObj.data"
+            v-if="zdwcyList && !(i != checkObj.num ? true : !checkObj.data)"
           >
             <v-expansion-panel
-              v-for="(item1, k) in item.dwcy"
+              v-for="(item1, k) in zdwcyList"
               :key="k"
               @click="sureMember(i, k, item1.grxh)"
             >
               <v-expansion-panel-header>
                 {{ item1.grqch }}
-                <span>({{ item1.js }})</span>
+                <span>({{ item1.grdwj }})</span>
               </v-expansion-panel-header>
               <v-expansion-panel-content>
                 <v-row>
@@ -98,7 +99,11 @@ export default {
       btnObj: {},
       searchDwqch: '',
       //fjdwxh有值 表示是其它单位的子单位
-      fjdwxh:false
+      fjdwxh:false,
+      //子单位成员列表
+      zdwcyList:[],
+      currPageNo:1,
+      pageSize:20
     }
   },
   async created() {
@@ -139,7 +144,17 @@ export default {
       }
       this.$forceUpdate()
     },
-    checkFn(e, i) {
+    checkFn(e, i,dwxh) {
+      this.$http.post('/organization/getDwCy',{
+        query:{
+          dwxh:dwxh
+        },
+        currPageNo:this.currPageNo,
+        pageSize:this.pageSize
+      }).then(res=>{
+        console.log(5455666,res)
+        this.zdwcyList=res.rows
+      })
       if (this.checkObj.num != i) {
         this.btnObj.dis = true
       } else {

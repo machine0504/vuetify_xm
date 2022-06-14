@@ -641,7 +641,7 @@ function showMenu( typeArray,roles,dwlb) {
                             return require("../../assets/cq/合同网签.png")
                         })()
                         zj_arr[0].data[k].fn= ()=>{
-                            Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:17869})  
+                            Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:15991})  
                         }
                         
                     }

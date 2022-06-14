@@ -2402,7 +2402,7 @@ export default {
 	}
 	overflow-y: scroll;
 	margin-top: 30px;
-	margin-bottom: 100px;
+	padding-bottom: 100px;
 	background-color: white;
 	font-size: 14px;
 	.modules-content.pt-3{

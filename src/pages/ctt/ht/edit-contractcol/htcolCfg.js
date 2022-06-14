@@ -116,11 +116,11 @@ let htnr_cqclf= {
 		jjjgbazsh:{ycsjmc:'房地产经纪机构备案证书号',ycsjz:''},
         dyqk:{ycsjmc:'抵押情况',ycsjz:''},
 		dyqr:{ycsjmc:'抵押权人',ycsjz:''},
-		dyhtdjh:{ycsjmc:'抵押合同登记号',ycsjz:''},
+		/* dyhtdjh:{ycsjmc:'抵押合同登记号',ycsjz:''},
 		dydjrq:{ycsjmc:'抵押登记日期',ycsjz:''},
 		dyzslb:{ycsjmc:'抵押证明/证书类型',ycsjz:'房屋他项权证书号'},
 		dyzmzsh:{ycsjmc:'抵押证明/证书号',ycsjz:''},
-		dywyd:{ycsjmc:'抵押物约定',ycsjz:''},
+		dywyd:{ycsjmc:'抵押物约定',ycsjz:''}, */
 		sddyclfs:{ycsjmc:'已设定的抵押处理方式',ycsjz:''},
 		dydjzxrq:{ycsjmc:'抵押登记注销日期',ycsjz:''},
 		sddyqt:{ycsjmc:'设定抵押权其他说明',ycsjz:''},

@@ -175,5 +175,17 @@ export default [{
   path:'/user/gzunit',
   name:'gzunit',
   component: () => import('../pages/user/myunit/gzunit')
+},
+//发起单位限制
+{
+  path:'/fz/dw_limit',
+  name:'limit',
+  component: () => import('../pages/limit/dw_index')
+},
+//发起个人限制
+{
+  path:'/fz/gr_limit',
+  name:'limit',
+  component: () => import('../pages/limit/gr_index')
 }
 ]

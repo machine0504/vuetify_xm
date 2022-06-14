@@ -26,7 +26,7 @@
                                 <bit-select auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_thbi" :disabled='!canEdit' :items="$selectList.thbl" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow :noDefault='true'  label="小区名称" v-model="saveObj.jd_f.zhlist[0].xmmc" disabled   :rules="formRules.NOEmpty"></bit-input>
+                                <bit-input auto-grow   label="小区名称" v-model="saveObj.jd_f.zhlist[0].xmmc" disabled   :rules="formRules.NOEmpty"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
@@ -262,7 +262,8 @@ export default {
                                     config2: '有待签署的文件',
                                     config11: '业务编号:',
                                     config22: this.ywbh,
-                                    config3: `请您确认签字信息是否无误`
+                                    config3: `请您确认签字信息是否无误`,
+                                    buttonControl:'房源发布'
                                 }
                                 this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                             }})
@@ -293,7 +294,8 @@ export default {
                                         config2: '有待提交的业务',
                                         config11: '业务编号:',
                                         config22: this.ywbh,
-                                        config3: `请您确认业务信息是否无误`
+                                        config3: `请您确认业务信息是否无误`,
+                                        buttonControl:'房源发布'
                                     }
                                     this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }

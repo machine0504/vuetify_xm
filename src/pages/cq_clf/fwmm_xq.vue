@@ -804,7 +804,7 @@ export default {
                 this.saveHtcol();//保存合同字段
                 this.saveFQJGHtcol();//保存放弃资金监管信息。
             }
-            if(this.status==3){
+            if(this.status=='3'||this.status==3){
                 this.modulesData.hd.clfzjjgYhkhJdHm  = this.modulesData.zjjg.jdzhxx.grqch
                 this.modulesData.hd.clfzjjgYhkhJdYhmc  = this.modulesData.zjjg.jdzhxx.khyh
                 this.modulesData.hd.clfzjjgYhkhJdYhkh  = this.modulesData.zjjg.jdzhxx.yhzh

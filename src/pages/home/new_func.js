@@ -1,6 +1,18 @@
 import Vue from "vue"
+//忽略拦截
+function routerInterceptIgnoreFn(routerStr){
+	let routerInterceptIgnoreArr = ['list_history','list_zhx','list_bz'];
+	for (let item of routerInterceptIgnoreArr) {
+		console.log(routerStr,routerStr.indexOf(item))
+		if(routerStr.indexOf(item)!=-1){
+			return true;
+			break;
+		}
+	}
+	return false;
+}
 //给菜单添加点击事件
-function menuAddClickFn(menu,shzt) {
+function menuAddClickFn(menu,shzt,dwlb) {
     if(menu.length>0){
         let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
         menu.forEach(v=>{
@@ -9,88 +21,136 @@ function menuAddClickFn(menu,shzt) {
                     m.hdczqllb=m.hdczqllb?m.hdczqllb=='无'?'其它':m.hdczqllb:'其它'
                     m.fn=async ()=>{
                         if (shzt === '已审核') {
-                            if(m.hddyymxh.indexOf('list_history')!=-1){
-                                Vue.prototype.$bit.router.push(
-                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
-                                    true
-                                );
-                            }else if (m.llywmc.indexOf('现房') != -1) {
-                                if (grInfo.dwinfo.dwlb == '经纪企业') {
-                                    let shareConfig = {
-                                        config3: `请分享二维码给开发企业授权`
+                            if(dwlb.indexOf('开发企业')!=-1||dwlb.indexOf('银行')!=-1||dwlb.indexOf('权籍调查企业')!=-1||dwlb.indexOf('测绘企业')!=-1||dwlb.indexOf('法院')!=-1||dwlb.indexOf('有房单位')!=-1||dwlb.indexOf('有房家庭')!=-1){
+                                if(routerInterceptIgnoreFn(m.hddyymxh)){
+                                                                        
+                                }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
+                                    if (m.xtmc == '一体化') {
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
                                     }
-                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_xf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
-                                } else {
+                                }else if (m.llywmc.indexOf('现房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
-                                    Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
-                                }
-                            }else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1) {
-                                if (grInfo.dwinfo.dwlb == '经纪企业') {
-                                    let shareConfig = {
-                                        config3: `请分享二维码给开发企业授权`
-                                    }
-                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_qf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
-                                } else {
+                                } else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
-                                    Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
-                                }
-                            }else if (m.llywmc.indexOf('房源发布注销')!=-1){
-                                Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:m.ywdyxh})
-                            }else if (m.llywmc.indexOf('房源委托注销')!=-1){
-                                Vue.prototype.$bit.router.push('/list_clf_wt_delete',{ywxh:m.ywdyxh})
-                            }else if (m.llywmc.indexOf('房源发布变更')!=-1||m.llywmc.indexOf('房源委托变更')!=-1){
-                                Vue.prototype.$bit.router.push('/list_clf_fa_wt_gz',{ywxh:m.ywdyxh})
-                            }else if (m.llywmc.indexOf('房源委托')!=-1){
-                                //由于房源发布点击按钮就要生成ywbh
-                                        let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
-                                        let data =  await Vue.prototype.$bit.modulesDataFn({})
-                                            let zjr = {
-                                                qllb: '',
-                                                grlb: '代理人',
-                                                grqch: grInfo.grqch,
-                                                zjlb: grInfo.zjlb,
-                                                zjhm: grInfo.zjhm,
-                                                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-                                                dz: grInfo.dz ? grInfo.dz : '',
-                                                grxh:grInfo.grxh,
-                                                js:'代理人',
-                                                zjrlb:'代理人',
-                                                dwxx:{
-                                                    dwqch: dw.dwqch,
-                                                    zjlb: dw.zjlb,
-                                                    zjhm: dw.zjhm,
-                                                    dz: dw.dz ? dw.dz : '',
-                                                    dwxh: dw.dwxh,
-                                                    dwlb:dw.dwlb,
-                                                    js:dw.dwlb,
-                                                    lxdh: dw.lxdh ? dw.lxdh : '',
-                                                }
-                                            }
-                                          
-                                            data.zjr.push(zjr)
-                                            data.ywxh = 80020
-                                            data.hd.ywxlxh = '80010'
-                                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80010,optId:grInfo.grxh})
-                                            await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
-                                            Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
-                                         
-                                   
-                            }else if (m.llywmc.indexOf('存量房') != -1) {
-                                if (grInfo.dwinfo.dwlb == '经纪企业') {
-                                    let shareConfig = {
-                                        config3: `请分享二维码给卖方授权`
-                                    }
-                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
-                                } else {
+                                } else if (m.llywmc.indexOf('存量房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
-                                    Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
                                 }
-                            }else{
                                 Vue.prototype.$bit.router.push(
                                     m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
                                     true
                                 );
-                            } 
+                            }else if(dwlb.indexOf('住建/房管')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('行政审批局')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('1房地产协会')!=-1||dwlb.indexOf('保证企业')!=-1){
+                                if(routerInterceptIgnoreFn(m.hddyymxh)){
+                                                                    
+                                }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
+                                    if (m.xtmc == '一体化') {
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
+                                    }
+                                }
+                                Vue.prototype.$bit.router.push(
+                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true
+                                );
+                            }else if(dwlb.indexOf('经纪企业')!=-1){
+                                let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
+                                if(routerInterceptIgnoreFn(m.hddyymxh)){
+                                                                        
+                                }else if (m.llywmc.indexOf('现房') != -1) {
+                                    if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                        let shareConfig = {
+                                            config3: `请分享二维码给开发企业授权`
+                                        }
+                                        Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_xf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
+                                    } else {
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
+                                        Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
+                                    }
+                                } else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1) {
+                                    if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                        let shareConfig = {
+                                            config3: `请分享二维码给开发企业授权`
+                                        }
+                                        Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_qf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
+                                    } else {
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
+                                        Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
+                                    }
+                                }else if(m.sjywmc.indexOf('合同注销')!=-1){
+                                    Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:80290})
+                                }else if(m.llywmc.indexOf('买卖更内容')!=-1){
+                                    Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:80290})
+                                }else if(m.llywmc.indexOf('房源发布注销')!=-1){
+                                    Vue.prototype.$bit.router.push('/list_clf_fb_delete',{ywxh:80044})
+                                }else if(m.llywmc.indexOf('房源发布变更')!=-1){
+                                    Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80130})
+                                }else if(m.llywmc.indexOf('房源委托变更')!=-1){
+                                    Vue.prototype.$bit.router.push('/list_clf_zjwt',{ywxh:80090})
+                                }else if(m.llywmc.indexOf('房源发布')!=-1){
+                                    if (grInfo.dwinfo.dwlb == '经纪企业'){
+                                        Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
+                                    }
+                                } 
+                                else if (m.llywmc.indexOf('房源委托')!=-1){
+                                            let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
+                                            let data =  await Vue.prototype.$bit.modulesDataFn({})
+                                                let zjr = {
+                                                    qllb: '',
+                                                    grlb: '代理人',
+                                                    grqch: grInfo.grqch,
+                                                    zjlb: grInfo.zjlb,
+                                                    zjhm: grInfo.zjhm,
+                                                    lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                                                    dz: grInfo.dz ? grInfo.dz : '',
+                                                    grxh:grInfo.grxh,
+                                                    js:'代理人',
+                                                    zjrlb:'代理人',
+                                                    sfyd:'将登',
+                                                    dwxx:{
+                                                        dwqch: dw.dwqch,
+                                                        zjlb: dw.zjlb,
+                                                        zjhm: dw.zjhm,
+                                                        dz: dw.dz ? dw.dz : '',
+                                                        dwxh: dw.dwxh,
+                                                        js:dw.dwlb,
+                                                        lxdh: dw.lxdh ? dw.lxdh : '',
+                                                       
+                                                        dwlb:dw.dwlb,
+                                                    }
+                                                }
+                                                data.zjr.push(zjr)
+                                                data.ywxh = 80020
+                                                data.hd.ywxlxh = '80011'
+                                                let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
+                                                await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
+                                                Vue.prototype.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
+                                } else if (m.llywmc.indexOf('存量房') != -1) {
+                                    if (grInfo.dwinfo.dwlb == '经纪企业') {
+                                        if(window.baseConfig.versionType.indexOf('重庆') !== -1){
+                                            Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:m.ywdyxh})
+                                        }else{
+                                            let shareConfig = {
+                                                config3: `请分享二维码给卖方授权`
+                                            }
+                                            //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}`);
+                                             Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`); 
+                                        }
+                                    } else {
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
+                                        console.log(m.hddyymxh)
+                                        Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
+                                    }
+                                } 
+                            }else{
+                                if(routerInterceptIgnoreFn(m.hddyymxh)){
+                                                                    
+                                }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
+                                    if (m.xtmc == '一体化') {
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
+                                    }
+                                }
+                                Vue.prototype.$bit.router.push(
+                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true
+                                );
+                            }
                         }
                         else {
                             if (grInfo.dwinfo.dwlb == '银行') {

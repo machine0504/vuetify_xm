@@ -406,11 +406,11 @@ let htcolItems_cqclf=[
 	{name:'房地产经纪机构备案证书号',id:'htcol#jjjgbazsh'},
     {name:'抵押情况',id:'htcol#dyqk'},
 	{name:'抵押权人',id:'htcol#dyqr'},
-	{name:'抵押合同登记号',id:'htcol#dyhtdjh'},
+	/* {name:'抵押合同登记号',id:'htcol#dyhtdjh'},
 	{name:'抵押登记日期',id:'htcol#dydjrq'},
 	{name:'抵押证明/证书类型',id:'htcol#dyzslb'},
 	{name:'抵押证明/证书号',id:'htcol#dyzmzsh'},
-	{name:'抵押物约定',id:'htcol#dywyd'},
+	{name:'抵押物约定',id:'htcol#dywyd'}, */
 	{name:'已设定的抵押处理方式',id:'htcol#sddyclfs'},
 	{name:'抵押登记注销日期',id:'htcol#dydjzxrq'},
 	{name:'设定抵押权其他说明',id:'htcol#sddyqt'},
