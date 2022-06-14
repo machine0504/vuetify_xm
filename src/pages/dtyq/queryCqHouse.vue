@@ -52,7 +52,7 @@
             <td class="val">{{  }}</td>
           </tr>
           <tr>
-            <td class="zd">面积</td>
+            <td class="zd">建筑面积</td>
             <td class="val">{{ showObj.jzmj&&showObj.jzmj!=''?showObj.jzmj:'/'  }}</td>
           </tr>
           <tr>
@@ -65,11 +65,11 @@
           </tr>
           <tr>
             <td class="zd">挂牌机构</td>
-            <td class="val">{{ cfzt }}</td>
+            <td class="val">{{ showObj.jjjg }}</td>
           </tr>
           <tr>
             <td class="zd">发布平台/网站</td>
-            <td class="val">{{ cfzt }}</td>
+            <td class="val">愉快住</td>
           </tr>
         </table>
       </div>

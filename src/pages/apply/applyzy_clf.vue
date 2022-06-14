@@ -632,6 +632,10 @@ export default {
 		//判断房屋是否通过房源发布
 		btnShowPass(){
 			return new Promise(resolove=>{
+				if(this.versionType.indexOf('邢台')<0){
+					resolove()
+					return false
+				}
 				let hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
 				let fbm = this.modulesData.yd_f.zhlist[0].hlist[0].fbm
 			    this.$http.get(`/validate/validate/is/pub?hoseId=${hdjdydm}&fbm=${fbm}`).then(res=>{
