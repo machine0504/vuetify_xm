@@ -25,7 +25,7 @@
       <span>上传资料</span> <span @click="xiazai1" v-if="grInfo.dwinfo.dwlb.indexOf('资规')!=-1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
     </v-col>
     <template v-if="zjlbData.length>0">
-      <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled" :sfzupload="false"></up-load>
+      <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled&&(grInfo.dwinfo.dwlb.indexOf('资规')==-1)" :sfzupload="false"></up-load>
     </template>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="type == 1||type == 3">
       <span>查档结果</span> <span @click="xiazai2" v-if="grInfo.dwinfo.dwlb.indexOf('资规')==-1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
@@ -242,21 +242,19 @@ export default {
             filanme = filanme.split('.')[1]
             if (strFilter.indexOf(filanme) >= 0) {
               let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-              var canvas = document.createElement('canvas');
-              var img = new Image();
-              img.crossOrigin = '';  //图片转canvas
-              img.onload = function () {
-                canvas.height = 0
-                canvas.width = 0
-                var context = canvas.getContext('2d');
-                context.drawImage(this, 0, 0, 0, 0);
-                document.body.appendChild(canvas);
-                const aLink = document.createElement('a')
-                aLink.download = `${item.wjmc + (index + 1)}.png`
-                aLink.href = canvas.toDataURL('image/png')
-                aLink.dispatchEvent(new MouseEvent('click', {}))
-              };
-              img.src = url
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: `application/${filanme};charset=UTF-8` })
+                let fileNamet = item.wjmc + (index + 1) + '.' + filanme
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
             } else if (filanme == 'pdf' || filanme == 'PDF') {
               let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
               this.$loading.show()
@@ -289,21 +287,19 @@ export default {
             filanme = filanme.split('.')[1]
             if (strFilter.indexOf(filanme) >= 0) {
               let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-              var canvas = document.createElement('canvas');
-              var img = new Image();
-              img.crossOrigin = '';  //图片转canvas
-              img.onload = function () {
-                canvas.height = 0
-                canvas.width = 0
-                var context = canvas.getContext('2d');
-                context.drawImage(this, 0, 0, 0, 0);
-                document.body.appendChild(canvas);
-                const aLink = document.createElement('a')
-                aLink.download = `${item.wjmc + (index + 1)}.png`
-                aLink.href = canvas.toDataURL('image/png')
-                aLink.dispatchEvent(new MouseEvent('click', {}))
-              };
-              img.src = url
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: `application/${filanme};charset=UTF-8` })
+                let fileNamet = item.wjmc + (index + 1) + '.' + filanme
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
             } else if (filanme == 'pdf' || filanme == 'PDF') {
               let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
               this.$loading.show()
