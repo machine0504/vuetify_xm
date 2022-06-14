@@ -291,9 +291,12 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="转移登记日期" :allowed-dates="datetestobj.alloweddate" v-model="htnr.zydjrq.ycsjz" :rules="formRules.NOEmpty"
 										 hint="过户日期"></bit-date>
+									</v-col> -->
+									<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input label="转移登记办理时限"  v-model="htnr.zydjrq.ycsjz" required auto-grow  hint="合同签订之日起几日内" :rules="formRules.NUMRules"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 									   <bit-select required label="转移登记申请人" v-model="htnr.zydjsqr.ycsjz" :items="zydjsqr" :rules="formRules.NOEmpty" hint="申请办理房屋权属转移登记人员" @change="zydjsqrchange"></bit-select>
@@ -417,6 +420,9 @@
 									</v-col> -->
 									<v-col v-if="htnr.zyjjfs.ycsjz=='其它'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="争议解决方式其它" v-model="htnr.zyjjfsqt.ycsjz" :rules="formRules.NOEmpty"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required auto-grow label="合同份数" v-model="htnr.htzfs.ycsjz" :rules="formRules.NOEmpty" hint="本合同壹式几份"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>

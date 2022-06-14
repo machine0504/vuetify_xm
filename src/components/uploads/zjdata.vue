@@ -81,6 +81,12 @@
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
+              <span style="
+              color: #f0ad4e;
+              font-size: 14px;
+              display: block;
+              margin-left: 10px;
+            " v-if=" versionType.indexOf('盐城') !== -1 &&uploadEdit&&zjTitle(up.wjmc)">{{zjTitle(up.wjmc)}}</span>
               <v-btn class="add-btn" color="primary" depressed text @click="getLYGmarry(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('连云港') !== -1 &&
                 zjSet(up.wjmc) &&
@@ -1042,6 +1048,16 @@ export default {
         return this.disSfz
       } else {
         return true
+      }
+    },
+    //上次栏 旁边提示信息
+    zjTitle(wjmc){
+      if(wjmc.indexOf("现场照") != -1){
+        return '自动获取,无需上传'
+      }else if(wjmc.indexOf("购房发票") != -1){
+        return '请上传/拍摄完整清晰发票'
+      }else{
+        return false
       }
     },
     //获取税票
