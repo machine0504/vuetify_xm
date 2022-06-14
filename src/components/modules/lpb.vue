@@ -6,8 +6,9 @@
 				<template v-if="type === 'select'||type === 'read_history'">
 					<!-- 颜色表 -->
 					<div class="color-div">
-						<div class="color-div-item" style="margin-right: 30px;">
+						<div class="color-div-item">
 							<span>全部({{data.allCount}})</span>
+							<span class="color-div-item-span"></span>
 						</div>
 						<div class="color-div-item">
 							<span>所有权({{data.syqCount}})</span>
@@ -32,7 +33,7 @@
 					</div>
 				</template>
 			</div>
-			<div class="switch-div">
+			<div class="switch-div" :style="{flex:$bit.deviceType=='Mobile'?1:'inherit'}">
 				<template v-if="type === 'select'&&isCheckMore">
 					<bit-checkbox radio v-model="data.sfyx" :items="[{ text: '全选', value: '1' }]" @change="zhClickFn"></bit-checkbox>
 				</template>
@@ -41,26 +42,26 @@
 				</template>
 			</div>
 		</div>
-		<div class="lpb-div" :style="{ height: hei ? +hei + 'px' : 'auto' }">
+		<div class="lpb-div" :style="{ height: hei ? ($bit.deviceType=='Mobile'?(+hei+100 + 'px'):(+hei + 'px')) : 'auto' }">
 			<div class="lpb-div-top">
-				<div class="l" :class="{ dyselect: data.dy[dyIndex].sfyx == '1' }" @click="dyClickFn(data.dy[dyIndex])">楼层</div>
-				<div class="r">
+				<div class="l" :class="{ dyselect: data.dy[dyIndex].sfyx == '1',mobile:$bit.deviceType=='Mobile' }" @click="dyClickFn(data.dy[dyIndex])">楼层</div>
+				<div class="r" :class="{ mobile:$bit.deviceType=='Mobile' }">
 					<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === 0" @click="dyIndexFn('sub')"><v-icon color="#fff">mdi-chevron-double-left</v-icon></v-btn>
 					<span>{{ data.dy[dyIndex].dy }}单元</span>
 					<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length - 1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
 				</div>
 			</div>
 			<div class="lpb-div-content" :style="{ maxHeight: $bit.deviceType == 'PC' ? '550px' : '300px' }" @touchstart="swipeFn" @touchmove="swipeFn" @touchend="swipeFn">
-				<div class="lc-div" :style="{ minHeight: +hei - 57 + 'px' }">
-					<div class="l">
+				<div class="lc-div" :class="{ mobile:$bit.deviceType=='Mobile' }" :style="{ minHeight: +hei - 57 + 'px' }">
+					<div class="l" :class="{ mobile:$bit.deviceType=='Mobile' }">
 						<template v-for="(c, index) in data.dy[dyIndex].c">
-							<span :key="index" class="lc-span" :class="{ cselect: c.sfyx == '1' }" @click="cClickFn(c)">
+							<span :key="index" class="lc-span" :class="{ mobile:$bit.deviceType=='Mobile',cselect: c.sfyx == '1' }" @click="cClickFn(c)">
 								{{ c.qsc }}
 							</span>
 						</template>
 					</div>
 				</div>
-				<div class="f-div" :style="{ minHeight: +hei - 57 + 'px' }">
+				<div class="f-div" :class="{ mobile:$bit.deviceType=='Mobile'}" :style="{minHeight: +hei - 57 + 'px' }">
 					<div class="f-div-scroll" :style="{ minHeight: +hei - 57 + 'px' }" ref="fDivScrollRef">
 						<template v-for="(c, index1) in data.dy[dyIndex].c">
 							<!-- <div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }"> -->
@@ -125,6 +126,9 @@
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 															<bit-input disabled auto-grow label="不动产单元号" v-model="fwxx.djdydm"></bit-input>
 														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+															<bit-input disabled auto-grow label="房屋坐落" v-model="fwxx.zl"></bit-input>
+														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 															<bit-input disabled auto-grow label="预测建筑面积" v-model="fwxx.ycjzmj"></bit-input>
 														</v-col>
@@ -142,6 +146,12 @@
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 															<bit-input disabled auto-grow label="房屋性质" v-model="fwxx.fwxz"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="房屋类型" v-model="fwxx.fwlx"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="建筑结构" v-model="fwxx.jzjg"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 															<bit-input disabled auto-grow label="实测建筑面积" v-model="fwxx.scjzmj"></bit-input>
@@ -772,6 +782,7 @@ export default {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	flex-wrap: wrap;
 	.tip-div {
 		padding: 0 10px;
 		span {
@@ -827,6 +838,9 @@ export default {
 				background-color: #1976d2 !important;
 				color: #fff;
 			}
+			&.mobile{
+				width: 60px;
+			}
 		}
 		.r {
 			width: calc(100% - 120px);
@@ -836,6 +850,9 @@ export default {
 			align-items: center;
 			border-bottom: 1px solid rgb(209, 212, 214);
 			overflow: hidden;
+			&.mobile{
+				width:calc(100% - 60px);
+			}
 		}
 	}
 	.lpb-div-content {
@@ -848,10 +865,16 @@ export default {
 		.lc-div {
 			width: 120px;
 			border-right: 1px solid rgb(209, 212, 214);
+			&.mobile{
+				width: 60px;
+			}
 			.l {
 				width: 120px;
 				display: flex;
 				flex-direction: column;
+				&.mobile{
+					width: 60px;
+				}
 				.lc-span {
 					width: 120px;
 					height: 55px;
@@ -870,12 +893,18 @@ export default {
 						background-color: #1976d2 !important;
 						color: #fff;
 					}
+					&.mobile{
+						width: 60px;
+					}
 				}
 			}
 		}
 		.f-div {
 			height: 100%;
 			width: calc(100% - 120px);
+			&.mobile{
+				width: calc(100% - 60px);
+			}
 			.f-div-scroll {
 				overflow: visible;
 				overflow-x: scroll;
@@ -991,6 +1020,7 @@ export default {
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
+	flex-wrap: wrap;
 	.color-div-item{
 		display: flex;
 		justify-content: flex-start;

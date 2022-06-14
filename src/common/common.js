@@ -95,9 +95,7 @@ Agents.forEach( val => {
 		flag = false;
 	}
 } )
-console.log( flag )
 const deviceType = flag ? "PC" : "Mobile";
-console.log( deviceType )
 
 //定位
 const geolocation = async ( ) => {
