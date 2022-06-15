@@ -467,7 +467,7 @@ export default {
                                     return false
                                 }
                                 
-                                //为添加的将登个人添加将登权利
+                                //为添加的将登个人添加将登权利  
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
                                         let addql =true

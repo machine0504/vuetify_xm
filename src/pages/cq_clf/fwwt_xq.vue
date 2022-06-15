@@ -2,7 +2,7 @@
     <div class="page" v-if='!isLoad'>
         <div class='pdf-button'>
             <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('变更')>=0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览确认单</v-btn>
-            <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('变更')<0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览确认单</v-btn>
+            <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('变更')<0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览协议</v-btn>
             <v-btn v-if='showpdf' dark  @click='showpdf = !showpdf' depressed color="success">返回</v-btn>
         </div>
         <div class='page-content' v-show='!showpdf'>

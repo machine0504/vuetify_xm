@@ -6,7 +6,6 @@
                 <v-form ref="submit_form" >
                     <bit-input
                             auto-grow
-                           
                             label="请输入意见内容"
                             v-model="yjnr"
                         ></bit-input>
@@ -38,7 +37,6 @@
                                     accept="image/*" 
                                     />
                             </div>
-                           
                         </div>
                          <div class='loudong-title'>楼栋图片(工作人员上传)</div>
                 </v-form>
