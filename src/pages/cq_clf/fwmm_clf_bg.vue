@@ -43,7 +43,7 @@
 				
 				<!-- 合同维护 -->
 				<template v-for="(ht, index) in htwh">
-					<template v-if="ht.mc!='自愿放弃资管确认书'">
+					<template v-if="ht.mc!='自愿放弃资管确认书'&&canEditInfo">
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
 							<span>{{ht.mc}}</span>
 						</v-tab>
@@ -63,10 +63,9 @@
 				
 				<!-- 合同预览 -->
 				<template v-for="(ht, index) in htyl">
-					<template v-if="ht.mc!='自愿放弃资管确认书' ">
+					<template v-if="ht.mc!='自愿放弃资管确认书'&&canEditInfo">
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
 							<span>{{ht.mc}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
 							<template v-if="ht.lj.indexOf('editContractCol') != -1">
@@ -104,12 +103,12 @@
 
                 <template v-for="(ht, index) in nohtyl">
                     <template v-if="ht.mc!='自愿放弃资管确认书'&&canEditInfo==false">
-                        <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <v-tab :href="`#tab_htylno_${index}`" :key="'index_htylno' + index">
                             <span>{{ht.mc}}</span>
                         </v-tab>
-                        <v-tab-item :eager='false' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <v-tab-item :eager='false' :value="`tab_htylno_${index}`" :key="'index_htylno' + index">
                             <template v-if="ht.lj.indexOf('editContractCol') != -1">
-                                <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+                                <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htylno_${index}`"></htcol>
                             </template>
                             <template v-else-if="ht.lj.indexOf('editContract') != -1">
                                 <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
@@ -392,6 +391,35 @@ export default {
 }
 </script>
 
-<style>
-
+<style lang="scss" scoped>
+.page{
+	box-sizing: border-box;
+	width: 100%;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+   
+    height: 100%;
+}
+.page-content{
+    box-sizing: border-box;
+    padding: 10px;
+    height: calc(100% - 120px);
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+.page-content-two{
+    box-sizing: border-box;
+    padding: 0px;
+    height: calc(100% - 100px);
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+::v-deep .v-window-item{
+    height: 100%;
+}
+::v-deep .v-window__container{
+   
+}
 </style>

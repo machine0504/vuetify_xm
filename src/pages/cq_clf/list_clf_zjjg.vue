@@ -169,7 +169,7 @@
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                     <v-col cols="5" class="text-left">银行流水号：</v-col>
-                    <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
+                    <v-col cols="7" class="text-right">{{ls.yhlsh}}</v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                     <v-col cols="5" class="text-left">实际交易金额：</v-col>

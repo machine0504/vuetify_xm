@@ -85,22 +85,24 @@ export default {
     methods:{
        
         btnTypefn(){
-            this.btnType = {
-                backFn:'否',
-                btns:[
-                    {
-                        str: `提交`,
-                        color: '#1976d2',
-                        fn: async () => {
-                            this.$loading.show()
-                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.ywxh}).then(res=>{
-                                this.$message.success('资金冲正提交成功')
-                                this.$router.push({path:"/index"})
-                            })
-                        }
-                    },
-                
-                ]
+            if(this.ywdy.hddy.hdmc=='申请'){
+                this.btnType = {
+                    backFn:'否',
+                    btns:[
+                        {
+                            str: `提交`,
+                            color: '#1976d2',
+                            fn: async () => {
+                                this.$loading.show()
+                                this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.ywxh}).then(res=>{
+                                    this.$message.success('资金冲正提交成功')
+                                    this.$router.push({path:"/index"})
+                                })
+                            }
+                        },
+                    
+                    ]
+                }
             }
             this.$loading.hide()
             this.isLoad = false
