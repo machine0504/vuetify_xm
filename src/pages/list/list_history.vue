@@ -56,15 +56,19 @@
 				disable-sort
 				v-tablePullLoading:[listLoad]="pullLoadingFn"
 				>
-				<!-- 多选 -->
-				<template v-slot:item.multipleSelect="{item}">
-					<template v-if="multipleMode">
-						<bit-checkbox v-model="listSelectArr" :items="[{text:'',value:item}]"></bit-checkbox>
-					</template>
-				</template>
 				<!-- 时间 -->
 				<template v-slot:item.cjsj="{ item }">
 					<span>{{$bit.bitDateFormat(item.cjsj)}}</span>
+				</template>
+				<!-- 业务编号 -->
+				<template v-slot:item.ywbh="{ item }">
+					<span v-if="item.gqzt" class="bit-gq">
+						<span class="gq">{{item.ywbh}}</span>
+						<span class="bit-jb">超期</span>
+					</span>
+					<span v-else>
+						{{item.ywbh}}
+					</span>
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
@@ -238,8 +242,6 @@ export default {
 			listLoad:false,
 			headers:[],
 			listData:[],
-			listSelectArr:[],
-
 			zt:0,
 		};
 	},
