@@ -182,8 +182,8 @@
             </div>
           </div>
 
-           <div class='info-third' style='margin-top:30px;padding-bottom:50px'>
-             <div class='text-info'>
+           <div  class='info-third' style='margin-top:30px;padding-bottom:50px'>
+             <div v-if="versionType.indexOf('盐城')>=0" class='text-info'>
                免责声明<br>
                1. 本次查询范围为市区主城区范围(含亭湖区、盐都区、盐城经济技术开发区、盐南高新区)，查询数据结果来源为盐城市区不动产登记系统<br>
                2. 查询结果不含无身份证号或者已出售、已注销的房屋登记信息，请申请人核实查询结果，如信息有误请及时在APP上反馈错误信息或
@@ -219,7 +219,8 @@ export default {
 
             mianji:'',
 
-            xzxx:[]
+            xzxx:[],
+            versionType: window.baseConfig.versionType,
         }
     },
     mounted(){

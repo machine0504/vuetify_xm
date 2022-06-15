@@ -99,10 +99,7 @@ export default {
       this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
    
       // this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
-      axios.get(this.allurl, {
-          responseType: 'arraybuffer'
-        })
-        .then(res => {
+      axios.get(this.allurl, {responseType: 'arraybuffer'}).then(res => {
           console.log(res)
           this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
             data: res.data
