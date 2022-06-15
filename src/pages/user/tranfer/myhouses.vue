@@ -51,6 +51,9 @@
 								查看
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
+							<v-btn v-if="versionType.indexOf('铜陵')>=0" class="ml-1 l0" color="primary"  @click="gohouse(item)">
+								登记查询
+							</v-btn>
 						</template>
 					</template>
 				
@@ -304,9 +307,14 @@ export default {
 				sessionStorage.setItem('houseInfoSu',text)
 				this.$router.push({path:'/user/housedetailesu',query:{item:item}})
 			}else{
-
 				this.$router.push({path: "/housesDetail",query: { item: item }});}
 			
+		},
+		//登记查询
+		gohouse(item){
+			let text = JSON.stringify(item)
+			sessionStorage.setItem('houseInfoSu',text)
+			this.$router.push({path:'/user/housedetailesu',query:{item:item}})
 		}
 
 	}

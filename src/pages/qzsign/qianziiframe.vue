@@ -257,6 +257,7 @@ export default {
 					}
 					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
 					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
 					let data =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
 					if(data.hd.hdmc=='申请'){
 						await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
