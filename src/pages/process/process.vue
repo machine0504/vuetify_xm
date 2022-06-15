@@ -629,7 +629,8 @@ export default {
 			this.$router.push({
 				path: '/goPosPay',
 				query: {
-					ywbh: this.paramData.ywbh
+					ywbh: this.paramData.ywbh,
+					ywxh:this.$route.query.ywxh
 				}
 			});
 		},

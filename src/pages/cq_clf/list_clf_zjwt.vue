@@ -35,7 +35,7 @@
 							<bit-input auto-grow label="委托开始时间" v-model="item.qlqsrq" disabled></bit-input>
 						</v-col>
                          <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="委托结束时间" v-model="item.qljsrq" disabled></bit-input>
+							<bit-input auto-grow label="委托结束时间" v-model="item.qljsrq2" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="卖方姓名" v-model="item.grqch" disabled></bit-input>
@@ -110,10 +110,15 @@
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             lsShow:false,
             showLIstMore:false,
+            showstr:'',
             }
 		},
 		async created() {
+            let reg = new RegExp('测试','g')
+            let chengshi = this.versionType.replace(reg,'') 
+            this.showstr = `${chengshi}市房屋买卖合同签订之日止`
 		    this.searchFndata()
+            
 		},
        
 		watch: {
@@ -125,6 +130,11 @@
                          item.fyfb2='是'
                     }else{
                          item.fyfb2='否'
+                    }
+                    if(item.qljsrq==''||item.qljsrq==null||item.qljsrq==undefined){
+                        item.qljsrq2 = this.showstr
+                    }else{
+                        item.qljsrq2 = item.qljsrq
                     }
                    
                 })

@@ -1575,15 +1575,6 @@ function getData(){
             fn: () => { 
                 Vue.prototype.$bit.router.push('/list_collection_pay')
             }
-        }, {
-            name: '我的家庭', 
-            show:true,
-            src: (function () {
-                return require("../../assets/cq/我的家庭.png")
-            })(), 
-            fn: () => { 
-                Vue.prototype.$bit.router.push('/user/myunit')
-            }
         },{
             name: 'API测试', 
             show:false,

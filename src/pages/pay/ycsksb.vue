@@ -55,7 +55,11 @@ export default {
             
         },
         huitui(){
-            this.$router.replace(`/goPay?ywbh=${this.ywbh}&ywxh=${this.$route.query.ywxh}`)
+            if(this.$route.query.pos){
+                this.$router.replace(`/goPosPay?ywbh=${this.ywbh}&ywxh=${this.$route.query.ywxh}`)
+            }else{
+                this.$router.replace(`/goPay?ywbh=${this.ywbh}&ywxh=${this.$route.query.ywxh}`)
+            }
             
         },
     }

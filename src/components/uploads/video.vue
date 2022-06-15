@@ -1,7 +1,7 @@
 <template>
   <v-container>
     <v-form>
-      <input ref="inputVideo" type="file" name="video" id="video-input" accept="video/mp4" capture="camcorder" @change="uploadMp4" v-show="false" />
+      <input ref="inputVideo" type="file" name="video" id="video-input" accept="video/*" capture="camera" @change="uploadMp4" v-show="false" />
       <v-row align="center">
         <v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
           <img src="../../assets/mp4.png" width="100" height="100" class="content" @click="download(item1,index1)" title="点击下载视频" />
@@ -121,14 +121,15 @@ export default {
       };
     },
     download(item, index) {
+      let suffix = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length).split('.')[1]
       let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
       this.$loading.show()
       axios.get(url, {
         responseType: 'arraybuffer'
       }).then(res => {
         this.$loading.hide()
-        let blob = new Blob([res.data], { type: 'application/mp4;charset=UTF-8' })
-        let fileNamet = item.wjmc + (index + 1) + '.mp4'
+        let blob = new Blob([res.data], { type: `application/${suffix};charset=UTF-8` })
+        let fileNamet = item.wjmc + (index + 1) + `.${suffix}`
         var link = document.createElement('a');
         link.href = window.URL.createObjectURL(blob);
         link.download = fileNamet;

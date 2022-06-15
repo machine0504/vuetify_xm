@@ -4,8 +4,8 @@
       <div class="head-box">
         <img :src="data.logo" />
         <div class="title-box">
-          <p class="title-en">service platform</p>
-          <p class="title-cn">{{city}}不动产公共服务平台</p>
+          <p class="title-en">SERVICE PLATFORM</p>
+          <p class="title-cn">{{data.title? data.title:city+'不动产公共服务平台'}}</p>
         </div>
       </div>
     </header>
@@ -56,7 +56,7 @@
   </v-container>
 </template>
 <script>
-import { BaoJi, Currency } from '../common.js'
+import { BaoJi, Currency, Beihai } from '../common.js'
 export default {
   name: "Editor",
   data() {
@@ -83,6 +83,8 @@ export default {
   created() {
     if (this.city.indexOf('宝鸡') != -1) {
       this.data = BaoJi
+    } else if (this.city.indexOf('北海') != -1) {
+      this.data = Beihai
     } else {
       this.data = Currency
     }

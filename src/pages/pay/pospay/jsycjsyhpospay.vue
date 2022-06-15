@@ -253,7 +253,21 @@
         </div>
 
 
-        <v-row justify="center" align="center">
+        <v-row v-if='shenbao' justify="center" align="center">
+          <v-btn
+              class="ma-2"
+              color="#64b5f6"
+              dark
+              ripple
+              large
+              min-width="250"
+              @click="goTaxDeclaration"
+          >
+            税款申报
+          </v-btn>
+
+        </v-row>
+        <v-row v-else justify="center" align="center">
           <v-btn
               class="ma-2"
               color="#64b5f6"
@@ -316,6 +330,8 @@ export default {
 
       //支付按钮是否可以使用
       sendSaleBtn:false,
+
+      shenbao:false,
     }
   },
   watch: {
@@ -327,6 +343,13 @@ export default {
     }
   },
   methods: {
+    //添加税款申报方法
+    goTaxDeclaration() {
+        this.$loading.show()
+        this.$router.push({path:'/ycsksb',query:{ywbh:this.$route.query.ywbh,ywxh:this.$route.query.ywxh,pos:true}})
+        return false
+      
+    },
     //发送xml数据
     sendData() {
       let data = `<?xml version="1.0" encoding="GBK"?>
@@ -358,8 +381,10 @@ export default {
 
       if(!this.isEmpty(this.ywbh)){
         console.log('this.ywbh2--------->',this.ywbh2);
-        await this.getNeedPayMeng(this.ywbh)
-        await this.getOrderNo()
+        await this.getNeedPayMeng(this.ywbh,()=>{
+          this.getOrderNo()
+        })
+        
       }else {
         this.$message.error("业务编号为空")
       }
@@ -419,10 +444,16 @@ export default {
     },
 
     //查询需要支付的钱
-    async getNeedPayMeng(ywbh){
+    async getNeedPayMeng(ywbh,callback){
       await  this.$http.post("/sfzj/list", {
         ywbh: ywbh,
       }).then((res) => {
+        for (let i = 0; res.shui.length > i; i++){
+          if (res.shui[i].sfzzt == '-1' && res.shui[i].sm == '税务系统'){
+            this.shenbao = true
+          }
+        }
+        
         console.log('getNeedPayMeng --------->',res);
         this.jkzje = res.zfzje;
         let wxzj = res.wxzj;//维修资金
@@ -493,7 +524,9 @@ export default {
         this.jkzje=this.jkzje.toFixed(2);
         this.yjje = parseFloat(this.jkzje) - parseFloat(this.djje);
         this.yjje = parseFloat(this.yjje).toFixed(2);
-
+        if(callback&&!this.shenbao){
+          callback()
+        }
 
       })
 
