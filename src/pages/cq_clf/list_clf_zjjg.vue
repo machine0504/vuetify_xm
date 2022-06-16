@@ -512,7 +512,7 @@
             //查看流水
             async liushui(item){
                 this.$loading.show();
-                this.$http.post('/clfzjjg/queryZjjyJymx', { ywbh: '2022061500009' }).then(async res => {
+                this.$http.post('/clfzjjg/queryZjjyJymx', { ywbh:item.ywbh}).then(async res => {
                     if (res && res.jymx && res.jymx.length > 0) {
                         this.jyzjls = res.jymx;
                         this.$loading.hide();
