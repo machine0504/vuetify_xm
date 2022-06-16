@@ -12,7 +12,7 @@
               placeholder="请输入手机号"
               color="#9575cd"
               v-model="mobile"
-              :rules="Cardrules"
+              :rules="Mobilerules"
               :maxlength="11"
               :counter="11"
             ></v-text-field>
