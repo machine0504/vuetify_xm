@@ -52,7 +52,7 @@
 				</div>
 			</div>
 			<div class="lpb-div-content" :style="{ maxHeight: $bit.deviceType == 'PC' ? '550px' : '300px' }" @touchstart="swipeFn" @touchmove="swipeFn" @touchend="swipeFn">
-				<div class="lc-div" :class="{ mobile:$bit.deviceType=='Mobile' }" :style="{ minHeight: hei ? ($bit.deviceType=='Mobile'?(+hei+100 + 'px'):(+hei + 'px')) : 'auto' }">
+				<div class="lc-div" :class="{ mobile:$bit.deviceType=='Mobile' }">
 					<div class="l" :class="{ mobile:$bit.deviceType=='Mobile' }">
 						<template v-for="(c, index) in data.dy[dyIndex].c">
 							<span :key="index" class="lc-span" :class="{ mobile:$bit.deviceType=='Mobile',cselect: c.sfyx == '1' }" @click="cClickFn(c)">
@@ -61,8 +61,8 @@
 						</template>
 					</div>
 				</div>
-				<div class="f-div" :class="{ mobile:$bit.deviceType=='Mobile'}" :style="{minHeight: hei ? ($bit.deviceType=='Mobile'?(+hei+100 + 'px'):(+hei + 'px')) : 'auto' }">
-					<div class="f-div-scroll" :style="{ minHeight: hei ? ($bit.deviceType=='Mobile'?(+hei+100 + 'px'):(+hei + 'px')) : 'auto' }" ref="fDivScrollRef">
+				<div class="f-div" :class="{ mobile:$bit.deviceType=='Mobile'}">
+					<div class="f-div-scroll" ref="fDivScrollRef">
 						<template v-for="(c, index1) in data.dy[dyIndex].c">
 							<!-- <div :key="index1" class="r" :style="{ width: ($bit.deviceType != 'PC')?(data.dy[dyIndex].cHMaxNo*hMaxW + 'px'):'100%' }"> -->
 							<div :key="index1" class="r" :style="{ width:(data.dy[dyIndex].cHMaxNo*hMaxW>rWidth)?(data.dy[dyIndex].cHMaxNo*hMaxW+ 'px'):(rWidth+'px') }">
@@ -388,10 +388,17 @@ export default {
 			type: Boolean,
 			default:true
 		},
+		hddy:{
+			type: Object,
+			default: () => {
+				return {};
+			}
+		}
 	},
 	data() {
 		return {
 			containerRefOffsetHeight:0,
+			versionType:window.baseConfig.versionType,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			dyIndex: 0,
@@ -401,16 +408,7 @@ export default {
 			tab:'tab_info',
 			show: true,
 			isCheckMore:false,
-			dialogBzData: {
-				show: false,
-				fwxz:'',
-				data: [],
-				close: () => {
-					this.dialogBzData.show = false;
-					this.dialogBzData.data = [];
-					this.dialogBzData.fwxz = '';
-				}
-			},
+			canClick:true,
 			dialogData: {
 				show: false,
 				data: [],
@@ -507,10 +505,6 @@ export default {
 		};
 	},
 	async mounted() {
-		//是否可标注房屋性质
-		if(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('住建/房管')!=-1){
-			this.fwxzCanEdit = true;
-		}
 		//初始化选中状态
 		if(this.initBlooean){
 			this.data.sfyx = false;
@@ -533,6 +527,10 @@ export default {
 				}
 			})
 		}, 100);
+		//20220616 北海需求 资金监管协议备案 只能整幢选择
+		if(this.versionType.indexOf('北海')!=-1&&this.hddy.llywmc&&this.hddy.llywmc.indexOf('商品房资金监管协议备案')!=-1){
+			this.canClick = false;
+		}
 	},
 	methods: {
 		swipeFn(e) {
@@ -557,7 +555,7 @@ export default {
 				this.dialogData.data = this.tipzdArrFn(h);
 				this.dialogData.show = true;
 			} else if(this.type === 'select'||this.type === 'read_history'){
-				if(h.canSelect&&this.isCheckMore){
+				if(h.canSelect&&this.isCheckMore&&this.canClick){
 					this.hSelectFn(h);
 				}else{
 					await this.getHInfoAndHistoryFn(h);
@@ -568,7 +566,7 @@ export default {
 		cClickFn(c) {
 			if (this.type === 'read') {
 			}else if (this.type === 'select'||this.type === 'read_history') {
-				if(this.isCheckMore){
+				if(this.isCheckMore&&this.canClick){
 					this.cSelectFn(c);
 				}	
 			}
@@ -577,7 +575,7 @@ export default {
 		dyClickFn(dy) {
 			if (this.type === 'read') {
 			}else if (this.type === 'select'||this.type === 'read_history') {
-				if(this.isCheckMore){
+				if(this.isCheckMore&&this.canClick){
 					this.dySelectFn(dy);
 				}
 			}

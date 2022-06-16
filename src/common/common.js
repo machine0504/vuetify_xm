@@ -406,6 +406,7 @@ const housesGroupFn = ( data,hddy ) => {
 	if ( hddy == void 0 ) {
 		hddy = {}
 	};
+	let reg = /\d/;
 	//去重
 	let unique = function( arr ) {
 		for ( let j = 0, len = arr.length; j < len; j++ ) {
@@ -471,11 +472,20 @@ const housesGroupFn = ( data,hddy ) => {
 		if ( qLBlooean.wql1 ) {
 			wqlCount++;
 		}
-		zhData.dy[ index_dy ].c[ index_c ].h.push( {
-			...data[ k ],
-			...qLBlooean,
-			canSelect
-		} )
+		if(reg.test(+( ( data[ k ].fh + '' ).replace( /[单元,幢,栋,层,楼,室,号,-]/g, '' ) ))){
+			zhData.dy[ index_dy ].c[ index_c ].h.push( {
+				...data[ k ],
+				...qLBlooean,
+				canSelect
+			} )
+		}else{
+			zhData.dy[ index_dy ].c[ index_c ].h.unshift( {
+				...data[ k ],
+				...qLBlooean,
+				canSelect
+			} )
+		}
+		
 	}
 	//排序 单元从小到大
 	zhData.dy.sort( ( a, b ) => {
@@ -484,14 +494,20 @@ const housesGroupFn = ( data,hddy ) => {
 	//排序 层从大到小
 	zhData.dy.forEach( val => {
 		val.c.sort( ( a, b ) => {
-			return +( ( b.qsc + '' ).replace( /[层,楼]/g, '' ) ) - +( ( a.qsc + '' ).replace( /[层,楼]/g, '' ) );
+			return +( ( b.qsc + '' ).replace( /[单元,幢,栋,层,楼]/g, '' ) ) - +( ( a.qsc + '' ).replace( /[单元,幢,栋,层,楼]/g, '' ) );
 		} )
 	} )
 	//排序 户从小到大
 	zhData.dy.forEach( val => {
 		val.c.forEach( va => {
 			va.h.sort( ( a, b ) => {
-				return +( ( a.fh + '' ).replace( /[室,号,-]/g, '' ) ) - +( ( b.fh + '' ).replace( /[室,号,-]/g, '' ) );
+				let szA = +( ( a.fh + '' ).replace( /[单元,幢,栋,层,楼,室,号,-]/g, '' ) );
+				let szB = +( ( b.fh + '' ).replace( /[单元,幢,栋,层,楼,室,号,-]/g, '' ) );
+				if(reg.test(szA)&&reg.test(szB)){
+					return szA - szB;
+				}else{
+					return -1;
+				}
 			} )
 		} )
 	} )
