@@ -1,14 +1,23 @@
 <template>
   <v-container>
     <v-row>
-      <v-col cols="12" sm="12" md="6" lg="4">
+      <v-col cols="12" sm="12" md="6" lg="4" v-if="isXingtai">
+        <bit-date label="开始时间" v-model="startTime" :today="false"></bit-date>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4" v-if="isXingtai">
+        <bit-date label="结束时间" v-model="endTime" :today="false"></bit-date>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4" v-if="!isXingtai">
         <bit-select label="类别" v-model="classification" :items="classificationArr" item-text="name" item-value="value"></bit-select>
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="4">
         <bit-select label="统计方式" v-model="type" :items="typeArr" item-text="name" item-value="value"></bit-select>
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="4">
-        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="getData">
+        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="drawChart" v-if="!isXingtai">
+          查询
+        </v-btn>
+        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="drawXingTaiChart" v-if="isXingtai">
           查询
         </v-btn>
       </v-col>
@@ -16,6 +25,21 @@
     <v-row>
       <v-col cols="12">
         <div id="chart" class="mychart"></div>
+      </v-col>
+    </v-row>
+    <v-row v-if="isXingtai">
+      <v-col cols="12" sm="12" md="6" lg="4">
+        <bit-select label="年份" v-model="year" :items="yearArr" item-text="name" item-value="value"></bit-select>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4">
+        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="drawXingTaiChart1">
+          查询
+        </v-btn>
+      </v-col>
+    </v-row>
+    <v-row v-if="isXingtai">
+      <v-col cols="12">
+        <div id="chart1" class="mychart"></div>
       </v-col>
     </v-row>
   </v-container>
@@ -27,6 +51,9 @@ export default {
   name: '',
   data() {
     return {
+      isXingtai: window.baseConfig.versionType.indexOf('邢台') != -1,
+      startTime: '',
+      endTime: '',
       charts: '',
       yearDate: '',
       monthDate: '',
@@ -40,19 +67,70 @@ export default {
         value: '商品房'
       }],
       type: '',
-      typeArr: [{
+      typeArr: [],
+      year: '',
+      yearArr: []
+    }
+  },
+  watch: {
+    startTime(val, oldVal) {
+      if (this.endTime) {
+        if (new Date(val).getTime() > new Date(this.endTime).getTime()) {
+          this.$nextTick(() => {
+            this.startTime = oldVal
+            this.$message.error(`开始时间不能晚于结束时间!`);
+          })
+        }
+      }
+    },
+    endTime(val, oldVal) {
+      if (this.startTime) {
+        if (new Date(val).getTime() < new Date(this.startTime).getTime()) {
+          this.$nextTick(() => {
+            this.endTime = oldVal
+            this.$message.error(`结束时间不能早于开始时间!`);
+          })
+        }
+      }
+    }
+  },
+  mounted() {
+    if (this.isXingtai) {
+      this.initYear()
+      this.typeArr = [
+        {
+          name: '日',
+          value: 'day'
+        }, {
+          name: '月',
+          value: 'month'
+        }, {
+          name: '年',
+          value: 'year'
+        }]
+    } else {
+      this.typeArr = [{
         name: '月',
         value: '月'
       }, {
         name: '年',
         value: '年'
-      }],
+      }]
     }
-  },
-  mounted() {
     this.getCurrentDate()
   },
   methods: {
+    initYear() {
+      let now_year = new Date().getFullYear();
+      let arr = []
+      for (let i = 2000; i <= now_year; i++) {
+        arr.push({
+          name: i,
+          value: i
+        })
+      }
+      this.yearArr = arr.reverse()
+    },
     async getCurrentDate() {
       this.now_year = new Date().getFullYear();
       this.now_month = new Date().getMonth() + 1;
@@ -112,9 +190,6 @@ export default {
         }
       }
       this.monthDate = month_time
-    },
-    getData() {
-      this.drawChart()
     },
     drawChart() {
       this.$loading.show()
@@ -226,6 +301,407 @@ export default {
         })
       })
 
+    },
+    drawXingTaiChart() {
+      this.$loading.show()
+      var chart = echarts.init(document.getElementById('chart'))
+      this.$http.post('/bms/bigData/queryClfSsCountBySjType', {
+        "type": this.type,
+        "beginTime": this.startTime,
+        "endTime": this.endTime
+      }).then(async res => {
+        this.$loading.hide()
+        chart.setOption({
+          title: {
+            text: '邢台市存量房挂牌上市面积、套数、均价走势'
+          },
+          tooltip: {
+            trigger: 'axis'
+          },
+          xAxis: {
+            data: res.map(item => item.sj)
+          },
+          yAxis: [
+            {
+              type: 'value',
+              name: '套数',
+              position: 'left',
+            },
+            {
+              type: 'value',
+              name: '面积',
+              position: 'right',
+            },
+            {
+              type: 'value',
+              name: '均价',
+              position: 'left',
+              offset: 80
+            },
+          ],
+          series: [
+            {
+              name: '存量房挂牌上市总面积',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => item.zmj),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+              yAxisIndex: 1,
+            },
+            {
+              name: '存量房挂牌上市住宅面积',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总面积',
+              data: res.map(item => item.zzmj),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+              yAxisIndex: 1,
+            },
+            {
+              name: '存量房挂牌上市非住宅面积',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总面积',
+              data: res.map(item => item.fzzmj),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+              yAxisIndex: 1,
+            },
+            {
+              name: '存量房挂牌上市总套数',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => item.zts),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+              yAxisIndex: 0,
+            },
+            {
+              name: '存量房挂牌上市住宅套数',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总套数',
+              data: res.map(item => item.zzts),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+              yAxisIndex: 0,
+            },
+            {
+              name: '存量房挂牌上市非住宅套数',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总套数',
+              data: res.map(item => item.fzzts),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+              yAxisIndex: 0,
+            },
+            {
+              name: '存量房挂牌上市总均价',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => Number(item.fzzjj) + Number(item.zzjj)),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+              yAxisIndex: 2,
+            },
+            {
+              name: '存量房挂牌上市住宅均价',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总均价',
+              data: res.map(item => item.zzjj),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+              yAxisIndex: 2,
+            },
+            {
+              name: '存量房挂牌上市非住宅均价',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总均价',
+              data: res.map(item => item.fzzjj),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+              yAxisIndex: 2,
+            },
+          ]
+        });
+        window.addEventListener('resize', () => {
+          chart.resize()
+        })
+      })
+    },
+    drawXingTaiChart1() {
+      this.$loading.show()
+      var chart = echarts.init(document.getElementById('chart1'))
+      this.$http.post('/bms/bigData/queryClfSsTbHbByYear', {
+        "year": this.year
+      }).then(async res => {
+        this.$loading.hide()
+        chart.setOption({
+          title: {
+            text: '邢台市存量房挂牌上市面积、套数、均价同、环比'
+          },
+          tooltip: {
+            trigger: 'axis'
+          },
+          xAxis: {
+            data: res.map(item => item.sj)
+          },
+          yAxis: [
+            {
+              type: 'value',
+              name: '比值',
+              position: 'left',
+            },
+          ],
+          series: [
+            {
+              name: '存量房挂牌上市总面积同比',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => item.zmjTb),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+            },
+            {
+              name: '存量房挂牌上市住宅面积同比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总面积同比',
+              data: res.map(item => item.zzmjTb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+            },
+            {
+              name: '存量房挂牌上市非住宅面积同比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总面积同比',
+              data: res.map(item => item.fzzmjTb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+            },
+            {
+              name: '存量房挂牌上市总面积环比',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => item.zmjHb),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+            },
+            {
+              name: '存量房挂牌上市住宅面积环比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总面积环比',
+              data: res.map(item => item.zzmjHb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+            },
+            {
+              name: '存量房挂牌上市非住宅面积环比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总面积环比',
+              data: res.map(item => item.fzzmjHb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+            },
+            {
+              name: '存量房挂牌上市总套数同比',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => item.ztsTb),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+            },
+            {
+              name: '存量房挂牌上市住宅套数同比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总套数同比',
+              data: res.map(item => item.zztsTb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+            },
+            {
+              name: '存量房挂牌上市非住宅套数同比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总套数同比',
+              data: res.map(item => item.fzztsTb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+            },
+            {
+              name: '存量房挂牌上市总套数环比',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => item.ztsHb),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+            },
+            {
+              name: '存量房挂牌上市住宅套数环比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总套数环比',
+              data: res.map(item => item.zztsHb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+            },
+            {
+              name: '存量房挂牌上市非住宅套数环比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总套数环比',
+              data: res.map(item => item.fzztsHb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+            },
+            {
+              name: '存量房挂牌上市总均价同比',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => item.zzjjTb == '-' || item.fzzjjTb == '-' ? '-' : Number(item.zzjjTb) + Number(item.fzzjjTb)),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+            },
+            {
+              name: '存量房挂牌上市住宅均价同比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总均价同比',
+              data: res.map(item => item.zzjjTb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+            },
+            {
+              name: '存量房挂牌上市非住宅均价同比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总均价同比',
+              data: res.map(item => item.fzzjjTb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+            },
+            {
+              name: '存量房挂牌上市总均价环比',
+              type: 'line',
+              lineStyle: {
+                opacity: 0,
+              },
+              data: res.map(item => item.zzjjHb == '-' || item.fzzjjHb == '-' ? '-' : Number(item.zzjjHb) + Number(item.fzzjjHb)),
+              symbolSize: 0,
+              label: {
+                show: true,
+                position: 'top'
+              },
+            },
+            {
+              name: '存量房挂牌上市住宅均价环比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总均价环比',
+              data: res.map(item => item.zzjjHb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: 'rgb(63,218,213)'
+              },
+            },
+            {
+              name: '存量房挂牌上市非住宅均价同比',
+              type: 'bar',
+              barWidth: 30,
+              stack: '存量房挂牌上市总均价环比',
+              data: res.map(item => item.fzzjjHb),
+              itemStyle: {
+                borderRadius: [4, 4, 4, 4],
+                color: '#1976D2'
+              },
+            },
+          ]
+        });
+        window.addEventListener('resize', () => {
+          chart.resize()
+        })
+      })
     },
   },
 

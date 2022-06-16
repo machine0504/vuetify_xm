@@ -401,7 +401,14 @@ export default {
         //获取附件
         getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
-                this.fileList = res.total
+                if(this.isEdit){
+                    this.fileList = res.total.filter(file=>{
+                          return file.wjmc!='现场照'
+                    })
+                }else{
+                    this.fileList = res.total
+                }
+                
             })
         },
         //生产按钮，以及页面样式大小生成
@@ -467,7 +474,7 @@ export default {
                                     return false
                                 }
                                 
-                                //为添加的将登个人添加将登权利
+                                //为添加的将登个人添加将登权利  
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
                                         let addql =true

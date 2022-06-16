@@ -169,7 +169,7 @@
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                     <v-col cols="5" class="text-left">银行流水号：</v-col>
-                    <v-col cols="7" class="text-right">{{ls.jylsh}}</v-col>
+                    <v-col cols="7" class="text-right">{{ls.yhlsh}}</v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                     <v-col cols="5" class="text-left">实际交易金额：</v-col>
@@ -477,6 +477,8 @@
                 }
                 ywdata.zjr =  data.zjr
                 this.$api.saveData(ywdata).then(res=>{
+                    this.$loading.show()
+                    this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                     this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'80250'});
                 })
             },
@@ -502,6 +504,7 @@
                 tk.yd_ql = zjjg.yd_ql
                 tk.ssywbh = item.ywbh
                 this.$api.saveData(tk).then(async res=>{
+
                     this.$loading.show()
                     this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800150'}})
                 }) 
@@ -509,7 +512,7 @@
             //查看流水
             async liushui(item){
                 this.$loading.show();
-                this.$http.post('/clfzjjg/queryZjjyJymx', { ywbh: item.ywbh }).then(async res => {
+                this.$http.post('/clfzjjg/queryZjjyJymx', { ywbh:item.ywbh}).then(async res => {
                     if (res && res.jymx && res.jymx.length > 0) {
                         this.jyzjls = res.jymx;
                         this.$loading.hide();

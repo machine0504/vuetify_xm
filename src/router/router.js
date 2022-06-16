@@ -20,22 +20,22 @@ import { http_noLoadingAndErrorMsg } from '../common/http';
 Vue.use(Router)
 let router = new Router({
 	routes: [{
-			path: '/',
-			redirect: '/index'
-		},
-		...RouterCtt,
-		...RouterWxt,
-		...loginRouter,
-		...indexRouter,
-		...regisRouter,
-		...userRouter,
-		...RouterHzj,
-		...wfq,
-		...thirdLogin,
-        ...extDevice,
-		...stats,
-		...advice,
-		...halfdayNews
+		path: '/',
+		redirect: '/index'
+	},
+	...RouterCtt,
+	...RouterWxt,
+	...loginRouter,
+	...indexRouter,
+	...regisRouter,
+	...userRouter,
+	...RouterHzj,
+	...wfq,
+	...thirdLogin,
+	...extDevice,
+	...stats,
+	...advice,
+	...halfdayNews
 	]
 });
 
@@ -47,20 +47,24 @@ const zdVersion = '20211214-001';
 const xzqhVersion = '20211214-001';
 
 //路由拦截 跳转之前
-router.beforeEach(async (to, from, next)=>{
-	let storageZdVersion  = storage.getItem('zdVersion')?storage.getItem('zdVersion'):'';
-	let storageXzqhVersion  = storage.getItem('xzqhVersion')?storage.getItem('xzqhVersion'):'';
-	
+router.beforeEach(async (to, from, next) => {
+	let storageZdVersion = storage.getItem('zdVersion') ? storage.getItem('zdVersion') : '';
+	let storageXzqhVersion = storage.getItem('xzqhVersion') ? storage.getItem('xzqhVersion') : '';
+	//2022-6-16 渝快办单点登录一体化
+	if (window.baseConfig.versionType.indexOf('重庆') != -1 && to.path.indexOf('index') != -1&&to.fullPath.indexOf('accessLink')!=-1) {
+		console.log('asf12131asfasf')
+		next()
+	}
 	//sm2 公钥获取 只有重庆
-	if(!sessionStorage.getItem('sm2Pubkey')&&window.baseConfig.versionType.indexOf('重庆')!=-1){
-		await Vue.prototype.$http.post('/sys/login/getSm2PublicKey',{}, {errorHandle:false}).then(async res => {
+	if (!sessionStorage.getItem('sm2Pubkey') && window.baseConfig.versionType.indexOf('重庆') != -1) {
+		await Vue.prototype.$http.post('/sys/login/getSm2PublicKey', {}, { errorHandle: false }).then(async res => {
 			Vue.prototype.$bit.session.setItem('sm2Pubkey', res);
 		})
 	}
 	//字典获取
-	console.log('字典获取：',storageZdVersion!=zdVersion);
-	if(storageZdVersion!=zdVersion){
-		await Vue.prototype.$http.get('/dictionary/all', { errorHandle:false}).then(async res => {
+	console.log('字典获取：', storageZdVersion != zdVersion);
+	if (storageZdVersion != zdVersion) {
+		await Vue.prototype.$http.get('/dictionary/all', { errorHandle: false }).then(async res => {
 			let tempSelectList = {};
 			for (let dicObj of res) {
 				if (tempSelectList[dicObj.dictype]) {
@@ -92,84 +96,85 @@ router.beforeEach(async (to, from, next)=>{
 	// 	//将标准字段值挂载到VUE上
 	// 	console.log('标准字段值',bzzdzObj)
 	// })
-	
+
 	//行政区划
-	console.log('行政区划：',storageXzqhVersion!=xzqhVersion);
-	if(storageXzqhVersion!=xzqhVersion){
+	console.log('行政区划：', storageXzqhVersion != xzqhVersion);
+	if (storageXzqhVersion != xzqhVersion) {
 		await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(async res => {
 			let provinceData = [];
 			//重庆特殊处理
-		    let sheng = []
+			let sheng = []
 			let shi = []
 			let qxList = []
-            res.forEach(val => {
-				if ((val.dicvalue + '').indexOf('0000')>0) {
+			res.forEach(val => {
+				if ((val.dicvalue + '').indexOf('0000') > 0) {
 					val.shiList = [];
 					sheng.push(val);
-				}else if((val.dicvalue+'').substring(4, 6)!='00'){
+				} else if ((val.dicvalue + '').substring(4, 6) != '00') {
 					qxList.push(val)
-				}else {
+				} else {
 					val.qxList = []
-                    shi.push(val)
+					shi.push(val)
 				}
 
-				if((val.dicvalue+'') =='500000'){
-                    shi.push({dickey: "重庆市",
-								dicvalue: 500000,
-								qxList:[]
+				if ((val.dicvalue + '') == '500000') {
+					shi.push({
+						dickey: "重庆市",
+						dicvalue: 500000,
+						qxList: []
 					})
 				}
 			});
-			
-			qxList.forEach(item=>{
-				for(let i =0;i<shi.length;i++){
-					if((item.dicvalue + '').substring(0, 4)==(shi[i].dicvalue + '').substring(0, 4)){
+
+			qxList.forEach(item => {
+				for (let i = 0; i < shi.length; i++) {
+					if ((item.dicvalue + '').substring(0, 4) == (shi[i].dicvalue + '').substring(0, 4)) {
 						shi[i].qxList.push(item)
 						break;
 					}
-					if((item.dicvalue + '').substring(0, 2)=='50'){
-						if((item.dicvalue + '').substring(0, 3)==(shi[i].dicvalue + '').substring(0, 3)){
+					if ((item.dicvalue + '').substring(0, 2) == '50') {
+						if ((item.dicvalue + '').substring(0, 3) == (shi[i].dicvalue + '').substring(0, 3)) {
 							shi[i].qxList.push(item)
 							break;
 						}
 					}
 				}
 			})
-			shi.forEach(item=>{
-                for(let i =0;i<sheng.length;i++){
-					if((item.dicvalue + '').substring(0, 2)==(sheng[i].dicvalue + '').substring(0, 2)){
+			shi.forEach(item => {
+				for (let i = 0; i < sheng.length; i++) {
+					if ((item.dicvalue + '').substring(0, 2) == (sheng[i].dicvalue + '').substring(0, 2)) {
 						sheng[i].shiList.push(item)
 						break;
 					}
 				}
 			})
-			
+
 			Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(sheng));
 			Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
 			console.log('行政区划')
 		});
 	}
-	
+
 	//删除自定义事件
-	window.removeEventListener('signatureBack',()=>{},false);
+	window.removeEventListener('signatureBack', () => { }, false);
 	//删除签名UI
-	if(document.querySelector('.bit-signature')&&document.querySelector('.bit-signature').remove){
+	if (document.querySelector('.bit-signature') && document.querySelector('.bit-signature').remove) {
 		document.querySelector('.bit-signature').remove();
 	}
 	//关闭弹窗
-	if(document.querySelector('.bit-popPanel')&&document.querySelector('.bit-popPanel').remove){
+	if (document.querySelector('.bit-popPanel') && document.querySelector('.bit-popPanel').remove) {
 		document.querySelector('.bit-popPanel').remove();
 	}
 
-	
+
 	//index 一级页面 其他二级
-	if(to.path.indexOf('/index') ==0){
+	if (to.path.indexOf('/index') == 0) {
 		await store.commit('appBar/set', {
 			logoType: 1,
-			title:'I I 平台'
+			title: 'I I 平台'
 		});
 		await store.commit('barShow', true);
-	}else{
+	} else {
 		await store.commit('appBar/set', {
 			logoType: 2,
 			title: to.meta.title ? to.meta.title : 'I I 平台'
@@ -178,32 +183,32 @@ router.beforeEach(async (to, from, next)=>{
 	}
 
 
-    
+
 	//这些路由 不显示 appBar  其他显示
-	if(to.query.tlxx_previewImg||to.path.indexOf('/third-login') !=-1  ||to.path == '/login'||to.path == '/govlogintuser'||to.path.indexOf( '/govlogintext')!=-1 ||to.path == '/govlogin'|| to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/bjsInite' || to.path == '/bjsLogin'|| to.path == '/service_platform'|| to.path == '/notice'|| to.path == '/noticeList'|| to.path == '/tableList'){
+	if (to.query.tlxx_previewImg || to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/govlogintuser' || to.path.indexOf('/govlogintext') != -1 || to.path == '/govlogin' || to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList') {
 		await store.commit('barShow', false);
-	
-	}else{
+
+	} else {
 		await store.commit('barShow', true);
-		
+
 	}
-	let	quanxian =true 
+	let quanxian = true
 	try {
-		if(storage.getItem('isToken')&&storage.getItem('isLogin')){
+		if (storage.getItem('isToken') && storage.getItem('isLogin')) {
 			let path = ''
-			if(to.path.substring(0,1)=='/'){
-				path = to.path.substring(1,to.path.length)
-			}else{
+			if (to.path.substring(0, 1) == '/') {
+				path = to.path.substring(1, to.path.length)
+			} else {
 				path = to.path
 			}
-      	quanxian =  await http_noLoadingAndErrorMsg.post('/qx/canUsePage', { hddyymxh: path},{ bitload: false });
+			quanxian = await http_noLoadingAndErrorMsg.post('/qx/canUsePage', { hddyymxh: path }, { bitload: false });
 		}
-	}catch(e){
+	} catch (e) {
 		console.log(e)
 		quanxian = true
 	}
 
-	if(quanxian&&quanxian.data==false){
+	if (quanxian && quanxian.data == false) {
 		Vue.prototype.$message.error('您无相关权限')
 		Vue.prototype.$loading.hide()
 	}else if(to.path.indexOf('/list_qf')!=-1&&window.baseConfig.versionType.indexOf('邢台')!=-1){
@@ -211,33 +216,33 @@ router.beforeEach(async (to, from, next)=>{
 	}else if(to.query.tlxx_previewImg){
 		console.log('铜陵一体机查看合同,放行')
 		next();
-	}else if(to.path == '/dfqgovlogin'){
+	} else if (to.path == '/dfqgovlogin') {
 		next();
 	}
-	else if(to.path == '/govlogin'||to.path == '/queryCqHouse'||to.path=='/third_login_cq_pc'){
-        next();
-	}else if(to.path.indexOf('/govlogintext')!=-1||to.path.indexOf('/govlogintuser')!=-1){
-        next();
+	else if (to.path == '/govlogin' || to.path == '/queryCqHouse' || to.path == '/third_login_cq_pc') {
+		next();
+	} else if (to.path.indexOf('/govlogintext') != -1 || to.path.indexOf('/govlogintuser') != -1) {
+		next();
 	}
-	else if(storage.getItem('isToken')&&storage.getItem('isLogin')){
-		if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
+	else if (storage.getItem('isToken') && storage.getItem('isLogin')) {
+		if (to.fullPath && to.fullPath.indexOf('%2F') == 1) {
 			let fullPath = to.fullPath;
-			fullPath = fullPath.replace('/','');
+			fullPath = fullPath.replace('/', '');
 			next(`${decodeURIComponent(fullPath)}`)
-		}else{
+		} else {
 			next();
 		}
-	}else{
-		if(to.path=='/user/joinunit'){
+	} else {
+		if (to.path == '/user/joinunit') {
 			next();
-		}else{
+		} else {
 			await store.commit('barShow', false);
-			if(to.path.indexOf('/third-login') !=-1||to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance'|| to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin'||to.path=='/xxuploads'||to.path=='/websocket'||to.path=='/cardOCR'||to.path=='/pdf-view'||to.path=='/tlys'|| to.path == '/service_platform'|| to.path == '/notice'|| to.path == '/noticeList'|| to.path == '/tableList'){
+			if (to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance' || to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/xxuploads' || to.path == '/websocket' || to.path == '/cardOCR' || to.path == '/pdf-view' || to.path == '/tlys' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList') {
 				next();
-			}else{
-				if(storage.getItem('_fromLogin')){
+			} else {
+				if (storage.getItem('_fromLogin')) {
 					next(storage.getItem('_fromLogin'))
-				}else{
+				} else {
 					next('/login');
 				}
 			}

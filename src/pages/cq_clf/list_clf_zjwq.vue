@@ -88,13 +88,13 @@
                 
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
-                <v-btn v-if="zt==1&&versionType.indexOf('重庆')>=0"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
-                <v-btn v-if="zt==1"  :disabled="item.hdmc=='申请'"  @click='wqzhuxiao(item)'    color="primary" >网签解除</v-btn>
+                <v-btn v-if="zt==1&&versionType.indexOf('重庆')>=0&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='80290'))"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
+                <v-btn v-if="zt==1&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"  :disabled="item.hdmc=='申请'"  @click='wqzhuxiao(item)'    color="primary" >网签解除</v-btn>
                 
 				</v-card-actions>
             </v-card>
         </div>
-	    <v-bottom-navigation v-if="versionType.indexOf('重庆')>=0"  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
+	    <v-bottom-navigation v-if="versionType.indexOf('重庆')>=0&&grInfo.dwinfo.dwlb!='有房家庭'"  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
             <v-btn>
                 <span>未网签</span>
                 <v-icon>mdi-clipboard-arrow-right</v-icon>
@@ -162,6 +162,9 @@
             this.ywxh = this.$route.query.ywxh
             if(this.versionType.indexOf('重庆')<0){
                 this.zt = 1
+            }
+            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+               this.zt = 1 
             }
 		    this.searchFndata()
 		},

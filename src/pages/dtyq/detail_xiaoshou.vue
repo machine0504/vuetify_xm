@@ -158,12 +158,16 @@
                 </v-tab-item>
 
                 <v-tab v-if="ywdy.hddy.hdwzh != '首活动'" href="#tab_xiangguanfujian"  key="tab_xiangguanfujian" title="相关附件">
-					<span>相关附件</span>
+					<span>前期资料</span>
 				</v-tab>
                 <v-tab-item value="tab_xiangguanfujian" key="tab_xiangguanfujian">
                     <template v-if='xiangguanfile.length>0'>
                         <div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
-					    <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="xiangguanfile"></up-load>
+					    <up-load :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="xiangguanfile">
+							<span class='titlestring' slot='title'>
+								以下资料为企业前期申报业务时上传的附件，供审核人员查询，不需审核。
+							</span>
+						</up-load>
 				    </template>
                 </v-tab-item>
                 
@@ -1233,5 +1237,7 @@ export default {
 ::v-deep.v-text-field .v-label{
     color: #ff5252 !important;
 }
-
+.titlestring{
+    color: #ff5252 !important;
+}
 </style>
