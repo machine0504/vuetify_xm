@@ -108,6 +108,7 @@
   </div>
 </template>
 <script>
+import axios from "axios";
 /* eslint-disable */
 import {
   menuRouter,
@@ -160,7 +161,7 @@ export default {
     this.$emit('dqbotval', 0)
     //2022-6-16 愉快办单点登录一体化
     if (this.$route.query.accessLink) {
-      this.$http.get('v1/user/silent/login', { headers: { 'accessLink': this.$route.query.accessLink } }).then(res => {
+      axios.get('v1/user/silent/login', { headers: { 'accessLink': this.$route.query.accessLink } }).then(res => {
         alert(res)
         this.$router.replace('/index')
       })
