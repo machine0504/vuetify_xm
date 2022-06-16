@@ -41,7 +41,12 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                 } else if (sunItem.llywmc.indexOf('期房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                 } else if (sunItem.llywmc.indexOf('存量房') != -1) {
-                                    sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                    if(sunItem.llywmc.indexOf('更内容') != -1){
+
+                                    }else{
+                                        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                    }
+                                   
                                 }
                             
                                 Vue.prototype.$bit.router.push(

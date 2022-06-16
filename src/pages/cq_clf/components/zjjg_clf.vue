@@ -416,17 +416,22 @@ export default {
 		},
 		'datainfo.zjjg.jdzhxx':{
             handler:function(){
-                this.datainfo.hd.clfzjjgYhkhJdHm  = this.datainfo.zjjg.jdzhxx.grqch
-                this.datainfo.hd.clfzjjgYhkhJdYhmc  = this.datainfo.zjjg.jdzhxx.khyh
-                this.datainfo.hd.clfzjjgYhkhJdYhkh  = this.datainfo.zjjg.jdzhxx.yhzh
+				try{
+					this.datainfo.hd.clfzjjgYhkhJdHm  = this.datainfo.zjjg.jdzhxx.grqch
+					this.datainfo.hd.clfzjjgYhkhJdYhmc  = this.datainfo.zjjg.jdzhxx.khyh
+					this.datainfo.hd.clfzjjgYhkhJdYhkh  = this.datainfo.zjjg.jdzhxx.yhzh
+				}catch(e){}
             },
             deep: true
         },
         'datainfo.zjjg.ydzhxx':{
             handler:function(){
-                this.datainfo.hd.clfzjjgYhkhYdHm = this.datainfo.zjjg.ydzhxx.grqch
-                this.datainfo.hd.clfzjjgYhkhYdYhmc = this.datainfo.zjjg.ydzhxx.khyh
-                this.datainfo.hd.clfzjjgYhkhYdYhkh = this.datainfo.zjjg.ydzhxx.yhzh
+				try{
+					this.datainfo.hd.clfzjjgYhkhYdHm = this.datainfo.zjjg.ydzhxx.grqch
+					this.datainfo.hd.clfzjjgYhkhYdYhmc = this.datainfo.zjjg.ydzhxx.khyh
+					this.datainfo.hd.clfzjjgYhkhYdYhkh = this.datainfo.zjjg.ydzhxx.yhzh
+				}catch(e){}
+               
                 
             },
             deep: true

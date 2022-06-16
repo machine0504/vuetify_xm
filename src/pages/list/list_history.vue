@@ -56,15 +56,19 @@
 				disable-sort
 				v-tablePullLoading:[listLoad]="pullLoadingFn"
 				>
-				<!-- 多选 -->
-				<template v-slot:item.multipleSelect="{item}">
-					<template v-if="multipleMode">
-						<bit-checkbox v-model="listSelectArr" :items="[{text:'',value:item}]"></bit-checkbox>
-					</template>
-				</template>
 				<!-- 时间 -->
 				<template v-slot:item.cjsj="{ item }">
 					<span>{{$bit.bitDateFormat(item.cjsj)}}</span>
+				</template>
+				<!-- 业务编号 -->
+				<template v-slot:item.ywbh="{ item }">
+					<span v-if="item.gqzt" class="bit-gq">
+						<span class="gq">{{item.ywbh}}</span>
+						<span class="bit-jb">超期</span>
+					</span>
+					<span v-else>
+						{{item.ywbh}}
+					</span>
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
@@ -238,8 +242,6 @@ export default {
 			listLoad:false,
 			headers:[],
 			listData:[],
-			listSelectArr:[],
-
 			zt:0,
 		};
 	},
@@ -348,6 +350,8 @@ export default {
 					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('出让国有建设用地使用权首次登记') != -1) {
 					this.$bit.router.push('/detaile_tddj', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}else if(item.llywmc.indexOf("资金监管冲正")!=-1){
+                    this.$bit.router.push('/fwcz_clf_cz', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('存量房资金监管') != -1) {
 					this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if (item.llywmc.indexOf('存量房资金监管退款') != -1) {
