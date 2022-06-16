@@ -180,17 +180,22 @@
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
+                        <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData">
+                        </up-load>
                     </div>
 				</v-tab-item>
 			</template>
             <template v-if="ywdy.hddy.hdwzh != '首活动'&&ywdy.hddy.sjywmc!='单位管理'">
                 <v-tab href="#xiangguan"   title="相关附件">
-					<span>相关附件</span>
+					<span>前期资料</span>
 			    </v-tab>
                 <v-tab-item value="xiangguan" key="xiangguan'">
                     <div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
-                    <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="xiangguanfujian"></up-load>
+                    <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="xiangguanfujian">
+                        <span class='titlestring' slot='title'>
+                            以下资料为企业前期申报业务时上传的附件，供审核人员查询，不需审核。
+                        </span>
+                    </up-load>
                 </v-tab-item>
             </template>
 
@@ -1913,6 +1918,9 @@ export default {
     color: #ff5252 !important;
 }
 ::v-deep .v-messages__message{
+    color: #ff5252 !important;
+}
+.titlestring{
     color: #ff5252 !important;
 }
 </style>
