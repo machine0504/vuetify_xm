@@ -370,6 +370,11 @@
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
+				}else if(this.llywmc.indexOf("期房转移") > -1 || this.llywmc.indexOf("期房抵押") > -1){
+					this.$bit.router.push('/detail_qf', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
 				}else{
 					this.$bit.router.push('/detail', {
 						ywxh: this.ywxh,
