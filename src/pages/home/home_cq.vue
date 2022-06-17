@@ -161,7 +161,7 @@ export default {
     this.$emit('dqbotval', 0)
     //2022-6-16 愉快办单点登录一体化
     if (this.$route.query.accessLink) {
-      await axios.get('v1/user/silent/login', { headers: { 'accessLink': this.$route.query.accessLink } }).then( async res => {
+      await this.$http.get('v1/user/silent/login', { headers: { 'accessLink': this.$route.query.accessLink } }).then( async res => {
         let deviceNo = localStorage.getItem('deviceNo');
         let deviceType = localStorage.getItem('deviceType');
         await this.$bit.storage.clear();
