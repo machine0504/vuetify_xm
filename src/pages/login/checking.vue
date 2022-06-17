@@ -12,7 +12,7 @@
               placeholder="请输入手机号"
               color="#9575cd"
               v-model="mobile"
-              :rules="Cardrules"
+              :rules="Mobilerules"
               :maxlength="11"
               :counter="11"
             ></v-text-field>
@@ -85,7 +85,7 @@ export default {
       valid: true,
       noteCodeText: "点击获取", //获取验证码按钮的文字
       mobile: "",
-      Mobilerules: [
+      c: [
         v => !!v || "手机号不能为空",
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
       ],
