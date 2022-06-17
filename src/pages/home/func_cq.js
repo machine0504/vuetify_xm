@@ -994,6 +994,7 @@ function showMenu( typeArray,roles,dwlb) {
         return db_arr
     }else if(dwlb.indexOf('保证企业')!=-1){
         typeArray.forEach(v=>{
+            console.log(v)
             if(v.name=='存量房买卖抵(买卖)'){
                 bz_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('按揭买卖')!=-1){
@@ -1140,11 +1141,15 @@ function showMenu( typeArray,roles,dwlb) {
             if(v.name.indexOf('监管台账')!=-1){
                 bz_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('监管台账')!=-1){
+                        console.log(m)
                         bz_arr[0].data[k]=v
-                        bz_arr[0].data[k].name='资金监管注销-二审'
+                        bz_arr[0].data[k].name='监管台账'
                         bz_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/资金监管.png")
                         })()
+                        bz_arr[0].data[k].fn=()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_qbzjjg')
+                        }
                     }
                 })
             }
@@ -1522,7 +1527,7 @@ function getData(){
                     return require("../../assets/cq/资金监管.png")
                 })(),
                 fn: () => { 
-                    Vue.prototype.$bit.router.push('/list_clf_zjjg')
+                    
                 }
             },
             {
@@ -2133,7 +2138,6 @@ function getData(){
                         return require("../../assets/cq/资金监管.png")
                     })(), 
                     fn: () => {
-                        Vue.prototype.$bit.router.push('/list_clf_qbzjjg')
                     }
                 }]
         },
