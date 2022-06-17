@@ -104,7 +104,7 @@
                                                         :items="gyqk"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
-														@change="selectchange"
+														@input="selectchange"
                                                         noDefault
                                                         >
                                                      </bit-select>
@@ -350,21 +350,43 @@ export default {
             this.$emit('changge_jd')	
 		},
 		//将登 删除
-		async delGrFn(gr){
+		async delGrFn(gr,index){
 			await this.$loading.show();
             if(this.$bit.returnQLRLenFn(this.datainfo,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
+				let gr = this.datainfo.jd_gr.filter(gr=>{
+					return gr.qllb=='所有权'
+				})
+				if(gr.length==2){
+					this.datainfo.jd_gr.forEach(gr=>{
+					    gr.ql_gyqk = '单独所有'
+					})
+				}
                 gr.sfyx = '0';
                 this.datainfo.zjr.splice(this.datainfo.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.datainfo.zjr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
                 this.datainfo.jd_gr.splice(this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
                 await this.$loading.hide();
+
+				
             }else{
                 await this.$loading.hide();
                 await this.$message.warning('至少需要一个权利人!');
             }	
 		},
 		
-	    selectchange(){
-			 this.$forceUpdate();
+	    selectchange(e){
+			// if(e=='按份共有'||e=='共同共有'){
+			// 	let i = 0
+			// 	this.datainfo.jd_gr.forEach(item=>{
+			// 		if(item.qllb=='所有权'){
+			// 			i++
+			// 		}
+			// 	})
+			// 	console.log(i)
+			// 	if(i<=1){
+			// 		this.addGrFn()
+			// 	}
+			// }
+			this.$forceUpdate();
 		},
 		//修改
 		canEdit(gr,zd){
