@@ -121,9 +121,9 @@
                 </template>
                 
 
-                <v-tab href="#tab_zjjg" key="tab_zjjg">
+                <!-- <v-tab href="#tab_zjjg" key="tab_zjjg">
                     <span>资金监管</span>
-                </v-tab>
+                </v-tab> -->
                 <v-tab-item  :eager='false' value="tab_zjjg" key="tab_zjjg">
                     <zjjg_clf  ref='zjjg_clf' :datainfo="modulesData" :sscjjg='sszjjgjg' :caneditinfo ='canEditInfo' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  ></zjjg_clf>
                 </v-tab-item>

@@ -485,7 +485,8 @@
                     data.zjjg =  maimai.zjjg
                     data.zjr = maimai.zjr
                     this.$api.saveData(data).then(async res=>{
-                        this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                        await this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                        await this.$http.get(`v2/business/copy/annex?oldYwbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
                         this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80290}})
                     })
@@ -493,8 +494,6 @@
                     this.$message.error('该业务无法申请变更')
                 }
             },
-            
-           
             async wqzhuxiao(item){
                 //第一个校验是否有抵押业务
                 //第二个校验是否有 过户
@@ -514,11 +513,21 @@
                     if(maimai.zjjg&&maimai.zjjg.zjjgywbh){
                         zjjgywbh = maimai.zjjg.zjjgywbh
                     }
-                    
-                    data.hd.clfzjjgYhkhJdZjhm =maimai.hd.clfzjjgYhkhJdZjhm
-			        data.hd.clfzjjgYhkhYdZjhm =maimai.hd.clfzjjgYhkhYdZjhm 
-                    data.hd.clfzjjgYhkhJdLianHangHao =maimai.hd.clfzjjgYhkhJdLianHangHao
-                    data.hd.clfzjjgYhkhYdLianHangHao =maimai.hd.clfzjjgYhkhYdLianHangHao
+                    try{
+                        data.hd.clfzjjgYhkhJdZjhm =maimai.hd.clfzjjgYhkhJdZjhm
+                        data.hd.clfzjjgYhkhYdZjhm =maimai.hd.clfzjjgYhkhYdZjhm 
+                        data.hd.clfzjjgYhkhJdLianHangHao = maimai.hd.clfzjjgYhkhJdLianHangHao
+                        data.hd.clfzjjgYhkhYdLianHangHao = maimai.hd.clfzjjgYhkhYdLianHangHao
+
+                         data.hd.clfzjjgYhkhYdHm =maimai.hd.clfzjjgYhkhYdHm 
+                        data.hd.clfzjjgYhkhYdYhmc = maimai.hd.clfzjjgYhkhYdYhmc 
+                        data.hd.clfzjjgYhkhYdYhkh = maimai.hd.clfzjjgYhkhYdYhkh 
+
+                        data.hd.clfzjjgYhkhJdHm = maimai.hd.clfzjjgYhkhJdHm ,
+                        data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc 
+                        data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh 
+                    }catch{}
+                   
                     data.jd_gr  =  maimai.jd_gr
                     data.jd_f  =  maimai.jd_f
                     data.jd_ql  =  maimai.jd_ql
@@ -545,7 +554,7 @@
                     })
                 }else{
                     this.$loading.hide()
-                    this.$message.error('该业务无法申请注销')
+                    this.$message.error('该业务无法申请注销,原因为:'+res[1].tips+'或已经生成抵押业务')
                 }
             },
             //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以
@@ -557,10 +566,22 @@
                         datat.ssywbh = zjjgywbh
                         datat.hd.ywxlxh = 80092
                         datat.ywxh ='80093'
-                        datat.hd.clfzjjgYhkhJdZjhm =zjjg.hd.clfzjjgYhkhJdZjhm
-                        datat.hd.clfzjjgYhkhYdZjhm =zjjg.hd.clfzjjgYhkhYdZjhm 
-                        datat.hd.clfzjjgYhkhJdLianHangHao =zjjg.hd.clfzjjgYhkhJdLianHangHao
-                        datat.hd.clfzjjgYhkhYdLianHangHao =zjjg.hd.clfzjjgYhkhYdLianHangHao
+                        try{
+                            datat.hd.clfzjjgYhkhJdZjhm =zjjg.hd.clfzjjgYhkhJdZjhm
+                            datat.hd.clfzjjgYhkhYdZjhm =zjjg.hd.clfzjjgYhkhYdZjhm 
+                            datat.hd.clfzjjgYhkhJdLianHangHao = zjjg.hd.clfzjjgYhkhJdLianHangHao
+                            datat.hd.clfzjjgYhkhYdLianHangHao = zjjg.hd.clfzjjgYhkhYdLianHangHao
+
+                            datat.hd.clfzjjgYhkhYdHm =zjjg.hd.clfzjjgYhkhYdHm 
+                            datat.hd.clfzjjgYhkhYdYhmc = zjjg.hd.clfzjjgYhkhYdYhmc 
+                            datat.hd.clfzjjgYhkhYdYhkh = zjjg.hd.clfzjjgYhkhYdYhkh 
+
+                            datat.hd.clfzjjgYhkhJdHm = zjjg.hd.clfzjjgYhkhJdHm ,
+                            datat.hd.clfzjjgYhkhJdYhmc = zjjg.hd.clfzjjgYhkhJdYhmc 
+                            datat.hd.clfzjjgYhkhJdYhkh = zjjg.hd.clfzjjgYhkhJdYhkh 
+                        }catch{
+
+                        }
                         datat.jd_gr  =  zjjg.jd_gr
                         datat.jd_f  =  zjjg.jd_f
                         datat.jd_ql  =  zjjg.jd_ql

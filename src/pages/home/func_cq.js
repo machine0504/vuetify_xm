@@ -1137,6 +1137,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('监管台账')!=-1){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('监管台账')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='资金监管注销-二审'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/资金监管.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('单位办件进度查询')!=-1){
                 bz_arr[1].data.forEach((m,k)=>{
                     if(m.name.indexOf('业务统计')!=-1){
@@ -2115,6 +2126,15 @@ function getData(){
                         return require("../../assets/cq/资金监管.png")
                     })(), 
                     fn: () => {}
+                },{
+                    name: '监管台账', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                        Vue.prototype.$bit.router.push('/list_clf_qbzjjg')
+                    }
                 }]
         },
         {

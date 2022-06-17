@@ -555,43 +555,10 @@ export default {
     async goApplyFn(item) {
       //2022-3-16 存量房买卖合同注销申请
       if (this.ywdy.hddy.sjywmc == '存量房买卖合同注销') {
-        if (item.ywbh) {
-          this.$loading.show()
-          //判断能否注销
-          await this.$http.get(`/validate/validate/can/cancel?ywbh=${item.ywbh}`).then(async res => {
-            if (res) {
-              //获取详情
-              await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res => {
-                //组装数据生成新业务
-                if (res.zjr.length > 0) {
-                  this.$message.error('该业务只能由中介发起!')
-                  return
-                } else {
-                  res.zjr = null
-                }
-                res.hd = {}
-                res.businessinfo.ssqdfwfs = null
-                res.businessinfo.ssywbh = item.ywbh
-                res.ssywbh = item.ywbh
-                res.ywbh = null
-                res.ywxh = this.ywxh
-                res.hd.ywxlxh = 16311
-                res.xgr = null
-                console.log(res)
-                this.$loading.show()
-                await this.$api.saveData(res).then(async res1 => {
-                  console.log(res1)
-                  if (res1) {
-                    this.$bit.router.push(`detail_clf?ywbh=${res1}&ywxh=${this.ywxh}`);
-                  }
-                })
-              })
-            } else {
-              this.$message.error('申请失败！')
-            }
-          })
-        }
-        return
+        this.$loading.show()
+        let obj = item 
+        this.wqzhuxiao(obj)
+        return false
       }
       let yzData = {};
       yzData.ywxh = this.ywxh;
@@ -801,7 +768,114 @@ export default {
         this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight + tipDivHeight + searchDivHeight + selectDivHeight + 12}px)`;
       }, 0)
       this.$loading.hide();
-    }
+    },
+    async wqzhuxiao(item){
+      //第一个校验是否有抵押业务
+      //第二个校验是否有 过户
+      this.$loading.show()
+      let res =  await this.$http.all([this.$http.post('/query/have/mortgage',[item.ywbh]),
+                                      this.$http.post('/validate/validate/house/byType',{ywbh:item.ywbh,type:'买卖业务'})
+                                  ])
+      this.$loading.show()
+      if(true){
+          this.$loading.show()
+          let data = {}
+          data.hd = {}
+          data.ssywbh = item.ywbh
+          data.hd.ywxlxh = 16311
+          data.ywxh ='16316'
+          
+          let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
+          let zjjgywbh =  ''
+          if(maimai.zjjg&&maimai.zjjg.zjjgywbh){
+              zjjgywbh = maimai.zjjg.zjjgywbh
+          }
+          try{
+              data.hd.clfzjjgYhkhJdZjhm =maimai.hd.clfzjjgYhkhJdZjhm
+              data.hd.clfzjjgYhkhYdZjhm =maimai.hd.clfzjjgYhkhYdZjhm 
+              data.hd.clfzjjgYhkhJdLianHangHao = maimai.hd.clfzjjgYhkhJdLianHangHao
+              data.hd.clfzjjgYhkhYdLianHangHao = maimai.hd.clfzjjgYhkhYdLianHangHao
+
+              data.hd.clfzjjgYhkhYdHm =maimai.hd.clfzjjgYhkhYdHm 
+              data.hd.clfzjjgYhkhYdYhmc = maimai.hd.clfzjjgYhkhYdYhmc 
+              data.hd.clfzjjgYhkhYdYhkh = maimai.hd.clfzjjgYhkhYdYhkh 
+
+              data.hd.clfzjjgYhkhJdHm = maimai.hd.clfzjjgYhkhJdHm ,
+              data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc 
+              data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh 
+          }catch{}
+          
+          data.jd_gr  =  maimai.jd_gr
+          data.jd_f  =  maimai.jd_f
+          data.jd_ql  =  maimai.jd_ql
+          data.yd_gr  =  maimai.yd_gr
+          data.yd_f  =  maimai.yd_f
+          data.yd_ql  =  maimai.yd_ql
+          data.zjjg =  maimai.zjjg
+          data.zjr = maimai.zjr
+
+          this.$loading.show()
+          this.$api.saveData(data).then(async res=>{
+              this.$loading.show()
+              if(zjjgywbh!=''&&zjjgywbh!=null&&zjjgywbh!=undefined){
+                  let zjjgzxywbh = await this.zjjgzhuxiao(zjjgywbh)
+                  this.$api.queryhtpage({ ywbh:zjjgzxywbh})
+                  await this.$http.post('/v2/business/save/pre/store',[{ywbh:res,type:'存量房网签注销',name:'clfzjjgzxywbh',data:zjjgzxywbh,sm:'存量房网签注销',}])
+              }
+              if(this.versionType.indexOf('重庆')>=0){
+                  this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
+              }else{
+                  this.$router.push({path:'/detail_clf',query:{ywbh:res,ywxh:16316}})
+              }
+              
+          })
+      }else{
+        this.$loading.hide()
+        this.$message.error('该业务无法申请注销,原因为:'+res[1].tips+'或已经生成抵押业务')
+      }
+    },
+    //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以
+    zjjgzhuxiao(zjjgywbh){
+      return new Promise(resolve=>{
+          this.$api.queryDetailData({ywbh:zjjgywbh}).then(zjjg=>{
+              let datat = {}
+              datat.hd = {}
+              datat.ssywbh = zjjgywbh
+              datat.hd.ywxlxh = 80092
+              datat.ywxh ='80093'
+              try{
+                datat.hd.clfzjjgYhkhJdZjhm =zjjg.hd.clfzjjgYhkhJdZjhm
+                datat.hd.clfzjjgYhkhYdZjhm =zjjg.hd.clfzjjgYhkhYdZjhm 
+                datat.hd.clfzjjgYhkhJdLianHangHao = zjjg.hd.clfzjjgYhkhJdLianHangHao
+                datat.hd.clfzjjgYhkhYdLianHangHao = zjjg.hd.clfzjjgYhkhYdLianHangHao
+
+                datat.hd.clfzjjgYhkhYdHm =zjjg.hd.clfzjjgYhkhYdHm 
+                datat.hd.clfzjjgYhkhYdYhmc = zjjg.hd.clfzjjgYhkhYdYhmc 
+                datat.hd.clfzjjgYhkhYdYhkh = zjjg.hd.clfzjjgYhkhYdYhkh 
+
+                datat.hd.clfzjjgYhkhJdHm = zjjg.hd.clfzjjgYhkhJdHm ,
+                datat.hd.clfzjjgYhkhJdYhmc = zjjg.hd.clfzjjgYhkhJdYhmc 
+                datat.hd.clfzjjgYhkhJdYhkh = zjjg.hd.clfzjjgYhkhJdYhkh 
+              }catch{
+
+              }
+              datat.jd_gr  =  zjjg.jd_gr
+              datat.jd_f  =  zjjg.jd_f
+              datat.jd_ql  =  zjjg.jd_ql
+              datat.yd_gr  =  zjjg.yd_gr
+              datat.yd_f  =  zjjg.yd_f
+              datat.yd_ql  =  zjjg.yd_ql
+              datat.zjjg =  zjjg.zjjg
+              datat.zjr = zjjg.zjr
+              this.$api.saveData(datat).then(res=>{
+                  resolve(res)
+              })
+              
+          })
+      })
+        
+    },
+    
   }
 };
 </script>

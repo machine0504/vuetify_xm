@@ -415,7 +415,12 @@ export default {
 					},true)
 				}else {
 					if (this.$bit.isStaffFn(item,item)==='是') {
-						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
+						if(item.sjywmc.indexOf('存量房买卖合同注销')!=-1){
+                            this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+						}else{
+                            this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
+						}
+						
 					}else if (((item.xgrdwjs&&item.xgrdwjs.indexOf('经纪企业') != -1)||(item.xgr&&item.xgr.yd_xgr&&item.xgr.yd_xgr.dwlb.indexOf('经纪企业') != -1)) && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
 						if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('连云港')!=-1){
                             this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
