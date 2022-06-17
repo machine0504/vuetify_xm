@@ -205,7 +205,7 @@
 					<span>资金监管</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
-                     <zjjg_clf :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
+                     <zjjg_clf :sscjjg='sszjjgjg' :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
                 </v-tab-item>
 
               
@@ -450,7 +450,8 @@ export default {
             xiangguan:[],
 
             tuikuandata:{},
-            maimaidata:{}
+            maimaidata:{},
+            sszjjgjg:'',
        
         }
     },
@@ -492,6 +493,13 @@ export default {
                 }
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
                     this.maimaidata = await this.$api.queryDetailData({ywbh:res.glywbh})
+                }
+                if(this.ywdy.hddy.sjywmc=='存量房资金监管变更'){
+                    this.$api.queryDetailData({ ywbh: res.ssywbh }).then(maimai=>{
+                        if(maimai.zjjg&&maimai.zjjg.jgxx&&maimai.zjjg.jgxx.cjjg){
+                            this.sszjjgjg = maimai.zjjg.jgxx.cjjg
+                        }
+                    })
                 }
                 this.data = res
                 // if(!(this.data.zjjg&&this.modulesData.zjjg.jgxx)){

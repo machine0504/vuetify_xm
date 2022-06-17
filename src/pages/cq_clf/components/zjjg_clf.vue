@@ -39,7 +39,7 @@
                                             :required="required"
                                             auto-grow 
                                             uppercase
-											v-if="ywdy.hddy.sjywmc.indexOf('更内容')<0"
+											v-if="ywdy.hddy.sjywmc.indexOf('存量房资金监管变更')<0"
                                             label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
@@ -51,7 +51,7 @@
                                             :required="required"
                                             auto-grow 
                                             uppercase
-											v-if="ywdy.hddy.sjywmc.indexOf('更内容')>=0"
+											v-if="ywdy.hddy.sjywmc.indexOf('存量房资金监管变更')>=0"
                                             label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
@@ -780,7 +780,7 @@ export default {
 					}
 				])
 			}
-			console.log(Number(this.sscjjg))
+			
 			if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sscjjg)){
 				this.$confirm('变更监管金额不能小于买卖业务监管金额!',[
 					{
@@ -812,7 +812,7 @@ export default {
 			return this.$refs.form_zjjg.validate();
 		},
 		async ydDataFn(){
-			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
+			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc=='存量房资金监管变更'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
 				let gr = []
 				this.datainfo.yd_gr.forEach(dw=>{
 					gr  = [...gr,...dw.grxx]
@@ -827,7 +827,7 @@ export default {
 			})
 		},
 		async jdDataFn(){
-			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
+			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc=='存量房资金监管变更'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
 				let gr = []
 				this.datainfo.jd_gr.forEach(dw=>{
 					gr  = [...gr,...dw.grxx]

@@ -10,7 +10,7 @@
           <v-card-subtitle>（3）出卖人应当就合同重大事项对买受人尽到提示义务。买受人应当审慎签订合同，在签订本合同前，要仔细阅读合同条款，特别是审阅其中具有选择性、补充性、修改性的内容，注意防范潜在的市场风险和交易风险。如遇延期交房纠纷，应按照合同约定的方式履行赔偿。</v-card-subtitle>
           <v-card-subtitle>（4）申请查询房屋交易与产权管理信息的，录入身份信息即可自行在邢台市房屋交易与产权管理中心或房屋交易便民服务点设置的自助打印机上自助打印《房屋交易与产权管理信息查询证明》。</v-card-subtitle>
           <v-card-subtitle>（5）申请房屋交易网签并经备案办结后,申请人可在邢台市房屋交易与产权管理中心或房屋交易便民服务点设置的自助打印机上自助打印房屋交易确认书，也可到邢台市房屋交易与产权管理中心相应服务窗口打印房屋交易网签合同、备案确认书。</v-card-subtitle>
-          <v-card-title class="headline" style="justify-content: flex-end;">邢台市房屋交易与产权管理中心</v-card-title>
+          <v-card-title class="headline dwtitle" style="justify-content: flex-end;">邢台市房屋交易与产权管理中心</v-card-title>
           <v-card-actions>
             <v-row justify="center">
               <v-btn color="#66BB6A" @click="returnpage" width="40%" max-width="300" dark>我已知晓</v-btn>
@@ -67,5 +67,8 @@ export default {
 <style scoped>
 p{
   text-indent: 16px;
+}
+.dwtitle{
+  font-size: 20px !important;
 }
 </style>
