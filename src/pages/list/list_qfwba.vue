@@ -1,0 +1,249 @@
+<template>
+	<div class='yewu-box'>
+        <div class="search-area" ref="searchRef">
+             <div class='search'  ref='search'>
+                <div class="r">
+					<bit-input class="search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
+						<template v-slot:bitappend>
+							<template>
+								<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchDataFn">
+									<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+									搜索
+								</v-btn>
+							</template>
+						</template>
+					</bit-input>
+                </div>    
+            </div>
+        </div>
+        <div  class="result-area" ref="resultRef">
+        <v-data-table
+            class="bit-table-2"
+            :headers="headers"
+            :items="listData"
+            hide-default-footer
+            fixed-header
+            disable-pagination
+            :height="resultRefH-1"
+            v-tablePullLoading:[listLoad]="pullLoadingFn"
+            disable-filtering
+            disable-sort
+            >
+         
+            <!-- 未获取到或匹配到数据 -->
+            <template v-slot:no-data>
+                <bit-empty tip=""></bit-empty>
+            </template>
+            <template v-slot:no-results>
+                <bit-empty tip=""></bit-empty>
+            </template>
+        </v-data-table>
+        </div>
+  
+	</div>
+</template>
+
+<script>
+	
+	import { formRules } from '@/common/validate-rules.js';
+	export default {
+        name:'list_clf_cz',
+		data(){
+            return {
+			versionType:window.baseConfig.versionType,
+		
+			ywbh: "",
+			pageFrom: 0,
+			
+			listData: [],
+            formRules,
+	        resultRefH:0,
+			headers:[],
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+            pageInfo:{
+                currPageNo : 1,
+				pageSize : 20,
+            },
+            queryMap:{},
+           searchData:{
+           	jyywzmzshm:'',
+           	xmmc:'',
+           	lh:'',
+           	hh:'',
+           	jzmj:'',
+           	ghyt:'',
+           	kfdwmc:'',
+           	gfr:'',
+           	gfrzjhm:'',
+           	jyfqsj2:'',
+           	cjsj:'',
+           	hdmc:''
+           },
+            listLoad:false,
+            showLIstMore:false,
+           
+            }
+		},
+        watch: {
+			listData: function () {
+				this.listData.forEach(item=>{
+					if(item.hdmc=='归档' && item.zt==1 ){
+						item.htzt='已备案';
+					}else{
+						item.htzt='进行中';
+					}
+				})
+			}
+		},
+		async created() {
+		    this.searchFndata()
+      
+		},
+        async mounted(){
+            this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
+            this.resultRefH = this.$refs.resultRef.offsetHeight
+        },
+		
+		methods: {
+            searchFndata(){
+				this.headers=[
+					{ text: '网签合同号', align: 'center', value: 'jyywzmzshm' },
+					{ text: '项目名称', align: 'center', value: 'xmmc' },
+					{ text: '楼栋号', align: 'center', value: 'lh' },
+					{ text: '房号', align: 'center', value: 'hh' },
+					{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
+					{ text: '规划用途', align: 'center', value: 'ghyt' },
+					/* { text: '成品/毛坯', align: 'center', value: 'jdyhhm' }, */
+					{ text: '房屋性质', align: 'center', value: 'fwxz' },
+					{ text: '开发企业', align: 'center', value: 'kfdwmc' },
+					{ text: '购房人', align: 'center', value: 'gfr' },
+					{ text: '购房人证件号', align: 'center', value: 'gfrzjhm' },
+					{ text: '合同金额', align: 'center', value: 'cjjg' },
+					{ text: '合同状态', align: 'center', value: 'htzt' },
+					{ text: '合同状态生成时间', align: 'center', value: 'cjsj' },
+					{ text: '当前步骤', align: 'center', value: 'hdmc' }
+				]
+                this.showLIstMore = false
+                this.listData = []
+                this.pageInfo = {
+                    currPageNo : 1,
+                    pageSize : 20,
+                }
+				this.pageFrom
+                this.searchFn()
+            },
+            //搜索时点击的方法
+
+            searchDataFn(){
+                this.$loading.show()
+			    this.pageInfo={
+                    currPageNo : 1,
+				    pageSize : 20,
+                }
+                this.searchFn()
+            },
+            //滚动时列表查询
+            pullLoadingFn(){
+				if(this.showLIstMore){
+                    this.$message.error('已无更多数据')
+					return false
+				}
+               
+                this.$loading.show()
+                if(!this.listLoad){
+                    this.listLoad= true
+                    this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
+					let postData = {"pageFrom":"0", "pageSize":20,"queryMap":this.searchData};
+					let url = '/bms/search/pageQueryMmhttj'
+					this.$http.post(url,postData).then(res=>{
+						this.$loading.hide()
+						this.listLoad= false
+						if(res.rows.length<20){
+							this.$message.error('已无更多数据')
+							this.listData = [...this.listData,...res.rows]
+							this.showLIstMore = true
+						}
+						if(this.pageInfo.currPageNo==1){
+							this.listData = res.rows
+						}else{
+							this.listData = [...this.listData,...res.rows]
+						}
+					})
+                }
+            },
+            //初始化
+			async searchFn(){
+				let postData = {"pageFrom":"0", "pageSize":20,"queryMap":this.searchData};
+                this.listData = []
+				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
+					this.listData = res.rows
+				})
+			},
+ 
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.yewu-box{
+    display: flex;
+    flex-direction:column;
+    height: 100%;
+    box-sizing: border-box;
+}
+.table-div{
+    width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+    padding-bottom:40px ;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.table-div::-webkit-scrollbar {
+  display: none;
+}
+.search {
+
+    background: white;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: column;
+   
+    .r {
+        width: 80%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        padding: 0 8px;
+        margin-bottom: 10px;
+        .search-input {
+            flex: 2;
+            margin-right: 20px;
+        }
+    }
+}
+.button-area{
+    height: 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+
+</style>

@@ -302,6 +302,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	},  {
+		path: '/list_qfwba',
+		name: 'list_qfwba',
+		component: () => import('@/pages/list/list_qfwba'),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/list_staff_dacx',
 		name: 'list_dacx',
