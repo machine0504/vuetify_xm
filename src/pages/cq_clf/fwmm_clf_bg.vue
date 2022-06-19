@@ -121,9 +121,9 @@
                 </template>
                 
 
-                <v-tab href="#tab_zjjg" key="tab_zjjg">
+                <!-- <v-tab href="#tab_zjjg" key="tab_zjjg">
                     <span>资金监管</span>
-                </v-tab>
+                </v-tab> -->
                 <v-tab-item  :eager='false' value="tab_zjjg" key="tab_zjjg">
                     <zjjg_clf  ref='zjjg_clf' :datainfo="modulesData" :sscjjg='sszjjgjg' :caneditinfo ='canEditInfo' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  ></zjjg_clf>
                 </v-tab-item>
@@ -191,6 +191,7 @@ export default {
         this.ywxh = this.$route.query.ywxh
         this.$loading.show()
         this.ywdy = await this.getYwdy()
+        this.getFileList()
         await this.initYw()
         if(this.needscan){
             this.newQianZi(()=>{
@@ -212,6 +213,11 @@ export default {
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
 		},
+         getFileList(){
+            this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
+                 this.fileList = res.total
+            })
+        },
         //获取业务信息
 		initYw(){
 			return new Promise((reslove,reject)=>{
@@ -293,6 +299,7 @@ export default {
             }else{
                 this.canEditInfo = false
             }
+            console.log(this.canEditInfo)
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 if(this.needscan){
                     if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
@@ -342,13 +349,13 @@ export default {
                                    this.btnTypeFn()
                                })
                             }})
-                             this.btnType.btns.push({str: `提交`,color: '#1976d2',fn:()=>{
-                                this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:this.ywxh}).then(res=>{
-                                    this.$message.success('提交成功')
-								    this.$loading.show()
-                                    this.$router.push({path:"/index"})
-                                })
-                            }})
+                            //  this.btnType.btns.push({str: `提交`,color: '#1976d2',fn:()=>{
+                            //     this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:this.ywxh}).then(res=>{
+                            //         this.$message.success('提交成功')
+							// 	    this.$loading.show()
+                            //         this.$router.push({path:"/index"})
+                            //     })
+                            // }})
                         }
                     }else{
                         if(this.QianZiZhuangTai.status==1){

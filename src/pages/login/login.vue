@@ -81,9 +81,7 @@
 						align-items: center;
 						color: #1976d2;
 						margin-left:20px;
-					" 
-          v-if="!isBaoJi&&!isChongQing"
-          @click="goPlatformService">
+					" v-if="!isBaoJi&&!isChongQing" @click="goPlatformService">
           信息公示
         </a>
       </div>
@@ -155,9 +153,46 @@ export default {
       return /^1[3456789]\d{9}$/.test(this.username);
     },
   },
-  mounted() {
+  async mounted() {
     if (window.cordova) {
       this.hasCordova = true;
+    }
+    //2022-6-16 愉快办单点登录一体化
+    if (this.$route.query.accessLink) {
+      await this.$http.get('v1/user/silent/login', { headers: { 'accessLink': this.$route.query.accessLink } }).then(async res => {
+        alert(res)
+        alert(res.token)
+        alert(res.code)
+        this.$message.success(res)
+        this.$message.success(res.token)
+        this.$message.success(res.code)
+        let deviceNo = localStorage.getItem('deviceNo');
+        let deviceType = localStorage.getItem('deviceType');
+        await this.$bit.storage.clear();
+        await this.$bit.session.clear();
+        await this.$bit.storage.setItem('deviceNo', deviceNo);
+        await this.$bit.storage.setItem('deviceType', deviceType);
+        await this.$bit.storage.setItem('isLogin', true);
+        await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
+        let isLogin = Boolean(localStorage['isLogin']);
+        this.$store.commit('isLogin', isLogin);
+        this.$store.commit('isToken', JSON.parse(res).token);
+        //依据本地配置参数，跳转不同首页
+        //登陆之后 有目标路由就跳往目标路由
+        //获取用户信息
+        this.$loading.show()
+        await this.$api.getGrInfo().then(async res => {
+          //存到vuex
+          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+          await this.$store.commit('userInfo/set', res);
+          if (this.$route.query._id) {
+            this.userid = res.userid;
+            this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+          } else {
+            this.$router.replace('/index');
+          }
+        });
+      })
     }
   },
   methods: {

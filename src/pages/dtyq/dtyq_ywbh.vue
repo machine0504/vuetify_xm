@@ -1740,7 +1740,7 @@ export default {
                     if(fz.fzmc!='宗地规划方案'){
                         fz.ziduanList.forEach(zd=>{
                             if(zd.sm.rules){
-                                if((zd.modelVal==''||zd.modelVal==null||zd.modelVal==undefined)&&zd.modelVal!=0){
+                                if((zd.modelVal==''||zd.modelVal==null||zd.modelVal==undefined)&&zd.modelVal+''!='0'){
                                     weitianxie = weitianxie + ' ' + zd.zdzwmc
                                 }
                             }

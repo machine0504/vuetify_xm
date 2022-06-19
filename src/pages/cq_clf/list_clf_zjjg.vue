@@ -121,7 +121,7 @@
                     
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
-                    <!-- <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >我要变更</v-btn> -->
+                    <v-btn v-if="zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >监管变更</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  @click="liushui(item)" :disabled="item.hdmc=='申请'"    color="primary" >银行流水</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" :disabled="item.hdmc=='申请'" @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
                     
