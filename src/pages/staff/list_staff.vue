@@ -759,7 +759,7 @@ export default {
           }
         }
 
-      });
+      })
     },
     //按钮判断
     btnTypeFn() {
@@ -845,7 +845,6 @@ export default {
 		      });
 		  }
 		},
-    },
     async wqzhuxiao(item){
       //第一个校验是否有抵押业务
       //第二个校验是否有 过户
@@ -954,7 +953,7 @@ export default {
     },
     
   }
-};
+}
 </script>
 
 <style lang="scss" scoped>
