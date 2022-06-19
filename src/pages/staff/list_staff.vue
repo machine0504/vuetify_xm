@@ -402,7 +402,11 @@ export default {
     //存量房获取数据
     async getListDataCLFFn(searchObj, connect) {
       let url;
-      url = '/v2/business/bdc/house/list';
+			if (this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
+			  url = '/zxyw/business/dyzx/list';
+			} else {
+			  url = '/v2/business/bdc/house/list';
+			}
       await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData, houseType: '存量房', ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
@@ -518,29 +522,30 @@ export default {
         await this.getListDataFn1()
         return
       }
+			await this.getDwListByZjhmFn(this.searchData);
       /*铜陵 2021-11-29
       花主任需求:大厅窗口和银行端使用一体化平台，二手买卖和抵押业务界面上使用申请人名字和身份证号查出所有房屋信息，
       对个人信息存在泄漏的风险；应该增加条件查询申请人要办理的房屋进行申请，而不是查出所有房屋信息
       */
-      if (this.versionType.indexOf('铜陵') != -1 && this.ywdy.hddy.llywmc.indexOf('期房') == -1) {
-        if (this.searchData.hdjdydm || this.searchData.djywzmzshm || this.searchData.fwzl) {
-          //精确查找 不用传值给iPad
-          await this.getDwListByZjhmFn(this.searchData);
-        } else {
-          /*调用websocket传递个人信息*/
-          this.searchData.ywxh = this.ywxh
-          let params = {
-            name: 'tlys',//隐私保护所需参数 name=tlys  uuid gr:{grqch: zjhm:}
-            uuid: this.$bit.uuid(),
-            gr: this.searchData
-          }
-          await this.externalDevices.tlys(params).then(async res => {
-            this.listData.push(res.value.item)
-          })
-        }
-      } else {
-        await this.getDwListByZjhmFn(this.searchData);
-      }
+      // if (this.versionType.indexOf('铜陵') != -1 && this.ywdy.hddy.llywmc.indexOf('期房') == -1) {
+      //   if (this.searchData.hdjdydm || this.searchData.djywzmzshm || this.searchData.fwzl) {
+      //     //精确查找 不用传值给iPad
+      //     await this.getDwListByZjhmFn(this.searchData);
+      //   } else {
+      //     /*调用websocket传递个人信息*/
+      //     this.searchData.ywxh = this.ywxh
+      //     let params = {
+      //       name: 'tlys',//隐私保护所需参数 name=tlys  uuid gr:{grqch: zjhm:}
+      //       uuid: this.$bit.uuid(),
+      //       gr: this.searchData
+      //     }
+      //     await this.externalDevices.tlys(params).then(async res => {
+      //       this.listData.push(res.value.item)
+      //     })
+      //   }
+      // } else {
+      //   await this.getDwListByZjhmFn(this.searchData);
+      // }
     },
     //搜索3
     async searchFn3() {
@@ -612,7 +617,9 @@ export default {
           item.sfcjdyyw = '是';
         }
         await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-          if (this.$route.query.ywxlxh) {
+					if(this.ywdy.hddy.sjywmc == '存量房抵押注销'){
+						await this.createDYZXYWFn(item);
+					}else if (this.$route.query.ywxlxh) {
             this.$bit.router.push(`/applyzy_staff?ywxlxh=${this.$route.query.ywxlxh}`, { ywxh: this.ywxh, ...this.searchData, houseArr: [item], ydgr_dz: this.ydgr_dz }, true);
           } else {
             this.$bit.router.push('/applyzy_staff', { ywxh: this.ywxh, ...this.searchData, houseArr: [item], ydgr_dz: this.ydgr_dz }, true);
@@ -801,7 +808,76 @@ export default {
         this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight + tipDivHeight + searchDivHeight + selectDivHeight + 12}px)`;
       }, 0)
       this.$loading.hide();
-    }
+    },
+		//抵押注销生成业务
+		async createDYZXYWFn(item) {
+		  await this.$loading.show();
+		  let houseArr = [item];
+		  for (var index = 0; index < houseArr.length; index++) {
+		    let url;
+		    let val = houseArr[index];
+		    let data = { ...this.paramData, ywxh: this.ywxh, ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } };
+		    if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
+		      if (this.ywdy.hddy.hdczqllb == '抵押权') {
+		        url = '/zxyw/business/dyzx/info';
+		      } else {
+		        url = '/zxyw/business/house/info';
+		      }
+		    } else {
+		      url = '/businesslpb/getHouseDetail';
+		    }
+		    await this.$http.post(url, data, { bitload: false }).then(async res => {
+		      let indexModulesData = await this.$bit.modulesDataFn(res);
+		      //注销
+		      if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
+		        if (this.$bit.isJDFn(indexModulesData, this.ywdy.hddy) == '是') {
+		          indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'jd');
+		        }
+						if (this.$bit.isYDFn(indexModulesData, this.ywdy.hddy) == '是') {
+						  indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
+						}
+		      }
+		      indexModulesData.ywxh = this.ywxh;
+		      if (this.sjly) {
+		        indexModulesData.hd.sjly = this.sjly;
+		      }
+		      if (this.$route.query.ywxlxh) {
+		        indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
+		        indexModulesData.hd.ywxlxhAbled = false;
+		      } else {
+		        indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+		      }
+		      indexModulesData.sfcjdyyw = val.sfcjdyyw;
+		      //获取联系信息
+		      console.log(111231323, indexModulesData)
+		      await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+		        indexModulesData = resModulesData;
+		        //初始化快递信息
+		        indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+		        //获取房屋信息之后先保存一次,即先生成业务编号
+		        if (index == 0) {
+		          this.modulesData = indexModulesData;
+		        } else {
+		          indexModulesData.glywbh = this.ywbh;
+		        }
+		        console.log('初次保存的数据:', indexModulesData)
+		        await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+		          if (index == 0) {
+		            this.ywbh = res1;
+		          }
+		          if (index == houseArr.length - 1) {
+		            await this.$loading.hide();
+		            await this.$message.success('业务生成成功!');
+		            await this.$bit.router.push('/detail_staff', { ywbh: this.ywbh, ywxh: this.ywxh })
+		          }
+		        })
+		      });
+		    })
+		      .catch(async err => {
+		        await this.$loading.hide();
+		      });
+		  }
+		},
   }
 };
 </script>

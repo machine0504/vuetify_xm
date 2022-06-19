@@ -10,7 +10,7 @@
 							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
 								<v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
 							</template>
-							<template v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
+							<template v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 								<v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 							</template>
 						</template>
@@ -263,7 +263,7 @@
 						<template v-if="gr.grlb.indexOf('代理')!=-1&&gr.grlb.indexOf('解除限制')==-1">
 							<div class="modules-content"  :key="'index_jd_gr1' + index">
 								<v-card outlined>
-									<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
+									<div class="tool-btn-div" v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)">
 										<template v-if="externalDevices&&isStaff=='是'"> 
 											<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 										</template>
@@ -541,7 +541,7 @@
 						<template v-for="(gr,index) in data.zjr">
 							<div class="modules-content" v-if="gr.zjrlb==='将登代理人'&&gr.grlb.indexOf('解除限制')==-1" :key="'index_jd_dlr' + index">
 								<v-card outlined>
-									<div class="tool-btn-div" v-if="canEdit() && isStaff == '是'">
+									<div class="tool-btn-div" v-if="canEdit({},'dlr') && isStaff == '是'">
 										<template v-if="externalDevices">
 											<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 										</template>
@@ -942,6 +942,9 @@ export default {
 				this.allOpts.push({dicValue:"送达人员",dicKey:"送达人员"});
 				this.grlbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')==-1});
 				this.dllbOpts = res.filter((val)=>{return val.dicValue.indexOf('代理')!=-1});
+				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+					this.allOpts = this.allOpts.filter((val)=>{return val.dicValue.indexOf('代理')!=-1});
+				}
 				await this.$loading.hide();
 			});
 		},
@@ -1284,7 +1287,7 @@ export default {
 			if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				if(zd&&(zd=='lxdh'||zd=='wxno')){
+				if(zd&&(zd=='lxdh'||zd=='wxno'||zd=='dlr')){
 					if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 					  return true;
 					} else {
