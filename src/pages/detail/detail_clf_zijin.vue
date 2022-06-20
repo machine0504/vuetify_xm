@@ -451,7 +451,10 @@ export default {
 
             tuikuandata:{},
             maimaidata:{},
+
+            //上手资金监管的价格
             sszjjgjg:'',
+            //上手买卖业务的价格
        
         }
     },
@@ -672,21 +675,21 @@ export default {
                     return false
                 }
                 //如果是变更且未开始电子签名签章任务
-                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist&&this.needQianZi){
+                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
                     this.canEdit = true;
                     this.changgebtnTypeFn()
                     return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.needQianZi&&this.acceptObj.yjnr!='1'){
+                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
                     this.canEdit = true;
                     this.changgebtnTypeFn()
                     return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.qzIsBegin.isExist&&this.needQianZi)){
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
                    this.changgebtnTypeFn()
                    return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.needQianZi&&this.acceptObj.yjnr!='1')){
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
                    this.changgebtnTypeFn()
                    return false
                 }
