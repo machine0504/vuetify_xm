@@ -840,7 +840,7 @@ export default {
 													fn: async () => {
 														if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 															//pc下签字
-															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																this.qianZiScan=true
 																this.signType=1
 															}
@@ -913,7 +913,7 @@ export default {
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
 															//pc下签字
-															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
@@ -971,7 +971,7 @@ export default {
 														if(this.formValidateFn()){
 															this.saveHtcol();//保存合同字段
 															//pc下签字
-															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
@@ -1057,7 +1057,7 @@ export default {
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
@@ -1103,7 +1103,7 @@ export default {
 														str: `分享二维码给共有人`,
 														color: '#FF9652',
 														fn: async () => {
-															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -1166,7 +1166,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
 													if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																this.qianZiScan=true
 																this.signType=1
 														}
@@ -1221,7 +1221,7 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											if(this.formValidateFn()){
-												if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+												if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
@@ -1430,7 +1430,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
 													if(this.formValidateFn()){
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
@@ -1484,7 +1484,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
 										      if(this.formValidateFn()){
-												  		if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+												  		if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0

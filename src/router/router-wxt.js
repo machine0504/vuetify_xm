@@ -303,9 +303,9 @@ export default [
 			auth: true
 		}
 	},  {
-		path: '/list_qfwba',
-		name: 'list_qfwba',
-		component: () => import('@/pages/list/list_qfwba'),
+		path: '/view_qfwba',
+		name: 'view_qfwba',
+		component: () => import('@/pages/list/view_qfwba'),
 		meta: {
 			auth: true
 		}
