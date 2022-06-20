@@ -222,7 +222,7 @@
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
 											color="success"
-											readonly
+											
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 										>
 										</bit-input>

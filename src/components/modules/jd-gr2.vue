@@ -1298,11 +1298,14 @@ export default {
 				}
 			}else if(this.ywdy.hddy.sjywmc.indexOf('更内容') != -1&&this.ywdy.hddy.sjywmc!='存量房买卖更内容'){
 				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
-				  if(zd&&this.editZdArr.indexOf(zd)!=-1){
-						return true;
-					}else{
-						return false;
-					}
+				    try{
+						if(zd&&this.editZdArr.indexOf(zd)!=-1){
+							return true;
+						}else{
+							return false;
+						}
+					}catch(e){}
+					
 				} else {
 				  return false;
 				}

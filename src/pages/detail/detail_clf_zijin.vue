@@ -754,7 +754,7 @@ export default {
                                                         config22: this.ywbh,
                                                         config3: `请您确认签字信息是否无误`
                                                         }
-                                                this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+                                                this.$bit.shareCodeFn(shareConfig, '/detail_clf_zijin', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                             }
                                         },
                                         {
@@ -782,7 +782,7 @@ export default {
                                                         config22: this.ywbh,
                                                         config3: `请您确认签字信息是否无误`
                                                         }
-                                                this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+                                                this.$bit.shareCodeFn(shareConfig, '/detail_clf_zijin', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                             }
                                         },
                                     ]
