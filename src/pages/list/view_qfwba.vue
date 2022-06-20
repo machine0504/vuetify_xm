@@ -134,6 +134,8 @@
                     currPageNo : 1,
 				    pageSize : 20,
                 }
+				this.pageFrom = 0,
+				this.pageEnd = 0,
                 this.searchFn()
             },
             //滚动时列表查询
