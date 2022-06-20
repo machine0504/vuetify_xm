@@ -165,6 +165,7 @@
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="sellerRulers"
 											:loading='!loading_seller'
+											readonly
 											color="success"
 										></bit-input>
 									</v-col>
@@ -222,7 +223,7 @@
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
 											color="success"
-											
+											readonly
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 										>
 										</bit-input>
