@@ -51,10 +51,12 @@
 			versionType:window.baseConfig.versionType,
 			ywbh: "",
 			pageFrom: 0,
+			pageEnd:0,
 			searchData:{
 				grqch:'',
 				zjhm:''
 			},
+			xhPos:0,
 			listData: [],
             formRules,
 	        resultRefH:0,
@@ -145,7 +147,7 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-					let postData = {"pageFrom":"0", "pageSize":20,"xhPos":0,"queryMap":this.searchData};
+					let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
 					let url = '/bms/search/pageQueryMmhttj'
 					this.$http.post(url,postData).then(res=>{
 						this.$loading.hide()
@@ -160,15 +162,19 @@
 						}else{
 							this.listData = [...this.listData,...res.rows]
 						}
+						this.pageEnd = res.pageEnd
+						this.xhPos = res.xhPos
 					})
                 }
             },
             //初始化
 			async searchFn(){
-				let postData = {"pageFrom":"0", "pageSize":20,"xhPos":0,"queryMap":this.searchData};
+				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
                 this.listData = []
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
 					this.listData = res.rows
+					this.pageEnd = res.pageEnd
+					this.xhPos = res.xhPos
 				})
 			},
  
