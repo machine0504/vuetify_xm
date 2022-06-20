@@ -2213,7 +2213,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 									resolve( '1' )
 								}
-								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  && hddy.sjywmc.indexOf( '存量房' ) >= 0 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
 									resolve( '1' )
 								}
 								else {
@@ -2294,7 +2294,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 							resolve( '1' )
 						} 
-						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0) ) {
 							resolve( '1' )
 						} 
 						else {
@@ -3037,7 +3037,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		}
 	}
 	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1  ) {
+		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0 ) {
 			await DianZiQianZi( ywbh )
 			Vue.prototype.$loading.show( )
 		}
@@ -3152,7 +3152,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 										} ).catch( err => {
 											//这里添加删除电子签章接口
 											if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-												if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1   ) {
+												if (  ( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0)   ) {
 													Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
 												}
 											}
@@ -4048,7 +4048,7 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 						}
 					} )
 				} else if( window.baseConfig.versionType.indexOf( '邢台' ) != -1){
-                    if(ywdy&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
+                    if(ywdy&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1|| hddy.sjywmc.indexOf( '存量房' ) >= 0||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
 						Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 							ywbh: ywbha,
 							ywsfxyqz: '是'

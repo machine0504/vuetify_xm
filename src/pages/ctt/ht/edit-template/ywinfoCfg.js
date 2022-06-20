@@ -39,12 +39,16 @@ let jdrItems = [
     {name: '全称-签名', id: 'jdr#jdrqchqm'},
     {name: '法人', id: 'jdr#fr'},
     {name: '法人联系电话', id: 'jdr#frlxdh'},
+	{name: '国籍', id: 'jdr#jdrnation'},
+	{name: '年龄', id: 'jdr#jdrage'},
+	{name: '性别', id: 'jdr#jdrsex'},
     {name: '代理人', id: 'jdr#dlrmc'},
     {name: '代理人签名', id: 'jdr#dlrqm'},
     {name: '代理人联系电话', id: 'jdr#dlrlxdh'},
     {name: '代理人联系地址', id: 'jdr#dlrlxdz'},
     {name: '代理人证件号码', id: 'jdr#dlrzjhm'},
     {name: '代理人证件证件名称', id: 'jdr#dlrzjlb'},
+	{name: '代理人国籍', id: 'jdr#dlrnation'},
 ]
 let ydrItems = [
     {name: '全称', id: 'ydr#ydrqch'},
@@ -243,6 +247,7 @@ let xsxxItems = [
     {name: '项目核准名称', id: 'xsxx#xmhzmc'},
     {name: '前期物业公司', id: 'xsxx#qqwygs'},
     {name: '质量担保公司', id: 'xsxx#dbqymc'},
+	{name: '房屋序号', id: 'xsxx#hxh'},
 ]
 
 let ysxxItems = [
@@ -1257,8 +1262,8 @@ let translateBaseData = (data,htlx) => {
     }
 
        //不动产
-    let ydwResult = data.ydw || []
-    ydwResult = ydwResult[0] || {}
+	let ydwResult = data.ydw || []
+	ydwResult = ydwResult[0] || {}
 
 
     let jdwResult = {}

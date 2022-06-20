@@ -146,6 +146,7 @@ import {
     WD_KEY_MC_CONTENT,
     WD_KEY_LB_CONTENT,
     WD_KEY_LB_INPUT,
+	WD_VALUE_LY_YWINFO,
     keyValue2InputConfig,
     keyValue2CheckboxConfig,
     keyValue2SwitchConfig,
@@ -1039,6 +1040,15 @@ export default {
             let htInputIds = []
             if (htnrHtml) {
                 htInputIds = htnrHtml.match(/ht-input-\d+/g);
+				//对于合同中多套房屋第三条到第四条的逻辑特殊处理
+				if(this.ywInfo.h && this.ywInfo.h.length>1 && this.htlx.indexOf('HTMB-MMHT-QFFW-ZX') != -1){
+					let baseStr = htnrHtml.substring(htnrHtml.indexOf("商品房基本情况")+7,htnrHtml.indexOf("第四条"));
+					let basearr1 = baseStr.match(/\((.+?)\)/g);
+					for (let i=0;basearr1.length > i;i++){
+						let base_jq=basearr1[i].substring(basearr1[i].indexOf("('")+2,basearr1[i].indexOf("')"));
+						htInputIds.push(base_jq);
+					}
+				}
                 htInputIds = new Set(htInputIds)
             }
             console.log('htInputIds',htInputIds)
@@ -1091,7 +1101,7 @@ export default {
                             }
                         }
                         if (this.isSignInput(inputDomCfg)) {
-                            //console.log('inputDomCfg',inputDomCfg)
+                            console.log('inputDomCfg',inputDomCfg)
                             var classVal = inputDom.getAttribute("class");
                             classVal = classVal.concat(" text-link");
                             inputDom.setAttribute("class",classVal );
@@ -1227,6 +1237,7 @@ export default {
                             this.setInputDomInnerText(inputDom, text)
                             this.inputCfgInfo[inputId] = inputDomCfg
                             inputCfgInfoList[inputId]=inputDomCfg
+							
                         /*}else  if (!inputDomCfg.value && this.history && this.history.privateData && this.history.privateData[inputId]) {
                             let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
@@ -1243,9 +1254,8 @@ export default {
                             inputCfgInfoList[inputId]=inputDomCfg
                             */
                         } else {
-                            let domhtml=inputDom.innerHTML.replace(/【自由输入】/g,'')
-                                .replace(/【读取历史数据】/g,'').replace(/&nbsp;/g,'')
-                            if(domhtml&&domhtml!==''&&(!inputDomCfg.value||inputDomCfg.value==='')){
+                            let domhtml=inputDom.innerHTML.replace(/【自由输入】/g,'').replace(/【读取历史数据】/g,'').replace(/&nbsp;/g,'')
+							if(domhtml&&domhtml!==''&&(!inputDomCfg.value||inputDomCfg.value==='')){
                                 inputDomCfg.value=domhtml
                                 inputCfgInfoList[inputId]=inputDomCfg
                             }
@@ -1255,9 +1265,9 @@ export default {
                         if (onlyYwInfo) {
                             continue
                         }
-                        let domhtml=inputDom.innerHTML.replace(/【自由输入】/g,'')
-                            .replace(/【读取历史数据】/g,'').replace(/&nbsp;/g,'')
-                        if(domhtml&&domhtml!==''&&(!inputDomCfg.value||inputDomCfg.value==='')){
+						
+                        let domhtml=inputDom.innerHTML.replace(/【自由输入】/g,'').replace(/【读取历史数据】/g,'').replace(/&nbsp;/g,'')
+						if(domhtml&&domhtml!==''&&(!inputDomCfg.value||inputDomCfg.value==='')){
                             inputDomCfg.value=domhtml
                             inputCfgInfoList[inputId]=inputDomCfg
                         }
@@ -1737,7 +1747,6 @@ export default {
          * 合同展示页面初始化
          */
         async contractInitOnMounted() {
-
             //查业务以保存的信息
             let ywInfo = await queryContractDataByYwbh({
                 ywbh: this.ywbh,
@@ -1763,6 +1772,8 @@ export default {
 
             console.log('ywInfo', ywInfo)
             console.log('history', history)
+			
+
             //如果已经有保存信息，直接加载，否则查询模版信息后初始化
             if (ywInfo.htnr && (ywInfo.inputCfg || ywInfo.checkboxCfgInfo || ywInfo.switchCfgInfo)) {
                 console.log('已经保存过，不再初始化')
@@ -1784,10 +1795,22 @@ export default {
 
 
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
+				let apply_fwInfo1 = applyInfo;
                 console.log('baseData', applyInfo.ysxx)
                 this.wdlb = this.ywInfo.wdlb
                 applyInfo = ywInfoTranslate(this.htlx, applyInfo)
                 console.log(applyInfo)
+				
+				//多套房屋特殊处理
+				if(this.ywInfo.h && this.ywInfo.h.length>1 && this.htlx.indexOf('HTMB-MMHT-QFFW-ZX') != -1){
+					for (let key in apply_fwInfo1) {
+						if(key.indexOf('ydw_') !== -1){
+							let ydwResult = apply_fwInfo1[key] || []
+							applyInfo[key] = ydwResult[0] || {}
+						}
+					}
+				}
+				
                 this.ywInfo = {...this.ywInfo, ...applyInfo}
 
                 this.llywmc=this.ywInfo['hd']['llywmc']
@@ -1826,11 +1849,86 @@ export default {
                 resp.keyvalue = resp.keyvalue || []
 
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
-                console.log('baseData', applyInfo)
+                console.log('合同申请数据baseData', applyInfo)
 				
-                this.wdlb = resp.wdlb
-                applyInfo = ywInfoTranslate(this.htlx, applyInfo)
-                console.log(applyInfo)
+				let apply_fwInfo = applyInfo;
+             		
+			    //合同中多套房特殊处理
+				let baseStr = ''
+				let replaceStr =''
+				let replacehtnr =''
+				let sfMorehome = false
+				if(this.ywInfo.h && this.ywInfo.h.length>1 && this.htlx.indexOf('HTMB-MMHT-QFFW-ZX') != -1){
+					sfMorehome = true;
+					for (let k=0;resp.keyvalue.length >k;k++){
+						if(resp.keyvalue[k].keymc === WD_KEY_MC_CONTENT && resp.keyvalue[k].keylb=== WD_KEY_LB_CONTENT){
+							let htnr_str = resp.keyvalue[k].value;
+							baseStr = htnr_str.substring(htnr_str.indexOf("商品房基本情况")+7,htnr_str.indexOf("第四条"));
+							for(let i = 0; this.ywInfo.h.length > i; i++){
+								//replaceStr += baseStr.replace(/ht-input/g,'ht-input-'+this.ywInfo.h[i].hxh).replace(/】/g,'_'+this.ywInfo.h[i].hxh+'】');
+								replaceStr += baseStr.replace(/ht-input/g,'ht-input-'+this.ywInfo.h[i].hxh);
+							}
+							replacehtnr = htnr_str.replace(baseStr,replaceStr);
+							resp.keyvalue[k].value = replacehtnr;
+						}
+						
+					}	
+					for (let k=0;resp.keyvalue.length >k;k++){
+						if(resp.keyvalue[k].keylb === WD_KEY_LB_INPUT){
+							let basearr1 = baseStr.match(/\((.+?)\)/g);
+							let newarr1 = replaceStr.match(/\((.+?)\)/g);
+							for (let i=0;basearr1.length > i;i++){
+								let base_jq=basearr1[i].substring(basearr1[i].indexOf("('")+2,basearr1[i].indexOf("')"));
+								if(resp.keyvalue[k].keybm==base_jq){
+									for (let j=0;newarr1.length > j;j++){
+										let new_jq = newarr1[j].substring(newarr1[j].indexOf("('")+2,newarr1[j].indexOf("')"));
+										let orgin_str = resp.keyvalue[k].keybm.split("-").slice(2);
+										let new_str = new_jq.split("-").slice(3);
+										//截取户序号
+										let keymc_str = new_jq.substring(0,new_jq.lastIndexOf("-")).replace(/[^\d]/g,"");
+										let final_str = resp.keyvalue[k].keymc.replace(/#/g,'_'+keymc_str+'#');
+										if(orgin_str.toString()===new_str.toString()){
+											console.log('final_str2222',final_str);
+											let vote = {};
+											vote.keybm = new_jq;
+											vote.keylb = resp.keyvalue[k].keylb;
+											if(resp.keyvalue[k].valuely === WD_VALUE_LY_YWINFO){//设置申请项
+												vote.keymc = final_str;
+												vote.value = final_str;
+											}else{//'自由输入'和'历史信息'
+												vote.keymc = new_jq;
+												vote.value = "";
+											}
+											vote.valuelb = resp.keyvalue[k].valuelb;
+											//vote.valuely = resp.keyvalue[k].valuely+'_'+keymc_str;
+											vote.valuely = resp.keyvalue[k].valuely;
+											vote.xh = [j]+1;
+											resp.keyvalue.push(vote);	
+										}	
+									}
+								}
+							}
+						}
+					}
+				}
+				console.log('合同申请数据resp.keyvalue', resp.keyvalue)
+				
+				this.wdlb = resp.wdlb
+				applyInfo = ywInfoTranslate(this.htlx, applyInfo)
+				console.log('转换后==合同申请数据baseData',applyInfo)
+				
+				if(sfMorehome){//多套房屋特殊处理
+					for (let key in apply_fwInfo) {
+						if(key.indexOf('ydw_') !== -1){
+							let ydwResult = apply_fwInfo[key] || []
+							applyInfo[key] = ydwResult[0] || {}
+							console.log('applyInfo.key', applyInfo)
+						}
+					}
+				}
+				
+				console.log('增加ydw节点==合同申请数据baseData',applyInfo)
+
                 this.ywInfo = {...this.ywInfo, ...applyInfo}
 
                 let editContentHtml = ''
@@ -1863,6 +1961,8 @@ export default {
 					console.log(1111111111111);
 					// this.checkboxClickEventHandler('ht-checkbox-1')
 				}
+				
+
                 //加载已有的内容
                 this.inputCfgInfo = editInputCfg
                 this.checkboxCfgInfo = editCheckboxCfg
