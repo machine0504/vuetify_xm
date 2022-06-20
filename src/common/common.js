@@ -2636,6 +2636,13 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//组装数据
 			modulesData.ywxh = ywxh;
 			modulesData.ywbh = ywbh;
+			if (hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1) {
+				modulesData.jd_f.zhlist.forEach(zh=>{
+					zh.hlist.forEach(h=>{
+						h.cjjg = modulesData.yd_ql.syq[ 0 ].cjjg;
+					})
+				})
+			}
 			if ( modulesData.jd_ql && modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1) {
 				modulesData.jd_ql.syq.forEach( val => {
 					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].cjjg:'');

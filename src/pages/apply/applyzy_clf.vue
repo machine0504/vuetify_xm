@@ -556,6 +556,9 @@ export default {
 							if(this.$bit.isJDFn(indexModulesData,this.ywdy.hddy)=='是'){
 								indexModulesData = await this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
 							}
+							if (this.$bit.isYDFn(indexModulesData, this.ywdy.hddy) == '是') {
+							  indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
+							}
 						}else{
 							//添加代理人
 							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
