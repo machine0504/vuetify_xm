@@ -205,48 +205,70 @@ export default {
         }])
       }else{
         //盐城-(开发企业-银行)单位读取钥匙盘
-        if (
-          window.baseConfig.versionType.indexOf("盐城") !== -1 &&
-          ((JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "开发企业"&&this.hddy&&this.hddy.llywmc.indexOf('商品期房转移')!=-1)||(JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "银行"))
-        ) {
-          //先判断是否已经做过选择，做过选择则不弹出提示是否启用电子签章
-          this.$http.post('/jgdzqz/hqywqzzt',{
-            ywbh:this.ywbh
-          }).then(res=>{
-            //存在则不再弹窗
-            if(res.ywsfxyqz&&res.ywsfyjqz){
+        if (window.baseConfig.versionType.indexOf("盐城") !== -1) {
+          if(JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "银行"||JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "开发企业"){
+            this.$api.getAdi('dsj-dzyq-qzpop',{
+                ywbh:this.ywbh
+            }).then(res=>{
+            //先判断是否已经做过选择，做过选择则不弹出提示是否启用电子签章
+                // this.$http.post('/jgdzqz/hqywqzzt',{
+                //   ywbh:this.ywbh
+                // }).then(res=>{
+                  //存在则不再弹窗
+                  if(res.isDW){
+                    this.src = this.$refs.canvasF.toDataURL("image/png");
+                    this.closeFn(null, this.src);
+                  }else{
+                    this.$confirm('是否启用电子签章?',[
+                      {
+                        text:'否',
+                        onPress:()=>{
+                          //调用张永胜记录是否签章状态-8.24
+                          this.$http.post('/jgdzqz/bcywsfxyqz',{
+                            ywbh:this.ywbh,
+                            ywsfxyqz:'否',
+                            type:'dw'
+                          }).then(res1=>{
+                            this.src = this.$refs.canvasF.toDataURL("image/png");
+                            this.closeFn(null, this.src);
+                          })
+                        }
+                      },
+                      {
+                        text:'是',
+                        onPress:async ()=>{
+                          this.$http.post('/jgdzqz/bcywsfxyqz',{
+                            ywbh:this.ywbh,
+                            ywsfxyqz:'是',
+                            type:'dw'
+                          }).then(res1=>{
+                            this.src = this.$refs.canvasF.toDataURL("image/png");
+                            this.closeFn(null, this.src);
+                          })
+                        }
+                      }
+                    ])
+                  }
+                // })
+            })
+          }else{
+            this.$api.getAdi('dsj-dzyq-sfqydzqz',{ 
+              ywbh:this.ywbh
+            } ).then(res=>{
+              console.log(Number(res.sfqydzqz))
+              if(!Number(res.sfqydzqz)){
+            //调用张永胜记录是否签章状态-8.24
+                this.$http.post('/jgdzqz/bcywsfxyqz',{
+                  ywbh:this.ywbh,
+                  ywsfxyqz:'是',
+                  type:'gr'
+                }).then(res1=>{
                   this.src = this.$refs.canvasF.toDataURL("image/png");
                   this.closeFn(null, this.src);
-            }else{
-              this.$confirm('是否启用电子签章?',[
-                {
-                  text:'否',
-                  onPress:()=>{
-                    //调用张永胜记录是否签章状态-8.24
-                    this.$http.post('/jgdzqz/bcywsfxyqz',{
-                      ywbh:this.ywbh,
-                      ywsfxyqz:'否'
-                    }).then(res1=>{
-                      this.src = this.$refs.canvasF.toDataURL("image/png");
-                      this.closeFn(null, this.src);
-                    })
-                  }
-                },
-                {
-                  text:'是',
-                  onPress:async ()=>{
-                    this.$http.post('/jgdzqz/bcywsfxyqz',{
-                      ywbh:this.ywbh,
-                      ywsfxyqz:'是'
-                    }).then(res1=>{
-                      this.src = this.$refs.canvasF.toDataURL("image/png");
-                      this.closeFn(null, this.src);
-                    })
-                  }
-                }
-              ])
-            }
-          })
+                })
+              }
+            })
+          }
         }else if( window.baseConfig.versionType.indexOf("铜陵") !== -1&&window.baseConfig.lb=='II测试服务器'){
             this.$http.post('/jgdzqz/hqywqzzt',{
             ywbh:this.ywbh
