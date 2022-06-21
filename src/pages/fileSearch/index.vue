@@ -4,7 +4,7 @@
       <bit-select noDefault label="查档类别" v-model="classification" :items="classificationArr" :disabled="disabled" itemValue="dicvalue" itemText="dickey"></bit-select>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" @click="dia.text = !dia.text">
-      <bit-select noDefault label="查档范围" v-model="range" :items="rangeArr" :disabled="disabled" itemValue="dicvalue" itemText="dickey"></bit-select>
+      <bit-select noDefault label="查档范围" readonly v-model="range" :disabled="disabled" :items="$CT.xzqhItem" item-text="dickey" item-value="dicvalue"></bit-select>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <bit-input label="权利人名称" v-model="qlrmc" disabled></bit-input>
@@ -51,6 +51,7 @@
         返回
       </v-btn>
     </v-col>
+    <bit-res-xzqh :ifEdit="!disabled" @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
   </v-row>
 </template>
 <script>
@@ -72,8 +73,11 @@ export default {
       classification: '',
       classificationArr: JSON.parse(this.$bit.storage.getItem('tempSelectList')).wyd_cdzm,
       gr: '',
+      dia: {
+        text: false
+      },
       range: '',
-      rangeArr: [],
+      // rangeArr: [],
       cqzh: '',
       qlrmc: '',
       zjhm: '',
@@ -96,7 +100,7 @@ export default {
     }
   },
   async mounted() {
-    this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '延安市')[0].qxList
+    // this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '延安市')[0].qxList
     await this.getCurrentDate()
     console.log(this.$route.query.ywbh)
     if (this.$route.query.ywbh) {
