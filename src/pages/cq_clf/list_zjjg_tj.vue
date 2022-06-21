@@ -2,10 +2,23 @@
 	<div class='yewu-box'>
         <div class="search-area"  ref="searchRef">
             <v-row>
+               
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwxh" v-model="searchInfo.sjywmc" ></bit-select>
+                    <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwxh" v-model="searchInfo.dwqc" ></bit-select>
                 </v-col>
-                
+                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select auto-grow label="监管区域" :noDefault='true' :items="xzqharr" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
+                </v-col> -->
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-date label="开始时间" auto-grow v-model="searchInfo.kssj" :today="false"></bit-date>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-date label="结束时间" auto-grow v-model="searchInfo.jssj" :today="false"></bit-date>
+                </v-col>
+                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select auto-grow label="监管类型" :noDefault='true' :items="jglx" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
+                </v-col> -->
+              
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                     <v-btn @click='searchFn'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
@@ -15,22 +28,23 @@
         <div class='table-div'  ref='resultRef'>
             <el-table
                 :data="listData"
+                show-summary
                 style="width: 100%">
-                <el-table-column prop="date" align='center' label="户数" ></el-table-column>
-                <el-table-column prop="date" align='center' label="入金" >
-                    <el-table-column prop="date" align='center' label="收款" ></el-table-column>
+                <el-table-column prop="ywbh" align='center' label="协议号" ></el-table-column>
+                <el-table-column  align='center' label="入金" >
+                    <el-table-column prop="bcjyje" align='center' label="收款" ></el-table-column>
                     <el-table-column prop="date" align='center' label="利息" ></el-table-column>
                 </el-table-column>
                  <el-table-column prop="date" align='center' label="出金" >
-                    <el-table-column prop="date" align='center' label="出款" ></el-table-column>
-                    <el-table-column prop="date" align='center' label="退款" ></el-table-column>
-                    <el-table-column prop="date" align='center' label="利息" ></el-table-column>
+                    <el-table-column prop="zcje" align='center' label="出款" ></el-table-column>
+                    <el-table-column prop="tkje" align='center' label="退款" ></el-table-column>
+                    <el-table-column prop="yklx" align='center' label="利息" ></el-table-column>
                 </el-table-column>
-                <el-table-column prop="date" align='center' label="面积" ></el-table-column>
+                <el-table-column prop="fwmj" align='center' label="面积(㎡)" ></el-table-column>
             </el-table>
         </div>
         
-        <div class="text-center pt-2"  v-if='isPC'>
+        <div class="text-center pt-2" >
             <v-pagination @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
         </div>
 
@@ -50,19 +64,20 @@
 			ywbh: "",
 			zt: 0,
 			listData: [],
-		
+		    allData:[],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             resultRefH:0,
             xzqharr:[],
             pageInfo:{
                 currPageNo : 1,
-				pageSize : 10,
             },
             searchInfo:{},
             jgyhData:[],
             page: 1,
             pageCount: 0,
-            
+            dates:[],
+            jglx:[{dickey:'全款',dicvalue:'全款'},{dickey:'首付款',dicvalue:'首付款'},{dickey:'首付款+按揭款',dicvalue:'首付款+按揭款'}],
+            jgzt:[{dickey:'监管中',dicvalue:'监管中'},{dickey:'监管完成',dicvalue:'监管完成'},{dickey:'监管解除',dicvalue:'监管解除'}],
             }
 		},
 		async created() {
@@ -76,26 +91,36 @@
 		    this.searchFndata()
 		},
         mounted(){
-            
             this.$refs.resultRef.style.height = `calc(100% - ${250}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
-           
         },
        
 		
 		methods: {
             searchFndata(){
+                this.pageInfo.currPageNo = 1
                 let pagesearch = {
                     kssj:'2000-01-01',
                     jssj:'2022-06-20'
                 }
                 this.$http.post('/clfzjjg/getClfzjjgData',{...pagesearch}).then(res=>{
+                    this.allData = res.mx
+                    this.pageCount =Math.ceil( this.allData.length/10)
+                    this.paginationFn()
                     
                 })
             },
-            searchFn(){},
+            searchFn(){
+                this.pageInfo.currPageNo = 1
+                this.$http.post('/clfzjjg/getClfzjjgData',{...this.searchInfo}).then(res=>{
+                    this.allData = res.mx
+                    this.pageCount =Math.ceil( this.allData.length/10)
+                    this.paginationFn()
+                    
+                })
+            },
             paginationFn(){
-
+                this.listData = this.allData.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10)
             },
         }
 }

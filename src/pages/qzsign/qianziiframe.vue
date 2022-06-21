@@ -325,7 +325,8 @@ export default {
 								this.$message.success("人脸识别成功");
 								this.isLoad = false
 							} 
-						}).catch(async ()=>{
+						}).catch(async (e)=>{
+							alert(e)
 							this.isLoad = false
 							this.fileBox = true
 						})
