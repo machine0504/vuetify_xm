@@ -349,6 +349,12 @@ export default [
 	
 	},
 	{
+		path: '/list_zjjg_tj',
+		name: 'list_zjjg_tj',
+		component: ( ) => import( '@/pages/cq_clf/list_zjjg_tj.vue' ),
+	
+	},
+	{
 		path: '/list_clf_zjfb',
 		name: 'list_clf_zjfb',
 		component: ( ) => import( '@/pages/cq_clf/list_clf_zjfb.vue' ),
