@@ -540,7 +540,7 @@ export let saveInfo = (data,listdata)=>{
         
     })
     //2022年06月21 保证项目不重复
-    data.jd_g.tdcrhth= data.jd_g.tdhtgphtbh 
+    data.jd_f.tdcrhth= data.jd_f.tdhtgphtbh 
 }
 
 //校验间隔工作方法需每年导入一次 国家放假补假安排

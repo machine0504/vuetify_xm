@@ -320,13 +320,14 @@ export default {
 						window.bitPlugins.bitKyc({
 							grqch: this.grInfo.grqch, //姓名
 							zjhm:  this.grInfo.zjhm, //身份证号
+							options:{sycj:'mdm'}
+						
 						}).then(res=>{
 							if (res.msg == "活体核验成功") {
 								this.$message.success("人脸识别成功");
 								this.isLoad = false
 							} 
 						}).catch(async (e)=>{
-							alert(e)
 							this.isLoad = false
 							this.fileBox = true
 						})
