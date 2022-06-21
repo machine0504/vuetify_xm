@@ -165,6 +165,7 @@
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="sellerRulers"
 											:loading='!loading_seller'
+											readonly
 											color="success"
 										></bit-input>
 									</v-col>
@@ -770,16 +771,21 @@ export default {
 			}
 		},
 		jgpd2(){
-			if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
-				this.$confirm('监管金额不能大于成交价格!',[
-					{
-						text:'知道了',
-						onPress:()=>{
-							this.datainfo.zjjg.jgxx.cjjg=''
+			try{
+				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
+					this.$confirm('监管金额不能大于成交价格!',[
+						{
+							text:'知道了',
+							onPress:()=>{
+								this.datainfo.zjjg.jgxx.cjjg=''
+							}
 						}
-					}
-				])
+					])
+				}
+			}catch(e){
+				
 			}
+			
 			
 			if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sscjjg)){
 				this.$confirm('变更监管金额不能小于买卖业务监管金额!',[

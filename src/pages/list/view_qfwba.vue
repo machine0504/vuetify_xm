@@ -3,16 +3,14 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-					<bit-input class="search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
-						<template v-slot:bitappend>
-							<template>
-								<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchDataFn">
-									<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-									搜索
-								</v-btn>
-							</template>
-						</template>
-					</bit-input>
+					<template>
+						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="姓名" placeholder="请输入姓名"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="身份证号码" placeholder="请输入身份证号码"></bit-input>
+						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchDataFn">
+							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</template>
                 </div>    
             </div>
         </div>
@@ -51,10 +49,14 @@
 		data(){
             return {
 			versionType:window.baseConfig.versionType,
-		
 			ywbh: "",
 			pageFrom: 0,
-			
+			pageEnd:0,
+			searchData:{
+				grqch:'',
+				zjhm:''
+			},
+			xhPos:0,
 			listData: [],
             formRules,
 	        resultRefH:0,
@@ -65,20 +67,6 @@
 				pageSize : 20,
             },
             queryMap:{},
-           searchData:{
-           	jyywzmzshm:'',
-           	xmmc:'',
-           	lh:'',
-           	hh:'',
-           	jzmj:'',
-           	ghyt:'',
-           	kfdwmc:'',
-           	gfr:'',
-           	gfrzjhm:'',
-           	jyfqsj2:'',
-           	cjsj:'',
-           	hdmc:''
-           },
             listLoad:false,
             showLIstMore:false,
            
@@ -89,8 +77,10 @@
 				this.listData.forEach(item=>{
 					if(item.hdmc=='归档' && item.zt==1 ){
 						item.htzt='已备案';
+						item.htbasj = item.wcsj;
 					}else{
 						item.htzt='进行中';
+						item.htbasj ='';
 					}
 				})
 			}
@@ -107,7 +97,10 @@
 		methods: {
             searchFndata(){
 				this.headers=[
+					{ text: '序号', align: 'center', value: 'xh' },
 					{ text: '网签合同号', align: 'center', value: 'jyywzmzshm' },
+					{ text: '坐落', align: 'center', value: 'zl' },
+					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
 					{ text: '项目名称', align: 'center', value: 'xmmc' },
 					{ text: '楼栋号', align: 'center', value: 'lh' },
 					{ text: '房号', align: 'center', value: 'hh' },
@@ -132,6 +125,7 @@
 				this.pageFrom
                 this.searchFn()
             },
+	
             //搜索时点击的方法
 
             searchDataFn(){
@@ -140,6 +134,8 @@
                     currPageNo : 1,
 				    pageSize : 20,
                 }
+				this.pageFrom = 0,
+				this.pageEnd = 0,
                 this.searchFn()
             },
             //滚动时列表查询
@@ -153,7 +149,7 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-					let postData = {"pageFrom":"0", "pageSize":20,"queryMap":this.searchData};
+					let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
 					let url = '/bms/search/pageQueryMmhttj'
 					this.$http.post(url,postData).then(res=>{
 						this.$loading.hide()
@@ -168,15 +164,19 @@
 						}else{
 							this.listData = [...this.listData,...res.rows]
 						}
+						this.pageEnd = res.pageEnd
+						this.xhPos = res.xhPos
 					})
                 }
             },
             //初始化
 			async searchFn(){
-				let postData = {"pageFrom":"0", "pageSize":20,"queryMap":this.searchData};
+				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
                 this.listData = []
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
 					this.listData = res.rows
+					this.pageEnd = res.pageEnd
+					this.xhPos = res.xhPos
 				})
 			},
  
