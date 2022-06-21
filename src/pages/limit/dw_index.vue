@@ -161,7 +161,7 @@ export default {
             '|' +
             value.ywdyxh +
             '|' +
-            value.llywmc +
+            value.sjywmc +
             '|' +
             value.xtmc
         })

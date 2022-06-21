@@ -176,9 +176,9 @@ export default {
     }
   },
   created() {
-    // this.$http.get(`/limit/info?ywbh=2022062100005`).then(res=>{
-    //   console.log(res)
-    // })
+    this.$http.get(`/limit/info?ywbh=2022062100016`).then(res=>{
+      console.log(res)
+    })
   },
   computed: {
     filter() {

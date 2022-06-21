@@ -263,9 +263,18 @@ export default {
                   ywsfxyqz:'是',
                   type:'gr'
                 }).then(res1=>{
+                  this.$http.post("/jgdzqz/tlbcdzqzQyKey", {
+                      tyshxydm: JSON.parse(localStorage.getItem('_userinfo')).zjhm,
+                      ywbh: this.ywbh,
+                      certinfo: JSON.parse(localStorage.getItem('_userinfo')).zjhm,
+                    }).then(res2=>{
+                      this.src = this.$refs.canvasF.toDataURL("image/png");
+                      this.closeFn(null, this.src);
+                    })
+                })
+              }else{
                   this.src = this.$refs.canvasF.toDataURL("image/png");
                   this.closeFn(null, this.src);
-                })
               }
             })
           }
