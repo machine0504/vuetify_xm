@@ -2640,7 +2640,9 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 				modulesData.yd_f.zhlist.forEach(zh=>{
 					if(zh.hlist&&zh.hlist.length>0){
 						zh.hlist.forEach(h=>{
-							h.cjjg = modulesData.yd_ql.syq[ 0 ].cjjg;
+							if(modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq.length>0){
+								h.cjjg = modulesData.yd_ql.syq[ 0 ].cjjg;
+							}	
 						})
 					}
 				})
