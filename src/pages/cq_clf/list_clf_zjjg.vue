@@ -121,7 +121,7 @@
                     
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
-                    <!-- <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >我要变更</v-btn> -->
+                    <v-btn v-if="zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >监管变更</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  @click="liushui(item)" :disabled="item.hdmc=='申请'"    color="primary" >银行流水</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" :disabled="item.hdmc=='申请'" @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
                     
@@ -449,12 +449,12 @@
             //申请变更业务
             async biangeng(item){
 				this.$loading.show()
-                let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
-                if(!validate.isPass){
-                    this.$loading.hide()
-                    this.$message.error(validate.mesg)
-                    return false
-                }
+                // let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
+                // if(!validate.isPass){
+                //     this.$loading.hide()
+                //     this.$message.error(validate.mesg)
+                //     return false
+                // }
                 let data =  await this.$api.queryDetailData({ ywbh: item.ywbh })
                 let ywdata = {
                     hd:{}
@@ -475,10 +475,26 @@
                 }catch(e){
 
                 }
+                 try{
+                    ywdata.hd.clfzjjgYhkhJdZjhm =data.hd.clfzjjgYhkhJdZjhm
+                    ywdata.hd.clfzjjgYhkhYdZjhm =data.hd.clfzjjgYhkhYdZjhm 
+                    ywdata.hd.clfzjjgYhkhJdLianHangHao = data.hd.clfzjjgYhkhJdLianHangHao
+                    ywdata.hd.clfzjjgYhkhYdLianHangHao = data.hd.clfzjjgYhkhYdLianHangHao
+
+                    ywdata.hd.clfzjjgYhkhYdHm =data.hd.clfzjjgYhkhYdHm 
+                    ywdata.hd.clfzjjgYhkhYdYhmc = data.hd.clfzjjgYhkhYdYhmc 
+                    ywdata.hd.clfzjjgYhkhYdYhkh = data.hd.clfzjjgYhkhYdYhkh 
+
+                    ywdata.hd.clfzjjgYhkhJdHm = data.hd.clfzjjgYhkhJdHm ,
+                    ywdata.hd.clfzjjgYhkhJdYhmc = data.hd.clfzjjgYhkhJdYhmc 
+                    ywdata.hd.clfzjjgYhkhJdYhkh = data.hd.clfzjjgYhkhJdYhkh 
+                }catch{
+
+                }
                 ywdata.zjr =  data.zjr
                 this.$api.saveData(ywdata).then(res=>{
                     this.$loading.show()
-                    this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                    // this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                     this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'80250'});
                 })
             },

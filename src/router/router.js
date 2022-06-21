@@ -50,11 +50,11 @@ const xzqhVersion = '20211214-001';
 router.beforeEach(async (to, from, next) => {
 	let storageZdVersion = storage.getItem('zdVersion') ? storage.getItem('zdVersion') : '';
 	let storageXzqhVersion = storage.getItem('xzqhVersion') ? storage.getItem('xzqhVersion') : '';
-	//2022-6-16 渝快办单点登录一体化
-	if (window.baseConfig.versionType.indexOf('重庆') != -1 && to.path.indexOf('index') != -1&&to.fullPath.indexOf('accessLink')!=-1) {
-		console.log('asf12131asfasf')
-		next()
-	}
+	// //2022-6-16 渝快办单点登录一体化
+	// if (window.baseConfig.versionType.indexOf('重庆') != -1 && to.path.indexOf('index') != -1&&to.fullPath.indexOf('accessLink')!=-1) {
+	// 	console.log('asf12131asfasf')
+	// 	next()
+	// }
 	//sm2 公钥获取 只有重庆
 	if (!sessionStorage.getItem('sm2Pubkey') && window.baseConfig.versionType.indexOf('重庆') != -1) {
 		await Vue.prototype.$http.post('/sys/login/getSm2PublicKey', {}, { errorHandle: false }).then(async res => {

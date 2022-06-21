@@ -2213,7 +2213,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 									resolve( '1' )
 								}
-								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  && hddy.sjywmc.indexOf( '存量房' ) >= 0 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
 									resolve( '1' )
 								}
 								else {
@@ -2294,7 +2294,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 							resolve( '1' )
 						} 
-						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 && hddy.sjywmc.indexOf( '期房买卖' ) >= 0 ) {
+						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0) ) {
 							resolve( '1' )
 						} 
 						else {
@@ -2636,6 +2636,17 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//组装数据
 			modulesData.ywxh = ywxh;
 			modulesData.ywbh = ywbh;
+			if (hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1&&modulesData.yd_f&&modulesData.yd_f.zhlist&&modulesData.yd_f.zhlist.length>0) {
+				modulesData.yd_f.zhlist.forEach(zh=>{
+					if(zh.hlist&&zh.hlist.length>0){
+						zh.hlist.forEach(h=>{
+							if(modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq.length>0){
+								h.cjjg = modulesData.yd_ql.syq[ 0 ].cjjg;
+							}	
+						})
+					}
+				})
+			}
 			if ( modulesData.jd_ql && modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1) {
 				modulesData.jd_ql.syq.forEach( val => {
 					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].cjjg:'');
@@ -3030,7 +3041,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		}
 	}
 	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1  ) {
+		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0 ) {
 			await DianZiQianZi( ywbh )
 			Vue.prototype.$loading.show( )
 		}
@@ -3145,7 +3156,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 										} ).catch( err => {
 											//这里添加删除电子签章接口
 											if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-												if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1   ) {
+												if (  ( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0)   ) {
 													Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
 												}
 											}
@@ -4041,7 +4052,7 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 						}
 					} )
 				} else if( window.baseConfig.versionType.indexOf( '邢台' ) != -1){
-                    if(ywdy&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
+                    if(ywdy&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1|| hddy.sjywmc.indexOf( '存量房' ) >= 0||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
 						Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 							ywbh: ywbha,
 							ywsfxyqz: '是'

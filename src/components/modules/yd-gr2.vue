@@ -5,7 +5,7 @@
 			<v-form ref="form_yd_gr2" lazy-validation>
 				<div class="bit-title" v-if="!notitle">
 					<bit-title :title="title">
-						<template slot="btn" v-if="canEdit() && isStaff == '是'&&ywdy.hddy.sjywmc.indexOf('注销') == -1">
+						<template slot="btn" v-if="canEdit({},'dlr') && isStaff == '是'">
 							<v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 						</template>
 					</bit-title>
@@ -17,7 +17,7 @@
 					<template v-for="(gr, index) in data.yd_gr">
 						<div class="modules-content" v-if="gr.qllb == ywdy.hddy.hdczqllb&&gr.grlb.indexOf('债务人')==-1" :key="'index_yd_gr' + index">
 							<v-card outlined>
-								<div class="tool-btn-div" v-if="canEdit() && isStaff == '是'&&ywdy.hddy.sjywmc.indexOf('注销') == -1">
+								<div class="tool-btn-div" v-if="canEdit({},'dlr') && isStaff == '是'">
 									<template v-if="gr.grlb.indexOf('代理') != -1&&externalDevices">
 										<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 									</template>
@@ -149,7 +149,7 @@
 						<template v-for="(gr,index) in data.zjr">
 							<div class="modules-content" v-if="gr.zjrlb==='已登代理人'" :key="'index_yd_dlr' + index">
 								<v-card outlined>
-									<div class="tool-btn-div" v-if="canEdit() && isStaff == '是'">
+									<div class="tool-btn-div" v-if="canEdit({},'dlr') && isStaff == '是'">
 										<template v-if="externalDevices">
 											<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 										</template>
@@ -798,7 +798,7 @@ export default {
 			if(this.data.hd.type=='revoke'){
 				return false;
 			} else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
-				if(zd&&(zd=='lxdh'||zd=='wxno')){
+				if(zd&&(zd=='lxdh'||zd=='wxno'||zd=='dlr')){
 					if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 					  return true;
 					} else {

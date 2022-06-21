@@ -356,6 +356,9 @@ export default {
 			return new Promise((reslove,reject)=>{
                 this.$api.queryDetailData({ ywbh: this.ywbh }).then(res=>{
                     this.modulesData = res
+                    this.modulesData.jd_gr = this.modulesData.jd_gr.filter(gr=>{
+                        return gr.qllb == '所有权'
+                    })
                     this.modulesData.jd_gr.forEach(jd=>{
                         if(jd.qllb=='所有权'){
                             if(jd.grqch==this.grInfo.grqch&&jd.zjhm==this.grInfo.zjhm){

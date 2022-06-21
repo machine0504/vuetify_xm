@@ -642,7 +642,61 @@ export default {
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					//注销
 					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-						if(this.confirmData.isFQR=='是'){
+						if(this.confirmData.isFQR=='是'&&this.confirmData.isStaff=='是'){
+							if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){
+                                this.btnType = {
+									tip: `请确认以上信息,如实无误!`,
+									btns:[
+										{
+											str: `提交管理部门审核`,
+											color: '#FF9652',
+											fn: async () => {
+												await this.$loading.show();
+												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+													await this.$loading.hide();
+													await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+														await this.$bit.router.replace('/list_lsjl');
+													}}])
+												})
+											}
+										}
+									]
+								}
+							}else{
+								this.btnType = {
+									tip: `请确认以上信息,如实无误!`,
+									btns:[
+										{
+											str: `分享二维码给${this.configName.ydStr}`,
+											color: '#FF9652',
+											fn: async () => {
+												await this.$loading.show();
+												await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+													await this.$loading.hide();
+													this.$bit.shareCodeFn(shareConfig3, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+												}).catch(async err=>{
+													await this.$loading.hide();
+												})
+											}
+										},
+										{
+												str: `分享二维码给${this.configName.jdStr}`,
+												color: '#FF9652',
+												fn: async () => {
+													await this.$loading.show();
+													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+														await this.$loading.hide();
+														this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+													}).catch(async err=>{
+														await this.$loading.hide();
+													})
+												}
+											}
+									]
+								}
+							}
+						}
+						else if(this.confirmData.isFQR=='是'){
 							if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){
 								console.log('0-0-0')
 								this.btnType = {
@@ -718,7 +772,7 @@ export default {
 															if(this.formValidateFn()){
 																this.saveHtcol();//保存合同字段
 																//pc下签字
-																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -753,7 +807,7 @@ export default {
 															if(this.formValidateFn()){
 																this.saveHtcol();//保存合同字段
 																//pc下签字
-																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -834,7 +888,7 @@ export default {
 															if(this.formValidateFn()){
 																this.saveHtcol();//保存合同字段
 																//pc下签字
-																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -869,7 +923,7 @@ export default {
 															if(this.formValidateFn()){
 																this.saveHtcol();//保存合同字段
 																//pc下签字
-																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -916,7 +970,7 @@ export default {
 												if(this.formValidateFn()){
 													this.saveHtcol();//保存合同字段
 													//pc下签字
-													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
@@ -942,7 +996,7 @@ export default {
 												if(this.formValidateFn()){
 													this.saveHtcol();//保存合同字段
 													//pc下签字
-													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
@@ -983,7 +1037,7 @@ export default {
 												if(this.formValidateFn()){
 													this.saveHtcol();//保存合同字段
 													//pc下签字
-													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
@@ -1008,7 +1062,7 @@ export default {
 												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 													this.saveHtcol();//保存合同字段
 													//pc下签字
-													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
@@ -1090,7 +1144,7 @@ export default {
 												fn: async () => {
 													if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
 														//pc下签字
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 															this.qianZiScan=true
 															this.signType=1
 														}
@@ -1157,7 +1211,7 @@ export default {
 													if(this.formValidateFn()){
 														this.saveHtcol();//保存合同字段
 														//pc下签字
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																this.qianZiScan=true
 																this.signType=0
@@ -1205,7 +1259,7 @@ export default {
 													if(this.formValidateFn()){
 														this.saveHtcol();//保存合同字段
 														//pc下签字
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																this.qianZiScan=true
 																this.signType=0
@@ -1311,7 +1365,7 @@ export default {
 															if(this.formValidateFn()){
 																this.saveHtcol();//保存合同字段
 																//pc下签字
-																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -1346,7 +1400,7 @@ export default {
 															if(this.formValidateFn()){
 																this.saveHtcol();//保存合同字段
 																//pc下签字
-																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -1427,7 +1481,7 @@ export default {
 															if(this.formValidateFn()){
 																this.saveHtcol();//保存合同字段
 																//pc下签字
-																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -1462,7 +1516,7 @@ export default {
 															if(this.formValidateFn()){
 																this.saveHtcol();//保存合同字段
 																//pc下签字
-																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+																if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		this.qianZiScan=true
 																		this.signType=0
@@ -1528,7 +1582,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
 													if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 																this.qianZiScan=true
 																this.signType=1
 														}
@@ -1578,7 +1632,7 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											if(this.formValidateFn()){
-												if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+												if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
@@ -1643,7 +1697,7 @@ export default {
 										color: '#FF9652',
 										fn: async () => {
 											if(this.formValidateFn()){
-												if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+												if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															this.qianZiScan=true
 															this.signType=0
@@ -1705,7 +1759,7 @@ export default {
 											color: '#FF9652',
 											fn: async () => {
 												if(this.formValidateFn()&&this.$bit.dataValidateFn(this.modulesData,this.ywdy.hddy)){
-													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+													if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 														this.qianZiScan=true
 														this.signType=1
 													}
@@ -1768,7 +1822,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
 													if(this.formValidateFn()){
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0
@@ -1815,7 +1869,7 @@ export default {
 												color: '#FF9652',
 												fn: async () => {
 													if(this.formValidateFn()){
-												  		if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1){
+												  		if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	this.qianZiScan=true
 																	this.signType=0

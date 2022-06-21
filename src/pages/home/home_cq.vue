@@ -159,37 +159,6 @@ export default {
       this.topBannerImg = require('../../assets/cq/home_mobile.svg')
     }
     this.$emit('dqbotval', 0)
-    //2022-6-16 愉快办单点登录一体化
-    if (this.$route.query.accessLink) {
-      await axios.get('v1/user/silent/login', { headers: { 'accessLink': this.$route.query.accessLink } }).then( async res => {
-        let deviceNo = localStorage.getItem('deviceNo');
-        let deviceType = localStorage.getItem('deviceType');
-        await this.$bit.storage.clear();
-        await this.$bit.session.clear();
-        await this.$bit.storage.setItem('deviceNo', deviceNo);
-        await this.$bit.storage.setItem('deviceType', deviceType);
-        await this.$bit.storage.setItem('isLogin', true);
-        await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
-        let isLogin = Boolean(localStorage['isLogin']);
-        this.$store.commit('isLogin', isLogin);
-        this.$store.commit('isToken', JSON.parse(res).token);
-        //依据本地配置参数，跳转不同首页
-        //登陆之后 有目标路由就跳往目标路由
-        //获取用户信息
-        this.$loading.show()
-        await this.$api.getGrInfo().then(async res => {
-          //存到vuex
-          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-          await this.$store.commit('userInfo/set', res);
-          if (this.$route.query._id) {
-            this.userid = res.userid;
-            this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
-          } else {
-            this.$router.replace('/index');
-          }
-        });
-      })
-    }
     //判断是否登录没有登录跳往登录页
     if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
       await this.$loading.show()

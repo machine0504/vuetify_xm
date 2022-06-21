@@ -205,7 +205,7 @@
 					<span>资金监管</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
-                     <zjjg_clf :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
+                     <zjjg_clf :sscjjg='sszjjgjg' :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
                 </v-tab-item>
 
               
@@ -450,7 +450,11 @@ export default {
             xiangguan:[],
 
             tuikuandata:{},
-            maimaidata:{}
+            maimaidata:{},
+
+            //上手资金监管的价格
+            sszjjgjg:'',
+            //上手买卖业务的价格
        
         }
     },
@@ -492,6 +496,13 @@ export default {
                 }
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
                     this.maimaidata = await this.$api.queryDetailData({ywbh:res.glywbh})
+                }
+                if(this.ywdy.hddy.sjywmc=='存量房资金监管变更'){
+                    this.$api.queryDetailData({ ywbh: res.ssywbh }).then(maimai=>{
+                        if(maimai.zjjg&&maimai.zjjg.jgxx&&maimai.zjjg.jgxx.cjjg){
+                            this.sszjjgjg = maimai.zjjg.jgxx.cjjg
+                        }
+                    })
                 }
                 this.data = res
                 // if(!(this.data.zjjg&&this.modulesData.zjjg.jgxx)){
@@ -664,21 +675,21 @@ export default {
                     return false
                 }
                 //如果是变更且未开始电子签名签章任务
-                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.qzIsBegin.isExist&&this.needQianZi){
+                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
                     this.canEdit = true;
                     this.changgebtnTypeFn()
                     return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&!this.needQianZi&&this.acceptObj.yjnr!='1'){
+                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
                     this.canEdit = true;
                     this.changgebtnTypeFn()
                     return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.qzIsBegin.isExist&&this.needQianZi)){
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
                    this.changgebtnTypeFn()
                    return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(!this.needQianZi&&this.acceptObj.yjnr!='1')){
+                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
                    this.changgebtnTypeFn()
                    return false
                 }
@@ -746,7 +757,7 @@ export default {
                                                         config22: this.ywbh,
                                                         config3: `请您确认签字信息是否无误`
                                                         }
-                                                this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+                                                this.$bit.shareCodeFn(shareConfig, '/detail_clf_zijin', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                             }
                                         },
                                         {
@@ -774,7 +785,7 @@ export default {
                                                         config22: this.ywbh,
                                                         config3: `请您确认签字信息是否无误`
                                                         }
-                                                this.$bit.shareCodeFn(shareConfig, '/qianziiframe', `ywbh=${this.ywbh}`,false)
+                                                this.$bit.shareCodeFn(shareConfig, '/detail_clf_zijin', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                             }
                                         },
                                     ]

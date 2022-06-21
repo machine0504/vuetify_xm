@@ -19,7 +19,7 @@
 							<div class="modules-content" :key="'index_jd_gr' + index">
 								<v-card outlined>
 									<div class="tool-btn-div" v-if="caneditinfo&&jd_length>1">
-										<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+										<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 									</div>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -104,7 +104,7 @@
                                                         :items="gyqk"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
-														@change="selectchange"
+														@input="selectchange"
                                                         noDefault
                                                         >
                                                      </bit-select>
@@ -350,21 +350,42 @@ export default {
             this.$emit('changge_jd')	
 		},
 		//将登 删除
-		async delGrFn(gr){
-			await this.$loading.show();
+		async delGrFn(gr,index){
+
             if(this.$bit.returnQLRLenFn(this.datainfo,this.ywdy.hddy).jdLen>1||gr.grlb.indexOf('代理')!=-1){
-                gr.sfyx = '0';
-                this.datainfo.zjr.splice(this.datainfo.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.datainfo.zjr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
-                this.datainfo.jd_gr.splice(this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.datainfo.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
-                await this.$loading.hide();
+				let gr = this.datainfo.jd_gr.filter(gr=>{
+					return gr.qllb=='所有权'
+				})
+				if(gr.length==2){
+					this.datainfo.jd_gr.forEach(gr=>{
+					    gr.ql_gyqk = '单独所有'
+					})
+					this.gyqk = this.tempSelectList.gyqk.filter(item=>{
+						return item.dickey!='其他共有'
+					})
+				}
+                this.datainfo.jd_gr.splice(index,1);
+				this.$forceUpdate();
             }else{
                 await this.$loading.hide();
                 await this.$message.warning('至少需要一个权利人!');
             }	
 		},
 		
-	    selectchange(){
-			 this.$forceUpdate();
+	    selectchange(e){
+			console.log(e)
+			if(e=='按份共有'||e=='共同共有'){
+				let i = 0
+				this.datainfo.jd_gr.forEach(item=>{
+					if(item.qllb=='所有权'){
+						i++
+					}
+				})
+				if(i<=1){
+					this.addGrFn()
+				}
+			}
+			this.$forceUpdate();
 		},
 		//修改
 		canEdit(gr,zd){

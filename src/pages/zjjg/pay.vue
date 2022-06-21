@@ -241,6 +241,24 @@
 													<bit-input auto-grow uppercase label="协议确定幢监管金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input  uppercase auto-grow label="已申请拨付总金额" v-model="zh.ybfzje" suffix="万元" disabled></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input  uppercase auto-grow label="已申请拨付金额-重点" v-model="zh.zdybfje" suffix="万元" disabled></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input  uppercase auto-grow label="已申请拨付金额-非重点" v-model="zh.fzdybfje" suffix="万元" disabled></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input  uppercase auto-grow label="预售资金余额" v-model="zh.yszjye" suffix="万元" disabled></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input  uppercase auto-grow label="预售资金余额-重点" v-model="zh.zdyszjye" suffix="万元" disabled></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input  uppercase auto-grow label="预售资金余额-非重点" v-model="zh.fzdyszjye" suffix="万元" disabled></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -323,24 +341,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="已申请拨付总金额" v-model="zh.ybfzje" suffix="万元" disabled></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="已申请拨付金额-重点" v-model="zh.zdybfje" suffix="万元" disabled></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="已申请拨付金额-非重点" v-model="zh.fzdybfje" suffix="万元" disabled></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="预售资金余额" v-model="zh.yszjye" suffix="万元" disabled></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="预售资金余额-重点" v-model="zh.zdyszjye" suffix="万元" disabled></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="预售资金余额-非重点" v-model="zh.fzdyszjye" suffix="万元" disabled></bit-input>
-												</v-col>
+												
 											</v-row>
 										</v-card-text>
 									</v-card>

@@ -9,6 +9,7 @@ export default {
     async mounted(){
         this.$loading.show()
         let token = this.$route.query.token
+        let dz = this.$route.query.dz
         let deviceNo = localStorage.getItem('deviceNo');
         let deviceType = localStorage.getItem('deviceType');
         await this.$bit.storage.clear();
@@ -29,7 +30,17 @@ export default {
                 //存到vuex
                 res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
                 await this.$store.commit('userInfo/set', res);
-                this.$router.replace('/list_clf_gr_fb?ywxh=80033');
+                if(dz!=''&&dz!=undefined&&dz!=null){
+                    if(dz.indexOf('list_clf_gr_fb'>=0)){
+                        this.$router.replace('/list_clf_gr_fb?ywxh=80033');
+                    }else{
+                        this.$router.replace('/'+dz);
+                    }
+                }else{
+                    this.$router.replace('/list_clf_gr_fb?ywxh=80033');
+                }
+               
+                
                 
             });
         }catch(e){
