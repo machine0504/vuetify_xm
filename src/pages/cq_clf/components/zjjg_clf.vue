@@ -772,7 +772,7 @@ export default {
 		},
 		jgpd2(){
 			try{
-				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
+				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.hd.contractPrice)){
 					this.$confirm('监管金额不能大于成交价格!',[
 						{
 							text:'知道了',
