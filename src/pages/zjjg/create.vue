@@ -116,28 +116,28 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
+														<bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监管银行信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监管银行地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监管银行电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 													<!-- 法定代表人 -->
 													<template v-for="(fd, index2) in gr.grxx">
 														<template v-if="fd.grlb === '法定代表人'">
 															<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
+																<bit-input :disabled="!canEditYHFn()" auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
 															</v-col>
 															<v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
+																<bit-input :disabled="!canEditYHFn()" auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
 															</v-col>
 															<v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
+																<bit-input :disabled="!canEditYHFn()" auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
 															</v-col>
 														</template>
 													</template>
@@ -152,13 +152,13 @@
 												<v-card-text class="pa-1 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
+															<bit-input :disabled="!canEditYHFn()" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
+															<bit-input :disabled="!canEditYHFn()" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
+															<bit-input :disabled="!canEditYHFn()" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
 														</v-col>
 													</v-row>
 												</v-card-text>
@@ -262,7 +262,7 @@
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目坐落" v-model="ywData.yd_f.xmzl"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh"></bit-input>
+												<bit-input disabled auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
@@ -723,8 +723,23 @@ export default {
 				if(!res.yd_f.ajdkyh){
 					res.ajdkyh = [];
 				}
-				//20220622 监管银行由开发企业录入 并不需要分享给银行同意
-				let hasJGYH = false;
+				//计算已选的幢的地上面积、地下面积
+				//用起始层来判断，小于0的，加起来就是地下面积，大于0的加起来就是地上面积
+				//20210828 不计算了 直接从幢上面取值 不管是否是整幢 地上面积dsmj 地下面积dxmj
+				
+				// res.yd_f.zhlist.forEach(zh=>{
+				// 	let zhdsmj = 0;
+				// 	let zhdxmj = 0;
+				// 	zh.hlist.forEach(h=>{
+				// 		if(+h.qsc<0){
+				// 			zhdxmj += (h.jzmj?h.jzmj:0);
+				// 		}else if(+h.qsc>=0){
+				// 			zhdsmj += (h.jzmj?h.jzmj:0);
+				// 		}
+				// 	});
+				// 	zh.zhdsmj = zhdsmj;
+				// 	zh.zhdxmj = zhdxmj;
+				// })
 				this.ywData = res;
 			});
 			if (callback) {
@@ -820,39 +835,42 @@ export default {
 					existSgqy = true;
 				}
 			});
-			if (this.confirmData.isFQR === '是') {
+			if (this.type === 'validatecode_jgyh'||(this.confirmData.isFQR === '是'&&this.versionType.indexOf('北海')!=-1)) {
 				//添加监管银行
 				if (!existJgyh) {
 					data.jd_gr.push({
 						dwlb: '监管银行',
 						js: '监管银行',
-						dwqch: '',
-						zjlb: '',
-						zjhm: '',
-						lxdh: '',
-						dz: '',
+						dwqch: this.type === 'validatecode_jgyh'?this.dwinfoData.dwqch:'',
+						zjlb: this.type === 'validatecode_jgyh'?this.dwinfoData.zjlb:'',
+						zjhm: this.type === 'validatecode_jgyh'?this.dwinfoData.zjhm:'',
+						lxdh: this.type === 'validatecode_jgyh'?this.dwinfoData.lxdh:'',
+						dz: this.type === 'validatecode_jgyh'?this.dwinfoData.dz:'',
 						grxx: [
 							{
 								grlb: '法定代表人',
-								grqch: '',
-								zjhm: '',
-								zjlb: '',
-								lxdh: '',
-								wxno: '',
+								grqch: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.grqch:''):'',
+								zjhm: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjhm:''):'',
+								zjlb: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjlb:''):'',
+								lxdh: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.lxdh:''):'',
+								wxno: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.wxno:''):'',
 							},
 							{
 								grlb: '代理人',
-								dwlb: '',
-								dwqch: '',
-								grqch: '',
-								zjhm: '',
-								zjlb: '',
-								lxdh: '',
-								wxno: '',
+								dwlb: this.type === 'validatecode_jgyh'?this.grInfo.dwinfo.dwlb:'',
+								dwqch: this.type === 'validatecode_jgyh'?this.grInfo.dwinfo.dwqch:'',
+								grqch: this.type === 'validatecode_jgyh'?this.grInfo.grqch:'',
+								zjhm: this.type === 'validatecode_jgyh'?this.grInfo.zjhm:'',
+								zjlb: this.type === 'validatecode_jgyh'?this.grInfo.zjlb:'',
+								lxdh: this.type === 'validatecode_jgyh'?this.grInfo.lxdh:'',
+								wxno: this.type === 'validatecode_jgyh'?this.grInfo.wxno:'',
 							}
 						]
 					});
 				}
+			}
+			
+			if (this.confirmData.isFQR === '是') {
 				//添加监理企业
 				if (!existJlqy) {
 					data.jd_gr.push({
@@ -1032,56 +1050,136 @@ export default {
 						};
 					}
 					if (this.confirmData.isFQR === '是') {
-						this.btnType = {
-							tip: '请确认以上信息,如实无误!',
-							btns: [
-								{
-									str: `保存`,
-									color: '#FF9652',
-									fn: async () => {
-										console.log(this.ywData)
-										this.saveHtcol();//保存合同字段
-										await this.saveDataFn(async () => {
-											await this.$loading.hide();
-											await this.$confirm('保存成功', [
-												{
-													text: '知道了',
-													onPress: async () => {
-														await this.init();
-													}
-												}
-											]);
-										});
-									}
-								},
-								{
-									str: `提交管理部门`,
-									color: '#FF9652',
-									fn: async () => {
-										await this.$loading.show();
-										await this.$api.saveData(this.ywData).then(async res1 => {
-											await this.$api
-												.submitData({
-													hdxh: this.ywxh,
-													ywbh: this.ywbh,
-													yijian: '同意'
-												})
-												.then(async res => {
-													await this.$loading.hide();
-													await this.$confirm('提交成功!', [
-														{
-															text: '知道了',
-															onPress: async () => {
-																await this.$bit.router.replace('/list_lsjl');
-															}
+						if(this.versionType.indexOf('北海')!=-1){
+							this.btnType = {
+								tip: '请确认以上信息,如实无误!',
+								btns: [
+									{
+										str: `保存`,
+										color: '#FF9652',
+										fn: async () => {
+											console.log(this.ywData)
+											this.saveHtcol();//保存合同字段
+											await this.saveDataFn(async () => {
+												await this.$loading.hide();
+												await this.$confirm('保存成功', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.init();
 														}
-													]);
-												});
-										});
+													}
+												]);
+											});
+										}
+									},
+									{
+										str: `提交管理部门`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$api.saveData(this.ywData).then(async res1 => {
+												await this.$api
+													.submitData({
+														hdxh: this.ywxh,
+														ywbh: this.ywbh,
+														yijian: '同意'
+													})
+													.then(async res => {
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [
+															{
+																text: '知道了',
+																onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
+															}
+														]);
+													});
+											});
+										}
 									}
-								}
-							]
-						};
+								]
+							};
+						}else if (this.confirmData.hasJGYH != '是' || this.confirmData.sfty_JGYH != '同意') {
+							this.btnType = {
+								tip: '请确认以上信息,如实无误!',
+								btns: [
+									{
+										str: `保存`,
+										color: '#FF9652',
+										fn: async () => {
+											console.log(this.ywData)
+											this.saveHtcol();//保存合同字段
+											await this.saveDataFn(async () => {
+												await this.$loading.hide();
+												await this.$confirm('保存成功', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.init();
+														}
+													}
+												]);
+											});
+										}
+									},
+									{
+										str: `分享二维码给监管银行`,
+										color: '#FF9652',
+										fn: async () => {
+											this.saveHtcol();//保存合同字段
+											await this.saveDataFn(async () => {
+												await this.$loading.hide();
+												this.$bit.shareCodeFn(
+													{
+														config1: '业务名称:',
+														config2: this.ywData.hd.sjywmc,
+														config11: '业务编号:',
+														config22: this.ywbh,
+														config3: `请监管银行使用APP应用扫描此二维码`
+													},
+													'/zjjg_create',
+													`ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=validatecode_jgyh`
+												);
+											});
+										}
+									}
+								]
+							};
+						} else if (this.confirmData.hasJGYH == '是' && this.confirmData.sfty_JGYH == '同意') {
+							this.btnType = {
+								tip: '请确认以上信息,如实无误!',
+								btns: [
+									{
+										str: `提交管理部门`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$api.saveData(this.ywData).then(async res1 => {
+												await this.$api
+													.submitData({
+														hdxh: this.ywxh,
+														ywbh: this.ywbh,
+														yijian: '同意'
+													})
+													.then(async res => {
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [
+															{
+																text: '知道了',
+																onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
+															}
+														]);
+													});
+											});
+										}
+									}
+								]
+							};
+						}
 					}
 				}
 				
@@ -1169,7 +1267,9 @@ export default {
 			}
 		},
 		canEditYHFn() {
-			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
+			if(this.versionType.indexOf('北海')!=-1){
+				return this.canEditFn();
+			}else if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
 				if (this.confirmData.isJGYH === '是' && this.type === 'validatecode_jgyh') {
 					return true;
 				} else {
