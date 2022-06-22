@@ -290,13 +290,13 @@ export default {
 				ywxh:'15991',
 				fwxx:[{...item}]
 			};
-			// try{
-			// 	this.$loading.show()
-            //      await this.$http.post('/v2/business/validateCanDone', yzData)
-			// }catch(e){
-			// 	this.$loading.hide()
-            //     return false
-			// }
+			try{
+				this.$loading.show()
+                 await this.$http.post('/v2/business/validateCanDone', yzData)
+			}catch(e){
+				this.$loading.hide()
+                return false
+			}
 			//校验房屋是否有查封抵押 或者不在申请人名下
 		 	let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
 			if(!validate.isPass){

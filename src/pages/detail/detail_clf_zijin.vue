@@ -1191,6 +1191,7 @@ export default {
         async QianZiSubmitFn(){
             if(this.beihai){
                 try{
+                    //北海存量房资金是否足额到账
                     await this.$http.get('/validate/validate/is/credited?ywbh='+this.ywbh)
                 }catch(e){
                     return false
