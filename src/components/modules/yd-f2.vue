@@ -125,14 +125,28 @@
 											v-model="f.qsc"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input
-											disabled
-											auto-grow 
-											label="装修水平"
-											v-model="f.zxsp"
-										></bit-input>
-									</v-col>
+									<template v-if="versionType.indexOf('北海')!=-1&&ywdy.hddy.llywmc.indexOf('期房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												disabled
+												auto-grow 
+												label="装修水平"
+												v-model="f.zxsp"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!canCjjgEdit()"
+												:required="f.zxsp.indexOf('精装')!=-1"
+												auto-grow 
+												label="装修均价"
+												v-model="f.zxdj"
+												suffix="元/平方米"
+												:rules="f.zxsp.indexOf('精装')!=-1?formRules.moneyRules:[]"
+											></bit-input>
+										</v-col>
+									</template>
+									
 									<template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1">
 											<bit-input v-if="isStaff==='是'&&$bitconfig.showWY()"
@@ -218,6 +232,7 @@ export default {
 		return {
 			formRules,
 			hCountNo:0,
+			versionType: window.baseConfig.versionType,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
