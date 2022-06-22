@@ -3,7 +3,7 @@
 		<!-- 查询-->
 		<template>
 			<div class="search-div" ref="searchDiv">
-				<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+				<template >
 					<div class="r" >
 						<bit-input class="search-input bit-search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
 							<template v-slot:bitappend>
@@ -41,7 +41,7 @@
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 注销业务 房 -->
-						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+						<template >
 							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
 								申请
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -131,7 +131,7 @@ export default {
 				await this.$loading.show();
 				this.pageData.currPageNo++;
 				this.listLoad = true;
-				if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				if(this.ywdy.hddy.sjywmc.indexOf('变更')!=-1){
 					await this.getListDataFn1();
 				}
 			}
@@ -146,7 +146,7 @@ export default {
 				this.listData = [];
 				await this.getYwdyFn(async()=>{
 					//搜索条件赋值登录人
-					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+					if(this.ywdy.hddy.sjywmc.indexOf('变更')!=-1){
 						if(this.grInfo.dwinfo.dwlb.indexOf('开发企业')!=-1){
 							this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 							this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
@@ -185,11 +185,11 @@ export default {
 			});
 		},
 
-		//注销获取数据
+		//变更获取数据
 		async getListDataFn1(btnFn){
 			
 			let url = '/bms/search/pageSearch';
-			let postData = { ...{query:this.searchData.query}, hddyxh: '15785',zt:1,xtmc:'交易',...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
+			let postData = { ...{query:this.searchData.query}, hddyxh: 15785,zt:1,xtmc:'交易',...this.pageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
 			await this.$http.post(url,postData,{bitload:false}).then(async res=>{
 				if(this.pageData.currPageNo==1){
 					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
@@ -370,7 +370,7 @@ export default {
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						this.$loading.show();
-						this.$bit.router.push('/detailYuShou_zx', { ywbh: res, ywxh: this.ywxh});
+						this.$bit.router.push('/detailYuShou_bg', { ywbh: res, ywxh: this.ywxh});
 					}).catch(async err => {
 						 this.$loading.hide();
 					});

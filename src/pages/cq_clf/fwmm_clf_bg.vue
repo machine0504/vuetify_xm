@@ -151,6 +151,7 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import upLoad from '@/components/uploads/zjdata';
 import cq_qianzimixin from './cq_qianzimixin.js'
+import {http_no_response} from '@/common/http'
 export default {
     name:'fwmm_clf_bg',
     mixins: [cq_qianzimixin],
@@ -333,8 +334,9 @@ export default {
                         if(this.QianZiZhuangTai.status==0){
                             this.btnType.btns.push({str: `保存`,color: '#1976d2',fn:()=>{
                                this.$loading.show()
-                               this.saveHtcol()
+                               this.saveHtcol();
                                this.$api.saveData(this.modulesData)
+							   this.ywPdfPushTrigger();
                                this.$loading.hide()
                             }})
                             this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',fn:async ()=>{
@@ -345,6 +347,7 @@ export default {
                                this.$loading.show()
                                await this.saveHtcol()
                                await this.$api.saveData(this.modulesData)
+							   await this.ywPdfPushTrigger();
                                this.BeginnewQianZi(()=>{
                                    this.btnTypeFn()
                                })
@@ -384,6 +387,10 @@ export default {
             this.$loading.hide()
             return false
         },
+		ywPdfPushTrigger() {
+			let pdfUrl =`${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=HTMB-MMHT-CLFW-ZX&mustupload=true`
+			http_no_response.post(pdfUrl)
+		},
 		//保存合同信息
 		async saveHtcol(){
 			try {

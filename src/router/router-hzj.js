@@ -127,6 +127,15 @@ export default [
 		}
 	},
 	{
+		path: '/detailYuShou_bg',
+		name: 'detailYuShou_bg',
+		component: () => import('@/pages/detail/detailYuShou_bg'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/detailXiaoShou',
 		name: 'detail_xiaoshou',
 		component: () => import('@/pages/dtyq/detail_xiaoshou'),
