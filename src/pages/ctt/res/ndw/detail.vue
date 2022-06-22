@@ -160,7 +160,9 @@
 								obj = JSON.parse(JSON.stringify(item))
 							}
 						})
-						this.zjlbData.unshift(obj)
+						if(obj.wjmc){
+                            this.zjlbData.unshift(obj)
+						}
 						
 					}
 					this.zjlbData = this.zjlbData.filter(item=>{
@@ -182,8 +184,9 @@
 								obj = JSON.parse(JSON.stringify(item))
 							}
 						})
-						this.zjlbData.unshift(obj)
-						
+						if(obj.wjmc){
+                            this.zjlbData.unshift(obj)
+						}
 					}
 					this.zjlbData = this.zjlbData.filter(item=>{
 						return item.wjmc!='《房地产开发资质等级证书》'

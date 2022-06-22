@@ -281,8 +281,7 @@ export default {
 		},
 		//申请业务
 		async goApplyFn(item){
-		
-			
+			let house = item
 			this.$loading.show()
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
@@ -339,7 +338,7 @@ export default {
 					this.$loading.show()
                     //查询不动产的信息
 					//let housedata = await this.$http.get("/query/query/adi/house?ywbh="+res)
-					let hunacundata = this.huancun()
+					let hunacundata = this.huancun(house)
 					hunacundata.forEach(data=>{
 						data.ywbh = res
 						data.sm = '房源复核'
@@ -371,15 +370,27 @@ export default {
 				}
 				huancunArr.push(obj)
 			})
-			// huancunArr.forEach(data=>{
-			// 	if(data.name=='fh_ywdy'){
-			// 		data.data = item.sfdy
-			// 	}
-			// 	if(data.name=='fh_ywcf'){
-			// 		data.data = item.sfcf
-			// 	}
+			huancunArr.forEach(data=>{
+				if(data.name=='fh_ywdy'){
+					if(item.sfdy=='是'){
+						data.data = '1'
+					}else if(item.sfdy=='否'){
+						data.data = '0'
+					}
+					
+				}
+				if(data.name=='fh_ywcf'){
+					if(item.sfcf=='是'){
+						data.data = '1'
+					}else if(item.sfcf=='否'){
+						data.data = '0'
+					}
+				}
+				if(data.name=='fh_lxdh'){
+					data.data = this.grInfo.lxdh ?  this.grInfo.lxdh :''
+				}
 				
-			// })
+			})
 			return huancunArr
 			
 		},
