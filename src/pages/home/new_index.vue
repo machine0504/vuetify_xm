@@ -38,12 +38,12 @@
                         :key="k"
                         md="3"
                         @click="item1.fn"
-                        class="cont_col"
                         style="display: flex;justify-content: center;"
                         >
                         <v-card
                           width="160px"
                           height="60px"
+                          class="cont_col"
                           style="
                             display: flex;
                             align-items: center;

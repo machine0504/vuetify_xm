@@ -99,7 +99,7 @@
 				this.headers=[
 					{ text: '序号', align: 'center', value: 'xh' },
 					{ text: '网签合同号', align: 'center', value: 'jyywzmzshm' },
-					{ text: '坐落', align: 'center', value: 'zl' },
+					{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
 					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
 					{ text: '项目名称', align: 'center', value: 'xmmc' },
 					{ text: '楼栋号', align: 'center', value: 'lh' },
@@ -114,7 +114,8 @@
 					{ text: '合同金额', align: 'center', value: 'cjjg' },
 					{ text: '合同状态', align: 'center', value: 'htzt' },
 					{ text: '合同状态生成时间', align: 'center', value: 'cjsj' },
-					{ text: '当前步骤', align: 'center', value: 'hdmc' }
+					{ text: '当前步骤', align: 'center', value: 'hdmc' },
+					
 				]
                 this.showLIstMore = false
                 this.listData = []

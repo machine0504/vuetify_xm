@@ -7,53 +7,112 @@
       @click:append="searchDw"
     ></v-text-field>
     <div class="wrap">
-    <v-card v-if="xzdwlist.length > 0" style="width:45%;height:auto">
-      <v-list shaped>
-        <v-list-item-group multiple>
-          <template v-for="(item, i) in xzdwlist">
-            <v-list-item
-              :key="`item-${i}`"
-              :value="item.unitName"
-              active-class="deep-purple--text text--accent-4"
-            >
-              <template v-slot:default="{ active }">
-                <v-list-item-content>
-                  <v-list-item-title v-text="item.unitName"></v-list-item-title>
-                </v-list-item-content>
+      <v-card v-if="xzdwlist.length > 0" style="width: 30%; height: auto">
+        <v-list shaped>
+          <v-list-item-group multiple>
+            <template v-for="(item, i) in xzdwlist">
+              <v-list-item
+                :key="`item-${i}`"
+                :value="item.unitName"
+                active-class="deep-purple--text text--accent-4"
+              >
+                <template v-slot:default="{ active }">
+                  <v-list-item-content>
+                    <v-list-item-title
+                      v-text="item.unitName"
+                    ></v-list-item-title>
+                  </v-list-item-content>
 
-                <v-list-item-action>
-                  <v-checkbox
-                    :input-value="active"
-                    color="deep-purple accent-4"
-                    @change="checkFn(item.unitName, item.unitNumber,item.unitType)"
-                  ></v-checkbox>
-                </v-list-item-action>
-              </template>
-            </v-list-item>
-          </template>
-        </v-list-item-group>
-      </v-list>
-    </v-card>
-    <v-card max-height="500" style="overflow: auto;width:45%">
-      <v-radio-group v-model="xtmcVal" row @change="selectXtmc">
-        <v-radio  v-for="(item, i) in xtmc" :key="i+'_xtmc'"
-          :label="item"
-          :value="item"
-        ></v-radio>
-      </v-radio-group>
-      <v-treeview
-        selectable
-        selected-color="primary"
-        :items="items"
-        hoverable
-        rounded
-        v-model="itemKey"
-        @input="selectData"
-        :search="search"
-        :filter="filter"
-      ></v-treeview>
-    </v-card>
+                  <v-list-item-action>
+                    <v-checkbox
+                      :input-value="active"
+                      color="deep-purple accent-4"
+                      @change="
+                        checkFn(item.unitPurview, $event, item.unitId)
+                      "
+                    ></v-checkbox>
+                  </v-list-item-action>
+                </template>
+              </v-list-item>
+            </template>
+          </v-list-item-group>
+        </v-list>
+      </v-card>
+      <v-card
+        max-height="500"
+        style="overflow: auto; width: 60%; position: relative"
+        v-if="treeshow"
+      >
+        <div style="color:orange">勾选完菜单以后请务必点击保存按钮</div>
+        <v-treeview
+          selectable
+          selected-color="primary"
+          :items="items"
+          hoverable
+          rounded
+          v-model="itemKey"
+          @input="selectData"
+          :search="search"
+          :filter="filter"
+        ></v-treeview>
+        <v-btn
+          color="primary"
+          style="position: absolute; top: 20px; right: 20px"
+          @click="dialog = true"
+          >保存</v-btn
+        >
+      </v-card>
     </div>
+    <v-btn color="success" @click="submit" fab class="fab_btn">提交</v-btn>
+    <v-dialog v-model="dialog" max-width="500px" persistent>
+      <v-card>
+        <v-card-text style="padding: 0px 12px">
+          <v-form ref="form_gz" lazy-validation v-model="valid">
+            <v-row>
+              <v-col cols="12">
+                <bit-input
+                  label="限制原因"
+                  required
+                  auto-grow
+                  clearable
+                  v-model="dqlimitReason"
+                  :rules="rules"
+                ></bit-input>
+              </v-col>
+              <v-col cols="12">
+                <bit-date
+                  required
+                  auto-grow
+                  date
+                  :today="false"
+                  label="限制开始时间"
+                  clearable
+                  v-model="dqlimitStartTime"
+                  :rules="rules"
+                ></bit-date>
+              </v-col>
+              <v-col cols="12">
+                <bit-date
+                  required
+                  auto-grow
+                  date
+                  :today="false"
+                  label="限制结束时间"
+                  clearable
+                  v-model="dqlimitEndTime"
+                  :rules="rules"
+                ></bit-date>
+              </v-col>
+            </v-row>
+          </v-form>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="error" text @click="dialog = false"> 取消 </v-btn>
+          <v-btn color="success" text @click="saveCheckData"> 确认 </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 <script>
@@ -61,14 +120,26 @@ export default {
   data() {
     return {
       //获取单位列表
+      treeshow: false,
       xzdwlist: [],
       searchDwqch: '',
+      allitems: [],
       items: [],
       itemKey: [],
+      newarr: [],
       //搜索功能
       search: null,
-       xtmc: ["一体化", "交易", "公共"],
-      xtmcVal:'一体化',
+      xtmc: ['一体化', '交易', '公共'],
+      xtmcVal: '一体化',
+      submitData: [],
+      dialog: false,
+      valid: true,
+      rules: [(v) => !!v || '不能为空'],
+      //
+      dqlimitReason: '',
+      dqlimitStartTime: '',
+      dqlimitEndTime: '',
+      dqdwxh: '',
     }
   },
   created() {},
@@ -78,9 +149,31 @@ export default {
     },
   },
   methods: {
-    async checkFn(dwqch, dwxh, dwlb) {
-      await this.selectDwSystem(dwlb)
-      await this.selectDwMenu(dwlb,'',dwxh)
+    async checkFn(menus, e, dwxh) {
+      this.treeshow = e
+      this.dqdwxh = dwxh
+      if (e) {
+        this.items = menus
+        this.items.forEach((value) => {
+          value.id = value.ywdyxh
+          value.name =
+            value.hdmc +
+            '|' +
+            value.ywdyxh +
+            '|' +
+            value.sjywmc +
+            '|' +
+            value.xtmc
+        })
+      } else {
+        if (this.submitData.length > 0) {
+          this.submitData.forEach((v, i) => {
+            if (v.limitedUnitIds[0] == this.dqdwxh) {
+              this.submitData.splice(i, 1)
+            }
+          })
+        }
+      }
     },
     searchDw() {
       this.$http
@@ -94,70 +187,84 @@ export default {
     selectData(e) {
       let newarr = []
       this.items.forEach((item) => {
-        item.children.forEach((val) => {
-          if (e.includes(val.id)) {
-            newarr.push(item.id)
-          }
-        })
-      })
-      this.newarr = newarr.concat(e)
-      this.newarr = [...new Set(this.newarr)]
-    },
-    selectXtmc(){
-
-    },
-       //获取单位所有菜单-查询方式
-    async selectDwSystem(dwlb,xtmc=''){
-      await this.$http.post('/qx/menus/listAllMenusByDwlb',{
-        ssdwlb:dwlb,
-        xtmc:xtmc
-      }).then(res=>{
-        this.items = res;
-        this.items.forEach((value) => {
-          value.id = value.ywdyxh;
-          value.name =
-            value.hdmc +
-            "|" +
-            value.ywdyxh +
-            "|" +
-            value.llywmc +
-            "|" +
-            value.xtmc;
-          delete value.ywdyxh;
-          delete value.hdmc;
-          value.children.forEach((val) => {
-            val.id = val.ywdyxh;
-            val.name = val.hdmc;
-            delete val.ywdyxh;
-            delete val.hdmc;
-          });
-        });
-      })
-    },
-       //获取单位名称所有菜单-查询方式
-    async selectDwMenu(dwlb,xtmc='',dwxh){
-      await this.$http.post('/qx/management/getMenusByDwxh',{
-        ssdwlb:dwlb,
-        xtmc:xtmc,
-        dwxh:dwxh
-      }).then(res=>{
-        if(res){
-          res = res.filter((item) => {
-            let list = this.items.map((v) => v.id);
-            return !list.includes(item);
-          });
-          this.itemKey = [...new Set(res)];
-        }else{
-          this.itemKey=[]
+        if (e.includes(item.id)) {
+          newarr.push(item.sjywmc)
         }
       })
+      this.newarr = [...new Set(newarr)]
+      console.log(5127, this.newarr)
     },
+    saveCheckData() {
+      this.dialog = false
+      let addArr = false
+      if (this.$refs.form_gz.validate()) {
+        if (this.submitData.length > 0) {
+          this.submitData.forEach((v, i) => {
+            if (v.limitedUnitIds[0] == this.dqdwxh) {
+              addArr = true
+            }
+          })
+          if (!addArr) {
+            this.submitData.push({
+              typeId: '800320',
+              applyId: '800340',
+              limitReason: this.dqlimitReason,
+              limitStartTime: this.dqlimitStartTime,
+              limitEndTime: this.dqlimitEndTime,
+              limitedUnitIds: [this.dqdwxh],
+              limitedBusinessNames: this.newarr,
+            })
+            this.$message.success('保存成功!')
+          }
+        } else {
+          this.submitData.push({
+            typeId: '800320',
+            applyId: '800340',
+            limitReason: this.dqlimitReason,
+            limitStartTime: this.dqlimitStartTime,
+            limitEndTime: this.dqlimitEndTime,
+            limitedUnitIds: [this.dqdwxh],
+            limitedBusinessNames: this.newarr,
+          })
+          this.$message.success('保存成功!')
+        }
+      }
+    },
+    submit(){
+      if(this.submitData.length<1){
+        this.$confirm('请先添加数据后,再提交!',[{
+          text:'知道了'
+        }])
+      }else{
+        this.$http.post('/limit/start/freeze',this.submitData).then(res=>{
+          if(res){
+            this.$confirm('提交成功!',[{
+              text:'知道了',
+              onPress:()=>{
+                this.$router.push('/index')
+              }
+            }])
+          }
+        })
+      }
+    }
   },
 }
 </script>
 <style scoped>
-.wrap{
+.wrap {
   display: flex;
   justify-content: space-around;
+}
+.content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.fab_btn{
+  position: fixed;
+  right: 70px;
+  bottom: 70px;
+  z-index: 999;
 }
 </style>

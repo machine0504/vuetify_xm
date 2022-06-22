@@ -1527,7 +1527,7 @@ function getData(){
                     return require("../../assets/cq/资金监管.png")
                 })(),
                 fn: () => { 
-                    
+                    Vue.prototype.$bit.router.push('/list_clf_zjjg')
                 }
             },
             {
