@@ -1,6 +1,6 @@
 <template>
 	<div class='cx-content'>
-        
+        <div></div>
 	</div>
 </template>
 
