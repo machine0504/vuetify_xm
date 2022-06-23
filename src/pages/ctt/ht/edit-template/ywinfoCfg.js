@@ -407,6 +407,7 @@ let htcolItems_cqclf=[
 	{name:'房屋其他取得方式',id:'htcol#fwqtqdfs'},
     {name:'成交方式',id:'htcol#cjfs'},
 	{name:'成交价格',id:'htcol#cjjg'},
+	{name:'成交价格大写',id:'htcol#cjjgdx'},
     /* {name:'居间服务合同编号',id:'htcol#jjfwhtbh'}, */
 	{name:'房地产经纪机构备案证书号',id:'htcol#jjjgbazsh'},
     {name:'抵押情况',id:'htcol#dyqk'},
@@ -1778,6 +1779,9 @@ let translateBaseData = (data,htlx) => {
         }
 		if(htcolResult.gpjg!=""){
 		    htcolResult.gpjgdx=digitUppercase(htcolResult.gpjg)
+		}
+		if(htcolResult.cjjg!=""){
+		    htcolResult.cjjgdx=digitUppercase(htcolResult.cjjg)
 		}
         
     }
