@@ -76,8 +76,8 @@
 						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
 						</v-col>
-						<v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+						<v-col v-if="(item.llywmc.indexOf('更内容') > -1 ) || (item.sjywmc.indexOf('合同注销') > -1)" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
 						<v-col v-if="(item.llywmc.indexOf('限制') > -1 ) || (item.sjywmc.indexOf('合同注销') > -1)" cols="12" sm="12" md="6" lg="4">
 							<bit-input  auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
