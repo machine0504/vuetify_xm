@@ -182,11 +182,23 @@ export default [{
   name:'dw_limit',
   component: () => import('../pages/limit/dw_index')
 },
+//解除单位限制
+{
+  path:'/js/dw_limit',
+  name:'dw_limit_js',
+  component: () => import('../pages/limit/dw_index_js')
+},
 //发起个人限制
 {
   path:'/fz/gr_limit',
   name:'gr_limit',
   component: () => import('../pages/limit/gr_index')
+},
+//解除个人限制
+{
+  path:'/js/gr_limit',
+  name:'gr_limit_js',
+  component: () => import('../pages/limit/gr_index_js')
 },
 //限制详情
 {
