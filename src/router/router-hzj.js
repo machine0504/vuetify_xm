@@ -127,6 +127,15 @@ export default [
 		}
 	},
 	{
+		path: '/detailYuShou_bg',
+		name: 'detailYuShou_bg',
+		component: () => import('@/pages/detail/detailYuShou_bg'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/detailXiaoShou',
 		name: 'detail_xiaoshou',
 		component: () => import('@/pages/dtyq/detail_xiaoshou'),
@@ -346,6 +355,18 @@ export default [
 		path: '/list_clf_qbzjjg',
 		name: 'list_clf_qbzjjg',
 		component: ( ) => import( '@/pages/cq_clf/list_clf_qbzjjg.vue' ),
+	
+	},
+	{
+		path: '/list_zjjg_tj',
+		name: 'list_zjjg_tj',
+		component: ( ) => import( '@/pages/cq_clf/list_zjjg_tj.vue' ),
+	
+	},
+	{
+		path: '/list_zjjg_cx',
+		name: 'list_zjjg_cx',
+		component: ( ) => import( '@/pages/cq_clf/list_zjjg_cx.vue' ),
 	
 	},
 	{

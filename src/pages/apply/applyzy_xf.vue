@@ -659,7 +659,7 @@ export default {
 					//20220331 目前逻辑  无论谁发起 买方都得同意 卖方不需要同意
 					if (this.modulesData.hd.jfjfz && this.modulesData.hd.jfjfz == '是') {
 						if (this.confirmData.isFQR == '是') {
-							if(this.confirmData.jd_qlrsfty=='同意'){
+							if(this.confirmData.jd_qlrsfty=='同意'||this.grInfo.dwinfo.dwlb==='经纪企业'){
 								console.log('0');
 								if (isCA) {
 									this.btnType = {
@@ -669,29 +669,49 @@ export default {
 												str: `下一步`,
 												color: '#FF9652',
 												fn: async () => {
-													await this.$loading.show();
-													await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-														await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-															console.log('下手信息:', res);
-															await this.$loading.hide();
-															if (res.ywbh && res.ywxh) {
-																await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
-															} else {
-																await this.$confirm(`抵押业务获取失败!`, [
-																	{
-																		text: '知道了',
-																		onPress: async () => {
-																			await this.$bit.router.replace('/list_lsjl');
-																		}
+													if (this.formValidateFn()) {
+														await this.$loading.show();
+														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																	console.log('下手信息:', res);
+																	await this.$loading.hide();
+																	if (res.ywbh && res.ywxh) {
+																		await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
+																	} else {
+																		await this.$confirm(`抵押业务获取失败!`, [
+																			{
+																				text: '知道了',
+																				onPress: async () => {
+																					await this.$bit.router.replace('/list_lsjl');
+																				}
+																			}
+																		]);
 																	}
-																]);
-															}
+																});
+															});
 														});
-													});
+													}	
 												}
 											}
 										]
 									};
+									if(this.grInfo.dwinfo.dwlb==='经纪企业'){
+										this.btnType.btns.unshift({
+											str: `保存`,
+											color: '#FF9652',
+											fn:async()=>{
+												await this.$loading.show();
+												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+														await this.$loading.hide();
+														await this.$confirm('保存成功!', [{ text: '知道了' }]);
+													}).catch(async err => {
+														await this.$loading.hide();
+														await this.$confirm('保存失败!', [{ text: '知道了' }]);
+													});
+											}
+										})
+									}
 								} else {
 									this.btnType = {
 										tip: `请确认以上信息,如实无误!`,
@@ -700,22 +720,42 @@ export default {
 												str: `提交管理部门审核`,
 												color: '#FF9652',
 												fn: async () => {
-													await this.$loading.show();
-													await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-														await this.$loading.hide();
-														await this.$confirm('提交成功!', [
-															{
-																text: '知道了',
-																onPress: async () => {
-																	await this.$bit.router.replace('/list_lsjl');
-																}
-															}
-														]);
-													});
+													if (this.formValidateFn()) {
+														await this.$loading.show();
+														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																await this.$loading.hide();
+																await this.$confirm('提交成功!', [
+																	{
+																		text: '知道了',
+																		onPress: async () => {
+																			await this.$bit.router.replace('/list_lsjl');
+																		}
+																	}
+																]);
+															});
+														});
+													}	
 												}
 											}
 										]
 									};
+									if(this.grInfo.dwinfo.dwlb==='经纪企业'){
+										this.btnType.btns.unshift({
+											str: `保存`,
+											color: '#FF9652',
+											fn:async()=>{
+												await this.$loading.show();
+												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+														await this.$loading.hide();
+														await this.$confirm('保存成功!', [{ text: '知道了' }]);
+													}).catch(async err => {
+														await this.$loading.hide();
+														await this.$confirm('保存失败!', [{ text: '知道了' }]);
+													});
+											}
+										})
+									}
 								}
 							}else{	
 								if(this.confirmData.isJD == '是'){

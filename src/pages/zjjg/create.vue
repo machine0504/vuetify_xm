@@ -835,6 +835,41 @@ export default {
 					existSgqy = true;
 				}
 			});
+			if (this.type === 'validatecode_jgyh'||(this.confirmData.isFQR === '是'&&this.versionType.indexOf('北海')!=-1)) {
+				//添加监管银行
+				if (!existJgyh) {
+					data.jd_gr.push({
+						dwlb: '监管银行',
+						js: '监管银行',
+						dwqch: this.type === 'validatecode_jgyh'?this.dwinfoData.dwqch:'',
+						zjlb: this.type === 'validatecode_jgyh'?this.dwinfoData.zjlb:'',
+						zjhm: this.type === 'validatecode_jgyh'?this.dwinfoData.zjhm:'',
+						lxdh: this.type === 'validatecode_jgyh'?this.dwinfoData.lxdh:'',
+						dz: this.type === 'validatecode_jgyh'?this.dwinfoData.dz:'',
+						grxx: [
+							{
+								grlb: '法定代表人',
+								grqch: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.grqch:''):'',
+								zjhm: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjhm:''):'',
+								zjlb: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjlb:''):'',
+								lxdh: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.lxdh:''):'',
+								wxno: this.type === 'validatecode_jgyh'?(this.dwinfoData.fddbr?this.dwinfoData.fddbr.wxno:''):'',
+							},
+							{
+								grlb: '代理人',
+								dwlb: this.type === 'validatecode_jgyh'?this.grInfo.dwinfo.dwlb:'',
+								dwqch: this.type === 'validatecode_jgyh'?this.grInfo.dwinfo.dwqch:'',
+								grqch: this.type === 'validatecode_jgyh'?this.grInfo.grqch:'',
+								zjhm: this.type === 'validatecode_jgyh'?this.grInfo.zjhm:'',
+								zjlb: this.type === 'validatecode_jgyh'?this.grInfo.zjlb:'',
+								lxdh: this.type === 'validatecode_jgyh'?this.grInfo.lxdh:'',
+								wxno: this.type === 'validatecode_jgyh'?this.grInfo.wxno:'',
+							}
+						]
+					});
+				}
+			}
+			
 			if (this.confirmData.isFQR === '是') {
 				//添加监理企业
 				if (!existJlqy) {
@@ -859,41 +894,6 @@ export default {
 					});
 				}
 			}
-			if (this.type === 'validatecode_jgyh') {
-				//添加监管银行
-				if (!existJgyh) {
-					data.jd_gr.push({
-						dwlb: '监管银行',
-						js: '监管银行',
-						dwqch: this.dwinfoData.dwqch,
-						zjlb: this.dwinfoData.zjlb,
-						zjhm: this.dwinfoData.zjhm,
-						lxdh: this.dwinfoData.lxdh,
-						dz: this.dwinfoData.dz,
-						grxx: [
-							{
-								grlb: '法定代表人',
-								grqch: this.dwinfoData.fddbr?this.dwinfoData.fddbr.grqch:'',
-								zjhm: this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjhm:'',
-								zjlb: this.dwinfoData.fddbr?this.dwinfoData.fddbr.zjlb:'',
-								lxdh: this.dwinfoData.fddbr?this.dwinfoData.fddbr.lxdh:'',
-								wxno: this.dwinfoData.fddbr?this.dwinfoData.fddbr.wxno:'',
-							},
-							{
-								grlb: '代理人',
-								dwlb: this.grInfo.dwinfo.dwlb,
-								dwqch: this.grInfo.dwinfo.dwqch,
-								grqch: this.grInfo.grqch,
-								zjhm: this.grInfo.zjhm,
-								zjlb: this.grInfo.zjlb,
-								lxdh: this.grInfo.lxdh,
-								wxno: this.grInfo.wxno
-							}
-						]
-					});
-				}
-			}
-
 			//添加法定代表人
 			data.jd_gr.forEach(val => {
 				if (val.js === '开发企业' || val.js === '监管银行') {
@@ -1050,7 +1050,58 @@ export default {
 						};
 					}
 					if (this.confirmData.isFQR === '是') {
-						if (this.confirmData.hasJGYH != '是' || this.confirmData.sfty_JGYH != '同意') {
+						if(this.versionType.indexOf('北海')!=-1){
+							this.btnType = {
+								tip: '请确认以上信息,如实无误!',
+								btns: [
+									{
+										str: `保存`,
+										color: '#FF9652',
+										fn: async () => {
+											console.log(this.ywData)
+											this.saveHtcol();//保存合同字段
+											await this.saveDataFn(async () => {
+												await this.$loading.hide();
+												await this.$confirm('保存成功', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.init();
+														}
+													}
+												]);
+											});
+										}
+									},
+									{
+										str: `提交管理部门`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$api.saveData(this.ywData).then(async res1 => {
+												await this.$api
+													.submitData({
+														hdxh: this.ywxh,
+														ywbh: this.ywbh,
+														yijian: '同意'
+													})
+													.then(async res => {
+														await this.$loading.hide();
+														await this.$confirm('提交成功!', [
+															{
+																text: '知道了',
+																onPress: async () => {
+																	await this.$bit.router.replace('/list_lsjl');
+																}
+															}
+														]);
+													});
+											});
+										}
+									}
+								]
+							};
+						}else if (this.confirmData.hasJGYH != '是' || this.confirmData.sfty_JGYH != '同意') {
 							this.btnType = {
 								tip: '请确认以上信息,如实无误!',
 								btns: [
@@ -1216,7 +1267,9 @@ export default {
 			}
 		},
 		canEditYHFn() {
-			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
+			if(this.versionType.indexOf('北海')!=-1){
+				return this.canEditFn();
+			}else if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
 				if (this.confirmData.isJGYH === '是' && this.type === 'validatecode_jgyh') {
 					return true;
 				} else {
