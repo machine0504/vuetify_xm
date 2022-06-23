@@ -302,7 +302,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/view_qfwba',
 		name: 'view_qfwba',
 		component: () => import('@/pages/list/view_qfwba'),
@@ -820,7 +820,7 @@ export default [
 	},
 	//2022-5-11 查档证明列表页面
 	{
-		path: '/fileSearchList',
+		path: '/fileSearchList1',
 		name: 'fileSearchList',
 		component: () => import('@/pages/fileSearch/list')
 	},
@@ -853,5 +853,11 @@ export default [
 		path: '/tableList',
 		name: 'tableList',
 		component: () => import('@/pages/service_platform/table/tableList')
+	},
+	//2022-6-23 房屋权属查询证明申请页面
+	{
+		path: '/ownershipSearch',
+		name: 'ownershipSearch',
+		component: () => import('@/pages/ownershipSearch//index')
 	},
 ]
