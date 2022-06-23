@@ -104,7 +104,6 @@ export default {
 						}else if(this.$route.query.bittype==='clf_dy_zx'){
 							this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D16076')
 						}
-						
 					}
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					sessionStorage.setItem('thirdLogin',1)

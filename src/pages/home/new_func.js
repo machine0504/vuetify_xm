@@ -53,7 +53,7 @@ function menuAddClickFn(menu,shzt,dwlb) {
                             }else if(dwlb.indexOf('经纪企业')!=-1){
                                 let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
-                                                                        
+
                                 }else if (m.llywmc.indexOf('现房') != -1) {
                                     if (grInfo.dwinfo.dwlb == '经纪企业') {
                                         let shareConfig = {
@@ -139,6 +139,9 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                         Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
                                     }
                                 } 
+                                Vue.prototype.$bit.router.push(
+                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true
+                                );
                             }else{
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                     

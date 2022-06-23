@@ -179,13 +179,25 @@ export default [{
 //发起单位限制
 {
   path:'/fz/dw_limit',
-  name:'limit',
+  name:'dw_limit',
   component: () => import('../pages/limit/dw_index')
 },
 //发起个人限制
 {
   path:'/fz/gr_limit',
-  name:'limit',
+  name:'gr_limit',
   component: () => import('../pages/limit/gr_index')
+},
+//限制详情
+{
+  path:'/limit_detail',
+  name:'limit_detail',
+  component: () => import('../pages/limit/limit_detail')
+},
+//发起限制
+{
+  path:'/xz_limit',
+  name:'xz_limit',
+  component: () => import('../pages/limit/xz_limit')
 }
 ]

@@ -7,7 +7,7 @@
       @click:append="searchDw"
     ></v-text-field>
     <div class="wrap">
-      <v-card v-if="xzdwlist.length > 0" style="width: 30%; height: auto">
+      <v-card v-if="xzdwlist.length > 0" style="width: 35%; height: auto">
         <v-list shaped>
           <v-list-item-group multiple>
             <template v-for="(item, i) in xzdwlist">
@@ -40,10 +40,9 @@
       </v-card>
       <v-card
         max-height="500"
-        style="overflow: auto; width: 60%; position: relative"
+        style="overflow: auto; width: 50%;"
         v-if="treeshow"
       >
-        <div style="color:orange">勾选完菜单以后请务必点击保存按钮</div>
         <v-treeview
           selectable
           selected-color="primary"
@@ -55,15 +54,37 @@
           :search="search"
           :filter="filter"
         ></v-treeview>
-        <v-btn
-          color="primary"
-          style="position: absolute; top: 20px; right: 20px"
-          @click="dialog = true"
-          >保存</v-btn
-        >
       </v-card>
+      <div style="width: 10%" v-if="treeshow">
+        <div class="btn_wrap">
+          <span
+            style="
+              display: block;
+              color: orange;
+              margin-bottom: 12px;
+              font-size: 14px;
+            "
+            >勾选菜单以后请务必点击保存按钮</span
+          >
+          <v-btn
+            color="primary"
+            @click="dialog = true"
+            style="margin-bottom: 12px"
+            >保存</v-btn
+          >
+          <span
+            style="
+              display: block;
+              color: #ff5252;
+              margin-bottom: 12px;
+              font-size: 14px;
+            "
+            >所有单位都保存完毕以后再点击提交按钮</span
+          >
+          <v-btn color="success" @click="submit">提交</v-btn>
+        </div>
+      </div>
     </div>
-    <v-btn color="success" @click="submit" fab class="fab_btn">提交</v-btn>
     <v-dialog v-model="dialog" max-width="500px" persistent>
       <v-card>
         <v-card-text style="padding: 0px 12px">
@@ -161,7 +182,7 @@ export default {
             '|' +
             value.ywdyxh +
             '|' +
-            value.sjywmc +
+            value.hdzsmc +
             '|' +
             value.xtmc
         })
@@ -188,7 +209,7 @@ export default {
       let newarr = []
       this.items.forEach((item) => {
         if (e.includes(item.id)) {
-          newarr.push(item.sjywmc)
+          newarr.push(item.ywdyxh)
         }
       })
       this.newarr = [...new Set(newarr)]
@@ -266,5 +287,11 @@ export default {
   right: 70px;
   bottom: 70px;
   z-index: 999;
+}
+.btn_wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
 </style>

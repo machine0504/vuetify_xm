@@ -27,7 +27,14 @@
                     <v-checkbox
                       :input-value="active"
                       color="deep-purple accent-4"
-                      @change="checkFn(item.unitName, item.unitNumber)"
+                      @change="
+                        checkFn(
+                          $event,
+                          item.unitName,
+                          item.unitNumber,
+                          item.unitId
+                        )
+                      "
                     ></v-checkbox>
                   </v-list-item-action>
                 </template>
@@ -88,9 +95,30 @@
       </v-card>
       <div style="width: 10%" v-if="treeshow">
         <div class="btn_wrap">
-          <span style="display:block;color:orange;margin-bottom:12px;font-size:14px">勾选菜单以后请务必点击保存按钮</span>
-          <v-btn color="primary" @click="dialog = true" style="margin-bottom:12px">保存</v-btn>
-          <span style="display:block;color:#ff5252;margin-bottom:12px;font-size:14px">所有人员都保存完毕以后再点击提交按钮</span>
+          <span
+            style="
+              display: block;
+              color: orange;
+              margin-bottom: 12px;
+              font-size: 14px;
+            "
+            >勾选菜单以后请务必点击保存按钮</span
+          >
+          <v-btn
+            color="primary"
+            @click="dialog = true"
+            style="margin-bottom: 12px"
+            >保存</v-btn
+          >
+          <span
+            style="
+              display: block;
+              color: #ff5252;
+              margin-bottom: 12px;
+              font-size: 14px;
+            "
+            >所有人员都保存完毕以后再点击提交按钮</span
+          >
           <v-btn color="success" @click="submit">提交</v-btn>
         </div>
       </div>
@@ -173,10 +201,11 @@ export default {
       dqlimitStartTime: '',
       dqlimitEndTime: '',
       dqgrxh: '',
+      dqdwxh: '',
     }
   },
   created() {
-    this.$http.get(`/limit/info?ywbh=2022062100016`).then(res=>{
+    this.$http.get(`/limit/info?ywbh=2022062100031`).then((res) => {
       console.log(res)
     })
   },
@@ -186,16 +215,19 @@ export default {
     },
   },
   methods: {
-    async checkFn(dwqch, dwzjhm) {
-      this.$http
-        .post('/limit/person', {
-          unitName: dwqch,
-          unitNumber: dwzjhm,
-        })
-        .then((res) => {
-          console.log(res)
-          this.xzgrlist = res.persons
-        })
+    async checkFn(e, dwqch, dwzjhm, dwxh) {
+      if (e) {
+        this.dqdwxh = dwxh
+        this.$http
+          .post('/limit/person', {
+            unitName: dwqch,
+            unitNumber: dwzjhm,
+          })
+          .then((res) => {
+            console.log(res)
+            this.xzgrlist = res.persons
+          })
+      }
     },
     checkGrFn(menus, e, grxh) {
       this.treeshow = e
@@ -209,7 +241,7 @@ export default {
             '|' +
             value.ywdyxh +
             '|' +
-            value.sjywmc +
+            value.hdzsmc +
             '|' +
             value.xtmc
         })
@@ -236,7 +268,7 @@ export default {
       let newarr = []
       this.items.forEach((item) => {
         if (e.includes(item.id)) {
-          newarr.push(item.sjywmc)
+          newarr.push(item.ywdyxh)
         }
       })
       this.newarr = [...new Set(newarr)]
@@ -253,11 +285,12 @@ export default {
           })
           if (!addArr) {
             this.submitData.push({
-              typeId: '800310',
+              typeId: '800330',
               applyId: '800340',
               limitReason: this.dqlimitReason,
               limitStartTime: this.dqlimitStartTime,
               limitEndTime: this.dqlimitEndTime,
+              limitedUnitIds: [this.dqdwxh],
               limitedPeriodIds: [this.dqgrxh],
               limitedBusinessNames: this.newarr,
             })
@@ -265,11 +298,12 @@ export default {
           }
         } else {
           this.submitData.push({
-            typeId: '800310',
+            typeId: '800330',
             applyId: '800340',
             limitReason: this.dqlimitReason,
             limitStartTime: this.dqlimitStartTime,
             limitEndTime: this.dqlimitEndTime,
+            limitedUnitIds: [this.dqdwxh],
             limitedPeriodIds: [this.dqgrxh],
             limitedBusinessNames: this.newarr,
           })
@@ -312,7 +346,7 @@ export default {
   justify-content: center;
   align-items: center;
 }
-.btn_wrap{
+.btn_wrap {
   display: flex;
   justify-content: center;
   align-items: center;

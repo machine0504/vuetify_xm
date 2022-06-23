@@ -587,7 +587,7 @@ function showMenu( typeArray,roles,dwlb) {
             }
         })
         let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
-        if(grInfo.zjhm=='511321199702220594'||grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='513021198907262174'||grInfo.zjhm=='510311199505042331'||grInfo.zjhm=='510311199505042334'){
+        if(grInfo.zjhm=='511321199702220594'||grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='513021198907262174'||grInfo.zjhm=='510311199505042331'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='500240199804260649'){
             gr_arr[1].data.forEach((v,i)=>{
                 if(v.name=='API测试'){
                     gr_arr[1].data[i].show=true
@@ -875,6 +875,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('从业主体管理限制')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('发起限制')!=-1){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='发起限制'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/发起限制.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('单位新建-审核')!=-1){
                 zhuj_arr[2].data.forEach((m,k)=>{
                     if(m.name.indexOf('单位注册')!=-1){
@@ -1141,17 +1152,26 @@ function showMenu( typeArray,roles,dwlb) {
             if(v.name.indexOf('监管台账')!=-1){
                 bz_arr[0].data.forEach((m,k)=>{
                     if(m.name.indexOf('监管台账')!=-1){
-                        console.log(m)
                         bz_arr[0].data[k]=v
                         bz_arr[0].data[k].name='监管台账'
                         bz_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/资金监管.png")
                         })()
-                        bz_arr[0].data[k].fn=()=>{
-                            Vue.prototype.$bit.router.push('/list_clf_qbzjjg')
-                        }
                     }
                 })
+            }
+            if(v.name.indexOf('台账统计')!=-1){
+                if(Vue.prototype.$bit.deviceType=='PC'){
+                    bz_arr[0].data.forEach((m,k)=>{
+                        if(m.name.indexOf('台账统计')!=-1){
+                            bz_arr[0].data[k]=v
+                            bz_arr[0].data[k].name='台账统计'
+                            bz_arr[0].data[k].src=(function () {
+                                return require("../../assets/cq/资金监管.png")
+                            })()
+                        }
+                    })
+                }
             }
             if(v.name.indexOf('单位办件进度查询')!=-1){
                 bz_arr[1].data.forEach((m,k)=>{
@@ -1844,11 +1864,7 @@ function getData(){
             src: (function () {
                 return require("../../assets/cq/发起限制.png")
             })(), 
-            fn: () => {
-                Vue.prototype.$confirm('该功能正在开发中,敬请期待!',[{
-                    text:'知道了'
-                }])
-             }
+            fn: () => {}
         },{
             name: '房源复核', 
             show:false,
@@ -2133,6 +2149,14 @@ function getData(){
                     fn: () => {}
                 },{
                     name: '监管台账', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },{
+                    name: '台账统计', 
                     show:false,
                     src: (function () {
                         return require("../../assets/cq/资金监管.png")
