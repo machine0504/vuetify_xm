@@ -137,12 +137,12 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
 												:disabled="!canCjjgEdit()"
-												:required="f.zxsp.indexOf('精装')!=-1"
+												:required="f.zxsp&&(f.zxsp+'').indexOf('精装')!=-1"
 												auto-grow 
 												label="装修均价"
 												v-model="f.zxdj"
 												suffix="元/平方米"
-												:rules="f.zxsp.indexOf('精装')!=-1?formRules.moneyRules:[]"
+												:rules="(f.zxsp&&(f.zxsp+'').indexOf('精装')!=-1)?formRules.moneyRules:[]"
 											></bit-input>
 										</v-col>
 									</template>
