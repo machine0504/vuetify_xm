@@ -316,25 +316,25 @@ export default {
 						return false
 				}
 				if(this.isChongQing){
-					if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0||this.ywData.hd.sjywmc.indexOf('房源委托')>=0 ){
-						window.bitPlugins.bitKyc({
-							grqch: this.grInfo.grqch, //姓名
-							zjhm:  this.grInfo.zjhm, //身份证号
-							options:{sycj:'mdm'}
+					// if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0||this.ywData.hd.sjywmc.indexOf('房源委托')>=0 ){
+					// 	window.bitPlugins.bitKyc({
+					// 		grqch: this.grInfo.grqch, //姓名
+					// 		zjhm:  this.grInfo.zjhm, //身份证号
+					// 		options:{sycj:'mdm'}
 						
-						}).then(res=>{
-							if (res.msg == "活体核验成功") {
-								this.$message.success("人脸识别成功");
-								this.isLoad = false
-							} 
-						}).catch(async (e)=>{
-							this.isLoad = false
-							this.fileBox = true
-						})
-					}else{
-                        this.isLoad = false
-					}
-					
+					// 	}).then(res=>{
+					// 		if (res.msg == "活体核验成功") {
+					// 			this.$message.success("人脸识别成功");
+					// 			this.isLoad = false
+					// 		} 
+					// 	}).catch(async (e)=>{
+					// 		this.isLoad = false
+					// 		this.fileBox = true
+					// 	})
+					// }else{
+                    //     this.isLoad = false
+					// }
+					this.isLoad = false
 				}else{
                     this.isLoad = false
 				}
