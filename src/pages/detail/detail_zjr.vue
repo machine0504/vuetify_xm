@@ -352,7 +352,7 @@ export default {
 				this.hiddenLoadFn(true);
 				//这里添加以下调用电子签名签章
 				if(this.isChongQing||this.versionType.indexOf('邢台')>=0){
-                    this.$bit.kaiqiDianZi(this.ywbh)
+                    this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
 				}
 				this.isLoad = true;
 				this.tabArr = [];

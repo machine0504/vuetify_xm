@@ -1600,7 +1600,7 @@ export default {
 						clearInterval(timer);
 						this.hiddenLoadFn(false);
 						//10-19电子签名签章调用
-						this.$bit.kaiqiDianZi(this.ywbh)
+						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
 						await this.$loading.hide();
 						this.firstLoad = false;
 					}

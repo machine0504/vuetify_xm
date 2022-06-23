@@ -103,7 +103,7 @@
 					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
 					{ text: '项目名称', align: 'center', value: 'xmmc' },
 					{ text: '楼栋号', align: 'center', value: 'lh' },
-					{ text: '房号', align: 'center', value: 'hh' },
+					{ text: '房号', align: 'center', value: 'fh' },
 					{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
 					{ text: '规划用途', align: 'center', value: 'ghyt' },
 					/* { text: '成品/毛坯', align: 'center', value: 'jdyhhm' }, */
@@ -128,7 +128,6 @@
             },
 	
             //搜索时点击的方法
-
             searchDataFn(){
                 this.$loading.show()
 			    this.pageInfo={
@@ -137,6 +136,7 @@
                 }
 				this.pageFrom = 0,
 				this.pageEnd = 0,
+				this.xhPos = 0,
                 this.searchFn()
             },
             //滚动时列表查询
