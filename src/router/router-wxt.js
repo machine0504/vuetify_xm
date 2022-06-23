@@ -858,6 +858,6 @@ export default [
 	{
 		path: '/ownershipSearch',
 		name: 'ownershipSearch',
-		component: () => import('@/pages/ownershipSearch//index')
+		component: () => import('@/pages/ownershipSearch/index')
 	},
 ]
