@@ -7,7 +7,7 @@
 			<v-col cols="12" class="py-2">
 				<bit-input v-if="res==='zh1'" label="小区/院号" v-model="xqyh" placeholder="请输入小区/院号" clearable></bit-input>
 				<bit-input v-if="res==='dw'" label="单位名称" v-model="dwqch" placeholder="支持模糊查询" clearable></bit-input>
-				<bit-select v-if="res==='dw'"  label="单位类别" v-model="dwlb"  item-text="dickey" item-value="dickey"  :items="dwlbItem"></bit-select>
+				<bit-select v-if="res==='dw'" :noDefault='true' label="单位类别" v-model="dwlb"  item-text="dickey" item-value="dickey"  :items="dwlbItem"></bit-select>
 				<bit-input v-if="res==='gr' || res==='yhzc'" label="姓名" v-model="grqch" placeholder="支持模糊查询" clearable></bit-input>
 				<bit-input v-if="res==='djq'" label="地籍区名称" v-model="djqmc" placeholder="请输入地籍区名称" clearable></bit-input>
 				<bit-input v-if="res==='djzq'" label="地籍子区名称" v-model="djzqmc" placeholder="请输入地籍子区名称" clearable></bit-input>
