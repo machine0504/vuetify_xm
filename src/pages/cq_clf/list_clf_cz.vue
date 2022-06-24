@@ -219,7 +219,7 @@
 					let url = ''
                     let zt = 0
                     if(this.zt==0){
-                        url='/bms/search/pageQueryCQzjjgList'
+                        url='/bms/search/pageQueryCQLsxx'
                     }else if(this.zt==1){
                         url='/bms/search/pageQueryCQClfZjjgcz'
                         zt = 0
