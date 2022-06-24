@@ -381,6 +381,13 @@ export default [
 		component: ( ) => import( '@/pages/cq_clf/list_clf_zjfb.vue' ),
 	
 	},
+    //添加一个期房买卖合同注销退款业务的发起路由
+	{
+		path: '/list_qfzjjg_tk',
+		name: 'list_qfzjjg_tk',
+		component: ( ) => import( '@/pages/list/list_qfzjjg_tk.vue' ),
+	
+	},
 	{
 		path: '/list_fyxx',
 		name: 'list_fyxx',

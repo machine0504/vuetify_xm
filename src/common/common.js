@@ -4045,7 +4045,44 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 						}
 					} )
 				} else if( window.baseConfig.versionType.indexOf( '邢台' ) != -1){
-                    if(ywdy&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1|| hddy.sjywmc.indexOf( '存量房' ) >= 0||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
+					// if(ywdy&&ywdy.hddy.sjywmc=="期房买卖注销"){
+					// 	Vue.prototype.$loading.hide( )
+					// 	Vue.prototype.$confirm( '是否启用电子签名/签章?', [ {
+					// 			text: '否',
+					// 			onPress: ( ) => {
+					// 				//调用张永胜记录是否签章状态-8.24
+					// 				Vue.prototype.$loading.show( )
+					// 				Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
+					// 					ywbh: ywbha,
+					// 					ywsfxyqz: '否'
+					// 				} ).then( res1 => {
+					// 					Vue.prototype.$loading.hide( )
+
+					// 					if ( callback ) {
+					// 						callback( )
+					// 					}
+					// 				} )
+					// 			}
+					// 		},
+					// 		{
+					// 			text: '是',
+					// 			onPress: async ( ) => {
+					// 				Vue.prototype.$loading.show( )
+					// 				Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
+					// 					ywbh: ywbha,
+					// 					ywsfxyqz: '是'
+					// 				} ).then( res1 => {
+					// 					Vue.prototype.$loading.hide( )
+					// 					Vue.prototype.$message.success( '启用电子签名/签章成功' )
+					// 					if ( callback ) {
+					// 						callback( )
+					// 					}
+					// 				} )
+					// 			}
+					// 		}
+					// 	] )
+					// }
+                    if(ywdy&&ywdy.hddy.sjywmc!="期房买卖注销"&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1|| ywdy.hddy.sjywmc.indexOf( '存量房' ) >= 0||ywdy.hddy.sjywmc.indexOf( '预售许可新建' ) != -1)){
 						Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 							ywbh: ywbha,
 							ywsfxyqz: '是'

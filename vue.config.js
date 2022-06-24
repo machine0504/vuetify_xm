@@ -14,6 +14,7 @@ module.exports = {
   //index.html(相对于输出文件) 'index.html'
   indexPath: 'index.html',
   // devServer: {
-  //   https:true
+  //   // https:true,
+  //   disableHostCheck:true
   // }
 }

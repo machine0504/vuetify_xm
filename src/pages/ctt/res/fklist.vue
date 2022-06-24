@@ -7,6 +7,7 @@
 			<v-col cols="12" class="py-2">
 				<bit-input v-if="res==='zh1'" label="小区/院号" v-model="xqyh" placeholder="请输入小区/院号" clearable></bit-input>
 				<bit-input v-if="res==='dw'" label="单位名称" v-model="dwqch" placeholder="支持模糊查询" clearable></bit-input>
+				<bit-select v-if="res==='dw'" :noDefault='true' label="单位类别" v-model="dwlb"  item-text="dickey" item-value="dickey"  :items="dwlbItem"></bit-select>
 				<bit-input v-if="res==='gr' || res==='yhzc'" label="姓名" v-model="grqch" placeholder="支持模糊查询" clearable></bit-input>
 				<bit-input v-if="res==='djq'" label="地籍区名称" v-model="djqmc" placeholder="请输入地籍区名称" clearable></bit-input>
 				<bit-input v-if="res==='djzq'" label="地籍子区名称" v-model="djzqmc" placeholder="请输入地籍子区名称" clearable></bit-input>
@@ -23,7 +24,7 @@
 				</v-btn>
 			</v-card-actions>
 			<div class="bit-title">
-				<bit-title :title="resmc+'列表'"></bit-title>
+				<bit-title :title="resmc+'列表'+'('+ziyuanItems.length+')'"></bit-title>
 			</div>
 			<div>
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
@@ -107,6 +108,7 @@
 			djzqmc:null,
 			xqyh:null,
 			dwqch:null,
+			dwlb:null,
 			grqch:null,
 			zl:null,
 			zxh:null,
@@ -119,6 +121,7 @@
 			ywdy:'',
 			ywdymc:'',
 			ywxh: null,
+			dwlbItem:[],
 			//由于目前是按照资源进行展示,所以此参数先预留着,以防后续要用业务展示,先暂时使用资源详细的页面
 			endInfo:'yw/detail',
 		}),
@@ -129,6 +132,7 @@
 			this.ywdy = this.$route.query.ywdy;
 			this.ywxh = this.$route.query.ywxh;
 			console.log('打印首页至反馈列表的参数',this.$route.query)
+			this.dwlbItem =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
 			this.setTitle();
             // this.grInfo=JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			
@@ -213,6 +217,7 @@
 					djzqmc:this.djzqmc,
 					xqyh: this.xqyh,
 					dwqch:this.dwqch,
+					dwlb:this.dwlb,
 					grqch:this.grqch,
 					zxh: this.zxh,
 					xmmc: this.xmmc

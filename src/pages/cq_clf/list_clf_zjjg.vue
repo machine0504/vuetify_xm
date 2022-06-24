@@ -114,23 +114,23 @@
                       
                     </v-row>
                 </v-card-text>
-                <v-card-actions class="d-flex justify-space-around">
-                    <v-btn @click='xiangqing(item)' v-if='zt==0'    color="primary" >详情</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
+                <v-card-actions :class="{'justify-space-around':isPC}" class="d-flex huanhang ">
+                    <v-btn @click='xiangqing(item)' v-if='zt==0'  style='margin-top:10px;margin-left:10px'  color="primary" >详情</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"  style='margin-top:10px'    @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
                     <!-- <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >我要变更</v-btn> -->
                     
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
-                    <v-btn v-if="zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >监管变更</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  @click="liushui(item)" :disabled="item.hdmc=='申请'"    color="primary" >银行流水</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0" :disabled="item.hdmc=='申请'" @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'    @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'  @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
+                    <v-btn v-if="zt==0"    :disabled="item.hdmc=='申请'"  style='margin-top:10px'  @click="biangeng(item)"      color="primary" >监管变更</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'   @click="liushui(item)" :disabled="item.hdmc=='申请'"    color="primary" >银行流水</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'   @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
                     
-                    <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'   color="primary" >详情</v-btn>
-                    <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'     color="primary" >合同预览</v-btn>
-                    <v-btn @click="getZJJG(item)"   v-if='zt==1'   color="primary" >申请资金监管</v-btn>
+                    <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'  style='margin-top:10px'    color="primary" >详情</v-btn>
+                    <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'  style='margin-top:10px'      color="primary" >合同预览</v-btn>
+                    <v-btn @click="getZJJG(item)"   v-if='zt==1'  style='margin-top:10px'    color="primary" >申请资金监管</v-btn>
                     
-                    <v-btn   @click="xiangqing(item)" v-if='zt==2'    color="primary" >详情</v-btn>
-                    <v-btn   @click="goProcessFn(item)" v-if='zt==2'    color="primary" >退款进度</v-btn>
+                    <v-btn   @click="xiangqing(item)" v-if='zt==2'  style='margin-top:10px'     color="primary" >详情</v-btn>
+                    <v-btn   @click="goProcessFn(item)" v-if='zt==2'  style='margin-top:10px'     color="primary" >退款进度</v-btn>
                  
 				</v-card-actions>
             </v-card>
@@ -281,6 +281,7 @@
             formRules,
 			searchData:"",
 	        resultRefH:0,
+            isPC :this.$bit.deviceType=='PC',
 			headers:[
                 { text: '业务编号 ', align: 'center', value: 'ywbh' },
                 { text: '业务创建时间', align: 'center', value: 'cjsj' },
@@ -500,8 +501,8 @@
             },
             //申请退款
             async tuikuan(item){
-                if(item.zzhye<item.jgzjzje){
-                    this.$message.error('入金金额小于监管金额,无法申请退款')
+                if(item.zzhye<=item.jgzjzje){
+                    this.$message.error('入金金额小于或者等于监管金额,无法申请退款')
                     return false
                 }
                 this.$loading.show()
@@ -754,5 +755,8 @@
 }
 th{
     text-align: center !important;
+}
+.huanhang{
+    flex-wrap: wrap;
 }
 </style>

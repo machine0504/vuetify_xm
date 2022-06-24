@@ -1,6 +1,18 @@
 
 <template>
 	<div class="bit-page-container">
+		<div v-if='isChongQing' class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" >
+					          <bit-input v-model='query'  class="search-input"  label="请输入关键字"  auto-grow  ></bit-input>
+                               <v-btn @click='searchFn' class="mb-1 ml-2 mt-1" color="primary">
+                                <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                                搜索
+                            </v-btn>
+					</div>
+					
+				</div>
+			</div>
 		<!-- 内容区域 -->
 		<div class="content-area pt-1 px-4 pb-3" ref="contentRef">
 			<!-- 结果区域 -->
@@ -109,16 +121,24 @@ export default {
             allurl:'',
 			QianZiLianJie:'',
 			showQianzhang:true,
-			dialog_xiazai:false
+			dialog_xiazai:false,
+			query:'',
 		};
 	},
 	created() {
-        this.$http.post('/jgdzqz/hqddqzywlb',{}).then(res=>{
+		this.headerFn()
+		let url = ''
+		if(this.isChongQing){
+            url ='/bms/search/pageQueryDddzqzYw'
+		}else{
+			url = '/jgdzqz/hqddqzywlb'
+		}
+        this.$http.post(url,{queryMap:{}}).then(res=>{
 			if(this.isChongQing){
-                this.listData=res
+                this.listData=res.rows
 				this.listData.forEach(item=>{
-					if(item.djdydm){
-						item.djdydm = item.djdydm.substring(0,19)
+					if(item.hdjdydm){
+						item.hdjdydm2 = item.hdjdydm.substring(0,19)
 					}
 				})
 			}else{
@@ -128,6 +148,19 @@ export default {
         })
     },
 	methods: {
+		searchFn(){
+			this.$http.post('/bms/search/pageQueryDddzqzYw',{queryMap:{query:this.query}}).then(res=>{
+				if(this.isChongQing){
+					this.listData=res.rows
+					this.listData.forEach(item=>{
+						if(item.hdjdydm){
+							item.hdjdydm2 = item.hdjdydm.substring(0,19)
+						}
+					})
+				}
+				
+			})
+		},
         //详情
         detail(item){
             this.$router.push(`/detail_qf_qz?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}`)
@@ -154,7 +187,6 @@ export default {
 		},
 		//开始发起签章任务
 		async qianzi(item){
-			
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
 			//获取电子签章状态
 			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
@@ -262,6 +294,29 @@ export default {
                this.$router.push(`/qianziiframe?ywbh=${item.ywbh}&ywxh=${item.ywmcxh}&signusertype=2`)
 			}
 		},
+
+		headerFn(){
+			if(this.isChongQing){
+                this.headers = [
+					{ text: '单位全称', align: 'center', value: 'dwqch' },
+					{ text: '登记单元代码', align: 'center', value: 'hdjdydm2' },
+					{ text: '业务编号', align: 'center', value: 'ywbh' },
+					{ text: '业务类别', align: 'center', value: 'sjywmc' },
+					{ text: '坐落', align: 'center', value: 'zl' },
+					{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+				]
+			}else{
+				this.headers = [
+					{ text: '单位全称', align: 'center', value: 'dwqch' },
+					{ text: '登记单元代码', align: 'center', value: 'djdydm' },
+					{ text: '业务编号', align: 'center', value: 'ywbh' },
+					{ text: '业务类别', align: 'center', value: 'sjywmc' },
+					{ text: '坐落', align: 'center', value: 'zl' },
+					{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+				]
+			}
+			
+		},
 	}
 };
 </script>
@@ -273,6 +328,38 @@ export default {
 	 justify-content: center;
 	
  }
+ @media screen and (min-width: 960px) {
+	.search-div {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: nowrap;
+		flex-direction: column;
+		margin-top: 6px;
+		.r {
+			width: 80%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: nowrap;
+			padding: 0 8px;
+			margin-bottom: 10px;
+			.search-input {
+				flex: 2;
+				margin-right: 20px;
+			}
+		}
+	}
+}
+@media screen and (max-width: 959px) {
+	.search-div {
+		margin-top: 6px;
+		.r {
+			text-align: right;
+		}
+	}
+}
 </style>
 
 

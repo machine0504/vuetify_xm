@@ -1,7 +1,7 @@
 export default [{
     path: '/index',
     name: 'index',
-    component: () =>window.baseConfig.versionType.indexOf( '连云港' ) != -1?import('../pages/home/home_lyg'):window.baseConfig.versionType.indexOf( '重庆' ) != -1?import('../pages/home/home_cq'):window.baseConfig.versionType.indexOf( '盐城' ) != -1 && window.baseConfig.lb.indexOf('测试') != -1?import('../pages/home/new_index'):import('../pages/home/home')
+    component: () =>window.baseConfig.versionType.indexOf( '连云港' ) != -1?import('../pages/home/home_lyg'):window.baseConfig.versionType.indexOf( '重庆' ) != -1?import('../pages/home/home_cq'):window.baseConfig.versionType.indexOf( '盐城' ) != -1?import('../pages/home/new_index'):import('../pages/home/home')
 },
 //最新版首页
 {

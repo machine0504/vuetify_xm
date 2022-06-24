@@ -57,6 +57,12 @@
       </v-card>
       <div style="width: 10%" v-if="treeshow">
         <div class="btn_wrap">
+          <v-btn
+            color="error"
+            @click="allSelect"
+            style="margin-bottom: 12px"
+            >全选</v-btn
+          >
           <span
             style="
               display: block;
@@ -182,7 +188,7 @@ export default {
             '|' +
             value.ywdyxh +
             '|' +
-            value.hdzsmc +
+            value.llywmc +
             '|' +
             value.xtmc
         })
@@ -214,6 +220,27 @@ export default {
       })
       this.newarr = [...new Set(newarr)]
       console.log(5127, this.newarr)
+    },
+        //全选
+    allSelect() {
+      this.$confirm('确认全部选中?', [
+        {
+          text: '否',
+        },
+        {
+          text: '是',
+          onPress: () => {
+            let allArr = []
+            this.items.forEach((item) => {
+              allArr.push(item.ywdyxh)
+            })
+            this.newarr = [...new Set(allArr)]
+            this.$confirm('全选成功,请点击右边保存按钮!',[{
+              text:'知道了'
+            }])
+          },
+        },
+      ])
     },
     saveCheckData() {
       this.dialog = false

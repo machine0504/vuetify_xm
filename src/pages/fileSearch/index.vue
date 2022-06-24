@@ -83,6 +83,7 @@ export default {
       zjhm: '',
       lxdh: '',
       ywbh: '',
+      zjlbAllData: [],
       zjlbData: [],
       currentDate: '',
       type: '',
@@ -90,6 +91,15 @@ export default {
       sczlData: [],
       jd: '',
     }
+  },
+  watch: {
+    classification(val) {
+      if (val == '不动产查档') {
+        this.zjlbData = this.zjlbAllData
+      } else {
+        this.zjlbData = this.zjlbAllData.filter(item => item.wjmc != '产权证图片')
+      }
+    },
   },
   created() {
     if (!this.$route.query.ywbh) {
@@ -138,7 +148,8 @@ export default {
     async getZjlbFn(callback) {
       this.zjlbData = [];
       await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-        this.zjlbData = res.total.filter(item => item.wjmc != '查档结果')
+        this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果')
+        this.zjlbData = this.zjlbAllData.filter(item => item.wjmc != '产权证图片')
         this.sczlData = res.total.filter(item => item.wjmc == '查档结果')
         if (callback) {
           callback();

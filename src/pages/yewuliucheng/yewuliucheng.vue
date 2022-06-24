@@ -163,6 +163,9 @@
 								</v-row>
 							</span>
 						</v-card-text>
+						<v-card-text v-if="versionType.indexOf('北海') != -1 && ywxh==15782">
+							<bit-date auto-grow date :today="true" label="发证日期"  v-model="fzrq"  :rules="validateRules.NOEmpty"></bit-date>
+						</v-card-text>
 					</v-form>
 				</v-card-text>
 				<v-card-actions>
@@ -293,7 +296,7 @@
 			checkbox: false,
             ysxkzh:"",
 			ysxkzbz:'',
-
+			fzrq:"",
             //重庆签字签章配置数据
 			qianzhangkeywordArr:[
 
@@ -487,7 +490,7 @@
 			submitYsxk(item){
 				if(this.$refs.form.validate()){
 					this.$loading.show()
-					this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr}).then(res=>{
+					this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr,qlqsrq:this.fzrq}).then(res=>{
 						this.$loading.show()
 						this.dialog = false
 						//这里等待0.5秒  让后台流程代码走完再刷新列表

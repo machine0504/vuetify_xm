@@ -121,14 +121,14 @@
 									</v-col>
 									
 									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-									   <bit-select required label="付款时间或付款条件" v-model="htnr.ycxfksjtj.ycsjz" :items="fksjtj" :rules="formRules.NOEmpty" @change="ycxfksjhtjchange"></bit-select>
+									   <bit-select required label="付款时间或付款条件" v-model="htnr.ycxfksjtj.ycsjz" :items="fksjtj" :rules="formRules.NOEmpty" ></bit-select>
 									</v-col>
 									
 									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date v-if="htnr.ycxfksjtj.ycsjz=='付款时间'" required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="付款时间" v-model="htnr.ycxsjtj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '一次性付款'" hint="一次性付款时间或付款条件"
-										 :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.NOEmpty : formRules.ok"></bit-date>
-										<bit-input v-else required auto-grow  label="付款条件" v-model="htnr.ycxsjtj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '一次性付款'" hint="一次性付款时间或付款条件"
-										 :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.NOEmpty : formRules.ok"></bit-input>
+										<bit-date v-if="htnr.ycxfksjtj.ycsjz=='付款时间'" required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="付款时间" ref="ycxfksjRef" v-model="htnr.ycxsjtj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '一次性付款'" hint="一次性付款时间或付款条件"
+										 :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.NOEmpty : formRules.ok" clearable></bit-date>
+										<bit-input v-else required auto-grow  label="付款条件" v-model="htnr.ycxsjtj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '一次性付款'" hint="一次性付款时间或付款条件" ref="ycxfktjRef"
+										 :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.NOEmpty : formRules.ok" clearable></bit-input>
 									</v-col>
 									
 									<!-- 新增 -->
@@ -222,14 +222,14 @@
 									
 									
 									<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-									   <bit-select required label="付款时间或付款条件" v-model="htnr.sfkfksjtj.ycsjz" :items="fksjtj" :rules="formRules.NOEmpty" @change="dkfksjhtjchange"></bit-select>
+									   <bit-select required label="付款时间或付款条件" v-model="htnr.sfkfksjtj.ycsjz" :items="fksjtj" :rules="formRules.NOEmpty" ></bit-select>
 									</v-col>
 									
 									<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date v-if="htnr.sfkfksjtj.ycsjz=='付款时间'" required auto-grow date :today="true" label="付款时间" :allowed-dates="datetestobj.alloweddate" v-model="htnr.sfksjtj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" hint="贷款方式付款时间或付款条件"
-										 :rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.NOEmpty : formRules.ok"></bit-date>
+										 :rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.NOEmpty : formRules.ok" clearable></bit-date>
 										<bit-input v-else required auto-grow  label="付款条件" v-model="htnr.sfksjtj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" hint="贷款方式付款时间或付款条件"
-										 :rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.NOEmpty : formRules.ok"></bit-input>
+										 :rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.NOEmpty : formRules.ok" clearable></bit-input>
 									</v-col>
 									
 									
@@ -530,7 +530,6 @@
 				}
 			}catch(e){
 			}
-			
 		},
 		created() {
 			// if(this.paramData){
@@ -624,9 +623,9 @@
 			ycxfksjhtjchange(){
 				if(this.htnr.ycxfksjtj.ycsjz != ""){
 					if(this.htnr.ycxfksjtj.ycsjz=='付款时间'){
-						this.htnr.ycxsjtj.ycsjz=''
+						this.$refs.ycxfktjRef.value =""
 					}else if(this.htnr.ycxfksjtj.ycsjz=='付款条件'){
-						this.htnr.ycxsjtj.ycsjz=''
+						this.$refs.ycxfksjRef.value =''
 					}
 				}
 			},
