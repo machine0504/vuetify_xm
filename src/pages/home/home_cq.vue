@@ -141,9 +141,6 @@ export default {
     }
   },
   async mounted() {
-    // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
-    //   console.log(512,res)
-    // })
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
