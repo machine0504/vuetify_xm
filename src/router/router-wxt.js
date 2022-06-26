@@ -820,7 +820,7 @@ export default [
 	},
 	//2022-5-11 查档证明列表页面
 	{
-		path: '/fileSearchList1',
+		path: '/fileSearchList',
 		name: 'fileSearchList',
 		component: () => import('@/pages/fileSearch/list')
 	},

@@ -781,33 +781,35 @@ export default {
       console.log(current)
       if (current && current.ywdy && current.ywdy.hddy && current.ywdy.hddy.hdwzh == '首活动') {
         if (current.btnType && current.btnType.btns && current.btnType.btns.length > 0 && current.btnType.backFn != '否' && JSON.stringify(current.btnType) != '{}') {
-          await this.$confirm('您还有信息未保存,是否继续返回?', [
-            {
-              text: '取消'
-            },
-            {
-              text: '保存并返回',
-              onPress: async () => {
-                await this.$loading.show();
-                try {
-                  if (current.$refs.tab_htwh_0 && current.$refs.tab_htwh_0[0] && current.$refs.tab_htwh_0[0].saveHtNolog) {
-                    current.$refs.tab_htwh_0[0].saveHtNolog();
-                  }
-                } catch (e) {
-                  //TODO handle the exception
-                }
-                await this.$bit.saveFn(current.modulesData ? current.modulesData : current.ywData, current.ywdy.hddy, current.ywxh, current.ywbh).then(async () => {
-                  if (this.$route.Path !== '/index') {
-                    if (window.history.length > 1) {
-                      this.$router.back();
-                    } else {
-                      window.close();
-                    }
-                  }
-                })
-              }
-            }
-          ])
+          if(current.confirmData&&((current.confirmData.isYDXgr==='是'&&current.confirmData.yd_hasty!='是')||(current.confirmData.isJDXgr==='是'&&current.confirmData.jd_hasty!='是'))){
+						await this.$confirm('您还有信息未保存,是否继续返回?', [
+						  {
+						    text: '取消'
+						  },
+						  {
+						    text: '保存并返回',
+						    onPress: async () => {
+						      await this.$loading.show();
+						      try {
+						        if (current.$refs.tab_htwh_0 && current.$refs.tab_htwh_0[0] && current.$refs.tab_htwh_0[0].saveHtNolog) {
+						          current.$refs.tab_htwh_0[0].saveHtNolog();
+						        }
+						      } catch (e) {
+						        //TODO handle the exception
+						      }
+						      await this.$bit.saveFn(current.modulesData ? current.modulesData : current.ywData, current.ywdy.hddy, current.ywxh, current.ywbh).then(async () => {
+						        if (this.$route.Path !== '/index') {
+						          if (window.history.length > 1) {
+						            this.$router.back();
+						          } else {
+						            window.close();
+						          }
+						        }
+						      })
+						    }
+						  }
+						])
+					}
         } else {
           if (this.$route.Path !== '/index') {
             if (window.history.length > 1) {

@@ -10,6 +10,7 @@ export default {
         this.$loading.show()
         let token = this.$route.query.token
         let dz = this.$route.query.dz
+        console.log(dz)
         let deviceNo = localStorage.getItem('deviceNo');
         let deviceType = localStorage.getItem('deviceType');
         await this.$bit.storage.clear();
@@ -31,7 +32,7 @@ export default {
                 res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
                 await this.$store.commit('userInfo/set', res);
                 if(dz!=''&&dz!=undefined&&dz!=null){
-                    if(dz.indexOf('list_clf_gr_fb'>=0)){
+                    if(dz =='list_clf_gr_fb'){
                         this.$router.replace('/list_clf_gr_fb?ywxh=80033');
                     }else{
                         this.$router.replace('/'+dz);

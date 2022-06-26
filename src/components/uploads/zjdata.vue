@@ -5,9 +5,9 @@
       <div v-if="!uploadState || !uploadEdit">
         <div class="bit-title" v-if="!notitle">
           <bit-title title="附件资料">
-           
+
             <slot name='title'></slot>
-          
+
             <template slot="btn" v-if="uploadEdit">
               <v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList && $bit.deviceType == 'Mobile'">
                 <span style="font-size: 16px">获取电子证照</span>
@@ -97,7 +97,7 @@
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
-              versionType.indexOf('铜陵') !== -1  &&
+              versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'PC' &&
                 zjSet(up.wjmc) && 
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
@@ -461,7 +461,7 @@ export default {
     },
   },
   methods: {
-    videoRecord(){
+    videoRecord() {
       console.log(this.$refs.videoupload)
       this.$refs.videoupload[0].dialog = true
     },
@@ -1054,12 +1054,12 @@ export default {
       }
     },
     //上次栏 旁边提示信息
-    zjTitle(wjmc){
-      if(wjmc.indexOf("现场照") != -1){
+    zjTitle(wjmc) {
+      if (wjmc.indexOf("现场照") != -1) {
         return '自动获取,无需上传'
-      }else if(wjmc.indexOf("购房发票") != -1){
+      } else if (wjmc.indexOf("购房发票") != -1) {
         return '请上传/拍摄完整清晰发票'
-      }else{
+      } else {
         return false
       }
     },

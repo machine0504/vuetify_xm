@@ -24,23 +24,6 @@
             disable-filtering
             disable-sort
             >
-            <template v-slot:item.cjsj="{ item }">
-                <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
-            </template>
-             <template v-slot:item.tuikuan="{ item }">
-                <span>{{item.zzhye-item.jgzjzje}}</span>
-            </template>
-            <template v-slot:item.btns="{ item}">
-                <div style="text-align:right">
-                    <div  v-if='zt==0'>
-                    <v-btn   @click="apply(item)" style='margin-top:5px'   class="ml-1 l0"  color="primary" >
-                        发起冲正
-                    </v-btn>
-                    </div>
-                    
-                </div>
-               
-            </template>
             <!-- 未获取到或匹配到数据 -->
             <template v-slot:no-data>
                 <bit-empty tip=""></bit-empty>
@@ -57,7 +40,7 @@
 	
 	import { formRules } from '@/common/validate-rules.js';
 	export default {
-        name:'list_clf_cz',
+        name:'list_qfzjjg_tk',
 		data(){
             return {
 			versionType:window.baseConfig.versionType,
@@ -103,7 +86,6 @@
 		
 		methods: {
             searchFndata(){
-               
                 this.headers=[
                     { text: '期房买卖合同注销业务编号', align: 'center', value: 'ywbh' },
                     { text: '开发企业全称', align: 'center', value: 'cjsj' },
@@ -161,7 +143,7 @@
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/bms/search/pageQueryCQLsxx',{... this.pageInfo,zt:0}).then(res=>{
+                this.$http.post('/bms/search/pageQueryQfmmzx',{... this.pageInfo,queryMap:{zt:1,llywmc:''}}).then(res=>{
                     this.listData = res.rows
                 })
 			},

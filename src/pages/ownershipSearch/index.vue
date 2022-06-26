@@ -53,7 +53,7 @@ export default {
     }
   },
   mounted() {
-    if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+    if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
       this.jd_gr.push({
         grqch: this.grInfo.grqch,
         grxh: this.grInfo.grxh,

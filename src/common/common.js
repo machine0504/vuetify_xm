@@ -1767,9 +1767,7 @@ const isFQRFn = ( modulesData, hddy ) => {
 const shareCodeFn = ( config, path, param, isReplace ) => {
 	console.log( config )
 	console.log( 'aaaaa' )
-	if ( isReplace == void 0 ) {
-		isReplace = true
-	}
+	isReplace = true;
 	if ( path ) {
 		let shareConfig = config ? config : {};
 		let sessionId = 'shareConfig_' + uuid( );

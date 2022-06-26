@@ -443,7 +443,7 @@ export default {
             trigger: 'axis'
           },
           xAxis: {
-            data: res.map(item => item.sj)
+            data: res.map(item => item.wcsj)
           },
           yAxis: [
             {
@@ -588,7 +588,7 @@ export default {
     drawXingTaieswqthbChart() {
       this.$loading.show()
       var chart = echarts.init(document.getElementById('eswqthbchart'))
-      this.$http.post('/bms/bigData/queryClfSsTbHbByYear', {
+      this.$http.post('/bms/bigData/queryClfWqTbHbByYear', {
         "year": this.year
       }).then(async res => {
         this.$loading.hide()
@@ -600,7 +600,7 @@ export default {
             trigger: 'axis'
           },
           xAxis: {
-            data: res.map(item => item.sj)
+            data: res.list.map(item => item.wcsj)
           },
           yAxis: [
             {
@@ -616,7 +616,7 @@ export default {
               lineStyle: {
                 opacity: 0,
               },
-              data: res.map(item => item.zmjTb),
+              data: res.list.map(item => item.zmjTb),
               symbolSize: 0,
               label: {
                 show: true,
@@ -628,7 +628,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总面积同比',
-              data: res.map(item => item.zzmjTb),
+              data: res.list.map(item => item.zzmjTb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: 'rgb(63,218,213)'
@@ -639,7 +639,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总面积同比',
-              data: res.map(item => item.fzzmjTb),
+              data: res.list.map(item => item.fzzmjTb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: '#1976D2'
@@ -651,7 +651,7 @@ export default {
               lineStyle: {
                 opacity: 0,
               },
-              data: res.map(item => item.zmjHb),
+              data: res.list.map(item => item.zmjHb),
               symbolSize: 0,
               label: {
                 show: true,
@@ -663,7 +663,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总面积环比',
-              data: res.map(item => item.zzmjHb),
+              data: res.list.map(item => item.zzmjHb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: 'rgb(63,218,213)'
@@ -674,7 +674,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总面积环比',
-              data: res.map(item => item.fzzmjHb),
+              data: res.list.map(item => item.fzzmjHb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: '#1976D2'
@@ -686,7 +686,7 @@ export default {
               lineStyle: {
                 opacity: 0,
               },
-              data: res.map(item => item.ztsTb),
+              data: res.list.map(item => item.ztsTb),
               symbolSize: 0,
               label: {
                 show: true,
@@ -698,7 +698,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总套数同比',
-              data: res.map(item => item.zztsTb),
+              data: res.list.map(item => item.zztsTb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: 'rgb(63,218,213)'
@@ -709,7 +709,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总套数同比',
-              data: res.map(item => item.fzztsTb),
+              data: res.list.map(item => item.fzztsTb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: '#1976D2'
@@ -721,7 +721,7 @@ export default {
               lineStyle: {
                 opacity: 0,
               },
-              data: res.map(item => item.ztsHb),
+              data: res.list.map(item => item.ztsHb),
               symbolSize: 0,
               label: {
                 show: true,
@@ -733,7 +733,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总套数环比',
-              data: res.map(item => item.zztsHb),
+              data: res.list.map(item => item.zztsHb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: 'rgb(63,218,213)'
@@ -744,7 +744,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总套数环比',
-              data: res.map(item => item.fzztsHb),
+              data: res.list.map(item => item.fzztsHb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: '#1976D2'
@@ -756,7 +756,7 @@ export default {
               lineStyle: {
                 opacity: 0,
               },
-              data: res.map(item => item.zzjjTb == '-' || item.fzzjjTb == '-' ? '-' : Number(item.zzjjTb) + Number(item.fzzjjTb)),
+              data: res.list.map(item => item.zzjjTb == '-' || item.fzzjjTb == '-' ? '-' : Number(item.zzjjTb) + Number(item.fzzjjTb)),
               symbolSize: 0,
               label: {
                 show: true,
@@ -768,7 +768,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总均价同比',
-              data: res.map(item => item.zzjjTb),
+              data: res.list.map(item => item.zzjjTb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: 'rgb(63,218,213)'
@@ -779,7 +779,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总均价同比',
-              data: res.map(item => item.fzzjjTb),
+              data: res.list.map(item => item.fzzjjTb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: '#1976D2'
@@ -791,7 +791,7 @@ export default {
               lineStyle: {
                 opacity: 0,
               },
-              data: res.map(item => item.zzjjHb == '-' || item.fzzjjHb == '-' ? '-' : Number(item.zzjjHb) + Number(item.fzzjjHb)),
+              data: res.list.map(item => item.zzjjHb == '-' || item.fzzjjHb == '-' ? '-' : Number(item.zzjjHb) + Number(item.fzzjjHb)),
               symbolSize: 0,
               label: {
                 show: true,
@@ -803,7 +803,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总均价环比',
-              data: res.map(item => item.zzjjHb),
+              data: res.list.map(item => item.zzjjHb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: 'rgb(63,218,213)'
@@ -814,7 +814,7 @@ export default {
               type: 'bar',
               barWidth: 30,
               stack: '二手房网签总均价环比',
-              data: res.map(item => item.fzzjjHb),
+              data: res.list.map(item => item.fzzjjHb),
               itemStyle: {
                 borderRadius: [4, 4, 4, 4],
                 color: '#1976D2'
@@ -844,7 +844,7 @@ export default {
             trigger: 'axis'
           },
           xAxis: {
-            data: res.map(item => item.sj)
+            data: res.map(item => item.wcsj)
           },
           yAxis: [
             {
@@ -959,7 +959,7 @@ export default {
             trigger: 'axis'
           },
           xAxis: {
-            data: res.map(item => item.sj)
+            data: res.map(item => item.wcsj)
           },
           yAxis: [
             {
@@ -1464,7 +1464,7 @@ export default {
       var chart = echarts.init(document.getElementById('spfpzysthbchart'))
       this.$http.post('/bms/bigData/querySpfYsMonthTbHbByType', {
         "type": this.tjfs,
-        "year": this.date
+        "month": this.date
       }).then(async res => {
         this.$loading.hide()
         res = res.list
@@ -1638,7 +1638,7 @@ export default {
       var chart = echarts.init(document.getElementById('spfwqthbchart'))
       this.$http.post('/bms/bigData/querySpfWqMonthTbHbByType', {
         "type": this.tjfs,
-        "year": this.date
+        "month": this.date
       }).then(async res => {
         this.$loading.hide()
         res = res.list
