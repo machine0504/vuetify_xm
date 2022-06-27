@@ -125,13 +125,13 @@
 							></v-list-item-title>
 						</v-list-item-content>
 						<v-chip
-							@click="item.zt === '审核中' ? selectYj($event, item.ywbh, item.hdwzh) : loginFn(item.grxh, item.dwlb)"
+							@click="item.zt === '审核中'&&item.ywmcxh==7648 ? selectYj($event, item.ywbh, item.hdwzh) : loginFn(item.grxh, item.dwlb)"
 							v-if="item.dwlb !== '消费者'"
 							small
 							text-color="white"
 							:color="item.zt === '已审核' ? 'green' : item.hdwzh === '首活动' ? 'red' : 'orange'"
 						>
-							{{ item.hdwzh === '首活动' ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : '发送二维码审核' }}
+							{{ item.hdwzh === '首活动'&&ywmcxh==7648 ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : item.ywmcxh==7648?'发送二维码审核':'待审核' }}
 						</v-chip>
 					</v-list-item>
 				</v-list-item-group>
