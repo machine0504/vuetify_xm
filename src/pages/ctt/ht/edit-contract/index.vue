@@ -1087,8 +1087,13 @@ export default {
                         if(inputDomCfg.valueKey.key.indexOf("#qm")!=-1){//签名
                             qzdwidKey="qzdwid"
                         }
+						
                         let keys = inputDomCfg.valueKey.key.split("#")
                         let targetValue = ywInfo
+						//已等权成交价格转转大写
+						if(targetValue.ydq && targetValue.ydq.cjjgdx && targetValue.ydq.cjjg && targetValue.ydq.cjjg!="" ){
+							targetValue.ydq.cjjgdx=this.$bit.digitUppercase(targetValue.ydq.cjjg+'');
+						}
                         let isFindValue = true
                         for (let oneKey of keys) {
                             targetValue = targetValue[oneKey]
