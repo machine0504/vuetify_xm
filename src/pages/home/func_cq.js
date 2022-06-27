@@ -875,7 +875,7 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
-            if(v.name.indexOf('从业主体管理限制')!=-1){
+            if(v.name.indexOf('从业主体管理限制-申请')!=-1){
                 zhuj_arr[1].data.forEach((m,k)=>{
                     if(m.name.indexOf('发起限制')!=-1){
                         zhuj_arr[1].data[k]=v

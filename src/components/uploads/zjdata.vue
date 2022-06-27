@@ -150,6 +150,29 @@
         </template>
       </div>
       <zjupload :ywbh="ywbh" v-if="uploadState && uploadEdit" @ZJdetail="editZj"></zjupload>
+      <!-- 铜陵电子证照选择 -->
+      <v-dialog v-model="TLSelectDialog" max-width="290">
+        <v-list>
+          <v-list-item-group color="primary">
+            <v-list-item @click="tlsmq">
+              <v-list-item-icon>
+                <v-icon>mdi-smoke-detector</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content style="margin-left: -32px">
+                <v-list-item-title>扫码枪获取</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+            <v-list-item @click="wstsm">
+              <v-list-item-icon>
+                <v-icon>mdi-smoke-detector</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content style="margin-left: -32px">
+                <v-list-item-title>皖事通扫码获取</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+          </v-list-item-group>
+        </v-list>
+      </v-dialog>
       <!-- 铜陵电子证照token输入 -->
       <v-dialog v-model="TLDialog" max-width="290">
         <v-card>
@@ -163,6 +186,29 @@
             </v-btn>
             <v-btn color="green darken-1" text @click="getTLmarry">
               确认
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+      <!-- 铜陵电子证照token输入 -->
+      <v-dialog v-model="TLWSTSMDialog" max-width="350">
+        <v-card>
+          <v-card-title>
+            <span class="headline" style="color: orange">请使用皖事通扫描二维码</span>
+          </v-card-title>
+          <v-container>
+            <v-img ref="WSTQRCode" :src="WSTQRCode" width="200" height="200" style="margin:auto"></v-img>
+          </v-container>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.TLWSTSMDialog = false}">
+              取消
+            </v-btn>
+            <v-btn color="green darken-1" text @click="getWSTQRCode">
+              重新获取二维码
+            </v-btn>
+            <v-btn color="green darken-1" text @click="TLdownload">
+              下载
             </v-btn>
           </v-card-actions>
         </v-card>
@@ -264,6 +310,10 @@ export default {
       //非代理业务 身份证不在上传资料中上传
       disSfz: true,
       lb: window.baseConfig.lb,
+      TLSelectDialog: false,
+      TLWSTSMDialog: false,
+      WSTQRCode: '',
+      WSTToken: '',
       //铜陵电子证照token
       authToken: '',
       TLDialog: false,
@@ -800,7 +850,57 @@ export default {
         wjxh,
         index
       }
+      this.TLSelectDialog = true
+    },
+    tlsmq() {
+      this.TLSelectDialog = false
       this.TLDialog = true
+    },
+    wstsm() {
+      this.TLSelectDialog = false
+      this.getWSTQRCode()
+      this.TLWSTSMDialog = true
+    },
+    getWSTQRCode() {
+      this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
+        useMobileTerminal: "false",
+        CertificateType: this.zjName(this.currentItem.wjmc),
+        userName: this.grInfo.grqch,
+        userNumber: this.grInfo.zjhm
+      }).then(res => {
+        this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
+        this.WSTToken = res.token
+      })
+    },
+    TLdownload() {
+      this.$http.post('/adiAllPost/dsj-dzzz-zzxz', {
+        CertificateType: this.zjName(this.currentItem.wjmc),
+        authToken: this.WSTToken
+      }).then(res => {
+        if (res.dataList) {
+          //证件压缩
+          this.$bit.dealImage(
+            "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+            1400,
+            (dataurl) => {
+              this.$http
+                .post("/file/upload", {
+                  zjxh: this.currentItem.wjxh,
+                  ywbh: this.ywbh,
+                  zjmc: this.currentItem.wjmc,
+                  imgdata: dataurl,
+                  sjly: "大数据中心"
+                })
+                .then((res) => {
+                  this.zjlistData[this.currentItem.index].uploadList.push(res);
+                  this.currentItem = {}
+                  this.WSTToken = ''
+                  this.TLWSTSMDialog = false
+                });
+            }
+          );
+        }
+      })
     },
     // 铜陵人脸识别获取电子证照
     renlian(wjmc, wjxh, index) {
