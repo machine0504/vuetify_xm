@@ -245,7 +245,7 @@ export default {
 					tip:'',
 					btns:[
 						{
-							text:'注销',
+							text:this.ywxh==19211?'变更':'注销',
 							fn:async ()=>{
 								await this.applyFn();
 							}
@@ -522,6 +522,9 @@ export default {
 					}else if(item.sjywmc.indexOf('进度勘察')!=-1){
 						    await this.$loading.hide()
 					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: this.ywxh });
+					}else if(item.sjywmc.indexOf('预售许可变更')!=-1){
+						    await this.$loading.hide()
+					        this.$bit.router.push('/detailYuShou_bg', { ywbh: item.ywbh, ywxh: this.ywxh });
 					}
 					else{
 		                    	this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: this.ywxh });
