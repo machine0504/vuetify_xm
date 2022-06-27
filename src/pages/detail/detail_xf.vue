@@ -557,6 +557,7 @@ export default {
 												fn: async () => {
 													if (this.formValidateFn()) {
 														await this.$loading.show();
+														await this.saveDataFn();
 														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
 																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
@@ -588,6 +589,7 @@ export default {
 											color: '#FF9652',
 											fn:async()=>{
 												await this.$loading.show();
+												await this.saveDataFn();
 												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
 														await this.$loading.hide();
 														await this.$confirm('保存成功!', [{ text: '知道了' }]);
@@ -608,6 +610,7 @@ export default {
 												fn: async () => {
 													if (this.formValidateFn()) {
 														await this.$loading.show();
+														await this.saveDataFn();
 														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
 																await this.$loading.hide();
@@ -632,6 +635,7 @@ export default {
 											color: '#FF9652',
 											fn:async()=>{
 												await this.$loading.show();
+												await this.saveDataFn();
 												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
 														await this.$loading.hide();
 														await this.$confirm('保存成功!', [{ text: '知道了' }]);
@@ -841,6 +845,7 @@ export default {
 											if (this.formValidateFn()) {
 												//pc下签字
 												if (this.$bit.deviceType == 'PC') {
+													await this.saveDataFn();
 													await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 														this.qianZiScan = true;
 														this.signType = 0;
@@ -848,6 +853,7 @@ export default {
 													});
 												} else {
 													await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+														await this.saveDataFn();
 														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 															await this.$bit.ywConfirm(this.ywbh, { sfyd: '将登', qllb: '所有权', grlb: '受让方' }).then(async res4 => {
 																this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
@@ -1113,6 +1119,7 @@ export default {
 															this.saveHtcol(); //保存合同字段
 															//pc下签字
 															if (this.$bit.deviceType == 'PC') {
+																await this.saveDataFn();
 																await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																	this.qianZiScan = true;
 																	this.signType = 0;
@@ -1120,6 +1127,7 @@ export default {
 																});
 															} else {
 																await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+																	await this.saveDataFn();
 																	await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																		await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '所有权', grlb: '出让方' }).then(async res4 => {
 																			this.$bit.shareCodeFn(shareConfig2, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
@@ -1161,6 +1169,7 @@ export default {
 															this.saveHtcol(); //保存合同字段
 															//pc下签字
 															if (this.$bit.deviceType == 'PC') {
+																await this.saveDataFn();
 																await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																	this.qianZiScan = true;
 																	this.signType = 0;
@@ -1168,6 +1177,7 @@ export default {
 																});
 															} else {
 																await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+																	await this.saveDataFn();
 																	await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																		await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '所有权', grlb: '出让方' }).then(async res4 => {
 																			this.$bit.shareCodeFn(shareConfig1, '/validatecode_xf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
