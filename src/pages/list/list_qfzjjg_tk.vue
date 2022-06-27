@@ -24,6 +24,11 @@
             disable-filtering
             disable-sort
             >
+            <template v-slot:item.btns="{item}">
+                <v-btn @click='apply(item)'  class="ml-1 l0"  color="primary" >
+                    申请退款
+                </v-btn>
+            </template>
             <!-- 未获取到或匹配到数据 -->
             <template v-slot:no-data>
                 <bit-empty tip=""></bit-empty>
@@ -53,18 +58,12 @@
 			searchData:"",
 	        resultRefH:0,
 			headers:[
-                { text: '业务编号 ', align: 'center', value: 'ywbh' },
-                { text: '业务创建时间', align: 'center', value: 'cjsj' },
-                { text: '监管银行', align: 'center', value: 'jgyhqc' },
-                { text: '监管金额', align: 'center', value: 'jgzjzje' },
-                { text: '入金金额', align: 'center', value: 'zzhye' },
-                { text: '当前步骤', align: 'center', value: 'hdmc' },
-                { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+               
             ],
           
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
-                currPageNo : 1,
+                pageFrom : 1,
 				pageSize : 20,
             },
 
@@ -88,16 +87,15 @@
             searchFndata(){
                 this.headers=[
                     { text: '期房买卖合同注销业务编号', align: 'center', value: 'ywbh' },
-                    { text: '开发企业全称', align: 'center', value: 'cjsj' },
-                    { text: '购房人全称', align: 'center', value: 'khyh' },
-                    { text: '房屋坐落', align: 'center', value: 'yhzh' },
-                    { text: '操作', align: 'center', value: 'ssywbh' },
-                
+                    { text: '开发企业全称', align: 'center', value: 'cjrdwmc' },
+                    { text: '购房人全称', align: 'center', value: 'grqch' },
+                    { text: '房屋坐落', align: 'center', value: 'zl' },
+                    { text: '操作', align: 'center', value: 'btns' },
                 ]
                 this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
-                    currPageNo : 1,
+                    pageFrom : 1,
                     pageSize : 20,
                 }
                 this.searchFn()
@@ -106,7 +104,7 @@
             searchDataFn(){
                 this.$loading.show()
 			    this.pageInfo={
-                    currPageNo : 1,
+                    pageFrom : 1,
 				    pageSize : 20,
                 }
                 this.searchFn()
@@ -121,10 +119,10 @@
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
-                    this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
+                    this.pageInfo.pageFrom =  this.pageInfo.pageFrom + 1
                     let zt = 0
-                    let url='/bms/search/pageQueryCQzjjgList'
-					this.$http.post(url,{...this.pageInfo,zt:zt}).then(res=>{
+                    let url='/bms/search/pageQueryQfmmzx'
+					this.$http.post(url,{...this.pageInfo,queryMap:{zt:1,llywmc:'商品期房转移：网签资管备案|收款|预告登记注销'}}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -132,7 +130,7 @@
 							this.listData = [...this.listData,...res.rows]
 							this.showLIstMore = true
 						}
-						if(this.pageInfo.currPageNo==1){
+						if(this.pageInfo.pageFrom==1){
 							this.listData = res.rows
 						}else{
 							this.listData = [...this.listData,...res.rows]
@@ -143,15 +141,52 @@
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/bms/search/pageQueryQfmmzx',{... this.pageInfo,queryMap:{zt:1,llywmc:''}}).then(res=>{
+                this.$http.post('/bms/search/pageQueryQfmmzx',{... this.pageInfo,queryMap:{zt:1,llywmc:'商品期房转移：网签资管备案|收款|预告登记注销'}}).then(res=>{
                     this.listData = res.rows
                 })
 			},
-            
-         
-          
-		    apply(item){
-               
+		    async apply(item){
+                //退款业务 不需要权力 将代理人 存到grxx 里面去 20220624 后台存储格式
+                try{
+                    this.$loading.show()
+                    let dataInfo = {hd:{}}
+                    let zhuxiao =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                    dataInfo.ywxh = '82040'
+                    dataInfo.hd.ywxlxh = '82030'
+                    dataInfo.ssywbh = item.ywbh
+                    
+                    
+                    
+                    dataInfo.jd_gr =  zhuxiao.jd_gr.filter(item=>{return item.qllb=='所有权'})
+                    dataInfo.jd_gr.forEach(item=>{
+                        item.grxx = [{...item}]
+                    })
+                    //这里后台存储数据格式需要加上单位名称信息 20220624
+                    dataInfo.jd_gr.forEach(item=>{
+                        item.grqch = item.grqch + '有房家庭'
+                        item.dwqch = item.grqch
+                    })
+
+                    dataInfo.yd_f  =  zhuxiao.yd_f
+                    dataInfo.jd_f  =  zhuxiao.jd_f
+                
+                    dataInfo.yd_gr  =  zhuxiao.yd_gr.filter(item=>{return item.qllb=='所有权'&& item.grlb=='受让方'})
+                    let dailiren = zhuxiao.yd_gr.filter(item=>{return item.grlb=='出让方受托代理'})
+                    let dailirenshuzu = [...dailiren]
+                    dataInfo.yd_gr.forEach(item=>{
+                        item.grxx = dailirenshuzu
+                    })
+
+                    dataInfo.zjjg   =   zhuxiao.zjjg
+                    dataInfo.zjr = zhuxiao.zjr
+                    this.$api.saveData({...dataInfo}).then(async res=>{
+                        this.$loading.show()
+                        this.$router.push({path:'/detail_qf_tk',query:{ywbh:res,ywxh:'82040'}})
+                    }) 
+                }catch(e){
+                   console.log(e)
+                }
+                
             },
             
     }
