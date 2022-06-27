@@ -809,6 +809,14 @@ export default {
 						    }
 						  }
 						])
+					} else {
+						if (this.$route.Path !== '/index') {
+							if (window.history.length > 1) {
+								this.$router.back();
+							} else {
+								window.close();
+							}
+						}
 					}
         } else {
           if (this.$route.Path !== '/index') {
