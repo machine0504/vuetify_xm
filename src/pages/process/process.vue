@@ -61,10 +61,10 @@
 												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
 													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
 														<template v-for="(htBt, htBtIndex) in ht.wj">
-                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc.indexOf('自律会商统计表')==-1"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc.indexOf('自律会商统计表')==-1"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
-															<v-btn v-if="isChongQing && htBt.mc.indexOf('自律会商统计表')!=-1 && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+															<v-btn v-if="isChongQing && htBt.mc.indexOf('自律会商统计表')!=-1 && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
@@ -123,14 +123,14 @@
 												<div v-for="(ht, htIndex) in processHtData" :key="htIndex">
 													<div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
 														<template v-for="(htBt, htBtIndex) in ht.wj">
-                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+                                                            <v-btn v-if="showFileList.indexOf(htBt.mc)<0"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
 													</div>
 													<div v-if="ywdy.hddy.sjywmc.indexOf('价格会商')!=-1 && lc.zt == '0' && lc.hdmc == ht.jd && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))">
 														<template v-for="(htBt, htBtIndex) in ht.wj">
-													        <v-btn v-if="htBt.mc && htBt.mc.indexOf('自律会商统计表')!=-1"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj)">
+													        <v-btn v-if="htBt.mc && htBt.mc.indexOf('自律会商统计表')!=-1"  :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
 																<span>{{ htBt.mc }}</span>
 															</v-btn>
 														</template>
@@ -529,6 +529,7 @@ export default {
 					}
 				});
 		},
+		
 		directionGet(index) {
 			if (index == this.processData.length - 1) {
 				//最后一个
@@ -950,7 +951,7 @@ export default {
 			await this.getProcessFn();
 		},
 		//查看合同
-		goPdfViewFn(url){
+		goPdfViewFn(url,htmc){
 			if(url!=null && url.indexOf("einvoice.jsczt.cn")!=-1){
 				window.location.href = url;
 			}else if(url.indexOf("downloadimgtopdf")!=-1){
@@ -958,8 +959,20 @@ export default {
 				this.dialog_img = true;
 				//window.location.href = window.baseConfig.baseUrl + url;
 			}else{
-				this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+				if(this.versionType.indexOf('盐城') !=-1 && htmc=='完税证明'){
+					this.getNumPages(url);
+				}else{
+					this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+				}
 			}
+		},
+		 //vue-pdf预览方法
+		getNumPages(url) {
+		     let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+		     let pdfUrlBazm = window.baseConfig.baseUrl + url
+		     console.log("pdfUrlBazm",pdfUrlBazm)
+		     this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+		     this.dialog = true;
 		},
 		wqHeTong1() {
 			// let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'

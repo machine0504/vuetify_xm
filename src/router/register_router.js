@@ -18,6 +18,12 @@ export default [{
     path:'/unitfr',
     name:'unitfr',
     component:()=>import('../pages/unitfr/index'), 
+},
+//法定代表人审核 ctt模式
+{
+    path:'/unitfr_ctt',
+    name:'unitfr_ctt',
+    component:()=>import('../pages/unitfr/index_ctt'), 
 },{
     path:'/registerFace',
     name:'registerFace',

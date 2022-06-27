@@ -436,10 +436,24 @@
 							this.dialog.flag = true;
 						}
 					}else{
-						this.click_item.ywxh = this.ywxh;
-						this.click_item.ywbh = this.yw_obj.ywbh;
-						this.click_item.handle = handle;
-						this.dialog.flag = true;
+						//莫可衡20220624-003 先提交法人扫码 再由法人提交住建审核
+						if(this.versionType.indexOf('北海') !== -1){
+							let shareConfig = {
+								config4: `请分享此二维码给法定代表人审核`,
+							};
+							let sessionId = "shareConfig_" + this.$bit.uuid();
+							this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+							this.$loading.hide();
+							this.$bit.router.replace("/share", {
+								share: `bitscan/unitfr_ctt?ywbh=${this.yw_obj.ywbh}&hdxh=${this.ywxh}`,
+								shareType: sessionId,
+							});
+						}else{
+							this.click_item.ywxh = this.ywxh;
+							this.click_item.ywbh = this.yw_obj.ywbh;
+							this.click_item.handle = handle;
+							this.dialog.flag = true;
+						}
 					}
 				}
 			},
