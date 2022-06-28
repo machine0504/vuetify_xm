@@ -37,10 +37,10 @@
                         v-for="(item1, k) in item.children"
                         :key="k"
                         md="3"
-                        @click="item1.fn"
                         style="display: flex;justify-content: center;"
                         >
                         <v-card
+                          @click="item1.fn"
                           width="160px"
                           height="60px"
                           class="cont_col"
