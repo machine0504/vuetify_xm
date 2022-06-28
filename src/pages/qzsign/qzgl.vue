@@ -98,10 +98,12 @@
 </template>
 
 <script>
+import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	name: 'qzgl',
 	data() {
 		return {
+			updateContractContentTb,
 			resultRefH:0,
 			listLoad:false,
 			headers:[
@@ -146,6 +148,7 @@ export default {
 			}
             
         })
+		//updateContractContent(this.ywbh);
     },
 	methods: {
 		searchFn(){
@@ -187,26 +190,34 @@ export default {
 		},
 		//开始发起签章任务
 		async qianzi(item){
+			this.$loading.show();
+			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 && item.llywmc.indexOf("新建") != -1){
+				await updateContractContentTb(item.ywbh);
+			}
+			this.qianzhang(item);
+		},
+		
+        async qianzhang(item){
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
 			//获取电子签章状态
 			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
 			  
-                if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+				if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 					//如果签章状态是完成，就调取签章文件下载接口，签章文件电子调取企业key接口
-                    if(qianzhang.signData.isFinish){
+					if(qianzhang.signData.isFinish){
 						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:item.ywbh},{bitload:false})
-                        await this.$http.post('/jgdzqz/update/data',{ywbh:item.ywbh})
+						await this.$http.post('/jgdzqz/update/data',{ywbh:item.ywbh})
 					}
 				
 				}
 				this.$http.post('adiAllPost/dsj-dzyq-ckqyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm}).then(qiyekey=>{
 					if(qiyekey.isExist=='true'){
-                        if(qiyekey.sealKey.sfbz=='是'){
-                           this.$message.success('该业务已经签章完毕')
+						if(qiyekey.sealKey.sfbz=='是'){
+						   this.$message.success('该业务已经签章完毕')
 						}else{
 							//获取签章任务的地址
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
-                                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
+								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
@@ -230,7 +241,7 @@ export default {
 					}else{
 						if(qianzhang.isExist){
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
-                                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
+								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
@@ -243,7 +254,7 @@ export default {
 										
 									this.dialog_xiazai = true
 									}else{
-                                        this.routerPush(item)
+										this.routerPush(item)
 									}
 								}else{
 									this.$message.success('该业务已被其他签章管理员受理')
@@ -270,17 +281,14 @@ export default {
 									}else{
 										this.$message.success('该业务已被其他签章管理员受理')
 									}
-							    })
+								})
 							})
 						}
 					}
 				})
 					
 			})
-		   
 		},
-		
-
 		copy() {
 			var copycode = document.getElementById("form_tone");
 			copycode.select(); // 选择对象
