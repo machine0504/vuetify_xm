@@ -377,7 +377,7 @@ export default {
                 justify-content:  space-evenly;
                 .card-box{
                     cursor: pointer;
-                   height: 168px;
+                    height: 168px;
                     width: 360px;
                     position: relative;
                     background: rgb(31, 112, 135);

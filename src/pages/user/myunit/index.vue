@@ -131,7 +131,7 @@
 							text-color="white"
 							:color="item.zt === '已审核' ? 'green' : item.hdwzh === '首活动' ? 'red' : 'orange'"
 						>
-							{{ item.hdwzh === '首活动'&&ywmcxh==7648 ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : item.ywmcxh==7648?'发送二维码审核':'待审核' }}
+							{{ item.hdwzh === '首活动'&&item.ywmcxh==7648 ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : item.ywmcxh==7648?'发送二维码审核':'待审核' }}
 						</v-chip>
 					</v-list-item>
 				</v-list-item-group>

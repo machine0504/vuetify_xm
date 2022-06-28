@@ -19,10 +19,10 @@
                                 <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'   auto-grow label="首次购房性质" v-model='ycDataInfo.fh_scgfxz'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
-                                <bit-select :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true' :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  auto-grow label="是否抵押" v-model='ycDataInfo.fh_ywdy'></bit-select>
+                                <bit-select disabled :rules="formRules.NOEmpty" :required='true' :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  auto-grow label="是否抵押" v-model='ycDataInfo.fh_ywdy'></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
-                                <bit-select :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true' :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  auto-grow label="是否查封" v-model='ycDataInfo.fh_ywcf'></bit-select>
+                                <bit-select disabled :rules="formRules.NOEmpty" :required='true' :noDefault='true' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  auto-grow label="是否查封" v-model='ycDataInfo.fh_ywcf'></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
                                 <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" :required='true'   auto-grow label="联系电话" v-model='ycDataInfo.fh_lxdh'></bit-input>

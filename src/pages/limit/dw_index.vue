@@ -235,6 +235,8 @@ export default {
               allArr.push(item.ywdyxh)
             })
             this.newarr = [...new Set(allArr)]
+            this.itemKey=this.newarr
+            this.$forceUpdate()
             this.$confirm('全选成功,请点击右边保存按钮!',[{
               text:'知道了'
             }])
