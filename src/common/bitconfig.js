@@ -84,7 +84,7 @@ const showHJ = ()=>{
 }
 //EMS
 const showEMS = ()=>{
-	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
+	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)&&window.baseConfig.lb.indexOf('测试')!=-1){
 		return true;
 	}else{
 		return false;

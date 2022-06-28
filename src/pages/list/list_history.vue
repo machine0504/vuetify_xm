@@ -388,6 +388,9 @@ export default {
 					}else if(item.sjywmc.indexOf('进度勘察')!=-1){
 						    await this.$loading.hide()
 					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					}else if(item.sjywmc.indexOf('预售许可变更')!=-1){
+						    await this.$loading.hide()
+					        this.$bit.router.push('/detailYuShou_bg', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}
 					else{
                         this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });

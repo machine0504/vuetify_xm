@@ -12,21 +12,103 @@
                 :prev-icon="undefined"
             >
                 <v-tab href="#tab_user" key="tab_user">
-                    <span>参与者</span>
+                    <span>业务信息</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_user" key="tab_user">
-                    <people_info :caneditinfo ='false' :ywdy="ywdy" :ywbh='ywbh' :datainfo="modulesData"></people_info>
+                   <hd2 notitle   :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></hd2>
                 </v-tab-item>
 
-                 <v-tab href="#tab_house" key="tab_house">
-                    <span>房屋信息</span>
+                <v-tab href="#tab_house" key="tab_house">
+                    <span>不动产信息</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_house" key="tab_house">
-                    <house_info :datainfo="modulesData"></house_info>
+                    <ydF2 notitle  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
                 </v-tab-item>
 
-          
-  
+                <v-tab href="#seller" key="seller">
+                    <span>买卖双方信息</span>
+                </v-tab>
+                <v-tab-item :eager='false' value="seller" key="seller">
+                    <div class="modules-div">
+                        <div v-for="(gr, index) in modulesData.jd_gr"  :key="'index1_'+index">
+                            <div class="bit-title"><bit-title title="卖方信息"></bit-title></div>
+                            <div class="modules-content">
+                                <v-card outlined>
+                                    <v-card-text class="pa-1 pb-3 pt-1">
+                                        <v-row class="pa-0 ma-0">
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="开发企业名称" v-model="gr.dwqch" disabled></bit-input></v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                    <div v-for="(dl, index1) in gr.grxx" class="modules-content mt-2"  :key="'index1_'+index1">
+                                        <v-card-text class="pa-1 pb-3 pt-1">
+                                            <v-row class="pa-0 ma-0">
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="代理人全称" v-model="dl.grqch" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="代理人电话" v-model="dl.lxdh" disabled></bit-input></v-col>
+                                            </v-row>
+                                        </v-card-text>
+                                    </div>
+                                </v-card>
+                            </div>
+                           
+                                
+                           
+                        </div>
+					</div>
+                    <div  class="modules-div" v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index">
+                        <div class="bit-title"><bit-title title="买方信息"></bit-title></div>
+                            <div class="modules-content">
+                                <v-card outlined>
+                                    <div v-for="(dl, index1) in gr.grxx" class="modules-content mt-2"  :key="'index1_'+index1">
+                                        <v-card-text class="pa-1 pb-3 pt-1">
+                                            <v-row class="pa-0 ma-0">
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="买方姓名" v-model="dl.grqch" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="卖方电话号码" v-model="dl.lxdh" disabled></bit-input></v-col>
+                                            </v-row>
+                                        </v-card-text>
+                                    </div>
+                                </v-card>
+                            </div>
+                        </div>
+                </v-tab-item>
+                
+                <v-tab href="#tuikuan" key="tuikuan">
+                    <span>退款信息</span>
+                </v-tab>
+                <v-tab-item :eager='showTabItem' value="tuikuan" key="tuikuan">
+                    <div  class="modules-div"   >
+                        <v-card outlined v-if="grInfo.dwinfo.dwlb=='住建/房管'">
+                            <v-card-text class="pa-1 pb-3 pt-1">
+                                <v-row class="pa-0 ma-0">
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管银行" v-model='modulesData.hd.cancelTheContract.jgyh' disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管子账号" v-model='modulesData.hd.cancelTheContract.jgzzh'  disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="子账号余额" v-model='modulesData.hd.cancelTheContract.zzhye'  disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管主账号" v-model='modulesData.hd.cancelTheContract.xnzzh'   disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="收款单位名称" v-model='modulesData.hd.cancelTheContract.skdw'  disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="收款单位开户银行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="收款单位银行账号" v-model='modulesData.hd.cancelTheContract.skdwkhh'  disabled></bit-input></v-col>
+                                </v-row>
+                            </v-card-text>
+                        </v-card>
+                        <v-card outlined v-else>
+                            <v-form ref="tk_form" lazy-validation >
+                            <v-card-text class="pa-1 pb-3 pt-1">
+                                <v-row class="pa-0 ma-0">
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管银行" v-model='modulesData.hd.cancelTheContract.jgyh' disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管子账号" v-model='modulesData.hd.cancelTheContract.jgzzh'  disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="子账号余额" v-model='modulesData.hd.cancelTheContract.zzhye' disabled></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required auto-grow label="收款单位名称" v-model='modulesData.hd.cancelTheContract.skdw'  :disabled='!canEditInfo'></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required auto-grow label="收款单位开户银行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  :disabled='!canEditInfo'></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required auto-grow label="收款单位银行账号" v-model='modulesData.hd.cancelTheContract.skdwyhzh'  :disabled='!canEditInfo'></bit-input></v-col>
+                                </v-row>
+                            </v-card-text>
+                            </v-form>
+                        </v-card>
+                    </div>
+                </v-tab-item>
+
 				<template v-for="(ht, index) in htwh">
 					<template >
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -66,13 +148,7 @@
 					</template>
 				</template>
 				
-				
-              
-                
-
-              
-
-                 <v-tab  href="#tab_fujian" key="tab_fujian">
+                <v-tab  href="#tab_fujian" key="tab_fujian">
                     <span>附件</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_fujian" key="tab_fujian">
@@ -92,16 +168,22 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import upLoad from '@/components/uploads/zjdata';
+import hd2 from '@/components/modules/hd2.vue';
+
+import ydF2 from '@/components/modules/yd-f2.vue';
+
+
+
+
 
 export default {
     name:'fwmm_clf_bg',
-    mixins: [cq_qianzimixin],
+  
     components:{
-        btn,zjjg_clf,htwh,htyl,htcol,upLoad,people_info,house_info
+        btn,htwh,htyl,htcol,upLoad,hd2,ydF2,
     },
     data(){
         return {
-
             btnType:{},
             fileList:[],
             modulesData:{},
@@ -125,23 +207,48 @@ export default {
 
             sszjjgjg:'',
             tab:'',
+ 
+            isFQR:false,
+            showTabItem:false,
          
         }
     },
     async mounted(){
-        
+        this.$loading.show()
+        this.ywbh = this.$route.query.ywbh
+        this.ywxh = this.$route.query.ywxh
+        this.ywdy = await this.getYwdy()
+        await this.initYw()
+        this.getRightHolderConfirmData(()=>{
+            this.btnTypeFn()
+        })
     },
-    provide() {
-        return {
-        clfthis: this
-        }
-    },
+  
     methods:{
-        //获取业务定义数组
+       //根据业务编号获取是否同意
+		async getRightHolderConfirmData(callback) {
+			if (this.ywbh) {
+				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
+						this.confirmDataResItems = res.items;
+						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						if(callback){
+							callback();
+						}
+					}).catch(async err => {
+						await this.$loading.hide();
+					});
+			} else {
+				await this.$confirm('缺少业务编号', [
+					{
+						text: '知道了'
+					}
+				]);
+			}
+		},
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
 		},
-         getFileList(){
+        getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                  this.fileList = res.total
             })
@@ -149,19 +256,83 @@ export default {
         //获取业务信息
 		initYw(){
 			return new Promise((reslove,reject)=>{
-                this.$api.queryDetailData({ ywbh: this.ywbh }).then(res=>{
-                   
-                    
+                this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
+                    this.modulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
+                    this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+                    this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
+                    reslove()
                 })
             })
 		},
         async getHtFn(callback) {
-			
+			this.htwh = [];
+			this.htyl = [];
+			let dqwqlb = this.ywdy.hddy.hdczqllb;
+			let ydjd = '';
+			if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
+				ydjd += '已登';
+			}
+			if(this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
+				ydjd += '将登';
+			}
+			let sfkbj = this.$bit.canEditYDFn(this.modulesData,this.confirmData)?1:0;
+			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
+                if (res.htwh) {
+                    this.htwh = res.htwh ? res.htwh : [];
+                }
+                if (res.htyl) {
+                    this.htyl = res.htyl ? res.htyl : [];
+                }
+                if (callback) {
+                    callback();
+                }
+            }).catch(async err => {
+                await this.$loading.hide();
+            });
 		},
 
         btnTypeFn(){
-            this.btnType = {backFn:'否',btns:[]}
-          
+            this.canEditInfo = false
+            if(this.isFQR&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+                this.canEditInfo = true
+                this.showTabItem = true
+                this.btnType = {backFn:'否',
+                    btns:[
+                        {
+                            str: `保存`,
+                            color: '#FF9652',
+                            fn: async () => {
+                                this.$loading.show()
+                                this.$api.saveData(this.modulesData).then(res=>{
+                                    this.$loading.hide()
+                                })
+                            }
+                        },
+                        {
+                            str: `提交管理部门审核`,
+                            color: '#FF9652',
+                            fn: async () => {
+                                if(!this.$refs.tk_form.validate()){
+                                    this.$message.error('请先将信息填写完整')
+                                     this.tab = 'tuikuan'
+                                    return false
+                                   
+                                }
+                                await this.$loading.show();
+                                await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+                                    await this.$loading.hide();
+                                    await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+                                        await this.$bit.router.replace('/list_history');
+                                    }}])
+                                })
+                            }
+                        }
+                    ]
+                
+                }
+            }
+            
+
             this.isLoad = false
             this.$loading.hide()
             return false

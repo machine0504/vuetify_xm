@@ -591,6 +591,15 @@ export default [
 			auth: true
 		}
 	},
+	//期房资金监管退款
+	{
+		path: '/detail_qf_tk',
+		name: 'detail_qf_tk',
+		component: () => import('@/pages/detail/detail_qf_tk'),
+		meta: {
+			auth: true
+		}
+	},
 	//资金监管半路上车
 	{
 		path: '/list_zjjg_blsc',

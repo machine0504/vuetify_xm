@@ -199,6 +199,7 @@
 		<yushoufangan :dialog='showyushoufangan' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showyushoufangan=false'></yushoufangan>
 	    <submitjghsgd :dialog='showsubmitjghsgd' :qianzhangArray='qianzhangkeywordArr' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitjghsgd=false'></submitjghsgd>
         <fuhe :dialog='showsubmitfuhe' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitfuhe=false'></fuhe>
+		<tk_submit :dialog='showsubmittk' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmittk=false'></tk_submit>
 		<!-- 特殊的按钮弹窗 -->
 		<jinchuzhang :dialog='liushuidio' :jyzjls='jyzjlsarr'   @cancel="liushuidio=false"></jinchuzhang>
 	</div>
@@ -215,6 +216,7 @@
 	import qianziqianzhang from './qianzhang.js'
 	import jinchuzhang from './jinchuzhang.vue'
 	import fuhe from './fuhe.vue'
+	import tk_submit from './tk_submit.vue'
 	import {http_no_response} from '@/common/http'
     
 	export default {
@@ -226,7 +228,8 @@
 			yushoufangan,
 			submitjghsgd,
 			jinchuzhang,
-		    fuhe
+		    fuhe,
+			tk_submit
 		},
 		computed: {
 			listcomputed: function () {
@@ -291,6 +294,7 @@
 			showyushoufangan:false,
 			showsubmitjghsgd:false,
 			showsubmitfuhe:false,
+			showsubmittk:false,
 			
 			submitywbh:"",
 			checkbox: false,
@@ -670,6 +674,11 @@
 			this.showsubmitfuhe = true
 			return false
 		}
+		//期房退款需要打开的对话框
+		if(this.ywxh=='82050'){
+			this.showsubmittk = true
+			return false
+		}
 		
 
         //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
@@ -750,6 +759,9 @@
 					}else if(item.sjywmc.indexOf('进度勘察')!=-1){
 						    await this.$loading.hide()
 					        this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					}else if(item.sjywmc.indexOf('预售许可变更')!=-1){
+						    await this.$loading.hide()
+					        this.$bit.router.push('/detailYuShou_bg', { ywbh: item.ywbh, ywxh: item.hddyxh });
 					}
 					else{
                         	this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh,zt:this.zt});
