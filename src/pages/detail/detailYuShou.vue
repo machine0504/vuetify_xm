@@ -2730,6 +2730,9 @@ export default {
 		  font-weight: bold;
 		  color: #313131;
 		}
+		.col {
+		    padding: 13.5px;
+		}
 		.spanZi_jg{
 		  position: absolute;
 		  bottom: 10%;

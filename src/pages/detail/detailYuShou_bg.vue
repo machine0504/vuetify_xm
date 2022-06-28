@@ -45,8 +45,8 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
 											</v-col>
-											<v-col v-if="ywdy.ywdy.llywmc.indexOf('注销') !=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input required  auto-grow label="注销原因" :disabled="!canEdit_zx" v-model="ywData.jd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input required  auto-grow label="变更原因" :disabled="!canEdit"  v-model="ywData.jd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -2729,6 +2729,9 @@ export default {
 		  z-index: 4;
 		  font-weight: bold;
 		  color: #313131;
+		}
+		.col {
+		    padding: 13.5px;
 		}
 		.spanZi_jg{
 		  position: absolute;
