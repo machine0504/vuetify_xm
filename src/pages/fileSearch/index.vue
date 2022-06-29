@@ -148,7 +148,11 @@ export default {
     async getZjlbFn(callback) {
       this.zjlbData = [];
       await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-        this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果')
+        if (this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1) {
+          this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果')
+        } else {
+          this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果'&&item.wjmc != '授权委托书目录')
+        }
         this.zjlbData = this.zjlbAllData.filter(item => item.wjmc != '产权证图片')
         this.sczlData = res.total.filter(item => item.wjmc == '查档结果')
         if (callback) {
@@ -252,84 +256,42 @@ export default {
       this.zjlbData.forEach(item1 => {
         if (item1.wjmc != '电子签名') {
           item1.uploadList.forEach((item, index) => {
-            if (this.$bit.deviceType == 'PC') {
-              var strFilter = ".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
-              let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
-              filanme = filanme.split('.')[1]
-              if (strFilter.indexOf(filanme) >= 0) {
-                let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-                this.$loading.show()
-                axios.get(url, {
-                  responseType: 'arraybuffer'
-                }).then(res => {
-                  this.$loading.hide()
-                  let blob = new Blob([res.data], { type: `application/${filanme};charset=UTF-8` })
-                  let fileNamet = item.wjmc + (index + 1) + '.' + filanme
-                  var link = document.createElement('a');
-                  link.href = window.URL.createObjectURL(blob);
-                  link.download = fileNamet;
-                  link.click();
-                  window.URL.revokeObjectURL(link.href) //释放内存
-                })
-              } else if (filanme == 'pdf' || filanme == 'PDF') {
-                let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-                this.$loading.show()
-                axios.get(url, {
-                  responseType: 'arraybuffer'
-                }).then(res => {
-                  this.$loading.hide()
-                  let blob = new Blob([res.data], { type: 'application/pdf;charset=UTF-8' })
-                  let fileNamet = item.wjmc + (index + 1) + '.pdf'
-                  var link = document.createElement('a');
-                  link.href = window.URL.createObjectURL(blob);
-                  link.download = fileNamet;
-                  link.click();
-                  window.URL.revokeObjectURL(link.href) //释放内存
-                })
-              }
-              else {
-                window.open(item.zjlj)
-              }
-            } else {
-              var strFilter1 = ".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
-              let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
-              filanme = filanme.split('.')[1]
-              if (strFilter1.indexOf(filanme) >= 0) {
-                let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-                var canvas = document.createElement('canvas');
-                var img = new Image();
-                img.crossOrigin = '';  //图片转canvas
-                img.onload = function () {
-                  canvas.height = this.height
-                  canvas.width = this.width
-                  var context = canvas.getContext('2d');
-                  context.drawImage(this, 0, 0, this.width, this.height);
-                  document.body.appendChild(canvas);
-                  const aLink = document.createElement('a')
-                  aLink.download = `${item.wjmc}.png`
-                  aLink.href = canvas.toDataURL('image/png')
-                  aLink.dispatchEvent(new MouseEvent('click', {}))
-                };
-                img.src = url
-              } else if (filanme == 'pdf' || filanme == 'PDF') {
-                let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-                this.$loading.show()
-                axios.get(url, {
-                  responseType: 'arraybuffer'
-                }).then(res => {
-                  this.$loading.hide()
-                  let blob = new Blob([res.data], { type: 'application/pdf;charset=UTF-8' })
-                  let fileNamet = item.wjmc + '.pdf'
-                  var link = document.createElement('a');
-                  link.href = window.URL.createObjectURL(blob);
-                  link.download = fileNamet;
-                  link.click();
-                  window.URL.revokeObjectURL(link.href) //释放内存
-                })
-              }
-              else {
-                window.open(item.zjlj)
-              }
+            var strFilter = ".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
+            let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
+            filanme = filanme.split('.')[1]
+            if (strFilter.indexOf(filanme) >= 0) {
+              let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: `application/${filanme};charset=UTF-8` })
+                let fileNamet = item.wjmc + (index + 1) + '.' + filanme
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
+            } else if (filanme == 'pdf' || filanme == 'PDF') {
+              let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: 'application/pdf;charset=UTF-8' })
+                let fileNamet = item.wjmc + (index + 1) + '.pdf'
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
+            }
+            else {
+              window.open(item.zjlj)
             }
           })
         }
@@ -339,84 +301,42 @@ export default {
       this.sczlData.forEach(item1 => {
         if (item1.wjmc != '电子签名') {
           item1.uploadList.forEach((item, index) => {
-            if (this.$bit.deviceType == 'PC') {
-              var strFilter = ".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
-              let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
-              filanme = filanme.split('.')[1]
-              if (strFilter.indexOf(filanme) >= 0) {
-                let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-                this.$loading.show()
-                axios.get(url, {
-                  responseType: 'arraybuffer'
-                }).then(res => {
-                  this.$loading.hide()
-                  let blob = new Blob([res.data], { type: `application/${filanme};charset=UTF-8` })
-                  let fileNamet = item.wjmc + (index + 1) + '.' + filanme
-                  var link = document.createElement('a');
-                  link.href = window.URL.createObjectURL(blob);
-                  link.download = fileNamet;
-                  link.click();
-                  window.URL.revokeObjectURL(link.href) //释放内存
-                })
-              } else if (filanme == 'pdf' || filanme == 'PDF') {
-                let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-                this.$loading.show()
-                axios.get(url, {
-                  responseType: 'arraybuffer'
-                }).then(res => {
-                  this.$loading.hide()
-                  let blob = new Blob([res.data], { type: 'application/pdf;charset=UTF-8' })
-                  let fileNamet = item.wjmc + (index + 1) + '.pdf'
-                  var link = document.createElement('a');
-                  link.href = window.URL.createObjectURL(blob);
-                  link.download = fileNamet;
-                  link.click();
-                  window.URL.revokeObjectURL(link.href) //释放内存
-                })
-              }
-              else {
-                window.open(item.zjlj)
-              }
-            } else {
-              var strFilter1 = ".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
-              let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
-              filanme = filanme.split('.')[1]
-              if (strFilter1.indexOf(filanme) >= 0) {
-                let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-                var canvas = document.createElement('canvas');
-                var img = new Image();
-                img.crossOrigin = '';  //图片转canvas
-                img.onload = function () {
-                  canvas.height = this.height
-                  canvas.width = this.width
-                  var context = canvas.getContext('2d');
-                  context.drawImage(this, 0, 0, this.width, this.height);
-                  document.body.appendChild(canvas);
-                  const aLink = document.createElement('a')
-                  aLink.download = `${item.wjmc}.png`
-                  aLink.href = canvas.toDataURL('image/png')
-                  aLink.dispatchEvent(new MouseEvent('click', {}))
-                };
-                img.src = url
-              } else if (filanme == 'pdf' || filanme == 'PDF') {
-                let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-                this.$loading.show()
-                axios.get(url, {
-                  responseType: 'arraybuffer'
-                }).then(res => {
-                  this.$loading.hide()
-                  let blob = new Blob([res.data], { type: 'application/pdf;charset=UTF-8' })
-                  let fileNamet = item.wjmc + '.pdf'
-                  var link = document.createElement('a');
-                  link.href = window.URL.createObjectURL(blob);
-                  link.download = fileNamet;
-                  link.click();
-                  window.URL.revokeObjectURL(link.href) //释放内存
-                })
-              }
-              else {
-                window.open(item.zjlj)
-              }
+            var strFilter = ".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
+            let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
+            filanme = filanme.split('.')[1]
+            if (strFilter.indexOf(filanme) >= 0) {
+              let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: `application/${filanme};charset=UTF-8` })
+                let fileNamet = item.wjmc + (index + 1) + '.' + filanme
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
+            } else if (filanme == 'pdf' || filanme == 'PDF') {
+              let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+              this.$loading.show()
+              axios.get(url, {
+                responseType: 'arraybuffer'
+              }).then(res => {
+                this.$loading.hide()
+                let blob = new Blob([res.data], { type: 'application/pdf;charset=UTF-8' })
+                let fileNamet = item.wjmc + (index + 1) + '.pdf'
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileNamet;
+                link.click();
+                window.URL.revokeObjectURL(link.href) //释放内存
+              })
+            }
+            else {
+              window.open(item.zjlj)
             }
           })
         }
