@@ -4,7 +4,7 @@
             <v-row>
                
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwxh" v-model="searchInfo.dwqc" ></bit-select>
+                    <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwqch" v-model="searchInfo.dwqc" ></bit-select>
                 </v-col>
                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select auto-grow label="监管区域" :noDefault='true' :items="xzqharr" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
@@ -99,9 +99,11 @@
 		methods: {
             searchFndata(){
                 this.pageInfo.currPageNo = 1
+                this.searchInfo = {}
+                let dqjs = this.$bit.bitDateFormat()
                 let pagesearch = {
                     kssj:'2000-01-01',
-                    jssj:'2022-06-20'
+                    jssj:dqjs
                 }
                 this.$http.post('/clfzjjg/getClfzjjgData',{...pagesearch}).then(res=>{
                     this.allData = res.mx
