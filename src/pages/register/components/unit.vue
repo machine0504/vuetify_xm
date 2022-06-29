@@ -160,7 +160,7 @@ export default {
   data() {
     return {
       //数据字典
-      zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).zjzl_ty,
+      zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).personzjlb,
       zjValue:'',
       sfsmrz:0,//是否实名认证，0不需要，1需要
       content: "",
