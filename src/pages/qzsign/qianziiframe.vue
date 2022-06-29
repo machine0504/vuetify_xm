@@ -110,48 +110,12 @@
             </div>
         </v-dialog>
 
-		<!-- 添加上传现场照方法 -->
-		<v-dialog class='city-box-form' persistent v-model="fileBox"  max-width="90%" >
-            <v-card>
-            <v-card-text style='padding-top:20px'>
-				<div class='info-file'>
-					<div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
-						<img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
-						<img class='show-img-item' v-lazy="compressImg(item, 0)" :large="item.zjlj" :preview="item.fjwjxh" :preview-text="item.wjmc" :src='item.zjlj' />
-					</div>
-					<div class='input' >
-						<label for='jindu'></label>
-						<input  @change="uploadFile1($event)" type="file" id="jindu"
-							accept="image/*" 
-							/>
-					</div>
-				</div>
-				<div class='loudong-title'>人脸识别失败,请上传现场照片</div>
-			</v-card-text>
-			<v-card-actions>
-					<v-spacer></v-spacer>
-					<v-btn style='margin-left:30px'       class='tijiaoanniu' rounded @click="huitui">
-						退出签字
-					</v-btn>
-					<v-btn style='margin-left:30px'      class='tijiaoanniu' rounded @click="queding">
-						确定
-					</v-btn>
-					
-			</v-card-actions>
-			</v-card>
-        </v-dialog>
+	
     </div>
 </template>
 
 <script>
-import preview from "@/components/preview/vue-photo-preview.js";
-import Vue from "vue";
-import "@/components/preview/skin.css";
-var options = {
-  fullscreenEl: false, //关闭全屏按钮
-};
-Vue.use(preview, options);
-import axios from 'axios';
+
 export default {
     name:'qianziiframe',
     data(){
@@ -182,8 +146,6 @@ export default {
 			
 			showTab:false,
 			fileBox:false,
-			imgSrcArr:[],
-			wjxh:'',
 			ywData:{},
 			
         }
@@ -193,118 +155,56 @@ export default {
            window.removeEventListener('message',that.submitFn,false)
 },
     mounted(){
-		let that = this
+		this.ywbh = this.$route.query.ywbh
 		if(this.isChongQing){
+			let that = this
 			window.addEventListener('message',that.submitFn,false)
 		}
-        this.ywbh = this.$route.query.ywbh
+		if(this.isXingTai){
+			this.$argument()
+		}
+        
+       
         this.$loading.show()
         if(this.$route.query.signusertype){
             this.signusertype = this.$route.query.signusertype
         }
-		this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
-			this.$loading.hide()
-			res.total.forEach(item=>{
-				if(item.wjmc=='现场照'){
-				    this.imgSrcArr = item.uploadList
-					this.wjxh = item.wjxh
-				}
-			})
-			this.$forceUpdate();
-		});
+		
+		
 		this.init()
 
         
     },
     methods:{
-		//预览上传的照片
-		compressImg(item, id) {
-            if (item.zjlj && id == 0) {
-                let a = item.zjlj;
-                a = a.split(".jpg")[0];
-                return a + "_slt.jpg";
-            } else {
-                return item.zjlj;
-            }
-        },
-		//删除上传的照片
-        deleteImg(e,item){
-            e.stopPropagation();
-            this.$http.get(`/file/delete?id=${item.wjxh}`).then((res) => {
-                 this.refresh()
-            });
-        },
-		//上传现场照片
-        uploadFile1(e){
-            let file = e.target.files;
-            file.forEach(file=>{
-                let reader = new FileReader();
-                reader.readAsDataURL(file);
-                const that = this;
-                reader.onload =  function (){
-                    let valueUrl = this.result;
-                    that.$http
-                    .post("/file/upload", {
-                    imgdata:valueUrl.split('base64,')[1],
-                    sjly: "现场拍摄",
-                    ywbh: that.ywbh,
-                    zjmc: "现场照",
-                    zjxh: that.wjxh
-                    }).then(res=>{
-                        that.$loading.show()
-                        that.$api.getZjList({ ywbh: that.ywbh }).then((res) => {
-                            that.$loading.hide()
-                            res.total.forEach(item=>{
-                                if(item.wjmc=='现场照'){
-                                    that.imgSrcArr = []
-                                    that.imgSrcArr = item.uploadList
-                                }
-                            })
-                            that.$previewRefresh();
-                            that.$forceUpdate();
-                        });
-                    })
-                }
-            })
-        },
-		queding(){
-			if(this.imgSrcArr.length>0){
-				this.fileBox = false
-			}else{
-				this.$message.error('请先上传现场照片')
-			}
-		},
 		huitui(){
 			this.$router.replace('/index')
 		},
-		init(){
+		async init(){
 			let isshow = false
-            this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype}).then(async res=>{
-				this.$loading.show()
-				await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
-				this.ywData =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
-				this.$loading.hide()
-				let qianziArr = res.signUrlData
-				this.listData = res.signUrlData
-				qianziArr.forEach(item=>{
-					this.canyuren = this.canyuren + ' ' + item.userName
-					if(item.userNumber == this.grInfo.zjhm){
-						isshow =true
-						if(item.signUrl instanceof Array){
-							if(item.signUrl.length==1){
-                                this.href  = item.signUrl[0]
-							}else{
-								this.showTab = true
-                                this.xingtaiqianzi = item.signUrl
-							}
+			this.ywData =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+            let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype})
+			this.$loading.show()
+			await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
+			
+			this.listData = res.signUrlData
+			res.signUrlData.forEach(item=>{
+				this.canyuren = this.canyuren + ' ' + item.userName
+				if(item.userNumber == this.grInfo.zjhm){
+					isshow =true
+					if(item.signUrl instanceof Array){
+						if(item.signUrl.length==1){
+							this.href  = item.signUrl[0]
 						}else{
-                            this.href  =  item.signUrl
+							this.showTab = true
+							this.xingtaiqianzi = item.signUrl
 						}
-						
+					}else{
+						this.href  =  item.signUrl
 					}
-				})
-                
+				}
+				
 				if(!isshow){
+					this.$loading.hide()
 					this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
 							{
 								text:'知道了',
@@ -398,7 +298,32 @@ export default {
 			}
 			
 		},
-		
+		infoSubmit(){
+			return new Promise(reslove=>{
+				let info = {}
+				if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+					info = {
+						ywbh:this.ywbh,
+						zjhm:this.grInfo.dwinfo.zjhm,
+						zjlx:this.grInfo.dwinfo.zjlb,
+						mc:this.grInfo.grqch,
+						role:'甲方'
+					}
+				}else{
+					info = {
+						ywbh:this.ywbh,
+						zjhm:this.grInfo.dwinfo.zjhm,
+						zjlx:this.grInfo.dwinfo.zjlb,
+						mc:this.grInfo.dwinfo.dwqch,
+						role:'乙方'
+					}
+				}
+				this.$http.post('',{...info}).then(res=>{
+					reslove()
+				})
+				
+			})
+		},
     }
 }
 </script>

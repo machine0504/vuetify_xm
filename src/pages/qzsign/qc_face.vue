@@ -15,15 +15,22 @@ export default {
   },
   async created() {
     if (this.$route.query.extra) {
+      alert(JSON.stringify(this.$route.query))
       let params = JSON.parse(this.$route.query.extra)
       if (this.$route.query.rncResult) {
         //实名认证通过
         if (this.$route.query.rncResult == 2) {
+          try{
           params.key.url = params.key.url.replace(/oo/, '#') //特殊字符处理
           params.key.url = params.key.url.replace(/pp/, '&') //特殊字符处理
           this.ywbh = this.getQueryVariable('ywbh', params.key.url)
           this.ywxh = this.getQueryVariable('ywxh', params.key.url)
+          }
+          catch(err){
+            alert(JSON.stringify(err))
+          }
           if (this.ywbh && this.ywxh) {
+            alert(5)
             await this.getYwdyFn(this.ywxh)
             await this.getMoudls(this.ywbh)
             await this.$bit.signature(this.ywbh).then(async (res) => {
