@@ -100,10 +100,10 @@
             searchFndata(){
                 this.pageInfo.currPageNo = 1
                 this.searchInfo = {}
-                let dqjs = this.$bit.bitDateFormat()
                 let pagesearch = {
                     kssj:'2000-01-01',
-                    jssj:dqjs
+                    jssj:this.$bit.bitDateFormat(),
+                   
                 }
                 this.$http.post('/clfzjjg/getClfzjjgData',{...pagesearch}).then(res=>{
                     this.allData = res.mx
@@ -113,8 +113,21 @@
                 })
             },
             searchFn(){
+                let searchInfoFn = {
+                    kssj:'2000-01-01',
+                    jssj:this.$bit.bitDateFormat(),
+                    dwqc:this.searchInfo.dwqc
+                }
                 this.pageInfo.currPageNo = 1
-                this.$http.post('/clfzjjg/getClfzjjgData',{...this.searchInfo}).then(res=>{
+                if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
+                    let kssj = this.searchInfo.kssj.toString()
+                    searchInfoFn.kssj = kssj.substring(0,10)
+                }
+                 if(this.searchInfo.jssj!=''&&this.searchInfo.jssj!=null&&this.searchInfo.jssj!=undefined){
+                    let jssj = this.searchInfo.jssj.toString()
+                    searchInfoFn.jssj = jssj.substring(0,10)
+                }
+                this.$http.post('/clfzjjg/getClfzjjgData',{...searchInfoFn}).then(res=>{
                     this.allData = res.mx
                     this.pageCount =Math.ceil( this.allData.length/10)
                     this.paginationFn()

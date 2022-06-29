@@ -184,12 +184,12 @@ export default {
                         }
                 })
                 if(zxharr.length>0){
-                    // let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'预售方案'})
-                    // if(zxhjiaoyan&&zxhjiaoyan!=''){
-                    //     this.$loading.hide()
-                    //     this.$confirm(zxhjiaoyan, [{ text: '知道了' ,onPress:()=>{}},]);
-                    //     return false
-                    // }
+                    let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'预售方案'})
+                    if(zxhjiaoyan&&zxhjiaoyan!=''){
+                        this.$loading.hide()
+                        this.$confirm(zxhjiaoyan, [{ text: '知道了' ,onPress:()=>{}},]);
+                        return false
+                    }
                     this.$loading.show()
                     //拿项目管理的宗地的ywbh
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
