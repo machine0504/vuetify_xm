@@ -216,6 +216,7 @@ export default {
 		},
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+            //this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
             if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                 this.canEdit = true;
                 if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
@@ -334,8 +335,12 @@ export default {
                                                 this.$loading.show()
                                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                                     if(this.versionType.indexOf('重庆')>=0){
+                                                        let ywxh = '80034'
+                                                        if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
+                                                            ywxh = '80045'
+                                                        }
                                                         this.$loading.show()
-                                                        this.$api.submitData({ hdxh: '80034', ywbh: this.ywbh, yijian: "同意" }).then(res=>{
+                                                        this.$api.submitData({ hdxh:ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
                                                             this.$loading.hide();
                                                             this.$message.success("成功!");
                                                             this.$bit.router.replace("/index");

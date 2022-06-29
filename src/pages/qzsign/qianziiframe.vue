@@ -160,9 +160,7 @@ export default {
 			let that = this
 			window.addEventListener('message',that.submitFn,false)
 		}
-		if(this.isXingTai){
-			this.$argument()
-		}
+		
         
        
         this.$loading.show()
@@ -215,6 +213,9 @@ export default {
 						])
 						return false
 				}
+                //邢台需要添加买受人弹窗
+				this.showIdeaInfo()
+
 				if(this.isChongQing){
 					// if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0||this.ywData.hd.sjywmc.indexOf('房源委托')>=0 ){
 					// 	window.bitPlugins.bitKyc({
@@ -252,7 +253,11 @@ export default {
 			this.$message.success("链接复制成功!");
 		},
 		async submitFn(e){
+			
 			if(e.data&&e.data.name=="onSubmitSuccess"){
+				if(this.ywData.hd.sjywmc=='房源委托'){
+					await this.infoSubmit()
+				}
 				if(this.$route.query.yjnr!=''&&this.$route.query.yjnr!=null&&this.$route.query.yjnr!=undefined){
                     this.$loading.show()
 					let yjnr = ''
@@ -301,7 +306,7 @@ export default {
 		infoSubmit(){
 			return new Promise(reslove=>{
 				let info = {}
-				if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
 					info = {
 						ywbh:this.ywbh,
 						zjhm:this.grInfo.dwinfo.zjhm,
@@ -318,11 +323,25 @@ export default {
 						role:'乙方'
 					}
 				}
-				this.$http.post('',{...info}).then(res=>{
+				this.$http.post('/jgdzqz/saveYwcInfo',{...info}).then(res=>{
 					reslove()
 				})
 				
 			})
+		},
+
+		showIdeaInfo(){
+			if(this.isXingTai){
+					let show = false
+					this.ywData.jd_gr.forEach(item=>{
+						if(item.zjhm==this.grInfo.dwinfo.zjhm){
+                            show = true
+						}
+					})
+					if(show){
+                        this.$argument()
+					}
+				}
 		},
     }
 }
