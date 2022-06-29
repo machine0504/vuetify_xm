@@ -258,7 +258,12 @@
 				let data = {}
 				data.hd = {}
 				data.ywxh = '80048';
-                data.hd.ywxlxh =  '80047';
+                if(weituo.hd.ywxlxh==80011){
+                 //按时间
+                 data.hd.ywxlxh = 801007
+                }else if(weituo.hd.ywxlxh==80012){
+                  data.hd.ywxlxh = 801010
+                }
               
 				data.ssywbh = item.ywbh
 				data.jd_gr  =  weituo.jd_gr

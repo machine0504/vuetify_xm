@@ -1,8 +1,8 @@
 <template>
     <div class="page" v-if='!isLoad'>
         <div class='pdf-button'>
-            <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('变更')>=0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览确认单</v-btn>
-            <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('变更')<0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览协议</v-btn>
+            <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('注销')>=0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览确认单</v-btn>
+            <v-btn v-if="!showpdf&&ywdy.hddy.sjywmc.indexOf('注销')<0"  dark  @click='showpdf = !showpdf' depressed color="primary">预览协议</v-btn>
             <v-btn v-if='showpdf' dark  @click='showpdf = !showpdf' depressed color="success">返回</v-btn>
         </div>
         <div class='page-content' v-show='!showpdf'>
@@ -42,10 +42,10 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-date :disabled='!canEdit' :allowed-dates="datetestobj.alloweddate" :today="false" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
                             </v-col>
-                            <v-col v-if="saveObj.hd.ywxlxh=='80011'||saveObj.hd.ywxlxh=='80081'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if="saveObj.hd.ywxlxh=='80011'||saveObj.hd.ywxlxh=='80081'||saveObj.hd.ywxlxh=='801007'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-date :disabled='!canEdit' :allowed-dates="datetestobj.alloweddate" :today="false" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
                             </v-col>
-                            <v-col v-if="saveObj.hd.ywxlxh=='80012'||saveObj.hd.ywxlxh=='80082'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if="saveObj.hd.ywxlxh=='80012'||saveObj.hd.ywxlxh=='80082'||saveObj.hd.ywxlxh=='801010'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
                             </v-col>
                             <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -222,7 +222,12 @@ export default {
             this.fangshi=[
                     {text:'按时间委托',value:'80081'},
                     {text:'按事件委托',value:'80082'}]
-        }else{
+        }else if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+            this.fangshi=[
+                    {text:'按时间委托',value:'801007'},
+                    {text:'按事件委托',value:'801010'}]
+        }
+        else{
             this.fangshi=[
                     {text:'按时间委托',value:'80011'},
                     {text:'按事件委托',value:'80012'}]
