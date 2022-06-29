@@ -226,15 +226,10 @@ export default {
 					show:true,
 					keywordArr:[
 						{
-							label:'全称',
-							value:'grqch',
+							label:'坐落',
+							value:'zl',
 							type:'input'
 						},
-						{
-							label:'证件号码',
-							value:'zjhm',
-							type:'input'
-						}
 					]
 				},
 				switchArea:{
