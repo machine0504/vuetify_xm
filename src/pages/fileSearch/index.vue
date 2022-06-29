@@ -151,7 +151,7 @@ export default {
         if (this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1) {
           this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果')
         } else {
-          this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果'&&item.wjmc != '授权委托书目录')
+          this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果'&&item.wjmc != '授权委托书')
         }
         this.zjlbData = this.zjlbAllData.filter(item => item.wjmc != '产权证图片')
         this.sczlData = res.total.filter(item => item.wjmc == '查档结果')
