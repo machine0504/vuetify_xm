@@ -129,28 +129,31 @@ export default {
 	},
 	created() {
 		this.headerFn()
-		let url = ''
-		if(this.isChongQing){
-            url ='/bms/search/pageQueryDddzqzYw'
-		}else{
-			url = '/jgdzqz/hqddqzywlb'
-		}
-        this.$http.post(url,{queryMap:{}}).then(res=>{
-			if(this.isChongQing){
-                this.listData=res.rows
-				this.listData.forEach(item=>{
-					if(item.hdjdydm){
-						item.hdjdydm2 = item.hdjdydm.substring(0,19)
-					}
-				})
-			}else{
-                this.listData=res
-			}
-            
-        })
+		this.init()
 		//updateContractContent(this.ywbh);
     },
 	methods: {
+		init(){
+			let url = ''
+			if(this.isChongQing){
+				url ='/bms/search/pageQueryDddzqzYw'
+			}else{
+				url = '/jgdzqz/hqddqzywlb'
+			}
+			this.$http.post(url,{queryMap:{}}).then(res=>{
+				if(this.isChongQing){
+					this.listData=res.rows
+					this.listData.forEach(item=>{
+						if(item.hdjdydm){
+							item.hdjdydm2 = item.hdjdydm.substring(0,19)
+						}
+					})
+				}else{
+					this.listData=res
+				}
+				
+			})
+		},
 		searchFn(){
 			this.$http.post('/bms/search/pageQueryDddzqzYw',{queryMap:{query:this.query}}).then(res=>{
 				if(this.isChongQing){
@@ -180,12 +183,7 @@ export default {
 			 this.$loading.show()
 			 this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh}).then(res=>{
 				 this.$message.success('退回成功')
-				 this.$loading.show()
-				 this.$http.post('/jgdzqz/hqddqzywlb',{}).then(res=>{
-					
-					this.$loading.hide()
-					this.listData=res
-				})
+				 this.init()
 			 })
 		},
 		//开始发起签章任务
@@ -306,7 +304,7 @@ export default {
 		headerFn(){
 			if(this.isChongQing){
                 this.headers = [
-					{ text: '单位全称', align: 'center', value: 'dwqch' },
+					{ text: '单位全称', align: 'center', value: 'cjrdwmc' },
 					{ text: '登记单元代码', align: 'center', value: 'hdjdydm2' },
 					{ text: '业务编号', align: 'center', value: 'ywbh' },
 					{ text: '业务类别', align: 'center', value: 'sjywmc' },
