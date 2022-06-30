@@ -203,11 +203,11 @@ export default {
 			console.log(999988877,zh)
 			this.data.jd_gr.push({
 			xsfs:'自销',
-			dwqch:this.dwinfoData.dwqch,
-			zjlb:this.dwinfoData.zjlb,
-			zjhm:this.dwinfoData.zjhm,
-			lxdh:this.dwinfoData.lxdh,
-			dz:this.dwinfoData.dz,
+			dwqch:this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.dwqch:"",
+			zjlb:this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.zjlb:"",
+			zjhm:this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.zjhm:"",
+			lxdh:tthis.grInfo.dwinfo.dwlb=='开发企业'?his.dwinfoData.lxdh:"",
+			dz:this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.dz:"",
 			dwlb:'自销企业',
 			js:'自销企业',
 			xsxx:[
@@ -220,18 +220,18 @@ export default {
 				{
 					grlb: '法定代表人',
 					js: '法定代表人',
-					grqch: this.dwinfoData.fddbr.grqch,
-					zjhm: this.dwinfoData.fddbr.zjhm,
-					zjlb: this.dwinfoData.fddbr.zjlb,
-					lxdh: this.dwinfoData.fddbr.lxdh,
-					wxno: this.dwinfoData.fddbr.wxno
+					grqch: this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.fddbr.grqch:"",
+					zjhm: this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.fddbr.zjhm:"",
+					zjlb: this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.fddbr.zjlb:"",
+					lxdh: this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.fddbr.lxdh:"",
+					wxno: this.grInfo.dwinfo.dwlb=='开发企业'?this.dwinfoData.fddbr.wxno:""
 				},{
 					grlb:'销售负责人',
 					js:'销售负责人',
-					grqch:this.grInfo.grqch,
-					zjlb:this.grInfo.zjlb,
-					zjhm:this.grInfo.zjhm,
-					lxdh:this.grInfo.lxdh,
+					grqch:this.grInfo.dwinfo.dwlb=='开发企业'?this.grInfo.grqch:"",
+					zjlb:this.grInfo.dwinfo.dwlb=='开发企业'?this.grInfo.zjlb:"",
+					zjhm:this.grInfo.dwinfo.dwlb=='开发企业'?this.grInfo.zjhm:"",
+					lxdh:this.grInfo.dwinfo.dwlb=='开发企业'?this.grInfo.lxdh:"",
 				}
 			]
 		})
