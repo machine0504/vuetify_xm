@@ -13,6 +13,9 @@ html,body{
 #YSF-BTN-HOLDER img{
 	width: 50px;
 }
+.ve-table .ve-table-container table.ve-table-content thead.ve-table-header tr.ve-table-header-tr:last-child{
+	display: none;
+}
 /* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
 .bit-hidden{
 	width: 0 !important;

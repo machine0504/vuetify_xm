@@ -386,7 +386,7 @@ export default {
       }
       let url;
       url = '/query/deregister/contract';
-      await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, houseType: '存量房', ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+      await this.$http.post(url, { ...searchObj,zl:searchObj.fwzl, ywxh: this.ywxh, houseType: '存量房', ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (res.data.length == 0) {
           this.$confirm('未查询到不动产信息,无法申请此业务!', [{
             text: '知道了',
@@ -407,7 +407,7 @@ export default {
 			} else {
 			  url = '/v2/business/bdc/house/list';
 			}
-      await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData, houseType: '存量房', ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+      await this.$http.post(url, { ...searchObj,zl:searchObj.fwzl,ywxh: this.ywxh, ...this.pageData, houseType: '存量房', ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
         } else {
@@ -422,7 +422,7 @@ export default {
     async getListDataQFFn(searchObj, connect) {
       let url;
       url = '/businesslpb/getLpbZh1';
-      await this.$http.post(url, { ...searchObj,xmmc:this.xmmc, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+      await this.$http.post(url, { ...searchObj,zl:searchObj.fwzl,xmmc:this.xmmc, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.zh1.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
         } else {
@@ -437,7 +437,7 @@ export default {
     async getListDataXFFn(searchObj, connect) {
       let url;
       url = '/spxf/business/house/list';
-      await this.$http.post(url, { ...searchObj, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+      await this.$http.post(url, { ...searchObj,zl:searchObj.fwzl, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (connect == true) {
           this.listData = [...this.listData, ...res.filter(val => { val.uuid = this.$bit.uuid(); return val; })];
           console.log(this.listData)
