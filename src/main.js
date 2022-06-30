@@ -88,8 +88,8 @@ import cqface from './components/cqface/index'
 Vue.use(cqface)
 
 //重庆人脸识别-mobile组件
-// import cqface_mobile from './components/cqface_mobile/index'
-// Vue.use(cqface_mobile)
+import cqface_mobile from './components/cqface_mobile/index'
+Vue.use(cqface_mobile)
 
 //引入发送验证码上传组件
 import sendCode from './components/sendcode/index'

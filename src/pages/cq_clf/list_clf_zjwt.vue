@@ -47,7 +47,7 @@
 							<bit-input auto-grow label="委托机构" v-model="item.wtjg" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
+							<bit-input auto-grow label="当前步骤" v-model="item.hdmc2" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="房源是否发布" v-model="item.fyfb2" disabled></bit-input>
@@ -126,6 +126,20 @@
 			    this.listData.forEach(item=>{
                     let sj  = this.$bit.bitDateFormat(item.cjsj)
                     item.cjsj2 = (sj+'').substring(0,10)
+                    if(item.ywqzzt){
+                        if(item.ywqzzt.JF&&item.ywqzzt.JF.qswc==1&&item.ywqzzt.YF&&item.ywqzzt.YF.qswc==1){
+                            item.hdmc2 = '双方签署完成' 
+                            return false
+                        }
+                        if(item.ywqzzt.JF&&item.ywqzzt.JF.qswc==1){
+                            item.hdmc2 = '甲方签署完成，等待乙方签署'
+                            return false
+                        }
+                        
+                        item.hdmc2 = '甲方签署(进行中)'
+                    }else{
+                        item.hdmc2 = '草拟'
+                    }
                     if(item.fyfb==true){
                          item.fyfb2='是'
                     }else{
@@ -258,7 +272,12 @@
 				let data = {}
 				data.hd = {}
 				data.ywxh = '80048';
-                data.hd.ywxlxh =  '80047';
+                if(weituo.hd.ywxlxh==80011){
+                 //按时间
+                 data.hd.ywxlxh = 801007
+                }else if(weituo.hd.ywxlxh==80012){
+                  data.hd.ywxlxh = 801010
+                }
               
 				data.ssywbh = item.ywbh
 				data.jd_gr  =  weituo.jd_gr

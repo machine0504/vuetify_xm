@@ -26,7 +26,7 @@
                                 <bit-select auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_thbi" :disabled='!canEdit' :items="$selectList.thbl" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow   label="小区名称" v-model="saveObj.jd_f.zhlist[0].xmmc"    ></bit-input>
+                                <bit-input auto-grow   label="小区名称" v-model="saveObj.jd_f.zhlist[0].xmmc"  disabled  ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
@@ -216,6 +216,7 @@ export default {
 		},
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+            //this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
             if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                 this.canEdit = true;
                 if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
@@ -334,8 +335,12 @@ export default {
                                                 this.$loading.show()
                                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                                     if(this.versionType.indexOf('重庆')>=0){
+                                                        let ywxh = '80034'
+                                                        if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
+                                                            ywxh = '80045'
+                                                        }
                                                         this.$loading.show()
-                                                        this.$api.submitData({ hdxh: '80034', ywbh: this.ywbh, yijian: "同意" }).then(res=>{
+                                                        this.$api.submitData({ hdxh:ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
                                                             this.$loading.hide();
                                                             this.$message.success("成功!");
                                                             this.$bit.router.replace("/index");

@@ -4,7 +4,7 @@
             <v-row>
                
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwxh" v-model="searchInfo.dwqc" ></bit-select>
+                    <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwqch" v-model="searchInfo.dwqc" ></bit-select>
                 </v-col>
                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select auto-grow label="监管区域" :noDefault='true' :items="xzqharr" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
@@ -99,9 +99,11 @@
 		methods: {
             searchFndata(){
                 this.pageInfo.currPageNo = 1
+                this.searchInfo = {}
                 let pagesearch = {
                     kssj:'2000-01-01',
-                    jssj:'2022-06-20'
+                    jssj:this.$bit.bitDateFormat(),
+                   
                 }
                 this.$http.post('/clfzjjg/getClfzjjgData',{...pagesearch}).then(res=>{
                     this.allData = res.mx
@@ -111,8 +113,21 @@
                 })
             },
             searchFn(){
+                let searchInfoFn = {
+                    kssj:'2000-01-01',
+                    jssj:this.$bit.bitDateFormat(),
+                    dwqc:this.searchInfo.dwqc
+                }
                 this.pageInfo.currPageNo = 1
-                this.$http.post('/clfzjjg/getClfzjjgData',{...this.searchInfo}).then(res=>{
+                if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
+                    let kssj = this.searchInfo.kssj.toString()
+                    searchInfoFn.kssj = kssj.substring(0,10)
+                }
+                 if(this.searchInfo.jssj!=''&&this.searchInfo.jssj!=null&&this.searchInfo.jssj!=undefined){
+                    let jssj = this.searchInfo.jssj.toString()
+                    searchInfoFn.jssj = jssj.substring(0,10)
+                }
+                this.$http.post('/clfzjjg/getClfzjjgData',{...searchInfoFn}).then(res=>{
                     this.allData = res.mx
                     this.pageCount =Math.ceil( this.allData.length/10)
                     this.paginationFn()
