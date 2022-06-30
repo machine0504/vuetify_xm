@@ -317,10 +317,18 @@ export default {
                 //cordova -----
               if(this.zjValue=='居民身份证'){
                 if(window.cordova){
-                  this.faceConfirm();//人脸识别
+                  if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+                    this.faceConfirm('register');//人脸识别
+                  }else{
+                    this.faceConfirm();//人脸识别
+                  }
                 }else{
                   if(window.baseConfig.versionType.indexOf('重庆')!==-1){
-                    this.faceConfirm();//人脸识别
+                    if(this.$bit.deviceType == 'Mobile'){
+                      this.faceConfirm('register');//人脸识别
+                    }else{
+                      this.faceConfirm();//人脸识别
+                    }
                   }else{
                     this.$router.push({//face++
                       path: "/registerFace",
@@ -342,7 +350,37 @@ export default {
       }
     },
     //人脸识别-----------
-    faceConfirm(){
+    faceConfirm(regis){
+      if(regis){
+        window.bitPlugins.bitKyc({
+          grqch: this.grqch,//姓名
+          zjhm: this.Idcard.toLocaleUpperCase(),//身份证号
+          register:regis,
+          registerData:{
+            grqch: this.grqch,
+            zjlb: this.zjValue,
+            zjhm: this.Idcard.toLocaleUpperCase(),
+            lxdh: this.lxdh,
+            wxno: this.wxno,
+            dz:this.dz,
+            dlzh: this.lxdh,
+            dlmm: this.dlmm,
+            smrz: 1,
+            smrz_uuid: this.smrz_uuid,
+            smrz_auth: this.smrz_auth
+          }
+        }).then(res=>{
+          if(res.msg == "活体核验成功"){
+            this.smrz_uuid = res.data.smrz_uuid;//重庆PC人脸识别可能会报错
+            this.smrz_auth = res.data.smrz_auth;
+            this.faceConfirmOk();
+          }else{
+            this.$message.error(res.msg);
+          }
+        }).catch(err=>{
+          this.$message.error(err);
+        })
+      }else{
         window.bitPlugins.bitKyc({
           grqch: this.grqch,//姓名
           zjhm: this.Idcard.toLocaleUpperCase()//身份证号
@@ -357,6 +395,7 @@ export default {
         }).catch(err=>{
           this.$message.error(err);
         })
+      }
     },
     //人脸识别成功
     async faceConfirmOk(){
@@ -402,7 +441,17 @@ export default {
           data: this.Idcard.toLocaleUpperCase()
         }
       ).then(res => {
-        console.log(res);
+        if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+          if(Number(this.$bit.analyzeIDCard(this.Idcard.toLocaleUpperCase()).age)<18){
+            this.$confirm('未成年人暂不允许注册!',[{
+              text:'知道了',
+              onPress:()=>{
+                this.Idcard=''
+              }
+            }])
+          }
+        }
+
       })
     },
     //发生验证码

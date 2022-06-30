@@ -853,7 +853,7 @@ export default {
                                       this.$http.post('/validate/validate/house/byType',{ywbh:item.ywbh,type:'买卖业务'})
                                   ])
       this.$loading.show()
-      if(true){
+      if(res[0][0].haveMortgage!=true&&res[1].result){
           this.$loading.show()
           let data = {}
           data.hd = {}

@@ -68,6 +68,8 @@ export default {
     };
   },
 	created() {
+    alert('1'+localStorage.getItem('isToken'))
+    alert('2'+localStorage.getItem('isLogin'))
 		this.initTableData();
 	},
   methods: {
