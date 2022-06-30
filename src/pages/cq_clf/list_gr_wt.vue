@@ -1,0 +1,364 @@
+<template>
+    <div>
+	<div class='yewu-box' v-if='showSearch==1'>
+		<div v-if="versionType.indexOf('重庆')>=0" class="search-div" ref="searchDiv" >
+			<div class="r" v-if="zt==0">
+				<bit-input class="search-input"  required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+				<bit-input class="search-input"  required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+				<!-- <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input> -->
+				<bit-input class="search-input" required v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
+				<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFnClick">
+					<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+					搜索
+				</v-btn>
+			</div>
+			<qzhSearch v-if="zt==1" @qzhSearchClicj='searchClick'></qzhSearch>
+		</div>
+		<div v-else class="search-div" ref="searchDiv" >
+			<div class="r">
+				<bit-input class="search-input" v-if="zt==0"  required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+				<bit-input class="search-input" v-if="zt==0" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+				<!-- <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input> -->
+				<bit-input class="search-input"   required v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
+				<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFnClick">
+					<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+					搜索
+				</v-btn>
+			</div>
+		</div>
+		<div class="result-area" ref="resultRef">
+			<v-data-table
+				class="bit-table-2"
+				ref="bitTable2Ref"
+				:headers="headers"
+				:items="listData"
+				hide-default-footer
+				fixed-header
+				disable-pagination
+                :height="resultRefH-1"
+                v-tablePullLoading:[listLoad]="pullLoadingFn"
+				disable-filtering
+				disable-sort
+				>
+                <template v-slot:item.btns="{  item}">
+					<span style="width: 0 !important;"></span>
+                    <v-btn @click="apply(item)"    class="ml-1 l0"  color="primary" >
+					    下一步
+					</v-btn>
+				</template>
+				<!-- 未获取到或匹配到数据 -->
+				<template v-slot:no-data>
+					<bit-empty tip=""></bit-empty>
+				</template>
+				<template v-slot:no-results>
+					<bit-empty tip=""></bit-empty>
+				</template>
+            </v-data-table>
+		</div>
+	</div>
+	<div v-if='showSearch==0'></div>
+	</div >
+</template>
+
+<script>
+	
+	
+
+    import qzhSearch from '@/components/qzhSearch/qzhSearch'
+	export default {
+		
+        name:'list_fyxx',
+		components: {
+		    qzhSearch
+		},
+		data(){
+            return {
+			versionType:window.baseConfig.versionType,
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+            searchData:{},
+            pageData:{
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
+            listData:[],
+            headers:[],
+		    resultRefH:0,
+			listLoad:false,
+			
+			zt:1,
+            showSearch:1,
+           
+            }
+		},
+	
+        mounted(){
+            this.headerFn()
+            this.$refs.resultRef.style.height = `calc(100% - ${70}px)`
+            this.resultRefH = this.$refs.resultRef.offsetHeight
+			if(this.versionType.indexOf('重庆')<0){
+                this.searchFn()
+			}
+        },
+		computed: {
+
+		},
+		methods: {
+            headerFn(){
+                    this.headers = [
+                        { text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+                        { text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+                        { text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
+                        { text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+                        { text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
+                        { text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
+                        { text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+                    ]
+            },
+			searchClick(string){
+				this.searchData.djywzmzshm = string
+				this.searchFnClick()
+			},
+			searchFnClick(){
+				if(this.versionType.indexOf('重庆')!=-1){
+					if(this.searchData.djywzmzshm==''||this.searchData.djywzmzshm==undefined||this.searchData.djywzmzshm==null){ 
+						this.$message.warning('请输入不动产所有权证号');
+						return false;
+					}
+				}
+				if(this.zt==1)
+				this.$loading.show()
+				this.pageData.currPageNo = 1;
+				this.searchFn()
+			},
+			searchFn(){
+				let searchData = {}
+				if(this.zt==1){
+					searchData = {
+						grqch : this.grInfo.grqch,
+						zjhm : this.grInfo.zjhm,
+						djywzmzshm:this.searchData.djywzmzshm
+					}
+				}else{
+                    searchData = {
+						grqch : this.searchData.grqch,
+						zjhm :  this.searchData.zjhm,
+						djywzmzshm:this.searchData.djywzmzshm
+					}
+				}
+                let url = '/v2/business/bdc/house/list';
+                this.$http.post(url, { ...searchData,ywxh: 15991,houseType:'存量房',llywmc:'存量房转移：网签资管备案|收款|登记新建',...this.pageData}).then(res=>{
+                    this.listData = res
+                })
+            },
+			//上拉加载
+			async pullLoadingFn(){
+					if(this.listLoad==false){
+					let searchData = {}
+					if(this.zt==1){
+						searchData = {
+							grqch : this.grInfo.grqch,
+							zjhm : this.grInfo.zjhm,
+							djywzmzshm:this.searchData.djywzmzshm
+						}
+					}else{
+						searchData = {
+							grqch : this.searchData.grqch,
+							zjhm :  this.searchData.zjhm,
+							djywzmzshm:this.searchData.djywzmzshm
+						}
+					}
+					await this.$loading.show();
+					this.pageData.currPageNo++;
+					this.listLoad = true;
+					await this.$http.post('/myhouse/business/house/list', { searchData, ...this.pageData}).then(async res=>{
+						this.listData = [...this.listData,...res];
+						await this.$loading.hide();
+						this.listLoad = false;
+					})
+				}
+			},
+           	//申请业务
+			async apply(item){
+				this.huancun(item)
+				//申请之前先校验是否 有存量房买卖业务
+				try{
+					this.$loading.show()
+					await this.$http.post('/v2/business/validateCanDone',  {ywxh:'15991',fwxx:[{...item}]})
+				}catch(e){
+					this.$loading.hide()
+					return false
+				}
+				//校验房屋是否有查封抵押 或者不在申请人名下
+				let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
+				if(!validate.isPass){
+					this.$loading.hide()
+					this.$message.error(validate.mesg)
+					return false
+				}
+				
+				this.$loading.show()
+				//调用张凯的接口    但是不支持房源发布业务
+				let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
+				//这里是调取老接口获取数据 拼装
+				let res =  await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false})
+				let oldData = await this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh)
+				let savedata =  JSON.parse(oldData).data
+				savedata.ywbh = this.$route.query.ywbh
+				savedata.jd_f =res.yd_f
+					if(item.zjhm.indexOf('/')!=-1){
+						let idArr = item.zjhm.split('/')
+						let nameArr = item.grqch.split('/')
+						let syqobj = JSON.parse(JSON.stringify(savedata.jd_ql.syq[0]))
+						savedata.jd_ql.syq = []
+						nameArr.forEach((e,index)=>{
+							let geren  = {
+								grqch: nameArr[index],
+								zjlb: '居民身份证',
+								zjhm: idArr[index],
+								grlb:'受让方',
+								js:'受让方',
+								dwlb:'有房家庭',
+								qllb:'所有权'
+							}
+							if(geren.zjhm==this.grInfo.zjhm){
+								geren.lxdh = this.grInfo.lxdh
+							}
+							savedata.jd_gr.push(geren)
+							let qlobj = {
+								cjjg:syqobj.cjjg,
+								grqch: nameArr[index],
+								qljsrq: syqobj.qljsrq,
+								qlqsrq:syqobj.qlqsrq,
+								zjhm:idArr[index],
+								sm:syqobj.sm,
+								djywzmzshm:res.yd_ql.syq[0].djywzmzshm
+							}
+							savedata.jd_ql.syq.push(qlobj)
+						})
+					}else{
+						let weituodw  = {
+							grlb: '受让方',
+							grqch: this.grInfo.grqch,
+							zjlb:  this.grInfo.zjlb,
+							zjhm: this.grInfo.zjhm,
+							dwlb:'有房家庭',
+							js:'受让方',
+							qllb:'所有权',
+							lxdh: this.grInfo.lxdh,
+						}
+						savedata.jd_gr.push(weituodw)
+						savedata.jd_ql.syq[0].grqch = this.grInfo.grqch
+						savedata.jd_ql.syq[0].zjhm = this.grInfo.zjhm
+						savedata.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
+					}
+
+					//默认改变业务系类
+					await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${savedata.hd.ywxlxh}`)
+					this.$loading.show()
+					this.$api.saveData(savedata).then(async res=>{
+						this.$http.get('/v2/business/delete/temp/data?ywbh='+this.$route.query.ywbh)
+						this.$loading.show()
+						//保存缓存数据
+						let hunacundata = this.huancun(item)
+						hunacundata.forEach(data=>{
+							data.ywbh = res
+							data.sm = '房源委托'
+						})
+						await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
+						this.$loading.hide()
+						this.$router.push({path:'/fwwt_xq',query:{ywbh:this.$route.query.ywbh,ywxh:80020}})
+					})
+			},
+			//缓存数据保存
+			huancun(item){
+				console.log(item)
+				let key = ['wt_ywdy','wt_ywcf','wt_ywyg','wt_ywzl','wt_ywwq']
+				let huancunArr = []
+				key.forEach(key=>{
+					let obj = {
+						ywbh:'',
+						type:'房源委托',
+						name:key,
+						data:'',
+						id:'',
+					}
+					huancunArr.push(obj)
+				})
+				huancunArr.forEach(data=>{
+					if(data.name=='wt_ywdy'){
+						data.data = item.sfdy? item.sfdy:''
+					}
+					if(data.name=='wt_ywcf'){
+						data.data = item.sfcf? item.sfcf:''
+					}
+					if(data.name=='wt_ywzl'){
+						data.data = item.sfzl ? item.sfzl:''
+					}
+					if(data.name=='wt_ywyg'||data.name=='wt_ywwq'){
+						data.data = '无'
+					}
+				})
+				console.log(huancunArr)
+				return huancunArr
+				
+				
+			},
+        }
+}
+</script>
+
+<style lang="scss" scoped>
+.yewu-box{
+    display: flex;
+    padding: 10px 10px;
+    flex-direction:column;
+    height: 100%;
+    box-sizing: border-box;
+}
+.info-box{
+	overflow: hidden;
+	overflow-y: scroll;
+}
+.table-div{
+    width: 100%;
+	overflow: hidden;
+	overflow-y: scroll;
+    padding-bottom:40px ;
+}
+.table-div::-webkit-scrollbar {
+  display: none;
+}
+
+@media screen and (min-width: 960px) {
+	.search-div {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: nowrap;
+		flex-direction: column;
+		.r {
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: nowrap;
+			padding: 0 8px;
+			margin-bottom: 10px;
+			.search-input {
+				flex: 2;
+				margin-right: 20px;
+			}
+		}
+	}
+}
+@media screen and (max-width: 959px) {
+	.search-div {
+		.r {
+			text-align: right;
+		}
+	}
+}
+</style>
