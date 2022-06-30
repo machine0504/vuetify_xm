@@ -186,6 +186,7 @@ export default {
 			
 			this.listData = res.signUrlData
 			res.signUrlData.forEach(item=>{
+				console.log(item)
 				this.canyuren = this.canyuren + ' ' + item.userName
 				if(item.userNumber == this.grInfo.zjhm){
 					isshow =true
@@ -200,8 +201,8 @@ export default {
 						this.href  =  item.signUrl
 					}
 				}
-				
-				if(!isshow){
+        	})
+			if(!isshow){
 					this.$loading.hide()
 					this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
 							{
@@ -217,30 +218,14 @@ export default {
 				this.showIdeaInfo()
 
 				if(this.isChongQing){
-					// if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0||this.ywData.hd.sjywmc.indexOf('房源委托')>=0 ){
-					// 	window.bitPlugins.bitKyc({
-					// 		grqch: this.grInfo.grqch, //姓名
-					// 		zjhm:  this.grInfo.zjhm, //身份证号
-					// 		options:{sycj:'mdm'}
-						
-					// 	}).then(res=>{
-					// 		if (res.msg == "活体核验成功") {
-					// 			this.$message.success("人脸识别成功");
-					// 			this.isLoad = false
-					// 		} 
-					// 	}).catch(async (e)=>{
-					// 		this.isLoad = false
-					// 		this.fileBox = true
-					// 	})
-					// }else{
-                    //     this.isLoad = false
-					// }
+					//this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0||this.ywData.hd.sjywmc.indexOf('房源委托')>=0 
+					//window.bitPlugins.bitKyc({grqch: this.grInfo.grqch, 姓名zjhm:  this.grInfo.zjhm, 身份证号options:{sycj:'mdm'}})
+		
 					this.isLoad = false
 				}else{
                     this.isLoad = false
 				}
 				this.$loading.hide()
-        	})
 		},
         qianzi(src){
             this.dialog_xiazai = true
