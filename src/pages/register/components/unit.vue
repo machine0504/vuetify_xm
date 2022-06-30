@@ -441,7 +441,7 @@ export default {
           data: this.Idcard.toLocaleUpperCase()
         }
       ).then(res => {
-        if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+        if(window.baseConfig.versionType.indexOf('重庆')!==-1||window.baseConfig.versionType.indexOf('宝鸡')!==-1){
           if(Number(this.$bit.analyzeIDCard(this.Idcard.toLocaleUpperCase()).age)<18){
             this.$confirm('未成年人暂不允许注册!',[{
               text:'知道了',
