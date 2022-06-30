@@ -52,10 +52,7 @@ export default {
           ])
         }
       } else {
-        if (
-          !localStorage.getItem('isToken') ||
-          localStorage.getItem('isLogin')
-        ) {
+        if (!localStorage.getItem('isToken') || !localStorage.getItem('isLogin')) {
           localStorage.setItem('isToken', params.key.isToken)
           localStorage.setItem('isLogin', true)
           alert('isToken')
