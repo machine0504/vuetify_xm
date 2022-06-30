@@ -2,7 +2,7 @@
     <div>
         <v-dialog v-model="showdio" max-width="90%">
             <v-card>
-            <v-card-text style='padding-top:20px'>
+            <v-card-text v-if='modulesData&&modulesData.hd&&modulesData.hd.cancelTheContract' style='padding-top:20px'>
                 <v-form ref="submit_form" >
                     <bit-input auto-grow :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr"></bit-input>
                     <bit-input auto-grow label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></bit-input>

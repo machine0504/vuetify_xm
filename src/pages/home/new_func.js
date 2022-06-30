@@ -22,6 +22,7 @@ function menuAddClickFn(menu,shzt,dwlb) {
                     m.fn=async ()=>{
                         if (shzt === '已审核') {
                             if(dwlb.indexOf('开发企业')!=-1||dwlb.indexOf('银行')!=-1||dwlb.indexOf('权籍调查企业')!=-1||dwlb.indexOf('测绘企业')!=-1||dwlb.indexOf('法院')!=-1||dwlb.indexOf('有房单位')!=-1||dwlb.indexOf('有房家庭')!=-1){
+                                console.log('2222')
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                         
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
@@ -43,7 +44,10 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                     
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
-                                    if (m.xtmc == '一体化') {
+                                    if(m.hdmc=='申请'&&m.sjywmc=='存量房买卖合同注销'){
+                                        m.hddyymxh = m.hddyymxh.replace('list_zjwq', 'list_staff');
+                                    }
+                                    else if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
                                     }
                                 }

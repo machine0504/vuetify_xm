@@ -14,6 +14,29 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test8">人脸测试2</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test9">人脸测试3</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test10">测试4</v-btn>
+		
+		<ve-table
+			:max-height="500"
+			:fixed-header="true"
+			:columns="columns"
+			:table-data="[]"
+			:border-around="true"
+			:border-x="true"
+			:border-y="true"
+		/>
+		<ve-table
+		class="bit-lpb"
+			:row-style-option="{}"
+			:scroll-width="1800"
+			:max-height="300"
+			:fixed-header="true"
+			:columns="columns"
+			:table-data="tableData"
+			:border-around="true"
+			:border-x="true"
+			:border-y="true"
+			:cell-span-option="cellSpanOption"
+		/>
   </v-container>
 </template>
 <script>
@@ -26,10 +49,93 @@ export default {
       appShow: true,
       dqCity: "",
       cityOpts: [],
-			imgSrc:''
+			imgSrc:'',
+			cellSpanOption: {
+				bodyCellSpan: this.bodyCellSpan,
+			},
+			columns: [
+				{ field: "qsc", key: "lc", title: "楼层", align: "center",fixed: "left", width: 100,},
+				{ field: "dy", key: "dy", title: "单元",
+				
+				children:[
+					{field: "h1",key: "h1",renderBodyCell: ({row, column, rowIndex})=>{return this.fhRenderFn(row, column, rowIndex)}},
+					{field: "h2",key: "h2",renderBodyCell: ({row, column, rowIndex})=>{return this.fhRenderFn(row, column, rowIndex)}},
+					{field: "h3",key: "h3",renderBodyCell: ({row, column, rowIndex})=>{return this.fhRenderFn(row, column, rowIndex)}},
+				]
+				},
+		],
+		tableData: [],
     };
   },
+	created() {
+		this.initTableData();
+	},
   methods: {
+		fhRenderFn(row, column, rowIndex){
+			if((row&&column&&row[column.field]&&row[column.field].fh)){
+				if(row[column.field].fh=='102'||row[column.field].fh=='203'){
+					return (<div><div>{row[column.field].fh}</div><div>{row[column.field].fh}</div><div>{row[column.field].fh}</div><div>{row[column.field].fh}</div><div>{row[column.field].fh}</div><div>{row[column.field].fh}</div></div>)
+				}else{
+					return (<div><div>{row[column.field].fh}</div></div>)
+				}
+					
+			}else{
+				return false;
+			}
+		
+		},
+		bodyCellSpan({ row, column, rowIndex }) {
+			if(row&&column&&row[column.field]){
+				if(row&&column&&row[column.field].qsc&&row&&column&&row[column.field].zhzhc){
+					if(+row[column.field].zhzhc - +row[column.field].qsc>0){
+						return {
+							rowspan: +row[column.field].zhzhc - +row[column.field].qsc +1,
+							colspan:1
+						};
+					}
+				}
+			}
+		},
+		initTableData() {
+				this.tableData = [
+					{
+						dy:'1',
+						qsc:'1',
+						zhzhc:'1',
+						h1:{fh:101},
+						h2:{fh:102},
+						h3:{fh:103},
+						h4:{fh:104},
+						h5:{fh:105,qsc:'1',zhzhc:'3',},
+						h6:{fh:106},
+						h7:{fh:107},
+						h8:{fh:108},
+					},
+					{
+						dy:'1',
+						qsc:'2',
+						zhzhc:'2',
+						h1:{fh:201},
+						h2:{fh:202,qsc:'2',zhzhc:'3',},
+						h3:{fh:203},
+						h4:{fh:204},
+						h5:{fh:206},
+						h6:{fh:207},
+						h7:{fh:208},
+					}
+,
+				{
+					dy:'1',
+					qsc:'3',
+					zhzhc:'3',
+					h1:{fh:301},
+					h2:{fh:303},
+					h3:{fh:304},
+					h4:{fh:306},
+					h5:{fh:307},
+					h6:{fh:308},
+				}];
+		},
     async getConfigJson(callback) {
       this.dqCity = window.baseConfig.versionType;
       let res = [
@@ -432,7 +538,8 @@ export default {
 				console.log(res)
 			})
 			console.log(2222)
-		}
+		},
+		
   },
 };
 </script>
