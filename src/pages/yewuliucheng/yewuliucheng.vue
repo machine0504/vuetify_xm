@@ -493,16 +493,22 @@
 			//预售许可提交
 			submitYsxk(item){
 				if(this.$refs.form.validate()){
-					this.$loading.show()
-					this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr,qlqsrq:this.fzrq}).then(res=>{
+					let ysz = this.ysxkzh;
+					let re = new RegExp("^[ ]+$");
+					if(re.test(ysz)){
+						this.$message.error('请填写预售许可证号！')
+					}else{
 						this.$loading.show()
-						this.dialog = false
-						//这里等待0.5秒  让后台流程代码走完再刷新列表
-						setTimeout(() => {
-							this.searchFn()
-						}, 500);
-						this.$message.success('审核成功')
-					})
+						this.$api.submitData({hdxh:this.ywxh,bz:this.ysxkzbz,jyywzmzshm:this.ysxkzh,ywbh:item.ywbh,yijian:this.yjnr,qlqsrq:this.fzrq}).then(res=>{
+							this.$loading.show()
+							this.dialog = false
+							//这里等待0.5秒  让后台流程代码走完再刷新列表
+							setTimeout(() => {
+								this.searchFn()
+							}, 500);
+							this.$message.success('审核成功')
+						})
+					}
 				}else{
 				    this.$message.error('意见内容和预售许可证号不能为空')
 				}
