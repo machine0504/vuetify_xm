@@ -65,19 +65,23 @@ export default {
           params.key.url = params.key.url.replace(/pp/, '&') //特殊字符处理
           //实名认证通过
           if (axdata.rncResult == 2) {
-            if (params.key.url.split('ii/')[1].indexOf('?') != -1) {
-              params.key.url = params.key.url + '&' + 'rzbd=1'
-            } else {
-              params.key.url = params.key.url + '?' + 'rzbd=1'
-            }
-            this.$router.push(params.key.url.split('ii/#')[1])
+            // if (params.key.url.split('ii/')[1].indexOf('?') != -1) {
+            //   params.key.url = params.key.url + '&' + 'rzbd=1'
+            // } else {
+            //   params.key.url = params.key.url + '?' + 'rzbd=1'
+            // }
+            // this.$router.push(params.key.url.split('ii/#')[1])
+            alert('1:'+localStorage.getItem('isToken'))
+            alert('2:'+localStorage.getItem('isToken'))
           } else {
-            if (params.key.url.split('ii/')[1].indexOf('?') != -1) {
-              params.key.url = params.key.url + '&' + 'rzbd=0'
-            } else {
-              params.key.url = params.key.url + '?' + 'rzbd=0'
-            }
-            this.$router.push(params.key.url.split('ii/#')[1])
+            // if (params.key.url.split('ii/')[1].indexOf('?') != -1) {
+            //   params.key.url = params.key.url + '&' + 'rzbd=0'
+            // } else {
+            //   params.key.url = params.key.url + '?' + 'rzbd=0'
+            // }
+            // this.$router.push(params.key.url.split('ii/#')[1])
+            alert('1:'+localStorage.getItem('isToken'))
+            alert('2:'+localStorage.getItem('isToken'))
           }
         } else {
           this.$confirm('认证信息不存在!', [
