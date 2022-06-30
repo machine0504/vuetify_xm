@@ -16,7 +16,7 @@
 									<bit-select auto-grow :noDefault='true' :items='yewuleibie'   :clearable="true"  item-text="text" item-value="text" label="业务类型" v-model="hddyxh" ></bit-select>
 								</v-col>
 								<v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
-									<v-autocomplete item-text="key" item-value="key" v-model="sjywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
+									<v-autocomplete item-text="key" item-value="value" v-model="sjywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
 								</v-col>
 							</v-row>
 						</template>
@@ -243,11 +243,11 @@
                 let obj = {}
 				if(this.isChongQing){
                    obj = {
-					   sjywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
+					   llywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
 				   }
 				}else{
 					obj = {
-					   sjywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
+					   llywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
 				   }
 				}
 				
@@ -284,11 +284,11 @@
 					let obj = {}
 					if(this.isChongQing){
 						obj = {
-							sjywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
+							llywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
 						}
 					}else{
 						obj = {
-							sjywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
+							llywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
 						}
 					}
                     this.$http.post('/bms/search/pageSearchYwStatus',{...obj}).then(res=>{

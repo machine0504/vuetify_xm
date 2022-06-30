@@ -4,7 +4,7 @@
 		<template>
 			<div class="tip-div" ref="tipDiv">
 				<template >
-					<span>{{zjrData.grqch}}({{zjrData.dwqch}})邀请您授权!</span>
+					<span>{{zjrData.grqch}}({{zjrData.dwqch}})邀请您授权! </span>
 					<span>房源委托</span>
 				</template>
 			</div>
@@ -97,18 +97,17 @@
 			</div>
 		</template>
 		
-		<!-- 按钮 -->
-		<btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
+	
 	</div>
 </template>
 
 <script>
-import btn from '@/components/modules/btn';
+
 import { nameExit } from '@/pages/apply/name';
 import qzhSearch from '@/components/qzhSearch/qzhSearch'
 export default {
 	name: 'list_clf',
-	components: {btn,qzhSearch},
+	components: {qzhSearch},
 	data() {
 		return {
 			nameExit,
@@ -454,6 +453,7 @@ export default {
 	padding:0 16px;
 	text-align: center;
 	line-height: 20px;
+	margin: 10px;
 	span{
 		display: block;
 	}
