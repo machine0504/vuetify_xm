@@ -838,6 +838,9 @@ export default {
 			}
 		},
 		canEdit(){
+			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){
+				return false
+			}
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
 			}
@@ -851,6 +854,9 @@ export default {
 			}	
 		},
 		canEditJD(){
+			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){
+				return false
+			}
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
 			}
@@ -866,6 +872,9 @@ export default {
 			}	
 		},
 		canEditYD() {
+			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){
+				return false
+			}
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
 			}
