@@ -331,12 +331,12 @@
 			</div>
 			
 			<!-- 6.销售计划 -->
-			<div class="pa-4" v-show="Step == 5">
+			<div class="pa-4" v-if="Step == 5">
 				<xsfa :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></xsfa>
 			</div>
 			
 			<!-- 7.抵押 -->
-			<div class="pa-2" v-show="Step == 6">
+			<div class="pa-2" v-if="Step == 6">
 				<dyqk ref="dyqk" :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :dwinfoData="dwinfoData"></dyqk>
 			</div>
 
