@@ -257,7 +257,7 @@
 						</template>
 						
 						<!-- 登记信息 -->
-						<template>
+						<template v-if="versionType.indexOf('邢台')!=-1">
 							<v-tab :href="`#tab_djxx`">
 								<span>登记信息</span>
 							</v-tab>
