@@ -325,8 +325,8 @@ export default [
 		}
 	}, {
 		path: '/list_clf_fb',
-		name: 'list_clf_fb',
-		component: () => import('@/pages/list/list_clf_fb'),
+		name: 'list_gr_wt',
+		component: () => import('@/pages/cq_clf/list_gr_wt'),
 		meta: {
 			auth: true
 		}
