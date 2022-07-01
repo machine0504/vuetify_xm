@@ -116,6 +116,13 @@
               up.wjmc=='视频询问' && uploadEdit && $bit.deviceType == 'Mobile'
               "><span style="font-size: 16px">录制视频</span>
               </v-btn>
+              <!-- 重庆电子证照 直接使用盐城的 2022-7-1 -->
+              <v-btn class="add-btn" color="primary" depressed text @click="getYCmarry(up.wjmc, up.wjxh, index)" v-if="
+              versionType.indexOf('重庆') !== -1 &&
+                zjSet(up.wjmc) &&
+                uploadEdit&&zjEdit(up.wjmc)
+              "><span style="font-size: 16px">获取电子证照</span>
+              </v-btn>
               <!-- 王剑峰20220412-001 -->
               <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&($route.query.ywxh=='15951'||$route.query.ywxh=='17709')">
                 <span style="color:red">是否已经缴纳契税:</span>
