@@ -86,7 +86,6 @@
 			
 			zt:1,
             showSearch:1,
-           
             }
 		},
 	
@@ -124,7 +123,7 @@
 						return false;
 					}
 				}
-				if(this.zt==1){
+				if(this.zt==0){
 					if(this.searchData.zjhm ==''||this.searchData.zjhm ==undefined||this.searchData.zjhm ==null){ 
 						this.$message.warning('请先输入产权人证件号码');
 						return false;
