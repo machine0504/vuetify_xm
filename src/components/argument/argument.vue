@@ -56,12 +56,14 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: auto;
 }
 .wrap{
   padding: 16px;
   width: 90%;
-  height: auto;
+  height: 80%;
   background: #fff;
+  overflow: auto;
 }
 p {
   text-indent: 16px;
