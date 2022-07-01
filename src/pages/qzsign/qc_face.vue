@@ -5,7 +5,7 @@
 import { loginApi } from '../../apis/login-login'
 export default {
   data() {
-    return {} 
+    return {}
   },
   mounted() {
     try {
@@ -52,36 +52,34 @@ export default {
           ])
         }
       } else {
-        if (!localStorage.getItem('isToken') || !localStorage.getItem('isLogin')) {
+        if (
+          !localStorage.getItem('isToken') ||
+          !localStorage.getItem('isLogin')
+        ) {
           localStorage['isLogin'] = true
           localStorage['isToken'] = params.key.isToken
           let isLogin = Boolean(localStorage['isLogin'])
           this.$store.commit('isLogin', isLogin)
           this.$store.commit('isToken', params.key.isToken)
-          alert('isToken:'+params.key.isToken)
         }
         if (axdata.rncResult) {
           params.key.url = params.key.url.replace(/oo/, '#') //特殊字符处理
           params.key.url = params.key.url.replace(/pp/, '&') //特殊字符处理
           //实名认证通过
           if (axdata.rncResult == 2) {
-            // if (params.key.url.split('ii/')[1].indexOf('?') != -1) {
-            //   params.key.url = params.key.url + '&' + 'rzbd=1'
-            // } else {
-            //   params.key.url = params.key.url + '?' + 'rzbd=1'
-            // }
-            // this.$router.push(params.key.url.split('ii/#')[1])
-            alert('1:'+localStorage.getItem('isToken'))
-            alert('2:'+localStorage.getItem('isToken'))
+            if (params.key.url.split('ii/')[1].indexOf('?') != -1) {
+              params.key.url = params.key.url + '&' + 'rzbd=1'
+            } else {
+              params.key.url = params.key.url + '?' + 'rzbd=1'
+            }
+            this.$router.push(params.key.url.split('ii/#')[1])
           } else {
-            // if (params.key.url.split('ii/')[1].indexOf('?') != -1) {
-            //   params.key.url = params.key.url + '&' + 'rzbd=0'
-            // } else {
-            //   params.key.url = params.key.url + '?' + 'rzbd=0'
-            // }
-            // this.$router.push(params.key.url.split('ii/#')[1])
-            alert('1:'+localStorage.getItem('isToken'))
-            alert('2:'+localStorage.getItem('isToken'))
+            if (params.key.url.split('ii/')[1].indexOf('?') != -1) {
+              params.key.url = params.key.url + '&' + 'rzbd=0'
+            } else {
+              params.key.url = params.key.url + '?' + 'rzbd=0'
+            }
+            this.$router.push(params.key.url.split('ii/#')[1])
           }
         } else {
           this.$confirm('认证信息不存在!', [

@@ -376,9 +376,7 @@ export default {
 		//判断是否登录没有登录跳往登录页
 		if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
 			await this.$loading.show();
-			await this.$api
-				.getGrInfo()
-				.then(async res => {
+			await this.$api.getGrInfo().then(async res => {
 					console.log(54555, res);
 					this.roles = res.roles;
 					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
@@ -391,8 +389,7 @@ export default {
 					} else {
 						await this.useInitFn();
 					}
-				})
-				.catch(err => {});
+				}).catch(err => {});
 		} else {
 			if (window.baseConfig.versionType == '体验区') {
 				this.$bit.storage.clear();
