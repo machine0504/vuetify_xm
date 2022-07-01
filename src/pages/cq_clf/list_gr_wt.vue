@@ -61,9 +61,6 @@
 </template>
 
 <script>
-	
-	
-
     import qzhSearch from '@/components/qzhSearch/qzhSearch'
 	export default {
 		
@@ -89,7 +86,6 @@
 			
 			zt:1,
             showSearch:1,
-           
             }
 		},
 	
@@ -127,7 +123,16 @@
 						return false;
 					}
 				}
-				if(this.zt==1)
+				if(this.zt==0){
+					if(this.searchData.zjhm ==''||this.searchData.zjhm ==undefined||this.searchData.zjhm ==null){ 
+						this.$message.warning('请先输入产权人证件号码');
+						return false;
+					}
+					if(this.searchData.grqch ==''||this.searchData.grqch ==undefined||this.searchData.grqch ==null){ 
+						this.$message.warning('请先输入产权人姓名');
+						return false;
+					}
+				}
 				this.$loading.show()
 				this.pageData.currPageNo = 1;
 				this.searchFn()
