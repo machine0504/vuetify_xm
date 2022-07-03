@@ -57,8 +57,17 @@
 		</div>
 	</div>
 	<div v-show='showSearch==0' class='tabBox'>
-        <div class='cqr'>1</div>
-		<div class='dlr'>1</div>
+        <div @click='showSearch=1,zt=1' class='cqr box-size'>
+			<div class='first-title'>我是产权人</div>
+			<div class='secnod-title'>测试文字测试文字测试文字测试文字测试文字测试文字</div>
+			<div style="background:#017DFA" class='button-content'>下一步</div>
+		</div>
+		
+		<div  @click='showSearch=1,zt=0' class='dlr box-size'>
+			<div class='first-title'>我是代理人</div>
+			<div class='secnod-title'>测试文字测试文字测试文字测试文字测试文字测试文字</div>
+			<div class='button-content'>下一步</div>
+		</div>
 	</div>
 	</div >
 </template>
@@ -405,15 +414,237 @@
 	
 }
 .cqr{
-    min-width: 330px;
-	min-height: 120px;	
 	background: url('../../assets/cq/list/wtcnr.png');	
 	background-size:100% 100%;
 }
 .dlr{
-    min-width: 330px;
-	min-height: 120px;	
 	background: url('../../assets/cq/list/wt_wcn.png');	
 	background-size:100% 100%;
+}
+
+.box-size{
+    cursor: pointer;
+}
+@media screen and (max-width: 819px) {
+	.box-size{
+	    width: 330px;
+	    height: 120px;	
+		margin: auto;
+		position: relative;
+		
+    }
+	.tabBox{
+		height: 100%;
+		width: 100%;
+		display: inline-block;
+		margin: auto;
+	    
+	}
+	.first-title{
+		position: absolute;
+		top:12px;
+		left: 22px;
+		font-size: 20px;
+		font-weight: bold;
+		letter-spacing:1px;
+		font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+	}
+	.secnod-title{
+		position: absolute;
+		top:42px;
+		left: 22px;
+		font-size: 12px;
+		width: 144px;
+		height: 26px;
+		font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+		font-weight: 400;
+		color: #999999;
+		line-height: 14px;
+	}
+	.button-content{
+		width: 54px;
+		height: 22px;
+		background: #FF5C5C;
+		border-radius: 20px;
+		opacity: 1;
+		position: absolute;
+		top:80px;
+		left: 22px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color:#FFFFFF;
+		font-size: 12px;
+	}
+}
+@media screen and (min-width: 820px) {
+	.box-size{
+	    width: 358px;
+	    height: 131px;
+		position: relative;
+    }
+	.first-title{
+		position: absolute;
+		top:25px;
+		left: 27px;
+		font-size: 14px;
+		font-weight:600;
+		letter-spacing:1px;
+		font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+	}
+	.secnod-title{
+		position: absolute;
+		top:55px;
+		left: 27px;
+		font-size: 6px;
+		width: 170px;
+		height: 20px;
+		font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+		font-weight: 200;
+		color: #999999;
+		line-height: 12px;
+	}
+	.button-content{
+		width: 46px;
+		height: 16px;
+		background: #FF5C5C;
+		border-radius: 8.5px 8.5px 8.5px 8.5px;
+		opacity: 1;
+		position: absolute;
+		top:96px;
+		left: 27px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color:#FFFFFF;
+		font-size: 6px;
+	}
+}
+@media screen and (min-width: 1200px) {
+	.box-size{
+	    width: 525px;
+	    height: 192px;	
+    }
+	.first-title{
+		position: absolute;
+		top:36px;
+		left: 40px;
+		font-size: 22px;
+		font-weight:600;
+		letter-spacing:1.5px;
+		font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+	}
+	.secnod-title{
+		position: absolute;
+		top:80px;
+		left: 40px;
+		font-size: 10px;
+		width: 250px;
+		height: 30px;
+		font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+		font-weight: 250;
+		color: #999999;
+		line-height: 17.5px;
+	}
+	.button-content{
+		width: 50px;
+		height: 20px;
+		background: #FF5C5C;
+		border-radius: 12.5px 12.5px 12.5px 12.5px;
+		opacity: 1;
+		position: absolute;
+		top:131px;
+		left: 40px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color:#FFFFFF;
+		font-size: 10px;
+	}
+}
+
+@media screen and (min-width: 1440px) {
+	.box-size{
+	    width: 630px;
+	    height: 231px;	
+    }
+	.first-title{
+		position: absolute;
+		top:44px;
+		left: 47px;
+		font-size: 26px;
+		font-weight:600;
+		letter-spacing:2px;
+		font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+	}
+	.secnod-title{
+		position: absolute;
+		top:96px;
+		left: 47px;
+		font-size: 14px;
+		width: 300px;
+		height: 48px;
+		font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+		font-weight: 400;
+		color: #999999;
+		line-height: 21px;
+	}
+	.button-content{
+		width: 60px;
+		height: 24px;
+		background: #FF5C5C;
+		border-radius: 15px 15px 15px 15px;
+		opacity: 1;
+		position: absolute;
+		top:157px;
+		left: 47px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color:#FFFFFF;
+		font-size: 12px;
+	}
+}
+@media screen and (min-width: 1700px) {
+	.box-size{
+	    width: 840px;
+	    height: 308px;	
+		position: relative;
+    }
+	.first-title{
+		position: absolute;
+		top:59px;
+		left: 64px;
+		font-size: 36px;
+		font-weight:600;
+		letter-spacing:2px;
+		font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+	}
+	.secnod-title{
+		position: absolute;
+		top:129px;
+		left: 64px;
+		font-size: 16px;
+		width: 400px;
+		height: 48px;
+		font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+		font-weight: 400;
+		color: #999999;
+		line-height: 28px;
+	}
+	.button-content{
+		width: 80px;
+		height: 32px;
+		background: #FF5C5C;
+		border-radius: 20px 20px 20px 20px;
+		opacity: 1;
+		position: absolute;
+		top:210px;
+		left: 64px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color:#FFFFFF;
+	}
 }
 </style>
