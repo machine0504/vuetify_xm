@@ -77,6 +77,14 @@
                     </v-card-text>
                 </v-card>
             </div>
+			<div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1&&versionType.indexOf('邢台')!=-1">
+			    <div class="bit-title">
+			        <bit-title title="房源核验二维码"></bit-title>
+			    </div>
+			    <div  ref ='qrCodeUrl' class='id-box'>
+			        <img :src='shareUrl'>
+			    </div>
+			</div>
             <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="fileList"></up-load>
             
             
@@ -93,7 +101,7 @@ import { saveInfoFn } from './commonFn.js';
 import btn from '@/components/modules/btn';
 import house_dialog from './components/house_dialog.vue'
 import upLoad from '@/components/uploads/zjdata';
- 
+import md5 from 'js-md5';
 export default {
     name:'fwfh_xq',
     components:{
@@ -231,10 +239,18 @@ export default {
             }else{
                 this.canEdit = false
             }
-            
+            if(this.saveObj.hd.hdwzh=='尾活动'&&this.saveObj.hd.zt==1&&this.versionType.indexOf('邢台')!=-1){
+                this.initerweima()
+            }
             this.isLoad = false;
 		    this.$loading.hide()
 			
+		},
+		//生成二维码的方法
+		initerweima(){
+			let md5jm = md5(this.$route.query.ywbh+"bitservice2018");
+			let QRcontent = encodeURIComponent(this.$route.query.ywbh+'-'+md5jm+'&');
+			this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${QRcontent}`;
 		},
         getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{

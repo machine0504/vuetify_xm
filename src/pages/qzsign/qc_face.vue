@@ -52,13 +52,15 @@ export default {
           ])
         }
       } else {
-        if (!localStorage.getItem('isToken') || !localStorage.getItem('isLogin')) {
+        if (
+          !localStorage.getItem('isToken') ||
+          !localStorage.getItem('isLogin')
+        ) {
           localStorage['isLogin'] = true
           localStorage['isToken'] = params.key.isToken
           let isLogin = Boolean(localStorage['isLogin'])
           this.$store.commit('isLogin', isLogin)
           this.$store.commit('isToken', params.key.isToken)
-          alert('isToken:'+params.key.isToken)
         }
         if (axdata.rncResult) {
           params.key.url = params.key.url.replace(/oo/, '#') //特殊字符处理

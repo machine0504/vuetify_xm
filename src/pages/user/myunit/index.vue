@@ -683,6 +683,7 @@ export default {
 		},
 		//选中成员
 		sureMember(i, grxh, roleid, grdwj, grqch) {
+			console.log(i, grxh, roleid, grdwj, grqch,this.grlb)
 			this.grqch = grqch;
 			if (this.grlb === '法定代表人' || this.grlb === '单位负责人') {
 				if (this.index !== i && grdwj !== '法定代表人' && grdwj !== '单位负责人') {
