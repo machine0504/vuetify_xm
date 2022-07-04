@@ -192,7 +192,7 @@ export default {
 			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 && item.llywmc.indexOf("新建") != -1){
 				await updateContractContentTb(item.ywbh);
 			}
-			this.qianzhang(item);
+			setTimeout(this.qianzhang(item),5000);
 		},
 		
         async qianzhang(item){

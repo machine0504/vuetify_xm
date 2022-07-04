@@ -704,93 +704,95 @@ export default {
 		'data.jd_gr':{
 			deep: true,
 			handler(nVal, oVal){
-				if(this.ywdy.hddy.hdczqllb=='所有权'){
-					this.data.jd_ql.syq.forEach(val=>{
-						val.cjjg = this.data.yd_ql.syq[0].cjjg;
-					})
-					this.syqrOptsFn();
-					this.data.jd_ql.syq.forEach(ql=>{
-						let yx = false;
-						this.data.jd_gr.forEach(gr=>{
-							if(gr.qllb=='所有权'&&gr.grlb=='受让方'&&gr.zjhm==ql.zjhm&&gr.grqch==ql.grqch){
-								yx = true;
+				if(this.ywdy.hddy.llywmc.indexOf('注销')==-1){
+					if(this.ywdy.hddy.hdczqllb=='所有权'){
+						this.data.jd_ql.syq.forEach(val=>{
+							val.cjjg = this.data.yd_ql.syq[0].cjjg;
+						})
+						this.syqrOptsFn();
+						this.data.jd_ql.syq.forEach(ql=>{
+							let yx = false;
+							this.data.jd_gr.forEach(gr=>{
+								if(gr.qllb=='所有权'&&gr.grlb=='受让方'&&gr.zjhm==ql.zjhm&&gr.grqch==ql.grqch){
+									yx = true;
+								}
+							});
+							if(!yx){
+								ql.sfyx = '0';
+								if(this.data.jd_ql.syq.length==1){
+									this.addQlFn()
+								}
+								this.data.jd_ql.syq.splice(this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 							}
 						});
-						if(!yx){
-							ql.sfyx = '0';
-							if(this.data.jd_ql.syq.length==1){
-								this.addQlFn()
+					}
+					if(this.ywdy.hddy.hdczqllb=='抵押权'){
+						this.dyqrOptsFn();
+						console.log(88855577,this.dyqrOpts)
+						this.data.jd_ql.dyq = [];
+						let todayStr = this.$bit.returnTodayFn().dateStr;
+						this.dyqrOpts.forEach(val=>{
+							if(val.grqch.indexOf('公积金管理中心')!=-1||(val.dwlb&&val.dwlb.indexOf( '公积金' ) != -1)){
+								this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'公积金贷款',qlqsrq:todayStr,qljsrq:todayStr});
+							}else{
+								this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'商业贷款',qlqsrq:todayStr,qljsrq:todayStr});
 							}
-							this.data.jd_ql.syq.splice(this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
-						}
-					});
-				}
-				if(this.ywdy.hddy.hdczqllb=='抵押权'){
-					this.dyqrOptsFn();
-					console.log(88855577,this.dyqrOpts)
-					this.data.jd_ql.dyq = [];
-					let todayStr = this.$bit.returnTodayFn().dateStr;
-					this.dyqrOpts.forEach(val=>{
-						if(val.grqch.indexOf('公积金管理中心')!=-1||(val.dwlb&&val.dwlb.indexOf( '公积金' ) != -1)){
-							this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'公积金贷款',qlqsrq:todayStr,qljsrq:todayStr});
-						}else{
-							this.$bit.addJDQLFn(this.data,this.ywdy.hddy,val,{dklb:'商业贷款',qlqsrq:todayStr,qljsrq:todayStr});
-						}
-					})
-					// this.data.jd_ql.dyq.forEach(ql=>{
-					// 	let yx = false;
-					// 	this.data.jd_gr.forEach(gr=>{
-					// 		if(gr.qllb=='抵押权'&&gr.grlb=='抵押权人'&&gr.zjhm==ql.zjhm||(gr.grqch.indexOf('公积金')!=-1&&ql.grqch.indexOf('公积金')!=-1)){
-					// 			yx = true;
-					// 		}
-					// 	});
-					// 	if(!yx){
-					// 		ql.sfyx = '0';
-					// 		if(this.data.jd_ql.dyq.length==1){
-					// 			this.addQlFn()
-					// 		}
-					// 		this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
-					// 	}
-					// });
-				}
-				if(this.ywdy.hddy.hdczqllb=='用益权'){
-					this.data.jd_ql.yyq.forEach(val=>{
-						val.cjjg = this.data.yd_ql.yyq[0].cjjg;
-					})
-					this.yyqrOptsFn();
-					this.data.jd_ql.yyq.forEach(ql=>{
-						let yx = false;
-						this.data.jd_gr.forEach(gr=>{
-							if(gr.qllb=='用益权'&&gr.grlb=='承租方'&&gr.zjhm==ql.zjhm){
-								yx = true;
-							}
-						});
-						if(!yx){
-							ql.sfyx = '0';
-							if(this.data.jd_ql.yyq.length==1){
-								this.addQlFn()
-							}
-							this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
-						}
-					});
-				}
-				if(this.ywdy.hddy.hdczqllb=='限制权'){
-					this.xzqrOptsFn();
-					this.data.jd_ql.xzq.forEach(ql=>{
-						let yx = false;
-						this.data.jd_gr.forEach(gr=>{
-							if((gr.grlb=='解除限制方'||gr.grlb=='限制方'||gr.js=='解除限制方'||gr.js=='限制方')&&gr.zjhm==ql.zjhm){
-								yx = true;
+						})
+						// this.data.jd_ql.dyq.forEach(ql=>{
+						// 	let yx = false;
+						// 	this.data.jd_gr.forEach(gr=>{
+						// 		if(gr.qllb=='抵押权'&&gr.grlb=='抵押权人'&&gr.zjhm==ql.zjhm||(gr.grqch.indexOf('公积金')!=-1&&ql.grqch.indexOf('公积金')!=-1)){
+						// 			yx = true;
+						// 		}
+						// 	});
+						// 	if(!yx){
+						// 		ql.sfyx = '0';
+						// 		if(this.data.jd_ql.dyq.length==1){
+						// 			this.addQlFn()
+						// 		}
+						// 		this.data.jd_ql.dyq.splice(this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.dyq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+						// 	}
+						// });
+					}
+					if(this.ywdy.hddy.hdczqllb=='用益权'){
+						this.data.jd_ql.yyq.forEach(val=>{
+							val.cjjg = this.data.yd_ql.yyq[0].cjjg;
+						})
+						this.yyqrOptsFn();
+						this.data.jd_ql.yyq.forEach(ql=>{
+							let yx = false;
+							this.data.jd_gr.forEach(gr=>{
+								if(gr.qllb=='用益权'&&gr.grlb=='承租方'&&gr.zjhm==ql.zjhm){
+									yx = true;
+								}
+							});
+							if(!yx){
+								ql.sfyx = '0';
+								if(this.data.jd_ql.yyq.length==1){
+									this.addQlFn()
+								}
+								this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 							}
 						});
-						if(!yx){
-							ql.sfyx = '0';
-							if(this.data.jd_ql.xzq.length==1){
-								this.addQlFn()
+					}
+					if(this.ywdy.hddy.hdczqllb=='限制权'){
+						this.xzqrOptsFn();
+						this.data.jd_ql.xzq.forEach(ql=>{
+							let yx = false;
+							this.data.jd_gr.forEach(gr=>{
+								if((gr.grlb=='解除限制方'||gr.grlb=='限制方'||gr.js=='解除限制方'||gr.js=='限制方')&&gr.zjhm==ql.zjhm){
+									yx = true;
+								}
+							});
+							if(!yx){
+								ql.sfyx = '0';
+								if(this.data.jd_ql.xzq.length==1){
+									this.addQlFn()
+								}
+								this.data.jd_ql.xzq.splice(this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 							}
-							this.data.jd_ql.xzq.splice(this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.xzq.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
-						}
-					});
+						});
+					}
 				}
 			}
 		},

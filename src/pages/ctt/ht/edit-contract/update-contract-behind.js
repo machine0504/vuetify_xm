@@ -27,6 +27,12 @@ function ywPdfPushTrigger(ywbh, wdbm,tbupload) {
     })
 }
 
+function createHtmlFile(ywbh, wdbm) {
+		http_no_response.post('/createHtmlFileByYwbhAnaHtlx',{"ywbh":ywbh,"htlx":wdbm,"justupload":1}).then(res=>{
+		 console.log('pdf success')
+	})
+}
+
 let saveContractOnInit = async (wdbm, ywInfo, ywbh) => {
     let newEditDom =  document.getElementById(wdbm.substr(0,17))
 
@@ -216,7 +222,7 @@ let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = f
                 } else if (isQRCodeInput(inputDomCfg)) {
                     inputDomCfg.value = targetValue || inputDomCfg.value
                     if (inputDomCfg.value && inputDomCfg.value.indexOf('#') === -1) {
-                        if(inputDomCfg.value && inputDomCfg.value.indexOf('_yc') === -1){
+                        if(inputDomCfg.value && inputDomCfg.value.indexOf('_yc') !== -1){
                             inputDom.innerHTML = `<img class="qrcode-img  qrcode-img-none" src="${inputDomCfg.value}" />`
                         }else {
                             inputDom.innerHTML = `<img class="qrcode-img" src="${inputDomCfg.value}" />`
@@ -269,6 +275,7 @@ let initHtContentInputText = async (htnrHtml, ywInfo, wdbm, ywbh, onlyYwInfo = f
     //保存合同信息
     await saveContractOnInit(wdbm, ywInfo, ywbh)
     ywPdfPushTrigger(ywbh, wdbm,tbupload)
+	//createHtmlFile(ywbh, wdbm)
 }
 
 let editDom;

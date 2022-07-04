@@ -94,6 +94,14 @@ export default {
       this.jd_gr.splice(this.jd_gr.findIndex(val => val.sfyx == '0'), 1);
       await this.$loading.hide();
     },
+	//根据ywbh获取合同
+	async getHtFn(ywbh) {
+		await this.$api.queryhtpage({ywbh:ywbh}).then(async res => {
+				console.log("调用输出");
+			}).catch(async err => {
+				await this.$loading.hide();
+			});
+	},
     submit() {
       if (this.$refs.form_family_members.validate()) {
         this.$http.post('fwqsCxzm/apply', {
@@ -121,6 +129,9 @@ export default {
           zjr: []
         }).then(res => {
           this.$message.success('提交成功')
+		  if(res && res.ywbh){
+			  this.getHtFn(res.ywbh);
+		  }
           this.$router.push('/list_history')
         })
       } else {
