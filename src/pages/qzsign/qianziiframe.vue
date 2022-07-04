@@ -183,10 +183,9 @@ export default {
             let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype})
 			this.$loading.show()
 			await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
-			
+
 			this.listData = res.signUrlData
 			res.signUrlData.forEach(item=>{
-				console.log(item)
 				this.canyuren = this.canyuren + ' ' + item.userName
 				if(item.userNumber == this.grInfo.zjhm){
 					isshow =true
@@ -216,12 +215,9 @@ export default {
 				}
                 //邢台需要添加买受人弹窗
 				this.showIdeaInfo()
-
+				//重庆添加人脸识别
 				if(this.isChongQing){
-					//this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0||this.ywData.hd.sjywmc.indexOf('房源委托')>=0 
-					//window.bitPlugins.bitKyc({grqch: this.grInfo.grqch, 姓名zjhm:  this.grInfo.zjhm, 身份证号options:{sycj:'mdm'}})
-		
-					this.isLoad = false
+                    this.faceFn()
 				}else{
                     this.isLoad = false
 				}
@@ -327,6 +323,39 @@ export default {
                         this.$argument()
 					}
 				}
+		},
+
+		faceFn(){
+			if(this.$bit.deviceType=='PC'&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
+				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||
+				this.ywData.hd.sjywmc.indexOf('房源委托')>=0)){
+					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{
+						this.isLoad = false
+						if(this.ywData.hd.faceStatus){
+							for(let key in this.ywData.hd.faceStatus){
+								if(key==this.grInfo.zjhm){
+									this.ywData.hd.faceStatus[key] = true
+								}
+							}
+							this.$api.saveData(this.ywData)
+						}
+					}).catch(e=>{
+						if(!this.ywData.hd.faceStatus){
+							this.ywData.hd.faceStatus = {}
+							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
+						}else{
+							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
+						}
+						this.$loading.hide()
+						this.$api.saveData(this.ywData)
+						this.$confirm(`是否需要再次人脸识别认证`,[
+							{text: '取消',onPress: async () =>{this.$router.replace('/index')}},
+							{text:'确定',onPress: async () =>{this.init()}}
+						])
+					})
+			}else{
+				this.isLoad = false
+			}
 		},
     }
 }

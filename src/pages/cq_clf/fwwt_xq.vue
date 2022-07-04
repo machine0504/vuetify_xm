@@ -105,6 +105,15 @@
                                     <bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
                                 </v-col>
                             </v-row>
+                            <v-row class="pa-0 ma-0" v-for='dlr in item.jtcy' :key="dlr.zjhm+'22222'" >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="法定代理人姓名" v-model='item.grqch'></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='item.zjhm'></bit-input>
+                                </v-col>
+                            </v-row>
+                            
                         </template>
                     </v-card-text>
                 </v-card>
@@ -178,6 +187,11 @@
                     <img :src='shareUrl'>
                 </div>
             </div>
+
+           
+            <div v-if='sfdlr||!this.rlrz'>
+                <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'"  :sfzupload='false' :zjlbData="fileList"></up-load>
+            </div>
         </div>
         
         <div class='page-content-pdf' v-show='showpdf'>
@@ -199,11 +213,12 @@ import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import cq_qianzimixin from './cq_qianzimixin.js'
+import upLoad from '@/components/uploads/zjdata';
 export default {
     name:'fywt_xq',
     mixins: [cq_qianzimixin],
     components:{
-        btn,htyl,house_dialog
+        btn,htyl,house_dialog,upLoad
     },
     async mounted(){
         
@@ -235,7 +250,7 @@ export default {
         let reg = new RegExp('测试','g')
         let chengshi = this.versionType.replace(reg,'') 
         this.showstr = `${chengshi}市房屋买卖合同签订之日止`
-        
+        this.getFileList()
         this.getYcInfo()
         //获取回显信息
 	    await this.initYw()
@@ -296,9 +311,13 @@ export default {
                     else{
                         return false
                     }
-                    
                 }
-            }
+            },
+            //是否为代理人模式
+            sfdlr:false,
+            //是否人脸认证失败
+            rlrz:true,
+            fileList:[],
         }
     },
     methods:{
@@ -363,11 +382,29 @@ export default {
 						    if(item.qllb =='所有权'){
 								this.userInfo.push(item)
 							}
+                            if(item.jtcy&&item.jtcy.length>0){
+                                this.sfdlr = true
+                            }
 						})
+                        if(this.saveObj.hd.faceStatus){
+                            for(let key in this.saveObj.hd.faceStatus){
+                                if(!this.saveObj.hd.faceStatus[key]){
+                                    this.rlrz = false
+                                }
+                            }
+                        }
                         reslove()
                 })
             })
 		},
+        //获取附件
+        getFileList(){
+            this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
+                this.fileList = res.total.filter(item=>{
+                    return item.wjmc!='现场照'
+                })
+            })
+        },
         //合同维护
 		initHT(){
             let dqwqlb = this.ywdy.hddy.hdczqllb;
@@ -392,7 +429,7 @@ export default {
                         this.canEdit = true
                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){this.canEdit = false}
                         this.btnType.btns.push({
-                            str:  this.needscan?'修改信息,并邀请卖方签字':"修改信息",
+                            str:  this.needscan&&!this.sfdlr?'修改信息,并邀请卖方签字':"修改信息",
 							color: '#1976d2',
                             fn:async()=>{
                                if(this.yjnr=='其他'){
@@ -417,7 +454,7 @@ export default {
                                     })
                                 })
                                 this.$api.saveData(this.saveObj).then(async (res) => {
-                                    if(this.needscan){
+                                    if(this.needscan&&!this.sfdlr){
                                         this.BeginnewQianZi(()=>{
                                             let shareConfig={
                                                 config1: `邀请卖方扫码签字:`,
@@ -442,6 +479,7 @@ export default {
                 }
                 else if(!this.acceptObj||this.acceptObj.yjnr=='0'){
                     if(this.grInfo.dqdwlb=='有房家庭'){
+                        //不同意存在于任何阶段
                         if(!this.needscan||this.QianZiZhuangTai.status=='0'||this.QianZiZhuangTai.status=='1'){
                             this.btnType.btns.push(
                                 {
@@ -460,7 +498,8 @@ export default {
                                 }
                             )
                         }
-                        if(this.needscan){
+                        //下面是重庆需要电子签名签章 且需要人脸识别成功的模式
+                        if(this.needscan&&!this.sfdlr&&this.rlrz){
                             if(this.QianZiZhuangTai.status=='0'){
                                 this.btnType.btns.push({str: `开始电子签字`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
@@ -489,7 +528,47 @@ export default {
                                 }})
                             }
                         }
-                        else{
+                        //代理人模式 或者人脸识别失败的模式
+                        if(this.needscan&&this.sfdlr){
+                            this.btnType.btns.push(
+                                {
+                                    str: '同意',
+                                    color: '#1976d2',
+                                    fn: async () =>{
+                                        this.$loading.show()
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'3'})
+                                        this.isLoad = true
+                                        this.init()
+                                    }
+                                }
+                            )
+                        }
+                        if(this.needscan&&!this.rlrz){
+                            this.btnType.btns.push(
+                                {
+                                    str: '同意,线下签',
+                                    color: '#1976d2',
+                                    fn: async () =>{
+                                        this.$loading.show()
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'3'})
+                                        this.isLoad = true
+                                        this.init()
+                                    }
+                                }
+                            )
+                            this.btnType.btns.push(
+                                {
+                                    str: '前往电子签字',
+                                    color: '#1976d2',
+                                    fn: async () =>{
+                                        this.$loading.show()
+                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+                                    }
+                                }
+                            )
+                        }
+                        //不需要电子签名的模式
+                        if(!this.needscan){
                             this.btnType.btns.push(
                                 {
                                     str: '同意并提交',
@@ -537,7 +616,8 @@ export default {
                                     }
                                 )
                             }
-                        }else{
+                        } 
+                        if(this.needscan&&!this.sfdlr&&this.rlrz){
                             this.btnType.btns.push({str: `邀请卖方电子签字`,color: '#1976d2',fn:async()=>{
                                     let shareConfig={
                                         config1: `扫码前往确认信息:`,
@@ -548,9 +628,44 @@ export default {
                                         buttonControl:'房源委托'
                                     }
                                     this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
-                                }})
+                            }})
+                        }
+                        if(this.sfdlr||!this.rlrz){
+                            this.btnType.btns.push({str: `线下签`,color: '#808080',fn:async()=>{
+                               this.$message.warning('请等待卖方同意线下签属')
+                            }})
                         }
                         
+                    }
+                }
+                if(this.acceptObj.yjnr=='3'){
+                    if(this.grInfo.dqdwlb=='经纪企业'){
+                        this.btnType.btns.push(
+                            {
+                                str: '提交',
+                                color: '#1976d2',
+                                fn: async () =>{
+                                    let validate = true
+                                    this.fileList.forEach(item=>{
+                                        if(item.wjmc=='委托协议'&&item.uploadList.length<1){
+                                            validate = false
+                                        }
+                                    })
+                                    if(!validate){
+                                        this.$message.error('请先上传附件')
+                                        return false
+                                    }
+                                    //判断是否需要电子签名签字
+                                    this.$loading.show()
+                                    this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(res=>{
+                                        this.$loading.show()
+                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
+                                        this.$message.success('提交业务成功')
+                                        this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+                                    })
+                                }
+                            }
+                        )
                     }
                 }
             }else{
