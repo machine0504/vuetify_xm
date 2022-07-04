@@ -87,6 +87,8 @@ const pluginsFn = (versionType) => {
 							reject(resobj)
 						})
 					}
+				}).catch(err=>{
+					alert(err)
 				})
 			})
 		};
@@ -962,6 +964,8 @@ const pluginsFn = (versionType) => {
 							reject(resobj)
 						})
 					}
+				}).catch(err=>{
+					alert(err)
 				})
 			})
 		};
