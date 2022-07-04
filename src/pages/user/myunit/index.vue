@@ -385,11 +385,9 @@ export default {
 								: this.grInfo.dwinfo.dwlb;
 						this.sshy = this.grInfo.dwinfo.sshy;
 						this.dwxh = this.grInfo.dwinfo.dwxh;
-						this.$http
-							.post('/organization/management/getAllPerson', {
+						this.$http.post('/organization/management/getAllPerson', {
 								currPageNo: this.currPageNo
-							})
-							.then(res => {
+							}).then(res => {
 								this.memberData = res.rows;
 								this.pageTotal = res.pageTotal;
 								let zjhm = this.grInfo.encryption;
