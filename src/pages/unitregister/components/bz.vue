@@ -184,8 +184,7 @@
 export default {
   data() {
     return {
-      itemval: JSON.parse(window.localStorage.getItem("tempSelectList"))
-        .dw_zhlb,
+      itemval: JSON.parse(window.localStorage.getItem("tempSelectList")).dw_zhlb,
       rules: [(v) => !!v || "不能为空"],
       unitrules: [(v) => !!v || "单位名称不能为空"],
       Companyrules: [(v) => !!v || "社会信用代码不能为空"],
@@ -260,7 +259,7 @@ export default {
                     },
                   },
                   {
-                    text: "手动录入",
+                    text: "手动录入1",
                     onPress: () => {
                       this.listShow = true;
                       this.$emit('alldata',this.listShow)
@@ -270,7 +269,7 @@ export default {
               } else if (res.type == "fail") {
                 this.$confirm("未搜索到信息.014MDX", [
                   {
-                    text: "手动录入",
+                    text: "手动录入2",
                     onPress: () => {
                       this.listShow = true;
                       this.$emit('alldata',this.listShow)
@@ -289,7 +288,7 @@ export default {
             .catch((e) => {
               this.$confirm("未搜索到信息.014MDX", [
                 {
-                  text: "手动录入",
+                  text: "手动录入3",
                   onPress: () => {
                     this.listShow = true;
                     this.$emit('alldata',this.listShow)

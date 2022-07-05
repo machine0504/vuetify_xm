@@ -116,7 +116,6 @@ router.beforeEach(async (to, from, next) => {
 					val.qxList = []
 					shi.push(val)
 				}
-
 				if ((val.dicvalue + '') == '500000') {
 					shi.push({
 						dickey: "重庆市",
