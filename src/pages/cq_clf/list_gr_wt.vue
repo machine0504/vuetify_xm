@@ -64,13 +64,13 @@
 	<div v-show='showSearch==0' class='tabBox'>
         <div @click='showSearch=1,zt=1' class='cqr box-size'>
 			<div class='first-title'>我是产权人</div>
-			<div class='secnod-title'>测试文字测试文字测试文字测试文字测试文字测试文字</div>
+			<div class='secnod-title'>您只需录入产权证号，线上完成房源委托</div>
 			<div style="background:#017DFA" class='button-content'>下一步</div>
 		</div>
 		
 		<div  @click='showSearch=1,zt=0' class='dlr box-size'>
 			<div class='first-title'>我是代理人</div>
-			<div class='secnod-title'>测试文字测试文字测试文字测试文字测试文字测试文字</div>
+			<div class='secnod-title'>您需录入产权人姓名、身份证号、产权证号，线下完成房源委托</div>
 			<div class='button-content'>下一步</div>
 		</div>
 	</div>
