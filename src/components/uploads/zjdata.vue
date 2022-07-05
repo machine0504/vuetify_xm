@@ -394,14 +394,9 @@ export default {
       }
     })
     if (this.ywbh) {
-      if (this.versionType.indexOf('重庆') < 0) {
         await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
           this.modulesData = await this.$bit.modulesDataFn(res);
         });
-      } else {
-        this.modulesData = {}
-      }
-
     }
     if (this.$root.$children[0].$refs.externalDevices) {
       this.externalDevices = this.$root.$children[0].$refs.externalDevices;
@@ -645,7 +640,6 @@ export default {
       console.log("设备上传图片成功");
       this.zjlistData.forEach((val) => {
         if (val.wjxh == e.wjxh) {
-          console.log(123);
           val.uploadList.push(e.res);
         }
       });
@@ -675,7 +669,6 @@ export default {
         //   }
         // }
         sqr_zj.forEach(async (v) => {
-          console.log(v)
           await this.$http
             .post("/adiAllPost/dsj-dzzz-zzxz", {
               CertificateHolderCode: v.zjhm,
@@ -722,8 +715,7 @@ export default {
             CertificateHolderName: this.grInfo.grqch,
             CertificateNumber: CertificateNumber, //证照编号
             CertificateType: this.zjName(wjmc),
-          })
-          .then((res) => {
+          }).then((res) => {
             if (res.dataList) {
               //证件压缩
               this.$bit.dealImage(
@@ -772,7 +764,6 @@ export default {
         //     })
         //   }
         // }
-        console.log(sqr_zj)
         sqr_zj.forEach(async (v) => {
           await this.$http
             .post("/adiAllPost/dsj-dzzz-zzxz", {
@@ -917,7 +908,6 @@ export default {
           accessToken: res.accessToken,
           fvtoken: res.fvtoken,
         }).then(res => {
-          console.log(res)
           if (res.dataList) {
             //证件压缩
             this.$bit.dealImage(

@@ -1,0 +1,182 @@
+<template>
+  <v-container fluid>
+    <v-row align="center">
+      <v-col cols="12">
+        <div class="upload" @click="takePhoto">
+          <img src="../../../assets/add.png" alt />
+        </div>
+      </v-col>
+      <v-dialog v-model="dialog" max-width="290">
+        <v-list>
+          <v-list-item-group color="primary">
+            <v-list-item style="relative">
+              <input
+                type="file"
+                @change="uploadFile1($event)"
+                accept="image/*,application/pdf"
+                title
+                class="upload-file"
+                ref="inputer"
+                multiple
+              />
+              <v-list-item-icon>
+                <v-icon>mdi-folder-image</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content>
+                <v-list-item-title>
+                  <v-list-item-title>相册上传</v-list-item-title>
+                </v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+            <v-list-item @click="carmerFold" v-if="cordova">
+              <v-list-item-icon>
+                <v-icon>mdi-smoke-detector</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content style="margin-left: -32px">
+                <v-list-item-title>拍照上传</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+          </v-list-item-group>
+        </v-list>
+      </v-dialog>
+    </v-row>
+    <canvas id="myCanvas" v-show="show"></canvas>
+  </v-container>
+</template>
+<script>
+/*eslint-disable*/
+export default {
+  data() {
+    return {
+      show: false,
+      dialog: false,
+      cordova:false,
+      grInfo:JSON.parse(localStorage.getItem('_userinfo'))
+    }
+  },
+  created() {
+    if(window.cordova){
+        this.cordova=true
+    }
+  },
+  methods: {
+    //上传图片、pdf
+    uploadFile1(e) {
+      this.dialog = false
+      let file = e.target.files
+      file.forEach((v) => {
+        let type = v.type.split('/')[1]
+        if (type == 'png' ||type == 'jpg' ||type == 'jpeg' ||type == 'gif' ||type == 'bmp' ||type == 'svg') {
+            let reader = new FileReader()
+            reader.readAsDataURL(v)
+            const that = this
+            reader.onload = function () {
+              that.valueUrl = this.result
+              that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
+                that.uploadImg(dataurl)
+              })
+            }
+        } else {
+          this.$message.error('上传格式不正确.014MDX')
+        }
+      })
+    },
+    //拍照上传
+    carmerFold() {
+      this.dialog = false
+      const that = this
+      if (this.cordova) {
+        navigator.camera.getPicture(takeSuccess, onFail, {
+          quality: 50, //像素质量[0,100]
+          destinationType: Camera.DestinationType.DATA_URL,
+        })
+        //成功回调
+        async function takeSuccess(imageData) {
+          await that.$bit.dealImage(
+            'data:image/jpeg;base64,' + imageData,
+            1400,
+            (dataurl) => {
+              that.uploadImg(dataurl)
+            }
+          )
+        }
+        //失败回调
+        function onFail(message) {
+          that.$message.error('拍照失败.014MDX')
+        }
+      } else {
+        that.$message.error('请在app中进行操作.014MDX')
+      }
+    },
+    //盐城APP上传
+    takePhoto() {
+      //判断是否是盐城app
+      if (window.baseConfig.versionType.indexOf('盐城') != -1 && this.$bit.deviceType == 'Mobile' && !this.cordova) {
+            window.bitPlugins.uploadFile().then((data) => {
+                data.forEach(async (v) => {
+                    await this.$bit.dealImage('data:image/jpeg;base64,' + v,1400,(dataurl) => {
+                            this.uploadImg(dataurl)
+                    })
+                })
+            })
+        } 
+      else if (window.baseConfig.versionType.indexOf('北海') != -1 && this.$bit.deviceType == 'Mobile' && !this.cordova) {
+            //调用北海app原生相机方法
+            window.bitPlugins.camera().then(async (res) => {
+                await this.$bit.dealImage(res, 1400, (dataurl) => {
+                    this.uploadImg(dataurl)
+                })
+            })
+        } 
+      else {
+            this.dialog = true
+        }
+    },
+    //压缩后上传
+    async uploadImg(dataURL) {
+      await this.$http.post('/sys/login/uploadHeadImg', {
+          grxh:this.grInfo.grxh,
+          headImg: dataURL,
+        }).then((res) => {
+            console.log(res)
+        //   this.uoloadList.push(res)
+        //   if (this.$refs.inputer) {
+        //     this.$refs.inputer.value = ''
+        //   }
+        //   this.$previewRefresh()
+        })
+    },
+  },
+}
+</script>
+<style scoped>
+.upload-file {
+  width: 258px !important;
+  height: 56px !important;
+  opacity: 0;
+  padding-top: 0px !important;
+  margin-top: 0px !important;
+  z-index: 1;
+  cursor: pointer;
+  position: absolute;
+}
+.upload {
+  width: 90px;
+  height: 100px;
+  border: 1px dashed #8a8a8a;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+.upload img {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 20px;
+}
+</style>

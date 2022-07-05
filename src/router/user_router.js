@@ -211,5 +211,11 @@ export default [{
   path:'/xz_limit',
   name:'xz_limit',
   component: () => import('../pages/limit/xz_limit')
-}
+},
+//上传头像
+{
+  path:'/user/headimg',
+  name:'headimg',
+  component: () => import('../pages/user/myunit/headimg')
+},
 ]

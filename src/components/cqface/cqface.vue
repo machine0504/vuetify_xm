@@ -34,11 +34,9 @@ export default {
           Authorization: 'Basic Yml0LXNlcnZlcjoxMjM0NTY=',
         },
         body: 'grant_type=aos_client_credentials',
-      })
-        .then((res) => {
+      }).then((res) => {
           return res.json()
-        })
-        .then((res) => {
+      }).then((res) => {
           if (this.$bit.deviceType == 'PC') {
             new window.axLib.AosFace({
               container: this.$refs.code, // 二维码展示的容器
