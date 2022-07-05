@@ -107,6 +107,7 @@ const pluginsFn = (versionType) => {
 				plugins.bitKyc = async (kycObj) => {
 					return new Promise((resolve, reject)=>{
 						alert(100)
+						alert(window.location.href)
 						fetch('https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token', {
 							method: 'POST',
 							headers: {
@@ -1027,6 +1028,7 @@ const pluginsFn = (versionType) => {
 			plugins.bitKyc = async (kycObj) => {
 				return new Promise((resolve, reject)=>{
 					alert(100)
+					alert(window.location.href)
 					fetch('https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token', {
 						method: 'POST',
 						headers: {
