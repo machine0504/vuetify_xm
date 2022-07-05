@@ -126,7 +126,10 @@
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 															<bit-input disabled auto-grow label="不动产单元号" v-model="fwxx.djdydm"></bit-input>
 														</v-col>
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<bit-input disabled auto-grow label="房屋所在层" v-model="fwxx.qsc"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 															<bit-input disabled auto-grow label="房屋坐落" v-model="fwxx.zl"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
