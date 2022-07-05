@@ -259,7 +259,7 @@ export default {
                     },
                   },
                   {
-                    text: "手动录入1",
+                    text: "手动录入",
                     onPress: () => {
                       this.listShow = true;
                       this.$emit('alldata',this.listShow)
@@ -269,7 +269,7 @@ export default {
               } else if (res.type == "fail") {
                 this.$confirm("未搜索到信息.014MDX", [
                   {
-                    text: "手动录入2",
+                    text: "手动录入",
                     onPress: () => {
                       this.listShow = true;
                       this.$emit('alldata',this.listShow)
@@ -288,7 +288,7 @@ export default {
             .catch((e) => {
               this.$confirm("未搜索到信息.014MDX", [
                 {
-                  text: "手动录入3",
+                  text: "手动录入",
                   onPress: () => {
                     this.listShow = true;
                     this.$emit('alldata',this.listShow)
