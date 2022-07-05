@@ -1,5 +1,5 @@
 <template>
-  <div class="mask" v-if="isShow&&$bit.deviceType == 'PC'">
+  <div class="mask" v-if="isShow && $bit.deviceType == 'PC'">
     <div class="wrap">
       <div class="message" style="position: relative">
         请使用微信扫描此二维码
@@ -25,58 +25,62 @@ export default {
     }
   },
   created() {
-    //测试环境调用 --standard
-    fetch('https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        Authorization: 'Basic Yml0LXNlcnZlcjoxMjM0NTY=',
-      },
-      body: 'grant_type=aos_client_credentials',
-    })
-      .then((res) => {
-        return res.json()
+    try {
+      //测试环境调用 --standard
+      fetch('https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          Authorization: 'Basic Yml0LXNlcnZlcjoxMjM0NTY=',
+        },
+        body: 'grant_type=aos_client_credentials',
       })
-      .then((res) => {
-        if (this.$bit.deviceType == 'PC') {
-          new window.axLib.AosFace({
-            container: this.$refs.code, // 二维码展示的容器
-            token: res.data.access_token, // 获取paas token
-            realName: this.grInfo.grqch, // 用户真实姓名
-            idCardNo: this.grInfo.zjhm, // 身份证号码
-            extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
-            callback: ({
-              description,
-              rncResult,
-              rncCategory,
-              rncType,
-              rncTime,
-              serialNo,
-              extra,
-            }) => {
-              this.nextStep(description, rncResult)
-            },
-          })
-        } else {
-          new window.axLib.AosFace({
-            token: res.data.access_token, // 获取paas token
-            realName: this.grInfo.grqch, // 用户真实姓名
-            idCardNo: this.grInfo.zjhm, // 身份证号码
-            extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
-            callback: ({
-              description,
-              rncResult,
-              rncCategory,
-              rncType,
-              rncTime,
-              serialNo,
-              extra,
-            }) => {
-              this.nextStep(description, rncResult)
-            },
-          })
-        }
-      })
+        .then((res) => {
+          return res.json()
+        })
+        .then((res) => {
+          if (this.$bit.deviceType == 'PC') {
+            new window.axLib.AosFace({
+              container: this.$refs.code, // 二维码展示的容器
+              token: res.data.access_token, // 获取paas token
+              realName: this.grInfo.grqch, // 用户真实姓名
+              idCardNo: this.grInfo.zjhm, // 身份证号码
+              extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
+              callback: ({
+                description,
+                rncResult,
+                rncCategory,
+                rncType,
+                rncTime,
+                serialNo,
+                extra,
+              }) => {
+                this.nextStep(description, rncResult)
+              },
+            })
+          } else {
+            new window.axLib.AosFace({
+              token: res.data.access_token, // 获取paas token
+              realName: this.grInfo.grqch, // 用户真实姓名
+              idCardNo: this.grInfo.zjhm, // 身份证号码
+              extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
+              callback: ({
+                description,
+                rncResult,
+                rncCategory,
+                rncType,
+                rncTime,
+                serialNo,
+                extra,
+              }) => {
+                this.nextStep(description, rncResult)
+              },
+            })
+          }
+        })
+    } catch (err) {
+      alert('1:' + err)
+    }
   },
   methods: {
     /*eslint-disable*/

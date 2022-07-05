@@ -53,15 +53,15 @@
 			<bit-date  :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
 		</v-col>
 		<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="法人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
+			<bit-input required label="法定代表人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="法人证件号码" v-model="dw.grzjhm" :rules="validateRules.NOEmpty"
+			<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="validateRules.IDRules" 
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="法人联系电话" v-model="dw.grlxdh" :rules="validateRules.NOEmpty"
+			<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="validateRules.NOEmpty"
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -69,7 +69,7 @@
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="委托代理人证件号码" v-model="dw.dlrzjhm" :rules="validateRules.NOEmpty"
+			<bit-input required label="委托代理人证件号码" v-model="dw.dlrzjhm" :rules="validateRules.IDRules" 
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">

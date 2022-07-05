@@ -55,17 +55,22 @@
 				</template>
             </v-data-table>
 		</div>
+		<div class='bottom-button' v-if='showSearch==1'>
+			<v-btn @click='showSearch=0' class="mb-1 ml-2 mt-1" color="primary">
+				返回模式选择
+			</v-btn>
+        </div>
 	</div>
 	<div v-show='showSearch==0' class='tabBox'>
         <div @click='showSearch=1,zt=1' class='cqr box-size'>
 			<div class='first-title'>我是产权人</div>
-			<div class='secnod-title'>测试文字测试文字测试文字测试文字测试文字测试文字</div>
+			<div class='secnod-title'>您只需录入产权证号，线上完成房源委托</div>
 			<div style="background:#017DFA" class='button-content'>下一步</div>
 		</div>
 		
 		<div  @click='showSearch=1,zt=0' class='dlr box-size'>
 			<div class='first-title'>我是代理人</div>
-			<div class='secnod-title'>测试文字测试文字测试文字测试文字测试文字测试文字</div>
+			<div class='secnod-title'>您需录入产权人姓名、身份证号、产权证号，线下完成房源委托</div>
 			<div class='button-content'>下一步</div>
 		</div>
 	</div>
@@ -144,10 +149,10 @@
 						this.$message.warning('请先输入产权人姓名');
 						return false;
 					}
-					if(this.analyzeIDCard(this.searchData.zjhm)){
-						this.$message.warning('被代理人年龄不符合');
-						return false;
-					}
+					// if(this.analyzeIDCard(this.searchData.zjhm)){
+					// 	this.$message.warning('被代理人年龄不符合');
+					// 	return false;
+					// }
 				}
 				this.$loading.show()
 				this.pageData.currPageNo = 1;
@@ -212,7 +217,13 @@
 				// 	return false
 				// }
 				//校验房屋是否有查封抵押 或者不在申请人名下
-				let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
+				let validate = {}
+				if(this.zt==0){
+                    validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'',this.searchData.grqch,this.searchData.zjhm)
+				}else{
+                    validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh)
+				}
+				
 				if(!validate.isPass){
 					this.$loading.hide()
 					this.$message.error(validate.mesg)
@@ -262,7 +273,7 @@
 					}
 					savedata.jd_ql.syq.push(qlobj)
 					//这里将法定代理人添加为家庭成员
-					if(this.analyzeIDCard(idarr[index])){
+					if(this.zt==0){
 						geren.jtcy = []
 						geren.jtcy.push({
 							grlb:'法定代理人',
@@ -646,5 +657,16 @@
 		justify-content: center;
 		color:#FFFFFF;
 	}
+}
+.bottom-button{
+    height: 60px;
+    width: 100%;
+    display: flex;
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
 }
 </style>

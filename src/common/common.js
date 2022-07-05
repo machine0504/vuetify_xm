@@ -4002,10 +4002,12 @@ const isScanBegin = ()=>{
 	}
 }
 //参数列表 参数1 校验业务类型 参数2 不动产权证号 参数3业务编号
-const  cqvalidateHouse = (type,bdcqzh,ywbh)=>{
+const  cqvalidateHouse = (type,bdcqzh,ywbh,csgrqch,cszjhm)=>{
+	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+	let qc = csgrqch?csgrqch:grInfo.grqch
+	let grzjhm = cszjhm?cszjhm:grInfo.zjhm
     return new Promise((resolove)=>{
-		let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
-		let parameter = JSON.stringify({grqch:grInfo.grqch,zjhm:grInfo.zjhm,bdcqzh:bdcqzh})
+		let parameter = JSON.stringify({grqch:qc,zjhm:grzjhm,bdcqzh:bdcqzh})
 		Vue.prototype.$http.post('/validate/validate/byContext',{ywbh:ywbh,type:type,parameter:parameter}).then(res=>{
 			resolove(res)
 		})
