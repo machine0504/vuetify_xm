@@ -248,9 +248,11 @@ export default {
 		},
 		//生成二维码的方法
 		initerweima(){
+			let pdfUrl=`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=78&id=800&ywbh=${this.ywbh}`
+			let handUrl=pdfUrl.replace("http://","").replace(/\//g, '#');
 			let md5jm = md5(this.$route.query.ywbh+"bitservice2018");
-			let QRcontent = encodeURIComponent(this.$route.query.ywbh+'-'+md5jm+'&');
-			this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${QRcontent}`;
+			let QRcontent = encodeURIComponent(handUrl+'|'+md5jm+'&');
+			this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${QRcontent}`;			
 		},
         getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
