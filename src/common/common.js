@@ -5,8 +5,6 @@ import pluginsFn from '@/common/bitPlugin.js';
 
 import modulesConfig from '@/common/modulesConfig.js';
 
-import BitRSA from '@/common/jsencrypt.js';
-
 const sessionVar = window.sessionStorage || sessionStorage;
 const storageVar = window.localStorage || localStorage;
 
@@ -87,17 +85,6 @@ const sm2EncryptionFn = ( str ) => {
 
 }
 window.sm2EncryptionFn = sm2EncryptionFn;
-
-//rsa 加解密
-const bitrsa = {
-	encryption:(str)=>{
-		return BitRSA.encryption(str);
-	},
-	decrypt:(str)=>{
-		return BitRSA.decrypt(str);
-	}
-}
-window.bitrsa = bitrsa;
 
 //PC还是移动端
 let userAgentInfo = navigator.userAgent;
