@@ -4349,7 +4349,6 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 
 export default {
 	sm2EncryptionFn,
-	bitrsa,
 	session,
 	storage,
 	deviceType,
