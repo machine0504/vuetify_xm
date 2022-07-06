@@ -218,4 +218,10 @@ export default [{
   name:'headimg',
   component: () => import('../pages/user/myunit/headimg')
 },
+//上传企业logo
+{
+  path:'/user/companylogo',
+  name:'companylogo',
+  component: () => import('../pages/user/myunit/companylogo')
+},
 ]
