@@ -39,6 +39,32 @@
                                     <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
                                 </v-col>
                             </v-row>
+                            <v-row class="pa-0 ma-0" v-for='(item,index) in gr.jtcy' :key="index+'jtcy'">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input 
+                                        disabled
+                                        auto-grow 
+                                        :label="'法定代理人姓名'"  
+                                        v-model="item.grqch"
+                                    ></bit-input>
+                                    </v-col>
+                                    <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input 
+                                            disabled
+                                            auto-grow 
+                                            :label="'法定代理人证件号码'"  
+                                            v-model="item.zjhm"
+                                        ></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input 
+                                            disabled
+                                            auto-grow 
+                                            :label="'法定代理人电话号码'"  
+                                            v-model="item.lxdh"
+                                        ></bit-input>
+                                    </v-col>
+                            </v-row>
                         </v-card-text>
                         <familyMembers v-if="versionType.indexOf('重庆')<0" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="ywdy.hddy.hdwzh=='首活动'"></familyMembers>
                     </v-card>
@@ -67,6 +93,32 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
                                 </v-col>
+                            </v-row>
+                            <v-row class="pa-0 ma-0" v-for='(item,index) in gr.jtcy' :key="index+'jtcy'">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input 
+                                        disabled
+                                        auto-grow 
+                                        :label="'法定代理人姓名'"  
+                                        v-model="item.grqch"
+                                    ></bit-input>
+                                    </v-col>
+                                    <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input 
+                                            disabled
+                                            auto-grow 
+                                            :label="'法定代理人证件号码'"  
+                                            v-model="item.zjhm"
+                                        ></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input 
+                                            disabled
+                                            auto-grow 
+                                            :label="'法定代理人电话号码'"  
+                                            v-model="item.lxdh"
+                                        ></bit-input>
+                                    </v-col>
                             </v-row>
                         </v-card-text>
                       <familyMembers v-if="versionType.indexOf('重庆')<0" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="ywdy.hddy.hdwzh=='首活动'"></familyMembers>

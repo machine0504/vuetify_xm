@@ -160,14 +160,11 @@ export default {
 			let that = this
 			window.addEventListener('message',that.submitFn,false)
 		}
-		
-        
-       
+
         this.$loading.show()
         if(this.$route.query.signusertype){
             this.signusertype = this.$route.query.signusertype
         }
-		
 		
 		this.init()
 
@@ -310,7 +307,6 @@ export default {
 				
 			})
 		},
-
 		showIdeaInfo(){
 			if(this.isXingTai){
 					let show = false
@@ -324,7 +320,6 @@ export default {
 					}
 				}
 		},
-
 		faceFn(){
 			if(this.$bit.deviceType=='PC'&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||

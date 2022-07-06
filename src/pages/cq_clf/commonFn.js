@@ -18,6 +18,30 @@ async function saveInfoFn(ywData,ycData,ycArr,callback){
     }
 }
 
+function analyzeIDCard(IDCard){
+    //获取用户身份证号码
+    var userCard = IDCard;
+    //如果身份证号码为undefind则返回空
+    if(!userCard){
+        return false;
+    }
+    //获取出生年月日
+    var yearBirth = userCard.substring(6,10);
+    var monthBirth = userCard.substring(10,12);
+    var dayBirth = userCard.substring(12,14);
+    //获取当前年月日并计算年龄
+    var myDate = new Date();
+    var monthNow = myDate.getMonth() + 1;
+    var dayNow = myDate.getDate();
+    var age = myDate.getFullYear() - yearBirth;
+    if(monthNow < monthBirth || (monthNow == monthBirth && dayNow < dayBirth)){
+        age--;
+    }
+    if (age >= 18) { return true; }
+    return false;
+}
+
 export  {
-    saveInfoFn
+    saveInfoFn,
+    analyzeIDCard
 }

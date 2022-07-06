@@ -13,7 +13,7 @@
 					</template>
 				</v-radio>
 			</v-radio-group>
-			<template v-if="zjjgxz">
+			<template v-if="zjjgxz&&!sfdlr">
 				<div class="modules-content">
 					<v-card  outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
@@ -355,7 +355,8 @@ import  htyl from '@/pages/pdfView/pdfView.vue';
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import { http_no_response } from '../../../common/http';
- import bankselect from './bankselect.vue'
+import bankselect from './bankselect.vue'
+
 export default {
 	name: 'zjjg_clf',
 	components:{
@@ -410,6 +411,10 @@ export default {
 				return {};
 			}
 		},
+		sfdlr:{
+			type: Boolean,
+			default: false
+		},
 	},
 	watch:{
 		datainfo:function(){
@@ -437,6 +442,14 @@ export default {
             },
             deep: true
         },
+		sfdlr:function(){
+			if(this.sfdlr){
+				this.firstval = ''
+			}else{
+				this.ydDataFn()
+				this.jdDataFn()
+			}
+		}
 	},
 	data() {
 		return {
@@ -485,7 +498,6 @@ export default {
 			showbankdialog:false,
 			buyOrSeller:'',
 			titleString:'',
-
 		};
 	},
 	async created() {
@@ -496,12 +508,14 @@ export default {
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
 		await this.getDwListByDwlb();
-	
+	    //判断是否为代理人模式 如果为代理模式 资金监管不允许填 也不允许选择
+		if(this.sfdlr){
+			return false
+		}
 		//深拷贝
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
 		if(this.datainfo.zjjg&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
-		    
 			this.firstval='自愿接受资金监管'
 		}else{
 			if(!this.canEdit()){
@@ -908,6 +922,9 @@ export default {
 			
 		},
 		canEdit(gr,zd){
+			if(this.sfdlr){
+				return false
+			}
 			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
 				return false
 			}

@@ -119,7 +119,9 @@ const pluginsFn = (versionType) => {
 							  return res.json()
 						  }).then((res) => {
 							alert(101)
+							alert('ax:'+new window.axLib.AosFace)
 							if(new window.axLib.AosFace){
+								alert(102)
 								try{
 									new window.axLib.AosFace({
 										token: res.data.access_token, // 获取paas token
@@ -135,7 +137,7 @@ const pluginsFn = (versionType) => {
 										  serialNo,
 										  extra,
 										}) => {
-											alert(102)
+											alert(103)
 											if(rncResult==2){
 												let resobj = {
 													msg: '活体核验成功'
@@ -171,6 +173,7 @@ const pluginsFn = (versionType) => {
 									alert(err)
 								}
 							}else{
+								alert(201)
 								Vue.prototype.$confirm('AosFace不存在!',[{
 									text:'知道了'
 								}])
@@ -1050,7 +1053,9 @@ const pluginsFn = (versionType) => {
 						  return res.json()
 					  }).then((res) => {
 						alert(101)
+						alert('ax:'+new window.axLib.AosFace)
 						if(new window.axLib.AosFace){
+							alert(102)
 							try{
 								new window.axLib.AosFace({
 									token: res.data.access_token, // 获取paas token
@@ -1066,7 +1071,7 @@ const pluginsFn = (versionType) => {
 									  serialNo,
 									  extra,
 									}) => {
-										alert(102)
+										alert(103)
 										if(rncResult==2){
 											let resobj = {
 												msg: '活体核验成功'
@@ -1102,6 +1107,7 @@ const pluginsFn = (versionType) => {
 								alert(err)
 							}
 						}else{
+							alert(201)
 							Vue.prototype.$confirm('AosFace不存在!',[{
 								text:'知道了'
 							}])
