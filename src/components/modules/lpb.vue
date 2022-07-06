@@ -219,6 +219,10 @@
 									disable-filtering
 									disable-sort
 								>
+								<!-- 点击合同编号可查看 -->
+								<template v-slot:item.htbh="{ item }">
+									<span style="cursor: pointer;color: #1976d2;" @click="htbhClickFn(item)">{{item.htbh}}</span>
+								</template>
 								<!-- 未获取到或匹配到数据 -->
 								<template v-slot:no-data>
 									<bit-empty tip="未获取到数据"></bit-empty>
@@ -775,6 +779,25 @@ export default {
 			})
 			return returnData;
 		},
+		//查看合同
+		async htbhClickFn(item){
+			if(item.htbh!='' && item.htbh!=null){
+				let url = '';
+				await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.htbh.replace('YS','') }).then(async res => {
+					let processHtData = res;
+					if(processHtData.length>0){
+						for(let i = 0; processHtData.length > i; i++) {
+							for (let j = 0; processHtData[i].wj.length > j; j++) {
+								if(processHtData[i].wj[j].mc=='买卖合同'){
+									url=processHtData[i].wj[j].lj;
+								}
+							}
+						}
+					}
+				});
+				this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+			}
+		}
 	}
 };
 </script>
