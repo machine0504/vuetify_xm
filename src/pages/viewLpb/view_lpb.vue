@@ -359,9 +359,7 @@
 								</template>
 							</v-tab-item>
 						</template>
-						
-						
-						
+	
 					</v-tabs>
 				</div>
 				<div class="bit_dialog_info_btn">
@@ -535,7 +533,7 @@ export default {
 		//列表头部
 		headersFn(){
 			this.headers = [
-				{ text: '幢', align: 'center', value: 'lh' },
+				{ text: '幢', align: 'center', value: 'lh'},
 				{ text: '坐落', align: 'center', value: 'zl' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' },
 			];
