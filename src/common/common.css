@@ -13,9 +13,6 @@ html,body{
 #YSF-BTN-HOLDER img{
 	width: 50px;
 }
-.ve-table .ve-table-container table.ve-table-content thead.ve-table-header tr.ve-table-header-tr:last-child{
-	display: none;
-}
 /* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
 .bit-hidden{
 	width: 0 !important;
@@ -831,4 +828,26 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 
 .bit-rating.v-rating .v-icon{
 	padding: 4px;
+}
+/* easytable */
+.bit-lpb2-table-header.ve-table .ve-table-container table.ve-table-content thead.ve-table-header tr.ve-table-header-tr th.ve-table-header-th{
+	font-size: 16px;
+}
+.bit-lpb2-table-header.ve-table{
+	margin-bottom: -2px !important;
+	border-bottom: none !important;
+}
+.bit-lpb2-table-header.ve-table .ve-table-container table.ve-table-content tbody{
+	display: none !important;
+}
+.bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content thead.ve-table-header{
+	display: none !important;
+}
+.bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content tbody.ve-table-body tr.ve-table-body-tr td{
+	cursor: pointer;
+}
+.bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content td.ve-table-body-td.ve-table-fixed-left.ve-table-last-left-fixed-column{
+	width: 100px !important;
+	min-width: 100px !important;
+	max-width: 100px !important;
 }
