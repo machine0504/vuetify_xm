@@ -126,6 +126,11 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input disabled auto-grow date label="申请日期" v-model="data.hd.cjsj"></bit-input>
                   </v-col>
+									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1&&ywdy.hddy.llywmc.indexOf('存量房')!=-1&&versionType.indexOf('盐城')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										  <bit-select :disabled="!canEdit()" :required="canEdit()" noDefault label="是否为购房贷款" v-model="data.hd.sfgfdk" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemText="dickey" itemValue="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+										</v-col>
+									</template>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.dyq[0].sm" :rules="formRules.NOEmpty"></bit-input>

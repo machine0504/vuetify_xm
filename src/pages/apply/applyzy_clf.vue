@@ -1143,14 +1143,15 @@ export default {
 										str: `分享二维码给${this.configName.jdStr}`,
 										color: '#FF9652',
 										fn: async () => {
-											console.log(115599775533,this.modulesData)
-											await this.$loading.show();
-											await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
-												await this.$loading.hide();
-												this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
-											}).catch(async err=>{
-												await this.$loading.hide();
-											})
+											if(this.formValidateFn()){
+												await this.$loading.show();
+												await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+													await this.$loading.hide();
+													this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+												}).catch(async err=>{
+													await this.$loading.hide();
+												})
+											}	
 										}
 									}
 								]
