@@ -146,7 +146,7 @@
 							<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
 						</div>
 					</template>
-                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&ywdy.hddy.sjywmc.indexOf('注销')>=0"  :sfzupload='false' :zjlbData="fileList"></up-load>
+                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&ywdy.hddy.sjywmc.indexOf('注销')>=0" :confirm="confirmData"  :sfzupload='false' :zjlbData="fileList"></up-load>
                 </v-tab-item>
             </v-tabs>
         </div>
@@ -221,13 +221,16 @@ export default {
         }
         //根据是否电子签名签章来判断流程
         if(this.needscan){
+            this.confirmData = {isJJr:''}
+            if(this.modulesData.zjr.length>0){
+                this.confirmData.isJJr = '是'
+            }
             this.newQianZi(()=>{
                 this.$loading.show()
                 this.getHtFn(()=>{
                     this.changeZjjg()
                     this.btnTypeFn()
                 })
-               
             })
         }else{
         //根据权力人是否同意来判断流程

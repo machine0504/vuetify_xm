@@ -326,7 +326,7 @@ export default {
 		},
 
 		faceFn(){
-			if(this.$bit.deviceType=='PC'&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
+			if(this.$bit.deviceType=='PC'&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源委托')>=0)){
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{

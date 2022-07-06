@@ -35,7 +35,7 @@
 							<bit-input auto-grow label="委托开始时间" v-model="item.qlqsrq" disabled></bit-input>
 						</v-col>
                          <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="委托结束时间" v-model="item.qljsrq2" disabled></bit-input>
+							<bit-input auto-grow label="委托结束时间" v-model="item.qljsrqshow" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="卖方姓名" v-model="item.grqch" disabled></bit-input>
@@ -124,8 +124,22 @@
 		watch: {
 			listData: function () {
 			    this.listData.forEach(item=>{
-                    let sj  = this.$bit.bitDateFormat(item.cjsj)
-                    item.cjsj2 = (sj+'').substring(0,10)
+                    if(item.qljsrq==''||item.qljsrq==null||item.qljsrq==undefined){
+                        item.qljsrqshow = this.showstr
+                    }else{
+                        item.qljsrqshow = item.qljsrq
+                    }
+                    
+                    if(item.cjsj){
+                        let sj  = this.$bit.bitDateFormat(item.cjsj)
+                        item.cjsj2 = (sj+'').substring(0,10)
+                    }
+
+                    if(item.fyfb&&item.fyfb==true){
+                         item.fyfb2='是'
+                    }else{
+                         item.fyfb2='否'
+                    }
                     if(item.ywqzzt){
                         if(item.ywqzzt.JF&&item.ywqzzt.JF.qswc==1&&item.ywqzzt.YF&&item.ywqzzt.YF.qswc==1){
                             item.hdmc2 = '双方签署完成' 
@@ -140,18 +154,13 @@
                     }else{
                         item.hdmc2 = '草拟'
                     }
-                    if(item.fyfb==true){
-                         item.fyfb2='是'
-                    }else{
-                         item.fyfb2='否'
-                    }
-                    if(item.qljsrq==''||item.qljsrq==null||item.qljsrq==undefined){
-                        item.qljsrq2 = this.showstr
-                    }else{
-                        item.qljsrq2 = item.qljsrq
-                    }
+                    
+                    
+                 
+                    
                    
                 })
+             
 			}
 		},
 		methods: {

@@ -43,6 +43,7 @@
 			<v-card-actions v-if="isHaveChildUnit&&(memberShow || adminshow)">
 				<v-spacer></v-spacer>
 				<v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/childunit')}">我的子单位</v-btn>
+				<!-- <v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/headimg')}">头像上传</v-btn> -->
 			</v-card-actions>
 			<v-card-actions>
 				<v-spacer></v-spacer>

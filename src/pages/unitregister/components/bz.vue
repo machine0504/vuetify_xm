@@ -184,8 +184,7 @@
 export default {
   data() {
     return {
-      itemval: JSON.parse(window.localStorage.getItem("tempSelectList"))
-        .dw_zhlb,
+      itemval: JSON.parse(window.localStorage.getItem("tempSelectList")).dw_zhlb,
       rules: [(v) => !!v || "不能为空"],
       unitrules: [(v) => !!v || "单位名称不能为空"],
       Companyrules: [(v) => !!v || "社会信用代码不能为空"],

@@ -2,7 +2,7 @@ export default [{
   //个人中心
   path: '/user',
   name: 'user',
-  component: () => window.baseConfig.versionType.indexOf( '重庆' ) != -1||window.baseConfig.versionType.indexOf( '盐城' ) != -1||((window.baseConfig.versionType.indexOf( '北海' ) != -1||window.baseConfig.versionType.indexOf( '铜陵' ) != -1||window.baseConfig.versionType.indexOf( '汉中' ) != -1)&&window.baseConfig.lb.indexOf( '测试' ) != -1)?import('../pages/user/index_cq'):import('../pages/user/index')
+  component: () => window.baseConfig.versionType.indexOf( '重庆' ) != -1||window.baseConfig.versionType.indexOf( '盐城' ) != -1||((window.baseConfig.versionType.indexOf( '北海' ) != -1||window.baseConfig.versionType.indexOf( '铜陵' ) != -1||window.baseConfig.versionType.indexOf( '汉中' ) != -1||window.baseConfig.versionType.indexOf( '宝鸡' ) != -1)&&window.baseConfig.lb.indexOf( '测试' ) != -1)?import('../pages/user/index_cq'):import('../pages/user/index')
 },
 {
   path: '/user/resetpassword',
@@ -211,5 +211,11 @@ export default [{
   path:'/xz_limit',
   name:'xz_limit',
   component: () => import('../pages/limit/xz_limit')
-}
+},
+//上传头像
+{
+  path:'/user/headimg',
+  name:'headimg',
+  component: () => import('../pages/user/myunit/headimg')
+},
 ]
