@@ -195,6 +195,17 @@
                                     :rules="canEdit()?formRules.NOEmpty:[]"
                                 ></bit-date>
                             </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input 
+                                    :disabled="!canEdit()" 
+                                    :required="canEdit()"
+                                    auto-grow 
+                                    :label="'成交价格'" 
+                                    :today="false" 
+                                    v-model='tdcjjg'
+                                    :rules="canEdit()?formRules.NOEmpty:[]"
+                                ></bit-input>
+                            </v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
@@ -229,6 +240,7 @@ export default {
             tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
             btnType:{},
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+            tdcjjg:'',
         }
     },
     async mounted(){
@@ -310,12 +322,15 @@ export default {
                 this.$message.error('请将信息填写完整')
                 return false
             }
-            this.$loading.show()
+            
             this.datainfo.jd_gr.forEach((item,index)=>{
                 this.datainfo.jd_ql.syq[index].dwqch = item.dwqch
                 this.datainfo.jd_ql.syq[index].zjhm = item.zjhm
                 this.datainfo.jd_ql.syq[index].gyqk   = item.ql_gyqk  
                 this.datainfo.jd_ql.syq[index].gyfe = item.ql_gyfe
+                this.datainfo.jd_ql.syq[index].qlqsrq = this.datainfo.jd_f.qsrq  
+                this.datainfo.jd_ql.syq[index].qljsrq = this.datainfo.jd_f.zzrq  
+                this.datainfo.jd_ql.syq[index].cjjg =  this.tdcjjg
             })
             this.$api.saveData(this.datainfo).then(async res=>{
                 this.$router.push({path:'/detaile_tddj',query:{ywbh:res,ywxh:this.ywxh}})

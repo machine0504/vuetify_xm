@@ -120,52 +120,41 @@
                                                         :rules="formRules.gyfeRules">
                                                      </bit-input>
                                                 </v-col>
-												<!-- <v-col v-if='gr.IsChildren' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input 
-														:disabled="!canEdit(gr)" 
-														:required="canEdit(gr)"
-														auto-grow 
-														:label="'法定代理人姓名'"  
-														v-model="gr.CQFDDLRxm"
-														:rules="canEdit(gr)?formRules.NOEmpty:[]"
-													></bit-input>
+											</template>
+										</v-row>
+										<v-row v-for='(item,index) in gr.jtcy' :key="index+'jtcy'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input 
+													:disabled="!canEdit(gr)" 
+													:required="canEdit(gr)"
+													auto-grow 
+													:label="'法定代理人姓名'"  
+													v-model="item.grqch"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
+												></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select
-														:disabled="!canEdit(gr)" 
-														noDefault
-														:required="canEdit(gr)" 
-														auto-grow 
-														label="法定代理人证件名称" 
-														v-model="gr.CQFDDLRzjlb" 
-														:items="tempSelectList.zjzl_ty" 
-														itemValue="dickey" 
-														itemText="dicvalue" 
-														:rules="canEdit(gr)?formRules.NOEmpty:[]"
-													></bit-select>
-												</v-col>
-												<v-col v-if='gr.IsChildren' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
 														:disabled="!canEdit(gr)" 
 														:required="canEdit(gr)"
 														auto-grow 
 														:label="'法定代理人证件号码'"  
-														v-model="gr.CQFDDLRzjhm"
+														v-model="item.zjhm"
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
-												<v-col v-if='gr.IsChildren' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
 														:disabled="!canEdit(gr)" 
 														:required="canEdit(gr)"
 														auto-grow 
 														:label="'法定代理人电话号码'"  
-														v-model="gr.CQFDDLRdhhm"
+														v-model="item.lxdh"
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
 													></bit-input>
-												</v-col> -->
-											</template>
+												</v-col>
 										</v-row>
+
 									</v-card-text>
 								</v-card>
 							</div>
@@ -202,7 +191,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-
+import { analyzeIDCard } from '../commonFn.js';
 // import familyMembersStaff from '@/components/modules/familyMembersStaff.vue';
 
 export default {
@@ -291,25 +280,25 @@ export default {
 	methods: {
 		//监听输入的证件号码
 		changezjhm(gr){
-			if(gr.zjhm&&gr.zjhm.length<13){
+			if(gr.zjhm&&gr.zjhm.length<14){
 				return false
 			}
-			// //获取出生年月日
-            // var yearBirth = gr.zjhm.substring(6,10);
-            // var monthBirth = gr.zjhm.substring(10,12);
-            // var dayBirth = gr.zjhm.substring(12,14);
-			// var myDate = new Date();
-            // var monthNow = myDate.getMonth() + 1;
-            // var dayNow = myDate.getDate();
-            // var age = myDate.getFullYear() - yearBirth;
-			// if(monthNow < monthBirth || (monthNow == monthBirth && dayNow < dayBirth)){
-            //     age--;
-            // }
-            // if (age < 18) { 
-            //     gr.IsChildren = true
-			// }else{
-			// 	gr.IsChildren = false
-			// }
+			//小于18岁
+			if(!analyzeIDCard(gr.zjhm)){
+				console.log(gr.zjhm)
+                if(!gr.jtcy||gr.jtcy.length<1){
+					this.$nextTick(()=>{
+						gr.jtcy = []
+						gr.jtcy.push({
+							grlb:'法定代理人',
+							grqch: '',
+							zjlb:  '',
+							zjhm: '',
+							js:'法定代理人',
+						})
+					})
+				}
+			}
 		},
 		changelxdh(gr){
 			let lxdh = gr.lxdh.replace(/\D/g,'')
@@ -414,6 +403,8 @@ export default {
 			}
 			
 		},
+
+		
 	
 		
 		
