@@ -290,6 +290,7 @@
 								zjlb:  this.grInfo.zjlb,
 								zjhm: this.grInfo.zjhm,
 								js:'法定代理人',
+								zjrlb:'将登代理人'
 							}
 						)
 					}

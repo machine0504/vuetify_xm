@@ -98,7 +98,24 @@ service.interceptors.request.use(async config => {
 	if (config['bitload']) {
 		Vue.prototype.$loading.show();
 	}
-	//console.log('请求报文：',JSON.stringify(config.data))
+	if(config.method&&config.method==='post'){
+		//请求加密
+		// if(config.url&&config.url.indexOf('/v2/business/getHandleBussDataList')!=-1&&config.data){
+		// 	config.data = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify(config.data))};	
+		// }
+	}else if(config.method&&config.method==='get'){
+		let urlObj = Vue.prototype.$bit.transformUrlToObj(config.url);
+		let paramsObj = config.params?config.params:{};
+		config.url = config.url.split( '?' )[ 0 ];
+		config.params = {...paramsObj,...urlObj}
+		//请求加密
+		// if(config.url&&config.url.indexOf('/sss')!=-1){
+		// 	config.params = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify({...paramsObj,...urlObj}))}
+		// }
+	}
+	
+	
+	//console.log('请求报文：',config)
 	return config;
 }, async error => {
 	//console.log(1)
