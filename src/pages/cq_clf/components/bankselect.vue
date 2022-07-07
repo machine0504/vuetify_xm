@@ -10,9 +10,9 @@
                 <v-col cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
-                        label='开户行所在地:'
-                        v-model="search.csmc"
-                        :items="csmd"
+                        label='总行名称'
+                        v-model="search.zhmc"
+                        :items="zhmc" 
                         dense
                         chips
                         @change="searchFn"
@@ -22,9 +22,9 @@
                 <v-col cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
-                        label='总行名称'
-                        v-model="search.zhmc"
-                        :items="zhmc" 
+                        label='开户行所在地:'
+                        v-model="search.csmc"
+                        :items="csmd"
                         dense
                         chips
                         @change="searchFn"

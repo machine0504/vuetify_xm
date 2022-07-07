@@ -14,6 +14,7 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test8">人脸测试2</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test9">人脸测试3</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test10">测试4</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test11">测试5</v-btn>
 		
   </v-container>
 </template>
@@ -452,7 +453,12 @@ export default {
 			})
 			console.log(2222)
 		},
-		
+		async test11(){
+			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1005&ywbh=5555555`
+			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+			console.log(allUrl)
+			this.$router.push(allUrl)
+		}
   },
 };
 </script>
