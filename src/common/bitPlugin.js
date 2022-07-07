@@ -58,7 +58,7 @@ const pluginsFn = (versionType) => {
 				alert('cq0')
 				Vue.prototype.$http.get('/v2/business/paas/getToken').then(res=>{
 					alert('1:'+res.access_token+'2:'+kycObj.grqch)
-					window.axLib.AosFace({
+					new window.axLib.AosFace({
 						token: res.access_token, // 获取paas token
 						realName: kycObj.grqch, // 用户真实姓名
 						idCardNo: kycObj.zjhm, // 身份证号码
