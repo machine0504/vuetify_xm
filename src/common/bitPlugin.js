@@ -57,42 +57,36 @@ const pluginsFn = (versionType) => {
 			return new Promise((resolve, reject)=>{
 				alert('cq0')
 				Vue.prototype.$http.get('/v2/business/paas/getToken').then(res=>{
-					if(new window.axLib.AosFace){
-							alert('1:'+res.access_token+'2:'+kycObj.grqch)
-							new window.axLib.AosFace({
-								token: res.access_token, // 获取paas token
-								realName: kycObj.grqch, // 用户真实姓名
-								idCardNo: kycObj.zjhm, // 身份证号码
-								extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
-								callback: ({
-									description,
-									rncResult,
-									rncCategory,
-									rncType,
-									rncTime,
-									serialNo,
-									extra,
-								}) => {
-									alert(200)
-									if(rncResult==2){
-										let resobj = {
-											msg: '活体核验成功'
-										}
-										resolve(resobj)
+					alert('1:'+res.access_token+'2:'+kycObj.grqch)
+					window.axLib.AosFace({
+						token: res.access_token, // 获取paas token
+						realName: kycObj.grqch, // 用户真实姓名
+						idCardNo: kycObj.zjhm, // 身份证号码
+						extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
+						callback: ({
+							description,
+							rncResult,
+							rncCategory,
+							rncType,
+							rncTime,
+							serialNo,
+							extra,
+						}) => {
+							alert(200)
+							if(rncResult==2){
+								let resobj = {
+									msg: '活体核验成功'
+								}
+								resolve(resobj)
 
-									}else{
-										let resobj = {
-											msg: description
-										}
-										reject(resobj)
-									}
-								},
-							})
-					}else{
-						Vue.prototype.$confirm('AosFace不存在!',[{
-							text:'知道了'
-						}])
-					}
+							}else{
+								let resobj = {
+									msg: description
+								}
+								reject(resobj)
+							}
+						},
+					})
 				}).catch(err=>{
 					alert(err)
 				})
