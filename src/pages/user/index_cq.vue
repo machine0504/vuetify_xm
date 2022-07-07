@@ -63,9 +63,9 @@ export default {
     }
   },
   created() {
-    // this.$http.get('v2/business/paas/getToken').then(res=>{
-    //   console.log(res)
-    // })
+    this.$http.get('/v2/business/paas/getToken').then(res=>{
+      console.log(res)
+    })
       if(this.$bit.deviceType == 'PC'){
           this.topImg=require('../../assets/cq/user_page_bg_pc.svg')
       }
