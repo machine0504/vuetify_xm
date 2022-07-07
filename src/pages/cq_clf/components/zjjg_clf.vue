@@ -6,7 +6,7 @@
 				预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金监管</div>
-			<v-radio-group v-model="firstval" @change="selectType(firstval)" :disabled="!canEdit()" dense style="margin-left:26px">
+			<v-radio-group v-model="firstval" @change="selectType(firstval)" :disabled="!canEdit('group')" dense style="margin-left:26px">
 				<v-radio :value="item.value" v-for="(item,i) in zyzjjg" :key="i" color="red">
 					<template v-slot:label>
 						<div><strong class="error--text">{{item.text}}</strong></div>
@@ -508,10 +508,7 @@ export default {
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
 		await this.getDwListByDwlb();
-	    //判断是否为代理人模式 如果为代理模式 资金监管不允许填 也不允许选择
-		if(this.sfdlr){
-			return false
-		}
+	    
 		//深拷贝
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
@@ -526,6 +523,7 @@ export default {
 				this.zjtg_jd_agree=true
 			}
 		}
+		
 		//接收父组件合同信息传参赋值
 		if(this.htwh){
 			for(let i = 0; this.htwh.length > i; i++){
@@ -921,8 +919,8 @@ export default {
 			}
 			
 		},
-		canEdit(gr,zd){
-			if(this.sfdlr){
+		canEdit(str){
+			if(str&&str=='group'&&this.sfdlr){
 				return false
 			}
 			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
@@ -934,6 +932,7 @@ export default {
 				return  false
 			}
             
+			
 		},
 		//读取已登银行卡信息
 		ydBank(){

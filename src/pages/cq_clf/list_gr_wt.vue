@@ -271,6 +271,7 @@
 						sm:syqobj.sm,
 						djywzmzshm:houseInfo.yd_ql.syq[0].djywzmzshm
 					}
+					
 					savedata.jd_ql.syq.push(qlobj)
 					//这里将法定代理人添加为家庭成员
 					if(this.zt==0){
@@ -282,6 +283,15 @@
 							zjhm: this.grInfo.zjhm,
 							js:'法定代理人',
 						})
+						savedata.zjr.push(
+							{
+								grlb:'法定代理人',
+								grqch: this.grInfo.grqch,
+								zjlb:  this.grInfo.zjlb,
+								zjhm: this.grInfo.zjhm,
+								js:'法定代理人',
+							}
+						)
 					}
 				})
 

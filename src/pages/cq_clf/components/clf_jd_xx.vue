@@ -285,7 +285,6 @@ export default {
 			}
 			//小于18岁
 			if(!analyzeIDCard(gr.zjhm)){
-				console.log(gr.zjhm)
                 if(!gr.jtcy||gr.jtcy.length<1){
 					this.$nextTick(()=>{
 						gr.jtcy = []
@@ -298,6 +297,8 @@ export default {
 						})
 					})
 				}
+			}else{
+				gr.jtcy = []
 			}
 		},
 		changelxdh(gr){
