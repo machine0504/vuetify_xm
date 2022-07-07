@@ -1,10 +1,14 @@
 <template>
   <v-row class="pa-0 ma-0" v-if="!isLoad">
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
-      <bit-select noDefault label="查档类别" v-model="classification" :items="classificationArr" :disabled="disabled" itemValue="dicvalue" itemText="dickey"></bit-select>
+      <bit-select noDefault label="查档类别" v-model="classification" :items="classificationArr" :disabled="disabled1||disabled" itemValue="dicvalue" itemText="dickey"></bit-select>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" @click="dia.text = !dia.text">
-      <bit-select noDefault label="查档范围" readonly v-model="range" :disabled="disabled" :items="$CT.xzqhItem" item-text="dickey" item-value="dicvalue"></bit-select>
+      <bit-select noDefault label="查档范围" readonly v-model="range" :disabled="disabled1||disabled" :items="$CT.xzqhItem" item-text="dickey" item-value="dicvalue"></bit-select>
+    </v-col>
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+      <p>查询目的</p>
+      <v-textarea solo label="请填写查询目的" v-model="content" rows="10" auto-grow :disabled="disabled1||disabled"></v-textarea>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <bit-input label="权利人名称" v-model="qlrmc" disabled></bit-input>
@@ -16,16 +20,16 @@
       <bit-input label="联系方式" v-model="lxdh" disabled></bit-input>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="classification!='无房证明'">
-      <bit-input label="产权证号" v-model="cqzh" :disabled="disabled"></bit-input>
+      <bit-input label="产权证号" v-model="cqzh" :disabled="disabled1||disabled"></bit-input>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
-      <familyMembers v-if="gr" :data="gr" :canEdit="!disabled"></familyMembers>
+      <familyMembers v-if="gr" :data="gr" :canEdit="!(disabled1||disabled)"></familyMembers>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <span>上传资料</span> <span @click="xiazai1" v-if="grInfo.dwinfo.dwlb.indexOf('资规')!=-1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
     </v-col>
     <template v-if="zjlbData.length>0">
-      <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!disabled&&(grInfo.dwinfo.dwlb.indexOf('资规')==-1)" :sfzupload="false"></up-load>
+      <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!(disabled1||disabled)&&(grInfo.dwinfo.dwlb.indexOf('资规')==-1)" :sfzupload="false"></up-load>
     </template>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="type == 1||type == 3">
       <span>查档结果</span> <span @click="xiazai2" v-if="grInfo.dwinfo.dwlb.indexOf('资规')==-1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
@@ -69,6 +73,7 @@ export default {
     return {
       isLoad: false,
       disabled: false,
+      disabled1: false,
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       classification: '',
       classificationArr: JSON.parse(this.$bit.storage.getItem('tempSelectList')).wyd_cdzm,
@@ -76,6 +81,7 @@ export default {
       dia: {
         text: false
       },
+      content: '',
       range: '',
       // rangeArr: [],
       cqzh: '',
@@ -124,6 +130,7 @@ export default {
         await this.getZjlbFn()
         await this.getDetail()
       } else if (this.$route.query.type == 3) {
+        this.disabled1 = true
         await this.getZjlbFn()
         await this.getDetail()
       }
@@ -151,7 +158,7 @@ export default {
         if (this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1) {
           this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果')
         } else {
-          this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果'&&item.wjmc != '授权委托书')
+          this.zjlbAllData = res.total.filter(item => item.wjmc != '查档结果' && item.wjmc != '授权委托书')
         }
         this.zjlbData = this.zjlbAllData.filter(item => item.wjmc != '产权证图片')
         this.sczlData = res.total.filter(item => item.wjmc == '查档结果')
@@ -202,6 +209,10 @@ export default {
         this.$message.error("请选择查档范围!")
         return
       }
+      if (!this.content) {
+        this.$message.error("请填写查询目的!")
+        return
+      }
       if (this.classification != '无房证明') {
         if (!this.cqzh) {
           this.$message.error("请输入产权证号!")
@@ -227,6 +238,7 @@ export default {
         "cqzh": this.cqzh,
         "wtfl": this.classification,
         "xh": this.xh,
+        "wt": this.content,
       }).then(async res => {
         this.$message.success(`保存成功`);
         this.back()
@@ -248,6 +260,7 @@ export default {
           this.lxdh = this.gr.lxdh
           this.xh = res.xh
           this.jd = res.jd
+          this.content = res.wt
           this.$forceUpdate()
         }
       })

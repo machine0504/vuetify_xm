@@ -63,7 +63,7 @@
           
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
-                pageFrom : 1,
+                pageFrom : 0,
 				pageSize : 20,
             },
 
@@ -95,7 +95,7 @@
                 this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
-                    pageFrom : 1,
+                    pageFrom : 0,
                     pageSize : 20,
                 }
                 this.searchFn()
@@ -104,7 +104,7 @@
             searchDataFn(){
                 this.$loading.show()
 			    this.pageInfo={
-                    pageFrom : 1,
+                    pageFrom : 0,
 				    pageSize : 20,
                 }
                 this.searchFn()
@@ -130,7 +130,7 @@
 							this.listData = [...this.listData,...res.rows]
 							this.showLIstMore = true
 						}
-						if(this.pageInfo.pageFrom==1){
+						if(this.pageInfo.pageFrom==0){
 							this.listData = res.rows
 						}else{
 							this.listData = [...this.listData,...res.rows]
