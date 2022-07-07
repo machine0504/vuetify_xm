@@ -516,7 +516,12 @@ export default {
                                     if(item.qllb=='所有权'){
                                         if(!analyzeIDCard(item.zjhm)){
                                             if(item.jtcy&&item.jtcy.length>=0){
-                                                this.modulesData.zjr = [...this.modulesData.zjr,...item.jtcy]
+                                                this.modulesData.zjr
+                                                item.jtcy.forEach(jt=>{
+                                                    let obj = {...jt,zjrlb:'将登代理人'}
+                                                    this.modulesData.zjr.push(obj)
+                                                })
+                                               
                                             }
                                             this.sfdlr = true
                                         }
