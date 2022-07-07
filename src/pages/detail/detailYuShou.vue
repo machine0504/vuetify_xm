@@ -1556,6 +1556,8 @@ export default {
       this.jsxmData.shi = data.shi;
       this.jsxmData.qx = data.qx;
       if (this.versionType.indexOf('盐城') != -1) {
+        this.jdbData = []
+        this.pqData = []
         this.jsxmData.xzjdb = ''
         this.jsxmData.pq = ''
         this.$http.post("/queryBusinesszy/getAllXzjdb", {
