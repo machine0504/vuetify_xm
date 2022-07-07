@@ -414,6 +414,9 @@ export default {
                     this.modulesData.jd_gr.forEach(gr=>{
                         if(!analyzeIDCard(gr.zjhm)){
                             this.sfdlr = true
+                            if(gr.jtcy&&gr.jtcy.length<1){
+                                gr.jtcy = [{grlb:'法定代理人',grqch: '',zjlb:  '',zjhm: '',js:'法定代理人',}]
+                            }
                         }
                     })
                     //判断人脸识别是否失败
@@ -487,6 +490,9 @@ export default {
                         if(this.status=='1'){
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
+                                this.modulesData.zjr = this.modulesData.zjr.filter(item=>{
+                                    return item.grlb!='法定代理人'
+                                })
                                 //保存转入方
                                 if(this.modulesData.jd_gr.length<=0){
                                     this.$message.error('至少需要一个转入方')
@@ -509,6 +515,14 @@ export default {
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
                                         if(!analyzeIDCard(item.zjhm)){
+                                            if(item.jtcy&&item.jtcy.length>=0){
+                                                this.modulesData.zjr
+                                                item.jtcy.forEach(jt=>{
+                                                    let obj = {...jt,zjrlb:'将登代理人'}
+                                                    this.modulesData.zjr.push(obj)
+                                                })
+                                               
+                                            }
                                             this.sfdlr = true
                                         }
                                         let addql =true
@@ -862,9 +876,13 @@ export default {
                                     await this.AcceptStatusFn()
                                     if(this.showsubmit){
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                            this.$bit.router.replace('/list_history');
+                                            this.$loading.hide();
+                                            this.$confirm('所有人员确认完毕,业务已办结完成!',[{text:'知道了',onPress:async ()=>{
+                                                await this.$bit.router.replace('/list_history');
+                                            }}])
                                         })
                                     }else{
+                                        this.$loading.hide();
                                         this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
                                             await this.$bit.router.replace('/list_history');
                                         }}])
@@ -873,6 +891,9 @@ export default {
                                 })
                             }},
                         ]
+                        if(this.loginUser){
+                            this.btnType.btns = [{ str:'等待业务其他参与人员同意',color: '#808080'}]
+                        }
                     }
                 }
             }
@@ -1262,6 +1283,8 @@ export default {
         },
         //获取权力是否同意状态
         AcceptStatusFn(){
+            this.showsubmit = true
+            this.loginUser = false
             return new Promise(reslove=>{
                 this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res=>{
                     this.rightConfirmData = res

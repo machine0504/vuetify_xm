@@ -260,9 +260,11 @@
 			<v-card>
 				<v-toolbar dark color="primary">
 					<v-btn icon dark @click="closeDialog"><v-icon large>mdi-close</v-icon></v-btn>
+					<v-btn icon dark @click="downloadPDf"><v-icon large>mdi-arrow-down-thick</v-icon></v-btn>
 					<v-spacer></v-spacer>
 				</v-toolbar>
-				<v-list three-line subheader>
+				<v-list style='position:relative'  three-line subheader>
+					<div class='dingge'></div>
 					<v-row justify="start" class="wrap"><iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe></v-row>
 				</v-list>
 				<v-divider></v-divider>
@@ -287,6 +289,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
+import axios from 'axios';
 export default {
 	components: {},
 	data() {
@@ -421,6 +424,9 @@ export default {
 			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 			isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
 			showFileList:['商品房预售方案备案申请审批表'],
+            
+			//完税证明链接
+			wszmlj:'',
 		};
 	},
 	async mounted() {
@@ -959,8 +965,10 @@ export default {
 				this.dialog_img = true;
 				//window.location.href = window.baseConfig.baseUrl + url;
 			}else{
-				if(this.versionType.indexOf('盐城') !=-1 && htmc=='完税证明'){
+				if(this.versionType.indexOf('盐城') >=0 && htmc=='完税证明'){
+					this.wszmlj = window.baseConfig.baseUrl + url
 					this.getNumPages(url);
+					this.dialog = true
 				}else{
 					this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
 				}
@@ -1010,6 +1018,54 @@ export default {
 					}
 				]);
 			});
+		},
+		//完税证明下载
+		downloadPDf() {//下载文件
+			function checkMobile() {
+				var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+						"Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+						"MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+						"Opera Mini", "Opera Mobi",
+						"Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+						"SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+						"Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+				var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+				var user_agent = navigator.userAgent.toString();
+				for (let i = 0; i < pda_user_agent_list.length; i++) {
+					if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+						return true;
+					}
+				}
+				var appName = navigator.appName.toString();
+				for (let i = 0; i < pda_app_name_list.length; i++) {
+					if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+						return true;
+					}
+				}
+				return false;
+			}
+			if (checkMobile()) {
+				//移动端------
+				let u = navigator.userAgent;
+				let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+				let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+				if(isAndroid){
+					//这个是安卓操作系统
+				if(window.baseConfig.versionType == '连云港'){//连云港市 我的连云港
+					window.bitPlugins.openInBrowseLyg(this.wszmlj).then(res3=>{//打开外部浏览器
+					})
+				}else{
+					window.location.href = this.wszmlj;
+				}
+				}
+				if(isIOS){
+				//这个是ios操作系统
+				this.dialog = true;//使用复制链接的方法
+				}
+			}else {
+				//pc端------------
+				window.open(this.wszmlj);
+			}
 		}
 	}
 };
@@ -1095,5 +1151,13 @@ export default {
 	font-size: 14px;
 	text-decoration: underline;
 	color: #64b5f6;
+}
+.dingge{
+	width: 100%;
+	height: 35px;
+	background: #f3f3f3;
+	position: absolute;
+    top:0px;
+	left: 0px;
 }
 </style>

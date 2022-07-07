@@ -1,9 +1,28 @@
 <template>
   <v-container fluid>
-    <v-row align="center">
-      <v-col cols="12">
+    <v-row>
+      <v-col cols="6" style="display:flex;justify-content: center;align-items: center;" v-if="imgZjlj">
+        <div style="width:50%;">
+            <img
+            width="69"
+            height="79"
+            v-lazy="imgZjlj"
+            :large="imgZjlj"
+            :preview="imgWjxh"
+            :preview-text="imgWjmc"
+            />
+        </div>
+        <div style="width:50%"> 
+            <p style="color:orange">1.头像大小为69px*79px标准展示,点击可放大预览图片</p>
+            <p style="color:orange">2.点击右边上传按钮可更换头像</p>
+        </div>
+      </v-col>
+      <v-col cols="6" style="display:flex;align-items: center;flex-direction: column;justify-content: center;">
         <div class="upload" @click="takePhoto">
           <img src="../../../assets/add.png" alt />
+        </div>
+        <div v-if="!imgZjlj">
+            <span style="color:orange">点击+号上传头像</span>
         </div>
       </v-col>
       <v-dialog v-model="dialog" max-width="290">
@@ -44,38 +63,73 @@
   </v-container>
 </template>
 <script>
+//引入图片预览插件
+import preview from '@/components/preview/vue-photo-preview.js'
+import Vue from 'vue'
+import '@/components/preview/skin.css'
+var options = {
+  fullscreenEl: false, //关闭全屏按钮
+}
+Vue.use(preview, options)
 /*eslint-disable*/
 export default {
   data() {
     return {
       show: false,
       dialog: false,
-      cordova:false,
-      grInfo:JSON.parse(localStorage.getItem('_userinfo'))
+      cordova: false,
+      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      imgZjlj: '',
+      imgWjmc: '',
+      imgWjxh: '',
     }
   },
   created() {
-    if(window.cordova){
-        this.cordova=true
+    if (window.cordova) {
+      this.cordova = true
     }
+    this.getHeadImg()
   },
   methods: {
+    //获取图片
+    getHeadImg(){
+        this.$http
+        .post('/sys/login/getHeadImg', {
+            grxh: this.grInfo.grxh,
+        })
+        .then((res) => {
+            console.log(res)
+            if (res.zjlj) {
+            this.imgZjlj = res.zjlj
+            this.imgWjmc = res.wjmc
+            this.imgWjxh = res.wjxh
+            this.$previewRefresh()
+            }
+        })
+    },
     //上传图片、pdf
     uploadFile1(e) {
       this.dialog = false
       let file = e.target.files
       file.forEach((v) => {
         let type = v.type.split('/')[1]
-        if (type == 'png' ||type == 'jpg' ||type == 'jpeg' ||type == 'gif' ||type == 'bmp' ||type == 'svg') {
-            let reader = new FileReader()
-            reader.readAsDataURL(v)
-            const that = this
-            reader.onload = function () {
-              that.valueUrl = this.result
-              that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
-                that.uploadImg(dataurl)
-              })
-            }
+        if (
+          type == 'png' ||
+          type == 'jpg' ||
+          type == 'jpeg' ||
+          type == 'gif' ||
+          type == 'bmp' ||
+          type == 'svg'
+        ) {
+          let reader = new FileReader()
+          reader.readAsDataURL(v)
+          const that = this
+          reader.onload = function () {
+            that.valueUrl = this.result
+            that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
+              that.uploadImg(dataurl)
+            })
+          }
         } else {
           this.$message.error('上传格式不正确.014MDX')
         }
@@ -111,39 +165,47 @@ export default {
     //盐城APP上传
     takePhoto() {
       //判断是否是盐城app
-      if (window.baseConfig.versionType.indexOf('盐城') != -1 && this.$bit.deviceType == 'Mobile' && !this.cordova) {
-            window.bitPlugins.uploadFile().then((data) => {
-                data.forEach(async (v) => {
-                    await this.$bit.dealImage('data:image/jpeg;base64,' + v,1400,(dataurl) => {
-                            this.uploadImg(dataurl)
-                    })
-                })
-            })
-        } 
-      else if (window.baseConfig.versionType.indexOf('北海') != -1 && this.$bit.deviceType == 'Mobile' && !this.cordova) {
-            //调用北海app原生相机方法
-            window.bitPlugins.camera().then(async (res) => {
-                await this.$bit.dealImage(res, 1400, (dataurl) => {
-                    this.uploadImg(dataurl)
-                })
-            })
-        } 
-      else {
-            this.dialog = true
-        }
+      if (
+        window.baseConfig.versionType.indexOf('盐城') != -1 &&
+        this.$bit.deviceType == 'Mobile' &&
+        !this.cordova
+      ) {
+        window.bitPlugins.uploadFile().then((data) => {
+          data.forEach(async (v) => {
+            await this.$bit.dealImage(
+              'data:image/jpeg;base64,' + v,
+              1400,
+              (dataurl) => {
+                this.uploadImg(dataurl)
+              }
+            )
+          })
+        })
+      } else if (
+        window.baseConfig.versionType.indexOf('北海') != -1 &&
+        this.$bit.deviceType == 'Mobile' &&
+        !this.cordova
+      ) {
+        //调用北海app原生相机方法
+        window.bitPlugins.camera().then(async (res) => {
+          await this.$bit.dealImage(res, 1400, (dataurl) => {
+            this.uploadImg(dataurl)
+          })
+        })
+      } else {
+        this.dialog = true
+      }
     },
     //压缩后上传
     async uploadImg(dataURL) {
-      await this.$http.post('/sys/login/uploadHeadImg', {
-          grxh:this.grInfo.grxh,
+      await this.$http
+        .post('/sys/login/uploadHeadImg', {
+          grxh: this.grInfo.grxh,
           headImg: dataURL,
-        }).then((res) => {
-            console.log(res)
-        //   this.uoloadList.push(res)
-        //   if (this.$refs.inputer) {
-        //     this.$refs.inputer.value = ''
-        //   }
-        //   this.$previewRefresh()
+        })
+        .then((res) => {
+            this.getHeadImg()
+            this.$previewRefresh()
         })
     },
   },
