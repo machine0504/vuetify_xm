@@ -308,18 +308,20 @@ const transformUrlToObj = ( urlStr ) => {
 	objStr = urlStr ? urlStr : '';
 	if ( urlStr.indexOf( '?' ) != -1 ) {
 		objStr = urlStr.split( '?' )[ 1 ];
-	}
-	if ( objStr.indexOf( '&' ) != -1 ) {
-		objArr = objStr.split( '&' );
-	} else {
-		objArr = [ objStr ];
-	}
-	if ( objArr.length > 0 ) {
-		objArr.forEach( val => {
-			returnObj[ val.split( '=' )[ 0 ] ] = val.split( '=' )[ 1 ] ? val.split( '=' )[ 1 ] : '';
-		} )
-	}
-	return returnObj;
+		if ( objStr.indexOf( '&' ) != -1 ) {
+			objArr = objStr.split( '&' );
+		} else {
+			objArr = [ objStr ];
+		}
+		if ( objArr.length > 0 ) {
+			objArr.forEach( val => {
+				returnObj[ val.split( '=' )[ 0 ] ] = val.split( '=' )[ 1 ] ? val.split( '=' )[ 1 ] : '';
+			} )
+		}
+		return returnObj;
+	}else{
+		return {}
+	}	
 }
 
 //金额转大写
@@ -1680,9 +1682,9 @@ const getLxxxFn = async ( modulesData, hddy ) => {
 						zjlb: val.zjlb ? val.zjlb : '',
 						zjhm: val.zjhm ? val.zjhm : ''
 					} ).then( res => {
-						val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
-						val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
-						val.dz = res.dz ? res.dz : val.dz ? val.dz : '';
+						val.lxdh = val.lxdh?val.lxdh:(res.lxdh?res.lxdh:'');
+						val.wxno = val.wxno?val.wxno:(res.wxno?res.wxno:'');
+						val.dz = val.dz?val.dz:(res.dz?res.dz:'');
 						yd_gr_count++;
 						if ( jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count ) {
 							resolve( modulesData );
@@ -1706,9 +1708,9 @@ const getLxxxFn = async ( modulesData, hddy ) => {
 						zjlb: val.zjlb ? val.zjlb : '',
 						zjhm: val.zjhm ? val.zjhm : ''
 					} ).then( res => {
-						val.lxdh = res.lxdh ? res.lxdh : val.lxdh ? val.lxdh : '';
-						val.wxno = res.wxno ? res.wxno : val.wxno ? val.wxno : '';
-						val.dz = res.dz ? res.dz : val.dz ? val.dz : '';
+						val.lxdh = val.lxdh?val.lxdh:(res.lxdh?res.lxdh:'');
+						val.wxno = val.wxno?val.wxno:(res.wxno?res.wxno:'');
+						val.dz = val.dz?val.dz:(res.dz?res.dz:'');
 						jd_gr_count++;
 						if ( jd_gr_length == jd_gr_count && yd_gr_length == yd_gr_count ) {
 							resolve( modulesData );
