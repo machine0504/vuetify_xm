@@ -402,6 +402,11 @@
                     </v-card-text>
                   </v-card>
                 </div>
+				
+				<div class="pa-2" v-if="versionType.indexOf('邢台') !== -1 && ywdy.hddy.hdmc.indexOf('申请') ==-1 && ywdy.hddy.hdwzh.indexOf('首活动') ==-1 && grInfo.dwinfo.dwlb == '住建/房管'">
+					<ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist" ></ysxklpb>
+				</div>
+				
                 <div class="modules-content">
                   <v-card-text class="pa-2 pb-3 pt-1">
                     <span style="color: forestgreen;">
@@ -1306,13 +1311,14 @@ import addRess from '@/components/address/index.vue';
 import xsfa from '@/components/yushou/xsfa.vue';
 import dyqk from '@/components/yushou/dyqk.vue';
 import zjjg from '@/components/yushou/zjjg.vue';
+import ysxklpb from '@/components/yushou/ysxklpb.vue'
 import scanSubmit from '../qzsign/scanSubmit'
 // import ysjn from '@/components/yushou/ysjn.vue';
 // import yszldb from '@/components/yushou/yszldb.vue';
 import upLoad from '@/components/uploads/zjdata';
 import axios from 'axios';
 export default {
-  components: { addRess, upLoad, xsfa, dyqk, zjjg },
+  components: { addRess, upLoad, xsfa, dyqk, zjjg ,ysxklpb},
   data() {
     return {
       nameExit,
