@@ -542,6 +542,10 @@
             },
             //发起结算
             async jiesuanshenqing(item){
+                if(item.jgzjzje != item.zzhye){
+                    this.$message.error('入账金额需等于监管金额')
+                    return false
+                }
                 this.jiaoyaoywbh = {}
                 if(this.isChongQing){
                     this.jiesuan = true
