@@ -3,7 +3,7 @@
 	<div class='yewu-box' v-show='showSearch==1'>
 		<div v-if="versionType.indexOf('重庆')>=0" class="search-div" ref="searchDiv" >
 			<div class="r" v-if="zt==0">
-				<bit-input class="search-input"  required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+				<bit-input class="search-input"  required v-model="searchData.grqch" auto-grow label="产权人姓名" placeholder="请输入全称"></bit-input>
 				<bit-input class="search-input"  required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 				<!-- <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input> -->
 				<bit-input class="search-input" required v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
@@ -16,8 +16,8 @@
 		</div>
 		<div v-else class="search-div" ref="searchDiv" >
 			<div class="r">
-				<bit-input class="search-input" v-if="zt==0"  required v-model="searchData.grqch" auto-grow label="产权人姓名" placeholder="请输入产权人姓名"></bit-input>
-				<bit-input class="search-input" v-if="zt==0" required v-model="searchData.zjhm" auto-grow label="产权人身份证号码" placeholder="请输入产权人身份证号码"></bit-input>
+				<bit-input class="search-input" v-if="zt==0"  required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入产权人姓名"></bit-input>
+				<bit-input class="search-input" v-if="zt==0" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入产权人身份证号码"></bit-input>
 				<!-- <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input> -->
 				<bit-input class="search-input"   required v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
 				<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFnClick">
