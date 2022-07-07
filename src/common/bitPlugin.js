@@ -53,9 +53,9 @@ const pluginsFn = (versionType) => {
 		// 		});
 		// 	})
 		// };
-		alert('cq0')
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise((resolve, reject)=>{
+				alert('cq0')
 				Vue.prototype.$http.get('/v2/business/paas/getToken').then(res=>{
 					if(new window.axLib.AosFace){
 							alert('1:'+res.access_token+'2:'+kycObj.grqch)
@@ -903,7 +903,6 @@ const pluginsFn = (versionType) => {
 	}
 	//重庆市 PC端
 	if(versionType.indexOf('重庆') != -1){
-		alert('cq1')
 		//PC还是移动端
 		let userAgentInfo = navigator.userAgent;
 		let Agents = [ "Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone" ];
@@ -957,6 +956,7 @@ const pluginsFn = (versionType) => {
 		}else{
 			plugins.bitKyc = async (kycObj) => {
 				return new Promise((resolve, reject)=>{
+					alert('cq1')
 					Vue.prototype.$http.get('/v2/business/paas/getToken').then(res=>{
 						if(new window.axLib.AosFace){
 								alert('1:'+res.access_token+'2:'+kycObj.grqch)
