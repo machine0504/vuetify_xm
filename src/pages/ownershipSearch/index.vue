@@ -73,6 +73,7 @@ export default {
             sfyx: '1'
           })
         })
+        this.$loading.hide()
       });
     } else {
       if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
