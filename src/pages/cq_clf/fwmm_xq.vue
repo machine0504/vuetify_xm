@@ -146,7 +146,7 @@
 							<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
 						</div>
 					</template>
-                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&ywdy.hddy.sjywmc.indexOf('注销')>=0" :confirm="confirmData"  :sfzupload='false' :zjlbData="fileList"></up-load>
+                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&isFqr" :xczupload ='!showsubmit' :confirm="confirmData"   :zjlbData="fileList"></up-load>
                 </v-tab-item>
             </v-tabs>
         </div>
@@ -183,10 +183,11 @@ export default {
         //获取ywdy
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
-        this.getFileList()
+        
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
+       
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
         if(!(this.statusObj&&this.statusObj.yjnr)){
@@ -221,6 +222,7 @@ export default {
             this.isEdit = false
         }
         await this.AcceptStatusFn()
+        this.getFileList()
         //根据是否电子签名签章来判断流程
         if(this.needscan){
             this.confirmData = {isJJr:''}
@@ -338,6 +340,7 @@ export default {
             sfdlr:false,
             //人脸识别失败的模式
             faceStatus:true,
+            isFqr:false,
         }
     },
     methods:{
@@ -435,18 +438,19 @@ export default {
         //获取附件
         getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
-                if(this.isEdit){
-                    this.fileList = res.total.filter(file=>{
-                          return file.wjmc!='现场照'
-                    })
-                }else{
+                if(this.showsubmit){
                     this.fileList = res.total
+                }else{
+                    this.fileList = res.total.filter(file=>{
+                        return file.wjmc!='现场照' && file.wjmc!='签字页'
+                    })
                 }
-                
+                this.fileSort()
             })
         },
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+            this.isFqr = (this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是')
 			this.btnType = {backFn:'否',btns:[]}
             //添加容错 如果没有开始电子签章 且不是代理人或者 线下签模式
             if(this.QianZiZhuangTai.status==0&&this.status=='5'&&this.versionType.indexOf('重庆')>=0&&!this.sfdlr&&this.faceStatus){
@@ -794,6 +798,28 @@ export default {
                                 this.showAcceptFn()
                             }
                         }]
+                        if(this.showsubmit){
+                            this.btnType.btns = [{
+                                str: `提交`,color: '#1976d2',
+                                fn:async ()=>{
+                                    let fileValidate = true
+                                    this.fileList.forEach(item=>{
+                                        if(item.uploadList.length<1){
+                                            fileValidate = false
+                                        }
+                                    })
+                                    if(!fileValidate){
+                                        this.$message.error('请先上传电子证照')
+                                        return false
+                                    }
+                                    this.$loading.show()
+                                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                        await this.$message.success("提交成功!");
+                                        this.$bit.router.replace("/index");
+                                    })
+                                }
+                            }]
+                        }
                     }
                 }
                 //有房家庭同意按钮
@@ -871,23 +897,12 @@ export default {
                                 this.statusChange('reduce')
                             }},
                             { str:'同意',color: '#1976d2',fn:()=>{
+                                this.$loading.show();
                                 this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb}).then(async res4=>{
-                                    this.$loading.show();
-                                    await this.AcceptStatusFn()
-                                    if(this.showsubmit){
-                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                            this.$loading.hide();
-                                            this.$confirm('所有人员确认完毕,业务已办结完成!',[{text:'知道了',onPress:async ()=>{
-                                                await this.$bit.router.replace('/list_history');
-                                            }}])
-                                        })
-                                    }else{
-                                        this.$loading.hide();
-                                        this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-                                            await this.$bit.router.replace('/list_history');
-                                        }}])
-                                    }
-                                   
+                                    this.$loading.hide();
+                                    this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+                                        await this.$bit.router.replace('/list_history');
+                                    }}])
                                 })
                             }},
                         ]
@@ -1304,6 +1319,23 @@ export default {
                     reslove()
                 })
             })
+        },
+
+        fileSort(){
+            let qitafile = {}
+            this.fileList.forEach(file=>{
+                if(file.wjmc=='其它'){
+                    qitafile = JSON.parse(JSON.stringify(file)) 
+                }
+            })
+            this.fileList =this.fileList.filter(file=>{
+                return file.wjmc!='其它'
+            })
+            if(qitafile.wjmc=='其它'){
+                this.fileList.push(qitafile)
+            }
+            
+
         },
     }
 }

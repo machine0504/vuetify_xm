@@ -87,7 +87,8 @@
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
 					<td :colspan="headers.length" class="py-3 px-5">
-						<lpb type="read_history" :data="item.lpb" :hei="+resultRefH - 350" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
+						<lpb  type="read_history" :data="item.lpb" :hei="+resultRefH - 350" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
+						<lpb2 v-if="false" type="read_history" :data="item.lpb" :hei="+resultRefH - 350" :wid="resultRefW-40" :tipzd="tipzd"></lpb2>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -373,11 +374,12 @@
 <script>
 import notice from '@/components/notice/notice.vue';
 import lpb from '@/components/modules/lpb.vue';
+import lpb2 from '@/components/modules/lpb2.vue';
 import { nameExit } from '@/pages/apply/name';
 export default {
 	name: 'view_lpb',
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {notice,lpb},
+	components: {notice,lpb,lpb2},
 	data() {
 		return {
 			nameExit,

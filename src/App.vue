@@ -1,5 +1,5 @@
 <template>
-  <v-app :class="isYancheng? isSuxiaodeng? 'suxiaodeng':'yanCheng':class_bar" style="width: 100%;height: 100%;">
+  <v-app :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
     <template v-if="appShow">
 
       <!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
@@ -16,7 +16,7 @@
         <v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
           <div class="lyg_app_rank1">
             <div>
-              <div class="lyg_app_name" @click="goUser($event)" :class="isYancheng?'yanCheng_grqch':class_grqch">{{grqch}}</div>
+              <div class="lyg_app_name" @click="goUser($event)" :class="class_grqch">{{grqch}}</div>
             </div>
             <div class="lyg_app_rank_name name_len">{{dqjs}}</div>
           </div>
@@ -322,7 +322,7 @@ export default {
       else {
         this.helpDoc = false
       }
-      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1||((this.dqCity.indexOf('北海') != -1||this.dqCity.indexOf('铜陵') != -1||this.dqCity.indexOf('汉中') != -1||this.dqCity.indexOf('宝鸡') != -1)&&window.baseConfig.lb.indexOf('测试')!=-1)) {
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1||this.dqCity.indexOf('盐城') != -1||((this.dqCity.indexOf('北海') != -1||this.dqCity.indexOf('铜陵') != -1||this.dqCity.indexOf('汉中') != -1||this.dqCity.indexOf('宝鸡') != -1)&&window.baseConfig.lb.indexOf('测试')!=-1)) {
         this.class_bar = 'lianyungang'
         this.class_grqch = 'lianyungang_grqch'
       }
@@ -1098,18 +1098,6 @@ export default {
 .suxiaodeng {
   .theme--light.v-app-bar.v-toolbar.v-sheet {
     background-color: #1d87d1;
-    box-shadow: none !important;
-    color: #ffffff !important;
-  }
-}
-.yanCheng {
-  .theme--light.v-app-bar.v-toolbar.v-sheet {
-    background-image: linear-gradient(
-      to left,
-      #40dbd5,
-      #40dbd5,
-      #27cbd6
-    ) !important;
     box-shadow: none !important;
     color: #ffffff !important;
   }

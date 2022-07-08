@@ -180,7 +180,11 @@ router.beforeEach(async (to, from, next) => {
 		});
 		await store.commit('barShow', true);
 	}
-
+	
+	//拦截 ermuuid
+	if(to.fullPath.indexOf('ermuuid') !=-1){
+		Vue.prototype.$bit.session.setItem('ermuuid', to.fullPath.split('ermuuid=')[1]);
+	}
 
 
 	//这些路由 不显示 appBar  其他显示

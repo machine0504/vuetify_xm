@@ -25,7 +25,7 @@
 				:fixed-header="false"
 				:row-style-option="rowStyleOption"
 				:columns="contentHeaders" 
-				:table-data="tableData"
+				:table-data="tableData[dyIndex]"
 				rowKeyFieldName="rowKey"
 			/>
 		</div>
@@ -57,6 +57,7 @@ export default {
 	data() {
 		return {
 			show:false,
+			dyIndex:0,
 			versionType:window.baseConfig.versionType,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
@@ -76,6 +77,7 @@ export default {
 	methods: {
 		//初始化
 		initFn(){
+			console.log(this.data)
 			let lsobj = {};
 			for (let c of this.data.dy[0].c) {
 				
@@ -94,7 +96,6 @@ export default {
 			}
 			this.tableData.push(lsobj);
 			
-			console.log(this.data.cHMaxNo,this.contentHeaders,this.tableData)
 			this.show = true;
 			
 		}

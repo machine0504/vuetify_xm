@@ -304,6 +304,10 @@ export default {
       type:Boolean,
       default:true
     },
+    xczuploadxcz:{
+      type:Boolean,
+      default:true
+    },
     ywbh: {
       type: String | Number,
       required: true,
@@ -356,7 +360,7 @@ export default {
   },
   created() {
     if (this.wjmc.indexOf("现场照") != -1) {
-      this.disXcz = true;
+      this.disXcz = this.xczuploadxcz;
     } else {
       this.disXcz = false;
     }

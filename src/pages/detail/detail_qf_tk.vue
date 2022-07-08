@@ -30,7 +30,7 @@
                 </v-tab>
                 <v-tab-item :eager='false' value="seller" key="seller">
                     <div class="modules-div">
-                        <div v-for="(gr, index) in modulesData.jd_gr"  :key="'index1_'+index">
+                        <div v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index">
                             <div class="bit-title"><bit-title title="卖方信息"></bit-title></div>
                             <div class="modules-content">
                                 <v-card outlined>
@@ -54,7 +54,7 @@
                            
                         </div>
 					</div>
-                    <div  class="modules-div" v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index">
+                    <div  class="modules-div" v-for="(gr, index) in modulesData.jd_gr"  :key="'index1_'+index">
                         <div class="bit-title"><bit-title title="买方信息"></bit-title></div>
                             <div class="modules-content">
                                 <v-card outlined>
