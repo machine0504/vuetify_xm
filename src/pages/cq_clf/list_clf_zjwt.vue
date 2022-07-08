@@ -141,6 +141,7 @@
                          item.fyfb2='否'
                     }
                     if(item.ywqzzt){
+                        if(item)
                         if(item.ywqzzt.JF&&item.ywqzzt.JF.qswc==1&&item.ywqzzt.YF&&item.ywqzzt.YF.qswc==1){
                             item.hdmc2 = '双方签署完成' 
                             return false
