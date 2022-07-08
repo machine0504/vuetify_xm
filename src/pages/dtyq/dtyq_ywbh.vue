@@ -1740,15 +1740,21 @@ export default {
                     if(fz.fzmc!='宗地规划方案'){
                         fz.ziduanList.forEach(zd=>{
                             if(zd.sm.rules){
+                                console.log(zd.sm.rules)
                                 if((zd.modelVal==''||zd.modelVal==null||zd.modelVal==undefined)&&zd.modelVal+''!='0'){
                                     weitianxie = weitianxie + ' ' + zd.zdzwmc
+                                }else if(zd.sm.rules == 'NUMRules'){
+                                    if(isNaN(zd.modelVal)){
+                                        weitianxie = weitianxie + ' ' + zd.zdzwmc
+                                    }
                                 }
+                                
                             }
                         })
                     }
                 })
             })
-            this.$message.error(`请将${weitianxie} 信息填写完整`)
+            this.$message.error(`请将${weitianxie} 信息填写完整,或填写正确`)
         },
         //测试环境自动填充数据
         testInfoFull(){
