@@ -172,9 +172,9 @@ export default {
           zjr: []
         }).then(res => {
           this.$message.success('提交成功')
-          if (res && res.ywbh) {
+          /* if (res && res.ywbh) {
             this.getHtFn(res.ywbh);
-          }
+          } */
           this.$router.push('/list_history')
         })
       } else {
