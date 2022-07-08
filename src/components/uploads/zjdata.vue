@@ -135,7 +135,7 @@
                 <span style="font-size: 16px">拉取资料</span>
               </v-btn>
             </div>
-            <up-load v-if="up.wjmc!='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload"></up-load>
+            <up-load v-if="up.wjmc!='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
             <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
           </template>
         </div>
@@ -382,6 +382,10 @@ export default {
       },
     },
     sfzupload: {
+      type: Boolean,
+      default: true
+    },
+    xczupload:{
       type: Boolean,
       default: true
     }
