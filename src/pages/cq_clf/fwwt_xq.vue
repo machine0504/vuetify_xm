@@ -382,10 +382,13 @@ export default {
 						    if(item.qllb =='所有权'){
 								this.userInfo.push(item)
 							}
-                            if(item.jtcy&&item.jtcy.length>0){
+                           
+						})
+                        this.saveObj.zjr.forEach(item=>{
+                            if(item.zjrlb=='将登代理人'){
                                 this.sfdlr = true
                             }
-						})
+                        })
                         if(this.saveObj.hd.faceStatus){
                             for(let key in this.saveObj.hd.faceStatus){
                                 if(!this.saveObj.hd.faceStatus[key]){

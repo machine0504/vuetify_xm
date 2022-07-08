@@ -167,7 +167,6 @@
                this.zt = 1 
             }
 		    this.searchFndata()
-            this.clfmmShenQing({ywbh:'2022070600021'})
 		},
         async mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
