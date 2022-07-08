@@ -556,7 +556,7 @@
 							//这里等待0.5秒  让后台流程代码走完再刷新列表
 							setTimeout(() => {
 								this.searchFn();
-								//this.getHtFn(item);
+								this.getHtFn(item);
 								this.ywPdfPushTrigger(item);
 							}, 500);
 							this.$message.success('审核成功')
