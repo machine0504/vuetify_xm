@@ -81,6 +81,8 @@ service.all = (arr)=>{
 		}))
 }
 
+let versionType = window.baseConfig.versionType;
+
 //请求之前
 service.interceptors.request.use(async config => {
 	config = Object.assign({
@@ -98,21 +100,25 @@ service.interceptors.request.use(async config => {
 	if (config['bitload']) {
 		Vue.prototype.$loading.show();
 	}
-	if(config.method&&config.method==='post'){
-		//请求加密
-		// if(config.url&&config.url.indexOf('/v2/business/getHandleBussDataList')!=-1&&config.data){
-		// 	config.data = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify(config.data))};	
-		// }
-	}else if(config.method&&config.method==='get'){
-		let urlObj = Vue.prototype.$bit.transformUrlToObj(config.url);
-		let paramsObj = config.params?config.params:{};
-		config.url = config.url.split( '?' )[ 0 ];
-		config.params = {...paramsObj,...urlObj}
-		//请求加密
-		// if(config.url&&config.url.indexOf('/sss')!=-1){
-		// 	config.params = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify({...paramsObj,...urlObj}))}
-		// }
+	if(versionType.indexOf('重庆')!=-1){
+		if(config.method&&config.method==='post'){
+			//请求加密
+			if(config.url&&config.data){
+				config.data = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify(config.data))};	
+			}
+		}else if(config.method&&config.method==='get'){
+			//请求加密
+			let urlObj = Vue.prototype.$bit.transformUrlToObj(config.url);
+			let paramsObj = {...(config.params?config.params:{}),...urlObj};
+			config.url = config.url.split( '?' )[ 0 ];
+			config.params = {};
+			let urlParamsStr = Vue.prototype.$bit.transformObjToUrl(paramsObj);
+			if(urlParamsStr.indexOf('?')!=-1){
+				config.url += '?encrypt='+Vue.prototype.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+			}
+		}
 	}
+	
 	
 	
 	//console.log('请求报文：',config)

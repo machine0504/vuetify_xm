@@ -111,7 +111,48 @@ export default {
 	},
 	//判断是否是发起人
 	//20200928 发起人 可取消撤回 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-	isFQRFn(item) {
+	isFQRFn(item){
+		if(_this.versionType.indexOf('重庆')!=-1){
+			return this.isFQRFn1(item);
+		}else{
+			return this.isFQRFn2(item);
+		}
+	},
+	isFQRFn1(item) {
+		let isFQR = false;
+		let useruuid = item.xgr_useruuid;
+		let qllb = item.hdczqllb;
+		let dwlb = item.xgrdwjs;
+		let dwqch = item.xgrdwqc;
+		if (qllb != '限制权') {
+			if((qllb == '抵押权'&&item.xgr&&item.sjywmc&&item.sjywmc.indexOf('注销')==-1)||(!useruuid)||(item.xgr&&item.sjywmc&&item.sjywmc.indexOf('测绘成果备案')!=-1)){
+				if(item.xgr&&item.xgr.jd_xgr){
+					dwlb = item.xgr.jd_xgr.dwlb;
+					dwqch = item.xgr.jd_xgr.dwqch;
+					useruuid = item.xgr.jd_xgr.useruuid;
+				}else if(item.xgr&&item.xgr.yd_xgr){
+					dwlb = item.xgr.yd_xgr.dwlb;
+					dwqch = item.xgr.yd_xgr.dwqch;
+					useruuid = item.xgr.yd_xgr.useruuid;
+				}		
+			}else{
+				if(item.xgr&&item.xgr.yd_xgr){
+					dwlb = item.xgr.yd_xgr.dwlb;
+					dwqch = item.xgr.yd_xgr.dwqch;
+					useruuid = item.xgr.yd_xgr.useruuid;
+				}	
+			}
+			if (useruuid == _this.grInfo.useruuid && dwlb == _this.grInfo.dwinfo.dwlb && dwqch == _this.grInfo.dwinfo.dwqch) {
+				isFQR = true;
+			}
+		} else {
+			if (_this.grInfo.dwinfo && (_this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
+				isFQR = true;
+			}
+		}
+		return isFQR?'是':'否';
+	},
+	isFQRFn2(item) {
 		let isFQR = false;
 		let grqch = item.xgrqc;
 		let zjhm = item.xgrzjhm;

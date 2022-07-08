@@ -454,10 +454,14 @@ export default {
 			console.log(2222)
 		},
 		async test11(){
-			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1005&ywbh=5555555`
-			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
-			console.log(allUrl)
-			this.$router.push(allUrl)
+			let shareConfig1 ={
+				config1: '坐落:',
+				config2: '测试',
+				config11: '业务编号:',
+				config22: 2022070500041,
+				config3: `请共有人使用APP应用扫描此二维码`
+			}
+			this.$bit.shareCodeFn(shareConfig1, '/validatecode_qf', `ywbh=2022070500041&ywxh=15791&autofill=yd_syq`);
 		}
   },
 };
