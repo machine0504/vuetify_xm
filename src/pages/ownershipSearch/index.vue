@@ -37,8 +37,11 @@
       <v-btn color="primary" @click="submit" v-if="!disabled">
         提交
       </v-btn>
-      <v-btn color="primary" @click="shenhe" v-if="disabled">
+      <v-btn color="primary" @click="shenhe" v-if="disabled&&!isShenhe">
         提交审核
+      </v-btn>
+      <v-btn color="primary" @click="back">
+        返回
       </v-btn>
     </v-col>
   </v-row>
@@ -55,7 +58,8 @@ export default {
       jd_gr: [],
       ywbh: '',
       hdxh: '',
-      disabled: false
+      disabled: false,
+      isShenhe: false
     }
   },
   mounted() {
@@ -64,6 +68,9 @@ export default {
       this.hdxh = this.$route.query.ywxh
       this.disabled = true
       this.$api.queryDetailData({ ywbh: this.ywbh }).then(res => {
+        if (res.hd.hdmc == '审核') {
+          this.isShenhe = true
+        }
         res.jd_gr.forEach(item => {
           this.jd_gr.push({
             grqch: item.grqch,
@@ -181,6 +188,9 @@ export default {
       } else {
         this.$message.warning('请完善查询人信息!')
       }
+    },
+    back(){
+      this.$router.back()
     },
   },
 
