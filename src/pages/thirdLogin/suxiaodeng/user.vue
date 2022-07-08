@@ -564,21 +564,21 @@ export default {
         endTime: this.endTime,
       })
       let res2 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
-        qxmc: this.isdfq ? ['大丰区'] : ['亭湖区', '开发区', '盐都区', '盐南新区',],
+        qxmc: this.isdfq ? '大丰区' : '盐城市',
         llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
         sjywmc: ["期房买卖抵(买卖)"],
         beginTime: this.startTime,
         endTime: this.endTime,
       })
       let res3 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
-        qxmc: this.isdfq ? ['大丰区'] : ['亭湖区', '开发区', '盐都区', '盐南新区',],
+        qxmc: this.isdfq ? '大丰区' : '盐城市',
         llywmc: ["商品期房转移：网签资管备案|收款|预告登记新建"],
         sjywmc: ["期房买卖"],
         beginTime: this.startTime,
         endTime: this.endTime,
       })
       let res4 = await http_noLoadingAndErrorMsg.post('/bms/bigData/queryYwCount', {
-        qxmc: this.isdfq ? ['大丰区'] : ['亭湖区', '开发区', '盐都区', '盐南新区',],
+        qxmc: this.isdfq ? '大丰区' : '盐城市',
         llywmc: ["存量房抵押：网签资管备案|收款|登记新建"],
         sjywmc: ["存量房抵押"],
         beginTime: this.startTime,
