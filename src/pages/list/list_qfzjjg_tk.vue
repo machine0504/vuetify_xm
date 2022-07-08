@@ -146,6 +146,8 @@
                 })
 			},
 		    async apply(item){
+                // await this.$http.get('/validate/validate/is/refund?ywbh='+item.ywbh)
+                // return false
                 //退款业务 不需要权力 将代理人 存到grxx 里面去 20220624 后台存储格式
                 try{
                     this.$loading.show()
