@@ -4,8 +4,8 @@
       <v-col cols="6" style="display:flex;justify-content: center;align-items: center;" v-if="imgZjlj">
         <div style="width:50%;">
             <img
-            width="69"
-            height="79"
+            width="180"
+            height="60"
             v-lazy="imgZjlj"
             :large="imgZjlj"
             :preview="imgWjxh"
@@ -13,8 +13,8 @@
             />
         </div>
         <div style="width:50%"> 
-            <p style="color:orange">1.企业logo大小为69px*79px标准展示,点击可放大预览图片</p>
-            <p style="color:orange">2.点击右边上传按钮可更换logo</p>
+            <p style="color:orange">1.企业LOGO将在愉快住平台展示,点击可预览图片</p>
+            <p style="color:orange">2.点击右边上传按钮可更换企业LOGO</p>
         </div>
       </v-col>
       <v-col cols="6" style="display:flex;align-items: center;flex-direction: column;justify-content: center;">
@@ -22,7 +22,9 @@
           <img src="../../../assets/add.png" alt />
         </div>
         <div v-if="!imgZjlj">
-            <span style="color:orange">点击+号上传企业logo</span>
+            <p style="color:orange">1.点击+号上传企业LOGO</p>
+            <p style="color:orange">2.上传LOGO图片大小应为180*60像素</p>
+            <p style="color:orange">3.仅支持JPG图片格式上传</p>
         </div>
       </v-col>
       <v-dialog v-model="dialog" max-width="290">
@@ -107,31 +109,43 @@ export default {
             }
         })
     },
-    //上传图片、pdf
+    //上传JPG图片
     uploadFile1(e) {
       this.dialog = false
       let file = e.target.files
+      console.log(file)
       file.forEach((v) => {
         let type = v.type.split('/')[1]
-        if (
-          type == 'png' ||
-          type == 'jpg' ||
-          type == 'jpeg' ||
-          type == 'gif' ||
-          type == 'bmp' ||
-          type == 'svg'
-        ) {
+        //龙长红需求0708
+        if (type == 'jpeg') {
           let reader = new FileReader()
           reader.readAsDataURL(v)
           const that = this
           reader.onload = function () {
             that.valueUrl = this.result
-            that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
-              that.uploadImg(dataurl)
-            })
+            var image = new Image(); 
+            image.src= that.valueUrl;
+            image.onload=function(){
+              var width = image.width;
+              var height = image.height;  
+              if(width==180&&height==60){
+                  that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
+                  that.uploadImg(dataurl)
+                })
+              }else{
+                //不提供图像生成180*60像素的方法 为了避免上传的图像失真 而不能使用
+                that.$confirm('上传LOGO图片大小应为:180*60像素!.014MDX',[{
+                  text:'知道了',
+                  onPress:()=>{
+                    that.$refs.inputer.value = "";
+                  }
+                }])
+              }
+            }
           }
         } else {
-          this.$message.error('上传格式不正确.014MDX')
+          this.$message.error('请上传JPG格式图片!.014MDX')
+          this.$refs.inputer.value = "";
         }
       })
     },
@@ -145,14 +159,27 @@ export default {
           destinationType: Camera.DestinationType.DATA_URL,
         })
         //成功回调
-        async function takeSuccess(imageData) {
-          await that.$bit.dealImage(
-            'data:image/jpeg;base64,' + imageData,
-            1400,
-            (dataurl) => {
-              that.uploadImg(dataurl)
+        function takeSuccess(imageData) {
+          if(imageData.substr(0,3)=='/9j'){
+            var image = new Image(); 
+            image.src= 'data:image/jpeg;base64,' + imageData;
+            image.onload=function(){
+              var width = image.width;
+              var height = image.height;  
+              if(width==180&&height==60){
+                  that.$bit.dealImage('data:image/jpeg;base64,' + imageData,1400,(dataurl) => {
+                      that.uploadImg(dataurl)
+                    })
+              }else{
+                //不提供图像生成180*60像素的方法 为了避免上传的图像失真 而不能使用
+                that.$confirm('上传LOGO图片大小应为:180*60像素!.014MDX',[{
+                  text:'知道了'
+                }])
+              }
             }
-          )
+          }else{
+            this.$message.error('请上传JPG格式图片!.014MDX')
+          }
         }
         //失败回调
         function onFail(message) {
@@ -164,37 +191,7 @@ export default {
     },
     //盐城APP上传
     takePhoto() {
-      //判断是否是盐城app
-      if (
-        window.baseConfig.versionType.indexOf('盐城') != -1 &&
-        this.$bit.deviceType == 'Mobile' &&
-        !this.cordova
-      ) {
-        window.bitPlugins.uploadFile().then((data) => {
-          data.forEach(async (v) => {
-            await this.$bit.dealImage(
-              'data:image/jpeg;base64,' + v,
-              1400,
-              (dataurl) => {
-                this.uploadImg(dataurl)
-              }
-            )
-          })
-        })
-      } else if (
-        window.baseConfig.versionType.indexOf('北海') != -1 &&
-        this.$bit.deviceType == 'Mobile' &&
-        !this.cordova
-      ) {
-        //调用北海app原生相机方法
-        window.bitPlugins.camera().then(async (res) => {
-          await this.$bit.dealImage(res, 1400, (dataurl) => {
-            this.uploadImg(dataurl)
-          })
-        })
-      } else {
         this.dialog = true
-      }
     },
     //压缩后上传
     async uploadImg(dataURL) {
