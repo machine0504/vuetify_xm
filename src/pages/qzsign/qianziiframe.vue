@@ -343,7 +343,7 @@ export default {
 						}
 						this.$loading.hide()
 						this.$api.saveData(this.ywData)
-						this.$confirm(`是否需要再次人脸识别认证`,[
+						this.$confirm(`人脸识别失败,是否需要再次人脸识别认证`,[
 							{text: '取消',onPress: async () =>{this.$router.replace('/index')}},
 							{text:'确定',onPress: async () =>{this.init()}}
 						])
