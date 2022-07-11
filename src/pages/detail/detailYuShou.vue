@@ -1,7 +1,7 @@
 <template>
   <div class="page-apply-yuShou" v-if="ifShow">
     <!-- 上一步、下一步 -->
-    <div class="step-tools">
+    <div v-if="versionType.indexOf('北海')<0"  class="step-tools">
       <span class="tool" title="上一步" v-if="Step != 0" @click="stepBack">
         <v-icon>mdi-arrow-left</v-icon>
       </span>
@@ -13,7 +13,7 @@
     </div>
     <div class="step">
       <div>
-        <v-tabs v-model="Step" center-active left>
+        <v-tabs v-if="versionType.indexOf('北海')<0" v-model="Step" center-active left>
           <v-tabs-slider color="#F6844A"></v-tabs-slider>
           <v-tab :value="0">1.业务</v-tab>
           <v-tab :value="1">2.开发企业</v-tab>
@@ -30,6 +30,19 @@
           <v-tab :value="12">13.信息公开</v-tab>
           <v-tab :value="13">14.预售行为承诺</v-tab>
           <v-tab :value="14" v-if="this.ywbh != ''">15.附件上传</v-tab>
+        </v-tabs>
+        <v-tabs v-if="versionType.indexOf('北海')>=0"  center-active left>
+          <v-tabs-slider color="#F6844A"></v-tabs-slider>
+          <v-tab @click='Step=0' :value="0">1.业务</v-tab>
+          <v-tab @click='Step=1' :value="1">2.开发企业</v-tab>
+          <v-tab @click='Step=3' :value="3">3.商品房</v-tab>
+          <v-tab @click='Step=6' :value="6">4.抵押情况</v-tab>
+          <v-tab @click='Step=7' :value="7">5.价格备案情况</v-tab>
+          <v-tab @click='Step=8' :value="8">6.预售资金监管</v-tab>
+          <v-tab @click='Step=9' :value="9">7.物业服务</v-tab>
+          <v-tab @click='Step=12' :value="12">8.信息公开</v-tab>
+          <v-tab @click='Step=13' :value="13">9.预售行为承诺</v-tab>
+          <v-tab @click='Step=14' :value="14" v-if="this.ywbh != ''">10.附件上传</v-tab>
         </v-tabs>
       </div>
     </div>
@@ -1318,6 +1331,11 @@ import scanSubmit from '../qzsign/scanSubmit'
 import upLoad from '@/components/uploads/zjdata';
 import axios from 'axios';
 export default {
+  watch:{
+    Step:function(){
+      console.log(this.Step)
+    },
+  },
   components: { addRess, upLoad, xsfa, dyqk, zjjg ,ysxklpb},
   data() {
     return {

@@ -146,7 +146,7 @@
 							<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
 						</div>
 					</template>
-                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&isFqr" :xczupload ='!showsubmit' :confirm="confirmData"   :zjlbData="fileList"></up-load>
+                    <up-load :ywbh="ywbh" :data='modulesData'  :uploadAble="ywdy.hddy.hdmc=='申请'&&isFqr" :xczupload ='!showsubmit' :confirm="confirmData"   :zjlbData="fileList"></up-load>
                 </v-tab-item>
             </v-tabs>
         </div>
@@ -422,6 +422,11 @@ export default {
                             if(gr.jtcy&&gr.jtcy.length<1){
                                 gr.jtcy = [{grlb:'法定代理人',grqch: '',zjlb:  '',zjhm: '',js:'法定代理人',}]
                             }
+                        }
+                    })
+                    this.modulesData.yd_gr.forEach(gr=>{
+                        if(!analyzeIDCard(gr.zjhm)){
+                            this.sfdlr = true
                         }
                     })
                     //判断人脸识别是否失败
