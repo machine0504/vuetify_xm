@@ -68,7 +68,7 @@ export default {
       this.hdxh = this.$route.query.ywxh
       this.disabled = true
       this.$api.queryDetailData({ ywbh: this.ywbh }).then(res => {
-        if (res.hd.hdmc == '审核') {
+        if (res.hd.hdmc != '申请') {
           this.isShenhe = true
         }
         res.jd_gr.forEach(item => {
