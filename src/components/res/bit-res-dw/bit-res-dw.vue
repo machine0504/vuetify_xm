@@ -19,7 +19,7 @@
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input required label="单位全称" :disabled="!ifEdit" v-model="dw.dwqch" :rules="validateRules.NOEmpty"
-			 maxlength="50" :counter="50" clearable auto-grow ></bit-input>
+			 maxlength="50" :counter="50" clearable auto-grow @blur="selectDwDetail"></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required label="证件类别" :noDefault='true' :disabled="!ifEdit" v-model="dw.zjlb"   item-text="dickey"
@@ -111,10 +111,10 @@
 			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 			</v-col> -->
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dwlb_zjqy">
 				<bit-input required v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="街道办" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dwlb_zjqy">
 				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="社区（街坊）" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -165,6 +165,8 @@
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 				dwlb:[],
+				//马玉杰20220630-004
+				dwlb_zjqy:true
 			}
 		},
 		watch: {
@@ -205,6 +207,33 @@
 
 		},
 		methods: {
+			//查询单位详情 马玉杰20220630-004
+			selectDwDetail(){
+				if(window.baseConfig.versionType.indexOf('重庆') != -1&&this.dw.dwlb.indexOf('经纪企业')!=-1){
+					try {
+						this.$http.post("/adimsg/getEnterpriseInfo", {
+						name: this.dw.dwqch
+						})
+						.then((res) => {
+							console.log(res);
+							if (res.type == "success" && JSON.stringify(res.data) == "{}") {
+
+							} else if (res.type == "fail") {
+
+							} else {
+								this.dw.zjhm=res.data.YWXX.TYSHXYDM
+								this.dw.grqch=res.data.YWXX.FDDBR
+								this.dw.lx[0].lxxxdz=res.data.YWXX.ZS
+								this.$forceUpdate()
+							}
+						}).catch((e) => {
+							console.log(e)
+						});
+					} catch (e) {
+						console.log(e)
+					}
+				}
+			},
 			changedw(){
 				let dwlb = ''
 				this.dwlb.forEach(item=>{
@@ -212,7 +241,12 @@
 						dwlb = item.dickey
 					}
 				})
-
+				//马玉杰20220630-004
+				if(dwlb.indexOf('经纪企业')!=-1){
+					this.dwlb_zjqy=false
+				}else{
+					this.dwlb_zjqy=true
+				}
 				this.$emit('changedwt',dwlb)
 			},
 			autocompleteQuery(v){
