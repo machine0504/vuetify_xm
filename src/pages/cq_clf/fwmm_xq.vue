@@ -424,6 +424,11 @@ export default {
                             }
                         }
                     })
+                    this.modulesData.yd_gr.forEach(gr=>{
+                        if(!analyzeIDCard(gr.zjhm)){
+                            this.sfdlr = true
+                        }
+                    })
                     //判断人脸识别是否失败
                     if(this.modulesData.hd&&this.modulesData.hd.faceStatus){
                         for(let key in this.modulesData.hd.faceStatus){

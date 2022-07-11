@@ -236,7 +236,7 @@
           <div class="info-title"><span></span>已上传测绘数据</div>
           <div class="info-file">
             <div class="upload-file">
-              <img src="../../assets/excel.jpg" alt @click="exportExclefILE" />
+              <img src="../../assets/excel.jpg" alt @click="exportExclefILE(scwj.wjxh)" />
               <div class="file-title">{{ scwj.wjmc }}</div>
             </div>
           </div>
@@ -468,11 +468,8 @@ export default {
         this.$message.error("必填信息未填写，或格式错误");
       }
     },
-    exportExclefILE() {
-      if (this.wjxh.wjxh != undefined) {
-      } else {
-      }
-      this.$http.get("/file/getExcel?wjxh=" + this.wjxh.wjxh).then((res) => {
+    exportExclefILE(wjx) {
+      this.$http.get("/file/getExcel?wjxh=" + wjx).then((res) => {
         console.log(res);
         if (res.excelDate != null && res.excelDate != undefined) {
           this.saveData(res.excelDate, res.fileName);

@@ -102,6 +102,14 @@
             <v-col v-if="(item.sjywmc=='测绘成果备案新建')" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="坐落" v-model="item.zzl" disabled></bit-input>
             </v-col>
+ 
+            <!-- 添加北海预售许可新建的展示 -->
+            <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="预售许可证号" v-model="item.jyywzmzshm" disabled></bit-input>
+            </v-col>
+             <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="发证日期" v-model="item.qlqsrq" disabled></bit-input>
+            </v-col>
           </v-row>
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
