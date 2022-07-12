@@ -751,7 +751,7 @@ export default {
 				
 				//判断申请表或者受理单是否显示
                 if(window.baseConfig.versionType.indexOf('邢台') !=-1){
-					if(this.ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1 || this.ywdy.hddy.sjywmc.indexOf('在建工程')!=-1){
+					if(this.ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1 || this.ywdy.hddy.sjywmc.indexOf('在建工程')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋权属查询证明')!=-1){
 						let fileFilterArr = ['申请表','受理单']
 						this.processHtData.forEach(item=>{
 							item.wj = item.wj.filter(wjmc=>{
