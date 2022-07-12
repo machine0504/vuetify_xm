@@ -348,8 +348,8 @@ export default {
           zjhm: this.Idcard.toLocaleUpperCase()//身份证号
         }).then(res=>{
           if(res.msg == "活体核验成功"){
-            this.smrz_uuid = window.baseConfig.versionType.indexOf('重庆')!==-1?res.data.smrz_uuid:'';
-            this.smrz_auth = window.baseConfig.versionType.indexOf('重庆')!==-1?res.data.smrz_auth:'';
+            this.smrz_uuid = window.baseConfig.versionType.indexOf('重庆')!=-1?'':res.data.smrz_uuid;
+            this.smrz_auth = window.baseConfig.versionType.indexOf('重庆')!=-1?'':res.data.smrz_auth;
             this.faceConfirmOk();
           }else{
             this.$message.error(res.msg);
