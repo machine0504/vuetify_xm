@@ -126,7 +126,9 @@ export default {
       this.$message.success("链接复制成功!");
 		},
     downloadPDf() {//下载文件
-
+        let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
+        this.allurl = `${this.allurl}&token=${token}` 
+        window.open(this.allurl);
         // setTimeout(()=>{
         //     alert("111");
         //     window.location.href = this.allurl;
@@ -169,6 +171,7 @@ export default {
                 window.bitPlugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
                 })
               }else{
+                
                 window.location.href = this.allurl;
               }
             }
@@ -182,7 +185,8 @@ export default {
             if(pdfViewer.scrollHeight>100){
               if(this.isChongQing){
                 axios.get(this.allurl, {
-                  responseType: 'arraybuffer'
+                  responseType: 'arraybuffer',
+                  headers : {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
                   }).then(res=>{
                     this.$loading.hide()
                     let blob = new Blob([res.data],{type: 'application/pdf;charset=UTF-8'})
