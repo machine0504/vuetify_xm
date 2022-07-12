@@ -184,6 +184,10 @@ export default {
 
             sszjjgjg:'',
             tab:'',
+            //判断人脸识别是否失败
+            faceStatus:true,
+            showsubmit:true,
+            loginUser:false,
          
         }
     },
@@ -193,6 +197,7 @@ export default {
         this.$loading.show()
         this.ywdy = await this.getYwdy()
         this.getFileList()
+        await this.AcceptStatusFn()
         await this.initYw()
         if(this.needscan){
             this.newQianZi(()=>{
@@ -216,7 +221,13 @@ export default {
 		},
          getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
-                 this.fileList = res.total
+                if(this.showsubmit){
+                    this.fileList = res.total
+                }else{
+                    this.fileList = res.total.filter(file=>{
+                        return file.wjmc!='现场照' && file.wjmc!='签字页' && file.wjmc!='身份证'
+                    })
+                }
             })
         },
         //获取业务信息
@@ -262,6 +273,15 @@ export default {
                      if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jdzhxx)){
                         this.modulesData.zjjg.jdzhxx = {}
                     }
+
+                    //判断人脸识别是否失败
+                    if(this.modulesData.hd&&this.modulesData.hd.faceStatus){
+                        for(let key in this.modulesData.hd.faceStatus){
+                            if(!this.modulesData.hd.faceStatus[key]){
+                                this.faceStatus = false
+                            }
+                        }
+                    }
                     
                     
                     reslove()
@@ -292,7 +312,29 @@ export default {
                 callback();
             }
 		},
-
+        //获取权力是否同意状态
+        AcceptStatusFn(){
+            this.showsubmit = true
+            this.loginUser = false
+            return new Promise(reslove=>{
+                this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res=>{
+                    let confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+                    confirmData.items.forEach(gr=>{
+                        if(gr.qllb=='所有权'){
+                            if(gr.grqch==this.grInfo.grqch&&gr.zjhm==this.grInfo.zjhm){
+                                if(gr.qlrsfty=='同意'){
+                                    this.loginUser = true
+                                }
+                            }
+                            if(gr.qlrsfty!='同意'){
+                                this.showsubmit = false
+                            }
+                        }
+                    })
+                    reslove()
+                })
+            })
+        },
         btnTypeFn(){
             this.btnType = {backFn:'否',btns:[]}
             if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'&&this.QianZiZhuangTai.status==0&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
@@ -300,7 +342,7 @@ export default {
             }else{
                 this.canEditInfo = false
             }
-            console.log(this.canEditInfo)
+          
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 if(this.needscan){
                     if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
@@ -360,6 +402,65 @@ export default {
                             //     })
                             // }})
                         }
+                        if(this.QianZiZhuangTai.status==1&&!this.faceStatus){
+                            this.btnType.btns = [
+                                {
+                                    str: `分享签字二维码`,color: '#1976d2',
+                                    fn:async ()=>{
+                                        this.showScanFn()
+                                    }
+                                },
+                                {
+                                    str: `线下签`,color: '#1976d2',
+                                    fn:async ()=>{
+                                        
+                                        this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
+                                            {text:'取消',onPress:()=>{}},
+                                            {text:'确定',onPress:async ()=>{
+                                                this.$loading.show()
+                                                if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                                                    await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
+                                                }
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                                this.QianZiZhuangTai  = {status : 0}
+                                                this.btnTypeFn()
+                                            }},
+                                        ])
+                                    }
+                                },
+                            ]
+                        }
+                        if(this.QianZiZhuangTai.status==0&&!this.faceStatus){
+                            this.btnType.btns = [{
+                                str: `分享同意二维码`,color: '#1976d2',
+                                fn:async ()=>{
+                                    this.showAcceptFn()
+                                }
+                            }]
+                            if(this.showsubmit){
+                                this.btnType.btns = [{
+                                    str: `提交`,color: '#1976d2',
+                                    fn:async ()=>{
+                                        let fileValidate = true
+                                        this.fileList.forEach(item=>{
+                                            if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'){
+                                                console.log(item)
+                                                fileValidate = false
+                                            }
+                                        })
+                                        if(!fileValidate){
+                                            this.$message.error('请先上传电子证照')
+                                            return false
+                                        }
+                                        this.$loading.show()
+                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                            await this.$message.success("提交成功!");
+                                            this.$bit.router.replace("/index");
+                                        })
+                                    }
+                                }]
+                            }
+                        }
                     }else{
                         if(this.QianZiZhuangTai.status==1){
                             this.btnType.btns.push({str: `不同意`,color: '#1976d2',fn:()=>{
@@ -379,6 +480,33 @@ export default {
                         }
                         if(this.QianZiZhuangTai.status==0){
                             this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#808080',fn:()=>{}})
+                        }
+                        if(this.QianZiZhuangTai.status==0&&!this.faceStatus){
+                            this.btnType.btns = [
+                                { str:'不同意',color: '#1976d2',fn:async ()=>{
+                                    this.$loading.show()
+                                    await this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', optType: 'clearAll' })
+                                    this.modulesData.faceStatus = {} 
+                                    await this.$api.saveData(this.modulesData)
+                                    this.BeginnewQianZiMMZJJG(async ()=>{
+                                    this.$confirm('回退成功!',[{text:'知道了',onPress:async ()=>{
+                                            await this.$bit.router.replace('/list_history');
+                                        }}])
+                                    })
+                                }},
+                                { str:'同意',color: '#1976d2',fn:()=>{
+                                    this.$loading.show();
+                                    this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb}).then(async res4=>{
+                                        this.$loading.hide();
+                                        this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+                                            await this.$bit.router.replace('/list_history');
+                                        }}])
+                                    })
+                                }},
+                            ]
+                            if(this.loginUser){
+                                this.btnType.btns = [{ str:'等待业务其他参与人员同意',color: '#808080'}]
+                            }
                         }
                     }     
                 }
@@ -400,7 +528,29 @@ export default {
 			}catch (err){
 		
 			}
-		} 
+		} ,
+        //同意二维码
+        showAcceptFn(){
+            let shareConfig={
+                config1: `扫码确认买卖业务信息:`,
+                config2: '有待确认的信息',
+                config11: '业务编号:',
+                config22: this.ywbh,
+                config3: `请您确认买卖业务信息是否无误`
+            }
+            this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+        },
+        //签字二维码
+        showScanFn(){
+            let shareConfig={
+                config1: `扫码确认买卖业务信息:`,
+                config2: '有待签署的文件',
+                config11: '业务编号:',
+                config22: this.ywbh,
+                config3: `请您确认签字信息是否无误`
+            }
+            this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+        },
     },
 }
 </script>

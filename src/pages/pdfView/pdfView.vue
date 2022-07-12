@@ -77,6 +77,7 @@ export default {
     };
   },
   mounted() {
+     let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
     let config = {
       responseType: 'arraybuffer',
     }
@@ -84,7 +85,10 @@ export default {
       config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
     }
 		if(this.isComponent){
+       
+       
 			this.allurl = window.baseConfig.baseUrl+this.urlStr
+      this.allurl = `${this.allurl}&token=${token}` 
 			console.log('合同预览',this.allurl)
       
 			// this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
@@ -97,6 +101,7 @@ export default {
 		}else if(this.$route.query.pdfUrl){
       console.log(this.$route.query.pdfUrl)
       this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
+      this.allurl = `${this.allurl}&token=${token}` 
       console.log(this.allurl)
 			console.log('合同预览123',this.allurl)
       this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
@@ -126,9 +131,7 @@ export default {
       this.$message.success("链接复制成功!");
 		},
     downloadPDf() {//下载文件
-        let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
-        this.allurl = `${this.allurl}&token=${token}` 
-        window.open(this.allurl);
+      
         // setTimeout(()=>{
         //     alert("111");
         //     window.location.href = this.allurl;
