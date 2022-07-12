@@ -319,7 +319,7 @@ export default {
                 if(window.cordova){
                     this.faceConfirm();//人脸识别
                 }else{
-                  if(window.baseConfig.versionType.indexOf('重庆')!==-1){
+                  if(window.baseConfig.versionType.indexOf('重庆')!=-1){
                       this.faceConfirm();//人脸识别
                   }else{
                     this.$router.push({//face++
@@ -348,8 +348,14 @@ export default {
           zjhm: this.Idcard.toLocaleUpperCase()//身份证号
         }).then(res=>{
           if(res.msg == "活体核验成功"){
-            this.smrz_uuid = window.baseConfig.versionType.indexOf('重庆')!=-1?'':res.data.smrz_uuid;
-            this.smrz_auth = window.baseConfig.versionType.indexOf('重庆')!=-1?'':res.data.smrz_auth;
+            if(window.baseConfig.versionType.indexOf('重庆')!=-1){
+              alert('cq')
+              this.smrz_uuid='smrz_uuid'
+              this.smrz_auth='smrz_auth'
+            }else{
+              this.smrz_uuid=res.data.smrz_uuid
+              this.smrz_auth=res.data.smrz_auth
+            }
             this.faceConfirmOk();
           }else{
             this.$message.error(res.msg);
