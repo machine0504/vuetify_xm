@@ -491,12 +491,24 @@ const housesGroupFn = ( data,hddy ) => {
 	}
 	//排序 单元从小到大
 	zhData.dy.sort( ( a, b ) => {
-		return +( ( a.dy + '' ).replace( /[单元,幢,栋]/g, '' ) ) - +( ( b.dy + '' ).replace( /[单元,幢,栋]/g, '' ) );
+		let szA = +( ( a.dy + '' ).replace( /[单元,幢,栋]/g, '' ) );
+		let szB = +( ( b.dy + '' ).replace( /[单元,幢,栋]/g, '' ) );
+		if(reg.test(szA)&&reg.test(szB)){
+			return szA - szB;
+		}else{
+			return -1;
+		}
 	} );
-	//排序 层从大到小
+	//排序 层从小到大
 	zhData.dy.forEach( val => {
 		val.c.sort( ( a, b ) => {
-			return +( ( b.qsc + '' ).replace( /[单元,幢,栋,层,楼]/g, '' ) ) - +( ( a.qsc + '' ).replace( /[单元,幢,栋,层,楼]/g, '' ) );
+			let szA = +( ( b.qsc + '' ).replace( /[单元,幢,栋,层,楼]/g, '' ) );
+			let szB = +( ( a.qsc + '' ).replace( /[单元,幢,栋,层,楼]/g, '' ) );
+			if(reg.test(szA)&&reg.test(szB)){
+				return szA - szB;
+			}else{
+				return -1;
+			}
 		} )
 	} )
 	//排序 户从小到大
