@@ -40,7 +40,7 @@
 				<v-spacer></v-spacer>
 				<v-btn color="blue darken-1" dark @click="editfr">更改法定代表人</v-btn>
 			</v-card-actions>
-			<v-card-actions  v-if="grInfo.dqdwlb == '经纪企业'&&versionType.indexOf('重庆')!=-1">
+			<v-card-actions  v-if="grInfo.dqdwlb == '经纪企业'&&versionType.indexOf('重庆')!=-1&& hdzt === '已审核'">
 				<v-spacer></v-spacer>
 					<v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/headimg')}">个人头像上传</v-btn>
 					<v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/companylogo')}" v-if="(memberShow || adminshow)">企业logo上传</v-btn>

@@ -63,6 +63,7 @@ export default {
     }
   },
   created() {
+      this.$emit('dqbotval',2)
       if(this.$bit.deviceType == 'PC'){
           this.topImg=require('../../assets/cq/user_page_bg_pc.svg')
       }

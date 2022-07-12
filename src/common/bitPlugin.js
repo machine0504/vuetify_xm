@@ -55,7 +55,6 @@ const pluginsFn = (versionType) => {
 		// };
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise((resolve, reject)=>{
-				alert('cq3')
 				Vue.prototype.$http.get('/v2/business/paas/getToken').then(res=>{
 					if(window.axLib.AosFace){
 							new window.axLib.AosFace({
@@ -72,7 +71,6 @@ const pluginsFn = (versionType) => {
 									serialNo,
 									extra,
 								}) => {
-									alert(100)
 									if(rncResult==2){
 										let resobj = {
 											msg: '活体核验成功'
@@ -717,8 +715,6 @@ const pluginsFn = (versionType) => {
 									reject(msg)
 								})
 							}
-							// alert("res11")
-							// alert(JSON.stringify(res))
 						}
 					)
 				} else {

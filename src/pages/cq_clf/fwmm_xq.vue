@@ -10,7 +10,7 @@
                 <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('连云港')>=0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
             </div>
             <!-- //录入买卖合同 -->
-            <div class='page-content-box' v-show="status=='2'">
+            <div class='page-content-box' v-show="status=='2'||status=='6'">
                 <bit-title :title="'录入买卖合同信息(当前步骤:2/总步骤:5)'">
                 </bit-title>
                 <template v-if="htwh.length>0&&htwh[0].lj.indexOf('editContractCol') != -1">
@@ -146,7 +146,7 @@
 							<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
 						</div>
 					</template>
-                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&isFqr" :xczupload ='!showsubmit' :confirm="confirmData"   :zjlbData="fileList"></up-load>
+                    <up-load :ywbh="ywbh" :data='modulesData'  :uploadAble="ywdy.hddy.hdmc=='申请'&&isFqr" :xczupload ='!showsubmit' :confirm="confirmData"   :zjlbData="fileList"></up-load>
                 </v-tab-item>
             </v-tabs>
         </div>
@@ -216,11 +216,14 @@ export default {
             this.isEdit = false
         }
         this.infoCanEdit = true
+        this.isFqr = (this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是')
+
         //不是发起人
-        if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'){
+        if(this.isFqr){
             this.infoCanEdit = false
             this.isEdit = false
         }
+        // this.isFqr = (this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是')
         await this.AcceptStatusFn()
         this.getFileList()
         //根据是否电子签名签章来判断流程
@@ -259,7 +262,6 @@ export default {
                            this.infoCanEdit = true
                         }}catch(e){}
                 }
-
             },
             deep: true
         },
@@ -422,6 +424,11 @@ export default {
                             }
                         }
                     })
+                    this.modulesData.yd_gr.forEach(gr=>{
+                        if(!analyzeIDCard(gr.zjhm)){
+                            this.sfdlr = true
+                        }
+                    })
                     //判断人脸识别是否失败
                     if(this.modulesData.hd&&this.modulesData.hd.faceStatus){
                         for(let key in this.modulesData.hd.faceStatus){
@@ -442,7 +449,7 @@ export default {
                     this.fileList = res.total
                 }else{
                     this.fileList = res.total.filter(file=>{
-                        return file.wjmc!='现场照' && file.wjmc!='签字页'
+                        return file.wjmc!='现场照' && file.wjmc!='签字页' && file.wjmc!='身份证'
                     })
                 }
                 this.fileSort()
@@ -494,6 +501,7 @@ export default {
                         if(this.status=='1'){
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
+                                //
                                 this.modulesData.zjr = this.modulesData.zjr.filter(item=>{
                                     return item.grlb!='法定代理人'
                                 })
@@ -502,20 +510,18 @@ export default {
                                     this.$message.error('至少需要一个转入方')
                                     return false
                                 }
-                            
                                 if(this.$refs.jd_xx&&this.$refs.jd_xx&&this.$refs.jd_xx.validate){
                                     if(!this.$refs.jd_xx.validate()){
                                         this.$message.error('请将信息填写完整')
                                         return false
                                     }
                                 }
-
                                 if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
                                     this.$message.error('非单独所有时，买方至少应有两个人')
                                     return false
                                 }
                                 
-                                //为添加的将登个人添加将登权利  
+                                //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
                                         if(!analyzeIDCard(item.zjhm)){
@@ -552,8 +558,6 @@ export default {
                                         })
                                     }
                                 })
-                              
-                               
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
                                     this.$loading.show()
@@ -775,7 +779,7 @@ export default {
                                 str: `线下签`,color: '#1976d2',
                                 fn:async ()=>{
                                     
-                                    this.$confirm('使用线下签将删除电子签字数据,且无法回退到线上签署模式,是否采用线下签署',[
+                                    this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
@@ -804,7 +808,8 @@ export default {
                                 fn:async ()=>{
                                     let fileValidate = true
                                     this.fileList.forEach(item=>{
-                                        if(item.uploadList.length<1){
+                                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'){
+                                            console.log(item)
                                             fileValidate = false
                                         }
                                     })
@@ -893,8 +898,17 @@ export default {
                     }
                     if(this.QianZiZhuangTai.status==0&&!this.faceStatus&&this.status=='5'){
                         this.btnType.btns = [
-                            { str:'不同意',color: '#1976d2',fn:()=>{
-                                this.statusChange('reduce')
+                            { str:'不同意',color: '#1976d2',fn:async ()=>{
+                                this.$loading.show()
+                                await this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', optType: 'clearAll' })
+                                this.modulesData.faceStatus = {} 
+                                await this.$api.saveData(this.modulesData)
+                                this.BeginnewQianZiMMZJJG(async ()=>{
+                                   this.$confirm('回退成功!',[{text:'知道了',onPress:async ()=>{
+                                        await this.$bit.router.replace('/list_history');
+                                    }}])
+                                })
+                               
                             }},
                             { str:'同意',color: '#1976d2',fn:()=>{
                                 this.$loading.show();
@@ -1337,6 +1351,7 @@ export default {
             
 
         },
+       
     }
 }
 </script>
