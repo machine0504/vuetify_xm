@@ -330,18 +330,26 @@ export default {
 			let url = '';
 			let getListData = {};
 			if(this.$route.query.ywxh){
-				url = '/getZhListByLoginUser';
+				url = '/businesslpb/getLpbZh1';
 				getListData={...this.searchData,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}}
 			}else if(this.paramData){
 				url = '/getZhListByJsxmxh';
 				getListData={...this.paramData,jsxmxh:this.paramData.xmData.xh ,ywxh: this.ywxh,...this.tablePageData,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc}}
 			}
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
-				if(this.tablePageData.currPageNo==1){
-					this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+				if(res.zh1){
+					if(this.tablePageData.currPageNo==1){
+						this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					}else{
+						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					}
 				}else{
-					this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-				}
+					if(this.tablePageData.currPageNo==1){
+						this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					}else{
+						this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					}
+				}	
 				this.listLoad = false;
 				this.isLoad = false;
 				console.log(51,this.listData)
