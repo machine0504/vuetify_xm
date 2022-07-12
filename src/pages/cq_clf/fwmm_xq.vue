@@ -475,7 +475,8 @@ export default {
                                 })
                             }
                         })
-                        this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',
+                        
+                        this.btnType.btns.push({str: this.sfdlr?`线下签`:'开始电子签名',color: '#1976d2',
                             fn:async ()=>{
                                 if(this.modulesData.hd.zxyy==''||this.modulesData.hd.zxyy==undefined||this.modulesData.hd.zxyy==null){
                                     this.$message.error('请先填写注销原因')
@@ -487,12 +488,15 @@ export default {
                                     return false
                                 }
                                 this.$loading.show()
+                                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:5})
                                 this.$api.saveData(this.modulesData).then(async res=>{
                                     this.$loading.show()
-                                    this.BeginnewQianZi(()=>{
+                                    //代理人模式不开启电子签名签章
+                                    if(!this.sfdlr){
+                                        this.BeginnewQianZi(()=>{this.btnTypeFn()})
+                                    }else{
                                         this.btnTypeFn()
-                                    })
-                                    
+                                    }
                                 })
                             }
                         })
@@ -903,6 +907,9 @@ export default {
                                 await this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', optType: 'clearAll' })
                                 this.modulesData.faceStatus = {} 
                                 await this.$api.saveData(this.modulesData)
+                                if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+                                    await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:4})
+                                }
                                 this.BeginnewQianZiMMZJJG(async ()=>{
                                    this.$confirm('回退成功!',[{text:'知道了',onPress:async ()=>{
                                         await this.$bit.router.replace('/list_history');

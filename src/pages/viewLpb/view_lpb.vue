@@ -87,8 +87,9 @@
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
 					<td :colspan="headers.length" class="py-3 px-5">
-						<lpb  type="read_history" :data="item.lpb" :hei="+resultRefH - 350" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
-						<lpb2 v-if="false" type="read_history" :data="item.lpb" :hei="+resultRefH - 350" :wid="resultRefW-40" :tipzd="tipzd"></lpb2>
+						<span>打印数据</span>
+						<lpb type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
+						<lpb2 v-if="false" type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb2>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->

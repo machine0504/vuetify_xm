@@ -16,16 +16,16 @@
 			/>
 			<ve-table 
 				class="bit-lpb2-table-content"
-				:style="{width:wid+'px',height:hei-500+'px','word-break':'break-all'}"
-				:max-height="hei - 500"
+				:style="{width:wid+'px','word-break':'break-all'}"
+				:max-height="+hei - 40"
 				:scroll-width="wid -40"
 				:border-around="true"
 				:border-x="true"
 				:border-y="true"
-				:fixed-header="false"
+				:fixed-header="true"
 				:row-style-option="rowStyleOption"
 				:columns="contentHeaders" 
-				:table-data="tableData[dyIndex]"
+				:table-data="tableData[dyIndex].c"
 				rowKeyFieldName="rowKey"
 			/>
 		</div>
@@ -51,8 +51,7 @@ export default {
 		},
 	},
 	async mounted(){
-		console.log(this.data)
-		this.initFn();
+		await this.initFn();
 	},
 	data() {
 		return {
@@ -66,7 +65,18 @@ export default {
 			},
 			headerHeaders:[
 				{ field: "lc", key: "lcheader", title: "楼层", align: "center",fixed: "left",width:100,class:"ss"},
-				{ field: "dy", key: "dyheader", title: "单元", align: "center" },
+				{ 
+					field: "dy", key: "dyheader", title: "单元", align: "center",
+					renderHeaderCell:({ column }, h)=>{
+						return(
+							<div>
+								<span>L</span>
+								<span>单元</span>
+								<span>R</span>
+							</div>
+						)
+					}
+				},
 			],
 			contentHeaders:[
 				{ field: "qsc", key: "lccontent", title: "楼层", align: "center",fixed: "left",width:100},
@@ -76,28 +86,59 @@ export default {
 	},
 	methods: {
 		//初始化
-		initFn(){
+		async initFn(){
 			console.log(this.data)
-			let lsobj = {};
-			for (let c of this.data.dy[0].c) {
+			await this.$loading.show();
+			for (let dy of this.data.dy) {
+				let dyObj = {c:[]};
+				dyObj.cHMaxNo = dy.cHMaxNo;
+				dyObj.dy = dy.dy;
+				dyObj.sfyx = dy.sfyx;
+				for (let c of dy.c) {
+					let cObj = {};
+					cObj.dy = c.dy;
+					cObj.qsc = c.qsc;
+					cObj.zhzhc = c.zhzhc;
+					cObj.sfyx = c.sfyx;
+					c.h.forEach((val,index)=>{
+						cObj[`fh${index}`] = val;
+					})
+					let syNum = dy.cHMaxNo - c.h.length;
+					for(let i =0;i<syNum;i++){
+						cObj[`fh${c.h.length+i}`] = {fh:''};
+					}
+					dyObj.c.push(cObj);
+				}
 				
+				this.tableData.push(dyObj);
 			}
-			for(let i = 0;i<this.data.dy[0].cHMaxNo;i++){
+			for(let i =0;i<this.tableData[this.dyIndex].cHMaxNo;i++){
 				this.contentHeaders.push(
 					{
-						field: "fh"+i, 
-						key: "fh"+i, 
-						title: "fh"+i, 
-						align: "center",
-						width:150
+						field: "fh"+i, key: "fh"+i, title: "房号"+i, align: "center",width:150,
+						renderBodyCell:({ row, column, rowIndex },h)=>{
+							if(row[column.field].fh){
+								return(
+									<span class="fh-span">
+										<span class="fh">{row[column.field].fh}</span>
+										<span>{row[column.field].jzmj}<span class="dw">㎡</span></span>	
+										<span>{row[column.field].jzmj}<span class="dw">元/㎡</span></span>	
+										<span>{row[column.field].ghyt}</span>
+										
+									</span>
+								)
+							}else{
+								return(
+									<span></span>
+								)
+							}	
+						}
 					}
 				)
-				lsobj["fh"+i] = "fh"+i;
 			}
-			this.tableData.push(lsobj);
-			
+			await this.$loading.hide();
 			this.show = true;
-			
+			console.log(this.tableData)
 		}
 	}	
 };

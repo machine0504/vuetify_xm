@@ -832,6 +832,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 /* easytable */
 .bit-lpb2-table-header.ve-table .ve-table-container table.ve-table-content thead.ve-table-header tr.ve-table-header-tr th.ve-table-header-th{
 	font-size: 16px;
+	cursor: pointer;
 }
 .bit-lpb2-table-header.ve-table{
 	margin-bottom: -2px !important;
@@ -843,11 +844,31 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 .bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content thead.ve-table-header{
 	display: none !important;
 }
-.bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content tbody.ve-table-body tr.ve-table-body-tr td{
-	cursor: pointer;
-}
 .bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content td.ve-table-body-td.ve-table-fixed-left.ve-table-last-left-fixed-column{
 	width: 100px !important;
 	min-width: 100px !important;
 	max-width: 100px !important;
+	font-size: 16px;
+	cursor: pointer;
+}
+.bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content tbody.ve-table-body tr.ve-table-body-tr td{
+	padding: 0 !important;
+}
+.bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content tbody.ve-table-body tr.ve-table-body-tr td .fh-span{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	line-height: 20px;
+	padding: 10px;
+	cursor: pointer;
+}
+.bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content tbody.ve-table-body tr.ve-table-body-tr td .fh-span .fh{
+	font-size: 15px;
+	line-height: 21px;
+}
+
+.bit-lpb2-table-content.ve-table .ve-table-container table.ve-table-content tbody.ve-table-body tr.ve-table-body-tr td .fh-span .dw{
+	font-size: 14px;
+	color: #f0ad4e;
 }
