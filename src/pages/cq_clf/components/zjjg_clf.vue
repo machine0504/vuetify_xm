@@ -726,6 +726,9 @@ export default {
 			if(this.versionType.indexOf('北海')>=0){
 				pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5088&id=52120&ywbh=${this.datainfo.zjjg.zjjgywbh}`
 			}
+			if(this.versionType.indexOf('盐城')>=0){
+				pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=6676&id=52183&ywbh=${this.datainfo.zjjg.zjjgywbh}`
+			}
 			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
 			console.log(allUrl)
 			this.$router.push(allUrl) 
