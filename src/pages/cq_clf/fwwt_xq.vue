@@ -483,7 +483,7 @@ export default {
                 else if(!this.acceptObj||this.acceptObj.yjnr=='0'){
                     if(this.grInfo.dqdwlb=='有房家庭'){
                         //不同意存在于任何阶段
-                        if(!this.needscan||this.QianZiZhuangTai.status=='0'||this.QianZiZhuangTai.status=='1'){
+                        if(this.QianZiZhuangTai.status!='2'){
                             this.btnType.btns.push(
                                 {
                                     str: '不同意',
@@ -501,8 +501,72 @@ export default {
                                 }
                             )
                         }
-                        //下面是重庆需要电子签名签章 且需要人脸识别成功的模式
-                        if(this.needscan&&!this.sfdlr&&this.rlrz){
+                        //直接同意就办结
+                        if(!this.needscan){
+                            this.btnType.btns.push(
+                                {
+                                    str: '同意并提交',
+                                    color: '#1976d2',
+                                    fn: async () =>{
+                                        //判断是否需要电子签名签字
+                                        this.$loading.show()
+                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(res=>{
+                                            this.$loading.show()
+                                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
+                                            this.$message.success('提交业务成功')
+                                            this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+                                        })
+                                    }
+                                }
+                            )
+                            
+                            this.isLoad = false;
+                            this.initerweima()
+                            this.$loading.hide()
+                            return false
+                        }
+                        //代理人模式 
+                        if(this.sfdlr){
+                            this.btnType.btns.push(
+                                {
+                                    str: '同意',
+                                    color: '#1976d2',
+                                    fn: async () =>{
+                                        this.$loading.show()
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'3'})
+                                        this.isLoad = true
+                                        this.init()
+                                    }
+                                }
+                            )
+                        }
+                        //人脸识别失败的模式
+                        if(!this.rlrz){
+                            this.btnType.btns.push(
+                                {
+                                    str: '同意,线下签',
+                                    color: '#1976d2',
+                                    fn: async () =>{
+                                        this.$loading.show()
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'3'})
+                                        this.isLoad = true
+                                        this.init()
+                                    }
+                                }
+                            )
+                            this.btnType.btns.push(
+                                {
+                                    str: '前往电子签字',
+                                    color: '#1976d2',
+                                    fn: async () =>{
+                                        this.$loading.show()
+                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+                                    }
+                                }
+                            )
+                        }
+                        //常规电子签名签章流程
+                        if(!this.sfdlr&&this.rlrz){
                             if(this.QianZiZhuangTai.status=='0'){
                                 this.btnType.btns.push({str: `开始电子签字`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
@@ -530,64 +594,6 @@ export default {
                                     this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }})
                             }
-                        }
-                        //代理人模式 或者人脸识别失败的模式
-                        if(this.needscan&&this.sfdlr){
-                            this.btnType.btns.push(
-                                {
-                                    str: '同意',
-                                    color: '#1976d2',
-                                    fn: async () =>{
-                                        this.$loading.show()
-                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'3'})
-                                        this.isLoad = true
-                                        this.init()
-                                    }
-                                }
-                            )
-                        }
-                        if(this.needscan&&!this.rlrz){
-                            this.btnType.btns.push(
-                                {
-                                    str: '同意,线下签',
-                                    color: '#1976d2',
-                                    fn: async () =>{
-                                        this.$loading.show()
-                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'3'})
-                                        this.isLoad = true
-                                        this.init()
-                                    }
-                                }
-                            )
-                            this.btnType.btns.push(
-                                {
-                                    str: '前往电子签字',
-                                    color: '#1976d2',
-                                    fn: async () =>{
-                                        this.$loading.show()
-                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
-                                    }
-                                }
-                            )
-                        }
-                        //不需要电子签名的模式
-                        if(!this.needscan){
-                            this.btnType.btns.push(
-                                {
-                                    str: '同意并提交',
-                                    color: '#1976d2',
-                                    fn: async () =>{
-                                        //判断是否需要电子签名签字
-                                        this.$loading.show()
-                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(res=>{
-                                            this.$loading.show()
-                                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
-                                            this.$message.success('提交业务成功')
-                                            this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
-                                        })
-                                    }
-                                }
-                            )
                         }
                     }
                     if(this.grInfo.dqdwlb=='经纪企业'){
