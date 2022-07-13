@@ -191,7 +191,7 @@
 			    </v-tab>
                 <v-tab-item value="xiangguan" key="xiangguan'">
                     <div style='padding-top:10px'><v-btn @click='xiangguanshow=true'>相关文件拖曳预览</v-btn></div>
-                    <up-load :ywbh="ywbh"  :uploadAble="!canEdit" :zjlbData="xiangguanfujian">
+                    <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="xiangguanfujian">
                         <span class='titlestring' slot='title'>
                             以下资料为企业前期申报业务时上传的附件，供审核人员查询，不需审核。
                         </span>
