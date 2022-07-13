@@ -467,6 +467,7 @@ export default {
                 //业务发起人的按钮
                 if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
                     if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.QianZiZhuangTai.status==0){
+                        this.infoCanEdit = true
                         this.btnType.btns.push({str: `保存`,color: '#1976d2',
                             fn:()=>{
                                 this.$loading.show()
@@ -1295,7 +1296,7 @@ export default {
                 }
             }
         },
-        //同意二维码
+        //签字二维码
         showScanFn(){
             let shareConfig={
                 config1: `扫码确认买卖业务信息:`,
@@ -1306,7 +1307,7 @@ export default {
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
-        //签字二维码
+        //同意二维码
         showAcceptFn(){
             let shareConfig={
                 config1: `扫码确认买卖业务信息:`,

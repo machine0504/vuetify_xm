@@ -627,17 +627,20 @@ export default {
                             }
                         } 
                         if(this.needscan&&!this.sfdlr&&this.rlrz){
-                            this.btnType.btns.push({str: `邀请卖方电子签字`,color: '#1976d2',fn:async()=>{
-                                    let shareConfig={
-                                        config1: `扫码前往确认信息:`,
-                                        config2: '有待签署的文件',
-                                        config11: '业务编号:',
-                                        config22: this.ywbh,
-                                        config3: `请您确认签字信息是否无误`,
-                                        buttonControl:'房源委托'
-                                    }
-                                    this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
-                            }})
+                            if(this.QianZiZhuangTai.status!='2'){
+                                this.btnType.btns.push({str: `邀请卖方电子签字`,color: '#1976d2',fn:async()=>{
+                                        let shareConfig={
+                                            config1: `扫码前往确认信息:`,
+                                            config2: '有待签署的文件',
+                                            config11: '业务编号:',
+                                            config22: this.ywbh,
+                                            config3: `请您确认签字信息是否无误`,
+                                            buttonControl:'房源委托'
+                                        }
+                                        this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                                }})
+                            }
+                            
                         }
                         if(this.sfdlr||!this.rlrz){
                             this.btnType.btns.push({str: `线下签`,color: '#808080',fn:async()=>{

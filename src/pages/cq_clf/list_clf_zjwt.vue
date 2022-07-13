@@ -141,7 +141,10 @@
                          item.fyfb2='否'
                     }
                     if(item.ywqzzt){
-                        if(item)
+                        if(item.ywqzzt.qszt!=null&&item.ywqzzt.qszt!=undefined&item.ywqzzt.qszt==false){
+                             item.hdmc2 = '签署失败' 
+                            return false
+                        }
                         if(item.ywqzzt.JF&&item.ywqzzt.JF.qswc==1&&item.ywqzzt.YF&&item.ywqzzt.YF.qswc==1){
                             item.hdmc2 = '双方签署完成' 
                             return false
@@ -157,9 +160,7 @@
                     }
                     
                     
-                 
-                    
-                   
+
                 })
              
 			}
@@ -423,12 +424,6 @@
 					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:80033}})
 				})
             },
-		
-      
-		
-
-   
-      
     }
 }
 </script>
