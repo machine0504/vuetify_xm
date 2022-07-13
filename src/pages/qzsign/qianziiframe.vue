@@ -175,6 +175,7 @@ export default {
 			this.$router.replace('/index')
 		},
 		async init(){
+			
 			let isshow = false
 			this.ywData =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
             let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype})
@@ -247,17 +248,20 @@ export default {
 					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
 					
-					if(this.ywData.hd.hdmc=='申请'){
-						await this.$http.get('/dsj-dzyq-sealBindSign',{ywbh:this.$route.query.ywbh})
-					}
-						//资金监管自动盖章
+					
+				    //资金监管自动盖章
 					this.$loading.show()
 					if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
-						await this.$http.post('/dsj-dzyq-sealBindSign?ywbh='+this.$route.query.ywbh)
+						await this.qianzhang(this.$route.query.ywbh)
 					}
 					if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
 						if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
-							await this.$http.post('/dsj-dzyq-sealBindSign?ywbh='+this.ywData.zjjg.zjjgywbh)
+							await this.qianzhang(this.ywData.zjjg.zjjgywbh)
+						}
+					}
+					if(this.ywData.hd.sjywmc.indexOf('注销')>=0){
+						if(this.ywData.zjjg&&this.ywData.zjjg.zjjgZxYwbh){
+							await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 						}
 					}
 					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(res=>{
@@ -351,11 +355,16 @@ export default {
 						}
 						//资金监管自动盖章
 						if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
-							await this.$http.post('/dsj-dzyq-sealBindSign?ywbh='+this.$route.query.ywbh)
+							await this.qianzhang(this.$route.query.ywbh)
 						}
 						if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
 							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
-								await this.$http.post('/dsj-dzyq-sealBindSign?ywbh='+this.ywData.zjjg.zjjgywbh)
+								await this.qianzhang(this.ywData.zjjg.zjjgywbh)
+							}
+						}
+						if(this.ywData.hd.sjywmc.indexOf('注销')>=0){
+							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgZxYwbh){
+								await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 							}
 						}
 						this.$loading.hide()
@@ -368,6 +377,14 @@ export default {
 			}else{
 				this.isLoad = false
 			}
+		},
+		//自动盖章方法
+		qianzhang(ywbh){
+			return new Promise(reslove=>{
+				this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign',{ywbh:ywbh}).then(res=>{
+					reslove()
+				})
+			})
 		},
     }
 }
