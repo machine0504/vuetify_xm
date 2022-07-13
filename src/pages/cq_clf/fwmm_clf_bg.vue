@@ -132,7 +132,7 @@
                     <span>附件</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_fujian" key="tab_fujian">
-                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&ywdy.hddy.sjywmc.indexOf('注销')>=0"  :sfzupload='false' :zjlbData="fileList"></up-load>
+                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&upload"  :sfzupload='false' :zjlbData="fileList"></up-load>
                 </v-tab-item>
             </v-tabs>
         </div>
@@ -188,6 +188,7 @@ export default {
             faceStatus:true,
             showsubmit:true,
             loginUser:false,
+            upload:false,
          
         }
     },
@@ -223,11 +224,13 @@ export default {
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 if(this.showsubmit){
                     this.fileList = res.total
+                    this.upload = true
                 }else{
                     this.fileList = res.total.filter(file=>{
                         return file.wjmc!='现场照' && file.wjmc!='签字页' && file.wjmc!='身份证'
                     })
                 }
+                this.fileSort()
             })
         },
         //获取业务信息
@@ -318,8 +321,7 @@ export default {
             this.loginUser = false
             return new Promise(reslove=>{
                 this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res=>{
-                    let confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
-                    confirmData.items.forEach(gr=>{
+                    res.items.forEach(gr=>{
                         if(gr.qllb=='所有权'){
                             if(gr.grqch==this.grInfo.grqch&&gr.zjhm==this.grInfo.zjhm){
                                 if(gr.qlrsfty=='同意'){
@@ -550,6 +552,22 @@ export default {
                 config3: `请您确认签字信息是否无误`
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+        },
+        fileSort(){
+            let qitafile = {}
+            this.fileList.forEach(file=>{
+                if(file.wjmc=='其它'){
+                    qitafile = JSON.parse(JSON.stringify(file)) 
+                }
+            })
+            this.fileList =this.fileList.filter(file=>{
+                return file.wjmc!='其它'
+            })
+            if(qitafile.wjmc=='其它'){
+                this.fileList.push(qitafile)
+            }
+            
+
         },
     },
 }
