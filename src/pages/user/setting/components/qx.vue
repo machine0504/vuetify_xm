@@ -180,7 +180,7 @@ export default {
     };
   },
   async created() {
-        this.items_dwlx.forEach((v) => {
+    this.items_dwlx.forEach((v) => {
       if (
         v.dickey.indexOf("有房单位") !== -1 ||
         v.dickey.indexOf("有房家庭") !== -1
@@ -309,7 +309,7 @@ export default {
           delete value.hdmc;
           value.children.forEach((val) => {
             val.id = val.ywdyxh;
-            val.name = val.hdmc;
+            val.name = val.hdmc+"|"+val.ywdyxh;
             delete val.ywdyxh;
             delete val.hdmc;
           });
@@ -352,7 +352,7 @@ export default {
           delete value.hdmc;
           value.children.forEach((val) => {
             val.id = val.ywdyxh;
-            val.name = val.hdmc;
+            val.name = val.hdmc+"|"+val.ywdyxh;
             delete val.ywdyxh;
             delete val.hdmc;
           });
