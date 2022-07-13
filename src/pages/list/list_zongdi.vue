@@ -184,7 +184,7 @@ export default {
             }
             this.$loading.show()
             //检测系统是否存在相同的宗地和用地规划许可证号码
-            let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000&permitNum=')
+            let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000')
             if(!newIsFalse){
                 this.$message.error('系统中存在相同的宗地号码')
                 this.$loading.hide()()
@@ -303,7 +303,7 @@ export default {
             // }
             this.$loading.show()
             
-            let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000&permitNum')
+            let newIsFalse =  await this.$http.get('/v2/business/validate/permitNumAndZddjdydm?zddjdydm='+this.zongdidaima+'F00000000')
             if(!newIsFalse){
                 this.$message.error('系统中存在相同的宗地号码')
                 this.$loading.hide()()

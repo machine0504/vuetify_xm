@@ -156,7 +156,7 @@
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('重庆')>=0"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -165,7 +165,7 @@
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="sellerRulers"
 											:loading='!loading_seller'
-											readonly
+											
 											color="success"
 										></bit-input>
 									</v-col>
@@ -213,7 +213,7 @@
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('buy')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('重庆')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -223,7 +223,7 @@
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
 											color="success"
-											readonly
+											
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 										>
 										</bit-input>
@@ -721,7 +721,14 @@ export default {
 		},
 		//04.19增加资金监管协议预览
 		printHt(){
+			
 			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52171&ywbh=${this.datainfo.zjjg.zjjgywbh}`
+			if(this.versionType.indexOf('北海')>=0){
+				pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5088&id=52120&ywbh=${this.datainfo.zjjg.zjjgywbh}`
+			}
+			if(this.versionType.indexOf('盐城')>=0){
+				pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=6676&id=52183&ywbh=${this.datainfo.zjjg.zjjgywbh}`
+			}
 			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
 			console.log(allUrl)
 			this.$router.push(allUrl) 

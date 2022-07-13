@@ -64,6 +64,8 @@ export default {
   },
   created() {
       this.$emit('dqbotval',2)
+      //给app.vue传递值表示是新版界面 
+      this.$emit('newpage',true)
       if(this.$bit.deviceType == 'PC'){
           this.topImg=require('../../assets/cq/user_page_bg_pc.svg')
       }

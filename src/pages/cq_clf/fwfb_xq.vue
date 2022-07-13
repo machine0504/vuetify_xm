@@ -335,12 +335,9 @@ export default {
                                                 this.$loading.show()
                                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                                     if(this.versionType.indexOf('重庆')>=0){
-                                                        let ywxh = '80034'
-                                                        if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
-                                                            ywxh = '80045'
-                                                        }
+                                                        let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''})
                                                         this.$loading.show()
-                                                        this.$api.submitData({ hdxh:ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
+                                                        this.$api.submitData({ hdxh:yw.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
                                                             this.$loading.hide();
                                                             this.$message.success("成功!");
                                                             this.$bit.router.replace("/index");

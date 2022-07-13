@@ -141,7 +141,10 @@
                          item.fyfb2='否'
                     }
                     if(item.ywqzzt){
-                        if(item)
+                        if(item.ywqzzt.qszt!=null&&item.ywqzzt.qszt!=undefined&item.ywqzzt.qszt==false){
+                             item.hdmc2 = '签署失败' 
+                            return false
+                        }
                         if(item.ywqzzt.JF&&item.ywqzzt.JF.qswc==1&&item.ywqzzt.YF&&item.ywqzzt.YF.qswc==1){
                             item.hdmc2 = '双方签署完成' 
                             return false
@@ -157,9 +160,7 @@
                     }
                     
                     
-                 
-                    
-                   
+
                 })
              
 			}
@@ -288,6 +289,13 @@
                 }else if(weituo.hd.ywxlxh==80012){
                   data.hd.ywxlxh = 801010
                 }
+
+                if(weituo.hd.ywxlxh==80081){
+                 //按时间
+                 data.hd.ywxlxh = 801007
+                }else if(weituo.hd.ywxlxh==80082){
+                  data.hd.ywxlxh = 801010
+                }
               
 				data.ssywbh = item.ywbh
 				data.jd_gr  =  weituo.jd_gr
@@ -318,6 +326,13 @@
                  //按时间
                  data.hd.ywxlxh = 80081
                 }else if(weituo.hd.ywxlxh==80012){
+                  data.hd.ywxlxh = 80082
+                }
+
+                if(weituo.hd.ywxlxh==80081){
+                 //按时间
+                 data.hd.ywxlxh = 80081
+                }else if(weituo.hd.ywxlxh==80082){
                   data.hd.ywxlxh = 80082
                 }
 				data.ssywbh = item.ywbh
@@ -423,12 +438,6 @@
 					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:80033}})
 				})
             },
-		
-      
-		
-
-   
-      
     }
 }
 </script>

@@ -17,7 +17,7 @@
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												auto-grow
 												label="收件人姓名"
-												:disabled="!canEdit()"
+												:disabled="true"
 												v-model="kdxx.grqch"
 											></bit-input>
 										</v-col>
@@ -27,13 +27,13 @@
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												auto-grow
 												label="收件人电话"
-												:disabled="!canEdit()"
+												:disabled="true"
 												v-model="kdxx.yddhhm"
 											></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
-												:disabled="!canEdit()"
+												:disabled="true"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												label="所在省"
@@ -46,7 +46,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
-												:disabled="!canEdit()"
+												:disabled="true"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												label="所在市"
@@ -59,7 +59,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select v-if="areaData.length>0"
-												:disabled="!canEdit()"
+												:disabled="true"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												label="所在区县"
@@ -78,7 +78,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
-												:disabled="!canEdit()"
+												:disabled="true"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												auto-grow
@@ -88,7 +88,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
-												:disabled="!canEdit()"
+												:disabled="true"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												auto-grow

@@ -901,7 +901,7 @@ export default {
               if(this.versionType.indexOf('重庆')>=0){
                   this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
               }else{
-                  this.$router.push({path:'/detail_clf',query:{ywbh:res,ywxh:16316}})
+                  this.$router.push({path:'/detail_staff',query:{ywbh:res,ywxh:16316}})
               }
               
           })
