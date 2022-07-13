@@ -329,11 +329,13 @@ export default {
                 this.showimgOrPDF = str
                 this.showImgObj = item
                 if(str=='pdf'){
+                    let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
                     this.numPages = []
                     this.showpdf = false
                     this.showpdfwidth = 560
                     let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-                    let pdfUrl =window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+                    let pdfUrl = `${window.baseConfig.baseUrl}/file/download?id=${item.wjxh}&token=${token}`
+                    console.log(pdfUrl)
                     this.pdfurltest = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl)
                     // axios.get( window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`, {
                     //     responseType: 'arraybuffer'

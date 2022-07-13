@@ -190,7 +190,7 @@
 
            
             <div v-if='sfdlr||!this.rlrz'>
-                <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'"  :sfzupload='false' :zjlbData="fileList"></up-load>
+                <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'" :xczupload ='false'  :sfzupload='false' :zjlbData="fileList"></up-load>
             </div>
         </div>
         
@@ -250,7 +250,7 @@ export default {
         let reg = new RegExp('测试','g')
         let chengshi = this.versionType.replace(reg,'') 
         this.showstr = `${chengshi}市房屋买卖合同签订之日止`
-        this.getFileList()
+      
         this.getYcInfo()
         //获取回显信息
 	    await this.initYw()
@@ -335,6 +335,7 @@ export default {
                 await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:0})
                 this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
             }
+            this.getFileList()
             if(this.ywdy.hddy.hdwzh == '首活动'&&this.needscan){
                 this.QianZiQianZhang(()=>{
                     this.btnTypeFn()
@@ -403,9 +404,13 @@ export default {
         //获取附件
         getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
-                this.fileList = res.total.filter(item=>{
-                    return item.wjmc!='现场照'
-                })
+                if(this.acceptObj.yjnr=='3'&&this.grInfo.dqdwlb=='经纪企业'){
+                    this.fileList = res.total
+                }else{
+                    this.fileList = res.total.filter(file=>{
+                        return file.wjmc!='现场照' && file.wjmc!='签字页' && file.wjmc!='身份证'
+                    })
+                }
             })
         },
         //合同维护
@@ -659,7 +664,7 @@ export default {
                                 fn: async () =>{
                                     let validate = true
                                     this.fileList.forEach(item=>{
-                                        if(item.wjmc=='委托协议'&&item.uploadList.length<1){
+                                        if(item.wjmc!='电子文档'&&item.uploadList.length<1){
                                             validate = false
                                         }
                                     })

@@ -3054,16 +3054,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		}
 	}
     //北海期房资金是否足额到账
-	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
+	if ( window.baseConfig.versionType.indexOf( '北海' ) != -1 ) {
 		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 ) {
-			try{
-				await Vue.prototype.get('/validate/validate/is/credited?ywbh='+ywbh)
-			}catch(e){
-				return false
-			}
+			await Vue.prototype.$http.get('/validate/validate/is/credited?ywbh='+ywbh)
 		}
 	}
-	
 	return new Promise( ( resolve, reject ) => {
 		sfczValidateFn( modulesData, hddy, async ( ) => {
 			//20210623提交前查询子账户  存量房
