@@ -503,14 +503,16 @@ export default {
 			await this.$loading.show();
 			this.isLoad = true;
 			this.listLoad = true;
-			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-				this.searchData.grqch = this.grInfo.grqch;
-				this.searchData.zjhm = this.grInfo.zjhm;
-				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-			}else{
-				this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+			if(this.grInfo){
+				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					this.searchData.grqch = this.grInfo.grqch;
+					this.searchData.zjhm = this.grInfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+				}else{
+					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+				}
 			}
 			let size = Math.ceil(window.innerHeight / 50) + 2;
 			console.log('pagesize', size);
