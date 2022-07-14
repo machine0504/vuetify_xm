@@ -331,7 +331,7 @@ export default {
 				}
 		},
 		faceFn(){
-			if(this.$bit.deviceType=='PC'&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
+			if(this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源委托')>=0)){
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{
@@ -352,9 +352,9 @@ export default {
 							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
 						}
 						//资金监管自动盖章
-						if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
-							await this.qianzhang(this.$route.query.ywbh)
-						}
+						// if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
+						// 	await this.qianzhang(this.$route.query.ywbh)
+						// }
 						if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
 							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
 								await this.qianzhang(this.ywData.zjjg.zjjgywbh)
