@@ -61,7 +61,7 @@ export default {
       this.listData = [];
       if (this.versionType.indexOf('盐城') != -1) {
         this.isShow = this.grInfo.dqdwlb.indexOf('法院') != -1 || this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1 || this.grInfo.dqdwlb.indexOf('教育') != -1
-      } else if (this.versionType.indexOf('延安') != -1) {
+      }else {
         this.isShow = this.grInfo.dqdwlb.indexOf('有房家庭') != -1 || this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1
       }
       if (this.isShow) {
