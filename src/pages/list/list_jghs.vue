@@ -233,7 +233,9 @@ export default {
 				this.expanded.splice(index,index>-1?1:0);
             }else{
                 this.expanded = []
-                this.expanded.push(item);
+                setTimeout(()=>{
+                	this.expanded.push(item)
+                },0);
             }
         },
         checkitem(item,index){

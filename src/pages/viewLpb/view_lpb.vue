@@ -86,10 +86,10 @@
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
-					<td :colspan="headers.length" class="py-3 px-5">
-						<span>打印数据</span>
-						<lpb type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
-						<lpb2 v-if="false" type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb2>
+					<td :colspan="headers.length" class="py-3 px-3">
+						<span @click="ss(item.lpb)">打印数据</span>
+						<lpb  type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
+						<lpb2 v-if="false" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-24" :tipzd="tipzd"></lpb2>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -439,6 +439,9 @@ export default {
 		}
 	},
 	methods: {
+		ss(item){
+			console.log(item)
+		},
 		//上拉加载
 		async pullLoadingFn(){
 			if(!this.listLoad){
@@ -545,14 +548,18 @@ export default {
 		async switchExpandFn(item){
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
 			if(item.lpb){
-				if(index!=-1){
+				if(index != -1){
 					this.expanded.splice(index,index>-1?1:0);
 				}else{
 					if(this.singleExpand){
 						this.expanded = [];
-						this.expanded.push(item);
+						setTimeout(()=>{
+							this.expanded.push(item)
+						},0)
 					}else{
-						this.expanded.push(item)
+						setTimeout(()=>{
+							this.expanded.push(item)
+						},0)
 					}	
 				}
 			}else{
@@ -565,9 +572,13 @@ export default {
 						}else{
 							if(this.singleExpand){
 								this.expanded = [];
-								this.expanded.push(item);
+								setTimeout(()=>{
+									this.expanded.push(item)
+								},0)
 							}else{
-								this.expanded.push(item)
+								setTimeout(()=>{
+									this.expanded.push(item)
+								},0)
 							}	
 						}
 						await this.$loading.hide();

@@ -62,7 +62,8 @@ export default {
 	},
 	data() {
 		return {
-			selectVal:''
+			selectVal:'',
+			selectArr:[],
 		};
 	},
 	created() {
@@ -100,6 +101,8 @@ export default {
 					}else{
 						this.selectVal.splice(this.selectVal.indexOf(item[this.itemValue]),1);
 					}
+					this.$emit('input',this.selectVal);
+					this.$emit('change',this.selectVal);
 				}	
 			}	
 		}
@@ -125,7 +128,7 @@ export default {
 		.checkbox-span{
 			font-size: 16px;
 			display: inline-block;
-			padding-bottom: 3px;
+			padding-bottom: 1px;
 			box-sizing: border-box;
 			padding-left: 1px;
 		}
