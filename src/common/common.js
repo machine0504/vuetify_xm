@@ -4353,7 +4353,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 if(inputConfig === void 0){
 			 inputConfig = [{text:'合同号',value:'jyywzmhm',type:'input'}]
 		 }
-		 let dqArr = ['延安','马鞍山'];
+		 let dqArr = ['延安','马鞍山','连云港'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){
 			 
