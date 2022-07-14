@@ -312,10 +312,14 @@ export default {
 						})
 					}
 					this.expanded = [];
-					this.expanded.push(item);
+					setTimeout(()=>{
+						this.expanded.push(item)
+					},0)
 					this.selectYWBH = item.ywbh;
 				}else{
-					this.expanded.push(item);
+					setTimeout(()=>{
+						this.expanded.push(item)
+					},0)
 					this.selectYWBH = item.ywbh;
 				}	
 			}
