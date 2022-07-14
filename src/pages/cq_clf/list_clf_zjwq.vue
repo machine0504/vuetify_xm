@@ -82,7 +82,7 @@
                     </v-row>
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
-                <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn>
+                <!-- <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn> -->
                 <v-btn @click="clfmmShenQing(item)" v-if="zt==0&&ywxh=='15991'"     color="primary" >全款合同网签</v-btn>
                 <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"    color="primary" >按揭合同网签</v-btn>
                 

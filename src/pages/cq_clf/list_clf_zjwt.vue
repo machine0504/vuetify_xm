@@ -289,6 +289,13 @@
                 }else if(weituo.hd.ywxlxh==80012){
                   data.hd.ywxlxh = 801010
                 }
+
+                if(weituo.hd.ywxlxh==80081){
+                 //按时间
+                 data.hd.ywxlxh = 801007
+                }else if(weituo.hd.ywxlxh==80082){
+                  data.hd.ywxlxh = 801010
+                }
               
 				data.ssywbh = item.ywbh
 				data.jd_gr  =  weituo.jd_gr
@@ -319,6 +326,13 @@
                  //按时间
                  data.hd.ywxlxh = 80081
                 }else if(weituo.hd.ywxlxh==80012){
+                  data.hd.ywxlxh = 80082
+                }
+
+                if(weituo.hd.ywxlxh==80081){
+                 //按时间
+                 data.hd.ywxlxh = 80081
+                }else if(weituo.hd.ywxlxh==80082){
                   data.hd.ywxlxh = 80082
                 }
 				data.ssywbh = item.ywbh

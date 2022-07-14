@@ -732,6 +732,12 @@ export default {
                                     {text:'确定',onPress:async ()=>{
                                         this.$loading.show()
                                         await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgywbh})
+                                        }
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgZxYwbh){
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgZxYwbh})
+                                        }
                                         this.QianZiZhuangTai  = {
                                             status : 0
                                         }
@@ -792,6 +798,12 @@ export default {
                                                 await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
                                             }
                                             await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgywbh})
+                                            }
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgZxYwbh){
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgZxYwbh})
+                                            }
                                             this.QianZiZhuangTai  = {status : 0}
                                             this.btnTypeFn()
                                         }},
@@ -887,11 +899,17 @@ export default {
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
                                             await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-                                            this.QianZiZhuangTai  = {
-                                                status : 0
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgywbh})
                                             }
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgZxYwbh){
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgZxYwbh})
+                                            }
+                                            this.QianZiZhuangTai  = {status : 0}
                                             if(this.ywdy.hddy.sjywmc.indexOf('注销')<0){
                                                 this.statusChange('reduce')
+                                            }else{
+                                                this.btnTypeFn()
                                             }
                                             
                                         }},
@@ -1359,6 +1377,8 @@ export default {
             
 
         },
+
+        
        
     }
 }

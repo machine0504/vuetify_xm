@@ -108,7 +108,7 @@
               <bit-input auto-grow label="预售许可证号" v-model="item.jyywzmzshm" disabled></bit-input>
             </v-col>
              <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="发证日期" v-model="item.qlqsrq" disabled></bit-input>
+              <bit-input auto-grow label="发证日期" v-model="item.qlqsrq2" disabled></bit-input>
             </v-col>
           </v-row>
         </v-card-text>
@@ -238,6 +238,11 @@ export default {
           }
           else {
             item.sbjg = parseInt(item.sbjg)
+          }
+
+          if( item.qlqsrq){
+            item.qlqsrq2 = this.$bit.bitDateFormat(item.qlqsrq) 
+            item.qlqsrq2 = item.qlqsrq2.substring(0,10)
           }
 
         } catch (e) {

@@ -262,7 +262,7 @@
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目坐落" v-model="ywData.yd_f.xmzl"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh"></bit-input>
+												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>

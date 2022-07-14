@@ -1,6 +1,6 @@
 <template>
    <v-col class="pa-0 px-2 pt-3" cols="12" sm="12" md="12" lg="12" v-if="ywdy.hddy.hdczqllb=='所有权'">
-		<v-form ref="form_family_members" lazy-validation>
+		<v-form ref="form_family_members" lazy-validation v-model="valid">
 			<v-card outlined>
 				<v-card-text class="pa-2 pb-3 pt-0">
 					<bit-title title="家庭成员" tip="(配偶及未满18周岁子女)">
@@ -114,7 +114,17 @@
 												:rules="formRules.NOEmpty"
 											></bit-select>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="children.zjlb=='居民身份证'">
+											<bit-input 
+												:disabled="!canEdit"
+												required
+												auto-grow 
+												label="证件号码" 
+												v-model="children.zjhm"
+												:rules="Idrules"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else>
 											<bit-input 
 												:disabled="!canEdit"
 												required
@@ -182,6 +192,13 @@ export default {
 			dwid:'',
 			dwqch:'',
 			lb:window.baseConfig.lb,
+			valid:true,
+			Idrules: [
+				v => !!v || "身份证不能为空",
+				v =>
+				/(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
+				"身份证格式不正确"
+			],
 		};
 	},
 	async created() {

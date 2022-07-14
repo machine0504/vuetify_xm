@@ -682,6 +682,7 @@ export default {
             })
             .then((res) => {
               if (res.dataList) {
+                //可以优化部分 传入身份证号码 判断是否已经上传过类似的材料 有就不在调用上传接口
                 //证件压缩
                 this.$bit.dealImage(
                   "data:image/jpeg;base64," + res.dataList[0].imgBase64,

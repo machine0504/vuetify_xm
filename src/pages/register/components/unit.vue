@@ -349,7 +349,6 @@ export default {
         }).then(res=>{
           if(res.msg == "活体核验成功"){
             if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-              alert('cq')
               this.smrz_uuid='smrz_uuid'
               this.smrz_auth='smrz_auth'
             }else{

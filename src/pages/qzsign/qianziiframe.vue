@@ -175,6 +175,7 @@ export default {
 			this.$router.replace('/index')
 		},
 		async init(){
+			
 			let isshow = false
 			this.ywData =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
             let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype})
@@ -231,7 +232,6 @@ export default {
 			this.$message.success("链接复制成功!");
 		},
 		async submitFn(e){
-			
 			if(e.data&&e.data.name=="onSubmitSuccess"){
 				if(this.ywData.hd.sjywmc=='房源委托'){
 					await this.infoSubmit()
@@ -248,10 +248,22 @@ export default {
 					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
 					
-					if(this.ywData.hd.hdmc=='申请'){
-						await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
-					}
+					
+				    //资金监管自动盖章
 					this.$loading.show()
+					if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
+						await this.qianzhang(this.$route.query.ywbh)
+					}
+					if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
+						if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
+							await this.qianzhang(this.ywData.zjjg.zjjgywbh)
+						}
+					}
+					if(this.ywData.hd.sjywmc.indexOf('注销')>=0){
+						if(this.ywData.zjjg&&this.ywData.zjjg.zjjgZxYwbh){
+							await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
+						}
+					}
 					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(res=>{
 						this.$loading.hide();
 						if(this.$route.query.yjnr =='房源委托'){
@@ -334,12 +346,26 @@ export default {
 							}
 							this.$api.saveData(this.ywData)
 						}
-					}).catch(e=>{
+					}).catch(async e=>{
 						if(!this.ywData.hd.faceStatus){
 							this.ywData.hd.faceStatus = {}
 							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
 						}else{
 							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
+						}
+						//资金监管自动盖章
+						if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
+							await this.qianzhang(this.$route.query.ywbh)
+						}
+						if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
+							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
+								await this.qianzhang(this.ywData.zjjg.zjjgywbh)
+							}
+						}
+						if(this.ywData.hd.sjywmc.indexOf('注销')>=0){
+							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgZxYwbh){
+								await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
+							}
 						}
 						this.$loading.hide()
 						this.$api.saveData(this.ywData)
@@ -351,6 +377,14 @@ export default {
 			}else{
 				this.isLoad = false
 			}
+		},
+		//自动盖章方法
+		qianzhang(ywbh){
+			return new Promise(reslove=>{
+				this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign',{ywbh:ywbh}).then(res=>{
+					reslove()
+				})
+			})
 		},
     }
 }
