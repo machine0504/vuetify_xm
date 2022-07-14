@@ -167,8 +167,6 @@ export default {
         }
 		
 		this.init()
-
-        
     },
     methods:{
 		huitui(){
@@ -381,7 +379,7 @@ export default {
 		//自动盖章方法
 		qianzhang(ywbh){
 			return new Promise(reslove=>{
-				this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign',{ywbh:ywbh}).then(res=>{
+				this.$http.get('/jgdzqz/sealBindSign',{ywbh:ywbh}).then(r=>{
 					reslove()
 				})
 			})
