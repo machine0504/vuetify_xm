@@ -1,28 +1,28 @@
 <template>
   <v-row class="pa-0 ma-0" v-if="!isLoad">
-    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="versionType.indexOf('延安')!=-1">
       <bit-select noDefault label="查档类别" v-model="classification" :items="classificationArr" :disabled="disabled1||disabled" itemValue="dicvalue" itemText="dickey"></bit-select>
     </v-col>
-    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" @click="dia.text = !dia.text">
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" @click="dia.text = !dia.text" v-if="versionType.indexOf('延安')!=-1">
       <bit-select noDefault label="查档范围" readonly v-model="range" :disabled="disabled1||disabled" :items="$CT.xzqhItem" item-text="dickey" item-value="dicvalue"></bit-select>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
       <p>查询目的</p>
       <v-textarea solo label="请填写查询目的" v-model="content" rows="10" auto-grow :disabled="disabled1||disabled"></v-textarea>
     </v-col>
-    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="versionType.indexOf('延安')!=-1">
       <bit-input label="权利人名称" v-model="qlrmc" disabled></bit-input>
     </v-col>
-    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="versionType.indexOf('延安')!=-1">
       <bit-input label="证件号" v-model="zjhm" disabled></bit-input>
     </v-col>
-    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="versionType.indexOf('延安')!=-1">
       <bit-input label="联系方式" v-model="lxdh" disabled></bit-input>
     </v-col>
-    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="classification!='无房证明'">
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="classification!='无房证明'&&versionType.indexOf('延安')!=-1">
       <bit-input label="产权证号" v-model="cqzh" :disabled="disabled1||disabled"></bit-input>
     </v-col>
-    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
+    <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="versionType.indexOf('延安')!=-1">
       <familyMembers v-if="gr" :data="gr" :canEdit="!(disabled1||disabled)"></familyMembers>
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
@@ -32,7 +32,7 @@
       <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="82002" :uploadAble="!(disabled1||disabled)&&(grInfo.dwinfo.dwlb.indexOf('资规')==-1)" :sfzupload="false"></up-load>
     </template>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3" v-if="type == 1||type == 3">
-      <span>查档结果</span> <span @click="xiazai2" v-if="grInfo.dwinfo.dwlb.indexOf('资规')==-1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
+      <span>{{versionType.indexOf('盐城')!=-1? '查询结果':'查档结果'}}</span> <span @click="xiazai2" v-if="grInfo.dwinfo.dwlb.indexOf('资规')==-1" style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
     </v-col>
     <template v-if="sczlData.length>0 && (type == 1||type == 3)">
       <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="sczlData" :ywxlxh="82002" :uploadAble="!disabled"></up-load>
@@ -75,6 +75,7 @@ export default {
       disabled: false,
       disabled1: false,
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      versionType: window.baseConfig.versionType,
       classification: '',
       classificationArr: JSON.parse(this.$bit.storage.getItem('tempSelectList')).wyd_cdzm,
       gr: '',
@@ -201,23 +202,25 @@ export default {
       this.currentDate = now_time
     },
     async submit() {
-      if (!this.classification) {
-        this.$message.error("请选择查档类别!")
-        return
-      }
-      if (!this.range) {
-        this.$message.error("请选择查档范围!")
-        return
+      if (this.versionType.indexOf('延安') != -1) {
+        if (!this.classification) {
+          this.$message.error("请选择查档类别!")
+          return
+        }
+        if (!this.range) {
+          this.$message.error("请选择查档范围!")
+          return
+        }
+        if (this.classification != '无房证明') {
+          if (!this.cqzh) {
+            this.$message.error("请输入产权证号!")
+            return
+          }
+        }
       }
       if (!this.content) {
         this.$message.error("请填写查询目的!")
         return
-      }
-      if (this.classification != '无房证明') {
-        if (!this.cqzh) {
-          this.$message.error("请输入产权证号!")
-          return
-        }
       }
       let isUploaded = true
       this.zjlbData.forEach((item, index) => {
