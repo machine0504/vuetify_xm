@@ -147,6 +147,7 @@ export default {
 			showTab:false,
 			fileBox:false,
 			ywData:{},
+			versionType: window.baseConfig.versionType,
 			
         }
     },
@@ -331,7 +332,7 @@ export default {
 				}
 		},
 		faceFn(){
-			if(this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
+			if(this.versionType.indexOf('测试')<0&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源委托')>=0)){
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{
@@ -379,7 +380,7 @@ export default {
 		//自动盖章方法
 		qianzhang(ywbh){
 			return new Promise(reslove=>{
-				this.$http.get('/jgdzqz/sealBindSign',{ywbh:ywbh}).then(r=>{
+				this.$http.post('/jgdzqz/sealBindSign',{ywbh:ywbh}).then(r=>{
 					reslove()
 				})
 			})
