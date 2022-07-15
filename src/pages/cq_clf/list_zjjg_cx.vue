@@ -37,6 +37,11 @@
 					<div v-for='i in 5' :key="i+'333'" class='dingwei'></div>
 				</div>
 		    </div>
+			<div class='tb-content'>
+				<div class='tb-box'>
+					<div class='zhuzhuang'></div>
+				</div>
+			</div>
 		</div>
 	</div>
 </template>
@@ -191,5 +196,23 @@
 	.dingwei{
 	    display: none ;
     }
+}
+.tb-content{
+	min-height: 743px;
+	width: 100%;
+	border-radius: 10px;
+	margin-top: 20px;
+	
+}
+.tb-box{
+	width: 100%;
+	height: 743px;
+	float: left;
+}
+.zhuzhuang{
+	width: 100%;
+	height: 340px;
+	background: #FFFFFF;
+    border-radius: 10px 10px 10px 10px;
 }
 </style>
