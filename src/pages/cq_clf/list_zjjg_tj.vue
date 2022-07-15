@@ -53,6 +53,7 @@
 </template>
 
 <script>
+    import echarts from 'echarts'
 	export default {
         name:'list_clf_zjwt',
 		components: {

@@ -10,7 +10,7 @@
                 <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('连云港')>=0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
             </div>
             <!-- //录入买卖合同 -->
-            <div class='page-content-box' v-show="status=='2'||status=='6'">
+            <div class='page-content-box' v-show="status=='2'">
                 <bit-title :title="'录入买卖合同信息(当前步骤:2/总步骤:5)'">
                 </bit-title>
                 <template v-if="htwh.length>0&&htwh[0].lj.indexOf('editContractCol') != -1">
@@ -187,7 +187,6 @@ export default {
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
-       
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
         if(!(this.statusObj&&this.statusObj.yjnr)){
@@ -197,14 +196,14 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-        
+        console.log(this.isEdit)
         if(this.versionType.indexOf('重庆')>=0){
             this.titleStr = '录入买方信息(当前步骤:1/总步骤:5)'
 		}else{
             this.titleStr = '录入相关信息(当前步骤:1/总步骤:5)'
 		}
         //不等于首活动
-        if(this.ywdy.hddy.hdwzh!='首活动'){
+        if(this.ywdy.hddy.hdmc!='申请'){
             this.isEdit = false
         }
         //等于注销
@@ -217,9 +216,10 @@ export default {
         }
         this.infoCanEdit = true
         this.isFqr = (this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是')
+     
 
         //不是发起人
-        if(this.isFqr){
+        if(!this.isFqr){
             this.infoCanEdit = false
             this.isEdit = false
         }
@@ -414,10 +414,10 @@ export default {
                      if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jdzhxx)){
                         this.modulesData.zjjg.jdzhxx = {}
                     }
-                     this.sfdlr = false
+                    this.sfdlr = false
                     //是否存在未成年
                     this.modulesData.jd_gr.forEach(gr=>{
-                        if(!analyzeIDCard(gr.zjhm)){
+                        if(!analyzeIDCard(gr.zjhm)&&this.versionType.indexOf('重庆')>=0){
                             this.sfdlr = true
                             if(gr.jtcy&&gr.jtcy.length<1){
                                 gr.jtcy = [{grlb:'法定代理人',grqch: '',zjlb:  '',zjhm: '',js:'法定代理人',}]
@@ -425,7 +425,7 @@ export default {
                         }
                     })
                     this.modulesData.yd_gr.forEach(gr=>{
-                        if(!analyzeIDCard(gr.zjhm)){
+                        if(!analyzeIDCard(gr.zjhm)&&this.versionType.indexOf('重庆')>=0){
                             this.sfdlr = true
                         }
                     })
@@ -529,7 +529,7 @@ export default {
                                 //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
-                                        if(!analyzeIDCard(item.zjhm)){
+                                        if(!analyzeIDCard(item.zjhm)&&this.versionType.indexOf('重庆')>=0){
                                             if(item.jtcy&&item.jtcy.length>=0){
                                                 this.modulesData.zjr
                                                 item.jtcy.forEach(jt=>{
@@ -732,6 +732,12 @@ export default {
                                     {text:'确定',onPress:async ()=>{
                                         this.$loading.show()
                                         await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgywbh})
+                                        }
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgZxYwbh){
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgZxYwbh})
+                                        }
                                         this.QianZiZhuangTai  = {
                                             status : 0
                                         }
@@ -792,6 +798,12 @@ export default {
                                                 await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
                                             }
                                             await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgywbh})
+                                            }
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgZxYwbh){
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgZxYwbh})
+                                            }
                                             this.QianZiZhuangTai  = {status : 0}
                                             this.btnTypeFn()
                                         }},
@@ -887,11 +899,17 @@ export default {
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
                                             await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-                                            this.QianZiZhuangTai  = {
-                                                status : 0
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgywbh})
                                             }
+                                            if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgZxYwbh){
+                                                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgZxYwbh})
+                                            }
+                                            this.QianZiZhuangTai  = {status : 0}
                                             if(this.ywdy.hddy.sjywmc.indexOf('注销')<0){
                                                 this.statusChange('reduce')
+                                            }else{
+                                                this.btnTypeFn()
                                             }
                                             
                                         }},
@@ -1287,6 +1305,7 @@ export default {
         },
         //判断是否进入页面需要弹窗
         changeZjjg(){
+            console
              //如果样式为展示状态  已经开始电子签章签字
             if(!this.isEdit&&this.ywdy.hddy.hdwzh=='首活动'&&(this.QianZiZhuangTai.status!=0||this.status==5)){
                 if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
@@ -1359,6 +1378,8 @@ export default {
             
 
         },
+
+        
        
     }
 }

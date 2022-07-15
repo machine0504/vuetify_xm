@@ -54,11 +54,16 @@ export default {
 		radio:{
 			type:Boolean,
 			default:false
+		},
+		disabled:{
+			type:Boolean,
+			default:false
 		}
 	},
 	data() {
 		return {
-			selectVal:''
+			selectVal:'',
+			selectArr:[],
 		};
 	},
 	created() {
@@ -79,22 +84,26 @@ export default {
 	},
 	methods: {
 		clickFn(item){
-			if(this.radio){
-				if(item[this.itemValue]!==this.selectVal){
-					this.selectVal = item[this.itemValue];
+			if(!this.disabled){
+				if(this.radio){
+					if(item[this.itemValue]!==this.selectVal){
+						this.selectVal = item[this.itemValue];
+						this.$emit('input',this.selectVal);
+						this.$emit('change',this.selectVal);
+					}else{
+						this.selectVal = [];
+						this.$emit('input',this.selectVal);
+						this.$emit('change',this.selectVal);
+					}
+				}else{
+					if(this.selectVal.indexOf(item[this.itemValue])==-1){
+						this.selectVal.push(item[this.itemValue]);
+					}else{
+						this.selectVal.splice(this.selectVal.indexOf(item[this.itemValue]),1);
+					}
 					this.$emit('input',this.selectVal);
 					this.$emit('change',this.selectVal);
-				}else{
-					this.selectVal = [];
-					this.$emit('input',this.selectVal);
-					this.$emit('change',this.selectVal);
-				}
-			}else{
-				if(this.selectVal.indexOf(item[this.itemValue])==-1){
-					this.selectVal.push(item[this.itemValue]);
-				}else{
-					this.selectVal.splice(this.selectVal.indexOf(item[this.itemValue]),1);
-				}
+				}	
 			}	
 		}
 	}
@@ -119,7 +128,7 @@ export default {
 		.checkbox-span{
 			font-size: 16px;
 			display: inline-block;
-			padding-bottom: 3px;
+			padding-bottom: 1px;
 			box-sizing: border-box;
 			padding-left: 1px;
 		}

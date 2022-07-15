@@ -156,7 +156,7 @@
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('重庆')>=0"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -165,7 +165,7 @@
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="sellerRulers"
 											:loading='!loading_seller'
-											readonly
+											
 											color="success"
 										></bit-input>
 									</v-col>
@@ -213,7 +213,7 @@
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										></bit-input>
 									</v-col>
-									<v-col v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('buy')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('重庆')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
 											:required="required"
@@ -223,7 +223,7 @@
 											:rules="buyersRulers"
 											:loading='!loding_Buyers'
 											color="success"
-											readonly
+											
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 										>
 										</bit-input>

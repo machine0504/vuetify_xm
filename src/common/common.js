@@ -3053,12 +3053,6 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 			Vue.prototype.$loading.show( )
 		}
 	}
-    //北海期房资金是否足额到账
-	if ( window.baseConfig.versionType.indexOf( '北海' ) != -1 ) {
-		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 ) {
-			await Vue.prototype.$http.get('/validate/validate/is/credited?ywbh='+ywbh)
-		}
-	}
 	return new Promise( ( resolve, reject ) => {
 		sfczValidateFn( modulesData, hddy, async ( ) => {
 			//20210623提交前查询子账户  存量房
@@ -4353,7 +4347,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 if(inputConfig === void 0){
 			 inputConfig = [{text:'合同号',value:'jyywzmhm',type:'input'}]
 		 }
-		 let dqArr = ['延安','马鞍山'];
+		 let dqArr = ['延安','马鞍山','连云港'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){
 			 

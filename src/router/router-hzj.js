@@ -370,9 +370,9 @@ export default [
 	
 	},
 	{
-		path: '/list_zjjg_tj',
-		name: 'list_zjjg_tj',
-		component: ( ) => import( '@/pages/cq_clf/list_zjjg_tj.vue' ),
+		path: '/list_spf_shqk',
+		name: 'list_spf_shqk',
+		component: ( ) => import( '@/pages/list/list_spf_shqk.vue' ),
 	
 	},
 	{

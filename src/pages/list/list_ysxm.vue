@@ -130,7 +130,9 @@ export default {
 	},
 	methods: {
 		cs(item){
-			this.expanded.push(item)
+			setTimeout(()=>{
+				this.expanded.push(item)
+			},0)
 			console.log(this.expanded)
 		},
 		//上拉加载

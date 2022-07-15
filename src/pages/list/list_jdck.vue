@@ -228,10 +228,14 @@ export default {
             }else{
                 if(this.singleExpand){
                     this.expanded = [];
-                    this.expanded.push(item);
+                    setTimeout(()=>{
+                    	this.expanded.push(item)
+                    },0)
                 
                 }else{
-                    this.expanded.push(item)
+                    setTimeout(()=>{
+                    	this.expanded.push(item)
+                    },0)
                 }	
             }
         },

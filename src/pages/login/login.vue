@@ -225,12 +225,12 @@ export default {
     },
     async loginTab() {
       if (this.isChongQing) {
-        this.chongQingLogin()
+        this.chongQingLoginFn()
       } else {
         this.testapi()
       }
     },
-    async chongQingLogin() {
+    async chongQingLoginFn() {
       if (this.$refs.form.validate()) {
         this.$loading.show()
         await ChongQingLogin({
