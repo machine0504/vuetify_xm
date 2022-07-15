@@ -11,9 +11,9 @@
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-date label="结束时间" auto-grow v-model="searchInfo.endDateStr" :today="false"></bit-date>
                 </v-col>
-                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select auto-grow label="监管类型" :noDefault='true' :items="jglx" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
-                </v-col> -->
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input label="项目名称" auto-grow v-model="searchInfo.xmmc" ></bit-input>
+                </v-col>
               
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                     <v-btn @click='searchFn'  color="primary">搜索</v-btn>
