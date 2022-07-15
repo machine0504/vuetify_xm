@@ -379,7 +379,7 @@ export default {
 		//自动盖章方法
 		qianzhang(ywbh){
 			return new Promise(reslove=>{
-				this.$http.get('/jgdzqz/sealBindSign',{ywbh:ywbh}).then(r=>{
+				this.$http.post('/jgdzqz/sealBindSign',{ywbh:ywbh}).then(r=>{
 					reslove()
 				})
 			})

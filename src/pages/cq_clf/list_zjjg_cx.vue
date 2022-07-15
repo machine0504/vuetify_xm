@@ -1,45 +1,43 @@
 <template>
 	<div class='cx-content'>
-			<div class='cx-content-header'>
-				
-				<div class='cx-content-header-content'>
-					<div class='cx-content-header-title'>
-						数据统计
-						<div class='cx-content-header-search'>
-							<span>今日</span>
-							<div class='sanjiao'></div>
-						</div>
+		<div class='cx-content-header'>
+			<div class='cx-content-header-content'>
+				<div class='cx-content-header-title'>
+					数据统计
+					<div class='cx-content-header-search'>
+						<span>今日</span>
+						<div class='sanjiao'></div>
 					</div>
-				    <div class='cx-content-header-img'>
-						<div class='cx-content-header-img-key xyje'>
-							<div class='title-first'>协议金额</div>
-							<div class='title-second'>{{moneydata.xyje}}</div>
-						</div>
-						<div class='cx-content-header-img-key skje'>
-							<div class='title-first'>收款金额</div>
-							<div class='title-second'>{{moneydata.skje}}</div>
-						</div>
-						<div class='cx-content-header-img-key ckje'>
-							<div class='title-first'>出款金额</div>
-							<div class='title-second'>{{moneydata.ckje}}</div>
-						</div>
-						<div class='cx-content-header-img-key zhye'>
-							<div class='title-first'>账户余额</div>
-							<div class='title-second'>{{moneydata.ye}}</div>
-						</div>
-						<div class='cx-content-header-img-key lxze'>
-							<div class='title-first'>利息总额</div>
-							<div class='title-second'>{{moneydata.lxze}}</div>
-						</div>
-						<div class='cx-content-header-img-key tkje'>
-							<div class='title-first'>退款金额</div>
-							<div class='title-second'>{{moneydata.tkje}}</div>
-						</div>
-						<div v-for='i in 5' :key="i+'333'" class='dingwei'></div>
+				</div>
+				<div class='cx-content-header-img'>
+					<div class='cx-content-header-img-key xyje'>
+						<div class='title-first'>协议金额</div>
+						<div class='title-second'>{{moneydata.xyje}}</div>
 					</div>
-			</div>
+					<div class='cx-content-header-img-key skje'>
+						<div class='title-first'>收款金额</div>
+						<div class='title-second'>{{moneydata.skje}}</div>
+					</div>
+					<div class='cx-content-header-img-key ckje'>
+						<div class='title-first'>出款金额</div>
+						<div class='title-second'>{{moneydata.ckje}}</div>
+					</div>
+					<div class='cx-content-header-img-key zhye'>
+						<div class='title-first'>账户余额</div>
+						<div class='title-second'>{{moneydata.ye}}</div>
+					</div>
+					<div class='cx-content-header-img-key lxze'>
+						<div class='title-first'>利息总额</div>
+						<div class='title-second'>{{moneydata.lxze}}</div>
+					</div>
+					<div class='cx-content-header-img-key tkje'>
+						<div class='title-first'>退款金额</div>
+						<div class='title-second'>{{moneydata.tkje}}</div>
+					</div>
+					<div v-for='i in 5' :key="i+'333'" class='dingwei'></div>
+				</div>
+		    </div>
 		</div>
-       
 	</div>
 </template>
 
@@ -70,8 +68,9 @@
 .cx-content{
     height: 100%;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow: scroll;
 	background:#f0f0f0 ;
+
 }
 .cx-content-header{
 	min-height: 240px;
