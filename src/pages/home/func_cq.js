@@ -1860,7 +1860,7 @@ function getData(){
         name: '存量房业务办理',
         data: [{
             name: '发起限制', 
-            show:true,
+            show:false,
             src: (function () {
                 return require("../../assets/cq/发起限制.png")
             })(), 

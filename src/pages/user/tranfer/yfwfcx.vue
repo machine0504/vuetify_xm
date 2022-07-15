@@ -1,7 +1,9 @@
 <template>
   <div>
     <template v-if="!dialog">
-      <v-btn
+      <!-- <div ref='pdfdiv' :id="`demo_${uuid}`"></div> -->
+      <!-- <iframe :src="pdfurltest" width="100%" height="100%"></iframe> -->
+      <!-- <v-btn
         class="mx-2"
         fab
         dark
@@ -257,7 +259,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
     </template>
     <template v-if="dialog">
       <v-row justify="center">
@@ -286,6 +288,8 @@
 /*eslint-disable*/
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
+import Pdfh5 from 'pdfh5';
+import axios from 'axios';
 export default {
   data() {
     return {
@@ -320,6 +324,7 @@ export default {
         zl: "",
       },
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+      uuid:this.$bit.uuid()
     };
   },
   async created() {
@@ -337,24 +342,44 @@ export default {
   },
   methods: {
     async bdcSelect() {
-      await this.$http
-        .post(
-          "/v2/business/bdc/house/list",
-          { ...this.searchData, ...this.pageData }
-        )
-        .then(async (res) => {
-          this.sqrData = res;
-          this.dialog = false;
-        });
+      await this.$http.post('/export/grfwxxcx',{
+        grqch:this.grInfo.grqch,
+        zjhm:this.grInfo.zjhm,
+        cxyt:'契税缴纳'
+      }).then(res=>{
+        this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
+        // this.dialog=false
+        // axios.get(res.zjlj, {responseType: 'arraybuffer'}).then(res1 => {
+        //         this.$loading.hide()
+        //         this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+        //         data: res1.data
+        //     });
+        // })
+        // let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+        // let pdfUrl = res.zjlj
+        // this.pdfurltest = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl)
+      })
+      // await this.$http
+      //   .post(
+      //     "/v2/business/bdc/house/list",
+      //     { ...this.searchData, ...this.pageData }
+      //   )
+      //   .then(async (res) => {
+      //     this.sqrData = res;
+      //     this.dialog = false;
+      //   });
     },
-    //获取像素比
-    // dpr() {
-    //   if (window.devicePixelRatio && window.devicePixelRatio > 1) {
-    //     return window.devicePixelRatio;
-    //   } else {
-    //     return 1;
-    //   }
-    // },
+    //预览PDF
+    seePDF(item, wjxh) {
+      this.$bit.router.push("/pdf-view", {
+        pdfUrl: encodeURIComponent(
+          window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
+        ),
+        downloadurl: encodeURIComponent(
+         item.zjlj
+        )
+      });
+    },
     download() {
       html2canvas(this.$refs.mine, {
         dpi: 300,
@@ -392,7 +417,8 @@ export default {
   },
 };
 </script>
-<style scoped>
+<style lang="scss" scoped>
+@import './pdfh5.css';
 .wrap {
   padding: 12px;
 }
