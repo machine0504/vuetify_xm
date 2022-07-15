@@ -332,6 +332,7 @@ export default {
 				}
 		},
 		faceFn(){
+			console.log('222')
 			if(this.versionType.indexOf('测试')<0&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源委托')>=0)){

@@ -377,8 +377,12 @@ export default {
 					try{
                         this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
 					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
-					}catch(e){}
-				
+					}catch(e){
+
+					}
+				    if(this.ywData.jd_f.zpq == null||this.ywData.jd_f.zpq == undefined){
+						this.ywData.jd_f.zpq = '无'
+					}
 					//开发企业页签数据处理
 					let showfzr = false
 					let showfr = false
