@@ -37,9 +37,15 @@
 					<div v-for='i in 5' :key="i+'333'" class='dingwei'></div>
 				</div>
 		    </div>
-			<div class='tb-content'>
-				<div class='tb-box'>
-					<div class='zhuzhuang'></div>
+			<div class='tubiao'>
+				<div class='tubiaohezi'>
+					<div class='zhuzhuang'>
+						<div class='biaoti'>
+							<div class='gaoliang'></div>
+							<span class='biaotiwenzi'>监管存取款数</span>
+						</div>
+						<div class='tubiaohezi' id='zhutu'></div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -47,7 +53,7 @@
 </template>
 
 <script>
-  
+    import echarts from 'echarts'
 	export default {
         name:'list_zjjg_cx',
 		components: {
@@ -60,6 +66,32 @@
 		},
 		async created() {
            this.moneydata = await this.$http.post('/adiAllPost/clfzjjg-get-jyzjhz',{a:'a'})
+		   let cx =  await this.$http.post('/clfzjjg/getClfzjjgJymxTB',{kssj:"2000-01-01",jssj:this.$bit.bitDateFormat(),})
+		   var zhutu = echarts.init(document.getElementById('zhutu'))
+		   console.log( cx.mx.map(item => item.yk))
+		   zhutu.setOption({
+		        xAxis: {
+					data: cx.mx.map(item => item.sj)
+				},
+				series: [
+					{
+						type: 'bar',
+						data: cx.mx.map(item => item.sk),
+						barGap: '30%',
+						color: '#F86F6F',
+						barWidth: '5%'
+					},
+					{
+						type: 'bar',
+						data: cx.mx.map(item => item.yk),
+						barGap: '30%',
+						color: '#1594F0',
+						barWidth: '5%'
+					}
+				],
+	            yAxis: {},
+  
+		   })
 		},
 		methods: {
            InfoInit(){
@@ -197,14 +229,14 @@
 	    display: none ;
     }
 }
-.tb-content{
+.tubiao{
 	min-height: 743px;
 	width: 100%;
 	border-radius: 10px;
 	margin-top: 20px;
 	
 }
-.tb-box{
+.tubiaodezi{
 	width: 100%;
 	height: 743px;
 	float: left;
@@ -214,5 +246,32 @@
 	height: 340px;
 	background: #FFFFFF;
     border-radius: 10px 10px 10px 10px;
+}
+.biaoti{
+	height: 106px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: left;
+	padding-left: 20px;
+}
+.gaoliang{
+	width: 12px;
+	height: 36px;
+	background: linear-gradient(180deg, #1594F0 0%, #2741E4 100%);
+	opacity: 1;
+	border-radius:5px;
+	
+}
+.biaotiwenzi{
+	margin-left: 14px;
+	font-size: 20px;
+	font-family: Microsoft YaHei-Bold, Microsoft YaHei;
+	font-weight: bold;
+	color: #21333F;	
+}
+.tubiaohezi{
+	width: 100%;
+	height: 230px;
 }
 </style>
