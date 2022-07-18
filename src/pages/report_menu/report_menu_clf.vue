@@ -55,17 +55,8 @@ export default {
           name: "存量房托管资金查询表",
           param: "52166"
         },
-        {
-          name: "北海市房地产交易中心存量房交易进出帐明细表",
-          param: "52182"
-        }, {
-          name: "存量房资金监管业务清单",
-          param: "52183"
-        }, {
-          name: "北海市房地产交易中心存量房交易监管资金划转清单",
-          param: "52184"
-        }
       ],
+			versionType: window.baseConfig.versionType,
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
       // link: `http://gznftz.natappfree.cc/ii-ui/export/downloadTableFile?parameter=`,
       yhList: [
@@ -103,7 +94,18 @@ export default {
     }
   },
   mounted() {
-
+    if (this.versionType.indexOf('北海') != -1) {
+      this.list = this.list.concat([{
+        name: "北海市房地产交易中心存量房交易进出帐明细表",
+        param: "52182"
+      }, {
+        name: "存量房资金监管业务清单",
+        param: "52183"
+      }, {
+        name: "北海市房地产交易中心存量房交易监管资金划转清单",
+        param: "52184"
+      }])
+    }
   },
   methods: {
     output(param) {
