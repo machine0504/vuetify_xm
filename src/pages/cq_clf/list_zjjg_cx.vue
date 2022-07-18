@@ -46,6 +46,13 @@
 						</div>
 						<div class='tubiaohezi' id='zhutu'></div>
 					</div>
+					<div style='margin-top:20px' class='zhuzhuang'>
+						<div class='biaoti'>
+							<div class='gaolianger'></div>
+							<span class='biaotiwenzi'>存取金额</span>
+						</div>
+						<div class='tubiaohezi' id='zhexian'></div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -68,29 +75,69 @@
            this.moneydata = await this.$http.post('/adiAllPost/clfzjjg-get-jyzjhz',{a:'a'})
 		   let cx =  await this.$http.post('/clfzjjg/getClfzjjgJymxTB',{kssj:"2000-01-01",jssj:this.$bit.bitDateFormat(),})
 		   var zhutu = echarts.init(document.getElementById('zhutu'))
-		   console.log( cx.mx.map(item => item.yk))
 		   zhutu.setOption({
 		        xAxis: {
 					data: cx.mx.map(item => item.sj)
 				},
+				legend: {
+					data: ['收款', '出款'],
+					type: 'scroll',
+					orient: 'vertical',
+					right: 40,
+					
+					bottom: 55,
+				},
 				series: [
-					{
+					{   name:'收款',
 						type: 'bar',
 						data: cx.mx.map(item => item.sk),
-						barGap: '30%',
+						barGap: '25%',
 						color: '#F86F6F',
 						barWidth: '5%'
 					},
-					{
+					{   
+						name:'出款',
 						type: 'bar',
 						data: cx.mx.map(item => item.yk),
-						barGap: '30%',
+						barGap: '25%',
 						color: '#1594F0',
 						barWidth: '5%'
 					}
 				],
 	            yAxis: {},
   
+		   })
+		   var zhexian = echarts.init(document.getElementById('zhexian'))
+		   zhexian.setOption({
+			    yAxis: {},
+		        xAxis: {
+					data: cx.mx.map(item => item.sj)
+				},
+				legend: {
+					data: ['月存款合计', '月支取合计'],
+					type: 'scroll',
+					orient: 'vertical',
+					right: 40,
+					bottom: 55,
+				},
+				series: [
+					{   name:'月存款合计',
+						type: 'line',
+						data: cx.mx.map(item => item.sk),
+						color: '#1594F0',
+				        markPoint: {
+							data: cx.mx.map((item,index) =>{ return{ name: item.sj}} )
+						},
+
+
+					},
+					{   
+						name:'月支取合计',
+						type: 'line',
+						data: cx.mx.map(item => item.yk),
+						color: '#4FD7C4',
+					}
+				],
 		   })
 		},
 		methods: {
@@ -243,12 +290,12 @@
 }
 .zhuzhuang{
 	width: 100%;
-	height: 340px;
+	height: 280px;
 	background: #FFFFFF;
     border-radius: 10px 10px 10px 10px;
 }
 .biaoti{
-	height: 106px;
+	height: 56px;
 	width: 100%;
 	display: flex;
 	align-items: center;
@@ -263,6 +310,13 @@
 	border-radius:5px;
 	
 }
+.gaolianger{
+	width: 12px;
+	height: 36px;
+	background: linear-gradient(90deg, #84FAB0 0%, #8FD3F4 100%);
+	opacity: 1;
+	border-radius:5px;
+}
 .biaotiwenzi{
 	margin-left: 14px;
 	font-size: 20px;
@@ -272,6 +326,6 @@
 }
 .tubiaohezi{
 	width: 100%;
-	height: 230px;
+	height: 220px;
 }
 </style>
