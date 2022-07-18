@@ -54,13 +54,13 @@
               <template v-for="(item1, k) in xzgrlist">
                 <v-list-item
                   :key="`item-${k}`"
-                  :value="item1.personName"
+                  :value="item1.personName+'|'+item1.personNumber+'|'+item1.phoneNum"
                   active-class="deep-purple--text text--accent-4"
                 >
                   <template v-slot:default="{ active }">
                     <v-list-item-content>
                       <v-list-item-title
-                        v-text="item1.personName"
+                        v-text="item1.personName+'|'+item1.personNumber+'|'+item1.phoneNum"
                       ></v-list-item-title>
                     </v-list-item-content>
 
@@ -348,14 +348,14 @@ export default {
       } else {
         this.$http.post('/limit/start/freeze', this.submitData).then((res) => {
           if (res) {
-            this.$confirm('提交成功!', [
-              {
-                text: '知道了',
-                onPress: () => {
+            this.$api.submitData({ hdxh: '800340', ywbh: res, yijian: '同意' }).then(res1=>{
+              this.$confirm('提交成功!',[{
+                text:'知道了',
+                onPress:()=>{
                   this.$router.push('/index')
-                },
-              },
-            ])
+                }
+              }])
+            })
           }
         })
       }

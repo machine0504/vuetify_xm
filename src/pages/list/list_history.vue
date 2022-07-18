@@ -331,6 +331,8 @@ export default {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
         this.$bit.router.push('/limit_detail', { ywbh: item.ywbh })
+      } else if (item.llywmc.indexOf('从业主体管理解除限制') != -1) {
+        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh })
       }
       else {
         if (item.llywmc.indexOf('资金监管节点核定') != -1) {
