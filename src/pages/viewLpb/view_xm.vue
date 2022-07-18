@@ -32,7 +32,10 @@
 							</bit-input>
 						</template>	
 						<template v-if="pageSetData.searchArea.keywordArr.length>1">
-							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
+							<template v-for="(search,index) in pageSetData.searchArea.keywordArr">
+								<bit-input v-if="search.type=='input'" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
+								<bit-select v-if="search.type=='select'&&versionType.indexOf('盐城')!=-1" class="search-select" noDefault :key="index" :label="search.label" :items="xzqhList" item-text="dickey" item-value="dickey" v-model="searchData[search.value]" :placeholder="search.placeholder?search.placeholder:'请选择'+search.label"></bit-select>
+							</template>
 							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 								搜索
@@ -435,6 +438,7 @@ export default {
 			nameExit,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
+			xzqhList: JSON.parse(localStorage.getItem('allXZQH')).filter(item=>item.dickey == "江苏省")[0].shiList.filter(item=>item.dickey=="盐城市")[0].qxList,
 			isLoad:true,
 			urlObj:{},
 			searchData:{},
@@ -545,8 +549,13 @@ export default {
 					keywordArr:[
 						{
 							label:'项目名称',
-							value:'keyWord',
+							value:'xmmc',
 							type:'input'
+						},
+						{
+						label:'区县名称',
+						value:'xzqhmc',
+						type:'select'
 						}
 					]
 				},
@@ -639,7 +648,7 @@ export default {
 			let url = '';
 			let getListData = {};
 			url = '/businesslpb/getXmlbFromAdi';
-			getListData={...this.tablePageData,...this.urlObj,...{xmmc:this.searchData.keyWord,dwqch:'',zjhm:''}}
+			getListData={...this.tablePageData,...this.urlObj,...this.searchData,...{dwqch:'',zjhm:''}}
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
@@ -771,6 +780,10 @@ export default {
 			margin-bottom: 10px;
 			.search-input {
 				flex: 2;
+				margin-right: 20px;
+			}
+			.search-select {
+				flex: 1;
 				margin-right: 20px;
 			}
 		}
