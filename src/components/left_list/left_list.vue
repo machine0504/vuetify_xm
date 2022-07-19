@@ -1,64 +1,259 @@
 <template>
-  <v-list style="padding:8px" dense>
-    <v-list-group v-for="item in list" :key="item.fzmc" no-action prepend-icon="mdi-account-circle">
-     
-      <template v-slot:activator>
-        <v-list-item-content>
-          <v-list-item-title v-text="item.fzmc"></v-list-item-title>
-        </v-list-item-content>
-      </template>
-      <v-list-item
-        v-for="child in item.children"
-        :key="child.sjywmc"
-        :href='child.href'
-        :input-value='child.href==activeHref'
-        color='#1976d2'
-        @click='changeActiveFn(child)'
-      >
-        <v-list-item-content>
-          <v-list-item-title v-text="child.sjywmc"></v-list-item-title>
-        </v-list-item-content>
-      </v-list-item>
-    </v-list-group>
-  </v-list>
+  <div class='daohang'>
+    <div class='user'>
+      <div class='user-img'>
+        <img v-if="grInfo.dwinfo.dwlb=='住建/房管'" src='../../assets/hz/住建.svg'>
+        <img v-if="grInfo.dwinfo.dwlb=='开发企业'" src='../../assets/hz/开发企业.svg'>
+        <img v-if="grInfo.dwinfo.dwlb=='有房家庭'" src='../../assets/hz/有房家庭.svg'>
+        <img v-if="grInfo.dwinfo.dwlb=='银行'" src='../../assets/hz/银行.svg'>
+      </div>
+      <div class='user-name'>{{grInfo.grqch}}</div>
+      <div class='unit-name'  @click='showUnit= !showUnit'>{{grInfo.dwinfo.dwqch}}
+        <div class='icon'><v-icon>mdi-chevron-down</v-icon></div>
+        <div  class='unit-array' v-if='showUnit'>
+           <v-card class="mx-auto" max-width="200" tile>
+            <v-list dense rounded>
+              <v-subheader>请选择您的单位!</v-subheader>
+              <v-list-item-group v-model="selectedItem" color="primary">
+                <v-list-item v-for="(item, i) in DwItems" :key="i">
+                  <v-list-item-content>
+                    <v-list-item-title v-text="item.dwqch" @click="loginFn(item.grxh, item.dwlb)"></v-list-item-title>
+                  </v-list-item-content>
+                </v-list-item>
+                <v-list-item >
+                  <v-list-item-content>
+                    <v-list-item-title v-text="'退出登录'" @click="exitLogin"></v-list-item-title>
+                  </v-list-item-content>
+                </v-list-item>
+              </v-list-item-group>
+            </v-list>
+          </v-card>
+        </div>
+      </div>
+    </div>
+    <v-list  style="padding:8px" dense>
+      <v-list-group v-for="item in list" :key="item.fzmc" no-action prepend-icon="mdi-application-cog">
+        <template v-slot:activator>
+          <v-list-item-content>
+            <v-list-item-title v-text="item.fzmc"></v-list-item-title>
+          </v-list-item-content>
+        </template>
+        <v-list-item
+          v-for="child in item.children"
+          :key="child.sjywmc"
+          :href='child.href'
+          :input-value='child.href==activeHref'
+          color='#1976d2'
+          @click='changeActiveFn(child)'
+        >
+          <v-list-item-content>
+            <v-list-item-title v-text="child.sjywmc"></v-list-item-title>
+          </v-list-item-content>
+        </v-list-item>
+      </v-list-group>
+    </v-list>
+  </div>
 </template>
 
 <script>
 export default {
   name: "left_list",
-  mounted() {
-    this.$http.post("/qx/getGrantMenusGrouped", {}).then((res) => {
-      this.list = res;
-      this.list = this.list.filter((item) => {
-        return item.fzmc != "未分组";
-      });
-      this.list.forEach(item=>{
-        item.children.forEach(sunItem=>{
-          if(sunItem.hddyymxh.indexOf('~') >=0){
-            sunItem.hddyymxh = sunItem.hddyymxh.replace("~ywxh~",sunItem.ywdyxh)
-          }
-          sunItem.href='#/' +sunItem.hddyymxh
-          
-        })
-      })
+  async mounted() {
+    this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
+    let hash = {};
+    this.DwItems = this.DwItems.reduce((preVal, curVal) => {
+      hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+      return preVal;
+    }, []);
+    this.DwItems = this.DwItems.filter(item => {
+      return item.dwqch && item.dwqch != null && item.dwqch != undefined && item.dwqch != '';
     });
+    await this.getMenusGroup()
   },
   data() {
     return {
       list: [],
-      activeHref:""
+      activeHref:"",
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+      DwItems:[],
+      showUnit:false,
+      selectedItem:null,
     };
   },
   methods:{
     changeActiveFn(child){
       this.activeHref = child.href
-    }
+    },
+    async loginFn(logData, dwlb) {
+      await this.$loading.show();
+      await this.$http
+        .get(`/sys/login/changeRoleType?grxh=${logData}`, { bitload: false })
+        .then(async res1 => {
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+          await this.$bit.storage.setItem('isLogin', true);
+          await this.$bit.storage.setItem('isToken', res1);
+          await this.$store.commit('isLogin', true);
+          await this.$store.commit('isToken', res1);
+          let timer = setTimeout(async () => {
+            clearTimeout(timer);
+            await this.$api.getGrInfo().then(async res => {
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              //存到vuex
+              await this.$store.commit('userInfo/set', res);
+              if (res.dwinfo) {
+                res.userinfo.dwinfo = res.dwinfo;
+                res.userinfo.dwinfo.dwid = res.dwid;
+              }
+
+              this.grInfo = res.userinfo
+              await this.getMenusGroup()
+              await this.$loading.hide();
+              this.$router.replace('/list_history');
+              await this.$message.success('账号切换成功!');
+           
+            });
+          }, 1000);
+        })
+        .catch(async err => {
+          await this.$loading.hide();
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+          await this.$confirm('角色切换失败,请重新登录.014MDX', [
+            {
+              text: '知道了',
+              onPress: async () => {
+                if (window.baseConfig.versionType.indexOf('体验区') !== -1) {
+                  await this.$router.replace('/login');
+                }
+              }
+            }
+          ]);
+        });
+    },
+    //获取单位菜单
+    getMenusGroup(){
+      return new Promise(resolove=>{
+        this.$http.post("/qx/getGrantMenusGrouped", {}).then((res) => {
+          this.list = res;
+          this.list = this.list.filter((item) => {
+            return item.fzmc != "未分组";
+          });
+          this.list.forEach(item=>{
+            item.children.forEach(sunItem=>{
+              if(sunItem.hddyymxh.indexOf('~') >=0){
+                sunItem.hddyymxh = sunItem.hddyymxh.replace("~ywxh~",sunItem.ywdyxh)
+              }
+              sunItem.href='#/' +sunItem.hddyymxh
+              
+            })
+          })
+          resolove()
+        })
+      })
+    },
+    exitLogin() {
+      this.$confirm('确定要退出登录', [
+        {
+          text: '取消',
+          onPress: () => { }
+        },
+        {
+          text: '确定',
+          onPress: () => {
+            //清除后台token
+            this.$http.get('/sys/login/logout').then(res => {
+              let deviceNo = localStorage.getItem('deviceNo');
+              let deviceType = localStorage.getItem('deviceType');
+              this.$bit.storage.clear();
+              this.$bit.session.clear();
+              localStorage.setItem('deviceNo', deviceNo);
+              localStorage.setItem('deviceType', deviceType);
+              let isdfq = localStorage.getItem('panduandfq')
+              this.$router.replace('/login');
+              this.userInfo = null;
+            });
+          }
+        }
+      ]);
+    },
+    
   }
 };
 </script>
 
 <style lang="scss">
+/* .daohang{
+  height: 100%;
+  width: 100%;
+  background: #009688;
+} */
+.user{
+  width: 100%;
+  height: 140px;
+  box-sizing: border-box;
+
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 30px;
+  padding-top: 30px;
+}
+.user-img{
+   width: 58px;
+   img{
+    width: 100%;
+   }
+}
 ::v-deep .v-list-item{
   border-radius: 5px !important;
+}
+.user-name{
+  margin-left: 4px;
+  font-size: 14px;
+  height: 24px;
+  margin-top: -4px;
+  color: #0D47A1;
+}
+.unit-name{
+  margin-left: 4px;
+  font-size: 14px;
+  
+  margin-top: -4px;
+  color: rgba(0, 0, 0, 0.87);
+  cursor: pointer;
+  position: relative;
+  
+}
+.icon{
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  right: 0px;
+  height: 24px;
+  bottom: 0px;
+}
+.unit-array{
+  position: absolute;
+  width: 200px;
+  left: 0px;
+  top: 24px;
+  z-index: 99999;
+
+ 
+}
+.unit-select{
+  line-height: 30px;
+  color: #262626;
+  :hover{
+    background:#1E88E5 ;
+  }
+}
+.out{
+  height: 30px;
+  line-height: 30px;
+  border-top:1px solid rgba(0,0,0,.15);
+  text-align: center;
 }
 </style>
