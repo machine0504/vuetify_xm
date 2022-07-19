@@ -314,6 +314,7 @@ export default {
             this.submitData.push({
               typeId: '800330',
               applyId: '800340',
+              type:'个人',
               limitReason: this.dqlimitReason,
               limitStartTime: this.dqlimitStartTime,
               limitEndTime: this.dqlimitEndTime,
@@ -327,6 +328,7 @@ export default {
           this.submitData.push({
             typeId: '800330',
             applyId: '800340',
+            type:'个人',
             limitReason: this.dqlimitReason,
             limitStartTime: this.dqlimitStartTime,
             limitEndTime: this.dqlimitEndTime,
