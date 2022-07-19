@@ -15,7 +15,7 @@
     </v-card>
     <template v-if="xz_detail.length > 0">
       <v-card v-for="(item, i) in xz_detail" :key="i" style="padding: 16px">
-        <span style="color: orange">限制人员/单位基本信息</span>
+        <span style="color: orange">{{ i + 1 }}、限制人员/单位基本信息</span>
         <v-row>
           <v-col cols="12" md="6" lg="4">
             <bit-input
@@ -31,7 +31,7 @@
               label="限制开始时间"
               required
               auto-grow
-              :value="item.limitStartTime.split('T')[0]"
+              :value="getYearMonthDay(item.limitStartTime)"
               disabled
             ></bit-input>
           </v-col>
@@ -40,7 +40,7 @@
               label="限制结束时间"
               required
               auto-grow
-              :value="item.limitEndTime.split('T')[0]"
+              :value="getYearMonthDay(item.limitEndTime)"
               disabled
             ></bit-input>
           </v-col>
@@ -177,6 +177,25 @@
         </div>
       </div>
     </template>
+    <template v-if="js_limit">
+      <div
+        style="
+          width: 100%;
+          height: 100px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: column;
+        "
+      >
+        <span style="color: orange; display: block"
+          >如需解除限制此业务,请点击此按钮</span
+        >
+        <v-btn color="error" style="diaplay: block" large @click="opendialog1"
+          >解除限制</v-btn
+        >
+      </div>
+    </template>
     <v-dialog v-model="dialog" max-width="90%">
       <v-card v-if="dialog">
         <v-card-title class="headline">
@@ -209,6 +228,40 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="dialog1" max-width="90%">
+      <v-card v-if="dialog1">
+        <v-card-title class="headline">
+          填写原因
+          <v-btn
+            icon
+            color="red"
+            absolute
+            :right="true"
+            @click="dialog1 = !dialog1"
+          >
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+        </v-card-title>
+        <v-card-text>
+          <v-form ref="form" v-model="valid">
+            <text-area-auto-complete
+              :rules="validateRules.NOEmpty"
+              label="请填写解除限制原因"
+              v-model="yijian"
+            />
+          </v-form>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red lighten-4" @click="dialog1 = false" rounded
+            >取消</v-btn
+          >
+          <v-btn color="blue lighten-4" rounded @click="js_limit_fn">
+            确认
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 <script>
@@ -219,32 +272,57 @@ export default {
     return {
       xz_detail: [],
       submit_fn: false,
+      js_limit: false,
       dialog: false,
+      dialog1: false,
       yijian: '',
       //校验规则
       validateRules: {
         ...validateRules,
       },
       valid: true,
+      submitData: [],
+      hddy:null
     }
   },
   components: {
     TextAreaAutoComplete,
   },
-  created() {
-    if (this.$route.query.ywxh) {
-      this.submit_fn = true
-    }
-    this.$http.get(`/limit/info?ywbh=${this.$route.query.ywbh}`).then((res) => {
-      console.log(res)
+  async created() {
+    await this.$http.get(`/limit/info?ywbh=${this.$route.query.ywbh}`).then((res) => {
       if (res) {
         this.xz_detail = res
       }
     })
+    await this.getYwdy()
   },
   methods: {
+    async getYwdy(){
+      await this.$api.getYwdy({
+					ywmcxh: this.$route.query.ywxh
+				}).then(res => {
+          this.hddy=res.hddy
+          if (this.$route.query.zt == 0) {
+            this.submit_fn = true
+          } else if (this.$route.query.zt == 1&&this.hddy.llywmc.indexOf('从业主体管理解除限制')==-1) {
+            this.js_limit = true
+          }
+				})
+    },
+    // 毫秒转年月日
+    getYearMonthDay(time){
+      var now=new Date(time)
+      var year=String(now.getFullYear());
+      var month = String(now.getMonth()+1);
+      var date = String(now.getDate());
+      var timeval=year+'-'+month+'-'+date
+      return timeval
+    },
     opendialog() {
       this.dialog = true
+    },
+    opendialog1() {
+      this.dialog1 = true
     },
     refuse() {
       this.$http
@@ -254,7 +332,7 @@ export default {
           yijian: this.yijian,
         })
         .then((res) => {
-          this.dialog=false
+          this.dialog = false
           this.$confirm('回退成功', [
             {
               text: '知道了',
@@ -275,7 +353,7 @@ export default {
             yijian: this.yijian,
           })
           .then((res) => {
-            this.dialog=false
+            this.dialog = false
             this.$confirm('提交成功!', [
               {
                 text: '知道了',
@@ -286,6 +364,25 @@ export default {
             ])
           })
       }
+    },
+    js_limit_fn() {
+      this.$http.get(
+          `/limit/unrestricted?ywbh=${this.$route.query.ywbh}&reason=${this.yijian}`
+        )
+        .then((res) => {
+          this.dialog1=false
+          console.log(res)
+          if(res){
+            this.$api.submitData({ hdxh: '800390', ywbh: res[0].ywbh, yijian: '同意' }).then(res1=>{
+              this.$confirm('提交成功!',[{
+                text:'知道了',
+                onPress:()=>{
+                  this.$router.push('/index')
+                }
+              }])
+            })
+          }
+        })
     },
   },
 }

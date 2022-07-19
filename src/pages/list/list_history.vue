@@ -1,5 +1,5 @@
 <template>
-  <div class="bit-page-container" v-if="!isLoad">
+  <div :class="{hanzhong:versionType.indexOf('汉中')>=0}" class="bit-page-container" v-if="!isLoad">
     <!-- 横向滚动区域 -->
     <div class="scroll-area" ref="scrollRef">
       <template v-if="pageSetData.scrollArea.show">
@@ -97,6 +97,12 @@
                 </v-btn>
               </template>
               <template v-if="item.hdmc == '申请'&&item.isFQR!='是'&&(item.llywmc.indexOf('房源委托')>=0||item.llywmc.indexOf('房源发布')>=0)&&item.ywbh.length==13&&item.xgrqc==grInfo.grqch&&item.xgrzjhm==grInfo.zjhm">
+                <v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">
+                  删除
+                  <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+                </v-btn>
+              </template>
+              <template v-if="item.hdmc == '申请'&&(item.llywmc.indexOf('从业主体管理限制')>=0||item.llywmc.indexOf('从业主体管理解除限制')>=0)">
                 <v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">
                   删除
                   <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -330,9 +336,9 @@ export default {
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
-        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh })
+        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh  })
       } else if (item.llywmc.indexOf('从业主体管理解除限制') != -1) {
-        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh })
+        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh  })
       }
       else {
         if (item.llywmc.indexOf('资金监管节点核定') != -1) {

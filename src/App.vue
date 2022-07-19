@@ -1,237 +1,312 @@
 <template>
-  <v-app :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
-    <template v-if="appShow">
+  <div>
+    <v-app v-if='!isHanZhong'  :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
+      <template v-if="appShow">
 
-      <!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
-      <!-- appbar -->
-      <!-- 暂时添加苏小登导航按钮 -->
+        <!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
+        <!-- appbar -->
+        <!-- 暂时添加苏小登导航按钮 -->
 
-      <v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&(($route.path=='/index'||$route.path=='/new_index')?(dqCity.indexOf('重庆')!=-1 || is_new_page)?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
-        <div class="lyg_app_rank" v-if="$route.path==='/index'">
-          <div>
-            <v-app-bar-nav-icon style="color: #fff;" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
-          </div>
-          <div class="lyg_app_rank_name">更多</div>
-        </div>
-        <v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
-          <div class="lyg_app_rank1">
+        <v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&(($route.path=='/index'||$route.path=='/new_index')?(dqCity.indexOf('重庆')!=-1 || is_new_page)?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
+          <div class="lyg_app_rank" v-if="$route.path==='/index'">
             <div>
-              <div class="lyg_app_name" @click="goUser($event)" :class="class_grqch">{{grqch}}</div>
+              <v-app-bar-nav-icon style="color: #fff;" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
             </div>
-            <div class="lyg_app_rank_name name_len">{{dqjs}}</div>
+            <div class="lyg_app_rank_name">更多</div>
           </div>
-        </v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
-          <template v-if="+appBar.logoType == 1">
-            <div class="lyg_app_rank">
+          <v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
+            <div class="lyg_app_rank1">
               <div>
-                <v-btn icon color="pink" style="margin: 0 1px;" @click="()=>{$router.replace('/rank')}">
-                  <v-icon style="color: #fff;">mdi-chart-line</v-icon>
-                </v-btn>
+                <div class="lyg_app_name" @click="goUser($event)" :class="class_grqch">{{grqch}}</div>
               </div>
-              <div class="lyg_app_rank_name">排名</div>
+              <div class="lyg_app_rank_name name_len">{{dqjs}}</div>
             </div>
-            <div class="lyg_app_rank">
-              <div>
-                <v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan">
-                  <v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
-                </v-btn>
-                <v-btn icon data-cy="fileBtn" v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
-                  <input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
-                  <v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
-                </v-btn>
+          </v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
+            <template v-if="+appBar.logoType == 1">
+              <div class="lyg_app_rank">
+                <div>
+                  <v-btn icon color="pink" style="margin: 0 1px;" @click="()=>{$router.replace('/rank')}">
+                    <v-icon style="color: #fff;">mdi-chart-line</v-icon>
+                  </v-btn>
+                </div>
+                <div class="lyg_app_rank_name">排名</div>
               </div>
-              <div class="lyg_app_rank_name">扫码</div>
-            </div>
-            <div class="lyg_app_rank">
-              <div>
-                <v-btn icon style="margin: 0 1px;" @click="openqy">
-                  <v-icon style="color: #fff;">mdi-face-agent</v-icon>
-                </v-btn>
+              <div class="lyg_app_rank">
+                <div>
+                  <v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan">
+                    <v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
+                  </v-btn>
+                  <v-btn icon data-cy="fileBtn" v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
+                    <input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
+                    <v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
+                  </v-btn>
+                </div>
+                <div class="lyg_app_rank_name">扫码</div>
               </div>
-              <div class="lyg_app_rank_name">客服</div>
-            </div>
-            <div class="lyg_app_rank">
-              <div>
-                <v-btn icon style="margin: 0 1px;" @click="goUser($event)">
-                  <v-icon style="color: #fff;">mdi-account</v-icon>
-                </v-btn>
+              <div class="lyg_app_rank">
+                <div>
+                  <v-btn icon style="margin: 0 1px;" @click="openqy">
+                    <v-icon style="color: #fff;">mdi-face-agent</v-icon>
+                  </v-btn>
+                </div>
+                <div class="lyg_app_rank_name">客服</div>
               </div>
-              <div class="lyg_app_rank_name">我的</div>
-            </div>
-          </template>
-          <template v-if="+appBar.logoType > 1">
-            <template v-if="$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1&&(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))">
-              <v-btn icon class="bit-btn-back" style="margin: 0 1px;display: flex;flex-direction: column;justify-content: center;align-items: center;" @click.prevent="backFn">
-                <v-icon>mdi-arrow-left</v-icon>
-                <span>返回</span>
-              </v-btn>
+              <div class="lyg_app_rank">
+                <div>
+                  <v-btn icon style="margin: 0 1px;" @click="goUser($event)">
+                    <v-icon style="color: #fff;">mdi-account</v-icon>
+                  </v-btn>
+                </div>
+                <div class="lyg_app_rank_name">我的</div>
+              </div>
             </template>
-          </template>
-        </v-toolbar-items>
-        <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
+            <template v-if="+appBar.logoType > 1">
+              <template v-if="$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1&&(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))">
+                <v-btn icon class="bit-btn-back" style="margin: 0 1px;display: flex;flex-direction: column;justify-content: center;align-items: center;" @click.prevent="backFn">
+                  <v-icon>mdi-arrow-left</v-icon>
+                  <span>返回</span>
+                </v-btn>
+              </template>
+            </template>
+          </v-toolbar-items>
+          <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
+            <v-card>
+              <v-toolbar dark color="primary">
+                <v-btn icon dark @click="drawer = false">
+                  <v-icon style="color: #fff;">mdi-close</v-icon>
+                </v-btn>
+              </v-toolbar>
+              <v-expansion-panels accordion focusable v-model="panel">
+                <v-expansion-panel v-for="(item,i) in homedata" :key="i">
+                  <v-expansion-panel-header>{{item.name}}
+                    <template v-slot:actions>
+                      <v-icon color="primary">$expand</v-icon>
+                    </template>
+                  </v-expansion-panel-header>
+                  <v-expansion-panel-content>
+                    <v-expansion-panels focusable accordion v-if="item.data[0].data">
+                      <v-expansion-panel v-for="(item1,i) in item.data" :key="i">
+                        <v-expansion-panel-header>{{item1.name}}
+                          <template v-slot:actions>
+                            <v-icon color="primary">$expand</v-icon>
+                          </template>
+                        </v-expansion-panel-header>
+                        <v-expansion-panel-content>
+                          <v-list rounded dense>
+                            <v-list-item-group color="primary">
+                              <v-list-item v-for="(item2, i) in item1.data" :key="i" @click="()=>{drawer=false;item2.fn()}">
+                                <v-list-item-icon>
+                                  <v-icon color="primary">mdi-home</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-content>
+                                  <v-list-item-title v-text="item2.name"></v-list-item-title>
+                                </v-list-item-content>
+                              </v-list-item>
+                            </v-list-item-group>
+                          </v-list>
+                        </v-expansion-panel-content>
+                      </v-expansion-panel>
+                    </v-expansion-panels>
+                    <v-list rounded dense v-else>
+                      <v-list-item-group color="primary">
+                        <v-list-item v-for="(item1, i) in item.data" :key="i" @click="()=>{drawer=false;item1.fn()}">
+                          <v-list-item-icon>
+                            <v-icon color="primary">mdi-home</v-icon>
+                          </v-list-item-icon>
+                          <v-list-item-content>
+                            <v-list-item-title v-text="item1.name"></v-list-item-title>
+                          </v-list-item-content>
+                        </v-list-item>
+                      </v-list-item-group>
+                    </v-list>
+                  </v-expansion-panel-content>
+                </v-expansion-panel>
+              </v-expansion-panels>
+            </v-card>
+          </v-dialog>
+        </v-app-bar>
+        <!-- 路由 -->
+        <v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
+          <keep-alive>
+            <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
+          </keep-alive>
+          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+        </v-content>
+        <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)">
+          <v-btn @click="()=>{$router.replace('/index')}">
+            <span style="display:block;margin-top:4px">首页</span>
+            <!-- <v-icon large>mdi-home</v-icon> -->
+            <img :src="indexImg" alt="">
+          </v-btn>
+          <v-btn v-if="$bit.deviceType == 'Mobile'" @click="fnScan">
+            <span style="display:block;margin-top:4px">扫一扫</span>
+            <!-- <v-icon large>mdi-qrcode-scan</v-icon> -->
+            <img :src="scanImg" alt="">
+          </v-btn>
+          <v-btn v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
+            <input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
+            <span style="display:block;margin-top:4px">扫一扫</span>
+            <!-- <v-icon large>mdi-qrcode-scan</v-icon> -->
+            <img :src="scanImg" alt="">
+          </v-btn>
+          <v-btn @click="()=>{$router.replace('/user')}">
+            <span style="display:block;margin-top:4px">我</span>
+            <!-- <v-icon large>mdi-account</v-icon> -->
+            <img :src="userImg" alt="">
+          </v-btn>
+        </v-bottom-navigation>
+        <!-- 返回 -->
+        <div class="silde-tools" v-if="$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1">
+          <span class="tool" title="回到顶部" @click.prevent="scrollToTopFn" v-if="isShowBackTop">
+            <v-icon>mdi-arrow-collapse-up</v-icon>
+          </span>
+          <!-- <span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))"><v-icon>mdi-arrow-left</v-icon></span> -->
+        </div>
+        <!-- 外设 -->
+        <externalDevices ref="externalDevices" v-if="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
+      </template>
+      <!-- app升级 -->
+      <template v-if="!appShow && !updateData.await">
+        <v-dialog v-model="dialog" persistent max-width="350" class="bit-app-update">
           <v-card>
-            <v-toolbar dark color="primary">
-              <v-btn icon dark @click="drawer = false">
-                <v-icon style="color: #fff;">mdi-close</v-icon>
-              </v-btn>
-            </v-toolbar>
-            <v-expansion-panels accordion focusable v-model="panel">
-              <v-expansion-panel v-for="(item,i) in homedata" :key="i">
-                <v-expansion-panel-header>{{item.name}}
-                  <template v-slot:actions>
-                    <v-icon color="primary">$expand</v-icon>
-                  </template>
-                </v-expansion-panel-header>
-                <v-expansion-panel-content>
-                  <v-expansion-panels focusable accordion v-if="item.data[0].data">
-                    <v-expansion-panel v-for="(item1,i) in item.data" :key="i">
-                      <v-expansion-panel-header>{{item1.name}}
-                        <template v-slot:actions>
-                          <v-icon color="primary">$expand</v-icon>
-                        </template>
-                      </v-expansion-panel-header>
-                      <v-expansion-panel-content>
-                        <v-list rounded dense>
-                          <v-list-item-group color="primary">
-                            <v-list-item v-for="(item2, i) in item1.data" :key="i" @click="()=>{drawer=false;item2.fn()}">
-                              <v-list-item-icon>
-                                <v-icon color="primary">mdi-home</v-icon>
-                              </v-list-item-icon>
-                              <v-list-item-content>
-                                <v-list-item-title v-text="item2.name"></v-list-item-title>
-                              </v-list-item-content>
-                            </v-list-item>
-                          </v-list-item-group>
-                        </v-list>
-                      </v-expansion-panel-content>
-                    </v-expansion-panel>
-                  </v-expansion-panels>
-                  <v-list rounded dense v-else>
-                    <v-list-item-group color="primary">
-                      <v-list-item v-for="(item1, i) in item.data" :key="i" @click="()=>{drawer=false;item1.fn()}">
-                        <v-list-item-icon>
-                          <v-icon color="primary">mdi-home</v-icon>
-                        </v-list-item-icon>
-                        <v-list-item-content>
-                          <v-list-item-title v-text="item1.name"></v-list-item-title>
-                        </v-list-item-content>
-                      </v-list-item>
-                    </v-list-item-group>
-                  </v-list>
-                </v-expansion-panel-content>
-              </v-expansion-panel>
-            </v-expansion-panels>
+            <v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ dqversion }}→{{ fwversion }}</v-card-title>
+            <v-card-text class="pb-0">
+              <div class="pb-2"><span style="font-size: 16px;">本次更新内容:</span></div>
+              <div class="pl-1" v-for="(d, i) in updateData.desc" :key="i">
+                <span style="display: inline-block;text-indent: 8px;">{{ i + 1 }}.{{ d }}</span>
+              </div>
+            </v-card-text>
+            <v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
+              <div class="py-1">
+                <span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
+              </div>
+              <v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="100"></v-progress-linear>
+            </v-card-actions>
           </v-card>
         </v-dialog>
-      </v-app-bar>
-      <!-- 路由 -->
-      <v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
-        <keep-alive>
-          <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
-        </keep-alive>
-        <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
-      </v-content>
-      <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)">
-        <v-btn @click="()=>{$router.replace('/index')}">
-          <span style="display:block;margin-top:4px">首页</span>
-          <!-- <v-icon large>mdi-home</v-icon> -->
-          <img :src="indexImg" alt="">
-        </v-btn>
-        <v-btn v-if="$bit.deviceType == 'Mobile'" @click="fnScan">
-          <span style="display:block;margin-top:4px">扫一扫</span>
-          <!-- <v-icon large>mdi-qrcode-scan</v-icon> -->
-          <img :src="scanImg" alt="">
-        </v-btn>
-        <v-btn v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
-          <input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
-          <span style="display:block;margin-top:4px">扫一扫</span>
-          <!-- <v-icon large>mdi-qrcode-scan</v-icon> -->
-          <img :src="scanImg" alt="">
-        </v-btn>
-        <v-btn @click="()=>{$router.replace('/user')}">
-          <span style="display:block;margin-top:4px">我</span>
-          <!-- <v-icon large>mdi-account</v-icon> -->
-          <img :src="userImg" alt="">
-        </v-btn>
-      </v-bottom-navigation>
-      <!-- 返回 -->
-      <div class="silde-tools" v-if="$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1">
-        <span class="tool" title="回到顶部" @click.prevent="scrollToTopFn" v-if="isShowBackTop">
-          <v-icon>mdi-arrow-collapse-up</v-icon>
-        </span>
-        <!-- <span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1&&($route.path!='/websocket'))"><v-icon>mdi-arrow-left</v-icon></span> -->
-      </div>
-      <!-- 外设 -->
-      <externalDevices ref="externalDevices" v-if="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
-    </template>
-    <!-- app升级 -->
-    <template v-if="!appShow && !updateData.await">
-      <v-dialog v-model="dialog" persistent max-width="350" class="bit-app-update">
-        <v-card>
-          <v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ dqversion }}→{{ fwversion }}</v-card-title>
-          <v-card-text class="pb-0">
-            <div class="pb-2"><span style="font-size: 16px;">本次更新内容:</span></div>
-            <div class="pl-1" v-for="(d, i) in updateData.desc" :key="i">
-              <span style="display: inline-block;text-indent: 8px;">{{ i + 1 }}.{{ d }}</span>
-            </div>
-          </v-card-text>
-          <v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-            <div class="py-1">
-              <span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
-            </div>
-            <v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="100"></v-progress-linear>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-    </template>
-    <!-- 环境选择 .filter(item=>{if(item.name!='aws'){return item}})-->
-    <template v-if="cityOpts.length>0">
-      <v-dialog class='city-box-form' v-model="overlay_city" width="280">
-        <div>
-          <v-card light class="mx-auto pa-4 py-2" width="280">
-            <div class='city-search-box'>
-              <v-icon>mdi-magnify</v-icon>
-              <input v-model="searchCityText" placeholder='输入城市名查询' class='city-search' type="text" />
-            </div>
-            <div>
-              <div class='dqcity-box'>当前城市:<span>{{dqCity}}</span> </div>
-              <div class='search-list' v-if='searchCiytList.length>0'>
-                <div class='search-list-title'>搜索列表：</div>
-                <div class='search-list-info'>
-                  <div class='search-list-info-item' @click="changeBaseUrl($event,city.dickey,city)" v-for="city in searchCiytList" :key='city.dicvalue'>
-                    {{city.dickey}}
+      </template>
+      <!-- 环境选择 .filter(item=>{if(item.name!='aws'){return item}})-->
+      <template v-if="cityOpts.length>0">
+        <v-dialog class='city-box-form' v-model="overlay_city" width="280">
+          <div>
+            <v-card light class="mx-auto pa-4 py-2" width="280">
+              <div class='city-search-box'>
+                <v-icon>mdi-magnify</v-icon>
+                <input v-model="searchCityText" placeholder='输入城市名查询' class='city-search' type="text" />
+              </div>
+              <div>
+                <div class='dqcity-box'>当前城市:<span>{{dqCity}}</span> </div>
+                <div class='search-list' v-if='searchCiytList.length>0'>
+                  <div class='search-list-title'>搜索列表：</div>
+                  <div class='search-list-info'>
+                    <div class='search-list-info-item' @click="changeBaseUrl($event,city.dickey,city)" v-for="city in searchCiytList" :key='city.dicvalue'>
+                      {{city.dickey}}
+                    </div>
                   </div>
                 </div>
+                <div class='dqcity-box-two' v-if='searchCiytList.length==0'>热门城市:</div>
+                <div class='search-list-info' v-if='searchCiytList.length==0'>
+                  <button @click="changeBaseUrl($event,city.versionType)" v-for="(city,index) in cityOpts" :key="index">
+                    {{city.versionType}}
+                  </button>
+                </div>
+                <v-radio-group v-if='false' v-model="dqCity">
+                  <span class="my-1" v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
+                    <v-radio :label="city.versionType" :value="city.versionType"></v-radio>
+                  </span>
+                </v-radio-group>
               </div>
-              <div class='dqcity-box-two' v-if='searchCiytList.length==0'>热门城市:</div>
-              <div class='search-list-info' v-if='searchCiytList.length==0'>
-                <button @click="changeBaseUrl($event,city.versionType)" v-for="(city,index) in cityOpts" :key="index">
-                  {{city.versionType}}
-                </button>
+            </v-card>
+          </div>
+        </v-dialog>
+      </template>
+    </v-app>
+    <!-- 汉中需要全新的布局 -->
+
+    <v-app v-if='isHanZhong' id="inspire">
+      <template v-if="appShow">
+        <v-navigation-drawer  v-if="$store.state.tabload.tabload.show"  app>
+          <left_list></left_list>
+        </v-navigation-drawer>
+        
+        <v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
+          <keep-alive>
+            <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
+          </keep-alive>
+          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+        </v-content>
+      </template>
+
+      <template v-if="!appShow && !updateData.await">
+        <v-dialog v-model="dialog" persistent max-width="350" class="bit-app-update">
+          <v-card>
+            <v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ dqversion }}→{{ fwversion }}</v-card-title>
+            <v-card-text class="pb-0">
+              <div class="pb-2"><span style="font-size: 16px;">本次更新内容:</span></div>
+              <div class="pl-1" v-for="(d, i) in updateData.desc" :key="i">
+                <span style="display: inline-block;text-indent: 8px;">{{ i + 1 }}.{{ d }}</span>
               </div>
-              <v-radio-group v-if='false' v-model="dqCity">
-                <span class="my-1" v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
-                  <v-radio :label="city.versionType" :value="city.versionType"></v-radio>
-                </span>
-              </v-radio-group>
-            </div>
+            </v-card-text>
+            <v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
+              <div class="py-1">
+                <span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
+              </div>
+              <v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="100"></v-progress-linear>
+            </v-card-actions>
           </v-card>
-        </div>
-      </v-dialog>
-    </template>
-  </v-app>
+        </v-dialog>
+      </template>
+      <!-- 环境选择 .filter(item=>{if(item.name!='aws'){return item}})-->
+      <template v-if="cityOpts.length>0">
+        <v-dialog class='city-box-form' v-model="overlay_city" width="280">
+          <div>
+            <v-card light class="mx-auto pa-4 py-2" width="280">
+              <div class='city-search-box'>
+                <v-icon>mdi-magnify</v-icon>
+                <input v-model="searchCityText" placeholder='输入城市名查询' class='city-search' type="text" />
+              </div>
+              <div>
+                <div class='dqcity-box'>当前城市:<span>{{dqCity}}</span> </div>
+                <div class='search-list' v-if='searchCiytList.length>0'>
+                  <div class='search-list-title'>搜索列表：</div>
+                  <div class='search-list-info'>
+                    <div class='search-list-info-item' @click="changeBaseUrl($event,city.dickey,city)" v-for="city in searchCiytList" :key='city.dicvalue'>
+                      {{city.dickey}}
+                    </div>
+                  </div>
+                </div>
+                <div class='dqcity-box-two' v-if='searchCiytList.length==0'>热门城市:</div>
+                <div class='search-list-info' v-if='searchCiytList.length==0'>
+                  <button @click="changeBaseUrl($event,city.versionType)" v-for="(city,index) in cityOpts" :key="index">
+                    {{city.versionType}}
+                  </button>
+                </div>
+                <v-radio-group v-if='false' v-model="dqCity">
+                  <span class="my-1" v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
+                    <v-radio :label="city.versionType" :value="city.versionType"></v-radio>
+                  </span>
+                </v-radio-group>
+              </div>
+            </v-card>
+          </div>
+        </v-dialog>
+      </template>
+    </v-app>
+  </div>
 </template>
 <script>
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
+import left_list from '@/components/left_list/left_list.vue';
 export default {
   name: 'App',
   components: {
-    externalDevices
+    externalDevices,
+    left_list
     //suxiaodengtab
   },
   data() {
@@ -249,6 +324,7 @@ export default {
       class_grqch: 'otherCity_grqch',
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
+      isHanZhong: window.baseConfig.versionType.indexOf('汉中') != -1,
       hiddenLoad: false,
       //导航抽屉
       drawer: false,

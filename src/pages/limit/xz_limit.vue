@@ -37,21 +37,7 @@ export default {
           fn: () => {
             this.$bit.router.push('/fz/gr_limit')
           },
-        },
-        {
-          color: 'error',
-          title: '解除单位限制',
-          fn: () => {
-            this.$bit.router.push('/js/dw_limit')
-          },
-        },
-        {
-          color: '#E53935',
-          title: '解除个人限制',
-          fn: () => {
-            this.$bit.router.push('/js/gr_limit')
-          },
-        },
+        }
       ],
     }
   },
