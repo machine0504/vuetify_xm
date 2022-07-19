@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-app  :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
+    <v-app v-if='!isHanZhong'  :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
       <template v-if="appShow">
 
         <!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
@@ -225,7 +225,7 @@
     </v-app>
     <!-- 汉中需要全新的布局 -->
 
-    <v-app v-if='false' id="inspire">
+    <v-app v-if='isHanZhong' id="inspire">
       <template v-if="appShow">
         <v-navigation-drawer  v-if="$store.state.tabload.tabload.show"  app>
           <left_list></left_list>

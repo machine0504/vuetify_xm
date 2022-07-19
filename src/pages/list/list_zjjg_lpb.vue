@@ -1,5 +1,5 @@
 <template>
-	<div class="bit-page-container" v-if="!isLoad">
+	<div :class="{hanzhong:versionType.indexOf('汉中')>=0}" class="bit-page-container" v-if="!isLoad">
 		<!-- 横向滚动区域 -->
 		<div class="scroll-area" ref="scrollRef">
 			<template v-if="pageSetData.scrollArea.show">
@@ -692,6 +692,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@media screen and (min-width: 1264px) {
+    .hanzhong{
+		width: calc(100% - 256px) !important;
+		position: fixed !important;
+		top: 0px !important;
+	}
+}
 .bit-page-container {
 	position: fixed;
 	top: 60px;
