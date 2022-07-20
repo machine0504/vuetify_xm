@@ -877,9 +877,31 @@ function showMenu( typeArray,roles,dwlb) {
             }
             if(v.name.indexOf('从业主体管理限制-申请')!=-1){
                 zhuj_arr[1].data.forEach((m,k)=>{
-                    if(m.name.indexOf('发起限制')!=-1){
+                    if(m.name=='发起限制'){
                         zhuj_arr[1].data[k]=v
                         zhuj_arr[1].data[k].name='发起限制'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/发起限制.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name.indexOf('从业主体管理限制-办结')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('发起限制-办结')!=-1){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='发起限制-办结'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/发起限制.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name.indexOf('从业主体管理解除限制-办结')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name.indexOf('解除限制-办结')!=-1){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='解除限制-办结'
                         zhuj_arr[1].data[k].src=(function () {
                             return require("../../assets/cq/发起限制.png")
                         })()
@@ -904,6 +926,17 @@ function showMenu( typeArray,roles,dwlb) {
                         zhuj_arr[2].data[k].name='模板上传'
                         zhuj_arr[2].data[k].src=(function () {
                             return require("../../assets/cq/模板上传.png")
+                        })()
+                    }
+                })
+            }
+            if(v.name.indexOf('人员查看')!=-1){
+                zhuj_arr[2].data.forEach((m,k)=>{
+                    if(m.name.indexOf('人员信息')!=-1){
+                        zhuj_arr[2].data[k]=v
+                        zhuj_arr[2].data[k].name='人员信息'
+                        zhuj_arr[2].data[k].src=(function () {
+                            return require("../../assets/cq/成员管理.png")
                         })()
                     }
                 })
@@ -1866,6 +1899,20 @@ function getData(){
             })(), 
             fn: () => {}
         },{
+            name: '发起限制-办结', 
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/发起限制.png")
+            })(), 
+            fn: () => {}
+        },{
+            name: '解除限制-办结', 
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/发起限制.png")
+            })(), 
+            fn: () => {}
+        },{
             name: '房源复核', 
             show:false,
             src: (function () {
@@ -1932,6 +1979,14 @@ function getData(){
             show:false,
             src: (function () {
                 return require("../../assets/icon1.svg")
+            })(),
+            fn: () => { }
+        },
+        {
+            name: '人员信息',
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/成员管理.png")
             })(),
             fn: () => { }
         }]

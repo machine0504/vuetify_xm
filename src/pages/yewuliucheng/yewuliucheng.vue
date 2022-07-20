@@ -77,10 +77,10 @@
             <v-col v-if="(item.llywmc.indexOf('更内容') > -1 ) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1)" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
             </v-col>
-            <v-col v-if="(item.llywmc.indexOf('限制') > -1 ) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1)" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="(item.llywmc.indexOf('限制') > -1&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1)" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
             </v-col>
-            <v-col v-if="(item.llywmc.indexOf('限制') > -1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1)" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="(item.llywmc.indexOf('限制') > -11&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1)" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="幢坐落" v-model="item.zzl" disabled></bit-input>
             </v-col>
 
@@ -117,6 +117,7 @@
           <v-btn v-if="zt == 0&&ywxh!=18629" color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
           <!-- 显示进出账流水 -->
           <v-btn v-if="(ywxh==80050||ywxh==18658)" color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
+          <v-btn v-if="ywxh==800350&&zt==1" color="primary" @click="js_dialog(item)">解除限制</v-btn>
           <v-btn color="primary" @click="goDetailFn(item)">详细</v-btn>
           <!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
           <v-btn color="primary" @click="goYwrz(item)">进度</v-btn>
@@ -186,6 +187,40 @@
             提交
           </v-btn>
 
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialog1" max-width="90%">
+      <v-card v-if="dialog1">
+        <v-card-title class="headline">
+          填写原因
+          <v-btn
+            icon
+            color="red"
+            absolute
+            :right="true"
+            @click="dialog1 = !dialog1"
+          >
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+        </v-card-title>
+        <v-card-text>
+          <v-form ref="form" v-model="valid">
+            <text-area-auto-complete
+              :rules="validateRules.NOEmpty"
+              label="请填写解除限制原因"
+              v-model="js_yijian"
+            />
+          </v-form>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red lighten-4" @click="dialog1 = false" rounded
+            >取消</v-btn
+          >
+          <v-btn color="blue lighten-4" rounded @click="js_limit_fn">
+            确认
+          </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -377,6 +412,9 @@ export default {
     jyzjlsarr: [],
 
     timeout: null,
+    dialog1:false,
+    js_yijian:'',
+    js_ywbh:''
   }),
   created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -387,6 +425,30 @@ export default {
   },
 
   methods: {
+    //解除限制
+    js_dialog(item){
+      this.dialog1=true;
+      this.js_ywbh=item.ywbh
+    },
+    js_limit_fn(){
+      this.$http.get(
+          `/limit/unrestricted?ywbh=${this.js_ywbh}&reason=${this.js_yijian}`
+        )
+        .then((res) => {
+          this.dialog1=false
+          console.log(res)
+          if(res){
+            this.$api.submitData({ hdxh: '800390', ywbh: res[0].ywbh, yijian: '同意' }).then(res1=>{
+              this.$confirm('提交成功!',[{
+                text:'知道了',
+                onPress:()=>{
+                  this.$router.push('/index')
+                }
+              }])
+            })
+          }
+        })
+    },
     liushuiinfo(item) {
       this.$loading.show();
       this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh: item.ywbh }).then(async res => {
