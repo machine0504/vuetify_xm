@@ -86,10 +86,10 @@
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
-					<td :colspan="headers.length" class="py-3 px-3">
-						<span @click="ss(item.lpb)">打印数据</span>
-						<lpb  type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
-						<lpb2 v-if="false" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-24" :tipzd="tipzd"></lpb2>
+					<td :colspan="headers.length" class="py-3 px-3 pt-2">
+						<!-- <span @click="ss(item.lpb)">打印数据</span> -->
+						<lpb type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
+						<lpb2  v-if="false" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-24" ref="lpb2"></lpb2>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -548,7 +548,8 @@ export default {
 		async switchExpandFn(item){
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
 			if(item.lpb){
-				if(index != -1){
+				await this.$loading.show();
+				if(index!=-1){
 					this.expanded.splice(index,index>-1?1:0);
 				}else{
 					if(this.singleExpand){
@@ -562,11 +563,12 @@ export default {
 						},0)
 					}	
 				}
+				await this.$loading.hide();
 			}else{
 				await this.$loading.show();
 				await this.$http.post("/businesslpb/getlpb", {ywxh:this.urlObj.ywxh,...item,xmmc:item.xmmc,grqch:item.dwqch,zjhm:item.dwzjhm,dqdwlb:'开发企业'},{bitload:false}).then(async res=>{
 					if(res.lpb){
-						item.lpb = this.$bit.housesGroupFn(res.lpb);
+						item.lpb = this.$bit.housesGroupFn(res.lpb,{},this.resultRefW-24);
 						if(index!=-1){
 							this.expanded.splice(index,index>-1?1:0);
 						}else{

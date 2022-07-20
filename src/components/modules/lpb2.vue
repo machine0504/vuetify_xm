@@ -1,50 +1,108 @@
 <template>
 	<div class="bit-lpb2-container" v-if="show">
+		<!-- 颜色表 -->
+		<div class="bit-lpb2-color" ref="colorRef">
+			<div class="color-div">
+				<div class="color-div-item all">
+					<span class="color-div-item-l">全部(<span style="letter-spacing: -0.5px;">{{data.allCount}}</span>)</span>
+					<span class="color-div-item-span" style="width: 0px;"></span>
+				</div>
+				<div class="color-div-item">
+					<span class="color-div-item-l">所有权(<span style="letter-spacing: -0.5px;">{{data.syqCount}}</span>)</span>
+					<span class="color-div-item-span syq"></span>
+				</div>
+				<div class="color-div-item">
+					<span class="color-div-item-l">抵押权(<span style="letter-spacing: -0.5px;">{{data.dyqCount}}</span>)</span>
+					<span class="color-div-item-span dyq"></span>
+				</div>
+				<div class="color-div-item">
+					<span class="color-div-item-l">用益权(<span style="letter-spacing: -0.5px;">{{data.yyqCount}}</span>)</span>
+					<span class="color-div-item-span yyq"></span>
+				</div>
+				<div class="color-div-item">
+					<span class="color-div-item-l">限制权(<span style="letter-spacing: -0.5px;">{{data.xzqCount}}</span>)</span>
+					<span class="color-div-item-span xzq"></span>
+				</div>
+				<div class="color-div-item">
+					<span class="color-div-item-l">无权利(<span style="letter-spacing: -0.5px;">{{data.wqlCount}}</span>)</span>
+					<span class="color-div-item-span wql"></span>
+				</div>
+			</div>
+		</div>
 		<!-- tool -->
-		<div class="bit-lpb2-tool">
-			<div class="bit-lpb2-tool-l">
+		<div class="bit-lpb2-tool"  ref="toolRef">
+			<div class="bit-lpb2-tool-1">
 				<span>显示:</span>
 				<span style="display: flex;justify-content: center;align-items: center;">
-					<bit-checkbox disabled color="#108ee9" :items="[{ zdmc: '房号', zd: 'fh',color:'#00000061' }]" itemText="zdmc" itemValue="zd" value="fh"></bit-checkbox>
-					<bit-checkbox color="#108ee9" :items="allzd" itemText="zdmc" itemValue="zd" @change="zdShowFn"></bit-checkbox>
+					<bit-checkbox width="33" disabled color="#108ee9" :items="[{ zdmc: '房号', zd: 'fh',color:'#00000061' }]" itemText="zdmc" itemValue="zd" value="fh"></bit-checkbox>
+					<bit-checkbox width="33" color="#108ee9" :items="allzd" itemText="zdmc" itemValue="zd" @change="zdShowFn" :value="['ghyt']"></bit-checkbox>
 				</span>
 			</div>
-			<div class="bit-lpb2-tool-r">
+			<div class="bit-lpb2-tool-2">
 				<template v-if="isCheckMore">
-					<bit-checkbox color="#108ee9" v-model="isAllSelected" radio :items="[{ text: '全选', value: '1' }]" @change="selectAllFn"></bit-checkbox>
+					<bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="isAllSelected" radio :items="[{ text: '全选', value: '1' }]" @change="selectAllFn"></bit-checkbox>
 				</template>
 				<template>
-					<v-switch class="bit-list-switch" :ripple="false" v-model="isCheckMore" :label="isCheckMore?'选择模式':'查看模式'" style="margin:0 0 3px 15px;height: 40px;line-height: 40px;"></v-switch>
+					<v-switch class="bit-list-switch" :ripple="false" v-model="isCheckMore" :label="isCheckMore?'选择模式':'查看模式'" style="margin:0 0 5px 15px;height: 26px;line-height: 26px;"></v-switch>
 				</template>
 			</div>
 		</div>
 		<!-- table -->
 		<div class="bit-lpb2-table">
 			<!-- 表头 -->
-			<ve-table 
-				class="bit-lpb2-table-header"
-				:style="{width:wid+'px'}"
-				:border-around="true"
-				:border-x="true"
-				:border-y="true"
-				:fixed-header="true" 
-				:columns="headerHeaders" 
-				:table-data="[]"
-			/>
-			<ve-table 
-				class="bit-lpb2-table-content"
-				:style="{width:wid+'px','word-break':'break-all'}"
-				:max-height="+hei - 40"
-				:scroll-width="wid"
-				:border-around="true"
-				:border-x="true"
-				:border-y="true"
-				:fixed-header="true"
-				:row-style-option="rowStyleOption"
-				:columns="contentHeaders" 
-				:table-data="tableData[dyIndex].c"
-				rowKeyFieldName="rowKey"
-			/>
+			<div class="lpb-div-top">
+				<div class="l" :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}" :class="{ dyselect: data.dy[dyIndex].sfyx == '1'}" @click="dyClickFn(data.dy[dyIndex])">楼层</div>
+				<div class="r">
+					<div class="r-t">
+						<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === 0" @click="dyIndexFn('sub')"><v-icon color="#fff">mdi-chevron-double-left</v-icon></v-btn>
+							<span>{{ data.dy[dyIndex].dy }}单元</span>
+						<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length - 1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
+					</div>
+				</div>
+			</div>
+			<v-data-table
+				:style="{width:wid +'px'}"
+				class="bit-lpb2-data-table"
+				ref="bitLpb2DataTableContentRef"
+				:items="data.dy[dyIndex].c"
+				:height="hei- colorToolH"
+				v-height="hei- colorToolH"
+				:mobile-breakpoint="0"
+				item-key="uuid"
+				hide-default-footer
+				disable-pagination
+				disable-filtering
+				disable-sort
+			>
+			<template v-slot:header>
+					<tr class="bit-lpb2-data-table-hide-tr">
+						<th :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}"></th>
+						<th style="min-width: 150px;" v-for="(h,index) in lpbHeaders" :key="'hearder_'+index"></th>	
+					</tr>
+			 </template>
+			<template v-slot:item="{ item }">
+				 <tr class="bit-lpb2-data-table-tr">
+					 <td class="td-lc" :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}">
+						 <span class="lc" :class="{'lpb-selected':item.sfyx=='1'}" @click="cClickFn(item)">{{item.qsc}}</span>
+					 </td>
+					 <template v-for="(h,index) in item.h">
+						 <td  style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="(h.zhzhc&&h.qsc&&(h.zhzhc - h.qsc>=0))?(h.zhzhc - h.qsc +1):1">
+							 <span class="fh-span" :class="{'syq':h.syq=='true','wql':h.syq!='true','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
+								 <span class="dyq" v-if="h.syq=='true'&&h.dyq=='false'"></span>
+								 <span class="yyq" v-if="h.syq=='true'&&h.yyq=='false'"></span>
+								 <span class="xzq" v-if="h.syq=='true'&&h.xzq=='false'"></span>
+								 <span class="fh">{{h.fh}}</span>
+								 <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
+									 <span>{{zd.zdmc}}:{{h[zd.zd]}}</span>
+									 <span class="dw" v-if="zd.dw">{{zd.dw}}</span>
+								 </span>
+							 </span>
+						 </td>
+					 </template>
+					 
+				 </tr>
+			 </template>
+			</v-data-table>
 		</div>
 		<!-- dialog -->
 		<!-- 户的信息和业务历史 -->
@@ -331,15 +389,23 @@ export default {
 			}
 		},
 	},
+	directives:{
+		height:{
+			update:function (el, binding, vnode){
+				el.querySelector('.v-data-table__wrapper').style.maxHeight = binding.value + 'px';
+			}
+		}
+	},
 	async mounted(){
-		await this.initFn();
 		//20220616 北海需求 资金监管协议备案 只能整幢选择
-		if(this.versionType.indexOf('北海')!=-1&&this.hddy.llywmc&&this.hddy.llywmc.indexOf('商品房资金监管协议备案')!=-1){
+		if(this.versionType.indexOf('北海')!=-1&&this.hddy&&this.hddy.llywmc&&this.hddy.llywmc.indexOf('商品房资金监管协议备案')!=-1){
 			this.canClick = false;
 		}
+		await this.initFn();
 	},
 	data() {
 		return {
+			colorToolH:0,
 			canClick:true,
 			containerRefOffsetHeight:0,
 			tab:'tab_info',
@@ -353,57 +419,9 @@ export default {
 			rowStyleOption:{
 			  hoverHighlight: false,
 			},
-			headerHeaders:[
-				{ 
-					field: "lc", key: "lcheader", title: "楼层", align: "center",fixed: "left",width:this.$bit.deviceType==='Mobile'?70:100,
-					renderHeaderCell:({ column }, h)=>{
-						return(
-							<span class={['fh-span',this.tableData[this.dyIndex].sfyx==='1'?'hselect':'']} on-click={()=>{this.dyClickFn()}}>
-								<span class="lc">楼层</span>
-							</span>
-						)
-					}
-				},
-				{ 
-					field: "dy", key: "dyheader", title: "单元", align: "center",
-					renderHeaderCell:({ column }, h)=>{
-						return(
-							<div class="bit-lpb2-table-header-r">
-								<div class="bit-lpb2-table-header-r-header">
-									<button type="button" disabled class="v-btn v-btn--disabled v-btn--contained v-btn--fab v-btn--round theme--light v-size--x-small" style="background-color: #77b5e9; border-color: #77b5e9;width:30px;height:30px;">
-										<span class="v-btn__content">
-											<i class="v-icon notranslate mdi mdi-chevron-double-left theme--light" style="color: rgb(255, 255, 255); caret-color: rgb(255, 255, 255);"></i>
-										</span>
-									</button>
-									<span>{this.tableData[this.dyIndex].dy}单元</span>
-									<span>
-									<button type="button" disabled class="v-btn v-btn--disabled v-btn--contained v-btn--fab v-btn--round theme--light v-size--x-small" style="background-color: #77b5e9; border-color: #77b5e9;width:30px;height:30px;">
-										<span class="v-btn__content">
-											<i class="v-icon notranslate mdi mdi-chevron-double-right theme--light" style="color: rgb(255, 255, 255); caret-color: rgb(255, 255, 255);"></i>
-										</span>
-									</button>
-									</span>
-								</div>
-							</div>	
-						)
-					},
-				},
-			],
-			contentHeaders:[
-				{ 
-					field: "qsc", key: "lccontent", title: "楼层", align: "center",fixed: "left",width:this.$bit.deviceType==='Mobile'?70:100,
-					renderBodyCell:({ row, column, rowIndex },h)=>{
-						return(
-							<span class={['fh-span',row.sfyx==='1'?'hselect':'']} on-click={()=>{this.cClickFn(row, column, rowIndex)}}>
-								<span class="qsc">{row.qsc}</span>
-							</span>
-						)
-					}
-				},
-			],
-			tableData:[],
-			allzd:[{ zdmc: '建筑面积', zd: 'jzmj',dw:'㎡' },{ zdmc: '规划用途', zd: 'ghyt' }],
-			showZD:[],
+			allzd:[{ zdmc: '规划用途', zd: 'ghyt' },{ zdmc: '套内面积', zd: 'tnjzmj',dw:'㎡' },{ zdmc: '建筑面积', zd: 'jzmj',dw:'㎡' }],
+			showZD:[{ zdmc: '规划用途', zd: 'ghyt' }],
+			lpbHeaders:[],
 			dialogInfoHistory:{
 				show: false,
 				info: {
@@ -469,59 +487,15 @@ export default {
 		async initFn(){
 			await this.$loading.show();
 			let hMaxNo = Math.ceil((+this.wid - (this.$bit.deviceType==='Mobile'?70:100))/150);
-			for (let dy of this.data.dy) {
-				let dyObj = {c:[]};
-				dyObj.cHMaxNo = dy.cHMaxNo;
-				dyObj.dy = dy.dy;
-				dyObj.sfyx = dy.sfyx;
-				for (let c of dy.c) {
-					let cObj = {};
-					cObj.dy = c.dy;
-					cObj.qsc = c.qsc;
-					cObj.zhzhc = c.zhzhc;
-					cObj.sfyx = c.sfyx;
-					c.h.forEach((val,index)=>{
-						cObj[`fh${index}`] = val;
-					})
-					let syNum = dy.cHMaxNo - c.h.length;
-					syNum = hMaxNo>syNum?hMaxNo:syNum;
-					for(let i =0;i<syNum;i++){
-						cObj[`fh${c.h.length+i}`] = {fh:''};
-					}
-					dyObj.c.push(cObj);
-				}
-				
-				this.tableData.push(dyObj);
-			}
-			let dyHMaxNo = this.tableData[this.dyIndex].cHMaxNo;
-			dyHMaxNo = hMaxNo>dyHMaxNo?hMaxNo:dyHMaxNo;
-			for(let i =0;i<dyHMaxNo;i++){
-				this.contentHeaders.push(
-					{
-						field: "fh"+i, key: "fh"+i, title: "房号"+i, align: "center",width:150,
-						renderBodyCell:({ row, column, rowIndex },h)=>{
-							if(row[column.field].fh){
-								return(
-									<span class={['fh-span',row[column.field].syq==='true'?'syq':'wql',row[column.field].sfyx==='1'?'hselect':'']} on-click={()=>{this.hClickFn(row, column, rowIndex)}}>
-										{row[column.field].syq==='true'&&row[column.field].dyq=='false'?<span class="dyq"></span>:''}
-										{row[column.field].syq==='true'&&row[column.field].yyq=='false'?<span class="yyq"></span>:''}
-										{row[column.field].syq==='true'&&row[column.field].xzq=='false'?<span class="xzq"></span>:''}
-										<span class="fh">{row[column.field].fh}</span>
-										{this.showZD.map(item=>{return <span>{row[column.field][item.zd]}{item.dw?<span class="dw">{item.dw}</span>:''}</span>})}
-									</span>
-								)
-							}else{
-								return(
-									<span></span>
-								)
-							}	
-						}
-					}
-				)
-			}
-			await this.$loading.hide();
-			this.ztJudgeFn();
+			this.lpbHeaders.length = hMaxNo>this.data.dy[this.dyIndex].cHMaxNo?hMaxNo:this.data.dy[this.dyIndex].cHMaxNo;
+			await this.ztJudgeFn();
 			this.show = true;
+			await this.$loading.hide();
+			let timer = setTimeout(() => {
+			  clearTimeout(timer);
+				this.colorToolH = this.$refs.colorRef.offsetHeight+this.$refs.toolRef.offsetHeight+50;
+			}, 0)
+			console.log(this.data,hMaxNo)
 		},
 		//字段显示
 		zdShowFn(e){
@@ -540,79 +514,96 @@ export default {
 				this.showZD = [];
 			}
 		},
+		//单元的切换
+		async dyIndexFn(type) {
+			let resultIndex = this.dyIndex;
+			if (type === 'add') {
+				resultIndex++;
+			} else if (type === 'sub') {
+				resultIndex--;
+			}
+			if (resultIndex >= 0 && resultIndex < this.data.dy.length && resultIndex !== this.dyIndex) {
+				this.dyIndex = resultIndex;
+			}
+			await this.initFn();
+		},
 		//全选
-		selectAllFn(e){
-			this.tableData.forEach(dy=>{
+		async selectAllFn(e){
+			this.data.dy.forEach(dy=>{
 				dy.sfyx = this.isAllSelected==='1'?'1':'0';
 				dy.c.forEach(c=>{
-					c.sfyx = dy.sfyx;
-					for(let key in c){
-						if(key.indexOf('fh')!=-1){
-							c[key].sfyx = c.sfyx;
-						}
-					}
+					if(c.h.length>0){
+						c.sfyx = dy.sfyx;
+						c.h.forEach(h=>{
+							if(h.canSelect===true){
+								h.sfyx = c.sfyx;
+							}
+						})
+					}	
 				})
 			})
 		},
 		//户点击
-		async hClickFn(row, column, rowIndex){
-			if(this.canClick&&this.isCheckMore&&row[column.field].canSelect===true){
-				if(row[column.field].sfyx == '1'){
-					row[column.field].sfyx = '0';
-				}else{
-					row[column.field].sfyx = '1';
-				}
-				this.ztJudgeFn();
+		async hClickFn(h){
+			if(this.canClick&&this.isCheckMore&&h.canSelect===true){
+				h.sfyx = h.sfyx == '1'?'0':'1';
+				await this.ztJudgeFn();
 			}else{
-				await this.getHInfoAndHistoryFn(row[column.field]);
+				await this.getHInfoAndHistoryFn(h);
 			}
 		},
 		//层点击
-		cClickFn(row, column, rowIndex){
+		async cClickFn(c){
 			if(this.canClick&&this.isCheckMore){
-				row.sfyx = row.sfyx == '1'?'0':'1';
-				for(let key in row){
-					if(key.indexOf('fh')!=-1){
-						row[key].sfyx = row.sfyx;
-					}
-				}
-				this.ztJudgeFn();
+				if(c.h.length>0){
+					c.sfyx = c.sfyx == '1'?'0':'1';
+					c.h.forEach(h=>{
+						if(h.canSelect===true){
+							h.sfyx = c.sfyx;
+						}
+					})
+					await this.ztJudgeFn();
+				}	
 			}	
 		},
 		//单元点击
-		dyClickFn(){
+		async dyClickFn(){
 			if(this.canClick&&this.isCheckMore){
-				this.tableData[this.dyIndex].sfyx = this.tableData[this.dyIndex].sfyx == '1'?'0':'1';
-				this.tableData[this.dyIndex].c.forEach(c=>{
-					c.sfyx = this.tableData[this.dyIndex].sfyx;
-					for(let key in c){
-						if(key.indexOf('fh')!=-1){
-							c[key].sfyx = c.sfyx;
-						}
-					}
+				this.data.dy[this.dyIndex].sfyx = this.data.dy[this.dyIndex].sfyx == '1'?'0':'1';
+				this.data.dy[this.dyIndex].c.forEach(c=>{
+					if(c.h.length>0){
+						c.sfyx = this.data.dy[this.dyIndex].sfyx;
+						c.h.forEach(h=>{
+							if(h.canSelect===true){
+								h.sfyx = c.sfyx;
+							}
+						})
+					}	
 				})
-				this.ztJudgeFn();
+				await this.ztJudgeFn();
 			}	
 		},
 		//状态判断
-		ztJudgeFn(){
+		async ztJudgeFn(){
+			await this.$loading.show();
 			let isAllSelected = true;
-			this.tableData.forEach(dy=>{
+			this.data.dy.forEach(dy=>{
 				let isDySelected = true;
 				dy.c.forEach(c=>{
 					let isCSelected = true;
-					for(let key in c){
-						if(key.indexOf('fh')!=-1){
-							if(c[key].canSelect===true){
-								if(c[key].sfyx!='1'){
+					if(c.h.length>0){
+						c.h.forEach(h=>{
+							if(h.canSelect===true){
+								if(h.sfyx!='1'){
 									isCSelected = false;
 									isDySelected = false;
 									isAllSelected = false;
 								}
 							}
-						}
+						})
 					}
-					if(isCSelected){
+					
+					if(isCSelected&&c.h.length>0){
 						c.sfyx = '1';
 					}else{
 						c.sfyx = '0';
@@ -629,6 +620,7 @@ export default {
 			}else{
 				this.isAllSelected  = false;
 			}
+			await this.$loading.hide();
 		},
 		//获取房屋的信息和历史
 		async getHInfoAndHistoryFn(h){
@@ -693,21 +685,154 @@ export default {
 .bit-lpb2-container{
 	position: relative;
 }
-.bit-lpb2-tool-l{
-	display: flex;
-	justify-content: center;
-	align-items: center;
+.bit-lpb2-color{
+	padding: 5px 2px;
+	.color-div{
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		flex-wrap: wrap;
+		.color-div-item{
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: nowrap;
+			padding: 3px;
+			.color-div-item-l{
+				min-width: 80px;
+				font-size: 14px;
+				text-align: right;
+			}
+			.color-div-item-span{
+				display: inline-block;
+				flex: 1;
+				height: 30px;
+				border-radius: 3px;
+				margin-left: 3px;
+				&.wql{
+					background-color: #EAE9E8;
+				}
+				&.syq{
+					background-color: #ABF1CA;
+				}
+				&.dyq{
+					background-color: #FFE67B;
+				}
+				&.yyq{
+					background-color: #7BB3F7;
+				}
+				&.xzq{
+					background-color: #FE9680;
+				}
+			}
+		}
+	}
 }
 .bit-lpb2-tool{
+	padding: 0 10px;
+	padding-top: 10px;
+	.bit-lpb2-tool-1{
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		flex-wrap: nowrap;
+		line-height: 26px;
+		padding-bottom: 5px;
+	}
+	.bit-lpb2-tool-2{
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		flex-wrap: nowrap;
+	}
+}
+.lpb-div-top {
+	width: 100%;
 	display: flex;
-	justify-content: space-between;
+	justify-content: flex-start;
 	align-items: center;
-	line-height: 30px;
-	padding: 0 2px;
-	.bit-lpb2-tool-r{
+	background-color: rgb(241, 242, 243);
+	.l {
+		height: 50px;
 		display: flex;
 		justify-content: center;
 		align-items: center;
+		border-right: 1px solid #fff;
+		border-bottom: 1px solid #fff;
+		cursor: pointer;
+		-webkit-user-select: none;
+		-moz-user-select: none;
+		-ms-user-select: none;
+		user-select: none;
+		-webkit-tap-highlight-color: transparent;
+		-webkit-touch-callout: none;
+		&.dyselect {
+			background-color: #1976d2 !important;
+			color: #fff;
+		}
+	}
+	.r {
+		width: 100%;
+		height: 50px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border-bottom: 1px solid #fff;
+		overflow: hidden;
+		.r-t{
+			width: 180px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+	}
+}
+@media screen and (max-width: 319px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				min-width: 100% !important;
+			}
+		}
+	}
+}
+@media screen and (min-width: 319px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				min-width: 50% !important;
+			}
+		}
+	}
+}
+@media screen and (min-width: 449px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				min-width: 33.32% !important;
+			}
+		}
+	}
+}
+@media screen and (min-width: 700px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				min-width: 25% !important;
+			}
+		}
+	}
+}
+@media screen and (min-width: 900px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				&.all{
+					min-width: 90px !important;
+				}
+				min-width: 160px !important;
+			}
+		}
 	}
 }
 </style>
