@@ -283,7 +283,6 @@
 					</template>
 				</template>
 			</template>
-
 			<!-- ems -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-if="$bitconfig.showEMS() && modulesData.kdxx.length > 0">
