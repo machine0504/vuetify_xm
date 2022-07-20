@@ -463,8 +463,8 @@ export default {
   },
   async mounted() {
     this.urlObj = this.$route.query;
-    if (this.urlObj.ywxh) {
-      this.urlObj.ywxh = 18125
+    if (!this.urlObj.ywxh) {
+      this.urlObj.ywxh = 18125 
     }
     console.log(this.urlObj);
     await this.init()
