@@ -417,7 +417,7 @@ export default {
     async creditCardSuccess(num){ //num 调用次数
       let param = {
         ywbh:this.ywbh,
-        beanType:"jsYcJsyhPay",
+        beanType:"jsYcJsyhEncryptPay",
         jylsh:this.ddh,
         payItems:[]
       }

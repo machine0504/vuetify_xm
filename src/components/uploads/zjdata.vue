@@ -816,8 +816,7 @@ export default {
             CertificateHolderName: this.grInfo.grqch,
             CertificateNumber: CertificateNumber, //证照编号
             CertificateType: this.zjName(wjmc),
-          })
-          .then((res) => {
+          }).then((res) => {
             if (res.dataList) {
               //证件压缩
               this.$bit.dealImage(

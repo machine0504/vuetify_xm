@@ -258,6 +258,7 @@ export default {
             this.submitData.push({
               typeId: '800320',
               applyId: '800340',
+              type:'单位',
               limitReason: this.dqlimitReason,
               limitStartTime: this.dqlimitStartTime,
               limitEndTime: this.dqlimitEndTime,
@@ -270,6 +271,7 @@ export default {
           this.submitData.push({
             typeId: '800320',
             applyId: '800340',
+            type:'单位',
             limitReason: this.dqlimitReason,
             limitStartTime: this.dqlimitStartTime,
             limitEndTime: this.dqlimitEndTime,
@@ -288,12 +290,14 @@ export default {
       }else{
         this.$http.post('/limit/start/freeze',this.submitData).then(res=>{
           if(res){
-            this.$confirm('提交成功!',[{
-              text:'知道了',
-              onPress:()=>{
-                this.$router.push('/index')
-              }
-            }])
+            this.$api.submitData({ hdxh: '800340', ywbh: res, yijian: '同意' }).then(res1=>{
+              this.$confirm('提交成功!',[{
+                text:'知道了',
+                onPress:()=>{
+                  this.$router.push('/index')
+                }
+              }])
+            })
           }
         })
       }

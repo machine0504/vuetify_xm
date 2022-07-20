@@ -286,12 +286,14 @@ export default {
       }else{
         this.$http.post('/limit/start/freeze',this.submitData).then(res=>{
           if(res){
-            this.$confirm('提交成功!',[{
-              text:'知道了',
-              onPress:()=>{
-                this.$router.push('/index')
-              }
-            }])
+            this.$api.submitData({ hdxh: '800390', ywbh: res, yijian: '同意' }).then(res1=>{
+              this.$confirm('提交成功!',[{
+                text:'知道了',
+                onPress:()=>{
+                  this.$router.push('/index')
+                }
+              }])
+            })
           }
         })
       }

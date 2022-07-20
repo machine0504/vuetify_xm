@@ -1,5 +1,5 @@
 <template>
-	<div class="page-zjjg" ref="pageZjjg" v-if="!isLoad">
+	<div :class="{hanzhong:versionType.indexOf('汉中')>=0}" class="page-zjjg" ref="pageZjjg" v-if="!isLoad">
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
@@ -1391,6 +1391,14 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+@media screen and (min-width: 1264px) {
+    .hanzhong{
+		width: calc(100% - 256px) !important;
+		position: fixed !important;
+		left: 256px !important;
+		top: 0px !important;
+	}
+}
 .page-zjjg {
 	box-sizing: border-box;
 	width: 100%;

@@ -224,4 +224,10 @@ export default [{
   name:'companylogo',
   component: () => import('../pages/user/myunit/companylogo')
 },
+//人员信息
+{
+  path:'/user/personinfo',
+  name:'personinfo',
+  component: () => import('../pages/user/personinfo/index')
+},
 ]

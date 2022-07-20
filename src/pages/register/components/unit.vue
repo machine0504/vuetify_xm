@@ -56,6 +56,45 @@
         <v-col cols="12" sm="6">
           <v-text-field
             dense
+            prepend-icon="mdi-lock"
+            label="登录密码"
+            :maxlength="18"
+            color="#9575cd"
+            :rules="Pasrules"
+            :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
+            :type="pasShow ? 'text' : 'password'"
+            @click:append="pasShow = !pasShow"
+            v-model="dlmm"
+            data-cy="dlmm"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6">
+          <v-textarea
+            dense
+            prepend-icon="mdi-google-maps"
+            label="联系地址"
+            color="#9575cd"
+            v-model="dz"
+            :rules="Lxdzrules"
+            auto-grow
+            rows="1"
+            data-cy="dz"
+          ></v-textarea>
+        </v-col>
+        <v-col cols="12" sm="6" v-if="wx_show">
+          <v-text-field
+            dense
+            prepend-icon="mdi-wechat"
+            label="微信号"
+            color="#9575cd"
+            :rules="Wxnorules"
+            v-model="wxno"
+            data-cy="wxno"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
             prepend-icon="mdi-tablet-android"
             label="手机号"
             color="#9575cd"
@@ -87,45 +126,6 @@
             ripple
             @click="sendCode"
           >{{noteCodeText}}</v-btn>
-        </v-col>
-        <v-col cols="12" sm="6" v-if="wx_show">
-          <v-text-field
-            dense
-            prepend-icon="mdi-wechat"
-            label="微信号"
-            color="#9575cd"
-            :rules="Wxnorules"
-            v-model="wxno"
-            data-cy="wxno"
-          ></v-text-field>
-        </v-col>
-        <v-col cols="12" sm="6">
-          <v-textarea
-            dense
-            prepend-icon="mdi-google-maps"
-            label="联系地址"
-            color="#9575cd"
-            v-model="dz"
-            :rules="Lxdzrules"
-            auto-grow
-            rows="1"
-            data-cy="dz"
-          ></v-textarea>
-        </v-col>
-        <v-col cols="12" sm="6">
-          <v-text-field
-            dense
-            prepend-icon="mdi-lock"
-            label="登录密码"
-            :maxlength="18"
-            color="#9575cd"
-            :rules="Pasrules"
-            :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
-            :type="pasShow ? 'text' : 'password'"
-            @click:append="pasShow = !pasShow"
-            v-model="dlmm"
-            data-cy="dlmm"
-          ></v-text-field>
         </v-col>
       </v-row>
 
