@@ -44,7 +44,7 @@
               disabled
             ></bit-input>
           </v-col>
-          <template v-if="item.limitedPersonInfos">
+          <template v-if="item.type=='个人'">
             <v-col cols="12" md="6" lg="4">
               <bit-input
                 label="限制人员姓名"
@@ -64,7 +64,7 @@
               ></bit-input>
             </v-col>
           </template>
-          <template v-if="item.limitedUnitInfos">
+          <template v-if="item.type=='单位'">
             <v-col cols="12" md="6" lg="4">
               <bit-input
                 label="限制单位全称"
@@ -85,7 +85,7 @@
             </v-col>
           </template>
         </v-row>
-        <template v-if="item.limitedPersonInfos">
+        <template v-if="item.type=='个人'">
           <template
             v-if="item.limitedPersonInfos.limitedBusinessNames.length > 0"
           >
@@ -109,7 +109,7 @@
             </v-row>
           </template>
         </template>
-        <template v-if="item.limitedUnitInfos">
+        <template v-if="item.type=='单位'">
           <template
             v-if="item.limitedUnitInfos.limitedBusinessNames.length > 0"
           >
@@ -292,6 +292,7 @@ export default {
     await this.$http.get(`/limit/info?ywbh=${this.$route.query.ywbh}`).then((res) => {
       if (res) {
         this.xz_detail = res
+        console.log(555,this.xz_detail)
       }
     })
     await this.getYwdy()
