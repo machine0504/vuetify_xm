@@ -3,12 +3,12 @@
     <div style="display: flex">
       <div
         style="
-          width: 50%;
-          height: 50px;
+          width: 30%;
+          height: 80px;
           text-align: center;
           position: fixed;
           top: 60px;
-          line-height: 50px;
+          line-height: 80px;
           z-index: 99;
         "
         class="top_bar"
@@ -17,21 +17,48 @@
       </div>
       <div
         style="
-          width: 50%;
-          height: 50px;
+          width: 30%;
+          height: 80px;
           text-align: center;
           position: fixed;
           top: 60px;
-          left: 50%;
-          line-height: 50px;
+          left: 30%;
+          line-height: 80px;
           z-index: 99;
         "
         class="top_bar"
       >
         统计人数:{{ allpersonnum }}
       </div>
+      <div
+        style="
+          width: 40%;
+          height: 80px;
+          padding-top:20px;
+          position: fixed;
+          top: 60px;
+          left: 60%;
+          z-index: 99;
+        "
+        class="top_bar"
+      >
+        <v-select
+          label="每页展示条数"
+          v-model="pageSize"
+          :items="pagesizeItems"
+          itemText="dickey"
+          itemValue="dicvalue"
+          dense
+          prepend-icon="mdi-format-list-numbered"
+          @change="changePage"
+        >
+        </v-select>
+      </div>
     </div>
-    <v-row v-if="allData.length > 0" style="margin-top: 50px;margin-bottom:56px">
+    <v-row
+      v-if="allData.length > 0"
+      style="margin-top: 90px; margin-bottom: 56px"
+    >
       <v-col
         cols="12"
         v-for="(item, i) in allData"
@@ -54,7 +81,7 @@
               dense
               :value="item.unitName"
               v-model="checklist"
-              @change="select_dw($event, i, item.unitName)"
+              @change="select_dw(i)"
               hide-details
             ></v-checkbox>
           </div>
@@ -121,6 +148,13 @@
 export default {
   data() {
     return {
+      pagesizeItems: [
+        { dickey: 10, dicvalue: 10 },
+        { dickey: 20, dicvalue: 20 },
+        { dickey: 50, dicvalue: 50 },
+        { dickey: 75, dicvalue: 75 },
+        { dickey: 100, dicvalue: 100 },
+      ],
       allData: [],
       checklist: [],
       checkallData: [],
@@ -139,6 +173,7 @@ export default {
       .then((res) => {
         console.log(res)
         this.allData = res.data
+        console.log(665, this.allData.length)
         this.allpersonnum = res.totalNumber
         this.pageTotal = res.pageTotal
         this.allData.forEach((v) => {
@@ -148,7 +183,7 @@ export default {
   },
   methods: {
     //选中单位
-    select_dw(e, i, unitName) {
+    select_dw(i) {
       this.checkallData = this.allData
       if (this.allData.length < 2) {
         this.$confirm('不能再少了!', [

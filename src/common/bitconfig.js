@@ -42,7 +42,6 @@ const WX_LIST_NO = ['盐城'];
 const containVersionTypeFn = (list,nolist)=>{
 	let versionType = window.baseConfig.versionType;
 	versionType = versionType.replace('测试','').replace('市','').replace('县','');
-	console.log(versionType)
 	if(list.indexOf(versionType)!=-1||(list.indexOf('全部')!=-1&&nolist.indexOf(versionType)==-1)){
 		return true;
 	}else{
@@ -85,7 +84,7 @@ const showHJ = ()=>{
 }
 //EMS
 const showEMS = ()=>{
-	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
+	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)&&(window.baseConfig.lb.indexOf('测试')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1)){
 		return true;
 	}else{
 		return false;
