@@ -69,6 +69,9 @@ export default {
       } else {
         this.listTypeFn2();
       }
+      if(this.versionType.indexOf('盐城') != -1){
+        this.listTypeFnYC()
+      }
       this.getList()
     },
     listTypeFn() {
@@ -85,6 +88,13 @@ export default {
         { text: '查档证明类型', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'wtfl' },
         { text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
         { text: '发起人', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'grqch' },
+        { text: '操作', value: 'btns', align: 'center', class: 'bit-table-header', sortable: false }
+      ]
+    },
+    listTypeFnYC() {
+      this.headers = [
+        { text: '序号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'xh' },
+        { text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
         { text: '操作', value: 'btns', align: 'center', class: 'bit-table-header', sortable: false }
       ]
     },
