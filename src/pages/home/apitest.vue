@@ -15,7 +15,6 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test9">人脸测试3</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test10">测试4</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test11">测试5</v-btn>
-		
   </v-container>
 </template>
 <script>

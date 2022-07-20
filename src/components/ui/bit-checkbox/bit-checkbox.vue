@@ -5,23 +5,23 @@
 				<!-- 单选 -->
 				<template v-if="radio">
 					<template v-if="selectVal===item[itemValue]">
-						<v-icon :style="{'color':item.color?item.color:'#337eff'}">mdi-checkbox-marked</v-icon>
-						<span class="checkbox-span" :style="{'color':item.color?item.color:''}">{{item[itemText]}}</span>
+						<v-icon :style="{'color':item.color?item.color:'#1976d2'}">mdi-checkbox-marked</v-icon>
+						<span class="checkbox-span" :style="{'color':item.color?item.color:'','width':width?(width+'px'):''}">{{item[itemText]}}</span>
 					</template>
 					<template v-else>
 						<v-icon>mdi-checkbox-blank-outline</v-icon>
-						<span class="checkbox-span" :style="{'color':item.color?item.color:''}">{{item[itemText]}}</span>
+						<span class="checkbox-span" :style="{'color':item.color?item.color:'','width':width?(width+'px'):''}">{{item[itemText]}}</span>
 					</template>
 				</template>
 				<!-- 多选 -->
 				<template v-else>
 					<template v-if="selectVal.indexOf(item[itemValue])!=-1">
-						<v-icon :style="{'color':item.color?item.color:'#337eff'}">mdi-checkbox-marked</v-icon>
-						<span class="checkbox-span" :style="{'color':item.color?item.color:''}">{{item[itemText]}}</span>
+						<v-icon :style="{'color':item.color?item.color:'#1976d2'}">mdi-checkbox-marked</v-icon>
+						<span class="checkbox-span" :style="{'color':item.color?item.color:'','width':width?(width+'px'):''}">{{item[itemText]}}</span>
 					</template>
 					<template v-else>
 						<v-icon>mdi-checkbox-blank-outline</v-icon>
-						<span class="checkbox-span" :style="{'color':item.color?item.color:''}">{{item[itemText]}}</span>
+						<span class="checkbox-span" :style="{'color':item.color?item.color:'','width':width?(width+'px'):''}">{{item[itemText]}}</span>
 					</template>
 				</template>
 			</label>
@@ -39,6 +39,10 @@ export default {
 			default: function() {
 			  return []
 			}
+		},
+		width:{
+			type: String,
+			default: ''
 		},
 		itemText:{
 			type: String,
@@ -119,18 +123,19 @@ export default {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		margin-left: 8px;
+		margin-left: 5px;
 		cursor: pointer;
 		user-select:none;
 		.v-icon{
-			font-size: 28px;
+			font-size: 27px;
 		}
 		.checkbox-span{
-			font-size: 16px;
+			font-size: 15px;
 			display: inline-block;
 			padding-bottom: 1px;
 			box-sizing: border-box;
 			padding-left: 1px;
+			line-height: 15px;
 		}
 	}
 </style>

@@ -435,13 +435,17 @@ const housesGroupFn = ( data,hddy ) => {
 		wqlCount = 0;
 	for ( let i = 0; i < data.length; i++ ) {
 		dyMask.push( data[ i ].dy );
-		cMask.push( data[ i ].qsc );
+		if(data[ i ].qsc){
+			cMask.push( data[ i ].qsc );
+		}else{
+			cMask.unshift(data[ i ].qsc);
+		}	
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );
 	for ( let k = 0; k < data.length; k++ ) {
 		let index_dy = dyMask.indexOf( data[ k ].dy );
-		let index_c = cMask.indexOf( data[ k ].qsc );
+		let index_c = cMask.indexOf( data[ k ].qsc);
 		if ( !zhData.dy[ index_dy ] ) {
 			zhData.dy[ index_dy ] = {
 				c: [ ],
@@ -474,7 +478,7 @@ const housesGroupFn = ( data,hddy ) => {
 		if ( qLBlooean.wql1 ) {
 			wqlCount++;
 		}
-		if(reg.test(+( ( data[ k ].fh + '' ).replace( /[单元,幢,栋,层,楼,室,号,-]/g, '' ) ))){
+		if(reg.test(+( ( data[ k ].fh + '' ).replace(/[^0-9]/ig,'') ))){
 			zhData.dy[ index_dy ].c[ index_c ].h.push( {
 				...data[ k ],
 				...qLBlooean,
@@ -489,34 +493,82 @@ const housesGroupFn = ( data,hddy ) => {
 		}
 		
 	}
-	//排序 单元从小到大
+	zhData.dy.forEach( valDy => {
+		if ( !valDy.sfyx ) {
+			valDy.sfyx = '0';
+		}
+		valDy.cHMaxNo = 0;
+		valDy.minCNo ='';
+		valDy.maxCNo ='';
+		valDy.c.forEach( valC => {
+			if ( !valC.sfyx ) {
+				valC.sfyx = '0';
+			}
+			valDy.cHMaxNo = valDy.cHMaxNo > valC.h.length ? valDy.cHMaxNo : valC.h.length;
+			valC.h.forEach( ( valH, index ) => {
+				if ( !valH.sfyx ) {
+					valH.sfyx = '0';
+				}
+				if(valDy.minCNo+''){
+					valDy.minCNo = valDy.minCNo>valH.qsc?valH.qsc:valDy.minCNo;
+				}else{
+					valDy.minCNo = valH.qsc;
+				}
+				if(valDy.maxCNo+''){
+					valDy.maxCNo = valDy.maxCNo>valH.zhzhc?valDy.maxCNo:valH.zhzhc;
+				}else{
+					valDy.maxCNo = valH.zhzhc;
+				}	
+			} )
+		} )
+	} )
+	zhData.dy.forEach(valDy=>{
+		for (let i=valDy.minCNo;i<=valDy.maxCNo;i++) {
+			let c = +( ( i + '' ).replace(/[^0-9|-]/ig,'') );
+			if(c!='0'){
+				let cIindex = valDy.c.findIndex((item)=>{return item.qsc==i});
+				if(cIindex==-1){
+					let cObj = {
+						dy: valDy.dy,
+						h: [],
+						qsc: i,
+						sfyx: "0",
+						zhzhc: i
+					}
+					valDy.c.push(cObj)
+				}
+			}
+		}
+	})
+	
+	//排序 单元
 	zhData.dy.sort( ( a, b ) => {
-		let szA = +( ( a.dy + '' ).replace( /[单元,幢,栋]/g, '' ) );
-		let szB = +( ( b.dy + '' ).replace( /[单元,幢,栋]/g, '' ) );
+		let szA = +( ( a.dy + '' ).replace(/[^0-9]/ig,'') );
+		let szB = +( ( b.dy + '' ).replace(/[^0-9]/ig,'') );
 		if(reg.test(szA)&&reg.test(szB)){
 			return szA - szB;
 		}else{
 			return -1;
 		}
 	} );
-	//排序 层从小到大
+	//排序 层
 	zhData.dy.forEach( val => {
 		val.c.sort( ( a, b ) => {
-			let szA = +( ( b.qsc + '' ).replace( /[单元,幢,栋,层,楼]/g, '' ) );
-			let szB = +( ( a.qsc + '' ).replace( /[单元,幢,栋,层,楼]/g, '' ) );
+			let szA = +( ( b.qsc + '' ).replace(/[^0-9|-]/ig,'') );
+			let szB = +( ( a.qsc + '' ).replace(/[^0-9|-]/ig,'') );
 			if(reg.test(szA)&&reg.test(szB)){
-				return szA - szB;
+				return szB - szA;
 			}else{
-				return -1;
+				return 1;
 			}
 		} )
 	} )
-	//排序 户从小到大
+	//排序 户
 	zhData.dy.forEach( val => {
 		val.c.forEach( va => {
 			va.h.sort( ( a, b ) => {
-				let szA = +( ( a.fh + '' ).replace( /[单元,幢,栋,层,楼,室,号,-]/g, '' ) );
-				let szB = +( ( b.fh + '' ).replace( /[单元,幢,栋,层,楼,室,号,-]/g, '' ) );
+				let szA = +( ( a.fh + '' ).replace(/[^0-9]/ig,'') );
+				let szB = +( ( b.fh + '' ).replace(/[^0-9]/ig,'') );
 				if(reg.test(szA)&&reg.test(szB)){
 					return szA - szB;
 				}else{
@@ -537,23 +589,6 @@ const housesGroupFn = ( data,hddy ) => {
 	if ( !zhData.sfyx ) {
 		zhData.sfyx = '0';
 	}
-	zhData.dy.forEach( valDy => {
-		if ( !valDy.sfyx ) {
-			valDy.sfyx = '0';
-		}
-		valDy.cHMaxNo = 0;
-		valDy.c.forEach( valC => {
-			if ( !valC.sfyx ) {
-				valC.sfyx = '0';
-			}
-			valDy.cHMaxNo = valDy.cHMaxNo > valC.h.length ? valDy.cHMaxNo : valC.h.length;
-			valC.h.forEach( ( valH, index ) => {
-				if ( !valH.sfyx ) {
-					valH.sfyx = '0';
-				}
-			} )
-		} )
-	} )
 	zhData.allCount = allCount;
 	zhData.syqCount = syqCount;
 	zhData.dyqCount = syqCount - dyqCount;
@@ -2895,6 +2930,7 @@ const gzfzcFn = ( grList, hddy, callback ) => {
 			}
 		} )
 		if ( grzjhmArr.length > 0 ) {
+			Vue.prototype.$loading.show( );
 			for ( var i = 0; i < grzjhmArr.length; i++ ) {
 				Vue.prototype.$api.checkgzfzc( {
 					zjhm: grzjhmArr[ i ].zjhm
@@ -4212,21 +4248,22 @@ const scanValidateFn = async ( hddy, autofill ) => {
 					resolve( );
 				}
 			} else if ( hddy.hdczqllb == '抵押权' ) {
-				if ( autofill.indexOf( 'jd_dyq' ) != -1 ) {
-					if ( grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '公积金中心' ) != -1 ) {
-						resolve( );
-					} else {
-						Vue.prototype.$loading.hide( );
-						Vue.prototype.$confirm( '您当前登录单位不是银行或公积金中心!', [ {
-							text: '返回',
-							onPress: ( ) => {
-								router.back( );
-							}
-						} ] )
-					}
-				} else {
-					resolve( );
-				}
+				// if ( autofill.indexOf( 'jd_dyq' ) != -1 ) {
+				// 	if ( grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '公积金中心' ) != -1 ) {
+				// 		resolve( );
+				// 	} else {
+				// 		Vue.prototype.$loading.hide( );
+				// 		Vue.prototype.$confirm( '您当前登录单位不是银行或公积金中心!', [ {
+				// 			text: '返回',
+				// 			onPress: ( ) => {
+				// 				router.back( );
+				// 			}
+				// 		} ] )
+				// 	}
+				// } else {
+				// 	resolve( );
+				// }
+				resolve( );
 			} else if ( hddy.hdczqllb == '用益权' ) {
 				resolve( );
 			} else if ( hddy.hdczqllb == '限制权' ) {
