@@ -31,7 +31,7 @@
         统计人数:{{ allpersonnum }}
       </div>
     </div>
-    <v-row v-if="allData.length > 0" style="margin-top: 50px">
+    <v-row v-if="allData.length > 0" style="margin-top: 50px;margin-bottom:56px">
       <v-col
         cols="12"
         v-for="(item, i) in allData"
