@@ -240,64 +240,69 @@ export default {
           uuid: this.uuid
         }).then(async res => {
           //密码过期
-          if (JSON.parse(res).mes) {
-            await this.$confirm(JSON.parse(res).mes, [
-              {
-                text: '知道了',
-                onPress: async () => {
-                  let deviceNo = localStorage.getItem('deviceNo');
-                  let deviceType = localStorage.getItem('deviceType');
-                  await this.$bit.storage.clear();
-                  await this.$bit.session.clear();
-                  await this.$bit.storage.setItem('dlzh', this.username)
-                  await this.$bit.storage.setItem('deviceNo', deviceNo);
-                  await this.$bit.storage.setItem('deviceType', deviceType);
-                  await this.$bit.storage.setItem('isLogin', true);
-                  await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
-                  let isLogin = Boolean(localStorage['isLogin']);
-                  this.$store.commit('isLogin', isLogin);
-                  this.$store.commit('isToken', JSON.parse(res).token);
-                  //依据本地配置参数，跳转不同首页
-                  //登陆之后 有目标路由就跳往目标路由
-                  //获取用户信息
-                  this.$loading.show()
-                  await this.$api.getGrInfo().then(async res => {
-                    //存到vuex
-                    res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-                    await this.$store.commit('userInfo/set', res);
-                    this.$router.push('/user/resetpassword');
-                  });
+            if (JSON.parse(res).mes) {
+              this.$confirm(JSON.parse(res).mes, [
+                {
+                  text: '知道了',
+                  onPress: async () => {
+                    let deviceNo = localStorage.getItem('deviceNo');
+                    let deviceType = localStorage.getItem('deviceType');
+                    await this.$bit.storage.clear();
+                    await this.$bit.session.clear();
+                    await this.$bit.storage.setItem('dlzh', this.username)
+                    await this.$bit.storage.setItem('deviceNo', deviceNo);
+                    await this.$bit.storage.setItem('deviceType', deviceType);
+                    await this.$bit.storage.setItem('isLogin', true);
+                    await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
+                    let isLogin = Boolean(localStorage['isLogin']);
+                    this.$store.commit('isLogin', isLogin);
+                    this.$store.commit('isToken', JSON.parse(res).token);
+                    //依据本地配置参数，跳转不同首页
+                    //登陆之后 有目标路由就跳往目标路由
+                    //获取用户信息
+                    this.$loading.show()
+                    await this.$api.getGrInfo().then(async res => {
+                      //存到vuex
+                      res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                      await this.$store.commit('userInfo/set', res);
+                      this.$router.push('/user/resetpassword');
+                    });
+                  }
                 }
-              }
-            ]);
-          } else {
-            let deviceNo = localStorage.getItem('deviceNo');
-            let deviceType = localStorage.getItem('deviceType');
-            await this.$bit.storage.clear();
-            await this.$bit.session.clear();
-            await this.$bit.storage.setItem('deviceNo', deviceNo);
-            await this.$bit.storage.setItem('deviceType', deviceType);
-            await this.$bit.storage.setItem('isLogin', true);
-            await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
-            let isLogin = Boolean(localStorage['isLogin']);
-            this.$store.commit('isLogin', isLogin);
-            this.$store.commit('isToken', JSON.parse(res).token);
-            //依据本地配置参数，跳转不同首页
-            //登陆之后 有目标路由就跳往目标路由
-            //获取用户信息
-            this.$loading.show()
-            await this.$api.getGrInfo().then(async res => {
-              //存到vuex
-              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-              await this.$store.commit('userInfo/set', res);
-              if (this.$route.query._id) {
-                this.userid = res.userid;
-                this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
-              } else {
-                this.$router.replace('/index');
-              }
-            });
-          }
+              ]);
+            } else if(JSON.parse(res).token.indexOf('失败')<0) {
+              let deviceNo = localStorage.getItem('deviceNo');
+              let deviceType = localStorage.getItem('deviceType');
+              await this.$bit.storage.clear();
+              await this.$bit.session.clear();
+              await this.$bit.storage.setItem('deviceNo', deviceNo);
+              await this.$bit.storage.setItem('deviceType', deviceType);
+              await this.$bit.storage.setItem('isLogin', true);
+              await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
+              let isLogin = Boolean(localStorage['isLogin']);
+              this.$store.commit('isLogin', isLogin);
+              this.$store.commit('isToken', JSON.parse(res).token);
+              //依据本地配置参数，跳转不同首页
+              //登陆之后 有目标路由就跳往目标路由
+              //获取用户信息
+              this.$loading.show()
+              await this.$api.getGrInfo().then(async res => {
+                //存到vuex
+                res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                await this.$store.commit('userInfo/set', res);
+                if (this.$route.query._id) {
+                  this.userid = res.userid;
+                  this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+                } else {
+                  this.$router.replace('/index');
+                }
+              });
+            }else{
+              this.$message.error('登录失败,请检查您的验证码或密码是否正确!')
+            }
+          
+        }).catch(err=>{
+
         })
       }
     },

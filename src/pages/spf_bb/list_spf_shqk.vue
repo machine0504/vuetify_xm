@@ -5,13 +5,13 @@
                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select auto-grow label="监管区域" :noDefault='true' :items="xzqharr" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
                 </v-col> -->
-                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-col v-if="lb!='kc'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-date label="开始时间" auto-grow v-model="searchInfo.beginDateStr" :today="false"></bit-date>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-date label="结束时间" auto-grow v-model="searchInfo.endDateStr" :today="false"></bit-date>
                 </v-col>
-                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-col v-if="lb!='kc'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="项目名称" auto-grow v-model="searchInfo.xmmcGroup" ></bit-input>
                 </v-col>
               
@@ -63,7 +63,6 @@
 
 <script>
     import {http_no_response} from '@/common/http'
-    import axios from 'axios'
 	export default {
         name:'list_spf_shqk',
 		components: {
@@ -98,6 +97,8 @@
             jgzt:[{dickey:'监管中',dicvalue:'监管中'},{dickey:'监管完成',dicvalue:'监管完成'},{dickey:'监管解除',dicvalue:'监管解除'}],
 
             fileInfo:{},
+
+            lb:'',
             }
 		},
 		async created() {
@@ -107,39 +108,69 @@
         mounted(){
             //this.$refs.resultRef.style.height = `calc(100% - ${250}px)`
             //this.resultRefH = this.$refs.resultRef.offsetHeight
+            this.lb = this.$route.query.lb
             this.searchFndata()
         },
        
 		
 		methods: {
             searchFndata(){
+                let url = ''
+                let info = {}
+                let end = this.$bit.bitDateFormat()
+                end = end.substring(0,10)
+                this.searchInfo = {fwType:"商品房",rqType:"mounth",qxmc:"",xmmcGroup:""}
+                if(this.lb=='xs'){
+                    url = '/bms/bigData/querySpfxs'
+                    info = {rqType:"mounth",beginDateStr:"2021-05-01",endDateStr:end,qxmc:"",xmmcGroup:""}
+                }else if(this.lb=='ss'){
+                    url = '/bms/bigData/querySpfss'
+                    info = {fwType:"商品房",rqType:"mounth",beginDateStr:"2021-05-01",endDateStr:end,qxmc:"",xmmcGroup:""}
+                }else{
+                    url = '/bms/bigData/querySpfkc' 
+                    info = {endDateStr:end,qxmc:""}
+                }
                 this.$loading.show()
                 this.showhtml = false
-                this.searchInfo = {fwType:"商品房",rqType:"mounth",qxmc:"",xmmcGroup:""}
-                http_no_response.post('/bms/bigData/querySpfxs',{rqType:"mounth",beginDateStr:"2021-05-01",endDateStr:this.$bit.bitDateFormat(),qxmc:"",xmmcGroup:""}).then(res=>{
+                http_no_response.post(url,{...info}).then(res=>{
                     this.html = ''
                     this.showhtml = true
                     this.html = res.data.htmlStr
                     this.fileInfo = res.data
-                     this.$loading.hide()
+                    this.$loading.hide()
                 })
                 
             },
             searchFn(){
                 let seaechinfo = {}
+
                 if(this.searchInfo.beginDateStr!=null&&this.searchInfo.beginDateStr!=undefined&&this.searchInfo.beginDateStr!=''){
                     seaechinfo.beginDateStr = this.searchInfo.beginDateStr
                 }else{
                     seaechinfo.beginDateStr = '2021-05-01'
                 }
+
                 if(this.searchInfo.endDateStr!=null&&this.searchInfo.endDateStr!=undefined&&this.searchInfo.endDateStr!=''){
                     seaechinfo.endDateStr = this.searchInfo.endDateStr
                 }else{
-                     seaechinfo.endDateStr =  this.$bit.bitDateFormat()
+                    seaechinfo.endDateStr =  this.$bit.bitDateFormat().substring(0,10)
+                }
+
+                let url = ''
+                let info = {}
+                if(this.lb=='xs'){
+                    url = '/bms/bigData/querySpfxs'
+                    info = {rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:"",xmmcGroup:this.searchInfo.xmmcGroup}
+                }else if(this.lb=='ss'){
+                    url = '/bms/bigData/querySpfss'
+                    info = {fwType:'商品房',rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:"",xmmcGroup:this.searchInfo.xmmcGroup}
+                }else{
+                   url = '/bms/bigData/querySpfkc' 
+                   info = {endDateStr:seaechinfo.endDateStr,qxmc:""}
                 }
                 this.$loading.show()
                 this.showhtml = false
-                http_no_response.post('/bms/bigData/querySpfxs',{rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:"",xmmcGroup:this.searchInfo.xmmcGroup}).then(res=>{
+                http_no_response.post(url,{...info}).then(res=>{
                     this.html = ''
                     this.showhtml = true
                     this.html = res.data.htmlStr
@@ -153,12 +184,16 @@
             },
             exportfile(){
                 let filetype ='xlsx'
-                let filename ='普通商品房销售情况汇总表'
-                 let url = window.baseConfig.baseUrl + `/export/downloadExcelExportAfterPreview?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}`
-                axios.get(url, {
-                    responseType: 'arraybuffer',headers:{'AITTUSERTOKEN': window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
-                }).then(res=>{
-         
+                let filename =''
+                if(this.lb=='xs'){
+                    filename ='普通商品房销售情况汇总表' 
+                }else if(this.lb=='ss'){
+                    filename ='普通商品房上市情况' 
+                }else{
+                    filename ='普通商品房库存情况'
+                }
+               
+                http_no_response.get(`/export/downloadExcelExportAfterPreview?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}`,{responseType: 'arraybuffer'}).then(res=>{
                     let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
                     let objectUrl = URL.createObjectURL(blob);
                     let aLink =  document.createElement('a');//新添加的  尝试

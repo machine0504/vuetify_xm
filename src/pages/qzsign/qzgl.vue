@@ -180,11 +180,21 @@ export default {
 		},
 		//删除所有的签名签章业务
 		deleteyw(item){
-			 this.$loading.show()
-			 this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh}).then(res=>{
-				 this.$message.success('退回成功')
-				 this.init()
-			 })
+			this.$confirm(`业务编号:${item.ywbh},退回后将删除所有的电子签名签章数据,是否删除?`, [
+				{ text: '暂不退回' },
+				{
+				text: '确认退回',
+				onPress: async () => {
+					this.$loading.show();
+					this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh}).then(res=>{
+						this.$loading.hide();
+						this.$message.success('退回成功')
+						this.init()
+					})
+				}
+				}
+			]);
+			
 		},
 		//开始发起签章任务
 		async qianzi(item){

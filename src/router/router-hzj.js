@@ -372,7 +372,13 @@ export default [
 	{
 		path: '/list_spf_shqk',
 		name: 'list_spf_shqk',
-		component: ( ) => import( '@/pages/list/list_spf_shqk.vue' ),
+		component: ( ) => import( '@/pages/spf_bb/list_spf_shqk.vue' ),
+	
+	},
+	{
+		path: '/spf_bb',
+		name: 'list_spf_bb',
+		component: ( ) => import( '@/pages/spf_bb/list_spf_bb.vue' ),
 	
 	},
 	{
