@@ -36,14 +36,14 @@
 						<template v-if="gr.qllb == ywdy.hddy.hdczqllb&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
 							<div class="modules-content" :key="'index_jd_gr' + index">
 								<v-card outlined>
-									<div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
-										<template v-if="externalDevices&&isStaff=='是'"> 
+									<div class="tool-btn-div" v-if="(isStaff=='是'||isAgent=='是'||zjrModel)">
+										<template v-if="canEdit()&&externalDevices&&isStaff=='是'"> 
 											<v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
 										</template>
-										<template v-if="isStaff=='是'">
+										<template v-if="canEdit({},'dlr')&&isStaff=='是'">
 											<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
 										</template>
-										<template v-if="!zjrModel||(zjrModel&&gr.grlb.indexOf('代理')==-1)">
+										<template v-if="canEdit()&&(!zjrModel||(zjrModel&&gr.grlb.indexOf('代理')==-1))">
 											<v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</template>	
 									</div>
@@ -1287,7 +1287,7 @@ export default {
 			if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				if(zd&&(zd=='lxdh'||zd=='wxno'||zd=='dlr')){
+				if(zd&&(zd=='lxdh'||zd=='wxno'||zd=='dlr'||zd=='button')){
 					if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 					  return true;
 					} else {
