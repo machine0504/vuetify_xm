@@ -370,6 +370,12 @@ export default [
 	
 	},
 	{
+		path: '/clf_dz',
+		name: 'clf_dz',
+		component: ( ) => import( '@/pages/cq_clf/clf_dz.vue' ),
+	
+	},
+	{
 		path: '/list_spf_shqk',
 		name: 'list_spf_shqk',
 		component: ( ) => import( '@/pages/spf_bb/list_spf_shqk.vue' ),

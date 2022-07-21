@@ -394,7 +394,7 @@ export default {
                         if(yd.jtcy&&yd.jtcy.length>0){
                             yd.jtcy.forEach(jt=>{
                                 if(jt.grqch==this.grInfo.grqch&&jt.zjhm==this.grInfo.zjhm){
-                                    this.sfyd = '将登'
+                                    this.sfyd = '已登'
                                     this.grlb = yd.grlb
                                     this.showButtonFamily = true
                                 }
