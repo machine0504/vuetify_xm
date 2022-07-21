@@ -1017,6 +1017,8 @@ export default {
 				this.$http.post('/file/file/relate/adjuncts',{jsxmxh:this.ywData.jd_f.zhlist[0].jsxmxh,ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
 				    this.xiangguanfile = res.data
+                    this.xgfileSort()
+					
 				})
 			}
 		},
@@ -1131,7 +1133,31 @@ export default {
             }
 
         },
-
+        xgfileSort(){
+			let qitafile = {}
+			let sortFile = {}
+            this.xiangguanfile.forEach(file=>{
+                if(file.wjmc=='重庆市工程现场勘察记录表（单位填报)'){
+                    qitafile = JSON.parse(JSON.stringify(file)) 
+                }
+				if(file.wjmc=='价格会商说明表'){
+                    sortFile = JSON.parse(JSON.stringify(file)) 
+                }
+            })
+            this.xiangguanfile =this.xiangguanfile.filter(file=>{
+                return file.wjmc!='重庆市工程现场勘察记录表（单位填报)'
+            })
+            if(qitafile.wjmc&&qitafile.wjmc=='重庆市工程现场勘察记录表（单位填报)'){
+                this.xiangguanfile.unshift(qitafile)
+            }
+			this.xiangguanfile =this.xiangguanfile.filter(file=>{
+                return file.wjmc!='价格会商说明表'
+            })
+            if(qitafile.wjmc&&qitafile.wjmc=='价格会商说明表'){
+                this.xiangguanfile.unshift(sortFile)
+            }
+			
+		},
 		//校验宗地登记单元代码
 		testNumber(){
 			let zongdimsg = /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
