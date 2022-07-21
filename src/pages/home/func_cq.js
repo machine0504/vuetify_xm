@@ -886,6 +886,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('从业主体管理解除限制-申请')!=-1){
+                zhuj_arr[1].data.forEach((m,k)=>{
+                    if(m.name=='解除限制'){
+                        zhuj_arr[1].data[k]=v
+                        zhuj_arr[1].data[k].name='解除限制'
+                        zhuj_arr[1].data[k].src=(function () {
+                            return require("../../assets/cq/发起限制.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('从业主体管理限制-办结')!=-1){
                 zhuj_arr[1].data.forEach((m,k)=>{
                     if(m.name.indexOf('发起限制-办结')!=-1){
@@ -1893,6 +1904,13 @@ function getData(){
         name: '存量房业务办理',
         data: [{
             name: '发起限制', 
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/发起限制.png")
+            })(), 
+            fn: () => {}
+        },{
+            name: '解除限制', 
             show:false,
             src: (function () {
                 return require("../../assets/cq/发起限制.png")

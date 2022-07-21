@@ -212,6 +212,12 @@ export default [{
   name:'xz_limit',
   component: () => import('../pages/limit/xz_limit')
 },
+//解除限制
+{
+  path:'/js_limit',
+  name:'js_limit',
+  component: () => import('../pages/limit/js_limit')
+},
 //上传头像
 {
   path:'/user/headimg',
