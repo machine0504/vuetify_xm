@@ -71,7 +71,7 @@
                 v-if='!isEdit'
             >
                 <v-tab href="#tab_user" key="tab_user">
-                    <span>参与者</span>
+                    <span>单位/个人</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_user" key="tab_user">
                     <people_info :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh='ywbh' :datainfo="modulesData"></people_info>

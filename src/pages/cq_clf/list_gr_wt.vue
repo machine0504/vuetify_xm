@@ -239,6 +239,7 @@
 
 				let savedata =  JSON.parse(oldData).data
 				savedata.ywbh = this.$route.query.ywbh
+				savedata.hd.agentInfo = {}
 				savedata.jd_f =houseInfo.yd_f
 
 				let idarr = [item.zjhm]
@@ -275,14 +276,6 @@
 					savedata.jd_ql.syq.push(qlobj)
 					//这里将法定代理人添加为家庭成员
 					if(this.zt==0){
-						geren.jtcy = []
-						geren.jtcy.push({
-							grlb:'法定代理人',
-							grqch: this.grInfo.grqch,
-							zjlb:  this.grInfo.zjlb,
-							zjhm: this.grInfo.zjhm,
-							js:'法定代理人',
-						})
 						savedata.zjr.push(
 							{
 								grlb:'法定代理人',
@@ -293,6 +286,9 @@
 								zjrlb:'将登代理人'
 							}
 						)
+						
+						//被代理人与代理人的关系对应在预存数据表 
+						savedata.hd.agentInfo[idarr[index]] = this.grInfo.zjhm
 					}
 				})
 
