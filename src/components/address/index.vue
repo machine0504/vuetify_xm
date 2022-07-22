@@ -91,15 +91,18 @@ export default {
 		this.qx = this.area.qx ? this.area.qx + '' : '';
 		if (this.edit && this.default) {
 			if (!this.sheng) {
-				if (this.amapLocation) {
-					this.sheng = this.amapLocation.substring(0, 2) + '0000';
-					this.shi = this.amapLocation.substring(0, 4) + '00';
-					this.qx = this.amapLocation.substring(0, 6);
-				} else {
-					this.sheng = this.provinceData[0].dicvalue + '';
-					this.shi = this.provinceData[0].shiList[0].dicvalue + '';
-					this.qx = this.provinceData[0].shiList[0].qxList[0].dicvalue + '';
-				}
+				// if (this.amapLocation) {
+				// 	this.sheng = this.amapLocation.substring(0, 2) + '0000';
+				// 	this.shi = this.amapLocation.substring(0, 4) + '00';
+				// 	this.qx = this.amapLocation.substring(0, 6);
+				// } else {
+				// 	this.sheng = this.provinceData[0].dicvalue + '';
+				// 	this.shi = this.provinceData[0].shiList[0].dicvalue + '';
+				// 	this.qx = this.provinceData[0].shiList[0].qxList[0].dicvalue + '';
+				// }
+				this.sheng = this.provinceData[0].dicvalue + '';
+				this.shi = this.provinceData[0].shiList[0].dicvalue + '';
+				this.qx = this.provinceData[0].shiList[0].qxList[0].dicvalue + '';
 			}
 			this.selectProvince(this.sheng);
 		}

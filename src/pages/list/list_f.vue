@@ -75,8 +75,8 @@
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers,item }">
-					<td :colspan="headers.length" class="py-3 px-5">
-						<lpb type="select" :initBlooean="false" :data="item.lpb" :hei="+resultRefH - ($bit.deviceType=='Mobile'?200:300)" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
+					<td :colspan="headers.length" class="py-3 px-3 pt-2">
+						<lpb :hddy="ywdy.hddy" :zl="item.zl" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->

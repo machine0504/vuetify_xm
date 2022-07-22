@@ -47,6 +47,13 @@ Vue.directive('tablePullLoading', {
 		el.querySelector('.v-data-table__wrapper').removeEventListener('scroll',function(){},false)
 	}
 })
+Vue.directive('bitmaxheight', {
+  bind: function (el, binding, vnode) {
+		if(binding.value>0){
+			el.querySelector('.v-data-table__wrapper').style = 'max-height:'+binding.value+'px !important';
+		}	
+  }
+})
 
 
   

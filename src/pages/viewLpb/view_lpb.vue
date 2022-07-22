@@ -87,9 +87,7 @@
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
 					<td :colspan="headers.length" class="py-3 px-3 pt-2">
-						<!-- <span @click="ss(item.lpb)">打印数据</span> -->
-						<lpb type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
-						<lpb2  v-if="false" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-24" ref="lpb2"></lpb2>
+						<lpb :multipleChoice="false" :zl="item.zl" :hddy="ywdy.hddy" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -375,12 +373,11 @@
 <script>
 import notice from '@/components/notice/notice.vue';
 import lpb from '@/components/modules/lpb.vue';
-import lpb2 from '@/components/modules/lpb2.vue';
 import { nameExit } from '@/pages/apply/name';
 export default {
 	name: 'view_lpb',
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: {notice,lpb,lpb2},
+	components: {notice,lpb},
 	data() {
 		return {
 			nameExit,
@@ -404,7 +401,9 @@ export default {
 			headers:[],
 			listData:[],
 			listSelectArr:[],
-			ywdy:{},
+			ywdy:{
+				hddy:{}
+			},
 			ywxh:'',
 			expanded:[],
 			singleExpand:true,

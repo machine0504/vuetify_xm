@@ -74,12 +74,12 @@
               <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
             </v-btn>
           </template>
-          <!-- 楼盘表 -->
-          <template v-slot:expanded-item="{ headers, item }">
-            <td :colspan="headers.length">
-              <lpb type="read_history" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64" :tipzd="[{text:'房号',zd:'fh'},{text:'建筑面积',zd:'jzmj',dwzd:'mjdw'},{text:'规划用途',zd:'ghyt'},{text:'坐落',zd:'zl'}]"></lpb>
-            </td>
-          </template>
+					<!-- 楼盘表 -->
+					<template v-slot:expanded-item="{ headers, item }">
+						<td :colspan="headers.length" class="py-3 px-3 pt-2">
+							<lpb :multipleChoice="false" :zl="item.zl" :hddy="ywdy.hddy" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
+						</td>
+					</template>
           <!-- 未获取到或匹配到数据 -->
           <template v-slot:no-data>
             <bit-empty tip=""></bit-empty>

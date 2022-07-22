@@ -84,11 +84,10 @@
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
-					<td :colspan="headers.length" class="py-3 px-5">
+					<td :colspan="headers.length" class="py-3 px-3 pt-2">
 						<template v-for="(zh,index) in item.lpbData">
 							<div  :key="'lpb_index_'+index">
-								<div style="display: flex;justify-content: center;align-items: center;margin-top: 12px;">{{zh.zl}}</div>
-								<lpb ref="lpb" type="select" :data="zh.lpb" :hei="+resultRefH - 300" :wid="resultRefW-40" :tipzd="tipzd"></lpb>
+								<lpb :hddy="ywdy.hddy" :data="zh.lpb" :zl="zh.zl" :height="+resultRefH - 150" :width="resultRefW - 24" ref="lpb"></lpb>
 							</div>
 						</template>
 					</td>

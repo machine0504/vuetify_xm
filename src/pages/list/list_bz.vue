@@ -69,8 +69,8 @@
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
-					<td :colspan="headers.length">
-						<lpb type="select" :data="item.lpb" :hei="+resultRefH - 300" :wid="resultRefW-64"></lpb>
+					<td :colspan="headers.length" class="py-3 px-3 pt-2">
+						<lpb :hddy="ywdy.hddy" :zl="item.zl" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -427,7 +427,24 @@ export default {
 					})
 				}
 			})
-			return returnData;
+			//删除无效户
+			returnData.forEach(zh=>{
+				let hList = [];
+				zh.hlist.forEach(h=>{
+					if(h.sfyx=='1'){
+						hList.push(h)
+					}
+					delete h.sfyx;
+				})
+				zh.hlist = hList;
+			})
+			let yxReturnData = [];
+			returnData.forEach(zh=>{
+				if(zh.hlist&&zh.hlist.length>0){
+					yxReturnData.push(zh);
+				}
+			})
+			return yxReturnData;
 		},
 				
 	}

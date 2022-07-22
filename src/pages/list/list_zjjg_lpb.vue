@@ -71,8 +71,8 @@
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers, item }">
-					<td :colspan="headers.length">
-						<lpb type="select" :data="item.lpb" :hddy="ywdy.hddy" :hei="+resultRefH - 300" :wid="resultRefW-64"></lpb>
+					<td :colspan="headers.length" class="py-3 px-3 pt-2">
+						<lpb :hddy="ywdy.hddy" :data="item.lpb" :zl="item.zl" :height="+resultRefH - 150" :width="resultRefW - 24" ref="lpb"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -289,7 +289,6 @@ export default {
 			}else{
 				await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
 			}
-			console.log(item)
 		},
 		//搜索
 		async searchFn(){
@@ -340,7 +339,7 @@ export default {
 			await this.$loading.show();
 			//组装数据 目前开发企业发起
 			let applyData = {};
-			let zhlist =  this.dealHDataFn();
+			let zhlist =  this.dealHDataFn();			
 			if(zhlist.length>0&&zhlist[0].hlist.length>0){
 				applyData = {
 					businessinfo:{},
@@ -670,7 +669,6 @@ export default {
 				})
 				zh.dsmj = this.$bit.bitMath.subFn(zh.zhDSHJZMJ,zh.zhDSwxzHJZMJ);
 				zh.dxmj = this.$bit.bitMath.subFn(zh.zhDXHJZMJ,zh.zhDXwxzHJZMJ);
-				console.log(zh.dsmj,zh.dxmj)
 			})
 			
 			//删除无效户
@@ -684,7 +682,13 @@ export default {
 				})
 				zh.hlist = hList;
 			})
-			return returnData;
+			let yxReturnData = [];
+			returnData.forEach(zh=>{
+				if(zh.hlist&&zh.hlist.length>0){
+					yxReturnData.push(zh);
+				}
+			})
+			return yxReturnData;
 		},
 		
 	}

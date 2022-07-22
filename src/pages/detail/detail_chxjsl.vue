@@ -18,7 +18,7 @@
         <span>附件资料</span>
       </v-tab>
     </v-tabs>
-    <div class="tab-iten-box">
+    <div class="tab-iten-box" ref="tabBoxRef">
       <div class="tab-content" v-show="tab == 0">
         <v-form ref="submitform" lazy-validation>
           <v-card outlined>
@@ -95,12 +95,7 @@
           v-for="(item, i) in zhlist"
           :key="i + 'loupan'"
         >
-          <lpb
-            type="read_history"
-            :data="$bit.housesGroupFn(item.hlist)"
-            tip="点击房号可查看详细"
-            :tipzd="tipzd"
-          ></lpb>
+					<lpb  :multipleChoice="false" :hddy="ywdy.hddy" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
         </v-row>
       </div>
       <div class="tab-content" v-if="tab == 3">
