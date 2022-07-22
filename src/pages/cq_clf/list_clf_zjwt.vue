@@ -1,5 +1,5 @@
 <template>
-	<div class='yewu-box'>
+	<div ref='content' class='yewu-box'>
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
@@ -68,7 +68,6 @@
                 房源委托新建
             </v-btn>
         </div>
-		
 	</div>
 </template>
 
@@ -120,7 +119,11 @@
 		    this.searchFndata()
             
 		},
-       
+        mounted(){
+            let height = this.$refs.content.offsetHeight
+            console.log(height)
+            this.$refs.scroll.style.height = `${height - 120}px`
+        },
 		watch: {
 			listData: function () {
 			    this.listData.forEach(item=>{
@@ -444,18 +447,16 @@
 
 <style lang="scss" scoped>
 .yewu-box{
-    display: flex;
-   
-    flex-direction:column;
     height: 100%;
-    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden !important;
 }
 .table-div{
     width: 100%;
-	overflow: hidden;
 	overflow-y: scroll;
     padding-bottom:40px ;
-    height: calc(100% - 120px);
+    //height: calc(100% - 120px) !important;
+    height :0px;
     padding-left: 10px;
     padding-right: 10px;
 }
