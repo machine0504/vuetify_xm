@@ -658,9 +658,13 @@ export default {
     async tijiao(item) {
       //添加特殊提交步骤
       if(this.ywxh=='80050'&&this.selected.length>1){
+        if (this.yjnr == '' || this.yjnr == null) {
+          this.$message.error('意见内容不能为空')
+          return false
+        }
         let ywbh = []
         this.selected.forEach(item=>{
-          ywbh.push(item.ywbh)
+          ywbh.push({ywbh:item.ywbh,hdxh: this.ywxh,yijian:this.yjnr})
         })
         this.$http.post('/v2/business/batch/submit',{submitRequests:ywbh}).then(res=>{
           this.$loading.show()
