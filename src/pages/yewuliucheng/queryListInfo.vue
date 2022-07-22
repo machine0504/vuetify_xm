@@ -1,32 +1,40 @@
 <template>
-	<div class='yewu-box'>
+	<div ref='content' class='yewu-box'>
 		<template >
-			<div class="search-area" ref="searchRef">
-				<div class="search-div">
-					<div class="r" >
+			<div  class="search-area" ref="searchRef">
+				
 						<template>
 							<v-row>
-								<v-col cols="12" sm="12" md="6" lg="4">
+								<v-col cols="12" sm="12" md="6" lg="3">
 									<bit-input auto-grow label="业务关键字" v-model="searchData" ></bit-input>
 								</v-col>
-								<v-col v-if='isChongQing||showxzqh'  cols="12" sm="12" md="6" lg="4">
+								<v-col v-if='isChongQing||showxzqh'  cols="12" sm="12" md="6" lg="3">
 									<bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="ssqx" ></bit-select>
 								</v-col>
-								<v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="4">
+								<v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="3">
 									<bit-select auto-grow :noDefault='true' :items='yewuleibie'   :clearable="true"  item-text="text" item-value="text" label="业务类型" v-model="hddyxh" ></bit-select>
 								</v-col>
-								<v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
-									<v-autocomplete item-text="key" item-value="value" v-model="sjywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
+								<v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="3">
+									<bit-date label="开始时间" auto-grow v-model="beginDateStr" :today="false"></bit-date>
 								</v-col>
+								<v-col v-if='!isChongQing'  cols="12" sm="12" md="6" lg="3">
+									<bit-date label="结束时间" auto-grow v-model="endDateStr" :today="false"></bit-date>
+								</v-col>
+								<v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="3">
+									<v-autocomplete item-text="key" item-value="value" v-model="llywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
+								</v-col>
+								<v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="3">
+									<bit-select auto-grow :noDefault='true' :items='ywztsz'   :clearable="true"  item-text="text" item-value="value" label="业务状态" v-model="ywzt" ></bit-select>
+								</v-col>
+								<v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
+                                    <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>搜索
+								</v-btn>
 							</v-row>
 						</template>
-                               <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
-                                <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-                                搜索
-                            </v-btn>
-					</div>
+                           
 					
-				</div>
+					
+				
 			</div>
 			
 		</template>
@@ -156,6 +164,8 @@
 				{key:'21134',text:'预售方案三审'},
 				{key:'21134',text:'预售方案办结'}
 			],
+			ywztsz:[{text:'进行中',value:'0'},{text:'已办结',value:'1'}],
+			ywzt:'',
 			hddyxh:"",
 			ssqx:"",
             llywmcArr:[],
@@ -166,6 +176,9 @@
 			showLIstMore:false,
 
 			showxzqh:false,
+
+			endDateStr:"", 
+			beginDateStr:"",
 
 		}),
 		created() {
@@ -218,6 +231,13 @@
 		computed: {
 
 		},
+		mounted(){
+			let resultRefH = this.$refs.searchRef.offsetHeight
+			let contentheight = this.$refs.content.offsetHeight
+			let height = contentheight  - resultRefH - 30
+			this.$refs.scroll.style.height = ` ${height}px`
+           
+		},
 		methods: {
             //搜索时点击的方法
             searchDataFn(){
@@ -231,24 +251,27 @@
 					}
 				})
 				
-				if(hdmc.indexOf('办结')>=0){
-					this.zt  = 1
-				}else{
-					this.zt = 0
-				}
-			    this.pageInfo={
-                    currPageNo : 1,
-				    pageSize : 20,
-                }
+				if(hdmc.indexOf('办结')>=0){this.zt  = 1}else{this.zt = 0}
+			    this.pageInfo={currPageNo : 1,pageSize : 20,}
                 let obj = {}
+
 				if(this.isChongQing){
                    obj = {
-					   llywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
+					   llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
 				   }
 				}else{
+					let sjywmc = ''
+					this.llywmcArr.forEach(item=>{
+						
+						if(item.value==this.llywmc){
+							console.log(item)
+							sjywmc = item.key
+						}
+					})
 					obj = {
-					   llywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
-				   }
+					    sjywmc:sjywmc,llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,
+						endDateStr:this.endDateStr,beginDateStr:this.beginDateStr,zt:this.ywzt
+				    }
 				}
 				
                 this.$http.post('/bms/search/pageSearchYwStatus',{...obj}).then(res=>{
@@ -267,6 +290,7 @@
             },
             //滚动时列表查询
             pullLoadingFn(){
+				console.log('2222')
 				if(this.showLIstMore){
                     this.$message.error('已无更多数据')
 					return false
@@ -284,11 +308,18 @@
 					let obj = {}
 					if(this.isChongQing){
 						obj = {
-							llywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
+							llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,zt:this.zt
 						}
 					}else{
+						let sjywmc = ''
+						this.llywmcArr.forEach(item=>{
+							if(item.value==this.llywmc){
+								sjywmc = item.key
+							}
+						})
 						obj = {
-							llywmc:this.sjywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData
+							sjywmc:sjywmc,llywmc:this.llywmc, hddyxh:ywxh,ssqx:this.ssqx,...this.pageInfo,query:this.searchData,
+							endDateStr:this.endDateStr,beginDateStr:this.beginDateStr,zt:this.ywzt
 						}
 					}
                     this.$http.post('/bms/search/pageSearchYwStatus',{...obj}).then(res=>{
@@ -316,6 +347,9 @@
 				this.hddyxh  = null
 				this.ssqx  = null
                 this.sjywmc = ''
+				this.endDateStr=''
+				this.ywzt = ''
+				this.beginDateStr = ''
                 let esobj = {
                     currPageNo : 1,
 				    pageSize : 20,

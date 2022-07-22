@@ -37,7 +37,11 @@
                     <el-table-column prop="bcjyje" align='center' label="本金" ></el-table-column>
                     <el-table-column prop="date" align='center' label="利息" ></el-table-column>
                 </el-table-column>
-               
+                <el-table-column prop="ywbh" align='center' label="核对结果" >
+                    <template slot-scope="scope">
+                        <v-btn color="primary" v-if='scope'>删除</v-btn>
+                    </template>
+                </el-table-column>
             </el-table>
         </div>
         
@@ -86,6 +90,8 @@
                 }
             })
 		    this.searchFndata()
+            this.changeInfo()
+           
 		},
         mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${250}px)`
@@ -95,34 +101,33 @@
 		
 		methods: {
             searchFndata(){
+                let pagesearch = {
+                    jyfqsj:'2001-05-01',
+                    jssj:this.$bit.bitDateFormat().substring(0,10),
+                }
                 this.pageInfo.currPageNo = 1
                 this.searchInfo = {}
-                let pagesearch = {
-                    kssj:'2000-01-01',
-                    jssj:this.$bit.bitDateFormat(),
-                   
-                }
                 this.$http.post('/clfzjjg/getClfZjjgDzResult',{...pagesearch}).then(res=>{
                     this.allData = res.mx
                     this.pageCount =Math.ceil( this.allData.length/10)
                     this.paginationFn()
                     
                 })
+               
             },
             searchFn(){
                 let searchInfoFn = {
-                    kssj:'2000-01-01',
-                    jssj:this.$bit.bitDateFormat(),
-                    dwqc:this.searchInfo.dwqc
+                    jyfqsj:'2000-01-01',
+                    jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
                 this.pageInfo.currPageNo = 1
                 if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
-                    let kssj = this.searchInfo.kssj.toString()
-                    searchInfoFn.kssj = kssj.substring(0,10)
+                    let jssj = this.searchInfo.kssj.toString()
+                    searchInfoFn.jssj = jssj.substring(0,10)
                 }
                  if(this.searchInfo.jssj!=''&&this.searchInfo.jssj!=null&&this.searchInfo.jssj!=undefined){
-                    let jssj = this.searchInfo.jssj.toString()
-                    searchInfoFn.jssj = jssj.substring(0,10)
+                    let jyfqsj = this.searchInfo.jssj.toString()
+                    searchInfoFn.jyfqsj = jyfqsj.substring(0,10)
                 }
                 this.$http.post('/clfzjjg/getClfzjjgData',{...searchInfoFn}).then(res=>{
                     this.allData = res.mx
@@ -134,6 +139,15 @@
             paginationFn(){
                 this.listData = this.allData.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10)
             },
+            //写数据接口
+            changeInfo(){
+                let pagesearch = {
+                    kssj:'2022-05-01',
+                    jssj:this.$bit.bitDateFormat().substring(0,10),
+                }
+                 this.$http.post('/clfzjjg/checkClfzjjgAccount',{...pagesearch})
+            },
+
         }
 }
 </script>
