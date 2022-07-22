@@ -34,7 +34,7 @@
             <template v-if="pageSetData.searchArea.keywordArr.length>1">
               <template v-for="(search,index) in pageSetData.searchArea.keywordArr">
                 <bit-input v-if="search.type=='input'" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
-                <bit-select v-if="search.type=='select'&&versionType.indexOf('盐城')!=-1" class="search-select" noDefault :key="index" :label="search.label" :items="xzqhList" item-text="dickey" item-value="dickey" v-model="searchData[search.value]" :placeholder="search.placeholder?search.placeholder:'请选择'+search.label"></bit-select>
+                <bit-select v-if="isShowSelect&&search.type=='select'&&versionType.indexOf('盐城')!=-1" class="search-select" noDefault :key="index" :label="search.label" :items="xzqhList" item-text="dickey" item-value="dickey" v-model="searchData[search.value]" :placeholder="search.placeholder?search.placeholder:'请选择'+search.label"></bit-select>
               </template>
               <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
                 <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -74,12 +74,12 @@
               <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
             </v-btn>
           </template>
-					<!-- 楼盘表 -->
-					<template v-slot:expanded-item="{ headers, item }">
-						<td :colspan="headers.length" class="py-3 px-3 pt-2">
-							<lpb :multipleChoice="false" :zl="item.zl" :hddy="ywdy.hddy" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
-						</td>
-					</template>
+          <!-- 楼盘表 -->
+          <template v-slot:expanded-item="{ headers, item }">
+            <td :colspan="headers.length" class="py-3 px-3 pt-2">
+              <lpb :multipleChoice="false" :zl="item.zl" :hddy="ywdy.hddy" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
+            </td>
+          </template>
           <!-- 未获取到或匹配到数据 -->
           <template v-slot:no-data>
             <bit-empty tip=""></bit-empty>
@@ -459,12 +459,21 @@ export default {
           value: ''
         }
       },
+      isShowSelect:true,
     };
   },
   async mounted() {
     this.urlObj = this.$route.query;
     if (!this.urlObj.ywxh) {
-      this.urlObj.ywxh = 18125 
+      this.urlObj.ywxh = 18125
+    }
+    if (this.grInfo.dwinfo.dwlb.indexOf('住建/房管') != -1) {
+      this.xzqhList.forEach(item => {
+        if (this.grInfo.dwinfo.dwqch.indexOf(item.dickey)!=-1) {
+          this.searchData.xzqhmc = item.dickey
+          this.isShowSelect = false
+        }
+      })
     }
     console.log(this.urlObj);
     await this.init()
