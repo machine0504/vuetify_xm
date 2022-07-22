@@ -576,7 +576,7 @@ export default {
           this.$message.error('请填写预售许可证号！')
         } else {
           this.$loading.show()
-          this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr, qlqsrq: this.fzrq }).then(res => {
+          this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr}).then(res => {
             this.$loading.show()
             this.dialog = false
             //这里等待0.5秒  让后台流程代码走完再刷新列表
@@ -600,7 +600,13 @@ export default {
           } else {
             this.$message.error("请先阅读预售规定并勾选!");
           }
-        } else {
+        } else if(this.versionType.indexOf('北海') != -1){
+			 this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,qlqsrq: this.fzrq}).then(async res => {
+				  this.submitYsxk(item);
+			 }).catch(async error => {
+				 await this.$loading.hide();
+			 }); 
+		} else {
           this.submitYsxk(item);
         }
         //重庆需要签字签章的页面
