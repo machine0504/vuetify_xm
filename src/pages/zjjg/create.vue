@@ -963,6 +963,7 @@ export default {
 													text: '知道了',
 													onPress: async () => {
 														await this.init();
+														this.refreshCurrentPageFn();
 													}
 												}
 											]);
@@ -1062,6 +1063,7 @@ export default {
 														text: '知道了',
 														onPress: async () => {
 															await this.init();
+															this.refreshCurrentPageFn();
 														}
 													}
 												]);
@@ -1113,6 +1115,7 @@ export default {
 														text: '知道了',
 														onPress: async () => {
 															await this.init();
+															this.refreshCurrentPageFn();
 														}
 													}
 												]);
