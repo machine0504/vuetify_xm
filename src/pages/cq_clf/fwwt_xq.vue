@@ -113,7 +113,6 @@
                                     <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='item.zjhm'></bit-input>
                                 </v-col>
                             </v-row>
-                            
                         </template>
                     </v-card-text>
                 </v-card>
@@ -649,7 +648,7 @@ export default {
                             
                         }
                         if(this.sfdlr||!this.rlrz){
-                            this.btnType.btns.push({str: `线下签`,color: '#808080',fn:async()=>{
+                            this.btnType.btns.push({str: `请等待卖方同意`,color: '#808080',fn:async()=>{
                                this.$message.warning('请等待卖方同意线下签属')
                             }})
                         }
