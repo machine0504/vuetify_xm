@@ -467,7 +467,7 @@ export default {
       } else if (index == 4) {
         this.isActive = '统计报表';
       } else {
-        this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
+        // this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
         // this.isActive = '我的预约'
       }
     },
@@ -499,7 +499,7 @@ export default {
     //上方按钮事件
     entenin(item) {
       if (item.text == '预约') {
-        this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
+        // this.$confirm('该功能正在开发当中', [{ text: '确定' }]);
       } else {
         if (item.text == '预告预抵押合并登记' || item.text == '预购商品房预告登记') {
           if (this.userdwlb == '有房家庭') {
