@@ -770,7 +770,7 @@ export default {
 					}
                 }
 				//莫可衡20220512-006,使用“存量房网签备案登记申请表”，为了避免前台用错，所以需要把“申请表”给去掉
-				if(window.baseConfig.versionType.indexOf('北海') !=-1){
+				if(window.baseConfig.versionType.indexOf('北海') !=-1 || window.baseConfig.versionType.indexOf('盐城') !=-1 ){
 					if(this.ywdy.hddy.sjywmc.indexOf('存量房')!=-1 ){
 						let fileFilterArr = ['申请表']
 						this.processHtData.forEach(item=>{
