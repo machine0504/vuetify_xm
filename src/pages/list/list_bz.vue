@@ -303,7 +303,7 @@ export default {
 				await this.$loading.hide();
 			}else{
 				await this.$loading.show();
-				await this.$http.post("/businesslpb/getlpb", {ywxh:this.ywxh,...item,xmmc:item.xmmc,grqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc},{bitload:false}).then(async res=>{
+				await this.$http.post("/businesslpb/getlpb", {ywxh:this.ywxh,...item,xmmc:item.xmmc,grqch:item.dwqch?item.dwqch:this.grInfo.dwinfo.dwqch,zjhm:item.dwzjhm?item.dwzjhm:this.grInfo.dwinfo.zjhm,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc},{bitload:false}).then(async res=>{
 					if(res.lpb){
 						item.lpb = this.$bit.housesGroupFn(res.lpb,{},this.resultRefW-24);
 						if(index!=-1){
