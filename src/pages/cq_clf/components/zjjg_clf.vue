@@ -443,6 +443,7 @@ export default {
             deep: true
         },
 		sfdlr:function(){
+			console.log(this.sfdlr)
 			if(this.sfdlr){
 				this.firstval = ''
 			}else{

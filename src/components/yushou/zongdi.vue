@@ -39,7 +39,7 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="街道办" disabled v-model='data.jd_f.jdb' clearable auto-grow></bit-input>
                   </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="路街巷" disabled v-model="data.jd_f.ljx" clearable auto-grow></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -56,7 +56,7 @@
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="北至" disabled v-model="data.jd_f.bz" clearable auto-grow></bit-input>
-                  </v-col>
+                  </v-col> -->
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="土地使用权取得方式" disabled v-model="data.jd_f.qdfs" clearable :items="qudefangshi" itemText="text" itemValue="value"></bit-input>
                   </v-col>

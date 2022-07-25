@@ -517,6 +517,7 @@ export default {
                                  this.modulesData.zjr = this.modulesData.zjr.filter(zjr=>{
                                     return zjr.zjrlb!='将登代理人'
                                 })
+                                this.sfdlr = false
                                 //保存转入方
                                 if(this.modulesData.jd_gr.length<=0){
                                     this.$message.error('至少需要一个转入方')
@@ -552,6 +553,7 @@ export default {
                                         }
                                     }
                                 })
+                                this.modulesData.zjr.forEach(item=>{if(item.grlb=='法定代理人'){this.sfdlr = true}})
                                 //将存在将登个人上面的值转到将登ql上面
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){

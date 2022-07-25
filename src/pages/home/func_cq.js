@@ -41,11 +41,21 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                 } else if (sunItem.llywmc.indexOf('期房') != -1) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                 } else if (sunItem.llywmc.indexOf('存量房') != -1) {
-                                    if(sunItem.llywmc.indexOf('更内容') != -1){
-
+                                    if(window.baseConfig.versionType.indexOf('重庆')>=0 ){
+                                        if(sunItem.sjywmc.indexOf('存量房转移（买卖）') != -1||sunItem.sjywmc.indexOf('存量房买卖抵(买卖)') != -1){
+                                            sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf_fb');
+                                        }
+                                        else{
+                                            sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                        }
                                     }else{
-                                        sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                        if(sunItem.llywmc.indexOf('更内容') != -1){
+
+                                        }else{
+                                            sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
+                                        }
                                     }
+                                    
                                    
                                 }
                             
