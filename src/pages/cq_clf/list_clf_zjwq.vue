@@ -351,6 +351,9 @@
                 data.hd = {
                     ywxlxh:'18233'
                 }
+                if(infoObj.hd.agentInfo){
+                    data.hd.agentInfo = infoObj.hd.agentInfo
+                }
                 //20220524 houtai 要求存关联业务编号
            
                 data.ywxh = '15991'
@@ -358,7 +361,7 @@
                 
                 data.yd_f  =  infoObj.jd_f
                 data.yd_ql  =  infoObj.jd_ql
-                 data.glywbh = item.ywbh
+                data.glywbh = item.ywbh
                 data.yd_gr.forEach(item=>{
                     if(item.qllb=='所有权'){
                         item.js='出让方'
@@ -379,6 +382,11 @@
                 })
                 
                 data.zjr = infoObj.zjr
+                data.zjr.forEach(zjr=>{
+                    if(zjr.grlb=='法定代理人'){
+                       zjr.zjrlb = '已登代理人' 
+                    }
+                })
                 this.$api.saveData(data).then(async res=>{
                     this.$loading.show()
                     this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'15991'}})
@@ -425,6 +433,9 @@
                 data.hd = {
                     ywxlxh:'17789'
                 }
+                if(infoObj.hd.agentInfo){
+                    data.hd.agentInfo = infoObj.hd.agentInfo
+                }
                 data.ywxh = '17869'
                 data.yd_gr  = infoObj.jd_gr
             
@@ -450,6 +461,11 @@
                     }
                 })
                 data.zjr = infoObj.zjr
+                data.zjr.forEach(zjr=>{
+                    if(zjr.grlb=='法定代理人'){
+                       zjr.zjrlb = '已登代理人' 
+                    }
+                })
                 this.$api.saveData(data).then(async res=>{
                     this.$loading.show()
                     this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:'17869'}})
@@ -484,6 +500,9 @@
 
                     data.zjjg =  maimai.zjjg
                     data.zjr = maimai.zjr
+                    if(maimai.hd.agentInfo){
+                        data.hd.agentInfo = maimai.hd.agentInfo
+                    }
                     this.$api.saveData(data).then(async res=>{
                         await this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
                         await this.$http.get(`v2/business/copy/annex?oldYwbh=${item.ywbh}&newYwbh=${res}`)
@@ -536,7 +555,9 @@
                     data.yd_ql  =  maimai.yd_ql
                     data.zjjg =  maimai.zjjg
                     data.zjr = maimai.zjr
-
+                    if(maimai.hd.agentInfo){
+                        data.hd.agentInfo = maimai.hd.agentInfo
+                    }
                     this.$loading.show()
                     this.$api.saveData(data).then(async res=>{
                         this.$loading.show()

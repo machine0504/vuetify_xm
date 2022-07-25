@@ -1,5 +1,5 @@
 <template>
-  <div class='yewu-box'>
+  <div ref='content' class='yewu-box'>
     <template>
       <div class="search-area" ref="searchRef">
         <div class="search-div">
@@ -25,9 +25,9 @@
         </v-btn>
       </template>
     </bit-title>
-
-    <div ref='scroll' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
-      <v-card :class='{isactive:index+1==pageInfoIndex}' class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
+    <!-- 单选处理模式 -->
+    <div v-if="ywxh!=80050||zt==1" ref='scroll' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+      <v-card  :class='{isactive:index+1==pageInfoIndex}' class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
         <v-card-text class="py-0">
           <v-row>
             <v-col cols="12" sm="12" md="6" lg="4">
@@ -123,7 +123,39 @@
           <v-btn color="primary" @click="goYwrz(item)">进度</v-btn>
         </v-card-actions>
       </v-card>
+    </div>
+    <!-- 多选处理模式 -->
+    <div v-else ref='scroll'  class='table-div' >
+      <v-data-table
+				class="bit-table-2"
+				ref="bitTable2Ref"
+				:headers="headers"
+				:items="listcomputed"
+				hide-default-footer
+				fixed-header
+				disable-pagination
+        show-select
+        item-key="ywbh"
+        :height="resultRefH-1"
+        v-tablePullLoading:[listLoad]="pullLoadingFn"
+				disable-filtering
+				disable-sort
+        v-model="selected"
+				>
+          <template v-slot:item.btns="{ item}">
+            <v-btn v-if="selected.length<=1" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
+            <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">批量复核</v-btn>
+            <!-- 显示进出账流水 -->
+            <v-btn v-if="(ywxh==80050||ywxh==18658)" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
+            <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goDetailFn(item)">详细</v-btn>
+            <!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
+            <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goYwrz(item)">进度</v-btn>
+				  </template>
 
+				<!-- 未获取到或匹配到数据 -->
+				<template v-slot:no-data><bit-empty tip=""></bit-empty></template>
+				<template v-slot:no-results><bit-empty tip=""></bit-empty></template>
+        </v-data-table>
     </div>
     <v-bottom-navigation v-model="zt" @change="searchFn()" fixed color="blue lighten-1">
       <v-btn>
@@ -146,6 +178,9 @@
         </v-card-title>
         <v-card-text>
           <v-form ref="form" v-model="valid">
+            <v-card-text v-if='ywxh==80050'>
+              您选中的业务编号为<span style="margin-left:10px" v-for='item in selected' :key='item.ywbh'>{{item.ywbh}}</span>
+            </v-card-text>
             <v-card-text v-if='ywxh==15782'>
               <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入预售许可证号:" v-model="ysxkzh" />
             </v-card-text>
@@ -288,6 +323,15 @@ export default {
       return this.yewuItems
     }
   },
+  watch:{
+    selected:function(){
+      this.ywbhlist = []
+      this.selected.forEach(item=>{
+        this.ywbhlist.push(item.ywbh)
+      })
+      console.log(this.ywbhlist)
+    },
+  },
   activated() {
     if (this.zt == 0) {
       this.searchFn()
@@ -379,7 +423,7 @@ export default {
         keyWord: '5714_重庆市中心城区商品住房销售价格自律会商确认表,5714_时间盖章'
       },
     ],
-
+    
     //进度流程
     jindu: [
       { name: '项目管理', ywxh: 21316, jindu: '一审' },
@@ -414,14 +458,22 @@ export default {
     timeout: null,
     dialog1:false,
     js_yijian:'',
-    js_ywbh:''
+    js_ywbh:'',
+    
+    //多选审核修改
+    headers:[],
+    resultRefH:0,
+    selected:[],
+    ywbhlist:[],
   }),
   created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-
-
     this.ywxh = this.$route.query.ywxh;
+   
+  },
+  mounted(){
     this.searchFn()
+    
   },
 
   methods: {
@@ -540,6 +592,18 @@ export default {
 
     //初始化
     async searchFn() {
+      let content = this.$refs.content.offsetHeight
+      this.$refs.scroll.style.height = `${content - 125}px`
+      this.resultRefH = this.$refs.scroll.offsetHeight
+      if(this.ywxh=='80050'){
+        this.headers = [
+          { text: '业务名称 ', align: 'center', value: 'sjywmc' },
+          { text: '业务编号', align: 'center', value: 'ywbh' },
+          { text: '房屋坐落', align: 'center', value: 'zl' },
+          { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+        ]
+        
+      }
       this.$loading.show()
       this.showLIstMore = false
       this.pageInfo = {
@@ -576,7 +640,7 @@ export default {
           this.$message.error('请填写预售许可证号！')
         } else {
           this.$loading.show()
-          this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr, qlqsrq: this.fzrq }).then(res => {
+          this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr}).then(res => {
             this.$loading.show()
             this.dialog = false
             //这里等待0.5秒  让后台流程代码走完再刷新列表
@@ -592,6 +656,29 @@ export default {
     },
     //提交  
     async tijiao(item) {
+      //添加特殊提交步骤
+      if(this.ywxh=='80050'&&this.selected.length>1){
+        if (this.yjnr == '' || this.yjnr == null) {
+          this.$message.error('意见内容不能为空')
+          return false
+        }
+        let ywbh = []
+        this.selected.forEach(item=>{
+          ywbh.push({ywbh:item.ywbh,hdxh: this.ywxh,yijian:this.yjnr})
+        })
+        this.$http.post('/v2/business/batch/submit',{submitRequests:ywbh}).then(res=>{
+          this.$loading.show()
+          this.dialog = false
+          //这里等待0.5秒  让后台流程代码走完再刷新列表
+          setTimeout(() => {
+            this.searchFn();
+            this.getHtFn(item);
+            this.ywPdfPushTrigger(item);
+          }, 500);
+          this.$message.success('审核成功')
+        })
+        return false
+      }
       //这里加一个预售许可受理步骤的特殊提交
       if (this.ywxh == 15782) {
         if (this.versionType.indexOf('邢台') != -1) {
@@ -600,6 +687,12 @@ export default {
           } else {
             this.$message.error("请先阅读预售规定并勾选!");
           }
+        }else if(this.versionType.indexOf('北海') != -1){
+          this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,qlqsrq: this.fzrq}).then(async res => {
+              this.submitYsxk(item);
+            }).catch(async error => {
+              await this.$loading.hide();
+            }); 
         } else {
           this.submitYsxk(item);
         }
@@ -729,6 +822,7 @@ export default {
 
     //打开审批对话框，数据预处理
     async shenpi(item) {
+      console.log(this.selected)
       this.$loading.show()
       if (this.isChongQing) {
         let data = await this.$api.queryDetailData({ ywbh: item.ywbh })
@@ -949,22 +1043,19 @@ export default {
 
 <style lang="scss" scoped>
 .yewu-box {
-  display: flex;
-  padding: 10px 10px;
-  flex-direction: column;
-  height: 100%;
+  
+  height:calc(100% - 60px);
+  overflow: hidden;
+  width: 100%;
   box-sizing: border-box;
+  
 }
 .table-div {
   width: 100%;
-
   overflow-y: auto;
-  padding-bottom: 40px;
-  padding-top: 20px;
+  height: 0px;
 }
-.table-div::-webkit-scrollbar {
-  display: none;
-}
+
 @media screen and (min-width: 960px) {
   .search-div {
     width: 100%;

@@ -358,6 +358,9 @@ export default {
                     this.modulesData.jd_gr = this.modulesData.jd_gr.filter(gr=>{
                         return gr.qllb == '所有权'
                     })
+                     if(!this.modulesData.hd.agentInfo){
+                        this.modulesData.hd.agentInfo = {}
+                     }
                     this.modulesData.jd_gr.forEach(jd=>{
                         if(jd.qllb=='所有权'){
                             if(jd.grqch==this.grInfo.grqch&&jd.zjhm==this.grInfo.zjhm){
@@ -365,16 +368,6 @@ export default {
                                 this.grlb = jd.grlb
                                 this.showButtonFamily = true
                             }
-                        }
-                        if(jd.jtcy&&jd.jtcy.length>0){
-                            jd.jtcy.forEach(jt=>{
-                                console.log(jt)
-                                if(jt.grqch==this.grInfo.grqch&&jt.zjhm==this.grInfo.zjhm){
-                                    this.sfyd = '将登'
-                                    this.grlb = jd.grlb
-                                    this.showButtonFamily = true
-                                }
-                            })
                         }
                         this.modulesData.jd_ql.syq.forEach(syq=>{
                             if(syq.grqch==jd.grqch&&syq.zjhm==jd.zjhm){
@@ -391,20 +384,12 @@ export default {
                                 this.showButtonFamily = true
                             }
                         }
-                        if(yd.jtcy&&yd.jtcy.length>0){
-                            yd.jtcy.forEach(jt=>{
-                                if(jt.grqch==this.grInfo.grqch&&jt.zjhm==this.grInfo.zjhm){
-                                    this.sfyd = '已登'
-                                    this.grlb = yd.grlb
-                                    this.showButtonFamily = true
-                                }
-                            })
-                        }
                     })
-
+                    //买方兼容
                     if(this.modulesData.jd_gr.length<=0){
                         this.addGrFn()
                     }
+                    //资金监管格式兼容
                     if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx)){
                         this.modulesData.zjjg.jgxx = {}
                     }
@@ -415,18 +400,40 @@ export default {
                         this.modulesData.zjjg.jdzhxx = {}
                     }
                     this.sfdlr = false
-                    //是否存在未成年
-                    this.modulesData.jd_gr.forEach(gr=>{
-                        if(!analyzeIDCard(gr.zjhm)&&this.versionType.indexOf('重庆')>=0){
+                    this.modulesData.zjr.forEach(item=>{
+                        if(item.grqch==this.grInfo.grqch&&item.zjhm==this.grInfo.zjhm){
+                            if(item.zjrlb=='将登代理人'){
+                                this.sfyd = '将登'
+                                this.grlb = '受让方'
+                            }
+                            if(item.zjrlb=='已登代理人'){
+                                this.sfyd = '已登'
+                                this.grlb = '出让方'
+                            }
+                            this.showButtonFamily = true
+                        }
+                        if(item.grlb=='法定代理人'){
                             this.sfdlr = true
-                            if(gr.jtcy&&gr.jtcy.length<1){
-                                gr.jtcy = [{grlb:'法定代理人',grqch: '',zjlb:  '',zjhm: '',js:'法定代理人',}]
+                            for(let key in this.modulesData.hd.agentInfo){
+                                if(this.modulesData.hd.agentInfo[key]==item.zjhm){
+                                    item.bdlrzjhm  = key
+                                }
                             }
                         }
                     })
-                    this.modulesData.yd_gr.forEach(gr=>{
-                        if(!analyzeIDCard(gr.zjhm)&&this.versionType.indexOf('重庆')>=0){
+                    //是否存在未成年
+                    this.modulesData.jd_gr.forEach(gr=>{
+                        if(gr.zjhm&&!analyzeIDCard(gr.zjhm)&&this.versionType.indexOf('重庆')>=0){
                             this.sfdlr = true
+                            if(!(this.modulesData.hd&&this.modulesData.hd.agentInfo&&this.modulesData.hd.agentInfo[gr.zjhm])){
+                                 gr.clf_fddlr = [{grlb:'法定代理人',grqch: '',zjlb:  '',zjhm: '',js:'法定代理人'}]
+                            }else{
+                                this.modulesData.zjr.forEach(dlr=>{
+                                    if(dlr.zjhm==this.modulesData.hd.agentInfo[gr.zjhm]){
+                                        gr.clf_fddlr = [{...dlr}]
+                                    }
+                                })
+                            }
                         }
                     })
                     //判断人脸识别是否失败
@@ -466,7 +473,7 @@ export default {
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 //业务发起人的按钮
                 if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
-                    if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.QianZiZhuangTai.status==0){
+                    if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.QianZiZhuangTai.status==0&&this.status == 1){
                         this.infoCanEdit = true
                         this.btnType.btns.push({str: `保存`,color: '#1976d2',
                             fn:()=>{
@@ -506,9 +513,9 @@ export default {
                         if(this.status=='1'){
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
-                                //
-                                this.modulesData.zjr = this.modulesData.zjr.filter(item=>{
-                                    return item.grlb!='法定代理人'
+                                //每一次保存先去除掉买方法定代理人的信息
+                                 this.modulesData.zjr = this.modulesData.zjr.filter(zjr=>{
+                                    return zjr.zjrlb!='将登代理人'
                                 })
                                 //保存转入方
                                 if(this.modulesData.jd_gr.length<=0){
@@ -529,17 +536,6 @@ export default {
                                 //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
-                                        if(!analyzeIDCard(item.zjhm)&&this.versionType.indexOf('重庆')>=0){
-                                            if(item.jtcy&&item.jtcy.length>=0){
-                                                this.modulesData.zjr
-                                                item.jtcy.forEach(jt=>{
-                                                    let obj = {...jt,zjrlb:'将登代理人'}
-                                                    this.modulesData.zjr.push(obj)
-                                                })
-                                               
-                                            }
-                                            this.sfdlr = true
-                                        }
                                         let addql =true
                                         //如果在将登权利里面存在将登个人的信息则不为这个人添加将登信息
                                         this.modulesData.jd_ql.syq.forEach(syq=>{
@@ -549,6 +545,10 @@ export default {
                                         })
                                         if(addql){
                                             this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,item);
+                                        }
+                                        if(item.clf_fddlr&&item.clf_fddlr.length>0){
+                                            this.modulesData.zjr.push(item.clf_fddlr[0])
+                                            this.modulesData.hd.agentInfo[item.zjhm] = item.clf_fddlr[0].zjhm
                                         }
                                     }
                                 })
@@ -874,6 +874,7 @@ export default {
                         //添加代理人模式
                         if(this.sfdlr&&this.status==5&&!this.loginUser){
                             this.btnType.btns.push({ str:'不同意',color: '#1976d2',fn:()=>{
+                                this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', optType: 'clearAll' })
                                 this.statusChange('reduce')
                             }})
                             this.btnType.btns.push({ str:'同意',color: '#1976d2',fn:()=>{
