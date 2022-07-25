@@ -175,6 +175,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zl" label="幢坐落" disabled></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
+													    v-if="versionType.indexOf('北海')<0"
                                                         :disabled="!canEditFn()"
                                                         label="付款节点"
                                                         :items="fkjdArr"
@@ -185,9 +186,21 @@
                                                         noDefault
                                                         v-model='zh.fkjd'
                                                     ></bit-select>
+													 <bit-select
+													    v-else
+                                                        :disabled="!canEditFn()"
+                                                        label="付款节点"
+                                                        :items="fkjdArr"
+                                                        itemText="dickey"
+                                                        itemValue="dicvalue"
+                                                        returnItem
+                                                        noDefault
+                                                        v-model='zh.fkjd'
+                                                    ></bit-select>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input  v-model='zh.fkjdbl' :disabled="!canEditFn()"  :rules="formRules.NOEmpty"  auto-grow label="节点比例" suffix="%"></bit-input>
+                                                    <bit-input v-if="versionType.indexOf('北海')<0" v-model='zh.fkjdbl' :disabled="!canEditFn()"  :rules="formRules.NOEmpty"  auto-grow label="节点比例" suffix="%"></bit-input>
+													<bit-input v-else  v-model='zh.fkjdbl'    auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
                                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
@@ -499,6 +512,17 @@ export default {
 		zhuanginfo(callback){
          
 		  if (this.$refs.form_hd_1.validate()) {
+			let validate = true
+			this.ywData.yd_f.zhlist.forEach(item=>{
+				//存在一个幢 填写了相关值
+				if(item.fkjdbl !=''&&item.fkjdbl != null&item.fkjdbl!=undefined&&item.fkjdbl !=''&&item.fkjdbl != null&item.fkjdbl!=undefined){
+                    validate = false
+				}
+			})
+			if(validate){
+				this.$message.error('请至少填写一个幢的付款节点和付款比例')
+				return false
+			}
 			//   this.ywData.yd_f.zhlist.forEach((item, index) => {
 			// 	this.zhuang.forEach(itemt => {
 			// 		if (item.zl == itemt.zl) {
