@@ -285,6 +285,9 @@
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
 				data.hd = {}
+                if(weituo.hd.agentInfo){
+                    data.hd.agentInfo = weituo.hd.agentInfo
+                }
 				data.ywxh = '80048';
                 if(weituo.hd.ywxlxh==80011){
                  //按时间
@@ -324,6 +327,10 @@
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
 				data.hd = {}
+                //存储了代理人与被代理人的关系需要继承
+                if(weituo.hd.agentInfo){
+                    data.hd.agentInfo = weituo.hd.agentInfo
+                }
 				data.ywxh = 80090;
                 if(weituo.hd.ywxlxh==80011){
                  //按时间

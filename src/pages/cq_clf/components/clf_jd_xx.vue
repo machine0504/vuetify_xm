@@ -122,7 +122,7 @@
                                                 </v-col>
 											</template>
 										</v-row>
-										<v-row v-for='(item,index) in gr.jtcy' :key="index+'jtcy'">
+										<v-row v-for='(item,index) in gr.clf_fddlr' :key="index+'jtcy'">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
 													:disabled="!canEdit(gr)" 
@@ -285,20 +285,21 @@ export default {
 			}
 			//小于18岁
 			if(!analyzeIDCard(gr.zjhm)){
-                if(!gr.jtcy||gr.jtcy.length<1){
+                if(!gr.clf_fddlr||gr.clf_fddlr.length<1){
 					this.$nextTick(()=>{
-						gr.jtcy = []
-						gr.jtcy.push({
+						gr.clf_fddlr = []
+						gr.clf_fddlr.push({
 							grlb:'法定代理人',
 							grqch: '',
 							zjlb:  '',
 							zjhm: '',
 							js:'法定代理人',
+							zjrlb:'将登代理人'
 						})
 					})
 				}
 			}else{
-				gr.jtcy = []
+				gr.clf_fddlr = []
 			}
 		},
 		changelxdh(gr){

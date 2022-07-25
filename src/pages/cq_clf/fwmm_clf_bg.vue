@@ -186,6 +186,10 @@ export default {
             tab:'',
             //判断人脸识别是否失败
             faceStatus:true,
+            //判断是否有代理人
+            sfdlr:false,
+            status:1,
+            statusObj:{},
             showsubmit:true,
             loginUser:false,
             upload:false,
@@ -200,6 +204,18 @@ export default {
         this.getFileList()
         await this.AcceptStatusFn()
         await this.initYw()
+
+        if(this.sfdlr){
+             //业务状态记录
+            this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+            if(!(this.statusObj&&this.statusObj.yjnr)){
+                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:1})
+                this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+                this.status = this.statusObj.yjnr
+            }else{
+                this.status = this.statusObj.yjnr
+            }
+        }
         if(this.needscan){
             this.newQianZi(()=>{
                 this.$loading.show()
@@ -285,6 +301,27 @@ export default {
                             }
                         }
                     }
+                    //判断是否有代理人
+                    this.modulesData.zjr.forEach(item=>{
+                        if(item.grlb=='法定代理人'){
+                            this.sfdlr = true
+                            for(let key in this.modulesData.hd.agentInfo){
+                                if(this.modulesData.hd.agentInfo[key]==item.zjhm){
+                                    item.bdlrzjhm  = key
+                                }
+                            }
+                        }
+                        if(item.grqch==this.grInfo.grqch&&item.zjhm==this.grInfo.zjhm){
+                            if(item.zjrlb=='将登代理人'){
+                                this.sfyd = '将登'
+                                this.grlb = '受让方'
+                            }
+                            if(item.zjrlb=='已登代理人'){
+                                this.sfyd = '已登'
+                                this.grlb = '出让方'
+                            }
+                        }
+                    })
                     
                     
                     reslove()
@@ -338,13 +375,13 @@ export default {
             })
         },
         btnTypeFn(){
+            this.isLoad = true
             this.btnType = {backFn:'否',btns:[]}
             if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'&&this.QianZiZhuangTai.status==0&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 this.canEditInfo = true
             }else{
                 this.canEditInfo = false
             }
-          
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 if(this.needscan){
                     if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
@@ -388,13 +425,13 @@ export default {
                                     this.$message.error('请将合同填写完整')
                                     return false
                                 }
-                               this.$loading.show()
-                               await this.saveHtcol()
-                               await this.$api.saveData(this.modulesData)
-							   await this.ywPdfPushTrigger();
-                               this.BeginnewQianZi(()=>{
-                                   this.btnTypeFn()
-                               })
+                                this.$loading.show()
+                                await this.saveHtcol()
+                                await this.$api.saveData(this.modulesData)
+                                await this.ywPdfPushTrigger();
+                                this.BeginnewQianZi(()=>{
+                                    this.btnTypeFn()
+                                })
                             }})
                             //  this.btnType.btns.push({str: `提交`,color: '#1976d2',fn:()=>{
                             //     this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:this.ywxh}).then(res=>{
@@ -463,6 +500,52 @@ export default {
                                 }]
                             }
                         }
+                        if(this.sfdlr){
+                            if(this.status==1){
+                                this.btnType.btns = [
+                                    {str: `保存`,color: '#1976d2',fn:async()=>{
+                                        this.$loading.show()
+                                        this.saveHtcol();
+                                        this.$api.saveData(this.modulesData)
+                                        this.ywPdfPushTrigger();
+                                        this.$loading.hide()
+                                    }},
+                                    {str: `线下签`,color: '#1976d2',fn:async ()=>{
+                                        if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
+                                            this.$message.error('请将合同填写完整')
+                                            return false
+                                        }
+                                        this.status= 2
+                                        this.$loading.show()
+                                        await this.saveHtcol()
+                                        await this.$api.saveData(this.modulesData)
+                                        await this.ywPdfPushTrigger();
+                                        await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:2})
+                                        this.btnTypeFn()
+                                    }}
+                                ]
+                            }
+                            if(this.status == 2){
+                                this.btnType.btns = [
+                                    {str: `分享同意二维码`,color: '#1976d2',
+                                        fn:()=>{
+                                            this.showAcceptFn()
+                                        }
+                                    }
+                                ]
+                                if(this.showsubmit){
+                                    this.btnType.btns = [{str: `提交业务`,color: '#1976d2',
+                                        fn:async ()=>{
+                                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                                this.$loading.hide();
+                                                this.$message.success("提交成功!");
+                                                this.$bit.router.replace("/index");
+                                            })
+                                        }
+                                    }]
+                                }
+                            }
+                        }
                     }else{
                         if(this.QianZiZhuangTai.status==1){
                             this.btnType.btns.push({str: `不同意`,color: '#1976d2',fn:()=>{
@@ -510,11 +593,35 @@ export default {
                                 this.btnType.btns = [{ str:'等待业务其他参与人员同意',color: '#808080'}]
                             }
                         }
+                        if(this.sfdlr){
+                            if(this.status==1){
+                                this.btnType.btns = { str:this.modulesData.zjr.length>0?'请等待经纪企业填写相关信息':'请等待卖方填写相关信息',color: '#808080',fn:()=>{}}
+                            }
+                            if(this.status==2){
+                                if(!this.loginUser){
+                                    this.btnType.btns=[{ str:'不同意',color: '#1976d2',fn:()=>{
+                                        //this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', optType: 'clearAll' })
+                                        this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:1})
+                                        this.status = 1 
+                                        this.btnTypeFn()
+                                    }},
+                                    { str:'同意',color: '#1976d2',fn:()=>{
+                                        this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb}).then( res4=>{
+                                            this.$loading.hide();
+                                            this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+                                                await this.$bit.router.replace('/list_history');
+                                            }}])
+                                        })
+                                    }}]
+                                }
+                            }
+                        }
                     }     
                 }
             }
             this.isLoad = false
             this.$loading.hide()
+            console.log( this.btnType)
             return false
         },
 		ywPdfPushTrigger() {

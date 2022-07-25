@@ -255,9 +255,12 @@
             async fbshenqing(item){
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
-                 let weituoyc = await this.$http.get(`v2/business/get/pre/store?ywbh=${item.ywbh}&sm=房源委托`)
+                let weituoyc = await this.$http.get(`v2/business/get/pre/store?ywbh=${item.ywbh}&sm=房源委托`)
 				let data = {}
 				data.hd = {}
+                if(weituo.hd.agentInfo){
+                    data.hd.agentInfo = weituo.hd.agentInfo
+                }
 				data.ywxh = '80033';
                 data.hd.ywxlxh =  '80032';
               
@@ -319,6 +322,9 @@
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
 				data.hd = {}
+                if(weituo.hd.agentInfo){
+                    data.hd.agentInfo = weituo.hd.agentInfo
+                }
 				data.ywxh = '80044';
                 data.hd.ywxlxh =  '80043';
               
@@ -341,6 +347,9 @@
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
 				data.hd = {}
+                if(weituo.hd.agentInfo){
+                    data.hd.agentInfo = weituo.hd.agentInfo
+                }
                 data.hd.ywxlxh =  '80120'
 				data.ywxh = '80130'
 				data.ssywbh = item.ywbh

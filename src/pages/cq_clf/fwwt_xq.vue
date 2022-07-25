@@ -93,8 +93,8 @@
                 </div>
                 <v-card outlined >
                     <v-card-text class="pa-1 pb-3 pt-1"  >
-                        <template v-for='item in userInfo' >
-                            <v-row class="pa-0 ma-0" :key='item.zjhm' >
+                        <div v-for='item in userInfo' :key='item.zjhm'>
+                            <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="姓名" v-model='item.grqch'></bit-input>
                                 </v-col>
@@ -105,15 +105,18 @@
                                     <bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
                                 </v-col>
                             </v-row>
-                            <v-row class="pa-0 ma-0" v-for='dlr in item.jtcy' :key="dlr.zjhm+'22222'" >
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow label="法定代理人姓名" v-model='item.grqch'></bit-input>
-                                </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='item.zjhm'></bit-input>
-                                </v-col>
-                            </v-row>
-                        </template>
+                            <template  v-for='dlr in saveObj.zjr'>
+                                <v-row v-if='dlr.bdlrzjhm==item.zjhm' :key="dlr.zjhm+'2222'"  class="pa-0 ma-0"  >
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow label="法定代理人姓名" v-model='dlr.grqch'></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='dlr.bdlrzjhm'></bit-input>
+                                    </v-col>
+                                </v-row>
+                            </template>
+                            
+                        </div>
                     </v-card-text>
                 </v-card>
             </div>
@@ -382,11 +385,18 @@ export default {
 						    if(item.qllb =='所有权'){
 								this.userInfo.push(item)
 							}
-                           
 						})
                         this.saveObj.zjr.forEach(item=>{
-                            if(item.zjrlb=='将登代理人'){
-                                this.sfdlr = true
+                            if(item.grlb=='法定代理人'){
+                                 this.sfdlr = true
+                                if(this.saveObj.hd&&this.saveObj.hd.agentInfo){
+                                    for(let key in this.saveObj.hd.agentInfo){
+                                        if(this.saveObj.hd.agentInfo[key]==item.zjhm){
+                                            item.bdlrzjhm  = key
+                                        }
+                                    }
+                                }
+                               
                             }
                         })
                         if(this.saveObj.hd.faceStatus){
