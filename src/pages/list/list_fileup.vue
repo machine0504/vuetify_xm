@@ -119,7 +119,6 @@
 	        resultRefH:0,
 			headers:[
                 { text: '文件名称 ', align: 'center', value: 'fileName' },
-                { text: '上传人', align: 'center', value: 'name' },
                 { text: '上传时间', align: 'center', value: 'dateString' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],

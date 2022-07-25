@@ -42,7 +42,10 @@
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
-                    <v-btn @click="apply(item)"    class="ml-1 l0"  color="primary" >
+					<v-btn v-if="ywxh==17869||ywxh==15991" @click="maimai(item)"    class="ml-1 l0"  color="primary" >
+					    下一步
+					</v-btn>
+                    <v-btn v-else @click="apply(item)"    class="ml-1 l0"  color="primary" >
 					    下一步
 					</v-btn>
 				</template>
@@ -64,13 +67,13 @@
 	<div v-show='showSearch==0' class='tabBox'>
         <div @click='showSearch=1,zt=1' class='cqr box-size'>
 			<div class='first-title'>我是产权人</div>
-			<div class='secnod-title'>您只需录入产权证号，线上完成房源委托</div>
+			<div class='secnod-title'>您只需录入产权证号，线上完成{{text}}</div>
 			<div style="background:#017DFA" class='button-content'>下一步</div>
 		</div>
 		
 		<div  @click='showSearch=1,zt=0' class='dlr box-size'>
 			<div class='first-title'>我是代理人</div>
-			<div class='secnod-title'>您需录入产权人姓名、身份证号、产权证号，线下完成房源委托</div>
+			<div class='secnod-title'>您需录入产权人姓名、身份证号、产权证号，线下完成{{text}}</div>
 			<div class='button-content'>下一步</div>
 		</div>
 	</div>
@@ -103,10 +106,22 @@
 			
 			zt:1,
             showSearch:0,
+			ywxh:'',
+			ywdy:{},
+			text:'房源委托'
             }
 		},
 	
-        mounted(){
+        async mounted(){
+			this.ywxh = this.$route.query.ywxh
+		    this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh })
+			this.text = '房源委托'
+			if(this.ywdy.ywdy.sjywmc.indexOf('存量房转移（买卖）')>=0){
+				this.text = '全款买卖'
+			}
+			if(this.ywdy.ywdy.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
+				this.text = '贷款买卖'
+			}
             this.headerFn()
             this.$refs.resultRef.style.height = `calc(100% - ${70}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
@@ -274,7 +289,7 @@
 					}
 					
 					savedata.jd_ql.syq.push(qlobj)
-					//这里将法定代理人添加为家庭成员
+					//这里将法定代理人添加为已登代理人
 					if(this.zt==0){
 						savedata.zjr.push(
 							{
@@ -343,7 +358,7 @@
 				
 				
 			},
-			//20220701 后台要求将法定代理人 存入 jtcy 
+		
 			analyzeIDCard(IDCard){
 				//获取用户身份证号码
 				var userCard = IDCard;
@@ -365,7 +380,71 @@
 				}
 				if (age >= 18) { return true; }
 				return false;
-			}
+			},
+			//买卖业务申请 或者买卖抵业务申请
+			async maimai(item){
+				//申请之前先校验是否 有存量房买卖业务
+				// try{
+				// 	this.$loading.show()
+				// 	await this.$http.post('/v2/business/validateCanDone',  {ywxh:'15991',fwxx:[{...item}]})
+				// }catch(e){
+				// 	this.$loading.hide()
+				// 	return false
+				// }
+				// //重庆添加额外校验
+				// let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
+				// if(!validate.isPass){
+				// 	this.$loading.hide()
+				// 	this.$message.error(validate.mesg)
+				// 	return false
+				// }
+
+				await this.$loading.show()
+				let val = item
+				//查询房屋数据前组装数据
+				let data = { ywxh: this.ywxh, houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }
+				await this.$http.post('/businesslpb/getHouseDetail', data, { bitload: false }).then(async res => {
+					let indexModulesData = await this.$bit.modulesDataFn(res)
+					indexModulesData.ywxh = this.ywxh;
+					if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+					    indexModulesData = this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
+					}
+					
+					if (this.sjly) {
+					    indexModulesData.hd.sjly = this.sjly;
+					}
+					indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+					indexModulesData.sfcjdyyw = item.sfcjdyyw;
+					this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+						indexModulesData = resModulesData;
+						indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+						if(this.zt==0){
+							indexModulesData.zjr = []
+							indexModulesData.hd.agentInfo = {}
+							indexModulesData.zjr.push(
+								{
+									grlb:'法定代理人',
+									grqch: this.grInfo.grqch,
+									zjlb:  this.grInfo.zjlb,
+									zjhm: this.grInfo.zjhm,
+									js:'法定代理人',
+									zjrlb:'已登代理人'
+								}
+							)
+							//被代理人与代理人的关系对应在预存数据表 
+							indexModulesData.yd_gr.forEach(yd=>{
+								if(yd.qllb=='所有权'){
+									indexModulesData.hd.agentInfo[yd.zjhm] = this.grInfo.zjhm
+								}
+							})
+							
+						}
+						console.log(indexModulesData)
+						let ywbh = await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '')
+						this.$router.replace(`fwmm_xq?ywbh=${ywbh}&ywxh=${this.ywxh}`)
+					})
+				})
+			},
         }
 }
 </script>
