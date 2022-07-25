@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="height:100%">
     <v-app v-if='!isHanZhong'  :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
       <template v-if="appShow">
 
