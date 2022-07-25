@@ -32,7 +32,7 @@ export default {
     name:"suxiaodengtab",
     data(){
         return {
-            dfq:localStorage.getItem('panduandfq')
+            dfq:JSON.parse(localStorage.getItem('panduandfq'))
         }
     },
     methods:{
