@@ -284,10 +284,8 @@ export default {
 		//switchExpandFn
 		async switchExpandFn(item){
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
-			if(item.hList&&item.hList.length>0){
-				if(!item.lpb){
-					item.lpb = this.$bit.housesGroupFn(item.hList);
-				}
+			if(item.lpb){
+				await this.$loading.show();
 				if(index!=-1){
 					this.expanded.splice(index,index>-1?1:0);
 				}else{
@@ -304,9 +302,34 @@ export default {
 				}
 				await this.$loading.hide();
 			}else{
-				await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
+				await this.$loading.show();
+				await this.$http.post("/businesslpb/getlpb", {ywxh:this.ywxh,...item,xmmc:item.xmmc,grqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc},{bitload:false}).then(async res=>{
+					if(res.lpb){
+						item.lpb = this.$bit.housesGroupFn(res.lpb,{},this.resultRefW-24);
+						if(index!=-1){
+							this.expanded.splice(index,index>-1?1:0);
+						}else{
+							if(this.singleExpand){
+								this.expanded = [];
+								setTimeout(()=>{
+									this.expanded.push(item)
+								},0)
+							}else{
+								setTimeout(()=>{
+									this.expanded.push(item)
+								},0)
+							}	
+						}
+						await this.$loading.hide();
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('未查询到该幢下户信息!',[{text:'知道了'}])
+					}	
+				}).catch(async err=>{
+					await this.$loading.hide();
+					await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
+				})
 			}
-			console.log(item)
 		},
 		//搜索
 		async searchFn(){
