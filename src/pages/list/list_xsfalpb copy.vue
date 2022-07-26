@@ -427,17 +427,6 @@ export default {
 					})
 				}
 			})
-			//删除无效户
-			returnData.forEach(zh=>{
-				let hList = [];
-				zh.hlist.forEach(h=>{
-					if(h.sfyx=='1'){
-						hList.push(h)
-					}
-					delete h.sfyx;
-				})
-				zh.hlist = hList;
-			})
 			let yxReturnData = [];
 			returnData.forEach(zh=>{
 				if(zh.hlist&&zh.hlist.length>0){

@@ -557,9 +557,9 @@ const housesGroupFn = ( data,hddy ) => {
 			let szA = +( ( b.qsc + '' ).replace(/[^0-9|-]/ig,'') );
 			let szB = +( ( a.qsc + '' ).replace(/[^0-9|-]/ig,'') );
 			if(reg.test(szA)&&reg.test(szB)){
-				return szB - szA;
+				return szA - szB;
 			}else{
-				return 1;
+				return -1;
 			}
 		} )
 	} )
