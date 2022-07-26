@@ -386,6 +386,7 @@
                     if(zjr.grlb=='法定代理人'){
                        zjr.zjrlb = '已登代理人' 
                     }
+                   
                 })
                 this.$api.saveData(data).then(async res=>{
                     this.$loading.show()

@@ -224,13 +224,13 @@
 			async apply(item){
 				this.huancun(item)
 				//申请之前先校验是否 有存量房买卖业务
-				// try{
-				// 	this.$loading.show()
-				// 	await this.$http.post('/v2/business/validateCanDone',  {ywxh:'15991',fwxx:[{...item}]})
-				// }catch(e){
-				// 	this.$loading.hide()
-				// 	return false
-				// }
+				try{
+					this.$loading.show()
+					await this.$http.post('/v2/business/validateCanDone',  {ywxh:'15991',fwxx:[{...item}]})
+				}catch(e){
+					this.$loading.hide()
+					return false
+				}
 				//校验房屋是否有查封抵押 或者不在申请人名下
 				let validate = {}
 				if(this.zt==0){
@@ -297,6 +297,7 @@
 								grqch: this.grInfo.grqch,
 								zjlb:  this.grInfo.zjlb,
 								zjhm: this.grInfo.zjhm,
+								dwxh:this.grInfo.dwinfo.dwxh,
 								js:'法定代理人',
 								zjrlb:'将登代理人'
 							}
@@ -428,6 +429,7 @@
 									zjlb:  this.grInfo.zjlb,
 									zjhm: this.grInfo.zjhm,
 									js:'法定代理人',
+									dwxh:this.grInfo.dwinfo.dwxh,
 									zjrlb:'已登代理人'
 								}
 							)
