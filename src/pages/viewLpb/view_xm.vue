@@ -459,7 +459,7 @@ export default {
           value: ''
         }
       },
-      isShowSelect:true,
+      isShowSelect: true,
     };
   },
   async mounted() {
@@ -467,13 +467,15 @@ export default {
     if (!this.urlObj.ywxh) {
       this.urlObj.ywxh = 18125
     }
-    if (this.grInfo.dwinfo.dwlb.indexOf('住建/房管') != -1) {
-      this.xzqhList.forEach(item => {
-        if (this.grInfo.dwinfo.dwqch.indexOf(item.dickey)!=-1) {
-          this.searchData.xzqhmc = item.dickey
-          this.isShowSelect = false
-        }
-      })
+    if (this.grInfo) {
+      if (this.grInfo.dwinfo.dwlb.indexOf('住建/房管') != -1) {
+        this.xzqhList.forEach(item => {
+          if (this.grInfo.dwinfo.dwqch.indexOf(item.dickey) != -1) {
+            this.searchData.xzqhmc = item.dickey
+            this.isShowSelect = false
+          }
+        })
+      }
     }
     console.log(this.urlObj);
     await this.init()
