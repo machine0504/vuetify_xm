@@ -2,8 +2,6 @@
 	<div class='yewu-box'>
         <div class="search-area"  ref="searchRef">
             <v-row>
-               
-                
                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select auto-grow label="监管区域" :noDefault='true' :items="xzqharr" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
                 </v-col> -->
@@ -26,29 +24,60 @@
         <div class='table-div'  ref='resultRef'>
             <el-table
                 :data="listData"
-                show-summary
                 style="width: 100%">
-                <el-table-column prop="ywbh" align='center' label="对账时间" ></el-table-column>
+                <el-table-column prop="jylsh" align='center' label="对账时间" ></el-table-column>
                 <el-table-column prop="dwqc" align='center' label="监管银行" ></el-table-column>
                 <el-table-column prop="lzh" align='center' label="银行账号" ></el-table-column>
-                <el-table-column prop="ywbh" align='center' label="入金合计(收款+利息)" ></el-table-column>
-                <el-table-column prop="xzhye" align='center' label="银行余额" ></el-table-column>
+                <el-table-column prop="xzhbqfs" align='center' label="入金合计(收款+利息)" ></el-table-column>
                 <el-table-column  align='center' label="系统余额" >
-                    <el-table-column prop="bcjyje" align='center' label="本金" ></el-table-column>
-                    <el-table-column prop="date" align='center' label="利息" ></el-table-column>
+                    <el-table-column prop="xzhye" align='center' label="本金" ></el-table-column>
+                    <el-table-column prop="jsje" align='center' label="利息" ></el-table-column>
                 </el-table-column>
                 <el-table-column prop="ywbh" align='center' label="核对结果" >
                     <template slot-scope="scope">
-                        <v-btn color="primary" v-if='scope'>删除</v-btn>
+                        <v-btn  v-if='scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="primary" >不一致</v-btn>
                     </template>
                 </el-table-column>
             </el-table>
         </div>
         
-        <div class="text-center pt-2" >
-            <v-pagination @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
+        <div v-if='false' class="text-center pt-2" >
+            <v-pagination  @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
         </div>
-
+        <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+            <v-card >
+                <v-card-title style='text-align:center' class="headline">
+					流水明细
+				</v-card-title>
+            <v-card-text  v-for='(mx,index) in mxsz' :key="index+'i'"  style="padding: 0 10px;">
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">银行名称</v-col>
+                    <v-col cols="7" class="text-right">{{mx.dwqc}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">对账时间 ：</v-col>
+                    <v-col cols="7" class="text-right">{{mx.jylsh}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">银行账号：</v-col>
+                    <v-col cols="7" class="text-right">{{mx.lzh}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">说明 ：</v-col>
+                    <v-col cols="7" class="text-right">{{mx.sm}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">入金合计:</v-col>
+                    <v-col cols="7" class="text-right">{{mx.xzhbqfs}}</v-col>
+                </v-row>
+               
+            </v-card-text>
+            <v-divider></v-divider>
+            <v-card-actions style="display: flex;justify-content: center;">
+                <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+            </v-card-actions>
+            </v-card>
+    </v-dialog>
        
 	</div>
 </template>
@@ -65,6 +94,8 @@
 			ywbh: "",
 			zt: 0,
 			listData: [],
+            lsShow:false,
+            mxsz:[],
 		    allData:[],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             resultRefH:0,
@@ -90,7 +121,7 @@
                 }
             })
 		    this.searchFndata()
-            this.changeInfo()
+           // this.changeInfo()
            
 		},
         mounted(){
@@ -110,9 +141,8 @@
                 this.pageInfo.currPageNo = 1
                 this.searchInfo = {}
                 this.$http.post('/clfzjjg/getClfZjjgDzResult',{...pagesearch}).then(res=>{
-                    this.allData = res.mx
-                    this.pageCount =Math.ceil( this.allData.length/10)
-                    this.paginationFn()
+                    this.listData = res
+                
                     
                 })
                
@@ -132,9 +162,7 @@
                     searchInfoFn.jyfqsj = jyfqsj.substring(0,10)
                 }
                 this.$http.post('/clfzjjg/getClfzjjgData',{...searchInfoFn}).then(res=>{
-                    this.allData = res.mx
-                    this.pageCount =Math.ceil( this.allData.length/10)
-                    this.paginationFn()
+                    this.listData = res
                     
                 })
             },
@@ -150,6 +178,11 @@
                     jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
                  this.$http.post('/clfzjjg/checkClfzjjgAccount',{...pagesearch})
+            },
+
+            showDio(row){
+                this.lsShow =true
+                this.mxsz = row.mx
             },
 
         }

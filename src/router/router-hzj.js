@@ -370,7 +370,7 @@ export default [
 	
 	},
 	{
-		path: '/clf_dz',
+		path: '/list_dz',
 		name: 'clf_dz',
 		component: ( ) => import( '@/pages/cq_clf/clf_dz.vue' ),
 	
