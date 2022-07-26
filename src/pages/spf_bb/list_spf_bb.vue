@@ -1,7 +1,5 @@
 <template>
 	<div class='yewu-box'>
-
-			
 		    <div class="result-area" ref="resultRef">
 			<v-data-table
 				class="bit-table-2"
@@ -77,6 +75,7 @@
             data:null,
 
             showfilename:"",
+            
             }
 		},
 		
@@ -89,7 +88,12 @@
             }
         },
         mounted(){
-            this.listData = [{name:'普通商品房上市情况'},{name:'普通商品房销售情况'},{name:'普通商品房库存情况'}]
+           
+            this.listData = [{name:'普通商品房上市情况'},
+                             {name:'普通商品房销售情况'},
+                             {name:'普通商品房库存情况'},
+                             {name:'商品房库存情况详细'},
+                             {name:'商品房库存情况详细变化'}]
             this.grInfo=JSON.parse(this.$bit.storage.getItem("_userinfo"))
             this.$refs.resultRef.style.height = `calc(100% - ${10}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
@@ -101,6 +105,10 @@
                     this.$router.push({path:"/list_spf_shqk",query:{lb:'ss'}})
                 }else if(item.name=='普通商品房销售情况'){
                     this.$router.push({path:"/list_spf_shqk",query:{lb:'xs'}})
+                }else if(item.name=='商品房库存情况详细'){
+                    this.$router.push({path:"/list_spf_shqk",query:{lb:'kcmx'}})
+                }else if(item.name=='商品房库存情况详细变化'){
+                    this.$router.push({path:"/list_spf_shqk",query:{lb:'kcbh'}})
                 }else{
                     this.$router.push({path:"/list_spf_shqk",query:{lb:'kc'}})
                 }

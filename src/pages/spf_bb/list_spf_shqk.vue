@@ -5,16 +5,18 @@
                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select auto-grow label="监管区域" :noDefault='true' :items="xzqharr" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
                 </v-col> -->
-                <v-col v-if="lb!='kc'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-col v-if="lb!='kc'&&lb!='kcbh'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-date label="开始时间" auto-grow v-model="searchInfo.beginDateStr" :today="false"></bit-date>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-date label="结束时间" auto-grow v-model="searchInfo.endDateStr" :today="false"></bit-date>
                 </v-col>
-                <v-col v-if="lb!='kc'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input label="项目名称" auto-grow v-model="searchInfo.xmmcGroup" ></bit-input>
+                <v-col v-if="lb!='kc'&&lb!='kcmx'&&lb!='kcbh'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select  label="是否查看项目名称" :noDefault='true'  v-model="searchInfo.xmmcGroup" :items="BooleanItem" item-text="text" item-value="value"></bit-select>
                 </v-col>
-              
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select  label="区县名称" :noDefault='true'  v-model="searchInfo.qxmc" :items="qx" item-text="dickey" item-value="dickey"></bit-select>
+                </v-col>
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                     <v-btn @click='searchFn'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
@@ -97,8 +99,9 @@
             jgzt:[{dickey:'监管中',dicvalue:'监管中'},{dickey:'监管完成',dicvalue:'监管完成'},{dickey:'监管解除',dicvalue:'监管解除'}],
 
             fileInfo:{},
-
+            BooleanItem:[{text:'是',value:'xmmc'},{text:'否',value:'1111'}],
             lb:'',
+            qx:[],
             }
 		},
 		async created() {
@@ -106,6 +109,16 @@
 		   // this.searchFndata()
 		},
         mounted(){
+            let xzqh =  JSON.parse(this.$bit.storage.getItem('allXZQH'))
+            xzqh.forEach(sheng=>{
+                if(sheng.dickey=='江苏省'){
+                    sheng.shiList.forEach(shi=>{
+                        if(shi.dickey=='盐城市'){
+                            this.qx = shi.qxList
+                        }
+                    })
+                }
+            })
             //this.$refs.resultRef.style.height = `calc(100% - ${250}px)`
             //this.resultRefH = this.$refs.resultRef.offsetHeight
             this.lb = this.$route.query.lb
@@ -126,6 +139,12 @@
                 }else if(this.lb=='ss'){
                     url = '/bms/bigData/querySpfss'
                     info = {fwType:"商品房",rqType:"mounth",beginDateStr:"2021-05-01",endDateStr:end,qxmc:"",xmmcGroup:""}
+                }else if(this.lb=='kcmx'){
+                    url = '/bms/bigData/querySpfkcXq'
+                    info = {fwType:"商品房",rqType:"mounth",beginDateStr:"2021-05-01",endDateStr:end,qxmc:"",xmmcGroup:""}
+                }else if(this.lb=='kcbh'){
+                    url = '/bms/bigData/querySpfkcBh  '
+                    info = {fwType:"商品房",mounthDateStr:end,}
                 }else{
                     url = '/bms/bigData/querySpfkc' 
                     info = {endDateStr:end,qxmc:""}
@@ -143,7 +162,7 @@
             },
             searchFn(){
                 let seaechinfo = {}
-
+                seaechinfo.qxmc = this.searchInfo.qxmc
                 if(this.searchInfo.beginDateStr!=null&&this.searchInfo.beginDateStr!=undefined&&this.searchInfo.beginDateStr!=''){
                     seaechinfo.beginDateStr = this.searchInfo.beginDateStr
                 }else{
@@ -160,13 +179,19 @@
                 let info = {}
                 if(this.lb=='xs'){
                     url = '/bms/bigData/querySpfxs'
-                    info = {rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:"",xmmcGroup:this.searchInfo.xmmcGroup}
+                    info = {fwType:'商品房',rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:seaechinfo.qxmc,xmmcGroup:this.searchInfo.xmmcGroup}
                 }else if(this.lb=='ss'){
                     url = '/bms/bigData/querySpfss'
-                    info = {fwType:'商品房',rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:"",xmmcGroup:this.searchInfo.xmmcGroup}
+                    info = {fwType:'商品房',rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:seaechinfo.qxmc,xmmcGroup:this.searchInfo.xmmcGroup}
+                }else if(this.lb=='ss'){
+                    url = '/bms/bigData/querySpfkcXq'
+                    info = {fwType:'商品房',rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:seaechinfo.qxmc}
+                }else if(this.lb=='kcbh'){
+                    url = '/bms/bigData/querySpfkcBh  '
+                    info = {fwType:"商品房",mounthDateStr:seaechinfo.beginDateStr,qxmc:seaechinfo.qxmc}
                 }else{
                    url = '/bms/bigData/querySpfkc' 
-                   info = {endDateStr:seaechinfo.endDateStr,qxmc:""}
+                   info = {fwType:'商品房',endDateStr:seaechinfo.endDateStr,qxmc:seaechinfo.qxmc}
                 }
                 this.$loading.show()
                 this.showhtml = false
