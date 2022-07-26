@@ -270,35 +270,30 @@ export default {
                 let isLogin = Boolean(localStorage["isLogin"]);
                 this.$store.commit("isLogin", isLogin);
                 this.$store.commit("isToken", JSON.parse(res).token);
-                if(this.$route.query.sxd){
-                let isdfq = localStorage.getItem('panduandfq')
-                if(isdfq=='true'){
-                  this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
-                }else{
-                  this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
-                }
                   this.$loading.show()
                   this.$api.getGrInfo().then(async info=>{
                     info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
                     await this.$store.commit("userInfo/set", info);
                     let isdfq = localStorage.getItem('panduandfq')
-                    if(isdfq=='true'){
-                      this.$router.push('/govlogin?dfq=true');
+                    if(this.$route.query.sxd){
+                      if(isdfq=='true'){
+                        this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
+                        this.$router.push('/govlogin?dfq=true');
+                      }else{
+                        this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+                        this.$router.push('/govlogin');
+                      }
                     }else{
-                      this.$router.push('/govlogin');
+                      this.$router.push({
+                        name:'index',
+                        params:{
+                          account: this.lxdh,
+                          password: this.dlmm,
+                          firstlogin: 1
+                        }
+                      })
                     }
-                  })
-                }else{
-                  this.$router.push({
-                    name:'index',
-                    params:{
-                      account: this.lxdh,
-                      password: this.dlmm,
-                      firstlogin: 1
-                    }
-                  })
-                }
-                
+                  }) 
               }).catch(err => {
                 this.$message.error(err);
               });

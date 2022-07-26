@@ -99,27 +99,31 @@
                 </div>
             </template>
         </template>
-        <div v-if='datainfo.zjr.length>0' class="bit-title">
-            <bit-title title="经办人信息"></bit-title>
-        </div>
-        <v-card v-if='datainfo.zjr.length>0' outlined >
-            <v-card-text class="pa-1 pb-3 pt-1"  >
-                <v-row class="pa-0 ma-0"  >
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="企业名称" v-model='datainfo.zjr[0].dwqch'></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-                        <bit-input disabled auto-grow label="企业信用代码" v-model='datainfo.zjr[0].dwxx.zjhm'></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="经办人姓名" v-model='datainfo.zjr[0].grqch'></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input   disabled auto-grow label="经办人身份证号码" v-model='datainfo.zjr[0].zjhm'></bit-input>
-                    </v-col>
-                </v-row>
-            </v-card-text>
-        </v-card>
+        
+        <template v-for="zjr in datainfo.zjr">
+            <div :key='zjr.zjhm' v-if="zjr.grlb!='法定代理人'" class="bit-title">
+                <bit-title title="经办人信息"></bit-title>
+            </div>
+            <v-card :key='zjr.zjhm' v-if="zjr.grlb!='法定代理人'" outlined >
+                <v-card-text class="pa-1 pb-3 pt-1"  >
+                    <v-row class="pa-0 ma-0"  >
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input disabled auto-grow label="企业名称" v-model='zjr.dwqch'></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                            <bit-input disabled auto-grow label="企业信用代码" v-model='zjr.dwxx.zjhm'></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input disabled auto-grow label="经办人姓名" v-model='zjr.grqch'></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input   disabled auto-grow label="经办人身份证号码" v-model='zjr.zjhm'></bit-input>
+                        </v-col>
+                    </v-row>
+                </v-card-text>
+            </v-card>
+        </template>
+       
 
         <div v-if="versionType.indexOf('重庆')<0" class="bit-title">
             <bit-title :title="'成交价格'"></bit-title>

@@ -82,7 +82,8 @@
 			        <bit-title title="房源核验二维码"></bit-title>
 			    </div>
 			    <div  ref ='qrCodeUrl' class='id-box'>
-			        <img :src='shareUrl'>
+			        <!-- <img :src='shareUrl'> -->
+                    <div id="qrCode" ref="qrCodeDiv"></div>
 			    </div>
 			</div>
             <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="fileList"></up-load>
@@ -96,6 +97,8 @@
 </template>
 
 <script>
+/*eslint-disable*/
+import QRCode from "qrcodejs2";
 import { formRules } from '@/common/validate-rules.js';
 import { saveInfoFn } from './commonFn.js';
 import btn from '@/components/modules/btn';
@@ -119,6 +122,9 @@ export default {
 	    await this.initYw()
         //按钮生成
         this.btnTypeFn()
+    },
+    updated(){
+        this.bindQRCode();
     },
     data(){
         return {
@@ -240,12 +246,29 @@ export default {
                 this.canEdit = false
             }
             if(this.saveObj.hd.hdwzh=='尾活动'&&this.saveObj.hd.zt==1&&this.versionType.indexOf('邢台')!=-1){
-                this.initerweima()
+                // this.initerweima()
             }
             this.isLoad = false;
 		    this.$loading.hide()
 			
 		},
+        bindQRCode(){
+            //承载页
+            let pdfUrl=`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=78&id=800&ywbh=${this.ywbh}`
+			let handUrl=pdfUrl.replace("http://","").replace(/\//g, '#');
+			let md5jm = md5(this.$route.query.ywbh+"bitservice2018");
+			let QRcontent = handUrl+'|'+md5jm+'&'
+			let shareContent = window.baseConfig.baseUrl + `/common/QRCode?content=${QRcontent}`;	
+            this.$refs.qrCodeDiv.innerHTML = "";
+            new QRCode(this.$refs.qrCodeDiv, {
+                text: encodeURIComponent(shareContent),
+                width: 200,
+                height: 200,
+                colorDark: "#333333", //二维码颜色
+                colorLight: "#ffffff", //二维码背景色
+                correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
+            });
+        },
 		//生成二维码的方法
 		initerweima(){
 			let pdfUrl=`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=78&id=800&ywbh=${this.ywbh}`

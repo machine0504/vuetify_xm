@@ -1136,13 +1136,18 @@ export default {
         xgfileSort(){
 			let qitafile = {}
 			let sortFile = {}
+			let smsort = {}
             this.xiangguanfile.forEach(file=>{
                 if(file.wjmc=='重庆市工程现场勘察记录表（单位填报)'){
                     qitafile = JSON.parse(JSON.stringify(file)) 
                 }
-				if(file.wjmc=='价格会商说明表'){
+				if(file.wjmc=='重庆市中心城区商品住房销售价格自律会商确认表'){
                     sortFile = JSON.parse(JSON.stringify(file)) 
                 }
+				if(file.wjmc=='重庆市商品住房项目预售备案价格说明表'){
+                    smsort = JSON.parse(JSON.stringify(file)) 
+                }
+				
             })
             this.xiangguanfile =this.xiangguanfile.filter(file=>{
                 return file.wjmc!='重庆市工程现场勘察记录表（单位填报)'
@@ -1151,10 +1156,16 @@ export default {
                 this.xiangguanfile.unshift(qitafile)
             }
 			this.xiangguanfile =this.xiangguanfile.filter(file=>{
-                return file.wjmc!='价格会商说明表'
+                return file.wjmc!='重庆市中心城区商品住房销售价格自律会商确认表'
             })
-            if(qitafile.wjmc&&qitafile.wjmc=='价格会商说明表'){
+            if(sortFile.wjmc&&sortFile.wjmc=='重庆市中心城区商品住房销售价格自律会商确认表'){
                 this.xiangguanfile.unshift(sortFile)
+            }
+			this.xiangguanfile =this.xiangguanfile.filter(file=>{
+                return file.wjmc!='重庆市商品住房项目预售备案价格说明表'
+            })
+            if(smsort.wjmc&&smsort.wjmc=='重庆市中心城区商品住房销售价格自律会商确认表'){
+                this.xiangguanfile.unshift(smsort)
             }
 			
 		},
