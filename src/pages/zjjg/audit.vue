@@ -160,14 +160,14 @@
 							</div>
 							<!-- 幢数据 -->
 							<template v-for="(zh, indext) in ywData.yd_f.zhlist">
-								<div class="select-title" :key="'indext1_'+indext">
+								<div v-if="(zh.sfzs&&zh.sfzs!='N')||ywData.hd.hdmc=='申请'||versionType.indexOf('北海')<0" class="select-title" :key="'indext1_'+indext">
 									<div class="select-icon"></div>
 									<div class="select-text">
 										{{ zh.lh }}
 										<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 									</div>
 								</div>
-								<div class="modules-content mt-2" :key="'indext2_'+indext">
+								<div v-if="(zh.sfzs&&zh.sfzs!='N')||ywData.hd.hdmc=='申请'||versionType.indexOf('北海')<0" class="modules-content mt-2" :key="'indext2_'+indext">
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-1 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -200,7 +200,7 @@
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input v-if="versionType.indexOf('北海')<0" v-model='zh.fkjdbl' :disabled="!canEditFn()"  :rules="formRules.NOEmpty"  auto-grow label="节点比例" suffix="%"></bit-input>
-													<bit-input v-else  v-model='zh.fkjdbl'    auto-grow label="节点比例" suffix="%"></bit-input>
+													<bit-input v-else  v-model='zh.fkjdbl' :disabled="!canEditFn()"   auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
                                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select

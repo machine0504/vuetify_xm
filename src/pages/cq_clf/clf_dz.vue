@@ -29,10 +29,10 @@
                 show-summary
                 style="width: 100%">
                 <el-table-column prop="ywbh" align='center' label="对账时间" ></el-table-column>
-                <el-table-column prop="ywbh" align='center' label="监管银行" ></el-table-column>
-                <el-table-column prop="ywbh" align='center' label="银行账号" ></el-table-column>
+                <el-table-column prop="dwqc" align='center' label="监管银行" ></el-table-column>
+                <el-table-column prop="lzh" align='center' label="银行账号" ></el-table-column>
                 <el-table-column prop="ywbh" align='center' label="入金合计(收款+利息)" ></el-table-column>
-                <el-table-column prop="ywbh" align='center' label="银行余额" ></el-table-column>
+                <el-table-column prop="xzhye" align='center' label="银行余额" ></el-table-column>
                 <el-table-column  align='center' label="系统余额" >
                     <el-table-column prop="bcjyje" align='center' label="本金" ></el-table-column>
                     <el-table-column prop="date" align='center' label="利息" ></el-table-column>
@@ -101,8 +101,10 @@
 		
 		methods: {
             searchFndata(){
+                let jyfqsj = this.$bit.bitDateFormat().substring(0,7)
+                jyfqsj = jyfqsj+'-01'
                 let pagesearch = {
-                    jyfqsj:'2001-05-01',
+                    jyfqsj:jyfqsj,
                     jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
                 this.pageInfo.currPageNo = 1
@@ -117,7 +119,7 @@
             },
             searchFn(){
                 let searchInfoFn = {
-                    jyfqsj:'2000-01-01',
+                    jyfqsj:'2022-07-01',
                     jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
                 this.pageInfo.currPageNo = 1
@@ -141,8 +143,10 @@
             },
             //写数据接口
             changeInfo(){
+                let jyfqsj = this.$bit.bitDateFormat().substring(0,7)
+                jyfqsj = jyfqsj+'-01'
                 let pagesearch = {
-                    kssj:'2022-05-01',
+                    jyfqsj:jyfqsj,
                     jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
                  this.$http.post('/clfzjjg/checkClfzjjgAccount',{...pagesearch})

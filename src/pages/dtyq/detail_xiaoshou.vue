@@ -1016,9 +1016,22 @@ export default {
 				})
 				this.$http.post('/file/file/relate/adjuncts',{jsxmxh:this.ywData.jd_f.zhlist[0].jsxmxh,ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
 					this.xiangguanfile = []
-				    this.xiangguanfile = res.data
+					let wjmc = []
+					this.xiangguanfile = []
+					res.data.forEach(item=>{
+						if(wjmc.indexOf(item.wjmc)<0){
+                            wjmc.push(item.wjmc)
+							this.xiangguanfile.push(item)
+						}else{
+							 this.xiangguanfile.forEach(wj=>{
+								if(wj.wjmc==item.wjmc){
+                                    wj.uploadList = [...item.uploadList,...wj.uploadList]
+								}
+							})
+						}
+						
+					})
                     this.xgfileSort()
-					
 				})
 			}
 		},
