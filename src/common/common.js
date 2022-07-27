@@ -435,17 +435,42 @@ const housesGroupFn = ( data,hddy ) => {
 		wqlCount = 0;
 	for ( let i = 0; i < data.length; i++ ) {
 		dyMask.push( data[ i ].dy );
+		if(!data[ i ].zhzhc){
+			data[ i ].zhzhc = data[ i ].qsc;
+		}
 		if(data[ i ].qsc){
 			cMask.push( data[ i ].qsc );
 		}else{
 			cMask.unshift(data[ i ].qsc);
-		}	
+		}
+		if(data[ i ].zhzhc){
+			cMask.push( data[ i ].zhzhc );
+		}else{
+			cMask.unshift(data[ i ].zhzhc);
+		}
+		data[ i ].canSelect = returnCanSelectFn( data[ i ],hddy );
+		allCount++;
+		if ( data[ i ].syq ) {
+			syqCount++;
+		}
+		if ( data[ i ].dyq ) {
+			dyqCount++;
+		}
+		if ( data[ i ].yyq ) {
+			yyqCount++;
+		}
+		if ( data[ i ].xzq ) {
+			xzqCount++;
+		}
+		if ( data[ i ].wql ) {
+			wqlCount++;
+		}
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );
 	for ( let k = 0; k < data.length; k++ ) {
 		let index_dy = dyMask.indexOf( data[ k ].dy );
-		let index_c = cMask.indexOf( data[ k ].qsc);
+		let index_c = cMask.indexOf( data[ k ].zhzhc);
 		if ( !zhData.dy[ index_dy ] ) {
 			zhData.dy[ index_dy ] = {
 				c: [ ],
@@ -455,40 +480,18 @@ const housesGroupFn = ( data,hddy ) => {
 		if ( !zhData.dy[ index_dy ].c[ index_c ] ) {
 			zhData.dy[ index_dy ].c[ index_c ] = {
 				h: [ ],
-				qsc: data[ k ].qsc,
+				qsc: data[ k ].zhzhc,
 				zhzhc: data[ k ].zhzhc,
 				dy: data[ k ].dy
 			}
 		}
-		let qLBlooean = returnQLBlooeanFn( data[ k ] );
-		let canSelect = returnCanSelectFn( data[ k ],hddy );
-		allCount++;
-		if ( qLBlooean.syq1 ) {
-			syqCount++;
-		}
-		if ( qLBlooean.dyq1 ) {
-			dyqCount++;
-		}
-		if ( qLBlooean.yyq1 ) {
-			yyqCount++;
-		}
-		if ( qLBlooean.xzq1 ) {
-			xzqCount++;
-		}
-		if ( qLBlooean.wql1 ) {
-			wqlCount++;
-		}
 		if(reg.test(+( ( data[ k ].fh + '' ).replace(/[^0-9]/ig,'') ))){
 			zhData.dy[ index_dy ].c[ index_c ].h.push( {
 				...data[ k ],
-				...qLBlooean,
-				canSelect
 			} )
 		}else{
 			zhData.dy[ index_dy ].c[ index_c ].h.unshift( {
 				...data[ k ],
-				...qLBlooean,
-				canSelect
 			} )
 		}
 		
@@ -526,7 +529,7 @@ const housesGroupFn = ( data,hddy ) => {
 		for (let i=valDy.minCNo;i<=valDy.maxCNo;i++) {
 			let c = +( ( i + '' ).replace(/[^0-9|-]/ig,'') );
 			if(c!='0'){
-				let cIindex = valDy.c.findIndex((item)=>{return item.qsc==i});
+				let cIindex = valDy.c.findIndex((item)=>{return item&&item.qsc&&item.qsc==i});
 				if(cIindex==-1){
 					let cObj = {
 						dy: valDy.dy,
@@ -557,9 +560,9 @@ const housesGroupFn = ( data,hddy ) => {
 			let szA = +( ( b.qsc + '' ).replace(/[^0-9|-]/ig,'') );
 			let szB = +( ( a.qsc + '' ).replace(/[^0-9|-]/ig,'') );
 			if(reg.test(szA)&&reg.test(szB)){
-				return szB - szA;
+				return szA - szB;
 			}else{
-				return 1;
+				return -1;
 			}
 		} )
 	} )
@@ -596,37 +599,6 @@ const housesGroupFn = ( data,hddy ) => {
 	zhData.xzqCount = syqCount - xzqCount;
 	zhData.wqlCount = wqlCount;
 	return zhData;
-}
-//返回房屋的四大权
-const returnQLBlooeanFn = ( h ) => {
-	if ( h == void 0 ) {
-		h = {}
-	};
-	let returnObj = {
-		wql1: true,
-		syq1: false,
-		dyq1: false,
-		yyq1: false,
-		xzq1: false,
-	}
-	//所有权
-	if ( h.syq && h.syq == 'true' ) {
-		returnObj.wql1 = false;
-		returnObj.syq1 = true;
-	}
-	//抵押权
-	if ( h.dyq && h.dyq == 'true' ) {
-		returnObj.dyq1 = true;
-	}
-	//用益权
-	if ( h.yyq && h.yyq == 'true' ) {
-		returnObj.yyq1 = true;
-	}
-	//限制权
-	if ( h.xzq && h.xzq == 'true' ) {
-		returnObj.xzq1 = true;
-	}
-	return returnObj
 }
 //能否被选择
 const returnCanSelectFn = (h,hddy)=>{

@@ -1,0 +1,879 @@
+<template>
+	<div class="bit-lpb2-container" ref="bitLpb2ContainerRef">
+		<template v-if="show">
+			<!-- 颜色表 -->
+			<div class="bit-lpb2-color" ref="colorRef">
+				<div class="color-div">
+					<div class="color-div-item all">
+						<span class="color-div-item-l">全部(<span style="letter-spacing: -0.5px;">{{data.allCount}}</span>)</span>
+						<span class="color-div-item-span" style="width: 0px;"></span>
+					</div>
+					<div class="color-div-item">
+						<span class="color-div-item-l">所有权(<span style="letter-spacing: -0.5px;">{{data.syqCount}}</span>)</span>
+						<span class="color-div-item-span syq"></span>
+					</div>
+					<div class="color-div-item">
+						<span class="color-div-item-l">抵押权(<span style="letter-spacing: -0.5px;">{{data.dyqCount}}</span>)</span>
+						<span class="color-div-item-span dyq"></span>
+					</div>
+					<div class="color-div-item">
+						<span class="color-div-item-l">用益权(<span style="letter-spacing: -0.5px;">{{data.yyqCount}}</span>)</span>
+						<span class="color-div-item-span yyq"></span>
+					</div>
+					<div class="color-div-item">
+						<span class="color-div-item-l">限制权(<span style="letter-spacing: -0.5px;">{{data.xzqCount}}</span>)</span>
+						<span class="color-div-item-span xzq"></span>
+					</div>
+					<div class="color-div-item">
+						<span class="color-div-item-l">无权利(<span style="letter-spacing: -0.5px;">{{data.wqlCount}}</span>)</span>
+						<span class="color-div-item-span wql"></span>
+					</div>
+				</div>
+			</div>
+			<!-- tool -->
+			<div class="bit-lpb2-tool"  ref="toolRef">
+				<div class="bit-lpb2-tool-1">
+					<span>显示:</span>
+					<span style="display: flex;justify-content: center;align-items: center;">
+						<bit-checkbox width="33" color="#108ee9" :items="allzd" itemText="zdmc" itemValue="zd" @change="zdShowFn" :value="['ghyt']"></bit-checkbox>
+					</span>
+				</div>
+				<div class="bit-lpb2-tool-2">
+					<template v-if="multipleChoice">
+						<template v-if="isCheckMore">
+							<bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="isAllSelected" radio :items="[{ text: '全选', value: '1' }]" @change="selectAllFn"></bit-checkbox>
+						</template>
+						<template>
+							<v-switch class="bit-list-switch" :ripple="false" v-model="isCheckMore" :label="isCheckMore?'选择模式':'查看模式'" style="margin:0 0 5px 15px;height: 26px;line-height: 26px;"></v-switch>
+						</template>
+					</template>
+				</div>
+			</div>
+			<!-- table -->
+			<div class="bit-lpb2-table">
+				<div class="lpb-div-title" ref="titleRef">
+					<span>{{zl}}</span>
+				</div>
+				<!-- 表头 -->
+				<div class="lpb-div-top">
+					<div class="l" :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}" :class="{ dyselect: data.dy[dyIndex].sfyx == '1'}" @click="dyClickFn(data.dy[dyIndex])">楼层</div>
+					<div class="r">
+						<div class="r-t">
+							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === 0" @click="dyIndexFn('sub')"><v-icon color="#fff">mdi-chevron-double-left</v-icon></v-btn>
+								<span>{{ data.dy[dyIndex].dy }}单元</span>
+							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length - 1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
+						</div>
+					</div>
+				</div>
+				<v-data-table
+					v-if="tableShow"
+					:style="{width:wid +'px'}"
+					class="bit-lpb2-data-table"
+					ref="bitLpb2DataTableContentRef"
+					:items="data.dy[dyIndex].c"
+					v-bitmaxheight="hei- colorToolH"
+					:mobile-breakpoint="0"
+					item-key="uuid"
+					hide-default-footer
+					disable-pagination
+					disable-filtering
+					disable-sort
+				>
+					<template v-slot:header>
+							<tr class="bit-lpb2-data-table-hide-tr">
+								<th :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}"></th>
+								<th style="min-width: 150px;" v-for="(h,index) in lpbHeaders" :key="'hearder_'+index"></th>	
+							</tr>
+					 </template>
+					<template v-slot:item="{ item }">
+						 <tr class="bit-lpb2-data-table-tr">
+							 <td class="td-lc" :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}">
+								 <span class="lc" :class="{'lpb-selected':item.sfyx=='1'}" @click="cClickFn(item)">{{item.qsc}}</span>
+							 </td>
+							 <template v-for="(h,index) in item.h">
+								 <td  style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="(h.zhzhc&&h.qsc&&(h.zhzhc - h.qsc>=0))?(h.zhzhc - h.qsc +1):1">
+									 <span class="fh-span" :class="{'syq':h.syq=='true','wql':h.syq!='true','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
+										 <span class="dyq" v-if="h.syq=='true'&&h.dyq=='false'"></span>
+										 <span class="yyq" v-if="h.syq=='true'&&h.yyq=='false'"></span>
+										 <span class="xzq" v-if="h.syq=='true'&&h.xzq=='false'"></span>
+										 <span class="fh">{{h.fh}}</span>
+										 <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
+											 <span>{{zd.zdmc}}:{{h[zd.zd]}}</span>
+											 <span class="dw" v-if="zd.dw">{{zd.dw}}</span>
+										 </span>
+									 </span>
+								 </td>
+							 </template>	 
+						 </tr>
+					 </template>
+				</v-data-table>
+			</div>
+			<!-- dialog -->
+			<!-- 户的信息和业务历史 -->
+			<v-dialog v-model="dialogInfoHistory.show" persistent scrollable max-width="80%" content-class="bit_info_dialog">
+				<div class="bit_dialog_info_container" ref="containerRef">
+					<div class="bit_dialog_info_tabs">
+						<v-tabs
+							v-model="tab"
+							class="bit-tabs"
+							dark
+							center-active
+							:centered="false"
+							:grow="false"
+							:prev-icon="undefined"
+							:next-icon="undefined"
+						  >
+							<!-- 房屋信息 -->
+							<template>
+								<v-tab :href="`#tab_fwxx`">
+									<span>房屋信息</span>
+								</v-tab>
+								<v-tab-item  :value="`tab_fwxx`"  style="padding: 0;">
+									<template>
+										<v-card outlined style="border: none;" class="px-3">
+											<template v-for="(fwxx,index) in dialogInfoHistory.info.fwxx">
+												<v-card outlined class="mt-2 mb-3" :key="'ysxx_'+index">
+													<v-card-text class="pa-1 pb-3 pt-0">
+														<v-row class="pa-0 ma-0">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房号" v-model="fwxx.fh"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="不动产单元号" v-model="fwxx.djdydm"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋所在层" v-model="fwxx.qsc"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋坐落" v-model="fwxx.fwzl"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="预测建筑面积" v-model="fwxx.ycjzmj"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="其中套内面积(预测)" v-model="fwxx.yctnjzmj"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="其中共摊面积(预测)" v-model="fwxx.ycgtjzmj"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="户型" v-model="fwxx.hx"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋用途" v-model="fwxx.fwyt"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋性质" v-model="fwxx.fwxz"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋类型" v-model="fwxx.fwlx"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="建筑结构" v-model="fwxx.jzjg"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="实测建筑面积" v-model="fwxx.scjzmj"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="其中套内面积(实测)" v-model="fwxx.sctnjzmj"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="其中共摊面积(实测)" v-model="fwxx.scgtjzmj"></bit-input>
+															</v-col>
+														</v-row>
+													</v-card-text>
+												</v-card>
+											</template>
+										</v-card>
+									</template>
+								</v-tab-item>
+							</template>
+							
+							<!-- 价格备案信息 -->
+							<template>
+								<v-tab :href="`#tab_jgbaxx`">
+									<span>价格备案信息</span>
+								</v-tab>
+								<v-tab-item  :value="`tab_jgbaxx`"  style="padding: 0;">
+									<template>
+										<v-card outlined style="border: none;" class="px-3">
+											<template v-for="(jgbaxx,index) in dialogInfoHistory.info.jgbaxx">
+												<v-card outlined class="mt-2 mb-3" :key="'ysxx_'+index">
+													<v-card-text class="pa-1 pb-3 pt-0">
+														<v-row class="pa-0 ma-0">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="毛坯备案价" v-model="jgbaxx.mpbajj"></bit-input>
+															</v-col>
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="装修备案价" v-model="jgbaxx.zxbajg"></bit-input>
+															</v-col>
+														</v-row>
+													</v-card-text>
+												</v-card>
+											</template>
+										</v-card>
+									</template>
+								</v-tab-item>
+							</template>
+							
+							<!-- 商品房交易信息 -->
+							<template>
+								<v-tab :href="`#tab_fwjyxx`">
+									<span>商品房交易信息</span>
+								</v-tab>
+								<v-tab-item  :value="`tab_fwjyxx`"  style="padding: 0;">
+									<v-data-table
+										:height="(containerRefOffsetHeight-107)+'px'"
+										class="bit-table"
+										:headers="fwjyxxHeaders"
+										:items="dialogInfoHistory.info.fwjyxx"
+										:mobile-breakpoint="959"
+										hide-default-footer
+										fixed-header
+										disable-pagination
+										disable-filtering
+										disable-sort
+									>
+									<!-- 点击合同编号可查看 -->
+									<template v-slot:item.htbh="{ item }">
+										<span style="cursor: pointer;color: #1976d2;" @click="htbhClickFn(item)">{{item.htbh}}</span>
+									</template>
+									<!-- 未获取到或匹配到数据 -->
+									<template v-slot:no-data>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									<template v-slot:no-results>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									</v-data-table>
+								</v-tab-item>
+							</template>
+							
+							<!-- 资金监管信息 -->
+							<template>
+								<v-tab :href="`#tab_zjjgxx`">
+									<span>资金监管信息</span>
+								</v-tab>
+								<v-tab-item  :value="`tab_zjjgxx`"  style="padding: 0;">
+									<v-data-table
+										:height="(containerRefOffsetHeight-107)+'px'"
+										class="bit-table"
+										:headers="zjjgxxHeaders"
+										:items="dialogInfoHistory.info.zjjgxx"
+										:mobile-breakpoint="959"
+										hide-default-footer
+										fixed-header
+										disable-pagination
+										disable-filtering
+										disable-sort
+									>
+									<!-- 未获取到或匹配到数据 -->
+									<template v-slot:no-data>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									<template v-slot:no-results>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									</v-data-table>
+								</v-tab-item>
+							</template>
+							
+							<!-- 登记信息 -->
+							<template>
+								<v-tab :href="`#tab_djxx`">
+									<span>登记信息</span>
+								</v-tab>
+								<v-tab-item  :value="`tab_djxx`"  style="padding: 0;">
+									<v-data-table
+										:height="(containerRefOffsetHeight-107)+'px'"
+										class="bit-table"
+										:headers="djxxHeaders"
+										:items="dialogInfoHistory.info.djxx"
+										:mobile-breakpoint="959"
+										hide-default-footer
+										fixed-header
+										disable-pagination
+										disable-filtering
+										disable-sort
+									>
+									<!-- 未获取到或匹配到数据 -->
+									<template v-slot:no-data>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									<template v-slot:no-results>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									</v-data-table>
+								</v-tab-item>
+							</template>
+							
+							<!-- 行政限制信息 -->
+							<template>
+								<v-tab :href="`#tab_xzxzxx`">
+									<span>限制信息</span>
+								</v-tab>
+								<v-tab-item  :value="`tab_xzxzxx`"  style="padding: 0;">
+									<v-data-table
+										:height="(containerRefOffsetHeight-107)+'px'"
+										class="bit-table"
+										:headers="xzxzxxHeaders"
+										:items="dialogInfoHistory.info.xzxzxx"
+										:mobile-breakpoint="959"
+										hide-default-footer
+										fixed-header
+										disable-pagination
+										disable-filtering
+										disable-sort
+									>
+									<!-- 未获取到或匹配到数据 -->
+									<template v-slot:no-data>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									<template v-slot:no-results>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									</v-data-table>
+								</v-tab-item>
+							</template>
+							
+							<!-- 维修资金信息 -->
+							<template>
+								<v-tab :href="`#tab_wxzjxx`">
+									<span>维修资金信息</span>
+								</v-tab>
+								<v-tab-item  :value="`tab_wxzjxx`"  style="padding: 0;">
+									<v-data-table
+										:height="(containerRefOffsetHeight-107)+'px'"
+										class="bit-table"
+										:headers="wxzjxxHeaders"
+										:items="dialogInfoHistory.info.wxzjxx"
+										:mobile-breakpoint="959"
+										hide-default-footer
+										fixed-header
+										disable-pagination
+										disable-filtering
+										disable-sort
+									>
+									<!-- 未获取到或匹配到数据 -->
+									<template v-slot:no-data>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									<template v-slot:no-results>
+										<bit-empty tip="未获取到数据"></bit-empty>
+									</template>
+									</v-data-table>
+								</v-tab-item>
+							</template>
+								
+						</v-tabs>
+					</div>
+					<div class="bit_dialog_info_btn">
+						<v-btn color="primary" style="margin: 0 10px;" @click="dialogInfoHistory.close()">知道了</v-btn>
+					</div>
+				</div>
+			</v-dialog>
+		</template>
+	</div>
+</template>
+<script>
+export default {
+	components: {},
+	props: {
+		zl: {
+			type:String,
+			default: ''
+		},
+		height: {
+			type: Number||String,
+			default: 0
+		},
+		width: {
+			type: Number||String,
+			default: 0
+		},
+		data: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		hddy: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		multipleChoice:{
+			type: Boolean,
+			default: true
+		},
+		bitemit:{
+			type: Boolean,
+			default: false
+		},
+	},
+	async mounted(){
+		//20220616 北海需求 资金监管协议备案 只能整幢选择
+		if(this.versionType.indexOf('北海')!=-1&&this.hddy&&this.hddy.llywmc&&this.hddy.llywmc.indexOf('商品房资金监管协议备案')!=-1){
+			this.canClick = false;
+		}
+		await this.initFn();
+	},
+	data() {
+		return {
+			colorToolH:0,
+			canClick:true,
+			containerRefOffsetHeight:0,
+			tab:'tab_info',
+			show:false,
+			tableShow:false,
+			dyIndex:0,
+			wid:0,
+			hei:0,
+			isAllSelected:false,
+			versionType:window.baseConfig.versionType,
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
+			isCheckMore:false,
+			rowStyleOption:{
+			  hoverHighlight: false,
+			},
+			allzd:[{ zdmc: '规划用途', zd: 'ghyt' },{ zdmc: '套内面积', zd: 'tnjzmj',dw:'㎡' },{ zdmc: '建筑面积', zd: 'jzmj',dw:'㎡' }],
+			showZD:[],
+			lpbHeaders:[],
+			dialogInfoHistory:{
+				show: false,
+				info: {
+					fwxx:[{}],
+					jgbaxx:[{}],
+					fwjyxx:[],
+					zjjgxx:[],
+					djxx:[],
+					xzxzxx:[],
+					wxzjxx:[],
+				},
+				history: [],
+				dyqjl:[],
+				xzqjl:[],
+				close: () => {
+					this.dialogInfoHistory.show = false;
+					this.dialogInfoHistory.info = {};
+					this.dialogInfoHistory.history = [];
+				}
+			},
+			fwjyxxHeaders:[
+				{ text: '合同编号', align: 'center',class: 'bit-table-header font', value: 'htbh' },
+				{ text: '买受人', align: 'center',class: 'bit-table-header font', value: 'msr' },
+				{ text: '合同当前状态', align: 'center',class: 'bit-table-header font', value: 'htzt' },
+				{ text: '合同网签时间', align: 'center',class: 'bit-table-header font', value: 'qyrq' },
+				{ text: '备案时间', align: 'center',class: 'bit-table-header font', value: 'barq' },
+				{ text: '撤销时间', align: 'center',class: 'bit-table-header font', value: 'cxrq' },
+				{ text: '变更时间', align: 'center',class: 'bit-table-header font', value: 'bgrq' },
+			],
+			zjjgxxHeaders:[
+				{ text: '合同编号', align: 'center',class: 'bit-table-header font', value: 'htbh' },
+				{ text: '账号', align: 'center',class: 'bit-table-header font', value: 'zh' },
+				{ text: '入账金额(元)', align: 'center',class: 'bit-table-header font', value: 'rzje' },
+				{ text: '状态', align: 'center',class: 'bit-table-header font', value: 'zt' },
+			],
+			djxxHeaders:[
+				{ text: '登记业务名称', align: 'center',class: 'bit-table-header font', value: 'ywxl' },
+				{ text: '权利人', align: 'center',class: 'bit-table-header font', value: 'qlr' },
+				{ text: '登记时间', align: 'center',class: 'bit-table-header font', value: 'djsj' },
+				{ text: '权属状态', align: 'center',class: 'bit-table-header font', value: 'qszt' },
+				{ text: '附记', align: 'center',class: 'bit-table-header font', value: 'fj' },
+			],
+			xzxzxxHeaders:[
+				{ text: '限制业务名称', align: 'center',class: 'bit-table-header font', value: 'ywxl' },
+				{ text: '限制标的', align: 'center',class: 'bit-table-header font', value: 'fwzl' },
+				{ text: '限制机关', align: 'center',class: 'bit-table-header font', value: 'cfjg' },
+				{ text: '限制文号', align: 'center',class: 'bit-table-header font', value: 'cfwh' },
+				{ text: '申请执行人', align: 'center',class: 'bit-table-header font', value: 'sqzxr' },
+				{ text: '操作人', align: 'center',class: 'bit-table-header font', value: 'czr' },
+				{ text: '操作时间', align: 'center',class: 'bit-table-header font', value: 'czsj' },
+				{ text: '状态', align: 'center',class: 'bit-table-header font', value: 'zt' },
+				{ text: '附记', align: 'center',class: 'bit-table-header font', value: 'fj' },
+				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'cfyy' },
+			],
+			wxzjxxHeaders:[
+				{ text: '合同编号', align: 'center',class: 'bit-table-header font', value: 'htbh' },
+				{ text: '交存时间', align: 'center',class: 'bit-table-header font', value: 'jcsj' },
+			],
+		};
+	},
+	methods: {
+		//初始化
+		async initFn(){
+			await this.$loading.show();
+			this.zdShowFn(['ghyt']);
+			await this.ztJudgeFn();
+			this.show = true;
+			await this.$loading.hide();
+			let timer = setTimeout(() => {
+			  clearTimeout(timer);
+				this.wid = this.width;
+				this.hei = this.height;
+				if(this.wid<250){
+					this.wid = this.$refs.bitLpb2ContainerRef.offsetWidth;
+				}
+				let hMaxNo = Math.ceil((+this.wid - (this.$bit.deviceType==='Mobile'?70:100))/150);
+				this.lpbHeaders.length = hMaxNo>this.data.dy[this.dyIndex].cHMaxNo?hMaxNo:this.data.dy[this.dyIndex].cHMaxNo;
+				this.colorToolH = this.$refs.colorRef.offsetHeight+this.$refs.toolRef.offsetHeight+this.$refs.titleRef.offsetHeight+50;
+				this.tableShow = true;
+			}, 0)
+		},
+		//字段显示
+		zdShowFn(e){
+			if(e&&e.length>0){
+				let lsArr = [];
+				e.forEach(val=>{
+					for (let item of this.allzd) {
+						if(item.zd === val){
+							lsArr.push(item);
+							break;
+						}
+					}
+				})
+				this.showZD = [...lsArr];
+			}else{
+				this.showZD = [];
+			}
+		},
+		//单元的切换
+		async dyIndexFn(type) {
+			let resultIndex = this.dyIndex;
+			if (type === 'add') {
+				resultIndex++;
+			} else if (type === 'sub') {
+				resultIndex--;
+			}
+			if (resultIndex >= 0 && resultIndex < this.data.dy.length && resultIndex !== this.dyIndex) {
+				this.dyIndex = resultIndex;
+			}
+			await this.initFn();
+		},
+		//全选
+		async selectAllFn(e){
+			this.data.dy.forEach(dy=>{
+				dy.sfyx = this.isAllSelected==='1'?'1':'0';
+				dy.c.forEach(c=>{
+					if(c.h.length>0){
+						c.sfyx = dy.sfyx;
+						c.h.forEach(h=>{
+							if(h.canSelect===true){
+								h.sfyx = c.sfyx;
+							}
+						})
+					}	
+				})
+			})
+		},
+		//户点击
+		async hClickFn(h){
+			console.log('h Click')
+			if(this.canClick&&this.isCheckMore&&h.canSelect===true){
+				h.sfyx = h.sfyx == '1'?'0':'1';
+				await this.ztJudgeFn();
+			}else{
+				if(this.bitemit){
+					this.$emit('hClick',h);
+				}else{
+					await this.getHInfoAndHistoryFn(h);
+				}
+			}
+		},
+		//层点击
+		async cClickFn(c){
+			if(this.canClick&&this.isCheckMore){
+				if(c.h.length>0){
+					c.sfyx = c.sfyx == '1'?'0':'1';
+					c.h.forEach(h=>{
+						if(h.canSelect===true){
+							h.sfyx = c.sfyx;
+						}
+					})
+					await this.ztJudgeFn();
+				}	
+			}	
+		},
+		//单元点击
+		async dyClickFn(){
+			if(this.canClick&&this.isCheckMore){
+				this.data.dy[this.dyIndex].sfyx = this.data.dy[this.dyIndex].sfyx == '1'?'0':'1';
+				this.data.dy[this.dyIndex].c.forEach(c=>{
+					if(c.h.length>0){
+						c.sfyx = this.data.dy[this.dyIndex].sfyx;
+						c.h.forEach(h=>{
+							if(h.canSelect===true){
+								h.sfyx = c.sfyx;
+							}
+						})
+					}	
+				})
+				await this.ztJudgeFn();
+			}	
+		},
+		//状态判断
+		async ztJudgeFn(){
+			await this.$loading.show();
+			let isAllSelected = true;
+			this.data.dy.forEach(dy=>{
+				let isDySelected = true;
+				dy.c.forEach(c=>{
+					let isCSelected = true;
+					if(c.h.length>0){
+						c.h.forEach(h=>{
+							if(h.canSelect===true){
+								if(h.sfyx!='1'){
+									isCSelected = false;
+									isDySelected = false;
+									isAllSelected = false;
+								}
+							}
+						})
+					}
+					
+					if(isCSelected&&c.h.length>0){
+						c.sfyx = '1';
+					}else{
+						c.sfyx = '0';
+					}
+				})
+				if(isDySelected){
+					dy.sfyx = '1';
+				}else{
+					dy.sfyx = '0';
+				}
+			})
+			if(isAllSelected){
+				this.isAllSelected  = '1';
+			}else{
+				this.isAllSelected  = false;
+			}
+			await this.$loading.hide();
+		},
+		//获取房屋的信息和历史
+		async getHInfoAndHistoryFn(h){
+			await this.$loading.show();
+			await this.$http.post('/businesslpb/getlpbfwxx',{fbm:h.fbm},{ bitload: false }).then(async res=>{
+				this.tab = 'tab_fwxx';
+				this.dialogInfoHistory.show = true;
+				this.dialogInfoHistory.info.fwxx = (res.fwxx&&res.fwxx.length>0)?res.fwxx:[{}];
+				this.dialogInfoHistory.info.jgbaxx = (res.jgbaxx&&res.jgbaxx.length>0)?res.jgbaxx:[{}];
+				this.dialogInfoHistory.info.fwjyxx = res.fwjyxx?res.fwjyxx:[];
+				this.dialogInfoHistory.info.zjjgxx = res.zjjgxx?res.zjjgxx:[];
+				this.dialogInfoHistory.info.djxx = res.djxx?res.djxx:[];
+				this.dialogInfoHistory.info.xzxzxx = res.xzxzxx?res.xzxzxx:[];
+				this.dialogInfoHistory.info.wxzjxx = res.wxzjxx?res.wxzjxx:[];
+				await this.$loading.hide();
+				setTimeout(async()=>{
+					this.containerRefOffsetHeight = this.$refs.containerRef.offsetHeight;
+				},0)	
+			})
+		},
+		//处理选择的房屋信息
+		dealHDataFn(){
+			let returnData = [];
+			this.data.dy.forEach(dy=>{
+				dy.c.forEach(c=>{
+					c.h.forEach(h=>{
+						let ysH = Object.assign({},h);
+						let hObj = {
+							...ysH
+						}
+						if(h.sfyx=='1'){
+							returnData.push(hObj)
+						}
+					})
+				})
+			})
+			return returnData;
+		},
+		//查看合同
+		async htbhClickFn(item){
+			if(item.htbh!='' && item.htbh!=null){
+				let url = '';
+				await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.htbh.replace('YS','') }).then(async res => {
+					let processHtData = res;
+					if(processHtData.length>0){
+						for(let i = 0; processHtData.length > i; i++) {
+							for (let j = 0; processHtData[i].wj.length > j; j++) {
+								if(processHtData[i].wj[j].mc=='买卖合同'){
+									url=processHtData[i].wj[j].lj;
+								}
+							}
+						}
+					}
+				});
+				this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+			}
+		},
+	}	
+};
+</script>
+<style lang="scss" scoped>
+.bit-lpb2-container{
+	position: relative;
+	width: 100%;
+}
+.bit-lpb2-color{
+	padding: 5px 2px;
+	.color-div{
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		flex-wrap: wrap;
+		.color-div-item{
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: nowrap;
+			padding: 3px;
+			.color-div-item-l{
+				min-width: 80px;
+				font-size: 14px;
+				text-align: right;
+			}
+			.color-div-item-span{
+				display: inline-block;
+				flex: 1;
+				height: 30px;
+				border-radius: 3px;
+				margin-left: 3px;
+				&.wql{
+					background-color: #EAE9E8;
+				}
+				&.syq{
+					background-color: #ABF1CA;
+				}
+				&.dyq{
+					background-color: #FFE67B;
+				}
+				&.yyq{
+					background-color: #7BB3F7;
+				}
+				&.xzq{
+					background-color: #FE9680;
+				}
+			}
+		}
+	}
+}
+.bit-lpb2-tool{
+	padding: 0 10px;
+	padding-top: 10px;
+	.bit-lpb2-tool-1{
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		flex-wrap: nowrap;
+		line-height: 26px;
+		padding-bottom: 5px;
+	}
+	.bit-lpb2-tool-2{
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		flex-wrap: nowrap;
+	}
+}
+.lpb-div-title{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 40px;
+	border: 1px solid #f1f2f3;
+	font-size: 15px;
+	box-sizing: border-box;
+	border-radius: 5px;
+}
+.lpb-div-top {
+	width: 100%;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	background-color: rgb(241, 242, 243);
+	.l {
+		height: 50px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border-right: 1px solid #fff;
+		border-bottom: 1px solid #fff;
+		cursor: pointer;
+		-webkit-user-select: none;
+		-moz-user-select: none;
+		-ms-user-select: none;
+		user-select: none;
+		-webkit-tap-highlight-color: transparent;
+		-webkit-touch-callout: none;
+		&.dyselect {
+			background-color: #1976d2 !important;
+			color: #fff;
+		}
+	}
+	.r {
+		width: 100%;
+		height: 50px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border-bottom: 1px solid #fff;
+		overflow: hidden;
+		.r-t{
+			width: 180px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+	}
+}
+@media screen and (max-width: 319px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				min-width: 100% !important;
+			}
+		}
+	}
+}
+@media screen and (min-width: 319px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				min-width: 50% !important;
+			}
+		}
+	}
+}
+@media screen and (min-width: 449px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				min-width: 33.32% !important;
+			}
+		}
+	}
+}
+@media screen and (min-width: 700px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				min-width: 25% !important;
+			}
+		}
+	}
+}
+@media screen and (min-width: 900px) {
+	.bit-lpb2-color{
+		.color-div{
+			.color-div-item{
+				&.all{
+					min-width: 90px !important;
+				}
+				min-width: 160px !important;
+			}
+		}
+	}
+}
+</style>

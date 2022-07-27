@@ -88,7 +88,7 @@
 					<template v-slot:item="{ item }">
 						 <tr class="bit-lpb2-data-table-tr">
 							 <td class="td-lc" :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}">
-								 <span class="lc" :class="{'lpb-selected':item.sfyx=='1'}" @click="cClickFn(item)">{{item.qsc}}</span>
+								 <span class="lc"  @click="cClickFn(item)">{{item.qsc}}</span>
 							 </td>
 							 <template v-for="(h,index) in item.h">
 								 <td  style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="(h.zhzhc&&h.qsc&&(h.zhzhc - h.qsc>=0))?(h.zhzhc - h.qsc +1):1">
@@ -555,18 +555,15 @@ export default {
 		//全选
 		async selectAllFn(e){
 			this.data.dy.forEach(dy=>{
-				dy.sfyx = this.isAllSelected==='1'?'1':'0';
 				dy.c.forEach(c=>{
-					if(c.h.length>0){
-						c.sfyx = dy.sfyx;
-						c.h.forEach(h=>{
-							if(h.canSelect===true){
-								h.sfyx = c.sfyx;
-							}
-						})
-					}	
+					c.h.forEach(h=>{
+						if(h.canSelect===true){
+							h.sfyx = this.isAllSelected==='1'?'1':'0';
+						}
+					})
 				})
 			})
+			await this.ztJudgeFn();
 		},
 		//户点击
 		async hClickFn(h){
@@ -584,66 +581,27 @@ export default {
 		},
 		//层点击
 		async cClickFn(c){
-			if(this.canClick&&this.isCheckMore){
-				if(c.h.length>0){
-					c.sfyx = c.sfyx == '1'?'0':'1';
-					c.h.forEach(h=>{
-						if(h.canSelect===true){
-							h.sfyx = c.sfyx;
-						}
-					})
-					await this.ztJudgeFn();
-				}	
-			}	
+			
 		},
 		//单元点击
 		async dyClickFn(){
-			if(this.canClick&&this.isCheckMore){
-				this.data.dy[this.dyIndex].sfyx = this.data.dy[this.dyIndex].sfyx == '1'?'0':'1';
-				this.data.dy[this.dyIndex].c.forEach(c=>{
-					if(c.h.length>0){
-						c.sfyx = this.data.dy[this.dyIndex].sfyx;
-						c.h.forEach(h=>{
-							if(h.canSelect===true){
-								h.sfyx = c.sfyx;
-							}
-						})
-					}	
-				})
-				await this.ztJudgeFn();
-			}	
+			
+		
 		},
 		//状态判断
 		async ztJudgeFn(){
 			await this.$loading.show();
 			let isAllSelected = true;
 			this.data.dy.forEach(dy=>{
-				let isDySelected = true;
 				dy.c.forEach(c=>{
-					let isCSelected = true;
-					if(c.h.length>0){
-						c.h.forEach(h=>{
-							if(h.canSelect===true){
-								if(h.sfyx!='1'){
-									isCSelected = false;
-									isDySelected = false;
-									isAllSelected = false;
-								}
+					c.h.forEach(h=>{
+						if(h.canSelect===true){
+							if(h.sfyx!='1'){
+								isAllSelected = false;
 							}
-						})
-					}
-					
-					if(isCSelected&&c.h.length>0){
-						c.sfyx = '1';
-					}else{
-						c.sfyx = '0';
-					}
+						}
+					})
 				})
-				if(isDySelected){
-					dy.sfyx = '1';
-				}else{
-					dy.sfyx = '0';
-				}
 			})
 			if(isAllSelected){
 				this.isAllSelected  = '1';
@@ -800,7 +758,7 @@ export default {
 		align-items: center;
 		border-right: 1px solid #fff;
 		border-bottom: 1px solid #fff;
-		cursor: pointer;
+		//cursor: pointer;
 		-webkit-user-select: none;
 		-moz-user-select: none;
 		-ms-user-select: none;
