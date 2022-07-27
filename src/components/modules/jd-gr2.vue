@@ -234,15 +234,15 @@
 												<!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 													<bit-radio
-														:disabled="!canEdit(gr)&&+gr.sfyx!=1"
-														:required="canEdit(gr)||+gr.sfyx==1"
+														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit())"
+														:required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit()"
 														auto-grow 
 														label="家庭住房套数" 
 														v-model="gr.jtzfts" 
 														:items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" 
 														itemValue="dicKey" 
 														itemText="dicValue"
-														:rules="canEdit(gr)?formRules.NOEmpty:[]"
+														:rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit())?formRules.NOEmpty:[]"
 														hint="不含本次交易房屋"
 													></bit-radio>
 												</v-col>
@@ -1417,8 +1417,27 @@ export default {
 				return false;
 			}
 		},
-		
-
+		//住房套次
+		//交房即发证 发起人可修改
+		zftcCanEdit(){
+			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+				return false;
+			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
+				return false;
+			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
+					if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.confirm.jd_hasty!='是'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return false;
+				}
+			}else{
+				return false;
+			}
+		},
 	}
 };
 </script>
