@@ -1227,6 +1227,32 @@ function showMenu( typeArray,roles,dwlb) {
                     })
                 }
             }
+            if(v.name.indexOf('资金对账')!=-1){
+                if(Vue.prototype.$bit.deviceType=='PC'){
+                    bz_arr[0].data.forEach((m,k)=>{
+                        if(m.name.indexOf('资金对账')!=-1){
+                            bz_arr[0].data[k]=v
+                            bz_arr[0].data[k].name='资金对账'
+                            bz_arr[0].data[k].src=(function () {
+                                return require("../../assets/cq/资金监管.png")
+                            })()
+                        }
+                    })
+                }
+            }
+            if(v.name.indexOf('台账查询')!=-1){
+                if(Vue.prototype.$bit.deviceType=='PC'){
+                    bz_arr[0].data.forEach((m,k)=>{
+                        if(m.name.indexOf('台账查询')!=-1){
+                            bz_arr[0].data[k]=v
+                            bz_arr[0].data[k].name='台账查询'
+                            bz_arr[0].data[k].src=(function () {
+                                return require("../../assets/cq/资金监管.png")
+                            })()
+                        }
+                    })
+                }
+            }
             if(v.name.indexOf('单位办件进度查询')!=-1){
                 bz_arr[1].data.forEach((m,k)=>{
                     if(m.name.indexOf('业务统计')!=-1){
@@ -2240,6 +2266,22 @@ function getData(){
                     }
                 },{
                     name: '台账统计', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },{
+                    name: '台账查询', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },{
+                    name: '资金对账', 
                     show:false,
                     src: (function () {
                         return require("../../assets/cq/资金监管.png")

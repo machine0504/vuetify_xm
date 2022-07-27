@@ -524,9 +524,10 @@ export default {
                                     fn: async () =>{
                                         //判断是否需要电子签名签字
                                         this.$loading.show()
-                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(res=>{
+                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
                                             this.$loading.show()
-                                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: '80030'})
+                                            let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+                                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: yw.ywxh})
                                             this.$message.success('提交业务成功')
                                             this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
                                         })

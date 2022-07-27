@@ -262,11 +262,12 @@ export default {
 							await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 						}
 					}
-					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(res=>{
+					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
 						this.$loading.hide();
 						if(this.$route.query.yjnr =='房源委托'){
 							this.$loading.show()
-                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:'80030'}).then(async res=>{
+							let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:yw.ywxh}).then(async res=>{
 								this.$message.success('房源委托办理完毕')
 								this.$loading.show()
 								// let urltext = window.baseConfig.baseUrl
