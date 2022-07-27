@@ -85,7 +85,7 @@ export default {
       valid: true,
       noteCodeText: "点击获取", //获取验证码按钮的文字
       mobile: "",
-      c: [
+      Mobilerules: [
         v => !!v || "手机号不能为空",
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
       ],
@@ -143,23 +143,25 @@ export default {
             	"uuid":this.uuid,
               "code":this.code,
               "phone":this.mobile,
-          }).then(res => {
+          }).then(async res => {
             localStorage["isLogin"] = true;
             localStorage["isToken"] = res;
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
             //依据本地配置参数，跳转不同首页
-            if (this.$route.query.id === "1") {
-              this.$http.get("/v1/user/getSession").then(res => {
-                this.userid = res.userid;
+            //获取用户信息
+              await this.$api.getGrInfo().then(async res => {
+                //存到vuex
+                res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                await this.$store.commit('userInfo/set', res);
+                if (this.$route.query._id) {
+                  this.userid = res.userid;
+                  this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+                } else {
+                  this.$router.replace('/index');
+                }
               });
-              this.$router.replace(
-                `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}`
-              );
-            } else {
-              this.$router.replace("/index");
-            }
           })
         }
       }

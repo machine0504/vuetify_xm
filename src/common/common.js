@@ -3119,32 +3119,48 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													}, {
 														bitload: false
 													} ).then( async res2 => {
-														//电子签章文件下载
-														await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
-															ywbh: ywbh,
-														}, {
-															bitload: false
-														} ).then( async res3 => {
-															if(!throttleMark){
-																throttleMark = 1;
-																await Vue.prototype.$api.submitData( {
-																	hdxh: ywxh,
+														await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
+															ywbh:ywbh
+														}).then(async res3=>{
+															//发送签章时间
+															var date=new Date()
+															var year=date.getFullYear()
+															var month=date.getMonth()
+															var day=date.getDate()
+															var time=year+'年'+(month+1)+'月'+day+'日'
+															await Vue.prototype.$http.post('/jgdzqz/saveSubmitDate',{
+																ywbh:ywbh,
+																date:time
+															}).then(async res4=>{
+																//电子签章文件下载 
+																//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
+																await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
 																	ywbh: ywbh,
-																	yijian: '同意'
-																} ).then( res4 => {
-																	throttleMark = 0;
-																	resolve( res4 );
-																} ).catch( err => {
-																	throttleMark = 0;
-																	Vue.prototype.$loading.hide( );
-																	reject( err );
-																} );
-															}else{
-																await Vue.prototype.$loading.hide( );
-																await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
-															}
-															
-														} )
+																}, {
+																	bitload: false
+																} ).then( async res5 => {
+																	if(!throttleMark){
+																		throttleMark = 1;
+																		await Vue.prototype.$api.submitData( {
+																			hdxh: ywxh,
+																			ywbh: ywbh,
+																			yijian: '同意'
+																		} ).then( res6 => {
+																			throttleMark = 0;
+																			resolve( res6 );
+																		} ).catch( err => {
+																			throttleMark = 0;
+																			Vue.prototype.$loading.hide( );
+																			reject( err );
+																		} );
+																	}else{
+																		await Vue.prototype.$loading.hide( );
+																		await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+																	}
+																	
+																} )
+															})
+														})
 													} )
 												} )
 											} else if ( res.ywsfyjqz == '否' ) {

@@ -215,7 +215,7 @@ export default {
                 //   ywbh:this.ywbh
                 // }).then(res=>{
                   //存在则不再弹窗
-                  if(res.isDW){
+                  if(res.isdw){
                     this.src = this.$refs.canvasF.toDataURL("image/png");
                     this.closeFn(null, this.src);
                   }else{
