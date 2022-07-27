@@ -72,6 +72,7 @@
             }
 		},
 		async created() {
+		
            this.moneydata = await this.$http.post('/adiAllPost/clfzjjg-get-jyzjhz',{a:'a'})
 		   let cx =  await this.$http.post('/clfzjjg/getClfzjjgJymxTB',{kssj:"2000-01-01",jssj:this.$bit.bitDateFormat(),})
 		   var zhutu = echarts.init(document.getElementById('zhutu'))
@@ -139,6 +140,11 @@
 					}
 				],
 		   })
+	       	let that = this
+			window.onresize = function(){
+				zhutu.resize()
+				zhexian.resize()
+			}	
 		},
 		methods: {
            InfoInit(){

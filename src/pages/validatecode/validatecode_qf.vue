@@ -259,7 +259,7 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import scan from '@/components/modules/scan.vue';
-
+import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
@@ -270,6 +270,7 @@ export default {
 			tabArr:[],
 			tab:'',
 			updateContractContent,
+			updateContractContentTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
@@ -781,8 +782,9 @@ export default {
 														else{
 															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	updateContractContentTb(this.ywbh);
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																		updateContractContent(this.ywbh);//异步更新合同
+																		//updateContractContent(this.ywbh);//异步更新合同
 																		await this.$loading.hide();
 																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
 																			await this.$bit.router.replace('/list_history');

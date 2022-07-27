@@ -142,7 +142,7 @@ export default {
 					useruuid = item.xgr.yd_xgr.useruuid;
 				}	
 			}
-			if (useruuid == _this.grInfo.useruuid && dwlb == _this.grInfo.dwinfo.dwlb && dwqch == _this.grInfo.dwinfo.dwqch) {
+			if (useruuid == _this.grInfo.useruuid && dwqch == _this.grInfo.dwinfo.dwqch) {
 				isFQR = true;
 			}
 		} else {

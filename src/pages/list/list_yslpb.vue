@@ -405,7 +405,6 @@ export default {
 								delete ysH.sfyx;
 								if(h.sfyx=='1'){
 									let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
-									console.log(zhIndex)
 									let hObj = {
 										...ysH
 									}
@@ -427,17 +426,6 @@ export default {
 						})
 					})
 				}
-			})
-			//删除无效户
-			returnData.forEach(zh=>{
-				let hList = [];
-				zh.hlist.forEach(h=>{
-					if(h.sfyx=='1'){
-						hList.push(h)
-					}
-					delete h.sfyx;
-				})
-				zh.hlist = hList;
 			})
 			let yxReturnData = [];
 			returnData.forEach(zh=>{

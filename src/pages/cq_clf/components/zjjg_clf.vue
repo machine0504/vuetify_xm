@@ -13,7 +13,7 @@
 					</template>
 				</v-radio>
 			</v-radio-group>
-			<template v-if="zjjgxz&&!sfdlr">
+			<template v-if="zjjgxz">
 				<div class="modules-content">
 					<v-card  outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
@@ -442,14 +442,15 @@ export default {
             },
             deep: true
         },
-		sfdlr:function(){
-			if(this.sfdlr){
-				this.firstval = ''
-			}else{
-				this.ydDataFn()
-				this.jdDataFn()
-			}
-		}
+		// sfdlr:function(){
+		// 	console.log(this.sfdlr)
+		// 	if(this.sfdlr){
+		// 		this.firstval = ''
+		// 	}else{
+		// 		this.ydDataFn()
+		// 		this.jdDataFn()
+		// 	}
+		// }
 	},
 	data() {
 		return {
@@ -843,13 +844,27 @@ export default {
 					gr  = [...gr,...dw.grxx]
 				})
 				this.yd_gr_data =  gr
-				return false
+			}else{
+				this.yd_gr_data = []
+				let grxx =  this.datainfo.yd_gr.filter(val=>{
+					if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){
+						return val;
+					}
+				})
+				grxx.forEach(gr=>{
+					let isdlr = false
+					this.datainfo.zjr.forEach(zjr=>{
+						if(this.datainfo.hd.agentInfo&&zjr.zjhm==this.datainfo.hd.agentInfo[gr.zjhm]){
+							this.yd_gr_data.push(zjr)
+							isdlr = true
+						}
+				    })
+					if(!isdlr){
+						this.yd_gr_data.push(gr)
+					}
+				})
 			}
-			this.yd_gr_data =  this.datainfo.yd_gr.filter(val=>{
-				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){
-					return val;
-				}
-			})
+			
 		},
 		async jdDataFn(){
 			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc=='存量房资金监管变更'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
@@ -858,13 +873,27 @@ export default {
 					gr  = [...gr,...dw.grxx]
 				})
 				this.jd_gr_data =  gr
-				return false
+			}else{
+				this.jd_gr_data= []
+                let grxx =  this.datainfo.jd_gr.filter(val=>{
+					if(val.grqch!=''&&val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
+						return val;
+					}
+				})
+				grxx.forEach(gr=>{
+					let isdlr = false
+					this.datainfo.zjr.forEach(zjr=>{
+						if(this.datainfo.hd.agentInfo&&zjr.zjhm==this.datainfo.hd.agentInfo[gr.zjhm]){
+							this.jd_gr_data.push(zjr)
+							isdlr = true
+						}
+				    })
+					if(!isdlr){
+						this.jd_gr_data.push(gr)
+					}
+				})
 			}
-			this.jd_gr_data =  this.datainfo.jd_gr.filter(val=>{
-				if(val.grqch!=''&&val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
-					return val;
-				}
-			})
+			
 			
 			console.log('jd_gr_data=========',this.jd_gr_data)
 		},
@@ -927,9 +956,6 @@ export default {
 			
 		},
 		canEdit(str){
-			if(str&&str=='group'&&this.sfdlr){
-				return false
-			}
 			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
 				return false
 			}

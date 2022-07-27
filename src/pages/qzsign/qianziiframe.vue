@@ -237,12 +237,11 @@ export default {
 				}
 				if(this.$route.query.yjnr!=''&&this.$route.query.yjnr!=null&&this.$route.query.yjnr!=undefined){
                     this.$loading.show()
-					let yjnr = ''
+					let yjnr = this.$route.query.yjnr
 					if(this.$route.query.yjnr.indexOf('房源委托')>=0){
                         yjnr = '同意'
-					}else{
-                        yjnr = this.$route.query.yjnr
 					}
+
 					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
 					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
@@ -263,11 +262,12 @@ export default {
 							await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 						}
 					}
-					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(res=>{
+					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
 						this.$loading.hide();
 						if(this.$route.query.yjnr =='房源委托'){
 							this.$loading.show()
-                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:'80030'}).then(async res=>{
+							let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:yw.ywxh}).then(async res=>{
 								this.$message.success('房源委托办理完毕')
 								this.$loading.show()
 								// let urltext = window.baseConfig.baseUrl
@@ -279,14 +279,15 @@ export default {
 								this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 								
 							})
-						}else if(this.ywData.hd.sjywmc.indexOf('存量房'>=0)){
+							return false
+						} 
+						if(this.ywData.hd.sjywmc.indexOf('存量房')>=0){
 							this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+							return false
 						}
-						else{
-                            this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
-								this.$router.replace('/yewuliucheng?ywxh='+this.ywData.ywxh)
-							}},]);
-						}
+						 this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
+							this.$router.replace('/yewuliucheng?ywxh='+this.ywData.ywxh)
+						}},]);
 					})
 				}
 			}

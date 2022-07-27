@@ -517,6 +517,7 @@ export default {
                                  this.modulesData.zjr = this.modulesData.zjr.filter(zjr=>{
                                     return zjr.zjrlb!='将登代理人'
                                 })
+                                this.sfdlr = false
                                 //保存转入方
                                 if(this.modulesData.jd_gr.length<=0){
                                     this.$message.error('至少需要一个转入方')
@@ -552,6 +553,7 @@ export default {
                                         }
                                     }
                                 })
+                                this.modulesData.zjr.forEach(item=>{if(item.grlb=='法定代理人'){this.sfdlr = true}})
                                 //将存在将登个人上面的值转到将登ql上面
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
@@ -676,7 +678,41 @@ export default {
                                         if(!fujianBoolean){
                                             this.$message.error('附件资料未上传完成')
                                             return false
-                                        }
+                                            }
+                                            if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg){
+                                                let hd  = {
+                                                    clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
+                                                    clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
+                                                    clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
+                                                    clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
+
+                                                    clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
+                                                    clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
+                                                    clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
+
+                                                    clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
+                                                    clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
+                                                    clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
+                                                }
+                                                if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+                                                    hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
+                                                }
+                                                hd.agentInfo = this.modulesData.hd.agentInfo
+                                                try{
+                                                    this.$loading.show()
+                                                    await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
+                                                }catch(e){
+                                                    this.$loading.hide()
+                                                    this.$confirm('生成监管信息失败',[
+                                                        {text:'确定',onPress:async ()=>{
+                                                            this.$loading.show()
+                                                            await this.initYw()
+                                                            this.$loading.hide()
+                                                        }},
+                                                    ])
+                                                    return false
+                                                }
+                                            }
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             this.$loading.hide();
                                             this.$message.success("提交成功!");
