@@ -835,6 +835,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 }
 .bit-lpb2-data-table.v-data-table .v-data-table__wrapper{
 	height: initial;
+	overflow-y: scroll;
 }
 .bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr:hover {
 	background-color: none !important;
