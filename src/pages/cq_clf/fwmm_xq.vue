@@ -642,6 +642,9 @@ export default {
                                     if(this.needscan){
                                         //判断是否为代理人
                                         if(this.sfdlr){
+                                            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                                                await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
+                                            }
                                             this.statusChange('add')
                                         }else{
                                             this.StatusFourFn()

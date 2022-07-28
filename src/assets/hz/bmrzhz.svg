@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="468" height="204" viewBox="0 0 468 204">
+  <defs>
+    <linearGradient id="linear-gradient" x2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ff8563"/>
+      <stop offset="1" stop-color="#fd6aa9"/>
+    </linearGradient>
+    <filter id="矩形_23" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#fe7785"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient-2" x1="1" y1="1" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ff917c"/>
+      <stop offset="1" stop-color="#fd6aa9"/>
+    </linearGradient>
+    <filter id="矩形_24" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-2"/>
+      <feFlood flood-color="#fe7785"/>
+      <feComposite operator="in" in2="blur-2"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient-3" y1="0.5" x2="1" y2="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#00cdac"/>
+      <stop offset="1" stop-color="#8ddad5"/>
+    </linearGradient>
+    <filter id="矩形_18" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-3"/>
+      <feFlood flood-color="#8ae5d4"/>
+      <feComposite operator="in" in2="blur-3"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <clipPath id="clip-path">
+      <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#矩形_23)">
+        <rect id="矩形_23-2" data-name="矩形 23" width="450" height="186" rx="10" transform="translate(460 -227)" fill="url(#linear-gradient)"/>
+      </g>
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#矩形_24)">
+        <rect id="矩形_24-2" data-name="矩形 24" width="450" height="186" rx="10" fill="url(#linear-gradient-2)"/>
+      </g>
+    </clipPath>
+  </defs>
+  <g id="不明入账汇总" transform="translate(9 6)">
+    <g transform="matrix(1, 0, 0, 1, -9, -6)" filter="url(#矩形_18)">
+      <rect id="矩形_18-2" data-name="矩形 18" width="450" height="186" rx="10" transform="translate(9 6)" fill="url(#linear-gradient-3)"/>
+    </g>
+    <g id="蒙版组_3" data-name="蒙版组 3" transform="translate(-460 227)" clip-path="url(#clip-path)">
+      <circle id="椭圆_1" data-name="椭圆 1" cx="53.5" cy="53.5" r="53.5" transform="translate(844 -264)" fill="#2cfae3" opacity="0.4"/>
+    </g>
+    <g id="蒙版组_4" data-name="蒙版组 4" transform="translate(0 0)" clip-path="url(#clip-path-2)">
+      <circle id="椭圆_2" data-name="椭圆 2" cx="50" cy="50" r="50" transform="translate(-13 121)" fill="#fff" opacity="0.3"/>
+    </g>
+    <line id="直线_1" data-name="直线 1" x2="344" transform="translate(41.5 49.5)" fill="none" stroke="#f2f2f2" stroke-width="1" opacity="0.5"/>
+    <g id="_044问题" data-name="044问题" transform="translate(23.381 72.381)">
+      <path id="路径_6" data-name="路径 6" d="M368.032,292.388h5.886v5.886h-5.886ZM371.778,256a13.616,13.616,0,0,0-8.562,2.676c-3.211,2.14-4.816,5.886-4.816,10.7h5.351c-.535-5.886,2.14-9.1,7.492-9.1,4.281,0,6.421,2.676,6.957,6.957.535,2.14-1.07,4.816-4.281,7.492l-.535.535c-2.14,2.676-3.746,4.281-4.281,5.886-1.07,1.605-1.07,3.746-1.07,6.421h4.816c-.535-4.281,1.07-7.492,5.351-10.7,3.746-3.211,5.351-6.421,5.351-9.632-.535-6.957-4.281-10.7-11.773-11.237Z" transform="translate(-328.433 -234.595)" fill="#fff"/>
+      <path id="路径_7" data-name="路径 7" d="M42.809,0A42.809,42.809,0,1,0,85.619,42.809,42.935,42.935,0,0,0,42.809,0Zm0,79.732A36.923,36.923,0,1,1,79.732,42.809,37,37,0,0,1,42.809,79.732Z" fill="#fff"/>
+    </g>
+  </g>
+</svg>

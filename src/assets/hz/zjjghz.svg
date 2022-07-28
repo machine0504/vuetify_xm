@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="468" height="204" viewBox="0 0 468 204">
+  <defs>
+    <linearGradient id="linear-gradient" x2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ff8563"/>
+      <stop offset="1" stop-color="#fd6aa9"/>
+    </linearGradient>
+    <filter id="矩形_23" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#fe7785"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="矩形_24" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-2"/>
+      <feFlood flood-color="#fe7785"/>
+      <feComposite operator="in" in2="blur-2"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient-2" y1="0.5" x2="1" y2="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#f6d365"/>
+      <stop offset="1" stop-color="#fda085"/>
+    </linearGradient>
+    <filter id="矩形_18" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-3"/>
+      <feFlood flood-color="#fab777"/>
+      <feComposite operator="in" in2="blur-3"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <clipPath id="clip-path">
+      <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#矩形_23)">
+        <rect id="矩形_23-2" data-name="矩形 23" width="450" height="186" rx="10" transform="translate(460 -227)" fill="url(#linear-gradient)"/>
+      </g>
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#矩形_24)">
+        <rect id="矩形_24-2" data-name="矩形 24" width="450" height="186" rx="10" fill="#ff917c"/>
+      </g>
+    </clipPath>
+  </defs>
+  <g id="组_21" data-name="组 21" transform="translate(9 6)">
+    <g transform="matrix(1, 0, 0, 1, -9, -6)" filter="url(#矩形_18)">
+      <rect id="矩形_18-2" data-name="矩形 18" width="450" height="186" rx="10" transform="translate(9 6)" fill="url(#linear-gradient-2)"/>
+    </g>
+    <g id="蒙版组_3" data-name="蒙版组 3" transform="translate(-460 227)" clip-path="url(#clip-path)">
+      <circle id="椭圆_1" data-name="椭圆 1" cx="53.5" cy="53.5" r="53.5" transform="translate(844 -264)" fill="#fe713d" opacity="0.4"/>
+    </g>
+    <g id="蒙版组_4" data-name="蒙版组 4" transform="translate(0 0)" clip-path="url(#clip-path-2)">
+      <circle id="椭圆_2" data-name="椭圆 2" cx="50" cy="50" r="50" transform="translate(-13 121)" fill="#fff" opacity="0.3"/>
+    </g>
+    <line id="直线_1" data-name="直线 1" x2="344" transform="translate(41.5 49.5)" fill="none" stroke="#f2f2f2" stroke-width="1" opacity="0.5"/>
+    <g id="申请监管" transform="translate(-13 12.695)">
+      <g id="一级-安全监管" transform="translate(-23.102 59.97)">
+        <path id="路径_4" data-name="路径 4" d="M139.126,16.89c0-.551-.551-1.653-1.1-1.653s-1.653-.551-2.2-.551a36.94,36.94,0,0,1-11.02,0,56.219,56.219,0,0,1-12.122-4.959,56.608,56.608,0,0,1-9.918-7.714,3.513,3.513,0,0,0-3.306,0,56.608,56.608,0,0,1-9.918,7.714,56.218,56.218,0,0,1-12.122,4.959,18.755,18.755,0,0,1-11.02,0,3.313,3.313,0,0,0-2.2.551c-.551.551-1.1,1.1-1.1,1.653-.551,5.51-1.653,15.428,1.1,27C68.6,65.377,80.721,80.254,100.005,89.07h2.2c19.836-8.816,31.958-24.244,35.815-45.181,2.755-11.571,1.653-21.489,1.1-27Zm-6.061,25.9c-3.857,19.285-14.326,33.06-31.958,40.774C84.027,75.3,73.007,61.521,69.15,42.787a79.738,79.738,0,0,1-1.1-22.04c3.306.551,7.163,0,10.469-.551a48.047,48.047,0,0,0,13.775-5.51c3.857-2.755,6.612-4.959,8.816-6.612,2.2,1.653,4.959,4.408,8.816,6.612A48.047,48.047,0,0,0,123.7,20.2c3.306.551,7.163,1.1,10.469.551a79.738,79.738,0,0,1-1.1,22.04Z" fill="#fff"/>
+        <path id="路径_5" data-name="路径 5" d="M345.727,371.775,329.2,388.3l-7.714-7.163A2.727,2.727,0,0,0,317.626,385l9.367,8.816c.551.551,1.1.551,2.2.551s1.653,0,2.2-.551l18.734-18.734a2.663,2.663,0,0,0,0-3.857C349.033,370.122,346.278,370.673,345.727,371.775Z" transform="translate(-232.498 -337.253)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

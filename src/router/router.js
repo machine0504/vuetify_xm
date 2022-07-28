@@ -16,6 +16,7 @@ import extDevice from './ext-device-demo'
 import stats from './router-stats'
 import advice from './advice'
 import halfdayNews from './halfdayNews'
+import hz_router from './hz_router'
 import { http_noLoadingAndErrorMsg } from '../common/http';
 Vue.use(Router)
 let router = new Router({
@@ -35,7 +36,8 @@ let router = new Router({
 	...extDevice,
 	...stats,
 	...advice,
-	...halfdayNews
+	...halfdayNews,
+	...hz_router
 	]
 });
 
@@ -173,6 +175,10 @@ router.beforeEach(async (to, from, next) => {
 			title: 'I I 平台'
 		});
 		await store.commit('barShow', true);
+		//汉中需要劫持到新的首页
+		if(window.baseConfig.versionType.indexOf('汉中')!=-1){
+            next('/hzindex');
+		}
 	} else {
 		await store.commit('appBar/set', {
 			logoType: 2,
