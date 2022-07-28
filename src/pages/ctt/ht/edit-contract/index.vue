@@ -1510,7 +1510,11 @@ export default {
 			if(isMsg){
 			    // this.ywPdfPushTrigger()
 				//创建Html文件
-				this.createHtmlFile()
+                //2022-7-28 连云港不生成合同
+                if(window.baseConfig.versionType.indexOf('连云港')==-1){
+                    this.createHtmlFile()
+                }
+				
 			}
 		},
 		
@@ -1736,7 +1740,10 @@ export default {
             //调用pdf生成
             // this.ywPdfPushTrigger()
 			//创建Html文件
-			this.createHtmlFile()
+			//2022-7-28 连云港不生成合同
+            if(window.baseConfig.versionType.indexOf('连云港')==-1){
+                this.createHtmlFile()
+            }
         },
         /**
          *  获取编辑区域的dom
