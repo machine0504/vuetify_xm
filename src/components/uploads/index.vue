@@ -14,8 +14,7 @@
             v-if="
               $bit
                 .returnImgUrl(item1)
-                .substring($bit.returnImgUrl(item1).length - 3) != 'pdf'
-              &&
+                .substring($bit.returnImgUrl(item1).length - 3) != 'pdf' &&
               $bit
                 .returnImgUrl(item1)
                 .substring($bit.returnImgUrl(item1).length - 3) != 'PDF'
@@ -38,7 +37,7 @@
           />
           <img
             src="../../assets/delete.png"
-            v-if="uploadAble"
+            v-if="uploadAble && !disCdzm"
             style="
               cursor: pointer;
               position: absolute;
@@ -51,21 +50,30 @@
             @click="deleteImg($event, item1.wjxh)"
           />
           <div
-            v-if="!uploadAble&&isChongQing"
+            v-if="!uploadAble && isChongQing"
             style="
               cursor: pointer;
               position: absolute;
               top: 15px;
               left: 85px;
               z-index: 2;
-              background:#fff
+              background: #fff;
             "
             width="25"
             height="25"
             @click="download(item1)"
-          > <v-icon  size="25" style="width: 22px;height: 20px;color:#3e3e3e">mdi-arrow-down-bold-outline</v-icon></div>
+          >
+            <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e"
+              >mdi-arrow-down-bold-outline</v-icon
+            >
+          </div>
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="uploadAble && !disXcz && !disSfz && !disSp && !disWszm">
+        <v-col
+          cols="4"
+          lg="2"
+          xl="1"
+          v-if="uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm"
+        >
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
           </div>
@@ -234,39 +242,36 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
- 
   </v-container>
-  
 </template>
 <script>
-
-import axios from "axios";
-import MachineCodeUtil from "@/pages/ext-device/MachineCodeUtil";
+import axios from 'axios'
+import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
 //引入图片预览插件
-import preview from "@/components/preview/vue-photo-preview.js";
-import Vue from "vue";
-import "@/components/preview/skin.css";
+import preview from '@/components/preview/vue-photo-preview.js'
+import Vue from 'vue'
+import '@/components/preview/skin.css'
 var options = {
   fullscreenEl: false, //关闭全屏按钮
-};
-Vue.use(preview, options);
+}
+Vue.use(preview, options)
 /*eslint-disable*/
 // import axios from "axios";
 export default {
   data() {
     return {
-      grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       //预加载图片
       agoImage: [],
-      valueUrl: "",
+      valueUrl: '',
       fileInfo: [],
       show: false,
       imgshow: false,
-      imgload: require("../../assets/loading.gif"),
-      imgPDF: require("../../assets/Pdf.png"),
+      imgload: require('../../assets/loading.gif'),
+      imgPDF: require('../../assets/Pdf.png'),
       uoloadList: this.imgdata,
       platform: true, //终端判断
-      android: "camera",
+      android: 'camera',
       ios: false,
       dialog: false,
       cordovash: true,
@@ -274,15 +279,15 @@ export default {
       dialogDuQu: false,
       dialogList: false,
       dialog1: false,
-      machineCode: "",
-      ip: "",
+      machineCode: '',
+      ip: '',
       http: null,
-      pageInfo: "index",
+      pageInfo: 'index',
       cameraDeviceList: [],
       cameraPreviewSizeList: [],
-      cameraImg: "",
+      cameraImg: '',
       dialogIndex: false,
-      valueBase64: "",
+      valueBase64: '',
       dialogList0: false,
       ifTLXX: false, //铜陵线下
       compressNum: 0.1, //压缩比列,
@@ -292,21 +297,22 @@ export default {
       //不用在附件资料那里在单独上传身份证、现场照
       disSfz: false,
       disXcz: false,
-      disWszm:false,//完税证明
-      disSp:false,
+      disWszm: false, //完税证明
+      disCdzm: false,//查档证明
+      disSp: false,
 
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
-    };
+    }
   },
   props: {
     //由传入参数决定是否需要在附件材料中上传身份证照片 默认false
-    sfuploadsfz:{
-      type:Boolean,
-      default:true
+    sfuploadsfz: {
+      type: Boolean,
+      default: true,
     },
-    xczuploadxcz:{
-      type:Boolean,
-      default:true
+    xczuploadxcz: {
+      type: Boolean,
+      default: true,
     },
     ywbh: {
       type: String | Number,
@@ -322,7 +328,7 @@ export default {
     },
     errimgsrc: {
       type: String,
-      default: "../../assets/imgerr.jpg",
+      default: '../../assets/imgerr.jpg',
     },
     wjxh: {
       type: String | Number,
@@ -340,400 +346,412 @@ export default {
     modulesData: {
       type: Object,
       default: () => {
-        return {};
+        return {}
       },
     },
   },
   watch: {
     machineCode(val) {
       if (val) {
-        this.ip = MachineCodeUtil(val);
+        this.ip = MachineCodeUtil(val)
         if (this.ip) {
-          window.localStorage.setItem("ext-device-code", val);
+          window.localStorage.setItem('ext-device-code', val)
         }
       }
     },
     imgdata(val) {
-      this.uoloadList = val;
-      this.$previewRefresh();
+      this.uoloadList = val
+      this.$previewRefresh()
     },
   },
   created() {
-    if (this.wjmc.indexOf("现场照") != -1) {
-      this.disXcz = this.xczuploadxcz;
+    if (this.wjmc.indexOf('现场照') != -1) {
+      this.disXcz = this.xczuploadxcz
     } else {
-      this.disXcz = false;
+      this.disXcz = false
     }
-    if (this.wjmc.indexOf("税票") != -1) {
-      this.disSp = true;
+    if (this.wjmc.indexOf('税票') != -1) {
+      this.disSp = true
     } else {
-      this.disSp = false;
+      this.disSp = false
     }
     //只限盐城交房即发证
-    if (this.wjmc.indexOf("完税证明") != -1&&window.baseConfig.versionType.indexOf('盐城') != -1&&(this.$route.query.ywxh=='15951'||this.$route.query.ywxh=='17709')) {
-      this.disWszm = true;
+    if (
+      this.wjmc.indexOf('完税证明') != -1 &&
+      window.baseConfig.versionType.indexOf('盐城') != -1 &&
+      (this.$route.query.ywxh == '15951' || this.$route.query.ywxh == '17709')
+    ) {
+      this.disWszm = true
     } else {
-      this.disWszm = false;
+      this.disWszm = false
+    }
+    //只限延安查档证明
+    if(window.baseConfig.versionType.indexOf('延安') != -1){
+      if(this.modulesData.yd_ql.syq[0].djywzmzshm.indexOf('不动产权第')!=-1){
+        if(this.wjmc.indexOf('查档证明')!=-1){
+          this.disCdzm=true
+        }
+      }
     }
     //北海放开身份证上传 因为不做人证固化
     //2021016 张老师指示 铜陵线下放开身份证上传 不做人证固化
-    if (window.baseConfig.versionType.indexOf("北海") != -1) {
-      this.disSfz = false;
-    }else if(window.baseConfig.versionType.indexOf("重庆") != -1){
-      this.disSfz = false;
-    } 
-    else {
+    if (window.baseConfig.versionType.indexOf('北海') != -1) {
+      this.disSfz = false
+    } else if (window.baseConfig.versionType.indexOf('重庆') != -1) {
+      this.disSfz = false
+    } else {
       if (
-        window.baseConfig.versionType.indexOf("铜陵") != -1 &&
-        this.grInfo.dqdwlb.indexOf("资规") != -1
+        window.baseConfig.versionType.indexOf('铜陵') != -1 &&
+        this.grInfo.dqdwlb.indexOf('资规') != -1
       ) {
-        this.disSfz = false;
+        this.disSfz = false
       } else {
-        if (this.wjmc.indexOf("身份证") != -1) {
+        if (this.wjmc.indexOf('身份证') != -1) {
           if (
-            this.$bit.isAgentFn(this.modulesData) == "否" &&
-            this.$bit.isMiddlemanFn(this.modulesData) == "否"
+            this.$bit.isAgentFn(this.modulesData) == '否' &&
+            this.$bit.isMiddlemanFn(this.modulesData) == '否'
           ) {
-            this.disSfz = this.sfuploadsfz;
+            this.disSfz = this.sfuploadsfz
           } else {
-            this.disSfz = false;
+            this.disSfz = false
           }
         }
       }
     }
-    this.cordovash = this.$app();
+    this.cordovash = this.$app()
     if (/iphone/i.test(navigator.userAgent)) {
-      this.platform = true;
+      this.platform = true
     } else if (/Android/i.test(navigator.userAgent)) {
-      this.platform = false;
+      this.platform = false
     }
 
     //判断铜陵线下：1.铜陵的2.PC端3.资规局的
     if (
-      window.baseConfig.versionType.indexOf("铜陵") != -1 &&
-      this.$bit.deviceType == "PC" &&
-      this.grInfo.dqdwlb === "资规局"
+      window.baseConfig.versionType.indexOf('铜陵') != -1 &&
+      this.$bit.deviceType == 'PC' &&
+      this.grInfo.dqdwlb === '资规局'
     ) {
-      this.ifTLXX = true;
+      this.ifTLXX = true
     }
-    this.http = axios.create();
+    this.http = axios.create()
     this.http.interceptors.request.use(
       (config) => {
-        config.headers["Content-Type"] = "text/plain";
-        if (config.method === "post") {
-          config.data = JSON.stringify(config.data);
+        config.headers['Content-Type'] = 'text/plain'
+        if (config.method === 'post') {
+          config.data = JSON.stringify(config.data)
         }
-        return config;
+        return config
       },
       (error) => {
-        return Promise.reject(error);
+        return Promise.reject(error)
       }
-    );
+    )
     this.http.interceptors.response.use(
       async (response) => {
-        let res = response.data;
-        if (res.type == "success") {
-          return Promise.resolve(res.data);
+        let res = response.data
+        if (res.type == 'success') {
+          return Promise.resolve(res.data)
         } else {
-          return Promise.reject(res.msg);
+          return Promise.reject(res.msg)
         }
       },
       (error) => Promise.reject(error)
-    );
-    this.machineCode = window.localStorage.getItem("ext-device-code");
+    )
+    this.machineCode = window.localStorage.getItem('ext-device-code')
   },
   mounted() {
     //异步插入的图片
-    this.$previewRefresh();
+    this.$previewRefresh()
   },
   methods: {
-    
-    download(item){
+    download(item) {
       console.log(item)
-      var strFilter=".jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|"
-      let filanme = item.zjlj.substring(item.zjlj.length-7,item.zjlj.length)
+      var strFilter = '.jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|'
+      let filanme = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length)
       filanme = filanme.split('.')[1]
-      if(strFilter.indexOf(filanme)>=0){
+      if (strFilter.indexOf(filanme) >= 0) {
         let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
-        var canvas = document.createElement('canvas');
-        var img = new Image();
-        img.crossOrigin = '';  //图片转canvas
+        var canvas = document.createElement('canvas')
+        var img = new Image()
+        img.crossOrigin = '' //图片转canvas
         img.onload = function () {
-          canvas.height = this.height 
-          canvas.width = this.width 
-          var context = canvas.getContext('2d');
-          context.drawImage(this, 0, 0,this.width, this.height);
-          document.body.appendChild(canvas);
+          canvas.height = this.height
+          canvas.width = this.width
+          var context = canvas.getContext('2d')
+          context.drawImage(this, 0, 0, this.width, this.height)
+          document.body.appendChild(canvas)
           const aLink = document.createElement('a')
           aLink.download = `${item.wjmc}.png`
-          aLink.href = canvas.toDataURL('image/png') 
+          aLink.href = canvas.toDataURL('image/png')
           aLink.dispatchEvent(new MouseEvent('click', {}))
-        };
+        }
         img.src = url
-        
-      }else if(filanme=='pdf'||filanme=='PDF'){
+      } else if (filanme == 'pdf' || filanme == 'PDF') {
         let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
         this.$loading.show()
-        axios.get(url, {
-          responseType: 'arraybuffer'
-        }).then(res=>{
-          this.$loading.hide()
-          let blob = new Blob([res.data],{type: 'application/pdf;charset=UTF-8'})
-          let fileNamet = item.wjmc+'.pdf'
-          var link = document.createElement('a');
-          link.href = window.URL.createObjectURL(blob);
-          link.download = fileNamet;
-          link.click();               
-          window.URL.revokeObjectURL(link.href) //释放内存
-        })
-      }
-      else{
+        axios
+          .get(url, {
+            responseType: 'arraybuffer',
+          })
+          .then((res) => {
+            this.$loading.hide()
+            let blob = new Blob([res.data], {
+              type: 'application/pdf;charset=UTF-8',
+            })
+            let fileNamet = item.wjmc + '.pdf'
+            var link = document.createElement('a')
+            link.href = window.URL.createObjectURL(blob)
+            link.download = fileNamet
+            link.click()
+            window.URL.revokeObjectURL(link.href) //释放内存
+          })
+      } else {
         window.open(item.zjlj)
       }
-
     },
     async goCameraPage() {
       if (this.ip && this.machineCode) {
         this.http
-          .get(this.getServerUrl("/device2/index"))
+          .get(this.getServerUrl('/device2/index'))
           .then((respData) => {
-            this.$message.success("成功!");
-            this.pageInfo = "index";
-            this.dialog1 = false;
-            this.dialogIndex = true;
+            this.$message.success('成功!')
+            this.pageInfo = 'index'
+            this.dialog1 = false
+            this.dialogIndex = true
           })
           .catch((err) => {
-            this.$message.error("连接失败，请重新连接！");
-            this.dialog1 = true;
-          });
+            this.$message.error('连接失败，请重新连接！')
+            this.dialog1 = true
+          })
       } else {
-        this.$message.error("请输入正确的连接码！");
-        this.dialog1 = true;
+        this.$message.error('请输入正确的连接码！')
+        this.dialog1 = true
       }
     },
     goIndex() {
       this.http
-        .get(this.getServerUrl("/device2/index"))
+        .get(this.getServerUrl('/device2/index'))
         .then((respData) => {
-          this.$message.success("成功!");
+          this.$message.success('成功!')
         })
         .catch((err) => {
-          this.$message.error(err);
-        });
+          this.$message.error(err)
+        })
     },
     goGpy() {
       this.http
-        .get(this.getServerUrl("/device2/UVCCamera"))
+        .get(this.getServerUrl('/device2/UVCCamera'))
         .then((data) => {
-          this.$message.success("成功!");
-          this.pageInfo = "camera";
-          this.dialogIndex = false;
-          this.dialogList0 = true;
+          this.$message.success('成功!')
+          this.pageInfo = 'camera'
+          this.dialogIndex = false
+          this.dialogList0 = true
         })
         .catch((err) => {
-          this.$message.error(err);
-        });
+          this.$message.error(err)
+        })
     },
     goList() {
       this.http
-        .get(this.getServerUrl("/cameraList"))
+        .get(this.getServerUrl('/cameraList'))
         .then(async (respData) => {
-          this.cameraDeviceList = respData.list;
-          this.pageInfo = "camera";
-          this.dialogList0 = false;
-          this.dialogList = true;
+          this.cameraDeviceList = respData.list
+          this.pageInfo = 'camera'
+          this.dialogList0 = false
+          this.dialogList = true
         })
         .catch((err) => {
-          this.$message.error(err);
-        });
+          this.$message.error(err)
+        })
     },
     //高拍仪 设置使用的摄像头
     useOneCameraDevice(deviceName) {
       if (this.ip && this.machineCode) {
         //将deviceName中的 去除特殊字符
-        deviceName = deviceName.replace(/\//g, "");
+        deviceName = deviceName.replace(/\//g, '')
         this.http
-          .get(this.getServerUrl("/useCamera/" + deviceName))
+          .get(this.getServerUrl('/useCamera/' + deviceName))
           .then((respData) => {
-            this.$message.success("摄像头已切换");
-            this.pageInfo = "camera";
+            this.$message.success('摄像头已切换')
+            this.pageInfo = 'camera'
           })
           .catch((err) => {
-            this.$message.error(err);
-          });
+            this.$message.error(err)
+          })
       } else {
-        this.$message.error("请输入正确的连接码！");
+        this.$message.error('请输入正确的连接码！')
       }
     },
     //高拍仪 设置使用的摄像头分辨率
     useOneCameraPreviewSize(previewSize) {
       if (this.ip && this.machineCode) {
         this.http
-          .get(this.getServerUrl("/useCameraPreviewSize/" + previewSize))
+          .get(this.getServerUrl('/useCameraPreviewSize/' + previewSize))
           .then((respData) => {
-            this.$message.success("摄像头分辨率已切换");
-            this.pageInfo = "camera";
+            this.$message.success('摄像头分辨率已切换')
+            this.pageInfo = 'camera'
           })
           .catch((err) => {
-            this.$message.error(err);
-          });
+            this.$message.error(err)
+          })
       } else {
-        this.$message.error("请输入正确的连接码！");
+        this.$message.error('请输入正确的连接码！')
       }
     },
     //拼接URL
     getServerUrl(url) {
-      return `http://${this.ip}:8795${url}`;
+      return `http://${this.ip}:8795${url}`
     },
     //读取高拍仪第一张图片，回显
     readCameraFirstImg() {
       if (this.ip && this.machineCode) {
-        const that = this;
+        const that = this
         this.http
-          .get(this.getServerUrl("/camera/fistImg"))
+          .get(this.getServerUrl('/camera/fistImg'))
           .then((respData) => {
-            this.cameraImg = this.base64ToUrl(respData.img);
-            this.valueBase64 = respData.img;
-            this.pageInfo = "camera";
+            this.cameraImg = this.base64ToUrl(respData.img)
+            this.valueBase64 = respData.img
+            this.pageInfo = 'camera'
             that.$http
-              .post("/file/upload", {
+              .post('/file/upload', {
                 zjxh: that.wjxh,
                 ywbh: that.ywbh,
                 zjmc: that.wjmc,
                 imgdata: that.valueBase64,
               })
               .then((res) => {
-                that.uoloadList.push(res);
-                that.dialogList = false;
-                that.$previewRefresh();
-              });
+                that.uoloadList.push(res)
+                that.dialogList = false
+                that.$previewRefresh()
+              })
           })
           .catch((err) => {
-            this.$message.error(err);
-          });
+            this.$message.error(err)
+          })
       } else {
-        this.$message.error("请输入正确的连接码！");
+        this.$message.error('请输入正确的连接码！')
       }
     },
     //将base64字符串转换位url
-    base64ToUrl(base64, type = "image/jpeg") {
-      let imgBytes = window.atob(base64);
-      let ab = new ArrayBuffer(imgBytes.length);
+    base64ToUrl(base64, type = 'image/jpeg') {
+      let imgBytes = window.atob(base64)
+      let ab = new ArrayBuffer(imgBytes.length)
       // 生成视图（直接针对内存）：8位无符号整数，长度1个字节
-      let ia = new Uint8Array(ab);
+      let ia = new Uint8Array(ab)
 
       for (let i = 0; i < imgBytes.length; i++) {
-        ia[i] = imgBytes.charCodeAt(i);
+        ia[i] = imgBytes.charCodeAt(i)
       }
 
       return URL.createObjectURL(
         new Blob([ab], {
           type,
         })
-      );
+      )
     },
     //盐城APP上传
     takePhoto() {
       //判断是否是盐城app
       if (
-        window.baseConfig.versionType.indexOf("盐城") != -1 &&
-        this.$bit.deviceType == "Mobile" &&
+        window.baseConfig.versionType.indexOf('盐城') != -1 &&
+        this.$bit.deviceType == 'Mobile' &&
         !this.cordovash
       ) {
         window.bitPlugins.uploadFile().then((data) => {
           data.forEach(async (v) => {
             await this.$bit.dealImage(
-              "data:image/jpeg;base64," + v,
+              'data:image/jpeg;base64,' + v,
               1400,
               (dataurl) => {
-                this.uploadImg(dataurl);
+                this.uploadImg(dataurl)
               }
-            );
-          });
-        });
+            )
+          })
+        })
       } else if (
-        window.baseConfig.versionType.indexOf("北海") != -1 &&
-        this.$bit.deviceType == "Mobile" &&
+        window.baseConfig.versionType.indexOf('北海') != -1 &&
+        this.$bit.deviceType == 'Mobile' &&
         !this.cordovash
       ) {
         //调用北海app原生相机方法
         window.bitPlugins.camera().then(async (res) => {
           await this.$bit.dealImage(res, 1400, (dataurl) => {
-            this.uploadImg(dataurl);
-          });
-        });
+            this.uploadImg(dataurl)
+          })
+        })
       } else {
         //高拍仪
         if (this.carmerShow) {
           this.$parent.$parent.GrabImage().then(async (res) => {
-            this.carmerData = res.images[0].base64;
+            this.carmerData = res.images[0].base64
             //文件上传
-            await this.wordOcr(this.wjmc, this.ywbh, this.carmerData);
+            await this.wordOcr(this.wjmc, this.ywbh, this.carmerData)
             await this.$bit.dealImage(
-              "data:image/jpeg;base64," + this.carmerData,
+              'data:image/jpeg;base64,' + this.carmerData,
               1400,
               (dataurl) => {
-                this.uploadImg(dataurl);
+                this.uploadImg(dataurl)
               }
-            );
-          });
+            )
+          })
         } else {
           //盐城一体机高拍仪
           if (
-            window.baseConfig.versionType.indexOf("盐城") != -1 &&
-            this.$bit.deviceType == "PC" &&
-            this.grInfo.dqdwlb.indexOf("资规") != -1
+            window.baseConfig.versionType.indexOf('盐城') != -1 &&
+            this.$bit.deviceType == 'PC' &&
+            this.grInfo.dqdwlb.indexOf('资规') != -1
           ) {
             if (this.$root.$children[0].$refs.externalDevices) {
               this.externalDevices =
-                this.$root.$children[0].$refs.externalDevices;
+                this.$root.$children[0].$refs.externalDevices
               let data = {
                 uuid: this.$bit.uuid(),
-              };
+              }
               this.externalDevices
                 .gpyRequest(data)
                 .then((res) => {
                   res.forEach(async (v) => {
                     //文件上传
-                    await this.wordOcr(this.wjmc, this.ywbh, v);
+                    await this.wordOcr(this.wjmc, this.ywbh, v)
                     await this.$bit.dealImage(
-                      "data:image/jpeg;base64," + v,
+                      'data:image/jpeg;base64,' + v,
                       1400,
                       (dataurl) => {
-                        this.uploadImg(dataurl);
+                        this.uploadImg(dataurl)
                       }
-                    );
-                  });
+                    )
+                  })
                 })
                 .catch((err) => {
-                  reject(err);
-                });
+                  reject(err)
+                })
             }
           } else {
             //北海线下住建代办业务
             if (
-              window.baseConfig.versionType.indexOf("北海") != -1 &&
-              this.$bit.deviceType == "PC" &&
-              this.grInfo.dqdwlb.indexOf("住建") != -1
+              window.baseConfig.versionType.indexOf('北海') != -1 &&
+              this.$bit.deviceType == 'PC' &&
+              this.grInfo.dqdwlb.indexOf('住建') != -1
             ) {
               if (this.$root.$children[0].$refs.externalDevices) {
-                this.externalDevices =this.$root.$children[0].$refs.externalDevices;
-                let params={
-                  name:'pbcarmer',
-                  uuid:this.$bit.uuid()
+                this.externalDevices =
+                  this.$root.$children[0].$refs.externalDevices
+                let params = {
+                  name: 'pbcarmer',
+                  uuid: this.$bit.uuid(),
                 }
                 this.externalDevices.pbcarmer(params).then(async (res) => {
                   await this.$bit.dealImage(
-                    "data:image/jpeg;base64," + res.base64,
+                    'data:image/jpeg;base64,' + res.base64,
                     1400,
                     (dataurl) => {
-                      this.uploadImg(dataurl);
+                      this.uploadImg(dataurl)
                     }
-                  );
-                });
+                  )
+                })
               }
             } else {
-              this.dialog = true;
+              this.dialog = true
             }
           }
         }
@@ -741,56 +759,56 @@ export default {
     },
     //拍照上传
     carmerFold() {
-      this.dialog = false;
-      let cordova = window.cordova;
-      const that = this;
+      this.dialog = false
+      let cordova = window.cordova
+      const that = this
       if (cordova) {
         navigator.camera.getPicture(takeSuccess, onFail, {
           quality: 50, //像素质量[0,100]
           destinationType: Camera.DestinationType.DATA_URL,
-        });
+        })
         //成功回调
         async function takeSuccess(imageData) {
           await that.$bit.dealImage(
-            "data:image/jpeg;base64," + imageData,
+            'data:image/jpeg;base64,' + imageData,
             1400,
             (dataurl) => {
-              that.uploadImg(dataurl);
+              that.uploadImg(dataurl)
             }
-          );
+          )
         }
         //失败回调
         function onFail(message) {
-          that.$message.error("拍照失败.014MDX");
+          that.$message.error('拍照失败.014MDX')
         }
       } else {
-        that.$message.error("请在app中进行操作.014MDX");
+        that.$message.error('请在app中进行操作.014MDX')
       }
     },
     //上传图片、pdf
     uploadFile1(e) {
-      this.dialog = false;
+      this.dialog = false
       //let file = e.target.files[0];
-      let file = e.target.files;
+      let file = e.target.files
       file.forEach((v) => {
-        let type = v.type.split("/")[1];
+        let type = v.type.split('/')[1]
         if (
-          type == "png" ||
-          type == "jpg" ||
-          type == "jpeg" ||
-          type == "gif" ||
-          type == "bmp" ||
-          type == "pdf"
+          type == 'png' ||
+          type == 'jpg' ||
+          type == 'jpeg' ||
+          type == 'gif' ||
+          type == 'bmp' ||
+          type == 'pdf'
         ) {
-          if (type != "pdf") {
-            let reader = new FileReader();
-            reader.readAsDataURL(v);
-            const that = this;
+          if (type != 'pdf') {
+            let reader = new FileReader()
+            reader.readAsDataURL(v)
+            const that = this
             reader.onload = function () {
-              that.valueUrl = this.result;
+              that.valueUrl = this.result
               that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
-                that.uploadImg(dataurl);
-              });
+                that.uploadImg(dataurl)
+              })
               // let img = new Image();
               // img.src = that.valueUrl;
               // img.onload = function () {
@@ -800,102 +818,111 @@ export default {
               //   console.log(148,that.valueUrl)
               //   that.uploadImg(that.valueUrl.split(',')[1]);
               // };
-            };
+            }
           } else {
-            let reader = new FileReader();
-            reader.readAsDataURL(v);
-            const that = this;
+            let reader = new FileReader()
+            reader.readAsDataURL(v)
+            const that = this
             reader.onload = async function () {
-              that.valueUrl = this.result;
+              that.valueUrl = this.result
               await that.$http
-                .post("/file/upload", {
+                .post('/file/upload', {
                   zjxh: that.wjxh,
                   ywbh: that.ywbh,
                   zjmc: that.wjmc,
-                  imgdata: that.valueUrl.split(",")[1],
-                  suffix: "pdf",
-                  sjly: "现场拍摄",
+                  imgdata: that.valueUrl.split(',')[1],
+                  suffix: 'pdf',
+                  sjly: '现场拍摄',
                 })
                 .then((res) => {
-                  that.uoloadList.push(res);
-                  that.$refs.inputer.value = "";
-                  that.$previewRefresh();
-                });
-            };
+                  that.uoloadList.push(res)
+                  that.$refs.inputer.value = ''
+                  that.$previewRefresh()
+                })
+            }
           }
         } else {
-          this.$message.error("上传格式不正确.014MDX");
+          this.$message.error('上传格式不正确.014MDX')
         }
-      });
+      })
     },
     //压缩后上传
     async uploadImg(dataURL) {
-      await this.wordOcr(this.wjmc, this.ywbh, dataURL);
+      await this.wordOcr(this.wjmc, this.ywbh, dataURL)
       await this.$http
-        .post("/file/upload", {
+        .post('/file/upload', {
           zjxh: this.wjxh,
           ywbh: this.ywbh,
           zjmc: this.wjmc,
           imgdata: dataURL,
-          sjly: "现场拍摄",
+          sjly: '现场拍摄',
         })
         .then((res) => {
-          this.uoloadList.push(res);
+          this.uoloadList.push(res)
           if (this.$refs.inputer) {
-            this.$refs.inputer.value = "";
+            this.$refs.inputer.value = ''
           }
-          this.$previewRefresh();
-        });
+          this.$previewRefresh()
+        })
     },
     //删除图片、pdf
     deleteImg(e, item) {
       //阻止冒泡
-      e.stopPropagation();
+      e.stopPropagation()
       this.$http.get(`/file/delete?id=${item}`).then((res) => {
         this.uoloadList.splice(
           this.uoloadList.findIndex((val) => val.wjxh && val.wjxh === item),
           1
-        );
-      });
+        )
+      })
     },
     //预览PDF
     seePDF(item, wjxh) {
-      this.$bit.router.push("/pdf-view", {
+      this.$bit.router.push('/pdf-view', {
         pdfUrl: encodeURIComponent(
           window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
         ),
-        downloadurl: encodeURIComponent(
-         item.zjlj
-        )
-      });
+        downloadurl: encodeURIComponent(item.zjlj),
+      })
     },
     //处理图片-缩略图
     compressImg(item, id) {
       if (item.zjlj && id == 0) {
-        let a = item.zjlj;
-        a = a.split(".jpg")[0];
-        return a + "_slt.jpg";
+        let a = item.zjlj
+        if (a.indexOf('jpg')!=-1) {
+          a = a.split('.jpg')[0]
+          return a + '_slt.jpg'
+        } else if (a.indexOf('png')!=-1) {
+          a = a.split('.png')[0]
+          return a + '_slt.png'
+        }else if(a.indexOf('gif')!=-1){
+          a = a.split('.gif')[0]
+          return a + '_slt.gif'
+        }else if(a.indexOf('jpeg')!=-1){
+          a = a.split('.jpeg')[0]
+          return a + '_slt.jpeg'
+        }
       } else {
-        return item.zjlj;
+        return item.zjlj
       }
     },
     //购房发票识别
     wordOcr(wjmc, ywbh, base64) {
-      if (wjmc != "购房发票") {
-        return;
+      if (wjmc != '购房发票') {
+        return
       }
       //调用发票识别接口
       this.$http
-        .post("/WordsOrc/vatInvoiceAndSave", {
+        .post('/WordsOrc/vatInvoiceAndSave', {
           image: base64,
           ywbh: ywbh,
         })
         .then((res) => {
-          console.log(323, res);
-        });
+          console.log(323, res)
+        })
     },
   },
-};
+}
 </script>
 <style scoped>
 .upload-file {
