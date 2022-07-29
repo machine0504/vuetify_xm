@@ -326,6 +326,7 @@
             showLIstMore:false,
             jianguan:false,
             datainfo:null,
+            zjjgywbh:'',
             }
 		},
         watch: {
@@ -458,13 +459,25 @@
             //申请变更业务
             async biangeng(item){
 				this.$loading.show()
-                // let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
-                // if(!validate.isPass){
-                //     this.$loading.hide()
-                //     this.$message.error(validate.mesg)
-                //     return false
-                // }
+                let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
+                if(!validate.isPass){
+                    this.$loading.hide()
+                    this.$message.error(validate.mesg)
+                    return false
+                }
                 let data =  await this.$api.queryDetailData({ ywbh: item.ywbh })
+                let obj = { ywbh:item.ywbh,
+                            validateSeller:{
+                                grqch:data.yd_gr[0].grqch,
+                                zjhm:data.yd_gr[0].zjhm,
+                                hdjdydm:data.yd_f.zhlist[0].hlist[0].hdjdydm},
+                            validateBuyer:null}
+                let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                if(!mfmx.isPass){
+                    this.$message.error(mfmx.mesg)
+                    this.$loading.hide()
+                    return false
+                }
                 let ywdata = {
                     hd:{}
                 }
@@ -613,6 +626,18 @@
                     hd:{}
                 }
                 let data = await this.$api.queryDetailData({ ywbh: item.ywbh })
+                let obj = { ywbh:item.ywbh,
+                            validateSeller:{
+                                grqch:data.yd_gr[0].grqch,
+                                zjhm:data.yd_gr[0].zjhm,
+                                hdjdydm:data.yd_f.zhlist[0].hlist[0].hdjdydm},
+                            validateBuyer:null}
+                let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                if(!mfmx.isPass){
+                    this.$message.error(mfmx.mesg)
+                    this.$loading.hide()
+                    return false
+                }
                 this.datainfo.ywxh = '18655'
                 this.datainfo.optUserID = this.grInfo.grxh
                 this.datainfo.hd.ywxlxh = '18651'
@@ -660,6 +685,7 @@
             //创建资金监管业务
             async createzjjg(){
                 if(this.$refs.form_zjjg.validate()){
+                     
                     this.$loading.show()
                     this.$http.post('/v2/business/create/sub',this.datainfo).then(res=>{
                         this.$loading.show()

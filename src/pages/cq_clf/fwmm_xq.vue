@@ -495,6 +495,15 @@ export default {
                                     this.$message.error('附件资料未上传完成')
                                     return false
                                 }
+                                //添加校验 解除-发起时->房源核验卖方名下或回备库数据校验非买方名下可发起
+                                let obj = {ywbh:this.ywbh,
+                                        validateSeller:{grqch:this.modulesData.yd_gr[0].grqch,zjhm:this.modulesData.yd_gr[0].zjhm,hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm},
+                                        validateBuyer:{grqch:this.modulesData.jd_gr[0].grqch,zjhm:this.modulesData.jd_gr[0].zjhm,hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm}}
+                                let mfhbmx = await this.$http.post('/validate/validate/house/change',obj)
+                                if(!mfhbmx.isPass){
+                                    this.$message.error(mfhbmx.mesg)
+                                    return false
+                                }
                                 this.$loading.show()
                                 await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:5})
                                 this.$api.saveData(this.modulesData).then(async res=>{
@@ -633,12 +642,27 @@ export default {
                                     validateObj.bdcqzh = this.modulesData.yd_ql.syq[0].djywzmzshm
                                     //添加房源校验
                                     if(window.baseConfig.versionType.indexOf('重庆')>=0){
+                                        
                                         let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
                                         if(!houseIsAccept.validate){
                                             this.$message.error(houseIsAccept.result)
                                             return false
                                         }
+                                          //添加校验 是否在卖方名下
+                                        let obj = {ywbh:this.ywbh,
+                                                   validateSeller:{
+                                                        grqch:this.modulesData.yd_gr[0].grqch,
+                                                        zjhm:this.modulesData.yd_gr[0].zjhm,
+                                                        hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm},
+                                                    validateBuyer:null}
+                                        let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                                        if(!mfmx.isPass){
+                                            this.$message.error(mfmx.mesg)
+                                            this.$loading.hide()
+                                            return false
+                                        }
                                     }
+                                  
                                     if(this.needscan){
                                         //判断是否为代理人
                                         if(this.sfdlr){
