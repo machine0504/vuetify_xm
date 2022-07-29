@@ -17,7 +17,7 @@
                     <htcol :isComponent="true" :urlStr="htwh[0].lj" ref="htwh"></htcol>
                 </template>
                 <template v-else-if="htwh.length>0&&htwh[0].lj.indexOf('editContract') != -1">
-                    <htwh :isComponent="true" :urlStr="htwh[0].lj" ></htwh>
+                    <htwh :isComponent="true" :urlStr="htwh[0].lj" ref="htwh"></htwh>
                 </template>
                 <template v-if="false">
                     <htyl :isComponent="true" :urlStr="htwh[0].lj"></htyl>
@@ -586,7 +586,9 @@ export default {
                                     this.$loading.show()
                                     await this.initYw()
                                     this.$loading.show()
-                                    await this.statusChange('add')
+									await this.getHtFn(()=>{
+										this.statusChange('add')
+									})
                                 })
                             }
                             })
@@ -1093,7 +1095,11 @@ export default {
             
             this.$loading.show()
             if(this.status==2){
-                this.saveHtcol();//保存合同字段
+                if(this.versionType.indexOf('延安')!=-1){
+					this.save_html_Htcol();//保存html合同字段
+				}else{
+					this.saveHtcol();//保存合同字段
+				}
                 this.saveFQJGHtcol();//保存放弃资金监管信息。
             }
             if(this.status=='3'||this.status==3){
@@ -1111,7 +1117,13 @@ export default {
             
             this.$api.saveData(this.modulesData).then(async res=>{
                 if(parseInt(this.status)<4){
-                    await this.statusChange('add')
+					if(this.versionType.indexOf('延安')!=-1){
+						await this.getHtFn(()=>{
+						   this.statusChange('add')
+						})
+					}else{
+						this.statusChange('add')
+					}
                 }
                 if(callback){
                     callback()
@@ -1120,7 +1132,11 @@ export default {
         },
         async noValidateSave(callback){
             if(this.status==2){
-                this.saveHtcol();//保存合同字段
+                if(this.versionType.indexOf('延安')!=-1){
+					this.save_html_Htcol();//保存html合同字段
+				}else{
+					this.saveHtcol();//保存合同字段
+				}
                 this.saveFQJGHtcol();//保存放弃资金监管信息。
             }
             this.statusChange('reduce')
@@ -1129,6 +1145,19 @@ export default {
             }
             this.$api.saveData(this.modulesData)
         },
+		//保存html合同信息
+		async save_html_Htcol(callback){
+			try {
+				if(this.$refs['htwh']){
+					this.$refs['htwh'].saveHtNolog()
+				}
+				if(callback){
+					callback()
+				}
+			}catch (err){
+		
+			}
+		},
        //保存合同信息
 		async saveHtcol(callback){
 			try {
