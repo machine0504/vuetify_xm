@@ -473,10 +473,17 @@
                 })
             },
             async wqbiangeng(item){
+                //查询是否有抵押业务
                 let res =  await this.$http.post('/query/have/mortgage',[item.ywbh])
+                //查询房屋是否查封是否抵押
                 let validate = await this.$bit.cqvalidateHouse(4,'',item.ywbh)
+                
                 if(res.haveMortgage!=true&&validate.isPass){
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                     //查询是否还在卖方明细
+                    let obj = {validateSeller:{grqch:maimai.yd_gr[0].grqch,zjhm:maimai.yd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
+                    let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                    return false
                     let data = {}
                     data.hd = {}
                     data.ssywbh = item.ywbh
