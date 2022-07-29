@@ -425,6 +425,19 @@ export default {
                                     this.$message.error('请将合同填写完整')
                                     return false
                                 }
+                                //添加校验 是否在卖方名下 2022 07 29
+                                let obj = { ywbh:this.ywbh,
+                                            validateSeller:{
+                                                grqch:this.modulesData.yd_gr[0].grqch,
+                                                zjhm:this.modulesData.yd_gr[0].zjhm,
+                                                hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm},
+                                            validateBuyer:null
+                                            }
+                                let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                                if(!mfmx.isPass){
+                                    this.$message.error(mfmx.mesg)
+                                    return false
+                                }
                                 this.$loading.show()
                                 await this.saveHtcol()
                                 await this.$api.saveData(this.modulesData)
