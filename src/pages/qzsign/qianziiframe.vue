@@ -148,6 +148,8 @@ export default {
 			fileBox:false,
 			ywData:{},
 			versionType: window.baseConfig.versionType,
+
+			ywdy:{},
 			
         }
     },
@@ -177,6 +179,7 @@ export default {
 			
 			let isshow = false
 			this.ywData =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+			this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywData.ywxh })
             let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype})
 			this.$loading.show()
 			await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:res.flowId})
@@ -333,8 +336,7 @@ export default {
 				}
 		},
 		faceFn(){
-			
-			if(false&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
+			if(this.ywdy&&this.ywdy.hddy.sfsmrz==1&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源委托')>=0)){
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{

@@ -170,6 +170,8 @@ router.beforeEach(async (to, from, next) => {
 
 	//index 一级页面 其他二级
 	if (to.path.indexOf('/index') == 0) {
+		//2022-7-29 回到首页删除存储的查询条件
+		localStorage.removeItem('searchObj')
 		await store.commit('appBar/set', {
 			logoType: 1,
 			title: 'I I 平台'

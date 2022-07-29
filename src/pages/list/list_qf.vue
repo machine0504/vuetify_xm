@@ -154,6 +154,7 @@ export default {
   created() { },
   watch: {},
   async mounted() {
+    this.searchData = this.$getSearch('list_qf')
     this.isLoad = true;
     let size = Math.ceil(window.innerHeight / 50) + 2;
     console.log('pagesize', size)
@@ -376,12 +377,14 @@ export default {
         return false;
       }
       await this.$loading.show();
+      this.searchData = this.$setSearch('list_qf',this.searchData)
       this.pageData.currPageNo = 1;
       await this.getListDataFn1();
     },
     //搜索
     async esSearchFn() {
       await this.$loading.show();
+      this.searchData = this.$setSearch('list_qf',this.searchData)
       this.pageData.currPageNo = 1;
       await this.getListDataFn1();
     },

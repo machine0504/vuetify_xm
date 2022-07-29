@@ -119,9 +119,21 @@ export default {
         })
         .then((res) => {
           console.log(res)
-          if (res.length > 0) {
-            this.menuArr = res
-          }
+            if(res.length<1){
+              this.$confirm('暂没有添加任何菜单,请前往添加!',[{
+                text:'取消',
+                onPress:()=>{
+                  this.$router.push('/user/menu')
+                }
+              },{
+                text:'添加',
+                onPress:()=>{
+                  this.$router.push(`/user/selectmenu?hdfzxh=${this.$route.query.hdfzxh}`)
+                }
+              }])
+            }else{
+              this.menuArr = this.arraySort(res,'hdzssxh')  
+            }
         })
     },
     getImgList() {
@@ -131,6 +143,14 @@ export default {
           requireModule.keys()[i].substr(2, requireModule.keys()[i].length)
         )
       }
+    },
+    /*自定义排序方法*/
+    arraySort(array,key) {
+      return array.sort((a,b)=>{
+        var x=a[key]
+        var y=b[key]
+        return ((x<y)?-1:((x>y)?1:0))
+      })
     },
     deleteMenu(ywdyxh) {
       let ywdy = []
