@@ -234,6 +234,7 @@ export default {
   },
   created() { },
   async mounted() {
+     this.searchData = this.$getSearch('list_history')
     await listHistoryFn.init(this)
   },
   methods: {
@@ -251,6 +252,7 @@ export default {
     async searchFn() {
       await document.activeElement.blur();
       console.log(this.searchData)
+      this.$setSearch('list_history', this.searchData)
       await this.$loading.show()
       this.tablePageData.currPageNo = 1;
       await listHistoryFn.getListDataFn();
@@ -258,7 +260,6 @@ export default {
 
     //状态改变
     async searchFndata() {
-
       await this.$loading.show()
       this.tablePageData.currPageNo = 1;
       await listHistoryFn.getListDataFn();

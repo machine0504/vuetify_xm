@@ -178,6 +178,7 @@ export default {
   created() { },
   watch: {},
   async mounted() {
+    this.searchData = this.$getSearch('list_clf')
     this.isLoad = true;
     let size = Math.ceil(window.innerHeight / 50) + 2;
     console.log('pagesize', size)
@@ -445,6 +446,7 @@ export default {
       }
       await this.$loading.show()
       this.pageData.currPageNo = 1;
+      this.searchData = this.$setSearch('list_clf',this.searchData)
       if (this.versionType.indexOf('重庆') != -1) {
         await this.getListDataFn(true)
       } else {
@@ -517,27 +519,27 @@ export default {
         if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
           item.sfcjdyyw = '是';
         }
-      this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-        if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283')) {
-          //判决
-          await this.createPJYWFn(item)
-        } else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
-          //抵押注销
-          await this.createDYZXYWFn(item)
-        } else if (callback) {
-          callback();
-        } else {
-          if (this.$route.query.ywxlxh) {
-            this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}` + (this.sjly ? ('&sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+        this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
+          if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283')) {
+            //判决
+            await this.createPJYWFn(item)
+          } else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
+            //抵押注销
+            await this.createDYZXYWFn(item)
+          } else if (callback) {
+            callback();
           } else {
-            if (window.baseConfig.versionType.indexOf('重庆') >= 0||window.baseConfig.versionType.indexOf('连云港') >= 0||window.baseConfig.versionType.indexOf('延安') >= 0) {
-              this.createGRMM(item)
-              return false
+            if (this.$route.query.ywxlxh) {
+              this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}` + (this.sjly ? ('&sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
+            } else {
+              if (window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0 || window.baseConfig.versionType.indexOf('延安') >= 0) {
+                this.createGRMM(item)
+                return false
+              }
+              this.$bit.router.push('/applyzy_clf' + (this.sjly ? ('?sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             }
-            this.$bit.router.push('/applyzy_clf' + (this.sjly ? ('?sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
           }
-        }
-      })
+        })
       } else {
         await this.$confirm(`${item.infoCompleteTips}`, [{ text: '知道了' }]);
       }
@@ -799,9 +801,9 @@ export default {
             if (this.$bit.isJDFn(indexModulesData, this.ywdy.hddy) == '是') {
               indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'jd');
             }
-						if (this.$bit.isYDFn(indexModulesData, this.ywdy.hddy) == '是') {
-						  indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
-						}
+            if (this.$bit.isYDFn(indexModulesData, this.ywdy.hddy) == '是') {
+              indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
+            }
           } else {
             //添加代理人
             if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
@@ -854,12 +856,12 @@ export default {
     //个人发起直接生成业务
     async createGRMM(item) {
       //校验房屋是否有查封抵押 或者不在申请人名下
-      let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
-      if(!validate.isPass){
-				this.$loading.hide()
-				this.$message.error(validate.mesg)
-          return false
-			}
+      let validate = await this.$bit.cqvalidateHouse(1, item.bdcqzh, '')
+      if (!validate.isPass) {
+        this.$loading.hide()
+        this.$message.error(validate.mesg)
+        return false
+      }
       await this.$loading.show()
       let val = item
       let data = { ywxh: this.ywxh, houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }
