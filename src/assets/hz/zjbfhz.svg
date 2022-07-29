@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="468" height="204" viewBox="0 0 468 204">
+  <defs>
+    <linearGradient id="linear-gradient" x2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ff8563"/>
+      <stop offset="1" stop-color="#fd6aa9"/>
+    </linearGradient>
+    <filter id="矩形_23" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#fe7785"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient-2" x1="1" y1="1" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ff917c"/>
+      <stop offset="1" stop-color="#fd6aa9"/>
+    </linearGradient>
+    <filter id="矩形_24" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-2"/>
+      <feFlood flood-color="#fe7785"/>
+      <feComposite operator="in" in2="blur-2"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient-3" y1="0.5" x2="1" y2="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#89f7fe"/>
+      <stop offset="1" stop-color="#66a6ff"/>
+    </linearGradient>
+    <filter id="矩形_18" x="0" y="0" width="468" height="204" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-3"/>
+      <feFlood flood-color="#76ccfe"/>
+      <feComposite operator="in" in2="blur-3"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <clipPath id="clip-path">
+      <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#矩形_23)">
+        <rect id="矩形_23-2" data-name="矩形 23" width="450" height="186" rx="10" transform="translate(460 -227)" fill="url(#linear-gradient)"/>
+      </g>
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#矩形_24)">
+        <rect id="矩形_24-2" data-name="矩形 24" width="450" height="186" rx="10" fill="url(#linear-gradient-2)"/>
+      </g>
+    </clipPath>
+  </defs>
+  <g id="资金拨付汇总" transform="translate(9 6)">
+    <g transform="matrix(1, 0, 0, 1, -9, -6)" filter="url(#矩形_18)">
+      <rect id="矩形_18-2" data-name="矩形 18" width="450" height="186" rx="10" transform="translate(9 6)" fill="url(#linear-gradient-3)"/>
+    </g>
+    <g id="蒙版组_3" data-name="蒙版组 3" transform="translate(-460 227)" clip-path="url(#clip-path)">
+      <circle id="椭圆_1" data-name="椭圆 1" cx="53.5" cy="53.5" r="53.5" transform="translate(844 -264)" fill="#2c8afd" opacity="0.4"/>
+    </g>
+    <g id="蒙版组_4" data-name="蒙版组 4" transform="translate(0 0)" clip-path="url(#clip-path-2)">
+      <circle id="椭圆_2" data-name="椭圆 2" cx="50" cy="50" r="50" transform="translate(-13 121)" fill="#fff" opacity="0.3"/>
+    </g>
+    <line id="直线_1" data-name="直线 1" x2="344" transform="translate(41.5 49.5)" fill="none" stroke="#f2f2f2" stroke-width="1" opacity="0.5"/>
+    <path id="拨款明细" d="M83.461.6A2.815,2.815,0,0,0,81.646,0H6.158A2.928,2.928,0,0,0,4.3.6a1.777,1.777,0,0,0-.726,1.452v76.5a1.818,1.818,0,0,0,.766,1.452,2.928,2.928,0,0,0,1.855.6H39.95a3.2,3.2,0,1,0,0-6.371H10.835V6.371H76.928V30.244a3.641,3.641,0,0,0,7.259,0V2.057A1.675,1.675,0,0,0,83.461.6Zm-32.22,19.88a2.26,2.26,0,1,0,0-4.516H20.11a2.26,2.26,0,1,0,0,4.516H51.241Zm-32.1,21.574a2.26,2.26,0,1,0,0,4.516h17.3a2.26,2.26,0,1,0,0-4.516h-17.3Zm33.47-10.767a2.306,2.306,0,0,0-2.339-2.3H19.142a2.26,2.26,0,1,0,0,4.516H50.273a2.24,2.24,0,0,0,2.339-2.218ZM70.6,49.761l-4.033,6.976a37.591,37.591,0,0,0-1.976,3.75h-.081c-.726-1.532-2.7-5.081-6.008-10.726H54.709l7.057,11.372H56v2.5h6.775V67.1H56v2.54h6.775v5.041h3.347V69.642h6.533V67.1H66.121V63.633h6.533v-2.5H67.049l7.138-11.372H70.6Zm-6.17-7.984A19.517,19.517,0,1,0,83.945,61.294,19.533,19.533,0,0,0,64.427,41.777Zm0,35.809A16.291,16.291,0,1,1,80.719,61.294,16.3,16.3,0,0,1,64.427,77.586Z" transform="translate(23.412 73.804)" fill="#fff"/>
+  </g>
+</svg>

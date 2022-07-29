@@ -8,8 +8,8 @@
         <img v-if="grInfo.dwinfo.dwlb=='银行'" src='../../assets/hz/银行.svg'>
       </div>
       <div class='user-name'>{{grInfo.grqch}}</div>
-      <div class='unit-name'  @click='showUnit= !showUnit'>{{grInfo.dwinfo.dwqch}}
-        <div class='icon'><v-icon>mdi-chevron-down</v-icon></div>
+      <div class='unit-name'  @click='showUnit= !showUnit'>{{grInfo.dwinfo.dwqch}}<v-icon color='#DCE5EC'>mdi-chevron-down</v-icon>
+     
         <div  class='unit-array' v-if='showUnit'>
            <v-card class="mx-auto" max-width="200" tile>
             <v-list dense rounded>
@@ -31,7 +31,14 @@
         </div>
       </div>
     </div>
-    <v-list  style="padding:8px" dense>
+    <div class='list'>
+      <div v-for='item in headerlist' :key='item.text' :class="{'active':active==item.hddyymxh}" @click='to(item)' class='list-item'>
+          <img v-if="active==item.hddyymxh"  src='../../assets/hz/listactiveicon.svg'> 
+          <img v-else  src='../../assets/hz/listicon.svg'> 
+          <span>{{item.sjywmc}}</span>
+      </div>
+    </div>
+    <!-- <v-list  style="padding:8px" dense>
       <v-list-group v-for="item in list" :key="item.fzmc" no-action prepend-icon="mdi-application-cog">
         <template v-slot:activator>
           <v-list-item-content>
@@ -51,7 +58,7 @@
           </v-list-item-content>
         </v-list-item>
       </v-list-group>
-    </v-list>
+    </v-list> -->
   </div>
 </template>
 
@@ -70,6 +77,16 @@ export default {
     });
     await this.getMenusGroup()
   },
+  watch:{
+    $route(to,from){
+      this.headerlist.forEach(item=>{
+        let dz = '/'+item.hddyymxh
+        if(dz==to.fullPath){
+          this.active = item.hddyymxh
+        }
+      })
+    },
+  },
   data() {
     return {
       list: [],
@@ -78,6 +95,12 @@ export default {
       DwItems:[],
       showUnit:false,
       selectedItem:null,
+      listArr:[{text:'首页',route:'hzindex'},
+               {text:'监管协议',route:'hzindex'},
+               {text:'预售资金收款',route:'hzindex'}
+              ],
+      active:'hzindex',
+      headerlist:[],
     };
   },
   methods:{
@@ -133,6 +156,7 @@ export default {
     },
     //获取单位菜单
     getMenusGroup(){
+       this.headerlist = []
       return new Promise(resolove=>{
         this.$http.post("/qx/getGrantMenusGrouped", {}).then((res) => {
           this.list = res;
@@ -145,9 +169,13 @@ export default {
                 sunItem.hddyymxh = sunItem.hddyymxh.replace("~ywxh~",sunItem.ywdyxh)
               }
               sunItem.href='#/' +sunItem.hddyymxh
-              
             })
           })
+          this.list.forEach(item=>{
+            this.headerlist = [...item.children,...this.headerlist]
+          })
+          let hanzhong = [{sjywmc:'首页',hddyymxh:'hzindex'},{sjywmc:'表格样式',hddyymxh:'hztable'},{sjywmc:'表单样式',hddyymxh:'hzdetail'}]
+          this.headerlist = [...hanzhong,... this.headerlist]
           resolove()
         })
       })
@@ -177,12 +205,20 @@ export default {
         }
       ]);
     },
+    to(item){
+      this.$router.push(item.hddyymxh)
+    }
     
   }
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
+.daohang{
+  background: #252e4f;
+  height: 100%;
+  width: 100%;
+}
 /* .daohang{
   height: 100%;
   width: 100%;
@@ -190,18 +226,18 @@ export default {
 } */
 .user{
   width: 100%;
-  height: 140px;
   box-sizing: border-box;
-
-  padding-left: 20px;
-  padding-right: 20px;
-  padding-bottom: 30px;
   padding-top: 30px;
+  
 }
 .user-img{
-   width: 58px;
+   width: 100%;
+   height: 84px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
    img{
-    width: 100%;
+    width: 84px;
    }
 }
 ::v-deep .v-list-item{
@@ -209,19 +245,21 @@ export default {
 }
 .user-name{
   margin-left: 4px;
-  font-size: 14px;
-  height: 24px;
-  margin-top: -4px;
-  color: #0D47A1;
+  font-size: 16px;
+  height: 35px;
+  line-height: 35px;
+  text-align: center;
+  font-weight: 400;
+  color: #DCE5EC;
 }
 .unit-name{
   margin-left: 4px;
   font-size: 14px;
-  
-  margin-top: -4px;
-  color: rgba(0, 0, 0, 0.87);
+  text-align: center;
   cursor: pointer;
   position: relative;
+  font-weight: 400;
+  color: #DCE5EC;
   
 }
 .icon{
@@ -255,5 +293,35 @@ export default {
   line-height: 30px;
   border-top:1px solid rgba(0,0,0,.15);
   text-align: center;
+}
+.list{
+  padding-left: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 35px;
+  .list-item{
+    width: 250px;
+    height: 40px;
+    font-size: 16px;
+    font-weight: 300;
+    color: #F6F7F9;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    cursor: pointer;
+    img{
+      width: 20px;
+      height: 20px;
+      margin-right: 19px;
+    }
+  }
+  .list-item:hover{
+    background:  #36426f;
+  }
+  .active{
+    background: #F0F0F0 !important;
+    border-radius: 10px 0px 0px 10px !important;
+    color: #21333F !important;
+  }
 }
 </style>

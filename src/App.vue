@@ -225,13 +225,16 @@
     </v-app>
     <!-- 汉中需要全新的布局 -->
 
-    <v-app v-if='isHanZhong' id="inspire">
+    <v-app  v-if='isHanZhong' id="inspire">
       <template v-if="appShow">
-        <v-navigation-drawer  v-if="$store.state.tabload.tabload.show"  app>
+        <v-system-bar  v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#252e4f' app>
+          <hzheader></hzheader>
+        </v-system-bar>
+        <v-navigation-drawer style='background:#252e4f'  v-if="$store.state.tabload.tabload.show"  app>
           <left_list></left_list>
         </v-navigation-drawer>
         
-        <v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
+        <v-content v-if="routerShow" style="width: 100%;height:100%"   :style="{'opacity':hiddenLoad?'0 !important':'1'}">
           <keep-alive>
             <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
           </keep-alive>
@@ -302,11 +305,13 @@ import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
 import left_list from '@/components/left_list/left_list.vue';
+import hzheader from '@/components/hanzhong/hzheader.vue';
 export default {
   name: 'App',
   components: {
     externalDevices,
-    left_list
+    left_list,
+    hzheader
     //suxiaodengtab
   },
   data() {
@@ -1169,6 +1174,11 @@ export default {
 };
 </script>
 <style lang="scss">
+.v-navigation-drawer__border{
+ 
+      width: 0px !important;
+   
+}
 @import url("./common/common.css");
 @import url("./common/ctt_dwgr.css");
 .suxiaodeng {
@@ -1387,4 +1397,9 @@ export default {
     padding: 0 0 17px 0;
   }
 }
+
+
+
+
+
 </style>
