@@ -546,7 +546,7 @@ export default {
 					//20220728 铜陵需求 开发企业发起 不需要双方同意 直接提交
 					if (this.modulesData.hd.jfjfz && this.modulesData.hd.jfjfz == '是') {
 						if (this.confirmData.isFQR == '是') {
-							if(this.grInfo.dwinfo.dwlb==='开发企业'){
+							if(this.grInfo.dwinfo.dwlb==='开发企业'&&this.versionType.indexOf('铜陵')!=-1){
 								this.btnType = {
 									tip: `请确认以上信息,如实无误!`,
 									btns: [
