@@ -447,6 +447,9 @@ export default {
 							indexModulesData.businessinfo.wqxtywzt = validateArr[0].ywxl?validateArr[0].ywxl:'';
 							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 							indexModulesData = await this.$bit.modulesDataFn(indexModulesData);
+							if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+								indexModulesData.hd.sfcjdyyw = '是';
+							}
 							//获取联系信息
 							await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 								indexModulesData = resModulesData;

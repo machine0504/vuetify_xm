@@ -1040,7 +1040,7 @@ export default {
 						return false;
 					}
 				}else{
-					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.confirm.isValidatecode&&this.isLoginQlFn(ql)){
+					if(this.confirm.isValidatecode&&this.isLoginQlFn(ql)){
 						return true;
 					}else{
 						return false;
@@ -1053,7 +1053,6 @@ export default {
 		//当前登录人是否是jd权利人
 		isLoginQlFn(ql){
 			let returnBoolean = false;
-			console.log(753753753,ql,this.grInfo)
 			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 				if(ql.grqch == this.grInfo.grqch&&ql.zjhm==this.grInfo.zjhm){
 					returnBoolean = true;
