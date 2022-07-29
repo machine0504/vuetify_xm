@@ -5,7 +5,7 @@
         <div class="search-div">
           <div class="r">
             <template>
-              <bit-input class="search-input" v-model="searchData" auto-grow placeholder="请输入..." clearable></bit-input>
+              <bit-input class="search-input" v-model="searchData.query" auto-grow placeholder="请输入..." clearable></bit-input>
             </template>
             <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -27,7 +27,7 @@
     </bit-title>
     <!-- 单选处理模式 -->
     <div v-if="ywxh!=80050||zt==1" ref='scroll' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
-      <v-card  :class='{isactive:index+1==pageInfoIndex}' class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
+      <v-card :class='{isactive:index+1==pageInfoIndex}' class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
         <v-card-text class="py-0">
           <v-row>
             <v-col cols="12" sm="12" md="6" lg="4">
@@ -83,7 +83,7 @@
             <v-col v-if="(item.llywmc.indexOf('存量房资金监管') < 0&&item.llywmc.indexOf('限制') > -11&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1)" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="幢坐落" v-model="item.zzl" disabled></bit-input>
             </v-col>
-            
+
             <!-- //这里添加存量房资金监管展示 -->
             <v-col v-if="isChongQing&&(item.sjywmc=='存量房资金监管')" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
@@ -102,12 +102,12 @@
             <v-col v-if="(item.sjywmc=='测绘成果备案新建')" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="坐落" v-model="item.zzl" disabled></bit-input>
             </v-col>
- 
+
             <!-- 添加北海预售许可新建的展示 -->
             <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="预售许可证号" v-model="item.jyywzmzshm" disabled></bit-input>
             </v-col>
-             <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="发证日期" v-model="item.qlqsrq2" disabled></bit-input>
             </v-col>
           </v-row>
@@ -125,37 +125,26 @@
       </v-card>
     </div>
     <!-- 多选处理模式 -->
-    <div v-else ref='scroll'  class='table-div' >
-      <v-data-table
-				class="bit-table-2"
-				ref="bitTable2Ref"
-				:headers="headers"
-				:items="listcomputed"
-				hide-default-footer
-				fixed-header
-				disable-pagination
-        show-select
-        item-key="ywbh"
-        :height="resultRefH-1"
-        v-tablePullLoading:[listLoad]="pullLoadingFn"
-				disable-filtering
-				disable-sort
-        v-model="selected"
-				>
-          <template v-slot:item.btns="{ item}">
-            <v-btn v-if="selected.length<=1" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
-            <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">批量复核</v-btn>
-            <!-- 显示进出账流水 -->
-            <v-btn v-if="(ywxh==80050||ywxh==18658)" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
-            <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goDetailFn(item)">详细</v-btn>
-            <!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
-            <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goYwrz(item)">进度</v-btn>
-				  </template>
+    <div v-else ref='scroll' class='table-div'>
+      <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listcomputed" hide-default-footer fixed-header disable-pagination show-select item-key="ywbh" :height="resultRefH-1" v-tablePullLoading:[listLoad]="pullLoadingFn" disable-filtering disable-sort v-model="selected">
+        <template v-slot:item.btns="{ item}">
+          <v-btn v-if="selected.length<=1" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
+          <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">批量复核</v-btn>
+          <!-- 显示进出账流水 -->
+          <v-btn v-if="(ywxh==80050||ywxh==18658)" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
+          <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goDetailFn(item)">详细</v-btn>
+          <!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
+          <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goYwrz(item)">进度</v-btn>
+        </template>
 
-				<!-- 未获取到或匹配到数据 -->
-				<template v-slot:no-data><bit-empty tip=""></bit-empty></template>
-				<template v-slot:no-results><bit-empty tip=""></bit-empty></template>
-        </v-data-table>
+        <!-- 未获取到或匹配到数据 -->
+        <template v-slot:no-data>
+          <bit-empty tip=""></bit-empty>
+        </template>
+        <template v-slot:no-results>
+          <bit-empty tip=""></bit-empty>
+        </template>
+      </v-data-table>
     </div>
     <v-bottom-navigation v-model="zt" @change="searchFn()" fixed color="blue lighten-1">
       <v-btn>
@@ -229,30 +218,18 @@
       <v-card v-if="dialog1">
         <v-card-title class="headline">
           填写原因
-          <v-btn
-            icon
-            color="red"
-            absolute
-            :right="true"
-            @click="dialog1 = !dialog1"
-          >
+          <v-btn icon color="red" absolute :right="true" @click="dialog1 = !dialog1">
             <v-icon>mdi-close</v-icon>
           </v-btn>
         </v-card-title>
         <v-card-text>
           <v-form ref="form" v-model="valid">
-            <text-area-auto-complete
-              :rules="validateRules.NOEmpty"
-              label="请填写解除限制原因"
-              v-model="js_yijian"
-            />
+            <text-area-auto-complete :rules="validateRules.NOEmpty" label="请填写解除限制原因" v-model="js_yijian" />
           </v-form>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="red lighten-4" @click="dialog1 = false" rounded
-            >取消</v-btn
-          >
+          <v-btn color="red lighten-4" @click="dialog1 = false" rounded>取消</v-btn>
           <v-btn color="blue lighten-4" rounded @click="js_limit_fn">
             确认
           </v-btn>
@@ -310,9 +287,9 @@ export default {
             item.sbjg = parseInt(item.sbjg)
           }
 
-          if( item.qlqsrq){
-            item.qlqsrq2 = this.$bit.bitDateFormat(item.qlqsrq) 
-            item.qlqsrq2 = item.qlqsrq2.substring(0,10)
+          if (item.qlqsrq) {
+            item.qlqsrq2 = this.$bit.bitDateFormat(item.qlqsrq)
+            item.qlqsrq2 = item.qlqsrq2.substring(0, 10)
           }
 
         } catch (e) {
@@ -323,10 +300,10 @@ export default {
       return this.yewuItems
     }
   },
-  watch:{
-    selected:function(){
+  watch: {
+    selected: function () {
       this.ywbhlist = []
-      this.selected.forEach(item=>{
+      this.selected.forEach(item => {
         this.ywbhlist.push(item.ywbh)
       })
       console.log(this.ywbhlist)
@@ -344,7 +321,7 @@ export default {
     zt: 0,
 
     yewuItems: [],
-    searchData: "",
+    searchData: {},
     dialog: false,
     click_item: {}, //选中某行进行处理
     yjnr: "", //意见内容
@@ -423,7 +400,7 @@ export default {
         keyWord: '5714_重庆市中心城区商品住房销售价格自律会商确认表,5714_时间盖章'
       },
     ],
-    
+
     //进度流程
     jindu: [
       { name: '项目管理', ywxh: 21316, jindu: '一审' },
@@ -456,44 +433,45 @@ export default {
     jyzjlsarr: [],
 
     timeout: null,
-    dialog1:false,
-    js_yijian:'',
-    js_ywbh:'',
-    
+    dialog1: false,
+    js_yijian: '',
+    js_ywbh: '',
+
     //多选审核修改
-    headers:[],
-    resultRefH:0,
-    selected:[],
-    ywbhlist:[],
+    headers: [],
+    resultRefH: 0,
+    selected: [],
+    ywbhlist: [],
   }),
   created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
     this.ywxh = this.$route.query.ywxh;
-   
+
   },
-  mounted(){
+  mounted() {
+    this.searchData = this.$getSearch('yewuliucheng')
     this.searchFn()
-    
+
   },
 
   methods: {
     //解除限制
-    js_dialog(item){
-      this.dialog1=true;
-      this.js_ywbh=item.ywbh
+    js_dialog(item) {
+      this.dialog1 = true;
+      this.js_ywbh = item.ywbh
     },
-    js_limit_fn(){
+    js_limit_fn() {
       this.$http.get(
-          `/limit/unrestricted?ywbh=${this.js_ywbh}&reason=${this.js_yijian}`
-        )
+        `/limit/unrestricted?ywbh=${this.js_ywbh}&reason=${this.js_yijian}`
+      )
         .then((res) => {
-          this.dialog1=false
+          this.dialog1 = false
           console.log(res)
-          if(res){
-            this.$api.submitData({ hdxh: '800390', ywbh: res[0].ywbh, yijian: '同意' }).then(res1=>{
-              this.$confirm('提交成功!',[{
-                text:'知道了',
-                onPress:()=>{
+          if (res) {
+            this.$api.submitData({ hdxh: '800390', ywbh: res[0].ywbh, yijian: '同意' }).then(res1 => {
+              this.$confirm('提交成功!', [{
+                text: '知道了',
+                onPress: () => {
                   this.$router.push('/index')
                 }
               }])
@@ -550,7 +528,8 @@ export default {
         pageSize: 20,
 
       }
-      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
+      this.$setSearch('yewuliucheng', this.searchData)
+      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
         this.$loading.hide()
         this.yewuItems = []
         this.yewuItems = res.rows
@@ -572,7 +551,7 @@ export default {
       if (!this.listLoad) {
         this.listLoad = true
         this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1
-        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
+        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
           this.$loading.hide()
           this.listLoad = false
           this.pagetotel = res.total
@@ -595,14 +574,14 @@ export default {
       let content = this.$refs.content.offsetHeight
       this.$refs.scroll.style.height = `${content - 125}px`
       this.resultRefH = this.$refs.scroll.offsetHeight
-      if(this.ywxh=='80050'){
+      if (this.ywxh == '80050') {
         this.headers = [
           { text: '业务名称 ', align: 'center', value: 'sjywmc' },
           { text: '业务编号', align: 'center', value: 'ywbh' },
           { text: '房屋坐落', align: 'center', value: 'zl' },
-          { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+          { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
         ]
-        
+
       }
       this.$loading.show()
       this.showLIstMore = false
@@ -610,7 +589,7 @@ export default {
         currPageNo: 1,
         pageSize: 20,
       }
-      this.searchData = ''
+      // this.searchData = ''
       let esobj = {
         currPageNo: 1,
         pageSize: 20,
@@ -640,7 +619,7 @@ export default {
           this.$message.error('请填写预售许可证号！')
         } else {
           this.$loading.show()
-          this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr}).then(res => {
+          this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
             this.$loading.show()
             this.dialog = false
             //这里等待0.5秒  让后台流程代码走完再刷新列表
@@ -657,16 +636,16 @@ export default {
     //提交  
     async tijiao(item) {
       //添加特殊提交步骤
-      if(this.ywxh=='80050'&&this.selected.length>1){
+      if (this.ywxh == '80050' && this.selected.length > 1) {
         if (this.yjnr == '' || this.yjnr == null) {
           this.$message.error('意见内容不能为空')
           return false
         }
         let ywbh = []
-        this.selected.forEach(item=>{
-          ywbh.push({ywbh:item.ywbh,hdxh: this.ywxh,yijian:this.yjnr})
+        this.selected.forEach(item => {
+          ywbh.push({ ywbh: item.ywbh, hdxh: this.ywxh, yijian: this.yjnr })
         })
-        this.$http.post('/v2/business/batch/submit',{submitRequests:ywbh}).then(res=>{
+        this.$http.post('/v2/business/batch/submit', { submitRequests: ywbh }).then(res => {
           this.$loading.show()
           this.dialog = false
           //这里等待0.5秒  让后台流程代码走完再刷新列表
@@ -687,12 +666,12 @@ export default {
           } else {
             this.$message.error("请先阅读预售规定并勾选!");
           }
-        }else if(this.versionType.indexOf('北海') != -1){
-          this.$http.post("/saveYsxkzh",{ywbh:item.ywbh,qlqsrq: this.fzrq}).then(async res => {
-              this.submitYsxk(item);
-            }).catch(async error => {
-              await this.$loading.hide();
-            }); 
+        } else if (this.versionType.indexOf('北海') != -1) {
+          this.$http.post("/saveYsxkzh", { ywbh: item.ywbh, qlqsrq: this.fzrq }).then(async res => {
+            this.submitYsxk(item);
+          }).catch(async error => {
+            await this.$loading.hide();
+          });
         } else {
           this.submitYsxk(item);
         }
@@ -918,9 +897,9 @@ export default {
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
-        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh,ywxh: item.hddyxh,zt:this.zt })
+        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh, zt: this.zt })
       } else if (item.llywmc.indexOf('从业主体管理解除限制') != -1) {
-        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh,ywxh: item.hddyxh,zt:this.zt })
+        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh, zt: this.zt })
       }
       else {
         if (item.llywmc.indexOf('资金监管节点核定') != -1) {
@@ -1043,12 +1022,10 @@ export default {
 
 <style lang="scss" scoped>
 .yewu-box {
-  
-  height:calc(100% - 60px);
+  height: calc(100% - 60px);
   overflow: hidden;
   width: 100%;
   box-sizing: border-box;
-  
 }
 .table-div {
   width: 100%;

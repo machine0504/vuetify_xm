@@ -59,6 +59,14 @@ Vue.prototype.$system = isSystem
 import isapp from './common/isapp'
 Vue.prototype.$app = isapp
 
+//存储查询条件
+import {setSearch} from './common/search'
+Vue.prototype.$setSearch = setSearch
+
+//获取查询条件
+import {getSearch} from './common/search'
+Vue.prototype.$getSearch = getSearch
+
 //引入邢台js桥接
 import Bridge from '../public/jsSDK/ssztopen'
 Vue.prototype.$bridge = Bridge

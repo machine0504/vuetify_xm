@@ -45,6 +45,9 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                         if(sunItem.sjywmc.indexOf('存量房转移（买卖）') != -1||sunItem.sjywmc.indexOf('存量房买卖抵(买卖)') != -1){
                                             sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf_fb');
                                         }
+                                        else if(sunItem.sjywmc.indexOf('存量房买卖更内容') != -1){
+
+                                        }
                                         else{
                                             sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_clf');
                                         }

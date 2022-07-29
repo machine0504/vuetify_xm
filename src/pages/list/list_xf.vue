@@ -210,6 +210,7 @@ export default {
 	created() {},
 	watch: {},
 	async mounted() {
+    this.searchData = this.$getSearch('list_xf')
 		this.isLoad = true;
 		let size = Math.ceil(window.innerHeight/50)+2;
 		console.log('pagesize',size)
@@ -446,6 +447,7 @@ export default {
 				} 
 			}
 			await this.$loading.show()
+      this.searchData = this.$setSearch('list_xf',this.searchData)
 			this.pageData.currPageNo = 1;
 			this.selected = [];
 			await this.getListDataFn()

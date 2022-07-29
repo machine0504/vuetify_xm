@@ -311,21 +311,40 @@
 			//存量房买卖业务申请
             async clfmmShenQing(item){
                 this.$loading.show()
-                //校验业务是否进行过买卖业务
+                
                 let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
                 if(!issubmit){
                 	this.$loading.hide()
                 	this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
                 	return false
                 }
+
                 let validate = await this.$bit.cqvalidateHouse(2,'',item.ywbh)
                 if(!validate.isPass){
                     this.$loading.hide()
                     this.$message.error(validate.mesg)
                     return false
                 }
+
+                //校验业务是否进行过买卖业务
+                let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
+                if(!cf.isPass){
+                    this.$loading.hide()
+                    this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${cf.mesg}`)
+                    return false
+                }
+               
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+                
+                 //是否在卖方名下
+                let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.yd_gr[0].grqch,zjhm:infoObj.yd_gr[0].zjhm,hdjdydm:infoObj.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
+                let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                if(!mfmx.isPass){
+                    this.$message.error(mfmx.mesg)
+                    this.$loading.hide()
+                    return false
+                }
                 let validateObj = {
                     hdjdydm:'',
                     grqch:"",
@@ -402,14 +421,33 @@
                     this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
                     return false
                 }
+                //查询是否有有抵押或者查封
                 let validate = await this.$bit.cqvalidateHouse(2,'',item.ywbh)
                 if(!validate.isPass){
                     this.$loading.hide()
                     this.$message.error(validate.mesg)
                     return false
                 }
+                //校验业务是否进行过买卖业务
+                let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
+                if(!cf.isPass){
+                    this.$loading.hide()
+                    this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${cf.mesg}`)
+                    return false
+                }
+
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+
+                //校验是否在卖方名下
+                let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.yd_gr[0].grqch,zjhm:infoObj.yd_gr[0].zjhm,hdjdydm:infoObj.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
+                let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                if(!mfmx.isPass){
+                    this.$message.error(mfmx.mesg)
+                    this.$loading.hide()
+                    return false
+                }
+
                 let validateObj = {
                     hdjdydm:'',
                     grqch:"",
@@ -480,10 +518,13 @@
                 
                 if(res.haveMortgage!=true&&validate.isPass){
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
-                     //查询是否还在卖方明细
-                    let obj = {validateSeller:{grqch:maimai.yd_gr[0].grqch,zjhm:maimai.yd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
+                    //查询是否还在卖方名下
+                    let obj = {ywbh:item.ywbh,validateSeller:{grqch:maimai.yd_gr[0].grqch,zjhm:maimai.yd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
                     let mfmx = await this.$http.post('/validate/validate/house/change',obj)
-                    return false
+                    if(!mfmx.isPass){
+                        this.$message.error(mfmx.mesg)
+                        return false
+                    }
                     let data = {}
                     data.hd = {}
                     data.ssywbh = item.ywbh
@@ -536,6 +577,16 @@
                     data.ywxh ='16316'
                     
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                    //添加校验 解除-发起时->房源核验卖方名下或回备库数据校验非买方名下可发起
+                    let obj = {ywbh:item.ywbh,
+                               validateSeller:{grqch:maimai.yd_gr[0].grqch,zjhm:maimai.yd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm},
+                               validateBuyer:{grqch:maimai.jd_gr[0].grqch,zjhm:maimai.jd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm}}
+                    let mfhbmx = await this.$http.post('/validate/validate/house/change',obj)
+                    if(!mfhbmx.isPass){
+                        this.$message.error(mfhbmx.mesg)
+                        return false
+                    }
+
                     let zjjgywbh =  ''
                     if(maimai.zjjg&&maimai.zjjg.zjjgywbh){
                         zjjgywbh = maimai.zjjg.zjjgywbh
