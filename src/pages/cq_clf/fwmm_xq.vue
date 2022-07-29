@@ -7,11 +7,11 @@
                 <bit-title :title="titleStr">
                 </bit-title>
                 <clf_jd_xx ref='jd_xx' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></clf_jd_xx>
-                <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('重庆')<0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
+                <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('重庆')<0&&versionType.indexOf('延安')<0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
             </div>
             <!-- //录入买卖合同 -->
             <div class='page-content-box' v-show="status=='2'">
-                <bit-title :title="'录入买卖合同信息(当前步骤:2/总步骤:5)'">
+                <bit-title :title="`录入买卖合同信息(当前步骤:2/总步骤:${stepCount})`">
                 </bit-title>
                 <template v-if="htwh.length>0&&htwh[0].lj.indexOf('editContractCol') != -1">
                     <htcol :isComponent="true" :urlStr="htwh[0].lj" ref="htwh"></htcol>
@@ -25,14 +25,14 @@
             </div>
             <!-- //录入资金监管对应信息 -->
             <div v-show="status=='3'">
-                <bit-title :title="'录入资金监管信息(当前步骤:3/总步骤:5)'">
+                <bit-title :title="`录入资金监管信息(当前步骤:3/总步骤:${stepCount})`">
                 </bit-title>
                  <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
-                <bit-title v-if='this.QianZiZhuangTai&&this.QianZiZhuangTai.status'  :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'"></bit-title>
-                <bit-title v-else :title="'上传相关资料(当前步骤:4/总步骤:5)'"></bit-title>
+                <bit-title v-if='this.QianZiZhuangTai&&this.QianZiZhuangTai.status'  :title="`买卖双方电子签名(当前步骤:${stepCount - 1}/总步骤:${stepCount})`"></bit-title>
+                <bit-title v-else :title="`上传相关资料(当前步骤:${stepCount - 1}/总步骤:${stepCount})`"></bit-title>
 				<template v-if="ywdy.hddy.llywmc.indexOf('存量房转移') != -1&&versionType.indexOf('连云港')!=-1">
 					<div class="pa-2 paddingbox">
 						<span>资料下载：</span>
@@ -122,14 +122,14 @@
                     </template>
                 </template>
 
-                <v-tab href="#tab_zjjg" key="tab_zjjg">
+                <v-tab v-if="versionType.indexOf('延安')<0" href="#tab_zjjg" key="tab_zjjg">
                     <span>资金监管</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
                     <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
                 </v-tab-item>
                 
-                <v-tab v-if="versionType.indexOf('重庆')<0" href="#tab_gh" key="tab_gh">
+                <v-tab v-if="versionType.indexOf('重庆')<0&&versionType.indexOf('延安')<0" href="#tab_gh" key="tab_gh">
                     <span>水 电 气 有线电视</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_gh" key="tab_gh">
@@ -196,12 +196,17 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-        console.log(this.isEdit)
+        if(this.versionType.indexOf('延安')>=0){
+            this.stepCount = 4
+        }
         if(this.versionType.indexOf('重庆')>=0){
-            this.titleStr = '录入买方信息(当前步骤:1/总步骤:5)'
+            this.titleStr = `录入买方信息(当前步骤:1/总步骤:${this.stepCount})`
 		}else{
-            this.titleStr = '录入相关信息(当前步骤:1/总步骤:5)'
+            this.titleStr = `录入相关信息(当前步骤:1/总步骤:${this.stepCount})`
 		}
+
+        
+
         //不等于首活动
         if(this.ywdy.hddy.hdmc!='申请'){
             this.isEdit = false
@@ -343,6 +348,8 @@ export default {
             //人脸识别失败的模式
             faceStatus:true,
             isFqr:false,
+
+            stepCount:5,
         }
     },
     methods:{
@@ -642,7 +649,7 @@ export default {
                                     validateObj.bdcqzh = this.modulesData.yd_ql.syq[0].djywzmzshm
                                     //添加房源校验
                                     if(window.baseConfig.versionType.indexOf('重庆')>=0){
-                                        
+
                                         let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
                                         if(!houseIsAccept.validate){
                                             this.$message.error(houseIsAccept.result)
@@ -1337,6 +1344,8 @@ export default {
                         }
                     })
                     resolve(fujianvalidate)
+                }else if(window.baseConfig.versionType.indexOf('延安')>=0){ 
+                    resolve(true)
                 }else{
                     let  fujianvalidate = true
                     this.fileList.forEach(item=>{
@@ -1353,13 +1362,21 @@ export default {
         statusChange(str){
             return new Promise((resolove)=>{
                 if(str=='add'){
-                    this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)+1}).then(res=>{
+                    let status = parseInt(this.status)+1
+                    if((this.status==2||this.status=='2')&&this.versionType.indexOf('延安')>=0){
+                        status = parseInt(this.status)+2
+                    }
+                    this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
                         resolove()
                     })
                 }else{
-                     this.status = parseInt(this.status)-1
-                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)}).then(res=>{
+                    let status = parseInt(this.status) - 1
+                    if((this.status==4||this.status=='4')&&this.versionType.indexOf('延安')>=0){
+                        status = parseInt(this.status) - 2
+                    }
+                    this.status = status
+                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
                         resolove()
                     })

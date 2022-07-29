@@ -140,7 +140,7 @@
 														auto-grow 
 														:label="'法定代理人证件号码'"  
 														v-model="item.zjhm"
-														:rules="canEdit(gr)?formRules.NOEmpty:[]"
+														:rules="canEdit(gr)?formRules.IDRules:[]"
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
