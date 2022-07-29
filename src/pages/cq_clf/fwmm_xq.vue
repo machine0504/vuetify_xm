@@ -7,7 +7,7 @@
                 <bit-title :title="titleStr">
                 </bit-title>
                 <clf_jd_xx ref='jd_xx' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></clf_jd_xx>
-                <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('连云港')>=0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
+                <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('重庆')<0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
             </div>
             <!-- //录入买卖合同 -->
             <div class='page-content-box' v-show="status=='2'">
@@ -129,7 +129,7 @@
                     <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
                 </v-tab-item>
                 
-                <v-tab v-if="versionType.indexOf('连云港')>=0" href="#tab_gh" key="tab_gh">
+                <v-tab v-if="versionType.indexOf('重庆')<0" href="#tab_gh" key="tab_gh">
                     <span>水 电 气 有线电视</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_gh" key="tab_gh">
@@ -1164,7 +1164,7 @@ export default {
                 }
             }else{
                 //再判断是否使用了资金监管 连云港无法生成监管子账号直接走不生成资金监管业务的方案
-                if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.versionType.indexOf('连云港')<0){
+                if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.versionType.indexOf('重庆')>=0){
                     this.$confirm(this.needscan?'开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？':'下一步将生成监管子账号,生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
                         {text:'取消',onPress:()=>{}},
                         {
@@ -1240,7 +1240,7 @@ export default {
                         this.status = 5
                         this.$loading.show()
                         this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:parseInt(this.status)})
-                        if(this.versionType.indexOf('连云港')>=0){
+                        if(this.versionType.indexOf('连云港')>=0||this.versionType.indexOf('延安')>=0){
                             let shareConfig={
                                 config1: `邀请买卖双方确认信息:`,
                                 config2: '有待确认的信息',

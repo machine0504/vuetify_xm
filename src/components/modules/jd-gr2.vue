@@ -219,14 +219,14 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
 													<bit-select
-														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit())"
-														:required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit()"
+														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))"
+														:required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)"
 														noDefault
 														auto-grow 
 														label="是否持证" 
 														v-model="gr.sfcz" 
 														:items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" 
-														:rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit())?formRules.NOEmpty:[]"
+														:rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]"
 														itemValue="dicKey" 
 														itemText="dicValue"
 													></bit-select>
@@ -234,15 +234,15 @@
 												<!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 													<bit-radio
-														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit())"
-														:required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit()"
+														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit(gr))"
+														:required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr)"
 														auto-grow 
 														label="家庭住房套数" 
 														v-model="gr.jtzfts" 
 														:items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" 
 														itemValue="dicKey" 
 														itemText="dicValue"
-														:rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit())?formRules.NOEmpty:[]"
+														:rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr))?formRules.NOEmpty:[]"
 														hint="不含本次交易房屋"
 													></bit-radio>
 												</v-col>
@@ -1356,21 +1356,7 @@ export default {
 			}
 			
 		},
-		//当前权利是否是登录人
-		isLoginQlFn(gr){
-			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			let returnBoolean = false;
-			if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-				if(gr.grqch == grInfo.grqch&&gr.zjhm==grInfo.zjhm){
-					returnBoolean = true;
-				}
-			}else{
-				if(gr.grqch == grInfo.grqch){
-					returnBoolean = true;
-				}
-			}
-			return returnBoolean;
-		},
+		
 		//家庭成员 是否可修改
 		//交房及办证  未提交前 发起人可修改
 		jtcyCanEdit(){
@@ -1398,7 +1384,7 @@ export default {
 		},
 		//是否持证 是否可修改
 		//交房及办证  未提交前 发起人可修改
-		sfczCanEdit(){
+		sfczCanEdit(gr){
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
@@ -1411,7 +1397,11 @@ export default {
 						return false;
 					}
 				}else{
-					return false;
+					if(this.confirm.isValidatecode&&this.isLoginQlFn(gr)){
+						return true;
+					}else{
+						return false;
+					}
 				}
 			}else{
 				return false;
@@ -1419,7 +1409,7 @@ export default {
 		},
 		//住房套次
 		//交房即发证 发起人可修改
-		zftcCanEdit(){
+		zftcCanEdit(gr){
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
@@ -1432,11 +1422,30 @@ export default {
 						return false;
 					}
 				}else{
-					return false;
+					if(this.confirm.isValidatecode&&this.isLoginQlFn(gr)){
+						return true;
+					}else{
+						return false;
+					}
 				}
 			}else{
 				return false;
 			}
+		},
+		//当前权利是否是登录人
+		isLoginQlFn(gr){
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			let returnBoolean = false;
+			if(grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				if(gr.grqch == grInfo.grqch&&gr.zjhm==grInfo.zjhm){
+					returnBoolean = true;
+				}
+			}else{
+				if(gr.grqch == grInfo.grqch){
+					returnBoolean = true;
+				}
+			}
+			return returnBoolean;
 		},
 	}
 };

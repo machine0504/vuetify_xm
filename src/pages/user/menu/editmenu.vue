@@ -119,9 +119,20 @@ export default {
         })
         .then((res) => {
           console.log(res)
-          if (res.length > 0) {
             this.menuArr = res
-          }
+            if(this.menuArr.length<1){
+              this.$confirm('暂没有添加任何菜单,请前往添加!',[{
+                text:'取消',
+                onPress:()=>{
+                  this.$router.push('/user/menu')
+                }
+              },{
+                text:'添加',
+                onPress:()=>{
+                  this.$router.push(`/user/selectmenu?hdfzxh=${this.$route.query.hdfzxh}`)
+                }
+              }])
+            }
         })
     },
     getImgList() {

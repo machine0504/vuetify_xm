@@ -60,7 +60,7 @@
 					<div class="r">
 						<div class="r-t">
 							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === 0" @click="dyIndexFn('sub')"><v-icon color="#fff">mdi-chevron-double-left</v-icon></v-btn>
-								<span>{{ data.dy[dyIndex].dy }}单元</span>
+								<span>{{ data.dy[dyIndex].dy }}{{data.dy[dyIndex].dy.indexOf('单元')!=-1?'':'单元'}}</span>
 							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length - 1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
 						</div>
 					</div>
@@ -508,8 +508,8 @@ export default {
 			this.zdShowFn(['ghyt']);
 			await this.ztJudgeFn();
 			this.show = true;
-			await this.$loading.hide();
-			let timer = setTimeout(() => {
+			this.tableShow = false;
+			let timer = setTimeout(async () => {
 			  clearTimeout(timer);
 				this.wid = this.width;
 				this.hei = this.height;
@@ -520,6 +520,7 @@ export default {
 				this.lpbHeaders.length = hMaxNo>this.data.dy[this.dyIndex].cHMaxNo?hMaxNo:this.data.dy[this.dyIndex].cHMaxNo;
 				this.colorToolH = this.$refs.colorRef.offsetHeight+this.$refs.toolRef.offsetHeight+this.$refs.titleRef.offsetHeight+50;
 				this.tableShow = true;
+				await this.$loading.hide();
 			}, 0)
 		},
 		//字段显示
@@ -592,18 +593,21 @@ export default {
 		async ztJudgeFn(){
 			await this.$loading.show();
 			let isAllSelected = true;
+			let hasSelected = 0;
 			this.data.dy.forEach(dy=>{
 				dy.c.forEach(c=>{
 					c.h.forEach(h=>{
 						if(h.canSelect===true){
 							if(h.sfyx!='1'){
 								isAllSelected = false;
+							}else if(h.sfyx=='1'){
+								hasSelected++;
 							}
 						}
 					})
 				})
 			})
-			if(isAllSelected){
+			if(isAllSelected&&hasSelected>0){
 				this.isAllSelected  = '1';
 			}else{
 				this.isAllSelected  = false;
