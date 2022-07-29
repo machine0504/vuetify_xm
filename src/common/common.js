@@ -450,21 +450,21 @@ const housesGroupFn = ( data,hddy ) => {
 		}
 		data[ i ].canSelect = returnCanSelectFn( data[ i ],hddy );
 		allCount++;
-		if ( data[ i ].syq ) {
+		if ( data[ i ].syq=='true' ) {
 			syqCount++;
-		}
-		if ( data[ i ].dyq ) {
-			dyqCount++;
-		}
-		if ( data[ i ].yyq ) {
-			yyqCount++;
-		}
-		if ( data[ i ].xzq ) {
-			xzqCount++;
-		}
-		if ( data[ i ].wql ) {
+			if ( data[ i ].dyq=='false' ) {
+				dyqCount++;
+			}
+			if ( data[ i ].yyq=='false' ) {
+				yyqCount++;
+			}
+			if ( data[ i ].xzq=='false' ) {
+				xzqCount++;
+			}
+		}else{
 			wqlCount++;
 		}
+		
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );
@@ -594,9 +594,9 @@ const housesGroupFn = ( data,hddy ) => {
 	}
 	zhData.allCount = allCount;
 	zhData.syqCount = syqCount;
-	zhData.dyqCount = syqCount - dyqCount;
-	zhData.yyqCount = syqCount - yyqCount;
-	zhData.xzqCount = syqCount - xzqCount;
+	zhData.dyqCount = dyqCount;
+	zhData.yyqCount = yyqCount;
+	zhData.xzqCount = xzqCount;
 	zhData.wqlCount = wqlCount;
 	return zhData;
 }
