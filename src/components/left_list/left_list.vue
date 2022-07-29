@@ -10,9 +10,9 @@
       <div class='user-name'>{{grInfo.grqch}}</div>
       <div class='unit-name'  @click='showUnit= !showUnit'>{{grInfo.dwinfo.dwqch}}<v-icon color='#DCE5EC'>mdi-chevron-down</v-icon>
      
-        <div  class='unit-array' v-if='showUnit'>
+        <div color='#F6F7F9' class='unit-array' v-if='showUnit'>
            <v-card class="mx-auto" max-width="200" tile>
-            <v-list dense rounded>
+            <v-list  dense rounded>
               <v-subheader>请选择您的单位!</v-subheader>
               <v-list-item-group v-model="selectedItem" color="primary">
                 <v-list-item v-for="(item, i) in DwItems" :key="i">
@@ -31,14 +31,24 @@
         </div>
       </div>
     </div>
-    <div class='list'>
-      <div v-for='item in headerlist' :key='item.text' :class="{'active':active==item.hddyymxh}" @click='to(item)' class='list-item'>
-          <img v-if="active==item.hddyymxh"  src='../../assets/hz/listactiveicon.svg'> 
+    <div class='list-hz'>
+      <div v-for='item in list' :key='item.text' :class="{'active':active==item.fzmc}" @click='change(item)'  class='list-item-hz'>
+        <div class='item-title'>
+          <img v-if="active==item.fzmc"  src='../../assets/hz/listactiveicon.svg'> 
           <img v-else  src='../../assets/hz/listicon.svg'> 
-          <span>{{item.sjywmc}}</span>
+          <span>{{item.fzmc}}</span>
+        </div>
+        <transition name="plus-icon">
+          <div v-if='active==item.fzmc' class='item-children'>
+            <div class='list-item-dh'  @click='to(dh)' v-for='dh in item.children' :key='dh.sjywmc' :class="{'activeText':activeText==dh.hddyymxh}">
+              <span>{{dh.sjywmc}}</span>
+            </div>
+          </div>
+        </transition>
+        
       </div>
     </div>
-    <!-- <v-list  style="padding:8px" dense>
+    <!-- <v-list class='hz-list'  style="padding:8px" dense>
       <v-list-group v-for="item in list" :key="item.fzmc" no-action prepend-icon="mdi-application-cog">
         <template v-slot:activator>
           <v-list-item-content>
@@ -79,11 +89,15 @@ export default {
   },
   watch:{
     $route(to,from){
-      this.headerlist.forEach(item=>{
-        let dz = '/'+item.hddyymxh
+      this.list.forEach(item=>{
+        item.children.forEach(dh=>{
+        let dz = '/'+dh.hddyymxh
         if(dz==to.fullPath){
-          this.active = item.hddyymxh
+          this.activeText = dh.hddyymxh
+          this.active = item.fzmc
         }
+        })
+        
       })
     },
   },
@@ -99,7 +113,9 @@ export default {
                {text:'监管协议',route:'hzindex'},
                {text:'预售资金收款',route:'hzindex'}
               ],
-      active:'hzindex',
+      active:'样式展示',
+      activeText:'hzindex',
+      changeText:'',
       headerlist:[],
     };
   },
@@ -174,8 +190,25 @@ export default {
           this.list.forEach(item=>{
             this.headerlist = [...item.children,...this.headerlist]
           })
-          let hanzhong = [{sjywmc:'首页',hddyymxh:'hzindex'},{sjywmc:'表格样式',hddyymxh:'hztable'},{sjywmc:'表单样式',hddyymxh:'hzdetail'}]
-          this.headerlist = [...hanzhong,... this.headerlist]
+       
+          this.list = [...[{fzmc:'样式展示',children:[{sjywmc:'首页',hddyymxh:'hzindex'},{sjywmc:'表格样式',hddyymxh:'hztable'},{sjywmc:'表单样式',hddyymxh:'hzdetail'}]}],...this.list]
+          
+          if(this.grInfo.dwinfo.dwlb=='开发企业'){
+            let caidan = [
+              {fzmc:'主体管理',children:[{sjywmc:'监管银行',hddyymxh:'no1'},{sjywmc:'开发企业',hddyymxh:'no2'}]},
+              {fzmc:'客体管理',children:[{sjywmc:'楼盘管理',hddyymxh:'no3'}]},
+              {fzmc:'账户预警',children:[{sjywmc:'开户信息填报',hddyymxh:'no4'}]},
+              {fzmc:'监管协议',children:[{sjywmc:'协议新建',hddyymxh:'no5'},{sjywmc:'协议变更',hddyymxh:'no6'},{sjywmc:'协议注销',hddyymxh:'no7'}]},
+              {fzmc:'预售资金收款',children:[{sjywmc:'资金收款',hddyymxh:'no8'}]},
+              {fzmc:'分项工程',children:[{sjywmc:'分项工程新建',hddyymxh:'no9'},{sjywmc:'分项工程变更',hddyymxh:'no10'}]},
+              {fzmc:'节点核定',children:[{sjywmc:'节点核定新建',hddyymxh:'no11'},{sjywmc:'节点核定变更',hddyymxh:'no12'}]},
+              {fzmc:'预售资金拨付',children:[{sjywmc:'资金拨付新建',hddyymxh:'no13'},{sjywmc:'资金拨付变更',hddyymxh:'no14'}]},
+              {fzmc:'预售资金退款',children:[{sjywmc:'合同退款',hddyymxh:'no15'}]},
+              {fzmc:'统计报表',children:[{sjywmc:'协议下所有楼栋',hddyymxh:'no16'},{sjywmc:'协议资金拨付',hddyymxh:'no17'}]},
+            ]
+            this.list = [...this.list,...caidan]
+          }
+          
           resolove()
         })
       })
@@ -206,7 +239,13 @@ export default {
       ]);
     },
     to(item){
+      if(item.hddyymxh.indexOf('no')>=0){
+        return false
+      }
       this.$router.push(item.hddyymxh)
+    },
+    change(item){
+      this.active = item.fzmc
     }
     
   }
@@ -294,28 +333,32 @@ export default {
   border-top:1px solid rgba(0,0,0,.15);
   text-align: center;
 }
-.list{
+.list-hz{
   padding-left: 10px;
   width: 100%;
   box-sizing: border-box;
   padding-top: 35px;
-  .list-item{
+  user-select: none;
+  .list-item-hz{
     width: 250px;
-    height: 40px;
+    padding-left: 10px;
     font-size: 16px;
     font-weight: 300;
+  
     color: #F6F7F9;
-    display: flex;
-    align-items: center;
-    padding-left: 10px;
     cursor: pointer;
+    .item-title{
+      height: 40px;
+      width: 250px;display: flex;
+      align-items: center;
+    }
     img{
       width: 20px;
       height: 20px;
       margin-right: 19px;
     }
   }
-  .list-item:hover{
+  .list-item-hz:hover{
     background:  #36426f;
   }
   .active{
@@ -323,5 +366,31 @@ export default {
     border-radius: 10px 0px 0px 10px !important;
     color: #21333F !important;
   }
+  .list-item-dh{
+       height: 30px;
+       width: 100%;
+       padding-left: 40px;
+       font-size: 14px;
+       font-weight: 400;
+  }
+   .list-item-dh:hover{
+    color:#50A0FE;
+   }
+  .activeText{
+    color:#50A0FE;
+  }
 }
+.item-children{
+  width: 100%;
+
+}
+.hz-list{
+  width: 100%;
+ 
+}
+ ::v-deep .v-list-group__header{
+    background-color:none !important;
+    color: #F6F7F9 !important;
+  }
+
 </style>
