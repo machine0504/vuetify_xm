@@ -377,14 +377,14 @@ export default {
         return false;
       }
       await this.$loading.show();
-      this.searchData = this.$setSearch('list_qf',this.searchData)
+      this.$setSearch('list_qf',this.searchData)
       this.pageData.currPageNo = 1;
       await this.getListDataFn1();
     },
     //搜索
     async esSearchFn() {
       await this.$loading.show();
-      this.searchData = this.$setSearch('list_qf',this.searchData)
+      this.$setSearch('list_qf',this.searchData)
       this.pageData.currPageNo = 1;
       await this.getListDataFn1();
     },

@@ -447,7 +447,7 @@ export default {
 				} 
 			}
 			await this.$loading.show()
-      this.searchData = this.$setSearch('list_xf',this.searchData)
+      this.$setSearch('list_xf',this.searchData)
 			this.pageData.currPageNo = 1;
 			this.selected = [];
 			await this.getListDataFn()
