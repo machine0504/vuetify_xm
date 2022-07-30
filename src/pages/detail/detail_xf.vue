@@ -216,7 +216,7 @@
 			
 			<!-- ems -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="$bitconfig.showEMS()">
+				<template v-if="$bitconfig.showEMS(ywdy.hddy)">
 					<template>
 						<v-tab :href="`#tab_ems_0`">
 							<span>EMS</span>
