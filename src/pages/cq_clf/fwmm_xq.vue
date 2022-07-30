@@ -623,6 +623,7 @@ export default {
                                         this.$loading.show()
                                         await this.$http.get('/v2/business/delete/fund/'+this.ywbh)
                                     }
+                                    this.getFileList()
                                     this.saveinfo()
                                 }
                             })
