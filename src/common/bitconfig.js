@@ -83,9 +83,13 @@ const showHJ = ()=>{
 	}
 }
 //EMS
-const showEMS = ()=>{
+const showEMS = (hddy)=>{
 	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)&&(window.baseConfig.lb.indexOf('测试')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1)){
-		return true;
+		if(window.baseConfig.versionType.indexOf('延安')!=-1&&hddy&&hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb==='抵押权'){
+			return false;
+		}else{
+			return true;
+		}	
 	}else{
 		return false;
 	}

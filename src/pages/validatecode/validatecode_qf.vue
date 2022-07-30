@@ -186,6 +186,21 @@
 					</template>
 				</template>
 			</template>
+			
+			<!-- 水电气 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="(ywdy.hddy.llywmc.indexOf('存量房')!=-1||(ywdy.hddy.llywmc.indexOf('现房')!=-1&&versionType.indexOf('铜陵')!=-1))&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+					<template>
+						<v-tab :href="`#tab_gh_0`">
+							<span>水电气</span>
+							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_gh_0`">
+							<gh notitle :ref="`tab_gh_0`" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
 						
 			<!-- 上传资料 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
@@ -204,7 +219,7 @@
 			
 			<!-- ems -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="$bitconfig.showEMS()&&modulesData.kdxx.length>0">
+				<template v-if="$bitconfig.showEMS(ywdy.hddy)&&modulesData.kdxx.length>0">
 					<template>
 						<v-tab :href="`#tab_ems_0`">
 							<span>EMS</span>
@@ -782,9 +797,9 @@ export default {
 														else{
 															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	updateContractContentTb(this.ywbh);
+																	await this.$loading.show();
+																	await updateContractContentTb(this.ywbh);
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																		//updateContractContent(this.ywbh);//异步更新合同
 																		await this.$loading.hide();
 																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
 																			await this.$bit.router.replace('/list_history');

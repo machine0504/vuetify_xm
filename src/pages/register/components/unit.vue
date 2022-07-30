@@ -209,7 +209,7 @@ export default {
       timer: "",
       smrz_uuid:"",
       smrz_auth:"",
-      //宝鸡 重庆 不需要注册微信号
+      //宝鸡 重庆 延安 不需要注册微信号
       wx_show:true,
     };
   },
@@ -235,7 +235,7 @@ export default {
 				}).catch(async err => {
           this.$message.error(err);
         });
-        if(window.baseConfig.versionType.indexOf('宝鸡')!==-1||window.baseConfig.versionType.indexOf('重庆')!==-1){
+        if(window.baseConfig.versionType.indexOf('宝鸡')!==-1||window.baseConfig.versionType.indexOf('重庆')!==-1||window.baseConfig.versionType.indexOf('延安')!==-1){
           this.wx_show=false
         }
   },

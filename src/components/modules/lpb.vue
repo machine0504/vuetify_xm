@@ -60,7 +60,7 @@
 					<div class="r">
 						<div class="r-t">
 							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === 0" @click="dyIndexFn('sub')"><v-icon color="#fff">mdi-chevron-double-left</v-icon></v-btn>
-								<span>{{ data.dy[dyIndex].dy }}{{data.dy[dyIndex].dy.indexOf('单元')!=-1?'':'单元'}}</span>
+								<span>{{ data.dy[dyIndex].dy }}{{(data.dy[dyIndex].dy&&data.dy[dyIndex].dy.indexOf('单元')!=-1)?'':'单元'}}</span>
 							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length - 1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
 						</div>
 					</div>
@@ -98,8 +98,11 @@
 										 <span class="xzq" v-if="h.syq=='true'&&h.xzq=='false'"></span>
 										 <span class="fh">{{h.fh}}</span>
 										 <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
-											 <span>{{zd.zdmc}}:{{h[zd.zd]}}</span>
-											 <span class="dw" v-if="zd.dw">{{zd.dw}}</span>
+											 <span class="zd-zd">
+												 <span class="zd-zd-l">{{zd.zdmc}}:</span>
+												 <span class="zd-zd-r">{{h[zd.zd]}}</span>
+												</span>
+											 <span class="dw" v-if="zd.dw"> {{zd.dw}}</span>
 										 </span>
 									 </span>
 								 </td>
@@ -504,6 +507,7 @@ export default {
 	methods: {
 		//初始化
 		async initFn(){
+			console.log(this.data)
 			await this.$loading.show();
 			this.zdShowFn(['ghyt']);
 			await this.ztJudgeFn();

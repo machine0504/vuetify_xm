@@ -209,7 +209,7 @@
 			
 			<!-- 水电气 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+				<template v-if="(ywdy.hddy.llywmc.indexOf('存量房')!=-1||(ywdy.hddy.llywmc.indexOf('现房')!=-1&&versionType.indexOf('铜陵')!=-1))&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 					<template>
 						<v-tab :href="`#tab_gh_0`">
 							<span>水 电 气 有线电视</span>
@@ -239,7 +239,7 @@
 			
 			<!-- ems -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="$bitconfig.showEMS()&&modulesData.kdxx.length>0">
+				<template v-if="$bitconfig.showEMS(ywdy.hddy)&&modulesData.kdxx.length>0">
 					<template>
 						<v-tab :href="`#tab_ems_0`">
 							<span>EMS</span>

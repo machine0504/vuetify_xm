@@ -37,8 +37,12 @@
 			<template v-if="data.yd_f.zhlist&&data.yd_f.zhlist.length>0">
 				<div class="modules-content" v-for="(zh,index) in data.yd_f.zhlist" :key="'index_zh'+index">
 					<template v-if="zh.hlist&&zh.hlist.length>0">
-						<v-card outlined>
-							<v-card-text class="pa-1 pb-3 pt-1"  v-for="(f,index) in zh.hlist" :key="'index_yd_f'+index">
+						<v-card outlined class="pa-1">
+							<v-card outlined  class="pa-1 mb-2" v-for="(f,index) in zh.hlist" :key="'index_yd_f'+index">
+								<div class="del-btn-div" v-if="false">
+									<v-btn title="移除" class="del-btn" depressed text color="error" @click="delFFn(f)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+								</div>
+							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
@@ -173,6 +177,7 @@
 									</template>	
 								</v-row>
 							</v-card-text>
+							</v-card>
 						</v-card>	
 					</template>
 				</div>
@@ -336,7 +341,16 @@ export default {
 		    }
 		  }
 		},
-		
+		//删除房
+		async delFFn(f){
+			await this.$loading.show();
+			if(this.data.yd_f.zhlist.length==1&&this.data.yd_f.zhlist[0].hlist.length==1){
+				
+			}else{
+				
+			}
+			await this.$loading.hide();
+		}
 	}
 };
 </script>
@@ -345,5 +359,20 @@ export default {
 		margin-top: 4px;
 		margin-bottom: 8px;
 		position: relative;
+	}
+	.del-btn-div{
+		width: 100%;
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		margin-bottom: -16px;
+	}
+	.del-btn {
+		position: relative;
+		right: 9px;
+		top: 2px;
+		z-index: 1;
+		min-width: initial !important;
+		padding: 0 !important;
 	}
 </style>

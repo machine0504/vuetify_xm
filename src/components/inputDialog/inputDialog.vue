@@ -32,6 +32,7 @@ export default {
 			formRules,
       data: [],
       callBack: () => {},
+      colseBack: () => {},
       isShow: false,
 			dialogData:{}
     };
@@ -54,6 +55,7 @@ export default {
 		//返回
 		closeFn(res) {
 			this.isShow = false;
+			this.colseBack();
 		},
 
   }
