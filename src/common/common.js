@@ -4422,7 +4422,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 			 Vue.prototype.$inputDialog(inputConfig,async res=>{
 				 if(versionType.indexOf('延安')!=-1){
 					 await Vue.prototype.$loading.show();
-					 await Vue.prototype.$api.getAdi('zj-baxx-get',{...res,qrqch:'',zjhm:''}).then(async res1=>{
+					 await Vue.prototype.$api.getAdi('zj-baxx-get1',{...res,qrqch:'',zjhm:''}).then(async res1=>{
 						  await Vue.prototype.$loading.hide();
 						 if(res1.JYWQBASJ&&res1.JYWQBASJ.length>0){
 							 resolve(res);
@@ -4433,6 +4433,13 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 							 }else{
 							 	return false; 
 							 }
+						 }
+					 }).catch(async err=>{
+						 await Vue.prototype.$loading.hide();
+						 if(back){
+						 	await Vue.prototype.$bit.router.back();
+						 }else{
+						 	return false; 
 						 }
 					 })
 				 }else{
