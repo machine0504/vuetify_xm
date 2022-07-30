@@ -98,8 +98,11 @@
 										 <span class="xzq" v-if="h.syq=='true'&&h.xzq=='false'"></span>
 										 <span class="fh">{{h.fh}}</span>
 										 <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
-											 <span>{{zd.zdmc}}:{{h[zd.zd]}}</span>
-											 <span class="dw" v-if="zd.dw">{{zd.dw}}</span>
+											 <span class="zd-zd">
+												 <span class="zd-zd-l">{{zd.zdmc}}:</span>
+												 <span class="zd-zd-r">{{h[zd.zd]}}</span>
+												</span>
+											 <span class="dw" v-if="zd.dw"> {{zd.dw}}</span>
 										 </span>
 									 </span>
 								 </td>

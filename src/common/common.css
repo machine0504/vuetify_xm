@@ -917,9 +917,19 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 }
 .bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd{
 	font-size: 14px;
-	line-height: 19px;
+	line-height: 17px;
 	opacity: 0.99;
 	z-index: 0;
+	display: flex;
+	justify-content: flex-start;
+	width: 100%;
+	letter-spacing: -0.5px;
+}
+.bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd .zd-zd{
+	display: flex;
+}
+.bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd .zd-zd .zd-zd-l{
+	min-width: 60px;
 }
 .bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span.wql{
 	background-color:#EAE9E8;
