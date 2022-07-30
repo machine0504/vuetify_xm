@@ -569,7 +569,7 @@ export default {
 				"hjVersion":window.baseConfig.versionType
 				//"hjVersion":"盐城"
 			};
-			 axios.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData)
+			 this.$http.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData,{ bitload: false })
 				  .then((res) => {
 					  if(res.data.type==="success"){
 						 this.$loading.hide();

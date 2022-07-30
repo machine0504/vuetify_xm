@@ -4407,18 +4407,43 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
  }
  
  //20220425
- //延安，马鞍山期房买卖/期房买卖抵，需要手动录入合同号
- const inputDataPopFn = async (hddy,inputConfig)=>{
+ //延安，马鞍山 连云港 期房买卖/期房买卖抵，需要手动录入合同号
+ const inputDataPopFn = async (hddy,inputConfig,back)=>{
 	 return new Promise((resolve, reject)=>{
-		 if(inputConfig === void 0){
-			 inputConfig = [{text:'合同号',value:'jyywzmhm',type:'input'}]
+		 if(back === void 0){
+			 back = true;
+		 }
+		 if((inputConfig === void 0)||inputConfig.length==0){
+		 		inputConfig = [{text:'合同号',value:'jyywzmhm',type:'input'}]
 		 }
 		 let dqArr = ['延安','马鞍山','连云港'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
-		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){
-			 
-			 Vue.prototype.$inputDialog(inputConfig,res=>{
-				 resolve(res);
+		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){ 
+			 Vue.prototype.$inputDialog(inputConfig,async res=>{
+				 if(versionType.indexOf('延安')!=-1){
+					 await Vue.prototype.$loading.show();
+					 await Vue.prototype.$api.getAdi('zj-baxx-get',{...res,qrqch:'',zjhm:''}).then(async res1=>{
+						  await Vue.prototype.$loading.hide();
+						 if(res1.JYWQBASJ&&res1.JYWQBASJ.length>0){
+							 resolve(res);
+						 }else{
+							 Vue.prototype.$message.error('未查询到备案信息,暂时无法申请!');
+							 if(back){
+							 	await Vue.prototype.$bit.router.back();
+							 }else{
+							 	return false; 
+							 }
+						 }
+					 })
+				 }else{
+					  resolve(res);
+				 }
+			 },async colse=>{
+				 if(back){
+					 await Vue.prototype.$bit.router.back();
+				 }else{
+					return false; 
+				 }
 			 })
 		 }else{
 			 resolve({});

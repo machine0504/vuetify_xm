@@ -496,7 +496,7 @@ export default {
 				let val = selected[index];
 				let data = { ywxh: this.ywxh, ...val };
 				await this.$loading.hide();
-				await this.$bit.inputDataPopFn(this.ywdy.hddy).then(async inputData => {
+				await this.$bit.inputDataPopFn(this.ywdy.hddy,[],false).then(async inputData => {
 					await this.$loading.show();
 					await this.$http
 						.post('/spxf/business/house/info', { ...data, ...inputData }, { bitload: false })
