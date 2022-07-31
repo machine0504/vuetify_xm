@@ -461,7 +461,8 @@ export default {
 		if(this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
 			this.firstval='自愿接受资金监管'
 		}else{
-			if(!this.canEdit()){
+			//添加延安判断 
+			if(!this.canEdit()&&this.versionType.indexOf('延安')<0){
 				this.zjjgxz=false
 				this.firstval='自愿放弃资金监管'
 				this.dialog=true

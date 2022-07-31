@@ -1466,21 +1466,27 @@ export default {
         },
         //获取权力是否同意状态
         AcceptStatusFn(){
-            this.showsubmit = false
+            this.showsubmit = true
             this.loginUser = false
             return new Promise(reslove=>{
                 this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res=>{
-                    this.rightConfirmData = res
-                    if(res.login_sfty=='同意'){
-                        this.loginUser = true
-                    }
-                    if(res.yd_qlrsfty=='同意'&&res.jd_qlrsfty=='同意'){
-                        this.showsubmit = true
-                    }
-                    this.confirmData = this.$bit.confirmDataFn(this.rightConfirmData,this.modulesData,this.ywdy.hddy);
+                    this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+                    res.items.forEach(gr=>{
+                        if(gr.qllb=='所有权'){
+                            if(gr.grqch==this.grInfo.grqch&&gr.zjhm==this.grInfo.zjhm){
+                                if(gr.qlrsfty=='同意'){
+                                    this.loginUser = true
+                                }
+                            }
+                            if(gr.qlrsfty!='同意'){
+                                this.showsubmit = false
+                            }
+                        }
+                    })
                     reslove()
                 })
             })
+           
         },
 
         fileSort(){
