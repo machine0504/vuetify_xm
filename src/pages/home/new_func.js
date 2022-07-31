@@ -146,7 +146,9 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                         m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true
                                     );
                                 }
-                               
+                                Vue.prototype.$bit.router.push(
+                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true
+                                );
                             }else{
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                     
