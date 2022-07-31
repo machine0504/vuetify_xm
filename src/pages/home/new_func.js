@@ -92,8 +92,7 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                     if (grInfo.dwinfo.dwlb == '经纪企业'){
                                         Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
                                     }
-                                } 
-                                else if (m.llywmc.indexOf('房源委托')!=-1){
+                                }else if (m.llywmc.indexOf('房源委托')!=-1){
                                             let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                             let data =  await Vue.prototype.$bit.modulesDataFn({})
                                                 let zjr = {
@@ -126,7 +125,7 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                                 let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
                                                 await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
                                                 Vue.prototype.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
-                                } else if (m.llywmc.indexOf('存量房') != -1) {
+                                }else if (m.llywmc.indexOf('存量房') != -1) {
                                     if (grInfo.dwinfo.dwlb == '经纪企业') {
                                         if(window.baseConfig.versionType.indexOf('重庆') !== -1){
                                             Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:m.ywdyxh})
@@ -142,10 +141,12 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                         console.log(m.hddyymxh)
                                         Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
                                     }
-                                } 
-                                Vue.prototype.$bit.router.push(
-                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true
-                                );
+                                } else{
+                                    Vue.prototype.$bit.router.push(
+                                        m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true
+                                    );
+                                }
+                               
                             }else{
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                     
