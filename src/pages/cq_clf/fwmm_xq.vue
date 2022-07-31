@@ -1475,7 +1475,7 @@ export default {
                         this.loginUser = true
                     }
                     if(res.yd_qlrsfty=='同意'&&res.jd_qlrsfty=='同意'){
-                        this.showsubmit = false
+                        this.showsubmit = true
                     }
                     this.confirmData = this.$bit.confirmDataFn(this.rightConfirmData,this.modulesData,this.ywdy.hddy);
                     reslove()
