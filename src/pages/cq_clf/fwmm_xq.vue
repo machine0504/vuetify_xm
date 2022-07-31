@@ -581,6 +581,14 @@ export default {
                                         })
                                     }
                                 })
+
+                                //为其他城市添加成交价格
+                                if(this.versionType.indexOf('重庆')<0){
+                                    this.modulesData.yd_f.zhlist[0].hlist.forEach(item=>{
+                                        item.cjjg = this.modulesData.yd_ql.syq[0].cjjg
+                                    })
+                                }
+                                
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
                                     this.$loading.show()
@@ -615,6 +623,7 @@ export default {
                                         this.$loading.show()
                                         await this.$http.get('/v2/business/delete/fund/'+this.ywbh)
                                     }
+                                    this.getFileList()
                                     this.saveinfo()
                                 }
                             })
@@ -775,12 +784,12 @@ export default {
                                     }
                                 })
                             }else{
-                                this.btnType.btns.push({str: `上一步`,color: '#1976d2',
-                                    fn:async ()=>{
-                                        this.$loading.show()
-                                        this.statusChange('reduce')
-                                    }
-                                })
+                                // this.btnType.btns.push({str: `上一步`,color: '#1976d2',
+                                //     fn:async ()=>{
+                                //         this.$loading.show()
+                                //         this.statusChange('reduce')
+                                //     }
+                                // })
                                 this.btnType.btns.push({str: `邀请买卖双方扫码同意`,color: '#1976d2',
                                     fn:()=>{
                                         let shareConfig={
@@ -923,7 +932,15 @@ export default {
                         if(this.status!=5){
                             this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请填写家庭信息,无误后等待经纪填写信息':'请填写家庭信息,无误后等待卖方填写信息',color: '#FF9652',fn:()=>{}})
                         }else{
+                            
                             if(!this.loginUser){
+                                this.btnType.btns.push({
+                                    str: `不同意`,color: '#1976d2',backFn:'否',fn: async () =>{
+                                        this.$loading.show()
+                                        await this.$api.ywDisagree({ ywbh: this.ywbh, sfty: false, optType: 'clearAll' })
+                                        this.statusChange('reduce')
+                                    }
+                                })
                                 this.btnType.btns.push({
                                     str: `同意`,color: '#1976d2',backFn:'否',fn: async () =>{
                                         await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
@@ -1449,24 +1466,18 @@ export default {
         },
         //获取权力是否同意状态
         AcceptStatusFn(){
-            this.showsubmit = true
+            this.showsubmit = false
             this.loginUser = false
             return new Promise(reslove=>{
                 this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res=>{
                     this.rightConfirmData = res
+                    if(res.login_sfty=='同意'){
+                        this.loginUser = true
+                    }
+                    if(res.yd_qlrsfty=='同意'&&res.jd_qlrsfty=='同意'){
+                        this.showsubmit = true
+                    }
                     this.confirmData = this.$bit.confirmDataFn(this.rightConfirmData,this.modulesData,this.ywdy.hddy);
-                    this.rightConfirmData.items.forEach(gr=>{
-                        if(gr.qllb=='所有权'){
-                            if(gr.grqch==this.grInfo.grqch&&gr.zjhm==this.grInfo.zjhm){
-                                if(gr.qlrsfty=='同意'){
-                                    this.loginUser = true
-                                }
-                            }
-                            if(gr.qlrsfty!='同意'){
-                                this.showsubmit = false
-                            }
-                        }
-                    })
                     reslove()
                 })
             })

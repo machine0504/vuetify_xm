@@ -446,7 +446,7 @@ export default {
       }
       await this.$loading.show()
       this.pageData.currPageNo = 1;
-      this.searchData = this.$setSearch('list_clf',this.searchData)
+      this.$setSearch('list_clf',this.searchData)
       if (this.versionType.indexOf('重庆') != -1) {
         await this.getListDataFn(true)
       } else {
