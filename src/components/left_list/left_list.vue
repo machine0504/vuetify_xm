@@ -200,12 +200,12 @@ export default {
               {fzmc:'账户管理',children:[{sjywmc:'账户管理新建',hddyymxh:'no5'},{sjywmc:'账户管理变更',hddyymxh:'no6'},{sjywmc:'账户管理注销',hddyymxh:'no7'}]},
               {fzmc:'POS监管',children:[{sjywmc:'POS监管新建',hddyymxh:'no8'},{sjywmc:'POS监管新建变更',hddyymxh:'no81'},{sjywmc:'POS监管新建注销',hddyymxh:'no82'}]},
               {fzmc:'协议管理',children:[{sjywmc:'协议管理新建',hddyymxh:'no9'},{sjywmc:'协议管理变更',hddyymxh:'no10'},{sjywmc:'协议管理变更',hddyymxh:'no91'}]},
-              {fzmc:'施工节点管理',children:[{sjywmc:'施工节点管理新建',hddyymxh:'no11'},{sjywmc:'施工节点管理变更',hddyymxh:'no12'},{sjywmc:'施工节点管理注销',hddyymxh:'no122'}]},
-              {fzmc:'分项工程管理',children:[{sjywmc:'分项工程管理新建',hddyymxh:'no13'},{sjywmc:'分项工程管理变更',hddyymxh:'no14'},{sjywmc:'分项工程管理注销',hddyymxh:'no14'}]},
+              {fzmc:'施工节点管理',children:[{sjywmc:'施工节点新建',hddyymxh:'no11'},{sjywmc:'施工节点变更',hddyymxh:'no12'},{sjywmc:'施工节点注销',hddyymxh:'no122'}]},
+              {fzmc:'分项工程管理',children:[{sjywmc:'分项工程新建',hddyymxh:'no13'},{sjywmc:'分项工程变更',hddyymxh:'no14'},{sjywmc:'分项工程注销',hddyymxh:'no14'}]},
               {fzmc:'监管资金管理',children:[{sjywmc:'监管资金管理-收款',hddyymxh:'no15'},{sjywmc:'监管资金管理-用款',hddyymxh:'no151'},{sjywmc:'监管资金管理-退款',hddyymxh:'no151'}]},
               {fzmc:'报表管理'},
             ]
-            this.list = [...this.list,...caidan]
+            this.list = [...caidan,...this.list]
           }
           
           if(this.grInfo.dwinfo.dwlb=='住建/房管'){
@@ -215,10 +215,10 @@ export default {
               {fzmc:'项目管理',children:[{sjywmc:'项目管理新建',hddyymxh:'no4'},{sjywmc:'项目管理变更',hddyymxh:'no41'}]},
               {fzmc:'银行入库',children:[{sjywmc:'银行入库新建',hddyymxh:'no501'},{sjywmc:'银行入库变更',hddyymxh:'no502'},{sjywmc:'银行入库注销',hddyymxh:'no503'}]},
               {fzmc:'账户管理',children:[{sjywmc:'账户管理新建',hddyymxh:'no5'},{sjywmc:'账户管理变更',hddyymxh:'no6'},{sjywmc:'账户管理注销',hddyymxh:'no7'}]},
-              {fzmc:'POS监管',children:[{sjywmc:'POS监管新建',hddyymxh:'no8'},{sjywmc:'POS监管新建变更',hddyymxh:'no81'},{sjywmc:'POS监管新建注销',hddyymxh:'no82'}]},
-              {fzmc:'协议管理',children:[{sjywmc:'协议管理新建',hddyymxh:'no9'},{sjywmc:'协议管理变更',hddyymxh:'no10'},{sjywmc:'协议管理变更',hddyymxh:'no91'}]},
-              {fzmc:'施工节点管理',children:[{sjywmc:'施工节点管理新建',hddyymxh:'no11'},{sjywmc:'施工节点管理变更',hddyymxh:'no12'},{sjywmc:'施工节点管理注销',hddyymxh:'no122'}]},
-              {fzmc:'分项工程管理',children:[{sjywmc:'分项工程管理新建',hddyymxh:'no13'},{sjywmc:'分项工程管理变更',hddyymxh:'no14'},{sjywmc:'分项工程管理注销',hddyymxh:'no14'}]},
+              {fzmc:'POS监管',children:[{sjywmc:'POS监管',hddyymxh:'no8'},{sjywmc:'POS监管变更',hddyymxh:'no81'},{sjywmc:'POS监管注销',hddyymxh:'no82'}]},
+              {fzmc:'协议管理',children:[{sjywmc:'协议管理新建',hddyymxh:'no9'},{sjywmc:'协议管理变更',hddyymxh:'no10'},{sjywmc:'协议管理注销',hddyymxh:'no91'}]},
+              {fzmc:'施工节点管理',children:[{sjywmc:'施工节点新建',hddyymxh:'no11'},{sjywmc:'施工节点变更',hddyymxh:'no12'},{sjywmc:'施工节点注销',hddyymxh:'no122'}]},
+              {fzmc:'分项工程管理',children:[{sjywmc:'分项工程新建',hddyymxh:'no13'},{sjywmc:'分项工程变更',hddyymxh:'no14'},{sjywmc:'分项工程注销',hddyymxh:'no14'}]},
               {fzmc:'监管资金管理',children:[{sjywmc:'监管资金管理-收款',hddyymxh:'no15'},{sjywmc:'监管资金管理-用款',hddyymxh:'no151'},{sjywmc:'监管资金管理-退款',hddyymxh:'no151'}]},
               {fzmc:'预警管理'},
               {fzmc:'接口管理'},
@@ -226,7 +226,7 @@ export default {
               {fzmc:'日志管理'},
               {fzmc:'系统管理'},
             ]
-            this.list = [...this.list,...caidan]
+            this.list = [...caidan,...this.list]
           }
           
           resolove()
