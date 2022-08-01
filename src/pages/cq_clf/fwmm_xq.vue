@@ -23,9 +23,25 @@
                     <htyl :isComponent="true" :urlStr="htwh[0].lj"></htyl>
                 </template>
             </div>
+            <!-- 录入转出方询问笔录 -->
+            <div class='page-content-box' v-show="status=='2.1'">
+                <bit-title :title="`录入转出方询问笔录(当前步骤:${stepCount - 3}/总步骤:${stepCount})`">
+                </bit-title>
+                <template >
+                    <htwh :isComponent="true" :urlStr="zcfhtwh.lj" ref="htwh1"></htwh>
+                </template>
+            </div>
+            <!-- 录入转入方询问笔录 -->
+            <div class='page-content-box' v-show="status=='2.2'">
+                <bit-title :title="`录入转出方询问笔录(当前步骤:${stepCount - 2}/总步骤:${stepCount})`">
+                </bit-title>
+                <template >
+                    <htwh :isComponent="true" :urlStr="zrfhtwh.lj" ref="htwh2"></htwh>
+                </template>
+            </div>
             <!-- //录入资金监管对应信息 -->
             <div v-show="status=='3'">
-                <bit-title :title="`录入资金监管信息(当前步骤:3/总步骤:${stepCount})`">
+                <bit-title :title="`录入资金监管信息(当前步骤:${stepCount - 2}/总步骤:${stepCount})`">
                 </bit-title>
                  <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
@@ -315,6 +331,8 @@ export default {
 
             htwh:[],
             htyl:[],
+            zcfhtwh:{},
+            zrfhtwh:{},
 
             nohtwh:[],
             nohtyl:[],
@@ -617,7 +635,7 @@ export default {
                             }
                             })
                         }
-                        if(this.status=='2'||this.status=='3'){
+                        if(this.status=='2.2'||this.status=='2.1'||this.status=='2'||this.status=='3'){
                             if(this.status==3){
                                 try{
                                     this.datainfo.hd.clfzjjgYhkhJdZjhm =this.datainfo.zjjg.jdzhxx.zjhm
@@ -1075,7 +1093,7 @@ export default {
 			this.htwh = [];
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
-			let ydjd = '已登';
+			let ydjd = '';
 			if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
 				ydjd += '已登';
 			}
@@ -1083,10 +1101,27 @@ export default {
 				ydjd += '将登';
 			}
             this.$loading.show()
-            let resArr = await Promise.all([this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:1}),
-                               this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:0})])
+            let resArr = []
+            if(this.versionType.indexOf('重庆')>=0){
+                resArr = await Promise.all([
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:1}),
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:0})
+                ]  )
+            }else{
+                resArr = await Promise.all([
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:1}),
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:0}),
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd:'将登',sfkbj:1}),
+                ])
+            }
+            
             if(resArr[0].htwh){
                 this.htwh = resArr[0].htwh ? resArr[0].htwh : [];
+                this.htwh.forEach(item=>{
+                    if(item.mc=='询问笔录(转出方)'){
+                        this.zcfhtwh = item
+                    }
+                })
             }   
             if(resArr[0].htyl){
                 this.htyl = resArr[0].htyl ? resArr[0].htyl : [];
@@ -1096,7 +1131,19 @@ export default {
             }   
             if(resArr[1].htyl){
                 this.nohtyl = resArr[1].htyl ? resArr[1].htyl : [];
-            }                             
+            }             
+                         
+            if(this.versionType.indexOf('延安')>=0){
+                this.stepCount = 6
+                if(resArr[2].htwh){
+                    resArr[2].htwh.forEach(item=>{
+                        if(item.mc=='询问笔录(转出方)'){
+                            this.zrfhtwh = item
+                        }
+                    })
+                }   
+            }
+
 			if (callback) {
                 callback();
             }
@@ -1435,7 +1482,13 @@ export default {
                 if(str=='add'){
                     let status = parseInt(this.status)+1
                     if((this.status==2||this.status=='2')&&this.versionType.indexOf('延安')>=0){
-                        status = parseInt(this.status)+2
+                        status = 2.1
+                    }
+                    if((this.status==2.1||this.status=='2.1')&&this.versionType.indexOf('延安')>=0){
+                           status = 2.2
+                    }
+                    if((this.status==2.2||this.status=='2.2')&&this.versionType.indexOf('延安')>=0){
+                           status = 4
                     }
                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
@@ -1444,10 +1497,16 @@ export default {
                 }else{
                     let status = parseInt(this.status) - 1
                     if((this.status==4||this.status=='4')&&this.versionType.indexOf('延安')>=0){
-                        status = parseInt(this.status) - 2
+                        status = 2.2
+                    }
+                    if((this.status==2.2||this.status=='2.2')&&this.versionType.indexOf('延安')>=0){
+                        status = 2.1
+                    }
+                    if((this.status==2.1||this.status=='2.1')&&this.versionType.indexOf('延安')>=0){
+                        status = 2
                     }
                     this.status = status
-                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
+                    this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
                         resolove()
                     })
@@ -1513,7 +1572,6 @@ export default {
             })
            
         },
-
         fileSort(){
             let qitafile = {}
             this.fileList.forEach(file=>{
