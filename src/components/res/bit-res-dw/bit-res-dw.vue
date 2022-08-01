@@ -19,113 +19,128 @@
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input required label="单位全称" :disabled="!ifEdit" v-model="dw.dwqch" :rules="validateRules.NOEmpty"
-			 maxlength="50" :counter="50" clearable auto-grow @blur="selectDwDetail"></bit-input>
+			 maxlength="50" :counter="50" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required label="证件类别" :noDefault='true' :disabled="!ifEdit" v-model="dw.zjlb"   item-text="dickey"
-			 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb"></bit-select>
+			 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" @change="selectZjlb"></bit-select>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="证件号码" :disabled="!ifEdit" v-model="dw.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
-			 :counter="50" clearable auto-grow></bit-input>
-		</v-col>
-		<!-- 20220731 12:32:56祥哥说 隐藏角色字段 -->
-		<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="角色" :disabled="!ifEdit" v-model="dw.js" maxlength="50"
-			 :counter="50" clearable auto-grow></bit-input>
-		</v-col> -->
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select v-model="dw.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"></bit-select>
-		</v-col>
-		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="发证机关" :disabled="!ifEdit" v-model="dw.fzjg" maxlength="50" :counter="50"
-			 auto-grow></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input v-model="dw.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" clearable auto-grow ></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input v-model="dw.zzzjhm" maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-date  :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
-		</v-col>
-		<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="法定代表人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
-			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="validateRules.IDRules" 
-			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="validateRules.NOEmpty"
-			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
-		<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="委托代理人姓名" v-model="dw.dlrqch" :rules="validateRules.nameRules"
-			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="委托代理人证件号码" v-model="dw.dlrzjhm" :rules="validateRules.IDRules" 
-			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="委托代理人联系电话" v-model="dw.dlrlxdh" :rules="validateRules.NOEmpty"
-			maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
-		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
-		</v-col>		
+		<template v-if="zjlbHasVlue">
+			<template v-if="isXyGetAdi">
+				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+					<bit-input required label="证件号码" :disabled="!ifEdit" v-model="dw.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
+					append-icon="mdi-text-box-search" @click:append="searchDwInfo" hint="输入单位全称和证件号码后,点击右边图标,可查询单位基本信息"
+					:counter="50" clearable auto-grow></bit-input>
+				</v-col>
+			</template>
+			<template v-else>
+				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+					<bit-input required label="证件号码" :disabled="!ifEdit" v-model="dw.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
+					:counter="50" clearable auto-grow></bit-input>
+				</v-col>
+			</template>
+		</template>
+		<template v-if="showMore">
+			<!-- 20220731 12:32:56祥哥说 隐藏角色字段 -->
+			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input label="角色" :disabled="!ifEdit" v-model="dw.js" maxlength="50"
+				:counter="50" clearable auto-grow></bit-input>
+			</v-col> -->
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-select v-model="dw.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"></bit-select>
+			</v-col>
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input label="发证机关" :disabled="!ifEdit" v-model="dw.fzjg" maxlength="50" :counter="50"
+				auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input v-model="dw.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input v-model="dw.zzzjhm" maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-date  :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
+			</v-col>
+			<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required label="法定代表人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
+				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="validateRules.IDRules" 
+				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="validateRules.NOEmpty"
+				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			</v-col>
+			<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required label="委托代理人姓名" v-model="dw.dlrqch" :rules="validateRules.nameRules"
+				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required label="委托代理人证件号码" v-model="dw.dlrzjhm" :rules="validateRules.IDRules" 
+				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required label="委托代理人联系电话" v-model="dw.dlrlxdh" :rules="validateRules.NOEmpty"
+				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			</v-col>
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
+			</v-col>	
+		</template>	
 	</v-row>
-			<!-- 联系信息 -->
-	<v-row v-for="(lxObj,j) in dw.lx" :key="j" class="pa-0 ma-0">
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required auto-grow v-model="lxObj.gddhhm" :disabled="!ifEdit" maxlength="15" :counter="15" label="固定电话" clearable  :rules="validateRules.fixedPhoneRules"></bit-input>
-		</v-col>
-		<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
-			<bit-input required auto-grow v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" clearable :rules="validateRules.mobileRules"  outlined dense></bit-input>
-		</v-col> -->
-		<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required auto-grow v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" clearable :rules="validateRules.intRules" ></bit-input>
-		</v-col>
-		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required auto-grow v-model="lxObj.wxh" :disabled="!ifEdit" maxlength="50" :counter="50" label="微信号" clearable :rules="validateRules.NOEmpty" ></bit-input>
-		</v-col>
-		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required auto-grow v-model="lxObj.yx" :disabled="!ifEdit" maxlength="50" :counter="50" label="邮箱" clearable :rules="validateRules.emailRules" ></bit-input>
-		</v-col> -->
-		<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select required v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="省"
-				:rules="validateRules.NOEmpty" ></bit-select>
-		</v-col>
-		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select required v-model="lxObj.lxshi" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="市"
-				:rules="validateRules.NOEmpty" ></bit-select>
-		</v-col>
-		<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select required v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="区县"
-				:rules="validateRules.NOEmpty" ></bit-select>
-		</v-col> -->
-		<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
-		</v-col> -->
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dwlb_zjqy">
-			<bit-input required v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="街道办" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dwlb_zjqy">
-			<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="社区（街坊）" clearable auto-grow></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="详细地址" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
-		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input v-if='!isChongQing' required auto-grow v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
-		</v-col>
-	</v-row>
+	<template v-if="showMore">
+		<!-- 联系信息 -->
+		<v-row v-for="(lxObj,j) in dw.lx" :key="j" class="pa-0 ma-0">
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow v-model="lxObj.gddhhm" :disabled="!ifEdit" maxlength="15" :counter="15" label="固定电话" clearable  :rules="validateRules.fixedPhoneRules"></bit-input>
+			</v-col>
+			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" clearable :rules="validateRules.mobileRules"  outlined dense></bit-input>
+			</v-col> -->
+			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" clearable :rules="validateRules.intRules" ></bit-input>
+			</v-col>
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow v-model="lxObj.wxh" :disabled="!ifEdit" maxlength="50" :counter="50" label="微信号" clearable :rules="validateRules.NOEmpty" ></bit-input>
+			</v-col>
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow v-model="lxObj.yx" :disabled="!ifEdit" maxlength="50" :counter="50" label="邮箱" clearable :rules="validateRules.emailRules" ></bit-input>
+			</v-col> -->
+			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-select required v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="省"
+					:rules="validateRules.NOEmpty" ></bit-select>
+			</v-col>
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-select required v-model="lxObj.lxshi" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="市"
+					:rules="validateRules.NOEmpty" ></bit-select>
+			</v-col>
+			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-select required v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="区县"
+					:rules="validateRules.NOEmpty" ></bit-select>
+			</v-col> -->
+			<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
+			</v-col> -->
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dwlb_zjqy">
+				<bit-input required v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="街道办" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dwlb_zjqy">
+				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="社区（街坊）" clearable auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input required v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="详细地址" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input v-if='!isChongQing' required auto-grow v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
+			</v-col>
+		</v-row>
+	</template>
 	<bit-res-xzqh :ifEdit="ifEdit" @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
 	</div>
 </template>
@@ -166,7 +181,11 @@
 				isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 				dwlb:[],
 				//马玉杰20220630-004
-				dwlb_zjqy:true
+				dwlb_zjqy:true,
+				zjlbHasVlue:false,
+				isXyGetAdi:false,
+				showMore:false,
+				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心']
 			}
 		},
 		watch: {
@@ -207,30 +226,62 @@
 
 		},
 		methods: {
-			//查询单位详情 马玉杰20220630-004
-			selectDwDetail(){
-				if(window.baseConfig.versionType.indexOf('重庆') != -1&&this.dw.dwlb.indexOf('经纪企业')!=-1){
+			searchDwInfo(){
+				if(this.govermoment.indexOf(this.dw.dwlb)!=-1){
+					try {
+					    this.$http
+						.post(`/adiAllPost/dsj-bb-sydwxzjg`, {
+							//adiAllPost/dsj-bb-xzjgxxcx 行政机关
+							//adiAllPost/dsj-bb-sydwxx 事业单位
+							//adiAllPost/dsj-bb-sydwxzjg 行政机关、事业单位统一接口
+							name: this.dw.dwqch?this.dw.dwqch:'',
+							tyshxydm: this.dw.zjhm?this.dw.zjhm:''
+						})
+						.then((res) => {
+							if (!res.multiThreadResponses[1].YWXX){
+								this.showMore=true
+							} else {
+								this.showMore=true
+								res.multiThreadResponses.forEach((v) => {
+									if (v.YWXX) {
+									this.dw.zjhm = v.YWXX.TYSHXYDM;
+									this.dw.grqch = v.YWXX.FZR;
+									this.dw.lx[0].lxxxdz = v.YWXX.JGDZ;
+									}
+								});
+								this.$forceUpdate()
+							}
+						})
+						.catch((e) => {
+							this.showMore=true
+						});
+					} catch (e) {
+						this.showMore=true
+					}
+				}else{
 					try {
 						this.$http.post("/adimsg/getEnterpriseInfo", {
-						name: this.dw.dwqch
+						name: this.dw.dwqch?this.dw.dwqch:'',
+						tyshxydm:this.dw.zjhm?this.dw.zjhm:''
 						})
 						.then((res) => {
 							console.log(res);
 							if (res.type == "success" && JSON.stringify(res.data) == "{}") {
-
+								this.showMore=true
 							} else if (res.type == "fail") {
-
+								this.showMore=true
 							} else {
+								this.showMore=true
 								this.dw.zjhm=res.data.YWXX.TYSHXYDM
 								this.dw.grqch=res.data.YWXX.FDDBR
 								this.dw.lx[0].lxxxdz=res.data.YWXX.ZS
 								this.$forceUpdate()
 							}
 						}).catch((e) => {
-							console.log(e)
+							this.showMore=true
 						});
 					} catch (e) {
-						console.log(e)
+						this.showMore=true
 					}
 				}
 			},
@@ -247,7 +298,19 @@
 				}else{
 					this.dwlb_zjqy=true
 				}
+
 				this.$emit('changedwt',dwlb)
+			},
+			selectZjlb(){
+				if(this.dw.zjlb.indexOf('营业执照')!=-1||this.dw.zjlb.indexOf('统一社会信用')!=-1){
+					this.zjlbHasVlue=true
+					this.isXyGetAdi=true
+					this.showMore=false
+				}else{
+					this.zjlbHasVlue=true
+					this.isXyGetAdi=false
+					this.showMore=true
+				}
 			},
 			autocompleteQuery(v){
 			    return this.$http.post("/organization/query", {
