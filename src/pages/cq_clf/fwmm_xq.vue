@@ -549,7 +549,23 @@ export default {
                                     this.$message.error('非单独所有时，买方至少应有两个人')
                                     return false
                                 }
-                                
+                                //校验人证是否真实
+                                // let peopleInfo = await this.validatePeople()
+                                // let isPeopel = true
+                                // peopleInfo.forEach(item=>{
+                                //     if(item == null||item==undefined||item=='')
+                                //     if(item.YWXX==null||item.YWXX==undefined||item.YWXX==''){
+                                //         isPeopel = false
+                                //     }
+                                //     if(item.YWXX){
+
+                                //     }
+                                // })
+                                // if(!isPeopel){
+                                //     this.$message.error('人证信息有误,请检查您填写买房身份信息是否正确!')
+                                //     return false
+                                // }
+                                // return false
                                 //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
@@ -769,13 +785,22 @@ export default {
                         }
                         if(this.status=='5'&&!this.needscan){
                             if(this.showsubmit){
-                                this.btnType.btns.push({str: this.ywdy.hddy.sjywmc.indexOf('抵')>=0?'提交,并开始抵押业务':'提交管理部门',color: '#1976d2',
+                                let infoStr = '提交管理部门'
+                                if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0&&this.versionType.indexOf('延安')<0){
+                                    infoStr = '提交,并开始抵押业务'
+                                }
+                                this.btnType.btns.push({str: infoStr,color: '#1976d2',
                                     fn:async ()=>{
                                         this.$loading.show()
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             await this.$loading.hide();
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
-                                                await this.$confirm('提交成功,请买方继续完成抵押业务!',[{text:'知道了',onPress:async()=>{this.$bit.router.replace("/index")}}])
+                                                if(this.versionType.indexOf('延安')>=0){
+                                                    await this.$confirm('提交成功，请买方在房屋过户完成后继续办理抵押业务！',[{text:'知道了',onPress:async()=>{this.$bit.router.replace("/index")}}])
+                                                }else{
+                                                    await this.$confirm('提交成功,请买方继续完成抵押业务!',[{text:'知道了',onPress:async()=>{this.$bit.router.replace("/index")}}])
+                                                }
+                                                
                                             }else{
                                                 await this.$message.success("提交成功!");
                                                 this.$bit.router.replace("/index");
@@ -1466,21 +1491,27 @@ export default {
         },
         //获取权力是否同意状态
         AcceptStatusFn(){
-            this.showsubmit = false
+            this.showsubmit = true
             this.loginUser = false
             return new Promise(reslove=>{
                 this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res=>{
-                    this.rightConfirmData = res
-                    if(res.login_sfty=='同意'){
-                        this.loginUser = true
-                    }
-                    if(res.yd_qlrsfty=='同意'&&res.jd_qlrsfty=='同意'){
-                        this.showsubmit = true
-                    }
-                    this.confirmData = this.$bit.confirmDataFn(this.rightConfirmData,this.modulesData,this.ywdy.hddy);
+                    this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+                    res.items.forEach(gr=>{
+                        if(gr.qllb=='所有权'){
+                            if(gr.grqch==this.grInfo.grqch&&gr.zjhm==this.grInfo.zjhm){
+                                if(gr.qlrsfty=='同意'){
+                                    this.loginUser = true
+                                }
+                            }
+                            if(gr.qlrsfty!='同意'){
+                                this.showsubmit = false
+                            }
+                        }
+                    })
                     reslove()
                 })
             })
+           
         },
 
         fileSort(){
@@ -1499,7 +1530,16 @@ export default {
             
 
         },
-
+        validatePeople(){
+            let requestArray = []
+            this.modulesData.jd_gr.forEach(jd=>{
+                if(jd.qllb == '所有权'){
+                    let a = this.$http.post('/adiAllPost/dsj-ga-gmsfxxcx',{zjhm:jd.zjhm,name:jd.grqch})
+                    requestArray.push(a)
+                }
+            })
+            return Promise.all([...requestArray])
+        },
         
        
     }

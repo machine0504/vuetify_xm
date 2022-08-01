@@ -195,18 +195,38 @@ export default {
           
           if(this.grInfo.dwinfo.dwlb=='开发企业'){
             let caidan = [
-              {fzmc:'主体管理',children:[{sjywmc:'监管银行',hddyymxh:'no1'},{sjywmc:'开发企业',hddyymxh:'no2'}]},
               {fzmc:'客体管理',children:[{sjywmc:'楼盘管理',hddyymxh:'no3'}]},
-              {fzmc:'账户预警',children:[{sjywmc:'开户信息填报',hddyymxh:'no4'}]},
-              {fzmc:'监管协议',children:[{sjywmc:'协议新建',hddyymxh:'no5'},{sjywmc:'协议变更',hddyymxh:'no6'},{sjywmc:'协议注销',hddyymxh:'no7'}]},
-              {fzmc:'预售资金收款',children:[{sjywmc:'资金收款',hddyymxh:'no8'}]},
-              {fzmc:'分项工程',children:[{sjywmc:'分项工程新建',hddyymxh:'no9'},{sjywmc:'分项工程变更',hddyymxh:'no10'}]},
-              {fzmc:'节点核定',children:[{sjywmc:'节点核定新建',hddyymxh:'no11'},{sjywmc:'节点核定变更',hddyymxh:'no12'}]},
-              {fzmc:'预售资金拨付',children:[{sjywmc:'资金拨付新建',hddyymxh:'no13'},{sjywmc:'资金拨付变更',hddyymxh:'no14'}]},
-              {fzmc:'预售资金退款',children:[{sjywmc:'合同退款',hddyymxh:'no15'}]},
-              {fzmc:'统计报表',children:[{sjywmc:'协议下所有楼栋',hddyymxh:'no16'},{sjywmc:'协议资金拨付',hddyymxh:'no17'}]},
+              {fzmc:'项目管理',children:[{sjywmc:'项目新建',hddyymxh:'no4'},{sjywmc:'项目变更',hddyymxh:'no41'}]},
+              {fzmc:'账户管理',children:[{sjywmc:'账户新建',hddyymxh:'no5'},{sjywmc:'账户变更',hddyymxh:'no6'},{sjywmc:'账户注销',hddyymxh:'no7'}]},
+              {fzmc:'POS监管',children:[{sjywmc:'POS新建',hddyymxh:'no8'},{sjywmc:'POS变更',hddyymxh:'no81'},{sjywmc:'POS注销',hddyymxh:'no82'}]},
+              {fzmc:'协议管理',children:[{sjywmc:'协议新建',hddyymxh:'no9'},{sjywmc:'协议变更',hddyymxh:'no10'},{sjywmc:'协议变更',hddyymxh:'no91'}]},
+              {fzmc:'施工节点管理',children:[{sjywmc:'施工节点新建',hddyymxh:'no11'},{sjywmc:'施工节点变更',hddyymxh:'no12'},{sjywmc:'施工节点注销',hddyymxh:'no122'}]},
+              {fzmc:'分项工程管理',children:[{sjywmc:'分项工程新建',hddyymxh:'no13'},{sjywmc:'分项工程变更',hddyymxh:'no14'},{sjywmc:'分项工程注销',hddyymxh:'no14'}]},
+              {fzmc:'监管资金管理',children:[{sjywmc:'监管资金管理-收款',hddyymxh:'no15'},{sjywmc:'监管资金管理-用款',hddyymxh:'no151'},{sjywmc:'监管资金管理-退款',hddyymxh:'no151'}]},
+              {fzmc:'报表管理'},
             ]
-            this.list = [...this.list,...caidan]
+            this.list = [...caidan,...this.list]
+          }
+          
+          if(this.grInfo.dwinfo.dwlb=='住建/房管'){
+            let caidan = [
+              {fzmc:'主体管理',children:[{sjywmc:'子级监管部门',hddyymxh:'no00'},{sjywmc:'监管银行',hddyymxh:'no01'},{sjywmc:'开发企业',hddyymxh:'no01'}]},
+              {fzmc:'客体管理',children:[{sjywmc:'楼盘管理',hddyymxh:'no3'}]},
+              {fzmc:'项目管理',children:[{sjywmc:'项目新建',hddyymxh:'no4'},{sjywmc:'项目变更',hddyymxh:'no41'}]},
+              {fzmc:'银行入库',children:[{sjywmc:'银行入库新建',hddyymxh:'no501'},{sjywmc:'银行入库变更',hddyymxh:'no502'},{sjywmc:'银行入库注销',hddyymxh:'no503'}]},
+              {fzmc:'账户管理',children:[{sjywmc:'账户新建',hddyymxh:'no5'},{sjywmc:'账户变更',hddyymxh:'no6'},{sjywmc:'账户注销',hddyymxh:'no7'}]},
+              {fzmc:'POS监管',children:[{sjywmc:'POS新建',hddyymxh:'no8'},{sjywmc:'POS变更',hddyymxh:'no81'},{sjywmc:'POS注销',hddyymxh:'no82'}]},
+              {fzmc:'协议管理',children:[{sjywmc:'协议新建',hddyymxh:'no9'},{sjywmc:'协议变更',hddyymxh:'no10'},{sjywmc:'协议注销',hddyymxh:'no91'}]},
+              {fzmc:'施工节点管理',children:[{sjywmc:'施工节点新建',hddyymxh:'no11'},{sjywmc:'施工节点变更',hddyymxh:'no12'},{sjywmc:'施工节点注销',hddyymxh:'no122'}]},
+              {fzmc:'分项工程管理',children:[{sjywmc:'分项工程新建',hddyymxh:'no13'},{sjywmc:'分项工程变更',hddyymxh:'no14'},{sjywmc:'分项工程注销',hddyymxh:'no14'}]},
+              {fzmc:'监管资金管理',children:[{sjywmc:'监管资金管理-收款',hddyymxh:'no15'},{sjywmc:'监管资金管理-用款',hddyymxh:'no151'},{sjywmc:'监管资金管理-退款',hddyymxh:'no151'}]},
+              {fzmc:'预警管理'},
+              {fzmc:'接口管理'},
+              {fzmc:'报表管理'},
+              {fzmc:'日志管理'},
+              {fzmc:'系统管理'},
+            ]
+            this.list = [...caidan,...this.list]
           }
           
           resolove()
@@ -275,6 +295,7 @@ export default {
    display: flex;
    align-items: center;
    justify-content: center;
+
    img{
     width: 84px;
    }
@@ -333,12 +354,20 @@ export default {
   border-top:1px solid rgba(0,0,0,.15);
   text-align: center;
 }
+::-webkit-scrollbar {
+  display: none;
+}
 .list-hz{
   padding-left: 10px;
   width: 100%;
   box-sizing: border-box;
-  padding-top: 35px;
+  margin-top: 35px;
   user-select: none;
+  height: calc(100% - 200px);
+  overflow-y:scroll;
+  overflow-x:hidden;
+  padding-bottom: 20px;
+  
   .list-item-hz{
     width: 250px;
     padding-left: 10px;

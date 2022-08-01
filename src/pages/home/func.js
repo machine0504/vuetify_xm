@@ -354,8 +354,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业'){
                                     Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
                                 }
-                            } 
-                            else if (sunItem.llywmc.indexOf('房源委托')!=-1){
+                            }else if (sunItem.llywmc.indexOf('房源委托')!=-1){
                                         let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
                                         let data =  await Vue.prototype.$bit.modulesDataFn({})
                                             let zjr = {
@@ -388,7 +387,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                             let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
                                             await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
                                             Vue.prototype.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
-                            } else if (sunItem.llywmc.indexOf('存量房') != -1) {
+                            }else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     if(window.baseConfig.versionType.indexOf('重庆') !== -1){
                                         Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:sunItem.ywdyxh})
