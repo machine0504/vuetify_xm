@@ -230,7 +230,7 @@
         <v-system-bar  v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#252e4f' app>
           <hzheader></hzheader>
         </v-system-bar>
-        <v-navigation-drawer style='background:#252e4f'  v-if="$store.state.tabload.tabload.show"  app>
+        <v-navigation-drawer style='background:#252e4f;overflow:hidden;height:100%'  v-if="$store.state.tabload.tabload.show"  app>
           <left_list></left_list>
         </v-navigation-drawer>
         
@@ -1397,7 +1397,6 @@ export default {
     padding: 0 0 17px 0;
   }
 }
-
 
 
 
