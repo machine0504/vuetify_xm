@@ -16,7 +16,7 @@ const SZC_LIST_NO = [];
 const HJ_LIST = [];
 const HJ_LIST_NO = [];
 //EMS
-const EMS_LIST = ['体验区','全部'];
+const EMS_LIST = ['体验区','盐城','铜陵'];
 const EMS_LIST_NO = ['连云港'];
 //交易者性质
 const JYZXZ_LIST = ['体验区','北海'];
@@ -84,14 +84,14 @@ const showHJ = ()=>{
 }
 //EMS
 const showEMS = (hddy)=>{
-	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)&&(window.baseConfig.lb.indexOf('测试')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1)){
-		if(window.baseConfig.versionType.indexOf('延安')!=-1&&hddy&&hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb==='抵押权'){
-			return false;
-		}else{
-			return true;
-		}	
+	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
+		return true;
 	}else{
-		return false;
+		if(window.baseConfig.lb.indexOf('测试')!=-1&&window.baseConfig.versionType.indexOf('连云港')==-1){
+			return true;
+		}else{
+			return false;
+		}
 	}
 }
 //交易者性质
