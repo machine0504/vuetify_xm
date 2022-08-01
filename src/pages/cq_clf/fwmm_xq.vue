@@ -33,7 +33,7 @@
             </div>
             <!-- 录入转入方询问笔录 -->
             <div class='page-content-box' v-show="status=='2.2'">
-                <bit-title :title="`录入转出方询问笔录(当前步骤:${stepCount - 2}/总步骤:${stepCount})`">
+                <bit-title :title="`录入转入方询问笔录(当前步骤:${stepCount - 2}/总步骤:${stepCount})`">
                 </bit-title>
                 <template >
                     <htwh :isComponent="true" :urlStr="zrfhtwh.lj" ref="htwh2"></htwh>
@@ -1114,7 +1114,7 @@ export default {
                             this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd:'将登',sfkbj:1}),
                 ])
             }
-            
+            console.log('queryHtpage返回数据：',resArr);
             if(resArr[0].htwh){
                 this.htwh = resArr[0].htwh ? resArr[0].htwh : [];
                 this.htwh.forEach(item=>{
@@ -1137,7 +1137,7 @@ export default {
                 this.stepCount = 6
                 if(resArr[2].htwh){
                     resArr[2].htwh.forEach(item=>{
-                        if(item.mc=='询问笔录(转出方)'){
+                        if(item.mc=='询问笔录(转入方)'){
                             this.zrfhtwh = item
                         }
                     })
