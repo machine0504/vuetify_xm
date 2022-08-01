@@ -13,6 +13,10 @@ html,body{
 #YSF-BTN-HOLDER img{
 	width: 50px;
 }
+/* 延安添加 */
+.v-navigation-drawer__content{
+	overflow-y:hidden !important;
+ }
 /* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
 .bit-hidden{
 	width: 0 !important;

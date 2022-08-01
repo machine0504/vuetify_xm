@@ -211,6 +211,7 @@ export default {
 		  this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
 		  this.queryData = this.paramData;
 			this.zl = this.queryData.zl;
+			this.ywxh = this.paramData.ywxh;
 		} else {
 		  this.ywxh = this.$route.query.ywxh;
 		  this.queryData = this.$route.query;
