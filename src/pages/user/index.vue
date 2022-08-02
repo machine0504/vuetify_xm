@@ -72,11 +72,6 @@ export default {
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         // { text: "切换单位", icon :"mdi-account-convert", to: "/user/changeunit"},
         {
-          text: "我的房屋",
-          icon: "mdi-folder-home-outline",
-          to: "/user/myhouses",
-        },
-        {
           text: "意见反馈",
           icon: "mdi-message-text",
           to: "/feedbackList",
@@ -87,13 +82,7 @@ export default {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         // { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
-        {
-          text: "修改手机",
-          icon: "mdi-tablet-android",
-          to: "/user/resetmobile/mobile",
-        },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
-        { text: "我的房屋", icon: "mdi-cup-water", to: "/user/myhouses" },
         {
           text: "意见反馈",
           icon: "mdi-message-text",

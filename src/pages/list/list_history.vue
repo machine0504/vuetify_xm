@@ -418,7 +418,7 @@ export default {
           if (this.$bit.isStaffFn(item, item) === '是') {
             this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh })
           } else if (((item.xgrdwjs && item.xgrdwjs.indexOf('经纪企业') != -1) || (item.xgr && item.xgr.yd_xgr && item.xgr.yd_xgr.dwlb.indexOf('经纪企业') != -1)) && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
-            if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('连云港') != -1|| this.versionType.indexOf('邢台') != -1 || this.versionType.indexOf('延安') != -1) {
+            if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('连云港') != -1|| this.versionType.indexOf('延安') != -1 ||(this.versionType.indexOf('邢台') != -1&&window.baseConfig.lb.indexOf('测试')!=-1)) {
               this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
             } else {
               this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -428,7 +428,7 @@ export default {
           } else if (item.llywmc.indexOf('期房') != -1) {
             this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
           } else if (item.llywmc.indexOf('存量房') != -1) {
-            if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('连云港') != -1|| this.versionType.indexOf('邢台') != -1|| this.versionType.indexOf('延安') != -1) {
+            if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('连云港') != -1|| this.versionType.indexOf('延安') != -1|| (this.versionType.indexOf('邢台') != -1&&window.baseConfig.lb.indexOf('测试')!=-1)) {
               if (item.sjywmc.indexOf('抵(抵押)') > 0) {
                 if (this.versionType.indexOf('重庆') != -1) {
                   this.$bit.router.push('/detail_diya', { ywbh: item.ywbh, ywxh: item.hddyxh });

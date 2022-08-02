@@ -341,39 +341,6 @@ function customMenuAddGroup(menu){
         xtmc:'一体化',
         hdmc:'申请'
     }
-    //个人-办件查询
-    // let grbjcx={
-    //     hdzsmc:'我的业务',
-    //     sjywmc:'我的业务',
-    //     fn:()=>{
-    //         Vue.prototype.$bit.router.push('/list_history');
-    //     },
-    //     hdtb:'我的业务.png',
-    //     xtmc:'一体化',
-    //     hdmc:'申请'
-    // }
-    //个人-我的不动产
-    // let grfccx={
-    //     hdzsmc:'我的房屋',
-    //     sjywmc:'我的房屋',
-    //     fn:()=>{
-    //         Vue.prototype.$bit.router.push('/user/myhouses')
-    //     },
-    //     hdtb:'我的房屋.png',
-    //     xtmc:'一体化',
-    //     hdmc:'申请'
-    // }
-    //收/付款
-    // let grsfk={
-    //     hdzsmc:'我的资金',
-    //     sjywmc:'我的资金',
-    //     fn:()=>{
-    //         Vue.prototype.$bit.router.push('/list_collection_pay');
-    //     },
-    //     hdtb:'我的资金.png',
-    //     xtmc:'一体化',
-    //     hdmc:'申请'
-    // }
     //API测试
     let apitest={
         hdzsmc:'API测试',
@@ -422,9 +389,12 @@ function customMenuAddGroup(menu){
                             menu[i].children.push(jfjfz_qk)
                             menu[i].children.push(jfjfz_dk)
                         }
-                    }else{
-                        menu[i].children.push(jfjfz_qk)
-                        menu[i].children.push(jfjfz_dk)
+                    }
+                    else{
+                        if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='资规局'||grInfo.dqdwlb=='有房单位'||grInfo.dqdwlb=='开发企业'){
+                            menu[i].children.push(jfjfz_qk)
+                            menu[i].children.push(jfjfz_dk)
+                        }
                     }
                 }
                 if(window.baseConfig.versionType.indexOf('连云港') != -1&&grInfo.dqdwlb=='有房家庭'){
@@ -449,12 +419,6 @@ function customMenuAddGroup(menu){
                 if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&Vue.prototype.$bit.isStaffFn()=='是'){
                     menu[i].children.push(tltdcrj)
                 }
-                // if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位'){
-                //     menu[i].children.push(grfccx)
-                // }
-                // if(grInfo.dqdwlb.indexOf('住建/房管') == -1){
-                //     menu[i].children.push(grsfk)
-                // }
                 if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
                     menu[i].children.push(apitest)
                 }

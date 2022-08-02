@@ -150,7 +150,7 @@ export default {
         this.getYcInfo()
         //获取回显信息
         if(this.needscan){
-            this.newQianZiZhang(async ()=>{
+            this.newQianZi(async ()=>{
                 await this.initYw()
                 this.btnTypeFn()
             })
@@ -245,40 +245,24 @@ export default {
                     this.btnType = { backFn:'否',btns:[]}
                     if(this.needscan){
                         if(this.grInfo.dqdwlb=='有房家庭'){
-                            if(this.qianZhangObj.status!='2'){
-                                this.btnType.btns.push({color: '#808080',str: `等待经纪企业签章完成`,})
-                            }else {
-                                if(this.QianZiZhuangTai.status==0||this.QianZiZhuangTai.status==1){
-                                    this.btnType.btns.push({
-                                        color: '#1976d2',str: `前往电子签字页面`,
-                                        fn:()=>{
-                                            this.$loading.show()
-                                            if(this.QianZiZhuangTai.status==1){
-                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
-                                            }else{
-                                                this.$loading.show()
-                                                this.BeginnewQianZi(()=>{
-                                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
-                                                })
-                                            }
-                                        }
-                                    })
-                                }
-                                
-                            }
-                        }else if(this.grInfo.dqdwlb=='经纪企业'){
-                            if(this.qianZhangObj.status=='0'){
+                            if(this.QianZiZhuangTai.status==0||this.QianZiZhuangTai.status==1){
                                 this.btnType.btns.push({
-                                    color: '#1976d2',str: `开始签章`,
+                                    color: '#1976d2',str: `前往电子签字页面`,
                                     fn:()=>{
                                         this.$loading.show()
-                                        this.newQianZhang()
+                                        if(this.QianZiZhuangTai.status==1){
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                                        }else{
+                                            this.$loading.show()
+                                            this.BeginnewQianZi(()=>{
+                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                                            })
+                                        }
                                     }
                                 })
-                            }else if(this.qianZhangObj.status=='1'){
-                                this.btnType.btns.push({color: '#808080',str: `请等待签章人员签章完成`,})
-                            }else {
-                                this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#1976d2',fn:async()=>{
+                            }
+                        }else if(this.grInfo.dqdwlb=='经纪企业'){
+                            this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#1976d2',fn:async()=>{
                                 let shareConfig={
                                     config1: `扫码前往确认信息:`,
                                     config2: '有待签署的文件',
@@ -289,7 +273,6 @@ export default {
                                 }
                                 this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                             }})
-                            }
                         }
                     }else{
                         if(this.grInfo.dqdwlb=='有房家庭'){

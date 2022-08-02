@@ -318,6 +318,7 @@ export default {
 							this.allChoose[i]=false
 						}
 					}
+					this.bcysmj = this.roundFun(this.bcysmj, 2);
 					console.log('this.spfzhlist=============',this.spfzhlist)
 					await this.$loading.hide();
 				}
