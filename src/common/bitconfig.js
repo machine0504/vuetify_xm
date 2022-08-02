@@ -84,10 +84,10 @@ const showHJ = ()=>{
 }
 //EMS
 const showEMS = (hddy)=>{
-	if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
+	if(window.baseConfig.lb.indexOf('测试')!=-1&&(window.baseConfig.versionType.indexOf('连云港')==-1&&window.baseConfig.versionType.indexOf('延安')==-1)){
 		return true;
 	}else{
-		if(window.baseConfig.lb.indexOf('测试')!=-1&&window.baseConfig.versionType.indexOf('连云港')==-1){
+		if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
 			return true;
 		}else{
 			return false;
