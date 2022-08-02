@@ -223,7 +223,13 @@ export default {
             this.titleStr = `录入相关信息(当前步骤:1/总步骤:${this.stepCount})`
 		}
 
-        
+        //添加邢台添加校验
+        if(this.versionType.indexOf('邢台')>=0){
+            let hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
+            let fbm = this.modulesData.yd_f.zhlist[0].hlist[0].fbm
+            let fyfb =  await this.$http.get(`/validate/validate/is/pub?hoseId=${hdjdydm}&fbm=${fbm}`)
+            this.isHouseInfo  = fyfb.isPass
+        }
 
         //不等于首活动
         if(this.ywdy.hddy.hdmc!='申请'){
@@ -1087,6 +1093,14 @@ export default {
                     }
                 }
             }
+            //这里添加邢台存量房 房屋未完成房源发布则不允许保存数据
+			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&
+			   !this.isHouseInfo&&
+			   this.versionType.indexOf('邢台')>=0&&
+			   this.ywdy.hddy.hdwzh=='首活动'&&
+			   (this.modulesData.hd.ywxlxh=='18176'||this.modulesData.hd.ywxlxh=='17789')){
+                   this.btnType = {tip: `请确认以上信息,如实无误!`,backFn:'否',btns:[{   str: `请先完成房源发布`,color: '#808080',}]}
+			}
             this.isLoad = false
             this.$loading.hide()
 		},

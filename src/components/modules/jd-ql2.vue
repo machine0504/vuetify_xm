@@ -4,6 +4,7 @@
 		<v-form ref="form_jd_ql2" lazy-validation>
 			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是'||zjrModel)">
 				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
+					<!-- <template v-if="versionType.indexOf('延安')!=-1&&ywdy.hddy.hdczqllb=='抵押权'"></template> -->
 					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)&&ywdy.hddy.hdczqllb!='限制权'">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
@@ -206,7 +207,7 @@
 				</template>
 				<template v-if="data.jd_ql.dyq.length > 0">
 					<!-- <div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index"> -->
-					<div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.dyq,['grqch','zjhm'])" :key="'index_jd_ql_dyq' + index">
+					<div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.dyq,['grqch','zjhm','dklb'])" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
 							<div class="del-btn-div"  v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -218,6 +219,7 @@
 											<bit-select
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:required="canEdit(ql)"
+												noDefault
 												auto-grow
 												label="贷款类别"
 												v-model="ql.dklb"
@@ -231,6 +233,7 @@
 											<bit-select
 												disabled
 												auto-grow
+												noDefault
 												label="贷款类别"
 												v-model="ql.dklb"
 												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
@@ -244,6 +247,7 @@
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:required="canEdit(ql)"
 												auto-grow
+												noDefault
 												label="贷款类别"
 												v-model="ql.dklb"
 												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' },{text:'组合贷款',value:'组合贷款'},{text:'其它',value:'其它'}]"
@@ -273,7 +277,7 @@
 												:required="canEdit(ql)&&!ql.qlqx"
 												:today="false"
 												auto-grow 
-												date 
+												date
 												label="债务履行起始日期" 
 												placeholder="请选择日期" 
 												v-model="ql.qlqsrq" 

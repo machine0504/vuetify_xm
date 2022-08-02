@@ -26,6 +26,12 @@
             <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="3">
               <bit-select auto-grow :noDefault='true' :items='ywztsz' :clearable="true" item-text="text" item-value="value" label="业务状态" v-model="searchData.ywzt"></bit-select>
             </v-col>
+            <v-col v-if="!isChongQing&&searchData.llywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="3">
+              <bit-input auto-grow label="预售套数" v-model="searchData.ysts"></bit-input>
+            </v-col>
+            <v-col v-if="!isChongQing&&searchData.llywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="3">
+              <bit-input auto-grow label="预售套数" v-model="searchData.ysmj"></bit-input>
+            </v-col>
             <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>搜索
             </v-btn>
@@ -224,6 +230,8 @@ export default {
   methods: {
     //搜索时点击的方法
     searchDataFn() {
+      console.log(this.searchData)
+      console.log(this.searchData.hddyxh)
       this.$setSearch('queryListInfo', this.searchData)
       this.$loading.show()
       let hdmc = ''
@@ -251,7 +259,8 @@ export default {
         })
         obj = {
           sjywmc: sjywmc, llywmc: this.searchData.llywmc, hddyxh: ywxh, ssqx: this.searchData.ssqx, ...this.pageInfo, query: this.searchData.query,
-          endDateStr: this.searchData.endDateStr, beginDateStr: this.searchData.beginDateStr, zt: this.searchData.ywzt
+          endDateStr: this.searchData.endDateStr, beginDateStr: this.searchData.beginDateStr, zt: this.searchData.ywzt,ysmj:this.searchData.ysmj,
+          ysts:this.searchData.ysts
         }
       }
       this.$http.post('/bms/search/pageSearchYwStatus', { ...obj }).then(res => {

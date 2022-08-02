@@ -80,7 +80,7 @@ export default {
 		},
 		clearable: {
 			type: Boolean,
-			default: false
+			default: true
 		},
 		appendIcon: {
 			type: String,
