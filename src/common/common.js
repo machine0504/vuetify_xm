@@ -4099,7 +4099,7 @@ const returnAddressDataFn = ( area ) => {
 }
 //判断是否要走电子签名签章的流程
 const isScanBegin = ()=>{
-    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
 		return true
 	}else{
         return false
