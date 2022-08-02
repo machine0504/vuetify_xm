@@ -308,7 +308,7 @@
 												label="贷款期限" 
 												v-model="ql.qlqx" 
 												suffix="个月" 
-												:rules="canEdit(ql)&&(!ql.qlqsrq||!ql.qljsrq)?formRules.NOEmpty:[]"
+												:rules="canEdit(ql)&&(!ql.qlqsrq||!ql.qljsrq)?formRules.intRules:[]"
 											></bit-input>
 										</v-col>
 									</template>
