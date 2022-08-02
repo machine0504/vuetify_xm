@@ -532,7 +532,7 @@ export default {
             if (this.$route.query.ywxlxh) {
               this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}` + (this.sjly ? ('&sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             } else {
-              if (window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0 || window.baseConfig.versionType.indexOf('延安') >= 0) {
+              if (window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0|| window.baseConfig.versionType.indexOf('邢台') >= 0 || window.baseConfig.versionType.indexOf('延安') >= 0) {
                 this.createGRMM(item)
                 return false
               }
