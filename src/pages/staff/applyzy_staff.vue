@@ -891,30 +891,29 @@ export default {
               tip: `请确认以上信息,如实无误!`,
               btns: [
                 {
-                  str: `保存1`,
+                  str: `保存`,
                   color: '#FF9652',
                   fn: async () => {
-										console.log(this.formValidateFn())
-                    // await this.$loading.show();
-                    // await this.saveDataFn();
-                    // //处理将登人与将登权
-                    // this.modulesData = this.dealJDRQFn();
-                    // await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-                    //   //更新输出
-                    //   await this.reloadHtFn()
-                    //   //更新合同
-                    //   this.tabArr.forEach(val => {
-                    //     if (val.indexOf('tab_htwh') != -1) {
-                    //       if (this.$refs[val][0].init) {
-                    //         this.$refs[val][0].init()
-                    //       }
-                    //     }
-                    //   });
-                    //   await this.getRightHolderConfirmData(async () => {
-                    //     await this.$loading.hide();
-                    //     await this.$message.success('保存成功!');
-                    //   })
-                    // })
+                    await this.$loading.show();
+                    await this.saveDataFn();
+                    //处理将登人与将登权
+                    this.modulesData = this.dealJDRQFn();
+                    await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                      //更新输出
+                      await this.reloadHtFn()
+                      //更新合同
+                      this.tabArr.forEach(val => {
+                        if (val.indexOf('tab_htwh') != -1) {
+                          if (this.$refs[val][0].init) {
+                            this.$refs[val][0].init()
+                          }
+                        }
+                      });
+                      await this.getRightHolderConfirmData(async () => {
+                        await this.$loading.hide();
+                        await this.$message.success('保存成功!');
+                      })
+                    })
                   }
                 },
                 {
