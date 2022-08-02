@@ -1408,6 +1408,51 @@ export default {
         printBtnClick() {
             pagePrint(printCss, this.getEditDom().innerHTML)
         },
+		
+		/**
+		 * 新版页面询问笔录保存无加载
+		 */
+		async saveXWBLBtnClick(isMsg = true) {
+		    if (!this.isEditable) {
+		        return
+		    }
+		
+		    for (let inputId in this.inputCfgInfo){
+		        if(this.inputCfgInfo[inputId]&&inputCfgInfoList[inputId]){
+		            this.inputCfgInfo[inputId].value=inputCfgInfoList[inputId].value
+		        }
+		    }
+		    //使用原始html更新dom，防止用户自行修改html
+		    // this.updateHtmlBeforeSave()
+		    this.getEditDom().innerHTML=this.getEditDom().innerHTML.replace(/【自由输入】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;').replace(/【读取历史数据】/g,'&nbsp;&nbsp;'+this.placeholder+'&nbsp;&nbsp;')
+
+		    let Base64 = require('js-base64').Base64
+		    let tmpYwInfo = {}
+		    tmpYwInfo.htnr =Base64.encode( this.getEditDom().innerHTML )
+		    tmpYwInfo.inputCfg = this.inputCfgInfo
+		    tmpYwInfo.checkboxCfgInfo = this.checkboxCfgInfo
+		    tmpYwInfo.switchCfgInfo = this.switchCfgInfo
+		    tmpYwInfo.wdlb = this.wdlb
+		    tmpYwInfo.ywbh = this.ywbh
+		    tmpYwInfo.htlx = this.templateId
+		    this.ywInfo = {...this.ywInfo,...tmpYwInfo}
+			
+			console.log("tmpYwInfo=====",tmpYwInfo);
+			let saveContactDataResp = await saveContractData(tmpYwInfo)
+			//处理历史数据
+			let saveHistoryRes =await this.dealHistoryData(this.getEditDom().innerHTML);
+
+			//调用pdf生成
+			if(isMsg){
+			    // this.ywPdfPushTrigger()
+				//创建Html文件
+			    //2022-7-28 连云港不生成合同
+			    if(window.baseConfig.versionType.indexOf('连云港')==-1){
+			        this.createHtmlFile()
+			    }
+			}		
+		},
+		
         /**
          *  保存按钮
          */
