@@ -231,7 +231,36 @@ export default {
 				}
 			}
 			this.pageSetData.searchArea = false;
-				
+			if(this.ywxh =='15821')	{
+				this.pageSetData = {
+					scrollArea:{
+						show:false,
+						text:''
+					},
+					tipArea:{
+						show:false,
+						text1:'',
+						text2:'',
+					},
+					searchArea:{
+						show:true,
+						keywordArr:[
+							{
+								label:'',
+								value:'query',
+								required:true,
+								type:'input'
+							},
+						]
+					},
+					switchArea:{
+						show:false
+					},
+					btnArea:{
+						show:false
+					}
+				}
+			}
 			
 		},
 		//页面区域高度设置
@@ -275,7 +304,7 @@ export default {
 		async searchFn(){
 			await document.activeElement.blur();
 			console.log(this.searchData)
-			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&this.grInfo.dwinfo.dwlb.indexOf('有房单位')==-1){
+			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1&&this.grInfo.dwinfo.dwlb.indexOf('有房单位')==-1&&this.ywxh!='15821'){
 				if (!this.searchData.grqch) {
 				  await this.$message.warning('请输入全称');
 				  return false;
@@ -307,7 +336,7 @@ export default {
 			let getListData = {};
 			url = '/bms/search/pageQueryBaywSimple';
 			getListData={...this.tablePageData}
-			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
+			await this.$http.post(url, {...getListData,...this.searchData},{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{
