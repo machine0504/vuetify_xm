@@ -1215,6 +1215,9 @@ export default {
 			if(this.status==2.1 || this.status==2.2){
 			    this.save_htmlxwbl_Htcol();//保存询问笔录合同字段
 			}
+			if(this.status==2.1){
+				this.xwblInit();
+			}
             if(this.status=='3'||this.status==3){
                 try{
                     this.modulesData.hd.clfzjjgYhkhJdHm  = this.modulesData.zjjg.jdzhxx.grqch
@@ -1272,6 +1275,15 @@ export default {
 				}
 			}catch (err){
 		
+			}
+		},
+		//询问笔录信息初始化
+		async xwblInit(callback){
+			if(this.$refs['htwh2']){
+				this.$refs['htwh2'].contractInitOnMounted()
+			}
+			if(callback){
+				callback()
 			}
 		},
 		//保存询问笔录信息
