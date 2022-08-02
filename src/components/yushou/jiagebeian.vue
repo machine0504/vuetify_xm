@@ -42,11 +42,16 @@
 									<v-row class="pa-0 ma-0" v-for="(item,i) in data.jd_f.zhlist" :key="'item'+i">
 										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申报建面单价(元/平米)"    auto-grow clearable></bit-input></v-col> -->
 									    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号"  disabled v-model="item.lh"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅面积" suffix="㎡" disabled v-model="item.zzmj"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="可销售住宅建筑面积" suffix="㎡" disabled v-model="item.bcxszzmj"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" suffix="元" disabled v-model="item.pzzzjj	"  auto-grow clearable></bit-input></v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="住宅价格最大折扣" v-model='item.zzjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
+										<v-col class="pa-0 px-2" v-if="item.jzwjbyt.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅面积" suffix="㎡" disabled v-model="item.zzmj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" v-if="item.jzwjbyt.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="可销售住宅建筑面积" suffix="㎡" disabled v-model="item.bcxszzmj"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" v-if="item.jzwjbyt.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" suffix="元" disabled v-model="item.pzzzjj	"  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" v-if="item.jzwjbyt.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-select label="住宅价格最大折扣" v-model='item.zzjgzkyhqk' :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
 										
+										
+										<v-col class="pa-0 px-2" v-if="item.jzwjbyt.indexOf('住宅')<0" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅面积" suffix="㎡" disabled   auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" v-if="item.jzwjbyt.indexOf('住宅')<0" cols="12" sm="12" md="6" lg="4"><bit-input label="可销售住宅建筑面积" suffix="㎡" disabled  auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" v-if="item.jzwjbyt.indexOf('住宅')<0" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" suffix="元" disabled   auto-grow clearable></bit-input></v-col>
+										<v-col class="pa-0 px-2" v-if="item.jzwjbyt.indexOf('住宅')<0" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅价格最大折扣" disabled :items="youhui" item-text="text" item-value="value"  clearable></bit-input></v-col>
 									</v-row>
 								</v-card-text>
 							</v-card>
