@@ -2,14 +2,14 @@
   <div class="mask bit-inputDialog" v-if="isShow">
 		<v-card outlined width="90%" max-width="650" >
 			<v-card-title>
-				<span>请输入合同号</span>
+				<span>{{data.length>1?('请输入'):('请输入'+data[0].text)}}</span>
 			</v-card-title>
 			<v-card-text>
 				<v-row >
 					<v-form ref="form_inputDialog" lazy-validation style="width: 100%;">
 						<template v-for="(item,index) in data">
 							<v-col :key="'bit_inputDialog_'+index" class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-								<bit-input auto-grow v-model="dialogData[item.value]" :rules="formRules.NOEmpty"></bit-input>
+								<bit-input auto-grow :label="data.length>1?item.text:''" :placeholder="item.placeholder?item.placeholder:''" v-model="dialogData[item.value]" :rules="formRules.NOEmpty"></bit-input>
 							</v-col>
 						</template>
 					</v-form>

@@ -468,6 +468,7 @@ const housesGroupFn = ( data,hddy ) => {
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );
+	console.log(9512347,cMask)
 	for ( let k = 0; k < data.length; k++ ) {
 		let index_dy = dyMask.indexOf( data[ k ].dy );
 		let index_c = cMask.indexOf( data[ k ].zhzhc);
@@ -4098,7 +4099,7 @@ const returnAddressDataFn = ( area ) => {
 }
 //判断是否要走电子签名签章的流程
 const isScanBegin = ()=>{
-    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
 		return true
 	}else{
         return false
@@ -4442,33 +4443,12 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 }
 		 let dqArr = ['延安','马鞍山','连云港'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
+		 if(versionType.indexOf('延安')!=-1){
+		 	inputConfig.push({text:'证件号码',value:'bahtmfzjhm',type:'input',placeholder:'请输入任意一位买方证件号码'})
+		 }
 		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){ 
 			 Vue.prototype.$inputDialog(inputConfig,async res=>{
-				 if(versionType.indexOf('延安')!=-1){
-					 await Vue.prototype.$loading.show();
-					 await Vue.prototype.$api.getAdi('zj-baxx-get',{...res,qrqch:'',zjhm:''}).then(async res1=>{
-						  await Vue.prototype.$loading.hide();
-						 if(res1.JYWQBASJ&&res1.JYWQBASJ.length>0){
-							 resolve(res);
-						 }else{
-							 Vue.prototype.$message.error('未查询到备案信息,暂时无法申请!');
-							 if(back){
-							 	await Vue.prototype.$bit.router.back();
-							 }else{
-							 	return false; 
-							 }
-						 }
-					 }).catch(async err=>{
-						 await Vue.prototype.$loading.hide();
-						 if(back){
-						 	await Vue.prototype.$bit.router.back();
-						 }else{
-						 	return false; 
-						 }
-					 })
-				 }else{
-					  resolve(res);
-				 }
+				 resolve(res);
 			 },async colse=>{
 				 if(back){
 					 await Vue.prototype.$bit.router.back();

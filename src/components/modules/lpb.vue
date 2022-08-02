@@ -478,6 +478,7 @@ export default {
 				{ text: '账号', align: 'center',class: 'bit-table-header font', value: 'zh' },
 				{ text: '入账金额(元)', align: 'center',class: 'bit-table-header font', value: 'rzje' },
 				{ text: '状态', align: 'center',class: 'bit-table-header font', value: 'zt' },
+				{ text: '入账日期', align: 'center',class: 'bit-table-header font', value: 'rzsj' },
 			],
 			djxxHeaders:[
 				{ text: '登记业务名称', align: 'center',class: 'bit-table-header font', value: 'ywxl' },

@@ -372,7 +372,7 @@
 					})
 				}else if(this.llywmc.indexOf("期房转移") > -1 || this.llywmc.indexOf("期房抵押") > -1){
 					this.$bit.router.push('/detail_qf', {
-						ywxh: item.ywxh,
+						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
 				}else{
@@ -385,6 +385,7 @@
 
 			//业务日志
 			goYwrz(item) {
+				item.ywxh=this.ywxh;
 				this.$ctt_dbdhl_forBack(this, "zt", "zt");
 				this.$ctt_goYwrz(this.$router,item)
 			},

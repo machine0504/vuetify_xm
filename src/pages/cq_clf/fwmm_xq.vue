@@ -23,9 +23,27 @@
                     <htyl :isComponent="true" :urlStr="htwh[0].lj"></htyl>
                 </template>
             </div>
+            <!-- 录入转出方询问笔录 -->
+            <div class='page-content-box' v-show="status=='2.1'">
+                <bit-title :title="`录入转出方询问笔录(当前步骤:3/总步骤:${stepCount})`">
+                </bit-title>
+                <template >
+                    <htwh v-if='zcfhtwh.lj' :isComponent="true" :urlStr="zcfhtwh.lj" ref="htwh1"></htwh>
+                </template>
+            </div>
+            <!-- 录入转入方询问笔录 -->
+            <div class='page-content-box' v-show="status=='2.2'">
+                <bit-title v-if='stepCount!=7' :title="`录入转入方询问笔录(当前步骤:${stepCount - 2}/总步骤:${stepCount})`">
+                 </bit-title>
+                <bit-title v-if='stepCount==7' :title="`录入转入方询问笔录(当前步骤:${stepCount - 3}/总步骤:${stepCount})`">
+                </bit-title>
+                <template >
+                    <htwh v-if='zrfhtwh.lj' :isComponent="true" :urlStr="zrfhtwh.lj" ref="htwh2"></htwh>
+                </template>
+            </div>
             <!-- //录入资金监管对应信息 -->
             <div v-show="status=='3'">
-                <bit-title :title="`录入资金监管信息(当前步骤:3/总步骤:${stepCount})`">
+                <bit-title :title="`录入资金监管信息(当前步骤:${stepCount - 2}/总步骤:${stepCount})`">
                 </bit-title>
                  <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
@@ -315,6 +333,8 @@ export default {
 
             htwh:[],
             htyl:[],
+            zcfhtwh:{},
+            zrfhtwh:{},
 
             nohtwh:[],
             nohtyl:[],
@@ -617,7 +637,7 @@ export default {
                             }
                             })
                         }
-                        if(this.status=='2'||this.status=='3'){
+                        if(this.status=='2.2'||this.status=='2.1'||this.status=='2'||this.status=='3'){
                             if(this.status==3){
                                 try{
                                     this.datainfo.hd.clfzjjgYhkhJdZjhm =this.datainfo.zjjg.jdzhxx.zjhm
@@ -1075,7 +1095,7 @@ export default {
 			this.htwh = [];
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
-			let ydjd = '已登';
+			let ydjd = '';
 			if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
 				ydjd += '已登';
 			}
@@ -1083,10 +1103,27 @@ export default {
 				ydjd += '将登';
 			}
             this.$loading.show()
-            let resArr = await Promise.all([this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:1}),
-                               this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:0})])
+            let resArr = []
+            if(this.versionType.indexOf('重庆')>=0){
+                resArr = await Promise.all([
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:1}),
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:0})
+                ]  )
+            }else{
+                resArr = await Promise.all([
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:1}),
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:0}),
+                            this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd:'将登',sfkbj:1}),
+                ])
+            }
+            console.log('queryHtpage返回数据：',resArr);
             if(resArr[0].htwh){
                 this.htwh = resArr[0].htwh ? resArr[0].htwh : [];
+                this.htwh.forEach(item=>{
+                    if(item.mc=='询问笔录(转出方)'){
+                        this.zcfhtwh = item
+                    }
+                })
             }   
             if(resArr[0].htyl){
                 this.htyl = resArr[0].htyl ? resArr[0].htyl : [];
@@ -1096,7 +1133,22 @@ export default {
             }   
             if(resArr[1].htyl){
                 this.nohtyl = resArr[1].htyl ? resArr[1].htyl : [];
-            }                             
+            }             
+                         
+            if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('邢台')>=0){
+                this.stepCount = 6
+                if(resArr[2].htwh){
+                    resArr[2].htwh.forEach(item=>{
+                        if(item.mc=='询问笔录(转出方)'){
+                            this.zrfhtwh = item
+                        }
+                    })
+                }   
+            }
+            if(this.versionType.indexOf('邢台')>=0){
+                this.stepCount = 7
+            }
+
 			if (callback) {
                 callback();
             }
@@ -1266,7 +1318,7 @@ export default {
                 }
             }else{
                 //再判断是否使用了资金监管 连云港无法生成监管子账号直接走不生成资金监管业务的方案
-                if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.versionType.indexOf('重庆')>=0){
+                if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.needscan){
                     this.$confirm(this.needscan?'开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？':'下一步将生成监管子账号,生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
                         {text:'取消',onPress:()=>{}},
                         {
@@ -1274,39 +1326,38 @@ export default {
                             onPress: async ()=>{
                                 this.$loading.show()
                                 //生成资金监管业务编号
-                                if(this.versionType.indexOf('重庆')>=0){
-                                    //20220523 该接口经确认可重复调用
-                                    let hd  = {
-                                        clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
-                                        clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
-                                        clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
-                                        clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
+                                //20220523 该接口经确认可重复调用
+                                let hd  = {
+                                    clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
+                                    clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
+                                    clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
+                                    clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
 
-                                        clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
-                                        clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
-                                        clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
+                                    clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
+                                    clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
+                                    clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
 
-                                        clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
-                                        clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
-                                        clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
-                                    }
-                                    if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
-                                        hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
-                                    }
-                                    try{
-                                        this.$loading.show()
-                                        await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
-                                    }catch(e){
-                                        this.$loading.hide()
-                                        this.$confirm('生成监管信息失败',[
-                                            {text:'确定',onPress:async ()=>{
-                                                this.$loading.show()
-                                                await this.initYw()
-                                                this.$loading.hide()
-                                            }},
-                                        ])
-                                    }
+                                    clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
+                                    clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
+                                    clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
                                 }
+                                if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+                                    hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
+                                }
+                                try{
+                                    this.$loading.show()
+                                    await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
+                                }catch(e){
+                                    this.$loading.hide()
+                                    this.$confirm('生成监管信息失败',[
+                                        {text:'确定',onPress:async ()=>{
+                                            this.$loading.show()
+                                            await this.initYw()
+                                            this.$loading.hide()
+                                        }},
+                                    ])
+                                }
+                                
                                 //生成监管子账号之后再发起签章签字任务
                                 this.$loading.show()
                                 await this.initYw()
@@ -1415,7 +1466,7 @@ export default {
                         }
                     })
                     resolve(fujianvalidate)
-                }else if(window.baseConfig.versionType.indexOf('延安')>=0){ 
+                }else if(window.baseConfig.versionType.indexOf('延安')>=0||window.baseConfig.versionType.indexOf('邢台')>=0){ 
                     resolve(true)
                 }else{
                     let  fujianvalidate = true
@@ -1434,8 +1485,17 @@ export default {
             return new Promise((resolove)=>{
                 if(str=='add'){
                     let status = parseInt(this.status)+1
-                    if((this.status==2||this.status=='2')&&this.versionType.indexOf('延安')>=0){
-                        status = parseInt(this.status)+2
+                    if((this.status==2||this.status=='2')&&(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('邢台')>=0)){
+                        status = 2.1
+                    }
+                    if((this.status==2.1||this.status=='2.1')&&(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('邢台')>=0)){
+                           status = 2.2
+                    }
+                    if((this.status==2.2||this.status=='2.2')&&this.versionType.indexOf('延安')>=0){
+                           status = 4
+                    }
+                    if((this.status==2.2||this.status=='2.2')&&this.versionType.indexOf('邢台')>=0){
+                           status = 3
                     }
                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
@@ -1444,10 +1504,22 @@ export default {
                 }else{
                     let status = parseInt(this.status) - 1
                     if((this.status==4||this.status=='4')&&this.versionType.indexOf('延安')>=0){
-                        status = parseInt(this.status) - 2
+                        status = 2.2
+                    }
+                     if((this.status==3||this.status=='3')&&this.versionType.indexOf('邢台')>=0){
+                        status = 2.2
+                    }
+                    if((this.status==2.2||this.status=='2.2')&&(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('邢台')>=0)){
+                        status = 2.1
+                    }
+                    if((this.status==2.1||this.status=='2.1')&&this.versionType.indexOf('延安')>=0){
+                        status = 2
+                    }
+                    if((this.status==2.1||this.status=='2.1')&&this.versionType.indexOf('邢台')>=0){
+                        status = 2
                     }
                     this.status = status
-                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
+                    this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
                         resolove()
                     })
@@ -1513,7 +1585,6 @@ export default {
             })
            
         },
-
         fileSort(){
             let qitafile = {}
             this.fileList.forEach(file=>{

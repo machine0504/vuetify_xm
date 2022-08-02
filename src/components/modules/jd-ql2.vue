@@ -266,34 +266,79 @@
 											:rules="canEdit(ql)?formRules.NOEmpty:[]"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date 
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"
-											:today="canEdit(ql)"
-											auto-grow 
-											date 
-											label="债务履行起始日期" 
-											placeholder="请选择日期" 
-											v-model="ql.qlqsrq" 
-											:max="ql.qljsrq" 
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
-										></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date 
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)"
-											:today="canEdit(ql)"
-											auto-grow 
-											date 
-											label="债务履行终止日期" 
-											placeholder="请选择日期" 
-											v-model="ql.qljsrq" 
-											:min="ql.qlqsrq"
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
-										></bit-date>
-									</v-col>
+									<template v-if="versionType.indexOf('延安')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)&&!ql.qlqx"
+												:today="false"
+												auto-grow 
+												date 
+												label="债务履行起始日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qlqsrq" 
+												:max="ql.qljsrq" 
+												:rules="canEdit(ql)&&!ql.qlqx?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)&&!ql.qlqx"
+												:today="false"
+												auto-grow 
+												date 
+												label="债务履行终止日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qljsrq" 
+												:min="ql.qlqsrq"
+												:rules="canEdit(ql)&&!ql.qlqx?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)&&(!ql.qlqsrq||!ql.qljsrq)" 
+												uppercase 
+												auto-grow 
+												label="贷款期限" 
+												v-model="ql.qlqx" 
+												suffix="个月" 
+												:rules="canEdit(ql)&&(!ql.qlqsrq||!ql.qljsrq)?formRules.NOEmpty:[]"
+											></bit-input>
+										</v-col>
+									</template>
+									<template v-else>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												:today="canEdit(ql)"
+												auto-grow 
+												date 
+												label="债务履行起始日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qlqsrq" 
+												:max="ql.qljsrq" 
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												:today="canEdit(ql)"
+												auto-grow 
+												date 
+												label="债务履行终止日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qljsrq" 
+												:min="ql.qlqsrq"
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+									</template>
+									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 											<bit-input-2

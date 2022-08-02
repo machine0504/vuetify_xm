@@ -432,7 +432,11 @@ export default {
 				if (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1) {
 					//url = "/applyzy_self";
 					if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
-						url = '/applyzy_qf';
+						if(this.$bit.isStaffFn({},this.ywdy.hddy)==='是'){
+							url = '/applyzy_staff';
+						}else{
+							url = '/applyzy_qf';
+						}	
 					} else {
 						url = '/applyzy_self'; //转移 自行成交
 					}
