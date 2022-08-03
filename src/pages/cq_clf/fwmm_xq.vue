@@ -1139,9 +1139,11 @@ export default {
                     }
                 })
             }   
-            if(resArr[0].htyl){
-                this.htyl = resArr[0].htyl ? resArr[0].htyl : [];
-            }
+			if(this.versionType.indexOf('延安')==-1){
+				if(resArr[0].htyl){
+				    this.htyl = resArr[0].htyl ? resArr[0].htyl : [];
+				}
+			}
             if(resArr[1].htwh){
                 this.nohtwh = resArr[1].htwh ? resArr[1].htwh : [];
             }   
@@ -1153,7 +1155,7 @@ export default {
                 this.stepCount = 6
                 if(resArr[2].htwh){
                     resArr[2].htwh.forEach(item=>{
-                        if(item.mc=='询问笔录(转出方)'){
+                        if(item.mc=='询问笔录(转入方)'){
                             this.zrfhtwh = item
                         }
                     })
@@ -1210,6 +1212,12 @@ export default {
 				}
                 this.saveFQJGHtcol();//保存放弃资金监管信息。
             }
+			if(this.status==2.1 || this.status==2.2){
+			    this.save_htmlxwbl_Htcol();//保存询问笔录合同字段
+			}
+			if(this.status==2.1){
+				this.xwblInit();
+			}
             if(this.status=='3'||this.status==3){
                 try{
                     this.modulesData.hd.clfzjjgYhkhJdHm  = this.modulesData.zjjg.jdzhxx.grqch
@@ -1247,6 +1255,9 @@ export default {
 				}
                 this.saveFQJGHtcol();//保存放弃资金监管信息。
             }
+			if(this.status==2.1 || this.status==2.2){
+			    this.save_htmlxwbl_Htcol();//保存询问笔录合同字段
+			}
             this.statusChange('reduce')
              if(callback){
                 callback()
@@ -1264,6 +1275,27 @@ export default {
 				}
 			}catch (err){
 		
+			}
+		},
+		//询问笔录信息初始化
+		async xwblInit(callback){
+			if(this.$refs['htwh2']){
+				this.$refs['htwh2'].contractInitOnMounted()
+			}
+			if(callback){
+				callback()
+			}
+		},
+		//保存询问笔录信息
+		async save_htmlxwbl_Htcol(callback){
+			if(this.$refs['htwh1']){
+				this.$refs['htwh1'].saveXWBLBtnClick(true)
+			}
+			if(this.$refs['htwh2']){
+				this.$refs['htwh2'].saveXWBLBtnClick(true)
+			}
+			if(callback){
+				callback()
 			}
 		},
        //保存合同信息
