@@ -1689,12 +1689,7 @@ export default {
                                     clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
                                 }
-                                if(this.modulesData.hd.agentInfo){
-                                    hd.agentInfo = this.modulesData.hd.agentInfo
-                                }
-                                if(this.modulesData.hd.faceStatus){
-                                    hd.faceStatus = this.modulesData.hd.faceStatus
-                                }
+                               
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                     hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
                                 }
