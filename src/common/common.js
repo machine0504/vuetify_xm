@@ -3285,7 +3285,8 @@ const jyBhYhk=(modulesData,ywbh)=>{
 	console.log(88888,modulesData)
 	/*1.判断是否为北海环境*/
 	return new Promise((resolve,reject)=>{
-		if(window.baseConfig.versionType.indexOf( '北海' ) != -1){
+		/*北海 提交管理部门时 去除该校验 莫可衡20220803-002*/
+		if(window.baseConfig.versionType.indexOf( '北海' ) != -1&&false){
 			/*2.判断业务是否选择了资金监管 如若监管金额有值 则表明选择了资金监管*/
 			if(modulesData.zjjg.jgxx.cjjg){
 				/*3.获取上传列表接口 看是否已经上传了转入方银行卡、转出方银行卡*/
@@ -4396,10 +4397,10 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 				 if(modulesData.zjjg&&modulesData.zjjg.jgxx&&(modulesData.zjjg.jgxx.dwqch||modulesData.zjjg.jgxx.cjjg)){
 					 //查询是否创建了资金监管业务
 					 Vue.prototype.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:ywbh},{ bitload: false }).then(async res=>{
-					 					 if(res.zjjgYwbh&&res.zjjgXnzzh){
+					 					if(res.zjjgYwbh&&res.zjjgXnzzh){
 					 						 //已创建
 					 						 resolve()
-					 					 }else{
+					 					}else{
 					 						 //未创建 保存预存数据到资金监管业务当中去
 					 						let hd  = {
 					 							clfzjjgYhkhJdLianHangHao:modulesData.hd.clfzjjgYhkhJdLianHangHao ,
