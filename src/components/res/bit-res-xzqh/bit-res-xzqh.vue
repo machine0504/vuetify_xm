@@ -84,6 +84,8 @@
 				}
 				if(this.versionType.indexOf('延安')>=0){
 					this.obj.lxs = '610000'
+					this.obj.lxshi = '610600'
+					this.obj.lxqx = ''
 					this.shengchange(610000)
 				}
 			},
