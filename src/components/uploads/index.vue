@@ -386,13 +386,13 @@ export default {
       this.disWszm = false
     }
     //只限延安查档证明
-    if(window.baseConfig.versionType.indexOf('延安') != -1){
-      if(this.modulesData.yd_ql.syq[0].djywzmzshm.indexOf('不动产权第')!=-1){
-        if(this.wjmc.indexOf('查档证明')!=-1){
-          this.disCdzm=true
-        }
-      }
-    }
+    // if(window.baseConfig.versionType.indexOf('延安') != -1){
+    //   if(this.modulesData.yd_ql.syq[0].djywzmzshm.indexOf('不动产权第')!=-1){
+    //     if(this.wjmc.indexOf('查档证明')!=-1){
+    //       this.disCdzm=true
+    //     }
+    //   }
+    // }
     //北海放开身份证上传 因为不做人证固化
     //2021016 张老师指示 铜陵线下放开身份证上传 不做人证固化
     if (window.baseConfig.versionType.indexOf('北海') != -1) {
