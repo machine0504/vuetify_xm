@@ -76,6 +76,7 @@ export default {
 		}else{
 			this.selectVal = this.value?this.value:[];
 		}
+		console.log(this.selectVal)
 	},
 	watch:{
 		value(nVal,oVal){
