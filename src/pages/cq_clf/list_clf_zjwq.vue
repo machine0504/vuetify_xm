@@ -338,7 +338,7 @@
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
                 
                  //是否在卖方名下
-                let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.yd_gr[0].grqch,zjhm:infoObj.yd_gr[0].zjhm,hdjdydm:infoObj.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
+                let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
                 let mfmx = await this.$http.post('/validate/validate/house/change',obj)
                 if(!mfmx.isPass){
                     this.$message.error(mfmx.mesg)
@@ -440,7 +440,7 @@
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
 
                 //校验是否在卖方名下
-                let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.yd_gr[0].grqch,zjhm:infoObj.yd_gr[0].zjhm,hdjdydm:infoObj.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
+                let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
                 let mfmx = await this.$http.post('/validate/validate/house/change',obj)
                 if(!mfmx.isPass){
                     this.$message.error(mfmx.mesg)
