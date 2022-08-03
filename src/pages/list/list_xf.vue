@@ -22,9 +22,16 @@
 						<bit-input class="search-input" v-model="searchData.jyywzmzsh" auto-grow label="网签合同编号" placeholder="请输入网签合同编号"></bit-input>
 					</template>
 					<template v-else-if="jfjfz">
-						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入购房人全称"></bit-input>
-						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<template v-if="versionType.indexOf('延安')!=-1">
+							<bit-input class="search-input" required v-model="searchData.jyywzmzsh" auto-grow label="合同号" placeholder="请输入合同号"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入购房人证件号码"></bit-input>
+						</template>
+						<template v-else>
+							<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入购房人全称"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						</template>
 					</template>
 					<template v-else>
 						<template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
@@ -44,9 +51,16 @@
 				</div>
 				<div class="r" v-if="$bit.isKFQYFn()=='是'">
 					<template v-if="jfjfz">
-						<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入购房人全称"></bit-input>
-						<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<template v-if="versionType.indexOf('延安')!=-1">
+							<bit-input class="search-input" required v-model="searchData.jyywzmzsh" auto-grow label="合同号" placeholder="请输入合同号"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入购房人证件号码"></bit-input>
+						</template>
+						<template v-else>
+							<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入购房人全称"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						</template>
 						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 							<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
 							搜索

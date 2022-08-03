@@ -395,7 +395,7 @@ export default {
             ywbh:'',
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             beihai: window.baseConfig.versionType.indexOf('北海') != -1,
-
+           
             showTabItem:false,
 
            
@@ -457,7 +457,9 @@ export default {
             //上手资金监管的价格
             sszjjgjg:'',
             //上手买卖业务的价格
-       
+             
+            sfdlr:false,
+            mmface:true,
         }
     },
     methods:{
@@ -547,6 +549,29 @@ export default {
                         }
                     }
                 }
+                if(this.data.hd&&this.data.hd.faceStatus){
+                    for(let key in this.data.hd.faceStatus){
+                        if(!this.data.hd.faceStatus[key]){
+                            this.faceStatus = false
+                        }
+                    }
+                }
+                //判断买卖业务的人脸识别是否成果
+                if(this.maimaidata.hd&&this.maimaidata.hd.faceStatus){
+                    for(let key in this.maimaidata.hd.faceStatus){
+                        if(!this.maimaidata.hd.faceStatus[key]){
+                            this.mmface = false
+                        }
+                    }
+                }
+               
+               
+                //判断是否是代理人模式
+                this.data.zjr.forEach(item=>{
+                    if(item.grlb=='法定代理人'){
+                        this.sfdlr = true
+                    }
+                })
                 if(callback){
                     callback()
                 }
@@ -667,9 +692,15 @@ export default {
             }
             
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
-                //如果人脸认证失败
-                if(!this.faceStatus&&this.needQianZi&&this.QianZiZhuangTai.status==1){
+                //单独资金监管业务新建 人脸认证失败
+                if(!this.faceStatus&&this.isChongQing0&&this.QianZiZhuangTai.status==1){
                     this.xxqms()
+                    return false
+                }
+                //买卖业务是代理人模式 或者人脸认证失败
+                if((this.sfdlr||!this.mmface)&&this.isChongQing){
+                    this.zjxxqms()
+                    return false
                 }
                 //如果是变更业务
                 if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
@@ -1254,91 +1285,55 @@ export default {
 
         //线下签写模式
         xxqms(){
-            if(!this.faceStatus&&this.needQianZi&&this.QianZiZhuangTai.status==1){
-                if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-                    this.btnType = {
-                        tip: `请确认以上信息,如实无误!`,
-                        btns:[{str: `线下签`,color: '#FF961976d252',backFn:'否',fn: async () =>{
-                            this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
-                                {text:'取消',onPress:()=>{}},
-                                {text:'确定',onPress:async ()=>{
-                                    this.$loading.show()
-                                    if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-                                        await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
-                                    }
-                                    await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-                                    this.QianZiZhuangTai  = {status : 0}
-                                    this.btnTypeFn()
-                                }},
-                            ])
-                        }}]
-                    }
-                }else{
-                    this.btnType = {
-                        tip: `请确认以上信息,如实无误!`,
-                        btns:[
-                            {str: `前往电子签字页面`,color: '#FF9652',fn: async () =>{
-                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请资金监管'}})
-                                }
-                            },
-                        ]
-                    }
-
-                }
+            this.btnType = {
+                tip: `请确认以上信息,如实无误!`,
+                btns:[{str: `线下签`,color: '#FF961976d252',backFn:'否',fn: async () =>{
+                    // this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
+                    //     {text:'取消',onPress:()=>{}},
+                    //     {text:'确定',onPress:async ()=>{
+                    //         this.$loading.show()
+                    //         if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                    //             await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
+                    //         }
+                    //         await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                    //         this.QianZiZhuangTai  = {status : 0}
+                    //         this.btnTypeFn()
+                    //     }},
+                    // ])
+                    this.$confirm('资金监管线下签,需前往住建投或监管银行窗口线下办理！',[
+                        {text:'确定',onPress:async ()=>{}},
+                    ])
+                }}]
             }
-            if(!this.faceStatus&&this.needQianZi&&this.QianZiZhuangTai.status==0){
-                if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-                    this.btnType.btns = [{
-                        str: `分享同意二维码`,color: '#1976d2',
-                        fn:async ()=>{
-                            this.shareCodeBtnFn()
-                        }
-                    }]
-                    if(this.submitISshow){
-                        this.btnType.btns = [{
-                            str: `提交`,color: '#1976d2',
-                            fn:async ()=>{
-                                this.$loading.show()
-                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                    await this.$message.success("提交成功!");
-                                    this.$bit.router.replace("/index");
-                                })
-                            }
-                        }]
+            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                this.btnType.push({
+                    str: `前往电子签字页面`,color: '#FF9652',fn: async () =>{
+                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请资金监管'}})
                     }
-                }else{
-                    this.btnType.btns = [
-                        { str:'不同意',color: '#1976d2', fn:async ()=>{
-                            this.$loading.show()
-                            await this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', optType: 'clearAll' })
-                            this.data.faceStatus = {} 
-                            await this.$api.saveData(this.data)
-                            this.BeginnewQianZi(async ()=>{
-                                this.$confirm('回退成功!',[{text:'知道了',onPress:async ()=>{
-                                    await this.$bit.router.replace('/list_history');
-                                }}])
-                            })
-                        }},
-                        { str:'同意',color: '#1976d2',fn:()=>{
-                            this.$loading.show();
-                            this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb}).then(async res4=>{
-                                this.$loading.hide();
-                                this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-                                    await this.$bit.router.replace('/list_history');
-                                }}])
-                            })
-                        }},
-                    ]
-                    if(this.loginUser){
-                        this.btnType.btns = [{ str:'等待业务其他参与人员同意',color: '#808080'}]
-                    }
-                }
+                })
             }
-            
             this.$loading.hide()
             this.ifShow = false
             return false
         },
+        zjxxqms(){
+            if(this.grInfo.dwinfo.dwlb=='住建/房管'){
+
+            }else{
+                this.btnType = {
+                        tip: `请确认以上信息,如实无误!`,
+                        btns:[{str: `线下签`,color: '#FF961976d252',backFn:'否',fn: async () =>{
+                            this.$confirm('资金监管线下签,需前往住建投或监管银行窗口线下办理！',[
+                               
+                                {text:'确定',onPress:async ()=>{}},
+                            ])
+                        }}]
+                    }
+            }
+            this.$loading.hide()
+            this.ifShow = false
+            return false
+        }
     }
 }
 </script>

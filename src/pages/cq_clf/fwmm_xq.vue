@@ -702,7 +702,6 @@ export default {
                                     validateObj.bdcqzh = this.modulesData.yd_ql.syq[0].djywzmzshm
                                     //添加房源校验
                                     if(window.baseConfig.versionType.indexOf('重庆')>=0){
-
                                         let houseIsAccept = await this.$http.post('/validate/validate/limit/seal',{...validateObj})
                                         if(!houseIsAccept.validate){
                                             this.$message.error(houseIsAccept.result)
@@ -729,7 +728,9 @@ export default {
                                             if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                                                 await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
                                             }
-                                            this.statusChange('add')
+                                            this.CJZJJG(()=>{
+                                                this.statusChange('add')
+                                            })
                                         }else{
                                             this.StatusFourFn()
                                         }
@@ -1371,6 +1372,7 @@ export default {
                             text:'确定',
                             onPress: async ()=>{
                                 this.$loading.show()
+                                
                                 //生成资金监管业务编号
                                 //20220523 该接口经确认可重复调用
                                 let hd  = {
@@ -1657,7 +1659,61 @@ export default {
             })
             return Promise.all([...requestArray])
         },
-        
+        //线下签添加资金监管生成
+        async CJZJJG(callback){
+            let zjjg = await this.$http.post('/clfzjjg/checkZjjgByMmywbh',{ywbh:this.ywbh},{ bitload: false })
+            if(zjjg.zjjgYwbh&&zjjg.zjjgXnzzh){
+                callback()
+                return false
+            }
+            if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.needscan){
+                this.$confirm('开始线下签将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[
+                    {text:'取消',onPress:()=>{}},
+                    {
+                            text:'确定',
+                            onPress: async ()=>{
+                                this.$loading.show()
+                                //生成资金监管业务编号
+                                //20220523 该接口经确认可重复调用
+                                let hd  = {
+                                    clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
+                                    clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
+                                    clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
+                                    clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
+
+                                    clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
+                                    clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
+                                    clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
+
+                                    clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
+                                    clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
+                                    clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
+                                }
+                               
+                                if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+                                    hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
+                                }
+                                try{
+                                    this.$loading.show()
+                                    await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
+                                }catch(e){
+                                    this.$loading.hide()
+                                    this.$confirm('生成监管信息失败',[
+                                        {text:'确定',onPress:async ()=>{
+                                            this.$loading.show()
+                                            await this.initYw()
+                                            this.$loading.hide()
+                                        }},
+                                    ])
+                                }
+                                if(callback){
+                                    callback()
+                                }
+                            }
+                        },
+                ])
+            }
+        },
        
     }
 }

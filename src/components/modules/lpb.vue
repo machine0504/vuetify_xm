@@ -35,7 +35,7 @@
 				<div class="bit-lpb2-tool-1">
 					<span>显示:</span>
 					<span style="display: flex;justify-content: center;align-items: center;">
-						<bit-checkbox width="33" color="#108ee9" :items="allzd" itemText="zdmc" itemValue="zd" @change="zdShowFn" :value="['ghyt']"></bit-checkbox>
+						<bit-checkbox width="33" color="#108ee9" :items="allzd" itemText="zdmc" itemValue="zd" @change="zdShowFn" v-model="showZDArr"></bit-checkbox>
 					</span>
 				</div>
 				<div class="bit-lpb2-tool-2">
@@ -61,7 +61,7 @@
 						<div class="r-t">
 							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === 0" @click="dyIndexFn('sub')"><v-icon color="#fff">mdi-chevron-double-left</v-icon></v-btn>
 								<span>{{ data.dy[dyIndex].dy }}{{(data.dy[dyIndex].dy&&data.dy[dyIndex].dy.indexOf('单元')!=-1)?'':'单元'}}</span>
-							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length - 1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
+							<v-btn fab x-small color="#77b5e9" :disabled="dyIndex === data.dy.length-1" @click="dyIndexFn('add')"><v-icon color="#fff">mdi-chevron-double-right</v-icon></v-btn>
 						</div>
 					</div>
 				</div>
@@ -443,6 +443,7 @@ export default {
 			},
 			allzd:[{ zdmc: '规划用途', zd: 'ghyt' },{ zdmc: '套内面积', zd: 'tnjzmj',dw:'㎡' },{ zdmc: '建筑面积', zd: 'jzmj',dw:'㎡' }],
 			showZD:[],
+			showZDArr:['ghyt'],
 			lpbHeaders:[],
 			dialogInfoHistory:{
 				show: false,
@@ -489,11 +490,11 @@ export default {
 			],
 			xzxzxxHeaders:[
 				{ text: '限制业务名称', align: 'center',class: 'bit-table-header font', value: 'ywxl' },
-				{ text: '限制标的', align: 'center',class: 'bit-table-header font', value: 'fwzl' },
-				{ text: '限制机关', align: 'center',class: 'bit-table-header font', value: 'cfjg' },
-				{ text: '限制文号', align: 'center',class: 'bit-table-header font', value: 'cfwh' },
+				{ text: '限制标的', align: 'center',class: 'bit-table-header font', value: 'xzbd' },
+				{ text: '限制机关', align: 'center',class: 'bit-table-header font', value: 'xzjg' },
+				{ text: '限制文号', align: 'center',class: 'bit-table-header font', value: 'xzwh' },
 				{ text: '申请执行人', align: 'center',class: 'bit-table-header font', value: 'sqzxr' },
-				{ text: '操作人', align: 'center',class: 'bit-table-header font', value: 'czr' },
+				{ text: '业务发起者', align: 'center',class: 'bit-table-header font', value: 'czr' },
 				{ text: '操作时间', align: 'center',class: 'bit-table-header font', value: 'czsj' },
 				{ text: '状态', align: 'center',class: 'bit-table-header font', value: 'zt' },
 				{ text: '附记', align: 'center',class: 'bit-table-header font', value: 'fj' },
@@ -510,7 +511,7 @@ export default {
 		async initFn(){
 			console.log(this.data)
 			await this.$loading.show();
-			this.zdShowFn(['ghyt']);
+			this.zdShowFn(this.showZDArr);
 			await this.ztJudgeFn();
 			this.show = true;
 			this.tableShow = false;
