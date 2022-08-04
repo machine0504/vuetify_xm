@@ -1309,7 +1309,7 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 				) {
 					modulesData.jd_gr.push( {
 						qllb: hddy.hdczqllb,
-						grlb: retrunGRLBFn( hddy ).jd + '法定代理',
+						grlb: (window.baseConfig.versionType.indexOf( '延安' ) != -1)?(retrunGRLBFn( hddy ).jd + '受托代理'):(retrunGRLBFn( hddy ).jd + '法定代理'),
 						grqch: grInfo.grqch ? grInfo.grqch : '',
 						zjlb: grInfo.zjlb ? grInfo.zjlb : '',
 						zjhm: grInfo.zjhm ? grInfo.zjhm : '',

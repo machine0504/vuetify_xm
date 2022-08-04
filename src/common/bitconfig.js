@@ -33,8 +33,9 @@ const ES_LIST_NO = [];
 //显示微信
 const WX_LIST = ['体验区','全部'];
 const WX_LIST_NO = ['盐城'];
-
-
+//资金监管
+const ZJJG_LIST = ['体验区','全部'];
+const ZJJG_LIST_NO = [];
 //================//
 //===== 方法 =====//
 //================//
@@ -134,7 +135,26 @@ const showWX = ()=>{
 		return false;
 	}
 }
-
+//资金监管
+const showZJJG = (hddy)=>{
+	if(window.baseConfig.versionType.indexOf('延安')==-1){
+		if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.llywmc.indexOf('存量房抵押')==-1&&hddy.sjywmc.indexOf('存量房买卖')==-1){
+			return true;
+		}else{
+			return false;
+		}
+	}else{
+		if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
+			if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.llywmc.indexOf('存量房抵押')==-1&&hddy.sjywmc.indexOf('存量房买卖合同注销')==-1){
+				return true;
+			}else{
+				return false;
+			}
+		}else{
+			return false;
+		}
+	}
+}
 export default{
 	showZFTC,
 	showSZC,
