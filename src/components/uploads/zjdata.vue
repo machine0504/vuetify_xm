@@ -16,22 +16,22 @@
             <template slot="btn">
               <v-btn color="error" @click="carmerShow = false" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
-                  grInfo.dqdwlb.indexOf('住建') != -1) &&
+                 grInfo.dqdwlb.indexOf('住建') != -1||
+                 grInfo.dqdwlb.indexOf('银行') != -1) &&
                 $bit.deviceType == 'PC' &&
                 carmerShow &&
                 versionType.indexOf('盐城') == -1
               ">关闭高拍仪</v-btn>
               <v-btn color="primary" @click="highCarmer" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
-                grInfo.dqdwlb.indexOf('住建') != -1) &&
+                grInfo.dqdwlb.indexOf('住建') != -1||
+                grInfo.dqdwlb.indexOf('银行') != -1
+                ) &&
                 $bit.deviceType == 'PC' &&
                 uploadEdit&&
                 !carmerShow &&
                 versionType.indexOf('盐城') == -1&&versionType.indexOf('北海') == -1
               ">使用高拍仪</v-btn>
-              <!-- <v-btn icon color="primary" @click="refresh">
-              <v-icon>mdi-cached</v-icon>
-            </v-btn> -->
             </template>
           </bit-title>
         </div>
