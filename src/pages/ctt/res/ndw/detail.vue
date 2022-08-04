@@ -12,7 +12,7 @@
 					<v-form ref="form" v-model="valid">
 						<v-card class="mb-5 blue lighten-5" v-for="(dwItem,i) in bussinfoItems" :key="i">
 							<v-card-text>
-								<bit-res-dw @changedwt='dwChangeFile' :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-dw>
+								<bit-res-dw @changedwt='dwChangeFile' :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" :ywbh="yw_obj.ywbh"></bit-res-dw>
 							</v-card-text>
 							<div >
 								<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>

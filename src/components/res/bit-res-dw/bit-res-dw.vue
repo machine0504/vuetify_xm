@@ -166,6 +166,9 @@
 				type: String,
 				default: "py-0"
 			},
+			ywbh:{
+				type: String,
+			}
 		},
 		data() {
 			return {
@@ -302,14 +305,28 @@
 				this.$emit('changedwt',dwlb)
 			},
 			selectZjlb(){
-				if(this.dw.zjlb.indexOf('营业执照')!=-1||this.dw.zjlb.indexOf('统一社会信用')!=-1){
-					this.zjlbHasVlue=true
-					this.isXyGetAdi=true
-					this.showMore=false
-				}else{
+				if(this.ywbh){
+					//不能编辑
 					this.zjlbHasVlue=true
 					this.isXyGetAdi=false
 					this.showMore=true
+				}else{
+					if(!this.ifEdit){
+						//不能编辑
+						this.zjlbHasVlue=true
+						this.isXyGetAdi=false
+						this.showMore=true
+					}else{
+						if(this.dw.zjlb.indexOf('营业执照')!=-1||this.dw.zjlb.indexOf('统一社会信用')!=-1){
+							this.zjlbHasVlue=true
+							this.isXyGetAdi=true
+							this.showMore=false
+						}else{
+							this.zjlbHasVlue=true
+							this.isXyGetAdi=false
+							this.showMore=true
+						}
+					}
 				}
 			},
 			autocompleteQuery(v){

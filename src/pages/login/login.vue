@@ -165,6 +165,7 @@ export default {
         await this.$bit.storage.clear();
         await this.$bit.session.clear();
         await this.$bit.storage.setItem('deviceNo', deviceNo);
+        await this.$bit.storage.setItem('isYKB', true);
         await this.$bit.storage.setItem('deviceType', deviceType);
         await this.$bit.storage.setItem('isLogin', true);
         await this.$bit.storage.setItem('isToken', res.token);
