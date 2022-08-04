@@ -164,5 +164,6 @@ export default{
 	showJZDYCCZR,
 	showWY,
 	showES,
-	showWX
+	showWX,
+	showZJJG
 }
