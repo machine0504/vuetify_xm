@@ -67,7 +67,7 @@
 			<div class="bit-title">
 				<bit-title title="单位列表"></bit-title>
 			</div>
-			<div>
+			<div style="margin-bottom:80px">
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.fjdwxh" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-checkbox v-if="ywxh==7673" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
