@@ -1,6 +1,6 @@
 <template>
   <div style="height:100%">
-    <v-app v-if='!isHanZhong'  :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
+    <v-app v-if='!isHanZhong' :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
       <template v-if="appShow">
 
         <!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
@@ -225,16 +225,16 @@
     </v-app>
     <!-- 汉中需要全新的布局 -->
 
-    <v-app  v-if='isHanZhong' id="inspire">
+    <v-app v-if='isHanZhong' id="inspire">
       <template v-if="appShow">
-        <v-system-bar  v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#252e4f' app>
+        <v-system-bar v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#252e4f' app>
           <hzheader></hzheader>
         </v-system-bar>
-        <v-navigation-drawer style='background:#252e4f;overflow:hidden;height:100%'  v-if="$store.state.tabload.tabload.show"  app>
+        <v-navigation-drawer style='background:#252e4f;overflow:hidden;height:100%' v-if="$store.state.tabload.tabload.show" app>
           <left_list></left_list>
         </v-navigation-drawer>
-        
-        <v-content v-if="routerShow" style="width: 100%;height:100%"   :style="{'opacity':hiddenLoad?'0 !important':'1'}">
+
+        <v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
           <keep-alive>
             <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
           </keep-alive>
@@ -316,7 +316,7 @@ export default {
   },
   data() {
     return {
-      is_new_page:false,
+      is_new_page: false,
       bot_val: 0,
       indexImg: require('./assets/cq/index_c.svg'),
       scanImg: require('./assets/cq/scan.svg'),
@@ -403,7 +403,7 @@ export default {
       else {
         this.helpDoc = false
       }
-      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1||this.dqCity.indexOf('盐城') != -1||this.dqCity.indexOf('延安') != -1||((this.dqCity.indexOf('北海') != -1||this.dqCity.indexOf('铜陵') != -1||this.dqCity.indexOf('汉中') != -1||this.dqCity.indexOf('宝鸡') != -1)&&window.baseConfig.lb.indexOf('测试')!=-1)) {
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || ((this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1 || this.dqCity.indexOf('宝鸡') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
         this.class_bar = 'lianyungang'
         this.class_grqch = 'lianyungang_grqch'
       }
@@ -411,7 +411,7 @@ export default {
     $route: function (to, from) {
       //监听路由事件
       this.$store.commit("appBar/setRouteChange", from.path);
-      if (localStorage.getItem('isfromSxd')==1) {
+      if (localStorage.getItem('isfromSxd') == 1) {
         this.isSuxiaodeng = true
       } else {
         this.isSuxiaodeng = false
@@ -463,37 +463,37 @@ export default {
   methods: {
     clickImg() {
       if (this.bot_val == 0) {
-        this.indexImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/index_c.svg'):require('./assets/cq/ty_index_c.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/scan.svg'):require('./assets/cq/ty_scan.svg')
-        this.userImg =this.dqCity.indexOf('重庆') != -1? require('./assets/cq/user.svg'):require('./assets/cq/ty_user.svg')
+        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index_c.svg') : require('./assets/cq/ty_index_c.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') : require('./assets/cq/ty_scan.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') : require('./assets/cq/ty_user.svg')
       } else if (this.bot_val == 1) {
-        this.indexImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/index.svg'):require('./assets/cq/ty_index.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/scan_c.svg'):require('./assets/cq/ty_scan_c.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/user.svg'):require('./assets/cq/ty_user.svg')
+        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index.svg') : require('./assets/cq/ty_index.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan_c.svg') : require('./assets/cq/ty_scan_c.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') : require('./assets/cq/ty_user.svg')
       } else if (this.bot_val == 2) {
-        this.indexImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/index.svg'):require('./assets/cq/ty_index.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/scan.svg'):require('./assets/cq/ty_scan.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/user_c.svg'):require('./assets/cq/ty_user_c.svg')
+        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index.svg') : require('./assets/cq/ty_index.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') : require('./assets/cq/ty_scan.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user_c.svg') : require('./assets/cq/ty_user_c.svg')
       }
     },
     bottomVal(data) {
       this.bot_val = data
       if (this.bot_val == 0) {
-        this.indexImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/index_c.svg'):require('./assets/cq/ty_index_c.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/scan.svg'):require('./assets/cq/ty_scan.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/user.svg'):require('./assets/cq/ty_user.svg')
+        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index_c.svg') : require('./assets/cq/ty_index_c.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') : require('./assets/cq/ty_scan.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') : require('./assets/cq/ty_user.svg')
       } else if (this.bot_val == 1) {
-        this.indexImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/index.svg'):require('./assets/cq/ty_index.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/scan_c.svg'):require('./assets/cq/ty_scan_c.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/user.svg'):require('./assets/cq/ty_user.svg')
+        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index.svg') : require('./assets/cq/ty_index.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan_c.svg') : require('./assets/cq/ty_scan_c.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') : require('./assets/cq/ty_user.svg')
       } else if (this.bot_val == 2) {
-        this.indexImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/index.svg'):require('./assets/cq/ty_index.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/scan.svg'):require('./assets/cq/ty_scan.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1?require('./assets/cq/user_c.svg'):require('./assets/cq/ty_user_c.svg')
+        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index.svg') : require('./assets/cq/ty_index.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') : require('./assets/cq/ty_scan.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user_c.svg') : require('./assets/cq/ty_user_c.svg')
       }
     },
-    newPageFn(data){
-      this.is_new_page=data
+    newPageFn(data) {
+      this.is_new_page = data
     },
 
     //打开七鱼
@@ -775,6 +775,18 @@ export default {
     },
     //扫描二维码
     fnScan() {
+      if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
+        var u = navigator.userAgent, app = navigator.appVersion;
+        var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
+        //android终端或者uc浏览器器
+        var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+        //ios终端 
+        if (isiOS) {
+          window.webkit.messageHandlers.ScanQRCode.postMessage("")
+        } else {
+          javascript: android.ScanQRCode("")
+        }
+      }
       if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
         this.$bridge.callhandler("getScan", {}, (data) => {
           if (data.indexOf('bitscan') != -1) {
@@ -862,43 +874,43 @@ export default {
       console.log(current)
       if (current && current.ywdy && current.ywdy.hddy && current.ywdy.hddy.hdwzh == '首活动') {
         if (current.btnType && current.btnType.btns && current.btnType.btns.length > 0 && current.btnType.backFn != '否' && JSON.stringify(current.btnType) != '{}') {
-          if(current.confirmData&&((current.confirmData.isYDXgr==='是'&&current.confirmData.yd_hasty!='是')||(current.confirmData.isJDXgr==='是'&&current.confirmData.jd_hasty!='是'))){
-						await this.$confirm('您还有信息未保存,是否继续返回?', [
-						  {
-						    text: '取消'
-						  },
-						  {
-						    text: '保存并返回',
-						    onPress: async () => {
-						      await this.$loading.show();
-						      try {
-						        if (current.$refs.tab_htwh_0 && current.$refs.tab_htwh_0[0] && current.$refs.tab_htwh_0[0].saveHtNolog) {
-						          current.$refs.tab_htwh_0[0].saveHtNolog();
-						        }
-						      } catch (e) {
-						        //TODO handle the exception
-						      }
-						      await this.$bit.saveFn(current.modulesData ? current.modulesData : current.ywData, current.ywdy.hddy, current.ywxh, current.ywbh).then(async () => {
-						        if (this.$route.Path !== '/index') {
-						          if (window.history.length > 1) {
-						            this.$router.back();
-						          } else {
-						            window.close();
-						          }
-						        }
-						      })
-						    }
-						  }
-						])
-					} else {
-						if (this.$route.Path !== '/index') {
-							if (window.history.length > 1) {
-								this.$router.back();
-							} else {
-								window.close();
-							}
-						}
-					}
+          if (current.confirmData && ((current.confirmData.isYDXgr === '是' && current.confirmData.yd_hasty != '是') || (current.confirmData.isJDXgr === '是' && current.confirmData.jd_hasty != '是'))) {
+            await this.$confirm('您还有信息未保存,是否继续返回?', [
+              {
+                text: '取消'
+              },
+              {
+                text: '保存并返回',
+                onPress: async () => {
+                  await this.$loading.show();
+                  try {
+                    if (current.$refs.tab_htwh_0 && current.$refs.tab_htwh_0[0] && current.$refs.tab_htwh_0[0].saveHtNolog) {
+                      current.$refs.tab_htwh_0[0].saveHtNolog();
+                    }
+                  } catch (e) {
+                    //TODO handle the exception
+                  }
+                  await this.$bit.saveFn(current.modulesData ? current.modulesData : current.ywData, current.ywdy.hddy, current.ywxh, current.ywbh).then(async () => {
+                    if (this.$route.Path !== '/index') {
+                      if (window.history.length > 1) {
+                        this.$router.back();
+                      } else {
+                        window.close();
+                      }
+                    }
+                  })
+                }
+              }
+            ])
+          } else {
+            if (this.$route.Path !== '/index') {
+              if (window.history.length > 1) {
+                this.$router.back();
+              } else {
+                window.close();
+              }
+            }
+          }
         } else {
           if (this.$route.Path !== '/index') {
             if (window.history.length > 1) {
@@ -1174,10 +1186,8 @@ export default {
 };
 </script>
 <style lang="scss">
-.v-navigation-drawer__border{
- 
-      width: 0px !important;
-   
+.v-navigation-drawer__border {
+  width: 0px !important;
 }
 @import url("./common/common.css");
 @import url("./common/ctt_dwgr.css");
@@ -1397,8 +1407,4 @@ export default {
     padding: 0 0 17px 0;
   }
 }
-
-
-
-
 </style>

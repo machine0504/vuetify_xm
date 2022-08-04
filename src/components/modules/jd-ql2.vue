@@ -303,7 +303,6 @@
 											<bit-input
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:required="canEdit(ql)&&(!ql.qlqsrq||!ql.qljsrq)" 
-												uppercase 
 												auto-grow 
 												label="贷款期限" 
 												v-model="ql.qlqx" 
