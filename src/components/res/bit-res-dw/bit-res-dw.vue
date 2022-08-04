@@ -166,6 +166,9 @@
 				type: String,
 				default: "py-0"
 			},
+			ywbh:{
+				type: String,
+			}
 		},
 		data() {
 			return {
@@ -302,8 +305,8 @@
 				this.$emit('changedwt',dwlb)
 			},
 			selectZjlb(){
-				if(!this.ifEdit){
-					//不能编辑时
+				if(this.ywbh){
+					//不能编辑
 					this.zjlbHasVlue=true
 					this.isXyGetAdi=false
 					this.showMore=true
