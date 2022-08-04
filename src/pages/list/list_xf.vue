@@ -23,7 +23,7 @@
 					</template>
 					<template v-else-if="jfjfz">
 						<template v-if="versionType.indexOf('延安')!=-1">
-							<bit-input class="search-input" required v-model="searchData.jyywzmzsh" auto-grow label="合同号" placeholder="请输入合同号"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.jyywzmzshm" auto-grow label="合同号" placeholder="请输入合同号"></bit-input>
 							<bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
 							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入购房人证件号码"></bit-input>
 						</template>
@@ -52,7 +52,7 @@
 				<div class="r" v-if="$bit.isKFQYFn()=='是'">
 					<template v-if="jfjfz">
 						<template v-if="versionType.indexOf('延安')!=-1">
-							<bit-input class="search-input" required v-model="searchData.jyywzmzsh" auto-grow label="合同号" placeholder="请输入合同号"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.jyywzmzshm" auto-grow label="合同号" placeholder="请输入合同号"></bit-input>
 							<bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
 							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入购房人证件号码"></bit-input>
 						</template>
@@ -255,10 +255,15 @@ export default {
 				this.listLoad = true;
 				let url,dqdwlb;
 				url = '/spxf/business/house/list';
-				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
-					dqdwlb = '有房家庭';
-				}else{
+				if(this.versionType.indexOf('延安')!=-1&&this.jfjfz){
+					url = '/v1/business/getJfjfzList';
 					dqdwlb = this.grInfo.dqdwlb;
+				}else{
+					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+						dqdwlb = '有房家庭';
+					}else{
+						dqdwlb = this.grInfo.dqdwlb;
+					}
 				}
 				await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 					this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
@@ -383,11 +388,17 @@ export default {
 		async getListDataFn(btnFn){
 			let url,dqdwlb;
 			url = '/spxf/business/house/list';
-			if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
-				dqdwlb = '有房家庭';
-			}else{
+			if(this.versionType.indexOf('延安')!=-1&&this.jfjfz){
+				url = '/v1/business/getJfjfzList';
 				dqdwlb = this.grInfo.dqdwlb;
+			}else{
+				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+					dqdwlb = '有房家庭';
+				}else{
+					dqdwlb = this.grInfo.dqdwlb;
+				}
 			}
+			
 			await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh,...this.pageData,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc}},{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
@@ -413,18 +424,33 @@ export default {
 			if(this.versionType.indexOf('马鞍山')==-1){
 				console.log(this.searchData)
 				if(this.jfjfz){
-					if(!this.searchData.grqch){
-						await this.$message.warning('请输入购房人全称');
-						return false;
-					}
-					if(!this.searchData.zjhm){
-						await this.$message.warning('请输入证件号码');
-						return false;
-					}
-					if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
-						await this.$message.warning('请输入28位不动产单元号');
-						return false;
-					}
+					if(this.versionType.indexOf('延安')!=-1){
+						if(!this.searchData.jyywzmzshm){
+							await this.$message.warning('请输入合同号');
+							return false;
+						}
+						if(!this.searchData.zl){
+							await this.$message.warning('请输入坐落');
+							return false;
+						}
+						if(!this.searchData.zjhm){
+							await this.$message.warning('请输入购房人证件号码');
+							return false;
+						}
+					}else{
+						if(!this.searchData.grqch){
+							await this.$message.warning('请输入购房人全称');
+							return false;
+						}
+						if(!this.searchData.zjhm){
+							await this.$message.warning('请输入证件号码');
+							return false;
+						}
+						if(!this.searchData.hdjdydm||this.searchData.hdjdydm.length!=28){
+							await this.$message.warning('请输入28位不动产单元号');
+							return false;
+						}
+					}	
 				}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 					if(!this.searchData.grqch){
 						await this.$message.warning('请输入开发企业全称');
@@ -676,14 +702,20 @@ export default {
 			}
 			for (var index = 0; index < this.selected.length; index++) {
 				let val = this.selected[index];
-				let dqdwlb;
-				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
-					dqdwlb = '有房家庭';
-				}else{
+				let url,dqdwlb;
+				url = '/spxf/business/house/info';
+				if(this.versionType.indexOf('延安')!=-1&&this.jfjfz){
+					url = '/v1/business/getJfjfzDetail';
 					dqdwlb = this.grInfo.dqdwlb;
+				}else{
+					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+						dqdwlb = '有房家庭';
+					}else{
+						dqdwlb = this.grInfo.dqdwlb;
+					}
 				}
 				let data = {ywxh: this.ywxh,...val,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc}};
-				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
+				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){
@@ -747,14 +779,20 @@ export default {
 			}
 			for (var index = 0; index < this.selected.length; index++) {
 				let val = this.selected[index];	
-				let dqdwlb;
-				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
-					dqdwlb = '有房家庭';
-				}else{
+				let url,dqdwlb;
+				url = '/spxf/business/house/info';
+				if(this.versionType.indexOf('延安')!=-1&&this.jfjfz){
+					url = '/v1/business/getJfjfzDetail';
 					dqdwlb = this.grInfo.dqdwlb;
+				}else{
+					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+						dqdwlb = '有房家庭';
+					}else{
+						dqdwlb = this.grInfo.dqdwlb;
+					}
 				}
 				let data = {ywxh: this.ywxh,...val,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc},xfcxtj:this.searchData};
-				await this.$http.post('/spxf/business/house/info',data,{bitload:false}).then(async res => {
+				await this.$http.post(url,data,{bitload:false}).then(async res => {
 						let indexModulesData = await this.$bit.modulesDataFn(res);
 						indexModulesData.ywxh = this.ywxh;
 						if(this.$route.query.ywxlxh){

@@ -427,9 +427,9 @@ export default {
 						},
 						jd_f:null,
 						yd_f:null,
-						jd_gr:res.jd_gr,
+						jd_gr:[],
 						jd_ql:res.jd_ql,
-						yd_gr:res.yd_gr,
+						yd_gr:[],
 						yd_ql:res.yd_ql,
 						ssywbh:this.selectYWBH
 					}
@@ -439,8 +439,12 @@ export default {
 					if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
 						postData.jd_f = {...res.jd_f,zhlist:zhlist};
 					}
-					
-					
+					if(res.jd_gr&&res.jd_gr.length>0){
+						postData.jd_gr = res.jd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理人')==-1});
+					}
+					if(res.yd_gr&&res.yd_gr.length>0){
+						postData.yd_gr = res.yd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理人')==-1});
+					}
 					//生成业务
 					console.log('申请数据：',postData)	
 					await this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
