@@ -407,13 +407,15 @@ export default {
         this.disSfz = false
       } else {
         if (this.wjmc.indexOf('身份证') != -1) {
-          if (
-            this.$bit.isAgentFn(this.modulesData) == '否' &&
-            this.$bit.isMiddlemanFn(this.modulesData) == '否'
-          ) {
-            this.disSfz = this.sfuploadsfz
-          } else {
-            this.disSfz = false
+          if(this.wjmc.indexOf('配偶身份证')==-1){
+            if (
+              this.$bit.isAgentFn(this.modulesData) == '否' &&
+              this.$bit.isMiddlemanFn(this.modulesData) == '否'
+            ) {
+              this.disSfz = this.sfuploadsfz
+            } else {
+              this.disSfz = false
+            }
           }
         }
       }
