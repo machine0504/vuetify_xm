@@ -85,7 +85,9 @@ const showHJ = ()=>{
 }
 //EMS
 const showEMS = (hddy)=>{
-	if(window.baseConfig.lb.indexOf('测试')!=-1&&(window.baseConfig.versionType.indexOf('连云港')==-1&&window.baseConfig.versionType.indexOf('延安')==-1)){
+	if(window.baseConfig.versionType.indexOf('盐城')!=-1&&hddy.sjywmc.indexOf('期房买卖')!=-1){
+		return false;
+	}else if(window.baseConfig.lb.indexOf('测试')!=-1&&(window.baseConfig.versionType.indexOf('连云港')==-1&&window.baseConfig.versionType.indexOf('延安')==-1)){
 		return true;
 	}else{
 		if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
