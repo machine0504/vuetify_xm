@@ -67,7 +67,7 @@
 			<!-- 首次抵押时，不显示此分组；二次抵押时，显示分组名称为：老抵押权。存量房抵押登记申请表v20201128-1 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'yd_ql' && (ywdy.hddy.hdczqllb != '抵押权' || (ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '否'))">
+					<template v-if="showql&&sort.module == 'yd_ql' && (ywdy.hddy.hdczqllb != '抵押权' || (ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '否'))">
 						<template v-if="ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '否'">
 							<v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index" :title="'老抵押权'">
 								<span>老抵押权</span>
@@ -111,7 +111,7 @@
 							<span class="bit-hidden">{{ initTabFn(`tab_jd_gr_${index}`) }}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<jdGr2 :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
+							<jdGr2 :ref="`tab_jd_gr_${index}`" :showqlinfo='showql' :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -121,7 +121,7 @@
 			<!-- 首次抵押时，显示分组名称为：抵押权；二次抵押时，显示分组名称为：新抵押权。 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="sort.module == 'jd_ql'">
+					<template v-if="showql&&sort.module == 'jd_ql'">
 						<template v-if="ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '是'">
 							<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="'抵押权'">
 								<span>抵押权</span>
@@ -325,6 +325,7 @@ import zjjg from '@/components/modules/zjjg.vue';
 import crj from '@/components/modules/crj.vue';
 
 import { updateExportYb, updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import {formRules} from '@/common/validate-rules.js';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
@@ -355,7 +356,10 @@ export default {
 			isStaff: '',
 			//新增
 			uploadState: true,
-			externalDevices: null
+			externalDevices: null,
+
+			showql:true,
+			formRules,
 		};
 	},
 	async activated() {
@@ -459,6 +463,13 @@ export default {
 					    this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '行政限制');
 					  }
 					}
+					//添加延安判断方法
+					if(this.versionType.indexOf('延安')>=0){
+						if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.sjywmc.indexOf('存量房')>=0&&this.ywdy.hddy.llywmc.indexOf('存量房抵押')<0){
+							this.showql = false
+						}
+					}
+					
 					if (callback) {
 						callback();
 					}
@@ -703,7 +714,11 @@ export default {
 										await this.$loading.show();
 										await this.saveDataFn();
 										//处理将登人与将登权
-										this.modulesData = this.dealJDRQFn();
+										if(!this.showql){
+											this.yananSave()
+										}else{
+                                            this.modulesData = this.dealJDRQFn();
+										}
 										await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 											//更新输出
 											await this.reloadHtFn();
@@ -738,6 +753,9 @@ export default {
 														if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
 															await this.$loading.show();
 															await this.saveDataFn();
+															if(!this.showql){
+																this.yananSave()
+															}
 															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																//更新输出
 																await this.reloadHtFn(true);
@@ -816,7 +834,11 @@ export default {
 										await this.$loading.show();
 										await this.saveDataFn();
 										//处理将登人与将登权
-										this.modulesData = this.dealJDRQFn();
+										if(!this.showql){
+											this.yananSave()
+										}else{
+                                            this.modulesData = this.dealJDRQFn();
+										}
 										await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 											//更新输出
 											await this.reloadHtFn();
@@ -851,6 +873,9 @@ export default {
 														if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
 															await this.$loading.show();
 															await this.saveDataFn();
+															if(!this.showql){
+																this.yananSave()
+															}
 															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																//更新输出
 																await this.reloadHtFn(true);
@@ -941,7 +966,11 @@ export default {
 								fn: async () => {
 									await this.saveDataFn();
 									//处理将登人与将登权
-									this.modulesData = this.dealJDRQFn();
+									if(!this.showql){
+										this.yananSave()
+									}else{
+										this.modulesData = this.dealJDRQFn();
+									}
 									await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 										//更新输出
 										await this.reloadHtFn();
@@ -1220,7 +1249,40 @@ export default {
 			// 		}
 			// 	}
 			// })
-		}
+		},
+
+		yananSave(){
+			this.modulesData.jd_gr =  this.modulesData.jd_gr.filter(item=>{
+				return item.zjhm!=''&&/(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test( item.zjhm)&&item.grqch!=''
+			})
+			 //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
+			this.modulesData.jq_ql = {dyq:[],syq: [],xzq: [],yyq: []}
+			this.modulesData.jd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+					let addql =true
+					//如果在将登权利里面存在将登个人的信息则不为这个人添加将登信息
+					this.modulesData.jd_ql.syq.forEach(syq=>{
+						if(syq.grqch==item.grqch&&syq.zjhm==item.zjhm){
+							addql = false
+						}
+					})
+					
+					if(addql){
+						this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,item);
+					}
+				}
+			})
+			this.modulesData.jd_gr.forEach(item=>{
+				if(item.qllb=='所有权'){
+					this.modulesData.jd_ql.syq.forEach(syq=>{
+						if(syq.grqch==item.grqch&&syq.zjhm==item.zjhm){
+							syq.gyqk = item.ql_gyqk
+							syq.gyfe = item.ql_gyfe
+						}
+					})
+				}
+			})
+		},
 	}
 };
 </script>

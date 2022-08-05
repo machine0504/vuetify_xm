@@ -1312,27 +1312,39 @@ export default {
                     }
                 })
             }
+             if(this.grInfo.dwinfo.dwlb=='住建/房管'){
+                this.zjxxqbtn()
+            }
             this.$loading.hide()
             this.ifShow = false
             return false
         },
         zjxxqms(){
+            this.btnType = {
+                tip: `请确认以上信息,如实无误!`,
+                btns:[{str: `线下签`,color: '#FF9619',backFn:'否',fn: async () =>{
+                    this.$confirm('资金监管线下签,需前往住建投或监管银行窗口线下办理！',[
+                        {text:'确定',onPress:async ()=>{}},
+                    ])
+                }}]
+            }
             if(this.grInfo.dwinfo.dwlb=='住建/房管'){
-
-            }else{
-                this.btnType = {
-                        tip: `请确认以上信息,如实无误!`,
-                        btns:[{str: `线下签`,color: '#FF961976d252',backFn:'否',fn: async () =>{
-                            this.$confirm('资金监管线下签,需前往住建投或监管银行窗口线下办理！',[
-                               
-                                {text:'确定',onPress:async ()=>{}},
-                            ])
-                        }}]
-                    }
+                this.zjxxqbtn()
             }
             this.$loading.hide()
             this.ifShow = false
             return false
+        },
+        //住建的按钮
+        zjxxqbtn(){
+            this.btnType = {
+                tip: `请确认以上信息,如实无误!`,
+                btns:[
+                    {
+                        str: `保存`
+                    }
+                ]
+            }
         }
     }
 }

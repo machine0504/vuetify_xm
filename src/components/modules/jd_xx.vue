@@ -28,14 +28,14 @@
 										<v-row class="pa-0 ma-0">
 											<!-- 权利人 -->
 											<template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
-												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														disabled 
 														auto-grow 
 														label="角色" 
 														v-model="gr.grlb" 
 													></bit-input>
-												</v-col> -->
+												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
 														:disabled="!canEdit(gr)" 
@@ -111,7 +111,7 @@
 													></bit-select>
 												</v-col>
 												<!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
-												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 													<bit-radio
 														:disabled="!canEdit(gr)&&+gr.sfyx!=1"
 														:required="canEdit(gr)||+gr.sfyx==1"
@@ -124,7 +124,7 @@
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
 														hint="不含本次交易房屋"
 													></bit-radio>
-												</v-col> -->
+												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                      <bit-select 
                                                         :disabled="!canEdit(gr)"
