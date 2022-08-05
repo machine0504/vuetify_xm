@@ -246,6 +246,32 @@
 														hint="不含本次交易房屋"
 													></bit-radio>
 												</v-col>
+												 <v-col v-if='!showqlinfo' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                     <bit-select 
+                                                        :disabled="!canEdit(gr)"
+                                                        required 
+                                                        auto-grow 
+                                                        label="共有情况" 
+                                                        v-model="gr.ql_gyqk"
+                                                        :items="tempSelectList.gyqk"
+														 @change="selectchange"
+                                                        itemValue="dicvalue" 
+                                                        itemText="dickey"
+                                                        noDefault
+                                                        >
+                                                     </bit-select>
+                                                </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.ql_gyqk == '按份共有'">
+                                                    <bit-input
+                                                        :disabled="!canEdit(gr)"
+                                                        required 
+                                                        auto-grow 
+                                                        label="共有份额"
+                                                        v-model="gr.ql_gyfe"
+                                                        suffix="%"
+                                                        :rules="formRules.gyfeRules">
+                                                     </bit-input>
+                                                </v-col>
 												<!-- 家庭成员 -->
 												<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel||confirm.jddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
 													<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
@@ -716,6 +742,10 @@ export default {
 		forceNoChange:{
 			type: Boolean,
 			default: false
+		},
+		showqlinfo:{
+			type: Boolean,
+			default: true
 		},
 	},
 	components: {familyMembers,familyMembersStaff},
@@ -1446,6 +1476,9 @@ export default {
 				}
 			}
 			return returnBoolean;
+		},
+		selectchange(){
+			this.$forceUpdate();
 		},
 	}
 };

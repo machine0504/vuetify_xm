@@ -86,7 +86,7 @@
                     <div id="qrCode" ref="qrCodeDiv"></div>
 			    </div>
 			</div>
-            <up-load :ywbh="ywbh"  :uploadAble="canEdit" :zjlbData="fileList"></up-load>
+            <up-load :ywbh="ywbh" :sfzupload='false'  :uploadAble="canEdit" :zjlbData="fileList"></up-load>
             
             
             
