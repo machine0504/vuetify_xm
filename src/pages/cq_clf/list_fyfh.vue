@@ -312,7 +312,7 @@ export default {
                     let qlobj = {
                         grqch: nameArr[index],
                         zjhm:idArr[index],
-                       
+                        djywzmzshm : res.yd_ql.syq[0].djywzmzshm
                     }
                     savedata.jd_ql.syq.push(qlobj)
                 })
@@ -330,7 +330,7 @@ export default {
                 savedata.jd_gr.push(weituodw)
                 savedata.jd_ql.syq[0].grqch = this.grInfo.grqch
                 savedata.jd_ql.syq[0].zjhm = this.grInfo.zjhm
-                //savedata.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
+                savedata.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
             }
 
 				this.$loading.show()

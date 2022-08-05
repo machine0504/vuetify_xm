@@ -90,6 +90,24 @@
 													hint="含本次交易房屋"
 												></bit-radio>
 											</v-col>
+											<!-- //延安添加循环 -->
+											<template v-for="(ql, index) in data.yd_ql.syq"  >
+												<v-col :key="'index_yd_ql_syq' + index" v-if="gr.zjhm==ql.zjhm&&versionType.indexOf('延安')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled  auto-grow label="已登所有权证号" v-model="ql.djywzmzshm"></bit-input>
+												</v-col>
+												<v-col :key="'index_yd_ql_syq2' + index" v-if="gr.zjhm==ql.zjhm&&versionType.indexOf('延安')>=0" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled  auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
+												</v-col>
+												<v-col :key="'index_yd_ql_syq3' + index" v-if="gr.zjhm==ql.zjhm&&versionType.indexOf('延安')>=0" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled  auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+												</v-col>
+												<v-col :key="'index_yd_ql_syq4' + index" v-if="gr.zjhm==ql.zjhm&&versionType.indexOf('延安')>=0" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled  auto-grow label="土地使用起始日期" v-model="ql.qlqsrq"></bit-input>
+												</v-col>
+												<v-col :key="'index_yd_ql_syq5' + index" v-if="gr.zjhm==ql.zjhm&&versionType.indexOf('延安')>=0" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled  auto-grow label="土地使用结束日期" v-model="ql.qljsrq"></bit-input>
+												</v-col>
+											</template>
 											<!-- 家庭成员 -->
 											<template v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||confirm.yddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
 												<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
@@ -140,6 +158,7 @@
 											</v-col>
 										</template>
 									</v-row>
+									
 								</v-card-text>
 							</v-card>
 						</div>

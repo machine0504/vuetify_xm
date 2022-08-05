@@ -3708,7 +3708,7 @@ const autoUpLoadFn = async ( arr, ywbh ) => {
 //图片压缩方法
 const dealImage = async ( base64, w, callback ) => {
 	console.log( '压缩前', base64.length / 1024 )
-	if ( base64.length / 1024 < 150 ) {
+	if ( base64.length / 1024 < 1000 ) {//祥哥说低于1M 不压缩
 		callback( base64.split( "," )[ 1 ] ); //必须通过回调函数返回，否则无法及时拿到该值
 	} else {
 		var newImage = new Image( );
@@ -3738,14 +3738,14 @@ const dealImage = async ( base64, w, callback ) => {
 			ctx.drawImage( this, 0, 0, canvas.width, canvas.height );
 			var base64 = canvas.toDataURL( "image/jpeg", quality ); //压缩语句
 			console.log( '压缩中', base64.length / 1024 )
-			// 如想确保图片压缩到自己想要的尺寸,如要求在50-150kb之间，请加以下语句，quality初始值根据情况自定
-			while ( base64.length / 1024 > 150 ) {
-				quality -= 0.01;
+			// 如想确保图片压缩到自己想要的尺寸,如要求在100-200kb之间，请加以下语句，quality初始值根据情况自定
+			while ( base64.length / 1024 > 200 ) {
+				quality -= 0.02;
 				base64 = canvas.toDataURL( "image/jpeg", quality );
 			}
 			// 防止最后一次压缩低于最低尺寸，只要quality递减合理，无需考虑
-			while ( base64.length / 1024 < 50 ) {
-				quality += 0.001;
+			while ( base64.length / 1024 < 100) {
+				quality += 0.02;
 				base64 = canvas.toDataURL( "image/jpeg", quality );
 			}
 			console.log( '压缩后', base64.length / 1024 )

@@ -507,7 +507,7 @@
                     ywdata.hd.clfzjjgYhkhYdYhmc = data.hd.clfzjjgYhkhYdYhmc 
                     ywdata.hd.clfzjjgYhkhYdYhkh = data.hd.clfzjjgYhkhYdYhkh 
 
-                    ywdata.hd.clfzjjgYhkhJdHm = data.hd.clfzjjgYhkhJdHm ,
+                    ywdata.hd.clfzjjgYhkhJdHm = data.hd.clfzjjgYhkhJdHm 
                     ywdata.hd.clfzjjgYhkhJdYhmc = data.hd.clfzjjgYhkhJdYhmc 
                     ywdata.hd.clfzjjgYhkhJdYhkh = data.hd.clfzjjgYhkhJdYhkh 
                 }catch{
