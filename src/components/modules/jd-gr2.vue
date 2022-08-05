@@ -254,6 +254,7 @@
                                                         label="共有情况" 
                                                         v-model="gr.ql_gyqk"
                                                         :items="tempSelectList.gyqk"
+														 @change="selectchange"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
                                                         noDefault
@@ -1475,6 +1476,9 @@ export default {
 				}
 			}
 			return returnBoolean;
+		},
+		selectchange(){
+			this.$forceUpdate();
 		},
 	}
 };

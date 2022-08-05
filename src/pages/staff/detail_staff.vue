@@ -559,6 +559,17 @@ export default {
 					}
 				}
 				this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
+				//延安存量房数据格式转换
+				if(!this.showql){
+					this.modulesData.jd_gr.forEach(jd=>{
+					this.modulesData.jd_ql.syq.forEach(syq=>{
+						if(syq.grqch==jd.grqch&&syq.zjhm==jd.zjhm){
+							jd.ql_gyqk = syq.gyqk 
+							jd.ql_gyfe = syq.gyfe 
+						}
+					})
+				})
+				}
 			});
 			if (callback) {
 				callback();
@@ -1256,7 +1267,7 @@ export default {
 				return item.zjhm!=''&&/(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test( item.zjhm)&&item.grqch!=''
 			})
 			 //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
-			this.modulesData.jq_ql = {dyq:[],syq: [],xzq: [],yyq: []}
+			this.modulesData.jd_ql = {dyq:[],syq: [],xzq: [],yyq: []}
 			this.modulesData.jd_gr.forEach(item=>{
 				if(item.qllb=='所有权'){
 					let addql =true
