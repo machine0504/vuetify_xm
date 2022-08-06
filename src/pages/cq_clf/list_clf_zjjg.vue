@@ -459,6 +459,14 @@
             //申请变更业务
             async biangeng(item){
 				this.$loading.show()
+                //变更之前对业务进行校验 不能同时存在几个业务编号
+                let biangeng = await this.$http.get('/validate/validate/repeat/fund/supervision?ywbh='+item.ywbh)
+                 if(!biangeng.isPass){
+                    this.$loading.hide()
+                    this.$message.error(validate.mesg)
+                    return false
+                }
+                
                 let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
                 if(!validate.isPass){
                     this.$loading.hide()

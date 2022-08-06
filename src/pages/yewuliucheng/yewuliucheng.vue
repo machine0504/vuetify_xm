@@ -479,14 +479,20 @@ export default {
           }
         })
     },
-    liushuiinfo(item) {
+    async liushuiinfo(item) {
       this.$loading.show();
-      this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh: item.ywbh }).then(async res => {
+      let cxywbh = ''
+      cxywbh = item.ywbh
+      if(item.sjywmc.indexOf('存量房资金监管注销')>=0){
+        let zjjg = await this.$api.queryDetailData({ ywbh: cxywbh })
+        cxywbh =  zjjg.ssywbh
+      }
+      this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh:cxywbh }).then(async res => {
+         this.$loading.hide();
         if (res && res.ls && res.ls.length > 0) {
           this.jyzjlsarr = res.ls;
           this.liushuidio = true;
         } else {
-          this.$loading.hide();
           this.$message.warning('未查到进出账流水信息!')
         }
       })

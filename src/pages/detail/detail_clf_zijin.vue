@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动'&&ywdy.hddy.hdmc!='发起结算')}" ref="pageZjjg" v-if="!ifShow">
-             <v-tabs
+            <v-tabs
                 v-model="tab"
                 class="bit-tabs"
                 :class="{ vertical: $bit.deviceType == 'PC' }"
@@ -208,42 +208,39 @@
                      <zjjg_clf :sscjjg='sszjjgjg' :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
                 </v-tab-item>
 
-              
                 <!-- 委托协议 -->
-			<template  v-for="(ht, index) in ht">
-				<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-					<span>{{ht.mc}}</span>
-					<!-- //<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span> -->
-				</v-tab>
-				<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-					<template >
-						<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
-					</template>
-				</v-tab-item>
-			</template>
+                <template  v-for="(ht, index) in ht">
+                    <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <span>{{ht.mc}}</span>
+                        <!-- //<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span> -->
+                    </v-tab>
+                    <v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <template >
+                            <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                        </template>
+                    </v-tab-item>
+                </template>
 
-            <!-- <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
-                <span>附件</span>
-            </v-tab> -->
-            <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
-                
-            <div v-if="zjlbData.length>0" class="modules-content" >
-                <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
-            </div>
-    
-            </v-tab-item>
+                <v-tab v-if="(sfdlr||!mmface||!faceStatus)&&isChongQing&&grInfo.dwinfo.dwlb=='住建/房管'" href="#tab_fujian"  key="tab_fujian" title="附件">
+                    <span>附件</span>
+                </v-tab>
+                <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
+                    
+                    <div v-if="zjlbData.length>0" class="modules-content" >
+                        <!-- <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div> -->
+                        <up-load  :ywbh="ywbh" :xczupload ='false' :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
+                    </div>
+                </v-tab-item>
 
-            <v-tab v-if="ywdy.hddy.sjywmc.indexOf('退款')<0"  href="#tab_xgfujian"  key="tab_xgfujian" title="相关附件">
-                <span>买卖业务附件</span>
-            </v-tab>
-            <v-tab-item :eager='showTabItem' value="tab_xgfujian" key="tab_xgfujian">
-                
-            <div v-if="xiangguan.length>0" class="modules-content" >
-                <up-load  :ywbh="ywbh" :uploadAble="false" :zjlbData="xiangguan"></up-load>
-            </div>
-            <div v-else>买卖业务未上传相关附件</div>
-            </v-tab-item>
+                <v-tab v-if="ywdy.hddy.sjywmc.indexOf('退款')<0"  href="#tab_xgfujian"  key="tab_xgfujian" title="相关附件">
+                    <span>买卖业务附件</span>
+                </v-tab>
+                <v-tab-item :eager='showTabItem' value="tab_xgfujian" key="tab_xgfujian">
+                    <div v-if="xiangguan.length>0" class="modules-content" >
+                        <up-load  :ywbh="ywbh"  :uploadAble="false" :zjlbData="xiangguan"></up-load>
+                    </div>
+                    <div v-else>买卖业务未上传相关附件</div>
+                </v-tab-item>
             </v-tabs>
 
         </div>
@@ -634,7 +631,6 @@ export default {
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData =  res.total
             })
-             this.zjlbData = []
         },
         getYwdy() {
             return new Promise((resolve,reject)=>{
@@ -889,7 +885,7 @@ export default {
                                     this.$loading.show()
                                     this.jgyhData.forEach(item=>{
                                         if(item.dwqch == this.data.zjjg.jgxx.dwqch){
-                                             this.data.zjjg.jgxx.dwxh = item.dwxh
+                                            this.data.zjjg.jgxx.dwxh = item.dwxh
                                         }
                                     })
                                     
@@ -1339,12 +1335,74 @@ export default {
         zjxxqbtn(){
             this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
-                btns:[
-                    {
-                        str: `保存`
-                    }
-                ]
+                btns:[]
             }
+            if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
+                this.btnType.btns.push({
+                   str: `保存信息`,
+                    color: '#FF9652',
+                    
+                    fn: async () =>{
+                        this.$loading.show()
+                        this.jgyhData.forEach(item=>{
+                            if(item.dwqch == this.data.zjjg.jgxx.dwqch){
+                                this.data.zjjg.jgxx.dwxh = item.dwxh
+                            }
+                        })
+                        this.$api.saveData(this.data).then(res=>{
+                            this.$message.success('保存信息成功')
+                            this.$loading.show()
+                            this.getdata(()=>{
+                                this.$loading.show()
+                                this.btnTypeFn()
+                            })
+                        })
+                    }
+                })
+            }
+            this.btnType.btns.push({
+                str: `提交`,
+                color: '#FF9652',
+                fn: async () =>{
+                    let fujianvalidate = true
+                    this.zjlbData.forEach(item=>{
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'){
+                            fujianvalidate = false
+                        }
+                    })
+                    if(!fujianvalidate){
+                        this.$message.error('请先上传附件！')
+                        return false
+                    }
+                    this.$loading.show()
+                    this.jgyhData.forEach(item=>{
+                        if(item.dwqch == this.data.zjjg.jgxx.dwqch){
+                            this.data.zjjg.jgxx.dwxh = item.dwxh
+                        }
+                    })
+                    await this.$api.saveData(this.data)
+                    if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
+                        await this.$api.getXnzzh({ywbh: this.ywbh})
+                        this.getdata(()=>{
+                           if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
+                                this.$loading.hide()
+                                this.$confirm('未能生成监管子账号!',[
+                                    {text:'取消',onPress:()=>{
+                                        this.btnTypeFn()
+                                    }},
+                                ])
+                           }
+                        })
+                    }
+                    this.$loading.show()
+                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                        await this.$loading.hide();
+                        await this.$message.success("成功!");
+                        this.$bit.router.replace("/index");
+                    })
+
+                }
+            })
         }
     }
 }

@@ -134,6 +134,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
+											  noDefault
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
@@ -147,6 +148,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
+												noDefault
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
@@ -160,6 +162,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select v-if="areaData.length>0"
+												noDefault
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
@@ -356,7 +359,11 @@ export default {
 			}else if(this.data.hd.type=='revoke'){
 				return false;
 			}else  if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1&&this.data.hd.jfjfz&&this.data.hd.jfjfz=='是'){
-				return false;
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					return true;
+				}else{
+					return false;
+				}
 			}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1&&this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 				return false;
 			}if(this.data.hd.wqzt=='已备案'||this.data.hd.wqzt=='已网签'){
