@@ -144,14 +144,24 @@ const sfzduka = () =>{
 			"type": "get",
 			"cache": false,
 			"dataType": "jsonp",
+			"jsonp": "callback",
 			success: function (data) {
-					resolve(data)
+				if(data.resultFlag==0){
+					let peopleInfo={
+						address:data.resultContent.certAddress,
+						grqch:data.resultContent.partyName,
+						zjhm:data.resultContent.certNumber,
+					}
+					resolve(peopleInfo)
+				}else{
+					reject('读卡失败,请检查设备或手动录入!')
+				}
 			},
 			complete: function () {
 
 			},
 			error: function (err) {
-				reject('读卡失败,请手动录入!')
+				reject('读卡失败,请检查设备或手动录入!')
 			}
 		});
 	})

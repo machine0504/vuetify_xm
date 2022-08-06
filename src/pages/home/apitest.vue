@@ -146,7 +146,7 @@ export default {
       await this.$bit.sfzduka().then(res=>{
         console.log(res)
       }).catch(err=>{
-        this.$$message.error(err)
+        this.$message.error(err)
       })
     },
     async getConfigJson(callback) {
