@@ -30,7 +30,7 @@
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 					<bit-input required label="证件号码" :disabled="!ifEdit" v-model="dw.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
 					append-icon="mdi-text-box-search" @click:append="searchDwInfo" hint="输入单位全称和证件号码后,点击右边图标,可查询单位基本信息"
-					:counter="50" clearable auto-grow></bit-input>
+					:counter="50" clearable auto-grow @blur="searchDwInfo"></bit-input>
 				</v-col>
 			</template>
 			<template v-else>

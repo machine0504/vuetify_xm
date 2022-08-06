@@ -2,6 +2,7 @@
 import Router from '@/router/router.js';
 import Vue from 'vue';
 import pluginsFn from '@/common/bitPlugin.js';
+import $ from 'jquery'
 
 import modulesConfig from '@/common/modulesConfig.js';
 
@@ -134,6 +135,26 @@ const returnImgUrl = ( img ) => {
 	} else {
 		return url;
 	}
+}
+//身份证读卡器
+const sfzduka = () =>{
+	return new Promise((resolve,reject)=>{
+		$.ajax({
+			"url": "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
+			"type": "get",
+			"cache": false,
+			"dataType": "jsonp",
+			success: function (data) {
+					resolve(data)
+			},
+			complete: function () {
+
+			},
+			error: function (err) {
+				reject('读卡失败,请手动录入!')
+			}
+		});
+	})
 }
 
 //随机uuid
@@ -4471,6 +4492,7 @@ export default {
 	deviceType,
 	geolocation,
 	returnImgUrl,
+	sfzduka,
 	uuid,
 	router,
 	subStr,

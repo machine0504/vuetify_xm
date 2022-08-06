@@ -123,6 +123,11 @@
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
+              <!-- 延安-登记申请表 可点击预览 20220806 -->
+              <v-btn class="add-btn" color="primary" depressed text @click="seeDjSqb" v-if="
+              versionType.indexOf('延安') !== -1 &&up.wjmc.indexOf('登记申请表')!=-1 && uploadEdit
+              "><span style="font-size: 16px">点击预览</span>
+              </v-btn>
               <!-- 王剑峰20220412-001 -->
               <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&($route.query.ywxh=='15951'||$route.query.ywxh=='17709')">
                 <span style="color:red">是否已经缴纳契税:</span>
@@ -517,6 +522,16 @@ export default {
     },
   },
   methods: {
+    //查看登记申请表-延安
+    async seeDjSqb(){
+        await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res=>{
+          await this.$bit.saveFn(this.data,res.hddy, this.$route.query.ywxh , this.ywbh).then(async res1 => {
+            var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52184&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
+            var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+            this.$router.push(allUrl) 
+          })
+        })
+    },
     videoRecord() {
       console.log(this.$refs.videoupload)
       this.$refs.videoupload[0].dialog = true
@@ -589,29 +604,34 @@ export default {
     //拍照
     async GrabImage() {
       return new Promise((resolve, reject) => {
-        let params = {
-          camidx: this.camidx,
-          make_uuid: "0", //是否生成UUID
-          image_storage_info: {
-            xdpi: "200", //图像 dpi。默认"200"。
-            ydpi: "200", //图像 dpi。默认"200"。
-            jpg_quality: "72", //图片质量10-100
-          },
-          image_process_info: {
-            cut_type: "0", //切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪
-            multi_object: "1", //是否启用多图像输出，默认不启用。当 cut_type 为"1"时，可能会裁剪出多个子图像。此时该参数指示是否同时将这些图像输出，若否，则输出最大的图像。"0"或"false"：不启用,"1"或"true"：启用
-            rotate: "0", //旋转角度，必须为 90 的倍数，默认为"0"。
-          },
-        };
-        let url = "http://127.0.0.1:38088/video=grabimage";
-        this.http
-          .post(url, params)
-          .then((res) => {
-            resolve(res);
-          })
-          .catch((err) => {
-            reject(err);
-          });
+        // let params = {
+        //   camidx: this.camidx,
+        //   make_uuid: "0", //是否生成UUID
+        //   image_storage_info: {
+        //     xdpi: "200", //图像 dpi。默认"200"。
+        //     ydpi: "200", //图像 dpi。默认"200"。
+        //     jpg_quality: "72", //图片质量10-100
+        //   },
+        //   image_process_info: {
+        //     cut_type: "0", //切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪
+        //     multi_object: "1", //是否启用多图像输出，默认不启用。当 cut_type 为"1"时，可能会裁剪出多个子图像。此时该参数指示是否同时将这些图像输出，若否，则输出最大的图像。"0"或"false"：不启用,"1"或"true"：启用
+        //     rotate: "0", //旋转角度，必须为 90 的倍数，默认为"0"。
+        //   },
+        // };
+              var params = ''
+              var url = 'http://127.0.0.1:38088/card=idcard'
+              this.http.post(url, params).then((res) => {
+                alert(JSON.stringify(res))
+              })
+        // let url = "http://127.0.0.1:38088/video=grabimage";
+        // this.http
+        //   .post(url, params)
+        //   .then((res) => {
+        //     resolve(res);
+        //   })
+        //   .catch((err) => {
+        //     reject(err);
+        //   });
       });
     },
     //不切边

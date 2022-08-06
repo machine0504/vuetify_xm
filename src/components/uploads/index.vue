@@ -296,6 +296,7 @@ export default {
       externalDevices: null,
       //不用在附件资料那里在单独上传身份证、现场照
       disSfz: false,
+      sfzlist:['身份证','居民身份证','转入方身份证','转出方身份证'],//不能上传的身份证列表
       disXcz: false,
       disWszm: false, //完税证明
       disCdzm: false,//查档证明
@@ -406,8 +407,7 @@ export default {
       ) {
         this.disSfz = false
       } else {
-        if (this.wjmc.indexOf('身份证') != -1) {
-          if(this.wjmc.indexOf('配偶身份证')==-1){
+        if (this.sfzlist.indexOf(this.wjmc)!=-1) {
             if (
               this.$bit.isAgentFn(this.modulesData) == '否' &&
               this.$bit.isMiddlemanFn(this.modulesData) == '否'
@@ -416,7 +416,6 @@ export default {
             } else {
               this.disSfz = false
             }
-          }
         }
       }
     }

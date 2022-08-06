@@ -139,90 +139,14 @@ export default {
     }
   },
   created() {
-    //高拍仪
-    this.http = axios.create()
-    this.http.interceptors.request.use(
-      (config) => {
-        config.headers['Content-Type'] =
-          'text/plain;application/json;application/x-www-form-urlencoded; charset=UTF-8'
-        if (config.method === 'post') {
-          config.data = JSON.stringify(config.data)
-        }
-        return config
-      },
-      (error) => {
-        return Promise.reject(error)
-      }
-    )
-    this.http.interceptors.response.use(
-      async (response) => {
-        let res = response.data
-        if (res.code == '0') {
-          return Promise.resolve(res)
-        } else {
-          return Promise.reject(res)
-        }
-      },
-      (error) => Promise.reject(error)
-    )
-    //启动不切边
-    this.noCutPage()
+
   },
   methods: {
     async ReadIDCard() {
-      var params = ''
-      var url = 'http://127.0.0.1:38088/card=idcard'
-      await this.http.post(url, params).then((res) => {
-        alert(JSON.stringify(res))
-      })
-      // $.ajax({
-      //   type: 'post',
-      //   url: url,
-      //   dataType: 'json',
-      //   data: params,
-      //   success: function (data) {
-      //     if (data.code != 0) {
-      //       document.getElementById('result_text').innerHTML =
-      //         '姓名：' +
-      //         '<br />性别：' +
-      //         '<br />生日：' +
-      //         '<br />地址：' +
-      //         '<br />身份证号：' +
-      //         '<br />发卡机构：' +
-      //         '<br />有效时间：'
-      //       document.getElementById('card_photo').src = 'image/idcard_photo.png'
-      //       ShowStatus('读卡失败:' + data.code + ', ' + data.message)
-      //     } else {
-      //       document.getElementById('result_text').innerHTML =
-      //         '姓名：' +
-      //         data.IDCardInfo.name +
-      //         '<br />性别：' +
-      //         data.IDCardInfo.sex +
-      //         '<br />生日：' +
-      //         data.IDCardInfo.birthday +
-      //         '<br />地址：' +
-      //         data.IDCardInfo.address +
-      //         '<br />身份证号：' +
-      //         data.IDCardInfo.cardID +
-      //         '<br />发卡机构：' +
-      //         data.IDCardInfo.issueOrgan +
-      //         '<br />有效时间：' +
-      //         data.IDCardInfo.validStart +
-      //         '-' +
-      //         data.IDCardInfo.validEnd
-      //       document.getElementById('card_photo').src =
-      //         'data:image/gif;base64,' + data.IDCardInfo.photoBase64
-      //       ShowStatus('读取成功')
-      //     }
-      //   },
-      // })
-    },
-    //不切边
-    async noCutPage() {
-      let params = { cutpage: 'false' }
-      let url = 'http://127.0.0.1:38088/param=set'
-      await this.http.post(url, params).then((res) => {
-        console.log(3223, res)
+      await this.$bit.sfzduka().then(res=>{
+        console.log(res)
+      }).catch(err=>{
+        this.$$message.error(err)
       })
     },
     async getConfigJson(callback) {
