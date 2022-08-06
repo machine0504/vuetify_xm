@@ -658,54 +658,62 @@ export default {
     */
     async cardOCR(data) {
       return new Promise((resolve, reject) => {
-        let value = {};
-        if (this.deviceType == "pingban") {
-          if (!this.connectOk) {
-            this.$message.warning("请先链接设备!");
-            reject("请先链接设备!");
-          } else {
-            //平板
-            if (!window.cordova) {
-              this.resDataResetFn();
-              this.resData.dqca = "读卡";
-              console.log('duka',data)
-              this.websocket.send(
-                JSON.stringify({
-                  name: data.name, //websocketServer执行事件依据
-                  uuid: data.uuid, //序号
-                })
-              );
-              //接收到消息的回调方法
-              this.websocket.onmessage = (event) => {
-                this.reset();
+        if(window.baseConfig.versionType.indexOf('延安')!=-1){
+          this.$bit.sfzduka().then(res=>{
+            resolve(res)
+          }).catch(err=>{
+            this.$message.error(err)
+          })
+        }else{
+          let value = {};
+          if (this.deviceType == "pingban") {
+            if (!this.connectOk) {
+              this.$message.warning("请先链接设备!");
+              reject("请先链接设备!");
+            } else {
+              //平板
+              if (!window.cordova) {
                 this.resDataResetFn();
-                let res = this.wsAccept(event.data);
-                if (res.name == "heartOk") {
-                  return;
-                }
-                resolve(res);
-              };
+                this.resData.dqca = "读卡";
+                console.log('duka',data)
+                this.websocket.send(
+                  JSON.stringify({
+                    name: data.name, //websocketServer执行事件依据
+                    uuid: data.uuid, //序号
+                  })
+                );
+                //接收到消息的回调方法
+                this.websocket.onmessage = (event) => {
+                  this.reset();
+                  this.resDataResetFn();
+                  let res = this.wsAccept(event.data);
+                  if (res.name == "heartOk") {
+                    return;
+                  }
+                  resolve(res);
+                };
+              }
             }
+          } else {
+            this.resDataResetFn();
+            this.resData.dqca = "读卡";
+            this.dqsfzRequest(data)
+              .then((res) => {
+                let sendData = {};
+                value.grqch = res.name;
+                value.zjhm = res.cardNum;
+                value.zjlb = "居民身份证";
+                value.dz = res.address;
+                sendData.value = value;
+                sendData.name = data.name;
+                sendData.uuid = data.uuid;
+                this.resDataResetFn();
+                resolve(sendData);
+              })
+              .catch((err) => {
+                reject(err);
+              });
           }
-        } else {
-          this.resDataResetFn();
-          this.resData.dqca = "读卡";
-          this.dqsfzRequest(data)
-            .then((res) => {
-              let sendData = {};
-              value.grqch = res.name;
-              value.zjhm = res.cardNum;
-              value.zjlb = "居民身份证";
-              value.dz = res.address;
-              sendData.value = value;
-              sendData.name = data.name;
-              sendData.uuid = data.uuid;
-              this.resDataResetFn();
-              resolve(sendData);
-            })
-            .catch((err) => {
-              reject(err);
-            });
         }
       });
     },

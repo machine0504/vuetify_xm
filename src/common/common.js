@@ -148,9 +148,12 @@ const sfzduka = () =>{
 			success: function (data) {
 				if(data.resultFlag==0){
 					let peopleInfo={
-						address:data.resultContent.certAddress,
-						grqch:data.resultContent.partyName,
-						zjhm:data.resultContent.certNumber,
+						value:{
+							dz:data.resultContent.certAddress,
+							grqch:data.resultContent.partyName,
+							zjhm:data.resultContent.certNumber,
+							zjlb:'居民身份证'
+						}
 					}
 					resolve(peopleInfo)
 				}else{
