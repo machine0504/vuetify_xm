@@ -4,6 +4,11 @@ export default [
         name: 'login',
         component: () => import('../pages/login/login'),
     },
+    // {
+    //     path: '/login',
+    //     name: 'new_login',
+    //     component: () => import('../pages/login/new_login'),
+    // },
     {
         path: '/mobilelogin',
         name: 'mobilelogin',

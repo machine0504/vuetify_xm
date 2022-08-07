@@ -532,7 +532,6 @@ export default {
           uuid: this.$bit.uuid(),
         }
         await this.externalDevices.cardOCR(params).then(async res => {
-          console.log(res)
           this.searchData.grqch = res.value.grqch;
           this.searchData.zjhm = res.value.zjhm;
           this.ydgr_dz = res.value.dz;
