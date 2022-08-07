@@ -269,10 +269,12 @@
                                                         label="共有份额"
                                                         v-model="gr.ql_gyfe"
                                                         suffix="%"
-														
                                                         :rules="formRules.gyfeRules">
                                                      </bit-input>
                                                 </v-col>
+												<template  v-if="ywdy.hddy.sjywmc=='存量房抵押'&&versionType.indexOf('延安')>=0&&isStaff=='是'">
+													<dyqxx  :ywdy="ywdy" :data='data' :qlarr='gr.dyxxsz'></dyqxx>
+												</template>
 												<!-- 家庭成员 -->
 												<template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel||confirm.jddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
 													<familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
@@ -692,6 +694,7 @@
 import { formRules } from '@/common/validate-rules.js';
 import familyMembers from '@/components/modules/familyMembers.vue';
 import familyMembersStaff from '@/components/modules/familyMembersStaff.vue';
+import dyqxx from '@/components/modules/dyqxx.vue';
 import QRCode from "qrcodejs2";
 export default {
 	name: 'jd_gr2',
@@ -749,7 +752,7 @@ export default {
 			default: true
 		},
 	},
-	components: {familyMembers,familyMembersStaff},
+	components: {familyMembers,familyMembersStaff,dyqxx},
 	data() {
 		return {
 			formRules,
@@ -777,6 +780,7 @@ export default {
 			externalDevices:null,
 			jd_length:0,
 			showadd:true,
+
 		};
 	},
 	async created() {
@@ -1022,23 +1026,57 @@ export default {
 					sfyx: '1'
 				})
 			}else{
-				this.data.jd_gr.push({
-					qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
-					grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
-					grqch: gr.grqch?gr.grqch:'',
-					zjlb: gr.zjlb?gr.zjlb:'居民身份证',
-					zjhm: gr.zjhm?gr.zjhm:'',
-					lxdh: gr.lxdh?gr.lxdh:'',
-					hj: gr.hj?gr.hj:'',
-					wxno: gr.wxno?gr.wxno:'',
-					dz: gr.dz?gr.dz:'',
-					mz: gr.mz?gr.mz:'',
-					gj: gr.gj?gr.gj:'',
-					sshy: gr.sshy?gr.sshy:'',
-					fzjg: gr.fzjg?gr.fzjg:'',
-					sfyx: '1',
-					ql_gyqk:gr.ql_gyqk?gr.ql_gyqk:'',
-				})
+				if(this.ywdy.hddy.sjywmc=='存量房抵押'&&this.versionType.indexOf('延安')>=0&&this.isStaff=='是'){
+                    if(this.isStaff=='是'){
+						this.data.jd_gr.push({
+						qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
+						grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
+						grqch: gr.grqch?gr.grqch:'',
+						zjlb: gr.zjlb?gr.zjlb:'居民身份证',
+						zjhm: gr.zjhm?gr.zjhm:'',
+						lxdh: gr.lxdh?gr.lxdh:'',
+						hj: gr.hj?gr.hj:'',
+						wxno: gr.wxno?gr.wxno:'',
+						dz: gr.dz?gr.dz:'',
+						mz: gr.mz?gr.mz:'',
+						gj: gr.gj?gr.gj:'',
+						sshy: gr.sshy?gr.sshy:'',
+						fzjg: gr.fzjg?gr.fzjg:'',
+						sfyx: '1',
+						ql_gyqk:gr.ql_gyqk?gr.ql_gyqk:'',
+						dyxxsz:[ {
+							fwdm: this.data.yd_ql.dyq[ 0 ].fwdm ? this.data.yd_ql.dyq[ 0 ].fwdm : '',
+							djdydm: this.data.yd_ql.dyq[ 0 ].djdydm ? this.data.yd_ql.dyq[ 0 ].djdydm : '',
+							hdjdydm: this.data.yd_ql.dyq[ 0 ].hdjdydm ? this.data.yd_ql.dyq[ 0 ].hdjdydm : '',
+							cjjg: '',
+							qllx: this.data.yd_ql.dyq[ 0 ].qllx ? this.data.yd_ql.dyq[ 0 ].qllx : '',
+							pgjg: this.data.yd_ql.dyq[ 0 ].cjjg ? this.data.yd_ql.dyq[ 0 ].cjjg : '',
+							qlxz: this.data.yd_ql.dyq[ 0 ].qlxz ? this.data.yd_ql.dyq[ 0 ].qlxz : '',
+							sm: this.data.yd_ql.dyq[ 0 ].sm ? this.data.yd_ql.dyq[ 0 ].sm : '',
+							sfyx: '1'
+						}]
+					})
+					}
+				}else{
+					this.data.jd_gr.push({
+						qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
+						grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
+						grqch: gr.grqch?gr.grqch:'',
+						zjlb: gr.zjlb?gr.zjlb:'居民身份证',
+						zjhm: gr.zjhm?gr.zjhm:'',
+						lxdh: gr.lxdh?gr.lxdh:'',
+						hj: gr.hj?gr.hj:'',
+						wxno: gr.wxno?gr.wxno:'',
+						dz: gr.dz?gr.dz:'',
+						mz: gr.mz?gr.mz:'',
+						gj: gr.gj?gr.gj:'',
+						sshy: gr.sshy?gr.sshy:'',
+						fzjg: gr.fzjg?gr.fzjg:'',
+						sfyx: '1',
+						ql_gyqk:gr.ql_gyqk?gr.ql_gyqk:'',
+					})
+				}
+				
 			}
 			//重庆添加一个触发事件
 			this.$emit('changge_jd')	
