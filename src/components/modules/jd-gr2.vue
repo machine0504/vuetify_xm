@@ -1180,9 +1180,9 @@ export default {
 		//外设签名(先实名在签字)
 		async signature(gr) {
 		if (this.data.ywbh) {
-			//北海线下不进行身份证固化
+			//北海 延安线下不进行身份证固化
 			//20210616 张老师指示铜陵线下不进行人证固化
-			if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1){
+			if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1||this.versionType.indexOf('延安')!=-1){
 				let params = {
 					gr: {
 						grqch: gr.grqch,
@@ -1231,20 +1231,22 @@ export default {
 					let wjxh;
 					let wjmc;
 					let uploadState = false;
+					let sfzlist=['身份证','居民身份证','转入方身份证','转出方身份证']
 					res.total.forEach((v) => {
-						if (v.wjmc.indexOf("身份证") != -1) {
-						wjxh = v.wjxh;
-						wjmc = v.wjmc;
-						if (v.uploadList.length > 0) {
-							v.uploadList.forEach((m) => {
-							if (m.czztdm == gr.zjhm) {
-								uploadState = true;
+						if (sfzlist.indexOf(v.wjmc) != -1) {
+							uploadState = true;
+							wjxh = v.wjxh;
+							wjmc = v.wjmc;
+							if (v.uploadList.length > 0) {
+								v.uploadList.forEach((m) => {
+								if (m.czztdm == gr.zjhm) {
+									uploadState = false;
+								}
+								});
 							}
-							});
-						}
 						}
 					});
-					if (!uploadState) {
+					if (uploadState) {
 						await this.$idcardUpload(
 						this.data.ywbh,
 						res.total,

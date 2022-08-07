@@ -2191,6 +2191,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 				let wjxh;
 				let wjmc;
 				let uploadState = false
+				let sfzlist=['身份证','居民身份证','转入方身份证','转出方身份证']
 				let grInfo;
 				if ( grData == void 0 ) {
 					grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
@@ -2198,20 +2199,21 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 					grInfo = grData
 				}
 				res.total.forEach( v => {
-					if ( v.wjmc.indexOf( '身份证' ) != -1 ) {
+					if ( sfzlist.indexOf(v.wjmc) != -1 ) {
+						uploadState=true
 						wjxh = v.wjxh;
 						wjmc = v.wjmc;
 						if ( v.uploadList.length > 0 ) {
 							v.uploadList.forEach( m => {
 								if ( m.czztdm == grInfo.zjhm ) {
-									uploadState = true
+									uploadState = false
 								}
 							} )
 						}
 					}
 				} )
 				//为false则需要上传身份证
-				if ( !uploadState ) {
+				if ( uploadState ) {
 					//唤起ren
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {

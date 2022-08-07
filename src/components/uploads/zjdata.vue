@@ -525,8 +525,17 @@ export default {
     //查看登记申请表-延安
     async seeDjSqb(){
         await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res=>{
+          console.log(512452,res)
+          let id;
+          if(res.hddy.llywmc.indexOf('存量房转移')!=-1){
+            id=52187
+          }else if(res.hddy.llywmc.indexOf('存量房抵押')!=-1){
+            id=52184
+          }else{
+            id=52188
+          }
           await this.$bit.saveFn(this.data,res.hddy, this.$route.query.ywxh , this.ywbh).then(async res1 => {
-            var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52184&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
+            var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
             var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             this.$router.push(allUrl) 
           })
@@ -608,12 +617,12 @@ export default {
           camidx: this.camidx,
           make_uuid: "0", //是否生成UUID
           image_storage_info: {
-            xdpi: "200", //图像 dpi。默认"200"。
-            ydpi: "200", //图像 dpi。默认"200"。
+            xdpi: "500", //图像 dpi。默认"200"。
+            ydpi: "500", //图像 dpi。默认"200"。
             jpg_quality: "72", //图片质量10-100
           },
           image_process_info: {
-            cut_type: "0", //切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪
+            cut_type: "1", //切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪
             multi_object: "1", //是否启用多图像输出，默认不启用。当 cut_type 为"1"时，可能会裁剪出多个子图像。此时该参数指示是否同时将这些图像输出，若否，则输出最大的图像。"0"或"false"：不启用,"1"或"true"：启用
             rotate: "0", //旋转角度，必须为 90 的倍数，默认为"0"。
           },
