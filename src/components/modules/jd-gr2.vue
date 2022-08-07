@@ -10,7 +10,7 @@
 							<template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
 								<v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
 							</template>
-							<template v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)">
+							<template v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)&&showadd">
 								<v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 							</template>
 						</template>
@@ -253,8 +253,8 @@
                                                         auto-grow 
                                                         label="共有情况" 
                                                         v-model="gr.ql_gyqk"
-                                                        :items="tempSelectList.gyqk"
-														 @change="selectchange"
+                                                        :items="gyqk"
+														@input="changefe"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
                                                         noDefault
@@ -269,6 +269,7 @@
                                                         label="共有份额"
                                                         v-model="gr.ql_gyfe"
                                                         suffix="%"
+														
                                                         :rules="formRules.gyfeRules">
                                                      </bit-input>
                                                 </v-col>
@@ -773,7 +774,9 @@ export default {
 			//新增
 			scanShow: false,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-			externalDevices:null
+			externalDevices:null,
+			jd_length:0,
+			showadd:true,
 		};
 	},
 	async created() {
@@ -787,8 +790,29 @@ export default {
 		await this.getZfgjjDwxx();
 		await this.dkfsFn();
 	},
-	watch: {},
+	watch: {
+		data:{
+			handler(){
+				this.jd_length = 0
+                this.data.jd_gr.forEach(item=>{
+					if(item.qllb==this.ywdy.hddy.hdczqllb){
+						this.jd_length = this.jd_length + 1
+					}
+				})
+				this.gyqkfn()
+			},
+			
+			deep:true,
+			immediate:true,
+		},
+	},
 	async mounted() {
+		this.jd_length = 0
+		this.data.jd_gr.forEach(item=>{
+			if(item.qllb==this.ywdy.hddy.hdczqllb){
+				this.jd_length = this.jd_length + 1
+			}
+		})
 	},
 	methods: {
 		bindQRCode: function () {
@@ -1012,7 +1036,8 @@ export default {
 					gj: gr.gj?gr.gj:'',
 					sshy: gr.sshy?gr.sshy:'',
 					fzjg: gr.fzjg?gr.fzjg:'',
-					sfyx: '1'
+					sfyx: '1',
+					ql_gyqk:gr.ql_gyqk?gr.ql_gyqk:'',
 				})
 			}
 			//重庆添加一个触发事件
@@ -1020,6 +1045,7 @@ export default {
 		},
 		//将登 删除
 		async delGrFn(gr){
+			this.changeDelete()
 			await this.$loading.show();
 			if(gr.grlb=='申请执行人'){
 				if(this.data.hd.ywxlxh=='18345'){
@@ -1480,6 +1506,61 @@ export default {
 		selectchange(){
 			this.$forceUpdate();
 		},
+		changefe(e){
+			let gr = {}
+            this.data.jd_gr.forEach(item=>{
+                if(item.qllb=='所有权'&&(gr.ql_gyqk==''||gr.ql_gyqk==undefined||gr.ql_gyqk==null)){
+                    gr.ql_gyqk = item.ql_gyqk
+                }
+            })
+			if(e=='按份共有'||e=='共同共有'){
+				let i = 0
+				this.data.jd_gr.forEach(item=>{
+					if(item.qllb=='所有权'){
+						i++
+					}
+				})
+				if(i<=1){
+					this.addGrFn(gr)
+				}
+			}
+			this.$forceUpdate();
+		},
+		gyqkfn(){
+			if(this.versionType.indexOf('延安')>=0){
+				if(this.jd_length>1){
+					this.gyqk = this.tempSelectList.gyqk.filter(item=>{
+						return item.dickey=='按份共有'||item.dickey=='共同共有'
+					})
+				}else{
+					this.gyqk = this.tempSelectList.gyqk
+				}
+				let gr = this.data.jd_gr.filter(gr=>{
+					return gr.qllb=='所有权'
+				})
+				if(gr.length==1){
+					if(gr[0].ql_gyqk == '单独所有'){
+						this.showadd = false
+					}
+				}else{
+					this.showadd = true
+				}
+			}
+		},
+
+		changeDelete(){
+			if(this.versionType.indexOf('延安')>=0){
+				let gr = this.data.jd_gr.filter(gr=>{
+					return gr.qllb=='所有权'
+				})
+				if(gr.length==2){
+					this.data.jd_gr.forEach(gr=>{
+						gr.ql_gyqk = '单独所有'
+					})
+				}
+			}
+			
+		}
 	}
 };
 </script>
