@@ -673,20 +673,22 @@ export default {
 					let wjxh;
 					let wjmc;
 					let uploadState = false;
+					let sfzlist=['身份证','居民身份证','转入方身份证','转出方身份证']
 					res.total.forEach((v) => {
-						if (v.wjmc.indexOf("身份证") != -1) {
-						wjxh = v.wjxh;
-						wjmc = v.wjmc;
-						if (v.uploadList.length > 0) {
-							v.uploadList.forEach((m) => {
-							if (m.czztdm == gr.zjhm) {
-								uploadState = true;
+						if (sfzlist.indexOf(v.wjmc) != -1) {
+							uploadState = true;
+							wjxh = v.wjxh;
+							wjmc = v.wjmc;
+							if (v.uploadList.length > 0) {
+								v.uploadList.forEach((m) => {
+								if (m.czztdm == gr.zjhm) {
+									uploadState = false;
+								}
+								});
 							}
-							});
-						}
 						}
 					});
-					if (!uploadState) {
+					if (uploadState) {
 						await this.$idcardUpload(
 						this.data.ywbh,
 						res.total,

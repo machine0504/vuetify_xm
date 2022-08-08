@@ -134,6 +134,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
+											  noDefault
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
@@ -147,6 +148,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select
+												noDefault
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
@@ -160,6 +162,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select v-if="areaData.length>0"
+												noDefault
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"

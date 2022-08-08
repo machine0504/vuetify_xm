@@ -2,6 +2,7 @@
 import Router from '@/router/router.js';
 import Vue from 'vue';
 import pluginsFn from '@/common/bitPlugin.js';
+import $ from 'jquery'
 
 import modulesConfig from '@/common/modulesConfig.js';
 
@@ -134,6 +135,39 @@ const returnImgUrl = ( img ) => {
 	} else {
 		return url;
 	}
+}
+//身份证读卡器
+const sfzduka = () =>{
+	return new Promise((resolve,reject)=>{
+		$.ajax({
+			"url": "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
+			"type": "get",
+			"cache": false,
+			"dataType": "jsonp",
+			"jsonp": "callback",
+			success: function (data) {
+				if(data.resultFlag==0){
+					let peopleInfo={
+						value:{
+							dz:data.resultContent.certAddress,
+							grqch:data.resultContent.partyName,
+							zjhm:data.resultContent.certNumber,
+							zjlb:'居民身份证'
+						}
+					}
+					resolve(peopleInfo)
+				}else{
+					reject('读卡失败,请检查设备或手动录入!')
+				}
+			},
+			complete: function () {
+
+			},
+			error: function (err) {
+				reject('读卡失败,请检查设备或手动录入!')
+			}
+		});
+	})
 }
 
 //随机uuid
@@ -2157,6 +2191,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 				let wjxh;
 				let wjmc;
 				let uploadState = false
+				let sfzlist=['身份证','居民身份证','转入方身份证','转出方身份证']
 				let grInfo;
 				if ( grData == void 0 ) {
 					grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
@@ -2164,20 +2199,21 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 					grInfo = grData
 				}
 				res.total.forEach( v => {
-					if ( v.wjmc.indexOf( '身份证' ) != -1 ) {
+					if ( sfzlist.indexOf(v.wjmc) != -1 ) {
+						uploadState=true
 						wjxh = v.wjxh;
 						wjmc = v.wjmc;
 						if ( v.uploadList.length > 0 ) {
 							v.uploadList.forEach( m => {
 								if ( m.czztdm == grInfo.zjhm ) {
-									uploadState = true
+									uploadState = false
 								}
 							} )
 						}
 					}
 				} )
 				//为false则需要上传身份证
-				if ( !uploadState ) {
+				if ( uploadState ) {
 					//唤起ren
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
@@ -4471,6 +4507,7 @@ export default {
 	deviceType,
 	geolocation,
 	returnImgUrl,
+	sfzduka,
 	uuid,
 	router,
 	subStr,

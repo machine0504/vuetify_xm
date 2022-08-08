@@ -124,7 +124,7 @@
       <!-- 首次抵押时，显示分组名称为：抵押权；二次抵押时，显示分组名称为：新抵押权。 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-for="(sort, index) in pageConfig.sort">
-          <template v-if="showql&&sort.module == 'jd_ql'">
+          <template v-if="!qlhb&&showql&&sort.module == 'jd_ql'">
             <template v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '是'">
               <v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="'抵押权'">
                 <span>抵押权</span>
@@ -339,7 +339,9 @@ export default {
       uploadState: true,
       externalDevices: null,
 
-      showql:true
+      showql:true,
+      //抵押权 是否需要合并到 抵押权人上面
+			qlhb:false,
     };
   },
   async activated() {
@@ -467,6 +469,9 @@ export default {
           if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.sjywmc.indexOf('存量房')>=0&&this.ywdy.hddy.llywmc.indexOf('存量房抵押')<0){
             this.showql = false
           }
+        }
+        if(this.versionType.indexOf('延安')>=0&&this.ywdy.hddy.sjywmc=='存量房抵押'){
+          this.qlhb = true
         }
         if (callback) {
           callback();
@@ -673,6 +678,10 @@ export default {
               })
           })
         }
+        //延安存量房抵押数据格式转换
+				if(this.qlhb){
+          this.yananQuery()
+				}
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
       })
       if (callback) {
@@ -932,6 +941,10 @@ export default {
 										}else{
                       this.modulesData = this.dealJDRQFn();
 										}
+                    //处理合并抵押权
+										if(this.qlhb){
+                      this.qlinfoSave()
+										}
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
                       await this.reloadHtFn()
@@ -969,6 +982,9 @@ export default {
                               if(!this.showql){
                                 this.yananSave()
                               }
+                              if(this.qlhb){
+                                this.qlinfoSave()
+                              }
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                                 //更新输出
                                 await this.reloadHtFn(true)
@@ -1001,7 +1017,11 @@ export default {
                     } else {
                       if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
                         await this.$loading.show();
+                        if(this.qlhb){
+                          this.qlinfoSave()
+                        }
                         await this.saveDataFn();
+                        
                         await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                           //更新输出
                           await this.reloadHtFn(true)
@@ -1362,6 +1382,32 @@ export default {
 							syq.gyfe = item.ql_gyfe
 						}
 					})
+				}
+			})
+		},
+    yananQuery(){
+			this.modulesData.jd_gr.forEach(item=>{
+				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
+					item.dyxxsz = []
+					this.modulesData.jd_ql.dyq.forEach(ql=>{
+						if(item.zjhm==ql.zjhm){
+               item.dyxxsz.push(ql)
+						}
+					})
+				}
+			})
+		},
+
+		qlinfoSave(){
+			this.modulesData.jd_ql.dyq = []
+			this.modulesData.jd_gr.forEach(item=>{
+				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
+					item.dyxxsz.forEach(ql=>{
+						ql.grqch = item.grqch
+						ql.zjhm = item.zjhm
+						ql.zjlb = item.zjlb
+					})
+					this.modulesData.jd_ql.dyq = [...this.modulesData.jd_ql.dyq,...item.dyxxsz]
 				}
 			})
 		},

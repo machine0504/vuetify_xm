@@ -111,7 +111,7 @@
 							<span class="bit-hidden">{{ initTabFn(`tab_jd_gr_${index}`) }}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<jdGr2 :ref="`tab_jd_gr_${index}`" :showqlinfo='showql' :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
+							<jdGr2 :ref="`tab_jd_gr_${index}`"  :showqlinfo='showql' :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -121,7 +121,7 @@
 			<!-- 首次抵押时，显示分组名称为：抵押权；二次抵押时，显示分组名称为：新抵押权。 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
-					<template v-if="showql&&sort.module == 'jd_ql'">
+					<template v-if="!qlhb&&showql&&sort.module == 'jd_ql'">
 						<template v-if="ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '是'">
 							<v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="'抵押权'">
 								<span>抵押权</span>
@@ -359,10 +359,13 @@ export default {
 			externalDevices: null,
 
 			showql:true,
+			//抵押权 是否需要合并到 抵押权人上面
+			qlhb:false,
 			formRules,
 		};
 	},
 	async activated() {
+		
 		if (this.$root.$children[0].$refs.externalDevices) {
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
@@ -469,6 +472,9 @@ export default {
 							this.showql = false
 						}
 					}
+					if(this.versionType.indexOf('延安')>=0&&this.ywdy.hddy.sjywmc=='存量房抵押'){
+						this.qlhb = true
+					}
 					
 					if (callback) {
 						callback();
@@ -562,13 +568,17 @@ export default {
 				//延安存量房数据格式转换
 				if(!this.showql){
 					this.modulesData.jd_gr.forEach(jd=>{
-					this.modulesData.jd_ql.syq.forEach(syq=>{
-						if(syq.grqch==jd.grqch&&syq.zjhm==jd.zjhm){
-							jd.ql_gyqk = syq.gyqk 
-							jd.ql_gyfe = syq.gyfe 
-						}
+						this.modulesData.jd_ql.syq.forEach(syq=>{
+							if(syq.grqch==jd.grqch&&syq.zjhm==jd.zjhm){
+								jd.ql_gyqk = syq.gyqk 
+								jd.ql_gyfe = syq.gyfe 
+							}
+						})
 					})
-				})
+				}
+				//延安存量房抵押数据格式转换
+				if(this.qlhb){
+                    this.yananQuery()
 				}
 			});
 			if (callback) {
@@ -850,6 +860,10 @@ export default {
 										}else{
                                             this.modulesData = this.dealJDRQFn();
 										}
+										//处理合并抵押权
+										if(this.qlhb){
+                                            this.qlinfoSave()
+										}
 										await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 											//更新输出
 											await this.reloadHtFn();
@@ -886,6 +900,9 @@ export default {
 															await this.saveDataFn();
 															if(!this.showql){
 																this.yananSave()
+															}
+															if(this.qlhb){
+																this.qlinfoSave()
 															}
 															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 																//更新输出
@@ -933,6 +950,10 @@ export default {
 															}
 														}
 													});
+													//延安需要添加权力合并保存
+													if(this.qlhb){
+														this.qlinfoSave()
+													}
 													//签名判断
 													await this.verifySignatureFn(async () => {
 														await this.$loading.hide();
@@ -1291,6 +1312,33 @@ export default {
 							syq.gyfe = item.ql_gyfe
 						}
 					})
+				}
+			})
+		},
+
+		yananQuery(){
+			this.modulesData.jd_gr.forEach(item=>{
+				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
+					item.dyxxsz = []
+					this.modulesData.jd_ql.dyq.forEach(ql=>{
+						if(item.zjhm==ql.zjhm){
+                            item.dyxxsz.push(ql)
+						}
+					})
+				}
+			})
+		},
+
+		qlinfoSave(){
+			this.modulesData.jd_ql.dyq = []
+			this.modulesData.jd_gr.forEach(item=>{
+				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
+					item.dyxxsz.forEach(ql=>{
+						ql.grqch = item.grqch
+						ql.zjhm = item.zjhm
+						ql.zjlb = item.zjlb
+					})
+					this.modulesData.jd_ql.dyq = [...this.modulesData.jd_ql.dyq,...item.dyxxsz]
 				}
 			})
 		},

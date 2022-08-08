@@ -296,6 +296,7 @@ export default {
       externalDevices: null,
       //不用在附件资料那里在单独上传身份证、现场照
       disSfz: false,
+      sfzlist:['身份证','居民身份证','转入方身份证','转出方身份证'],//不能上传的身份证列表
       disXcz: false,
       disWszm: false, //完税证明
       disCdzm: false,//查档证明
@@ -393,21 +394,18 @@ export default {
     //     }
     //   }
     // }
-    //北海放开身份证上传 因为不做人证固化
+    //北海 延安 重庆放开身份证上传 因为不做人证固化
     //2021016 张老师指示 铜陵线下放开身份证上传 不做人证固化
-    if (window.baseConfig.versionType.indexOf('北海') != -1) {
+    if (window.baseConfig.versionType.indexOf('北海') != -1||window.baseConfig.versionType.indexOf('重庆') != -1||window.baseConfig.versionType.indexOf('延安') != -1) {
       this.disSfz = false
-    } else if (window.baseConfig.versionType.indexOf('重庆') != -1) {
-      this.disSfz = false
-    } else {
+    }else {
       if (
         window.baseConfig.versionType.indexOf('铜陵') != -1 &&
         this.grInfo.dqdwlb.indexOf('资规') != -1
       ) {
         this.disSfz = false
       } else {
-        if (this.wjmc.indexOf('身份证') != -1) {
-          if(this.wjmc.indexOf('配偶身份证')==-1){
+        if (this.sfzlist.indexOf(this.wjmc)!=-1) {
             if (
               this.$bit.isAgentFn(this.modulesData) == '否' &&
               this.$bit.isMiddlemanFn(this.modulesData) == '否'
@@ -416,7 +414,6 @@ export default {
             } else {
               this.disSfz = false
             }
-          }
         }
       }
     }

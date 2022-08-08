@@ -2,7 +2,7 @@
   <v-container fluid v-if="loadshow">
     <div class="modules-div">
       <div class="bit-title">
-        <bit-title title="转出方"></bit-title>
+        <bit-title title="权利人"></bit-title>
       </div>
       <div class="modules-content">
         <v-card outlined>
@@ -85,7 +85,7 @@
     </div>
     <div class="modules-div">
       <div class="bit-title">
-        <bit-title title="转出方物权"></bit-title>
+        <bit-title title="权利人物权"></bit-title>
       </div>
       <div
         class="modules-content"

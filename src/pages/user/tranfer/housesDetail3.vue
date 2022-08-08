@@ -81,7 +81,7 @@
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'yd_gr'">
 						<v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<span>{{configName.group_yd_gr_name}}</span>
+							<span>权利人</span>
 							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
@@ -117,7 +117,7 @@
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'yd_ql'">
 						<v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
-							<span>{{configName.group_yd_ql_name}}</span>
+							<span>权利人物权</span>
 							<span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_ql_${index}`" :key="'index_yd_ql' + index">
