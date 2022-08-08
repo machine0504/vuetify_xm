@@ -648,12 +648,12 @@ export default {
 						let hasYDDLR = false;
 						let hasJDDLR = false;
 						this.modulesData.yd_gr.forEach(val=>{
-							if(val.grlb.indexOf('代理人')!=-1||val.js.indexOf('代理人')!=-1){
+							if((val.grlb&&val.grlb.indexOf('代理人')!=-1)||(val.js&&val.js.indexOf('代理人')!=-1)){
 								hasYDDLR = true;
 							}
 						})
 						this.modulesData.jd_gr.forEach(val=>{
-							if(val.grlb.indexOf('代理人')!=-1||val.js.indexOf('代理人')!=-1){
+							if((val.grlb&&val.grlb.indexOf('代理人')!=-1)||(val.js&&val.js.indexOf('代理人')!=-1)){
 								hasJDDLR = true;
 							}
 						})
