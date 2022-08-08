@@ -24,11 +24,13 @@
 				<v-btn style="margin: 0 10px;color:#fff;background-color: #1976d2 !important;border-color: #1976d2 !important;" @click="okFn">确定</v-btn>
 			</v-card-actions>
 		</v-card>
+		 <externalDevices ref="externalDevices" v-show="false"></externalDevices>
   </div>
 </template>
 <script>
 /*eslint-disable*/
 import { formRules } from '@/common/validate-rules.js';
+import externalDevices from "@/components/externalDevices/externalDevices.vue";
 export default {
   name: "inputDialog",
   data() {
@@ -42,8 +44,9 @@ export default {
 			dialogData:{}
     };
   },
+  components: { externalDevices },
   created() {
-		this.externalDevices =this.$root.$children[0].$refs.externalDevices;
+
 	},
   methods: {
 		reset() {
@@ -66,8 +69,9 @@ export default {
 		},
 		//读卡
 		async cardOCR(item){
-			console.log(item)
-			console.log(this.$root.$children[0].$refs.externalDevices)
+			if (this.$refs.externalDevices) {
+				this.externalDevices = this.$refs.externalDevices;
+			}
 			if(this.externalDevices){
 				let params = {
 				  name:'cardOCR',
@@ -75,6 +79,7 @@ export default {
 				}
 				await this.externalDevices.cardOCR(params).then(res=>{
 					this.dialogData[item.value] = res.value.zjhm;
+					this.$forceUpdate()
 				})
 			}	
 		},
