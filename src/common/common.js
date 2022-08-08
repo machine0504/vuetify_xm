@@ -1341,22 +1341,58 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 					grInfo.grqch != '' && grInfo.grqch != undefined && grInfo.grqch != null &&
 					grInfo.zjhm != '' && grInfo.zjhm != undefined && grInfo.zjhm != null
 				) {
-					modulesData.jd_gr.push( {
-						qllb: hddy.hdczqllb,
-						grlb: (window.baseConfig.versionType.indexOf( '延安' ) != -1)?(retrunGRLBFn( hddy ).jd + '受托代理'):(retrunGRLBFn( hddy ).jd + '法定代理'),
-						grqch: grInfo.grqch ? grInfo.grqch : '',
-						zjlb: grInfo.zjlb ? grInfo.zjlb : '',
-						zjhm: grInfo.zjhm ? grInfo.zjhm : '',
-						lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-						hj: grInfo.hj ? grInfo.hj : '',
-						wxno: grInfo.wxno ? grInfo.wxno : '',
-						dz: grInfo.dz ? grInfo.dz : '',
-						mz: grInfo.mz ? grInfo.mz : '',
-						gj: grInfo.gj ? grInfo.gj : '',
-						sshy: grInfo.sshy ? grInfo.sshy : '',
-						fzjg: grInfo.fzjg ? grInfo.fzjg : '',
-						sfyx: '1'
-					} )
+					if(window.baseConfig.versionType.indexOf( '延安' ) != -1&&grInfo.dwinfo.dwlb=='银行'&&hddy.hdczqllb=='抵押权'&&hddy.llywmc.indexOf('注销')==-1){
+						Vue.prototype.$api.getDwInfo({ dwqch: grInfo.dwinfo.dwqch, zjhm: grInfo.dwinfo.zjhm ? grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+							modulesData.jd_gr.push( {
+								qllb: hddy.hdczqllb,
+								grlb: '抵押权人法定代理',
+								grqch: res.fddbr&&res.fddbr.grqch?res.fddbr.grqch:'',
+								zjlb: res.fddbr&&res.fddbr.zjlb?res.fddbr.zjlb:'',
+								zjhm: res.fddbr&&res.fddbr.zjhm?res.fddbr.zjhm:'',
+								lxdh:res.fddbr&&res.fddbr.lxdh?res.fddbr.lxdh:'',
+								hj: res.fddbr&&res.fddbr.hj?res.fddbr.hj:'',
+								wxno: res.fddbr&&res.fddbr.wxno?res.fddbr.wxno:'',
+								dz: res.fddbr&&res.fddbr.dz?res.fddbr.dz:'',
+								mz: res.fddbr&&res.fddbr.mz?res.fddbr.mz:'',
+								gj: res.fddbr&&res.fddbr.gj?res.fddbr.gj:'',
+								sshy: res.fddbr&&res.fddbr.sshy?res.fddbr.sshy:'',
+								fzjg: res.fddbr&&res.fddbr.fzjg?res.fddbr.fzjg:'',
+								sfyx: '1'
+							},{
+								qllb: hddy.hdczqllb,
+								grlb: '抵押权人受托代理',
+								grqch: grInfo.grqch ? grInfo.grqch : '',
+								zjlb: grInfo.zjlb ? grInfo.zjlb : '',
+								zjhm: grInfo.zjhm ? grInfo.zjhm : '',
+								lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+								hj: grInfo.hj ? grInfo.hj : '',
+								wxno: grInfo.wxno ? grInfo.wxno : '',
+								dz: grInfo.dz ? grInfo.dz : '',
+								mz: grInfo.mz ? grInfo.mz : '',
+								gj: grInfo.gj ? grInfo.gj : '',
+								sshy: grInfo.sshy ? grInfo.sshy : '',
+								fzjg: grInfo.fzjg ? grInfo.fzjg : '',
+								sfyx: '1'
+							} )
+						});
+					}else{
+						modulesData.jd_gr.push( {
+							qllb: hddy.hdczqllb,
+							grlb: (window.baseConfig.versionType.indexOf( '延安' ) != -1)?(retrunGRLBFn( hddy ).jd + '受托代理'):(retrunGRLBFn( hddy ).jd + '法定代理'),
+							grqch: grInfo.grqch ? grInfo.grqch : '',
+							zjlb: grInfo.zjlb ? grInfo.zjlb : '',
+							zjhm: grInfo.zjhm ? grInfo.zjhm : '',
+							lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+							hj: grInfo.hj ? grInfo.hj : '',
+							wxno: grInfo.wxno ? grInfo.wxno : '',
+							dz: grInfo.dz ? grInfo.dz : '',
+							mz: grInfo.mz ? grInfo.mz : '',
+							gj: grInfo.gj ? grInfo.gj : '',
+							sshy: grInfo.sshy ? grInfo.sshy : '',
+							fzjg: grInfo.fzjg ? grInfo.fzjg : '',
+							sfyx: '1'
+						} )
+					}
 				}
 
 			}

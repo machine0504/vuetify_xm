@@ -539,6 +539,65 @@ export default {
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 							this.modulesData = this.$bit.initSQZXRFn(this.modulesData,this.ywdy.hddy);
 						}
+						//20220808 延安双预告默认显示代理人
+						if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'&&this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(买卖)')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
+							let hasYDDLR = false;
+							let hasJDDLR = false;
+							this.modulesData.yd_gr.forEach(val=>{
+								if(val.grlb.indexOf('代理人')!=-1||val.js.indexOf('代理人')!=-1){
+									hasYDDLR = true;
+								}
+							})
+							this.modulesData.jd_gr.forEach(val=>{
+								if(val.grlb.indexOf('代理人')!=-1||val.js.indexOf('代理人')!=-1){
+									hasJDDLR = true;
+								}
+							})
+							if(this.modulesData.zjr&&this.modulesData.zjr.leng>0){
+								this.modulesData.zjr.forEach(val=>{
+									if(val.zjrlb=='已登代理人'){
+										hasYDDLR = true;
+									}
+									if(val.zjrlb=='将登代理人'){
+										hasJDDLR = true;
+									}
+								})
+							}
+							if(!hasYDDLR){
+								this.modulesData.zjr.push({
+									dwlb: '',
+									dwqch: '',
+									dwxh: '',
+									grqch: '',
+									grxh: '',
+									zjhm: '',
+									zjlb: '居民身份证',
+									zjrlb: '已登代理人',
+									qllb: this.ywdy.hddy.hdczqllb,
+									grlb: '出让方受托代理',
+									lxdh:'',
+									wxno:'',
+									sfyx: '1'
+								})
+							}
+							if(!hasJDDLR){
+								this.modulesData.zjr.push({
+									dwlb: '',
+									dwqch: '',
+									dwxh: '',
+									grqch: '',
+									grxh: '',
+									zjhm: '',
+									zjlb: '居民身份证',
+									zjrlb: '将登代理人',
+									qllb: this.ywdy.hddy.hdczqllb,
+									grlb: '受让方受托代理',
+									lxdh:'',
+									wxno:'',
+									sfyx: '1'
+								})
+							}
+						}
 						if (callback) {
 							callback();
 						}
