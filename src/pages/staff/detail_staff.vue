@@ -511,18 +511,71 @@ export default {
 			if (this.ywbh) {
 				await this.$api
 					.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
-					.then(res => {
+					.then(async res => {
 						this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
 						//工作人员
 						this.isStaff = this.$bit.isStaffFn(this.data, this.ywdy.hddy);
 						if (this.isStaff == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.modulesData, this.ywdy.hddy) == '是') {
-							if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
+							if(this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen >0){
+								//延安 抵押权 将登 显示银行法定委托代理
+								if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'&&this.grInfo.dwinfo.dwlb=='银行'&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
+									let hasJDFDDLR = false;
+									let hasJDWTDLR = false;
+									this.modulesData.jd_gr.forEach(val=>{
+										if((val.grlb&&val.grlb.indexOf('法定代理人')!=-1)||(val.js&&val.js.indexOf('法定代理人')!=-1)){
+											hasJDFDDLR = true;
+										}
+										if((val.grlb&&val.grlb.indexOf('委托代理人')!=-1)||(val.js&&val.js.indexOf('委托代理人')!=-1)){
+											hasJDWTDLR = true;
+										}
+									})
+									if(!hasJDFDDLR){
+										await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res=>{
+											this.modulesData.jd_gr.push({
+												qllb: this.ywdy.hddy.hdczqllb,
+												grlb: '抵押权人法定代理',
+												grqch: res.fddbr&&res.fddbr.grqch?res.fddbr.grqch:'',
+												zjlb: res.fddbr&&res.fddbr.zjlb?res.fddbr.zjlb:'',
+												zjhm: res.fddbr&&res.fddbr.zjhm?res.fddbr.zjhm:'',
+												lxdh:res.fddbr&&res.fddbr.lxdh?res.fddbr.lxdh:'',
+												hj: res.fddbr&&res.fddbr.hj?res.fddbr.hj:'',
+												wxno: res.fddbr&&res.fddbr.wxno?res.fddbr.wxno:'',
+												dz: res.fddbr&&res.fddbr.dz?res.fddbr.dz:'',
+												mz: res.fddbr&&res.fddbr.mz?res.fddbr.mz:'',
+												gj: res.fddbr&&res.fddbr.gj?res.fddbr.gj:'',
+												sshy: res.fddbr&&res.fddbr.sshy?res.fddbr.sshy:'',
+												fzjg: res.fddbr&&res.fddbr.fzjg?res.fddbr.fzjg:'',
+												sfyx: '1'
+											})
+										})
+									}
+									if(!hasJDWTDLR){
+										this.modulesData.jd_gr.push({
+											qllb: this.ywdy.hddy.hdczqllb,
+											grlb: '抵押权人受托代理',
+											grqch: this.grInfo.grqch ? this.grInfo.grqch : '',
+											zjlb: this.grInfo.zjlb ? this.grInfo.zjlb : '',
+											zjhm: this.grInfo.zjhm ? this.grInfo.zjhm : '',
+											lxdh: this.grInfo.lxdh ? this.grInfo.lxdh : '',
+											hj: this.grInfo.hj ? this.grInfo.hj : '',
+											wxno: this.grInfo.wxno ? this.grInfo.wxno : '',
+											dz: this.grInfo.dz ? this.grInfo.dz : '',
+											mz: this.grInfo.mz ? this.grInfo.mz : '',
+											gj: this.grInfo.gj ? this.grInfo.gj : '',
+											sshy: this.grInfo.sshy ? this.grInfo.sshy : '',
+											fzjg: this.grInfo.fzjg ? this.grInfo.fzjg : '',
+											sfyx: '1'
+										})
+									}
+								}
+							}else if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
 								if (this.ywdy.hddy.hdczqllb == '限制权') {
 									this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
 								} else {
 									this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
 								}
 							}
+							
 							if (this.ywdy.hddy.hdczqllb == '所有权' && this.modulesData.jd_ql.syq.length == 0) {
 								this.modulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy, {});
 							} else if (this.ywdy.hddy.hdczqllb == '抵押权' && this.modulesData.jd_ql.dyq.length == 0) {
