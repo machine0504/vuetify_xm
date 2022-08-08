@@ -1341,22 +1341,58 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 					grInfo.grqch != '' && grInfo.grqch != undefined && grInfo.grqch != null &&
 					grInfo.zjhm != '' && grInfo.zjhm != undefined && grInfo.zjhm != null
 				) {
-					modulesData.jd_gr.push( {
-						qllb: hddy.hdczqllb,
-						grlb: (window.baseConfig.versionType.indexOf( '延安' ) != -1)?(retrunGRLBFn( hddy ).jd + '受托代理'):(retrunGRLBFn( hddy ).jd + '法定代理'),
-						grqch: grInfo.grqch ? grInfo.grqch : '',
-						zjlb: grInfo.zjlb ? grInfo.zjlb : '',
-						zjhm: grInfo.zjhm ? grInfo.zjhm : '',
-						lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-						hj: grInfo.hj ? grInfo.hj : '',
-						wxno: grInfo.wxno ? grInfo.wxno : '',
-						dz: grInfo.dz ? grInfo.dz : '',
-						mz: grInfo.mz ? grInfo.mz : '',
-						gj: grInfo.gj ? grInfo.gj : '',
-						sshy: grInfo.sshy ? grInfo.sshy : '',
-						fzjg: grInfo.fzjg ? grInfo.fzjg : '',
-						sfyx: '1'
-					} )
+					if(window.baseConfig.versionType.indexOf( '延安' ) != -1&&grInfo.dwinfo.dwlb=='银行'&&hddy.hdczqllb=='抵押权'&&hddy.llywmc.indexOf('注销')==-1){
+						Vue.prototype.$api.getDwInfo({ dwqch: grInfo.dwinfo.dwqch, zjhm: grInfo.dwinfo.zjhm ? grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+							modulesData.jd_gr.push( {
+								qllb: hddy.hdczqllb,
+								grlb: '抵押权人法定代理',
+								grqch: res.fddbr&&res.fddbr.grqch?res.fddbr.grqch:'',
+								zjlb: res.fddbr&&res.fddbr.zjlb?res.fddbr.zjlb:'',
+								zjhm: res.fddbr&&res.fddbr.zjhm?res.fddbr.zjhm:'',
+								lxdh:res.fddbr&&res.fddbr.lxdh?res.fddbr.lxdh:'',
+								hj: res.fddbr&&res.fddbr.hj?res.fddbr.hj:'',
+								wxno: res.fddbr&&res.fddbr.wxno?res.fddbr.wxno:'',
+								dz: res.fddbr&&res.fddbr.dz?res.fddbr.dz:'',
+								mz: res.fddbr&&res.fddbr.mz?res.fddbr.mz:'',
+								gj: res.fddbr&&res.fddbr.gj?res.fddbr.gj:'',
+								sshy: res.fddbr&&res.fddbr.sshy?res.fddbr.sshy:'',
+								fzjg: res.fddbr&&res.fddbr.fzjg?res.fddbr.fzjg:'',
+								sfyx: '1'
+							},{
+								qllb: hddy.hdczqllb,
+								grlb: '抵押权人受托代理',
+								grqch: grInfo.grqch ? grInfo.grqch : '',
+								zjlb: grInfo.zjlb ? grInfo.zjlb : '',
+								zjhm: grInfo.zjhm ? grInfo.zjhm : '',
+								lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+								hj: grInfo.hj ? grInfo.hj : '',
+								wxno: grInfo.wxno ? grInfo.wxno : '',
+								dz: grInfo.dz ? grInfo.dz : '',
+								mz: grInfo.mz ? grInfo.mz : '',
+								gj: grInfo.gj ? grInfo.gj : '',
+								sshy: grInfo.sshy ? grInfo.sshy : '',
+								fzjg: grInfo.fzjg ? grInfo.fzjg : '',
+								sfyx: '1'
+							} )
+						});
+					}else{
+						modulesData.jd_gr.push( {
+							qllb: hddy.hdczqllb,
+							grlb: (window.baseConfig.versionType.indexOf( '延安' ) != -1)?(retrunGRLBFn( hddy ).jd + '受托代理'):(retrunGRLBFn( hddy ).jd + '法定代理'),
+							grqch: grInfo.grqch ? grInfo.grqch : '',
+							zjlb: grInfo.zjlb ? grInfo.zjlb : '',
+							zjhm: grInfo.zjhm ? grInfo.zjhm : '',
+							lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+							hj: grInfo.hj ? grInfo.hj : '',
+							wxno: grInfo.wxno ? grInfo.wxno : '',
+							dz: grInfo.dz ? grInfo.dz : '',
+							mz: grInfo.mz ? grInfo.mz : '',
+							gj: grInfo.gj ? grInfo.gj : '',
+							sshy: grInfo.sshy ? grInfo.sshy : '',
+							fzjg: grInfo.fzjg ? grInfo.fzjg : '',
+							sfyx: '1'
+						} )
+					}
 				}
 
 			}
@@ -3371,7 +3407,7 @@ const sfczValidateFn = async ( modulesData, hddy, callback ) => {
 	let ls_jd_gr = [ ];
 	let sCount = 0;
 	let fCount = 0;
-	if ( modulesData.jd_gr.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
+	if ( modulesData.jd_gr.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1&&window.baseConfig.versionType.indexOf( '延安' ) == -1 ) {
 		modulesData.jd_gr.forEach( val => {
 			if ( val.qllb == hddy.hdczqllb && ( val.grlb == '受让方' || val.grlb == '抵押权人' || val.grlb == '承租方' || val.grlb == '限制方' ) ) {
 				ls_jd_gr.push( val );
@@ -4259,7 +4295,10 @@ const DianZiQianZi = ( ywbh, callback ) => {
 			resolve( )
 		} else if ( shifouqianziqianzhang.sfbz == '否' ) {
 			resolve( )
-		} else {
+		} else if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
+			//判断业务是否需要签章 如果不需要则不电子签名签章 邢台为回退之后 不需要再次电子签名签章 可以直接提交
+			resolve( )
+		}else {
 			await Vue.prototype.$api.queryhtpage( {ywbh: qianziywbh} )
 			//需要签章的文件注入签章列表
 			//await Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:qianziywbh,ywsfxyqz:'是'})

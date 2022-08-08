@@ -85,7 +85,7 @@
 										itemText="dickey"
 									></bit-select>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('所有权')!=-1">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="config.hdczqllb.indexOf('所有权')!=-1&&versionType.indexOf('延安')==-1">
 									<template v-if="config.hdwzh=='首活动'&&editAble">
 										<bit-select auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</template>
