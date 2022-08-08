@@ -4259,7 +4259,10 @@ const DianZiQianZi = ( ywbh, callback ) => {
 			resolve( )
 		} else if ( shifouqianziqianzhang.sfbz == '否' ) {
 			resolve( )
-		} else {
+		} else if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
+			//判断业务是否需要签章 如果不需要则不电子签名签章 邢台为回退之后 不需要再次电子签名签章 可以直接提交
+			resolve( )
+		}else {
 			await Vue.prototype.$api.queryhtpage( {ywbh: qianziywbh} )
 			//需要签章的文件注入签章列表
 			//await Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:qianziywbh,ywsfxyqz:'是'})
