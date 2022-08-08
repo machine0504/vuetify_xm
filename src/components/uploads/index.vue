@@ -681,18 +681,34 @@ export default {
       } else {
         //高拍仪
         if (this.carmerShow) {
-          this.$parent.$parent.GrabImage().then(async (res) => {
-            this.carmerData = res.images[0].base64
-            //文件上传
-            await this.wordOcr(this.wjmc, this.ywbh, this.carmerData)
-            await this.$bit.dealImage(
-              'data:image/jpeg;base64,' + this.carmerData,
-              1400,
-              (dataurl) => {
-                this.uploadImg(dataurl)
-              }
-            )
-          })
+          if(this.wjmc.indexOf('身份证')!=-1){
+            let sfz='1'
+            this.$parent.$parent.GrabImage(sfz).then(async (res) => {
+              this.carmerData = res.images[0].base64
+              //文件上传
+              await this.wordOcr(this.wjmc, this.ywbh, this.carmerData)
+              await this.$bit.dealImage(
+                'data:image/jpeg;base64,' + this.carmerData,
+                1400,
+                (dataurl) => {
+                  this.uploadImg(dataurl)
+                }
+              )
+            })
+          }else{
+            this.$parent.$parent.GrabImage().then(async (res) => {
+              this.carmerData = res.images[0].base64
+              //文件上传
+              await this.wordOcr(this.wjmc, this.ywbh, this.carmerData)
+              await this.$bit.dealImage(
+                'data:image/jpeg;base64,' + this.carmerData,
+                1400,
+                (dataurl) => {
+                  this.uploadImg(dataurl)
+                }
+              )
+            })
+          }
         } else {
           //盐城一体机高拍仪
           if (

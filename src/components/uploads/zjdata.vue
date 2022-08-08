@@ -156,7 +156,7 @@
             cursor: pointer;
             z-index: 99;
           " v-drag>
-            <img style="width: 800px; height: 600px" class="xform" src="http://127.0.0.1:38088/video=stream&camidx=0" />
+            <img style="width: 800px; height: 600px" class="xform" :src="gpyVideoSrc" />
             <br />
           </div>
         </template>
@@ -341,7 +341,8 @@ export default {
       setDataList: [],
       //是否已经缴纳契税
       sfjnqs: null,
-      formRules
+      formRules,
+      gpyVideoSrc:`http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`
     };
   },
   props: {
@@ -522,6 +523,37 @@ export default {
     },
   },
   methods: {
+    //启动高拍仪
+    startGpy(){
+      //高拍仪
+      this.http = axios.create();
+      this.http.interceptors.request.use(
+        (config) => {
+          config.headers["Content-Type"] =
+            "text/plain;application/json;application/x-www-form-urlencoded; charset=UTF-8";
+          if (config.method === "post") {
+            config.data = JSON.stringify(config.data);
+          }
+          return config;
+        },
+        (error) => {
+          return Promise.reject(error);
+        }
+      );
+      this.http.interceptors.response.use(
+        async (response) => {
+          let res = response.data;
+          if (res.code == "0") {
+            return Promise.resolve(res);
+          } else {
+            return Promise.reject(res);
+          }
+        },
+        (error) => Promise.reject(error)
+      );
+      //启动不切边
+      this.noCutPage();
+    },
     //查看登记申请表-延安
     async seeDjSqb(){
         await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res=>{
@@ -609,9 +641,13 @@ export default {
     //使用高拍仪
     async highCarmer() {
       this.carmerShow = !this.carmerShow;
+      if(this.carmerShow){
+        this.startGpy()
+        this.gpyVideoSrc=`http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`
+      }
     },
     //拍照
-    async GrabImage() {
+    async GrabImage(sfz='0') {
       return new Promise((resolve, reject) => {
         let params = {
           camidx: this.camidx,
@@ -622,7 +658,7 @@ export default {
             jpg_quality: "72", //图片质量10-100
           },
           image_process_info: {
-            cut_type: "1", //切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪
+            cut_type: sfz, //切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪
             multi_object: "1", //是否启用多图像输出，默认不启用。当 cut_type 为"1"时，可能会裁剪出多个子图像。此时该参数指示是否同时将这些图像输出，若否，则输出最大的图像。"0"或"false"：不启用,"1"或"true"：启用
             rotate: "0", //旋转角度，必须为 90 的倍数，默认为"0"。
           },
