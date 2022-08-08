@@ -157,11 +157,11 @@
 													<bit-input
 														v-if="isStaff=='是'||isAgent=='是'||zjrModel"
 														:disabled="!canEdit(gr,'lxdh')" 
-														:required="canEdit(gr)&&isStaff!='是'"
+														:required="canEdit(gr,'lxdh')"
 														auto-grow 
 														label="电话号码" 
 														v-model="gr.lxdh"
-														:rules="(canEdit(gr,'lxdh')&&isStaff!='是')?formRules.NOEmpty:[]"
+														:rules="(canEdit(gr,'lxdh'))?formRules.NOEmpty:[]"
 													></bit-input>
 													<bit-input 
 														v-else
@@ -217,7 +217,7 @@
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
 													></bit-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'&&versionType.indexOf('延安')==-1">
 													<bit-select
 														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))"
 														:required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)"
@@ -353,11 +353,12 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input 
-													:disabled="!canEdit()&&+gr.sfyx!=1"
+													:disabled="!canEdit(gr)&&+gr.sfyx!=1"
 													required 
 													auto-grow 
 													label="电话号码" 
 													v-model="gr.lxdh"
+													:rules="canEdit(gr)?formRules.NOEmpty:[]"
 												></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
@@ -618,7 +619,7 @@
 												</v-col>
 												<template v-if="isStaff=='是'">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
 														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
@@ -626,7 +627,7 @@
 												</template>
 												<template v-else>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
 														<bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>

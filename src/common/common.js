@@ -3371,7 +3371,7 @@ const sfczValidateFn = async ( modulesData, hddy, callback ) => {
 	let ls_jd_gr = [ ];
 	let sCount = 0;
 	let fCount = 0;
-	if ( modulesData.jd_gr.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
+	if ( modulesData.jd_gr.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1&&window.baseConfig.versionType.indexOf( '延安' ) == -1 ) {
 		modulesData.jd_gr.forEach( val => {
 			if ( val.qllb == hddy.hdczqllb && ( val.grlb == '受让方' || val.grlb == '抵押权人' || val.grlb == '承租方' || val.grlb == '限制方' ) ) {
 				ls_jd_gr.push( val );

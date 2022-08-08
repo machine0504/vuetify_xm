@@ -73,7 +73,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEdit(gr,'lxdh')" 
-														:required="canEdit(gr)"
+														:required="canEdit(gr,'lxdh')"
 														auto-grow 
 														label="电话号码" 
 														v-model="gr.lxdh"
@@ -96,7 +96,7 @@
 														v-model="gr.dz"
 													></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'&&versionType.indexOf('延安')==-1">
 													<bit-select
 														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)"
 														:required="(!canEdit(gr)&&+gr.sfyx!=1)"
