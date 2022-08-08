@@ -749,6 +749,18 @@ export default {
 					this.$set(this.processHtData[i], 'fab', false);
 				}
 				
+				if(window.baseConfig.versionType.indexOf('延安') !=-1){
+					if(this.ywdy.hddy.sjywmc.indexOf('存量房抵押')!=-1 || this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(抵押)')!=-1 || this.ywdy.hddy.llywmc.indexOf('存量房转移（买卖）')!=-1
+					|| this.ywdy.hddy.llywmc.indexOf('现房买卖')!=-1 || this.ywdy.hddy.llywmc.indexOf('现房买卖抵(抵押)')!=-1){
+						let fileFilterArr = ['申请表','受理单']
+						this.processHtData.forEach(item=>{
+							item.wj = item.wj.filter(wjmc=>{
+								return  fileFilterArr.indexOf(wjmc.mc)<0
+							})
+						})
+					}
+				}
+				
 				//判断申请表或者受理单是否显示
                 if(window.baseConfig.versionType.indexOf('邢台') !=-1){
 					if(this.ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1 || this.ywdy.hddy.sjywmc.indexOf('在建工程')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋权属查询证明')!=-1){
