@@ -122,6 +122,7 @@ export default {
 	    await this.initYw()
         //按钮生成
         this.btnTypeFn()
+		
     },
     updated(){
         this.bindQRCode();
@@ -164,6 +165,10 @@ export default {
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
 		},
+		//根据ywbh获取输出信息
+		gethtpageFn(){
+			return this.$api.queryhtpage({ ywbh:this.ywbh})
+		},
         //获取业务信息
 		initYw(){
 			return new Promise((reslove,reject)=>{
@@ -177,7 +182,7 @@ export default {
                     reslove()
                 })
             })
-		},
+		},  
         //初始化业务信息
 		getYcInfo(){
             this.$http.get(`v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源复核`).then(res=>{
@@ -205,10 +210,10 @@ export default {
                                 if(this.$refs.submitform.validate()){
                                     this.$loading.show()
                                     saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+										this.gethtpageFn();
                                         this.$loading.hide()
                                         this.$message.success('保存信息成功')
                                     })
-                
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')
                                 }
@@ -227,6 +232,7 @@ export default {
                                     }
                                     this.$loading.show()
                                     saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+										this.gethtpageFn();
                                         this.$loading.show()
                                         this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.ywxh}).then(res=>{
                                             this.$message.success('房源复核提交成功')
@@ -284,6 +290,7 @@ export default {
         },
         //保存预存数据且保存业务数据
         async savedataInfo(callback){
+			
             this.ycDataArr.forEach(obj=>{
                 for(let key in this.ycDataInfo){
                     if(obj.name==key){
