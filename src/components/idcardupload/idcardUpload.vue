@@ -262,7 +262,7 @@ export default {
     async noCutPage() {
       let params = { cutpage: "false" };
       let url = "http://127.0.0.1:38088/param=set";
-      await this.http.post(url, params).then((res) => {
+      await this.http.post(url, params,{ bitload: false,errorHandle: false }).then((res) => {
         console.log(3223, res);
       });
     },

@@ -539,17 +539,17 @@ export default {
 							this.modulesData = this.$bit.initKDXXFn(this.modulesData);
 							this.modulesData = this.$bit.initSQZXRFn(this.modulesData,this.ywdy.hddy);
 						}
-						//20220808 延安双预告默认显示代理人
+						//20220808 延安双预告买卖默认显示代理人
 						if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'&&this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(买卖)')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
 							let hasYDDLR = false;
 							let hasJDDLR = false;
 							this.modulesData.yd_gr.forEach(val=>{
-								if(val.grlb.indexOf('代理人')!=-1||val.js.indexOf('代理人')!=-1){
+								if((val.grlb&&val.grlb.indexOf('代理人')!=-1)||(val.js&&val.js.indexOf('代理人')!=-1)){
 									hasYDDLR = true;
 								}
 							})
 							this.modulesData.jd_gr.forEach(val=>{
-								if(val.grlb.indexOf('代理人')!=-1||val.js.indexOf('代理人')!=-1){
+								if((val.grlb&&val.grlb.indexOf('代理人')!=-1)||(val.js&&val.js.indexOf('代理人')!=-1)){
 									hasJDDLR = true;
 								}
 							})
@@ -563,6 +563,7 @@ export default {
 									}
 								})
 							}
+							console.log(852357,hasYDDLR,hasJDDLR)
 							if(!hasYDDLR){
 								this.modulesData.zjr.push({
 									dwlb: '',
