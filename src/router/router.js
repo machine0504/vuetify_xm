@@ -166,7 +166,9 @@ router.beforeEach(async (to, from, next) => {
 	if (document.querySelector('.bit-popPanel') && document.querySelector('.bit-popPanel').remove) {
 		document.querySelector('.bit-popPanel').remove();
 	}
-
+	if (document.querySelector('.bit-inputDialog') && document.querySelector('.bit-inputDialog').remove) {
+		document.querySelector('.bit-inputDialog').remove();
+	}
 
 	//index 一级页面 其他二级
 	if (to.path.indexOf('/index') == 0) {
