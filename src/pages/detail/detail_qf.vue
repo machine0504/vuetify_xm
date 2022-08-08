@@ -27,6 +27,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_hd_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_hd_${index}`" :key="'index_hd' + index">
+							
 							<hd2 notitle :ref="`tab_hd_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></hd2>
 						</v-tab-item>
 					</template>
@@ -317,6 +318,8 @@ export default {
 			confirmDataResItems:[],
 			ssywData:{},
 			isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
+
+			qianzi:{},
 		};
 	},
 	async activated() {
@@ -369,6 +372,7 @@ export default {
 				await this.getYwdyFn(async () => {
 					if(this.isXingTai){
 						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
+						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh})
 					}
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
@@ -2020,8 +2024,35 @@ export default {
 				}
 				
 			}
-			
-			
+			//邢台添加按钮 重启电子签名签章按钮
+			if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if(this.qianzi&&this.qianzi.ywsfxyqz&&this.qianzi.ywsfxyqz=='否'){
+					this.btnType.btns.unshift({
+						str: `重新电子签名签章`,
+						color: '#FF9652',
+						fn:()=>{
+							this.$confirm(`重新电子签名签章将删除已存在的电子签名签章数据,是否重新开始?`,[
+								{
+									text:'取消',
+									onPress:async ()=>{
+									}
+								},
+								{
+									text:'确定',
+									onPress:async()=>{
+										this.$loading.show()
+										await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+										await this.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
+										this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh})
+										this.$message.success('已重新开始电子签名签章')
+										this.btnTypeFn()
+									}
+								}
+							])
+						}
+					})
+				}
+			}
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{
