@@ -242,7 +242,7 @@
 				<template v-if="data.yd_gr.length > 0 && ywdy.hddy.hdczqllb=='抵押权'">
 					<div class="modules-div" v-show="!scanShow">
 						<div class="bit-title">
-							<bit-title title="债务人">
+							<bit-title :title="versionType.indexOf('延安')!=-1?'借款人':'债务人'">
 								<template slot="btn" v-if="canEdit1()">
 									<v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addZwrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 								</template>

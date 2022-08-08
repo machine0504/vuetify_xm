@@ -1225,7 +1225,7 @@ export default {
   position: fixed;
   left: 0;
   bottom: 140px;
-  z-index: 4;
+  z-index: 999;
   display: flex;
   flex-direction: column;
   justify-content: center;

@@ -4445,7 +4445,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		 let dqArr = ['延安','马鞍山','连云港'];
 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(versionType.indexOf('延安')!=-1){
-		 	inputConfig.push({text:'证件号码',value:'bahtmfzjhm',type:'input',placeholder:'请输入任意一位买方证件号码'})
+		 	inputConfig.push({text:'证件号码',value:'bahtmfzjhm',type:'input',placeholder:'请输入任意一位买方证件号码',ocr:true})
 		 }
 		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){ 
 			 Vue.prototype.$inputDialog(inputConfig,async res=>{

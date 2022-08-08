@@ -9,7 +9,11 @@
 					<v-form ref="form_inputDialog" lazy-validation style="width: 100%;">
 						<template v-for="(item,index) in data">
 							<v-col :key="'bit_inputDialog_'+index" class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-								<bit-input auto-grow :label="data.length>1?item.text:''" :placeholder="item.placeholder?item.placeholder:''" v-model="dialogData[item.value]" :rules="formRules.NOEmpty"></bit-input>
+								<bit-input auto-grow :label="data.length>1?item.text:''" :placeholder="item.placeholder?item.placeholder:''" v-model="dialogData[item.value]" :rules="formRules.NOEmpty">
+									<template v-if="item.ocr" slot="bitappend">
+										<span class="ocr-span" @click="cardOCR(item)">读卡</span>
+									</template>
+								</bit-input>
 							</v-col>
 						</template>
 					</v-form>
@@ -30,6 +34,7 @@ export default {
   data() {
     return {
 			formRules,
+			externalDevices:null,
       data: [],
       callBack: () => {},
       colseBack: () => {},
@@ -37,7 +42,9 @@ export default {
 			dialogData:{}
     };
   },
-  created() { },
+  created() {
+		this.externalDevices =this.$root.$children[0].$refs.externalDevices;
+	},
   methods: {
 		reset() {
 		  this.$refs.form_inputDialog.reset();
@@ -57,7 +64,22 @@ export default {
 			this.isShow = false;
 			this.colseBack();
 		},
-
+		//读卡
+		async cardOCR(item){
+			console.log(item)
+			console.log(this.$root.$children[0].$refs.externalDevices)
+			if(this.externalDevices){
+				let params = {
+				  name:'cardOCR',
+				  uuid:this.$bit.uuid()
+				}
+				await this.externalDevices.cardOCR(params).then(res=>{
+					this.dialogData[item.value] = res.value.zjhm;
+				})
+			}	
+		},
+		
+		
   }
 };
 </script>
@@ -76,5 +98,18 @@ export default {
 	justify-content: center;
 	align-items: center;
 	overflow: hidden;
+}
+.ocr-span{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 14px;
+	line-height: 35px;
+	margin-top: -6px;
+	background-color: rgb(25, 118, 210) !important;
+	color: #fff;
+	min-width: 62px;
+	border-radius: 5px;
+	cursor: pointer;
 }
 </style>
