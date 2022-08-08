@@ -649,11 +649,6 @@ export default {
         if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
           item.sfcjdyyw = '是';
         }
-				if(this.jfjfz){
-					await this.$loading.show();
-					this.selected = [item];
-					await this.jfjfzCreateYWBBHFn();
-				}
         await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
           if(this.jfjfz){
           	await this.$loading.show();
