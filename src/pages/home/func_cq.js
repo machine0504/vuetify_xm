@@ -1232,6 +1232,32 @@ function showMenu( typeArray,roles,dwlb) {
                     })
                 }
             }
+            if(v.name.indexOf('发起资金监管')!=-1){
+                if(Vue.prototype.$bit.deviceType=='PC'){
+                    bz_arr[0].data.forEach((m,k)=>{
+                        if(m.name.indexOf('发起资金监管')!=-1){
+                            bz_arr[0].data[k]=v
+                            bz_arr[0].data[k].name='发起资金监管'
+                            bz_arr[0].data[k].src=(function () {
+                                return require("../../assets/cq/资金监管.png")
+                            })()
+                        }
+                    })
+                }
+            }
+            if(v.name.indexOf('资金监管窗口办理')!=-1){
+                if(Vue.prototype.$bit.deviceType=='PC'){
+                    bz_arr[0].data.forEach((m,k)=>{
+                        if(m.name.indexOf('资金监管窗口办理')!=-1){
+                            bz_arr[0].data[k]=v
+                            bz_arr[0].data[k].name='资金监管窗口办理'
+                            bz_arr[0].data[k].src=(function () {
+                                return require("../../assets/cq/资金监管.png")
+                            })()
+                        }
+                    })
+                }
+            }
             if(v.name.indexOf('资金对账')!=-1){
                 if(Vue.prototype.$bit.deviceType=='PC'){
                     bz_arr[0].data.forEach((m,k)=>{
@@ -2287,6 +2313,22 @@ function getData(){
                     }
                 },{
                     name: '资金对账', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },{
+                    name: '发起资金监管', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },{
+                    name: '资金监管窗口办理', 
                     show:false,
                     src: (function () {
                         return require("../../assets/cq/资金监管.png")

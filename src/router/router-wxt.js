@@ -347,9 +347,26 @@ export default [
 			auth: true
 		}
 	},{
+		//重庆 保证企业发起买卖的彩带
 		path: '/staff_clf',
 		name: 'staff_clf',
 		component: () => import('@/pages/cq_clf/staff_clf'),
+		meta: {
+			auth: true
+		}
+	},{
+		//重庆 保证企业发起资金监管的菜单
+		path: '/staff_clf_mm',
+		name: 'staff_clf_mm',
+		component: () => import('@/pages/cq_clf/staff_clf_mm'),
+		meta: {
+			auth: true
+		}
+	},{
+		//重庆 保证企业帮助提交资金监管的菜单
+		path: '/staff_clf_zjjg',
+		name: 'staff_clf_zjjg',
+		component: () => import('@/pages/cq_clf/staff_clf_zjjg'),
 		meta: {
 			auth: true
 		}

@@ -1244,7 +1244,6 @@ export default {
                     ]
             }
         },
-
         //线下签写模式
         xxqms(){
             this.btnType = {
@@ -1326,6 +1325,47 @@ export default {
                     }
                 })
             }
+            this.btnType.btns.unshift({
+                str: `协议文本签章下载`,
+                color: '#FF9652',
+                fn: async () =>{
+                    if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
+                        this.$confirm('下载签章文件将生成监管子账号,生成子账号之后将不能继续修改信息,请确认信息是否无误!',[
+                            {text:'取消',onPress:()=>{}},
+                            {text:'确定',onPress:async ()=>{
+                                this.$loading.show()
+                                await this.$api.saveData(this.data)
+                                await this.$api.getXnzzh({ywbh: this.ywbh})
+                                this.getdata(async ()=>{
+                                    if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
+                                            this.$loading.hide()
+                                            this.$confirm('未能生成监管子账号!',[
+                                                {text:'取消',onPress:()=>{
+                                                    this.btnTypeFn()
+                                                }},
+                                            ])
+                                    }else{
+                                        await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                        await this.$api.queryhtpage({ ywbh:this.ywbh})
+                                        await this.$http.post('/jgdzqz/sealBindSign',{ywbh:this.ywbh})
+                                        let data =  await this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign', {ywbh: this.ywbh})
+                                        this.downloadFn(data.data[0].base64)
+                                    }
+                                })
+                               
+                            }},
+                        ])
+                    }else{
+                        await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                        await this.$api.queryhtpage({ ywbh:this.ywbh})
+                        await this.$http.post('/jgdzqz/sealBindSign',{ywbh:this.ywbh})
+                        let data = await this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign', {ywbh: this.ywbh})
+                        this.downloadFn(data.data[0].base64)
+                    }
+                     
+                }
+            })
+
             this.btnType.btns.push({
                 str: `提交`,
                 color: '#FF9652',
@@ -1336,6 +1376,10 @@ export default {
                             fujianvalidate = false
                         }
                     })
+                    if(!this.$refs.zjjg_clf.validate()&&this.status==3){
+                        this.$message.error('资金监管信息填写完整')
+                        return false
+                    }
                     if(!fujianvalidate){
                         this.$message.error('请先上传附件！')
                         return false
@@ -1346,6 +1390,7 @@ export default {
                             this.data.zjjg.jgxx.dwxh = item.dwxh
                         }
                     })
+                    
                     await this.$api.saveData(this.data)
                     if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
                         await this.$api.getXnzzh({ywbh: this.ywbh})
@@ -1369,7 +1414,25 @@ export default {
 
                 }
             })
-        }
+        },
+
+        //签章文件保存下载
+        downloadFn(data){
+            let byteString = atob(data);
+            let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
+            let intArray = new Uint8Array(arrayBuffer); //创建视图
+                for (let i = 0; i < byteString.length; i++) {
+                    intArray[i] = byteString.charCodeAt(i);
+                }
+            let blob = new Blob([intArray],{type: 'application/pdf;charset=UTF-8'})
+            let objectUrl = URL.createObjectURL(blob);
+            let aLink =  document.createElement('a');//新添加的  尝试
+            let evt = document.createEvent("HTMLEvents");
+            evt.initEvent("click",true,true);
+            aLink.download = '资金监管协议';//新添加的  尝试
+            aLink.href=objectUrl;
+            aLink.click() 
+        },
     }
 }
 </script>

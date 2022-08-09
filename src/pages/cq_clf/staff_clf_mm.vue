@@ -1,53 +1,101 @@
 <template>
     <div style='height:100%;width:100%'>
-	<div class='yewu-box'>
-        <div class="search-div" ref="searchDiv">
-        <div class="r">
-            <bit-input class="search-input"   required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入产权人姓名"></bit-input>
-            <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入产权人身份证号码"></bit-input>
-            <!-- <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input> -->
-            <bit-input class="search-input"   required v-model="searchData.jyywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
-            <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFnClick">
-                <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
-                搜索
-            </v-btn>
+        <div class='yewu-box'>
+            <div class="search-div" ref="searchDiv">
+            <div class="r">
+                <bit-input class="search-input"   required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入产权人姓名"></bit-input>
+                <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入产权人身份证号码"></bit-input>
+                <!-- <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input> -->
+                <bit-input class="search-input"   required v-model="searchData.jyywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
+                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFnClick">
+                    <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+                    搜索
+                </v-btn>
+            </div>
+            </div>
+            <div class="result-area" ref="resultRef">
+                <v-data-table
+                    class="bit-table-2"
+                    ref="bitTable2Ref"
+                    :headers="headers"
+                    :items="listData"
+                    hide-default-footer
+                    fixed-header
+                    disable-pagination
+                    :height="resultRefH-1"
+                    disable-filtering
+                    disable-sort
+                    >
+                    <template v-slot:item.btns="{  item}">
+                        <span style="width: 0 !important;"></span>
+                        <v-btn @click="zjjg(item)"    class="ml-1 l0"  color="primary" >
+                            申请资金监管
+                        </v-btn>
+                    </template>
+                    <!-- 未获取到或匹配到数据 -->
+                    <template v-slot:no-data>
+                        <bit-empty tip=""></bit-empty>
+                    </template>
+                    <template v-slot:no-results>
+                        <bit-empty tip=""></bit-empty>
+                    </template>
+                </v-data-table>
+            </div>
         </div>
-        </div>
-		<div class="result-area" ref="resultRef">
-			<v-data-table
-				class="bit-table-2"
-				ref="bitTable2Ref"
-				:headers="headers"
-				:items="listData"
-				hide-default-footer
-				fixed-header
-				disable-pagination
-                :height="resultRefH-1"
-				disable-filtering
-				disable-sort
-				>
-                <template v-slot:item.btns="{  item}">
-					<span style="width: 0 !important;"></span>
-					<v-btn v-if="ywxh==17869||ywxh==15991" @click="maimai(item)"    class="ml-1 l0"  color="primary" >
-					    下一步
+
+        <v-dialog v-model="jianguan" max-width="99%">
+            <v-form ref="form_zjjg" lazy-validation>
+			<v-card >
+				<v-card-title class="headline">
+					请先填写监管信息
+				</v-card-title>
+				<v-card-text v-if='datainfo&&datainfo.zjjg&&datainfo.zjjg.jgxx'>
+					<v-row class="pa-0 ma-0">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select
+                                label="监管银行" 
+                                v-model="datainfo.zjjg.jgxx.dwxh"
+                                :items="jgyh"
+                                itemText="dwqch"
+                                itemValue="dwxh"
+                                :noDefault='true'
+                                @change="yhChange"
+                                :rules="formRules.NOEmpty"
+                            ></bit-select>
+                        </v-col>
+                        <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input
+                                auto-grow 
+                                uppercase
+                                label="监管金额" 
+                                suffix="元"
+                                v-model="datainfo.zjjg.jgxx.cjjg"
+                                @blur="jgpd"
+                                :rules="formRules.NOEmpty"
+                            ></bit-input>
+                        </v-col>
+                    </v-row>
+				</v-card-text>
+				<v-card-actions>
+					<!-- v-if="ywxh!=21418&&ywxh!=80039" -->
+					<v-spacer></v-spacer>
+					<v-btn  class='huituianniu'  color="#f54743" rounded
+					@click="jianguan=false">
+						取消
 					</v-btn>
-				</template>
-				<!-- 未获取到或匹配到数据 -->
-				<template v-slot:no-data>
-					<bit-empty tip=""></bit-empty>
-				</template>
-				<template v-slot:no-results>
-					<bit-empty tip=""></bit-empty>
-				</template>
-            </v-data-table>
-		</div>
-	</div>
-	
+                    <v-btn  class='tijiaoanniu'  color="#f54743" rounded
+					@click="createzjjg">
+						确定
+					</v-btn>
+				</v-card-actions>
+			</v-card>
+            </v-form >
+		</v-dialog>
 	</div >
 </template>
 
 <script>
-
+    import { formRules } from '@/common/validate-rules.js';
 	export default {
 		
         name:'list_fyxx',
@@ -59,28 +107,27 @@
             pageData:{
 				currPageNo: 1, //当前页
 				pageSize: 20, //每页显示多少
-				pageTotal: 0, //总页数
-				total: 0 //总数
 			},
             listData:[],
             headers:[],
 		    resultRefH:0,
 			listLoad:false,
 			
-			
-			ywxh:'',
-			ywdy:{},
+            datainfo:{},
+            jianguan:false,
+            jgyh:[],
+            formRules
 			
             }
 		},
 	
         async mounted(){
-			this.ywxh = this.$route.query.ywxh
-		    this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh })
 			
+		   
             this.headerFn()
             this.$refs.resultRef.style.height = `calc(100% - ${70}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
+            this.jgyh =  await this.$api.getDwListByDwlb({dwlb:'监管银行'})
 			
         },
 		computed: {
@@ -89,43 +136,114 @@
 		methods: {
             headerFn(){
                     this.headers = [
+                        { text: '买卖业务编号', align: 'center', sortable: false, class: 'bit-table-header', value: 'ywbh' },
                         { text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
                         { text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
                         { text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-                        { text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
                         { text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
                     ]
             },
 			searchFnClick(){
-					if(this.searchData.jyywzmzshm==''||this.searchData.jyywzmzshm==undefined||this.searchData.jyywzmzshm==null){ 
-						this.$message.warning('请输入不动产所有权证号');
-						return false;
-					}
-					if(this.searchData.zjhm ==''||this.searchData.zjhm ==undefined||this.searchData.zjhm ==null){ 
-						this.$message.warning('请先输入产权人证件号码');
-						return false;
-					}
-					if(this.searchData.grqch ==''||this.searchData.grqch ==undefined||this.searchData.grqch ==null){ 
-						this.$message.warning('请先输入产权人姓名');
-						return false;
-					}
+                    let validate = false
+                    for(let i in this.searchData){
+                        if(this.searchData[i]!=''&&this.searchData[i]!=undefined&&this.searchData[i]!=null){
+                            validate = true
+                        }
+                    }
+					if(!validate){
+                        this.$message.error('请至少填写一个搜索条件')
+                        return false
+                    }
 				    this.searchFn()
-				
 				
 			},
 			searchFn(){
                 let url = '/bms/search/pageQueryCQClfmmAndBg';
-                this.$http.post(url, { ...searchData,...this.pageData}).then(res=>{
-                    this.listData = res
+                this.$http.post(url, { ...this.searchData,...this.pageData}).then(res=>{
+                    this.listData = res.rows
                 })
             },
 		
-			//买卖业务申请 或者买卖抵业务申请
 			async zjjg(item){
-				//申请之前先校验是否 有存量房买卖业务
 				//资金监管业务申请
+                this.$loading.show()
+                this.datainfo  =  {
+                    hd:{}
+                }
+                let data = await this.$api.queryDetailData({ ywbh: item.ywbh })
+                let obj = { ywbh:item.ywbh,
+                            validateSeller:{
+                                grqch:data.yd_gr[0].grqch,
+                                zjhm:data.yd_gr[0].zjhm,
+                                hdjdydm:data.yd_f.zhlist[0].hlist[0].hdjdydm},
+                            validateBuyer:null}
+                let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                if(!mfmx.isPass){
+                    this.$message.error(mfmx.mesg)
+                    this.$loading.hide()
+                    return false
+                }
+                this.datainfo.ywxh = '18655'
+                this.datainfo.optUserID = this.grInfo.grxh
+                this.datainfo.hd.ywxlxh = '18651'
+                this.datainfo.glywbh = item.ywbh
+                this.datainfo.jd_gr = data.jd_gr
+                this.datainfo.jd_ql = data.jd_ql
+                this.datainfo.yd_f =  data.yd_f
+                this.datainfo.yd_gr = data.yd_gr
+                this.datainfo.yd_ql = data.yd_ql
+                this.datainfo.zjr =  data.zjr
+                this.datainfo.zjjg =  data.zjjg
+                this.datainfo.zjjg = {
+                    jgxx:{}
+                }
+                 if(data.hd.agentInfo ){
+                    this.datainfo.hd.agentInfo = data.hd.agentInfo 
+                }
+                this.$loading.hide()
+                this.jianguan = true
 
 			},
+            yhChange(e){
+                if(e){
+                    this.jgyh.forEach(val=>{
+                        if(val.dwxh==e){
+                            this.required = true;
+                            this.datainfo.zjjg.jgxx.dwxh=val.dwxh;
+                            this.datainfo.zjjg.jgxx.dwqch=val.dwqch;
+                        }
+                    })
+                }else{
+                    this.datainfo.zjjg.jgxx = {};
+                    this.datainfo.zjjg.ydzhxx = {};
+                    this.datainfo.zjjg.jdzhxx = {};
+                }
+            },
+            jgpd(){
+                if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
+                    this.$confirm('监管金额不能大于成交价格!',[
+                        {
+                            text:'知道了',
+                            onPress:()=>{
+                                this.datainfo.zjjg.jgxx.cjjg=''
+                            }
+                        }
+                    ])
+                } 
+            },
+            //创建资金监管业务
+            async createzjjg(){
+                if(this.$refs.form_zjjg.validate()){
+                    this.$loading.show()
+                    this.$http.post('/v2/business/create/sub',this.datainfo).then(res=>{
+                        this.$loading.show()
+                        this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});
+                    })
+                }else{
+                    this.$message.error('请先填写监管信息')
+                }
+               
+            },
         }
 }
 </script>
@@ -435,5 +553,17 @@
     justify-content: center;
     align-items: center;
     background: #fff;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
 }
 </style>
