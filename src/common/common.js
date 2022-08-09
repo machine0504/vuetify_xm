@@ -2872,7 +2872,6 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			} else {
 				//保存
 				Vue.prototype.$api.saveData( modulesData ).then( res => {
-					Vue.prototype.$loading.hide()
 					resolve( res );
 				} ).catch( err => {
 					Vue.prototype.$loading.hide( );

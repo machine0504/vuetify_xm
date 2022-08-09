@@ -172,6 +172,7 @@ service.interceptors.response.use(async response => {
 			}]);
 			return Promise.reject(res.msg)
 		} else {
+			console.log(11111111111111111111111,response)
 			await Vue.prototype.$loading.hide();
 			if (response.config&&response.config['errorHandle'] == false) {
 				return Promise.reject(res);
@@ -197,6 +198,7 @@ service.interceptors.response.use(async response => {
 	}
 }, async error => {
 	if(error.config&&error.config['currentPath'] == Router.history.current.fullPath){
+		console.log(2222222222222222222,response)
 		await Vue.prototype.$loading.hide();
 		if (error.config['errorHandle'] == false) {
 			return Promise.reject(error)

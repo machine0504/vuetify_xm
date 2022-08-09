@@ -894,7 +894,7 @@ export default {
 										if(!this.showql){
 											this.yananSave()
 										}else{
-                                            this.modulesData = this.dealJDRQFn();
+                      this.modulesData = this.dealJDRQFn();
 										}
 										await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 											//更新输出
