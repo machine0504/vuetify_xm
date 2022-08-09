@@ -4,15 +4,15 @@
         <div v-if='isEdit'  class='page-content'>
             <!-- //录入转入方 -->
             <div v-show="status=='1'">
-                <bit-title :title="titleStr">
-                </bit-title>
+                <title_new :title="titleStr">
+                </title_new>
                 <clf_jd_xx ref='jd_xx' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></clf_jd_xx>
                 <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('重庆')<0&&versionType.indexOf('延安')<0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
             </div>
             <!-- //录入买卖合同 -->
             <div class='page-content-box' v-show="status=='2'">
-                <bit-title :title="`录入买卖合同信息(当前步骤:2/总步骤:${stepCount})`">
-                </bit-title>
+                <title_new :title="`录入买卖合同信息(当前步骤:2/总步骤:${stepCount}) ${this.ywbh}`">
+                </title_new>
                 <template v-if="htwh.length>0&&htwh[0].lj.indexOf('editContractCol') != -1">
                     <htcol :isComponent="true" :urlStr="htwh[0].lj" ref="htwh"></htcol>
                 </template>
@@ -25,32 +25,32 @@
             </div>
             <!-- 录入转出方询问笔录 -->
             <div class='page-content-box' v-show="status=='2.1'">
-                <bit-title :title="`录入转出方询问笔录(当前步骤:3/总步骤:${stepCount})`">
-                </bit-title>
+                <title_new :title="`录入转出方询问笔录(当前步骤:3/总步骤:${stepCount}) ${this.ywbh}`">
+                </title_new>
                 <template >
                     <htwh v-if='zcfhtwh.lj' :isComponent="true" :urlStr="zcfhtwh.lj" ref="htwh1"></htwh>
                 </template>
             </div>
             <!-- 录入转入方询问笔录 -->
             <div class='page-content-box' v-show="status=='2.2'">
-                <bit-title v-if='stepCount!=7' :title="`录入转入方询问笔录(当前步骤:${stepCount - 2}/总步骤:${stepCount})`">
-                 </bit-title>
-                <bit-title v-if='stepCount==7' :title="`录入转入方询问笔录(当前步骤:${stepCount - 3}/总步骤:${stepCount})`">
-                </bit-title>
+                <title_new v-if='stepCount!=7' :title="`录入转入方询问笔录(当前步骤:${stepCount - 2}/总步骤:${stepCount}) ${this.ywbh}`">
+                 </title_new>
+                <title_new v-if='stepCount==7' :title="`录入转入方询问笔录(当前步骤:${stepCount - 3}/总步骤:${stepCount}) ${this.ywbh}`">
+                </title_new>
                 <template >
                     <htwh v-if='zrfhtwh.lj' :isComponent="true" :urlStr="zrfhtwh.lj" ref="htwh2"></htwh>
                 </template>
             </div>
             <!-- //录入资金监管对应信息 -->
             <div v-show="status=='3'">
-                <bit-title :title="`录入资金监管信息(当前步骤:${stepCount - 2}/总步骤:${stepCount})`">
-                </bit-title>
+                <title_new :title="`录入资金监管信息(当前步骤:${stepCount - 2}/总步骤:${stepCount}) ${this.ywbh}`">
+                </title_new>
                  <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
-                <bit-title v-if='this.QianZiZhuangTai&&this.QianZiZhuangTai.status'  :title="`买卖双方电子签名(当前步骤:${stepCount - 1}/总步骤:${stepCount})`"></bit-title>
-                <bit-title v-else :title="`上传相关资料(当前步骤:${stepCount - 1}/总步骤:${stepCount})`"></bit-title>
+                <title_new v-if='this.QianZiZhuangTai&&this.QianZiZhuangTai.status'  :title="`买卖双方电子签名(当前步骤:${stepCount - 1}/总步骤:${stepCount}) ${this.ywbh}`"></title_new>
+                <title_new v-else :title="`上传相关资料(当前步骤:${stepCount - 1}/总步骤:${stepCount}) ${this.ywbh}`"></title_new>
 				<template v-if="ywdy.hddy.llywmc.indexOf('存量房转移') != -1&&versionType.indexOf('连云港')!=-1">
 					<div class="pa-2 paddingbox">
 						<span>资料下载：</span>
@@ -61,8 +61,8 @@
             </div>
             <!-- //预览合同信息 -->
             <div v-show="status=='5'">
-                <bit-title :title="'买卖双方电子签名(当前步骤:5/总步骤:5)'">
-                </bit-title>
+                <title_new :title="'买卖双方电子签名(当前步骤:5/总步骤:5) ${this.ywbh}'">
+                </title_new>
                 <template v-if="htyl.length>0&&htyl[0].lj.indexOf('editContractCol') != -1">
                     <htcol :isComponent="true" :urlStr="htyl[0].lj" ref="htyl"></htcol>
                 </template>
@@ -177,6 +177,7 @@ import clf_jd_xx from './components/clf_jd_xx.vue'
 import people_info from './components/people_info.vue'
 import house_info from './components/house_info.vue'
 import zjjg_clf from './components/zjjg_clf.vue'
+import title_new from './components/title_new.vue'
 import btn from '@/components/modules/btn';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
@@ -188,7 +189,7 @@ import { analyzeIDCard } from './commonFn.js';
 export default {
     name:'fwmm_xq',
     components:{
-        btn,clf_jd_xx,zjjg_clf,htwh,htyl,htcol,upLoad,people_info,house_info,gh2
+        btn,clf_jd_xx,zjjg_clf,htwh,htyl,htcol,upLoad,people_info,house_info,gh2,title_new
     },
     mixins: [cq_qianzimixin],
     provide() {
@@ -218,9 +219,9 @@ export default {
             this.stepCount = 4
         }
         if(this.versionType.indexOf('重庆')>=0){
-            this.titleStr = `录入买方信息(当前步骤:1/总步骤:${this.stepCount})`
+            this.titleStr = `录入买方信息(当前步骤:1/总步骤:${this.stepCount}) ${this.ywbh}`
 		}else{
-            this.titleStr = `录入相关信息(当前步骤:1/总步骤:${this.stepCount})`
+            this.titleStr = `录入相关信息(当前步骤:1/总步骤:${this.stepCount}) ${this.ywbh}`
 		}
 
         //添加邢台添加校验

@@ -158,7 +158,7 @@
 				
 			},
 			searchFn(){
-                let url = '/bms/search/pageQueryCQClfmmAndBg';
+                let url = '/bms/search/pageQueryCQClfzjjgAndBg';
                 this.$http.post(url, { ...this.searchData,...this.pageData}).then(res=>{
                     this.listData = res.rows
                 })
