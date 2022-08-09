@@ -370,7 +370,7 @@ export default {
           ldgh.yeApi = 'yth-yxds-qfxx'
         }
       }
-      this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo }).then(res => {
+      this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo,ywbh:this.ywbh }).then(res => {
         console.log(res)
         if (res.fy) {
           this.dialogMes = true

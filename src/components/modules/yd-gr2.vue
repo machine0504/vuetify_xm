@@ -540,17 +540,11 @@ export default {
 		//已登 只能删除代理人
 		async delGrFn(gr) {
 			if (gr.grlb.indexOf('代理') != -1) {
-				if(this.confirm.isStaff==='是'){
-					await this.$loading.show();
-					gr.sfyx = '0';
-					this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
-					await this.$loading.hide();
-				}else{
-					await this.$loading.show();
-					gr.sfyx = '0';
-					this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
-					await this.$loading.hide();
-				}	
+				await this.$loading.show();
+				gr.sfyx = '0';
+				this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+				this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+				await this.$loading.hide();
 			} else {
 				await this.$loading.hide();
 				await this.$message.warning('不能删除该权利人!');

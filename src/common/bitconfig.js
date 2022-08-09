@@ -139,7 +139,7 @@ const showWX = ()=>{
 }
 //资金监管
 const showZJJG = (hddy)=>{
-	if(window.baseConfig.versionType.indexOf('延安')==-1){
+	if(window.baseConfig.versionType.indexOf('延安')!=-1){
 		if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.llywmc.indexOf('存量房抵押')==-1&&hddy.sjywmc.indexOf('存量房买卖')==-1){
 			return true;
 		}else{
