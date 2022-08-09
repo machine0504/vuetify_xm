@@ -346,7 +346,14 @@ export default [
 		meta: {
 			auth: true
 		}
-	}, {
+	},{
+		path: '/staff_clf',
+		name: 'staff_clf',
+		component: () => import('@/pages/cq_clf/staff_clf'),
+		meta: {
+			auth: true
+		}
+	},  {
 		path: '/query_list',
 		name: 'query_list',
 		component: () => import('@/pages/business/query_list.vue'),

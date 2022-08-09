@@ -221,7 +221,7 @@
                     </v-tab-item>
                 </template>
 
-                <v-tab v-if="(sfdlr||!mmface||!faceStatus)&&isChongQing&&grInfo.dwinfo.dwlb=='住建/房管'" href="#tab_fujian"  key="tab_fujian" title="附件">
+                <v-tab v-if="(sfdlr||!mmface||!faceStatus)&&isChongQing&&(grInfo.dwinfo.dwlb=='保证企业'||grInfo.dwinfo.dwlb=='银行')" href="#tab_fujian"  key="tab_fujian" title="附件">
                     <span>附件</span>
                 </v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
@@ -595,7 +595,6 @@ export default {
             })
         },
         
-       
         //获取合同信息
         initHT(){
 			this.$loading.show()
@@ -1056,40 +1055,7 @@ export default {
                         ]
                     }
                 }
-                if(this.isChongQing){
-                    this.btnType.btns.push(
-                    {
-                        str: `申请变更数据`,
-                        color: '#1E88E5',
-                        fn: async () =>{
-                            this.$loading.show()
-                            let ywdata = {
-                                hd:{}
-                            }
-                            ywdata.ywxh = '80250'
-                            ywdata.hd.ywxlxh = '80240'
-                            ywdata.ssywbh = this.ywbh
-                            ywdata.businessinfo = {}
-                            ywdata.businessinfo.ssywbh = this.ywbh
-                            ywdata.jd_gr =  this.data.jd_gr
-                            ywdata.yd_f =  this.data.yd_f
-                            ywdata.yd_gr =  this.data.yd_gr
-                            ywdata.zjjg =  this.data.zjjg
-                            //  2022年04月29日  变更业务因为没有在zjjg节点最外层回显cjjg 与 dwxh  后端又需要这个字段数据所以单独组装保存
-                            try{
-                                ywdata.zjjg.cjjg =  ywdata.zjjg.jgxx.cjjg
-                                ywdata.zjjg.dwxh =  ywdata.zjjg.jgxx.dwxh
-                            }catch(e){
-
-                            }
-                            ywdata.zjr =  this.data.zjr
-                            this.$api.saveData(ywdata).then(res=>{
-                                this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'80250'});
-                            })
-                        }
-                    }
-                )
-                }
+                
             } 
             if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
                 this.btnType = {
@@ -1308,7 +1274,7 @@ export default {
                     }
                 })
             }
-             if(this.grInfo.dwinfo.dwlb=='住建/房管'){
+             if(this.grInfo.dwinfo.dwlb=='保证企业'||this.grInfo.dwinfo.dwlb=='银行'){
                 this.zjxxqbtn()
             }
             this.$loading.hide()
@@ -1324,14 +1290,14 @@ export default {
                     ])
                 }}]
             }
-            if(this.grInfo.dwinfo.dwlb=='住建/房管'){
+            if(this.grInfo.dwinfo.dwlb=='保证企业'||this.grInfo.dwinfo.dwlb=='银行'){
                 this.zjxxqbtn()
             }
             this.$loading.hide()
             this.ifShow = false
             return false
         },
-        //住建的按钮
+        //保证企业和银行帮助按钮
         zjxxqbtn(){
             this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
