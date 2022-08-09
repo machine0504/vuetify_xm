@@ -67,58 +67,51 @@ export default {
 	},
   data() {
     return {
-			uuid:this.$bit.uuid(),
-      pdfh5: null,
-      allurl:'',
-      dialog:false,
-
-      pdfDownUrl:'',
-      isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+		uuid:this.$bit.uuid(),
+		pdfh5: null,
+		allurl:'',
+		dialog:false,
+		pdfDownUrl:'',
+		isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     };
   },
   mounted() {
-     let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
+    let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
     let config = {
-      responseType: 'arraybuffer',
+		responseType: 'arraybuffer',
     }
     if(this.isChongQing){
-      config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
+        config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
     }
-		if(this.isComponent){
-       
-       
-			this.allurl = window.baseConfig.baseUrl+this.urlStr
-      this.allurl = `${this.allurl}&token=${token}` 
-			console.log('合同预览',this.allurl)
-      
-			// this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
-			 axios.get(this.allurl, config).then(res => {
-         console.log(res.data)
-			    this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
-			      data: res.data
-			    });
-			  });
-		}else if(this.$route.query.pdfUrl){
-      console.log(this.$route.query.pdfUrl)
-      this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
-      this.allurl = `${this.allurl}&token=${token}` 
-      console.log(this.allurl)
-			console.log('合同预览123',this.allurl)
-      this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
-   
-      // this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
-      axios.get(this.allurl, config).then(res => {
-          this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+	if(this.isComponent){
+        this.allurl = window.baseConfig.baseUrl+this.urlStr
+        //this.allurl = `${this.allurl}&token=${token}` 
+		console.log('合同预览',this.allurl)
+		axios.get(this.allurl, config).then(res => {
+			console.log(res.data)
+			this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+			  data: res.data
+			});
+		});
+	}else if(this.$route.query.pdfUrl){
+		console.log(this.$route.query.pdfUrl)
+		this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
+		//this.allurl = `${this.allurl}&token=${token}` 
+		console.log(this.allurl)
+		console.log('合同预览123',this.allurl)
+		this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
+		axios.get(this.allurl, config).then(res => {
+			this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
             data: res.data
           });
-					console.log(this.pdfh5)
+			console.log(this.pdfh5)
         });
     }else{
-      this.$message.error('paf路径不存在。015HZJ');
-      let timer = setTimeout(()=>{
+		this.$message.error('paf路径不存在。015HZJ');
+		let timer = setTimeout(()=>{
         clearTimeout(timer);
-        this.$bit.router.back();
-      },1500)
+			this.$bit.router.back();
+		},1500)
     }
   },
   methods: {
