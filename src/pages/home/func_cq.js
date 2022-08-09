@@ -200,8 +200,7 @@ function menuRouter1(res, grlb, typeArray, shzt) {
     return typeArray
 }
 //其它
-function menuRouter2(res, typeArray, shzt) {
-   
+function menuRouter2(res, typeArray, shzt,dwlb) {
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
@@ -209,6 +208,9 @@ function menuRouter2(res, typeArray, shzt) {
                     name: sunItem.sjywmc,
                     fn: () => {
                         if (shzt === '已审核') {
+                            if(dwlb=='保证企业'&&(sunItem.sjywmc.indexOf('存量房转移（买卖）') != -1||sunItem.sjywmc.indexOf('存量房买卖抵(买卖)') != -1)){
+                                sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'staff_clf');
+                            }
                             Vue.prototype.$bit.router.push(
                                 sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );

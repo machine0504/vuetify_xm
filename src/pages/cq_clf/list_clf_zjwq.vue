@@ -639,6 +639,7 @@
             },
             //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以
             zjjgzhuxiao(zjjgywbh){
+                //使用资金监管业务编号生成资金监管业务注销
                 return new Promise(resolve=>{
                     this.$api.queryDetailData({ywbh:zjjgywbh}).then(zjjg=>{
                         let datat = {}
@@ -659,6 +660,9 @@
                             datat.hd.clfzjjgYhkhJdHm = zjjg.hd.clfzjjgYhkhJdHm ,
                             datat.hd.clfzjjgYhkhJdYhmc = zjjg.hd.clfzjjgYhkhJdYhmc 
                             datat.hd.clfzjjgYhkhJdYhkh = zjjg.hd.clfzjjgYhkhJdYhkh 
+                            if(zjjg.hd.agentInfo ){
+                                 datat.hd.agentInfo = zjjg.hd.agentInfo 
+                            }
                         }catch{
 
                         }

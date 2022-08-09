@@ -271,7 +271,7 @@ function customMenuAddGroup(menu){
     let jfjfz_qk={
         hdzsmc:dealCustomMenu('交房即发证(全款)'),
         sjywmc:'交房即发证(全款)',
-        hdtb:'通用.png',
+        hdtb:'交房即发证(全款).png',
         fn:()=>{
             if (Vue.prototype.$bit.isStaffFn() === '是') {
                 Vue.prototype.$bit.router.push(`/list_staff?ywxh=15951&jfjfz=1`);
@@ -286,7 +286,7 @@ function customMenuAddGroup(menu){
     let jfjfz_dk={
         hdzsmc:dealCustomMenu('交房即发证(贷款)'),
         sjywmc:'交房即发证(贷款)',
-        hdtb:'通用.png',
+        hdtb:'交房即发证(贷款).png',
         fn:()=>{
             if (Vue.prototype.$bit.isStaffFn() === '是') {
                 Vue.prototype.$bit.router.push(`/list_staff?ywxh=17709&jfjfz=1`);

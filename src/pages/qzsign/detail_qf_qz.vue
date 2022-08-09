@@ -532,12 +532,17 @@ export default {
                                     certinfo: certinfo,
                                   })
                                   .then((res) => {
+									//判断签章有效期
+									this.$api.getAdi('dsj-dzyq-isExpire',{ 
+										ywbh:this.ywbh
+									}).then(res1=>{
                                       this.$confirm('签章完毕!',[{
                                           text:'知道了',
                                           onPress:()=>{
                                               this.$router.push('/hqqzywlb')
                                           }
                                       }])
+									})
                                   });
                               } else {
                                 var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
@@ -550,12 +555,17 @@ export default {
                                       certinfo: certinfo,
                                     })
                                     .then((res) => {
-                                        this.$confirm('签章完毕!',[{
-                                          text:'知道了',
-                                          onPress:()=>{
-                                              this.$router.push('/hqqzywlb')
-                                          }
-                                      }])
+										//判断签章有效期
+										this.$api.getAdi('dsj-dzyq-isExpire',{ 
+											ywbh:this.ywbh
+										}).then(res1=>{
+											this.$confirm('签章完毕!',[{
+												text:'知道了',
+												onPress:()=>{
+													this.$router.push('/hqqzywlb')
+												}
+											}])
+										})
                                     });
                                 }else{
                                   this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
