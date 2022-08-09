@@ -987,13 +987,29 @@ export default {
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
                                   await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-                                    await this.$loading.hide();
-                                    await this.$confirm('提交成功!', [{
-                                      text: '知道了', onPress: async () => {
-                                        await this.$bit.router.replace('/list_lsjl');
-                                      }
-                                    }
-                                    ]);
+																		if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1||this.ywdy.hddy.llywmc.indexOf('存量房')!=-1)&&(this.ywdy.hddy.hdczqllb=='所有权'||this.ywdy.hddy.hdczqllb=='抵押权'||this.ywdy.hddy.hdczqllb=='用益权'||this.ywdy.hddy.hdczqllb=='限制权')){
+																			await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res=>{
+																				console.log('下手信息:',res);
+																				await this.$loading.hide();
+																				await this.$confirm('提交成功!', [{
+																				  text: '知道了', onPress: async () => {
+																				    await this.$bit.router.replace('/detail_staff',{ywbh:res.ywbh,ywxh:res.ywxh});
+																				  }
+																				}
+																				]);
+																			})
+																		}else{
+																			await this.$loading.hide();
+																			await this.$confirm('提交成功!', [
+																				{
+																					text: '知道了',
+																					onPress: async () => {
+																						await this.$bit.router.replace('/list_lsjl');
+																					}
+																				}
+																			]);
+																		}
+                                    
                                   })
                                 })
                               })
