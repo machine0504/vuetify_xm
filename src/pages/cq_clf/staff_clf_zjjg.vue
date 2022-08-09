@@ -28,8 +28,8 @@
                     >
                     <template v-slot:item.btns="{  item}">
                         <span style="width: 0 !important;"></span>
-                        <v-btn @click="zjjg(item)"    class="ml-1 l0"  color="primary" >
-                            申请资金监管
+                        <v-btn @click="go(item)"    class="ml-1 l0"  color="primary" >
+                            办理业务
                         </v-btn>
                     </template>
                     <!-- 未获取到或匹配到数据 -->
@@ -136,7 +136,7 @@
 		methods: {
             headerFn(){
                     this.headers = [
-                        { text: '买卖业务编号', align: 'center', sortable: false, class: 'bit-table-header', value: 'ywbh' },
+                        { text: '资金监管业务编号', align: 'center', sortable: false, class: 'bit-table-header', value: 'ywbh' },
                         { text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
                         { text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
                         { text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
@@ -232,16 +232,12 @@
                 } 
             },
             //创建资金监管业务
-            async createzjjg(){
-                if(this.$refs.form_zjjg.validate()){
-                    this.$loading.show()
-                    this.$http.post('/v2/business/create/sub',this.datainfo).then(res=>{
-                        this.$loading.show()
-                        this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});
-                    })
-                }else{
-                    this.$message.error('请先填写监管信息')
-                }
+            async go(item){
+            
+             
+                this.$bit.router.push('/detail_clf_zijin',{ywbh:item.ywbh,ywxh:item.hddyxh});
+                    
+                
                
             },
         }
