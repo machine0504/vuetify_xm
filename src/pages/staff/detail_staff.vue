@@ -520,50 +520,59 @@ export default {
 								//延安 抵押权 将登 显示银行法定委托代理
 								if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'&&this.grInfo.dwinfo.dwlb=='银行'&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
 									let hasJDFDDLR = false;
-									let hasJDWTDLR = false;
+									let hasJDSTDLR = false;
 									this.modulesData.jd_gr.forEach(val=>{
-										if((val.grlb&&val.grlb.indexOf('法定代理人')!=-1)||(val.js&&val.js.indexOf('法定代理人')!=-1)){
+										if((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1)){
 											hasJDFDDLR = true;
 										}
-										if((val.grlb&&val.grlb.indexOf('委托代理人')!=-1)||(val.js&&val.js.indexOf('委托代理人')!=-1)){
-											hasJDWTDLR = true;
+										if((val.grlb&&val.grlb.indexOf('委托代理')!=-1)||(val.js&&val.js.indexOf('委托代理')!=-1)){
+											hasJDSTDLR = true;
 										}
 									})
+									if(this.modulesData.zjr&&this.modulesData.zjr.length>0){
+										this.modulesData.zjr.forEach(val=>{
+											if(val.zjrlb=='将登代理人'&&((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1))){
+												hasJDFDDLR = true;
+											}
+											if(val.zjrlb=='将登代理人'&&((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1))){
+												hasJDSTDLR = true;
+											}
+										})
+									}
 									if(!hasJDFDDLR){
 										await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res=>{
-											this.modulesData.jd_gr.push({
-												qllb: this.ywdy.hddy.hdczqllb,
+											if(!res.fddbr){res.fddbr = {}}
+											this.modulesData.zjr.push({
+												dwlb: res.dwlb,
+												dwqch: res.dwqch,
+												dwxh: res.dwxh,
+												grqch: res.fddbr.grqch,
+												grxh: res.fddbr.grxh,
+												zjhm: res.fddbr.zjhm,
+												zjlb: res.fddbr.zjlb,
+												zjrlb: '将登代理人',
+												qllb: '抵押权',
 												grlb: '抵押权人法定代理',
-												grqch: res.fddbr&&res.fddbr.grqch?res.fddbr.grqch:'',
-												zjlb: res.fddbr&&res.fddbr.zjlb?res.fddbr.zjlb:'',
-												zjhm: res.fddbr&&res.fddbr.zjhm?res.fddbr.zjhm:'',
-												lxdh:res.fddbr&&res.fddbr.lxdh?res.fddbr.lxdh:'',
-												hj: res.fddbr&&res.fddbr.hj?res.fddbr.hj:'',
-												wxno: res.fddbr&&res.fddbr.wxno?res.fddbr.wxno:'',
-												dz: res.fddbr&&res.fddbr.dz?res.fddbr.dz:'',
-												mz: res.fddbr&&res.fddbr.mz?res.fddbr.mz:'',
-												gj: res.fddbr&&res.fddbr.gj?res.fddbr.gj:'',
-												sshy: res.fddbr&&res.fddbr.sshy?res.fddbr.sshy:'',
-												fzjg: res.fddbr&&res.fddbr.fzjg?res.fddbr.fzjg:'',
+												lxdh:res.fddbr.lxdh,
+												wxno:'',
 												sfyx: '1'
 											})
 										})
 									}
-									if(!hasJDWTDLR){
-										this.modulesData.jd_gr.push({
-											qllb: this.ywdy.hddy.hdczqllb,
+									if(!hasJDSTDLR){
+										this.modulesData.zjr.push({
+											dwlb: this.grInfo.dwinfo.dwlb,
+											dwqch: this.grInfo.dwinfo.dwqch,
+											dwxh: this.grInfo.dwinfo.dwxh,
+											grqch: this.grInfo.grqch,
+											grxh: this.grInfo.grxh,
+											zjhm: this.grInfo.zjhm,
+											zjlb: this.grInfo.zjlb,
+											zjrlb: '将登代理人',
+											qllb: '抵押权',
 											grlb: '抵押权人受托代理',
-											grqch: this.grInfo.grqch ? this.grInfo.grqch : '',
-											zjlb: this.grInfo.zjlb ? this.grInfo.zjlb : '',
-											zjhm: this.grInfo.zjhm ? this.grInfo.zjhm : '',
-											lxdh: this.grInfo.lxdh ? this.grInfo.lxdh : '',
-											hj: this.grInfo.hj ? this.grInfo.hj : '',
-											wxno: this.grInfo.wxno ? this.grInfo.wxno : '',
-											dz: this.grInfo.dz ? this.grInfo.dz : '',
-											mz: this.grInfo.mz ? this.grInfo.mz : '',
-											gj: this.grInfo.gj ? this.grInfo.gj : '',
-											sshy: this.grInfo.sshy ? this.grInfo.sshy : '',
-											fzjg: this.grInfo.fzjg ? this.grInfo.fzjg : '',
+											lxdh:this.grInfo.lxdh,
+											wxno:'',
 											sfyx: '1'
 										})
 									}
@@ -594,30 +603,65 @@ export default {
 						}
 						//20220808 延安双预告买卖默认显示代理人
 						if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'&&this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(买卖)')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
-							let hasYDDLR = false;
-							let hasJDDLR = false;
+							let hasYDFDDLR = false;
+							let hasYDSTDLR = false;
+							let hasJDFDDLR = false;
+							let hasJDSTDLR = false;
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.grlb&&val.grlb.indexOf('代理人')!=-1)||(val.js&&val.js.indexOf('代理人')!=-1)){
-									hasYDDLR = true;
+								if((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1)){
+									hasYDFDDLR = true;
+								}
+								if((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1)){
+									hasYDSTDLR = true;
 								}
 							})
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.grlb&&val.grlb.indexOf('代理人')!=-1)||(val.js&&val.js.indexOf('代理人')!=-1)){
-									hasJDDLR = true;
+								if((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1)){
+									hasJDFDDLR = true;
+								}
+								if((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1)){
+									hasJDSTDLR = true;
 								}
 							})
-							if(this.modulesData.zjr&&this.modulesData.zjr.leng>0){
+							if(this.modulesData.zjr&&this.modulesData.zjr.length>0){
 								this.modulesData.zjr.forEach(val=>{
-									if(val.zjrlb=='已登代理人'){
-										hasYDDLR = true;
+									if(val.zjrlb=='已登代理人'&&((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1))){
+										hasYDFDDLR = true;
 									}
-									if(val.zjrlb=='将登代理人'){
-										hasJDDLR = true;
+									if(val.zjrlb=='已登代理人'&&((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1))){
+										hasYDSTDLR = true;
+									}
+									if(val.zjrlb=='将登代理人'&&((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1))){
+										hasJDFDDLR = true;
+									}
+									if(val.zjrlb=='将登代理人'&&((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1))){
+										hasJDSTDLR = true;
 									}
 								})
 							}
-							console.log(852357,hasYDDLR,hasJDDLR)
-							if(!hasYDDLR){
+							console.log(852357888888,hasYDFDDLR,hasYDSTDLR,hasJDFDDLR,hasJDSTDLR)
+							if(!hasYDFDDLR){
+								let dwqch = (this.modulesData.yd_gr.filter(val=>{return val.qllb==='所有权'}))[0].grqch;
+								let zjhm = (this.modulesData.yd_gr.filter(val=>{return val.qllb==='所有权'}))[0].zjhm;
+								await this.$api.getDwInfo({ dwqch: dwqch, zjhm: zjhm }, { errorHandle: false }).then(res=>{
+									this.modulesData.zjr.push({
+										dwlb: res.dwlb,
+										dwqch: res.dwqch,
+										dwxh: res.dwxh,
+										grqch: res.fddbr.grqch,
+										grxh: res.fddbr.grxh,
+										zjhm: res.fddbr.zjhm,
+										zjlb: res.fddbr.zjlb,
+										zjrlb: '已登代理人',
+										qllb: '所有权',
+										grlb: '出让方法定代理',
+										lxdh:res.fddbr.lxdh,
+										wxno:'',
+										sfyx: '1'
+									})
+								})
+							}
+							if(!hasYDSTDLR){
 								this.modulesData.zjr.push({
 									dwlb: '',
 									dwqch: '',
@@ -634,7 +678,7 @@ export default {
 									sfyx: '1'
 								})
 							}
-							if(!hasJDDLR){
+							if(!hasJDSTDLR){
 								this.modulesData.zjr.push({
 									dwlb: '',
 									dwqch: '',
@@ -851,7 +895,7 @@ export default {
 										if(!this.showql){
 											this.yananSave()
 										}else{
-                                            this.modulesData = this.dealJDRQFn();
+                      this.modulesData = this.dealJDRQFn();
 										}
 										await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 											//更新输出

@@ -200,8 +200,7 @@ function menuRouter1(res, grlb, typeArray, shzt) {
     return typeArray
 }
 //其它
-function menuRouter2(res, typeArray, shzt) {
-   
+function menuRouter2(res, typeArray, shzt,dwlb) {
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
@@ -209,6 +208,9 @@ function menuRouter2(res, typeArray, shzt) {
                     name: sunItem.sjywmc,
                     fn: () => {
                         if (shzt === '已审核') {
+                            if(dwlb=='保证企业'&&(sunItem.sjywmc.indexOf('存量房转移（买卖）') != -1||sunItem.sjywmc.indexOf('存量房买卖抵(买卖)') != -1)){
+                                sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'staff_clf');
+                            }
                             Vue.prototype.$bit.router.push(
                                 sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
@@ -1223,6 +1225,32 @@ function showMenu( typeArray,roles,dwlb) {
                         if(m.name.indexOf('台账统计')!=-1){
                             bz_arr[0].data[k]=v
                             bz_arr[0].data[k].name='台账统计'
+                            bz_arr[0].data[k].src=(function () {
+                                return require("../../assets/cq/资金监管.png")
+                            })()
+                        }
+                    })
+                }
+            }
+            if(v.name.indexOf('发起资金监管')!=-1){
+                if(Vue.prototype.$bit.deviceType=='PC'){
+                    bz_arr[0].data.forEach((m,k)=>{
+                        if(m.name.indexOf('发起资金监管')!=-1){
+                            bz_arr[0].data[k]=v
+                            bz_arr[0].data[k].name='发起资金监管'
+                            bz_arr[0].data[k].src=(function () {
+                                return require("../../assets/cq/资金监管.png")
+                            })()
+                        }
+                    })
+                }
+            }
+            if(v.name.indexOf('资金监管窗口办理')!=-1){
+                if(Vue.prototype.$bit.deviceType=='PC'){
+                    bz_arr[0].data.forEach((m,k)=>{
+                        if(m.name.indexOf('资金监管窗口办理')!=-1){
+                            bz_arr[0].data[k]=v
+                            bz_arr[0].data[k].name='资金监管窗口办理'
                             bz_arr[0].data[k].src=(function () {
                                 return require("../../assets/cq/资金监管.png")
                             })()
@@ -2285,6 +2313,22 @@ function getData(){
                     }
                 },{
                     name: '资金对账', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },{
+                    name: '发起资金监管', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },{
+                    name: '资金监管窗口办理', 
                     show:false,
                     src: (function () {
                         return require("../../assets/cq/资金监管.png")

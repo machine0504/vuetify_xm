@@ -466,13 +466,14 @@
                     this.$message.error(validate.mesg)
                     return false
                 }
-                
+                //校验是否在卖方名下
                 let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
                 if(!validate.isPass){
                     this.$loading.hide()
                     this.$message.error(validate.mesg)
                     return false
                 }
+
                 let data =  await this.$api.queryDetailData({ ywbh: item.ywbh })
                 let obj = { ywbh:item.ywbh,
                             validateSeller:{
@@ -518,6 +519,9 @@
                     ywdata.hd.clfzjjgYhkhJdHm = data.hd.clfzjjgYhkhJdHm 
                     ywdata.hd.clfzjjgYhkhJdYhmc = data.hd.clfzjjgYhkhJdYhmc 
                     ywdata.hd.clfzjjgYhkhJdYhkh = data.hd.clfzjjgYhkhJdYhkh 
+                    if(data.hd.agentInfo ){
+                        ywdata.hd.agentInfo = data.hd.agentInfo 
+                    }
                 }catch{
 
                 }
@@ -659,6 +663,9 @@
                 this.datainfo.zjjg =  data.zjjg
                 this.datainfo.zjjg = {
                     jgxx:{}
+                }
+                 if(data.hd.agentInfo ){
+                    this.datainfo.hd.agentInfo = data.hd.agentInfo 
                 }
                 this.$loading.hide()
                 this.jianguan = true

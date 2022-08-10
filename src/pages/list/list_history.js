@@ -146,7 +146,7 @@ export default {
 				isFQR = true;
 			}
 		} else {
-			if (_this.grInfo.dwinfo && (_this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
+			if (_this.grInfo.dwinfo && (_this.$bit.isStaffFn(item,item)=='是'||_this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
 				isFQR = true;
 			}
 		}
@@ -184,7 +184,7 @@ export default {
 				isFQR = true;
 			}
 		} else {
-			if (_this.grInfo.dwinfo && (_this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
+			if (_this.grInfo.dwinfo && (_this.$bit.isStaffFn(item,item)=='是'||_this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| _this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
 				isFQR = true;
 			}
 		}

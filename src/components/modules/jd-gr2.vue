@@ -585,7 +585,7 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
 											<template>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'||versionType.indexOf('延安')!=-1">
 													<bit-select
 														:disabled="!canEdit() && +gr.sfyx != 1"
 														required
@@ -1028,7 +1028,7 @@ export default {
 				})
 			}else{
 				if(this.ywdy.hddy.sjywmc=='存量房抵押'&&this.versionType.indexOf('延安')>=0&&this.isStaff=='是'){
-                    if(this.isStaff=='是'){
+          if(this.isStaff=='是'){
 						this.data.jd_gr.push({
 						qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
 						grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,

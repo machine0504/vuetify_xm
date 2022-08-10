@@ -276,7 +276,7 @@ export default {
             this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
           } else {
             //其它
-            this.typeArray = menuRouter2(res, this.typeArray, this.shzt)
+            this.typeArray = menuRouter2(res, this.typeArray, this.shzt,e.dwinfo.dwlb)
           }
           this.encapsulation(e)
         })
