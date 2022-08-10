@@ -541,6 +541,7 @@ export default {
 									}
 									if(!hasJDFDDLR){
 										await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res=>{
+											if(!res.fddbr){res.fddbr = {}}
 											this.modulesData.zjr.push({
 												dwlb: res.dwlb,
 												dwqch: res.dwqch,

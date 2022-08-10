@@ -1343,7 +1343,8 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 				) {
 					if(window.baseConfig.versionType.indexOf( '延安' ) != -1&&grInfo.dwinfo.dwlb=='银行'&&hddy.hdczqllb=='抵押权'&&hddy.llywmc.indexOf('注销')==-1){
 						Vue.prototype.$api.getDwInfo({ dwqch: grInfo.dwinfo.dwqch, zjhm: grInfo.dwinfo.zjhm ? grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
-							this.modulesData.zjr.push({
+							if(!res.fddbr){res.fddbr = {}}
+							modulesData.zjr.push({
 								dwlb: res.dwlb,
 								dwqch: res.dwqch,
 								dwxh: res.dwxh,
@@ -1358,17 +1359,17 @@ const addJDGRFn = ( modulesData, hddy, grData ) => {
 								wxno:'',
 								sfyx: '1'
 							},{
-								dwlb: this.grInfo.dwinfo.dwlb,
-								dwqch: this.grInfo.dwinfo.dwqch,
-								dwxh: this.grInfo.dwinfo.dwxh,
-								grqch: this.grInfo.grqch,
-								grxh: this.grInfo.grxh,
-								zjhm: this.grInfo.zjhm,
-								zjlb: this.grInfo.zjlb,
+								dwlb: grInfo.dwinfo.dwlb,
+								dwqch: grInfo.dwinfo.dwqch,
+								dwxh: grInfo.dwinfo.dwxh,
+								grqch: grInfo.grqch,
+								grxh: grInfo.grxh,
+								zjhm: grInfo.zjhm,
+								zjlb: grInfo.zjlb,
 								zjrlb: '将登代理人',
 								qllb: '抵押权',
 								grlb: '抵押权人受托代理',
-								lxdh:this.grInfo.lxdh,
+								lxdh:grInfo.lxdh,
 								wxno:'',
 								sfyx: '1'
 							})
