@@ -129,7 +129,7 @@
               "><span style="font-size: 16px">点击预览</span>
               </v-btn>
               <!-- 王剑峰20220412-001 -->
-              <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&($route.query.ywxh=='15951'||$route.query.ywxh=='17709')">
+              <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&(modulesData.ywxh=='15951'||modulesData.ywxh=='17709')">
                 <span style="color:red">是否已经缴纳契税:</span>
                 <v-radio-group row dense @change="ycQsGet" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit">
                   <v-radio label="是" value="是"></v-radio>
@@ -342,7 +342,8 @@ export default {
       //是否已经缴纳契税
       sfjnqs: null,
       formRules,
-      gpyVideoSrc:`http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`
+      gpyVideoSrc:`http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`,
+      paramId:null
     };
   },
   props: {
@@ -394,7 +395,7 @@ export default {
     xczupload:{
       type: Boolean,
       default: true
-    }
+    },
   },
   async created() {
     /*判断是否已经上传了完税证明*/
@@ -556,7 +557,7 @@ export default {
     },
     //查看登记申请表-延安
     async seeDjSqb(){
-        await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res=>{
+        await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res=>{
           console.log(512452,res)
           let id;
           if(res.hddy.llywmc.indexOf('存量房转移')!=-1){
@@ -566,7 +567,7 @@ export default {
           }else{
             id=52188
           }
-          await this.$bit.saveFn(this.data,res.hddy, this.$route.query.ywxh , this.ywbh).then(async res1 => {
+          await this.$bit.saveFn(this.data,res.hddy, this.modulesData.ywxh , this.ywbh).then(async res1 => {
             var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
             var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             this.$router.push(allUrl) 
