@@ -118,7 +118,7 @@
 										</template>
 										<!-- 经办人 -->
 										<template v-if="gr.grlb.indexOf('代理') != -1">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'||versionType.indexOf('延安')!=-1">
 												<bit-select
 													:disabled="!canEdit() && +gr.sfyx != 1"
 													required
@@ -499,6 +499,7 @@ export default {
 		},
 		//已登 只能添加代理人
 		addGrFn() {
+			console.log(this.confirm,this.dllbOpts[0])
 			if(this.confirm.isStaff==='是'){
 				//代理人要放到zjr分组
 				this.data.zjr.push({
@@ -512,15 +513,16 @@ export default {
 					zjrlb: '已登代理人',
 					qllb: this.ywdy.hddy.hdczqllb,
 					grlb: this.dllbOpts[0].dicKey,
+					js: this.dllbOpts[0].dicKey,
 					lxdh:'',
 					wxno:'',
 					sfyx: '1'
 				})
-				console.log(this.data)
 			}else{
 				this.data.yd_gr.push({
 					qllb: this.ywdy.hddy.hdczqllb,
 					grlb: this.dllbOpts[0].dicKey,
+					js: this.dllbOpts[0].dicKey,
 					grqch: '',
 					zjlb: '居民身份证',
 					zjhm: '',

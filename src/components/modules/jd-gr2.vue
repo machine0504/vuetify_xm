@@ -1028,7 +1028,7 @@ export default {
 				})
 			}else{
 				if(this.ywdy.hddy.sjywmc=='存量房抵押'&&this.versionType.indexOf('延安')>=0&&this.isStaff=='是'){
-                    if(this.isStaff=='是'){
+          if(this.isStaff=='是'){
 						this.data.jd_gr.push({
 						qllb: gr.qllb?gr.qllb:this.ywdy.hddy.hdczqllb,
 						grlb: gr.grlb?gr.grlb:this.allOpts[0].dicKey,
