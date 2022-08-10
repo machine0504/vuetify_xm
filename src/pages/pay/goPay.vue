@@ -514,10 +514,11 @@ export default {
             dickey: 'jianhang',
             dicvalue: '建设银行'
           },
-          {
-            dickey: 'huishang',
-            dicvalue: '徽商银行'
-          }
+          //20220810 王军 暂时注释
+          // {
+          //   dickey: 'huishang',
+          //   dicvalue: '徽商银行'
+          // }
         ];
         this.zfyhTlData = zfyhTlData;
       }
