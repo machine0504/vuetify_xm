@@ -343,7 +343,6 @@ export default {
       sfjnqs: null,
       formRules,
       gpyVideoSrc:`http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`,
-      paramId:null
     };
   },
   props: {
@@ -562,12 +561,12 @@ export default {
           let id;
           if(res.hddy.llywmc.indexOf('存量房转移')!=-1){
             id=52187
-          }else if(res.hddy.llywmc.indexOf('存量房抵押')!=-1){
+          }else if(res.hddy.llywmc.indexOf('存量房抵押')!=-1||res.hddy.llywmc.indexOf('商品现房抵押')!=-1){
             id=52184
           }else{
             id=52188
           }
-          await this.$bit.saveFn(this.data,res.hddy, this.modulesData.ywxh , this.ywbh).then(async res1 => {
+          await this.$bit.saveFn(this.modulesData,res.hddy, this.modulesData.ywxh , this.ywbh).then(async res1 => {
             var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
             var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             this.$router.push(allUrl) 

@@ -58,7 +58,7 @@
                 <div class="qtlogin">其它登录方式</div>
                 <div class="slide"></div>
             </div>
-            <div class="message">
+            <div class="message" @click="yanzhen">
                 <img src="../../assets/cq/new_login/短信.svg" alt="">
             </div>
             <template v-if="dqCity">
@@ -103,6 +103,10 @@ export default {
         //信息公示
         goPlatformService() {
             this.$router.push('/service_platform');
+        },
+        //验证码登录
+         yanzhen() {
+            this.$router.push('checking');
         },
     }
 }
