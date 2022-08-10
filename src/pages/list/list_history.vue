@@ -94,11 +94,19 @@
                   <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
-              <template v-if="item.sjywmc.indexOf('存量房资金监管')<0&&(item.isFQR=='是'&&item.hdmc == '受理') && ((item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是'))||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
-                <v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
-                  撤回
-                  <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-                </v-btn>
+              <template v-if="item.sjywmc.indexOf('存量房资金监管')<0&&(item.isFQR=='是'&&item.hdmc == '受理')">
+                <template v-if="versionType.indexOf('延安')!=-1&&item.sjywmc.indexOf('抵(买卖)') != -1&&(item.llywmc.indexOf('现房')!=-1||item.llywmc.indexOf('存量房')!=-1)">
+									<v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
+									  撤回
+									  <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+									</v-btn>
+								</template>
+                <template v-else-if="(item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是'))||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请')">
+									<v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
+									  撤回
+									  <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+									</v-btn>
+								</template>	
               </template>
               <template v-if="item.hdmc == '申请'&&item.isFQR!='是'&&(item.llywmc.indexOf('房源委托')>=0||item.llywmc.indexOf('房源发布')>=0)&&item.ywbh.length==13&&item.xgrqc==grInfo.grqch&&item.xgrzjhm==grInfo.zjhm">
                 <v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">
