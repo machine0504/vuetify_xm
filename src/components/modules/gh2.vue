@@ -109,6 +109,52 @@
         </v-card>
       </div>
     </v-form>
+    <v-dialog v-model="dialogCompany" max-width="500" persistent>
+      <v-card>
+        <v-card-text class="pa-2 pb-3 pt-1">
+          <div class="bit-title">
+            <bit-title title="请选择对应责任公司"></bit-title>
+          </div>
+          <template v-if="water.dialogCompany">
+            <v-radio-group v-model="water.companyIndex">
+              <span class="my-1" v-for="(company,index) in water.companyList" :key="index">
+                <v-radio :value="index+1" :label="'公司全称：' + company.systemName + ' 证件号码：' + company.systemCode"></v-radio>
+              </span>
+            </v-radio-group>
+          </template>
+          <template v-if="electricity.dialogCompany">
+            <v-radio-group v-model="electricity.companyIndex">
+              <span class="my-1" v-for="(company,index) in electricity.companyList" :key="index">
+                <v-radio :value="index+1" :label="'公司全称：' + company.systemName + ' 证件号码：' + company.systemCode"></v-radio>
+              </span>
+            </v-radio-group>
+          </template>
+          <template v-if="gas.dialogCompany">
+            <v-radio-group v-model="gas.companyIndex">
+              <span class="my-1" v-for="(company,index) in gas.companyList" :key="index">
+                <v-radio :value="index+1" :label="'公司全称：' + company.systemName + ' 证件号码：' + company.systemCode"></v-radio>
+              </span>
+            </v-radio-group>
+          </template>
+          <template v-if="tv.dialogCompany">
+            <v-radio-group v-model="tv.companyIndex">
+              <span class="my-1" v-for="(company,index) in tv.companyList" :key="index">
+                <v-radio :value="index+1" :label="'公司全称：' + company.systemName + ' 证件号码：' + company.systemCode"></v-radio>
+              </span>
+            </v-radio-group>
+          </template>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="green darken-1" text @click="cancelCompany">
+            返回
+          </v-btn>
+          <v-btn color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':'tv')">
+            确认
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <v-dialog v-model="dialog1" max-width="500">
       <v-card>
         <v-card-text class="pa-2 pb-3 pt-1">
@@ -218,7 +264,6 @@ export default {
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
-      
       water: {
         type: 'water',
         accountNo: '',
@@ -226,7 +271,10 @@ export default {
         ye: '',
         sfyx: "0",
         yeApi: 'yth-zls-qfxx',
-        showYe: false
+        showYe: false,
+        companyList: [],
+        companyIndex: '',
+        dialogCompany: false,
       },
       isShowXieyi: "",
       sftyxy: '',
@@ -237,7 +285,10 @@ export default {
         ye: '',
         sfyx: "0",
         yeApi: 'yth-gdgs-qfxx',
-        showYe: false
+        showYe: false,
+        companyList: [],
+        companyIndex: '',
+        dialogCompany: false,
       },
       gas: {
         type: 'gas',
@@ -246,7 +297,10 @@ export default {
         ye: '',
         sfyx: "0",
         yeApi: 'yth-trq-qfxx',
-        showYe: false
+        showYe: false,
+        companyList: [],
+        companyIndex: '',
+        dialogCompany: false,
       },
       tv: {
         type: 'tv',
@@ -256,7 +310,10 @@ export default {
         ye: '',
         sfyx: "0",
         yeApi: 'yth-yxds-qfxx',
-        showYe: false
+        showYe: false,
+        companyList: [],
+        companyIndex: '',
+        dialogCompany: false,
       },
       typeCN: {
         water: '水费',
@@ -267,7 +324,8 @@ export default {
       dialog1: false,
       currentItem: {},
       dialogMes: false,
-      MesData: {}
+      MesData: {},
+      dialogCompany: false,
     };
   },
   created() {
@@ -356,6 +414,70 @@ export default {
       if (!ldgh.accountNo) {
         return false
       }
+      this.$http.post(`/adiAllPost/yth-sdq-hqghgsxx`, { sfzjlb: this.typeCN[ldgh.type], ywbh: this.ywbh }).then(res => {
+        if (res.dataList) {
+          ldgh.companyList = res.dataList
+          ldgh.dialogCompany = true
+          this.dialogCompany = true
+        } else {
+          if (!ldgh.yeApi) {
+            if (ldgh.type == 'water') {
+              ldgh.yeApi = 'yth-zls-qfxx'
+            }
+            if (ldgh.type == 'electricity') {
+              ldgh.yeApi = 'yth-gdgs-qfxx'
+            }
+            if (ldgh.type == 'gas') {
+              ldgh.yeApi = 'yth-trq-qfxx'
+            }
+            if (ldgh.type == 'tv') {
+              ldgh.yeApi = 'yth-yxds-qfxx'
+            }
+          }
+          this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo, ywbh: this.ywbh, systemCode: '', systemName: '' }).then(res => {
+            console.log(res)
+            if (res.fy) {
+              this.dialogMes = true
+              this.MesData = res
+              this.MesData.isYXDS = true
+              ldgh.ye = res.fy.YSFZHYE
+              ldgh.showYe = true
+              this.$forceUpdate()
+            } else if (res.LZH == ldgh.accountNo) {
+              this.dialogMes = true
+              this.MesData = res
+              this.MesData.isYXDS = false
+              ldgh.ye = res.LZHYE
+              ldgh.showYe = true
+              this.$forceUpdate()
+            } else {
+              this.$message.error('查询失败！');
+              ldgh.ye = '查询失败'
+              ldgh.showYe = true
+            }
+          }).catch(() => {
+            ldgh.ye = '查询失败'
+            ldgh.showYe = true
+          })
+        }
+      })
+    },
+    checkboxChange(ldgh) {
+      this.$http.post(`/adiAllPost/yth-sdq-mfxx`, { ywbh: this.ywbh }).then(res => {
+        this.currentItem = ldgh
+        this.currentItem.hzList = res.arrayList
+      })
+      this.dialog1 = true
+    },
+    cancelCompany() {
+      this.dialogCompany = false
+      this.water.dialogCompany = false
+      this.electricity.dialogCompany = false
+      this.gas.dialogCompany = false
+      this.tv.dialogCompany = false
+    },
+    confirmCompany(str) {
+      const ldgh = this.$data[str]
       if (!ldgh.yeApi) {
         if (ldgh.type == 'water') {
           ldgh.yeApi = 'yth-zls-qfxx'
@@ -370,12 +492,14 @@ export default {
           ldgh.yeApi = 'yth-yxds-qfxx'
         }
       }
-      this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo,ywbh:this.ywbh }).then(res => {
+      this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo, ywbh: this.ywbh, systemCode: ldgh.companyList[ldgh.companyIndex-1].systemCode, systemName: ldgh.companyList[ldgh.companyIndex-1].systemName }).then(res => {
         console.log(res)
+        this.dialogCompany = false
         if (res.fy) {
           this.dialogMes = true
           this.MesData = res
           this.MesData.isYXDS = true
+          ldgh.dialogCompany = false
           ldgh.ye = res.fy.YSFZHYE
           ldgh.showYe = true
           this.$forceUpdate()
@@ -383,25 +507,22 @@ export default {
           this.dialogMes = true
           this.MesData = res
           this.MesData.isYXDS = false
+          ldgh.dialogCompany = false
           ldgh.ye = res.LZHYE
           ldgh.showYe = true
           this.$forceUpdate()
         } else {
           this.$message.error('查询失败！');
+          ldgh.dialogCompany = false
           ldgh.ye = '查询失败'
           ldgh.showYe = true
         }
       }).catch(() => {
+        this.dialogCompany = false
+        ldgh.dialogCompany = false
         ldgh.ye = '查询失败'
         ldgh.showYe = true
       })
-    },
-    checkboxChange(ldgh) {
-      this.$http.post(`/adiAllPost/yth-sdq-mfxx`, { ywbh: this.ywbh }).then(res => {
-        this.currentItem = ldgh
-        this.currentItem.hzList = res.arrayList
-      })
-      this.dialog1 = true
     },
     cancelHz() {
       this.currentItem.sfyx = 0
@@ -421,6 +542,8 @@ export default {
         "lzh": this.currentItem.accountNo,
         "lzhye": this.currentItem.ye,
         "sfzjlb": this.typeCN[this.currentItem.type],
+        'systemCode': this.$data[this.currentItem.type].companyList ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex-1].systemCode : '',
+        'systemName': this.$data[this.currentItem.type].companyList ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex-1].systemName : ''
       }).then(res => {
         this.currentItem.sfyx = '1'
         this.currentItem = {}
@@ -429,9 +552,9 @@ export default {
       })
     },
     canEdit() {
-			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
-				return false;
-			}
+      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+        return false;
+      }
       if (this.isNewApply) {
         console.log('22222')
         return true
@@ -457,7 +580,7 @@ export default {
           } else {
             return false;
           }
-        }  else {
+        } else {
           return this.$bit.canEditYDFn(this.data, this.confirm);
         }
       }
