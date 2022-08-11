@@ -694,14 +694,7 @@ export default {
 																	if (res.ywbh && res.ywxh) {
 																		await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
 																	} else {
-																		await this.$confirm(`抵押业务获取失败!`, [
-																			{
-																				text: '知道了',
-																				onPress: async () => {
-																					await this.$bit.router.replace('/list_lsjl');
-																				}
-																			}
-																		]);
+																		await this.$bit.router.replace('/list_lsjl');
 																	}
 																});
 															});
@@ -826,14 +819,7 @@ export default {
 																							if (res.ywbh && res.ywxh) {
 																								await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
 																							} else {
-																								await this.$confirm(`抵押业务获取失败!`, [
-																									{
-																										text: '知道了',
-																										onPress: async () => {
-																											await this.$bit.router.replace('/list_lsjl');
-																										}
-																									}
-																								]);
+																								await this.$bit.router.replace('/list_lsjl');
 																							}
 																						});
 																					});

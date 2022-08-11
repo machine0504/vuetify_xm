@@ -956,15 +956,22 @@ const pluginsFn = (versionType) => {
 							Info: kycObj.grqch + '^' + kycObj.zjhm,
 							brush_number: 2
 						}
+						alert(obj.Info)
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 						//ios终端 
 						if (isiOS) {
-							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj)
+							alert('ios')
+							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj).then(res=>{
+								alert(res)
+							})
 						} else {
-							javascript: android.LiveFaceNumber(obj)
+							alert('android')
+							javascript: android.LiveFaceNumber(obj).then(res=>{
+								alert(res)
+							})
 						}
 						//重庆人脸识别组件
 						// Vue.prototype.$cqface(kycObj).then(res => {

@@ -1035,12 +1035,16 @@ export default {
 																			await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res=>{
 																				console.log('下手信息:',res);
 																				await this.$loading.hide();
-																				await this.$confirm('提交成功!', [{
-																				  text: '知道了', onPress: async () => {
-																				    await this.$bit.router.replace('/detail_staff',{ywbh:res.ywbh,ywxh:res.ywxh});
-																				  }
+																				if (res.ywbh && res.ywxh) {
+																					await this.$confirm('提交成功!', [{
+																					  text: '知道了', onPress: async () => {
+																					    await this.$bit.router.replace('/detail_staff',{ywbh:res.ywbh,ywxh:res.ywxh});
+																					  }
+																					}
+																					]);
+																				} else {
+																					await this.$bit.router.replace('/list_lsjl');
 																				}
-																				]);
 																			})
 																		}else{
 																			await this.$loading.hide();
