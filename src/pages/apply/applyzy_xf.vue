@@ -625,7 +625,7 @@ export default {
 			}
 		},
 		//按钮判断
-		btnTypeFn(){
+		async btnTypeFn(){
 			//现房买卖
 			//1.非开发企业发起
 			//1.1 未预告 未备案 买方提交政府 无需开发企业确认
