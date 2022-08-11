@@ -1670,7 +1670,7 @@ export default {
 				}
 
 				//串案提示
-				if (isCA && this.modulesData.hd.hdwzh != '首活动') {
+				if (isCA &&this.ywdy.hddy.hdwzh == '首活动'&& this.modulesData.hd.hdwzh != '首活动') {
 					this.btnType = {
 						tip: '请继续完成抵押业务!',
 						btns: []
@@ -1805,7 +1805,36 @@ export default {
 					}
 				}
 			}
-
+			
+			//20220811 买卖抵 买卖不在申请步骤时，查询是否有抵押业务 若无则显示按钮“生成抵押业务”
+			if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1&&this.ywdy.hddy.hdmc!='申请'&&this.modulesData.hd.hdmc!='申请'){
+				await this.$http.post('/v1/business/queryCanCreateDyywByMmywbh',{ywbh:this.ywbh},{bitload: false,errorHandle: false}).then(async res=>{
+					if(res.canCreateDy&&res.canCreateDy===true){
+						this.btnType = {
+							tip: `请确认以上信息,如实无误!`,
+							btns: [
+								{
+									str: `生成抵押业务`,
+									color: '#FF9652',
+									fn: async () => {
+										await this.$loading.show();
+										await this.$http.post('/v1/business/createDyywByMmywbh',{ywbh:this.ywbh},{bitload: false}).then(async res=>{
+											this.btnType = {tip:'',btns:[]}
+											await this.$loading.hide();
+											await this.$message.success('抵押业务创建成功');
+											if (res.ywbh && res.ywxh) {
+												await this.$bit.router.replace('/detail_xf',{ywbh:res.ywbh,ywxh:res.ywxh});
+											} else {
+												await this.$bit.router.replace('/list_lsjl');
+											}
+										})
+									}
+								}]
+						};
+					}
+				})
+			}
+			
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(() => {

@@ -1271,7 +1271,7 @@ export default {
 
         }
         //串案提示
-        if (isCA && this.modulesData.hd.hdwzh != '首活动') {
+        if (isCA &&this.ywdy.hddy.hdwzh == '首活动'&& this.modulesData.hd.hdwzh != '首活动') {
           this.btnType = {
             tip: '请买方继续完成抵押业务!',
             btns: []
