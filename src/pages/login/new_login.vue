@@ -1,5 +1,5 @@
 <template>
-    <div class="wrap animated bounce" id="dowebok">
+    <div class="wrap animated bounce bounceOutLeft" id="dowebok">
         <v-container :fluid="$bit.deviceType == 'Mobile'?true:false">
             <div class="top_content">
                 <div @click="register"><v-icon dark color="#333333">mdi-arrow-left</v-icon></div>
