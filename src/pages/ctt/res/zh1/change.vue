@@ -39,7 +39,6 @@
 					</v-tab>
 					<!-- <v-tab-item> -->
 						<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywxh" :uploadAble="ywdy.indexOf('tx')!=-1"></up-load>
-						<!-- <up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load> -->
 					<!-- </v-tab-item> -->
 				</template>
 			</template>

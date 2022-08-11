@@ -1,5 +1,5 @@
 <template>
-    <div class="wrap animated bounce bounceOutLeft" id="dowebok">
+    <div class="wrap">
         <v-container :fluid="$bit.deviceType == 'Mobile'?true:false">
             <div class="top_content">
                 <div @click="register"><v-icon dark color="#333333">mdi-arrow-left</v-icon></div>
@@ -18,6 +18,7 @@
                 <v-row>
                     <v-col cols="12">
                         <v-text-field
+                            v-model="username"
                             placeholder="请输入手机号"
                             prepend-inner-icon="mdi-cellphone-android"
                             filled
@@ -28,6 +29,7 @@
                             :rules="usernameRules"
                         ></v-text-field>
                         <v-text-field
+                            v-model="password"
                             placeholder="请输入密码"
                             prepend-inner-icon="mdi-lock"
                             filled
@@ -36,24 +38,49 @@
                             color="#3B94FF"
                             background-color="#fff"
                             :rules="passwordRules"
-                            :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShow ? 'text' : 'password'" @click:append="pasShow = !pasShow"
+                            :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShow ? 'text' : 'password'" 
+                            @click:append="pasShow = !pasShow"
+                            @click:prepend-inner="websocketFn"
                         ></v-text-field>
-                        <v-text-field
-                            placeholder="请输入短信验证码"
-                            prepend-inner-icon="mdi-android-messages"
-                            filled
-                            rounded
-                            dense
-                            color="#3B94FF"
-                            background-color="#fff"
-                            :rules="coderules"
-                            append-icon="mdi-email-send-outline"
-                            v-if="isChongQing"
-                        ></v-text-field>
+                        <template v-if="isChongQing">
+                            <v-text-field
+                                v-if="suffix"
+                                v-model="code"
+                                placeholder="请输入短信验证码"
+                                prepend-inner-icon="mdi-android-messages"
+                                filled
+                                rounded
+                                dense
+                                color="#3B94FF"
+                                background-color="#fff"
+                                :suffix="codeText"
+                            ></v-text-field>
+                            <v-text-field
+                                v-else
+                                v-model="code"
+                                placeholder="请输入短信验证码"
+                                prepend-inner-icon="mdi-android-messages"
+                                filled
+                                rounded
+                                dense
+                                color="#3B94FF"
+                                background-color="#fff"
+                                :rules="coderules"
+                                append-icon="mdi-email-send-outline"
+                                @click:append="sendCode"
+                            ></v-text-field>
+                        </template>
                     </v-col>
                 </v-row>
             </v-form>
-            <div class="forget_pas" @click="forgetPassworld">忘记密码</div>
+            <div class="ad_pas">
+                <div class="android_app">
+                    <a :href="downUrl" download v-if="!cordova && downUrl">安卓app下载</a>
+                </div>
+                <div class="forget_pas">
+                    <span @click="forgetPassworld">忘记密码</span>
+                </div>
+            </div>
             <div class="footer_content">
                 <div class="btn_wrap">
                     <button class="btn" @click="login">登录</button>
@@ -82,10 +109,7 @@
     </div>
 </template>
 <script>
-import Vue from 'vue'
-//animate动画
-import animate from 'animate.css'
-Vue.use(animate)
+import { loginApi,ChongQingLogin } from '../../apis/login-login';
 export default {
     inject: ['showOverlayCity', 'hideOverlayCity'],
     data(){
@@ -98,10 +122,36 @@ export default {
             isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
             isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+            username:'',
+            password:'',
+            code:'',
+            uuid: '',
+            suffix:false,
+            codeText:'',
+            //点击次数
+            clickNum: 0,
+            //下载地址
+            downUrl: '',
+            cordova:false
         }
     },
     created(){
-
+        //判断缓存里面是否存有当前的dlzh
+        if (JSON.parse(this.$bit.storage.getItem('dlzh'))) {
+            this.username = this.$bit.storage.getItem('dlzh')
+        }
+        if(window.cordova){
+            this.cordova=true
+        }
+        if (window.baseConfig.versionUrl) {
+            this.$http.get(window.baseConfig.versionUrl).then(res => {
+                this.downUrl = res.downUrl;
+                this.$loading.hide();
+            });
+        } else {
+            this.$loading.hide();
+        }
+        this.appAddPas();
     },
     computed:{
         dqCity() {
@@ -116,8 +166,152 @@ export default {
         //登录
         login(){
             if (this.$refs.form.validate()) {
-
+                if (this.isChongQing) {
+                    this.cqLogin()
+                } else {
+                    this.noCqLogin()
+                }
             }
+        },
+        //不是重庆登录
+        async noCqLogin(){
+            await loginApi({
+                account: this.username,
+                password: this.password
+            }).then(async res => {
+                //密码过期
+                let deviceNo = localStorage.getItem('deviceNo');
+                let deviceType = localStorage.getItem('deviceType');
+                await this.$bit.storage.clear();
+                await this.$bit.session.clear();
+                await this.$bit.storage.setItem('dlzh', this.username)
+                await this.$bit.storage.setItem('deviceNo', deviceNo);
+                await this.$bit.storage.setItem('deviceType', deviceType);
+                await this.$bit.storage.setItem('isLogin', true);
+                await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
+                let isLogin = Boolean(localStorage['isLogin']);
+                this.$store.commit('isLogin', isLogin);
+                this.$store.commit('isToken', JSON.parse(res).token);
+                //依据本地配置参数，跳转不同首页
+                //登陆之后 有目标路由就跳往目标路由
+                //获取用户信息
+                await this.$api.getGrInfo().then(async res => {
+                    //存到vuex
+                    res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                    await this.$store.commit('userInfo/set', res);
+                    if (this.$route.query._id) {
+                    this.userid = res.userid;
+                    this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+                    } else {
+                    this.$router.replace('/index');
+                    }
+                });
+            })
+            .catch(err => {
+                if (err == '密码已失效请修改您的密码') {
+                this.$router.push('/forgetPassworld')
+                }
+            });
+        },
+        //重庆登录
+        async cqLogin(){
+            this.$loading.show()
+            await ChongQingLogin({
+                account: this.username,
+                password: this.password,
+                code: this.code,
+                uuid: this.uuid
+            }).then(async res => {
+            //密码过期
+                if (JSON.parse(res).mes) {
+                    this.$confirm(JSON.parse(res).mes, [
+                        {
+                        text: '知道了',
+                        onPress: async () => {
+                            let deviceNo = localStorage.getItem('deviceNo');
+                            let deviceType = localStorage.getItem('deviceType');
+                            await this.$bit.storage.clear();
+                            await this.$bit.session.clear();
+                            await this.$bit.storage.setItem('dlzh', this.username)
+                            await this.$bit.storage.setItem('deviceNo', deviceNo);
+                            await this.$bit.storage.setItem('deviceType', deviceType);
+                            await this.$bit.storage.setItem('isLogin', true);
+                            await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
+                            let isLogin = Boolean(localStorage['isLogin']);
+                            this.$store.commit('isLogin', isLogin);
+                            this.$store.commit('isToken', JSON.parse(res).token);
+                            //依据本地配置参数，跳转不同首页
+                            //登陆之后 有目标路由就跳往目标路由
+                            //获取用户信息
+                            this.$loading.show()
+                            await this.$api.getGrInfo().then(async res => {
+                            //存到vuex
+                            res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                            await this.$store.commit('userInfo/set', res);
+                            this.$router.push('/user/resetpassword');
+                            });
+                        }
+                        }
+                    ]);
+                    } else if(JSON.parse(res).token.indexOf('失败')<0) {
+                        let deviceNo = localStorage.getItem('deviceNo');
+                        let deviceType = localStorage.getItem('deviceType');
+                        await this.$bit.storage.clear();
+                        await this.$bit.session.clear();
+                        await this.$bit.storage.setItem('deviceNo', deviceNo);
+                        await this.$bit.storage.setItem('deviceType', deviceType);
+                        await this.$bit.storage.setItem('isLogin', true);
+                        await this.$bit.storage.setItem('isToken', JSON.parse(res).token);
+                        let isLogin = Boolean(localStorage['isLogin']);
+                        this.$store.commit('isLogin', isLogin);
+                        this.$store.commit('isToken', JSON.parse(res).token);
+                        //依据本地配置参数，跳转不同首页
+                        //登陆之后 有目标路由就跳往目标路由
+                        //获取用户信息
+                        this.$loading.show()
+                        await this.$api.getGrInfo().then(async res => {
+                            //存到vuex
+                            res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                            await this.$store.commit('userInfo/set', res);
+                            if (this.$route.query._id) {
+                            this.userid = res.userid;
+                            this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+                            } else {
+                            this.$router.replace('/index');
+                            }
+                        });
+                }else{
+                    this.$message.error('登录失败,请检查您的验证码或密码是否正确!')
+                }
+            })
+        },
+        //发送验证码
+        sendCode(){
+            //倒计时
+            let num = 120;
+            this.codeText = num + "秒";
+            this.suffix=true
+            this.timer = setInterval(() => {
+            --num;
+            if (num > 0) {
+                let numStr = num > 9 ? num + "" : "0" + num;
+                this.codeText = numStr + "秒";
+            } else {
+                clearInterval(this.timer);
+                this.codeText = "";
+                this.suffix=false
+            }
+            }, 1000);
+            this.$http.post("/v1/user/sendVerificationCode", {
+                phone: this.username,
+                type: "wjmm"
+            }).then(res => {
+                this.uuid = res;
+            }).catch(err=>{
+                clearInterval(this.timer);
+                this.codeText = "";
+                this.suffix=false
+            });
         },
         //信息公示
         goPlatformService() {
@@ -130,6 +324,36 @@ export default {
         //忘记密码
         forgetPassworld() {
             this.$router.push('/forgetPassworld');
+        },
+        //只在app记住密码
+        async appAddPas() {
+            let Cordova = window.cordova;
+            if (Cordova) {
+                //只在自己的APP上进行记住密码
+                let isToken = this.$bit.storage.getItem('isToken');
+                if (isToken) {
+                await this.$api.getGrInfo().then(async res => {
+                    res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                    await this.$store.commit('userInfo/set', res);
+                    await this.$router.replace('/index');
+                    }).catch(err => {
+                        console.log(err);
+                    });
+                } else {
+                    await this.$bit.storage.clear();
+                    await this.$bit.session.clear();
+                }
+            }
+        },
+        //开启websocket
+        websocketFn() {
+            if (!this.isChongQing) {
+                this.clickNum++;
+                if (this.clickNum < 3) {
+                    return;
+                }
+                this.$router.replace('/websocket');
+            }
         },
     }
 }
@@ -177,14 +401,36 @@ export default {
             color: #3B94FF;
         }
     }
-    .forget_pas{
-        text-align: right;
-        font-family: PingFang SC-Regular, PingFang SC;
-        font-weight: 400;
-        color: #3B94FF;
-        letter-spacing: 2px;
-        font-size: 14px;
-        cursor: pointer;
+    .ad_pas{
+        display:flex;
+        .forget_pas{
+            width: 50%;
+            display:flex;
+            justify-content: flex-end;
+            span{
+                font-family: PingFang SC-Regular, PingFang SC;
+                font-weight: 400;
+                color: #3B94FF;
+                letter-spacing: 1px;
+                font-size: 14px;
+                cursor: pointer;
+                display:block;
+            }
+        }
+         .android_app{
+            width: 50%;
+            a{
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                font-family: PingFang SC-Regular, PingFang SC;
+                font-weight: 400;
+                color: #3B94FF;
+                letter-spacing: 1px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+        }
     }
     .footer_content{
         margin-top: 28px;
