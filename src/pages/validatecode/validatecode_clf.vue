@@ -235,7 +235,7 @@
 									<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
 								</div>
 							</template>
-							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData"></up-load>
+							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :data="modulesData" :confirm="confirmData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>

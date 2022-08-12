@@ -433,7 +433,7 @@
 
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length > 0">
-				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh"></up-load>
+				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData" :data="modulesData"></up-load>
 			</template>
 			<!-- 家庭详情 -->
             <template>
@@ -471,7 +471,7 @@
 					</div>
 				</div>
 			</template>
-			<!-- 串案提示 -->
+			
 			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdjgx && ywdy.hddy.hdjgx == '串案' && modulesData.hd.hdwzh != '首活动'">
 				<div class="modules-div" v-if="xsywbhData.ywbh">
 					<div class="btn-div">

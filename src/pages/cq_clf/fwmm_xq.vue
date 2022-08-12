@@ -57,7 +57,7 @@
 						<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
 					</div>
 				</template>
-                <up-load :ywbh="ywbh" :sfzupload='false' :data='modulesData'  :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
+                <up-load :ywbh="ywbh" :sfzupload='false' :data='modulesData' :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
             </div>
             <!-- //预览合同信息 -->
             <div v-show="status=='5'">

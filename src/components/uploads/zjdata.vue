@@ -469,7 +469,7 @@ export default {
     },
     zjlistData(nVal, oVal) {
       if (this.isgetList) {
-        if (this.ywxlxh == "18297") {
+        if (this.modulesData.hd.ywxlxh== "18297"||this.ywxlxh=="18297") {
           nVal.forEach((v) => {
             if (v.wjmc == "不动产权证") {
               v.wjmc = "不动产权证+申请表";
@@ -557,7 +557,6 @@ export default {
     //查看登记申请表-延安
     async seeDjSqb(){
         await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res=>{
-          console.log(512452,res)
           let id;
           if(res.hddy.llywmc.indexOf('存量房转移')!=-1){
             id=52187
@@ -566,7 +565,7 @@ export default {
           }else{
             id=52188
           }
-          await this.$bit.saveFn(this.modulesData,res.hddy, this.modulesData.ywxh , this.ywbh).then(async res1 => {
+          await this.$bit.saveFn(this.data,res.hddy, this.modulesData.ywxh , this.ywbh).then(async res1 => {
             var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
             var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             this.$router.push(allUrl) 
