@@ -2,7 +2,7 @@
     <div class="wrap">
         <v-container :fluid="$bit.deviceType == 'Mobile'?true:false">
             <div class="top_content">
-                <div @click="register"><v-icon dark color="#333333">mdi-arrow-left</v-icon></div>
+                <div class="ic_text"><v-icon dark color="#333333">mdi-arrow-left</v-icon></div>
                 <div><span class="dl_text">登录账号</span></div>
                 <div><span class="zc_text" @click="register">注册账号</span></div>
             </div>
@@ -14,7 +14,7 @@
                     一体化
                 </div>
             </div>
-            <v-form ref="form" lazy-validation v-model="valid">
+            <v-form ref="form" lazy-validation v-model="valid" :class="isChongQing?'cq_main_content':'nocq_main_content'">
                 <v-row>
                     <v-col cols="12">
                         <v-text-field
@@ -361,13 +361,18 @@ export default {
 <style lang="scss" scoped>
 .wrap{
     width:100%;
-    height:100%;
+    height:100vh;
+    overflow: hidden;
     background: linear-gradient(180deg, #AECEF9 0%, #FFFFFF 100%);
-    position: inherit;
     .top_content{
+        width: 100%;
+        height: 5vh;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        .ic_text{
+            opacity: 0;
+        }
         .dl_text{
             width: 80px;
             font-size: 20px;
@@ -387,10 +392,11 @@ export default {
         }
     }
     .aside_content{
+        width: 100%;
+        height:20vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-top: 47px;
         .img_logo{
             margin-right: 14px;
         }
@@ -401,7 +407,17 @@ export default {
             color: #3B94FF;
         }
     }
+    .cq_main_content{
+        width: 100%;
+        height: 30vh;
+    }
+    .nocq_main_content{
+        width: 100%;
+        height: 25vh;
+    }
     .ad_pas{
+        width: 100;
+        height: 5vh;
         display:flex;
         .forget_pas{
             width: 50%;
@@ -433,10 +449,12 @@ export default {
         }
     }
     .footer_content{
-        margin-top: 28px;
+        width: 100%;
+        height: 40vh;
         .btn_wrap{
             display: flex;
             justify-content: center;
+            height:8vh;
             .btn{
                 width: 100%;
                 max-width: 400px;
@@ -456,7 +474,8 @@ export default {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 50px;
+            margin-top: 8vh;
+            height:2vh;
             .slide{
                 width: 30%;
                 height: 1px;
@@ -471,7 +490,8 @@ export default {
             }
         }
         .message{
-            margin-top: 20px;
+            height: 4vh;
+            margin-top: 2vh;
             display: flex;
             justify-content: center;
             cursor: pointer;
@@ -480,10 +500,7 @@ export default {
             }
         }
         .city_wrap{
-            position: absolute;
-            bottom: 20px;
-            left: 0;
-            right: 0;
+            margin-top: 4vh;
             .city{
                 display: flex;
                 justify-content: center;
