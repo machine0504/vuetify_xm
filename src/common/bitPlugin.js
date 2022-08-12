@@ -501,34 +501,6 @@ const pluginsFn = (versionType) => {
 				}
 			});
 		};
-		// plugins.bitKyc = async (kycObj) => {
-		// 	return new Promise(async (resolve, reject) => {
-		// 		if (window.bridge) {
-		// 			let data = Object.assign(js_sdk_lyg_config, {
-		// 				data: {
-		// 					actualName: kycObj.grqch,
-		// 					cardId: kycObj.zjhm
-		// 				}
-		// 			});
-		// 			window.bridge.call('BusinessApi.doSocialLiving', data, (response) => {
-		// 				let res = JSON.parse(response);
-		// 				if (res.code == '0000') {
-		// 					if (res.data.resultStatus == "9000") {
-		// 						res.msg = '活体核验成功';
-		// 						resolve(res)
-		// 					} else {
-		// 						res.msg = '活体核验失败';
-		// 						reject(res)
-		// 					}
-		// 				} else {
-		// 					reject(`${res.msg}`);
-		// 				}
-		// 			});
-		// 		} else {
-		// 			reject('dsbridge 不存在')
-		// 		}
-		// 	});
-		// };
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise(async (resolve, reject) => {
@@ -732,11 +704,10 @@ const pluginsFn = (versionType) => {
 					sc.qrCode(function (res) {
 						if (res.code === 0) {
 							// 成功
-							//   console.log(res.data.scanString);
 							resolve({ text: res.data.scanString, result: res.data.scanString });
 						} else {
 							// 失败
-							// reject(`${res.data}`);
+							reject('二维码解析失败,请扫码重试');
 						}
 					});
 				} else {
@@ -969,78 +940,10 @@ const pluginsFn = (versionType) => {
 							alert('android')
 							javascript: android.LiveFaceNumber(obj)
 						}
-						//重庆人脸识别组件
-						// Vue.prototype.$cqface(kycObj).then(res => {
-						// 	//人脸识别通过
-						// 	if (res.rncResult == 2) {
-						// 		let resobj = {
-						// 			msg: '活体核验成功'
-						// 		}
-						// 		//9.18 人脸识别通过不通过调接口存取状态 张永胜
-						// 		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-						// 			ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-						// 			grqch: kycObj.grqch,
-						// 			zjhm: kycObj.zjhm,
-						// 			rzbd: 1,//1是通过 0是不通过
-						// 			cwyy: res.description
-						// 		}).then(res => {
-						// 			resolve(resobj)
-						// 		})
-						// 	} else {
-						// 		let resobj = {
-						// 			msg: res.description
-						// 		}
-						// 		//9.18 人脸识别通过不通过调接口存取状态 张永胜
-						// 		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-						// 			ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-						// 			grqch: kycObj.grqch,
-						// 			zjhm: kycObj.zjhm,
-						// 			rzbd: 0,//1是通过 0是不通过
-						// 			cwyy: res.description
-						// 		}).then(res => {
-						// 			reject(resobj)
-						// 		})
-						// 	}
-						// }).catch(err => {
-						// 	alert(err)
-						// })
 					})
 				}
 			}
 		}
-		// plugins.bitKyc = async (kycObj) => {
-		// 	return new Promise((resolve, reject) => {
-		// 		//测试环境调用
-		// 		fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
-		// 			method: "POST",
-		// 			headers: {
-		// 			"Content-Type": "application/x-www-form-urlencoded",
-		// 			Authorization: "Basic Yml0LXNlcnZlcjoxMjM0NTY=",
-		// 			},
-		// 			body: "grant_type=aos_client_credentials",
-		// 		}).then((res) => {
-		// 			return res.json();
-		// 			})
-		// 			.then((res) => {
-		// 			// var domain='https://openstandard.isigning.cn/authentication/#/personal/face' //电脑端
-		// 			var domain='https://openstandard.isigning.cn/authentication/app/#/personal/face' //移动端
-		// 			// 推荐使用 URLSearchParams 来构建url参数，这样的参数自动被 encodeURIComponent
-		// 			var params = new URLSearchParams()
-		// 			var url=window.location.href
-		// 			var isToken=localStorage.getItem('isToken')?localStorage.getItem('isToken'):''
-		// 			url=url.replace(/#/,'oo').replace(/&/g,'pp')//特殊字符处理
-		// 			params.append('token', res.data.access_token)
-		// 			params.append('callback', window.location.origin+window.location.pathname+'#/qc_face')
-		// 			params.append('extra', JSON.stringify({key:{
-		// 				url:url,
-		// 				isToken:isToken
-		// 			}}))
-		// 			params.append('basic', JSON.stringify({realName: kycObj.grqch,idCardNo:kycObj.zjhm}))
-		// 			// window.location.href = `${domain}?${params.toString()}`
-		// 			Vue.prototype.$cqface_mobile(`${domain}?${params.toString()}`)
-		// 		});
-		// 	})
-		// };
 	}
 	//邢台市 便利邢
 	if(versionType.indexOf('邢台') != -1){
@@ -1087,11 +990,6 @@ const pluginsFn = (versionType) => {
 					}
 					resolve(url)
 				})
-				// Vue.prototype.$bridge.callhandler("getCopyToClipboard",{text:'邢台云TT'})
-				// let url = {
-				// 	result: 'http://yth.bit-service.com:30760/download/html/index.html?scheme_param=bitscan/user/joinunit?dwid=123461217&dwqch=邢台测试资规'
-				// }
-				// resolve(url)
 			})
 		};
 		//上传图片(由于不支持相册多选 暂用H5上传)
