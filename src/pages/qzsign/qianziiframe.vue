@@ -1,7 +1,8 @@
 <template>
     <div class='iframe' v-if='!isLoad'>
+		
 		<!-- //重庆和邢台只有一个文件的时候可以直接开始签字 -->
-        <iframe width="100%" id='testiframe' :class="{chongqingcss:isChongQing}" class='ifrmaecss' :src='this.href'  v-if='(isChongQing||isXingTai)&&!showTab'>
+        <iframe width="100%" :src='this.href' height="100%" v-if='(isChongQing||isXingTai)&&!showTab'>
         </iframe>
 
         <div  v-if='!isChongQing&&!isXingTai&&!showTab' class="result-area" ref="resultRef">
@@ -170,8 +171,6 @@ export default {
         }
 		
 		this.init()
-
-		
     },
     methods:{
 		huitui(){
@@ -223,8 +222,6 @@ export default {
 				}else{
                     this.isLoad = false
 				}
-              
-				
 				this.$loading.hide()
 		},
         qianzi(src){
@@ -237,7 +234,6 @@ export default {
 			document.execCommand("Copy"); // 执行浏览器复制命令
 			this.$message.success("链接复制成功!");
 		},
-		
 		async submitFn(e){
 			if(e.data&&e.data.name=="onSubmitSuccess"){
 				if(this.ywData.hd.sjywmc=='房源委托'){
@@ -385,8 +381,6 @@ export default {
 			}else{
 				this.isLoad = false
 			}
-			const iframe = document.getElementById('testiframe')
-			console.log(iframe)
 		},
 		//自动盖章方法
 		qianzhang(ywbh){
@@ -514,12 +508,6 @@ export default {
     width: 30px;
     height: 30px;
     cursor: pointer;
-}
-.ifrmaecss{
-	height: 100%;
-}
-.chongqingcss{
-	height: calc(100% - 40px);
 }
 
 </style>
