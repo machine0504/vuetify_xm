@@ -140,14 +140,14 @@ const showWX = ()=>{
 //资金监管
 const showZJJG = (hddy)=>{
 	if(window.baseConfig.versionType.indexOf('延安')!=-1){
-		if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.llywmc.indexOf('存量房抵押')==-1&&hddy.sjywmc.indexOf('存量房买卖')==-1){
+		if(hddy.sjywmc.indexOf('存量房')!=-1&&hddy.sjywmc.indexOf('存量房抵押')==-1&&hddy.sjywmc.indexOf('存量房买卖合同注销')==-1&&hddy.sjywmc.indexOf('存量房买卖')==-1){
 			return true;
 		}else{
 			return false;
 		}
 	}else{
-		if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
-			if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.llywmc.indexOf('存量房抵押')==-1&&hddy.sjywmc.indexOf('存量房买卖合同注销')==-1){
+		if(containVersionTypeFn(ZJJG_LIST,ZJJG_LIST_NO)){
+			if(hddy.sjywmc.indexOf('存量房')!=-1&&hddy.sjywmc.indexOf('存量房抵押')==-1&&hddy.sjywmc.indexOf('存量房买卖合同注销')==-1){
 				return true;
 			}else{
 				return false;

@@ -327,12 +327,12 @@
                 }
 
                 //校验业务是否进行过买卖业务
-                let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
-                if(!cf.isPass){
-                    this.$loading.hide()
-                    this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${cf.mesg}`)
-                    return false
-                }
+                // let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
+                // if(!cf.isPass){
+                //     this.$loading.hide()
+                //     this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${cf.mesg}`)
+                //     return false
+                // }
                
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
