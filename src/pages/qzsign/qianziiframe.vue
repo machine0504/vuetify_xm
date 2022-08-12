@@ -1,6 +1,10 @@
 <template>
     <div class='iframe' v-if='!isLoad'>
-		
+		<div class="silde-tools" @click='huitui'>
+			<span class="tool" title="回到顶部" >
+				<v-icon>mdi-arrow-left</v-icon>
+			</span>
+		</div>
 		<!-- //重庆和邢台只有一个文件的时候可以直接开始签字 -->
         <iframe width="100%" :src='this.href' height="100%" v-if='(isChongQing||isXingTai)&&!showTab'>
         </iframe>
@@ -174,7 +178,21 @@ export default {
     },
     methods:{
 		huitui(){
-			this.$router.replace('/index')
+			this.$confirm('确认回到首页?',[
+				{
+					text:'取消',
+					onPress:async ()=>{
+						
+					}
+				},
+				{
+					text:'确定',
+					onPress:async ()=>{
+						this.$router.replace('/index')
+					}
+				}
+			])
+			
 		},
 		async init(){
 			
@@ -509,5 +527,36 @@ export default {
     height: 30px;
     cursor: pointer;
 }
-
+.silde-tools {
+  position: fixed;
+  right: 0;
+  bottom: 140px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.silde-tools .tool {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #4c9ed9;
+  color: #fff;
+  width: 35px;
+  height: 40px;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0.5;
+  position: relative;
+  cursor: pointer;
+  margin-top: 1px;
+}
+.silde-tools .tool:hover {
+  background-color: #1976d2;
+}
+.silde-tools .tool > i {
+  color: #fff;
+  font-size: 22px;
+}
 </style>
