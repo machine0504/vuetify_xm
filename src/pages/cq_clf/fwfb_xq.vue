@@ -147,6 +147,15 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
+        
+        if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+            this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+            if(!(this.acceptObj&&this.acceptObj.yjnr)){
+                await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:0})
+                this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
+            }
+        }
+        
         this.getYcInfo()
         //获取回显信息
         if(this.needscan){
@@ -190,6 +199,9 @@ export default {
             showHouse:false,
             //电子签章签字的判断
             needscan:this.$bit.isScanBegin(),
+
+            sfdlr:false,
+            acceptObj:{},
         }
     },
     methods:{
@@ -222,6 +234,7 @@ export default {
                     })
                     this.saveObj.zjr.forEach(item=>{
                         if(item.grlb=='法定代理人'){
+                            this.sfdlr = true
                             if(this.saveObj.hd&&this.saveObj.hd.agentInfo){
                                 for(let key in this.saveObj.hd.agentInfo){
                                     if(this.saveObj.hd.agentInfo[key]==item.zjhm){
@@ -261,6 +274,27 @@ export default {
                                     }
                                 })
                             }
+                            if(this.sfdlr){
+                                if(this.acceptObj.yjnr=='0'){
+                                    this.btnType.btns = [
+                                        {
+                                            color: '#1976d2',
+                                            str: `同意,线下签`,
+                                            fn:()=>{
+                                                this.$loading.show()
+                                                this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'2'}).then(res=>{
+                                                    this.acceptObj = res
+                                                    this.btnTypeFn()
+                                                })
+                                            }
+                                        }
+                                    ]
+                                }
+                                if(this.acceptObj.yjnr=='1'){
+                                    this.btnType.btns = [{color: '#1976d2',str: `等待经纪企业上传附件并提交`,fn:()=>{}}]
+                                }
+                                
+                            }
                         }else if(this.grInfo.dqdwlb=='经纪企业'){
                             this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#1976d2',fn:async()=>{
                                 let shareConfig={
@@ -273,6 +307,28 @@ export default {
                                 }
                                 this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                             }})
+
+
+                            if(this.sfdlr){
+                                if(this.acceptObj.yjnr=='0'){
+                                    this.btnType.btns = [
+                                        {color: '#1976d2',str: `等待卖方同意线下签写`,fn:()=>{}}
+                                    ]
+                                }
+                                if(this.acceptObj.yjnr=='1'){
+                                    this.btnType.btns = [
+                                        {
+                                            color: '#1976d2',
+                                            str: `提交`,
+                                            fn:()=>{
+                                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+
+                                                })
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
                         }
                     }else{
                         if(this.grInfo.dqdwlb=='有房家庭'){
