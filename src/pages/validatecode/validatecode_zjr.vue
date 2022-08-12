@@ -217,7 +217,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="modulesData.hd.ywxlxh" :confirm="confirmData"></up-load>
+							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :data="modulesData" :confirm="confirmData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>

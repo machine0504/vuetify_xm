@@ -964,14 +964,10 @@ const pluginsFn = (versionType) => {
 						//ios终端 
 						if (isiOS) {
 							alert('ios')
-							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj).then(res=>{
-								alert(res)
-							})
+							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj)
 						} else {
 							alert('android')
-							javascript: android.LiveFaceNumber(obj).then(res=>{
-								alert(res)
-							})
+							javascript: android.LiveFaceNumber(obj)
 						}
 						//重庆人脸识别组件
 						// Vue.prototype.$cqface(kycObj).then(res => {

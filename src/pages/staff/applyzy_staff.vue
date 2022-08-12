@@ -252,9 +252,8 @@
 								:ref="`tab_zjlb_0`"
 								:ywbh="ywbh"
 								:zjlbData="zjlbData"
-								:ywxlxh="modulesData.hd.ywxlxh"
-								:uploadAble="ywdy.hddy.hdwzh == '首活动'"
 								:data="modulesData"
+								:uploadAble="ywdy.hddy.hdwzh == '首活动'"
 							></up-load>
 						</v-tab-item>
 					</template>

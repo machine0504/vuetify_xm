@@ -275,7 +275,6 @@
 								:ref="`tab_zjlb_0`"
 								:ywbh="ywbh"
 								:zjlbData="zjlbData"
-								:ywxlxh="modulesData.hd.ywxlxh"
 								:uploadAble="ywdy.hddy.hdwzh == '首活动'"
 								:data="modulesData"
 							></up-load>
