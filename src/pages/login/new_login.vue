@@ -200,10 +200,10 @@ export default {
                     res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
                     await this.$store.commit('userInfo/set', res);
                     if (this.$route.query._id) {
-                    this.userid = res.userid;
-                    this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+                        this.userid = res.userid;
+                        this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
                     } else {
-                    this.$router.replace('/index');
+                        this.$router.replace('/index');
                     }
                 });
             })
@@ -274,10 +274,10 @@ export default {
                             res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
                             await this.$store.commit('userInfo/set', res);
                             if (this.$route.query._id) {
-                            this.userid = res.userid;
-                            this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+                                this.userid = res.userid;
+                                this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
                             } else {
-                            this.$router.replace('/index');
+                                this.$router.replace('/index');
                             }
                         });
                 }else{
