@@ -121,7 +121,7 @@
                     <img :src='shareUrl'>
                 </div>
             </div>
-            
+            <up-load v-if="sfdlr&&ywdy.hddy.sjywmc.indexOf('注销')>=0" :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'" :xczupload ='false'  :sfzupload='false' :zjlbData="fileList"></up-load>
         </div>
         <btn ref="btn" :btnType="btnType"></btn>
         <house_dialog  :dialog='showHouse'  :data='saveObj.jd_f.zhlist[0].hlist[0]' @cancel='showHouse=false' ></house_dialog>
@@ -134,11 +134,12 @@ import btn from '@/components/modules/btn';
 import house_dialog from './components/house_dialog.vue'
 import { saveInfoFn } from './commonFn.js';
 import cq_qianzimixin from './cq_qianzimixin.js'
+import upLoad from '@/components/uploads/zjdata';
 export default {
     name:'fywt_sq',
     mixins: [cq_qianzimixin],
     components:{
-        btn,house_dialog
+        btn,house_dialog,upLoad
     },
     async mounted(){
         
@@ -147,13 +148,15 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
-        
+       
         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+            this.getFileList()
             this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
             if(!(this.acceptObj&&this.acceptObj.yjnr)){
                 await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:0})
                 this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
             }
+            
         }
         
         this.getYcInfo()
@@ -199,12 +202,25 @@ export default {
             showHouse:false,
             //电子签章签字的判断
             needscan:this.$bit.isScanBegin(),
-
+            //是否为代理人模式
             sfdlr:false,
+             //是否人脸认证失败
+            rlrz:true,
+
             acceptObj:{},
+
+            fileList:[]
         }
     },
     methods:{
+        //获取附件
+        getFileList(){
+            this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
+                this.fileList = res.total.filter(file=>{
+                    return file.wjmc!='电子签名'
+                })
+            })
+        },
         //获取业务定义数组
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
@@ -244,6 +260,13 @@ export default {
                             }
                         }
                     })
+                    if(this.saveObj.hd.faceStatus){
+                        for(let key in this.saveObj.hd.faceStatus){
+                            if(!this.saveObj.hd.faceStatus[key]){
+                                this.rlrz = false
+                            }
+                        }
+                    }
                     reslove()
                 })
             })
@@ -274,6 +297,34 @@ export default {
                                     }
                                 })
                             }
+                            if(!this.rlrz){
+                                if(this.acceptObj.yjnr=='0'){
+                                    this.btnType.btns = [
+                                        {
+                                            str: '前往电子签字',
+                                            color: '#1976d2',
+                                            fn: async () =>{
+                                                this.$loading.show()
+                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                                            }
+                                        },
+                                        {
+                                            color: '#1976d2',
+                                            str: `同意,线下签`,
+                                            fn:()=>{
+                                                this.$loading.show()
+                                                this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'1'}).then(res=>{
+                                                    this.acceptObj = res
+                                                    this.btnTypeFn()
+                                                })
+                                            }
+                                        }
+                                    ]
+                                }
+                                if(this.acceptObj.yjnr=='1'){
+                                    this.btnType.btns = [{color: '#1976d2',str: `等待经纪企业上传附件并提交`,fn:()=>{}}]
+                                }
+                            }
                             if(this.sfdlr){
                                 if(this.acceptObj.yjnr=='0'){
                                     this.btnType.btns = [
@@ -282,7 +333,7 @@ export default {
                                             str: `同意,线下签`,
                                             fn:()=>{
                                                 this.$loading.show()
-                                                this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'2'}).then(res=>{
+                                                this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'1'}).then(res=>{
                                                     this.acceptObj = res
                                                     this.btnTypeFn()
                                                 })
@@ -307,9 +358,7 @@ export default {
                                 }
                                 this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                             }})
-
-
-                            if(this.sfdlr){
+                            if(this.sfdlr||!this.rlrz){
                                 if(this.acceptObj.yjnr=='0'){
                                     this.btnType.btns = [
                                         {color: '#1976d2',str: `等待卖方同意线下签写`,fn:()=>{}}
@@ -321,8 +370,20 @@ export default {
                                             color: '#1976d2',
                                             str: `提交`,
                                             fn:()=>{
+                                                let validate = true
+                                                this.fileList.forEach(item=>{
+                                                    if(item.wjmc!='电子签名'&&item.uploadList.length<1){
+                                                        validate = false
+                                                    }
+                                                })
+                                                if(!validate){
+                                                    this.$message.error('请先上传附件')
+                                                    return false
+                                                }
+                                                this.$loading.show()
                                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-
+                                                    this.$message.success('提交业务成功')
+                                                    this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
                                                 })
                                             }
                                         }
