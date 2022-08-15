@@ -206,10 +206,12 @@ export default {
 		},
 		
         async qianzhang(item){
+			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 ){
+                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh})
+			}
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
 			//获取电子签章状态
 			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
-			  
 				if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 					//如果签章状态是完成，就调取签章文件下载接口，签章文件电子调取企业key接口
 					if(qianzhang.signData.isFinish){
