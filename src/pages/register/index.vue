@@ -10,7 +10,7 @@
 </template>
 <script>
 /*eslint-disable*/
-import Unit from "./components/new_register";
+import Unit from "./components/unit";
 export default {
   data() {
     return {

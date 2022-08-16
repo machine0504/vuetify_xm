@@ -839,7 +839,7 @@ export default {
 														console.log(2042,this.modulesData)
 														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
 															this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																// await this.$loading.hide();
+																await this.$loading.hide();
 																this.qianZiScan=true
 																this.signType=0
 																this.grType={sfyd,qllb,grlb}
