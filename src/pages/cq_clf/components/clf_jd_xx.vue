@@ -53,6 +53,7 @@
 														:label="'姓名'"  
 														v-model="gr.grqch"
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
+														@input='changegrqch(gr,index)'
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -273,7 +274,6 @@ export default {
 				this.jd_length = this.jd_length + 1
 			}
 		})
-		console.log(this.jd_length)
 		this.gyqkfn()
 	},
 	async mounted() {
@@ -310,6 +310,13 @@ export default {
 			let lxdh = gr.lxdh.replace(/\D/g,'')
 			this.$nextTick(()=>{
 				gr.lxdh = lxdh
+			})
+		},
+		//监听输入的姓名 去除两端空格
+		changegrqch(gr){
+			let grqch = gr.grqch.replace(/(^\s*)|(\s*$)/g, "")
+			this.$nextTick(()=>{
+				gr.grqch = grqch
 			})
 		},
 		validate() {
@@ -366,7 +373,6 @@ export default {
                 await this.$message.warning('至少需要一个权利人!');
             }	
 		},
-		
 	    selectchange(e){
 			console.log(e)
 			if(e=='按份共有'||e=='共同共有'){
@@ -409,12 +415,6 @@ export default {
 			}
 			
 		},
-
-		
-	
-		
-		
-
 	}
 };
 </script>

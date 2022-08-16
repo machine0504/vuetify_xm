@@ -52,4 +52,10 @@ export default [
 		name: 'third-login-xt-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-xt-mobile')
 	},
+	//重庆渝快办app单点登录
+	{
+		path: '/third-login-ykb-mobile',
+		name: 'third-login-ykb-mobile',
+		component: () => import('@/pages/thirdLogin/third-login-ykb-mobile')
+	},
 ]

@@ -519,6 +519,10 @@ export default {
           //   dickey: 'huishang',
           //   dicvalue: '徽商银行'
           // }
+          {
+            dickey:'yikaqing',
+            dicvalue:'一卡(码)清缴'
+          }
         ];
         this.zfyhTlData = zfyhTlData;
       }
