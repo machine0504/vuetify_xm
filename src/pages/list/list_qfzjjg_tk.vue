@@ -122,7 +122,7 @@
                     this.pageInfo.pageFrom =  this.pageInfo.pageFrom + 1
                     let zt = 0
                     let url='/bms/search/pageQueryQfmmzx'
-					this.$http.post(url,{...this.pageInfo,queryMap:{zt:1,llywmc:'商品期房转移：网签资管备案|收款|预告登记注销'}}).then(res=>{
+					this.$http.post(url,{dwqch:this.grInfo.dwinfo.dwqch,...this.pageInfo,queryMap:{zt:1,llywmc:'商品期房转移：网签资管备案|收款|预告登记注销'}}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -141,7 +141,7 @@
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/bms/search/pageQueryQfmmzx',{... this.pageInfo,queryMap:{zt:1,llywmc:'商品期房转移：网签资管备案|收款|预告登记注销'}}).then(res=>{
+                this.$http.post('/bms/search/pageQueryQfmmzx',{dwqch:this.grInfo.dwinfo.dwqch,...this.pageInfo,queryMap:{zt:1,llywmc:'商品期房转移：网签资管备案|收款|预告登记注销'}}).then(res=>{
                     this.listData = res.rows
                 })
 			},
