@@ -31,7 +31,10 @@
                             align-items: center;
                             border-radius: 10px;
                           ">
-                            <div>
+                            <div style="position:relative">
+                              <div class='countbox' v-if="count[item1.ywxh]!=''&&count[item1.ywxh]!=undefined&&count[item1.ywxh]!=null">
+                                {{count[item1.ywxh]}}
+                              </div>
                               <v-img v-if="item1.src" width="40" height="40" :src="item1.src" lazy-src="../../assets/loading.gif" style="margin-left:15px"></v-img>
                             </div>
                             <span class="icon-text" style="display: block">{{
@@ -138,6 +141,8 @@ export default {
       panel: 0,
       allData: [],
       topBannerImg: require('../../assets/cq/home_pc.svg'),
+
+      count:{},
     }
   },
   async mounted() {
@@ -239,6 +244,13 @@ export default {
             e.dwinfo.dwlb === '资规局'
           ) {
             this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
+            let ywxharr = []
+            this.typeArray.forEach(item=>{
+              ywxharr.push(item.ywxh+"")
+            })
+            this.$http.post('/bms/search/queryYwCount',{hddyxh:ywxharr}).then(res=>{
+              this.count = res
+            })
             console.log(this.typeArray, 3333)
           } else if (
             e.dwinfo.dwlb === '开发企业' ||
@@ -412,5 +424,19 @@ export default {
 }
 .cont_col {
   cursor: pointer;
+}
+.countbox{
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: -10px;
+  top:-5px;
+  z-index:20;
+  background: #FF0000;
+  color:#FFFFFF;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
 }
 </style>

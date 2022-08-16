@@ -4,7 +4,7 @@ import Vue from 'vue'
 var company_arr = []
 //2.个人
 var gr_arr = []
-//3.经纪机构
+//3.经纪机构h
 var zj_arr = []
 //4.住建
 var zhuj_arr = []
@@ -256,6 +256,7 @@ function menuRouter3(res, typeArray, shzt) {
     res.forEach((item, i) => {
             for (let sunItem of item.children) {
                 typeArray.push({
+                    ywxh:sunItem.ywdyxh?sunItem.ywdyxh:'无',
                     //资规展示
                     name: grInfo.dwinfo.dwlb.indexOf('资规') != -1&&sunItem.hdmc=='申请'?staffEdit(sunItem.sjywmc):sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
                     // name: sunItem.sjywmc + '-' + sunItem.hdmc, //业务名称进行处理
