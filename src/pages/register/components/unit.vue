@@ -206,7 +206,6 @@ export default {
       model: null,
       dwxh: 0,
       search: null,
-      timer: "",
       smrz_uuid:"",
       smrz_auth:"",
       //宝鸡 重庆 延安 不需要注册微信号

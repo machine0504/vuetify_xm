@@ -57,15 +57,29 @@ export default [
             
         ]
 	},
+    //忘记密码
+    // {
+    //     path: '/forgetPassworld',
+    //     name: 'forgetPassworld',
+    //     component: () => import('../pages/login/forgetPassworld')
+    // }, 
     {
         path: '/forgetPassworld',
         name: 'forgetPassworld',
-        component: () => import('../pages/login/forgetPassworld')
-    }, {
+        component: () => import('../pages/login/new_fpas')
+    }, 
+    //验证码登录
+    // {
+    //     path: '/checking',
+    //     name: 'checking',
+    //     component: () => import('../pages/login/checking')
+    // },
+    {
         path: '/checking',
         name: 'checking',
-        component: () => import('../pages/login/checking')
-    }, {
+        component: () => import('../pages/login/new_yzm')
+    },
+    {
         path: '/finger',
         name: 'finger',
         component: () => import('../pages/login/finger')
