@@ -461,7 +461,7 @@
 				this.$loading.show()
                 //变更之前对业务进行校验 不能同时存在几个业务编号
                 let biangeng = await this.$http.get('/validate/validate/repeat/fund/supervision?ywbh='+item.ywbh)
-                 if(!biangeng.isPass){
+                 if(!biangeng.data.isPass){
                     this.$loading.hide()
                     this.$message.error(validate.mesg)
                     return false
@@ -475,10 +475,10 @@
                 }
 
                 let data =  await this.$api.queryDetailData({ ywbh: item.ywbh })
-                let obj = { ywbh:item.ywbh,
+                let obj = { ywbh:data.glywbh,
                             validateSeller:{
-                                grqch:data.yd_gr[0].grqch,
-                                zjhm:data.yd_gr[0].zjhm,
+                                grqch:data.yd_gr[0].grxx[0].grqch,
+                                zjhm:data.yd_gr[0].grxx[0].zjhm,
                                 hdjdydm:data.yd_f.zhlist[0].hlist[0].hdjdydm},
                             validateBuyer:null}
                 let mfmx = await this.$http.post('/validate/validate/house/change',obj)
