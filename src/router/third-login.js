@@ -58,4 +58,10 @@ export default [
 		name: 'third-login-ykb-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-ykb-mobile')
 	},
+	//陕西延安单点登录
+	{
+		path: '/third-login-yanan-mobile',
+		name: 'third-login-yanan-mobile',
+		component: () => import('@/pages/thirdLogin/third-login-yanan-mobile')
+	},
 ]
