@@ -629,6 +629,7 @@ export default {
 													//pc下签字
 													if(this.$bit.deviceType=='PC'){
 														this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+															this.$loading.hide();
 															this.qianZiScan=true
 															this.signType=0
 															this.grType={sfyd,qllb,grlb}
@@ -740,6 +741,7 @@ export default {
 														//pc下签字
 														if(this.$bit.deviceType=='PC'){
 															this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																this.$loading.hide();
 																this.qianZiScan=true
 																this.signType=0
 																this.grType={sfyd,qllb,grlb}

@@ -174,7 +174,7 @@ export default {
             // }
             {
                 dickey:'yikaqing',
-                dicvalue:'一卡清'
+                dicvalue:'一卡(码)清缴'
             }
         ],
         realMoney:null,

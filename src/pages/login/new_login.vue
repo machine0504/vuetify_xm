@@ -133,7 +133,8 @@ export default {
             clickNum: 0,
             //下载地址
             downUrl: '',
-            cordova:false
+            cordova:false,
+            timer:null
         }
     },
     created(){
