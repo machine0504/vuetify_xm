@@ -90,8 +90,9 @@
                     <div class="qtlogin">其它登录方式</div>
                     <div class="slide"></div>
                 </div>
-                <div class="message" @click="yanzhen">
-                    <img src="../../assets/cq/new_login/短信.svg" alt="">
+                <div class="message" >
+                    <img src="../../assets/cq/new_login/短信.svg" alt="" @click="yanzhen">
+                    <img src="../../assets/cq/new_login/手机.svg" alt="陕西政务服务网" @click="toYananThirdLogin" style="margin-left:20px;">
                 </div>
                 <template v-if="dqCity">
                     <div class="city_wrap">
@@ -321,6 +322,10 @@ export default {
         //验证码登录
          yanzhen() {
             this.$router.push('checking');
+        },
+        //延安第三方登录
+        toYananThirdLogin(){
+            this.$router.push('/third-login-yanan-mobile');
         },
         //忘记密码
         forgetPassworld() {
