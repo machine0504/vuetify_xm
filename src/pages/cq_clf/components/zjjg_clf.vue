@@ -255,7 +255,7 @@
 					</v-card>
 				</div>
 			</template>
-			<template v-if="!zjjgxz && versionType.indexOf('连云港')!=-1">
+			<template v-if="!zjjgxz && (versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1 )">
 				<div class="modules-content">
 					<template v-if="htlj.indexOf('editContractCol') != -1">
 						<htcol :isComponent="true" :urlStr="htlj" ref="htwh"></htcol>
