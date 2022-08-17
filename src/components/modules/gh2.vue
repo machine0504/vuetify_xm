@@ -542,8 +542,8 @@ export default {
         "lzh": this.currentItem.accountNo,
         "lzhye": this.currentItem.ye,
         "sfzjlb": this.typeCN[this.currentItem.type],
-        'systemCode': this.$data[this.currentItem.type].companyList ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex-1].systemCode : '',
-        'systemName': this.$data[this.currentItem.type].companyList ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex-1].systemName : ''
+        'systemCode': this.$data[this.currentItem.type].companyList.length>0 ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex-1].systemCode : '',
+        'systemName': this.$data[this.currentItem.type].companyList.length>0 ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex-1].systemName : ''
       }).then(res => {
         this.currentItem.sfyx = '1'
         this.currentItem = {}
