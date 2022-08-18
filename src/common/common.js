@@ -486,19 +486,18 @@ const housesGroupFn = ( data,hddy ) => {
 		allCount++;
 		if ( data[ i ].syq=='true' ) {
 			syqCount++;
-			if ( data[ i ].dyq=='false' ) {
-				dyqCount++;
-			}
-			if ( data[ i ].yyq=='false' ) {
-				yyqCount++;
-			}
-			if ( data[ i ].xzq=='false' ) {
-				xzqCount++;
-			}
 		}else{
 			wqlCount++;
 		}
-		
+		if ( data[ i ].dyq=='false' ) {
+			dyqCount++;
+		}
+		if ( data[ i ].yyq=='false' ) {
+			yyqCount++;
+		}
+		if ( data[ i ].xzq=='false' ) {
+			xzqCount++;
+		}
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );

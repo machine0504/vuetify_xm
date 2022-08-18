@@ -93,9 +93,9 @@
 							 <template v-for="(h,index) in item.h">
 								 <td  style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="(h.zhzhc&&h.qsc&&(h.zhzhc - h.qsc>=0))?(h.zhzhc - h.qsc +1):1">
 									 <span class="fh-span" :class="{'syq':h.syq=='true','wql':h.syq!='true','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
-										 <span class="dyq" v-if="h.syq=='true'&&h.dyq=='false'"></span>
-										 <span class="yyq" v-if="h.syq=='true'&&h.yyq=='false'"></span>
-										 <span class="xzq" v-if="h.syq=='true'&&h.xzq=='false'"></span>
+										 <span class="dyq" v-if="h.dyq=='false'"></span>
+										 <span class="yyq" v-if="h.yyq=='false'"></span>
+										 <span class="xzq" v-if="h.xzq=='false'"></span>
 										 <span class="fh">{{h.fh}}</span>
 										 <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
 											 <span class="zd-zd">
