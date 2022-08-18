@@ -202,27 +202,11 @@ export default {
 			/* if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 && item.llywmc.indexOf("新建") != -1){
 				await updateContractContentTb(item.ywbh);
 			} */
-			
-			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 ){
-				this.$loading.hide();
-				this.$confirm(`生成新的签署任务将删除已有的电子签名签章数据,是否生成新的签署任务？`, [
-				    { text: '取消' },
-					{
-					text: '确定',
-					onPress: async () => {
-						 setTimeout(this.qianzhang(item),5000);
-					}
-					}
-				]);
-			}else{
-                setTimeout(this.qianzhang(item),5000);
-			}
+            setTimeout(this.qianzhang(item),5000);
 		},
 		
         async qianzhang(item){
-			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 ){
-                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh})
-			}
+			
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
 			//获取电子签章状态
 			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
