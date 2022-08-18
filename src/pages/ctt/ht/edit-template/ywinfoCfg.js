@@ -433,7 +433,7 @@ let htcolItems_cqclf=[
     {name:'定金大写',id:'htcol#djdx'},
     /* {name:'定金付款时间',id:'htcol#djfksj'}, */
     {name:'付款方式',id:'htcol#fkfs'},
-	{name:'一次性付款时间或条件',id:'htcol#ycxfksjtj'},
+	{name:'一次性付款时间或条件',id:'htcol#ycxsjtj'},
     /* {name:'一次性付款金额',id:'htcol#ycxfkje'},
     {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'}, */
 	{name:'乙方付款时间',id:'htcol#yffksj'},
@@ -1762,7 +1762,7 @@ let translateBaseData = (data,htlx) => {
         }else if(htcolResult.fkfs=="分期付款"){
             htcolResult.fkfs="2"
         }else if(htcolResult.fkfs=="贷款方式付款"){
-            htcolResult.fkfs="3"
+            htcolResult.fkfs="2"
         }
         if(htcolResult.ycxfkje!=""){
             htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
