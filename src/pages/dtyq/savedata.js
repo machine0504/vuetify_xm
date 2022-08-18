@@ -119,9 +119,7 @@ export let dwgl =   ()=>{
 export let queryInfo =(data,listdata)=>{
      //土地成本自动从楼面单价取值
      if(data.jd_f!=null){
-        if(  data.jd_f.zhlist[0].tdcb==''||data.jd_f.zhlist[0].tdcb==null||data.jd_f.zhlist[0].tdcb==undefined){
-            data.jd_f.zhlist[0].tdcb = data.jd_f.lmdj
-        }
+        data.jd_f.zhlist[0].tdcb = data.jd_f.lmdj
      }
      
     //  listdata.forEach(yq =>{
