@@ -245,7 +245,8 @@ export default {
             //宝鸡 重庆 延安 不需要注册微信号
             wx_show:true,
             suffix:false,
-            timer:null
+            timer:null,
+            codeText:""
         }
     },
     async created(){
