@@ -46,6 +46,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'jd_f'">
             <v-tab :href="`#tab_jd_f_${index}`" :key="'index_jd_f' + index" :title="configName.group_jd_f_name">
+              <img src="../../assets/new_staff/不动产选中.svg" v-if="tab==`tab_jd_f_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/不动产.svg" v-if="tab!=`tab_jd_f_${index}`&&$bit.deviceType == 'PC'">
               <span>{{ configName.group_jd_f_name }}</span>
               <span class="bit-hidden">{{ initTabFn(`tab_jd_f_${index}`) }}</span>
             </v-tab>
@@ -63,12 +65,16 @@
           <template v-if="showql&&sort.module == 'yd_ql' && (ywdy.hddy.hdczqllb != '抵押权' || (ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '否'))">
             <template v-if="ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '否'">
               <v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index" :title="'老抵押权'">
+                <img src="../../assets/new_staff/转出方物权选中.svg" v-if="tab==`tab_yd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转出方物权.svg" v-if="tab!=`tab_yd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>老抵押权</span>
                 <span class="bit-hidden">{{ initTabFn(`tab_yd_ql_${index}`) }}</span>
               </v-tab>
             </template>
             <template v-else>
               <v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index" :title="configName.group_yd_ql_name">
+                <img src="../../assets/new_staff/转出方物权选中.svg" v-if="tab==`tab_yd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转出方物权.svg" v-if="tab!=`tab_yd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>{{ configName.group_yd_ql_name }}</span>
                 <span class="bit-hidden">{{ initTabFn(`tab_yd_ql_${index}`) }}</span>
               </v-tab>
@@ -85,6 +91,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'yd_gr'">
             <v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index" :title="configName.group_yd_gr_name">
+              <img src="../../assets/new_staff/转出方选中.svg" v-if="tab==`tab_yd_gr_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/转出方.svg" v-if="tab!=`tab_yd_gr_${index}`&&$bit.deviceType == 'PC'">
               <span>{{ configName.group_yd_gr_name }}</span>
               <span class="bit-hidden">{{ initTabFn(`tab_yd_gr_${index}`) }}</span>
             </v-tab>
@@ -100,6 +108,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'jd_gr'">
             <v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index" :title="configName.group_jd_gr_name">
+              <img src="../../assets/new_staff/存入方选中.svg" v-if="tab==`tab_jd_gr_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/存入方.svg" v-if="tab!=`tab_jd_gr_${index}`&&$bit.deviceType == 'PC'">
               <span>{{ configName.group_jd_gr_name }}</span>
               <span class="bit-hidden">{{ initTabFn(`tab_jd_gr_${index}`) }}</span>
             </v-tab>
@@ -117,18 +127,24 @@
           <template v-if="!qlhb&&showql&&sort.module == 'jd_ql'">
             <template v-if="ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '是'">
               <v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="'抵押权'">
+                <img src="../../assets/new_staff/转入方物权选中.svg" v-if="tab==`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转入方物权.svg" v-if="tab!=`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>抵押权</span>
                 <span class="bit-hidden">{{ initTabFn(`tab_jd_ql_${index}`) }}</span>
               </v-tab>
             </template>
             <template v-else-if="ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '否'">
               <v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="'新抵押权'">
+                <img src="../../assets/new_staff/转入方物权选中.svg" v-if="tab==`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转入方物权.svg" v-if="tab!=`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>新抵押权</span>
                 <span class="bit-hidden">{{ initTabFn(`tab_jd_ql_${index}`) }}</span>
               </v-tab>
             </template>
             <template v-else>
               <v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="configName.group_jd_ql_name">
+                <img src="../../assets/new_staff/转入方物权选中.svg" v-if="tab==`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转入方物权.svg" v-if="tab!=`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>{{ configName.group_jd_ql_name }}</span>
                 <span class="bit-hidden">{{ initTabFn(`tab_jd_ql_${index}`) }}</span>
               </v-tab>
@@ -144,6 +160,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'jd_gr'&&ywdy.hddy.hdczqllb == '限制权'&&ywdy.hddy.llywmc.indexOf('注销')!=-1&&versionType.indexOf('邢台')!=-1">
             <v-tab :href="`#tab_jcxzf_${index}`" :key="'index_jcxzf' + index" title="解除限制方">
+              <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_jcxzf_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/默认.svg" v-if="tab!=`tab_jcxzf_${index}`&&$bit.deviceType == 'PC'">
               <span>解除限制方</span>
               <span class="bit-hidden">{{ initTabFn(`tab_jcxzf_${index}`) }}</span>
             </v-tab>
@@ -158,6 +176,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'jd_ql'&&ywdy.hddy.hdczqllb == '限制权'&&ywdy.hddy.llywmc.indexOf('注销')!=-1&&versionType.indexOf('邢台')!=-1">
             <v-tab :href="`#tab_jcxzq_${index}`" :key="'index_jcxzq' + index" title="解除限制权">
+              <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_jcxzq_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/默认.svg" v-if="tab!=`tab_jcxzq_${index}`&&$bit.deviceType == 'PC'">
               <span>解除限制权</span>
               <span class="bit-hidden">{{ initTabFn(`tab_jcxzq_${index}`) }}</span>
             </v-tab>
@@ -189,6 +209,12 @@
         <template>
           <template v-for="(ht, index) in htwh">
             <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index" :title="ht.mc">
+              <img src="../../assets/new_staff/买卖合同选中.svg" v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
+              <img src="../../assets/new_staff/买卖合同.svg" v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
+              <img src="../../assets/new_staff/询问笔录（转入方）选中.svg" v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
+              <img src="../../assets/new_staff/询问笔录（转入方）.svg" v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
+              <img src="../../assets/new_staff/询问笔录（转出方）选中.svg" v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转出方)'||ht.mc=='询问笔录(抵押权人)')">
+              <img src="../../assets/new_staff/询问笔录（转出方）.svg" v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转出方)'||ht.mc=='询问笔录(抵押权人)')">
               <span>{{ ht.mc }}</span>
               <span class="bit-hidden">{{ initTabFn(`tab_htwh_${index}`) }}</span>
             </v-tab>
@@ -212,6 +238,8 @@
         <template>
           <template v-for="(ht, index) in htyl">
             <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index" :title="ht.mc">
+              <img src="../../assets/new_staff/买卖合同选中.svg" v-if="tab==`tab_htyl_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/买卖合同.svg" v-if="tab!=`tab_htyl_${index}`&&$bit.deviceType == 'PC'">
               <span>{{ ht.mc }}</span>
               <span class="bit-hidden">{{ initTabFn(`tab_htyl_${index}`) }}</span>
             </v-tab>
@@ -229,11 +257,14 @@
           </template>
         </template>
       </template>
+
       <!-- 土地出让金 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
           <template>
             <v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
+              <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_crj_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/默认.svg" v-if="tab!=`tab_crj_0`&&$bit.deviceType == 'PC'">
               <span>土地出让金</span>
               <span class="bit-hidden">{{ initTabFn(`tab_crj_0`) }}</span>
             </v-tab>
@@ -243,6 +274,7 @@
           </template>
         </template>
       </template>
+
       <!-- 资金监管 莫可衡20220427-002-->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-if="$bitconfig.showZJJG(ywdy.hddy)">
@@ -282,6 +314,8 @@
         <template v-if="$bitconfig.showEMS(ywdy.hddy) && modulesData.kdxx.length > 0">
           <template>
             <v-tab :href="`#tab_ems_0`" :title="'EMS快递'">
+              <img src="../../assets/new_staff/资金监管选中.svg" v-if="tab==`tab_ems_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/资金监管.svg" v-if="tab!=`tab_ems_0`&&$bit.deviceType == 'PC'">
               <span>EMS快递</span>
               <span class="bit-hidden">{{ initTabFn(`tab_ems_0`) }}</span>
             </v-tab>

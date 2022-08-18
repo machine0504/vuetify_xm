@@ -4536,6 +4536,190 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 	 })
  }
 
+//合并七大段
+const mergeModulesDataFn = async(modulesDataArr)=>{
+	let returnData = {};
+	if(modulesDataArr.length==1){
+		returnData = modulesDataArr[0];
+	}else if(modulesDataArr.length>1){
+		//多个房屋合并七大段
+		let ydqlsyqArr =[];
+		let ydqldyqArr =[];
+		let ydqlyyqArr =[];
+		let ydqlxzqArr =[];
+		let jdqlsyqArr =[];
+		let jdqldyqArr =[];
+		let jdqlyyqArr =[];
+		let jdqlxzqArr =[];
+		let ydgrArr =[];
+		let jdgrArr =[];
+		let zhlist = [];
+		modulesDataArr.forEach(modulesData=>{
+			//已登权利人
+			if(modulesData.yd_gr&&modulesData.yd_gr.length>0){
+				modulesData.yd_gr.forEach(gr=>{
+					if(gr.qllb&&gr.grlb.indexOf('代理')==-1&&((gr.js&&gr.js.indexOf('代理')==-1)||!gr.js)){
+						ydgrArr.push(gr)
+					}
+				})
+			}
+			//将登权利人
+			if(modulesData.jd_gr&&modulesData.jd_gr.length>0){
+				modulesData.jd_gr.forEach(gr=>{
+					if(gr.qllb&&gr.grlb.indexOf('代理')==-1&&((gr.js&&gr.js.indexOf('代理')==-1)||!gr.js)){
+						jdgrArr.push(gr)
+					}
+				})
+			}
+			//已登所有权
+			if(modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq.length>0){
+				modulesData.yd_ql.syq.forEach(syq=>{
+					modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							if((h.hdjdydm&&h.hdjdydm===syq.hdjdydm)||(h.zl&&h.zl===syq.zl)||(h.fbm&&h.fbm===syq.fbm)){
+								syq.hdjdydm = h.hdjdydm;
+								syq.zl = h.zl;
+								syq.fbm = h.fbm;
+								syq.qcmask = `${syq.hdjdydm}${syq.zl}${syq.fbm}`;
+							}
+						})
+					})
+					ydqlsyqArr.push(syq);
+				})
+			}
+			//已登抵押权
+			if(modulesData.yd_ql&&modulesData.yd_ql.dyq&&modulesData.yd_ql.dyq.length>0){
+				modulesData.yd_ql.dyq.forEach(dyq=>{
+					modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							if((h.hdjdydm&&h.hdjdydm===dyq.hdjdydm)||(h.zl&&h.zl===dyq.zl)||(h.fbm&&h.fbm===dyq.fbm)){
+								dyq.hdjdydm = h.hdjdydm;
+								dyq.zl = h.zl;
+								dyq.fbm = h.fbm;
+								dyq.qcmask = `${dyq.hdjdydm}${dyq.zl}${dyq.fbm}`;
+							}
+						})
+					})
+					ydqldyqArr.push(dyq);
+				})
+			}
+			//已登用益权
+			if(modulesData.yd_ql&&modulesData.yd_ql.yyq&&modulesData.yd_ql.yyq.length>0){
+				modulesData.yd_ql.yyq.forEach(yyq=>{
+					modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							if((h.hdjdydm&&h.hdjdydm===yyq.hdjdydm)||(h.zl&&h.zl===yyq.zl)||(h.fbm&&h.fbm===yyq.fbm)){
+								yyq.hdjdydm = h.hdjdydm;
+								yyq.zl = h.zl;
+								yyq.fbm = h.fbm;
+								yyq.qcmask = `${yyq.hdjdydm}${yyq.zl}${yyq.fbm}`;
+							}
+						})
+					})
+					ydqlyyqArr.push(yyq);
+				})
+			}
+			//已登限制权
+			if(modulesData.yd_ql&&modulesData.yd_ql.xzq&&modulesData.yd_ql.xzq.length>0){
+				modulesData.yd_ql.xzq.forEach(xzq=>{
+					modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							if((h.hdjdydm&&h.hdjdydm===xzq.hdjdydm)||(h.zl&&h.zl===xzq.zl)||(h.fbm&&h.fbm===xzq.fbm)){
+								xzq.hdjdydm = h.hdjdydm;
+								xzq.zl = h.zl;
+								xzq.fbm = h.fbm;
+								xzq.qcmask = `${xzq.hdjdydm}${xzq.zl}${xzq.fbm}`;
+							}
+						})
+					})
+					ydqlxzqArr.push(xzq);
+				})
+			}
+			//将登所有权
+			if(modulesData.jd_ql&&modulesData.jd_ql.syq&&modulesData.jd_ql.syq.length>0){
+				modulesData.jd_ql.syq.forEach(syq=>{
+					modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							if((h.hdjdydm&&h.hdjdydm===syq.hdjdydm)||(h.zl&&h.zl===syq.zl)||(h.fbm&&h.fbm===syq.fbm)){
+								syq.hdjdydm = h.hdjdydm;
+								syq.zl = h.zl;
+								syq.fbm = h.fbm;
+								syq.qcmask = `${syq.hdjdydm}${syq.zl}${syq.fbm}`;
+							}
+						})
+					})
+					jdqlsyqArr.push(syq);
+				})
+			}
+			//将登抵押权
+			if(modulesData.jd_ql&&modulesData.jd_ql.dyq&&modulesData.jd_ql.dyq.length>0){
+				modulesData.jd_ql.dyq.forEach(dyq=>{
+					modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							if((h.hdjdydm&&h.hdjdydm===dyq.hdjdydm)||(h.zl&&h.zl===dyq.zl)||(h.fbm&&h.fbm===dyq.fbm)){
+								dyq.hdjdydm = h.hdjdydm;
+								dyq.zl = h.zl;
+								dyq.fbm = h.fbm;
+								dyq.qcmask = `${dyq.hdjdydm}${dyq.zl}${dyq.fbm}`;
+							}
+						})
+					})
+					jdqldyqArr.push(dyq);
+				})
+			}
+			//将登用益权
+			if(modulesData.jd_ql&&modulesData.jd_ql.yyq&&modulesData.jd_ql.yyq.length>0){
+				modulesData.jd_ql.yyq.forEach(yyq=>{
+					modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							if((h.hdjdydm&&h.hdjdydm===yyq.hdjdydm)||(h.zl&&h.zl===yyq.zl)||(h.fbm&&h.fbm===yyq.fbm)){
+								yyq.hdjdydm = h.hdjdydm;
+								yyq.zl = h.zl;
+								yyq.fbm = h.fbm;
+								yyq.qcmask = `${yyq.hdjdydm}${yyq.zl}${yyq.fbm}`;
+							}
+						})
+					})
+					jdqlyyqArr.push(yyq);
+				})
+			}
+			//将登限制权
+			if(modulesData.jd_ql&&modulesData.jd_ql.xzq&&modulesData.jd_ql.xzq.length>0){
+				modulesData.jd_ql.xzq.forEach(xzq=>{
+					modulesData.yd_f.zhlist.forEach(zh=>{
+						zh.hlist.forEach(h=>{
+							if((h.hdjdydm&&h.hdjdydm===xzq.hdjdydm)||(h.zl&&h.zl===xzq.zl)||(h.fbm&&h.fbm===xzq.fbm)){
+								xzq.hdjdydm = h.hdjdydm;
+								xzq.zl = h.zl;
+								xzq.fbm = h.fbm;
+								xzq.qcmask = `${xzq.hdjdydm}${xzq.zl}${xzq.fbm}`;
+							}
+						})
+					})
+					jdqlxzqArr.push(xzq);
+				})
+			}
+			//已登房
+			if(modulesData.yd_f&&modulesData.yd_f.zhlist){
+				zhlist.push(modulesData.yd_f.zhlist);
+			}	
+		})
+		returnData = await modulesDataFn(modulesDataArr[0]);
+		returnData.yd_gr = objArrayUniqueFn(ydgrArr,['qllb','grqch','zjlb','zjhm']);
+		returnData.jd_gr = objArrayUniqueFn(jdgrArr,['qllb','grqch','zjlb','zjhm']);
+		returnData.yd_ql.syq = objArrayUniqueFn(ydqlsyqArr,['qcmask','grqch','zjlb','zjhm']);
+		returnData.yd_ql.dyq = objArrayUniqueFn(ydqldyqArr,['qcmask','grqch','zjlb','zjhm']);
+		returnData.yd_ql.yyq = objArrayUniqueFn(ydqlyyqArr,['qcmask','grqch','zjlb','zjhm']);
+		returnData.yd_ql.xzq = objArrayUniqueFn(ydqlxzqArr,['qcmask','grqch','zjlb','zjhm']);
+		returnData.jd_ql.syq = objArrayUniqueFn(jdqlsyqArr,['qcmask','grqch','zjlb','zjhm']);
+		returnData.jd_ql.dyq = objArrayUniqueFn(jdqldyqArr,['qcmask','grqch','zjlb','zjhm']);
+		returnData.jd_ql.yyq = objArrayUniqueFn(jdqlyyqArr,['qcmask','grqch','zjlb','zjhm']);
+		returnData.jd_ql.xzq = objArrayUniqueFn(jdqlxzqArr,['qcmask','grqch','zjlb','zjhm']);
+		returnData.yd_f.zhlist = zhlist;
+	}
+	return returnData;
+}
+
 
 export default {
 	sm2EncryptionFn,
@@ -4615,5 +4799,6 @@ export default {
 	sqzxrValidateFn,
 	returnArrStringFn,
 	zjjgComFn,
-	inputDataPopFn
+	inputDataPopFn,
+	mergeModulesDataFn
 }
