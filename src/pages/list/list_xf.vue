@@ -419,6 +419,13 @@ export default {
 					this.isLoad = false;
 					await this.$loading.hide();
 				}	
+			}).catch(async err=>{
+				if(btnFn){
+					this.btnTypeFn();
+				}else{
+					this.isLoad = false;
+					await this.$loading.hide();
+				}	
 			})
 			
 		},
