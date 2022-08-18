@@ -245,12 +245,13 @@ export default {
             //宝鸡 重庆 延安 不需要注册微信号
             wx_show:true,
             suffix:false,
+            timer:null
         }
     },
     async created(){
         this.zjlb=this.zjitems[0].dickey
 			await this.$api.getYwdy({ywmcxh: 16217}).then(async res => {
-                this.sfsmrz = res.hddy.sfsmrz;
+                this.sfsmrz = 1;
 			})
         if(window.baseConfig.versionType.indexOf('宝鸡')!==-1||window.baseConfig.versionType.indexOf('重庆')!==-1||window.baseConfig.versionType.indexOf('延安')!==-1){
             this.wx_show=false
@@ -370,15 +371,15 @@ export default {
             this.codeText = num + "秒";
             this.suffix=true
             this.timer = setInterval(() => {
-            --num;
-            if (num > 0) {
-                let numStr = num > 9 ? num + "" : "0" + num;
-                this.codeText = numStr + "秒";
-            } else {
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-            }
+                --num;
+                if (num > 0) {
+                    let numStr = num > 9 ? num + "" : "0" + num;
+                    this.codeText = numStr + "秒";
+                } else {
+                    clearInterval(this.timer);
+                    this.codeText = "";
+                    this.suffix=false
+                }
             }, 1000);
             this.$http.get(`/v1/user/account/forget/register?userPhone=${this.lxdh}&type=register`).then(res => {
                 this.$message.success("发送成功");
