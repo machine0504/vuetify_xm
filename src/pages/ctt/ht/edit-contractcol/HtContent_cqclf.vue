@@ -470,32 +470,22 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12">
 										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(一)甲方逾期交房的违约责任</div>
-										<div>甲方未按本合同约定将该房屋交付乙方的，按下列第<input type="text"  v-model="htnr.jfwyzr.ycsjz" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
+										<div>甲方未按本合同约定将该房屋交付乙方的，按下列第<input type="number"  v-model="htnr.jfwyzr.ycsjz" maxlength="1">种方式处理：</div>
 										<div>1、按逾期时间，分别处理【（1）和（2）不作累加】</div>
-										<div>(1)逾期在<input type="text" v-model="htnr.jfwyrq.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>日之内，自交付期限届满次日起至实际交付之日止，甲方按日计算向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfwyjbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金，合同继续履行；</div>
-										<div>(2)逾期超过上款约定时间的，乙方有权解除合同。乙方解除合同的，甲方应自解除合同通知送达之日起<input type="text" v-model="htnr.jftfrq.ycsjz" />日内退还已付房价款，并按已付房价款金额的<input type="text" v-model="htnr.jftfwyj.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}" />%向乙方支付违约金。
-										乙方要求继续履行合同的，合同继续履行，自本合同第九条约定的最后交付期限次日起至实际交付日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jftfwyjbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金。</div> 
+										<div>(1)逾期在<input type="number" v-model="htnr.jfwyrq.ycsjz"/>日之内，自交付期限届满次日起至实际交付之日止，甲方按日计算向乙方支付已付房价款万分之<input type="number" v-model="htnr.jfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
+										<div>(2)逾期超过上款约定时间的，乙方有权解除合同。乙方解除合同的，甲方应自解除合同通知送达之日起<input type="text" v-model="htnr.jftfrq.ycsjz" />日内退还已付房价款，并按已付房价款金额的<input type="number" v-model="htnr.jftfwyj.ycsjz" />%向乙方支付违约金。
+										乙方要求继续履行合同的，合同继续履行，自本合同第九条约定的最后交付期限次日起至实际交付日止，甲方按日向乙方支付已付房价款万分之<input type="number" v-model="htnr.jftfwyjbl.ycsjz" />的违约金。</div> 
 										<div>2、甲方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.jfwyzrdez.ycsjz"/></div>
 									</v-col>
 									
 									<!-- 20220816相应位置自动填入，更改一处时对应的位置自动更改 -->
 									<v-col class="pa-0 px-2" cols="12">
 										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(二)乙方逾期付款的违约责任</div>
-										<div>乙方未按付款约定时间付款的，按照下列第<input type="text"  v-model="htnr.yfwyzr.ycsjz" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
+										<div>乙方未按付款约定时间付款的，按照下列第<input type="number"  v-model="htnr.yfwyzr.ycsjz" maxlength="1" >种方式处理：</div>
 										<div>1、按逾期时间，分别处理【（1）和（2）不作累加】</div>
-										<div>(1)逾期在<input type="text" v-model="htnr.jfwyrq.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>日之内，自约定应付房价款期限届满次日起至实际支付之日止，乙方按日向甲方支付未付部分房价款万分之<input type="text" v-model="htnr.jfwyjbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金，合同继续履行；</div>
-										<div>(2)逾期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="text" v-model="htnr.jftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="text" v-model="htnr.jftfwyj.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>%向甲方支付违约金，甲方退还乙方全部已付房价款。
-										甲方不解除合同的，合同继续履行，自本合同约定的未付房价款期限次日起至实际支付未付部分房价款之日止，乙方按日向甲方支付逾期未付房价款万分之<input type="text" v-model="htnr.jftfwyjbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金。</div>
+										<div>(1)逾期在<input type="number" v-model="htnr.jfwyrq.ycsjz" />日之内，自约定应付房价款期限届满次日起至实际支付之日止，乙方按日向甲方支付未付部分房价款万分之<input type="number" v-model="htnr.jfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
+										<div>(2)逾期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="number" v-model="htnr.jftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="number" v-model="htnr.jftfwyj.ycsjz" />%向甲方支付违约金，甲方退还乙方全部已付房价款。
+										甲方不解除合同的，合同继续履行，自本合同约定的未付房价款期限次日起至实际支付未付部分房价款之日止，乙方按日向甲方支付逾期未付房价款万分之<input type="number" v-model="htnr.jftfwyjbl.ycsjz" />的违约金。</div>
 										<div>2、乙方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.yfwyzrdez.ycsjz"/></div>
 									</v-col> 
 									
@@ -517,22 +507,15 @@
 									<!-- 20220816（三）中的6、7、8填了之后，对应的6、7、8自动填入，更改一处时对应位置自动更改。 -->
 									<v-col class="pa-0 px-2" cols="12">
 										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(三)未按约定办理房屋权属转移登记的违约责任</div>
-										<div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="text"  v-model="htnr.zydjwyqk.ycsjz" @change="zydjwychange" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
+										<div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="number"  v-model="htnr.zydjwyqk.ycsjz" @change="zydjwychange" maxlength="1" >种方式处理：</div>
 										<div>1、因甲方责任导致的，乙方有权解除合同；乙方解除合同的，甲方应当自解除合同书面通知送达之日起
-										<input type="text" v-model="htnr.jftftzsrq.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>日内退还乙方全部已付房价款，并向乙方支付已付房价款
-										<input type="text" v-model="htnr.jfzffkwyj.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>%的违约金；乙方不解除合同的，自本合同第七条约定的期限届满
+										<input type="number" v-model="htnr.jftftzsrq.ycsjz" />日内退还乙方全部已付房价款，并向乙方支付已付房价款
+										<input type="number" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；乙方不解除合同的，自本合同第七条约定的期限届满
 										次日起至实际办理申请日止，甲方按日向乙方支付已付房价款万分之
-										<input type="text" v-model="htnr.jfzffkbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起
-										<input type="text" v-model="htnr.jftftzsrq.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>日内退还乙方全部已付房价款，
-										乙方应当向甲方支付已付房价款<input type="text" v-model="htnr.jfzffkwyj.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之
-										<input type="text" v-model="htnr.jfzffkbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金。</div>
+										<input type="number" v-model="htnr.jfzffkbl.ycsjz" />的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起
+										<input type="number" v-model="htnr.jftftzsrq.ycsjz" />日内退还乙方全部已付房价款，
+										乙方应当向甲方支付已付房价款<input type="number" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之
+										<input type="number" v-model="htnr.jfzffkbl.ycsjz" />的违约金。</div>
 										<div>2、其它约定:<input class="smallInput" type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
 									</v-col>
 									
@@ -782,15 +765,6 @@
 					}
 				}
 			},
-			ycxfksjhtjchange(){
-				if(this.htnr.ycxfksjtj.ycsjz != ""){
-					if(this.htnr.ycxfksjtj.ycsjz=='付款时间'){
-						this.$refs.ycxfktjRef.value =""
-					}else if(this.htnr.ycxfksjtj.ycsjz=='付款条件'){
-						this.$refs.ycxfksjRef.value =''
-					}
-				}
-			},
 			dkfksjhtjchange(){
 				if(this.htnr.sfkfksjtj.ycsjz != ""){
 					if(this.htnr.sfkfksjtj.ycsjz=='付款时间'){
@@ -910,15 +884,15 @@
 			ycxfkChange(){
 				if(this.htnr.ycxfkyd.ycsjz != ""){
 					if(this.htnr.ycxfkyd.ycsjz=='某年某月某日前'){
-						this.htnr.ycxfksjtj.ycsjz=this.htnr.ycxfktjsz.ycsjz+'前'
+						this.htnr.ycxsjtj.ycsjz=this.htnr.ycxfktjsz.ycsjz+'前'
 					}else if(this.htnr.ycxfkyd.ycsjz=='本合同签订后几日内'){
-						this.htnr.ycxfksjtj.ycsjz='本合同签订后'+this.htnr.ycxfktjsz.ycsjz+'日内'
+						this.htnr.ycxsjtj.ycsjz='本合同签订后'+this.htnr.ycxfktjsz.ycsjz+'日内'
 					}else if(this.htnr.ycxfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'){
-						this.htnr.ycxfksjtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'
+						this.htnr.ycxsjtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'
 					}else if(this.htnr.ycxfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'){
-						this.htnr.ycxfksjtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'
+						this.htnr.ycxsjtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'
 					}else if(this.htnr.ycxfkyd.ycsjz=='其他'){
-						this.htnr.ycxfksjtj.ycsjz=this.htnr.ycxfktjsz.ycsjz
+						this.htnr.ycxsjtj.ycsjz=this.htnr.ycxfktjsz.ycsjz
 					}
 				}
 			},
@@ -1151,13 +1125,11 @@
 						this.htnr.yffksj.ycsjz = ""
 						this.htnr.fqfkqs.ycsjz = ""
 					}else if( this.htnr.fkfs.ycsjz == "分期付款" ){
-						this.htnr.ycxsjtj.ycsjz = ""
 						this.htnr.ycxfkje.ycsjz = ""
 						this.htnr.sfksjtj.ycsjz = ""
 						this.htnr.sfkje.ycsjz = ""
 						this.htnr.dkje.ycsjz = ""
 					}else if( this.htnr.fkfs.ycsjz == "贷款方式付款" ){
-						this.htnr.ycxsjtj.ycsjz = ""
 						this.htnr.ycxfkje.ycsjz = ""
 						this.htnr.fqkzfsj1.ycsjz = ""
 						this.htnr.fqkzfje1.ycsjz = ""
