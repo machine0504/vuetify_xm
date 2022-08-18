@@ -245,6 +245,8 @@ export default {
             //宝鸡 重庆 延安 不需要注册微信号
             wx_show:true,
             suffix:false,
+            timer:null,
+            codeText:""
         }
     },
     async created(){
@@ -370,15 +372,15 @@ export default {
             this.codeText = num + "秒";
             this.suffix=true
             this.timer = setInterval(() => {
-            --num;
-            if (num > 0) {
-                let numStr = num > 9 ? num + "" : "0" + num;
-                this.codeText = numStr + "秒";
-            } else {
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-            }
+                --num;
+                if (num > 0) {
+                    let numStr = num > 9 ? num + "" : "0" + num;
+                    this.codeText = numStr + "秒";
+                } else {
+                    clearInterval(this.timer);
+                    this.codeText = "";
+                    this.suffix=false
+                }
             }, 1000);
             this.$http.get(`/v1/user/account/forget/register?userPhone=${this.lxdh}&type=register`).then(res => {
                 this.$message.success("发送成功");

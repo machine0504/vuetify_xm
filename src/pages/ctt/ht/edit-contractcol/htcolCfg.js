@@ -139,10 +139,9 @@ let htnr_cqclf= {
         dj:{ycsjmc:'定金',ycsjz:''},
         /* djfksj:{ycsjmc:'定金付款时间',ycsjz:''}, */
         fkfs:{ycsjmc:'付款方式',ycsjz:''},
-		ycxfksjtj:{ycsjmc:'一次性付款时间或条件选项',ycsjz:''},
+		ycxsjtj:{ycsjmc:'一次性付款时间或条件',ycsjz:''},
 		ycxfkyd:{ycsjmc:'一次性付款约定',ycsjz:''},
 		ycxfktjsz:{ycsjmc:'一次性付款数值',ycsjz:''},
-		ycxsjtj:{ycsjmc:'一次性付款时间或条件',ycsjz:''},
         /* ycxfkje:{ycsjmc:'一次性付款金额',ycsjz:''}, */
 		yffksj:{ycsjmc:'乙方付款时间',ycsjz:''},
 		fqfkqs:{ycsjmc:'分期付款期数',ycsjz:''},
