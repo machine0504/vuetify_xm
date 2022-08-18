@@ -327,7 +327,7 @@ export default {
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						if(this.jfjfz){
-							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1&&this.versionType.indexOf('延安')==-1){
 								await this.getListDataFn(true);
 							}else{
 								this.btnTypeFn();
