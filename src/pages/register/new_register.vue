@@ -251,7 +251,7 @@ export default {
     async created(){
         this.zjlb=this.zjitems[0].dickey
 			await this.$api.getYwdy({ywmcxh: 16217}).then(async res => {
-                this.sfsmrz = 1;
+                this.sfsmrz = res.hddy.sfsmrz;
 			})
         if(window.baseConfig.versionType.indexOf('宝鸡')!==-1||window.baseConfig.versionType.indexOf('重庆')!==-1||window.baseConfig.versionType.indexOf('延安')!==-1){
             this.wx_show=false
