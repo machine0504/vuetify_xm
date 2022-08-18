@@ -202,7 +202,21 @@ export default {
 			/* if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 && item.llywmc.indexOf("新建") != -1){
 				await updateContractContentTb(item.ywbh);
 			} */
-			setTimeout(this.qianzhang(item),5000);
+			
+			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 ){
+				this.$loading.hide();
+				this.$confirm(`生成新的签署任务将删除已有的电子签名签章数据,是否生成新的签署任务？`, [
+				    { text: '取消' },
+					{
+					text: '确定',
+					onPress: async () => {
+						 setTimeout(this.qianzhang(item),5000);
+					}
+					}
+				]);
+			}else{
+                setTimeout(this.qianzhang(item),5000);
+			}
 		},
 		
         async qianzhang(item){
