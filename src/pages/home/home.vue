@@ -420,7 +420,12 @@ export default {
 					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+ '-' +JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
 				: '游客';
 			let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch;
-			this.$emit('dqdata', dqjs, dqgr);
+			// this.$emit('dqdata', dqjs, dqgr);
+			let dq_dw_data={
+				dqjs:dqjs,
+				dqgr:dqgr
+			}
+			sessionStorage.setItem('dq_dw_data',JSON.stringify(dq_dw_data))
 			//马鞍山没有交房即办证 20210703 张永胜
 			if (this.versionType.indexOf('马鞍山') != -1 || this.versionType.indexOf('重庆') != -1) {
 				this.xfApply = false;

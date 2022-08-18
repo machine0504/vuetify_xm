@@ -202,13 +202,11 @@ export default {
 			/* if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 && item.llywmc.indexOf("新建") != -1){
 				await updateContractContentTb(item.ywbh);
 			} */
-			setTimeout(this.qianzhang(item),5000);
+            setTimeout(this.qianzhang(item),5000);
 		},
 		
         async qianzhang(item){
-			if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 ){
-                await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:item.ywbh})
-			}
+			
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
 			//获取电子签章状态
 			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
