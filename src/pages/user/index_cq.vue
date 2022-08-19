@@ -125,7 +125,7 @@ export default {
       // }
     }
     //重庆移除返回首页按钮
-    if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1||this.versionType.indexOf('汉中')!=-1||this.versionType.indexOf('宝鸡')!=-1||this.versionType.indexOf( '延安' ) != -1){
+    if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1||this.versionType.indexOf('汉中')!=-1||this.versionType.indexOf('宝鸡')!=-1||this.versionType.indexOf( '延安' ) != -1||this.versionType.indexOf( '邢台' ) != -1){
       this.items.shift()
     }
     //超级管理员

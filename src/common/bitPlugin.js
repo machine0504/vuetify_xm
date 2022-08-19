@@ -11,90 +11,48 @@ const pluginsFn = (versionType) => {
 		//人脸识别 
 		//重庆市 移动端
 		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
-		// plugins.bitKyc = async (kycObj) => {
-		// 	return new Promise((resolve, reject) => {
-		// 		//测试环境调用
-		// 		fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
-		// 			method: "POST",
-		// 			headers: {
-		// 			"Content-Type": "application/x-www-form-urlencoded",
-		// 			Authorization: "Basic Yml0LXNlcnZlcjoxMjM0NTY=",
-		// 			},
-		// 			body: "grant_type=aos_client_credentials",
-		// 		}).then((res) => {
-		// 			return res.json();
-		// 			})
-		// 			.then((res) => {
-		// 			// var domain='https://openstandard.isigning.cn/authentication/#/personal/face' //电脑端
-		// 			var domain='https://openstandard.isigning.cn/authentication/app/#/personal/face' //移动端
-		// 			// 推荐使用 URLSearchParams 来构建url参数，这样的参数自动被 encodeURIComponent
-		// 			var params = new URLSearchParams()
-		// 			var url=window.location.href
-		// 			var isToken=localStorage.getItem('isToken')?localStorage.getItem('isToken'):''
-		// 			var registerData=kycObj.register?kycObj.registerData:''
-		// 			url=url.replace(/#/,'oo').replace(/&/g,'pp')//特殊字符处理
-		// 			params.append('token', res.data.access_token)
-		// 			params.append('callback', window.location.origin+window.location.pathname+'#/qc_face')
-		// 			//代表注册 需要存储注册信息
-		// 			if(kycObj.register){
-		// 				params.append('extra', JSON.stringify({key:{
-		// 					url:url,
-		// 					registerData:registerData
-		// 				}}))
-		// 			}else{
-		// 				params.append('extra', JSON.stringify({key:{
-		// 					url:url,
-		// 					isToken:isToken,
-		// 				}}))
-		// 			}
-		// 			params.append('basic', JSON.stringify({realName: kycObj.grqch,idCardNo:kycObj.zjhm}))
-		// 			// window.location.href = `${domain}?${params.toString()}`
-		// 			Vue.prototype.$cqface_mobile(`${domain}?${params.toString()}`)
-		// 		});
-		// 	})
-		// };
-		plugins.bitKyc = async (kycObj) => {
-			return new Promise((resolve, reject)=>{
-				Vue.prototype.$http.get('/v2/business/paas/getToken').then(res=>{
-					if(window.axLib.AosFace){
-							new window.axLib.AosFace({
-								token: res.access_token, // 获取paas token
-								realName: kycObj.grqch, // 用户真实姓名
-								idCardNo: kycObj.zjhm, // 身份证号码
-								extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
-								callback: ({
-									description,
-									rncResult,
-									rncCategory,
-									rncType,
-									rncTime,
-									serialNo,
-									extra,
-								}) => {
-									if(rncResult==2){
-										let resobj = {
-											msg: '活体核验成功'
-										}
-										resolve(resobj)
+			plugins.bitKyc = async (kycObj) => {
+				return new Promise((resolve, reject)=>{
+					Vue.prototype.$http.get('/v2/business/paas/getToken').then(res=>{
+						if(window.axLib.AosFace){
+								new window.axLib.AosFace({
+									token: res.access_token, // 获取paas token
+									realName: kycObj.grqch, // 用户真实姓名
+									idCardNo: kycObj.zjhm, // 身份证号码
+									extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
+									callback: ({
+										description,
+										rncResult,
+										rncCategory,
+										rncType,
+										rncTime,
+										serialNo,
+										extra,
+									}) => {
+										if(rncResult==2){
+											let resobj = {
+												msg: '活体核验成功'
+											}
+											resolve(resobj)
 
-									}else{
-										let resobj = {
-											msg: description
+										}else{
+											let resobj = {
+												msg: description
+											}
+											reject(resobj)
 										}
-										reject(resobj)
-									}
-								},
-							})
-					}else{
-						Vue.prototype.$confirm('AosFace不存在!',[{
-							text:'知道了'
-						}])
-					}
-				}).catch(err=>{
-					alert(err)
+									},
+								})
+						}else{
+							Vue.prototype.$confirm('AosFace不存在!',[{
+								text:'知道了'
+							}])
+						}
+					}).catch(err=>{
+						alert(err)
+					})
 				})
-			})
-		}
+			}
 		} else {
 			plugins.bitKyc = async (kycObj) => {
 				let kycObjData = { url: window.baseConfig.baseUrl + '/', ...kycObj }
