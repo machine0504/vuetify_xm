@@ -3,7 +3,39 @@ import axios from 'axios';
 import Vue from 'vue';
 import { type } from 'jquery';
 const storage = window.localStorage || localStorage;
-
+window.LiveFaceResult = (str) => {
+	alert(str)
+	return
+	if (res.rncResult == 2) {
+		let resobj = {
+			msg: '活体核验成功'
+		}
+		//9.18 人脸识别通过不通过调接口存取状态 张永胜
+		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+			ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+			grqch: kycObj.grqch,
+			zjhm: kycObj.zjhm,
+			rzbd: 1,//1是通过 0是不通过
+			cwyy: res.description
+		}).then(res => {
+			resolve(resobj)
+		})
+	} else {
+		let resobj = {
+			msg: res.description
+		}
+		//9.18 人脸识别通过不通过调接口存取状态 张永胜
+		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+			ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+			grqch: kycObj.grqch,
+			zjhm: kycObj.zjhm,
+			rzbd: 0,//1是通过 0是不通过
+			cwyy: res.description
+		}).then(res => {
+			reject(resobj)
+		})
+	}
+}
 const pluginsFn = (versionType) => {
 	let plugins = {};
 	//亚马逊 cordova
@@ -11,44 +43,86 @@ const pluginsFn = (versionType) => {
 		//人脸识别 
 		//重庆市 移动端
 		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
+			// plugins.bitKyc = async (kycObj) => {
+			// 	return new Promise((resolve, reject) => {
+			// 		//测试环境调用
+			// 		fetch("https://paasstandard.isigning.cn/gateway/paas-auth/oauth/token", {
+			// 			method: "POST",
+			// 			headers: {
+			// 			"Content-Type": "application/x-www-form-urlencoded",
+			// 			Authorization: "Basic Yml0LXNlcnZlcjoxMjM0NTY=",
+			// 			},
+			// 			body: "grant_type=aos_client_credentials",
+			// 		}).then((res) => {
+			// 			return res.json();
+			// 			})
+			// 			.then((res) => {
+			// 			// var domain='https://openstandard.isigning.cn/authentication/#/personal/face' //电脑端
+			// 			var domain='https://openstandard.isigning.cn/authentication/app/#/personal/face' //移动端
+			// 			// 推荐使用 URLSearchParams 来构建url参数，这样的参数自动被 encodeURIComponent
+			// 			var params = new URLSearchParams()
+			// 			var url=window.location.href
+			// 			var isToken=localStorage.getItem('isToken')?localStorage.getItem('isToken'):''
+			// 			var registerData=kycObj.register?kycObj.registerData:''
+			// 			url=url.replace(/#/,'oo').replace(/&/g,'pp')//特殊字符处理
+			// 			params.append('token', res.data.access_token)
+			// 			params.append('callback', window.location.origin+window.location.pathname+'#/qc_face')
+			// 			//代表注册 需要存储注册信息
+			// 			if(kycObj.register){
+			// 				params.append('extra', JSON.stringify({key:{
+			// 					url:url,
+			// 					registerData:registerData
+			// 				}}))
+			// 			}else{
+			// 				params.append('extra', JSON.stringify({key:{
+			// 					url:url,
+			// 					isToken:isToken,
+			// 				}}))
+			// 			}
+			// 			params.append('basic', JSON.stringify({realName: kycObj.grqch,idCardNo:kycObj.zjhm}))
+			// 			// window.location.href = `${domain}?${params.toString()}`
+			// 			Vue.prototype.$cqface_mobile(`${domain}?${params.toString()}`)
+			// 		});
+			// 	})
+			// };
 			plugins.bitKyc = async (kycObj) => {
-				return new Promise((resolve, reject)=>{
-					Vue.prototype.$http.get('/v2/business/paas/getToken').then(res=>{
-						if(window.axLib.AosFace){
-								new window.axLib.AosFace({
-									token: res.access_token, // 获取paas token
-									realName: kycObj.grqch, // 用户真实姓名
-									idCardNo: kycObj.zjhm, // 身份证号码
-									extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
-									callback: ({
-										description,
-										rncResult,
-										rncCategory,
-										rncType,
-										rncTime,
-										serialNo,
-										extra,
-									}) => {
-										if(rncResult==2){
-											let resobj = {
-												msg: '活体核验成功'
-											}
-											resolve(resobj)
-
-										}else{
-											let resobj = {
-												msg: description
-											}
-											reject(resobj)
+				return new Promise((resolve, reject) => {
+					Vue.prototype.$http.get('/v2/business/paas/getToken').then(res => {
+						if (window.axLib.AosFace) {
+							new window.axLib.AosFace({
+								token: res.access_token, // 获取paas token
+								realName: kycObj.grqch, // 用户真实姓名
+								idCardNo: kycObj.zjhm, // 身份证号码
+								extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
+								callback: ({
+									description,
+									rncResult,
+									rncCategory,
+									rncType,
+									rncTime,
+									serialNo,
+									extra,
+								}) => {
+									if (rncResult == 2) {
+										let resobj = {
+											msg: '活体核验成功'
 										}
-									},
-								})
-						}else{
-							Vue.prototype.$confirm('AosFace不存在!',[{
-								text:'知道了'
+										resolve(resobj)
+
+									} else {
+										let resobj = {
+											msg: description
+										}
+										reject(resobj)
+									}
+								},
+							})
+						} else {
+							Vue.prototype.$confirm('AosFace不存在!', [{
+								text: '知道了'
 							}])
 						}
-					}).catch(err=>{
+					}).catch(err => {
 						alert(err)
 					})
 				})
@@ -64,36 +138,36 @@ const pluginsFn = (versionType) => {
 								resobj.cameraImage = ''
 								resobj.cameraImage = resobj.data.image.image_best
 								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-									ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-									grqch:kycObj.grqch,
-									zjhm:kycObj.zjhm,
-									rzbd:1,//1是通过 0是不通过
-									cwyy:resobj
-								}).then(res=>{
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: kycObj.grqch,
+									zjhm: kycObj.zjhm,
+									rzbd: 1,//1是通过 0是不通过
+									cwyy: resobj
+								}).then(res => {
 									resolve(resobj)
 								})
 							} else {
 								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-									ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-									grqch:kycObj.grqch,
-									zjhm:kycObj.zjhm,
-									rzbd:0,//1是通过 0是不通过
-									cwyy:resobj
-								}).then(res=>{
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: kycObj.grqch,
+									zjhm: kycObj.zjhm,
+									rzbd: 0,//1是通过 0是不通过
+									cwyy: resobj
+								}).then(res => {
 									reject(resobj);
 								})
 							}
 						}, function (err) {
 							//9.18 人脸识别通过不通过调接口存取状态 张永胜
-							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-								ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-								grqch:kycObj.grqch,
-								zjhm:kycObj.zjhm,
-								rzbd:0,//1是通过 0是不通过
-								cwyy:err
-							}).then(res=>{
+							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+								ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+								grqch: kycObj.grqch,
+								zjhm: kycObj.zjhm,
+								rzbd: 0,//1是通过 0是不通过
+								cwyy: err
+							}).then(res => {
 								reject(err);
 							})
 						})
@@ -153,48 +227,48 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		},
-		//清除缓存
-		plugins.bitCacheClear = async () => {
-			return new Promise((resolve, reject) => {
-				if (window.CacheClear) {
-					window.CacheClear(res => {
-						resolve(res);
-					}, err => {
-						reject(err);
-					})
-				} else {
-					reject('window.CacheClear 不存在');
-				}
-			})
-		}
+			//清除缓存
+			plugins.bitCacheClear = async () => {
+				return new Promise((resolve, reject) => {
+					if (window.CacheClear) {
+						window.CacheClear(res => {
+							resolve(res);
+						}, err => {
+							reject(err);
+						})
+					} else {
+						reject('window.CacheClear 不存在');
+					}
+				})
+			}
 
 	}
 
 	//铜陵市 皖事通
-	if (versionType.indexOf('铜陵') != -1||versionType.indexOf('马鞍山') != -1) {
+	if (versionType.indexOf('铜陵') != -1 || versionType.indexOf('马鞍山') != -1) {
 		//人脸识别-最新对接 202205015
 		plugins.bitKyc = async (kycObj) => {
-		// ios端引用方式
-		// window.hydra=window.croods = require('../../public/jsSDK/wst_hydra_1.0.1').croods
+			// ios端引用方式
+			// window.hydra=window.croods = require('../../public/jsSDK/wst_hydra_1.0.1').croods
 			return new Promise((resolve, reject) => {
-				if(localStorage.getItem('_wstToken')){
-					let objdata={}
-					objdata.token=localStorage.getItem('_wstToken')
+				if (localStorage.getItem('_wstToken')) {
+					let objdata = {}
+					objdata.token = localStorage.getItem('_wstToken')
 					//如何是PC端需要使用人脸识别 需生成二维码 皖事通扫描二维码 暂不开放 不知道PC与皖事通的通信是如何进行的
 					// if(Vue.prototype.$bit.deviceType=='PC'){
 					// 	objdata.isApp=false
 					// }
-					Vue.prototype.$http.post('/wstRlsb/getFaceToken',objdata).then(res=>{
+					Vue.prototype.$http.post('/wstRlsb/getFaceToken', objdata).then(res => {
 						console.log(res)
 						if (window.hydra) {
 							window.hydra.customPlugin({
 								action: 'WstFacePlugin.faceConfirmParams',
-								params: { fvtoken:res.data.fvtoken,key:res.data.key},
+								params: { fvtoken: res.data.fvtoken, key: res.data.key },
 								success: function (res1) {
-									Vue.prototype.$http.post('/wstRlsb/accessCheck',{
-										accessToken:res1.accessToken
-									}).then(res2=>{
-										if(res1.facePhoto){
+									Vue.prototype.$http.post('/wstRlsb/accessCheck', {
+										accessToken: res1.accessToken
+									}).then(res2 => {
+										if (res1.facePhoto) {
 											res1.cameraImage = res1.facePhoto;//res1.facePhoto需要再申请备案
 										}
 										res1.msg = '活体核验成功';
@@ -209,7 +283,7 @@ const pluginsFn = (versionType) => {
 							reject('hydra 不存在')
 						}
 					})
-				}else{
+				} else {
 					reject('_wstToken不存在!')
 				}
 				// if (window.croods) {
@@ -249,23 +323,23 @@ const pluginsFn = (versionType) => {
 		// };
 		//获取电子证照-龙长红-20220523
 		plugins.dzzz = async (CertificateType) => {
-			return new Promise((resolve,reject)=>{
-				let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
-				Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken',{
+			return new Promise((resolve, reject) => {
+				let grInfo = JSON.parse(localStorage.getItem('_userinfo'))
+				Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
 					userNumber: grInfo.zjhm,
 					userName: grInfo.grqch,
 					CertificateType: CertificateType
-				}).then(res=>{
+				}).then(res => {
 					if (window.hydra) {
 						window.hydra.customPlugin({
 							action: 'WstFacePlugin.faceConfirmParams',
-							params: { fvtoken:res.fvtoken,key:res.key},
+							params: { fvtoken: res.fvtoken, key: res.key },
 							success: function (res1) {
-								Vue.prototype.$http.post('/wstRlsb/accessCheck',{
-									accessToken:res1.accessToken
-								}).then(res2=>{
+								Vue.prototype.$http.post('/wstRlsb/accessCheck', {
+									accessToken: res1.accessToken
+								}).then(res2 => {
 									res1.fvtoken = res.fvtoken;
-									res1.msg='活体核验成功'
+									res1.msg = '活体核验成功'
 									resolve(res1)
 								})
 							},
@@ -294,9 +368,9 @@ const pluginsFn = (versionType) => {
 					// });
 					croods.customPlugin({
 						action: "ServicePermissionPlugin.scan",
-						params: { reason:"获取扫一扫的信息" },
+						params: { reason: "获取扫一扫的信息" },
 						success: function (res) {
-							resolve({text:res.scanContent,result:res.scanContent});
+							resolve({ text: res.scanContent, result: res.scanContent });
 						},
 						fail: function (msg) {
 							reject(msg)
@@ -406,50 +480,50 @@ const pluginsFn = (versionType) => {
 									res.cameraImage = res.data.card_photo;
 									res.msg = '活体核验成功';
 									//9.18 人脸识别通过不通过调接口存取状态 张永胜
-									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-										ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-										grqch:kycObj.grqch,
-										zjhm:kycObj.zjhm,
-										rzbd:1,//1是通过 0是不通过
-										cwyy:res
-									}).then(res1=>{
+									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+										ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+										grqch: kycObj.grqch,
+										zjhm: kycObj.zjhm,
+										rzbd: 1,//1是通过 0是不通过
+										cwyy: res
+									}).then(res1 => {
 										resolve(res)
 									})
 								} else {
 									res.msg = `活体核验失败,人员信息不一致!需要认证人员信息:${kycObj.grqch} ${kycObj.zjhm},已认证人员信息:${res.data.card_name} ${res.data.card_id}`;
 									//9.18 人脸识别通过不通过调接口存取状态 张永胜
-									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-										ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-										grqch:kycObj.grqch,
-										zjhm:kycObj.zjhm,
-										rzbd:0,//1是通过 0是不通过
-										cwyy:res
-									}).then(res1=>{
+									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+										ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+										grqch: kycObj.grqch,
+										zjhm: kycObj.zjhm,
+										rzbd: 0,//1是通过 0是不通过
+										cwyy: res
+									}).then(res1 => {
 										reject(res)
 									})
 								}
 							} else {
 								res.msg = '活体核验失败';
 								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-									ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-									grqch:kycObj.grqch,
-									zjhm:kycObj.zjhm,
-									rzbd:0,//1是通过 0是不通过
-									cwyy:res
-								}).then(res1=>{
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: kycObj.grqch,
+									zjhm: kycObj.zjhm,
+									rzbd: 0,//1是通过 0是不通过
+									cwyy: res
+								}).then(res1 => {
 									reject(res)
 								})
 							}
 						} else {
 							//9.18 人脸识别通过不通过调接口存取状态 张永胜
-							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-								ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-								grqch:kycObj.grqch,
-								zjhm:kycObj.zjhm,
-								rzbd:0,//1是通过 0是不通过
-								cwyy:res
-							}).then(res1=>{
+							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+								ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+								grqch: kycObj.grqch,
+								zjhm: kycObj.zjhm,
+								rzbd: 0,//1是通过 0是不通过
+								cwyy: res
+							}).then(res1 => {
 								reject(`${res.msg}`);
 							})
 						}
@@ -548,13 +622,13 @@ const pluginsFn = (versionType) => {
 							if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
 								//获取人脸认证图片
 								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-									ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-									grqch:kycObj.grqch,
-									zjhm:kycObj.zjhm,
-									rzbd:1,//1是通过 0是不通过
-									cwyy:res
-								}).then(res1=>{
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: kycObj.grqch,
+									zjhm: kycObj.zjhm,
+									rzbd: 1,//1是通过 0是不通过
+									cwyy: res
+								}).then(res1 => {
 									if (data.mobileNo) {
 										axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
 											.then((res2) => {
@@ -590,13 +664,13 @@ const pluginsFn = (versionType) => {
 								})
 							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
 								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-									ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-									grqch:kycObj.grqch,
-									zjhm:kycObj.zjhm,
-									rzbd:1,//1是通过 0是不通过
-									cwyy:res
-								}).then(res1=>{
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: kycObj.grqch,
+									zjhm: kycObj.zjhm,
+									rzbd: 1,//1是通过 0是不通过
+									cwyy: res
+								}).then(res1 => {
 									if (data.mobileNo) {
 										//获取人脸认证图片
 										axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
@@ -635,13 +709,13 @@ const pluginsFn = (versionType) => {
 								// 其他情况
 								let msg = '活体核验失败';
 								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-									ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-									grqch:kycObj.grqch,
-									zjhm:kycObj.zjhm,
-									rzbd:0,//1是通过 0是不通过
-									cwyy:res
-								}).then(res1=>{
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: kycObj.grqch,
+									zjhm: kycObj.zjhm,
+									rzbd: 0,//1是通过 0是不通过
+									cwyy: res
+								}).then(res1 => {
 									reject(msg)
 								})
 							}
@@ -708,7 +782,7 @@ const pluginsFn = (versionType) => {
 				if (sc.isYCSMT()) {//我的盐城平台
 					sc.chooseImage({
 						count: 9,
-						sizeType: ['original'],
+						sizeType: ['original', 'compressed'],
 						sourceType: ['album', 'camera']
 					},
 						function (res) {
@@ -790,13 +864,13 @@ const pluginsFn = (versionType) => {
 					if (resobj.StateCode == 1) {
 						resobj.msg = '活体核验成功'
 						//9.18 人脸识别通过不通过调接口存取状态 张永胜
-						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-							ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-							grqch:kycObj.grqch,
-							zjhm:kycObj.zjhm,
-							rzbd:1,//1是通过 0是不通过
-							cwyy:resobj
-						}).then(res1=>{
+						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+							ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+							grqch: kycObj.grqch,
+							zjhm: kycObj.zjhm,
+							rzbd: 1,//1是通过 0是不通过
+							cwyy: resobj
+						}).then(res1 => {
 							resolve(resobj)
 						})
 					}
@@ -804,13 +878,13 @@ const pluginsFn = (versionType) => {
 						// Vue.prototype.$message.error(resobj.Message)
 						resobj.msg = '活体核验失败'
 						//9.18 人脸识别通过不通过调接口存取状态 张永胜
-						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-							ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-							grqch:kycObj.grqch,
-							zjhm:kycObj.zjhm,
-							rzbd:0,//1是通过 0是不通过
-							cwyy:resobj
-						}).then(res1=>{
+						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+							ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+							grqch: kycObj.grqch,
+							zjhm: kycObj.zjhm,
+							rzbd: 0,//1是通过 0是不通过
+							cwyy: resobj
+						}).then(res1 => {
 							reject(resobj.msg)
 						})
 					}
@@ -826,58 +900,58 @@ const pluginsFn = (versionType) => {
 
 	}
 	//重庆市 PC端
-	if(versionType.indexOf('重庆') != -1){
+	if (versionType.indexOf('重庆') != -1) {
 		//PC还是移动端
 		let userAgentInfo = navigator.userAgent;
-		let Agents = [ "Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone" ];
+		let Agents = ["Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone"];
 		let flag = true;
-		Agents.forEach( val => {
-			if ( userAgentInfo.indexOf( val ) != -1 ) {
+		Agents.forEach(val => {
+			if (userAgentInfo.indexOf(val) != -1) {
 				flag = false;
 			}
-		} )
+		})
 		const deviceType = flag ? "PC" : "Mobile";
-		if(deviceType == 'PC'){
+		if (deviceType == 'PC') {
 			plugins.bitKyc = async (kycObj) => {
 				return new Promise((resolve, reject) => {
 					//重庆人脸识别组件
-					Vue.prototype.$cqface(kycObj).then(res=>{
+					Vue.prototype.$cqface(kycObj).then(res => {
 						//人脸识别通过
-						if(res.rncResult==2){
+						if (res.rncResult == 2) {
 							let resobj = {
 								msg: '活体核验成功'
 							}
 							//9.18 人脸识别通过不通过调接口存取状态 张永胜
-							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-								ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-								grqch:kycObj.grqch,
-								zjhm:kycObj.zjhm,
-								rzbd:1,//1是通过 0是不通过
-								cwyy:res.description
-							}).then(res=>{
+							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+								ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+								grqch: kycObj.grqch,
+								zjhm: kycObj.zjhm,
+								rzbd: 1,//1是通过 0是不通过
+								cwyy: res.description
+							}).then(res => {
 								resolve(resobj)
 							})
-						}else{
+						} else {
 							let resobj = {
 								msg: res.description
 							}
 							//9.18 人脸识别通过不通过调接口存取状态 张永胜
-							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-								ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-								grqch:kycObj.grqch,
-								zjhm:kycObj.zjhm,
-								rzbd:0,//1是通过 0是不通过
-								cwyy:res.description
-							}).then(res=>{
+							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+								ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+								grqch: kycObj.grqch,
+								zjhm: kycObj.zjhm,
+								rzbd: 0,//1是通过 0是不通过
+								cwyy: res.description
+							}).then(res => {
 								reject(resobj)
 							})
 						}
-					}).catch(err=>{
+					}).catch(err => {
 						alert(err)
 					})
 				})
 			};
-		}else {
+		} else {
 			if (localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
 					return new Promise((resolve, reject) => {
@@ -904,35 +978,35 @@ const pluginsFn = (versionType) => {
 		}
 	}
 	//邢台市 便利邢
-	if(versionType.indexOf('邢台') != -1){
+	if (versionType.indexOf('邢台') != -1) {
 		//人脸识别
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise((resolve, reject) => {
-				Vue.prototype.$bridge.callhandler("getFace",{name: kycObj.grqch,idCard: kycObj.zjhm},(data) => {
+				Vue.prototype.$bridge.callhandler("getFace", { name: kycObj.grqch, idCard: kycObj.zjhm }, (data) => {
 					//识别成功
-					let resobj=JSON.parse(data)
-					if(resobj.code==1){
+					let resobj = JSON.parse(data)
+					if (resobj.code == 1) {
 						resobj.msg = '活体核验成功'
 						//9.18 人脸识别通过不通过调接口存取状态 张永胜
-						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-							ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-							grqch:kycObj.grqch,
-							zjhm:kycObj.zjhm,
-							rzbd:1,//1是通过 0是不通过
-							cwyy:resobj
-						}).then(res1=>{
+						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+							ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+							grqch: kycObj.grqch,
+							zjhm: kycObj.zjhm,
+							rzbd: 1,//1是通过 0是不通过
+							cwyy: resobj
+						}).then(res1 => {
 							resolve(resobj)
 						})
-					}else if(resobj.code==0){
+					} else if (resobj.code == 0) {
 						resobj.msg = '活体核验失败'
 						//9.18 人脸识别通过不通过调接口存取状态 张永胜
-						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd',{
-							ywbh:kycObj.ywbh?kycObj.ywbh:'1001',
-							grqch:kycObj.grqch,
-							zjhm:kycObj.zjhm,
-							rzbd:0,//1是通过 0是不通过
-							cwyy:resobj
-						}).then(res1=>{
+						Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+							ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+							grqch: kycObj.grqch,
+							zjhm: kycObj.zjhm,
+							rzbd: 0,//1是通过 0是不通过
+							cwyy: resobj
+						}).then(res1 => {
 							reject(resobj.msg)
 						})
 					}
@@ -941,8 +1015,8 @@ const pluginsFn = (versionType) => {
 		};
 		//扫码
 		plugins.bitScan = async () => {
-			return new Promise((resolve,reject)=>{
-				Vue.prototype.$bridge.callhandler("getScan",{},(data) => {
+			return new Promise((resolve, reject) => {
+				Vue.prototype.$bridge.callhandler("getScan", {}, (data) => {
 					let url = {
 						result: data
 					}
@@ -961,8 +1035,8 @@ const pluginsFn = (versionType) => {
 		// }
 		// 保存图片到本地相册(邢台app没有分享功能,所以用保存到本地相册代替)
 		plugins.getPhoto = async (base64) => {
-			return new Promise((resolve,reject)=>{
-				Vue.prototype.$bridge.callhandler("getSaveToAlbum",{imageurl:base64},(data) => {
+			return new Promise((resolve, reject) => {
+				Vue.prototype.$bridge.callhandler("getSaveToAlbum", { imageurl: base64 }, (data) => {
 					resolve('保存成功')
 				})
 			})

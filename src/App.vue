@@ -300,6 +300,9 @@
   </div>
 </template>
 <script>
+window.ResideCode = (str)=>{
+  this.ResideCode(str)
+}
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
@@ -780,6 +783,9 @@ export default {
         }
       }, 15);
     },
+    ResideCode(str){
+      alert(str)
+    },
     //扫描二维码
     fnScan() {
       if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
@@ -789,11 +795,11 @@ export default {
         var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
         //ios终端 
         if (isiOS) {
-          window.webkit.messageHandlers.ResideCode.postMessage("").then(res=>{
+          window.webkit.messageHandlers.ScanQRCode4H5.postMessage("").then(res=>{
             alert(res)
           })
         } else {
-          javascript: android.ResideCode("").then(res=>{
+          javascript: android.ScanQRCode4H5("").then(res=>{
             alert(res)
           })
         }
