@@ -782,7 +782,7 @@ const pluginsFn = (versionType) => {
 				if (sc.isYCSMT()) {//我的盐城平台
 					sc.chooseImage({
 						count: 9,
-						sizeType: ['original'],
+						sizeType: ['original', 'compressed'],
 						sourceType: ['album', 'camera']
 					},
 						function (res) {

@@ -4701,7 +4701,7 @@ const mergeModulesDataFn = async(modulesDataArr)=>{
 			}
 			//已登房
 			if(modulesData.yd_f&&modulesData.yd_f.zhlist){
-				zhlist.push(modulesData.yd_f.zhlist);
+				zhlist = [...zhlist,...modulesData.yd_f.zhlist]
 			}	
 		})
 		returnData = await modulesDataFn(modulesDataArr[0]);
