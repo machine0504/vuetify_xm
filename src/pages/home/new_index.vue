@@ -232,12 +232,12 @@ export default {
             JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
         : '游客'
       let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch
-      // this.$emit('dqdata', dqjs, dqgr)
       let dq_dw_data={
         dqjs:dqjs,
         dqgr:dqgr
       }
       sessionStorage.setItem('dq_dw_data',JSON.stringify(dq_dw_data))
+      this.$emit('dqdata', dqjs, dqgr)
     }
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!

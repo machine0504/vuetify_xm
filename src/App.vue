@@ -132,7 +132,7 @@
           <keep-alive>
             <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
           </keep-alive>
-          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
         <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)">
           <v-btn @click="()=>{$router.replace('/index')}">
@@ -238,7 +238,7 @@
           <keep-alive>
             <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
           </keep-alive>
-          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
       </template>
 
@@ -300,6 +300,9 @@
   </div>
 </template>
 <script>
+window.ResideCode = (str)=>{
+  this.ResideCode(str)
+}
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
@@ -403,7 +406,7 @@ export default {
       else {
         this.helpDoc = false
       }
-      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || ((this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1 || this.dqCity.indexOf('宝鸡') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1||this.dqCity.indexOf('邢台') != -1 || ((this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1 || this.dqCity.indexOf('宝鸡') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
         this.class_bar = 'lianyungang'
         this.class_grqch = 'lianyungang_grqch'
       }
@@ -437,13 +440,6 @@ export default {
   async mounted() {
     if (localStorage.getItem('_fromLogin') == '/govlogin?suxiaodeng=1') {
       this.isShowSuxiaodeng = true
-    }
-    if(sessionStorage.getItem('dq_dw_data')){
-      this.dqjs = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqjs
-      if (this.dqjs.indexOf('有房家庭') != -1) {
-        this.dqjs = '个人'
-      }
-      this.grqch = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqgr
     }
     this.allCityList = await this.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false })
     await this.getConfigFn(async () => {
@@ -502,7 +498,21 @@ export default {
     newPageFn(data) {
       this.is_new_page = data
     },
-
+    dqselect(data, data1) {
+      if(sessionStorage.getItem('dq_dw_data')){
+        this.dqjs = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqjs
+        if (this.dqjs.indexOf('有房家庭') != -1) {
+          this.dqjs = '个人'
+        }
+        this.grqch = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqgr
+      }else{
+        this.dqjs = data
+        if (this.dqjs.indexOf('有房家庭') != -1) {
+          this.dqjs = '个人'
+        }
+        this.grqch = data1
+      }
+    },
     //打开七鱼
     openqy() {
       window.openSdk()
@@ -773,6 +783,9 @@ export default {
         }
       }, 15);
     },
+    ResideCode(str){
+      alert(str)
+    },
     //扫描二维码
     fnScan() {
       if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
@@ -782,11 +795,11 @@ export default {
         var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
         //ios终端 
         if (isiOS) {
-          window.webkit.messageHandlers.ResideCode.postMessage("").then(res=>{
+          window.webkit.messageHandlers.ScanQRCode4H5.postMessage("").then(res=>{
             alert(res)
           })
         } else {
-          javascript: android.ResideCode("").then(res=>{
+          javascript: android.ScanQRCode4H5("").then(res=>{
             alert(res)
           })
         }

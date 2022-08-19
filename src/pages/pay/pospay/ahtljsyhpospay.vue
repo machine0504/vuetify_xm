@@ -377,9 +377,8 @@
             ></v-select>
           </v-col>
         </v-row>-->
-
+        <div style="color:orange;text-align:center">建行POS支付</div>
         <v-row justify="center" align="center">
-
           <v-btn
               class="ma-2"
               color="#64b5f6"
@@ -431,6 +430,7 @@
 
 
 
+
           <!--<v-btn
               class="ma-2"
               color="#64b5f6"
@@ -472,6 +472,10 @@
           </v-btn>
 
         </v-row>
+      <div style="color:orange;text-align:center">一卡(码)清缴</div>
+       <div style="display:flex;justify-content:center;">
+          <img :src="yikaqingImgUrl" alt="" style="width:200px;height:200px;display:block">
+       </div>
       </v-form>
     </v-container>
   </div>
@@ -510,6 +514,7 @@ export default {
       successPay:false,
       //POS机调用返回
       posdata:{},
+      yikaqingImgUrl:''
 
     };
   },
@@ -542,7 +547,18 @@ export default {
         }else {
           await this.getNeedPayMeng2(this.ywbh)
         }
-
+        //铜陵生成一卡清二维码
+        await this.$http.post('/pay/createPosOrder',{
+          ywbh:this.ywbh,
+          beanType:'ahTlYkqPay',
+          payItems:'',
+          amount:this.djje
+        }).then(res=>{
+          console.log(res)
+          if(res){
+            this.yikaqingImgUrl=res.payUrl
+          }
+        })
       }else {
         this.$message.error("业务编号为空")
       }
