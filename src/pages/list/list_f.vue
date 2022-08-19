@@ -348,7 +348,7 @@ export default {
 			let url = '';
 			let getListData = {};
 			getListData = {...this.searchData,...this.tablePageData,ywxh:this.ywxh,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}
-			if(this.ywdy.hddy.sjywmc.indexOf('期房')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 				url = '/businesslpb/getLpbZh1';
 			}else{
 				url = '/v2/business/bdc/house/list';
@@ -356,14 +356,14 @@ export default {
 
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
-					if(this.ywdy.hddy.sjywmc.indexOf('期房')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 						this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					}else{
 						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					}
 					
 				}else{
-					if(this.ywdy.hddy.sjywmc.indexOf('期房')!=-1){
+					if(this.ywdy.hddy.llywmcs.indexOf('期房')!=-1){
 						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					}else{
 						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
