@@ -132,7 +132,7 @@
           <keep-alive>
             <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
           </keep-alive>
-          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
         <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)">
           <v-btn @click="()=>{$router.replace('/index')}">
@@ -238,7 +238,7 @@
           <keep-alive>
             <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
           </keep-alive>
-          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
       </template>
 
@@ -438,13 +438,6 @@ export default {
     if (localStorage.getItem('_fromLogin') == '/govlogin?suxiaodeng=1') {
       this.isShowSuxiaodeng = true
     }
-    if(sessionStorage.getItem('dq_dw_data')){
-      this.dqjs = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqjs
-      if (this.dqjs.indexOf('有房家庭') != -1) {
-        this.dqjs = '个人'
-      }
-      this.grqch = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqgr
-    }
     this.allCityList = await this.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false })
     await this.getConfigFn(async () => {
       if (window.cordova) {
@@ -502,7 +495,21 @@ export default {
     newPageFn(data) {
       this.is_new_page = data
     },
-
+    dqselect(data, data1) {
+      if(sessionStorage.getItem('dq_dw_data')){
+        this.dqjs = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqjs
+        if (this.dqjs.indexOf('有房家庭') != -1) {
+          this.dqjs = '个人'
+        }
+        this.grqch = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqgr
+      }else{
+        this.dqjs = data
+        if (this.dqjs.indexOf('有房家庭') != -1) {
+          this.dqjs = '个人'
+        }
+        this.grqch = data1
+      }
+    },
     //打开七鱼
     openqy() {
       window.openSdk()
