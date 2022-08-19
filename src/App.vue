@@ -498,20 +498,27 @@ export default {
     newPageFn(data) {
       this.is_new_page = data
     },
-
+    dqselect(data, data1) {
+      if(sessionStorage.getItem('dq_dw_data')){
+        this.dqjs = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqjs
+        if (this.dqjs.indexOf('有房家庭') != -1) {
+          this.dqjs = '个人'
+        }
+        this.grqch = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqgr
+      }else{
+        this.dqjs = data
+        if (this.dqjs.indexOf('有房家庭') != -1) {
+          this.dqjs = '个人'
+        }
+        this.grqch = data1
+      }
+    },
     //打开七鱼
     openqy() {
       window.openSdk()
     },
     homeselect(data) {
       this.homedata = data
-    },
-    dqselect(data, data1) {
-      this.dqjs = data
-      if (this.dqjs.indexOf('有房家庭') != -1) {
-        this.dqjs = '个人'
-      }
-      this.grqch = data1
     },
     appshowdata() {
       replace

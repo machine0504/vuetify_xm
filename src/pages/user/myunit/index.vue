@@ -522,7 +522,12 @@ export default {
 							: this.grInfo.dwinfo.dwlb + '-' + this.grInfo.dwinfo.dwqch
 						: '游客';
 					let dqgr = this.grInfo.grqch;
-					this.$emit('dqdata', dqjs, dqgr);
+					let dq_dw_data={
+						dqjs:dqjs,
+						dqgr:dqgr
+					}
+					sessionStorage.setItem('dq_dw_data',JSON.stringify(dq_dw_data))
+					this.$emit('dqdata', dqjs, dqgr)
 				} else {
 					this.$router.push('login');
 				}

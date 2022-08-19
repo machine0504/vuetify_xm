@@ -332,6 +332,11 @@ export default {
 					: JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+ '-' +JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
 				: '游客';
       let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch
+      let dq_dw_data={
+        dqjs:dqjs,
+        dqgr:dqgr
+      }
+      sessionStorage.setItem('dq_dw_data',JSON.stringify(dq_dw_data))
       this.$emit('dqdata', dqjs, dqgr)
       if (
         JSON.parse(localStorage.getItem('_userinfo')).dwinfo &&

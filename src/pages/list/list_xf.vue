@@ -66,7 +66,13 @@
 							搜索
 						</v-btn>
 					</template>
-					
+					<template v-else>
+						<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+						<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+							<v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</template>
 				</div>
 			</div>
 		</template>
@@ -321,7 +327,7 @@ export default {
 					this.headerFn();
 					await this.getZJRDataFn(async ()=>{
 						if(this.jfjfz){
-							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1&&this.versionType.indexOf('延安')==-1){
 								await this.getListDataFn(true);
 							}else{
 								this.btnTypeFn();
@@ -407,6 +413,13 @@ export default {
 						text:'知道了',
 					}])
 				}
+				if(btnFn){
+					this.btnTypeFn();
+				}else{
+					this.isLoad = false;
+					await this.$loading.hide();
+				}	
+			}).catch(async err=>{
 				if(btnFn){
 					this.btnTypeFn();
 				}else{

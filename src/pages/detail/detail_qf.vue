@@ -370,8 +370,10 @@ export default {
 				this.tabArr = [];
 				
 				await this.getYwdyFn(async () => {
-					if(this.isXingTai){
+					if(this.versionType.indexOf('邢台')>=0||this.versionType.indexOf('铜陵')>=0){
 						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
+					}
+					if(this.isXingTai){
 						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh})
 					}
 					await this.getPageConfigFn(async () => {

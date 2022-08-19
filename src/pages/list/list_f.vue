@@ -138,14 +138,6 @@ export default {
 			ywxh:'',
 			expanded:[],
 			singleExpand:true,
-			tipzd:[
-				{text:'房号',zd:'fh'},
-				{text:'房屋状态',zd:'ywxl'},
-				{text:'建筑面积',zd:'jzmj',dwzd:'mjdw'},
-				{text:'规划用途',zd:'ghyt'},
-				{text:'房屋性质',zd:'fwxz'},
-				{text:'坐落',zd:'zl'},
-			]
 		};
 	},
 	async mounted() {
@@ -172,22 +164,31 @@ export default {
 			await this.$loading.show();
 			this.isLoad = true;
 			this.listLoad = true;
-			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-				this.searchData.grqch = this.grInfo.grqch;
-				this.searchData.zjhm = this.grInfo.zjhm;
-				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-			}else{
-				this.searchData.grqch = this.grInfo.dwinfo.dwqch;
-				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
-				this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-			}
 			let size = Math.ceil(window.innerHeight / 50) + 2;
 			console.log('pagesize', size);
 			this.tablePageData.pageSize = size > 5 ? size : 5;
-			await this.headersFn();
-			await this.pageSetAreaShowFn();
 			await this.getYwdyFn(async ()=>{
-				await this.getListDataFn();
+				await this.headersFn();
+				await this.pageSetAreaShowFn();
+				if(this.$bit.isStaffFn({},this.ywdy.hddy)==='是'){
+					this.searchData.grqch = '';
+					this.searchData.zjhm = '';
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+					this.searchData.grqch = this.grInfo.grqch;
+					this.searchData.zjhm = this.grInfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+				}else{
+					this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+				}
+				if(this.$bit.isStaffFn({},this.ywdy.hddy)==='是'){
+					this.listLoad = false;
+					this.isLoad = false;
+				}else{
+					await this.getListDataFn();			
+				}
 				let timer = setTimeout(()=>{
 					clearTimeout(timer);
 					this.pageSetAreaHeightFn();
@@ -347,12 +348,27 @@ export default {
 			let url = '';
 			let getListData = {};
 			getListData = {...this.searchData,...this.tablePageData,ywxh:this.ywxh,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}
-			url = '/businesslpb/getLpbZh1';
+			if(this.ywdy.hddy.sjywmc.indexOf('期房')!=-1){
+				url = '/businesslpb/getLpbZh1';
+			}else{
+				url = '/v2/business/bdc/house/list';
+			}
+
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
-					this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					if(this.ywdy.hddy.sjywmc.indexOf('期房')!=-1){
+						this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					}else{
+						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					}
+					
 				}else{
-					this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					if(this.ywdy.hddy.sjywmc.indexOf('期房')!=-1){
+						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					}else{
+						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					}
+					
 				}
 				this.listLoad = false;
 				this.isLoad = false;

@@ -1935,7 +1935,7 @@ export default {
 						clearInterval(timer);
 						this.hiddenLoadFn(false);
 						//2022-03-08 邢台电子签名签章调用
-						if(this.isXingTai){
+						if(this.versionType.indexOf('邢台')>=0||this.versionType.indexOf('铜陵')>=0){
                             this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
 						}
 						await this.$loading.hide();
