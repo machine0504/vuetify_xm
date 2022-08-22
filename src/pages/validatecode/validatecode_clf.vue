@@ -839,6 +839,7 @@ export default {
 														//pc下签字
 														console.log(2042,this.modulesData)
 														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
+															await this.$loading.show();
 															this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																await this.$loading.hide();
 																this.qianZiScan=true
@@ -856,6 +857,7 @@ export default {
 															// }else{
 																await this.saveDataFn();
 																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$loading.show();
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																			await this.$loading.hide();

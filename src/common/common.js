@@ -1461,6 +1461,14 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 				dz: grData.dz ? grData.dz : '',
 			}
 		}
+		let hList = [];
+		modulesData.yd_f.zhlist.forEach(zh=>{
+			if(zh.hlist){
+				zh.hlist.forEach(h=>{
+					hList.push(h)
+				})
+			}
+		})
 		if ( hddy.hdczqllb == '所有权' ) {
 			if ( modulesData.jd_ql.syq && modulesData.jd_ql.syq.length > 0 && modulesData.jd_ql.syq[ 0 ].hdjdydm ) {
 				defaultQLObj = {
@@ -1495,11 +1503,19 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					sfyx: '1'
 				}
 			}
-			modulesData.jd_ql.syq.push( {
-				...defaultQLObj,
-				...defaultGRObj,
-				...data
-			} );
+			hList.forEach(h=>{
+				modulesData.jd_ql.syq.push( {
+					...defaultQLObj,
+					...defaultGRObj,
+					...data,
+					...{
+						fwdm:h.fwdm,
+						djdydm:h.djdydm,
+						hdjdydm:h.hdjdydm,
+						zl:h.zl,
+					}
+				} );
+			})
 		} else if ( hddy.hdczqllb == '抵押权' ) {
 			if ( modulesData.jd_ql.dyq && modulesData.jd_ql.dyq.length > 0 ) {
 				defaultQLObj = {
@@ -1531,11 +1547,19 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 			if ( grData && ( ( grData.grqch && grData.grqch.indexOf( '公积金管理中心' ) != -1 ) || ( grData.dwinfo && grData.dwinfo.dwlb.indexOf( '公积金' ) != -1 ) ) ) {
 				defaultQLObj.dklb = '公积金贷款';
 			}
-			modulesData.jd_ql.dyq.push( {
-				...defaultQLObj,
-				...defaultGRObj,
-				...data
-			} );
+			hList.forEach(h=>{
+				modulesData.jd_ql.dyq.push( {
+					...defaultQLObj,
+					...defaultGRObj,
+					...data,
+					...{
+						fwdm:h.fwdm,
+						djdydm:h.djdydm,
+						hdjdydm:h.hdjdydm,
+						zl:h.zl,
+					}
+				} );
+			})
 		} else if ( hddy.hdczqllb == '用益权' ) {
 			if ( modulesData.jd_ql.yyq && modulesData.jd_ql.yyq.length > 0 ) {
 				defaultQLObj = {
@@ -1561,11 +1585,19 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 				}
 			}
 
-			modulesData.jd_ql.yyq.push( {
-				...defaultQLObj,
-				...defaultGRObj,
-				...data
-			} );
+			hList.forEach(h=>{
+				modulesData.jd_ql.yyq.push( {
+					...defaultQLObj,
+					...defaultGRObj,
+					...data,
+					...{
+						fwdm:h.fwdm,
+						djdydm:h.djdydm,
+						hdjdydm:h.hdjdydm,
+						zl:h.zl,
+					}
+				} );
+			})
 		} else if ( hddy.hdczqllb == '限制权' ) {
 			if ( modulesData.jd_ql.xzq && modulesData.jd_ql.xzq.length > 0 ) {
 				defaultQLObj = {
@@ -1593,11 +1625,19 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 				}
 			}
 
-			modulesData.jd_ql.xzq.push( {
-				...defaultQLObj,
-				...defaultGRObj,
-				...data
-			} );
+			hList.forEach(h=>{
+				modulesData.jd_ql.xzq.push( {
+					...defaultQLObj,
+					...defaultGRObj,
+					...data,
+					...{
+						fwdm:h.fwdm,
+						djdydm:h.djdydm,
+						hdjdydm:h.hdjdydm,
+						zl:h.zl,
+					}
+				} );
+			})
 		}
 		console.log( 1111,modulesData )
 		return modulesData;

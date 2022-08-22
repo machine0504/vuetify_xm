@@ -107,6 +107,9 @@
 												<v-col :key="'index_yd_ql_syq5' + index" v-if="gr.zjhm==ql.zjhm&&versionType.indexOf('延安')>=0" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled  auto-grow label="土地使用结束日期" v-model="ql.qljsrq"></bit-input>
 												</v-col>
+												<v-col :key="'index_yd_ql_syq6' + index" v-if="gr.zjhm==ql.zjhm&&versionType.indexOf('延安')>=0&&data.hCount>1" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled  auto-grow label="坐落" v-model="ql.zl"></bit-input>
+												</v-col>
 											</template>
 											<!-- 家庭成员 -->
 											<template v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||confirm.yddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">

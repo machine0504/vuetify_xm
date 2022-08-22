@@ -96,6 +96,7 @@
       <div ref="selectDiv" class="select-div">
 				<template>
 					<v-switch v-if="versionType.indexOf('盐城')!=-1&&ywdy.hddy.llywmc.indexOf('存量房')==-1&&selectDivShow" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
+					<v-switch v-if="multipleModel&&ywdy.hddy.llywmc.indexOf('存量房')!=-1" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="多选模式" @change="headerFn"></v-switch>
 				</template>
       </div>
     </template>
@@ -243,6 +244,7 @@ export default {
       dwlistData: [],
       //读卡时带入yd地址
       ydgr_dz: '',
+			multipleModel:false,
     };
   },
   created() { },
@@ -399,6 +401,9 @@ export default {
         if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
           this.selectDivShow = true;
         }
+				if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					this.multipleModel = true;
+				}
         if (callback) {
           callback();
         }
@@ -668,101 +673,167 @@ export default {
     },
     //申请多套
     async goApplyFn1() {
-      //判断：（选择长度大于1时）
-      //1. 有且只有一个是住宅 其他的为车库或则车位
-      //2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库/车位的关联业务编号是住宅的，
-      //即车库挂在住宅上
-			if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdczqllb==='抵押权'){
-				await this.dyCreateYWBBHFn();
-				return false;
+			//20220817 多套房屋 不区分规划用途
+			if(this.multipleModel){
+				console.log(this.selected);
+				if(this.selected.length>0){
+					await this.$loading.show();
+					let yzData = {};
+					yzData.ywxh = this.ywxh;
+					yzData.fwxx = [...this.selected];
+					await this.$http.post('/v2/business/validateCanDone', yzData,{bitload: false}).then(async response=>{
+						let indexModulesData = {};
+						//获取每个房子的七大段 应校验权利人是否一致~
+						await this.$http.all(this.postArrFn(this.selected)).then(async res=>{
+							indexModulesData = await this.$bit.mergeModulesDataFn(res);
+							if(this.$route.query.ywxlxh){
+								indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
+								indexModulesData.hd.ywxlxhAbled = false;
+							}else{
+								indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+							}
+							if(this.sjly){
+								indexModulesData.hd.sjly = this.$route.query.sjly;
+							}
+							if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+								indexModulesData.sfcjdyyw = '是';
+							}
+							//获取联系信息
+							await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
+								indexModulesData = resModulesData;
+								//添加代理人……
+								//初始化快递信息
+								indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+								//获取房屋信息之后先保存一次,即先生成业务编号
+								//await this.$loading.hide();
+								console.log('初次保存的数据:',indexModulesData)
+								await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+									await this.$loading.hide();
+									await this.$message.success('业务生成成功!');
+									await this.$bit.router.push('/detail_staff',{ywbh:res1,ywxh:this.ywxh});
+								})
+							});
+						})	
+					})
+				}else{
+					 await this.$message.warning(`请选择不动产!`);
+				}
+			}else{
+				//判断：（选择长度大于1时）
+				//1. 有且只有一个是住宅 其他的为车库或则车位
+				//2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库/车位的关联业务编号是住宅的，
+				//即车库挂在住宅上
+				if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdczqllb==='抵押权'){
+					await this.dyCreateYWBBHFn();
+					return false;
+				}
+				if (this.selected.length > 1) {
+				  let iszz = false;
+				  let zzNo = 0;
+				  let hasQT = false;
+				  this.selected.forEach(val => {
+				    if (val.ghyt && val.ghyt.indexOf('住宅') != -1) {
+				      iszz = true;
+				      zzNo++;
+				    } else if ((val.ghyt && val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1) || !val.ghyt) {
+				      hasQT = true;
+				    }
+				  });
+				
+				  if (!iszz) {
+				    await this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
+				    return false;
+				  }
+				  if (zzNo != 1) {
+				    await this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
+				    return false;
+				  }
+				  if (hasQT) {
+				    await this.$confirm(`只能选择住宅和车库(或车位)!`, [{ text: '知道了' }]);
+				    return false;
+				  }
+				  this.selected.sort(a => {
+				    if (a.ghyt.indexOf('住宅') != -1) {
+				      return -1;
+				    } else {
+				      return 1;
+				    }
+				  });
+				}
+				//判断能否出售
+				if (this.selected.length > 0) {
+				  let canNext = true;
+				  let tipTxt = '';
+				  this.selected.forEach((val, index) => {
+				    if (!val.infoComplete || val.infoComplete != true) {
+				      canNext = false;
+				      tipTxt = val.infoCompleteTips;
+				    }
+				    if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
+				      if (!val.sfcjdyyw || (val.sfcjdyyw != '是' && val.sfcjdyyw != '否')) {
+				        canNext = false;
+				        tipTxt = '请勾选车位是否抵押!';
+				      }
+				    }
+				    //多套时,权利人必须一致
+				    if (index > 0) {
+				      if (this.$bit.isGRFn(val)) {
+				        if (!(this.$bit.isAequalB(val.grqch, this.selected[0].grqch) && this.$bit.isAequalB(val.zjlb, this.selected[0].zjlb) && this.$bit.isAequalB(val.zjhm, this.selected[0].zjhm))) {
+				          canNext = false;
+				          tipTxt = '多套不动产的权利人应一致!';
+				        }
+				      } else {
+				        if (!this.$bit.isAequalB(val.grqch, this.selected[0].grqch)) {
+				          canNext = false;
+				          tipTxt = '多套不动产的权利人应一致!';
+				        }
+				      }
+				    }
+				  });
+				  if (canNext) {
+				    let yzData = {};
+				    yzData.ywxh = this.ywxh;
+				    yzData.fwxx = [...this.selected];
+				    await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
+				      this.$bit.router.push(
+				        '/applyzy_staff',
+				        {
+				          ywxh: this.ywxh,
+				          ...this.searchData,
+				          houseArr: this.selected,
+				          ydgr_dz: this.ydgr_dz
+				        },
+				        true
+				      );
+				    });
+				  } else {
+				    await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
+				  }
+				} else {
+				  await this.$confirm(`请选择不动产!`, [{ text: '知道了' }]);
+				}
 			}
-      if (this.selected.length > 1) {
-        let iszz = false;
-        let zzNo = 0;
-        let hasQT = false;
-        this.selected.forEach(val => {
-          if (val.ghyt && val.ghyt.indexOf('住宅') != -1) {
-            iszz = true;
-            zzNo++;
-          } else if ((val.ghyt && val.ghyt.indexOf('车库') == -1 && val.ghyt.indexOf('车位') == -1) || !val.ghyt) {
-            hasQT = true;
-          }
-        });
-
-        if (!iszz) {
-          await this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
-          return false;
-        }
-        if (zzNo != 1) {
-          await this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
-          return false;
-        }
-        if (hasQT) {
-          await this.$confirm(`只能选择住宅和车库(或车位)!`, [{ text: '知道了' }]);
-          return false;
-        }
-        this.selected.sort(a => {
-          if (a.ghyt.indexOf('住宅') != -1) {
-            return -1;
-          } else {
-            return 1;
-          }
-        });
-      }
-      //判断能否出售
-      if (this.selected.length > 0) {
-        let canNext = true;
-        let tipTxt = '';
-        this.selected.forEach((val, index) => {
-          if (!val.infoComplete || val.infoComplete != true) {
-            canNext = false;
-            tipTxt = val.infoCompleteTips;
-          }
-          if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
-            if (!val.sfcjdyyw || (val.sfcjdyyw != '是' && val.sfcjdyyw != '否')) {
-              canNext = false;
-              tipTxt = '请勾选车位是否抵押!';
-            }
-          }
-          //多套时,权利人必须一致
-          if (index > 0) {
-            if (this.$bit.isGRFn(val)) {
-              if (!(this.$bit.isAequalB(val.grqch, this.selected[0].grqch) && this.$bit.isAequalB(val.zjlb, this.selected[0].zjlb) && this.$bit.isAequalB(val.zjhm, this.selected[0].zjhm))) {
-                canNext = false;
-                tipTxt = '多套不动产的权利人应一致!';
-              }
-            } else {
-              if (!this.$bit.isAequalB(val.grqch, this.selected[0].grqch)) {
-                canNext = false;
-                tipTxt = '多套不动产的权利人应一致!';
-              }
-            }
-          }
-        });
-        if (canNext) {
-          let yzData = {};
-          yzData.ywxh = this.ywxh;
-          yzData.fwxx = [...this.selected];
-          await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-            this.$bit.router.push(
-              '/applyzy_staff',
-              {
-                ywxh: this.ywxh,
-                ...this.searchData,
-                houseArr: this.selected,
-                ydgr_dz: this.ydgr_dz
-              },
-              true
-            );
-          });
-        } else {
-          await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
-        }
-      } else {
-        await this.$confirm(`请选择不动产!`, [{ text: '知道了' }]);
-      }
     },
-    //楼盘表
+    //生成请求
+    postArrFn(validateArr){
+    	let postArr = [];
+    	validateArr.forEach(h=>{
+    		let url;
+    		if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+    			if(this.ywdy.hddy.hdczqllb=='抵押权'){
+    				url = '/zxyw/business/dyzx/info';
+    			}else{
+    				url = '/zxyw/business/house/info'; 
+    			}
+    		}else{
+    			url = '/businesslpb/getHouseDetail'; 
+    		}
+    		let data = {...this.paramData,ywxh: this.ywxh,...h,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+    		postArr.push(this.$http.post(url,data,{bitload:false}));	
+    	})
+    	return postArr;
+    },
+		//楼盘表
     goLPBFn(item) {
       this.$bit.router.push(
         '/louPanBiao',
