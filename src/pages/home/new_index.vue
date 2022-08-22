@@ -50,7 +50,10 @@
                             border-radius: 10px;
                           "
                         >
-                          <div>
+                          <div style="position:relative">
+                            <div class='countbox' v-if="count[item1.ywdyxh]!=''&&count[item1.ywdyxh]!=undefined&&count[item1.ywdyxh]!=null">
+                              {{count[item1.ywdyxh]}}
+                            </div>
                             <v-img v-if="item1.hdtb"
                               width="40"
                               height="40"
@@ -135,7 +138,10 @@ export default {
       //获取有分组的菜单
       menusGroup:[],
       //获取未被分组的菜单
-      menusNoGroup:[]
+      menusNoGroup:[],
+
+      //审核端红点数字
+      count:[]
     }
   },
   async created() {
@@ -257,6 +263,23 @@ export default {
             let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb)
             this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
             this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
+
+            //添加住房建筑审核菜单 红点数字
+          if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管') !== -1){
+            if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1){
+              let ywxharr = []
+              this.menusGroup.forEach(fz=>{
+                fz.children.forEach(caidan=>{
+                  if(caidan.hdmc!='申请'){
+                      ywxharr.push(caidan.ywdyxh+"")
+                  }
+                })
+              })
+              this.$http.post('/bms/search/queryYwCount',{hddyxh:ywxharr}).then(res=>{
+                this.count = res
+              })
+            }
+          }
             this.$forceUpdate()
           }catch(err){
             this.$confirm(err,[{
@@ -374,5 +397,19 @@ export default {
 }
 .cont_col{
   cursor: pointer;
+}
+.countbox{
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: -5px;
+  top:-5px;
+  z-index:20;
+  background: #FF0000;
+  color:#FFFFFF;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
 }
 </style>
