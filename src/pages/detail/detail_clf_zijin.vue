@@ -457,6 +457,7 @@ export default {
              
             sfdlr:false,
             mmface:true,
+            mmzt:true,
         }
     },
     methods:{
@@ -497,6 +498,9 @@ export default {
                 }
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
                     this.maimaidata = await this.$api.queryDetailData({ywbh:res.glywbh})
+                    if(this.maimaidata.hd.hdmc=='申请'){
+                        this.mmzt = false
+                    }
                 }
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管变更'){
                     this.$api.queryDetailData({ ywbh: res.ssywbh }).then(maimai=>{
@@ -685,7 +689,12 @@ export default {
             if(this.qzIsBegin.isExist){
                 this.canEdit = false;
             }
-            
+            if(!this.mmzt){
+                this.btnType = {backFn:'否',btns:[{str: `请先完成买卖合同签署`,color: '#1976d2',backFn:'否'}]}
+                this.$loading.hide()
+                this.ifShow = false
+                return false
+            }
             if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化"){
                 //单独资金监管业务新建 人脸认证失败
                 if(!this.faceStatus&&this.isChongQing0&&this.QianZiZhuangTai.status==1){
@@ -1082,7 +1091,6 @@ export default {
                     ]
                 }
             }
-            //如果电子签名签章已经开始了 就不允许修改信息了
             
             this.$loading.hide()
             this.ifShow = false
