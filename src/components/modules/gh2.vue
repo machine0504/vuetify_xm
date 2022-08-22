@@ -436,21 +436,23 @@ export default {
           }
           this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo, ywbh: this.ywbh, systemCode: '', systemName: '' }).then(res => {
             console.log(res)
-            if (res.fy) {
-              this.dialogMes = true
-              this.MesData = res
-              this.MesData.isYXDS = true
-              ldgh.ye = res.fy.YSFZHYE
-              ldgh.showYe = true
-              this.$forceUpdate()
-            } else if (res.LZH == ldgh.accountNo) {
-              this.dialogMes = true
-              this.MesData = res
-              this.MesData.isYXDS = false
-              ldgh.ye = res.LZHYE
-              ldgh.showYe = true
-              this.$forceUpdate()
-            } else {
+            if (res) {
+              if (res.fy) {
+                this.dialogMes = true
+                this.MesData = res
+                this.MesData.isYXDS = true
+                ldgh.ye = res.fy.YSFZHYE
+                ldgh.showYe = true
+                this.$forceUpdate()
+              } else if (res.LZH) {
+                this.dialogMes = true
+                this.MesData = res
+                this.MesData.isYXDS = false
+                ldgh.ye = res.LZHYE
+                ldgh.showYe = true
+                this.$forceUpdate()
+              }
+            }else {
               this.$message.error('查询失败！');
               ldgh.ye = '查询失败'
               ldgh.showYe = true
@@ -492,7 +494,7 @@ export default {
           ldgh.yeApi = 'yth-yxds-qfxx'
         }
       }
-      this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo, ywbh: this.ywbh, systemCode: ldgh.companyList[ldgh.companyIndex-1].systemCode, systemName: ldgh.companyList[ldgh.companyIndex-1].systemName }).then(res => {
+      this.$http.post(`/adiAllPost/${ldgh.yeApi}`, { account: ldgh.accountNo, ywbh: this.ywbh, systemCode: ldgh.companyList[ldgh.companyIndex - 1].systemCode, systemName: ldgh.companyList[ldgh.companyIndex - 1].systemName }).then(res => {
         console.log(res)
         this.dialogCompany = false
         if (res.fy) {
@@ -542,8 +544,8 @@ export default {
         "lzh": this.currentItem.accountNo,
         "lzhye": this.currentItem.ye,
         "sfzjlb": this.typeCN[this.currentItem.type],
-        'systemCode': this.$data[this.currentItem.type].companyList.length>0 ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex-1].systemCode : '',
-        'systemName': this.$data[this.currentItem.type].companyList.length>0 ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex-1].systemName : ''
+        'systemCode': this.$data[this.currentItem.type].companyList.length > 0 ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex - 1].systemCode : '',
+        'systemName': this.$data[this.currentItem.type].companyList.length > 0 ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex - 1].systemName : ''
       }).then(res => {
         this.currentItem.sfyx = '1'
         this.currentItem = {}

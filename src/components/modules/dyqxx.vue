@@ -117,6 +117,15 @@
                         v-model="ql.wqqk" 
                     ></bit-input>
                 </v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1">
+									<bit-input
+										disabled 
+										auto-grow 
+										date 
+										label="坐落" 
+										v-model="ql.zl"
+									></bit-input>
+								</v-col>
             </v-row>
         </v-card>
     </div>
@@ -168,6 +177,14 @@ export default {
             }
 		},
         addql(){
+					let hList = [];
+					this.data.yd_f.zhlist.forEach(zh=>{
+						if(zh.hlist){
+							zh.hlist.forEach(h=>{
+								hList.push(h)
+							})
+						}
+					})
             let obj = {
                 fwdm: this.data.yd_ql.dyq[ 0 ].fwdm ? this.data.yd_ql.dyq[ 0 ].fwdm : '',
                 djdydm: this.data.yd_ql.dyq[ 0 ].djdydm ? this.data.yd_ql.dyq[ 0 ].djdydm : '',
@@ -179,7 +196,17 @@ export default {
                 sm: this.data.yd_ql.dyq[ 0 ].sm ? this.data.yd_ql.dyq[ 0 ].sm : '',
                 sfyx: '1'
             }
-            this.qlarr.push(obj)
+						hList.forEach(h=>{
+							this.qlarr.push( {
+								...obj,
+								...{
+									fwdm:h.fwdm,
+									djdydm:h.djdydm,
+									hdjdydm:h.hdjdydm,
+									zl:h.zl,
+								}
+							} );
+						})
             this.$forceUpdate();
         },
         delql(index){

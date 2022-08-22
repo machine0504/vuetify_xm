@@ -292,7 +292,13 @@ export default {
                   this.listLoad = false;
                   this.btnTypeFn();
                 } else {
-                  await this.getListDataFn(true);
+									if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
+										await this.getListDataFn(true);
+									}else{
+										this.listLoad = false;
+										this.btnTypeFn();
+									}
+                  
                 }
 
               } else {
