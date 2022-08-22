@@ -405,7 +405,14 @@
                     if(zjr.grlb=='法定代理人'){
                        zjr.zjrlb = '已登代理人' 
                     }
-                   
+                })
+                //添加修改 经纪机构下的所有人员都能发起买卖业务
+                data.zjr.forEach(zjr=>{
+                    if(zjr.grlb=='代理人'){
+                       zjr.grqch = this.grInfo.grqch
+                       zjr.zjhm = this.grInfo.zjhm
+                       zjr.lxdh = this.grInfo.lxdh
+                    }
                 })
                 this.$api.saveData(data).then(async res=>{
                     this.$loading.show()
@@ -503,6 +510,14 @@
                 data.zjr.forEach(zjr=>{
                     if(zjr.grlb=='法定代理人'){
                        zjr.zjrlb = '已登代理人' 
+                    }
+                })
+                //添加修改 经纪机构下的所有人员都能发起买卖业务
+                data.zjr.forEach(zjr=>{
+                    if(zjr.grlb=='代理人'){
+                       zjr.grqch = this.grInfo.grqch
+                       zjr.zjhm = this.grInfo.zjhm
+                       zjr.lxdh = this.grInfo.lxdh
                     }
                 })
                 this.$api.saveData(data).then(async res=>{

@@ -81,13 +81,28 @@
 				if(this.versionType.indexOf('重庆')>=0){
 					this.obj.lxs = '500000'
 					this.shengchange(500000)
+				}else{
+					let reg = new RegExp('测试','g')
+                    let chengshi = this.versionType.replace(reg,'')
+					this.sheng.forEach(sheng=>{
+                        if(sheng.dickey.indexOf(chengshi)>=0){
+                            this.obj.lxs = sheng.dicvalue
+							this.obj.lxshi = ''
+							this.obj.lxqx = ''
+							this.shengchange(610000)
+						}
+						sheng.shiList.forEach(shi=>{
+                            if(shi.dickey.indexOf(chengshi)>=0){
+								this.obj.lxs = sheng.dicvalue+''
+								this.obj.lxshi = shi.dicvalue +''
+								this.obj.lxqx = ''
+								this.shengchange(sheng.dicvalue+'')
+							}
+						})
+					})
+					this.$forceUpdate();
 				}
-				if(this.versionType.indexOf('延安')>=0){
-					this.obj.lxs = '610000'
-					this.obj.lxshi = '610600'
-					this.obj.lxqx = ''
-					this.shengchange(610000)
-				}
+				
 			},
 			methods: {
 				/**
