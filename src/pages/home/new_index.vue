@@ -254,10 +254,10 @@ export default {
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
           console.log(5555,res)
           try{
-          let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb)
-          this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
-          this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
-          this.$forceUpdate()
+            let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb)
+            this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
+            this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
+            this.$forceUpdate()
           }catch(err){
             this.$confirm(err,[{
               text:'知道了'
