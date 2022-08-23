@@ -13,8 +13,10 @@ export default {
   },
   async created() {
     //2022-6-16 愉快办单点登录一体化
+    alert(this.$route.query.accessLink)
     if (this.$route.query.accessLink) {
       await this.$http.get('v1/user/silent/login', { headers: { 'accessLink': this.$route.query.accessLink } }).then(async res => {
+        alert(res)
         let deviceNo = localStorage.getItem('deviceNo');
         let deviceType = localStorage.getItem('deviceType');
         await this.$bit.storage.clear();
