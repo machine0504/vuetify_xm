@@ -292,7 +292,13 @@ export default {
                   this.listLoad = false;
                   this.btnTypeFn();
                 } else {
-                  await this.getListDataFn(true);
+									if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
+										await this.getListDataFn(true);
+									}else{
+										this.listLoad = false;
+										this.btnTypeFn();
+									}
+                  
                 }
 
               } else {
@@ -357,7 +363,7 @@ export default {
         if (this.ywdy.ywxl.length == 0) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
-				if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+				if(this.versionType.indexOf('邢台')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					this.multipleModel = true;
 				}
 				

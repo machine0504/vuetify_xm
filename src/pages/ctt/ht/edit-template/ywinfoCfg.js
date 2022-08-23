@@ -300,6 +300,7 @@ let zjtgItems = [
     {name: '监管/托管金额大写', id: 'zjtg#jgjedx'},
 	{name: '是否资金托管', id: 'zjtg#sfzjtg'},
 	{name: '资金托管说明', id: 'zjtg#zjtgsm'},
+	{name: '资金托管约定方式', id: 'zjtg#zjtgydfs'},
 ]
 
 let spfzjjgxyItems = [
