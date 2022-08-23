@@ -374,7 +374,7 @@ export default {
 						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
 					}
 					if(this.isXingTai){
-						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh})
+						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh},{ bitload: false })
 					}
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
