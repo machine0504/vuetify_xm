@@ -3170,7 +3170,10 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	}
 	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
 		if ( hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0 ) {
-			await Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: ywbh,ywsfxyqz: '是'} )
+			let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: qianziywbh} )
+			if(shifoubaocun&&shifoubaocun.ywsfxyqz!='否'){
+				await Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: ywbh,ywsfxyqz: '是'} )
+			}
 			await DianZiQianZi( ywbh )
 			Vue.prototype.$loading.show( )
 		}
