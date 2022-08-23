@@ -401,7 +401,7 @@ export default {
         if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
           this.selectDivShow = true;
         }
-				if(this.versionType.indexOf('邢台')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+				if((this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('延安')!=-1)&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					this.multipleModel = true;
 				}
         if (callback) {
