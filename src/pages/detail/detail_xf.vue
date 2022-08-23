@@ -247,6 +247,7 @@ import btn from '@/components/modules/btn';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
+import gh from '@/components/modules/gh2.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import scan from '@/components/modules/scan.vue';
@@ -255,7 +256,7 @@ import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-con
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, upLoad, ems, scan },
+	components: { hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, gh, upLoad, ems, scan },
 	data() {
 		return {
 			tabArr: [],
