@@ -2902,7 +2902,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 						// }
 						//保存
 						await Vue.prototype.$api.saveData( modulesData ).then( res => {
-							Vue.prototype.$loading.hide( );
+							//Vue.prototype.$loading.hide( );
 							resolve( res );
 						} ).catch( err => {
 							Vue.prototype.$loading.hide( );
@@ -2913,7 +2913,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			} else {
 				//保存
 				Vue.prototype.$api.saveData( modulesData ).then( res => {
-					Vue.prototype.$loading.hide( );
+					//Vue.prototype.$loading.hide( );
 					resolve( res );
 				} ).catch( err => {
 					Vue.prototype.$loading.hide( );

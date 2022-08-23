@@ -783,6 +783,7 @@ export default {
       if (this.versionType.indexOf('北海') != -1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh != "") {
         sfkbj = 0;
       }
+			await this.$loading.show();
       await this.$api
         .queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb, ydjd, sfkbj })
         .then(async res => {
@@ -1119,6 +1120,7 @@ export default {
                                 });
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
+																	await this.$loading.show();
                                   await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
                                     await this.$loading.hide();
                                     await this.$confirm('提交成功!', [
