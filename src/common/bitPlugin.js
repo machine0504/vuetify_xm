@@ -24,9 +24,9 @@ window.LiveFaceResult = (str) => {
 		}
 		//9.18 人脸识别通过不通过调接口存取状态 张永胜
 		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-			ywbh:  window.kycObj.ywbh ? kycObj.ywbh : '1001',
-			grqch:  window.kycObj.grqch,
-			zjhm:  window.kycObj.zjhm,
+			ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
+			grqch: window.kycObj.grqch,
+			zjhm: window.kycObj.zjhm,
 			rzbd: 0,//1是通过 0是不通过
 			cwyy: '个人人脸活体认证失败'
 		}).then(res => {
@@ -950,7 +950,7 @@ const pluginsFn = (versionType) => {
 				})
 			};
 		} else {
-			if (localStorage.getItem('isYKB') || localStorage.getItem('isYKB')) {
+			if (localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
 					window.kycObj = kycObj
 					return new Promise((resolve, reject) => {
@@ -958,17 +958,14 @@ const pluginsFn = (versionType) => {
 							Info: kycObj.grqch + '^' + kycObj.zjhm,
 							brush_number: 2
 						}
-						alert(obj.Info)
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 						//ios终端 
 						if (isiOS) {
-							alert('ios')
 							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj)
 						} else {
-							alert('android')
 							javascript: android.LiveFaceNumber(obj)
 						}
 					})
