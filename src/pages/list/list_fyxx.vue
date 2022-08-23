@@ -66,22 +66,22 @@
 			
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
-                currentPage : 1,
+                currPageNo : 1,
 				pageSize : 20,
             },
 			query:'',
 			ywxh:'',
 			//为了脱敏所以坐落不显示房子的真实坐落  仅显示项目名称
             headers:[
-				{ text: '座落 ', align: 'center', value: 'hzl' },
+				{ text: '座落 ', align: 'center', value: 'zl' },
                 { text: '户型', align: 'center', value: 'hx' },
-				{ text: '建筑面积', align: 'center', value: 'mj' },
+				{ text: '建筑面积', align: 'center', value: 'jzmj' },
                 { text: '楼层', align: 'center', value: 'lc' },
                 { text: '朝向', align: 'center', value: 'cx' },
 				{ text: '装修', align: 'center', value: 'zx' },
-				{ text: '售价', align: 'center', value: 'sj' },
-				{ text: '联系人电话', align: 'center', value: 'telephone' },
-				{ text: '经纪企业名称', align: 'center', value: 'brokerage' },
+				{ text: '售价', align: 'center', value: 'cjjg' },
+				{ text: '联系人电话', align: 'center', value: 'yddhhm' },
+				{ text: '经纪企业名称', align: 'center', value: 'xgrdwqc' },
 				{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 			],
            
@@ -104,9 +104,9 @@
 		methods: {
             //搜索时点击的方法
             searchDataFn(){
-                this.$loading.show()
+
 			    this.pageInfo={
-                    currentPage : 1,
+                    currPageNo : 1,
 				    pageSize : 20,
                 }
             },
@@ -118,16 +118,16 @@
 				}
 				if(!this.listLoad){
                     this.listLoad= true
-                    this.pageInfo.currentPage =  this.pageInfo.currentPage + 1
-                    this.$http.post('/query/house/pub/info',{...this.pageInfo}).then(res=>{
+                    this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
+                    this.$http.post('/bms/search/pageQueryCQFyfbAllList',{...this.pageInfo}).then(res=>{
                         this.$loading.hide()
                         this.listLoad= false
 						
                         if(res.rows.length<20){
 							this.showLIstMore = true
                         }
-                        if(this.pageInfo.currentPage==1){
-                            this.yewuItems = res
+                        if(this.pageInfo.currPageNo==1){
+                            this.yewuItems = res.rows
                         }else{
                             this.yewuItems = [...this.yewuItems,...res]
                         }
@@ -137,8 +137,8 @@
 			
             //初始化
 			async searchFn(){
-                this.$http.post('/query/house/pub/info',{...this.pageInfo}).then(res=>{
-					this.listData = res
+                this.$http.post('/bms/search/pageQueryCQFyfbAllList',{...this.pageInfo}).then(res=>{
+					this.listData = res.rows
 				})
 			},
 			goDetail(item){

@@ -363,10 +363,9 @@ export default {
         if (this.ywdy.ywxl.length == 0) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
-				if(this.versionType.indexOf('邢台')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+				if((this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('延安')!=-1)&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					this.multipleModel = true;
 				}
-				
         if (callback) {
           callback();
         }
@@ -542,7 +541,7 @@ export default {
             if (this.$route.query.ywxlxh) {
               this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}` + (this.sjly ? ('&sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             } else {
-              if ((this.ywxh=='15991'||this.ywxh=='17869')&&(window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0||this.versionType.indexOf('邢台') != -1|| window.baseConfig.versionType.indexOf('延安') >= 0)) {
+              if ((this.ywxh=='15991'||this.ywxh=='17869')&&(window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0|| window.baseConfig.versionType.indexOf('延安') >= 0)) {
                 this.createGRMM(item)
                 return false
               }

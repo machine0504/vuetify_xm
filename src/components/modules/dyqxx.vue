@@ -215,24 +215,25 @@ export default {
         },
         //贷款类别改变
         selectchange(ql,index){
-            let index2 = index
-            if(this.qlarr.length<2){
-                return false
-            }else{
-                let dklb = ql.dklb
-                let count = 0
-                this.qlarr.forEach(ql=>{
-                    if(ql.dklb==dklb){
-                        count = count + 1
-                    }
-                })
-                if(count>=2){
-                    this.$confirm('贷款类别不能重复!', [{ text: '知道了' ,onPress:()=>{
-                        this.qlarr[index2].dklb = null 
-                        this.$forceUpdate()
-                    }},]);
-                }
-            }
+					return false
+            // let index2 = index
+            // if(this.qlarr.length<2){
+            //     return false
+            // }else{
+            //     let dklb = ql.dklb
+            //     let count = 0
+            //     this.qlarr.forEach(ql=>{
+            //         if(ql.dklb==dklb){
+            //             count = count + 1
+            //         }
+            //     })
+            //     if(count>=2){
+            //         this.$confirm('贷款类别不能重复!', [{ text: '知道了' ,onPress:()=>{
+            //             this.qlarr[index2].dklb = null 
+            //             this.$forceUpdate()
+            //         }},]);
+            //     }
+            // }
 
         },
     },
