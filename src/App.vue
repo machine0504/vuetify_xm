@@ -790,7 +790,7 @@ export default {
     fnScan() {
       alert(localStorage.getItem('isYKB'))
       alert(this.$bit.storage.getItem('isYKB'))
-      if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
+      if ( window.baseConfig.versionType.indexOf('重庆') != -1) {
         var u = navigator.userAgent, app = navigator.appVersion;
         var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
         //android终端或者uc浏览器器

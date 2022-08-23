@@ -952,7 +952,7 @@ const pluginsFn = (versionType) => {
 				})
 			};
 		} else {
-			if (localStorage.getItem('isYKB')) {
+			if (true||localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
 					return new Promise((resolve, reject) => {
 						let obj = {
