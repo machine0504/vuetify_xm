@@ -4,33 +4,31 @@ import Vue from 'vue';
 import { type } from 'jquery';
 const storage = window.localStorage || localStorage;
 window.LiveFaceResult = (str) => {
-	alert(str)
-	return
-	if (res.rncResult == 2) {
+	if (str.indexOf('^')) {
 		let resobj = {
 			msg: '活体核验成功'
 		}
 		//9.18 人脸识别通过不通过调接口存取状态 张永胜
 		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-			ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-			grqch: kycObj.grqch,
-			zjhm: kycObj.zjhm,
+			ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
+			grqch: window.kycObj.grqch,
+			zjhm: window.kycObj.zjhm,
 			rzbd: 1,//1是通过 0是不通过
-			cwyy: res.description
+			cwyy: '个人人脸活体认证通过'
 		}).then(res => {
 			resolve(resobj)
 		})
 	} else {
 		let resobj = {
-			msg: res.description
+			msg: '个人人脸活体认证失败'
 		}
 		//9.18 人脸识别通过不通过调接口存取状态 张永胜
 		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-			ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-			grqch: kycObj.grqch,
-			zjhm: kycObj.zjhm,
+			ywbh:  window.kycObj.ywbh ? kycObj.ywbh : '1001',
+			grqch:  window.kycObj.grqch,
+			zjhm:  window.kycObj.zjhm,
 			rzbd: 0,//1是通过 0是不通过
-			cwyy: res.description
+			cwyy: '个人人脸活体认证失败'
 		}).then(res => {
 			reject(resobj)
 		})
@@ -952,10 +950,9 @@ const pluginsFn = (versionType) => {
 				})
 			};
 		} else {
-			alert(localStorage.getItem('isYKB'))
-      alert(this.$bit.storage.getItem('isYKB'))
-			if (true||localStorage.getItem('isYKB')) {
+			if (localStorage.getItem('isYKB') || localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
+					window.kycObj = kycObj
 					return new Promise((resolve, reject) => {
 						let obj = {
 							Info: kycObj.grqch + '^' + kycObj.zjhm,
