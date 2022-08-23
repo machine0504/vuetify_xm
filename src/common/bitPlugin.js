@@ -952,6 +952,8 @@ const pluginsFn = (versionType) => {
 				})
 			};
 		} else {
+			alert(localStorage.getItem('isYKB'))
+      alert(this.$bit.storage.getItem('isYKB'))
 			if (true||localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
 					return new Promise((resolve, reject) => {
