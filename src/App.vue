@@ -1419,6 +1419,7 @@ export default {
   }
 }
 .bottom_btn {
+  z-index:30 !important;
   .v-btn__content {
     justify-content: end;
     padding: 0 0 17px 0;

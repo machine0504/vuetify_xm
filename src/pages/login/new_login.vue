@@ -92,6 +92,7 @@
                 </div>
                 <div class="message" >
                     <img src="../../assets/cq/new_login/短信.svg" alt="" @click="yanzhen">
+                    <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing">
                     <!-- <img src="../../assets/cq/new_login/手机.svg" alt="陕西政务服务网" @click="toYananThirdLogin" style="margin-left:20px;"> -->
                 </div>
                 <template v-if="dqCity">
@@ -321,8 +322,12 @@ export default {
             this.$router.push('/service_platform');
         },
         //验证码登录
-         yanzhen() {
+        yanzhen() {
             this.$router.push('checking');
+        },
+        //渝快办PC登录
+        ykbLogin(){
+            window.location.href=`https://113.207.121.50:18183/sso/login?utype=0&client_id=ZDABCHA3WNSADSUCWBTA&goto=${window.baseConfig.baseUrl.replace("ii-ui","ii/#")}third-login-ykb-pc`
         },
         //延安第三方登录
         toYananThirdLogin(){

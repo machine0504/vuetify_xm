@@ -383,7 +383,7 @@ function customMenuAddGroup(menu){
     if(allArr.length>0){
         allArr.forEach((v,i)=>{
             if(v.fzmc=='商品房业务办理'){
-                if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') == -1 && window.baseConfig.versionType.indexOf('汉中') == -1){
+                if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') == -1 && window.baseConfig.versionType.indexOf('汉中') == -1 && window.baseConfig.versionType.indexOf('邢台') == -1 && window.baseConfig.versionType.indexOf('济源') == -1 &&window.baseConfig.versionType.indexOf('北海') == -1){
                     if(window.baseConfig.versionType.indexOf('盐城') != -1){
                         if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='资规局'){
                             menu[i].children.push(jfjfz_qk)

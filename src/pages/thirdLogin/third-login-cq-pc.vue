@@ -39,10 +39,7 @@ export default {
                     }
                 }else{
                     this.$router.replace('/list_clf_gr_fb?ywxh=80033');
-                }
-               
-                
-                
+                } 
             });
         }catch(e){
             this.$confirm('您的登录令牌有误', [
