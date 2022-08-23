@@ -66,7 +66,7 @@
 			
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
-                currentPage : 1,
+                currPageNo : 1,
 				pageSize : 20,
             },
 			query:'',
@@ -104,9 +104,9 @@
 		methods: {
             //搜索时点击的方法
             searchDataFn(){
-                this.$loading.show()
+
 			    this.pageInfo={
-                    currentPage : 1,
+                    currPageNo : 1,
 				    pageSize : 20,
                 }
             },
@@ -118,15 +118,15 @@
 				}
 				if(!this.listLoad){
                     this.listLoad= true
-                    this.pageInfo.currentPage =  this.pageInfo.currentPage + 1
-                    this.$http.post('/query/house/pub/info',{...this.pageInfo}).then(res=>{
+                    this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
+                    this.$http.post('/bms/search/pageQueryCQFyfbAllList',{...this.pageInfo}).then(res=>{
                         this.$loading.hide()
                         this.listLoad= false
 						
                         if(res.rows.length<20){
 							this.showLIstMore = true
                         }
-                        if(this.pageInfo.currentPage==1){
+                        if(this.pageInfo.currPageNo==1){
                             this.yewuItems = res
                         }else{
                             this.yewuItems = [...this.yewuItems,...res]

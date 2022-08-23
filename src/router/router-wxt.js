@@ -346,7 +346,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		//重庆 保证企业发起买卖的彩带
 		path: '/staff_clf',
 		name: 'staff_clf',
@@ -354,7 +354,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		//重庆 保证企业发起资金监管的菜单
 		path: '/staff_clf_mm',
 		name: 'staff_clf_mm',
@@ -362,7 +362,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		//重庆 保证企业帮助提交资金监管的菜单
 		path: '/staff_clf_zjjg',
 		name: 'staff_clf_zjjg',
@@ -370,7 +370,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/query_list',
 		name: 'query_list',
 		component: () => import('@/pages/business/query_list.vue'),
@@ -892,5 +892,11 @@ export default [
 		path: '/ownershipSearch',
 		name: 'ownershipSearch',
 		component: () => import('@/pages/ownershipSearch/index')
+	},
+	//2022-8-17 房屋权属查询证明批量申请页面
+	{
+		path: '/ownershipSearchBatch',
+		name: 'ownershipSearchBatch',
+		component: () => import('@/pages/ownershipSearch/batch')
 	},
 ]
