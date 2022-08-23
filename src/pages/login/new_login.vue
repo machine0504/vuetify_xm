@@ -47,7 +47,7 @@
         </div>
         <div class="message">
           <img src="../../assets/cq/new_login/短信.svg" alt="" @click="yanzhen">
-          <img src="../../assets/cq/new_login/手机.svg" alt="陕西政务服务网" @click="toYananThirdLogin" style="margin-left:20px;" v-if="isYanan">
+          <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toYananThirdLogin" style="margin-left:20px;" v-if="isYanan">
         </div>
         <template v-if="dqCity">
           <div class="city_wrap">

@@ -801,9 +801,9 @@ export default {
         var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
         //ios终端 
         if (isiOS) {
-          window.webkit.messageHandlers.ScanQRCode.postMessage("")
+          window.webkit.messageHandlers.ScanQRCode4H5.postMessage("")
         } else {
-          javascript: android.ScanQRCode("")
+          javascript: android.ScanQRCode4H5("")
         }
       }
       if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {

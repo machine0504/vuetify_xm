@@ -3,39 +3,6 @@ import axios from 'axios';
 import Vue from 'vue';
 import { type } from 'jquery';
 const storage = window.localStorage || localStorage;
-window.LiveFaceResult = async (str) => {
-	return new Promise((resolve, reject) => {
-		if (str.indexOf('^')) {
-			let resobj = {
-				msg: '活体核验成功'
-			}
-			//9.18 人脸识别通过不通过调接口存取状态 张永胜
-			Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-				ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-				grqch: window.kycObj.grqch,
-				zjhm: window.kycObj.zjhm,
-				rzbd: 1,//1是通过 0是不通过
-				cwyy: '个人人脸活体认证通过'
-			}).then(res => {
-				resolve(resobj)
-			})
-		} else {
-			let resobj = {
-				msg: '个人人脸活体认证失败'
-			}
-			//9.18 人脸识别通过不通过调接口存取状态 张永胜
-			Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-				ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-				grqch: window.kycObj.grqch,
-				zjhm: window.kycObj.zjhm,
-				rzbd: 0,//1是通过 0是不通过
-				cwyy: '个人人脸活体认证失败'
-			}).then(res => {
-				reject(resobj)
-			})
-		}
-	})
-}
 const pluginsFn = (versionType) => {
 	let plugins = {};
 	//亚马逊 cordova
@@ -969,6 +936,37 @@ const pluginsFn = (versionType) => {
 							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj)
 						} else {
 							javascript: android.LiveFaceNumber(obj)
+						}
+						window.LiveFaceResult = (str) => {
+							if (str.indexOf('^')) {
+								let resobj = {
+									msg: '活体核验成功'
+								}
+								//9.18 人脸识别通过不通过调接口存取状态 张永胜
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: window.kycObj.grqch,
+									zjhm: window.kycObj.zjhm,
+									rzbd: 1,//1是通过 0是不通过
+									cwyy: '个人人脸活体认证通过'
+								}).then(res => {
+									resolve(resobj)
+								})
+							} else {
+								let resobj = {
+									msg: '个人人脸活体认证失败'
+								}
+								//9.18 人脸识别通过不通过调接口存取状态 张永胜
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh:  window.kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch:  window.kycObj.grqch,
+									zjhm:  window.kycObj.zjhm,
+									rzbd: 0,//1是通过 0是不通过
+									cwyy: '个人人脸活体认证失败'
+								}).then(res => {
+									reject(resobj)
+								})
+							}
 						}
 					})
 				}
