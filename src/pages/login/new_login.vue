@@ -92,7 +92,7 @@
                 </div>
                 <div class="message" >
                     <img src="../../assets/cq/new_login/短信.svg" alt="" @click="yanzhen">
-                    <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing">
+                    <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing&&$bit.deviceType =='PC'">
                     <!-- <img src="../../assets/cq/new_login/手机.svg" alt="陕西政务服务网" @click="toYananThirdLogin" style="margin-left:20px;"> -->
                 </div>
                 <template v-if="dqCity">

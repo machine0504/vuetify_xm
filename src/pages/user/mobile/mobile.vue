@@ -114,6 +114,9 @@ export default {
           })
           .then((res) => {
             this.uuid = res;
+          }).catch(err=>{
+            clearInterval(this.timer);
+            this.noteCodeText = "点击获取";
           });
       }
     },
