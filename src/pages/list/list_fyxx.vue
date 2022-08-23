@@ -104,7 +104,7 @@
 		methods: {
             //搜索时点击的方法
             searchDataFn(){
-                this.$loading.show()
+
 			    this.pageInfo={
                     currentPage : 1,
 				    pageSize : 20,
