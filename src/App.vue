@@ -300,7 +300,7 @@
   </div>
 </template>
 <script>
-window.ResideCode = (str)=>{
+window.ResideCode = (str) => {
   this.ResideCode(str)
 }
 /*eslint-disable*/
@@ -406,7 +406,7 @@ export default {
       else {
         this.helpDoc = false
       }
-      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1||this.dqCity.indexOf('邢台') != -1 || ((this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1 || this.dqCity.indexOf('宝鸡') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || ((this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1 || this.dqCity.indexOf('宝鸡') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
         this.class_bar = 'lianyungang'
         this.class_grqch = 'lianyungang_grqch'
       }
@@ -499,13 +499,13 @@ export default {
       this.is_new_page = data
     },
     dqselect(data, data1) {
-      if(sessionStorage.getItem('dq_dw_data')){
+      if (sessionStorage.getItem('dq_dw_data')) {
         this.dqjs = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqjs
         if (this.dqjs.indexOf('有房家庭') != -1) {
           this.dqjs = '个人'
         }
         this.grqch = JSON.parse(sessionStorage.getItem('dq_dw_data')).dqgr
-      }else{
+      } else {
         this.dqjs = data
         if (this.dqjs.indexOf('有房家庭') != -1) {
           this.dqjs = '个人'
@@ -783,27 +783,27 @@ export default {
         }
       }, 15);
     },
-    ResideCode(str){
+    ResideCode(str) {
       alert(str)
+      if (str.result.indexOf('http') != -1 && str.result.indexOf('/ii/#') != -1) {
+        this.$bit.router.push(str.result.split('/ii/#')[1])
+      }
+      else {
+        this.$confirm(str.result, [{ text: '好的' }]);
+      }
     },
     //扫描二维码
     fnScan() {
-      alert(localStorage.getItem('isYKB'))
-      alert(this.$bit.storage.getItem('isYKB'))
-      if ( window.baseConfig.versionType.indexOf('重庆') != -1) {
+      if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
         var u = navigator.userAgent, app = navigator.appVersion;
         var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
         //android终端或者uc浏览器器
         var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
         //ios终端 
         if (isiOS) {
-          window.webkit.messageHandlers.ScanQRCode4H5.postMessage("").then(res=>{
-            alert(res)
-          })
+          window.webkit.messageHandlers.ScanQRCode4H5.postMessage("")
         } else {
-          javascript: android.ScanQRCode4H5("").then(res=>{
-            alert(res)
-          })
+          javascript: android.ScanQRCode4H5("")
         }
       }
       if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
@@ -1421,7 +1421,7 @@ export default {
   }
 }
 .bottom_btn {
-  z-index:30 !important;
+  z-index: 30 !important;
   .v-btn__content {
     justify-content: end;
     padding: 0 0 17px 0;
