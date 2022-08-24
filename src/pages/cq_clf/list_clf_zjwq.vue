@@ -3,8 +3,8 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input  v-model='query' class="search-input"  auto-grow  ></bit-input>
+                    <v-btn @click='searchClick' class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -142,6 +142,7 @@
             lsShow:false,
             showLIstMore:false,
             ywxh:'',
+            query:''
             }
 		},
         watch: {
@@ -175,7 +176,24 @@
         },
 		
 		methods: {
+            searchClick(){
+                this.$loading.show()
+                this.pageInfo = {
+                    currPageNo : 1,
+                    pageSize : 20,
+                }
+                if(this.zt==0){
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{query:this.query,...this.pageInfo,nonWq:'true'}).then(res=>{
+                        this.listData = res.rows
+                    })
+                }else if(this.zt==1){
+                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{query:this.query,...this.pageInfo,non:'false'}).then(res=>{
+                        this.listData = res.rows
+                    })
+                }
+            },
             searchFndata(){
+                this.query = ''
                 if(this.zt==0){
                     this.headers=[
                         { text: '业务编号 ', align: 'center', value: 'ywbh' },

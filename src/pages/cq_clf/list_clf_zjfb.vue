@@ -3,8 +3,8 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input v-model='query' class="search-input"  auto-grow  ></bit-input>
+                    <v-btn @click='searchClickFn' class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -147,6 +147,7 @@
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             lsShow:false,
             showLIstMore:false,
+            query:''
             }
 		},
         watch: {
@@ -173,7 +174,27 @@
         },
 		
 		methods: {
+            //搜索点击方法
+            searchClickFn(){
+                this.$loading.show()
+                if(this.zt==0){
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,query:this.query,non:'true'}).then(res=>{
+                        this.listData = res.rows
+                        if(res.rows.length<20){
+                            this.showLIstMore = true
+                        }
+                    })
+                }else if(this.zt==1){
+                    this.$http.post('/bms/search/pageQueryCQFyfbList',{... this.pageInfo,query:this.query}).then(res=>{
+                        this.listData = res.rows
+                        if(res.rows.length<20){
+                            this.showLIstMore = true
+                        }
+                    })
+                }
+            },
             searchDataFn(){
+                this.query = ''
                 if(this.zt==0){
                     this.headers=[
                         { text: '业务编号 ', align: 'center', value: 'ywbh' },
