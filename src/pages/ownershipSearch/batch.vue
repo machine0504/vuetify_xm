@@ -47,6 +47,7 @@ export default {
   data() {
     return {
       fileName: '',
+      ywbh: '',
       dialog: false
     }
   },
@@ -85,14 +86,17 @@ export default {
           }).then(res => {
             that.$loading.hide()
             that.fileBI = res.wjxh
+            that.ywbh = res.ywbh
           })
         }
       } else {
         this.$message.error("上传格式不正确.014MDX");
       }
     },
-    submit(){
-      
+    submit() {
+      this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
+        console.log(res)
+      });
     },
     back() {
       this.$router.back()
@@ -196,7 +200,7 @@ export default {
 ::v-deep .v-text-field__details {
   display: none;
 }
-.fix{
+.fix {
   position: absolute;
   bottom: 50px;
   left: 0;

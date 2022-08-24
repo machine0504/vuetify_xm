@@ -3,8 +3,8 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input v-model='query'  class="search-input"  auto-grow  ></bit-input>
+                    <v-btn @click="searchFn" class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -110,6 +110,7 @@
             lsShow:false,
             showLIstMore:false,
             showstr:'',
+            query:''
             }
 		},
 		async created() {
@@ -170,6 +171,7 @@
 		},
 		methods: {
             searchFndata(){
+                this.query = ''
                 this.listData = []
                 this.pageInfo = {
                     currPageNo : 1,
@@ -215,7 +217,7 @@
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo}).then(res=>{
+                this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,query:this.query}).then(res=>{
                     this.listData = res.rows
                     
                 })
