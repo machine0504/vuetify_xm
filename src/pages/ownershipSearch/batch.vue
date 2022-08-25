@@ -47,6 +47,9 @@ export default {
   data() {
     return {
       fileName: '',
+      wjxh: '',
+      ywbh: '',
+      zjlj: '',
       dialog: false
     }
   },
@@ -63,7 +66,7 @@ export default {
         let fileType = ''
         let fileName = file.name
         this.fileName = fileName
-        this.fileBI = ''
+        this.wjxh = ''
         if (file.type == 'application/vnd.ms-excel') {
           fileType = 'xls'
         } else {
@@ -83,16 +86,48 @@ export default {
             fileName: fileName,
             suffix: fileType
           }).then(res => {
+            that.wjxh = res.wjxh
+            that.ywbh = res.ywbh
+            that.zjlj = res.zjlj
             that.$loading.hide()
-            that.fileBI = res.wjxh
           })
         }
       } else {
         this.$message.error("上传格式不正确.014MDX");
       }
     },
-    submit(){
-      
+    submit() {
+      this.$http.post('/myhouse/business/house/fwqscxzm', {
+        "wjmc": this.fileName,
+        "ywbh": this.ywbh,
+        "wjxh": this.wjxh,
+        "zjlj": this.zjlj
+      }).then(res => {
+        this.$http.get('/file/getExcel?wjxh=' + res.wjxh).then(res1 => {
+          if (res1.excelDate != null && res1.excelDate != undefined) {
+            this.saveData(res1.excelDate, res1.fileName)
+          } else {
+            this.$message.error('导出文件失败')
+          }
+        })
+      })
+    },
+    saveData(data, filename) {
+      let byteString = atob(data); //base64 解码
+      let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
+      let intArray = new Uint8Array(arrayBuffer); //创建视图
+      for (let i = 0; i < byteString.length; i++) {
+        intArray[i] = byteString.charCodeAt(i);
+      }
+      let blob = new Blob([intArray], { type: "application/vnd.ms-excel;charset=utf-8;" })
+      let objectUrl = URL.createObjectURL(blob);
+      let aLink = document.createElement('a');//新添加的  尝试
+      let evt = document.createEvent("HTMLEvents");
+      evt.initEvent("click", true, true);
+      aLink.download = filename;//新添加的  尝试
+      aLink.href = objectUrl;
+      aLink.click()
+      document.body.removeChild(aLink)
     },
     back() {
       this.$router.back()
@@ -196,7 +231,7 @@ export default {
 ::v-deep .v-text-field__details {
   display: none;
 }
-.fix{
+.fix {
   position: absolute;
   bottom: 50px;
   left: 0;

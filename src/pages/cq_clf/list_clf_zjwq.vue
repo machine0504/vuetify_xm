@@ -3,8 +3,8 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input  v-model='query' class="search-input"  auto-grow  ></bit-input>
+                    <v-btn @click='searchClick' class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -142,6 +142,7 @@
             lsShow:false,
             showLIstMore:false,
             ywxh:'',
+            query:''
             }
 		},
         watch: {
@@ -175,7 +176,24 @@
         },
 		
 		methods: {
+            searchClick(){
+                this.$loading.show()
+                this.pageInfo = {
+                    currPageNo : 1,
+                    pageSize : 20,
+                }
+                if(this.zt==0){
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{query:this.query,...this.pageInfo,nonWq:'true'}).then(res=>{
+                        this.listData = res.rows
+                    })
+                }else if(this.zt==1){
+                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{query:this.query,...this.pageInfo,non:'false'}).then(res=>{
+                        this.listData = res.rows
+                    })
+                }
+            },
             searchFndata(){
+                this.query = ''
                 if(this.zt==0){
                     this.headers=[
                         { text: '业务编号 ', align: 'center', value: 'ywbh' },
@@ -435,6 +453,7 @@
                     this.$message.error(validate.mesg)
                     return false
                 }
+
                 //校验业务是否进行过买卖业务
                 let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
                 if(!cf.isPass){
@@ -533,6 +552,7 @@
                 
                 if(res.haveMortgage!=true&&validate.isPass){
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
+
                     //查询是否还在卖方名下
                     let obj = {ywbh:item.ywbh,validateSeller:{grqch:maimai.yd_gr[0].grqch,zjhm:maimai.yd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
                     let mfmx = await this.$http.post('/validate/validate/house/change',obj)
@@ -540,6 +560,7 @@
                         this.$message.error(mfmx.mesg)
                         return false
                     }
+
                     let data = {}
                     data.hd = {}
                     data.ssywbh = item.ywbh
@@ -581,27 +602,33 @@
                 //第一个校验是否有抵押业务
                 //第二个校验是否有 过户
                 this.$loading.show()
-                let res =  await this.$http.all([this.$http.post('/query/have/mortgage',[item.ywbh]),
+                let res = []
+                if(this.isChongQing){
+                    res =  await this.$http.all([this.$http.post('/query/have/mortgage',[item.ywbh]),
                                                 this.$http.post('/validate/validate/house/byType',{ywbh:item.ywbh,type:'买卖业务'})
                                             ])
-                if(res[0][0].haveMortgage!=true&&res[1].result){
+                }
+                 
+                if(!this.isChongQing||(res[0]&&res[0][0].haveMortgage!=true&&res[1].result)){
                     let data = {}
                     data.hd = {}
                     data.ssywbh = item.ywbh
                     data.hd.ywxlxh = 16311
                     data.ywxh ='16316'
-                    
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
-                    //添加校验 解除-发起时->房源核验卖方名下或回备库数据校验非买方名下可发起
-                    let obj = {ywbh:item.ywbh,
-                               validateSeller:{grqch:maimai.yd_gr[0].grqch,zjhm:maimai.yd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm},
-                               validateBuyer:{grqch:maimai.jd_gr[0].grqch,zjhm:maimai.jd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm}}
-                    let mfhbmx = await this.$http.post('/validate/validate/house/change',obj)
-                    if(!mfhbmx.isPass){
-                        this.$message.error(mfhbmx.mesg)
-                        return false
-                    }
 
+                    if(this.isChongQing){
+                        //添加校验 解除-发起时->房源核验卖方名下或回备库数据校验非买方名下可发起
+                        let obj = {ywbh:item.ywbh,
+                                validateSeller:{grqch:maimai.yd_gr[0].grqch,zjhm:maimai.yd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm},
+                                validateBuyer:{grqch:maimai.jd_gr[0].grqch,zjhm:maimai.jd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm}}
+                        let mfhbmx = await this.$http.post('/validate/validate/house/change',obj)
+                        if(!mfhbmx.isPass){
+                            this.$message.error(mfhbmx.mesg)
+                            return false
+                        }
+                    }
+                    
                     let zjjgywbh =  ''
                     if(maimai.zjjg&&maimai.zjjg.zjjgywbh){
                         zjjgywbh = maimai.zjjg.zjjgywbh

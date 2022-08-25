@@ -300,9 +300,6 @@
   </div>
 </template>
 <script>
-window.ResideCode = (str) => {
-  this.ResideCode(str)
-}
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
@@ -406,7 +403,7 @@ export default {
       else {
         this.helpDoc = false
       }
-      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || ((this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1 || this.dqCity.indexOf('宝鸡') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || this.dqCity.indexOf('北海') != -1 || ((this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1 || this.dqCity.indexOf('宝鸡') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
         this.class_bar = 'lianyungang'
         this.class_grqch = 'lianyungang_grqch'
       }
@@ -783,15 +780,6 @@ export default {
         }
       }, 15);
     },
-    ResideCode(str) {
-      alert(str)
-      if (str.result.indexOf('http') != -1 && str.result.indexOf('/ii/#') != -1) {
-        this.$bit.router.push(str.result.split('/ii/#')[1])
-      }
-      else {
-        this.$confirm(str.result, [{ text: '好的' }]);
-      }
-    },
     //扫描二维码
     fnScan() {
       if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
@@ -804,6 +792,14 @@ export default {
           window.webkit.messageHandlers.ScanQRCode4H5.postMessage("")
         } else {
           javascript: android.ScanQRCode4H5("")
+        }
+        window.ResideCode = (str) => {
+          if (str.indexOf('bitscan') != -1) {
+            this.$router.replace((decodeURIComponent(str)).split('bitscan')[1])
+          }
+          else {
+            this.$confirm('扫描失败', [{ text: '好的' }]);
+          }
         }
       }
       if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
@@ -821,6 +817,7 @@ export default {
         })
       } else {
         window.bitPlugins.bitScan().then(url => {
+          alert(url)
           let urlObj = this.$bit.transformUrlToObj(url.result);
           let chongqing = window.baseConfig.versionType.indexOf('重庆') != -1
           let beihai = window.baseConfig.versionType.indexOf('北海') != -1

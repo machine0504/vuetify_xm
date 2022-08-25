@@ -259,11 +259,10 @@ export default {
         })
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
           console.log(5555,res)
-          try{
-            let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb)
-            this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
-            this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
-
+          // try{
+          let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb)
+          this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
+          this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
             //添加住房建筑审核菜单 红点数字
           if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管') !== -1){
             if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1){
@@ -280,12 +279,12 @@ export default {
               })
             }
           }
-            this.$forceUpdate()
-          }catch(err){
-            this.$confirm(err,[{
-              text:'知道了'
-            }])
-          }
+          this.$forceUpdate()
+          // }catch(err){
+          //   this.$confirm(err,[{
+          //     text:'知道了'
+          //   }])
+          // }
       })
     },
     //有目标页跳转目标页

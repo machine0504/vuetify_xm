@@ -3,8 +3,8 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input v-model='query'  class="search-input"  auto-grow  ></bit-input>
+                    <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -122,7 +122,7 @@
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'    @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'  @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
                     <v-btn v-if="zt==0"    :disabled="item.hdmc=='申请'"  style='margin-top:10px'  @click="biangeng(item)"      color="primary" >监管变更</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'   @click="liushui(item)" :disabled="!item.yinhangliushui"    color="primary" >银行流水</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'   @click="liushui(item)"    color="primary" >银行流水</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'   @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
                     
                     <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'  style='margin-top:10px'    color="primary" >详情</v-btn>
@@ -327,6 +327,7 @@
             jianguan:false,
             datainfo:null,
             zjjgywbh:'',
+            query:''
             }
 		},
         watch: {
@@ -336,13 +337,6 @@
                     item.cjsj2 = (sj+'').substring(0,10)
                     item.tuikuan2 = item.zzhye-item.jgzjzje
                     item.zzhye = Number(item.zzhye)
-                    item.yinhangliushui = false
-                    console.log(item.zzhye)
-                    if(item.zzhye>0){
-                        
-                        item.yinhangliushui = true
-                    }
-                    console.log(item.yinhangliushui)
                 })
 			}
 		},
@@ -357,6 +351,7 @@
 		
 		methods: {
             searchFndata(){
+                this.query = ''
                 if(this.zt==0){
                     this.headers=[
                         { text: '业务编号 ', align: 'center', value: 'ywbh' },
@@ -401,7 +396,21 @@
                     currPageNo : 1,
 				    pageSize : 20,
                 }
-                this.searchFn()
+                this.listData = []
+                if(this.zt==0){
+                    this.$http.post('/bms/search/pageQueryCQzjjgList',{... this.pageInfo,query:this.query}).then(res=>{
+                        this.listData = res.rows
+                    })
+                }else if(this.zt==1){
+                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo,query:this.query}).then(res=>{
+                        this.listData = res.rows
+                    })
+                }
+                else{
+                    this.$http.post('/bms/search/pageQueryCQzjjgTKList',{... this.pageInfo,query:this.query}).then(res=>{
+                        this.listData = res.rows
+                    })
+                }
             },
             //滚动时列表查询
             pullLoadingFn(){
@@ -441,6 +450,10 @@
             //初始化
 			async searchFn(){
                 this.listData = []
+                this.pageInfo={
+                    currPageNo : 1,
+				    pageSize : 20,
+                }
                 if(this.zt==0){
                     this.$http.post('/bms/search/pageQueryCQzjjgList',{... this.pageInfo}).then(res=>{
                         this.listData = res.rows
