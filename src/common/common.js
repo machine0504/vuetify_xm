@@ -4246,7 +4246,7 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 	) {
 		Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 			ywbh: ywbha
-		} ).then( res => {
+		},{ bitload: false } ).then( res => {
 			Vue.prototype.$loading.hide( )
 			if ( res.ywsfxyqz && res.ywsfyjqz ) {
 				if ( callback ) {
@@ -4269,14 +4269,16 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 						Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 							ywbh: ywbha,
 							ywsfxyqz: '是'
-						} ).then( res1 => {
+						},{ bitload: false } ).then( res1 => {
 							Vue.prototype.$loading.hide( )
 							if ( callback ) {
 								callback( )
 							}
 						} )
 					}else{
-						callback( )
+						if ( callback ) {
+							callback( )
+						}
 					}
 				}
 				else {
@@ -4289,7 +4291,7 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 								Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 									ywbh: ywbha,
 									ywsfxyqz: '否'
-								} ).then( res1 => {
+								},{ bitload: false } ).then( res1 => {
 									Vue.prototype.$loading.hide( )
 
 									if ( callback ) {
@@ -4305,7 +4307,7 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 								Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {
 									ywbh: ywbha,
 									ywsfxyqz: '是'
-								} ).then( res1 => {
+								},{ bitload: false } ).then( res1 => {
 									Vue.prototype.$loading.hide( )
 									Vue.prototype.$message.success( '启用电子签名/签章成功' )
 									if ( callback ) {

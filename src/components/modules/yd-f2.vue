@@ -38,7 +38,7 @@
 				<div class="modules-content" v-for="(zh,index) in data.yd_f.zhlist" :key="'index_zh'+index">
 					<template v-if="zh.hlist&&zh.hlist.length>0">
 						<v-card outlined class="pa-1">
-							<v-card outlined  class="pa-1 mb-2" v-for="(f,index) in zh.hlist" :key="'index_yd_f'+index">
+							<v-card outlined  class="pa-1 mb-2" v-for="(f,index) in zh.hlist.slice(0,endIndex)" :key="'index_yd_f'+index">
 								<div class="del-btn-div" v-if="false">
 									<v-btn title="移除" class="del-btn" depressed text color="error" @click="delFFn(f)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 								</div>
@@ -181,6 +181,10 @@
 						</v-card>	
 					</template>
 				</div>
+				<div  v-if="endIndex<maxEndIndex" style="display: flex;justify-content: center;align-items: center;margin:20px 0 10px;">
+					<v-btn color="primary" large @click="endIndexFn">加载更多</v-btn>
+				</div>
+				
 			</template>
 			
 		</v-form>
@@ -240,7 +244,9 @@ export default {
 			versionType: window.baseConfig.versionType,
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
 			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
-			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy)
+			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
+			endIndex:11,
+			maxEndIndex:0
 		};
 	},
 	created() {},
@@ -248,9 +254,19 @@ export default {
 	mounted() {
 		this.data.yd_f.zhlist.forEach(val=>{
 			this.hCountNo +=val.hlist.length;
+			this.maxEndIndex = this.maxEndIndex>val.hlist.length?this.maxEndIndex:val.hlist.length;
 		})
 	},
 	methods: {
+		async endIndexFn(){
+			await this.$loading.show();
+			this.endIndex += 10;
+			let timer =  setTimeout(async ()=>{
+				clearTimeout(timer)
+				await this.$loading.hide();
+			},1500)
+			
+		},
 		reset() {
 			this.$refs.form_yd_f2.reset();
 		},

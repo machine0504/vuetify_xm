@@ -325,14 +325,14 @@ export default {
     },
     //返回
     closeFn(e, res) {
-      // 创建自定义事件
-      var event = document.createEvent("HTMLEvents");
-      // 初始化testEvent事件
-      event.initEvent("signatureBack", false, true);
-      event.data = { imgdata: res };
-      document.querySelector(".bit-signature").remove();
-      // 触发自定义事件
-      window.dispatchEvent(event);
+        // 创建自定义事件
+        var event = document.createEvent("HTMLEvents");
+        // 初始化testEvent事件
+        event.initEvent("signatureBack", false, true);
+        event.data = { imgdata: res };
+        document.querySelector(".bit-signature").remove();
+        // 触发自定义事件
+        window.dispatchEvent(event);
     },
   },
 };
