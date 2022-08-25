@@ -12,9 +12,6 @@ export default {
     };
   },
   async created() {
-    if(!localStorage.getItem("gotourl")){
-      localStorage.setItem("gotourl",window.baseConfig.baseUrl.replace('/ii-ui',''))
-    }
     if (window.location.href.indexOf('code') == -1) {
       await this.getCode()
     }
@@ -32,9 +29,9 @@ export default {
     getCode() {
       let a = document.createElement("a");
       if (window.baseConfig.lb.indexOf('测试') != -1) {
-        a.href = `http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=0Y3IGGSKREHT2D&redirect_uri=http://192.168.31.75:8080/ii/#/third-login-yanan-mobile`;
+        a.href = `http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=0Y3IGGSKREHT2D&redirect_uri=http://106.44.154.123:30003/ii/#/third-login-yanan-mobile`;
       } else {
-        a.href = `http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=0Y3IGGSKREHT2D&redirect_uri=http://192.168.31.75:8080/ii/#/third-login-yanan-mobile`;
+        a.href = `http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=0Y3IGGSKREHT2D&redirect_uri=http://106.44.154.123/ii/#/third-login-yanan-mobile`;
       }
       a.click();
     },
