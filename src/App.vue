@@ -783,7 +783,6 @@ export default {
     //扫描二维码
     fnScan() {
       if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
-        alert('重庆渝快办')
         var u = navigator.userAgent, app = navigator.appVersion;
         var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
         //android终端或者uc浏览器器
@@ -795,12 +794,11 @@ export default {
           javascript: android.ScanQRCode4H5("")
         }
         window.ResideCode = (str) => {
-          alert(str)
-          if (str.result.indexOf('http') != -1 && str.result.indexOf('/ii/#') != -1) {
-            this.$bit.router.push(str.result.split('/ii/#')[1])
+          if (str.indexOf('bitscan') != -1) {
+            this.$router.replace((decodeURIComponent(str)).split('bitscan')[1])
           }
           else {
-            this.$confirm(str.result, [{ text: '好的' }]);
+            this.$confirm('扫描失败', [{ text: '好的' }]);
           }
         }
       }
@@ -819,6 +817,7 @@ export default {
         })
       } else {
         window.bitPlugins.bitScan().then(url => {
+          alert(url)
           let urlObj = this.$bit.transformUrlToObj(url.result);
           let chongqing = window.baseConfig.versionType.indexOf('重庆') != -1
           let beihai = window.baseConfig.versionType.indexOf('北海') != -1
