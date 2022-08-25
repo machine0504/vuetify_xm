@@ -14,6 +14,9 @@
         <div class='file-title'>{{fileName}}</div>
       </div>
     </div>
+    <v-btn color="primary" @click="downloadTemplate" class="download">
+      下载模板
+    </v-btn>
     <v-dialog v-model="dialog" max-width="290">
       <v-list>
         <v-list-item-group color="primary">
@@ -105,12 +108,32 @@ export default {
       }).then(res => {
         this.$http.get('/file/getExcel?wjxh=' + res.wjxh).then(res1 => {
           if (res1.excelDate != null && res1.excelDate != undefined) {
-            this.saveData(res1.excelDate, res1.fileName)
+            this.$confirm(`查询结果已生成`, [
+              {
+                text: '下载', onPress: () => {
+                  this.saveData(res1.excelDate, res1.fileName)
+                }
+              },
+            ]);
+
           } else {
             this.$message.error('导出文件失败')
           }
         })
       })
+    },
+    downloadTemplate() {
+      this.$confirm(`模板必须填写序号、姓名、身份证号。其他不要填写，否则可能导致识别失败！`, [
+        {
+          text: '下载模板', onPress: () => {
+            let a = document.createElement('a');
+            a.download = "房屋权属证明批量查询模板.xls"
+            a.href = "/ii/房屋权属证明批量查询模板.xls"
+            a.click()
+            // document.body.removeChild(a)
+          }
+        },
+      ]);
     },
     saveData(data, filename) {
       let byteString = atob(data); //base64 解码
@@ -127,7 +150,7 @@ export default {
       aLink.download = filename;//新添加的  尝试
       aLink.href = objectUrl;
       aLink.click()
-      document.body.removeChild(aLink)
+      // document.body.removeChild(aLink)
     },
     back() {
       this.$router.back()
@@ -237,5 +260,10 @@ export default {
   left: 0;
   right: 0;
   margin: 0 auto;
+}
+.download {
+  position: absolute;
+  right: 50px;
+  top: 20px;
 }
 </style>

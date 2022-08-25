@@ -71,6 +71,8 @@ export default {
                 },
               },
             ]);
+          }).catch(err=>{
+            this.$router.replace('/index')
           });
       } else {
         this.$confirm(
