@@ -92,7 +92,7 @@
                 </div>
                 <div class="message" >
                     <img src="../../assets/cq/new_login/短信.svg" alt="" @click="yanzhen">
-                    <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing">
+                    <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing&&$bit.deviceType == 'PC'">
                     <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toYananThirdLogin" style="margin-left:20px;" v-if="isYanan">
                 </div>
                 <template v-if="dqCity">
@@ -327,7 +327,8 @@ export default {
         },
         //渝快办PC登录
         ykbLogin(){
-            window.location.href=`https://113.207.121.50:18183/sso/login?utype=0&client_id=ZDABCHA3WNSADSUCWBTA&goto=${window.baseConfig.baseUrl.replace("ii-ui","ii/#")}third-login-ykb-pc`
+            let gotoUrl=`${window.baseConfig.baseUrl.replace("ii-ui","ii/#/")}third-login-ykb-pc`
+            window.location.href=`https://113.207.121.50:18183/sso/login?utype=0&client_id=Z8LQYKLHD&goto=${gotoUrl}`
         },
         //延安第三方登录
         toYananThirdLogin(){
