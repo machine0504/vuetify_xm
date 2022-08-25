@@ -363,7 +363,7 @@ export default {
 					}
 					
 				}else{
-					if(this.ywdy.hddy.llywmcs.indexOf('期房')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					}else{
 						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
