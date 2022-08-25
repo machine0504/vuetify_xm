@@ -795,15 +795,16 @@ export default {
     //扫描二维码
     fnScan() {
       if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
+        alert('重庆渝快办')
         var u = navigator.userAgent, app = navigator.appVersion;
         var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
         //android终端或者uc浏览器器
         var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
         //ios终端 
         if (isiOS) {
-          window.webkit.messageHandlers.ScanQRCode4H5.postMessage("")
+          window.webkit.messageHandlers.ScanQRCode4H5.postMessage()
         } else {
-          javascript: android.ScanQRCode4H5("")
+          javascript: android.ScanQRCode4H5()
         }
       }
       if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
