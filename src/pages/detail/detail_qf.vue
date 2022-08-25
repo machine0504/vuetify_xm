@@ -44,6 +44,12 @@
 						</v-tab>
 						<v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
 							<ydF2 notitle :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+							<!-- <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+								1111111
+							</template>
+							<template v-else>
+								<ydF2 notitle :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+							</template> -->
 						</v-tab-item>
 					</template>
 				</template>
@@ -371,11 +377,12 @@ export default {
 				
 				await this.getYwdyFn(async () => {
 					if(this.versionType.indexOf('邢台')>=0||this.versionType.indexOf('铜陵')>=0){
-						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
+						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy);
 					}
 					if(this.isXingTai){
 						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh},{ bitload: false })
 					}
+					await this.$loading.show();
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
 							await this.getRightHolderConfirmData(async ()=>{
