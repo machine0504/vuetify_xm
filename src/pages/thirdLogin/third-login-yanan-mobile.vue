@@ -12,6 +12,9 @@ export default {
     };
   },
   async created() {
+    if(!localStorage.getItem("gotourl")){
+      localStorage.setItem("gotourl",window.baseConfig.baseUrl.replace('/ii-ui',''))
+    }
     if (window.location.href.indexOf('code') == -1) {
       await this.getCode()
     }

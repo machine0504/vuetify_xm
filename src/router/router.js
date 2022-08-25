@@ -52,10 +52,9 @@ const xzqhVersion = '20211214-001';
 router.beforeEach(async (to, from, next) => {
 	console.log(to)
 	//2022-8-18 延安单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-yanan-mobile
-	if (((window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1&&window.location.href.indexOf('code') != -1)||(window.location.href.indexOf('sysType') != -1&&window.location.href.indexOf('code') != -1) )&& window.location.href.indexOf('/third-login-yanan-mobile?code=') == -1) {
+	if (((window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1 && window.location.href.indexOf('code') != -1) || (window.location.href.indexOf('sysType') != -1 && window.location.href.indexOf('code') != -1)) && window.location.href.indexOf('/third-login-yanan-mobile?code=') == -1) {
 		let code = window.location.href.split('code=')[1].split('&')[0]
-		console.log(window)
-		window.location.assign(window.baseConfig.baseUrl.replace('/ii-ui','') + '/ii/#/third-login-yanan-mobile' + '?code=' + code)
+		window.location.assign(storage.getItem('gotourl') + '/ii/#/third-login-yanan-mobile' + '?code=' + code)
 	}
 	let storageZdVersion = storage.getItem('zdVersion') ? storage.getItem('zdVersion') : '';
 	let storageXzqhVersion = storage.getItem('xzqhVersion') ? storage.getItem('xzqhVersion') : '';
