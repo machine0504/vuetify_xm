@@ -358,6 +358,9 @@ export default {
 				this.isLoad = true;
 				this.tabArr = [];
 				await this.getYwdyFn(async () => {
+					if(this.versionType.indexOf('邢台')>=0||this.versionType.indexOf('铜陵')>=0){
+						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy);
+					}
 					await this.getPageConfigFn(async () => {
 						if(this.paramData.ywbh){
 							this.ywbh = this.paramData.ywbh;
