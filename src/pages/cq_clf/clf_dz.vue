@@ -28,7 +28,16 @@
                 <el-table-column prop="jylsh" align='center' label="对账时间" ></el-table-column>
                 <el-table-column prop="dwqc" align='center' label="监管银行" ></el-table-column>
                 <el-table-column prop="lzh" align='center' label="银行账号" ></el-table-column>
-                <el-table-column prop="xzhbqfs" align='center' label="入金合计(收款+利息)" ></el-table-column>
+                <el-table-column align='center' label="入金合计(收款+利息)" >
+                    <el-table-column prop="xzhbqfs" align='center' label="收款" ></el-table-column>
+                    <el-table-column prop="" align='center' label="利息" ></el-table-column>
+                </el-table-column>
+                <el-table-column  align='center' label="出金合计（出款+退款+利息）" >
+                    <el-table-column prop="lzhbqfs" align='center' label="出款" ></el-table-column>
+                    <el-table-column prop="jmje" align='center' label="退款" ></el-table-column>
+                    <el-table-column prop="" align='center' label="利息" ></el-table-column>
+                </el-table-column>
+                <el-table-column prop="lzhye" align='center' label="银行余额" ></el-table-column>
                 <el-table-column  align='center' label="系统余额" >
                     <el-table-column prop="xzhye" align='center' label="本金" ></el-table-column>
                     <el-table-column prop="jsje" align='center' label="利息" ></el-table-column>
@@ -36,6 +45,7 @@
                 <el-table-column prop="ywbh" align='center' label="核对结果" >
                     <template slot-scope="scope">
                         <v-btn  v-if='scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="primary" >不一致</v-btn>
+                        <span  v-if='scope.row.mx&&scope.row.mx.length==0' @click='showDio(scope.row)' color="primary" >核对一致</span>
                     </template>
                 </el-table-column>
             </el-table>
