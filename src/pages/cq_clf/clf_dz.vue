@@ -16,7 +16,7 @@
                 </v-col> -->
               
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
-                    <v-btn @click='searchFn'  color="primary">搜索</v-btn>
+                    <v-btn @click='changeInfo'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
                 </v-col>
             </v-row>
@@ -161,7 +161,7 @@
                     let jyfqsj = this.searchInfo.jssj.toString()
                     searchInfoFn.jyfqsj = jyfqsj.substring(0,10)
                 }
-                this.$http.post('/clfzjjg/getClfzjjgData',{...searchInfoFn}).then(res=>{
+                this.$http.post('/clfzjjg/getClfZjjgDzResult',{...searchInfoFn}).then(res=>{
                     this.listData = res
                     
                 })
@@ -170,14 +170,15 @@
                 this.listData = this.allData.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10)
             },
             //写数据接口
-            changeInfo(){
+            async changeInfo(){
                 let jyfqsj = this.$bit.bitDateFormat().substring(0,7)
                 jyfqsj = jyfqsj+'-01'
                 let pagesearch = {
-                    jyfqsj:jyfqsj,
+                    kssj:jyfqsj,
                     jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
-                 this.$http.post('/clfzjjg/checkClfzjjgAccount',{...pagesearch})
+                await this.$http.post('/clfzjjg/checkClfzjjgAccount',{...pagesearch})
+                this.searchFn()
             },
 
             showDio(row){
