@@ -958,9 +958,9 @@ const pluginsFn = (versionType) => {
 								}
 								//9.18 人脸识别通过不通过调接口存取状态 张永胜
 								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh:  window.kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch:  window.kycObj.grqch,
-									zjhm:  window.kycObj.zjhm,
+									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: window.kycObj.grqch,
+									zjhm: window.kycObj.zjhm,
 									rzbd: 0,//1是通过 0是不通过
 									cwyy: '个人人脸活体认证失败'
 								}).then(res => {
@@ -970,6 +970,25 @@ const pluginsFn = (versionType) => {
 						}
 					})
 				}
+				//分享
+				plugins.bitShare = async (shareObj) => {
+					return new Promise(async (resolve, reject) => {
+						let obj = {
+							picUrl:shareObj.imageUrl,
+							desc:"请登录 不动产服务系统 扫描此二维码!"
+						}
+						var u = navigator.userAgent, app = navigator.appVersion;
+						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
+						//android终端或者uc浏览器器
+						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+						//ios终端 
+						if (isiOS) {
+							window.webkit.messageHandlers.ShareImageToThirdAppWithUrl.postMessage(obj)
+						} else {
+							javascript: android.ShareImageToThirdAppWithUrl(obj)
+						}
+					});
+				};
 			}
 		}
 	}
