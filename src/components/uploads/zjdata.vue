@@ -63,7 +63,16 @@
           </v-tooltip>
         </template>
         <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
-          <template v-if="up.wjmc !== '电子签名'">
+          <!-- 2022-8-26 邢台房屋权属证明查询显示文件上传说明 -->
+          <template v-if="ywxlxh=='ownershipSearch'&&up.wjmc !== '电子签名'">
+            <div class="zj-title" style="display: flex; align-items: center">
+              <span v-if="up.wjmc=='身份证'"><span style="color:red;">*</span>{{ up.wjmc }}(监护人的身份证):</span>
+              <span v-else-if="up.wjmc=='户口簿图片'"><span style="color:red;">*</span>{{ up.wjmc }}(户口本首页、监护人页、未成年人页):</span>
+              <span v-else>{{ up.wjmc }}:</span>
+            </div>
+            <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
+          </template>
+          <template v-if="up.wjmc !== '电子签名'&&ywxlxh!='ownershipSearch'">
             <span style="
               color: #f0ad4e;
               font-size: 14px;
@@ -342,7 +351,7 @@ export default {
       //是否已经缴纳契税
       sfjnqs: null,
       formRules,
-      gpyVideoSrc:`http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`,
+      gpyVideoSrc: `http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`,
     };
   },
   props: {
@@ -391,7 +400,7 @@ export default {
       type: Boolean,
       default: true
     },
-    xczupload:{
+    xczupload: {
       type: Boolean,
       default: true
     },
@@ -404,9 +413,9 @@ export default {
       }
     })
     if (this.ywbh) {
-        await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
-          this.modulesData = await this.$bit.modulesDataFn(res);
-        });
+      await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
+        this.modulesData = await this.$bit.modulesDataFn(res);
+      });
     }
     if (this.$root.$children[0].$refs.externalDevices) {
       this.externalDevices = this.$root.$children[0].$refs.externalDevices;
@@ -469,7 +478,7 @@ export default {
     },
     zjlistData(nVal, oVal) {
       if (this.isgetList) {
-        if (this.modulesData.hd.ywxlxh== "18297"||this.ywxlxh=="18297") {
+        if (this.modulesData.hd.ywxlxh == "18297" || this.ywxlxh == "18297") {
           nVal.forEach((v) => {
             if (v.wjmc == "不动产权证") {
               v.wjmc = "不动产权证+申请表";
@@ -524,7 +533,7 @@ export default {
   },
   methods: {
     //启动高拍仪
-    startGpy(){
+    startGpy() {
       //高拍仪
       this.http = axios.create();
       this.http.interceptors.request.use(
@@ -555,22 +564,22 @@ export default {
       this.noCutPage();
     },
     //查看登记申请表-延安
-    async seeDjSqb(){
-        await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res=>{
-          let id;
-          if(res.hddy.llywmc.indexOf('存量房转移')!=-1){
-            id=52187
-          }else if(res.hddy.llywmc.indexOf('存量房抵押')!=-1||res.hddy.llywmc.indexOf('商品现房抵押')!=-1){
-            id=52184
-          }else{
-            id=52188
-          }
-          await this.$bit.saveFn(this.data,res.hddy, this.modulesData.ywxh , this.ywbh).then(async res1 => {
-            var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
-            var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
-            this.$router.push(allUrl) 
-          })
+    async seeDjSqb() {
+      await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
+        let id;
+        if (res.hddy.llywmc.indexOf('存量房转移') != -1) {
+          id = 52187
+        } else if (res.hddy.llywmc.indexOf('存量房抵押') != -1 || res.hddy.llywmc.indexOf('商品现房抵押') != -1) {
+          id = 52184
+        } else {
+          id = 52188
+        }
+        await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
+          var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
+          var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+          this.$router.push(allUrl)
         })
+      })
     },
     videoRecord() {
       console.log(this.$refs.videoupload)
@@ -640,13 +649,13 @@ export default {
     //使用高拍仪
     async highCarmer() {
       this.carmerShow = !this.carmerShow;
-      if(this.carmerShow){
+      if (this.carmerShow) {
         this.startGpy()
-        this.gpyVideoSrc=`http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`
+        this.gpyVideoSrc = `http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`
       }
     },
     //拍照
-    async GrabImage(sfz='0') {
+    async GrabImage(sfz = '0') {
       return new Promise((resolve, reject) => {
         let params = {
           camidx: this.camidx,
@@ -677,7 +686,7 @@ export default {
     async noCutPage() {
       let params = { cutpage: "false" };
       let url = "http://127.0.0.1:38088/param=set";
-      await this.http.post(url, params,{ bitload: false,errorHandle: false }).then((res) => {
+      await this.http.post(url, params, { bitload: false, errorHandle: false }).then((res) => {
         console.log(3223, res);
       });
     },
