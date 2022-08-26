@@ -706,7 +706,7 @@ export default {
                     this.zjxxqms()
                     return false
                 }
-                //如果是变更业务
+              
                 if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
                     this.btnType = {
                         backFn:'否',
@@ -739,10 +739,10 @@ export default {
                 //    this.changgebtnTypeFn()
                 //    return false
                 // }
-                if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&!this.needQianZi){
-                   this.changgebtnTypeFn()
-                   return false
-                }
+                // if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&!this.needQianZi){
+                //    this.changgebtnTypeFn()
+                //    return false
+                // }
                 //先判断是否拥有监管资金子账号 没有则显示获取按钮  判断是否为注销业务  注销业务直接开始签字
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
                     //判断是否需要电子签名签字 不需要电子签名签字 就走系统的同意流程
