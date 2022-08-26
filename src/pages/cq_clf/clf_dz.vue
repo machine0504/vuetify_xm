@@ -41,7 +41,7 @@
             </el-table>
         </div>
         
-        <div v-if='false' class="text-center pt-2" >
+        <div  class="text-center pt-2" >
             <v-pagination  @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
         </div>
         <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
@@ -135,35 +135,36 @@
                 let jyfqsj = this.$bit.bitDateFormat().substring(0,7)
                 jyfqsj = jyfqsj+'-01'
                 let pagesearch = {
-                    jyfqsj:jyfqsj,
+                    kssj:jyfqsj,
                     jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
                 this.pageInfo.currPageNo = 1
                 this.searchInfo = {}
                 this.$http.post('/clfzjjg/getClfZjjgDzResult',{...pagesearch}).then(res=>{
-                    this.listData = res
-                
-                    
+                    this.allData = res
+                    this.pageCount =Math.ceil( this.allData.length/10)
+                    this.paginationFn()
                 })
                
             },
             searchFn(){
                 let searchInfoFn = {
-                    jyfqsj:'2022-07-01',
+                    kssj:'2022-07-01',
                     jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
                 this.pageInfo.currPageNo = 1
                 if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
-                    let jssj = this.searchInfo.kssj.toString()
-                    searchInfoFn.jssj = jssj.substring(0,10)
+                    let kssj = this.searchInfo.kssj.toString()
+                    searchInfoFn.kssj = kssj.substring(0,10)
                 }
                  if(this.searchInfo.jssj!=''&&this.searchInfo.jssj!=null&&this.searchInfo.jssj!=undefined){
                     let jyfqsj = this.searchInfo.jssj.toString()
-                    searchInfoFn.jyfqsj = jyfqsj.substring(0,10)
+                    searchInfoFn.jssj = jyfqsj.substring(0,10)
                 }
                 this.$http.post('/clfzjjg/getClfZjjgDzResult',{...searchInfoFn}).then(res=>{
-                    this.listData = res
-                    
+                    this.allData = res
+                    this.pageCount =Math.ceil( this.allData.length/10)
+                    this.paginationFn()
                 })
             },
             paginationFn(){
@@ -172,6 +173,10 @@
             //写数据接口
             async changeInfo(){
                 let jyfqsj = this.$bit.bitDateFormat().substring(0,7)
+                if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
+                    let jssj = this.searchInfo.kssj.toString()
+                    jyfqsj = jssj.substring(0,10)
+                }
                 jyfqsj = jyfqsj+'-01'
                 let pagesearch = {
                     kssj:jyfqsj,
