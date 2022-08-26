@@ -977,14 +977,18 @@ const pluginsFn = (versionType) => {
 							picUrl:shareObj.imageUrl,
 							desc:"请登录 不动产服务系统 扫描此二维码!"
 						}
+						alert(obj.picUrl)
+						alert(obj.desc)
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 						//ios终端 
 						if (isiOS) {
+							alert('ios')
 							window.webkit.messageHandlers.ShareImageToThirdAppWithUrl.postMessage(obj)
 						} else {
+							alert('android')
 							javascript: android.ShareImageToThirdAppWithUrl(obj)
 						}
 					});
