@@ -2370,7 +2370,9 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								}
 							}
 						}
-					} )
+					} ).catch(err=>{
+						reject(err)
+					})
 				} else {
 					//添加一个重庆人脸识别判断
 					if ( hddy.sfsmrz == 1 ) {
