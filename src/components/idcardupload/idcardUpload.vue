@@ -224,7 +224,18 @@ export default {
     /*eslint-disable*/
     //关闭窗口
     closeYW() {
-      this.isShow = false
+      if(this.$bit.deviceType == "PC"){
+        // 创建自定义事件
+        var event = document.createEvent("HTMLEvents");
+        // 初始化testEvent事件
+        event.initEvent("idcard", false, true);
+        event.data = { idcard: this.submitBtn };
+        document.querySelector(".mask").remove();
+        // 触发自定义事件
+        window.dispatchEvent(event);
+      }else{
+        this.isShow = false
+      }
     },
     //使用高拍仪
     async highCarmer() {

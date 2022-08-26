@@ -17,6 +17,8 @@ export default{
               window.addEventListener('idcard',function(e){
                 if(e.data.idcard){
                   resolve(e.data.idcard);
+                }else{
+                  reject('身份证上传窗口关闭')
                 }
                 window.removeEventListener('idcard',()=>{},false);
               },false)
