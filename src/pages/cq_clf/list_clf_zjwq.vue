@@ -89,7 +89,7 @@
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
                 <v-btn v-if="zt==1&&versionType.indexOf('重庆')>=0&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='80290'))"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
-                <v-btn v-if="zt==1&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"  :disabled="item.hdmc=='申请'"  @click='wqzhuxiao(item)'    color="primary" >网签解除</v-btn>
+                <v-btn v-if="zt==1&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"   @click='wqzhuxiao(item)'    color="primary" >网签解除</v-btn>
                 
 				</v-card-actions>
             </v-card>
@@ -667,7 +667,7 @@
                             this.$api.queryhtpage({ ywbh:zjjgzxywbh})
                             await this.$http.post('/v2/business/save/pre/store',[{ywbh:res,type:'存量房网签注销',name:'clfzjjgzxywbh',data:zjjgzxywbh,sm:'存量房网签注销',}])
                         }
-                        if(this.versionType.indexOf('重庆')>=0){
+                        if(this.versionType.indexOf('重庆')>=0||this.versionType.indexOf('延安')>=0||this.versionType.indexOf('连云港')>=0){
                             this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                         }else{
                             this.$router.push({path:'/detail_clf',query:{ywbh:res,ywxh:16316}})
@@ -728,7 +728,12 @@
                 this.$router.push({path:'fwwt_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
             detail2(item){
-                this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                if(this.versionType.indexOf('重庆')>=0||this.versionType.indexOf('延安')>=0||this.versionType.indexOf('连云港')>=0){
+                    this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                }else{
+                   
+                    this.$router.push({path:'detail_clf',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                }
             },
 		    goYSFAPdfViewFn(item){
                 let url =''
