@@ -66,6 +66,8 @@
             searchFndata(){
                 this.showhtml = false
                 this.html = ''
+                this.fileInfo = {}
+                this.searchInfo = {}
             },
             searchFn(){
                 if(!this.$refs.form_dtyq.validate()){
@@ -86,26 +88,24 @@
             },
             
             exportfile(){
-                let filetype ='xlsx'
-                let filename =''
-                if(this.lb=='xs'){
-                    filename ='普通商品房销售情况汇总表' 
-                }else if(this.lb=='ss'){
-                    filename ='普通商品房上市情况' 
+                if(this.fileInfo.fileuuid!=''&&this.fileInfo.fileuuid!=null&&this.fileInfo.fileuuid!=undefined){
+                    this.$loading.show()
+                    let filename = '资金明细导出'
+                    let filetype = 'xlsx'
+                    http_no_response.get(`/export/downloadExcelExportAfterPreview?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}`,{responseType: 'arraybuffer'}).then(res=>{
+                        let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
+                        let objectUrl = URL.createObjectURL(blob);
+                        let aLink =  document.createElement('a');//新添加的  尝试
+                        let evt = document.createEvent("HTMLEvents");
+                        evt.initEvent("click",true,true);
+                        aLink.download = filename+'.'+filetype;//新添加的  尝试
+                        aLink.href= objectUrl;
+                        aLink.click() 
+                        this.$loading.hide()
+                    })
                 }else{
-                    filename ='普通商品房库存情况'
+                     this.$message.error('请先查询信息')
                 }
-               
-                http_no_response.get(`/export/downloadExcelExportAfterPreview?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}`,{responseType: 'arraybuffer'}).then(res=>{
-                    let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
-                    let objectUrl = URL.createObjectURL(blob);
-                    let aLink =  document.createElement('a');//新添加的  尝试
-                    let evt = document.createEvent("HTMLEvents");
-                    evt.initEvent("click",true,true);
-                    aLink.download = filename+'.'+filetype;//新添加的  尝试
-                    aLink.href= objectUrl;
-                    aLink.click() 
-                })
             },
         }
 }
