@@ -143,30 +143,32 @@
                     <div class="bit-title">
                         <bit-title title="卖方"></bit-title>
                     </div>
-                  
-                    <v-card outlined>
-                    <v-card-text v-for='(dw,indext) in  data.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
-                        <v-row  v-for='(gr,index) in  dw.grxx'  :key="gr.zjhm+index"    class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="证件名称" v-model="gr.zjlb"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="证件号码" v-model="gr.zjhm"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="电话号码" v-model="gr.lxdh"></bit-input>
-                            </v-col>
-                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
-                            </v-col> -->
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                 <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
-                            </v-col>
-                        </v-row>
-                    </v-card-text>
+                    <v-card  outlined>
+                        <v-card-text v-for='(dw,indext) in  data.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
+                            <v-row  v-for='(gr,index) in  dw.grxx'  :key="gr.zjhm+index"    class="pa-0 ma-0">
+                                <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                   <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="证件名称" v-model="gr.zjlb"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="证件号码" v-model="gr.zjhm"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="电话号码" v-model="gr.lxdh"></bit-input>
+                                </v-col>
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
+                                </v-col> -->
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
                     </v-card>
 
                      <div class="bit-title">
@@ -174,29 +176,32 @@
                     </div>
                   
                     <v-card outlined>
-                    <v-card-text v-for='(dw,indext) in data.jd_gr' :key="dw.dwqch+indext" class="pa-2 pb-3 pt-1">
-                        <v-row v-for='(gr,indext) in dw.grxx' :key="gr.zjhm+indext"   class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="证件名称" v-model="gr.zjlb"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="证件号码" v-model="gr.zjhm"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="电话号码" v-model="gr.lxdh"></bit-input>
-                            </v-col>
-                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
-                            </v-col> -->
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                 <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
-                            </v-col>
-                        </v-row>
-                        
-                    </v-card-text>
+                        <v-card-text v-for='(dw,indext) in data.jd_gr' :key="dw.dwqch+indext" class="pa-2 pb-3 pt-1">
+                            <v-row v-for='(gr,indext) in dw.grxx' :key="gr.zjhm+indext"   class="pa-0 ma-0">
+                                <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                   <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="姓名" v-model="gr.grqch"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="证件名称" v-model="gr.zjlb"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="证件号码" v-model="gr.zjhm"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="电话号码" v-model="gr.lxdh"></bit-input>
+                                </v-col>
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
+                                </v-col> -->
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="联系地址" v-model="gr.dz"></bit-input>
+                                </v-col>
+                            </v-row>
+                            
+                        </v-card-text>
                     </v-card>
                    
                 </v-tab-item>
@@ -333,6 +338,7 @@ import {http_no_response} from '@/common/http'
 import qzhSearch from '@/components/qzhSearch/qzhSearch'
 import zjjg_clf from '../cq_clf/components/zjjg_clf.vue'
 import cq_qianzimixin from '../cq_clf/cq_qianzimixin.js'
+import QRCode from "qrcodejs2";
 export default {
     components: { btn,upLoad,xuanfukuang,htyl,qzhSearch,zjjg_clf},
     name:'detail_clf_zijin',
@@ -355,13 +361,18 @@ export default {
         this.getDwSelect()
         this.$loading.show()
         
-       console.log('2022-06-07')
+       
         this.$loading.show()
         if(this.isChongQing){
             this.needQianZi = true
         }else{
             this.needQianZi = false
         }
+
+        if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
+
         //需要电子签名签章且是首活动
         if(this.ywdy.hddy.hdwzh == "首活动"&&this.needQianZi){
             this.newQianZi(()=>{
@@ -373,7 +384,6 @@ export default {
             this.getdata(async ()=>{
                 if(this.ywdy.hddy.hdwzh == "首活动"){
                     this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
-                    
                 }
                 this.btnTypeFn()
             })
@@ -392,7 +402,7 @@ export default {
             ywbh:'',
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             beihai: window.baseConfig.versionType.indexOf('北海') != -1,
-           
+            versionType: window.baseConfig.versionType,
             showTabItem:false,
 
            
@@ -453,11 +463,16 @@ export default {
 
             //上手资金监管的价格
             sszjjgjg:'',
-            //上手买卖业务的价格
-             
+           
+            //未成年人代理人
             sfdlr:false,
             mmface:true,
             mmzt:true,
+
+            //北海代理人模式
+            jdyddlr:false,
+            externalDevices:null
+
         }
     },
     methods:{
@@ -571,6 +586,9 @@ export default {
                 this.data.zjr.forEach(item=>{
                     if(item.grlb=='法定代理人'){
                         this.sfdlr = true
+                    }
+                    if(item.grlb=='将登代理人'||item.grlb=='已登代理人'){
+                        this.jdyddlr = true
                     }
                 })
                 if(callback){
@@ -706,7 +724,7 @@ export default {
                     this.zjxxqms()
                     return false
                 }
-              
+                //退款业务按钮
                 if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
                     this.btnType = {
                         backFn:'否',
@@ -730,19 +748,14 @@ export default {
                     this.changgebtnTypeFn()
                     return false
                 }
-                if(this.ywdy.hddy.llywmc.indexOf('变更')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
-                    this.canEdit = true;
-                    this.changgebtnTypeFn()
+                //北海注销业务 窗口模式
+                if(this.jdyddlr&&this.versionType.indexOf('北海')>=0&&this.grInfo.dwinfo.dwlb=='住建/房管'){
+                  
+                    this.bhckzx()
+                    
                     return false
                 }
-                // if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&(this.QianZiZhuangTai.status==0||!this.needQianZi)){
-                //    this.changgebtnTypeFn()
-                //    return false
-                // }
-                // if(this.ywdy.hddy.llywmc.indexOf('注销')>=0&&!this.needQianZi){
-                //    this.changgebtnTypeFn()
-                //    return false
-                // }
+                
                 //先判断是否拥有监管资金子账号 没有则显示获取按钮  判断是否为注销业务  注销业务直接开始签字
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
                     //判断是否需要电子签名签字 不需要电子签名签字 就走系统的同意流程
@@ -774,14 +787,14 @@ export default {
                                         tip: `请确认以上信息,如实无误!`,
                                         btns:[{
                                                 str: `同意`,color: '#FF9652',backFn:'否',fn: async () =>{
-                                                    //await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                                    await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
                                                         await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'准所有权',grlb:this.grlb}).then(async res4=>{
                                                             await this.$loading.hide();
                                                             await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
                                                                 await this.$bit.router.replace('/list_history');
                                                             }}])
                                                         })
-                                                    //})
+                                                    })
                                                 }
                                             }]
                                     }
@@ -1439,6 +1452,93 @@ export default {
             aLink.href=objectUrl;
             aLink.click() 
         },
+        //北海窗口办理注销
+        bhckzx(){
+            if(this.grInfo.dwinfo.dwlb=='住建/房管'){
+                this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]
+                }
+            }else{
+                this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns:[{str: `窗口办理`,color: '#FF9652',backFn:'否',fn: async () =>{
+                        this.$confirm('存在代理人时,需前往线下窗口办理!',[
+                            {text:'确定',onPress:()=>{}},
+                        ])
+                    }} ]
+                }
+            }
+            this.$loading.hide()
+            this.ifShow = false
+            return false
+        },
+        bindQRCode: function () {
+			//承载页
+			let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywdy.hddy.ywdyxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(this.grInfo)}&signType=${2}`;
+			this.$refs.qrCodeDiv.innerHTML=''
+			new QRCode(this.$refs.qrCodeDiv, {
+				text: encodeURIComponent(shareContent),
+				width: 200,
+				height: 200,
+				colorDark: "#333333", //二维码颜色
+				colorLight: "#ffffff", //二维码背景色
+				correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
+			});
+		},
+        //外设签名(先实名在签字)
+		signature(gr) {
+            if (this.data.ywbh) {
+                //北海 延安线下不进行身份证固化
+                //20210616 张老师指示铜陵线下不进行人证固化
+                if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1){
+                    let params = {
+                        gr: {
+                            grqch: gr.grqch,
+                            zjhm: gr.zjhm,
+                            zjlb: gr.zjlb,
+                        },
+                        name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                        uuid: this.$bit.uuid(),
+                    };
+                        this.externalDevices.signature(params).then(async (res1) => {
+                            this.$loading.show();
+                            let arr = [
+                                {
+                                zjmc: "电子签名",
+                                czzt: gr.grqch,
+                                czztdm: gr.zjhm,
+                                suffix: "png",
+                                imgdata: res1.value.img,
+                                },
+                            ];
+                            if (params.name == "signbitKycFn") {
+                                arr.unshift({
+                                zjmc: "现场照",
+                                czzt: gr.grqch,
+                                czztdm: gr.zjhm,
+                                imgdata: res1.value.cameraImage,
+                                });
+                            }
+                            console.log(arr);
+                            this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+                                try {
+                                this.$parent.$parent.$children[
+                                    this.$parent.$parent.$children.length - 1
+                                ].$children[0].refresh();
+                                await this.$loading.hide();
+                                } catch (e) {
+                                await this.$loading.hide();
+                                }
+                            });
+                        }).catch(err=>{
+                            console.log(err)
+                        });
+                }
+            } else {
+                this.$confirm("未获取到业务编号!", [{ text: "知道了" }]);
+            }
+		},
     }
 }
 </script>

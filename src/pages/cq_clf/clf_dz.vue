@@ -24,6 +24,7 @@
         <div class='table-div'  ref='resultRef'>
             <el-table
                 :data="listData"
+               
                 style="width: 100%">
                 <el-table-column prop="jylsh" align='center' label="对账时间" ></el-table-column>
                 <el-table-column prop="dwqc" align='center' label="监管银行" ></el-table-column>
@@ -41,6 +42,11 @@
                 <el-table-column  align='center' label="系统余额" >
                     <el-table-column prop="xzhye" align='center' label="本金" ></el-table-column>
                     <el-table-column prop="jsje" align='center' label="利息" ></el-table-column>
+                    <el-table-column  align='center' label="合计" >
+                        <template slot-scope="scope">
+                            <span  >{{scope.row.xzhye+scope.row.jsje}}</span>
+                        </template>
+                    </el-table-column>
                 </el-table-column>
                 <el-table-column prop="ywbh" align='center' label="核对结果" >
                     <template slot-scope="scope">
@@ -135,7 +141,7 @@
            
 		},
         mounted(){
-            this.$refs.resultRef.style.height = `calc(100% - ${250}px)`
+            this.$refs.resultRef.style.height = `calc(100% - ${140}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
         },
        
@@ -178,7 +184,8 @@
                 })
             },
             paginationFn(){
-                this.listData = this.allData.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10)
+                this.listData = this.allData.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10+1)
+                console.log( this.listData)
             },
             //写数据接口
             async changeInfo(){
@@ -231,9 +238,9 @@
 .table-div{
     width: 100%;
 	overflow: hidden;
-	overflow-y: hidden;
+	overflow-y: auto;
     padding-bottom:10px ;
-    height: calc(100% - 120px);
+    height: calc(100% - 60px);
     padding-left: 10px;
     padding-right: 10px;
 }

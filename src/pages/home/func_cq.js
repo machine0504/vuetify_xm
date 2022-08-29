@@ -1220,6 +1220,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('资金明细获取')!=-1){
+                bz_arr[0].data.forEach((m,k)=>{
+                    if(m.name.indexOf('资金明细获取')!=-1){
+                        bz_arr[0].data[k]=v
+                        bz_arr[0].data[k].name='资金明细获取'
+                        bz_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/资金监管.png")
+                        })()
+                    }
+                })
+            }
             if(v.name.indexOf('台账统计')!=-1){
                 if(Vue.prototype.$bit.deviceType=='PC'){
                     bz_arr[0].data.forEach((m,k)=>{
@@ -2290,6 +2301,15 @@ function getData(){
                     fn: () => {}
                 },{
                     name: '监管台账', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },
+                {
+                    name: '资金明细获取', 
                     show:false,
                     src: (function () {
                         return require("../../assets/cq/资金监管.png")
