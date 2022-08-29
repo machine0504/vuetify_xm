@@ -74,12 +74,12 @@
               <bit-input label="所属区域" disabled v-model='item.ssxzqhmc' :items="chongqingqx" item-text="dickey" item-value="dicvalue" clearable></bit-input>
             </v-col>
 
-            <v-col v-if="item.sjywmc!='预售许可新建'" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="item.sjywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="4">
               <bit-input label="预售套数" disabled v-model='item.ysts' :items="chongqingqx" item-text="dickey" item-value="dicvalue" clearable></bit-input>
             </v-col>
 
-            <v-col v-if="item.sjywmc!='预售许可新建'" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="预售面积" disabled v-model='item.ysmj' :items="chongqingqx" item-text="dickey" item-value="dicvalue" clearable></bit-input>
+            <v-col v-if="item.sjywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="预售面积"   suffix="㎡" disabled v-model='item.ysmj' :items="chongqingqx" item-text="dickey" item-value="dicvalue" clearable></bit-input>
             </v-col>
 
             <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
