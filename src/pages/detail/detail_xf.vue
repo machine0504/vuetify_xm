@@ -561,7 +561,7 @@ export default {
 				if (this.ywdy.hddy.hdczqllb == '所有权' && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
 					//交房即发证  买方也得同意~
 					//20220331 目前逻辑  无论谁发起 买方都得同意 卖方不需要同意
-					//20220623 中介发起 不需要买方同意 不可加减人
+					//20220623 中介发起 不需要买方同意 不可加减人 20220829盐城中介要签字
 					//20220728 铜陵需求 开发企业发起 不需要双方同意 直接提交
 					if (this.modulesData.hd.jfjfz && this.modulesData.hd.jfjfz == '是') {
 						if (this.confirmData.isFQR == '是') {
@@ -629,7 +629,7 @@ export default {
 										}
 									]
 								};
-							}else if(this.confirmData.jd_qlrsfty=='同意'||this.grInfo.dwinfo.dwlb==='经纪企业'){
+							}else if(this.confirmData.jd_qlrsfty=='同意'||(this.grInfo.dwinfo.dwlb==='经纪企业'&&this.versionType.indexOf('盐城')==-1)){
 								console.log('0');
 								if (isCA) {
 									this.btnType = {
