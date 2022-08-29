@@ -313,11 +313,11 @@
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.NOEmpty : formRules.ok"></bit-date>
 									</v-col> -->
 									<v-col  class="pa-0 px-2" cols="12"  v-if="htnr.fkfs.ycsjz=='贷款方式付款'">
-										<div style="font-size:16px;color:#ff5252;font-weight:bold;margin:16px 0">如乙方未能获得上述贷款或少于乙方申请的贷款金额，双方当事人同意按照下列第<input type="text"  v-model="htnr.wsdkclfs.ycsjz" @change="wsdkclfschange" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-3]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-3]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
+										<div style="font-size:16px;color:#ff5252;font-weight:bold;margin:16px 0">如乙方贷款申请未通过银行审批或少于申请的贷款金额，双方当事人同意按照下列<input type="text"  v-model="htnr.wsdkclfs.ycsjz" @change="wsdkclfschange" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-3]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-3]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">方式处理：</div>
 										
 										<!-- 新增 -->
-										<div style="font-size:16px;">1、乙方应当自行筹齐未获批的贷款金额并于以下哪种方式向甲方支付；</div>
+										<div style="font-size:16px;">1、乙方应当自行筹齐未获批的贷款金额并选择以下方式向甲方支付；</div>
 										
 										<!-- 20220816新增贷款未批选项 -->
 										<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -353,7 +353,7 @@
 							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									   <bit-select required label="付款划转方式" v-model="htnr.fkhzfs.ycsjz" :items="fkhzfs" :rules="formRules.NOEmpty"></bit-select>
+									   <bit-select required label="付款划转方式" v-model="htnr.fkhzfs.ycsjz" :items="fkhzfs" :rules="formRules.NOEmpty" :hint="htnr.fkhzfs.ycsjz=='存量房交易资金监管账户划转'?htip:''"></bit-select>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -402,6 +402,27 @@
 									</v-col>
 									<v-col v-if="htnr.zydjsqr.ycsjz=='其他情况说明'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input v-model="htnr.zydjsqrqtqksm.ycsjz" required auto-grow label="转移登记申请人其他情况" ></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
+			<template>
+				<div class="modules-div">
+					<div class="bit-title">
+						<bit-title title="税费承担"></bit-title>
+					</div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3 pt-1">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select required label="税费承担方式" v-model="htnr.sfcdfs.ycsjz" :items="sffs" @change="sfcdfschange"></bit-select>
+									</v-col>
+									<v-col v-if="htnr.sfcdfs.ycsjz=='由甲乙双方按约定各自承担'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required auto-grow label="税费承担方式说明" v-model="htnr.gzcdsm.ycsjz" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -475,7 +496,8 @@
 										<div>(1)逾期在<input type="number" v-model="htnr.jfwyrq.ycsjz"/>日之内，自交付期限届满次日起至实际交付之日止，甲方按日计算向乙方支付已付房价款万分之<input type="number" v-model="htnr.jfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
 										<div>(2)逾期超过上款约定时间的，乙方有权解除合同。乙方解除合同的，甲方应自解除合同通知送达之日起<input type="text" v-model="htnr.jftfrq.ycsjz" />日内退还已付房价款，并按已付房价款金额的<input type="number" v-model="htnr.jftfwyj.ycsjz" />%向乙方支付违约金。
 										乙方要求继续履行合同的，合同继续履行，自本合同第九条约定的最后交付期限次日起至实际交付日止，甲方按日向乙方支付已付房价款万分之<input type="number" v-model="htnr.jftfwyjbl.ycsjz" />的违约金。</div> 
-										<div>2、甲方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.jfwyzrdez.ycsjz"/></div>
+										<!-- <div>2、甲方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.jfwyzrdez.ycsjz"/></div> -->
+										<div>2、其它<input class="smallInput" type="text" v-model="htnr.jfwyzrdez.ycsjz"/></div>
 									</v-col>
 									
 									<!-- 20220816相应位置自动填入，更改一处时对应的位置自动更改 -->
@@ -486,7 +508,8 @@
 										<div>(1)逾期在<input type="number" v-model="htnr.jfwyrq.ycsjz" />日之内，自约定应付房价款期限届满次日起至实际支付之日止，乙方按日向甲方支付未付部分房价款万分之<input type="number" v-model="htnr.jfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
 										<div>(2)逾期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="number" v-model="htnr.jftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="number" v-model="htnr.jftfwyj.ycsjz" />%向甲方支付违约金，甲方退还乙方全部已付房价款。
 										甲方不解除合同的，合同继续履行，自本合同约定的未付房价款期限次日起至实际支付未付部分房价款之日止，乙方按日向甲方支付逾期未付房价款万分之<input type="number" v-model="htnr.jftfwyjbl.ycsjz" />的违约金。</div>
-										<div>2、乙方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.yfwyzrdez.ycsjz"/></div>
+										<!-- <div>2、乙方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.yfwyzrdez.ycsjz"/></div> -->
+										<div>2、其它<input class="smallInput" type="text" v-model="htnr.jfwyzrdez.ycsjz"/></div>
 									</v-col> 
 									
 									<!-- <v-col class="pa-0 px-2" cols="12">
@@ -516,7 +539,7 @@
 										<input type="number" v-model="htnr.jftftzsrq.ycsjz" />日内退还乙方全部已付房价款，
 										乙方应当向甲方支付已付房价款<input type="number" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之
 										<input type="number" v-model="htnr.jfzffkbl.ycsjz" />的违约金。</div>
-										<div>2、其它约定:<input class="smallInput" type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
+										<div>2、其它:<input class="smallInput" type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
 									</v-col>
 									
 									<!-- <v-col class="pa-0 px-2" cols="12">
@@ -557,14 +580,6 @@
 							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required label="税费承担方式" v-model="htnr.sfcdfs.ycsjz" :items="sffs" @change="sfcdfschange"></bit-select>
-									</v-col>
-									
-									<v-col v-if="htnr.sfcdfs.ycsjz=='由甲乙双方按约定各自承担'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required auto-grow label="税费承担方式说明" v-model="htnr.gzcdsm.ycsjz" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
-									
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select required label="争议解决方式" v-model="htnr.zyjjfs.ycsjz" :items="zyfs" @change="zyjjfschange"></bit-select>
 									</v-col>
 									<!-- <v-col class="pa-0 px-2" cols="12">
@@ -574,8 +589,17 @@
 									<v-col v-if="htnr.zyjjfs.ycsjz=='其它'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="争议解决方式其它" v-model="htnr.zyjjfsqt.ycsjz" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="合同份数" v-model="htnr.htzfs.ycsjz" :rules="formRules.NOEmpty" hint="本合同壹式几份"></bit-input>
+									</v-col> -->
+									
+									<!-- 20220829合同份数调整 -->
+									<v-col class="pa-0 px-2" cols="12">
+										<div>本合同连同附件共<input type="number" v-model="htnr.htzys.ycsjz" />页，经双方签字或盖章方生效。本合同壹式<input type="number" v-model="htnr.htzfs.ycsjz" />份，甲乙双方各执
+											<input type="number" v-model="htnr.htqtfs.ycsjz" />份，
+											<input type="text" v-model="htnr.azz.ycsjz"/>，
+											<input  type="text" v-model="htnr.bzz.ycsjz"/>和登记机构各执壹份，具有同等法律效力。
+										</div>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -600,6 +624,7 @@
 			return {
 				formRules,
 				isappear:false,
+				htip:'甲乙双方选择存量房交易资金监管账户划转的，交易资金应当存入存量房交易资金监管账户（双方需另行签订《存量房交易资金监管服务协议》（试行））。',
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				yjnrList: ['1','2'],
 				fwqdfs:['买卖','受赠','继承','拆迁安置','其他'],
