@@ -817,7 +817,6 @@ export default {
         })
       } else {
         window.bitPlugins.bitScan().then(url => {
-          alert(url)
           let urlObj = this.$bit.transformUrlToObj(url.result);
           let chongqing = window.baseConfig.versionType.indexOf('重庆') != -1
           let beihai = window.baseConfig.versionType.indexOf('北海') != -1
