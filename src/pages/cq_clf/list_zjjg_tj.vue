@@ -92,7 +92,7 @@
 		    this.searchFndata()
 		},
         mounted(){
-            this.$refs.resultRef.style.height = `calc(100% - ${250}px)`
+            this.$refs.resultRef.style.height = `calc(100% - ${160}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
         },
        
@@ -168,9 +168,9 @@
 .table-div{
     width: 100%;
 	overflow: hidden;
-	overflow-y: hidden;
+	overflow-y: auto;
     padding-bottom:10px ;
-    height: calc(100% - 120px);
+    height: calc(100% - 160px);
     padding-left: 10px;
     padding-right: 10px;
 }
@@ -198,4 +198,11 @@
 	color:#fff;
 	border-radius: 3px;
 }
+::v-deep.el-table {
+  display: flex;
+  flex-direction: column;
+}
+::v-deep.el-table .el-table__body-wrapper {
+    order: 1;
+  }
 </style>

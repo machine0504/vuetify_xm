@@ -3,6 +3,9 @@
         <div class="search-area" v-if='isPC' ref="searchRef">
             <v-row>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="监管协议号" v-model="query" ></bit-input>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwxh" v-model="searchInfo.sjywmc" ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -159,6 +162,7 @@
             page: 1,
             pageCount: 0,
             showdio:false,
+            query:''
             }
 		},
 		async created() {
@@ -198,6 +202,7 @@
                     currPageNo : 1,
                     pageSize : 10,
                 }
+                this.query = ''
                 this.searchInfo = {}
                 this.searchFn()
             },
@@ -232,7 +237,7 @@
 			async searchFn(){
                 this.showdio=false
                 this.listData = []
-                this.$http.post('/bms/search/pageQueryCQzjjgListAll',{... this.pageInfo,...this.searchInfo}).then(res=>{
+                this.$http.post('/bms/search/pageQueryCQzjjgListAll',{query:this.query,... this.pageInfo,...this.searchInfo}).then(res=>{
                     this.listData = res.rows
                     this.pageCount = Math.ceil(res.total/10)
                 })
