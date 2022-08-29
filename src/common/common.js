@@ -1888,6 +1888,10 @@ const isFQRFn = ( modulesData, hddy ) => {
 					isFQR = '是';
 				}
 			}
+		}else if(modulesData.xgr && modulesData.xgr.jd_xgr){
+			if ( modulesData.xgr.jd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.jd_xgr.dwqch == grInfo.dwinfo.dwqch && modulesData.xgr.jd_xgr.grqch == grInfo.grqch && modulesData.xgr.jd_xgr.zjhm == grInfo.zjhm ) {
+				isFQR = '是';
+			}
 		}
 	}
 	return isFQR;

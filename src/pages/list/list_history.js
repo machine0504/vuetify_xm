@@ -140,7 +140,11 @@ export default {
 					dwlb = item.xgr.yd_xgr.dwlb;
 					dwqch = item.xgr.yd_xgr.dwqch;
 					useruuid = item.xgr.yd_xgr.useruuid;
-				}	
+				}else if(item.xgr&&item.xgr.jd_xgr){
+					dwlb = item.xgr.jd_xgr.dwlb;
+					dwqch = item.xgr.jd_xgr.dwqch;
+					useruuid = item.xgr.jd_xgr.useruuid;
+				}
 			}
 			if (useruuid == _this.grInfo.useruuid && dwqch == _this.grInfo.dwinfo.dwqch) {
 				isFQR = true;
@@ -178,7 +182,12 @@ export default {
 					dwqch = item.xgr.yd_xgr.dwqch;
 					grqch = item.xgr.yd_xgr.grqch;
 					zjhm = item.xgr.yd_xgr.zjhm;
-				}	
+				}else if(item.xgr&&item.xgr.jd_xgr){
+					dwlb = item.xgr.jd_xgr.dwlb;
+					dwqch = item.xgr.jd_xgr.dwqch;
+					grqch = item.xgr.jd_xgr.grqch;
+					zjhm = item.xgr.jd_xgr.zjhm;
+				}
 			}
 			if (grqch == _this.grInfo.grqch && zjhm == _this.grInfo.zjhm && dwlb == _this.grInfo.dwinfo.dwlb && dwqch == _this.grInfo.dwinfo.dwqch) {
 				isFQR = true;
