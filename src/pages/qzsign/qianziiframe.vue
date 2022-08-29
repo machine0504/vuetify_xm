@@ -392,7 +392,17 @@ export default {
 						this.$loading.hide()
 						this.$api.saveData(this.ywData)
 						this.$confirm(`人脸识别失败,是否需要再次人脸识别认证`,[
-							{text: '取消',onPress: async () =>{this.$router.replace('/index')}},
+							{text: '取消',onPress: async () =>{
+								if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
+									this.$router.replace(`/fwmm_xq?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.hd.ywxh}`)
+								}else if(this.ywData.hd.sjywmc.indexOf('房源委托')>=0){
+									this.$router.replace(`/fwwt_xq?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.hd.ywxh}`)
+								}else if(this.ywData.hd.sjywmc.indexOf('房源发布')>=0){
+									this.$router.replace(`/fwfb_xq?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.hd.ywxh}`)
+								}else{
+									this.$router.replace('/index')
+								}
+							}},
 							{text:'确定',onPress: async () =>{this.init()}}
 						])
 					})

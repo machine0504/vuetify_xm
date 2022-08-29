@@ -232,13 +232,21 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/cq_zjjg_mx',
+		name: 'cq_zjjg_mx',
+		component: () => import('@/pages/list/cq_zjjg_mx.vue'),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/list_bz',
 		name: 'list_bz',
 		component: () => import('@/pages/list/list_bz.vue'),
 		meta: {
 			auth: true
 		}
-	}, {
+	},  {
 		path: '/view_lpb',
 		name: 'view_lpb',
 		component: () => import('@/pages/viewLpb/view_lpb.vue'),

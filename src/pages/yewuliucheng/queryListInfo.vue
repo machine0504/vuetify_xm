@@ -26,12 +26,12 @@
             <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="3">
               <bit-select auto-grow :noDefault='true' :items='ywztsz' :clearable="true" item-text="text" item-value="value" label="业务状态" v-model="searchData.ywzt"></bit-select>
             </v-col>
-            <v-col v-if="!isChongQing&&searchData.llywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="3">
+            <!-- <v-col v-if="!isChongQing&&searchData.llywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="3">
               <bit-input auto-grow label="预售套数" v-model="searchData.ysts"></bit-input>
             </v-col>
             <v-col v-if="!isChongQing&&searchData.llywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="3">
               <bit-input auto-grow label="预售套数" v-model="searchData.ysmj"></bit-input>
-            </v-col>
+            </v-col> -->
             <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>搜索
             </v-btn>
@@ -72,6 +72,14 @@
             </v-col>
             <v-col v-if="isChongQing&&item.sjywmc!='单位管理'" cols="12" sm="12" md="6" lg="4">
               <bit-input label="所属区域" disabled v-model='item.ssxzqhmc' :items="chongqingqx" item-text="dickey" item-value="dicvalue" clearable></bit-input>
+            </v-col>
+
+            <v-col v-if="item.sjywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="预售套数" disabled v-model='item.ysts' :items="chongqingqx" item-text="dickey" item-value="dicvalue" clearable></bit-input>
+            </v-col>
+
+            <v-col v-if="item.sjywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="预售面积"   suffix="㎡" disabled v-model='item.ysmj' :items="chongqingqx" item-text="dickey" item-value="dicvalue" clearable></bit-input>
             </v-col>
 
             <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
