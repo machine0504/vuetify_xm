@@ -1422,4 +1422,5 @@ export default {
     padding: 0 0 17px 0;
   }
 }
+
 </style>
