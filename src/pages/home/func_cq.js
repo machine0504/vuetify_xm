@@ -979,6 +979,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('业务数据汇总')!=-1){
+                zhuj_arr[3].data.forEach((m,k)=>{
+                    if(m.name.indexOf('业务数据汇总')!=-1){
+                        zhuj_arr[3].data[k]=v
+                        zhuj_arr[3].data[k].name='业务数据汇总'
+                        zhuj_arr[3].data[k].src=(function () {
+                            return require("../../assets/cq/业务统计.png")
+                        })()
+                    }
+                })
+            }
         })
         //不为普通成员
         if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
@@ -1263,6 +1274,19 @@ function showMenu( typeArray,roles,dwlb) {
                         if(m.name.indexOf('资金监管窗口办理')!=-1){
                             bz_arr[0].data[k]=v
                             bz_arr[0].data[k].name='资金监管窗口办理'
+                            bz_arr[0].data[k].src=(function () {
+                                return require("../../assets/cq/资金监管.png")
+                            })()
+                        }
+                    })
+                }
+            }
+            if(v.name.indexOf('资金监管注销窗口办理')!=-1){
+                if(Vue.prototype.$bit.deviceType=='PC'){
+                    bz_arr[0].data.forEach((m,k)=>{
+                        if(m.name.indexOf('资金监管注销窗口办理')!=-1){
+                            bz_arr[0].data[k]=v
+                            bz_arr[0].data[k].name='资金监管注销窗口办理'
                             bz_arr[0].data[k].src=(function () {
                                 return require("../../assets/cq/资金监管.png")
                             })()
@@ -2086,7 +2110,9 @@ function getData(){
                 return require("../../assets/cq/成员管理.png")
             })(),
             fn: () => { }
-        }]
+        }
+        
+    ]
     },
     {
         name: '综合事项查询',
@@ -2111,7 +2137,16 @@ function getData(){
                 return require("../../assets/办件查询.svg")
             })(), 
             fn: () => { }
-        }]
+        },
+        {
+            name: '业务数据汇总',
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/成员管理.png")
+            })(),
+            fn: () => { }
+        }
+    ]
     }
     ]
     //5.担保企业
@@ -2350,6 +2385,14 @@ function getData(){
                     }
                 },{
                     name: '资金监管窗口办理', 
+                    show:false,
+                    src: (function () {
+                        return require("../../assets/cq/资金监管.png")
+                    })(), 
+                    fn: () => {
+                    }
+                },{
+                    name: '资金监管注销窗口办理', 
                     show:false,
                     src: (function () {
                         return require("../../assets/cq/资金监管.png")

@@ -587,7 +587,7 @@ export default {
                     if(item.grlb=='法定代理人'){
                         this.sfdlr = true
                     }
-                    if(item.grlb=='将登代理人'||item.grlb=='已登代理人'){
+                    if(this.data.hd.sjywmc.indexOf('注销')>=0&&(item.grlb=='将登代理人'||item.grlb=='已登代理人')){
                         this.jdyddlr = true
                     }
                 })
@@ -749,10 +749,8 @@ export default {
                     return false
                 }
                 //北海注销业务 窗口模式
-                if(this.jdyddlr&&this.versionType.indexOf('北海')>=0&&this.grInfo.dwinfo.dwlb=='住建/房管'){
-                  
+                if(this.jdyddlr&&this.versionType.indexOf('北海')>=0){
                     this.bhckzx()
-                    
                     return false
                 }
                 
@@ -1457,7 +1455,20 @@ export default {
             if(this.grInfo.dwinfo.dwlb=='住建/房管'){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
-                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{this.QianZiSubmitFn()}} ]
+                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{
+                        await this.$loading.show();
+                            await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                            await this.$loading.hide();
+                            await this.$confirm('提交成功!', [
+                                {
+                                text: '知道了',
+                                onPress: async () => {
+                                    await this.$bit.router.replace('/list_lsjl');
+                                }
+                                }
+                            ]);
+                        });
+                    }} ]
                 }
             }else{
                 this.btnType = {
@@ -1473,19 +1484,7 @@ export default {
             this.ifShow = false
             return false
         },
-        bindQRCode: function () {
-			//承载页
-			let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywdy.hddy.ywdyxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(this.grInfo)}&signType=${2}`;
-			this.$refs.qrCodeDiv.innerHTML=''
-			new QRCode(this.$refs.qrCodeDiv, {
-				text: encodeURIComponent(shareContent),
-				width: 200,
-				height: 200,
-				colorDark: "#333333", //二维码颜色
-				colorLight: "#ffffff", //二维码背景色
-				correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
-			});
-		},
+        
         //外设签名(先实名在签字)
 		signature(gr) {
             if (this.data.ywbh) {

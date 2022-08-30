@@ -12,7 +12,7 @@
               <bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="searchData.ssqx"></bit-select>
             </v-col>
             <v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="3">
-              <bit-select auto-grow :noDefault='true' :items='yewuleibie' :clearable="true" item-text="text" item-value="text" label="业务类型" v-model="searchData.hddyxh"></bit-select>
+              <bit-select auto-grow :noDefault='true' :items='yewuleibie' :clearable="true" item-text="text" item-value="text" label="业务类型" v-model="hddyxh"></bit-select>
             </v-col>
             <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="3">
               <bit-date label="开始时间" auto-grow v-model="searchData.beginDateStr" :today="false"></bit-date>
@@ -148,10 +148,13 @@ export default {
       { key: '31164', text: '项目管理|宗地新建办结' },
       { key: '41137', text: '项目管理|幢新建一审' },
       { key: '41137', text: '项目管理|幢新建办结' },
-      { key: '21416', text: '价格会商一审' },
-      { key: '21417', text: '价格会商二审' },
-      { key: '21418', text: '价格会商归档' },
-      { key: '21418', text: '价格会商办结' },
+      { key: '21416', text: '自律会商一审' },
+      { key: '21417', text: '自律会商二审' },
+      { key: '21418', text: '自律会商归档' },
+      { key: '21418', text: '自律会商办结' },
+      { key: '80038', text: '自律再会商一审' },
+      { key: '80039', text: '自律再会商归档' },
+      { key: '80039', text: '自律再会商办结' },
       { key: '21516', text: '进度勘察受理' },
       { key: '21517', text: '进度勘察现场签字01' },
       { key: '21518', text: '进度勘察现场签字02' },
@@ -244,6 +247,7 @@ export default {
       this.$loading.show()
       let hdmc = ''
       let ywxh = ''
+      console.log(this.hddyxh)
       this.yewuleibie.forEach(item => {
         if (item.text == this.hddyxh) {
           hdmc = item.text

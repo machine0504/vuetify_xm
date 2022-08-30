@@ -186,6 +186,7 @@ let ydqItems = [
     {name: '分户价格', id: 'ydq#fhjg'},
     {name: '物权情况', id: 'ydq#wqqk'},
     {name: '权证号', id: 'ydq#qzh'},
+	{name: '上手业务编号', id: 'ydq#ssywmc'},
     {name: '不动产权证号', id: 'ydq#bdcqzh'},
     {name: '房屋所有权证号', id: 'ydq#fwsyqzh'},
     {name: '交易业务证明证书号', id: 'ydq#jyywzmzshm'},
@@ -1260,7 +1261,7 @@ let translateBaseData = (data,htlx) => {
     if(!ydqResult.fkfs){
         ydqResult.fkfs=""
     }
-    if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1){
+    if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1 || ydqResult.ssywmc.indexOf('买卖抵') !== -1){
             ydqResult.fkfs="3"
             ydqResult.sfkje_dkfk=ydqResult.sfkje
             ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx

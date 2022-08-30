@@ -1129,6 +1129,10 @@ export default {
 			}
             this.$loading.show()
             let resArr = []
+            let zjjght = null
+            if(this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                zjjght = await this.$api.queryhtpage({ywbh: `${this.modulesData.zjjg.zjjgywbh}`,dqwqlb,ydjd,sfkbj:1})
+            }
             if(this.versionType.indexOf('重庆')>=0){
                 resArr = await Promise.all([
                             this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:1}),
@@ -1160,6 +1164,10 @@ export default {
             }   
             if(resArr[1].htyl){
                 this.nohtyl = resArr[1].htyl ? resArr[1].htyl : [];
+                if(zjjght&&zjjght.htyl&&zjjght.htyl.length>0){
+                    this.nohtyl = [...this.nohtyl,...zjjght.htyl]
+                }
+                
             }             
                          
             if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('邢台')>=0){

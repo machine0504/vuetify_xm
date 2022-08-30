@@ -45,8 +45,8 @@
             mxlx:[{dickey:'收款',dicvalue:'01'},
                   {dickey:'用款',dicvalue:'02'},
                   {dickey:'退款',dicvalue:'03'},
-                  {dickey:'利息明细',dicvalue:'04'},
-                  {dickey:'其他',dicvalue:'05'},
+                  {dickey:'利息支出',dicvalue:'04'},
+                  {dickey:'利息收入',dicvalue:'05'},
                   {dickey:'全部明细',dicvalue:'06'}],
             fileInfo:{},
 

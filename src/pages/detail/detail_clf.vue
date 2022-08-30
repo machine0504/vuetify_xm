@@ -651,6 +651,20 @@ export default {
 											str: `提交管理部门审核`,
 											color: '#FF9652',
 											fn: async () => {
+												if(this.versionType.indexOf('北海')!=-1){
+												let flag = true
+												this.zjlbData.forEach(item=>{
+													if(item.wjmc.indexOf('身份证')!=-1){
+														if(item.uploadList.length<1){
+															this.$message.error('请上传身份证！')
+															flag = false
+														}
+													}
+												})
+												if(!flag){
+													return
+												}
+												}
 												await this.$loading.show();
 												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 													await this.$loading.hide();

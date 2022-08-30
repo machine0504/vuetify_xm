@@ -782,7 +782,7 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
+      if (localStorage.getItem('isYKB')) {
         var u = navigator.userAgent, app = navigator.appVersion;
         var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
         //android终端或者uc浏览器器
@@ -801,8 +801,7 @@ export default {
             this.$confirm('扫描失败', [{ text: '好的' }]);
           }
         }
-      }
-      if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
+      } else if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
         this.$bridge.callhandler("getScan", {}, (data) => {
           if (data.indexOf('bitscan') != -1) {
             if (this.$route.path == '/index') {

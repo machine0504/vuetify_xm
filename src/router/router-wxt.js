@@ -234,7 +234,7 @@ export default [
 	}, {
 		path: '/cq_zjjg_mx',
 		name: 'cq_zjjg_mx',
-		component: () => import('@/pages/list/cq_zjjg_mx.vue'),
+		component: () => import('@/pages/cq_clf/cq_zjjg_mx.vue'),
 		meta: {
 			auth: true
 		}
@@ -246,7 +246,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/view_lpb',
 		name: 'view_lpb',
 		component: () => import('@/pages/viewLpb/view_lpb.vue'),
@@ -378,7 +378,17 @@ export default [
 		meta: {
 			auth: true
 		}
-	}, {
+	},
+	{
+		//重庆 保证企业帮助提交资金监管的菜单
+		path: '/staff_clf_zxzjjg',
+		name: 'staff_clf_zxzjjg',
+		component: () => import('@/pages/cq_clf/staff_clf_zxzjjg'),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/query_list',
 		name: 'query_list',
 		component: () => import('@/pages/business/query_list.vue'),
@@ -906,5 +916,11 @@ export default [
 		path: '/ownershipSearchBatch',
 		name: 'ownershipSearchBatch',
 		component: () => import('@/pages/ownershipSearch/batch')
+	},
+	//2022-8-30 房屋权属查询证明日志
+	{
+		path: '/ownershipSearchLog',
+		name: 'ownershipSearchLog',
+		component: () => import('@/pages/ownershipSearch/log')
 	},
 ]
