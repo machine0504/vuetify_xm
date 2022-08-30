@@ -34,6 +34,12 @@ export default [
 		name: 'third-login-ycs-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-ycs-mobile')
 	},
+	//盐城市租赁系统
+	{
+		path: '/third-login-ycszl',
+		name: '/third-login-ycszl',
+		component: () => import('@/pages/thirdLogin//third-login-ycszl')
+	},
 	//北海市
 	{
 		path: '/third-login-bh-mobile',
