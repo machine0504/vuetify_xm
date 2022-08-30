@@ -81,9 +81,9 @@ export default {
         : this.grInfo.dqdwlb.indexOf('权籍调查企业') !== -1
         ? '权调企业'
         : this.grInfo.dqdwlb
-    this.dqversion = this.$store.getters['appBar/get'].version.dqversion
-    this.fwversion = this.$store.getters['appBar/get'].version.fwversion
-    this.cordova = window.cordova
+        this.dqversion = this.$store.getters['appBar/get'].version.dqversion
+        this.fwversion = this.$store.getters['appBar/get'].version.fwversion
+        this.cordova = window.cordova
     //配置菜单
     if (
       this.cordova ||
@@ -93,36 +93,21 @@ export default {
       this.items = [
         { text: '返回首页', icon: 'mdi-home', to: '/index' },
         { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
-        {
-          text: '修改手机',
-          icon: 'mdi-tablet-android',
-          to: '/user/resetmobile/mobile',
-        },
-        // { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
+        { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile',},
         { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-        // { text: "切换单位", icon :"mdi-account-convert", to: "/user/changeunit"},
-        {
-          text: '意见反馈',
-          icon: 'mdi-message-text',
-          to: '/feedbackList',
-        },
+        { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList',},
         { text: '退出登录', icon: 'mdi-handball', to: '' },
       ]
     } else {
       this.items = [
         { text: '返回首页', icon: 'mdi-home', to: '/index' },
-        // { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
         { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
         {
           text: '意见反馈',
           icon: 'mdi-message-text',
           to: '/feedList',
         },
-        // { text: '退出登录', icon: 'mdi-handball', to: '' }
       ]
-      // if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
-      //   this.items.push({ text: "退出登录", icon: "mdi-handball", to: "" });
-      // }
     }
     //重庆移除返回首页按钮
     if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1||this.versionType.indexOf('汉中')!=-1||this.versionType.indexOf('宝鸡')!=-1||this.versionType.indexOf( '延安' ) != -1||this.versionType.indexOf( '邢台' ) != -1){

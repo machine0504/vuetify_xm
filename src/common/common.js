@@ -3206,6 +3206,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 										//判断此业务是否调用过电子签章弹窗 没调用过则res={}
 										//此业务不需要签章 直接提交
 										if ( res.ywsfxyqz == '否' || !res.ywsfxyqz ) {
+											//是否需要文件加签时间
 											await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
 												ywbh:ywbh
 											}).then(async res1=>{
@@ -3297,6 +3298,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 														}, {
 															bitload: false
 														} ).then(async res3=>{
+															//是否需要文件加签时间
 															await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
 																ywbh:ywbh
 															}).then(async res4=>{
