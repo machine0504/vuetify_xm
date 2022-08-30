@@ -708,7 +708,7 @@ export default {
                 this.canEdit = false;
             }
             if(!this.mmzt){
-                this.btnType = {backFn:'否',btns:[{str: `请先完成买卖合同签署`,color: '#1976d2',backFn:'否'}]}
+                // this.btnType = {backFn:'否',btns:[{str: `请先完成买卖合同签署`,color: '#1976d2',backFn:'否'}]}
                 this.$loading.hide()
                 this.ifShow = false
                 return false

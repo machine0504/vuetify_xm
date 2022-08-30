@@ -509,6 +509,10 @@ let htcolItems_cqclf=[
     {name:'第二个谁收取交易资金',id:'htcol#ssqjyzz1'},
     {name:'第二笔交易资金',id:'htcol#jyzz1'},
 	{name:'合同份数',id:'htcol#htzfs'},
+	{name:'合同总页数',id:'htcol#htzys'},
+	{name:'合同其他份数',id:'htcol#htqtfs'},
+	{name:'a机构',id:'htcol#azz'},
+	{name:'b机构',id:'htcol#bzz'},
 ]
 
 let htcolItems_cqfwzksms=[
