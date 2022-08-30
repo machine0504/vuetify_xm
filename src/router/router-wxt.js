@@ -234,7 +234,7 @@ export default [
 	}, {
 		path: '/cq_zjjg_mx',
 		name: 'cq_zjjg_mx',
-		component: () => import('@/pages/list/cq_zjjg_mx.vue'),
+		component: () => import('@/pages/cq_clf/cq_zjjg_mx.vue'),
 		meta: {
 			auth: true
 		}
@@ -378,7 +378,17 @@ export default [
 		meta: {
 			auth: true
 		}
-	}, {
+	},
+	{
+		//重庆 保证企业帮助提交资金监管的菜单
+		path: '/staff_clf_zxzjjg',
+		name: 'staff_clf_zxzjjg',
+		component: () => import('@/pages/cq_clf/staff_clf_zxzjjg'),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/query_list',
 		name: 'query_list',
 		component: () => import('@/pages/business/query_list.vue'),
