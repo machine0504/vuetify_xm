@@ -246,7 +246,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/view_lpb',
 		name: 'view_lpb',
 		component: () => import('@/pages/viewLpb/view_lpb.vue'),
@@ -906,5 +906,11 @@ export default [
 		path: '/ownershipSearchBatch',
 		name: 'ownershipSearchBatch',
 		component: () => import('@/pages/ownershipSearch/batch')
+	},
+	//2022-8-30 房屋权属查询证明日志
+	{
+		path: '/ownershipSearchLog',
+		name: 'ownershipSearchLog',
+		component: () => import('@/pages/ownershipSearch/log')
 	},
 ]
