@@ -782,8 +782,7 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
-        this.$message.success('1')
+      if (localStorage.getItem('isYKB')) {
         var u = navigator.userAgent, app = navigator.appVersion;
         var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
         //android终端或者uc浏览器器
@@ -803,7 +802,6 @@ export default {
           }
         }
       } else if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
-        this.$message.success('2')
         this.$bridge.callhandler("getScan", {}, (data) => {
           if (data.indexOf('bitscan') != -1) {
             if (this.$route.path == '/index') {
@@ -817,7 +815,6 @@ export default {
           }
         })
       } else {
-        this.$message.success('3')
         window.bitPlugins.bitScan().then(url => {
           let urlObj = this.$bit.transformUrlToObj(url.result);
           let chongqing = window.baseConfig.versionType.indexOf('重庆') != -1
