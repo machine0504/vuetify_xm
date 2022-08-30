@@ -146,49 +146,55 @@ export default {
         async resetPs(){
             if (this.$refs.form.validate()) {
                 if (this.password == this.passwordSet) {
-                    await changePassworldApi({
-                        lxdh: this.mobile,
-                        password: this.password,
-                        checkData:{
-                            phoneNumByToken:this.mobile,
-                            userCode:this.code,
-                            type:'forget'
-                        }
-                    }).then(async (res1) => {
-                        this.$message.success("修改成功");
-                        await loginApi({
-                            account: this.mobile,
+                    if(this.hdyz){
+                        await changePassworldApi({
+                            lxdh: this.mobile,
                             password: this.password,
-                        }).then(async (res2) => {
-                            await this.$bit.storage.clear();
-                            await this.$bit.session.clear();
-                            await this.$bit.storage.setItem("isLogin", true);
-                            await this.$bit.storage.setItem(
-                            "isToken",
-                            JSON.parse(res2).token
-                            );
-                            let isLogin = Boolean(localStorage["isLogin"]);
-                            await this.$store.commit("isLogin", isLogin);
-                            await this.$store.commit("isToken", JSON.parse(res2).token);
-                            //获取用户信息
-                            this.$api.getGrInfo().then(async (res3) => {
-                            //存到vuex
-                            res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
-                            await this.$store.commit("userInfo/set", res3);
-                            //判断是否是苏小登忘记密码
-                            if(this.$route.query.sxd){
-                                let isdfq = localStorage.getItem('panduandfq')
-                                if(isdfq=='true'){
-                                    this.$router.push('/govlogin?dfq=true');
-                                }else{
-                                    this.$router.push('/govlogin');
-                                }
-                            }else{
-                                await this.$router.replace("/index");
+                            checkData:{
+                                phoneNumByToken:this.mobile,
+                                userCode:this.code,
+                                type:'forget'
                             }
+                        }).then(async (res1) => {
+                            this.$message.success("修改成功");
+                            await loginApi({
+                                account: this.mobile,
+                                password: this.password,
+                            }).then(async (res2) => {
+                                await this.$bit.storage.clear();
+                                await this.$bit.session.clear();
+                                await this.$bit.storage.setItem("isLogin", true);
+                                await this.$bit.storage.setItem(
+                                "isToken",
+                                JSON.parse(res2).token
+                                );
+                                let isLogin = Boolean(localStorage["isLogin"]);
+                                await this.$store.commit("isLogin", isLogin);
+                                await this.$store.commit("isToken", JSON.parse(res2).token);
+                                //获取用户信息
+                                this.$api.getGrInfo().then(async (res3) => {
+                                //存到vuex
+                                res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
+                                await this.$store.commit("userInfo/set", res3);
+                                //判断是否是苏小登忘记密码
+                                if(this.$route.query.sxd){
+                                    let isdfq = localStorage.getItem('panduandfq')
+                                    if(isdfq=='true'){
+                                        this.$router.push('/govlogin?dfq=true');
+                                    }else{
+                                        this.$router.push('/govlogin');
+                                    }
+                                }else{
+                                    await this.$router.replace("/index");
+                                }
+                                });
                             });
                         });
-                    });
+                    }else{
+                        this.$confirm('请拖到滑块!',[{
+                            text:'知道了'
+                        }])
+                    }
                 } else {
                     this.$confirm("密码不一致,请检查!", [
                         {
