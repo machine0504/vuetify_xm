@@ -923,22 +923,43 @@ select:-ms-input-placeholder {
 	/* height: 38px; */
 	padding: 10px 12px;
 }
-.bit-tabs1.v-tabs .v-tab img{
+
+.bit-tabs1.v-tabs .v-tab img {
 	margin-right: 10px;
 }
+
 .bit-tabs1.vertical.v-tabs .v-tab {
 	width: 120px;
-	overflow: hidden;
+	/* overflow: hidden; */
+	height: auto !important;
 	display: flex;
-	justify-content: flex-start;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.25)
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .bit-tabs1.vertical.v-tabs .v-tab span:not(.bit-hidden) {
-	display: inline-block;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: wrap;
+	display: block;
+	flex: 1;
+	text-align: left;
+	word-break: break-word;
+	/* 文本行的任意字内断开，就算是一个单词也会分开 */
+	word-wrap: break-word;
+	/* IE */
+	white-space: -moz-pre-wrap;
+	/* Mozilla */
+	white-space: -hp-pre-wrap;
+	/* HP printers */
+	white-space: -o-pre-wrap;
+	/* Opera 7 */
+	white-space: -pre-wrap;
+	/* Opera 4-6 */
+	white-space: pre;
+	/* CSS2 */
+	white-space: pre-wrap;
+	/* CSS 2.1 */
+	white-space: pre-line;
+	/* CSS 3 (and 2.1 as well, actually) */
 }
 
 .bit-tabs1.v-tabs .v-tab.v-tab--active {
