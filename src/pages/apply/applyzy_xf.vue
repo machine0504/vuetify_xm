@@ -688,22 +688,79 @@ export default {
 												str: `下一步`,
 												color: '#FF9652',
 												fn: async () => {
-													if (this.formValidateFn()) {
-														await this.$loading.show();
-														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
-																	console.log('下手信息:', res);
-																	await this.$loading.hide();
-																	if (res.ywbh && res.ywxh) {
-																		await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
-																	} else {
-																		await this.$bit.router.replace('/list_lsjl');
-																	}
+													if(this.versionType.indexOf('盐城')!=-1){
+														if(this.confirmData.jd_qlrsfty==='同意'){
+															await this.$loading.show();
+															await this.saveDataFn();
+															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																	await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																		console.log('下手信息:', res);
+																		await this.$loading.hide();
+																		if (res.ywbh && res.ywxh) {
+																			await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
+																		} else {
+																			await this.$bit.router.replace('/list_lsjl');
+																		}
+																	});
 																});
 															});
-														});
-													}	
+														}else{
+															if (this.formValidateFn()) {
+																this.saveHtcol(); //保存合同字段
+																//pc下签字
+																if (this.$bit.deviceType == 'PC') {
+																	await this.$loading.show();
+																	await this.saveDataFn();
+																	await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																		await this.$loading.hide();
+																		this.qianZiScan = true;
+																		this.signType = 0;
+																		this.grType = { sfyd: '将登', qllb: '所有权', grlb: '受让方' };
+																	});
+																} else {
+																	await this.$loading.show();
+																	await this.saveDataFn();
+																	await this.$loading.hide();
+																	await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+																		await this.$loading.show();
+																		await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																			await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																				await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																					console.log('下手信息:', res);
+																					await this.$loading.hide();
+																					if (res.ywbh && res.ywxh) {
+																						await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
+																					} else {
+																						await this.$bit.router.replace('/list_lsjl');
+																					}
+																				});
+																			});
+																		});
+																	});
+																}
+															}
+														}
+													}else{
+														if (this.formValidateFn()) {
+															await this.$loading.show();
+															await this.saveDataFn();
+															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																	await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+																		console.log('下手信息:', res);
+																		await this.$loading.hide();
+																		if (res.ywbh && res.ywxh) {
+																			await this.$bit.router.replace('/detail_xf', { ywbh: res.ywbh, ywxh: res.ywxh });
+																		} else {
+																			await this.$bit.router.replace('/list_lsjl');
+																		}
+																	});
+																});
+															});
+														}	
+													}
+													
 												}
 											}
 										]
@@ -714,6 +771,7 @@ export default {
 											color: '#FF9652',
 											fn:async()=>{
 												await this.$loading.show();
+												await this.saveDataFn();
 												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
 														await this.$loading.hide();
 														await this.$confirm('保存成功!', [{ text: '知道了' }]);
@@ -732,21 +790,77 @@ export default {
 												str: `提交管理部门审核`,
 												color: '#FF9652',
 												fn: async () => {
-													if (this.formValidateFn()) {
-														await this.$loading.show();
-														await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-																await this.$loading.hide();
-																await this.$confirm('提交成功!', [
-																	{
-																		text: '知道了',
-																		onPress: async () => {
-																			await this.$bit.router.replace('/list_lsjl');
+													if(this.versionType.indexOf('盐城')!=-1){
+														if(this.confirmData.jd_qlrsfty==='同意'){
+															await this.$loading.show();
+															await this.saveDataFn();
+															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																	await this.$loading.hide();
+																	await this.$confirm('提交成功!', [
+																		{
+																			text: '知道了',
+																			onPress: async () => {
+																				await this.$bit.router.replace('/list_lsjl');
+																			}
 																		}
-																	}
-																]);
+																	]);
+																});
 															});
-														});
+														}else{
+															if (this.formValidateFn()) {
+																this.saveHtcol(); //保存合同字段
+																//pc下签字
+																if (this.$bit.deviceType == 'PC') {
+																	await this.$loading.show();
+																	await this.saveDataFn();
+																	await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																		await this.$loading.hide();
+																		this.qianZiScan = true;
+																		this.signType = 0;
+																		this.grType = { sfyd: '将登', qllb: '所有权', grlb: '受让方' };
+																	});
+																} else {
+																	await this.$loading.show();
+																	await this.saveDataFn();
+																	await this.$loading.hide();
+																	await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+																		await this.$loading.show();
+																		await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																			await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																				await this.$loading.hide();
+																				await this.$confirm('提交成功!', [
+																					{
+																						text: '知道了',
+																						onPress: async () => {
+																							await this.$bit.router.replace('/list_lsjl');
+																						}
+																					}
+																				]);
+																			});
+																		});
+																	});
+																}
+															}
+														}
+													}else{
+														if (this.formValidateFn()) {
+															await this.$loading.show();
+															await this.saveDataFn();
+															await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+																	await this.$loading.hide();
+																	await this.$confirm('提交成功!', [
+																		{
+																			text: '知道了',
+																			onPress: async () => {
+																				await this.$bit.router.replace('/list_lsjl');
+																			}
+																		}
+																	]);
+																});
+															});
+														}	
 													}	
 												}
 											}
@@ -758,6 +872,7 @@ export default {
 											color: '#FF9652',
 											fn:async()=>{
 												await this.$loading.show();
+												await this.saveDataFn();
 												await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
 														await this.$loading.hide();
 														await this.$confirm('保存成功!', [{ text: '知道了' }]);
@@ -803,6 +918,7 @@ export default {
 																		await this.$loading.show();
 																		await this.saveDataFn();
 																		await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																			await this.$loading.hide();
 																			this.qianZiScan = true;
 																			this.signType = 0;
 																			this.grType = { sfyd: '将登', qllb: '所有权', grlb: '受让方' };
@@ -851,6 +967,7 @@ export default {
 																		await this.$loading.show();
 																		await this.saveDataFn();
 																		await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																			await this.$loading.hide();
 																			this.qianZiScan = true;
 																			this.signType = 0;
 																			this.grType = { sfyd: '将登', qllb: '所有权', grlb: '受让方' };
@@ -901,6 +1018,7 @@ export default {
 																	await this.$loading.show();
 																	await this.saveDataFn();
 																	await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+																		await this.$loading.hide();
 																		this.qianZiScan = true;
 																		this.signType = 0;
 																		this.grType = { sfyd: '将登', qllb: '所有权', grlb: '受让方' };
@@ -960,7 +1078,9 @@ export default {
 											if(this.formValidateFn()){
 													//pc下签字
 												if(this.$bit.deviceType=='PC'){
+													await this.$loading.show();
 													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+														await this.$loading.hide();
 														this.qianZiScan=true
 														this.signType=0
 														this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
@@ -1220,7 +1340,9 @@ export default {
 															this.saveHtcol();//保存合同字段
 															//pc下签字
 															if(this.$bit.deviceType=='PC'){
+																await this.$loading.show();
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$loading.hide();
 																	this.qianZiScan=true
 																	this.signType=0
 																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
@@ -1270,7 +1392,9 @@ export default {
 															this.saveHtcol();//保存合同字段
 															//pc下签字
 															if(this.$bit.deviceType=='PC'){
+																await this.$loading.show();
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$loading.hide();
 																	this.qianZiScan=true
 																	this.signType=0
 																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
@@ -1615,7 +1739,9 @@ export default {
 													if(this.formValidateFn()){
 															//pc下签字
 														if(this.$bit.deviceType=='PC'){
+															await this.$loading.show();
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$loading.hide();
 																this.qianZiScan=true
 																this.signType=0
 																this.grType={sfyd:'已登', qllb:'用益权', grlb:'出租方'}
@@ -1664,7 +1790,9 @@ export default {
 													if(this.formValidateFn()){
 																//pc下签字
 														if(this.$bit.deviceType=='PC'){
+															await this.$loading.show();
 															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																await this.$loading.hide();
 																this.qianZiScan=true
 																this.signType=0
 																this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}

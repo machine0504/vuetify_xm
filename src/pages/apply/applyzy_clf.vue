@@ -917,7 +917,9 @@ export default {
 															this.saveHtcol();//保存合同字段
 															//pc下签字
 															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
+																await this.$loading.show();
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$loading.hide();
 																	this.qianZiScan=true
 																	this.signType=0
 																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
@@ -975,7 +977,9 @@ export default {
 															this.saveHtcol();//保存合同字段
 															//pc下签字
 															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
+																await this.$loading.show();
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$loading.hide();
 																	this.qianZiScan=true
 																	this.signType=0
 																	this.grType={sfyd:'已登', qllb:'所有权', grlb:'出让方'}
