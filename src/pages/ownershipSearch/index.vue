@@ -176,7 +176,7 @@ export default {
             grxh: item.grxh,
             zjlb: item.zjlb,
             zjhm: item.zjhm,
-            grlb: item.grlb,
+            grlb: item.js,
             sfyx: '1'
           })
         })
