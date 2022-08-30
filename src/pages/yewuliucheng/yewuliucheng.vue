@@ -167,9 +167,9 @@
         </v-card-title>
         <v-card-text>
           <v-form ref="form" v-model="valid">
-            <v-card-text v-if='ywxh==80050'>
+            <!-- <v-card-text v-if='ywxh==80050'>
               您选中的业务编号为<span style="margin-left:10px" v-for='item in selected' :key='item.ywbh'>{{item.ywbh}}</span>
-            </v-card-text>
+            </v-card-text> -->
             <v-card-text v-if='ywxh==15782'>
               <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入预售许可证号:" v-model="ysxkzh" />
             </v-card-text>
