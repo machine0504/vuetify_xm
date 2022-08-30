@@ -63,8 +63,6 @@ export default {
     }
   },
   created() {
-    try{
-      alert(JSON.stringify(this.grInfo))
         this.$emit('dqbotval',2)
         //给app.vue传递值表示是新版界面 
         this.$emit('newpage',true)
@@ -87,11 +85,7 @@ export default {
           this.fwversion = this.$store.getters['appBar/get'].version.fwversion
           this.cordova = window.cordova
       //配置菜单
-      if (
-        this.cordova ||
-        this.$bit.deviceType == 'PC' ||
-        window.baseConfig.lb.indexOf('测试') != -1
-      ) {
+      if (this.cordova ||this.$bit.deviceType == 'PC') {
         this.items = [
           { text: '返回首页', icon: 'mdi-home', to: '/index' },
           { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
@@ -104,11 +98,7 @@ export default {
         this.items = [
           { text: '返回首页', icon: 'mdi-home', to: '/index' },
           { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-          {
-            text: '意见反馈',
-            icon: 'mdi-message-text',
-            to: '/feedList',
-          },
+          { text: '意见反馈', icon: 'mdi-message-text',to: '/feedList',},
         ]
       }
       //重庆移除返回首页按钮
@@ -128,10 +118,6 @@ export default {
           to: '/user/menu',
         })
       }
-    }catch(err){
-      alert(err)
-      alert(JSON.stringify(err))
-    }
   },
   methods: {
     //退出登录
