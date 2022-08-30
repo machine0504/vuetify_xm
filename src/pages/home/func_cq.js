@@ -979,6 +979,17 @@ function showMenu( typeArray,roles,dwlb) {
                     }
                 })
             }
+            if(v.name.indexOf('业务数据汇总')!=-1){
+                zhuj_arr[3].data.forEach((m,k)=>{
+                    if(m.name.indexOf('业务数据汇总')!=-1){
+                        zhuj_arr[3].data[k]=v
+                        zhuj_arr[3].data[k].name='业务数据汇总'
+                        zhuj_arr[3].data[k].src=(function () {
+                            return require("../../assets/cq/业务统计.png")
+                        })()
+                    }
+                })
+            }
         })
         //不为普通成员
         if(roles&&(roles[0].id==50||roles[0].id==51||roles[0].id==52)){
@@ -2099,7 +2110,9 @@ function getData(){
                 return require("../../assets/cq/成员管理.png")
             })(),
             fn: () => { }
-        }]
+        }
+        
+    ]
     },
     {
         name: '综合事项查询',
@@ -2124,7 +2137,16 @@ function getData(){
                 return require("../../assets/办件查询.svg")
             })(), 
             fn: () => { }
-        }]
+        },
+        {
+            name: '业务数据汇总',
+            show:false,
+            src: (function () {
+                return require("../../assets/cq/成员管理.png")
+            })(),
+            fn: () => { }
+        }
+    ]
     }
     ]
     //5.担保企业
