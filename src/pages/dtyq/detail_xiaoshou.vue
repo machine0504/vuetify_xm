@@ -746,7 +746,7 @@ export default {
             
 			//权力当中去除当中登记单元代码
 			try{
-				data.jd_ql.syq.forEach(syq=>{
+				this.ywData.jd_ql.syq.forEach(syq=>{
 					syq.djdydm = null
 				})
 			}catch{
