@@ -175,7 +175,7 @@ export default {
                 
                 if(ywbharr.length>0){
                     let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'进度勘察'})
-                    if(zxhjiaoyan&&zxhjiaoyan!=''){
+                    if(zxhjiaoyan&&zxhjiaoyan!=''&&JSON.stringify(zxhjiaoyan)!='{}'){
                         this.$loading.hide()
                         this.$confirm(zxhjiaoyan, [{ text: '知道了' ,onPress:()=>{}},]);
                         return false
