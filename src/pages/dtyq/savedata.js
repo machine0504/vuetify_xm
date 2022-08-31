@@ -537,6 +537,14 @@ export let saveInfo = (data,listdata)=>{
         }
         
     })
+    try{
+        data.jd_ql.syq.forEach(syq=>{
+            syq.djdydm = null
+        })
+    }catch{
+        
+    }
+    
     //2022年06月21 保证项目不重复
     data.jd_f.tdcrhth= data.jd_f.tdhtgphtbh 
 }
