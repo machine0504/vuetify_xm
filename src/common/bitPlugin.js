@@ -896,36 +896,19 @@ const pluginsFn = (versionType) => {
 							javascript: android.LiveFaceNumber(obj)
 						}
 						window.LiveFaceResult = (str) => {
-							alert(str)
-							if (str.indexOf('^')) {
-								let resobj = {
-									msg: '活体核验成功'
-								}
-								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: window.kycObj.grqch,
-									zjhm: window.kycObj.zjhm,
-									rzbd: 1,//1是通过 0是不通过
-									cwyy: '个人人脸活体认证通过'
-								}).then(res => {
-									resolve(resobj)
-								})
-							} else {
-								let resobj = {
-									msg: '个人人脸活体认证失败'
-								}
-								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: window.kycObj.grqch,
-									zjhm: window.kycObj.zjhm,
-									rzbd: 0,//1是通过 0是不通过
-									cwyy: '个人人脸活体认证失败'
-								}).then(res => {
-									reject(resobj)
-								})
+							let resobj = {
+								msg: '活体核验成功'
 							}
+							//人脸识别通过调接口存取状态
+							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+								ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
+								grqch: window.kycObj.grqch,
+								zjhm: window.kycObj.zjhm,
+								rzbd: 1,//1是通过 0是不通过
+								cwyy: '个人人脸活体认证通过'
+							}).then(res => {
+								resolve(resobj)
+							})
 						}
 					})
 				}
@@ -933,8 +916,8 @@ const pluginsFn = (versionType) => {
 				plugins.bitShare = async (shareObj) => {
 					return new Promise(async (resolve, reject) => {
 						let obj = {
-							picUrl:shareObj.imageUrl,
-							desc:"请登录 不动产服务系统 扫描此二维码!"
+							picUrl: shareObj.imageUrl,
+							desc: "请登录 不动产服务系统 扫描此二维码!"
 						}
 						alert(obj.picUrl)
 						alert(obj.desc)
