@@ -87,7 +87,7 @@
                 </v-card-text>
             </v-card>
 
-            <div class="bit-title" v-if="grInfo.dqdwlb=='经纪企业'">
+            <div class="bit-title" >
                 <div class="bit-title">
                     <bit-title title="委托人信息"></bit-title>
                 </div>
@@ -111,7 +111,7 @@
                                         <bit-input disabled auto-grow label="法定代理人姓名" v-model='dlr.grqch'></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='dlr.bdlrzjhm'></bit-input>
+                                        <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='dlr.zjhm'></bit-input>
                                     </v-col>
                                 </v-row>
                             </template>
