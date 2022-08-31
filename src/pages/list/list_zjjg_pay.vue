@@ -405,7 +405,7 @@ export default {
     .hanzhong{
 		width: calc(100% - 256px) !important;
 		position: fixed !important;
-		top: 0px !important;
+		top: 60px !important;
 	}
 }
 

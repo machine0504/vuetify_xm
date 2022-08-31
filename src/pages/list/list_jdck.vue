@@ -175,7 +175,7 @@ export default {
                 
                 if(ywbharr.length>0){
                     let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'进度勘察'})
-                    if(zxhjiaoyan&&zxhjiaoyan!=''){
+                    if(zxhjiaoyan&&zxhjiaoyan!=''&&JSON.stringify(zxhjiaoyan)!='{}'){
                         this.$loading.hide()
                         this.$confirm(zxhjiaoyan, [{ text: '知道了' ,onPress:()=>{}},]);
                         return false
@@ -202,13 +202,21 @@ export default {
                             }
                         })
                     }
-                     this.$api.saveData(jghsobj).then(async res => {
-                            this.ywbh = res;
-                            this.$loading.show();
-                            this.$bit.router.push('/detail_dtyq_ywbh',{ ywbh: res, ywxh: this.$route.query.ywxh });
-                        }).catch(async err => {
-                            this.$loading.hide();
-                        });
+                    try{
+                        jghsobj.jd_ql.syq.forEach(syq=>{
+                            syq.djdydm = null
+                            syq.hdjdydm = null
+                        })
+                    }catch{
+
+                    }
+                    this.$api.saveData(jghsobj).then(async res => {
+                        this.ywbh = res;
+                        this.$loading.show();
+                        this.$bit.router.push('/detail_dtyq_ywbh',{ ywbh: res, ywxh: this.$route.query.ywxh });
+                    }).catch(async err => {
+                        this.$loading.hide();
+                    });
                 }else{
                     this.$message.error('请先选择对应宗地或宗地1')
                 }
