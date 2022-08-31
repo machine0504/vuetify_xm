@@ -748,6 +748,7 @@ export default {
 			try{
 				this.ywData.jd_ql.syq.forEach(syq=>{
 					syq.djdydm = null
+					syq.hdjdydm = null
 				})
 			}catch{
 

@@ -542,6 +542,7 @@ export let saveInfo = (data,listdata)=>{
     try{
         data.jd_ql.syq.forEach(syq=>{
             syq.djdydm = null
+            syq.hdjdydm = null
         })
     }catch{
 
