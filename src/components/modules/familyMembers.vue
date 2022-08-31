@@ -303,7 +303,23 @@ export default {
 								resolve(flag)
 							}
 						}else{
-							reject(`姓名${v.grqch}与证件号码${v.zjhm}不匹配!`)
+							this.$confirm(`未查询到${v.grqch}的证件号码信息 请确认无误!`,[
+								{
+									text:'取消',
+									onPress:()=>{
+										reject('用户取消操作')
+									}
+								},
+								{
+									text:'确定',
+									onPress:()=>{
+										flag++
+										if(flag==arr.length){
+											resolve(flag)
+										}
+									}
+								}
+							])
 						}
 					})
 				})
@@ -314,27 +330,14 @@ export default {
 			let saveData = [];
 			saveData = this.childrenData.filter(val=>{return val.sfyx=='1'});
 			if(saveData.length>0){
-				// 2021.8.1李祥要求延安演示
-				// if((this.versionType.indexOf('宝鸡')!=-1||this.versionType.indexOf('邢台')!=-1)&&this.lb.indexOf('测试')!=-1){
-				// 	await this.policeValidate(saveData).then(async res=>{
-				// 		await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
-				// 			this.$message.success('保存成功')
-				// 			if(callback){
-				// 				callback();
-				// 			}
-				// 		});
-				// 	}).catch(err=>{
-				// 		this.$confirm(err,[{
-				// 			text:'知道了'
-				// 		}])
-				// 	})
-				// }else{
+				await this.policeValidate(saveData).then(async res=>{
 					await this.$http.post(`/family/saveUnderAgeChildren`,{children:saveData,dwxh:this.dwid}).then(async res=>{
+						this.$message.success('保存成功')
 						if(callback){
 							callback();
 						}
 					});
-				// }
+				})
 			}else{
 				if(callback){
 					callback();

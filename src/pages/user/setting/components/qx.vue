@@ -366,7 +366,7 @@ export default {
         xtmc:this.xtmcVal,
         dwxh:this.search_dwxh
       }).then(res=>{
-        if(res){
+        if(res&& JSON.stringify(res) != "{}"){
           res = res.filter((item) => {
             let list = this.items.map((v) => v.id);
             return !list.includes(item);
