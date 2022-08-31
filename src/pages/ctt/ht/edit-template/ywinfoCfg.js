@@ -1296,6 +1296,16 @@ let translateBaseData = (data,htlx) => {
     let zjtgResult = data.zjtg || []
     zjtgResult = zjtgResult[0] || {}
 	
+	//20220831张老师建议在主账号数字后加xxx（主账号）。在子账号后加yyy（子账号）。以便开发企业、购房人识别，不犯错。
+	if(sjywmc.indexOf('期房') !== -1){
+		if(zjtgResult.jgzh){
+			zjtgResult.jgzh=zjtgResult.jgzh+"(主账号)"
+		}
+		if(zjtgResult.jgzizh){
+			zjtgResult.jgzizh=zjtgResult.jgzizh+"(子账号)"
+		}
+	}
+	
 	//商品房资金监管协议
 	let spfzjjgxyResult = data.spfzjjgxy || []
 	spfzjjgxyResult = spfzjjgxyResult[0] || {}
@@ -1335,6 +1345,13 @@ let translateBaseData = (data,htlx) => {
 	let ysxxResult = data.ysxx || []
 	ysxxResult = ysxxResult[0] || {}
 
+	//20220831张老师建议在主账号数字后加xxx（主账号）。在子账号后加yyy（子账号）。以便开发企业、购房人识别，不犯错。
+	if(sjywmc.indexOf('期房') !== -1){
+		if(ysxxResult.jgzjzh){
+			ysxxResult.jgzjzh=ysxxResult.jgzjzh+"(主账号)"
+		}
+	}
+	
     //附件信息
     let fjxxResult = data.fjxx || []
     fjxxResult = fjxxResult[0] || {}
