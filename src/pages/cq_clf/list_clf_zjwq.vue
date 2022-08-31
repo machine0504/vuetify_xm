@@ -599,6 +599,8 @@
                 }
             },
             async wqzhuxiao(item){
+                //校验是否已经发起了注销业务
+                // let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+'2022082900035')
                 //第一个校验是否有抵押业务
                 //第二个校验是否有 过户
                 this.$loading.show()
