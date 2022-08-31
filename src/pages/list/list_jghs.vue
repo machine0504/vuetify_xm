@@ -204,13 +204,21 @@ export default {
                         })
                     }
                     this.$loading.show()
-                     this.$api.saveData(jghsobj).then(async res => {
-                            this.ywbh = res;
-                            this.$loading.show();
-                            this.$bit.router.push('/detail_dtyq_ywbh',{ ywbh: res, ywxh: this.$route.query.ywxh });
-                        }).catch(async err => {
-                            this.$loading.hide();
-                        });
+                    try{
+                        jghsobj.jd_ql.syq.forEach(syq=>{
+                            syq.djdydm = null
+                            syq.hdjdydm = null
+                        })
+                    }catch{
+
+                    }
+                    this.$api.saveData(jghsobj).then(async res => {
+                        this.ywbh = res;
+                        this.$loading.show();
+                        this.$bit.router.push('/detail_dtyq_ywbh',{ ywbh: res, ywxh: this.$route.query.ywxh });
+                    }).catch(async err => {
+                        this.$loading.hide();
+                    });
                 }else{
                     this.$message.error('请先选择对应宗地或宗地1')
                 }

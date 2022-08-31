@@ -6,9 +6,9 @@
                 <v-form ref="submit_form" >
                     <bit-input auto-grow :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr"></bit-input>
                     <bit-input auto-grow label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></bit-input>
-                    <bit-input auto-grow :rules="validateRules.NOEmpty" label="请输入保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  ></bit-input>
+                    <bit-input auto-grow :rules="validateRules.NOEmpty" label="保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  ></bit-input>
                     <bit-input auto-grow label="监管主账号" v-model='modulesData.hd.cancelTheContract.jgzzh'   disabled></bit-input>
-                    <bit-input auto-grow :rules="validateRules.NOEmpty" label="请输入监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   ></bit-input>
+                    <bit-input auto-grow :rules="validateRules.NOEmpty" label="监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   ></bit-input>
                 </v-form>
             </v-card-text>
             <v-card-actions>

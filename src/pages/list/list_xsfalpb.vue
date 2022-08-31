@@ -214,7 +214,15 @@ export default {
                         })
                     }
                      this.$loading.show()
-                     this.$api.saveData(data).then(async res => {
+                     try{
+                        data.jd_ql.syq.forEach(syq=>{
+                            syq.djdydm = null
+                            syq.hdjdydm = null
+                        })
+                    }catch{
+
+                    }
+                    this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                          
                             jsonpostobj[0].ywbh = res
