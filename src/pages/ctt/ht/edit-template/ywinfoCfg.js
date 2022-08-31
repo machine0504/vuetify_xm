@@ -1261,7 +1261,9 @@ let translateBaseData = (data,htlx) => {
     if(!ydqResult.fkfs){
         ydqResult.fkfs=""
     }
-    if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1 || ydqResult.ssywmc.indexOf('买卖抵') !== -1){
+	
+	
+    if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1 || (ydqResult.ssywmc && ydqResult.ssywmc.indexOf('买卖抵') !== -1)){
             ydqResult.fkfs="3"
             ydqResult.sfkje_dkfk=ydqResult.sfkje
             ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
