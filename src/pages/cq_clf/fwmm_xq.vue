@@ -45,7 +45,7 @@
             <div v-show="status=='3'">
                 <title_new :title="`录入资金监管信息(当前步骤:${stepCount - 2}/总步骤:${stepCount}) ${this.ywbh}`">
                 </title_new>
-                 <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
+                 <zjjg_clf :sfdlr='sfdlr' :sfkje='sfkje'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
@@ -377,6 +377,8 @@ export default {
             isFqr:false,
 
             stepCount:5,
+            //监听首付款金额
+            sfkje:0,
         }
     },
     methods:{
