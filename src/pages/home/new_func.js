@@ -405,6 +405,9 @@ function customMenuAddGroup(menu){
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
                     menu[i].children.push(tlfypj)
                 }
+                if(window.baseConfig.versionType.indexOf('铜陵') != -1&&grInfo.dqdwlb=='有房家庭'){
+                    menu[i].children.push(lygcqaz)
+                }
             }
             else if(v.fzmc=='预售许可业务办理'){
                 if((grInfo.dqdwlb == '开发企业'||(grInfo.dqdwlb == '住建/房管'&&window.baseConfig.versionType.indexOf('邢台') != -1)) && window.baseConfig.versionType.indexOf('重庆') == -1){
