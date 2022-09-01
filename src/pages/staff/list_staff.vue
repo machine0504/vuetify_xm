@@ -992,7 +992,11 @@ export default {
     },
     async wqzhuxiao(item) {
       //查询是否已经发起了注销业务
-      // let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+'2022082900035')
+      let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+'2022082900035')
+      if(zxjy&&!zxjy.isPass){
+        this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${zxjy.mesg}`)
+        return false
+      }
       //第一个校验是否有抵押业务
       //第二个校验是否有 过户
       this.$loading.show()
