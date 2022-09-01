@@ -2803,7 +2803,6 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 						val.lxs = '';
 						val.lxshi = '';
 						val.lxqx = '';
-						val.lb = '';
 					}
 				} );
 			}
