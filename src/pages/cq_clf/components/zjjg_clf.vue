@@ -415,6 +415,12 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		sfkje:{
+			type: [String, Number],
+			default: () => {
+				return '';
+			}
+		}
 	},
 	watch:{
 		datainfo:function(){
@@ -752,19 +758,6 @@ export default {
 		},
 		//9.26 zjjg选择
 		jgpd(){
-			if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
-				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.maimaidata.yd_ql.syq[0].cjjg)){
-					this.$confirm('监管金额不能大于成交价格!',[
-						{
-							text:'知道了',
-							onPress:()=>{
-								this.datainfo.zjjg.jgxx.cjjg=''
-							}
-						}
-					])
-				}
-				return false
-			}
 			if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1&&window.baseConfig.versionType.indexOf("盐城") != -1){
 				//王剑峰20220408-002 增加校验：监管金额要大于等于贷款金额 目前只针对盐城
 				if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.$parent.$parent.$children[4].$children[0].htnr.dkje.ycsjz)){
@@ -778,16 +771,42 @@ export default {
 					])
 				}
 			}else{
-				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
-					this.$confirm('监管金额不能大于成交价格!',[
-						{
-							text:'知道了',
-							onPress:()=>{
-								this.datainfo.zjjg.jgxx.cjjg=''
-							}
+				if(window.baseConfig.versionType.indexOf("重庆") >=0){
+					if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+						if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sfkje)){
+							this.$confirm('监管金额不能小于首付款金额!',[
+								{
+									text:'知道了',
+									onPress:()=>{
+										this.datainfo.zjjg.jgxx.cjjg=''
+									}
+								}
+							])
 						}
-					])
+					}
+					else if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.datainfo.yd_ql.syq[0].cjjg)){
+						this.$confirm('监管金额不能小于成交价格!',[
+							{
+								text:'知道了',
+								onPress:()=>{
+									this.datainfo.zjjg.jgxx.cjjg=''
+								}
+							}
+						])
+					}
+				}else{
+                    if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
+						this.$confirm('监管金额不能大于成交价格!',[
+							{
+								text:'知道了',
+								onPress:()=>{
+									this.datainfo.zjjg.jgxx.cjjg=''
+								}
+							}
+						])
+					}
 				}
+				
 			}
 		},
 		jgpd2(){
