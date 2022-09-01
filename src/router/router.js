@@ -185,10 +185,7 @@ router.beforeEach(async (to, from, next) => {
 			title: 'I I 平台'
 		});
 		await store.commit('barShow', true);
-		//汉中需要劫持到新的首页
-		if (window.baseConfig.versionType.indexOf('汉中') != -1) {
-			next('/hzindex');
-		}
+		
 	} else {
 		await store.commit('appBar/set', {
 			logoType: 2,

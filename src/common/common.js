@@ -3205,6 +3205,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 										//判断此业务是否调用过电子签章弹窗 没调用过则res={}
 										//此业务不需要签章 直接提交
 										if ( res.ywsfxyqz == '否' || !res.ywsfxyqz ) {
+											//是否需要文件加签时间
 											await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
 												ywbh:ywbh
 											}).then(async res1=>{
@@ -3296,52 +3297,78 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 														}, {
 															bitload: false
 														} ).then(async res3=>{
-															//发送签章时间
-															var date=new Date()
-															var year=date.getFullYear()
-															var month=date.getMonth()
-															var day=date.getDate()
-															var time=year+'年'+(month+1)+'月'+day+'日'
-															await Vue.prototype.$http.post('/jgdzqz/saveSubmitDate',{
-																ywbh:ywbh,
-																date:time
-															}, {
-																bitload: false
-															} ).then(async res4=>{
-																await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
-																	ywbh: ywbh,
-																	flowId: res1.flowId
-																}, {
-																	bitload: false
-																} ).then(async res5=>{
-																	//电子签章文件下载 
-																	//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
-																	await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
-																		ywbh: ywbh,
+															//是否需要文件加签时间
+															await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
+																ywbh:ywbh
+															}).then(async res4=>{
+																if(Number(res4.jqsj)){
+																	//发送签章时间
+																	var date=new Date()
+																	var year=date.getFullYear()
+																	var month=date.getMonth()
+																	var day=date.getDate()
+																	var time=year+'年'+(month+1)+'月'+day+'日'
+																	await Vue.prototype.$http.post('/jgdzqz/saveSubmitDate',{
+																		ywbh:ywbh,
+																		date:time
 																	}, {
 																		bitload: false
-																	} ).then( async res6 => {
-																		if(!throttleMark){
-																			throttleMark = 1;
-																			await Vue.prototype.$api.submitData( {
-																				hdxh: ywxh,
+																	} ).then(async res5=>{
+																		await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
+																			ywbh: ywbh,
+																			flowId: res1.flowId
+																		}, {
+																			bitload: false
+																		} ).then(async res6=>{
+																			//电子签章文件下载 
+																			//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
+																			await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
 																				ywbh: ywbh,
-																				yijian: '同意'
-																			} ).then( res7 => {
-																				throttleMark = 0;
-																				resolve( res7 );
-																			} ).catch( err => {
-																				throttleMark = 0;
-																				Vue.prototype.$loading.hide( );
-																				reject( err );
-																			} );
-																		}else{
-																			await Vue.prototype.$loading.hide( );
-																			await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
-																		}
-																		
-																	} )
-																})
+																			}, {
+																				bitload: false
+																			} ).then( async res7 => {
+																				if(!throttleMark){
+																					throttleMark = 1;
+																					await Vue.prototype.$api.submitData( {
+																						hdxh: ywxh,
+																						ywbh: ywbh,
+																						yijian: '同意'
+																					} ).then( res7 => {
+																						throttleMark = 0;
+																						resolve( res7 );
+																					} ).catch( err => {
+																						throttleMark = 0;
+																						Vue.prototype.$loading.hide( );
+																						reject( err );
+																					} );
+																				}else{
+																					await Vue.prototype.$loading.hide( );
+																					await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+																				}
+																				
+																			} )
+																		})
+																	})
+																}else{
+																	if(!throttleMark){
+																		throttleMark = 1;
+																		await Vue.prototype.$api.submitData( {
+																			hdxh: ywxh,
+																			ywbh: ywbh,
+																			yijian: '同意'
+																		} ).then( res7 => {
+																			throttleMark = 0;
+																			resolve( res7 );
+																		} ).catch( err => {
+																			throttleMark = 0;
+																			Vue.prototype.$loading.hide( );
+																			reject( err );
+																		} );
+																	}else{
+																		await Vue.prototype.$loading.hide( );
+																		await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+																	}
+																}
 															})
 														})
 													} )

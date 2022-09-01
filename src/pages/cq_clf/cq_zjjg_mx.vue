@@ -12,7 +12,9 @@
                     <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-select :rules="formRules.NOEmpty" label="明细类型" :noDefault='true'  v-model="searchInfo.lx" :items="mxlx" item-text="dickey" item-value="dicvalue"></bit-select>
                     </v-col>
-                    
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-select auto-grow label="监管类型" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwqch" v-model="searchInfo.yhmc" ></bit-select>
+                    </v-col>
                     <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                         <v-btn @click='searchFn'  color="primary">搜索</v-btn>
                         <v-btn  @click='searchFndata'  style="margin-left:5px"  color="primary">重置</v-btn>
@@ -45,19 +47,19 @@
             mxlx:[{dickey:'收款',dicvalue:'01'},
                   {dickey:'用款',dicvalue:'02'},
                   {dickey:'退款',dicvalue:'03'},
-                  {dickey:'利息明细',dicvalue:'04'},
-                  {dickey:'其他',dicvalue:'05'},
+                  {dickey:'利息支出',dicvalue:'04'},
+                  {dickey:'利息收入',dicvalue:'05'},
                   {dickey:'全部明细',dicvalue:'06'}],
             fileInfo:{},
-
+            jgyhData:[],
             }
 		},
 		async created() {
             
 		   // this.searchFndata()
 		},
-        mounted(){
-           
+        async mounted(){
+            this.jgyhData = await this.$api.getDwListByDwlb({dwlb:'监管银行'})
             
         },
        

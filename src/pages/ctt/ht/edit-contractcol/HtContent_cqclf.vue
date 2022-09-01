@@ -270,7 +270,7 @@
 									
 									 
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'"
+										<bit-input @input="watchsfk" required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'"
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.sfkje.ycsjz) : formRules.ok"></bit-input>
 									</v-col>
 									
@@ -690,6 +690,11 @@
 
 		mounted() {
 			this.htnr = { ...this.htnr}
+			
+			if(this.htnr.sfkje&&this.htnr.sfkje.ycsjz){
+				console.log('llllssss')
+                this.clfthis.sfkje = this.htnr.sfkje.ycsjz
+			}
 			//有些页面没有注入这个值加捕获异常防止错误
 			try{
 				if(this.clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0){
@@ -740,6 +745,18 @@
 						})
 					})
 				}catch(e){
+
+				}
+			},
+			//添加一个首付款金额监听事件
+			watchsfk(e){
+				let lxdh = this.htnr.sfkje.ycsjz.replace(/\D/g,'')
+				this.$nextTick(()=>{
+					this.htnr.sfkje.ycsjz = lxdh
+				})
+				try{
+					this.clfthis.sfkje = this.htnr.sfkje.ycsjz
+				}catch(y){
 
 				}
 			},

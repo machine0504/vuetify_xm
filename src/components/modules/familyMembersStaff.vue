@@ -147,6 +147,7 @@
 												label="证件号码" 
 												v-model="children.zjhm"
 												:rules="Idrules"
+												@blur="sfzvalidate(children.grqch,children.zjhm)"
 											></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else>
@@ -295,6 +296,23 @@ export default {
 				lxdh:'',
 				sfyx: '1'
 			});
+		},
+		//验证身份证信息
+		async sfzvalidate(grqch,zjhm){
+			if(grqch&&zjhm){
+				await this.$http.post('/adiAllPost/dsj-ga-gmsfxxcx',{
+					name:grqch,
+					zjhm:zjhm
+				}).then(res=>{
+					if(!res.YWXX){
+						this.$confirm(`未查询到${grqch}的证件号码信息 请确认无误!`,[{
+							text:'取消'
+						},{
+							text:'确定'
+						}])
+					}
+				})
+			}
 		},
 		//删除配偶
 		async delSpouseFn(spouse){

@@ -222,6 +222,14 @@ export default {
             data.hd = {}
             data.hd.ywxlxh = 31150
             data.ywxh = 31157;
+            try{
+                data.jd_ql.syq.forEach(syq=>{
+                    syq.djdydm = null
+                    syq.hdjdydm = null
+                })
+            }catch{
+
+            }
             this.$api.saveData(data).then(async res => {
                 this.$loading.show();
                 this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh:31157});
@@ -270,6 +278,14 @@ export default {
             data.hd = {}
             data.hd.ywxlxh =  41135
             data.ywxh =  41136;
+            try{
+            data.jd_ql.syq.forEach(syq=>{
+                syq.djdydm = null
+                syq.hdjdydm = null
+            })
+            }catch{
+
+            }
             this.$api.saveData(data).then(async res => {
                 this.$loading.show();
                 this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh: 41136});
@@ -323,6 +339,14 @@ export default {
             data.jd_f.zhlist[0].hlist[0].hdjdydm = zhuanghao[0].householdId
             data.ywxh = 21315
             this.$loading.show();
+            try{
+            data.jd_ql.syq.forEach(syq=>{
+                syq.djdydm = null
+                syq.hdjdydm = null
+            })
+            }catch{
+
+            }
              this.$api.saveData(data).then(async res => {
                 this.$loading.show();
                 this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh: 21315});

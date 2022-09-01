@@ -45,7 +45,7 @@
             <div v-show="status=='3'">
                 <title_new :title="`录入资金监管信息(当前步骤:${stepCount - 2}/总步骤:${stepCount}) ${this.ywbh}`">
                 </title_new>
-                 <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
+                 <zjjg_clf :sfdlr='sfdlr' :sfkje='sfkje'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
@@ -377,6 +377,8 @@ export default {
             isFqr:false,
 
             stepCount:5,
+            //监听首付款金额
+            sfkje:0,
         }
     },
     methods:{
@@ -1129,6 +1131,10 @@ export default {
 			}
             this.$loading.show()
             let resArr = []
+            let zjjght = null
+            if(this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                zjjght = await this.$api.queryhtpage({ywbh: `${this.modulesData.zjjg.zjjgywbh}`,dqwqlb,ydjd,sfkbj:1})
+            }
             if(this.versionType.indexOf('重庆')>=0){
                 resArr = await Promise.all([
                             this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj:1}),
@@ -1160,6 +1166,10 @@ export default {
             }   
             if(resArr[1].htyl){
                 this.nohtyl = resArr[1].htyl ? resArr[1].htyl : [];
+                if(zjjght&&zjjght.htyl&&zjjght.htyl.length>0){
+                    this.nohtyl = [...this.nohtyl,...zjjght.htyl]
+                }
+                
             }             
                          
             if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('邢台')>=0){

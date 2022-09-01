@@ -1,6 +1,6 @@
 <template>
     <div class='hz-header'>
-        <div class='hz-tubiao'>
+        <div @click='goIndex' class='hz-tubiao'>
             <img class='hz-tbtb' src='../../assets/hz/tbtb.svg'>
             <span>汉中市预售资金监管</span>
         </div>
@@ -9,7 +9,12 @@
 
 <script>
 export default {
-    name:"hzheader"
+    name:"hzheader",
+    methods:{
+        goIndex(){
+            this.$router.replace('/index');  
+        }
+    }
 }
 </script>
 

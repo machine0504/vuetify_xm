@@ -186,6 +186,7 @@ let ydqItems = [
     {name: '分户价格', id: 'ydq#fhjg'},
     {name: '物权情况', id: 'ydq#wqqk'},
     {name: '权证号', id: 'ydq#qzh'},
+	{name: '上手业务编号', id: 'ydq#ssywmc'},
     {name: '不动产权证号', id: 'ydq#bdcqzh'},
     {name: '房屋所有权证号', id: 'ydq#fwsyqzh'},
     {name: '交易业务证明证书号', id: 'ydq#jyywzmzshm'},
@@ -1260,7 +1261,9 @@ let translateBaseData = (data,htlx) => {
     if(!ydqResult.fkfs){
         ydqResult.fkfs=""
     }
-    if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1){
+	
+	
+    if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1 || (ydqResult.ssywmc && ydqResult.ssywmc.indexOf('买卖抵') !== -1)){
             ydqResult.fkfs="3"
             ydqResult.sfkje_dkfk=ydqResult.sfkje
             ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
@@ -1292,6 +1295,16 @@ let translateBaseData = (data,htlx) => {
     //资金托管
     let zjtgResult = data.zjtg || []
     zjtgResult = zjtgResult[0] || {}
+	
+	//20220831张老师建议在主账号数字后加xxx（主账号）。在子账号后加yyy（子账号）。以便开发企业、购房人识别，不犯错。
+	if(sjywmc.indexOf('期房') !== -1){
+		if(zjtgResult.jgzh){
+			zjtgResult.jgzh=zjtgResult.jgzh+"(主账号)"
+		}
+		if(zjtgResult.jgzizh){
+			zjtgResult.jgzizh=zjtgResult.jgzizh+"(子账号)"
+		}
+	}
 	
 	//商品房资金监管协议
 	let spfzjjgxyResult = data.spfzjjgxy || []
@@ -1332,6 +1345,13 @@ let translateBaseData = (data,htlx) => {
 	let ysxxResult = data.ysxx || []
 	ysxxResult = ysxxResult[0] || {}
 
+	//20220831张老师建议在主账号数字后加xxx（主账号）。在子账号后加yyy（子账号）。以便开发企业、购房人识别，不犯错。
+	if(sjywmc.indexOf('期房') !== -1){
+		if(ysxxResult.jgzjzh){
+			ysxxResult.jgzjzh=ysxxResult.jgzjzh+"(主账号)"
+		}
+	}
+	
     //附件信息
     let fjxxResult = data.fjxx || []
     fjxxResult = fjxxResult[0] || {}

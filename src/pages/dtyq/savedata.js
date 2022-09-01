@@ -537,6 +537,17 @@ export let saveInfo = (data,listdata)=>{
         }
         
     })
+
+    //权力当中去除当中登记单元代码
+    try{
+        data.jd_ql.syq.forEach(syq=>{
+            syq.djdydm = null
+            syq.hdjdydm = null
+        })
+    }catch{
+
+    }
+    
     //2022年06月21 保证项目不重复
     data.jd_f.tdcrhth= data.jd_f.tdhtgphtbh 
 }

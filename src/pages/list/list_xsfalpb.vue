@@ -185,9 +185,9 @@ export default {
                 })
                 if(zxharr.length>0){
                     let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'预售方案'})
-                    if(zxhjiaoyan&&zxhjiaoyan!=''){
+                    if(zxhjiaoyan&&!zxhjiaoyan.isPass){
                         this.$loading.hide()
-                        this.$confirm(zxhjiaoyan, [{ text: '知道了' ,onPress:()=>{}},]);
+                        this.$confirm(zxhjiaoyan.mesg, [{ text: '知道了' ,onPress:()=>{}},]);
                         return false
                     }
                     this.$loading.show()
@@ -214,7 +214,15 @@ export default {
                         })
                     }
                      this.$loading.show()
-                     this.$api.saveData(data).then(async res => {
+                     try{
+                        data.jd_ql.syq.forEach(syq=>{
+                            syq.djdydm = null
+                            syq.hdjdydm = null
+                        })
+                    }catch{
+
+                    }
+                    this.$api.saveData(data).then(async res => {
                             this.ywbh = res;
                          
                             jsonpostobj[0].ywbh = res

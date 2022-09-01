@@ -403,7 +403,7 @@ export default {
       else {
         this.helpDoc = false
       }
-      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || this.dqCity.indexOf('北海') != -1 || ((this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1 || this.dqCity.indexOf('宝鸡') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('宝鸡') != -1||((this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
         this.class_bar = 'lianyungang'
         this.class_grqch = 'lianyungang_grqch'
       }
@@ -782,7 +782,7 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      if (localStorage.getItem('isYKB') && window.baseConfig.versionType.indexOf('重庆') != -1) {
+      if (localStorage.getItem('isYKB')) {
         var u = navigator.userAgent, app = navigator.appVersion;
         var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
         //android终端或者uc浏览器器
@@ -801,8 +801,7 @@ export default {
             this.$confirm('扫描失败', [{ text: '好的' }]);
           }
         }
-      }
-      if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
+      } else if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
         this.$bridge.callhandler("getScan", {}, (data) => {
           if (data.indexOf('bitscan') != -1) {
             if (this.$route.path == '/index') {
@@ -1423,4 +1422,5 @@ export default {
     padding: 0 0 17px 0;
   }
 }
+
 </style>

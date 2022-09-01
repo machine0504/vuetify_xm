@@ -25,7 +25,7 @@
                     <bit-input
                         v-if='!showaccept'
                         auto-grow
-                        label="请输入窗口指导意见"
+                        label="窗口指导意见"
                         v-model="yjnr"
                     ></bit-input>
                     

@@ -743,7 +743,16 @@ export default {
 
             this.$refs.xiaoshou.savexiaoshou()
 			this.$refs.wuyefuwu.savewuye()
+            
+			//权力当中去除当中登记单元代码
+			try{
+				this.ywData.jd_ql.syq.forEach(syq=>{
+					syq.djdydm = null
+					syq.hdjdydm = null
+				})
+			}catch{
 
+			}
 			//修改物业费用
             this.$api.saveData(this.ywData).then(async res => {
                 let httpArr = [];

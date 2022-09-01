@@ -223,6 +223,18 @@
                 })
 			},
             async fbshenqing(item){
+                let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
+                if(sfzx&&!sfzx.isPass){
+                    this.$message.error(`存在已经发起的房源委托注销业务:${sfzx.mesg}`)
+                    return false
+                }
+                //判断同一个人是否发起过多个房源发布业务
+                let string = `ywbh=${item.ywbh}&name=${this.grInfo.grqch}&idCard=${this.grInfo.zjhm}&dwlb=${this.grInfo.dwinfo.dwlb}`
+                let sfcffb = await this.$http.get('/validate/validate/repeat/publish?'+string)
+                 if(sfcffb&&!sfcffb.isPass){
+                    this.$message.error(`存在已经发起的房源发布业务:${sfcffb.mesg}`)
+                    return false
+                }
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
@@ -325,6 +337,11 @@
 				})
             },
             async biangeng(item){
+                let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
+                if(sfzx&&!sfzx.isPass){
+                    this.$message.error(`存在已经发起的房源委托注销业务:${sfzx.mesg}`)
+                    return false
+                }
                 this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
