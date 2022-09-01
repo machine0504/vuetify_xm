@@ -564,8 +564,15 @@ export default {
                                     fn: async () =>{
                                         this.$loading.show()
                                         await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'3'})
-                                        this.isLoad = true
-                                        this.init()
+                                        this.$loading.hide()
+                                        this.$confirm(`请联系中介进行线下签署?`, [
+                                            {
+                                                text: '确定',
+                                                onPress: async () => {
+                                                    this.$router.replace({path:"/index",query:{ywbh:this.ywbh}})
+                                                }
+                                            }
+                                        ])
                                     }
                                 }
                             )
@@ -732,7 +739,7 @@ export default {
                                     })
                                 }
                             }
-                        ]);
+                        ])
                     }})
                 }
                 

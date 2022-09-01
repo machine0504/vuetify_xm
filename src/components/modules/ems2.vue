@@ -36,8 +36,9 @@
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												noDefault
 												label="所在省"
-												:items="provinceData"
+												:items="provinceData[index]"
 												v-model="kdxx.lxs"
 												item-text="name"
 												item-value="name"
@@ -49,8 +50,9 @@
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												noDefault
 												label="所在市"
-												:items="cityData"
+												:items="cityData[index]"
 												v-model="kdxx.lxshi"
 												item-text="name"
 												item-value="name"
@@ -58,12 +60,13 @@
 											></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select v-if="areaData.length>0"
+											<bit-select v-if="areaData[index].length>1"
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												noDefault
 												label="所在区县"
-												:items="areaData"
+												:items="areaData[index]"
 												item-text=""
 												item-value=""
 												v-model="kdxx.lxqx"
@@ -139,7 +142,7 @@
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												label="所在省"
-												:items="provinceData"
+												:items="provinceData[index]"
 												v-model="kdxx.lxs"
 												item-text="name"
 												item-value="name"
@@ -153,7 +156,7 @@
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												label="所在市"
-												:items="cityData"
+												:items="cityData[index]"
 												v-model="kdxx.lxshi"
 												item-text="name"
 												item-value="name"
@@ -161,13 +164,13 @@
 											></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select v-if="areaData.length>0"
+											<bit-select v-if="areaData[index].length>1"
 												noDefault
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
 												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
 												label="所在区县"
-												:items="areaData"
+												:items="areaData[index]"
 												item-text=""
 												item-value=""
 												v-model="kdxx.lxqx"
@@ -298,17 +301,22 @@ export default {
 	},
 	mounted() {
 		for (let i = 0; this.data.kdxx.length > i; i++) {
+			this.provinceData[i] = provinceList.provinceList;
+			this.cityData[i] = [];
+			this.areaData[i] = [];
+			for (let j = 0; this.provinceData[i].length > j; j++) {
+				if (this.provinceData[i][j].name == this.data.kdxx[i].lxs) {
+					this.cityData[i] = this.provinceData[i][j].cityList;
+				}
+			}
+			for (let k = 0; this.cityData[i].length > k; k++) {
+				if (this.cityData[i][k].name == this.data.kdxx[i].lxshi) {
+					this.areaData[i] = this.cityData[i][k].areaList;
+				}
+			}
 			if (this.data.kdxx[i].grqch || this.data.kdxx[i].lxxxdz || this.data.kdxx[i].yddhhm) {
 				this.data.kdxx[i].needeRequired = true; //如果有其中一个有值则都必填，否则是非必填
 			}
-		}
-		this.provinceData = provinceList.provinceList;
-		if(this.data.kdxx.length>0){
-			this.data.kdxx.forEach((val,index)=>{
-				if(!val.lxshi){
-					this.selectProvince(this.provinceData[0].name,index)
-				}
-			})
 		}
 		this.isJD = this.$bit.isJDFn(this.data,this.ywdy.hddy);
 		this.isYD = this.$bit.isYDFn(this.data,this.ywdy.hddy);
@@ -322,29 +330,29 @@ export default {
 			return this.$refs.form_ems2.validate();
 		},
 		selectProvince(provinceValue, index) {
-			this.cityData = [];
+			this.cityData[index] = [];
 			this.data.kdxx[index].lxshi = null;
-			this.areaData = [];
+			this.areaData[index] = [];
 			this.data.kdxx[index].lxqx = null;
-			for (let i = 0; this.provinceData.length > i; i++) {
-				if (this.provinceData[i].name == provinceValue) {
-					this.cityData = this.provinceData[i].cityList;
+			for (let i = 0; this.provinceData[index].length > i; i++) {
+				if (this.provinceData[index][i].name == provinceValue) {
+					this.cityData[index] = this.provinceData[index][i].cityList;
 				}
 			}
-			this.data.kdxx[index].lxshi = this.cityData[0].name;
-			this.selectCity(this.cityData[0].name,index)
+			this.data.kdxx[index].lxshi = this.cityData[index][0].name;
+			this.selectCity(this.cityData[index][0].name,index)
 		
 		},
 		selectCity(cityVaule, index) {
-			this.areaData = [];
-			for (let i = 0; this.cityData.length > i; i++) {
-				if (this.cityData[i].name == cityVaule) {
-					this.areaData = this.cityData[i].areaList;
+			this.areaData[index] = [];
+			for (let i = 0; this.cityData[index].length > i; i++) {
+				if (this.cityData[index][i].name == cityVaule) {
+					this.areaData[index] = this.cityData[index][i].areaList;
 				}
 			}
-			if (this.areaData.length>0) {
-				if(this.areaData[0]){
-					this.selectLxqx( this.areaData[0],index);
+			if (this.areaData[index].length>0) {
+				if(this.areaData[index][0]){
+					this.selectLxqx( this.areaData[index][0],index);
 				}else{
 					this.selectLxqx(cityVaule,index)
 				}

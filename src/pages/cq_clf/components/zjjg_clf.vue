@@ -772,7 +772,32 @@ export default {
 				}
 			}else{
 				if(window.baseConfig.versionType.indexOf("重庆") >=0){
-					if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+					if(this.ywdy.hddy.sjywmc == '存量房资金监管'){
+						if(this.maimaidata.hd.sjywmc.indexOf('抵')>=0){
+                            if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sfkje)){
+								this.$confirm('监管金额不能小于首付款金额!',[
+									{
+										text:'知道了',
+										onPress:()=>{
+											this.datainfo.zjjg.jgxx.cjjg=''
+										}
+									}
+								])
+							}
+						}else{
+                            if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.maimaidata.yd_ql.syq[0].cjjg)){
+								this.$confirm('监管金额不能小于成交价格!',[
+									{
+										text:'知道了',
+										onPress:()=>{
+											this.datainfo.zjjg.jgxx.cjjg=''
+										}
+									}
+								])
+							}
+						}
+					}
+					else if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
 						if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sfkje)){
 							this.$confirm('监管金额不能小于首付款金额!',[
 								{
@@ -783,8 +808,7 @@ export default {
 								}
 							])
 						}
-					}
-					else if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.datainfo.yd_ql.syq[0].cjjg)){
+					}else if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.datainfo.yd_ql.syq[0].cjjg)){
 						this.$confirm('监管金额不能小于成交价格!',[
 							{
 								text:'知道了',
