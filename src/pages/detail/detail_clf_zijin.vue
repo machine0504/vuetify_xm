@@ -210,7 +210,7 @@
 					<span>资金监管</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
-                     <zjjg_clf :sscjjg='sszjjgjg' :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
+                     <zjjg_clf :sscjjg='sszjjgjg' :sfkje='sfkje' :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
                 </v-tab-item>
 
                 <!-- 委托协议 -->
@@ -471,7 +471,10 @@ export default {
 
             //北海代理人模式
             jdyddlr:false,
-            externalDevices:null
+            externalDevices:null,
+
+            //如果上手业务时存量房买卖抵 查询的首付款金额
+            sfkje:0,
 
         }
     },
@@ -511,10 +514,17 @@ export default {
                 if(this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
                     res = await this.$api.queryDetailData({ywbh:res.ssywbh})
                 }
+                //添加
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管'){
                     this.maimaidata = await this.$api.queryDetailData({ywbh:res.glywbh})
                     if(this.maimaidata.hd.hdmc=='申请'){
                         this.mmzt = false
+                    }
+                    //如果是存量房买卖抵押业务 需要查询合同里面的首付款金额
+                    if(this.maimaidata.hd.sjywmc.indexOf('抵')>=0){
+
+                        let sfk = await this.$http.get('/query/sfkje?ywbh='+this.maimaidata.ywbh)
+                        this.sfkje = sfk.sfkje
                     }
                 }
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管变更'){

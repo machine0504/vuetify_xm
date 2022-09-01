@@ -575,7 +575,6 @@
                 tk.yd_ql = zjjg.yd_ql
                 tk.ssywbh = item.ywbh
                 this.$api.saveData(tk).then(async res=>{
-
                     this.$loading.show()
                     this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800150'}})
                 }) 
