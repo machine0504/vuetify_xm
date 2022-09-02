@@ -4565,6 +4565,9 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 					 							clfzjjgYhkhYdHm: modulesData.hd.clfzjjgYhkhYdHm ,
 												clfzjjgYhkhYdYhmc: modulesData.hd.clfzjjgYhkhYdYhmc ,
 												clfzjjgYhkhYdYhkh: modulesData.hd.clfzjjgYhkhYdYhkh ,
+
+												zjjgydjkrq : modulesData.hd.zjjgydjkrq ,
+                                                zjjgqtkx : modulesData.hd.zjjgqtkx 
 					 						}
 					 						Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh,hd:{...hd}},{ bitload: false }).then(async res1=>{
 					 							resolve()

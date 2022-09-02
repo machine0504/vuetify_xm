@@ -652,6 +652,9 @@
                         data.hd.clfzjjgYhkhJdHm = maimai.hd.clfzjjgYhkhJdHm ,
                         data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc 
                         data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh 
+
+                        data.hd.zjjgydjkrq = maimai.hd.zjjgydjkrq 
+                        data.hd.zjjgqtkx = maimai.hd.zjjgqtkx 
                     }catch{}
                    
                     data.jd_gr  =  maimai.jd_gr
@@ -708,6 +711,9 @@
                             datat.hd.clfzjjgYhkhJdHm = zjjg.hd.clfzjjgYhkhJdHm ,
                             datat.hd.clfzjjgYhkhJdYhmc = zjjg.hd.clfzjjgYhkhJdYhmc 
                             datat.hd.clfzjjgYhkhJdYhkh = zjjg.hd.clfzjjgYhkhJdYhkh 
+
+                            datat.hd.zjjgydjkrq = zjjg.hd.zjjgydjkrq 
+                            datat.hd.zjjgqtkx = zjjg.hd.zjjgqtkx 
                             if(zjjg.hd.agentInfo ){
                                  datat.hd.agentInfo = zjjg.hd.agentInfo 
                             }

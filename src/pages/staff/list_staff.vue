@@ -1028,7 +1028,7 @@ export default {
           data.hd.clfzjjgYhkhYdYhkh = maimai.hd.clfzjjgYhkhYdYhkh
 
           data.hd.clfzjjgYhkhJdHm = maimai.hd.clfzjjgYhkhJdHm,
-            data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc
+          data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc
           data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh
         } catch { }
 

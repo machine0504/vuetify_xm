@@ -786,6 +786,9 @@ export default {
                                                 clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
                                                 clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
                                                 clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
+
+                                                zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+                                                zjjgqtkx:this.modulesData.hd.zjjgqtkx
                                             }
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                                 hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -1409,6 +1412,9 @@ export default {
                                     clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
                                     clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
+
+                                    zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+                                    zjjgqtkx:this.modulesData.hd.zjjgqtkx
                                 }
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                     hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -1620,7 +1626,7 @@ export default {
                 config22: this.ywbh,
                 config3: `请您确认签字信息是否无误`
             }
-            this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+            this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${2022090200013}&ywxh=${this.ywxh}`,false)
         },
         //同意二维码
         showAcceptFn(){
@@ -1712,6 +1718,9 @@ export default {
                                     clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
                                     clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
+
+                                    zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+                                    zjjgqtkx:this.modulesData.hd.zjjgqtkx
                                 }
                                
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
