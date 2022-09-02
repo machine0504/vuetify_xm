@@ -597,7 +597,7 @@ export default {
                     if(item.grlb=='法定代理人'){
                         this.sfdlr = true
                     }
-                    if(this.data.hd.sjywmc.indexOf('注销')>=0&&(item.grlb=='将登代理人'||item.grlb=='已登代理人')){
+                    if(this.data.hd.sjywmc.indexOf('注销')>=0&&(item.zjrlb=='将登代理人'||item.zjrlb=='已登代理人')){
                         this.jdyddlr = true
                     }
                 })
@@ -1465,20 +1465,28 @@ export default {
             if(this.grInfo.dwinfo.dwlb=='住建/房管'){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
-                    btns:[{str: `提交给监管保证机构`,color: '#FF9652',backFn:'否',fn: async () =>{
-                        await this.$loading.show();
-                            await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-                            await this.$loading.hide();
-                            await this.$confirm('提交成功!', [
-                                {
-                                text: '知道了',
-                                onPress: async () => {
-                                    await this.$bit.router.replace('/list_lsjl');
-                                }
-                                }
-                            ]);
-                        });
-                    }} ]
+                    btns:[{str: `提交`,color: '#FF9652',backFn:'否',fn: async () =>{
+                        this.$confirm('确定买卖双方已签字确认!',[
+                            {text:'取消',onPress:()=>{
+                                this.tab = 'tab_danwei'
+                            }},
+                            {text:'确定',onPress:()=>{
+                                 this.$loading.show();
+                                this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                                    this.$loading.hide();
+                                    this.$confirm('提交成功!', [
+                                        {
+                                            text: '知道了',
+                                            onPress: async () => {
+                                                await this.$bit.router.replace('/list_lsjl');
+                                            }
+                                        }
+                                    ]);
+                                });
+                            }},
+                        ])
+                           
+                    }}]
                 }
             }else{
                 this.btnType = {
