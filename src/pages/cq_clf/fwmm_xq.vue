@@ -578,7 +578,21 @@ export default {
                                 if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
                                     this.$message.error('非单独所有时，买方至少应有两个人')
                                     return false
+                                   
                                 }
+                                if(this.modulesData.jd_gr[0].ql_gyqk!='按份所有'){
+                                    let gyfe = 0
+                                    this.modulesData.jd_gr.forEach(item=>{
+                                        if(item.qllb=='所有权'){
+                                            gyfe = Number(gyfe) + Number(item.ql_gyfe)
+                                        }
+                                    })
+                                    if(Number(gyfe)!=100){
+                                        this.$message.error('所有份额之和不等于100')
+                                        return false
+                                    }
+                                }
+                                
                                 //校验人证是否真实
                                 // let peopleInfo = await this.validatePeople()
                                 // let isPeopel = true

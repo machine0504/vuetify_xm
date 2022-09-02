@@ -476,7 +476,7 @@
                 let biangeng = await this.$http.get('/validate/validate/repeat/fund/supervision?ywbh='+item.ywbh)
                 if(!biangeng.data.isPass){
                     this.$loading.hide()
-                    this.$message.error(biangeng.data.mesg)
+                    this.$message.error('已经存在在办或办结的资金监管变更业务:'+biangeng.data.mesg)
                     return false
                 }
                 //变更之前对业务进行校验 不能存在注销业务
