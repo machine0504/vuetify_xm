@@ -76,6 +76,11 @@ export default [
 		component: () => import('@/pages/pay/list_collection_pay')
 	},
 	{
+		path: '/paySuccess',
+		name: 'paySuccess',
+		component: () => import('@/pages/pay/paySuccess')
+	},
+	{
 		path: '/detailPay',
 		name: 'detailPay',
 		component: () => import('@/pages/pay/detailPay')

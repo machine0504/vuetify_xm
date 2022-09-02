@@ -442,9 +442,16 @@ export default {
 		sfkje:{
 			type: [String, Number],
 			default: () => {
-				return '';
+				return 0;
 			}
-		}
+		},
+		
+		bg_mmcjjg:{
+			type: [String, Number],
+			default: () => {
+				return 0;
+			}
+		},
 	},
 	watch:{
 		datainfo:function(){
@@ -798,8 +805,8 @@ export default {
 				if(window.baseConfig.versionType.indexOf("重庆") >=0){
 					if(this.ywdy.hddy.sjywmc == '存量房资金监管'){
 						if(this.maimaidata.hd.sjywmc.indexOf('抵')>=0){
-                            if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sfkje)){
-								this.$confirm('监管金额不能小于首付款金额!',[
+                            if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.sfkje)){
+								this.$confirm('监管金额不能大于首付款金额!',[
 									{
 										text:'知道了',
 										onPress:()=>{
@@ -809,8 +816,8 @@ export default {
 								])
 							}
 						}else{
-                            if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.maimaidata.yd_ql.syq[0].cjjg)){
-								this.$confirm('监管金额不能小于成交价格!',[
+                            if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.maimaidata.yd_ql.syq[0].cjjg)){
+								this.$confirm('监管金额不能大于成交价格!',[
 									{
 										text:'知道了',
 										onPress:()=>{
@@ -822,8 +829,8 @@ export default {
 						}
 					}
 					else if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
-						if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sfkje)){
-							this.$confirm('监管金额不能小于首付款金额!',[
+						if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.sfkje)){
+							this.$confirm('监管金额不能大于首付款金额!',[
 								{
 									text:'知道了',
 									onPress:()=>{
@@ -832,8 +839,8 @@ export default {
 								}
 							])
 						}
-					}else if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.datainfo.yd_ql.syq[0].cjjg)){
-						this.$confirm('监管金额不能小于成交价格!',[
+					}else if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.yd_ql.syq[0].cjjg)){
+						this.$confirm('监管金额不能大于成交价格!',[
 							{
 								text:'知道了',
 								onPress:()=>{
@@ -859,7 +866,7 @@ export default {
 		},
 		jgpd2(){
 			try{
-				if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.datainfo.hd.contractPrice)){
+				if(Number(this.bg_mmcjjg)>0&&Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.bg_mmcjjg)){
 					this.$confirm('监管金额不能大于成交价格!',[
 						{
 							text:'知道了',
@@ -868,6 +875,18 @@ export default {
 							}
 						}
 					])
+					return false
+				}
+				if(Number(this.sfkje)>0&&Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.sfkje)){
+					this.$confirm('监管金额不能大于首付款金额!',[
+						{
+							text:'知道了',
+							onPress:()=>{
+								this.datainfo.zjjg.jgxx.cjjg=''
+							}
+						}
+					])
+					return false
 				}
 			}catch(e){
 				
@@ -875,7 +894,7 @@ export default {
 			
 			
 			if(Number(this.datainfo.zjjg.jgxx.cjjg)<Number(this.sscjjg)){
-				this.$confirm('变更监管金额不能小于买卖业务监管金额!',[
+				this.$confirm('变更监管金额不能小于上手业务监管金额!',[
 					{
 						text:'知道了',
 						onPress:()=>{
