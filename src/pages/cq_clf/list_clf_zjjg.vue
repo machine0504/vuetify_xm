@@ -474,11 +474,19 @@
 				this.$loading.show()
                 //变更之前对业务进行校验 不能同时存在几个业务编号
                 let biangeng = await this.$http.get('/validate/validate/repeat/fund/supervision?ywbh='+item.ywbh)
-                 if(!biangeng.data.isPass){
+                if(!biangeng.data.isPass){
                     this.$loading.hide()
-                    this.$message.error(validate.mesg)
+                    this.$message.error(biangeng.data.mesg)
                     return false
                 }
+                //变更之前对业务进行校验 不能存在注销业务
+                let sfzx = await this.$http.get('/validate/validate/exists/zjjg/cancel?ywbh='+item.ywbh)
+                if(sfzx&&!sfzx.isPass){
+                    this.$loading.hide()
+                    this.$message.error(sfzx.mesg)
+                    return false
+                }
+                
                 //校验是否在卖方名下
                 let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
                 if(!validate.isPass){
@@ -567,7 +575,6 @@
                 tk.yd_ql = zjjg.yd_ql
                 tk.ssywbh = item.ywbh
                 this.$api.saveData(tk).then(async res=>{
-
                     this.$loading.show()
                     this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800150'}})
                 }) 

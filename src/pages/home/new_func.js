@@ -337,7 +337,7 @@ function customMenuAddGroup(menu){
         fn:()=>{
             Vue.prototype.$bit.router.push('/list_clf?ywxh=15991&ywxlxh=18283')
         },
-        hdtb:'通用.png',
+        hdtb:'法院判决.png',
         xtmc:'一体化',
         hdmc:'申请'
     }
