@@ -740,6 +740,10 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		isGR:{
+			type: Boolean,
+			default: false
+		},
 		changeInfo:{
 			type: Boolean,
 			default: false
@@ -763,7 +767,7 @@ export default {
 			grlbOpts:[],
 			dllbOpts:[],
 			isMiddleman:this.$bit.isMiddlemanFn(this.data,this.ywdy.hddy),
-			isStaff:this.$bit.isStaffFn(this.data,this.ywdy.hddy),
+			isStaff:this.isGR? '是':this.$bit.isStaffFn(this.data,this.ywdy.hddy),
 			isAgent:this.$bit.isAgentFn(this.data,this.ywdy.hddy),
 			dkfs:'',
 			gjjDwxx:{
@@ -1369,6 +1373,10 @@ export default {
 		
 		//修改
 		canEdit(gr,zd){
+			//期房买卖更人 可修改
+			if(this.isGR){
+				return true;
+			}
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
 			}else 
