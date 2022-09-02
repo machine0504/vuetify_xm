@@ -277,8 +277,9 @@ export default {
         }
     },
     async mounted(){
-   
-
+        if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+            this.needscan =  true
+        }
     },
     watch:{
         QianZiZhuangTai:{
@@ -346,7 +347,7 @@ export default {
             nohtwh:[],
             nohtyl:[],
             //电子签章签字的判断
-            needscan:this.$bit.isScanBegin(),
+            needscan:false,
             
             qianziobj:{},
             statusObj:{},
