@@ -123,7 +123,7 @@
 				this.text = '贷款买卖'
 			}
             this.headerFn()
-            this.$refs.resultRef.style.height = `calc(100% - ${70}px)`
+            this.$refs.resultRef.style.height = `calc(100% - ${180}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
 			if(this.versionType.indexOf('重庆')<0){
                 this.searchFn()
@@ -251,7 +251,11 @@
 				//这里是调取老接口获取数据 拼装
 				let houseInfo =  await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false})
 				let oldData = await this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh)
-
+                if(oldData==''||oldData==null||oldData==undefined||JSON.stringify(oldData)=='{}'){
+					this.$loading.hide()
+					this.$message.error('分享的二维码信息已失效!')
+					return false
+				}
 				let savedata =  JSON.parse(oldData).data
 				savedata.ywbh = this.$route.query.ywbh
 				savedata.hd.agentInfo = {}
@@ -756,5 +760,8 @@
     justify-content: center;
     align-items: center;
     background: #fff;
+}
+::v-deep .v-data-table{
+	padding-bottom: 80px;
 }
 </style>

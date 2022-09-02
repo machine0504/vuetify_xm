@@ -3194,162 +3194,48 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 								val.htsxrq = returnTodayFn( ).dateStr;
 							} )
 						}
-						await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
-							await jyBhYhk(modulesData,ywbh).then(async res=>{
-								/*电子云签*/
-								if ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) {
-									//调用张永胜接口获取业务签章状态-8.24
-									await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
-										ywbh: ywbh
-									}, {bitload: false} ).then( async res => {
-										//判断此业务是否调用过电子签章弹窗 没调用过则res={}
-										//此业务不需要签章 直接提交
-										if ( res.ywsfxyqz == '否' || !res.ywsfxyqz ) {
-											//是否需要文件加签时间
-											await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
-												ywbh:ywbh
-											}).then(async res1=>{
-												if(Number(res1.jqsj)){
-													//发送签章时间
-													var date=new Date()
-													var year=date.getFullYear()
-													var month=date.getMonth()
-													var day=date.getDate()
-													var time=year+'年'+(month+1)+'月'+day+'日'
-													await Vue.prototype.$http.post('/jgdzqz/saveSubmitDate',{
-														ywbh:ywbh,
-														date:time
-													}, {
-														bitload: false
-													} ).then(async res4=>{
-														await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
-															ywbh: ywbh,
-															flowId: 'defaultFlowId'
+						judgeJtfcmxInfoFn(modulesData, hddy,async ()=>{
+							await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
+								await jyBhYhk(modulesData,ywbh).then(async res=>{
+									/*电子云签*/
+									if ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) {
+										//调用张永胜接口获取业务签章状态-8.24
+										await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
+											ywbh: ywbh
+										}, {bitload: false} ).then( async res => {
+											//判断此业务是否调用过电子签章弹窗 没调用过则res={}
+											//此业务不需要签章 直接提交
+											if ( res.ywsfxyqz == '否' || !res.ywsfxyqz ) {
+												//是否需要文件加签时间
+												await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
+													ywbh:ywbh
+												}).then(async res1=>{
+													if(Number(res1.jqsj)){
+														//发送签章时间
+														var date=new Date()
+														var year=date.getFullYear()
+														var month=date.getMonth()
+														var day=date.getDate()
+														var time=year+'年'+(month+1)+'月'+day+'日'
+														await Vue.prototype.$http.post('/jgdzqz/saveSubmitDate',{
+															ywbh:ywbh,
+															date:time
 														}, {
 															bitload: false
-														} ).then(async res5=>{
-															//电子签章文件下载 
-															//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
-															await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
+														} ).then(async res4=>{
+															await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
 																ywbh: ywbh,
+																flowId: 'defaultFlowId'
 															}, {
 																bitload: false
-															} ).then( async res6 => {
-																if(!throttleMark){
-																	throttleMark = 1;
-																	await Vue.prototype.$api.submitData( {
-																		hdxh: ywxh,
-																		ywbh: ywbh,
-																		yijian: '同意'
-																	} ).then( res7 => {
-																		throttleMark = 0;
-																		resolve( res7 );
-																	} ).catch( err => {
-																		throttleMark = 0;
-																		Vue.prototype.$loading.hide( );
-																		reject( err );
-																	} );
-																}else{
-																	await Vue.prototype.$loading.hide( );
-																	await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
-																}
-																
-															} )
-														})
-													})
-												}else{
-													if(!throttleMark){
-														throttleMark = 1;
-														await Vue.prototype.$api.submitData( {
-															hdxh: ywxh,
-															ywbh: ywbh,
-															yijian: '同意'
-														} ).then( res7 => {
-															throttleMark = 0;
-															resolve( res7 );
-														} ).catch( err => {
-															throttleMark = 0;
-															Vue.prototype.$loading.hide( );
-															reject( err );
-														} );
-													}else{
-														await Vue.prototype.$loading.hide( );
-														await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
-													}
-												}
-											})											
-										} else if ( res.ywsfxyqz == '是' ) {
-											//此业务已经签章完成
-											if ( res.ywsfyjqz == '是' ) {
-												await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
-													ywbh: ywbh,
-												}, {
-													bitload: false
-												} ).then( async res1 => {
-													await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {
-														ywbh: ywbh,
-														flowId: res1.flowId
-													}, {
-														bitload: false
-													} ).then( async res2 => {
-														await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
-															ywbh:ywbh
-														}, {
-															bitload: false
-														} ).then(async res3=>{
-															//是否需要文件加签时间
-															await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
-																ywbh:ywbh
-															}).then(async res4=>{
-																if(Number(res4.jqsj)){
-																	//发送签章时间
-																	var date=new Date()
-																	var year=date.getFullYear()
-																	var month=date.getMonth()
-																	var day=date.getDate()
-																	var time=year+'年'+(month+1)+'月'+day+'日'
-																	await Vue.prototype.$http.post('/jgdzqz/saveSubmitDate',{
-																		ywbh:ywbh,
-																		date:time
-																	}, {
-																		bitload: false
-																	} ).then(async res5=>{
-																		await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
-																			ywbh: ywbh,
-																			flowId: res1.flowId
-																		}, {
-																			bitload: false
-																		} ).then(async res6=>{
-																			//电子签章文件下载 
-																			//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
-																			await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
-																				ywbh: ywbh,
-																			}, {
-																				bitload: false
-																			} ).then( async res7 => {
-																				if(!throttleMark){
-																					throttleMark = 1;
-																					await Vue.prototype.$api.submitData( {
-																						hdxh: ywxh,
-																						ywbh: ywbh,
-																						yijian: '同意'
-																					} ).then( res7 => {
-																						throttleMark = 0;
-																						resolve( res7 );
-																					} ).catch( err => {
-																						throttleMark = 0;
-																						Vue.prototype.$loading.hide( );
-																						reject( err );
-																					} );
-																				}else{
-																					await Vue.prototype.$loading.hide( );
-																					await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
-																				}
-																				
-																			} )
-																		})
-																	})
-																}else{
+															} ).then(async res5=>{
+																//电子签章文件下载 
+																//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
+																await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
+																	ywbh: ywbh,
+																}, {
+																	bitload: false
+																} ).then( async res6 => {
 																	if(!throttleMark){
 																		throttleMark = 1;
 																		await Vue.prototype.$api.submitData( {
@@ -3368,61 +3254,176 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 																		await Vue.prototype.$loading.hide( );
 																		await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
 																	}
-																}
+																	
+																} )
 															})
 														})
-													} )
-												} )
-											} else if ( res.ywsfyjqz == '否' ) {
-												Vue.prototype.$loading.hide( );
-												//此业务暂未签章
-												Vue.prototype.$confirm( '请等待印章管理人员签章完成后再提交!', [ {
-													text: '知道了',
-													onPress: ( ) => {
-														Vue.prototype.$bit.router.replace( '/list_history' )
+													}else{
+														if(!throttleMark){
+															throttleMark = 1;
+															await Vue.prototype.$api.submitData( {
+																hdxh: ywxh,
+																ywbh: ywbh,
+																yijian: '同意'
+															} ).then( res7 => {
+																throttleMark = 0;
+																resolve( res7 );
+															} ).catch( err => {
+																throttleMark = 0;
+																Vue.prototype.$loading.hide( );
+																reject( err );
+															} );
+														}else{
+															await Vue.prototype.$loading.hide( );
+															await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+														}
 													}
-												} ] )
-											}
-										}
-									} )
-								} else {
-									if(!throttleMark){
-										throttleMark = 1;
-										await Vue.prototype.$api.submitData( {
-											hdxh: ywxh,
-											ywbh: ywbh,
-											yijian: '同意'
-										} ).then( res4 => {
-											throttleMark = 0;
-											resolve( res4 );
-										} ).catch( err => {
-											//这里添加删除电子签章接口
-											if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-												if (  ( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0)   ) {
-													Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
+												})											
+											} else if ( res.ywsfxyqz == '是' ) {
+												//此业务已经签章完成
+												if ( res.ywsfyjqz == '是' ) {
+													await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
+														ywbh: ywbh,
+													}, {
+														bitload: false
+													} ).then( async res1 => {
+														await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {
+															ywbh: ywbh,
+															flowId: res1.flowId
+														}, {
+															bitload: false
+														} ).then( async res2 => {
+															await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{
+																ywbh:ywbh
+															}, {
+																bitload: false
+															} ).then(async res3=>{
+																//是否需要文件加签时间
+																await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
+																	ywbh:ywbh
+																}).then(async res4=>{
+																	if(Number(res4.jqsj)){
+																		//发送签章时间
+																		var date=new Date()
+																		var year=date.getFullYear()
+																		var month=date.getMonth()
+																		var day=date.getDate()
+																		var time=year+'年'+(month+1)+'月'+day+'日'
+																		await Vue.prototype.$http.post('/jgdzqz/saveSubmitDate',{
+																			ywbh:ywbh,
+																			date:time
+																		}, {
+																			bitload: false
+																		} ).then(async res5=>{
+																			await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
+																				ywbh: ywbh,
+																				flowId: res1.flowId
+																			}, {
+																				bitload: false
+																			} ).then(async res6=>{
+																				//电子签章文件下载 
+																				//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
+																				await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {
+																					ywbh: ywbh,
+																				}, {
+																					bitload: false
+																				} ).then( async res7 => {
+																					if(!throttleMark){
+																						throttleMark = 1;
+																						await Vue.prototype.$api.submitData( {
+																							hdxh: ywxh,
+																							ywbh: ywbh,
+																							yijian: '同意'
+																						} ).then( res7 => {
+																							throttleMark = 0;
+																							resolve( res7 );
+																						} ).catch( err => {
+																							throttleMark = 0;
+																							Vue.prototype.$loading.hide( );
+																							reject( err );
+																						} );
+																					}else{
+																						await Vue.prototype.$loading.hide( );
+																						await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+																					}
+																					
+																				} )
+																			})
+																		})
+																	}else{
+																		if(!throttleMark){
+																			throttleMark = 1;
+																			await Vue.prototype.$api.submitData( {
+																				hdxh: ywxh,
+																				ywbh: ywbh,
+																				yijian: '同意'
+																			} ).then( res7 => {
+																				throttleMark = 0;
+																				resolve( res7 );
+																			} ).catch( err => {
+																				throttleMark = 0;
+																				Vue.prototype.$loading.hide( );
+																				reject( err );
+																			} );
+																		}else{
+																			await Vue.prototype.$loading.hide( );
+																			await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+																		}
+																	}
+																})
+															})
+														} )
+													} )
+												} else if ( res.ywsfyjqz == '否' ) {
+													Vue.prototype.$loading.hide( );
+													//此业务暂未签章
+													Vue.prototype.$confirm( '请等待印章管理人员签章完成后再提交!', [ {
+														text: '知道了',
+														onPress: ( ) => {
+															Vue.prototype.$bit.router.replace( '/list_history' )
+														}
+													} ] )
 												}
 											}
-											throttleMark = 0;
-											Vue.prototype.$loading.hide( );
-											reject( err );
-										} );
-									}else{
-										await Vue.prototype.$loading.hide( );
-										await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+										} )
+									} else {
+										if(!throttleMark){
+											throttleMark = 1;
+											await Vue.prototype.$api.submitData( {
+												hdxh: ywxh,
+												ywbh: ywbh,
+												yijian: '同意'
+											} ).then( res4 => {
+												throttleMark = 0;
+												resolve( res4 );
+											} ).catch( err => {
+												//这里添加删除电子签章接口
+												if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
+													if (  ( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0)   ) {
+														Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
+													}
+												}
+												throttleMark = 0;
+												Vue.prototype.$loading.hide( );
+												reject( err );
+											} );
+										}else{
+											await Vue.prototype.$loading.hide( );
+											await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+										}
 									}
-								}
-							}).catch(err=>{
-								Vue.prototype.$confirm(err,[{
-									text:'知道了'
-								}])
+								}).catch(err=>{
+									Vue.prototype.$confirm(err,[{
+										text:'知道了'
+									}])
+								})
 							})
-						} )
-					} )
-	
-				} )
-			} )
-		} )
-	} )
+						})	
+					})
+				})
+			})
+		})
+	})
 }
 
 /*北海 提交管理部门时 如果选择资金监管 则转入方银行卡、转出方银行卡必填校验 莫可衡20220506-004*/
@@ -4565,6 +4566,9 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 					 							clfzjjgYhkhYdHm: modulesData.hd.clfzjjgYhkhYdHm ,
 												clfzjjgYhkhYdYhmc: modulesData.hd.clfzjjgYhkhYdYhmc ,
 												clfzjjgYhkhYdYhkh: modulesData.hd.clfzjjgYhkhYdYhkh ,
+
+												zjjgydjkrq : modulesData.hd.zjjgydjkrq ,
+                                                zjjgqtkx : modulesData.hd.zjjgqtkx 
 					 						}
 					 						Vue.prototype.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:ywbh,hd:{...hd}},{ bitload: false }).then(async res1=>{
 					 							resolve()
@@ -4797,6 +4801,16 @@ const mergeModulesDataFn = async(modulesDataArr)=>{
 	return returnData;
 }
 
+//20220902 校验家庭房产明细
+const  judgeJtfcmxInfoFn = async(ywbh,hddy,callback)=>{
+	await Vue.prototype.$http.post('/v1/business/judgeJtfcmxInfo',{ywbh:ywbh},{ bitload: false }).then(async res=>{
+		if (res && res.doNextOP && res.doNextOP=="YES"){
+			if(callback){
+				callback();
+			}
+		}
+	})
+}
 
 export default {
 	sm2EncryptionFn,

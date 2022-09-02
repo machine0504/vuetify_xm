@@ -44,7 +44,7 @@
                         房源发布变更
                     </v-btn>
                     <v-btn @click="fbshenqing(item)"  v-if='zt==1'  class="ml-1 l0"  color="primary" >
-                        房源发布解除
+                        解除房源发布及委托
                     </v-btn>
                     
                 </template>

@@ -540,6 +540,10 @@
                     ywdata.hd.clfzjjgYhkhJdHm = data.hd.clfzjjgYhkhJdHm 
                     ywdata.hd.clfzjjgYhkhJdYhmc = data.hd.clfzjjgYhkhJdYhmc 
                     ywdata.hd.clfzjjgYhkhJdYhkh = data.hd.clfzjjgYhkhJdYhkh 
+
+                    ywdata.hd.zjjgydjkrq = data.hd.zjjgydjkrq 
+                    ywdata.hd.zjjgqtkx = data.hd.zjjgqtkx 
+                                                
                     if(data.hd.agentInfo ){
                         ywdata.hd.agentInfo = data.hd.agentInfo 
                     }

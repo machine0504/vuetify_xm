@@ -600,7 +600,7 @@
             },
             async wqzhuxiao(item){
                 //校验是否已经发起了注销业务
-                let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+'2022082900035')
+                let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+item.ywbh)
                 if(zxjy&&!zxjy.isPass){
                     this.$message.error(`存在在办或办结的注销业务:${zxjy.mesg}`)
                     return false
@@ -652,6 +652,9 @@
                         data.hd.clfzjjgYhkhJdHm = maimai.hd.clfzjjgYhkhJdHm ,
                         data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc 
                         data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh 
+
+                        data.hd.zjjgydjkrq = maimai.hd.zjjgydjkrq 
+                        data.hd.zjjgqtkx = maimai.hd.zjjgqtkx 
                     }catch{}
                    
                     data.jd_gr  =  maimai.jd_gr
@@ -708,6 +711,9 @@
                             datat.hd.clfzjjgYhkhJdHm = zjjg.hd.clfzjjgYhkhJdHm ,
                             datat.hd.clfzjjgYhkhJdYhmc = zjjg.hd.clfzjjgYhkhJdYhmc 
                             datat.hd.clfzjjgYhkhJdYhkh = zjjg.hd.clfzjjgYhkhJdYhkh 
+
+                            datat.hd.zjjgydjkrq = zjjg.hd.zjjgydjkrq 
+                            datat.hd.zjjgqtkx = zjjg.hd.zjjgqtkx 
                             if(zjjg.hd.agentInfo ){
                                  datat.hd.agentInfo = zjjg.hd.agentInfo 
                             }

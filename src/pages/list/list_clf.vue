@@ -45,7 +45,7 @@
     <template>
       <div ref="selectDiv" class="select-div">
         <v-switch v-if="!isMiddleman&&versionType.indexOf('盐城')!=-1&&ywdy.hddy.llywmc.indexOf('存量房')==-1" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch>
-        <v-switch v-if="multipleModel&&ywdy.hddy.llywmc.indexOf('存量房')!=-1" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="多选模式" @change="headerFn"></v-switch>
+        <v-switch v-if="multipleModel&&!isMiddleman&&ywdy.hddy.llywmc.indexOf('存量房')!=-1" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="多选模式" @change="headerFn"></v-switch>
       </div>
     </template>
     <!-- 查询结果 -->
@@ -132,7 +132,7 @@
       </div>
     </template>
     <!-- 申请按钮 -->
-    <div class="create-btn-div" v-if="showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1(null)">申请</span></div>
+    <div class="create-btn-div" v-if="showSelect&&!isMiddleman"><span class="create-btn" title="申请" @click.prevent="goApplyFn1(null)">申请</span></div>
     <!-- 按钮 -->
     <btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
   </div>
