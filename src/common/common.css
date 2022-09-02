@@ -899,11 +899,22 @@ select:-ms-input-placeholder {
 	height: 100%;
 	border-bottom: none;
 	padding-top: 8px;
+	overflow-y: auto;
 }
 
 .bit-tabs1.v-tabs .v-slide-group__prev,
 .bit-tabs1.v-tabs .v-slide-group__next {
 	display: none !important;
+}
+
+.bit-tabs1.v-tabs .v-slide-group__content {
+	overflow: -moz-scrollbars-none;
+	overflow-y: auto;
+	-ms-overflow-style: none;
+}
+
+.bit-tabs1.v-tabs .v-slide-group__content::-webkit-scrollbar {
+	width: 0 !important
 }
 
 .bit-tabs1.v-tabs .v-slide-group__wrapper {

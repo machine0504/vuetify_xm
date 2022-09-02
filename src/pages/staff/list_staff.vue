@@ -992,7 +992,7 @@ export default {
     },
     async wqzhuxiao(item) {
       //查询是否已经发起了注销业务
-      let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+'2022082900035')
+      let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+item.ywbh)
       if(zxjy&&!zxjy.isPass){
         this.$message.error(`存在在办或办结的注销业务:${zxjy.mesg}`)
         return false
@@ -1028,7 +1028,7 @@ export default {
           data.hd.clfzjjgYhkhYdYhkh = maimai.hd.clfzjjgYhkhYdYhkh
 
           data.hd.clfzjjgYhkhJdHm = maimai.hd.clfzjjgYhkhJdHm,
-            data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc
+          data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc
           data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh
         } catch { }
 
