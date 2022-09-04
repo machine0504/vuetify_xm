@@ -246,7 +246,7 @@ let htnr_cqclf= {
         ssqjyzz1:{ycsjmc:'第二个谁收取交易资金',ycsjz:''},
         jyzz1:{ycsjmc:'第二笔交易资金',ycsjz:''},
 		htzfs:{ycsjmc:'合同份数',ycsjz:''},
-		htzys:{ycsjmc:'合同总页数',ycsjz:''},
+		htzys:{ycsjmc:'合同总页数',ycsjz:'6'},
 		htqtfs:{ycsjmc:'合同其他份数',ycsjz:''},
 		azz:{ycsjmc:'a机构',ycsjz:''},
 		bzz:{ycsjmc:'b机构',ycsjz:''},

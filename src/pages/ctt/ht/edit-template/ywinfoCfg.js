@@ -423,12 +423,6 @@ let htcolItems_cqclf=[
 	{name:'已设定的抵押处理方式',id:'htcol#sddyclfs'},
 	{name:'抵押登记注销日期',id:'htcol#dydjzxrq'},
 	
-/* 	{name:'抵押登记注销约定',id:'htcol#dydjzxyd'},
-	{name:'抵押登记注销数值1',id:'htcol#dydjydsz1'},
-	{name:'抵押登记注销数值2',id:'htcol#dydjydsz2'},
-	{name:'抵押登记注销数值3',id:'htcol#dydjydsz3'},
-	{name:'抵押登记注销数值4',id:'htcol#dydjydsz4'}, */
-	
 	{name:'设定抵押权其他说明',id:'htcol#sddyqt'},
 	/* {name:'出租情况',id:'htcol#czqk'}, */
 	{name:'居住权情况',id:'htcol#jzqqk'},
@@ -1128,17 +1122,6 @@ let joinArrayObjProp = (arr, prop) => {
     arr = arr.map(one => one[prop]).filter(data => data)
     return arr.join('/')
 }
-
-/**
- * 根据字段名查询数据，返回一个字符串
- * @param arr
- * @param prop
- * @returns {string}
- */
-let fwxxjoinArrayObjProp = (arr) => {
-	arr = arr.filter(data => data)
-    return arr.join('')
-}
 /**
  * 根据字段名查询数据，去重后返回一个字符串
  * @param arr
@@ -1775,12 +1758,6 @@ let translateBaseData = (data,htlx) => {
                 htcolResult.zlqk='2'
             }
         }
-        if(htcolResult.fwlxsx!=""){
-			/* for (let i = 0; htcolResult.fwlxsx.length > i; i++) {
-				console.log('反诬绿溪谷',htcolResult.fwlxsx[i])
-			    htcolResult.fwlxsx += htcolResult.fwlxsx[i]
-			} */
-		}
         if(htcolResult.dkwyfa!=""){
             if(htcolResult.dkwyfa=='乙方自行筹齐剩余房价款，以现金形式支付给甲方'){
                 htcolResult.dkwyfa='（1）'

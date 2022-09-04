@@ -751,7 +751,7 @@
 			if(this.grInfo.dqdwlb){
 				if(this.grInfo.dqdwlb == "有房家庭"){
 					this.htnr.cjfs.ycsjz ='自行成交'
-					this.htnr.jjfwhtbh.ycsjz=''
+					//this.htnr.jjfwhtbh.ycsjz=''
 					this.htnr.jjjgbazsh.ycsjz=''
 				}else if(this.grInfo.dqdwlb == "经纪企业"){
 					console.log('当前登陆单位信息',this.grInfo);
@@ -977,7 +977,7 @@
 			cjfschange(){
 				if(this.htnr.cjfs.ycsjz != ""){
 					if(this.htnr.cjfs.ycsjz=='自行成交'){
-						this.htnr.jjfwhtbh.ycsjz=''
+						this.htnr.jjjgbazsh.ycsjz=''
 					}
 				}
 			},
