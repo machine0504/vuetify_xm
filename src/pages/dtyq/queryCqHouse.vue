@@ -61,7 +61,7 @@
           </tr>
           <tr>
             <td class="zd">挂牌从业人员</td>
-            <td class="val">{{ hdjdydm }}</td>
+            <td class="val">{{item.gpcyry&&showObj.gpcyry!=''?showObj.gpcyry:'/' }}</td>
           </tr>
           <tr>
             <td class="zd">挂牌机构</td>
@@ -69,7 +69,7 @@
           </tr>
           <tr>
             <td class="zd">发布平台/网站</td>
-            <td class="val">愉快住</td>
+            <td class="val">渝快住</td>
           </tr>
         </table>
       </div>

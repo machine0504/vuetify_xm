@@ -377,7 +377,13 @@
               
             },
             async fbbiangeng(item){
-              this.$loading.show()
+                //判断房源委托是否注销
+                let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
+                if(sfzx&&!sfzx.isPass){
+                    this.$message.error(`存在已经发起的房源发布注销业务:${sfzx.mesg}`)
+                    return false
+                }
+                this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
 				let data = {}
 				data.hd = {}
