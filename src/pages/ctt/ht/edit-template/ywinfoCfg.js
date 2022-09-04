@@ -422,7 +422,7 @@ let htcolItems_cqclf=[
 	{name:'抵押物约定',id:'htcol#dywyd'}, */
 	{name:'已设定的抵押处理方式',id:'htcol#sddyclfs'},
 	{name:'抵押登记注销日期',id:'htcol#dydjzxrq'},
-	
+	{name:'购买方共有方式',id:'htcol#gmfgyfs'},
 	{name:'设定抵押权其他说明',id:'htcol#sddyqt'},
 	/* {name:'出租情况',id:'htcol#czqk'}, */
 	{name:'居住权情况',id:'htcol#jzqqk'},
@@ -1250,7 +1250,7 @@ let translateBaseData = (data,htlx) => {
     //权利筛选
     let jdqResult = data.jdq || []
     jdqResult = jdqResult[0] || {}
-
+	
     let ydqResult = data.ydq || []
     ydqResult = ydqResult[0] || {}
 
@@ -1792,6 +1792,13 @@ let translateBaseData = (data,htlx) => {
         }else if(htcolResult.fkfs=="贷款方式付款"){
             htcolResult.fkfs="2"
         }
+		
+		if(jdqResult.gyqk!="" && jdqResult.gyqk.indexOf('单独所有') !== -1){
+			htcolResult.gmfgyfs="/"
+		}else{
+			htcolResult.gmfgyfs=jdqResult.gyqk
+		}
+		
         if(htcolResult.ycxfkje!=""){
             htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
         }
