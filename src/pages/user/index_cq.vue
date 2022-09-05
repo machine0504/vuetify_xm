@@ -85,21 +85,42 @@ export default {
           this.fwversion = this.$store.getters['appBar/get'].version.fwversion
           this.cordova = window.cordova
       //配置菜单
-      if (this.cordova ||this.$bit.deviceType == 'PC') {
-        this.items = [
-          { text: '返回首页', icon: 'mdi-home', to: '/index' },
-          { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
-          { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile',},
-          { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList',},
-          { text: '退出登录', icon: 'mdi-handball', to: '' },
-        ]
-      } else {
-        this.items = [
-          { text: '返回首页', icon: 'mdi-home', to: '/index' },
-          { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-          { text: '意见反馈', icon: 'mdi-message-text',to: '/feedList',},
-        ]
+      if(this.grInfo.dqdwlb.indexOf('有房家庭') !== -1||this.grInfo.dqdwlb.indexOf('有房单位') !== -1){
+        if (this.cordova ||this.$bit.deviceType == 'PC') {
+          this.items = [
+            { text: '返回首页', icon: 'mdi-home', to: '/index' },
+            { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
+            { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile',},
+            { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+            { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList',},
+            { text: '信息收藏', icon: 'mdi-android-messages', to: '/list_collect',},
+            { text: '退出登录', icon: 'mdi-handball', to: '' },
+          ]
+        } else {
+          this.items = [
+            { text: '返回首页', icon: 'mdi-home', to: '/index' },
+            { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+            { text: '意见反馈', icon: 'mdi-message-text',to: '/feedList',},
+            { text: '信息收藏', icon: 'mdi-android-messages', to: '/list_collect',},
+          ]
+        }
+      }else{
+        if (this.cordova ||this.$bit.deviceType == 'PC') {
+          this.items = [
+            { text: '返回首页', icon: 'mdi-home', to: '/index' },
+            { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
+            { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile',},
+            { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+            { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList',},
+            { text: '退出登录', icon: 'mdi-handball', to: '' },
+          ]
+        } else {
+          this.items = [
+            { text: '返回首页', icon: 'mdi-home', to: '/index' },
+            { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+            { text: '意见反馈', icon: 'mdi-message-text',to: '/feedList',},
+          ]
+        }
       }
       //重庆移除返回首页按钮
       if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1||this.versionType.indexOf('汉中')!=-1||this.versionType.indexOf('宝鸡')!=-1||this.versionType.indexOf( '延安' ) != -1||this.versionType.indexOf( '邢台' ) != -1){

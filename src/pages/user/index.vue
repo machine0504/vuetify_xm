@@ -53,51 +53,50 @@ export default {
     fwversion: "",
     cordova: "",
     versionType: window.baseConfig.versionType,
+    grInfo: JSON.parse(localStorage.getItem('_userinfo')),
   }),
   async created() {
     this.dqversion = this.$store.getters["appBar/get"].version.dqversion;
     this.fwversion = this.$store.getters["appBar/get"].version.fwversion;
     this.cordova = window.cordova;
     //配置菜单
-    if (this.cordova || this.$bit.deviceType == "PC" || window.baseConfig.lb.indexOf('测试') != -1) {
-      this.items = [
-        { text: "返回首页", icon: "mdi-home", to: "/index" },
-        { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-        {
-          text: "修改手机",
-          icon: "mdi-tablet-android",
-          to: "/user/resetmobile/mobile",
-        },
-        // { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
-        { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
-        // { text: "切换单位", icon :"mdi-account-convert", to: "/user/changeunit"},
-        {
-          text: "意见反馈",
-          icon: "mdi-message-text",
-          to: "/feedbackList",
-        },
-        { text: "退出登录", icon: "mdi-handball", to: "" },
-      ];
-    } else {
-      this.items = [
-        { text: "返回首页", icon: "mdi-home", to: "/index" },
-        // { text: '我的资料', icon: 'mdi-message-text-outline', to: '/user/myinfo'},
-        { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
-        {
-          text: "意见反馈",
-          icon: "mdi-message-text",
-          to: "/feedList",
-        },
-        // { text: '退出登录', icon: 'mdi-handball', to: '' }
-      ];
-      // if (this.cordova || this.$bit.deviceType == "PC"||window.baseConfig.lb.indexOf('测试')!=-1) {
-      //   this.items.push({ text: "退出登录", icon: "mdi-handball", to: "" });
-      // }
-    }
-    //重庆移除返回首页按钮
-    // if(this.versionType.indexOf('重庆')!=-1){
-    //   this.items.shift()
-    // }
+     if(this.grInfo.dqdwlb.indexOf('有房家庭') !== -1||this.grInfo.dqdwlb.indexOf('有房单位') !== -1){
+        if (this.cordova || this.$bit.deviceType == "PC" || window.baseConfig.lb.indexOf('测试') != -1) {
+          this.items = [
+            { text: "返回首页", icon: "mdi-home", to: "/index" },
+            { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
+            { text: "修改手机", icon: "mdi-tablet-android",to: "/user/resetmobile/mobile",},
+            { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+            { text: "意见反馈", icon: "mdi-message-text",to: "/feedbackList",},
+            { text: '信息收藏', icon: 'mdi-android-messages', to: '/list_collect',},
+            { text: "退出登录", icon: "mdi-handball", to: "" },
+          ];
+        } else {
+          this.items = [
+            { text: "返回首页", icon: "mdi-home", to: "/index" },
+            { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+            { text: "意见反馈", icon: "mdi-message-text", to: "/feedList",},
+            { text: '信息收藏', icon: 'mdi-android-messages', to: '/list_collect',},
+          ];
+        }
+     }else{
+        if (this.cordova || this.$bit.deviceType == "PC" || window.baseConfig.lb.indexOf('测试') != -1) {
+          this.items = [
+            { text: "返回首页", icon: "mdi-home", to: "/index" },
+            { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
+            { text: "修改手机", icon: "mdi-tablet-android",to: "/user/resetmobile/mobile",},
+            { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+            { text: "意见反馈", icon: "mdi-message-text",to: "/feedbackList",},
+            { text: "退出登录", icon: "mdi-handball", to: "" },
+          ];
+        } else {
+          this.items = [
+            { text: "返回首页", icon: "mdi-home", to: "/index" },
+            { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+            { text: "意见反馈", icon: "mdi-message-text", to: "/feedList",},
+          ];
+        }
+     }
     if (!this.$system()) {
       this.src = require("../../assets/userbg.jpg");
     }
