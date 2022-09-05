@@ -559,17 +559,35 @@
             },
             //申请退款
             async tuikuan(item){
+                try{
+                    if(!item.zzhye||item.zzhye==''||parseFloat(item.zzhye)<=0){
+                        this.$message.error('子账号余额不正确')
+                        return false
+                    }
+                    if(!item.jgzjzje||item.jgzjzje==''||parseFloat(item.jgzjzje)<=0){
+                        this.$message.error('监管资金总金额不正确')
+                        return false
+                    }
+                }catch(e){
+                    this.$message.error('您的数据不正确')
+                    return false
+                }
                 if(item.zzhye<=item.jgzjzje){
                     this.$message.error('入金金额小于或者等于监管金额,无法申请退款')
                     return false
                 }
+                
                 this.$loading.show()
                 let tk = {
                     ywxh:'800150',
                     hd:{ywxlxh:'800140',clfzjjgtkcjjg:'',}
                 }
+                
+                
                 tk.hd.clfzjjgtkcjjg = item.zzhye -  item.jgzjzje 
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
+                tk.hd.zjjgydjkrq =  zjjg.hd.zjjgydjkrq
+                tk.hd.zjjgqtkx =  zjjg.hd.zjjgqtkx
                 tk.jd_gr = zjjg.jd_gr
                 tk.jd_ql =zjjg.jd_ql
                 tk.yd_f = zjjg.yd_f
