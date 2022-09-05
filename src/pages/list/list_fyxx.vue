@@ -27,8 +27,9 @@
 			>
 				<template v-slot:item.btns="{ item }">
 					<span style="width: 0 !important;"></span>
-					<v-btn @click="savePersonCollectFn(item)" class="ml-1 l0" color="primary">收藏</v-btn>
-					<!-- <v-btn @click="deletePersonCollectFn(item)" class="ml-1 l0" color="warning">已收藏</v-btn> -->
+					<v-btn v-if="item.htscZt&&item.htscZt==1" @click="deletePersonCollectFn(item)" class="ml-1 l0" color="warning">取消收藏</v-btn>
+					<v-btn v-else @click="savePersonCollectFn(item)" class="ml-1 l0" color="primary">收藏</v-btn>
+					
 					<v-btn @click="goDetail(item)" class="ml-1 l0" color="primary">详情</v-btn>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -140,6 +141,7 @@ export default {
 		async savePersonCollectFn(item){
 			await this.$loading.show();
 			await this.$http.post('/bussinfo/savePersonCollect',{ywbh:item.ywbh},{ bitload: false }).then(async res=>{
+				item.htscZt = 1;
 				await this.$loading.hide();
 				await this.$message.success('收藏成功!');
 			})
@@ -148,6 +150,7 @@ export default {
 		async deletePersonCollectFn(item){
 			await this.$loading.show();
 			await this.$http.post('/bussinfo/deletePersonCollect',{ywbh:item.ywbh},{ bitload: false }).then(async res=>{
+				item.htscZt = 0;
 				await this.$loading.hide();
 				await this.$message.success('取消成功!');
 			})
