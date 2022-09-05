@@ -240,7 +240,7 @@ export default {
         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
             this.isEdit = false
         }
-
+        //资金监管单独的新建会导致预存数据表不保存数据 需要查询到新的信息
         if(this.status=='5'){
             this.isEdit = false
         }
@@ -578,7 +578,21 @@ export default {
                                 if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
                                     this.$message.error('非单独所有时，买方至少应有两个人')
                                     return false
+                                   
                                 }
+                                if(this.modulesData.jd_gr[0].ql_gyqk!='按份所有'){
+                                    let gyfe = 0
+                                    this.modulesData.jd_gr.forEach(item=>{
+                                        if(item.qllb=='所有权'){
+                                            gyfe = Number(gyfe) + Number(item.ql_gyfe)
+                                        }
+                                    })
+                                    if(Number(gyfe)!=100){
+                                        this.$message.error('所有份额之和不等于100')
+                                        return false
+                                    }
+                                }
+                                
                                 //校验人证是否真实
                                 // let peopleInfo = await this.validatePeople()
                                 // let isPeopel = true
@@ -1248,10 +1262,12 @@ export default {
                     this.modulesData.hd.clfzjjgYhkhJdHm  = this.modulesData.zjjg.jdzhxx.grqch
                     this.modulesData.hd.clfzjjgYhkhJdYhmc  = this.modulesData.zjjg.jdzhxx.khyh
                     this.modulesData.hd.clfzjjgYhkhJdYhkh  = this.modulesData.zjjg.jdzhxx.yhzh
+                    this.modulesData.hd.clfzjjgYhkhJdZjhm  = this.modulesData.zjjg.jdzhxx.zjhm
 
                     this.modulesData.hd.clfzjjgYhkhYdHm = this.modulesData.zjjg.ydzhxx.grqch
                     this.modulesData.hd.clfzjjgYhkhYdYhmc = this.modulesData.zjjg.ydzhxx.khyh
                     this.modulesData.hd.clfzjjgYhkhYdYhkh = this.modulesData.zjjg.ydzhxx.yhzh
+                    this.modulesData.hd.clfzjjgYhkhYdZjhm  = this.modulesData.zjjg.ydzhxx.zjhm
                 }catch(e){}
                
             }
@@ -1626,7 +1642,7 @@ export default {
                 config22: this.ywbh,
                 config3: `请您确认签字信息是否无误`
             }
-            this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${2022090200013}&ywxh=${this.ywxh}`,false)
+            this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
         //同意二维码
         showAcceptFn(){

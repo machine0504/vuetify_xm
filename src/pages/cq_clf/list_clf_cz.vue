@@ -267,7 +267,13 @@
                 this.$router.push({path:'fwcz_clf_cz',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
           
-		    applycz(item){
+		    async applycz(item){
+                 //是否发起过冲正业务
+                let lsh = await this.$http.get('/validate/validate/repeat/cz?lsh='+item.jylsh)
+                if(lsh&&!lsh.isPass){
+                    this.$message.error(`存在已经发起的房源发布注销业务:${lsh.mesg}`)
+                    return false
+                }
                 let data =  new Date()
                 let obj = {
                     createDate:this.$bit.bitDateFormat(data),

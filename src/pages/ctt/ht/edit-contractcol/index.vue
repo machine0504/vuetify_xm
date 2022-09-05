@@ -140,7 +140,7 @@
 				})
 			},
 			printHt() {
-				//console.info("00000")
+				console.info("00000")
 				if (this.canedit == "true") {
 					let data = {}
 					data.ywbh = this.ywbh
@@ -156,10 +156,115 @@
                 //console.info("111111")
 			},
 			saveprintHt() {
+				console.info("saveprintHt保存合同数据")
 				let data = {}
 				data.ywbh = this.ywbh
 				data.wdlb = this.wdlb
 				data.htnr = { ...this.htnr }
+				if(this.collb=='cqclf'){
+					if(data.htnr.dydjzxyd.ycsjz=='本合同签订后几日内'){
+						data.htnr.dydjzxrq.ycsjz='本合同签订后'+data.htnr.dydjydsz1.ycsjz+'日内'
+					}else if(data.htnr.dydjzxyd.ycsjz=='乙方按揭贷款审批通过之日起几日内'){
+						data.htnr.dydjzxrq.ycsjz='乙方按揭贷款审批通过之日起'+data.htnr.dydjydsz2.ycsjz+'日内'
+					}else if(data.htnr.dydjzxyd.ycsjz=='某年某月某日前'){
+						data.htnr.dydjzxrq.ycsjz=data.htnr.dydjydsz3.ycsjz+'前'
+					}else if(data.htnr.dydjzxyd.ycsjz=='其他'){
+						data.htnr.dydjzxrq.ycsjz=data.htnr.dydjydsz4.ycsjz
+					}
+					
+					if(data.htnr.hjqyyd.ycsjz=='房屋交付前'){
+						data.htnr.hjqcrq.ycsjz='房屋交付前'
+					}else if(data.htnr.hjqyyd.ycsjz=='房屋办理权属转移登记后几日内'){
+						data.htnr.hjqcrq.ycsjz='房屋办理权属转移登记后'+data.htnr.hjqyydsz2.ycsjz+'日内'
+					}else if(data.htnr.hjqyyd.ycsjz=='某年某月某日前'){
+						data.htnr.hjqcrq.ycsjz=data.htnr.hjqyydsz3.ycsjz+'前'
+					}else if(data.htnr.hjqyyd.ycsjz=='其他'){
+						data.htnr.hjqcrq.ycsjz=data.htnr.hjqyydsz4.ycsjz
+					}
+					
+					if(data.htnr.ycxfkyd.ycsjz=='某年某月某日前'){
+						data.htnr.ycxsjtj.ycsjz=data.htnr.ycxfktjsz1.ycsjz+'前'
+					}else if(data.htnr.ycxfkyd.ycsjz=='本合同签订后几日内'){
+						data.htnr.ycxsjtj.ycsjz='本合同签订后'+data.htnr.ycxfktjsz2.ycsjz+'日内'
+					}else if(data.htnr.ycxfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'){
+						data.htnr.ycxsjtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'
+					}else if(data.htnr.ycxfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'){
+						data.htnr.ycxsjtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'
+					}else if(data.htnr.ycxfkyd.ycsjz=='其他'){
+						data.htnr.ycxsjtj.ycsjz=data.htnr.ycxfktjsz3.ycsjz
+					}
+					
+					if(data.htnr.sfkfkyd.ycsjz != ""){
+						if(data.htnr.sfkfkyd.ycsjz=='某年某月某日前'){
+							data.htnr.sfksjtj.ycsjz=data.htnr.sfkfkydsz1.ycsjz+'前'
+						}else if(data.htnr.sfkfkyd.ycsjz=='本合同签订后几日内'){
+							data.htnr.sfksjtj.ycsjz='本合同签订后'+data.htnr.sfkfkydsz2.ycsjz+'日内'
+						}else if(data.htnr.sfkfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'){
+							data.htnr.sfksjtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'
+						}else if(data.htnr.sfkfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'){
+							data.htnr.sfksjtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'
+						}else if(data.htnr.sfkfkyd.ycsjz=='其他'){
+							data.htnr.sfksjtj.ycsjz=data.htnr.sfkfkydsz3.ycsjz
+						}
+					}
+					
+					if(this.htnr.ykfkyd.ycsjz != ""){
+						if(this.htnr.ykfkyd.ycsjz=='某年某月某日前'){
+							this.htnr.ykfkydtj.ycsjz=this.htnr.ykfkydsz1.ycsjz+'前'
+						}else if(this.htnr.ykfkyd.ycsjz=='本合同签订后几日内'){
+							this.htnr.ykfkydtj.ycsjz='本合同签订后'+this.htnr.ykfkydsz2.ycsjz+'日内'
+						}else if(this.htnr.ykfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'){
+							this.htnr.ykfkydtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'
+						}else if(this.htnr.ykfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'){
+							this.htnr.ykfkydtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'
+						}else if(this.htnr.ykfkyd.ycsjz=='其他'){
+							this.htnr.ykfkydtj.ycsjz=this.htnr.ykfkydsz3.ycsjz
+						}
+					}
+					
+					if(this.htnr.dkwpyd.ycsjz != ""){
+						if(this.htnr.dkwpyd.ycsjz=='某年某月某日前'){
+							this.htnr.dkwpydtj.ycsjz=this.htnr.dkwpydsz1.ycsjz+'前'
+						}else if(this.htnr.dkwpyd.ycsjz=='甲乙双方办理权属转移登记前'){
+							this.htnr.dkwpydtj.ycsjz='甲乙双方办理权属转移登记前'
+						}else if(this.htnr.dkwpyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'){
+							this.htnr.dkwpydtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'
+						}else if(this.htnr.dkwpyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'){
+							this.htnr.dkwpydtj.ycsjz='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'
+						}else if(this.htnr.dkwpyd.ycsjz=='其他'){
+							this.htnr.dkwpydtj.ycsjz=this.htnr.dkwpydsz2.ycsjz
+						}
+					}
+					
+					if(this.htnr.zydjblyd.ycsjz != ""){
+						if(this.htnr.zydjblyd.ycsjz=='乙方贷款审批通过后几日内'){
+							this.htnr.zydjrq.ycsjz='乙方贷款审批通过后'+this.htnr.zydjblydsz1.ycsjz+'日内'
+						}else if(this.htnr.zydjblyd.ycsjz=='甲方抵押登记注销后几日内'){
+							this.htnr.zydjrq.ycsjz='甲方抵押登记注销后'+this.htnr.zydjblydsz2.ycsjz+'日内'
+						}else if(this.htnr.zydjblyd.ycsjz=='乙方贷款审批通过且甲方抵押登记注销后几日内'){
+							this.htnr.zydjrq.ycsjz='乙方贷款审批通过且甲方抵押登记注销后'+this.htnr.zydjblydsz3.ycsjz+'日内'
+						}else if(this.htnr.zydjblyd.ycsjz=='本合同签订后几日内'){
+							this.htnr.zydjrq.ycsjz='本合同签订后'+this.htnr.zydjblydsz4.ycsjz+'日内'
+						}else if(this.htnr.zydjblyd.ycsjz=='某年某月某日前'){
+							this.htnr.zydjrq.ycsjz=this.htnr.zydjblydsz5.ycsjz+'前'
+						}else if(this.htnr.zydjblyd.ycsjz=='其他'){
+							this.htnr.zydjrq.ycsjz=this.htnr.zydjblydsz6.ycsjz
+						}
+					}
+					
+					if(this.htnr.fwjfyd.ycsjz != ""){
+						if(this.htnr.fwjfyd.ycsjz=='甲方收齐房款后几天内'){
+							this.htnr.fwjfrq.ycsjz='甲方收齐房款后'+this.htnr.fwjfydsz1.ycsjz+'天内'
+						}else if(this.htnr.fwjfyd.ycsjz=='甲乙双方办理权属转移登记手续后几天内'){
+							this.htnr.fwjfrq.ycsjz='甲乙双方办理权属转移登记手续后'+this.htnr.fwjfydsz2.ycsjz+'天内'
+						}else if(this.htnr.fwjfyd.ycsjz=='某年某月某日前'){
+							this.htnr.fwjfrq.ycsjz=this.htnr.fwjfydsz3.ycsjz+'前'
+						}else if(this.htnr.fwjfyd.ycsjz=='其他'){
+							this.htnr.fwjfrq.ycsjz=this.htnr.fwjfydsz4.ycsjz
+						}
+					}
+				}
+				
 				//发送请求
 				saveContractColData(data).then((res) => {
 					this.isyl="true"

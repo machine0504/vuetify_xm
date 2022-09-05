@@ -74,7 +74,7 @@
             <v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.sjywmc.indexOf('期房') >= 0||(item.llywmc.indexOf('存量房资金监管') > -1 )||(item.llywmc.indexOf('更内容') > -1 ) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1)" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
             </v-col>
             <v-col v-if="item.llywmc.indexOf('存量房')<0&&((item.llywmc.indexOf('限制') > -1&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
@@ -87,6 +87,9 @@
             <!-- //这里添加存量房资金监管展示 -->
             <v-col v-if="isChongQing&&(item.sjywmc=='存量房资金监管')" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+            </v-col>
+            <v-col v-if="item.sjywmc.indexOf('不明款冲正')>=0" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="冲正金额" v-model="item.xzhbqfs" disabled></bit-input>
             </v-col>
             <v-col v-if="isChongQing&&(item.sjywmc=='存量房资金监管')" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="监管金额" v-model="item.jgje" disabled></bit-input>

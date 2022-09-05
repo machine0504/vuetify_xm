@@ -96,7 +96,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_yd_gr_${index}`" :key="'index_yd_gr' + index">
-							<ydGr2 notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
+							<ydGr2 :isGR="ywxh==15802&&grInfo.dqdwlb=='开发企业'" notitle :ref="`tab_yd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydGr2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -124,7 +124,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
-							<jdGr2 notitle :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
+							<jdGr2 :isGR="ywxh==15802&&grInfo.dqdwlb=='开发企业'" notitle :ref="`tab_jd_gr_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></jdGr2>
 						</v-tab-item>
 					</template>
 				</template>
@@ -607,7 +607,7 @@ export default {
 			// 商品期房
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 				//所有权转移
-				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更名')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					
 					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 						console.log('注销 已登');

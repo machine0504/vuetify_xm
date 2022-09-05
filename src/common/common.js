@@ -3194,7 +3194,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 								val.htsxrq = returnTodayFn( ).dateStr;
 							} )
 						}
-						judgeJtfcmxInfoFn(modulesData, hddy,async ()=>{
+						judgeJtfcmxInfoFn(ywbh, hddy,async ()=>{
 							await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
 								await jyBhYhk(modulesData,ywbh).then(async res=>{
 									/*电子云签*/

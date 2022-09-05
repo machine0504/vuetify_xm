@@ -383,6 +383,10 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		isGR:{
+			type: Boolean,
+			default: false
+		},
 		forceNoChange:{
 			type: Boolean,
 			default: false
@@ -807,6 +811,10 @@ export default {
 			})
 		},
 		canEdit(gr,zd) {
+			//期房买卖更人 可修改
+			if(this.isGR){
+				return true;
+			}
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
 			}

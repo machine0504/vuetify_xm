@@ -422,6 +422,7 @@ let htcolItems_cqclf=[
 	{name:'抵押物约定',id:'htcol#dywyd'}, */
 	{name:'已设定的抵押处理方式',id:'htcol#sddyclfs'},
 	{name:'抵押登记注销日期',id:'htcol#dydjzxrq'},
+	{name:'购买方共有方式',id:'htcol#gmfgyfs'},
 	{name:'设定抵押权其他说明',id:'htcol#sddyqt'},
 	/* {name:'出租情况',id:'htcol#czqk'}, */
 	{name:'居住权情况',id:'htcol#jzqqk'},
@@ -436,8 +437,8 @@ let htcolItems_cqclf=[
     /* {name:'定金付款时间',id:'htcol#djfksj'}, */
     {name:'付款方式',id:'htcol#fkfs'},
 	{name:'一次性付款时间或条件',id:'htcol#ycxsjtj'},
-    /* {name:'一次性付款金额',id:'htcol#ycxfkje'},
-    {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'}, */
+    {name:'一次性付款金额',id:'htcol#ycxfkje'},
+    {name:'一次性付款金额大写',id:'htcol#ycxfkjedx'}, 
 	{name:'乙方付款时间',id:'htcol#yffksj'},
 	{name:'分期付款期数',id:'htcol#fqfkqs'},
     {name:'分期款支付时间1',id:'htcol#fqkzfsj1'},
@@ -1249,7 +1250,7 @@ let translateBaseData = (data,htlx) => {
     //权利筛选
     let jdqResult = data.jdq || []
     jdqResult = jdqResult[0] || {}
-
+	
     let ydqResult = data.ydq || []
     ydqResult = ydqResult[0] || {}
 
@@ -1757,7 +1758,6 @@ let translateBaseData = (data,htlx) => {
                 htcolResult.zlqk='2'
             }
         }
-        
         if(htcolResult.dkwyfa!=""){
             if(htcolResult.dkwyfa=='乙方自行筹齐剩余房价款，以现金形式支付给甲方'){
                 htcolResult.dkwyfa='（1）'
@@ -1771,7 +1771,7 @@ let translateBaseData = (data,htlx) => {
             htcolResult.sfcdfs="（二）"
         }else if(htcolResult.sfcdfs=="由乙方一并承担"){
             htcolResult.sfcdfs="（三）"
-        }else if(htcolResult.sfcdfs=="由甲乙双方按约定各自承担"){
+        }else if(htcolResult.sfcdfs=="由甲乙双方按约定承担"){
             htcolResult.sfcdfs="（四）"
         }
 
@@ -1792,6 +1792,13 @@ let translateBaseData = (data,htlx) => {
         }else if(htcolResult.fkfs=="贷款方式付款"){
             htcolResult.fkfs="2"
         }
+		
+		if(jdqResult.gyqk!="" && jdqResult.gyqk.indexOf('单独所有') !== -1){
+			htcolResult.gmfgyfs="/"
+		}else{
+			htcolResult.gmfgyfs=jdqResult.gyqk
+		}
+		
         if(htcolResult.ycxfkje!=""){
             htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
         }

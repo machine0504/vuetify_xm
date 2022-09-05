@@ -117,8 +117,8 @@
                 <div class="bit-title">
                     <bit-title title="房源核验二维码(微信)"></bit-title>
                 </div>
-                <div  ref ='qrCodeUrl' class='id-box'>
-                    <img :src='shareUrl'>
+                <div  id='qfcodeurl' class='id-box'>
+                    <img v-if="versionType.indexOf('重庆')<0" :src='shareUrl'>
                 </div>
             </div>
             <up-load v-if="(!rlrz||sfdlr)&&ywdy.hddy.sjywmc.indexOf('注销')>=0" :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'" :xczupload ='false'  :sfzupload='false' :zjlbData="fileList"></up-load>
@@ -135,6 +135,7 @@ import house_dialog from './components/house_dialog.vue'
 import { saveInfoFn } from './commonFn.js';
 import cq_qianzimixin from './cq_qianzimixin.js'
 import upLoad from '@/components/uploads/zjdata';
+import QRCode from "qrcodejs2";
 export default {
     name:'fywt_sq',
     mixins: [cq_qianzimixin],
@@ -484,10 +485,12 @@ export default {
                     
                 }
             }
-            if(this.saveObj.hd.hdwzh=='尾活动'&&this.saveObj.hd.zt==1){
-                this.initerweima()
-            }
-            this.isLoad = false;
+             this.isLoad = false;
+            let that = this
+            setTimeout(()=>{
+                that.initerweima()
+            },50)
+           
 		    this.$loading.hide()
 			
 		},
@@ -495,16 +498,25 @@ export default {
 		initerweima(){
                 let urltext = window.baseConfig.baseUrl
             	let url = urltext.split('/ii-ui')[0] 
-                let wxtext = ''
 				if(window.baseConfig.versionType.indexOf('重庆')>=0||window.baseConfig.versionType.indexOf('北海')>=0){
+                    let wxtext = ''
 					wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
+                    new QRCode( document.getElementById('qfcodeurl'), {
+                        text: wxtext,
+                        width: 200,
+                        height: 200,
+                        colorDark: "#333333", //二维码颜色
+                        colorLight: "#ffffff", //二维码背景色
+                        correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
+                    });
+				}else {
+                    let wxtext = ''
+                    wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
+					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
+                    let codeUrl = encodeURIComponent(wxtext);
+			        this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
 				}
 				
-				else {
-					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
-				}
-				let codeUrl = encodeURIComponent(wxtext);
-			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
 		},
     }
 }
