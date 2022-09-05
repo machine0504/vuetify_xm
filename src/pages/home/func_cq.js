@@ -1722,6 +1722,26 @@ function getData(){
                 }
             },
             {
+                name: '买卖合同变更',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$bit.router.push('/list_clf_zjwq?ywxh=80290')
+                }
+            },
+            {
+                name: '买卖合同解除',
+                show:true,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => {
+                    Vue.prototype.$bit.router.push('/list_clf_zjwq?ywxh=16316')
+                }
+            },
+            {
                 name: '添加单位',
                 show:false,
                 src: (function () {
