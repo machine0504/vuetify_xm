@@ -55,7 +55,7 @@
 				>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn @click="goDetail(item)" v-if="versionType.indexOf('重庆') >= 0" class="ml-1 l0" color="primary">详情</v-btn>
+					<v-btn @click="goDetail(item)" class="ml-1 l0" color="primary">详情</v-btn>
 					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="warning" @click="deletePersonCollectFn(item)">
 						取消收藏
 					</v-btn>
