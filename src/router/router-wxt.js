@@ -238,11 +238,17 @@ export default [
 		meta: {
 			auth: true
 		}
-	},
-	{
+	}, {
 		path: '/list_bz',
 		name: 'list_bz',
 		component: () => import('@/pages/list/list_bz.vue'),
+		meta: {
+			auth: true
+		}
+	},{
+		path: '/list_collect',
+		name: 'list_collect',
+		component: () => import('@/pages/list/list_collect.vue'),
 		meta: {
 			auth: true
 		}
