@@ -529,6 +529,11 @@ export default {
                         this.sfkje = sfk.sfkje
                     }
                 }
+                if(this.ywdy.hddy.sjywmc=='存量房资金监管注销'){
+                    if(res.hd.mmzxywbh){
+                        this.maimaidata = await this.$api.queryDetailData({ywbh:res.hd.mmzxywbh})
+                    }
+                }
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管变更'){
                     this.$api.queryDetailData({ ywbh: res.ssywbh }).then(zjjg=>{
                         if(zjjg.zjjg&&zjjg.zjjg.jgxx&&zjjg.zjjg.jgxx.cjjg){
@@ -594,7 +599,6 @@ export default {
                         }
                     }
                 }
-               
                
                 //判断是否是代理人模式
                 this.data.zjr.forEach(item=>{
@@ -1356,47 +1360,61 @@ export default {
                     }
                 })
             }
-            this.btnType.btns.unshift({
-                str: `协议文本签章下载`,
-                color: '#FF9652',
-                fn: async () =>{
-                    if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
-                        this.$confirm('下载签章文件将生成监管子账号,生成子账号之后将不能继续修改信息,请确认信息是否无误!',[
-                            {text:'取消',onPress:()=>{}},
-                            {text:'确定',onPress:async ()=>{
-                                this.$loading.show()
-                                await this.$api.saveData(this.data)
-                                await this.$api.getXnzzh({ywbh: this.ywbh})
-                                this.getdata(async ()=>{
-                                    if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
-                                            this.$loading.hide()
-                                            this.$confirm('未能生成监管子账号!',[
-                                                {text:'取消',onPress:()=>{
-                                                    this.btnTypeFn()
-                                                }},
-                                            ])
-                                    }else{
-                                        await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-                                        await this.$api.queryhtpage({ ywbh:this.ywbh})
-                                        await this.$http.post('/jgdzqz/sealBindSign',{ywbh:this.ywbh})
-                                        let data =  await this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign', {ywbh: this.ywbh})
-                                        this.downloadFn(data.data[0].base64)
-                                    }
-                                })
-                               
-                            }},
-                        ])
-                    }else{
+            if(this.ywdy.hddy.sjywmc=='存量房资金监管注销'){
+                this.btnType.btns.unshift({
+                    str: `协议文本签章下载`,
+                    color: '#FF9652',
+                    fn: async () =>{
                         await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
                         await this.$api.queryhtpage({ ywbh:this.ywbh})
                         await this.$http.post('/jgdzqz/sealBindSign',{ywbh:this.ywbh})
-                        let data = await this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign', {ywbh: this.ywbh})
+                        let data =  await this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign', {ywbh: this.ywbh})
                         this.downloadFn(data.data[0].base64)
                     }
-                     
-                }
-            })
-
+                })
+            }else{
+                this.btnType.btns.unshift({
+                    str: `协议文本签章下载`,
+                    color: '#FF9652',
+                    fn: async () =>{
+                        if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
+                            this.$confirm('下载签章文件将生成监管子账号,生成子账号之后将不能继续修改信息,请确认信息是否无误!',[
+                                {text:'取消',onPress:()=>{}},
+                                {text:'确定',onPress:async ()=>{
+                                    this.$loading.show()
+                                    await this.$api.saveData(this.data)
+                                    await this.$api.getXnzzh({ywbh: this.ywbh})
+                                    this.getdata(async ()=>{
+                                        if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
+                                                this.$loading.hide()
+                                                this.$confirm('未能生成监管子账号!',[
+                                                    {text:'取消',onPress:()=>{
+                                                        this.btnTypeFn()
+                                                    }},
+                                                ])
+                                        }else{
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                            await this.$api.queryhtpage({ ywbh:this.ywbh})
+                                            await this.$http.post('/jgdzqz/sealBindSign',{ywbh:this.ywbh})
+                                            let data =  await this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign', {ywbh: this.ywbh})
+                                            this.downloadFn(data.data[0].base64)
+                                        }
+                                    })
+                                
+                                }},
+                            ])
+                        }else{
+                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                            await this.$api.queryhtpage({ ywbh:this.ywbh})
+                            await this.$http.post('/jgdzqz/sealBindSign',{ywbh:this.ywbh})
+                            let data = await this.$http.post('/adiAllPost/dsj-dzyq-sealBindSign', {ywbh: this.ywbh})
+                            this.downloadFn(data.data[0].base64)
+                        }
+                        
+                    }
+                })
+            }
+           
             this.btnType.btns.push({
                 str: `提交`,
                 color: '#FF9652',
@@ -1407,7 +1425,7 @@ export default {
                             fujianvalidate = false
                         }
                     })
-                    if(!this.$refs.zjjg_clf.validate()&&this.status==3){
+                    if(this.ywdy.hddy.sjywmc!='存量房资金监管注销'&&!this.$refs.zjjg_clf.validate()&&this.status==3){
                         this.$message.error('资金监管信息填写完整')
                         return false
                     }
@@ -1460,7 +1478,12 @@ export default {
             let aLink =  document.createElement('a');//新添加的  尝试
             let evt = document.createEvent("HTMLEvents");
             evt.initEvent("click",true,true);
-            aLink.download = '资金监管协议';//新添加的  尝试
+            if(this.ywdy.hddy.sjywmc=='存量房资金监管注销'){
+                aLink.download = '解除协议确认书';//新添加的  尝试
+            }else{
+                aLink.download = '资金监管协议';//新添加的  尝试
+            }
+            
             aLink.href=objectUrl;
             aLink.click() 
         },
@@ -1475,18 +1498,12 @@ export default {
                                 this.tab = 'tab_danwei'
                             }},
                             {text:'确定',onPress:()=>{
-                                 this.$loading.show();
-                                this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                                this.$loading.show();
+                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                     this.$loading.hide();
-                                    this.$confirm('提交成功!', [
-                                        {
-                                            text: '知道了',
-                                            onPress: async () => {
-                                                await this.$bit.router.replace('/list_lsjl');
-                                            }
-                                        }
-                                    ]);
-                                });
+                                    this.$message.success("成功!");
+                                    this.$bit.router.replace("/index");
+                                })
                             }},
                         ])
                            

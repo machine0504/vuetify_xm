@@ -3,7 +3,7 @@
         <div class='pay-success-top'>
             <div class='pay-success-top-radiu'></div>
         </div>
-        <div class='pay-success-title'>
+        <div @click='newsse' class='pay-success-title'>
             <span>支付完成</span>
         </div>
         <div class='pay-success-content'>
@@ -14,7 +14,22 @@
                 <div class='pay-success-content-text'>
                     <span>恭喜你支付成功!</span>
                 </div>
-                <div></div>
+                <div class='pay-success-card'>
+                    <div class='pay-success-content-jd'>
+                        <div class='pay-success-content-jdbx'></div>
+                    </div>
+                    <div class='pay-success-content-card'>
+                        <div class='pay-success-card-box'>
+                            <div class='pay-success-card-title'>订单详情</div>
+                            <div class='pay-success-card-text  text-first'>订单号:<span style="margin-left:10px">141592653211</span></div>
+                            <div class='pay-success-card-text'><span>收款人:</span><span style="margin-left:10px"></span></div>
+                            <div class='pay-success-card-text'><span>收款账号:</span><span style="margin-left:10px">8582641236555</span></div>
+                            <div class='pay-success-card-text'><span>本次支付金额:</span ><span style="margin-left:10px"></span></div>
+                            <div class='pay-success-card-text'><span>支付方式:</span><span style="margin-left:10px"></span></div>
+                            <div class='pay-success-card-text'><span>支付时间:</span><span style="margin-left:10px"></span></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -22,7 +37,28 @@
 
 <script>
     export default {
-        name:'paysuccess'
+        name:'paysuccess',
+        methods:{
+            newsse(){
+                let that = this
+                let urltext = window.baseConfig.baseUrl
+                let url  =  urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${2022090200100}`
+                
+                this.sse = new EventSource(url)
+                this.sse.onopen = function (event) { // 与服务器连接成功回调
+                    console.log(event)
+                }
+                this.sse.onerror = function (error) { // 监听错误
+                    console.log(error)
+                }
+                this.sse.onmessage  = function (e) { // 监听消息
+                console.log(e)
+                    if(e.type=='yczfts'){
+                       alert('1111')
+                    }
+                }
+            },
+        }
     }
 </script>
 
@@ -57,7 +93,7 @@
         top:0px;
         width: 100%;
         left: 0px;
-        height: 110px;
+        height: 80px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -72,10 +108,10 @@
         position: absolute;
         top: 110px;
         width: 100%;
-        padding-left: 80px;
-        padding-right: 80px;
+        padding-left: 4.5%;
+        padding-right: 4.5%;
         box-sizing: border-box;
-        width: 100%;
+        width: 90;
         height: calc(100% - 110px);
     }
     .pay-success-content-box{
@@ -85,7 +121,7 @@
         border-radius: 14px 14px 0px 0px;
     }
     .pay-success-content-icon{
-        height: 160px;
+        height: 130px;
         width: 100%;
         display: flex;
         align-items: center;
@@ -96,10 +132,9 @@
         }
     }
     .pay-success-content-text{
-        height: 80px;
+        height: 60px;
         width: 100%;
         display: flex;
-        align-items: center;
         justify-content: center;
         span{
             font-size: 28px;
@@ -109,5 +144,66 @@
             line-height: 22px;
             letter-spacing: 40;
         }
+    }
+    .pay-success-card{
+        width: 100%;
+        position: relative;
+        padding-top: 43px;
+    }
+    .pay-success-content-jd{
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        height: 86px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 25px;
+        width: 100%;
+         z-index: 0;
+        .pay-success-content-jdbx{
+            height: 36px;
+            width: 60%;
+            background: #65E9C8;
+            border-radius: 23px 23px 23px 23px;
+        }
+    }
+    .pay-success-content-card{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        z-index: 100;
+    }
+    .pay-success-card-box{
+        width: 55%;
+        height: 381px;
+        box-shadow: 0px 6px 13px 1px rgba(211,211,211,0.5);
+        border-radius: 6px 6px 6px 6px;
+        z-index: 10;
+        background: #FFFFFF;
+    }
+    .pay-success-card-title{
+        width: 100%;
+        height: 60px;
+        box-sizing: border-box;
+        padding-left: 80px;
+        border-bottom: 1px dashed  #65E9C8;
+        line-height: 60px;
+        color: #666666;
+        font-size: 20px;
+        font-weight: 400;
+    }
+    .pay-success-card-text{
+        width: 100%;
+        height: 50px;
+        box-sizing: border-box;
+        padding-left: 80px;
+        color: #666666;
+        font-size: 18px;
+        font-weight: 400;
+    }
+    .text-first{
+        margin-top: 21px;
     }
 </style>

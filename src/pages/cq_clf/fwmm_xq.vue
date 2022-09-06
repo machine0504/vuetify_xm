@@ -580,7 +580,7 @@ export default {
                                     return false
                                    
                                 }
-                                if(this.modulesData.jd_gr[0].ql_gyqk=='按份所有'){
+                                if(this.modulesData.jd_gr[0].ql_gyqk=='按份共有'){
                                     let gyfe = 0
                                     this.modulesData.jd_gr.forEach(item=>{
                                         if(item.qllb=='所有权'){
