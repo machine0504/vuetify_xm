@@ -1498,18 +1498,12 @@ export default {
                                 this.tab = 'tab_danwei'
                             }},
                             {text:'确定',onPress:()=>{
-                                 this.$loading.show();
-                                this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                                this.$loading.show();
+                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                     this.$loading.hide();
-                                    this.$confirm('提交成功!', [
-                                        {
-                                            text: '知道了',
-                                            onPress: async () => {
-                                                await this.$bit.router.replace('/list_lsjl');
-                                            }
-                                        }
-                                    ]);
-                                });
+                                    this.$message.success("成功!");
+                                    this.$bit.router.replace("/index");
+                                })
                             }},
                         ])
                            
