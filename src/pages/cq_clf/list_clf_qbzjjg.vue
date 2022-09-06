@@ -17,6 +17,12 @@
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input auto-grow label="卖方信息" v-model="searchInfo.cellGrInfo" ></bit-input>
                 </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="小区" v-model="searchInfo.zxqyh" ></bit-input>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="监管金额" v-model="searchInfo. jgzjzje" ></bit-input>
+                </v-col>
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                    <v-btn @click='searchFn'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
