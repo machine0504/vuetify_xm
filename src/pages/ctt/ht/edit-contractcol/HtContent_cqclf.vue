@@ -128,14 +128,18 @@
 									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="定金付款日期" v-model="htnr.djfksj.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col> -->
+									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" >
+										<bit-input required uppercase auto-grow label="余款付款金额" v-model="htnr.ycxfkje.ycsjz" suffix="元" :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok"></bit-input>
+									</v-col>
+									
 									<v-col class="pa-0 px-2" cols="12" sm="12">
 										<bit-input disabled v-if="clfthis&&clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0" required label="付款方式" v-model="htnr.fkfs.ycsjz"  :rules="formRules.NOEmpty" ></bit-input>
-										<bit-select v-else required label="付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty" @change="fkfsChange"></bit-select>
+										<bit-select v-else required label="余款付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty" @change="fkfsChange"></bit-select>
 									</v-col>
 									
 									<!-- 20220816新增 -->
 									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-									   <bit-select required label="一次性付款约定" v-model="htnr.ycxfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="ycxfkChange"></bit-select>
+									   <bit-select required label="余款付款约定" v-model="htnr.ycxfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="ycxfkChange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ycxfkyd.ycsjz=='某年某月某日前'">
 									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.ycxfktjsz1.ycsjz" hint="一次性付款约定条件维护" clearable ></bit-date>
@@ -159,9 +163,7 @@
 									
 									<!-- 新增 -->
 									
-									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="付款金额" v-model="htnr.ycxfkje.ycsjz" suffix="元" :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok"></bit-input>
-									</v-col>
+									
 									
 									<!-- <v-col v-if="htnr.fkfs.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="乙方付款时间" v-model="htnr.yffksj.ycsjz" hint="乙方付款时间"
