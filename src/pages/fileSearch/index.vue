@@ -244,6 +244,16 @@ export default {
         "wt": this.content,
       }).then(async res => {
         this.$message.success(`保存成功`);
+        if (this.versionType.indexOf('延安') != -1) {
+          this.sign()
+        } else {
+          this.back()
+        }
+      })
+    },
+    //签章
+    async sign() {
+      await this.$http.post(`/jgdzqz/yaXzDzqzh?ywbh=${this.ywbh}`).then(async res => {
         this.back()
       })
     },
