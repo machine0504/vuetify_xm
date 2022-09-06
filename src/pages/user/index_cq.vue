@@ -139,6 +139,9 @@ export default {
           to: '/user/menu',
         })
       }
+      // this.$videoUpload().then(res=>{
+      //   console.log(res)
+      // })
   },
   methods: {
     //退出登录
