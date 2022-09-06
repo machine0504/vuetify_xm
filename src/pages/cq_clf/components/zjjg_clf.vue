@@ -924,7 +924,7 @@ export default {
 			return this.$refs.form_zjjg.validate();
 		},
 		async ydDataFn(){
-			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc=='存量房资金监管变更'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
+			if(this.ywdy.hddy.sjywmc=='存量房资金监管注销'||this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc=='存量房资金监管变更'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
 				let gr = []
 				this.datainfo.yd_gr.forEach(dw=>{
 					gr  = [...gr,...dw.grxx]
@@ -953,7 +953,7 @@ export default {
 			
 		},
 		async jdDataFn(){
-			if(this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc=='存量房资金监管变更'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
+			if(this.ywdy.hddy.sjywmc=='存量房资金监管注销'||this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc=='存量房资金监管变更'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
 				let gr = []
 				this.datainfo.jd_gr.forEach(dw=>{
 					gr  = [...gr,...dw.grxx]
