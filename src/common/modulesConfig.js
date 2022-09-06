@@ -523,7 +523,7 @@ const modulesConfig = [
 		{
 			"module": "yd_gr",
 			// "showName": "老名开发企业",
-			"showName": "卖方",
+			"showName": "开发企业",
 			"qllb": "所有权"
 		},
 		{
