@@ -394,12 +394,20 @@ export default {
             res.ywxh = 15802
             res.hd.ywxlxh = 15801
             res.ssywbh = item.ywbh
+          } else if (this.ywxh == 15811) {
+            //更物
+            res.ywbh = ''
+            res.hd.ywbh = ''
+            res.jd_f = res.yd_f
+            res.ywxh = 15811
+            res.hd.ywxlxh = 15810
+            res.ssywbh = item.ywbh
           }
           //保存
           await this.$bit.saveFn(res, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
             await this.$message.success('业务生成成功!');
             await this.$loading.hide();
-            await this.$bit.router.push('/detail_qf_grgw', { ywbh: res1, ywxh: this.ywxh });
+            await this.$bit.router.push('/detail_qf', { ywbh: res1, ywxh: this.ywxh });
           })
         }
       })

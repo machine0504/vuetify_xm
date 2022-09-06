@@ -511,7 +511,8 @@ const modulesConfig = [
 		},
 		{
 			"module": "jd_gr",
-			"showName": "新名开发企业",
+			// "showName": "新名开发企业",
+			"showName": "买方",
 			"qllb": "所有权"
 		},
 		{
@@ -521,7 +522,8 @@ const modulesConfig = [
 		},
 		{
 			"module": "yd_gr",
-			"showName": "老名开发企业",
+			// "showName": "老名开发企业",
+			"showName": "开发企业",
 			"qllb": "所有权"
 		},
 		{

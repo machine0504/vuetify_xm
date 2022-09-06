@@ -17,17 +17,11 @@
       </v-col>
     </v-row>
     <v-row v-if="!isXingtai">
-      <v-col cols="12" sm="12" md="6" lg="4">
-        <div id="taoshuchart" class="mychart"></div>
-      </v-col>
-      <v-col cols="12" sm="12" md="6" lg="4">
-        <div id="mianjichart" class="mychart"></div>
-      </v-col>
-      <v-col cols="12" sm="12" md="6" lg="4">
-        <div id="jiagechart" class="mychart"></div>
+      <v-col cols="12" sm="12" md="12" lg="12">
+        <div id="tsmjjjchart" class="mychart"></div>
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="6">
-        <div id="junjiachart" class="mychart"></div>
+        <div id="zongjiachart" class="mychart"></div>
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="6">
         <div id="mianjijunjiachart" class="mychart"></div>
@@ -206,158 +200,114 @@ export default {
         return
       }
       this.drawZhuzhuangtu()
-      if (this.classification) {
-        this.drawZhexiantu()
-      }
       this.drawZhexianzhuzhuangtu()
     },
     drawZhuzhuangtu() {
-      var taoshuchart = echarts.init(document.getElementById('taoshuchart'))
-      var mianjichart = echarts.init(document.getElementById('mianjichart'))
-      var jiagechart = echarts.init(document.getElementById('jiagechart'))
+      var tsmjjjchart = echarts.init(document.getElementById('tsmjjjchart'))
+      var zongjiachart = echarts.init(document.getElementById('zongjiachart'))
       this.$http.post('/bms/bigData/querySumTsCjjgJzmjByDay', {
         "llywmc": this.classification,
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
-        //套数
-        taoshuchart.setOption({
+        tsmjjjchart.setOption({
           title: {
-            text: this.classification.indexOf('期房') != -1 ? '商品房套数走势图' : '存量房套数走势图'
+            text: this.classification.indexOf('期房') != -1 ? '商品房套数面积均价走势图' : '存量房套数面积均价走势图'
           },
           tooltip: {
             trigger: 'axis'
           },
+          legend: {
+            data: ['面积', '套数', '均价']
+          },
           xAxis: {
             data: res.map(item => item.wcsj)
           },
-          yAxis: {
-            type: 'value'
-          },
+          yAxis: [
+            {
+              type: 'value',
+              name: '面积',
+              position: 'left',
+            },
+            {
+              type: 'value',
+              name: '套数',
+              position: 'right',
+            },
+            {
+              type: 'value',
+              name: '均价',
+              position: 'left',
+              offset: 80
+            },
+          ],
           series: [
             {
               name: '套数',
-              type: 'bar',
+              type: 'line',
               data: res.map(item => item.ts),
-              color: 'rgb(25,118,210)'
+              color: 'rgb(25,118,210)',
+              yAxisIndex: 1,
             },
-          ]
-        })
-        window.addEventListener('resize', () => {
-          taoshuchart.resize()
-        })
-        //面积
-        mianjichart.setOption({
-          title: {
-            text: this.classification.indexOf('期房') != -1 ? '商品房面积走势图' : '存量房面积走势图'
-          },
-          tooltip: {
-            trigger: 'axis'
-          },
-          xAxis: {
-            data: res.map(item => item.wcsj)
-          },
-          yAxis: {
-            type: 'value'
-          },
-          series: [
             {
               name: '面积',
-              type: 'bar',
-              data: res.map(item => item.mj),
-              color: 'rgb(25,118,210)'
+              type: 'line',
+              data: res.map(item => item.zmj),
+              color: 'red',
+              yAxisIndex: 0,
             },
-          ]
-        })
-        window.addEventListener('resize', () => {
-          mianjichart.resize()
-        })
-        //价格
-        jiagechart.setOption({
-          title: {
-            text: this.classification.indexOf('期房') != -1 ? '商品房价格走势图' : '存量房价格走势图'
-          },
-          tooltip: {
-            trigger: 'axis'
-          },
-          xAxis: {
-            data: res.map(item => item.wcsj)
-          },
-          yAxis: {
-            type: 'value',
-            axisLabel: {
-              formatter: function (value, index) {
-                // value大于10000时除以10000并拼接万
-                if (value >= 10000) {
-                  value = value / 10000 + "万";
-                } else if (value < 10000) {
-                  value;
-                }
-                return value;
-              }
-            }
-          },
-          series: [
-            {
-              name: '价格',
-              type: 'bar',
-              data: res.map(item => item.jg),
-              color: 'rgb(25,118,210)'
-            },
-          ]
-        })
-        window.addEventListener('resize', () => {
-          jiagechart.resize()
-        })
-      })
-
-    },
-    drawZhexiantu() {
-      var junjiachart = echarts.init(document.getElementById('junjiachart'))
-      this.$http.post('/bms/bigData/queryAvgByMounth', {
-        "llywmc": this.classification,
-        "beginTime": this.startTime,
-        "endTime": this.endTime
-      }).then(async res => {
-        //均价
-        junjiachart.setOption({
-          title: {
-            text: this.classification.indexOf('期房') != -1 ? '商品房均价走势图' : '存量房均价走势图'
-          },
-          tooltip: {
-            trigger: 'axis'
-          },
-          xAxis: {
-            data: res.map(item => item.wcsj)
-          },
-          yAxis: {
-            type: 'value',
-            axisLabel: {
-              formatter: function (value, index) {
-                // value大于10000时除以10000并拼接万
-                if (value >= 10000) {
-                  value = value / 10000 + "万";
-                } else if (value < 10000) {
-                  value;
-                }
-                return value;
-              }
-            }
-          },
-          series: [
             {
               name: '均价',
               type: 'line',
-              data: res.map(item => item.cjjj),
-              color: 'rgb(25,118,210)'
+              data: res.map(item => item.pjdj),
+              color: 'rgb(63,218,213)',
+              yAxisIndex: 2,
             },
           ]
         })
         window.addEventListener('resize', () => {
-          junjiachart.resize()
+          tsmjjjchart.resize()
         })
+        if (this.classification) {
+          //总价格
+          zongjiachart.setOption({
+            title: {
+              text: this.classification.indexOf('期房') != -1 ? '商品房价格走势图' : '存量房价格走势图'
+            },
+            tooltip: {
+              trigger: 'axis'
+            },
+            xAxis: {
+              data: res.map(item => item.wcsj)
+            },
+            yAxis: {
+              type: 'value',
+              axisLabel: {
+                formatter: function (value, index) {
+                  // value大于10000时除以10000并拼接万
+                  if (value >= 10000) {
+                    value = value / 10000 + "万";
+                  } else if (value < 10000) {
+                    value;
+                  }
+                  return value;
+                }
+              }
+            },
+            series: [
+              {
+                name: '价格',
+                type: 'line',
+                data: res.map(item => item.zjg),
+                color: 'rgb(25,118,210)'
+              },
+            ]
+          })
+          window.addEventListener('resize', () => {
+            zongjiachart.resize()
+          })
+        }
       })
-
     },
     drawZhexianzhuzhuangtu() {
       var mianjijunjiachart = echarts.init(document.getElementById('mianjijunjiachart'))
@@ -403,7 +353,7 @@ export default {
             {
               name: '均价',
               type: 'line',
-              data: res.map(item => item.mpjj),
+              data: res.map(item => item.pjdj),
               yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },

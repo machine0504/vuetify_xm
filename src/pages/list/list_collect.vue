@@ -55,6 +55,7 @@
 				>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
+					<v-btn @click="goDetail(item)" class="ml-1 l0" color="primary">详情</v-btn>
 					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="warning" @click="deletePersonCollectFn(item)">
 						取消收藏
 					</v-btn>
@@ -255,7 +256,11 @@ export default {
 				await this.$message.success('取消成功!');
 				await this.searchFn()
 			})
-		}
+		},
+		goDetail(item) {
+			this.$loading.show();
+			this.$router.push(`/fwfb_xq?ywbh=${item.ywbh}&ywxh=${80030}`);
+		},
 				
 	}
 };

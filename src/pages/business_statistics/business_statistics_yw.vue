@@ -15,10 +15,14 @@
     </v-row>
     <v-row>
       <v-col cols="12">
+        <div class="text" v-if="isShow">总套数：{{sumData.sumTs}}&nbsp;&nbsp;&nbsp;总面积：{{sumData.sumMj}}&nbsp;&nbsp;&nbsp;总价格：{{sumData.sumJg}}&nbsp;&nbsp;&nbsp;总办件量：{{sumData.sumBjl}}</div>
         <div id="datechart" class="mychart"></div>
       </v-col>
-      <v-col cols="12">
+      <v-col cols="12" style="position:relative">
         <div id="bmchart" class="mychart"></div>
+        <v-btn icon class="btn" v-if="isShowAllData" @click="showAllData">
+          <v-icon>mdi-eye</v-icon>查看所有数据
+        </v-btn>
       </v-col>
       <v-col cols="12">
         <div id="ywlbchart" class="mychart"></div>
@@ -30,6 +34,19 @@
         <div id="ytchart" class="mychart"></div>
       </v-col>
     </v-row>
+    <v-dialog v-model="dialog" max-width="90%" min-height="65%">
+      <v-card>
+        <v-container>
+          <p v-for="(item,index) in allData" :key="index">{{item.dwqch}}：套数：{{item.ts}}&nbsp;&nbsp;面积：{{item.zmj}}&nbsp;&nbsp;均价：{{item.zjg}}&nbsp;&nbsp;办件量：{{item.ywl}}</p>
+        </v-container>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red darken-1" text @click="()=>{dialog = false}" style="font-size: 20px">
+            关闭
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 
 </template>
@@ -42,6 +59,11 @@ export default {
       charts: '',
       startTime: '',
       endTime: '',
+      isShow: false,
+      sumData: '',
+      allData: '',
+      isShowAllData: false,
+      dialog: false
     }
   },
   watch: {
@@ -92,6 +114,8 @@ export default {
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
+        this.sumData = res.sumData
+        this.isShow = true
         datechart.setOption({
           title: {
             text: '业务统计(日期)'
@@ -103,7 +127,7 @@ export default {
             data: ['价格', '面积', '办件量', '套数']
           },
           xAxis: {
-            data: res.map(item => item.wcsj)
+            data: res.listData.map(item => item.wcsj)
           },
           yAxis: [
             {
@@ -139,28 +163,28 @@ export default {
             {
               name: '价格',
               type: 'bar',
-              data: res.map(item => item.jg),
+              data: res.listData.map(item => item.zjg),
               yAxisIndex: 0,
               color: 'red'
             },
             {
               name: '面积',
               type: 'bar',
-              data: res.map(item => item.mj),
+              data: res.listData.map(item => item.zmj),
               yAxisIndex: 1,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
               type: 'bar',
-              data: res.map(item => item.ts),
+              data: res.listData.map(item => item.ts),
               yAxisIndex: 2,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
               type: 'bar',
-              data: res.map(item => item.bjl),
+              data: res.listData.map(item => item.bjl),
               yAxisIndex: 2,
               color: '#299E58'
             },
@@ -179,6 +203,10 @@ export default {
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
+        let arr = res.listData
+        res.listData = JSON.parse(JSON.stringify(arr)).slice(0, 20)
+        this.allData = JSON.parse(JSON.stringify(arr))
+        this.isShowAllData = true
         bmchart.setOption({
           title: {
             text: '业务统计(部门)'
@@ -190,7 +218,10 @@ export default {
             data: ['价格', '面积', '办件量', '套数']
           },
           xAxis: {
-            data: res.map(item => item.bm)
+            data: res.listData.map(item => item.dwqch),
+            axisLabel: {
+              rotate: -60
+            }
           },
           yAxis: [
             {
@@ -226,28 +257,28 @@ export default {
             {
               name: '价格',
               type: 'bar',
-              data: res.map(item => item.jg),
+              data: res.listData.map(item => item.zjg),
               yAxisIndex: 0,
               color: 'red'
             },
             {
               name: '面积',
               type: 'bar',
-              data: res.map(item => item.mj),
+              data: res.listData.map(item => item.zmj),
               yAxisIndex: 1,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
               type: 'bar',
-              data: res.map(item => item.ts),
+              data: res.listData.map(item => item.ts),
               yAxisIndex: 2,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
               type: 'bar',
-              data: res.map(item => item.bjl),
+              data: res.listData.map(item => item.ywl),
               yAxisIndex: 2,
               color: '#299E58'
             },
@@ -258,6 +289,9 @@ export default {
         })
       })
 
+    },
+    showAllData() {
+      this.dialog = true
     },
     drawYwlb() {
       var ywlbchart = echarts.init(document.getElementById('ywlbchart'))
@@ -277,7 +311,10 @@ export default {
             data: ['价格', '面积', '办件量', '套数']
           },
           xAxis: {
-            data: res.map(item => item.ywlb)
+            data: res.listData.map(item => item.ywlb),
+            axisLabel: {
+              rotate: -60
+            }
           },
           yAxis: [
             {
@@ -313,28 +350,28 @@ export default {
             {
               name: '价格',
               type: 'bar',
-              data: res.map(item => item.jg),
+              data: res.listData.map(item => item.zjg),
               yAxisIndex: 0,
               color: 'red'
             },
             {
               name: '面积',
               type: 'bar',
-              data: res.map(item => item.mj),
+              data: res.listData.map(item => item.zmj),
               yAxisIndex: 1,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
               type: 'bar',
-              data: res.map(item => item.ts),
+              data: res.listData.map(item => item.ts),
               yAxisIndex: 2,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
               type: 'bar',
-              data: res.map(item => item.bjl),
+              data: res.listData.map(item => item.bjl),
               yAxisIndex: 2,
               color: '#299E58'
             },
@@ -364,7 +401,10 @@ export default {
             data: ['价格', '面积', '办件量', '套数']
           },
           xAxis: {
-            data: res.map(item => item.bdclb)
+            data: res.listData.map(item => item.bdclb),
+            axisLabel: {
+              rotate: -60
+            }
           },
           yAxis: [
             {
@@ -400,28 +440,28 @@ export default {
             {
               name: '价格',
               type: 'bar',
-              data: res.map(item => item.jg),
+              data: res.listData.map(item => item.zjg),
               yAxisIndex: 0,
               color: 'red'
             },
             {
               name: '面积',
               type: 'bar',
-              data: res.map(item => item.mj),
+              data: res.listData.map(item => item.zmj),
               yAxisIndex: 1,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
               type: 'bar',
-              data: res.map(item => item.ts),
+              data: res.listData.map(item => item.ts),
               yAxisIndex: 2,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
               type: 'bar',
-              data: res.map(item => item.bjl),
+              data: res.listData.map(item => item.bjl),
               yAxisIndex: 2,
               color: '#299E58'
             },
@@ -451,7 +491,10 @@ export default {
             data: ['价格', '面积', '办件量', '套数']
           },
           xAxis: {
-            data: res.map(item => item.yt)
+            data: res.listData.map(item => item.yt),
+            axisLabel: {
+              rotate: -60
+            }
           },
           yAxis: [
             {
@@ -487,28 +530,28 @@ export default {
             {
               name: '价格',
               type: 'bar',
-              data: res.map(item => item.jg),
+              data: res.listData.map(item => item.zjg),
               yAxisIndex: 0,
               color: 'red'
             },
             {
               name: '面积',
               type: 'bar',
-              data: res.map(item => item.mj),
+              data: res.listData.map(item => item.zmj),
               yAxisIndex: 1,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
               type: 'bar',
-              data: res.map(item => item.ts),
+              data: res.listData.map(item => item.ts),
               yAxisIndex: 2,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
               type: 'bar',
-              data: res.map(item => item.bjl),
+              data: res.listData.map(item => item.bjl),
               yAxisIndex: 2,
               color: '#299E58'
             },
@@ -533,5 +576,14 @@ export default {
 .mychart {
   width: 100%;
   height: 400px;
+  position: relative;
+}
+.text {
+  text-align: center;
+}
+.btn {
+  position: absolute;
+  right: 20%;
+  top: 0;
 }
 </style>
