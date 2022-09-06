@@ -42,6 +42,21 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+		<template v-if="!codeShow">
+			<div class="code-div-1" style="cursor: pointer;" @click="codeShow = true">
+				<img :src="codeUrl" style="width: 50px;height: 50px"/>
+			</div>
+		</template>
+		<template v-if="codeShow">
+			<div class="code-div-2">
+				<span style="padding: 5px 0;">进群沟通更便捷</span>
+				<span style="position: absolute;top: 0;right: 5px;cursor: pointer;" title="关闭" @click="codeShow = false">
+					<v-icon size="30" color="error">mdi-close</v-icon>
+				</span>
+				<img :src="codeUrl" style="width: 220px;height: 220px;margin-bottom: 5px;"/>
+			</div>
+		</template>
+		
   </div>
 </template>
 
@@ -50,6 +65,9 @@ export default {
   name: 'list',
   data() {
     return {
+			codeShow:false,
+			timer:null,
+			codeUrl:window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent('微信群')}`,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
       headers: [],
@@ -107,7 +125,16 @@ export default {
         }
       }
       this.$http.post("/wyd/findByParam", obj).then(async res => {
-        this.listData = res
+        this.listData = res;
+				this.codeShow = true;
+				this.timer = setTimeout(()=>{
+					if(this.timer){
+						clearTimeout(this.timer);
+					}
+					if(this.codeShow){
+						this.codeShow = false;
+					}
+				},5000)
         await this.$loading.hide();
       })
     },
@@ -172,6 +199,32 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.code-div-1{
+	outline: 1px solid transparent;
+	width: 50px;
+	height: 50px;
+	position: fixed;
+	top: calc(50% - 115px);
+	right: 16px;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	align-items: center;
+}
+.code-div-2{
+	outline: 1px solid #ccc;
+	width: 250px;
+	height: 265px;
+	position: fixed;
+	top: calc(50% - 115px);
+	right: 16px;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	align-items: center;
+}
 .btn-div {
   margin-bottom: 5px;
   display: flex;
