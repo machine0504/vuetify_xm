@@ -31,7 +31,7 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                     }
                                 }else if (m.llywmc.indexOf('现房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
-                                } else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1) {
+                                } else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1&&m.llywmc.indexOf('更人名') == -1&&m.llywmc.indexOf('更物') == -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
                                 } else if (m.llywmc.indexOf('存量房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
