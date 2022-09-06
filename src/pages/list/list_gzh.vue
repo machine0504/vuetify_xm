@@ -399,7 +399,7 @@ export default {
           await this.$bit.saveFn(res, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
             await this.$message.success('业务生成成功!');
             await this.$loading.hide();
-            await this.$bit.router.push('/detail_qf_grgw', { ywbh: res1, ywxh: this.ywxh });
+            await this.$bit.router.push('/detail_qf', { ywbh: res1, ywxh: this.ywxh });
           })
         }
       })
