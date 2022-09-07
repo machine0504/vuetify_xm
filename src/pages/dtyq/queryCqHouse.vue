@@ -45,7 +45,7 @@
           </tr>
           <tr>
             <td class="zd">租赁情况</td>
-            <td class="val">{{ showObj.sfzl&&showObj.sfzl!=''?showObj.sfcf:'/'   }}</td>
+            <td class="val">{{ showObj.sfzl&&showObj.sfzl!=''?showObj.sfzl:'/'   }}</td>
           </tr>
           <tr>
             <td class="zd">居住权</td>
@@ -61,11 +61,11 @@
           </tr>
           <tr>
             <td class="zd">挂牌从业人员</td>
-            <td class="val">{{item.gpcyry&&showObj.gpcyry!=''?showObj.gpcyry:'/' }}</td>
+            <td class="val">{{showObj.gpcyry&&showObj.gpcyry!=''?showObj.gpcyry:'/' }}</td>
           </tr>
           <tr>
             <td class="zd">挂牌机构</td>
-            <td class="val">{{ showObj.jjjg }}</td>
+            <td class="val">{{ showObj.jjjg&&showObj.jjjg!=''?showObj.jjjg:'/'  }}</td>
           </tr>
           <tr>
             <td class="zd">发布平台/网站</td>

@@ -1902,6 +1902,9 @@ const shareCodeFn = ( config, path, param, isReplace ) => {
 	console.log( config )
 	console.log( 'aaaaa' )
 	isReplace = true;
+	if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+		isReplace = false
+	}
 	if ( path ) {
 		let shareConfig = config ? config : {};
 		let sessionId = 'shareConfig_' + uuid( );

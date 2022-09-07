@@ -1,6 +1,9 @@
 <template>
 	<v-container class="pa-5 pa-md-6 pa-lg-10" style="display: flex;justify-content: center;align-items: center;" v-if="!isLoad">
 		<v-card max-width="450" elevation="12" style="position: relative;width: 100%;">
+			<!-- <div class='close-box'>
+				<img class='delete-img' src='../../assets/delete.png'  />
+			</div> -->
 			<v-row class="ma-0 px-5" justify="center" style="padding-top:20px;flex-direction: column;align-items:center">
 				<template v-if="shareConfig">
 					<div class="t" v-if="shareConfig.config1">
@@ -39,8 +42,10 @@
 			<!-- <v-row class="ma-0" justify="center">
 				<v-card-actions><bit-tip tip="温馨提示:请保存此二维码图片,以便后续使用" center></bit-tip></v-card-actions>
 			</v-row> -->
-			<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;margin-bottom:10px;">
-				<v-btn v-if='!shareConfig.buttonControl' class="px-3" large dark color="#FF9652" @click="returnIndex">返回首页</v-btn>
+			<div class="mt-2" style="display: flex;justify-content:center;align-items: center; width: 100%;margin-bottom:10px;">
+				<v-btn v-if="versionType.indexOf('重庆')!=-1" style="margin-right:5px" class="px-3" large dark color="#1976d2" @click="backDetail">返回详情</v-btn>
+				<v-btn v-if="versionType.indexOf('重庆')<0&&!shareConfig.buttonControl" class="px-3" large dark color="#FF9652" @click="returnIndex">返回首页</v-btn>
+				<v-btn v-if="versionType.indexOf('重庆')!=-1&&shareConfig.buttonControl!='房源委托'" class="px-3" large dark color="#1976d2" @click="returnIndex">返回首页</v-btn>
 				<v-btn v-if="shareConfig.buttonControl=='房源委托'" class="px-3" large dark color="#1976d2" @click="buttonControlClick">返回列表</v-btn>
 			</div>
 		</v-card>
@@ -113,6 +118,9 @@ export default {
 			}else if(this.shareConfig.buttonControl=='房源发布'){
 				this.$router.replace('/list_clf_zjfb？ywxh=80033')
 			}
+		},
+		backDetail(){
+			this.$router.back()
 		},
 		newsse(){
 			let that = this
@@ -222,6 +230,21 @@ export default {
 		word-break: break-all;
 		margin-bottom: 8px;
 		letter-spacing: 0.5px;
+	}
+}
+.close-box{
+	width: 40px;
+	height: 60px;
+	position: absolute;
+	top:0px;
+	right: 0px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	img{
+		 width: 30px;
+        height: 30px;
 	}
 }
 </style>

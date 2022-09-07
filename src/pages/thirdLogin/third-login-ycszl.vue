@@ -11,10 +11,18 @@ export default {
     created(){
         //跳转盐城市租赁系统
         if(localStorage.getItem('isToken')){
-            if(this.$bit.deviceType=='PC'){
-                window.location.href=`http://218.206.157.205:30004/swht/auto/ythLogin?ythToken=${localStorage.getItem('isToken')}`
+            if(window.baseConfig.lb.indexOf('测试') != -1){
+                if(this.$bit.deviceType=='PC'){
+                    window.location.href=`http://218.206.157.205:30004/swht/auto/ythLogin?ythToken=${localStorage.getItem('isToken')}`
+                }else{
+                    window.location.href=`http://218.206.157.205:30004/swht/auto/ythLogin?ythToken=${localStorage.getItem('isToken')}&loginType=app`
+                }
             }else{
-                window.location.href=`http://218.206.157.205:30004/swht/auto/ythLogin?ythToken=${localStorage.getItem('isToken')}&loginType=app`
+                if(this.$bit.deviceType=='PC'){
+                    window.location.href=`http://120.195.30.105:30010/swht/auto/ythLogin?ythToken=${localStorage.getItem('isToken')}`
+                }else{
+                    window.location.href=`http://120.195.30.105:30010/swht/auto/ythLogin?ythToken=${localStorage.getItem('isToken')}&loginType=app`
+                }
             }
         }else{
             this.$confirm('token不存在!',[{

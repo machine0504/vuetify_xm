@@ -91,6 +91,10 @@ Vue.use(popPanel)
 import idcardUpload from './components/idcardupload/index'
 Vue.use(idcardUpload)
 
+//引入视频上传组件
+import videoUpload from './components/videoupload/index'
+Vue.use(videoUpload)
+
 //重庆人脸识别-pc组件
 import cqface from './components/cqface/index'
 Vue.use(cqface)
