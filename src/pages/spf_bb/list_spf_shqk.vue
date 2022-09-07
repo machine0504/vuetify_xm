@@ -134,7 +134,7 @@
                 end = end.substring(0,10)
                 this.searchInfo = {fwType:"商品房",rqType:"mounth",qxmc:"",xmmcGroup:""}
                 if(this.lb=='xs'){
-                    url = '/bms/bigData/querySpfxs'
+                    url = '/bms/bigData/querySpfxsExcel'
                     info = {rqType:"mounth",beginDateStr:"2021-05-01",endDateStr:end,qxmc:"",xmmcGroup:""}
                 }else if(this.lb=='ss'){
                     url = '/bms/bigData/querySpfssExcel'
@@ -181,7 +181,7 @@
                     url = '/bms/bigData/querySpfxsExcel'
                     info = {fwType:'商品房',rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:seaechinfo.qxmc,xmmcGroup:this.searchInfo.xmmcGroup}
                 }else if(this.lb=='ss'){
-                    url = '/bms/bigData/querySpfss'
+                    url = '/bms/bigData/querySpfssExcel'
                     info = {fwType:'商品房',rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:seaechinfo.qxmc,xmmcGroup:this.searchInfo.xmmcGroup}
                 }else if(this.lb=='ss'){
                     url = '/bms/bigData/querySpfkcXq'
