@@ -3194,8 +3194,8 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 								val.htsxrq = returnTodayFn( ).dateStr;
 							} )
 						}
-						judgeJtfcmxInfoFn(ywbh, hddy,async ()=>{
-							await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
+						await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
+							judgeJtfcmxInfoFn(ywbh, hddy,async ()=>{
 								await jyBhYhk(modulesData,ywbh).then(async res=>{
 									/*电子云签*/
 									if ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) {

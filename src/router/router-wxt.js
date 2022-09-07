@@ -245,6 +245,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	}, {
+		path: '/list_zhxj_xm',
+		name: 'list_zhxj_xm',
+		component: () => import('@/pages/list/list_zhxj_xm.vue'),
+		meta: {
+			auth: true
+		}
 	},{
 		path: '/list_collect',
 		name: 'list_collect',
@@ -465,6 +472,14 @@ export default [
 		path: '/detail_bz',
 		name: 'detail_bz',
 		component: () => import('@/pages/detail/detail_bz'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
+		path: '/detail_zhxj',
+		name: 'detail_zhxj',
+		component: () => import('@/pages/detail/detail_zhxj'),
 		meta: {
 			keepAlive: true,
 			auth: true
