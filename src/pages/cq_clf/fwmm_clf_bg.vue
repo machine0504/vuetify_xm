@@ -416,7 +416,9 @@ export default {
                             this.btnType.btns.push({str: `保存`,color: '#1976d2',fn:()=>{
                                this.$loading.show()
                                this.saveHtcol();
-                               this.$api.saveData(this.modulesData)
+                               this.$api.saveData(this.modulesData).then(res=>{
+                                this.$message.success('保存成功')
+                               })
 							   this.ywPdfPushTrigger();
                                this.$loading.hide()
                             }})

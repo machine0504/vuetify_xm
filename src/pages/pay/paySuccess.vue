@@ -30,6 +30,9 @@
                         </div>
                     </div>
                 </div>
+                <div class='pay-success-button-box'>
+                    <button>完成</button>
+                </div>
             </div>
         </div>
     </div>
@@ -205,5 +208,24 @@
     }
     .text-first{
         margin-top: 21px;
+    }
+    .pay-success-button-box{
+        height: 100px;
+        width: 100%;
+        box-sizing: border-box;
+     
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        button{
+            width: 220px;
+            height: 55px;
+            background: linear-gradient(90deg, #59EBE1 0%, #2D61D3 100%);
+            box-shadow: 0px 8px 20px 1px rgba(0,0,0,0.05);
+            border-radius: 12px 12px 12px 12px;
+            color:#FFFFFF;
+            font-size: 22px;
+            font-weight: 400;
+        }
     }
 </style>

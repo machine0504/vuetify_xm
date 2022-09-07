@@ -21,7 +21,7 @@
         </bit-title>
         <template v-for="(gr, index) in datainfo.yd_gr">
             <template v-if="gr.qllb == '所有权'">
-                <div class="modules-content padding-margin" :key="gr.zjhm+index+''">
+                <div class="modules-content padding-margin" :key="index+'gr'">
                     <v-card outlined>
                         <v-card-text class="pa-1 pb-3 pt-1">
                             <v-row class="pa-0 ma-0">
@@ -39,8 +39,8 @@
                                     <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
                                 </v-col>
                             </v-row>
-                            <template  v-for='dlr in datainfo.zjr'>
-                                <v-row v-if=' dlr.bdlrzjhm&&dlr.bdlrzjhm==gr.zjhm' :key="dlr.zjhm+'2222'"  class="pa-0 ma-0"  >
+                            <template  v-for='(dlr,index) in datainfo.zjr'>
+                                <v-row v-if=' dlr.bdlrzjhm&&dlr.bdlrzjhm==gr.zjhm' :key="'dlr'+index"  class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input disabled auto-grow label="法定代理人姓名" v-model='dlr.grqch'></bit-input>
                                     </v-col>
@@ -78,8 +78,8 @@
                                     <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
                                 </v-col>
                             </v-row>
-                            <template  v-for='dlr in datainfo.zjr'>
-                                <v-row v-if='dlr.bdlrzjhm&&dlr.bdlrzjhm==gr.zjhm' :key="dlr.zjhm+'2222'"  class="pa-0 ma-0"  >
+                            <template  v-for='(dlr,index) in datainfo.zjr'>
+                                <v-row v-if='dlr.bdlrzjhm&&dlr.bdlrzjhm==gr.zjhm' :key="index+'2222'"  class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input disabled auto-grow label="法定代理人姓名" v-model='dlr.grqch'></bit-input>
                                     </v-col>
@@ -100,11 +100,11 @@
             </template>
         </template>
         
-        <template v-for="zjr in datainfo.zjr">
+        <template v-for="(zjr,index) in datainfo.zjr">
             <div :key='zjr.zjhm' v-if="zjr.grlb!='法定代理人'" class="bit-title">
                 <bit-title title="经办人信息"></bit-title>
             </div>
-            <v-card :key='zjr.zjhm' v-if="zjr.grlb!='法定代理人'" outlined >
+            <v-card :key="index+'dlrkey'" v-if="zjr.grlb!='法定代理人'" outlined >
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
