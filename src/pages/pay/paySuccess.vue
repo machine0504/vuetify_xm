@@ -31,7 +31,7 @@
                     </div>
                 </div>
                 <div class='pay-success-button-box'>
-                    <button>完成</button>
+                    <button @click='back'>完成</button>
                 </div>
             </div>
         </div>
@@ -41,18 +41,22 @@
 <script>
     export default {
         name:'paysuccess',
+        data(){
+            return {
+                sse:null,
+            }
+        },
         methods:{
             newsse(){
                 let that = this
                 let urltext = window.baseConfig.baseUrl
                 let url  =  urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${2022090200100}`
-                
                 this.sse = new EventSource(url)
                 this.sse.onopen = function (event) { // 与服务器连接成功回调
-                    console.log(event)
+
                 }
                 this.sse.onerror = function (error) { // 监听错误
-                    console.log(error)
+                    
                 }
                 this.sse.onmessage  = function (e) { // 监听消息
                 console.log(e)
@@ -60,6 +64,9 @@
                        alert('1111')
                     }
                 }
+            },
+            back(){
+                
             },
         }
     }
@@ -213,7 +220,6 @@
         height: 100px;
         width: 100%;
         box-sizing: border-box;
-     
         display: flex;
         justify-content: center;
         align-items: center;
@@ -226,6 +232,131 @@
             color:#FFFFFF;
             font-size: 22px;
             font-weight: 400;
+        }
+    }
+    @media screen and (max-width: 1024px){
+        .pay-success-top{
+            height: 10%;
+        }
+        .pay-success-title{
+            height: 10%;
+            span{
+                font-size: 32px;
+                font-weight: 400;
+                color: #FFFFFF;
+                letter-spacing: 44;
+            }
+        }
+        .pay-success-content-icon{
+            height: 110px;
+            width: 100%;
+            img{
+                width: 110px;
+                height: 110px;
+            }
+        }
+        .pay-success-content-text{
+            height: 50px;
+            width: 100%;
+            span{
+                font-size: 24px;
+            }
+        }
+        .pay-success-card{
+            padding-top: 30px;
+        }
+        .pay-success-content-jd{
+            height: 60px;
+            padding: 15px;
+            .pay-success-content-jdbx{
+                height: 30px;
+                width: 85%;
+                border-radius: 20px 20px 20px 20px;
+            }
+        }
+        .pay-success-card-box{
+            width: 75%;
+            border-radius: 4px 4px 4px 4px;
+        }
+    }
+    @media screen and (max-width: 700px){
+        .pay-success-top{
+            height: 7%;
+        }
+        .pay-success-content{
+            top: 6.5%;
+            padding-left: 3%;
+            padding-right: 3%;
+            
+        }
+        .pay-success-title{
+            height: 7%;
+            span{
+                font-size: 20px;
+                font-weight: 400;
+                color: #FFFFFF;
+                letter-spacing: 44;
+            }
+        }
+        .pay-success-content-icon{
+            height: 90px;
+            img{
+                width: 90px;
+                height: 90px;
+            }
+        }
+        .pay-success-content-text{
+            height: 35px;
+            width: 100%;
+            span{
+                font-size: 20px;
+            }
+        }
+        .pay-success-card{
+            padding-top: 30px;
+        }
+        .pay-success-content-jd{
+            height: 50px;
+            padding: 12px 6px;
+            .pay-success-content-jdbx{
+                height: 26px;
+                width: 100%;
+                border-radius: 10px 10px 10px 10px;
+            }
+        }
+        .pay-success-card-box{
+            width: 90%;
+            border-radius: 3px 3px 3px 3px;
+        }
+        .pay-success-card-title{
+            height: 40px;
+            padding-left: 50px;
+            line-height: 40px;
+            font-size: 18px;
+            font-weight: 300;
+        }
+        .pay-success-card-text{
+            height: 40px;
+            padding-left: 50px;
+            line-height: 40px;
+            font-size: 16px;
+            font-weight: 300;
+        }
+        .text-first{
+            margin-top: 10px;
+        }
+        .pay-success-card-box{
+            
+            height: 301px;
+            box-shadow: 0px 6px 13px 1px rgba(211,211,211,0.5);
+            border-radius: 6px 6px 6px 6px;
+           
+        }
+        .pay-success-button-box{
+            button{
+                width: 170px;
+                height: 40px;
+            }
         }
     }
 </style>
