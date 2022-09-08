@@ -8,7 +8,7 @@
         <bit-date label="结束时间" v-model="endTime" :today="false"></bit-date>
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="4">
-        <bit-select noDefault label="类别" v-model="classification" :items="classificationArr" item-text="name" item-value="value"></bit-select>
+        <bit-select label="类别" v-model="classification" :items="classificationArr" item-text="name" item-value="value"></bit-select>
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="4">
         <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="getData">
@@ -312,7 +312,7 @@ export default {
     drawZhexianzhuzhuangtu() {
       var mianjijunjiachart = echarts.init(document.getElementById('mianjijunjiachart'))
       this.$http.post('/bms/bigData/queryCountMjAvgJgByMounthXzqh', {
-        "llywmc": "存量房买卖抵(买卖)",
+        "llywmc": this.classification.indexOf('期房') != -1 ? "商品期房转移：网签资管备案|收款|预告登记新建" : "存量房买卖抵(买卖)",
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
@@ -360,7 +360,8 @@ export default {
             {
               name: '面积',
               type: 'bar',
-              data: res.map(item => item.cjmj),
+              barWidth:50,
+              data: res.map(item => item.zmj),
               yAxisIndex: 1,
               color: 'rgb(25,118,210)'
             },

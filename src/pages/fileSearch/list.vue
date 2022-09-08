@@ -61,7 +61,7 @@ export default {
       this.listData = [];
       if (this.versionType.indexOf('盐城') != -1) {
         this.isShow = this.grInfo.dqdwlb.indexOf('法院') != -1 || this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1 || this.grInfo.dqdwlb.indexOf('教育') != -1
-      }else {
+      } else {
         this.isShow = this.grInfo.dqdwlb.indexOf('有房家庭') != -1 || this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1
       }
       if (this.isShow) {
@@ -69,7 +69,7 @@ export default {
       } else {
         this.listTypeFn2();
       }
-      if(this.versionType.indexOf('盐城') != -1){
+      if (this.versionType.indexOf('盐城') != -1) {
         this.listTypeFnYC()
       }
       this.getList()
@@ -143,11 +143,24 @@ export default {
           this.$api.submitData({ hdxh: 82002, ywbh: item.ywbh, yijian: "同意" }).then(res => {
             this.$message.success('提交成功')
             this.$loading.hide()
-            this.getList()
+            if (this.versionType.indexOf('延安') != -1) {
+              // this.sign(item.ywbh)
+              this.getList()
+            } else {
+              this.getList()
+            }
           })
         }
       }
       ]);
+    },
+    //签章
+    async sign(ywbh) {
+      await this.$http.post(`/jgdzqz/yaXzDzqz`, {
+        ywbh: ywbh
+      }).then(async res => {
+        this.getList()
+      })
     },
   }
 };

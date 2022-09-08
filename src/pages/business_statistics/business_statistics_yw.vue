@@ -162,28 +162,28 @@ export default {
           series: [
             {
               name: '价格',
-              type: 'bar',
+              type: 'line',
               data: res.listData.map(item => item.zjg),
               yAxisIndex: 0,
               color: 'red'
             },
             {
               name: '面积',
-              type: 'bar',
+              type: 'line',
               data: res.listData.map(item => item.zmj),
               yAxisIndex: 1,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
-              type: 'bar',
+              type: 'line',
               data: res.listData.map(item => item.ts),
               yAxisIndex: 2,
               color: 'rgb(25,118,210)'
             },
             {
               name: '办件量',
-              type: 'bar',
+              type: 'line',
               data: res.listData.map(item => item.bjl),
               yAxisIndex: 2,
               color: '#299E58'
