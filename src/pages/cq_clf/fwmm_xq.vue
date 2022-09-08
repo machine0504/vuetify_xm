@@ -1179,6 +1179,11 @@ export default {
 				    this.htyl = resArr[0].htyl ? resArr[0].htyl : [];
 				}
 			}
+            if(this.versionType.indexOf('延安')!=-1){
+                await this.$http.post(`/jgdzqz/yaXzDzqz`, {
+                    ywbh: this.ywbh
+                })
+            }
             if(resArr[1].htwh){
                 this.nohtwh = resArr[1].htwh ? resArr[1].htwh : [];
             }   

@@ -145,7 +145,7 @@ export default {
       //是否调用图片合成方法
       mergeImg: true,
 
-      relationshipArr: ['配偶', '子女', '父母', '本人'],
+      relationshipArr: ['配偶', '子女', '本人'],
       uoploadDialog: false,
       zjlbData: []
     }

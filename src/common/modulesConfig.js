@@ -16,7 +16,7 @@ const modulesConfig = [
 		}
 		],
 		"needShare": "否"
-	},{
+	}, {
 		"ywxh": "22415",
 		"llywmc": "房屋性质标注",
 		"sjywmc": "房屋性质标注",
@@ -32,7 +32,7 @@ const modulesConfig = [
 		}
 		],
 		"needShare": "否"
-	},{
+	}, {
 		"ywxh": "16036",
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记注销",
 		"sjywmc": "现房抵押注销",
@@ -546,6 +546,11 @@ const modulesConfig = [
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
 			"qllb": "所有权"
 		},
 		{
@@ -2696,7 +2701,7 @@ const modulesConfig = [
 		],
 		"needShare": "是"
 	},
-    {
+	{
 		"xtmc": "一体化",
 		"llywmc": "存量房买卖更内容",
 		"sjywmc": "存量房买卖更内容",
