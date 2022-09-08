@@ -384,16 +384,19 @@ export default {
 					}
 					await this.$loading.show();
 					await this.getPageConfigFn(async () => {
+						
 						await this.getDetailDataFn(async ()=>{
-							await this.getRightHolderConfirmData(async ()=>{
-								await this.getSSYWBH(async()=>{
-									await this.getHtFn(async ()=>{
-										await this.getZjlbFn(async ()=>{
-											this.btnTypeFn();
-										});
-									})
-								})	
-							});
+							await this.getzjjgzzhData(this.ywbh,this.ywxh,false,async()=>{
+								await this.getRightHolderConfirmData(async ()=>{
+									await this.getSSYWBH(async()=>{
+										await this.getHtFn(async ()=>{
+											await this.getZjlbFn(async ()=>{
+												this.btnTypeFn();
+											});
+										})
+									})	
+								});
+							})	
 						})
 							
 					});
@@ -472,6 +475,59 @@ export default {
 			})
 			if (callback) {
 				callback();
+			}
+		},
+		//根据业务编号获取资金监管子账户
+		//目前只有开发企业发起的时候才判断
+		//期房买卖   期房买卖抵（买卖）
+		async getzjjgzzhData(ywbh,ywxh,handle,callback) {
+			if(handle == void 0){
+				handle = false;
+			}
+			if(ywbh && ywxh && (ywxh==15791 || ywxh==17554)){
+				let getZzhData = {
+					"ywbh": ywbh,
+					"hjVersion":window.baseConfig.versionType
+					//"hjVersion":"盐城"
+				};
+				await this.$http.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData,{ bitload: false,errorHandle: false }).then(async (res) => {
+					if(handle){
+						if(res.data.type==="success"){
+						 await this.$message.success('获取资金监管子账户成功!');
+						 if(callback){
+							callback(); 
+						 }
+						}else{
+						 this.$confirm(res.data.msg, [
+							{
+								text: "知道了",
+							},
+						 ]); 
+						}
+						
+					}else{
+						if(callback){
+							callback(); 
+						}
+					}	
+				}).catch(async (error) => {
+					if(handle){
+						this.$confirm(error.msg, [
+							{
+								text: "知道了",
+							},
+						]); 
+					}else{
+						await this.$loading.show();
+						if(callback){
+							callback(); 
+						}
+					}
+				});
+			}else{
+				if(callback){
+					callback(); 
+				}
 			}
 		},
 		//根据ywbh获取合同
@@ -2089,6 +2145,42 @@ export default {
 						};
 					}
 				})
+			}
+			
+			//20220908 未获取到监管子账号的 显示“保存”“重新获取”只有开发企业
+			if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)&&this.modulesData.zjjg&&this.modulesData.zjjg.needXnzzh==1){
+				if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
+					this.btnType = {
+						tip: `请先获取监管子账号信息`,
+						btns:[
+							{
+								str: `保存`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.$loading.show();
+									await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+										await this.$loading.hide();
+										await this.$confirm('保存成功!',[{text:'知道了'}]);
+									}).catch(async err=>{
+										await this.$loading.hide();
+										await this.$confirm('保存失败!',[{text:'知道了'}])
+									})
+								}
+							},
+							{
+								str: `获取监管子账号信息`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.$loading.show();
+									await this.getzjjgzzhData(this.ywbh,this.ywxh,true,async()=>{
+										this.firstLoad = true;
+										await this.refreshFn();
+									})
+								}
+							}
+						]
+					}
+				}
 			}
 			
 			this.isLoad = false;

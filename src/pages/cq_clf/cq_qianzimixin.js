@@ -68,8 +68,10 @@ export default{
                                        this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
             if(resArr[0].isExist&&resArr[1].type=='fail'){
                 if(resArr[0].signData.isFinish){ 
-                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-                    await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+                    await Promise.all([
+                        this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false}),
+                        this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+                    ])
                 }
             }
             this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})

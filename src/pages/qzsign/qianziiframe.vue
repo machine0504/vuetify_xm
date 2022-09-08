@@ -394,7 +394,17 @@ export default {
 						this.$confirm(`人脸识别失败,是否需要再次人脸识别认证`,[
 							{text: '取消',onPress: async () =>{
 								if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
-									this.$router.replace(`/fwmm_xq?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.ywxh}`)
+									this.$confirm(`请联系中介,进行线下签署`,[
+										{text:'确定',onPress: async () =>{
+											this.$router.replace(`/fwmm_xq?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.ywxh}`)
+										}}
+									])
+								}else if(this.ywData.hd.sjywmc.indexOf('资金监管')>=0){
+									this.$confirm(`请前往住建投窗口进行线下办理!`,[
+										{text:'确定',onPress: async () =>{
+											this.$router.replace(`/detail_clf_zijin?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.ywxh}`)
+										}}
+									])
 								}else if(this.ywData.hd.sjywmc.indexOf('房源委托')>=0){
 									this.$router.replace(`/fwwt_xq?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.ywxh}`)
 								}else if(this.ywData.hd.sjywmc.indexOf('房源发布')>=0){

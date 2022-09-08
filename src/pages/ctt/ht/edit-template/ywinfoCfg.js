@@ -1744,6 +1744,10 @@ let translateBaseData = (data,htlx) => {
 		        htcolResult.hjqk='2'
 		    }
 		}
+		if(htcolResult.fwlxsx!=""){
+			console.log('房屋交付履行手续',htcolResult.fwlxsx);
+			htcolResult.fwlxsx=htcolResult.fwlxsx.replace(/"/g, '').replace(/\[/g, '').replace(/\]/g, '')
+		}
 		if(htcolResult.sddyclfs=="需办理抵押权注销登记"){
 		    htcolResult.sddyclfs="（1）"
 		}else if(htcolResult.sddyclfs=="无需办理抵押权注销登记"){
