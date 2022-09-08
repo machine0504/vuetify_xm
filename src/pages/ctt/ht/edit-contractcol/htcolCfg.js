@@ -143,7 +143,7 @@ let htnr_cqclf= {
         hjwyje:{ycsjmc:'户籍违约金额',ycsjz:''},
         dj:{ycsjmc:'定金',ycsjz:''},
         /* djfksj:{ycsjmc:'定金付款时间',ycsjz:''}, */
-        fkfs:{ycsjmc:'付款方式',ycsjz:''},
+        fkfs:{ycsjmc:'付款方式',ycsjz:'一次性付款'},
 		ycxsjtj:{ycsjmc:'一次性付款时间或条件',ycsjz:''},
 		ycxfkyd:{ycsjmc:'一次性付款约定',ycsjz:''},
 		ycxfktjsz1:{ycsjmc:'一次性付款数值1',ycsjz:''},
