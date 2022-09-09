@@ -2270,6 +2270,10 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 				let wjmc;
 				let uploadState = false
 				let sfzlist=['身份证','居民身份证','转入方身份证','转出方身份证']
+				//宝鸡视频询问
+				let bjspxwupload=false
+				let spxwwjxh;
+				let spxwwjmc;
 				let grInfo;
 				if ( grData == void 0 ) {
 					grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
@@ -2288,11 +2292,23 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								}
 							} )
 						}
+					}else if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){
+						if(v.wjmc.indexOf('视频询问')!=-1){
+							bjspxwupload=true
+							spxwwjxh = v.wjxh;
+							spxwwjmc = v.wjmc;
+							if ( v.uploadList.length > 0 ) {
+								v.uploadList.forEach( m => {
+									if ( m.czztdm == grInfo.zjhm ) {
+										bjspxwupload = false
+									}
+								} )
+							}
+						}
 					}
 				} )
 				//为false则需要上传身份证
 				if ( uploadState ) {
-					//唤起ren
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
 							if ( hddy.sfsmrz == 1 ) {
@@ -2304,7 +2320,150 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 										opts = options;
 									}
 									bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-
+										if(bjspxwupload){
+											//宝鸡视频询问
+											Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(res2=>{
+												Vue.prototype.$signature( {
+													ywbh: ywbh,
+													hddy: hddy
+												} ).then( async base64 => {
+													await Vue.prototype.$loading.show( );
+													let arr = [ {
+														zjmc: '电子签名',
+														czzt: grInfo.grqch,
+														czztdm: grInfo.zjhm,
+														suffix: 'png',
+														imgdata: base64.split( ',' )[ 1 ]
+													} ]
+													if ( res1.cameraImage ) {
+														arr.unshift( {
+															zjmc: '现场照',
+															czzt: grInfo.grqch,
+															czztdm: grInfo.zjhm,
+															imgdata: res1.cameraImage
+														} )
+													}
+													await autoUpLoadFn( arr, ywbh ).then( res2 => {
+														resolve( res2 );
+													} )
+												} ).catch( err => {
+													Vue.prototype.$loading.hide( );
+													reject( err );
+												} );
+											})
+										}else{
+											Vue.prototype.$signature( {
+												ywbh: ywbh,
+												hddy: hddy
+											} ).then( async base64 => {
+												await Vue.prototype.$loading.show( );
+												let arr = [ {
+													zjmc: '电子签名',
+													czzt: grInfo.grqch,
+													czztdm: grInfo.zjhm,
+													suffix: 'png',
+													imgdata: base64.split( ',' )[ 1 ]
+												} ]
+												if ( res1.cameraImage ) {
+													arr.unshift( {
+														zjmc: '现场照',
+														czzt: grInfo.grqch,
+														czztdm: grInfo.zjhm,
+														imgdata: res1.cameraImage
+													} )
+												}
+												await autoUpLoadFn( arr, ywbh ).then( res2 => {
+													resolve( res2 );
+												} )
+											} ).catch( err => {
+												Vue.prototype.$loading.hide( );
+												reject( err );
+											} );
+										}
+									} )
+								} else {
+									Vue.prototype.$loading.hide( );
+									Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
+										text: '知道了',
+										onPress: ( ) => {
+											reject( );
+										}
+									} ] )
+								}
+							} else {
+								/*不人脸识别但是要签名*/
+								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
+									resolve( '1' )
+								}
+								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0 )) {
+									resolve( '1' )
+								}
+								else {
+									if(bjspxwupload){
+										//宝鸡视频询问
+										Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(res2=>{
+											Vue.prototype.$signature( {
+												ywbh: ywbh,
+												hddy: hddy
+											} ).then( async base64 => {
+												console.log( 3 )
+												await Vue.prototype.$loading.show( );
+												let arr = [ {
+													zjmc: '电子签名',
+													czzt: grInfo.grqch,
+													czztdm: grInfo.zjhm,
+													suffix: 'png',
+													imgdata: base64.split( ',' )[ 1 ]
+												} ]
+												await autoUpLoadFn( arr, ywbh ).then( res2 => {
+													resolve( res2 );
+												} )
+											} ).catch( err => {
+												Vue.prototype.$loading.hide( );
+												reject( err );
+											} );
+										})
+									}else{
+										Vue.prototype.$signature( {
+											ywbh: ywbh,
+											hddy: hddy
+										} ).then( async base64 => {
+											console.log( 3 )
+											await Vue.prototype.$loading.show( );
+											let arr = [ {
+												zjmc: '电子签名',
+												czzt: grInfo.grqch,
+												czztdm: grInfo.zjhm,
+												suffix: 'png',
+												imgdata: base64.split( ',' )[ 1 ]
+											} ]
+											await autoUpLoadFn( arr, ywbh ).then( res2 => {
+												resolve( res2 );
+											} )
+										} ).catch( err => {
+											Vue.prototype.$loading.hide( );
+											reject( err );
+										} );
+									}
+								}
+							}
+						}
+					} ).catch(err=>{
+						reject(err)
+					})
+				} else {
+					//添加一个重庆人脸识别判断
+					if ( hddy.sfsmrz == 1 ) {
+						if ( deviceType == 'Mobile' || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) { //重庆 PC端 人脸识别
+							let opts;
+							if ( options == void 0 ) {
+								opts = {};
+							} else {
+								opts = options;
+							}
+							bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
+								if(bjspxwupload){
+									Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(res2=>{
 										Vue.prototype.$signature( {
 											ywbh: ywbh,
 											hddy: hddy
@@ -2332,25 +2491,57 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 											Vue.prototype.$loading.hide( );
 											reject( err );
 										} );
-									} )
-								} else {
-									Vue.prototype.$loading.hide( );
-									Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
-										text: '知道了',
-										onPress: ( ) => {
-											reject( );
+									})
+								}else{
+									Vue.prototype.$signature( {
+										ywbh: ywbh,
+										hddy: hddy
+									} ).then( async base64 => {
+										await Vue.prototype.$loading.show( );
+										let arr = [ {
+											zjmc: '电子签名',
+											czzt: grInfo.grqch,
+											czztdm: grInfo.zjhm,
+											suffix: 'png',
+											imgdata: base64.split( ',' )[ 1 ]
+										} ]
+										if ( res1.cameraImage ) {
+											arr.unshift( {
+												zjmc: '现场照',
+												czzt: grInfo.grqch,
+												czztdm: grInfo.zjhm,
+												imgdata: res1.cameraImage
+											} )
 										}
-									} ] )
+										await autoUpLoadFn( arr, ywbh ).then( res2 => {
+											resolve( res2 );
+										} )
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
 								}
-							} else {
-								/*不人脸识别但是要签名*/
-								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
-									resolve( '1' )
+							} )
+						} else {
+							Vue.prototype.$loading.hide( );
+							Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
+								text: '知道了',
+								onPress: ( ) => {
+									reject( );
 								}
-								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0 )) {
-									resolve( '1' )
-								}
-								else {
+							} ] )
+						}
+					} else {
+						/*不人脸识别但是要签名*/
+						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
+							resolve( '1' )
+						} 
+						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0) ) {
+							resolve( '1' )
+						} 
+						else {
+							if(bjspxwupload){
+								Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(res2=>{
 									Vue.prototype.$signature( {
 										ywbh: ywbh,
 										hddy: hddy
@@ -2371,27 +2562,13 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 										Vue.prototype.$loading.hide( );
 										reject( err );
 									} );
-								}
-							}
-						}
-					} ).catch(err=>{
-						reject(err)
-					})
-				} else {
-					//添加一个重庆人脸识别判断
-					if ( hddy.sfsmrz == 1 ) {
-						if ( deviceType == 'Mobile' || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) { //重庆 PC端 人脸识别
-							let opts;
-							if ( options == void 0 ) {
-								opts = {};
-							} else {
-								opts = options;
-							}
-							bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
+								})
+							}else{
 								Vue.prototype.$signature( {
 									ywbh: ywbh,
 									hddy: hddy
 								} ).then( async base64 => {
+									console.log( 3 )
 									await Vue.prototype.$loading.show( );
 									let arr = [ {
 										zjmc: '电子签名',
@@ -2400,14 +2577,6 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 										suffix: 'png',
 										imgdata: base64.split( ',' )[ 1 ]
 									} ]
-									if ( res1.cameraImage ) {
-										arr.unshift( {
-											zjmc: '现场照',
-											czzt: grInfo.grqch,
-											czztdm: grInfo.zjhm,
-											imgdata: res1.cameraImage
-										} )
-									}
 									await autoUpLoadFn( arr, ywbh ).then( res2 => {
 										resolve( res2 );
 									} )
@@ -2415,45 +2584,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 									Vue.prototype.$loading.hide( );
 									reject( err );
 								} );
-							} )
-						} else {
-							Vue.prototype.$loading.hide( );
-							Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
-								text: '知道了',
-								onPress: ( ) => {
-									reject( );
-								}
-							} ] )
-						}
-					} else {
-						/*不人脸识别但是要签名*/
-						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
-							resolve( '1' )
-						} 
-						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0) ) {
-							resolve( '1' )
-						} 
-						else {
-							Vue.prototype.$signature( {
-								ywbh: ywbh,
-								hddy: hddy
-							} ).then( async base64 => {
-								console.log( 3 )
-								await Vue.prototype.$loading.show( );
-								let arr = [ {
-									zjmc: '电子签名',
-									czzt: grInfo.grqch,
-									czztdm: grInfo.zjhm,
-									suffix: 'png',
-									imgdata: base64.split( ',' )[ 1 ]
-								} ]
-								await autoUpLoadFn( arr, ywbh ).then( res2 => {
-									resolve( res2 );
-								} )
-							} ).catch( err => {
-								Vue.prototype.$loading.hide( );
-								reject( err );
-							} );
+							}
 						}
 					}
 				}

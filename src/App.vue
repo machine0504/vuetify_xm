@@ -403,7 +403,7 @@ export default {
       else {
         this.helpDoc = false
       }
-      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('宝鸡') != -1||((this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('宝鸡') != -1||this.dqCity.indexOf('体验') != -1||((this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
         this.class_bar = 'lianyungang'
         this.class_grqch = 'lianyungang_grqch'
       }
@@ -435,6 +435,9 @@ export default {
 
   },
   async mounted() {
+    // var devicewidth=document.documentElement.clientWidth
+    // var scale=devicewidth/1920
+    // document.body.style.zoom=scale
     if (localStorage.getItem('_fromLogin') == '/govlogin?suxiaodeng=1') {
       this.isShowSuxiaodeng = true
     }

@@ -10,8 +10,8 @@ export default{
             videoUploadInit.isShow=true
             videoUploadInit.ywbh=ywbh
             videoUploadInit.grInfo=grInfo
-            videoUploadInit.wjxh=zjxh
-            videoUploadInit.wjmc=zjmc
+            videoUploadInit.zjxh=zjxh
+            videoUploadInit.zjmc=zjmc
             return new Promise((resolve, reject)=>{
               window.addEventListener('video',function(e){
                 if(e.data.video){
