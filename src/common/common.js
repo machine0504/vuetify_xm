@@ -501,7 +501,6 @@ const housesGroupFn = ( data,hddy ) => {
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );
-	console.log(9512347,cMask)
 	for ( let k = 0; k < data.length; k++ ) {
 		let index_dy = dyMask.indexOf( data[ k ].dy );
 		let index_c = cMask.indexOf( data[ k ].zhzhc);
