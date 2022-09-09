@@ -16,7 +16,7 @@
                 </div>
             </v-row>
         </v-form>
-        <input ref="inputVideo" type="file" name="video" id="video-input" accept="video/*" capture="camera" @change="uploadMp4($event)" v-show="false" />
+        <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" title v-show="false" />
         <div style="display:flex;justify-content: center;align-items:center;width:100%;height:100%" v-if="!hasVideo">
             <div style="padding:16px;width:80%;min-height:60%;border:2px dashed #000;background:#fff;border-radius:10px;display:flex;flex-direction: column;justify-content: center;">
                 <div style="color:orange;font-size:22px;font-weight:500;text-align:center;">请点击开始,对准自己,拍摄视频并用普通话大声朗读以下内容:</div>
