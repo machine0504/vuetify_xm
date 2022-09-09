@@ -61,7 +61,7 @@ export default {
       this.listData = [];
       if (this.versionType.indexOf('盐城') != -1) {
         this.isShow = this.grInfo.dqdwlb.indexOf('法院') != -1 || this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1 || this.grInfo.dqdwlb.indexOf('教育') != -1
-      }else {
+      } else {
         this.isShow = this.grInfo.dqdwlb.indexOf('有房家庭') != -1 || this.grInfo.dqdwlb.indexOf('企业') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1
       }
       if (this.isShow) {
@@ -69,7 +69,7 @@ export default {
       } else {
         this.listTypeFn2();
       }
-      if(this.versionType.indexOf('盐城') != -1){
+      if (this.versionType.indexOf('盐城') != -1) {
         this.listTypeFnYC()
       }
       this.getList()

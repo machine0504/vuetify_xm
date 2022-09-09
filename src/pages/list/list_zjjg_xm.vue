@@ -96,7 +96,7 @@
 import notice from '@/components/notice/notice.vue';
 import { nameExit } from '@/pages/apply/name';
 export default {
-	name: 'list_zjjg_lpb',
+	name: 'list_zjjg_xm',
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
 	components: {notice},
 	data() {
@@ -259,7 +259,7 @@ export default {
 				await this.$loading.hide();
 			})	
 		},
-		//获取罗盘表
+		//获取楼盘表
 		async applyFn(item){
 			this.$bit.router.push('/list_zjjg_lpb', { ywxh: this.ywxh, xmData:item }, true);
 		}

@@ -14,16 +14,38 @@
       </v-col>
     </v-row>
     <v-row>
-      <v-col cols="12">
+      <v-col cols="12" style="position:relative">
         <div id="bmchart" class="mychart"></div>
+        <v-btn icon class="btn" v-if="isShowAllSjData" @click="showAllData('bm')">
+          <v-icon>mdi-eye</v-icon>查看所有数据
+        </v-btn>
       </v-col>
-      <v-col cols="12">
+      <v-col cols="12" style="position:relative">
         <div id="rychart" class="mychart"></div>
+        <v-btn icon class="btn" v-if="isShowAllRyData" @click="showAllData('ry')">
+          <v-icon>mdi-eye</v-icon>查看所有数据
+        </v-btn>
       </v-col>
-      <v-col cols="12">
+      <v-col cols="12" style="position:relative">
         <div id="datechart" class="mychart"></div>
+        <v-btn icon class="btn" v-if="isShowAllBmData" @click="showAllData('sj')">
+          <v-icon>mdi-eye</v-icon>查看所有数据
+        </v-btn>
       </v-col>
     </v-row>
+    <v-dialog v-model="dialog" max-width="90%" min-height="65%">
+      <v-card>
+        <v-container>
+          <p v-for="(item,index) in allData" :key="index">{{item.x}}：办件量：{{item.count?item.count:item.bjl}}&nbsp;&nbsp;退件量：{{item.tjl}}&nbsp;&nbsp;超期件数：{{item.cqjs? item.cqjs:0}}&nbsp;&nbsp;平均办件时间：{{item.pjsj}}</p>
+        </v-container>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red darken-1" text @click="()=>{dialog = false}" style="font-size: 20px">
+            关闭
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 
 </template>
@@ -36,6 +58,14 @@ export default {
       charts: '',
       startTime: '',
       endTime: '',
+      isShowAllSjData: false,
+      isShowAllBmData: false,
+      isShowAllRyData: false,
+      allData: '',
+      allSjData: '',
+      allBmData: '',
+      allRyData: '',
+      dialog: false
     }
   },
   watch: {
@@ -77,6 +107,10 @@ export default {
       this.drawBm()
       this.drawRy()
     },
+    showAllData(type) {
+      this.allData = type == 'bm' ? this.allBmData : type == 'sj' ? this.allSjData : this.allRyData
+      this.dialog = true
+    },
     drawDate() {
       var datechart = echarts.init(document.getElementById('datechart'))
       this.$http.post('/bms/bigData/queryJxCountByType', {
@@ -84,6 +118,13 @@ export default {
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
+        let arr = res
+        res = JSON.parse(JSON.stringify(arr)).slice(0, 10)
+        this.allSjData = JSON.parse(JSON.stringify(arr)).map(item=>{
+          item.x = item.wcsj
+          return item
+        })
+        this.isShowAllSjData = true
         datechart.setOption({
           title: {
             text: '绩效统计(时间)'
@@ -95,7 +136,7 @@ export default {
             data: ['平均办件时间', '退件量', '办件量', '超期件数']
           },
           xAxis: {
-            data: res.map(item => item.sj)
+            data: res.map(item => item.wcsj)
           },
           yAxis: [
             {
@@ -125,13 +166,13 @@ export default {
               yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },
-            {
-              name: '超期件数',
-              type: 'bar',
-              data: res.map(item => item.cqjs),
-              yAxisIndex: 0,
-              color: 'rgb(25,118,210)'
-            },
+            // {
+            //   name: '超期件数',
+            //   type: 'bar',
+            //   data: res.map(item => item.cqjs),
+            //   yAxisIndex: 0,
+            //   color: 'rgb(25,118,210)'
+            // },
             {
               name: '办件量',
               type: 'bar',
@@ -154,6 +195,13 @@ export default {
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
+        let arr = res
+        res = JSON.parse(JSON.stringify(arr)).slice(0, 10)
+        this.allBmData = JSON.parse(JSON.stringify(arr)).map(item=>{
+          item.x = item.wcrdwmc
+          return item
+        })
+        this.isShowAllBmData = true
         bmchart.setOption({
           title: {
             text: '绩效统计(部门)'
@@ -165,7 +213,10 @@ export default {
             data: ['平均办件时间', '退件量', '办件量', '超期件数']
           },
           xAxis: {
-            data: res.map(item => item.bm)
+            data: res.map(item => item.wcrdwmc),
+            axisLabel: {
+              rotate: -60
+            }
           },
           yAxis: [
             {
@@ -205,7 +256,7 @@ export default {
             {
               name: '办件量',
               type: 'bar',
-              data: res.map(item => item.bjl),
+              data: res.map(item => item.count),
               yAxisIndex: 0,
               color: '#299E58'
             },
@@ -224,6 +275,13 @@ export default {
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
+        let arr = res
+        res = JSON.parse(JSON.stringify(arr)).slice(0, 10)
+        this.allRyData = JSON.parse(JSON.stringify(arr)).map(item=>{
+          item.x = item.wcrmc
+          return item
+        })
+        this.isShowAllRyData = true
         rychart.setOption({
           title: {
             text: '绩效统计(人员)'
@@ -235,7 +293,7 @@ export default {
             data: ['平均办件时间', '退件量', '办件量', '超期件数']
           },
           xAxis: {
-            data: res.map(item => item.ry)
+            data: res.map(item => item.wcrmc)
           },
           yAxis: [
             {
@@ -275,7 +333,7 @@ export default {
             {
               name: '办件量',
               type: 'bar',
-              data: res.map(item => item.bjl),
+              data: res.map(item => item.count),
               yAxisIndex: 0,
               color: '#299E58'
             },
@@ -300,5 +358,10 @@ export default {
 .mychart {
   width: 100%;
   height: 400px;
+}
+.btn {
+  position: absolute;
+  right: 20%;
+  top: 0;
 }
 </style>

@@ -364,29 +364,31 @@ export default {
 					await this.getPageConfigFn(async () => {
 						if(this.paramData.ywbh){
 							this.ywbh = this.paramData.ywbh;
-							await this.getDetailDataFn(async () => {
-								await this.getRightHolderConfirmData(async ()=>{
-									//获取合同
-									await this.getHtFn(async () => {
-										await this.getZjlbFn(async () => {
-												//判断房屋是否存在
-												if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-													await this.$loading.hide();
-													await this.$confirm('无房屋信息!', [
-														{
-															text: '知道了',
-															onPress: () => {
-																this.$bit.router.back();
+							await this.getzjjgzzhData(this.ywbh,this.ywxh,false,async()=>{
+								await this.getDetailDataFn(async () => {
+									await this.getRightHolderConfirmData(async ()=>{
+										//获取合同
+										await this.getHtFn(async () => {
+											await this.getZjlbFn(async () => {
+													//判断房屋是否存在
+													if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+														await this.$loading.hide();
+														await this.$confirm('无房屋信息!', [
+															{
+																text: '知道了',
+																onPress: () => {
+																	this.$bit.router.back();
+																}
 															}
-														}
-													]);
-													return false;
-												}
-												this.btnTypeFn();
+														]);
+														return false;
+													}
+													this.btnTypeFn();
+											});
 										});
-									});
-								})
-							});
+									})
+								});
+							})
 						}else{
 							await this.getHouseDetail();
 						}	
@@ -525,34 +527,33 @@ export default {
 										this.$bit.session.setItem(`${this.paramId}`,JSON.stringify({...this.paramData,...{ywbh:this.ywbh}}))
 									}
 									if (index == this.paramData.houseArr.length - 1) {
-										await this.getDetailDataFn(async () => {
-											await this.getRightHolderConfirmData(async ()=>{
-												//获取合同
-												await this.getHtFn(async () => {
-													await this.getZjlbFn(async () => {
-															//判断房屋是否存在
-															if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-																await this.$loading.hide();
-																await this.$confirm('无房屋信息!', [
-																	{
-																		text: '知道了',
-																		onPress: () => {
-																			this.$bit.router.back();
+										await this.getzjjgzzhData(this.ywbh,this.ywxh,false,async()=>{
+											await this.getDetailDataFn(async () => {
+												await this.getRightHolderConfirmData(async ()=>{
+													//获取合同
+													await this.getHtFn(async () => {
+														await this.getZjlbFn(async () => {
+																//判断房屋是否存在
+																if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+																	await this.$loading.hide();
+																	await this.$confirm('无房屋信息!', [
+																		{
+																			text: '知道了',
+																			onPress: () => {
+																				this.$bit.router.back();
+																			}
 																		}
-																	}
-																]);
-																return false;
-															}
-															this.btnTypeFn();
+																	]);
+																	return false;
+																}
+																this.btnTypeFn();	
+														});
 													});
-												});
-											})
-										});
+												})
+											});
+										})
 									}
 								})
-								if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)){
-									this.getzjjgzzhData(this.ywbh,this.ywxh);
-								}
 							});
 						})
 						.catch(async err => {
@@ -562,37 +563,57 @@ export default {
 			}
 		},
 		//根据业务编号获取资金监管子账户
-		async getzjjgzzhData(ywParam,xhParam) {
-			console.log("抓取子账户信息ywbh",ywParam)
-			let getZzhData = {
-				"ywbh": ywParam,
-				"hjVersion":window.baseConfig.versionType
-				//"hjVersion":"盐城"
-			};
-			 this.$http.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData,{ bitload: false })
-				  .then((res) => {
-					  if(res.data.type==="success"){
-						 this.$loading.hide();
-						 console.log("抓取子账户成功结果：",res.data); 
-					  }else{
+		//目前只有开发企业发起的时候才判断
+		//期房买卖   期房买卖抵（买卖）
+		async getzjjgzzhData(ywbh,ywxh,handle,callback) {
+			if(handle == void 0){
+				handle = false;
+			}
+			if(ywbh && ywxh && (ywxh==15791 || ywxh==17554)){
+				let getZzhData = {
+					"ywbh": ywbh,
+					"hjVersion":window.baseConfig.versionType
+					//"hjVersion":"盐城"
+				};
+				await this.$http.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData,{ bitload: false,errorHandle: false }).then(async (res) => {
+					if(handle){
+						if(res.data.type==="success"){
+						 await this.$message.success('获取资金监管子账户成功!');
+						 if(callback){
+							callback(); 
+						 }
+						}else{
 						 this.$confirm(res.data.msg, [
-						  {
-						    text: "知道了",
-						    /* onPress: () => {
-						        this.$api.ywCancel({ ywbh: ywParam, ywmcxh: xhParam }).then(async res => {
-						      	   this.$loading.hide();
-								   console.log('删除业务成功');
-						      	   this.$router.go(-1);
-								});
-						    }, */
-						  },
+							{
+								text: "知道了",
+							},
 						 ]); 
-					  }
-					  
-				  })
-				  .catch((error) => {
-					  console.log(error);
-				  });
+						}
+						
+					}else{
+						if(callback){
+							callback(); 
+						}
+					}	
+				}).catch(async (error) => {
+					if(handle){
+						this.$confirm(error.msg, [
+							{
+								text: "知道了",
+							},
+						]); 
+					}else{
+						await this.$loading.show();
+						if(callback){
+							callback(); 
+						}
+					}
+				});
+			}else{
+				if(callback){
+					callback(); 
+				}
+			}
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
@@ -1875,6 +1896,43 @@ export default {
 					}
 				})
 			}
+			
+			//20220908 未获取到监管子账号的 显示“保存”“重新获取”只有开发企业
+			if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)&&this.modulesData.zjjg&&this.modulesData.zjjg.needXnzzh==1){
+				if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
+					this.btnType = {
+						tip: `请先获取监管子账号信息`,
+						btns:[
+							{
+								str: `保存`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.$loading.show();
+									await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+										await this.$loading.hide();
+										await this.$confirm('保存成功!',[{text:'知道了'}]);
+									}).catch(async err=>{
+										await this.$loading.hide();
+										await this.$confirm('保存失败!',[{text:'知道了'}])
+									})
+								}
+							},
+							{
+								str: `获取监管子账号信息`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.$loading.show();
+									await this.getzjjgzzhData(this.ywbh,this.ywxh,true,async()=>{
+										this.firstLoad = true;
+										await this.refreshFn();
+									})
+								}
+							}
+						]
+					}
+				}
+			}
+			
 			
 			this.isLoad = false;
 			//动态设置高度

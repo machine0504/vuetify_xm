@@ -122,28 +122,32 @@
 						<v-card outlined>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" >
-										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htjgRules(htnr.dj.ycsjz)" ></bit-input>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" >
+										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htjgRules(htnr.dj.ycsjz)" @change="dyChange"></bit-input>
 									</v-col>
 									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="定金付款日期" v-model="htnr.djfksj.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col> -->
-									<v-col class="pa-0 px-2" cols="12" sm="12">
+									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" >
+										<bit-input required uppercase auto-grow label="余款付款金额" v-model="htnr.ycxfkje.ycsjz" suffix="元" :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok" ></bit-input>
+									</v-col>
+									
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" >
 										<bit-input disabled v-if="clfthis&&clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0" required label="付款方式" v-model="htnr.fkfs.ycsjz"  :rules="formRules.NOEmpty" ></bit-input>
-										<bit-select v-else required label="付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty" @change="fkfsChange"></bit-select>
+										<bit-select v-else required label="余款付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty" @change="fkfsChange"></bit-select>
 									</v-col>
 									
 									<!-- 20220816新增 -->
-									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-									   <bit-select required label="一次性付款约定" v-model="htnr.ycxfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="ycxfkChange"></bit-select>
+									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" >
+									   <bit-select required label="余款付款约定" v-model="htnr.ycxfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="ycxfkChange"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ycxfkyd.ycsjz=='某年某月某日前'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='某年某月某日前'">
 									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.ycxfktjsz1.ycsjz" hint="一次性付款约定条件维护" clearable ></bit-date>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ycxfkyd.ycsjz=='本合同签订后几日内'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='本合同签订后几日内'">
 									   <bit-input required auto-grow label="本合同签订后几日内" v-model="htnr.ycxfktjsz2.ycsjz" hint="一次性付款约定条件维护" clearable></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ycxfkyd.ycsjz=='其他'">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='其他'">
 									   <bit-input required auto-grow label="其他" v-model="htnr.ycxfktjsz3.ycsjz" hint="一次性付款约定条件维护" clearable></bit-input>
 									</v-col>
 									<!-- <v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -159,9 +163,7 @@
 									
 									<!-- 新增 -->
 									
-									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="付款金额" v-model="htnr.ycxfkje.ycsjz" suffix="元" :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok"></bit-input>
-									</v-col>
+									
 									
 									<!-- <v-col v-if="htnr.fkfs.ycsjz=='分期付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date required auto-grow date :today="false" label="乙方付款时间" v-model="htnr.yffksj.ycsjz" hint="乙方付款时间"
@@ -602,10 +604,10 @@
 										<bit-input required auto-grow label="争议解决方式其它" v-model="htnr.zyjjfsqt.ycsjz" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
 									
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" style="display:none;">
 										<bit-input required auto-grow label="合同总页数" v-model="htnr.htzys.ycsjz" :rules="formRules.NOEmpty" hint="本合同连同附件共几页"></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 										<bit-input required auto-grow label="合同总份数" v-model="htnr.htzfs.ycsjz" :rules="formRules.NOEmpty" hint="本合同壹式几份"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -675,7 +677,7 @@
 				qszydjtj:['乙方贷款审批通过后几日内','甲方抵押登记注销后几日内','乙方贷款审批通过且甲方抵押登记注销后几日内','本合同签订后几日内','某年某月某日前','其他'],
 				fwjfydtj:['甲方收齐房款后几天内','甲乙双方办理权属转移登记手续后几天内','某年某月某日前','其他'],
 				hjqk:['该房屋未附着户籍','该房屋已附着户籍'],
-				fkfs: ['一次性付款', '分期付款', '贷款方式付款'],
+				fkfs: ['一次性付款', '贷款方式付款'],
 				dkfs: ['商业贷款', '公积金贷款', '公积金组合贷款'],
 				dkql:['乙方自行筹齐剩余房价款，以现金形式支付给甲方','乙方继续申请其他银行贷款，至贷款批准，其间产生的费用由乙方自行负担'],
 				fwjf1:'（一）甲方、乙方共同对该房屋附属设施设备、装饰装修、相关物品等（另附清单）具体情况进行验收；',
@@ -737,9 +739,10 @@
 			try{
 				if(this.clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0){
 					this.htnr.fkfs.ycsjz ='贷款方式付款'
-					this.fkfs = [ '贷款方式付款']
+					this.fkfs = ['贷款方式付款']
 				}else{
-					this.fkfs = [ '一次性付款', '分期付款']
+					this.htnr.fkfs.ycsjz ='一次性付款'
+					this.fkfs = ['一次性付款']
 				}
 			}catch(e){
 			}
@@ -765,6 +768,7 @@
 					this.htnr.dkje.ycsjz = this.htnr.cjjg.ycsjz-this.htnr.dj.ycsjz-this.htnr.sfkje.ycsjz;
 				}
 			}
+			
 			if(this.htnr.cjjg.ycsjz != ""){
 				this.htnr.ycxfkje.ycsjz = this.htnr.cjjg.ycsjz
 			}
@@ -825,6 +829,14 @@
 					this.clfthis.sfkje = this.htnr.sfkje.ycsjz
 				}catch(y){
 
+				}
+			},
+			dyChange(){
+				//20220908余款付款金额：余款付款金额=成交价-定金
+				if(this.htnr.fkfs.ycsjz == "一次性付款"){
+					if(this.htnr.cjjg.ycsjz != "" && this.htnr.dj.ycsjz != "" ){
+						this.htnr.ycxfkje.ycsjz = this.htnr.cjjg.ycsjz-this.htnr.dj.ycsjz;
+					}
 				}
 			},
 			getDyAndZlInfo() {

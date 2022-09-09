@@ -1902,6 +1902,9 @@ const shareCodeFn = ( config, path, param, isReplace ) => {
 	console.log( config )
 	console.log( 'aaaaa' )
 	isReplace = true;
+	if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+		isReplace = false
+	}
 	if ( path ) {
 		let shareConfig = config ? config : {};
 		let sessionId = 'shareConfig_' + uuid( );
@@ -3325,8 +3328,8 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 								val.htsxrq = returnTodayFn( ).dateStr;
 							} )
 						}
-						judgeJtfcmxInfoFn(ywbh, hddy,async ()=>{
-							await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
+						await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
+							judgeJtfcmxInfoFn(ywbh, hddy,async ()=>{
 								await jyBhYhk(modulesData,ywbh).then(async res=>{
 									/*电子云签*/
 									if ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) {
@@ -4377,7 +4380,7 @@ const returnAddressDataFn = ( area ) => {
 }
 //判断是否要走电子签名签章的流程
 const isScanBegin = ()=>{
-    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+    if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1){
 		return true
 	}else{
         return false

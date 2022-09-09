@@ -216,7 +216,7 @@ export default {
                                                 config22: this.ywbh,
                                                 config3: `请权利人使用APP应用扫描此二维码`
                                                 }   
-                                    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `dw=${this.grInfo.dwinfo.dwqch}&dlr=${this.grInfo.grqch}&ywxh=${80020}&ywbh=${this.ywbh}`,false)
+                                    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `ywxh=${80020}&ywbh=${this.ywbh}`,false)
                                     })
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')
