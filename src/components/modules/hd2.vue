@@ -77,7 +77,7 @@
                 <!-- 所有权 -->
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount<2">
-                    <template v-if="isStaff==='是'&&$bitconfig.showWY()">
+                    <template v-if="isStaff==='是'&&$bitconfig.showWY()&&versionType.indexOf('宝鸡')==-1">
                       <bit-input-2 :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="万元" :rules="canEdit()?nsdjRules():[]"></bit-input-2>
 										</template>
                     <template v-else>

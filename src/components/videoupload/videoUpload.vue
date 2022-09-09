@@ -1,21 +1,23 @@
 <template>
     <div class="mask" v-if="isShow">
-        <v-form>
-            <input ref="inputVideo" type="file" name="video" id="video-input" accept="video/*" capture="camera" @change="uploadMp4" v-show="false" />
-            <v-row align="center" style="">
-                <v-col cols="12" style="position: relative">
-                    <img src="../../assets/mp4.png" width="100" height="100" class="content" title="点击下载视频" />
+        <v-form style="margin-top:20%" v-if="hasVideo">
+            <v-row style="display:flex;justify-content: center;">
+                <div style="width:300px;height:300px;position: relative;display:flex;justify-content: center;align-items:center;background:#fff;border-radius:10px;flex-direction: column;">
+                    <img src="../../assets/视频下载.svg" width="200" height="200" class="content" title="点击下载视频" @click="download"/>
                     <img src="../../assets/delete.png" style="
                         cursor: pointer;
                         position: absolute;
                         top: 15px;
-                        left: 85px;
+                        left: calc(50% - 18px);
                         z-index: 2;
-                    " width="25" height="25"/>
-                </v-col>
+                    " width="36" height="36" @click="deleteImg($event)" />
+                    <button style="color: #fff;background: #4CAF50;border-radius: 6px;width: 80px;height:36px;margin-top:16px" @click="stopRecord">确定</button>
+                    <!-- <video-player :options="videoOptions"/> -->
+                </div>
             </v-row>
         </v-form>
-        <div style="display:flex;justify-content: center;align-items: center;width:100%;height:100%">
+        <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" title v-show="false" />
+        <div style="display:flex;justify-content: center;align-items:center;width:100%;height:100%" v-if="!hasVideo">
             <div style="padding:16px;width:80%;min-height:60%;border:2px dashed #000;background:#fff;border-radius:10px;display:flex;flex-direction: column;justify-content: center;">
                 <div style="color:orange;font-size:22px;font-weight:500;text-align:center;">请点击开始,对准自己,拍摄视频并用普通话大声朗读以下内容:</div>
                 <div style="text-align:center;font-size:18px;color:#000;font-weight:500;margin-top:16px">本人XX,身份证号码xxxxxxxxxxxxxxxxxx,承诺自愿申请不动产登记,申请资料真实有效</div>
@@ -28,7 +30,9 @@
     </div>
 </template>
 <script>
+/*eslint-disable*/
 import axios from "axios";
+import VideoPlayer from './components/videoplayer.vue'
 export default {
     data(){
         return{
@@ -37,8 +41,30 @@ export default {
             grInfo:null,
             zjxh:'',
             zjmc:'',
+            videolist:null,
+            hasVideo:false,
             submitBtn:false,
+            videoOptions: {
+                width:300,
+                height:300,
+                language: 'zh-CN', // 设置语言
+                muted: false, // 是否静音
+                inactivityTimeout: false,
+                autoplay: true,
+                controls: true,
+                playbackRates: [0.5, 1, 1.5, 2, 2.5],//倍速
+                sources: [
+                    {
+                        src:"//vjs.zencdn.net/v/oceans.mp4",
+                        type: "video/mp4",
+                        poster: '//vjs.zencdn.net/v/oceans.png'
+                    }
+                ]
+            }
         }
+    },
+    components: {
+        VideoPlayer
     },
     created(){
 
@@ -54,37 +80,44 @@ export default {
             // 触发自定义事件
             window.dispatchEvent(event);
         },
-        uploadMp4() {
-            let file = document.getElementById('video-input').files[0];
+        uploadMp4(e) {
+            let file = e.target.files[0];
             let reader = new FileReader();
             reader.readAsDataURL(file);
-            const that = this;
+            const that = this
             reader.onload = async function () {
                 that.valueUrl = this.result;
                 await that.$http
                 .post("/file/upload", {
-                    zjxh: that.wjxh,
+                    zjxh: that.zjxh,
                     ywbh: that.ywbh,
-                    zjmc: that.wjmc,
+                    zjmc: that.zjmc,
                     imgdata: that.valueUrl.split(",")[1],
+                    czzt:that.grInfo.grqch,
+                    czztdm:that.grInfo.zjhm,
                     suffix: "mp4",
                     sjly: "现场拍摄",
                 })
                 .then((res) => {
+                    that.videolist=res
+                    if(that.videolist){
+                        that.hasVideo=true
+                        that.submitBtn=true
+                    }
                     that.$refs.inputVideo.value = "";
                 });
             };
         },
-        download(item, index) {
-            let suffix = item.zjlj.substring(item.zjlj.length - 7, item.zjlj.length).split('.')[1]
-            let url = window.baseConfig.baseUrl + `/file/download?id=${item.wjxh}`
+        download() {
+            let suffix = this.videolist.zjlj.substring(this.videolist.zjlj.length - 7, this.videolist.zjlj.length).split('.')[1]
+            let url = window.baseConfig.baseUrl + `/file/download?id=${this.videolist.wjxh}`
             this.$loading.show()
             axios.get(url, {
                 responseType: 'arraybuffer'
             }).then(res => {
                 this.$loading.hide()
                 let blob = new Blob([res.data], { type: `application/${suffix};charset=UTF-8` })
-                let fileNamet = item.wjmc + (index + 1) + `.${suffix}`
+                let fileNamet = this.videolist.wjmc + `.${suffix}`
                 var link = document.createElement('a');
                 link.href = window.URL.createObjectURL(blob);
                 link.download = fileNamet;
@@ -93,14 +126,13 @@ export default {
             })
         },
         //删除视频
-        deleteImg(e, item) {
+        deleteImg(e) {
             //阻止冒泡
             e.stopPropagation();
-            this.$http.get(`/file/delete?id=${item}`).then((res) => {
-                this.uoloadList.splice(
-                this.uoloadList.findIndex((val) => val.wjxh && val.wjxh === item),
-                1
-                );
+            this.$http.get(`/file/delete?id=${this.videolist.wjxh}`).then((res) => {
+                this.hasVideo=false
+                this.submitBtn=false
+                this.videolist=null
             });
         },
         //开始录制

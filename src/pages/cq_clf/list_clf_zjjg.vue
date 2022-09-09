@@ -742,8 +742,8 @@
             //创建资金监管业务
             async createzjjg(){
                 if(this.$refs.form_zjjg.validate()){
-                     
                     this.$loading.show()
+                    this.datainfo.hd.clfzjjgddfq = true
                     this.$http.post('/v2/business/create/sub',this.datainfo).then(res=>{
                         this.$loading.show()
                         this.$bit.router.push('/detail_clf_zijin',{ywbh:res,ywxh:'18655'});

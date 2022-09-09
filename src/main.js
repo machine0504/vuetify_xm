@@ -13,6 +13,11 @@ Vue.use(VueLazyload, {
 })
 import element from './element/index'
 Vue.use(element)
+//视频播放器
+import Video from 'video.js'
+import 'video.js/dist/video-js.css'
+Vue.prototype.$video = Video
+
 //注册全局组件
 import plugins from './components/index'
 Vue.use(plugins);

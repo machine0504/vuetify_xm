@@ -143,24 +143,11 @@ export default {
           this.$api.submitData({ hdxh: 82002, ywbh: item.ywbh, yijian: "同意" }).then(res => {
             this.$message.success('提交成功')
             this.$loading.hide()
-            if (this.versionType.indexOf('延安') != -1) {
-              // this.sign(item.ywbh)
-              this.getList()
-            } else {
-              this.getList()
-            }
+            this.getList()
           })
         }
       }
       ]);
-    },
-    //签章
-    async sign(ywbh) {
-      await this.$http.post(`/jgdzqz/yaXzDzqz`, {
-        ywbh: ywbh
-      }).then(async res => {
-        this.getList()
-      })
     },
   }
 };
