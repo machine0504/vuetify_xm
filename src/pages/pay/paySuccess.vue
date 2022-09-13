@@ -3,7 +3,7 @@
         <div class='pay-success-top'>
             <div class='pay-success-top-radiu'></div>
         </div>
-        <div @click='newsse' class='pay-success-title'>
+        <div  class='pay-success-title'>
             <span>支付完成</span>
         </div>
         <div class='pay-success-content'>
@@ -21,12 +21,12 @@
                     <div class='pay-success-content-card'>
                         <div class='pay-success-card-box'>
                             <div class='pay-success-card-title'>订单详情</div>
-                            <div class='pay-success-card-text  text-first'>订单号:<span style="margin-left:10px">141592653211</span></div>
-                            <div class='pay-success-card-text'><span>收款人:</span><span style="margin-left:10px"></span></div>
-                            <div class='pay-success-card-text'><span>收款账号:</span><span style="margin-left:10px">8582641236555</span></div>
-                            <div class='pay-success-card-text'><span>本次支付金额:</span ><span style="margin-left:10px"></span></div>
-                            <div class='pay-success-card-text'><span>支付方式:</span><span style="margin-left:10px"></span></div>
-                            <div class='pay-success-card-text'><span>支付时间:</span><span style="margin-left:10px"></span></div>
+                            <div class='pay-success-card-text  text-first'>订单号:<span style="margin-left:10px">{{this.queryInfo.lzh}}</span></div>
+                            <div class='pay-success-card-text'><span>收款人:</span><span style="margin-left:10px">{{this.queryInfo.dwqc}}</span></div>
+                            <div class='pay-success-card-text'><span>收款账号:</span><span style="margin-left:10px">{{this.queryInfo.xdzh}}</span></div>
+                            <div class='pay-success-card-text'><span>本次支付金额:</span ><span style="margin-left:10px">{{this.queryInfo.xzhbqfs}}</span></div>
+                            <div class='pay-success-card-text'><span>支付方式:</span><span style="margin-left:10px">{{this.queryInfo.fkjd}}</span></div>
+                            <div class='pay-success-card-text'><span>支付时间:</span><span style="margin-left:10px">{{this.queryInfo.yjnr}}</span></div>
                         </div>
                     </div>
                 </div>
@@ -43,30 +43,17 @@
         name:'paysuccess',
         data(){
             return {
-                sse:null,
+                queryInfo:{}
             }
         },
+        mounted(){
+            this.$http.post('/pay/queryPOSddzfqk',{zfddH:this.$route.query.zfddH}).then(res=>{
+                this.queryInfo = res
+            })
+        },
         methods:{
-            newsse(){
-                let that = this
-                let urltext = window.baseConfig.baseUrl
-                let url  =  urltext.split('/ii-ui')[0] + `/message-push/message/sse/connect/${2022090200100}`
-                this.sse = new EventSource(url)
-                this.sse.onopen = function (event) { // 与服务器连接成功回调
-
-                }
-                this.sse.onerror = function (error) { // 监听错误
-                    
-                }
-                this.sse.onmessage  = function (e) { // 监听消息
-                console.log(e)
-                    if(e.type=='yczfts'){
-                       alert('1111')
-                    }
-                }
-            },
             back(){
-                
+                this.$router.back()
             },
         }
     }

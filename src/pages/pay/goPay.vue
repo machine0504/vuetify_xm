@@ -978,8 +978,8 @@ export default {
               }
             ]);
           } else {
-            this.newSse()
             let zfddh = res.zfddh;
+            this.newSse(zfddh)
             this.posCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${zfddh}`;
             this.posShow = false;
             this.posCodeShow = true;
@@ -1052,7 +1052,8 @@ export default {
       }
     },
     //开启一个双向推送信息方法
-    newSse(){
+    newSse(zfddh){
+      let ddh = zfddh
       try{
         let that = this
         if(this.isyancheng){
@@ -1083,7 +1084,7 @@ export default {
               }
               if(info&&info.status=='1'){
                 this.sse.close()
-                that.$router.replace('/paySuccess?ywbh='+that.ywbh)
+                that.$router.replace('/paySuccess?ddh='+ddh)
               }
             }
           }
