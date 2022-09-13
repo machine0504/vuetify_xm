@@ -53,7 +53,7 @@
               </v-row>
             </v-card-text>
           </v-card>
-           <div  v-if="ywxh == 15761 && ywdy.hddy.sjywmc.indexOf('注销') < 0&&false" class='info-box-item'>
+           <div  v-if="ywxh == 15761 && ywdy.hddy.sjywmc.indexOf('注销') < 0" class='info-box-item'>
                 <div class='info-title'><span></span>测绘数据重传</div>
                 <div class='info-file'>
                      <div class='input' >
@@ -438,7 +438,7 @@ export default {
     },
     //清用户确认是否上传
     uploadNew(){
-      this.$confirm('上传新的测绘成果数据将覆盖掉已经上传的数据,清确认是否覆盖!', [
+      this.$confirm('上传新的测绘成果数据将覆盖掉已经上传的数据,请确认是否覆盖!', [
         {text: '取消',onPress: () => {}},
         {
           text: '确定',

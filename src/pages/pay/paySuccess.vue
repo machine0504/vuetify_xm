@@ -47,7 +47,7 @@
             }
         },
         mounted(){
-            this.$http.post('/pay/queryPOSddzfqk',{zfddH:this.$route.query.zfddH}).then(res=>{
+            this.$http.post('/pay/queryPOSddzfqk',{zfddh:this.$route.query.zfddH}).then(res=>{
                 this.queryInfo = res
             })
         },

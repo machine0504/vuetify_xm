@@ -1084,7 +1084,7 @@ export default {
               }
               if(info&&info.status=='1'){
                 this.sse.close()
-                that.$router.replace('/paySuccess?ddh='+ddh)
+                that.$router.replace('/paySuccess?zfddH='+ddh)
               }
             }
           }
