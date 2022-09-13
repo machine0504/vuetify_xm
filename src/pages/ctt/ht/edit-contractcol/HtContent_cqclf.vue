@@ -33,16 +33,16 @@
 									  <bit-select required label="抵押情况" v-model="htnr.dyqk.ycsjz" :items="dyqk" :rules="formRules.NOEmpty" @change="dyqkchange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
-									   <bit-input required auto-grow label="抵押权人" v-model="htnr.dyqr.ycsjz"></bit-input>
+									   <bit-input required auto-grow label="抵押权人" v-model="htnr.dyqr.ycsjz" :rules="htnr.dyqk.ycsjz == '该房屋已设定抵押权' ? formRules.NOEmpty : formRules.ok"></bit-input>
 									</v-col>
 									
 									
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dyqk.ycsjz=='该房屋已设定抵押权'">
-									  <bit-select required label="已设定的抵押处理方式" v-model="htnr.sddyclfs.ycsjz" :items="sddyclfs" :rules="formRules.NOEmpty" @change="sddyclfschange"></bit-select>
+									  <bit-select required label="已设定的抵押处理方式" v-model="htnr.sddyclfs.ycsjz" :items="sddyclfs" :rules="htnr.dyqk.ycsjz == '该房屋已设定抵押权' ? formRules.NOEmpty : formRules.ok"   @change="sddyclfschange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sddyclfs.ycsjz=='需办理抵押权注销登记'">
-									   <bit-select required label="抵押登记注销约定" v-model="htnr.dydjzxyd.ycsjz" :items="dydjzxyd" :rules="formRules.NOEmpty" @change="dydjzxydchange"></bit-select>
+									   <bit-select required label="抵押登记注销约定" v-model="htnr.dydjzxyd.ycsjz" :items="dydjzxyd"  :rules="htnr.sddyclfs.ycsjz == '需办理抵押权注销登记' ? formRules.NOEmpty : formRules.ok"  @change="dydjzxydchange"></bit-select>
 									</v-col>
 									
 									<!--20220805新增抵押权注销登记 -->
@@ -129,7 +129,7 @@
 										<bit-date required auto-grow date :today="false" label="定金付款日期" v-model="htnr.djfksj.ycsjz" :rules="formRules.NOEmpty"></bit-date>
 									</v-col> -->
 									<v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" >
-										<bit-input required uppercase auto-grow label="余款付款金额" v-model="htnr.ycxfkje.ycsjz" suffix="元" :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok" ></bit-input>
+										<bit-input required uppercase auto-grow label="余款付款金额" v-model="htnr.ycxfkje.ycsjz" suffix="元" :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok" disabled></bit-input>
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" >
@@ -272,7 +272,7 @@
 									
 									 
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input @input="watchsfk" required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'"
+										<bit-input @input="watchsfk" required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" @change="dkjeChange"
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.sfkje.ycsjz) : formRules.ok"></bit-input>
 									</v-col>
 									
@@ -281,18 +281,20 @@
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.moneyRules : formRules.ok" ></bit-input>
 									</v-col>
 									 -->
+									 
+									<!-- 20220816新增 -->
+									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款' || htnr.dkfs.ycsjz=='公积金贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required uppercase auto-grow label="公积金贷款金额" v-model="htnr.gjjdkje.ycsjz" :rules="htjgRules(htnr.gjjdkje.ycsjz)" suffix="元" @change="dkjeChange"></bit-input>
+									</v-col>
+									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款' || htnr.dkfs.ycsjz=='商业贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required uppercase auto-grow label="商业贷款金额" v-model="htnr.sydkje.ycsjz" :rules="htjgRules(htnr.sydkje.ycsjz)" suffix="元" @change="dkjeChange"></bit-input>
+									</v-col>
+									
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="余款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'"
+										<bit-input required uppercase auto-grow label="余款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  disabled
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.dkje.ycsjz)  : formRules.ok"></bit-input>
 									</v-col>
 									
-									<!-- 20220816新增 -->
-									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款' || htnr.dkfs.ycsjz=='公积金贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="公积金贷款金额" v-model="htnr.gjjdkje.ycsjz" :rules="htjgRules(htnr.gjjdkje.ycsjz)" suffix="元"></bit-input>
-									</v-col>
-									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款' || htnr.dkfs.ycsjz=='商业贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="商业贷款金额" v-model="htnr.sydkje.ycsjz" :rules="htjgRules(htnr.sydkje.ycsjz)" suffix="元"></bit-input>
-									</v-col>
 									
 									<!-- 20220816新增余款付款约定 -->
 									<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -499,8 +501,10 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12">
 										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(一)甲方逾期交房的违约责任</div>
-										<div>甲方未按本合同约定将该房屋交付乙方的，按下列第<input type="number"  v-model="htnr.jfwyzr.ycsjz" oninput = "if(value.length > 1)value=value.slice(0,1)"  onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
+										<div>甲方未按本合同约定将该房屋交付乙方的，按下列第几种方式处理：</div>
+										<!-- <input type="number"  v-model="htnr.jfwyzr.ycsjz" oninput = "if(value.length > 1)value=value.slice(0,1)"  onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div> -->
+										<bit-select class="selecItem"  v-model="htnr.jfwyzr.ycsjz" :items="yjnrList" :rules="formRules.NOEmpty"  @change="jfwyzrdezchange" hint="违约责任处理方式一"> </bit-select>
 										<div>1、按逾期时间，分别处理【（1）和（2）不作累加】</div>
 										<div>(1)逾期在<input type="number" v-model="htnr.jfwyrq.ycsjz"/>日之内，自交付期限届满次日起至实际交付之日止，甲方按日计算向乙方支付已付房价款万分之<input type="number" v-model="htnr.jfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
 										<div>(2)逾期超过上款约定时间的，乙方有权解除合同。乙方解除合同的，甲方应自解除合同通知送达之日起<input type="text" v-model="htnr.jftfrq.ycsjz" />日内退还已付房价款，并按已付房价款金额的<input type="number" v-model="htnr.jftfwyj.ycsjz" />%向乙方支付违约金。
@@ -512,8 +516,10 @@
 									<!-- 20220816相应位置自动填入，更改一处时对应的位置自动更改 -->
 									<v-col class="pa-0 px-2" cols="12">
 										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(二)乙方逾期付款的违约责任</div>
-										<div>乙方未按付款约定时间付款的，按照下列第<input type="number"  v-model="htnr.jfwyzr.ycsjz" oninput = "if(value.length > 1)value=value.slice(0,1)"  onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
+										<div>乙方未按付款约定时间付款的，按照下列第几种方式处理：</div>
+										<!-- <input type="number"  v-model="htnr.jfwyzr.ycsjz" oninput = "if(value.length > 1)value=value.slice(0,1)"  onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div> -->
+										<bit-select class="selecItem"  v-model="htnr.jfwyzr.ycsjz" :items="yjnrList" :rules="formRules.NOEmpty"  @change="jfwyzrdezchange" hint="违约责任处理方式二"> </bit-select>
 										<div>1、按逾期时间，分别处理【（1）和（2）不作累加】</div>
 										<div>(1)逾期在<input type="number" v-model="htnr.jfwyrq.ycsjz" />日之内，自约定应付房价款期限届满次日起至实际支付之日止，乙方按日向甲方支付未付部分房价款万分之<input type="number" v-model="htnr.jfwyjbl.ycsjz" />的违约金，合同继续履行；</div>
 										<div>(2)逾期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="number" v-model="htnr.jftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="number" v-model="htnr.jftfwyj.ycsjz" />%向甲方支付违约金，甲方退还乙方全部已付房价款。
@@ -521,30 +527,15 @@
 										<!-- <div>2、乙方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.yfwyzrdez.ycsjz"/></div> -->
 										<div>2、其它<input class="smallInput" type="text" v-model="htnr.jfwyzrdez.ycsjz"/></div>
 									</v-col> 
-									
-									<!-- <v-col class="pa-0 px-2" cols="12">
-										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(二)乙方逾期付款的违约责任</div>
-										<div>乙方未按付款约定时间付款的，按照下列第<input type="text"  v-model="htnr.yfwyzr.ycsjz" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
-										<div>1、按逾期时间，分别处理【（1）和（2）不作累加】</div>
-										<div>(1)逾期在<input type="text" v-model="htnr.yfwyrq.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>日之内，自约定应付房价款期限届满次日起至实际支付之日止，乙方按日向甲方支付未付部分房价款万分之<input type="text" v-model="htnr.yfwyjbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金，合同继续履行；</div>
-										<div>(2)逾期超过上款约定时间的，甲方有权解除合同。甲方解除合同的，乙方应自解除合同通知送达之日起<input type="text" v-model="htnr.yftfrq.ycsjz" />日内按累计逾期未付部分房价款金额的<input type="text" v-model="htnr.yftfwyj.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>%向甲方支付违约金，甲方退还乙方全部已付房价款。
-										甲方不解除合同的，合同继续履行，自本合同约定的未付房价款期限次日起至实际支付未付部分房价款之日止，乙方按日向甲方支付逾期未付房价款万分之<input type="text" v-model="htnr.yftfwyjbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金。</div>
-										<div>2、乙方逾期其他约定事项<input class="smallInput" type="text" v-model="htnr.yfwyzrdez.ycsjz"/></div>
-									</v-col> -->
-									
+								
 									<!-- 20220816（三）中的6、7、8填了之后，对应的6、7、8自动填入，更改一处时对应位置自动更改。 -->
 									<v-col class="pa-0 px-2" cols="12">
 										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(三)未按约定办理房屋权属转移登记的违约责任</div>
-										<div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="number"  v-model="htnr.zydjwyqk.ycsjz" @change="zydjwychange" oninput = "if(value.length > 1)value=value.slice(0,1)" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
-										<!-- <div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第
-										<v-select v-model="htnr.zydjwyqk.ycsjz" :options="yjnrList"  @change="selectChange"></v-select>种方式处理：</div>
-										<bit-select class="selecItem" required v-model="htnr.zydjwyqk.ycsjz" :items="yjnrList" :rules="formRules.NOEmpty"  @change="selectChange"></bit-select>种方式处理：</div> -->
+										<!-- <div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="number"  v-model="htnr.zydjwyqk.ycsjz" @change="zydjwychange" oninput = "if(value.length > 1)value=value.slice(0,1)" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div> -->
+										<div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第几种方式处理：</div>
+										<!-- <v-select v-model="htnr.zydjwyqk.ycsjz" :options="yjnrList"  @change="selectChange"></v-select>种方式处理：</div> -->
+										<bit-select class="selecItem"  v-model="htnr.zydjwyqk.ycsjz" :items="yjnrList" :rules="formRules.NOEmpty"  @change="zydjwychange" hint="违约责任处理方式三"> </bit-select>
 										<div>1、因甲方责任导致的，乙方有权解除合同；乙方解除合同的，甲方应当自解除合同书面通知送达之日起
 										<input type="number" v-model="htnr.jftftzsrq.ycsjz" />日内退还乙方全部已付房价款，并向乙方支付已付房价款
 										<input type="number" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；乙方不解除合同的，自本合同第七条约定的期限届满
@@ -556,22 +547,7 @@
 										<div>2、其它:<input class="smallInput" type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
 									</v-col>
 									
-									<!-- <v-col class="pa-0 px-2" cols="12">
-										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(三)未按约定办理房屋权属转移登记的违约责任</div>
-										<div>甲乙双方未能在上述约定期限内向房屋所在地不动产登记机构申请办理房屋权属转移登记手续的，双方同意按下列第<input type="text"  v-model="htnr.zydjwyqk.ycsjz" @change="zydjwychange" maxlength="1" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}">种方式处理：</div>
-										<div>1、因甲方责任导致的，乙方有权解除合同；乙方解除合同的，甲方应当自解除合同书面通知送达之日起<input type="text" v-model="htnr.jftftzsrq.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>日内退还乙方全部已付房价款，并向乙方支付已付房价款<input type="text" v-model="htnr.jfzffkwyj.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>%的违约金；乙方不解除合同的，自本合同第七条约定的期限届满
-										次日起至实际办理申请日止，甲方按日向乙方支付已付房价款万分之<input type="text" v-model="htnr.jfzffkbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起<input type="text" v-model="htnr.yftftzsrq.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>日内退还乙方全部已付房价款，
-										乙方应当向甲方支付已付房价款<input type="text" v-model="htnr.yfzffkwyj.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之<input type="text" v-model="htnr.yfzffkbl.ycsjz" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-										 onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-2]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"/>的违约金。</div>
-										<div>2、其它约定:<input class="smallInput" type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
-									</v-col> -->
-									
+								
 									<!-- <v-col class="pa-0 px-2" cols="12">
 										<div style="font-size:16px;color:#F0AD4E;font-weight:bold;margin:8px 0">(四)其他违约责任</div>
 										<div><input class="smallInput"  type="text" v-model="htnr.xgwyzrs.ycsjz"/></div>
@@ -763,11 +739,11 @@
 				}
 			} 
 			//余款自动计算：余款=成交价-定金-首付款
-			if(this.htnr.fkfs.ycsjz == "贷款方式付款"){
+			/* if(this.htnr.fkfs.ycsjz == "贷款方式付款"){
 				if(this.htnr.cjjg.ycsjz != "" && this.htnr.dj.ycsjz != "" && this.htnr.sfkje.ycsjz != ""){
 					this.htnr.dkje.ycsjz = this.htnr.cjjg.ycsjz-this.htnr.dj.ycsjz-this.htnr.sfkje.ycsjz;
 				}
-			}
+			} */
 			
 			if(this.htnr.cjjg.ycsjz != ""){
 				this.htnr.ycxfkje.ycsjz = this.htnr.cjjg.ycsjz
@@ -836,6 +812,21 @@
 				if(this.htnr.fkfs.ycsjz == "一次性付款"){
 					if(this.htnr.cjjg.ycsjz != "" && this.htnr.dj.ycsjz != "" ){
 						this.htnr.ycxfkje.ycsjz = this.htnr.cjjg.ycsjz-this.htnr.dj.ycsjz;
+					}
+				}
+			},
+			dkjeChange(){
+				if(this.htnr.fkfs.ycsjz == "贷款方式付款"){
+					if(this.htnr.dkfs.ycsjz=='商业贷款'){
+						if(this.htnr.cjjg.ycsjz != "" && this.htnr.dj.ycsjz != "" && this.htnr.sfkje.ycsjz != "" && this.htnr.sydkje.ycsjz != ""){
+							this.htnr.dkje.ycsjz = this.htnr.cjjg.ycsjz-this.htnr.dj.ycsjz-this.htnr.sfkje.ycsjz-this.htnr.sydkje.ycsjz;
+						}
+					}else if(this.htnr.dkfs.ycsjz=='公积金贷款'){
+						if(this.htnr.cjjg.ycsjz != "" && this.htnr.dj.ycsjz != "" && this.htnr.sfkje.ycsjz != "" && this.htnr.gjjdkje.ycsjz != ""){
+							this.htnr.dkje.ycsjz = this.htnr.cjjg.ycsjz-this.htnr.dj.ycsjz-this.htnr.sfkje.ycsjz-this.htnr.gjjdkje.ycsjz;
+						}
+					}else if(this.htnr.dkfs.ycsjz=='公积金组合贷款'){
+						this.htnr.dkje.ycsjz = this.htnr.cjjg.ycsjz-this.htnr.dj.ycsjz-this.htnr.sfkje.ycsjz-this.htnr.gjjdkje.ycsjz-this.htnr.sydkje.ycsjz;
 					}
 				}
 			},
@@ -1216,11 +1207,13 @@
 				}
 			},
 			dkfschange(){
-				if(this.htnr.dkfs.ycsjz != ""){  
+				if(this.htnr.dkfs.ycsjz != ""){
 					if(this.htnr.dkfs.ycsjz=='商业贷款'){
 						this.htnr.qtdkfs.ycsjz=''
+						this.htnr.gjjdkje.ycsjz=''
 					}else if(this.htnr.dkfs.ycsjz=='公积金贷款'){
 						this.htnr.qtdkfs.ycsjz=''
+						this.htnr.sydkje.ycsjz=''
 					}
 				}
 			},
@@ -1281,6 +1274,19 @@
 						this.htnr.yftftzsrq.ycsjz=''
 						this.htnr.yfzffkwyj.ycsjz=''
 						this.htnr.yfzffkbl.ycsjz=''
+					}
+				}
+			},
+			jfwyzrdezchange(){
+				if(this.htnr.jfwyzr.ycsjz != ""){
+					if(this.htnr.jfwyzr.ycsjz==1){
+						this.htnr.jfwyzrdez.ycsjz=''
+					}else if(this.htnr.jfwyzr.ycsjz==2){
+						this.htnr.jfwyrq.ycsjz=''
+						this.htnr.jfwyjbl.ycsjz=''
+						this.htnr.jftfrq.ycsjz=''
+						this.htnr.jftfwyj.ycsjz=''
+						this.htnr.jftfwyjbl.ycsjz=''
 					}
 				}
 			},
