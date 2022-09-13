@@ -211,7 +211,7 @@
       </template>
       <!-- 土地出让金 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
-        <template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
+        <template v-if="ywdy.hddy.sjywmc.indexOf('注销') == -1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
           <template>
             <v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
               <span>土地出让金</span>
@@ -746,6 +746,7 @@ export default {
 							let dwqch = (this.modulesData.yd_gr.filter(val=>{return val.qllb==='所有权'}))[0].grqch;
 							let zjhm = (this.modulesData.yd_gr.filter(val=>{return val.qllb==='所有权'}))[0].zjhm;
 							await this.$api.getDwInfo({ dwqch: dwqch, zjhm: zjhm }, { errorHandle: false }).then(res=>{
+								if (!res.fddbr) { res.fddbr = {} }
 								this.modulesData.zjr.push({
 									dwlb: res.dwlb,
 									dwqch: res.dwqch,
