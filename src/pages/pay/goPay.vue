@@ -1062,17 +1062,29 @@ export default {
           }
           // 监听错误
           this.sse = new EventSource(url)
-          this.sse.onopen = function (event) {
-             // 与服务器连接成功回调
-            console.log(event)
-          }
-          this.sse.onerror = function (error) {
-            console.log(error)
-           }
+          // this.sse.onopen = function (event) {
+          //    // 与服务器连接成功回调
+          //   console.log(event)
+          // }
+          // this.sse.onerror = function (error) {
+          //   console.log(error)
+          //  }
           this.sse.onmessage  = function (e) { // 监听消息
-            console.log(e)
-            if(e.type=='yczfts'){
+            if(e.data&&e.data!=''){
+              let info = null
+              try{
+                info = JSON.parse(e.data)
+              }catch(e){
+                info = null
+              }
+              if(that.posCodeShow == false){
                 this.sse.close()
+                return false
+              }
+              if(info&&info.status=='1'){
+                this.sse.close()
+                that.$router.replace('/paySuccess?ywbh='+that.ywbh)
+              }
             }
           }
 			  }
