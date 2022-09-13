@@ -1058,11 +1058,12 @@ export default {
         if(this.isyancheng){
           let url = `https://yancheng.bit-service.com:30004/message-push/message/sse/connect/${this.$route.query.ywbh}`
           if(window.baseConfig.lb.indexOf('测试')>=0){
-            url = `http://yancheng.bit-service.com:8082/message-push/message/sse/connect/${2022022300007}`
+            url = `http://yancheng.bit-service.com:8082/message-push/message/sse/connect/${this.$route.query.ywbh}`
           }
           // 监听错误
           this.sse = new EventSource(url)
-          this.sse.onopen = function (event) { // 与服务器连接成功回调
+          this.sse.onopen = function (event) {
+             // 与服务器连接成功回调
             console.log(event)
           }
           this.sse.onerror = function (error) {
@@ -1071,7 +1072,7 @@ export default {
           this.sse.onmessage  = function (e) { // 监听消息
             console.log(e)
             if(e.type=='yczfts'){
-                alert('1111')
+                this.sse.close()
             }
           }
 			  }

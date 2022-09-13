@@ -266,6 +266,7 @@ export default {
 					let xzxx = await http_no_response.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh})
 					let mesinfo = xzxx.data 
 					if (mesinfo.type != 'success'){
+						this.$loading.hide()
 						if(mesinfo['msg']){
 							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与业务人员签属完成')>=0){
 								this.$confirm('请等待其他参与业务人员签属完成', [{

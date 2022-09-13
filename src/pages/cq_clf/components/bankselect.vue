@@ -15,7 +15,10 @@
                         :items="zhmc" 
                         dense
                         chips
+                        :value ='zhmctext'
                         @change="searchFn"
+                        :readonly="search.zhmc!=''&&search.zhmc!=null&&search.zhmc!=undefined"
+                        clearable
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
@@ -27,7 +30,9 @@
                         :items="csmd"
                         dense
                         chips
+                        :readonly="search.csmc!=''&&search.csmc!=null&&search.csmc!=undefined"
                         @change="searchFn"
+                        clearable
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
@@ -38,6 +43,8 @@
                         v-model="bankId"
                         :items="bankArr"
                         dense
+                        :readonly="bankId!=''&&bankId!=null&&bankId!=undefined"
+                        clearable
                         chips
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
@@ -72,7 +79,7 @@ export default {
                 hbdm:'',
             },
             isshow:false,
-            
+            zhmctext:'',
         }
     },
     props:{
@@ -88,6 +95,7 @@ export default {
 				return ''
 			}
 		},
+        
     },
     watch:{
         showbank:function(){
@@ -106,6 +114,9 @@ export default {
             if(this.isshow == false){
                 this.$emit("cancel"); 
             }
+        },
+        zhmctext:function(){
+            console.log(this.zhmctext)
         },
        
     },
@@ -209,5 +220,11 @@ export default {
 }
 ::v-deep .v-chip{
     background: none !important;
+     opacity:1 !important;
 }
+::v-deep .v-chip__content{
+    color:rgba(0, 0, 0, 0.87) !important;
+    
+}
+
 </style>

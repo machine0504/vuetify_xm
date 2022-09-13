@@ -949,7 +949,6 @@ export default {
                             {
                                 str: `线下签`,color: '#1976d2',
                                 fn:async ()=>{
-                                    
                                     this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
