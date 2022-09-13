@@ -654,7 +654,6 @@
                         data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh 
 
                         data.hd.zjjgydjkrq = maimai.hd.zjjgydjkrq 
-                        data.hd.zjjgqtkx = maimai.hd.zjjgqtkx 
                     }catch{}
                    
                     data.jd_gr  =  maimai.jd_gr
@@ -713,7 +712,6 @@
                             datat.hd.clfzjjgYhkhJdYhkh = zjjg.hd.clfzjjgYhkhJdYhkh 
 
                             datat.hd.zjjgydjkrq = zjjg.hd.zjjgydjkrq 
-                            datat.hd.zjjgqtkx = zjjg.hd.zjjgqtkx 
                             if(zjjg.hd.agentInfo ){
                                  datat.hd.agentInfo = zjjg.hd.agentInfo 
                             }

@@ -198,6 +198,7 @@ export default {
         }
     },
     async created(){
+        //重庆如果人脸识别不通过 无法自动备案 需要回备库推送备案信息 来让后台提交流程
         this.$loading.show()
         //获取ywdy
 		this.ywbh = this.$route.query.ywbh
@@ -802,7 +803,6 @@ export default {
                                                 clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                                 zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
-                                                zjjgqtkx:this.modulesData.hd.zjjgqtkx
                                             }
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                                 hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -949,7 +949,6 @@ export default {
                             {
                                 str: `线下签`,color: '#1976d2',
                                 fn:async ()=>{
-                                    
                                     this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
@@ -1435,7 +1434,6 @@ export default {
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                     zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
-                                    zjjgqtkx:this.modulesData.hd.zjjgqtkx
                                 }
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                     hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -1741,7 +1739,6 @@ export default {
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                     zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
-                                    zjjgqtkx:this.modulesData.hd.zjjgqtkx
                                 }
                                
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){

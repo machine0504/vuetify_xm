@@ -169,6 +169,8 @@ export default {
         } else if (res.hd.hdmc == '审核') {
           this.canShenhe = false
           this.disabled = true
+        } else if (res.hd.hdmc == '办结') {
+          this.disabled = true
         }
         res.jd_gr.forEach(item => {
           this.jd_gr.push({
@@ -185,10 +187,12 @@ export default {
     } else {
       if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
         this.jd_gr.push({
-          grqch: this.grInfo.grqch,
+          // grqch: this.grInfo.grqch,
+          grqch: "叶西旺",
           grxh: this.grInfo.grxh,
           zjlb: '居民身份证',
-          zjhm: this.grInfo.zjhm,
+          // zjhm: this.grInfo.zjhm,
+          zjhm: "32032219800301421X",
           sfyx: '1',
           grlb: '本人'
         })
@@ -304,7 +308,7 @@ export default {
         this.$message.warning('请完善查询人信息!')
       }
     },
-    submit() {
+    async submit() {
       let isUploaded = true
       this.zjlbData.forEach((item, index) => {
         if (index != 0 && (item.wjmc == '身份证' || item.wjmc == '户口簿图片')) {
@@ -317,6 +321,7 @@ export default {
       if (!isUploaded) {
         return
       }
+      this.$loading.show()
       this.$http.post('fwqsCxzm/apply', {
         jd_gr: this.jd_gr,
         businessinfo: {},
@@ -340,8 +345,41 @@ export default {
         ywxh: null,
         zjjg: {},
         zjr: []
+      }).then(async res => {
+        if (this.versionType.indexOf('铜陵') != -1) {
+          await this.isSpouse()
+        } else {
+          this.$loading.hide()
+          this.$message.success('提交成功')
+          await this.$router.push('/list_history')
+        }
+      })
+    },
+    isSpouse() {
+      let arr = this.jd_gr.filter(item => item.grlb == '本人' || item.grlb == '配偶').map(item => {
+        item.js = item.grlb
+        return item
+      })
+      this.$loading.show()
+      this.$http.post('/fwqsCxzm/verifyMaritalInfo', {
+        jtcys: arr,
+        ywbh: this.ywbh
       }).then(res => {
-        this.$message.success('提交成功')
+        if (res.sfspo == '是') {
+          this.$api.submitData({ hdxh: 83005, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+            this.$api.submitData({ hdxh: 83006, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+              this.$api.submitData({ hdxh: 83007, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+                this.$loading.hide()
+                this.$router.push('/list_history')
+              })
+            })
+          })
+        } else {
+          this.$loading.hide()
+          this.$router.push('/list_history')
+        }
+      }).catch(() => {
+        this.$loading.hide()
         this.$router.push('/list_history')
       })
     },

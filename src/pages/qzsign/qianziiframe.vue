@@ -120,7 +120,7 @@
 </template>
 
 <script>
-
+import {http_no_response} from '@/common/http'
 export default {
     name:'qianziiframe',
     data(){
@@ -162,7 +162,7 @@ export default {
 		   let that = this
            window.removeEventListener('message',that.submitFn,false)
 },
-    mounted(){
+    async mounted(){
 		this.ywbh = this.$route.query.ywbh
 		if(this.isChongQing){
 			let that = this
@@ -173,7 +173,6 @@ export default {
         if(this.$route.query.signusertype){
             this.signusertype = this.$route.query.signusertype
         }
-		
 		this.init()
     },
     methods:{
@@ -263,8 +262,27 @@ export default {
 					if(this.$route.query.yjnr.indexOf('房源委托')>=0){
                         yjnr = '同意'
 					}
-
-					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                  
+					let xzxx = await http_no_response.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh})
+					let mesinfo = xzxx.data 
+					if (mesinfo.type != 'success'){
+						this.$loading.hide()
+						if(mesinfo['msg']){
+							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与业务人员签属完成')>=0){
+								this.$confirm('请等待其他参与业务人员签属完成', [{
+									text: '知道了',
+									onPress: async () => {
+										this.$bit.router.replace('/index');
+									}
+								}]);
+							}else{
+								this.$confirm(mesinfo.msg, [{
+									text: '知道了'
+								}]);
+							}
+						}
+						return false
+					}		
 					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
 					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
 					
@@ -393,10 +411,10 @@ export default {
 						this.$api.saveData(this.ywData)
 						this.$confirm(`人脸识别失败,是否需要再次人脸识别认证`,[
 							{text: '取消',onPress: async () =>{
-								if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
+								if(this.ywData.hd.sjywmc.indexOf('存量房买卖合同注销')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖更内容')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
 									this.$confirm(`请联系中介,进行线下签署`,[
 										{text:'确定',onPress: async () =>{
-											this.$router.replace(`/fwmm_xq?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.ywxh}`)
+											this.$router.replace(`/index`)
 										}}
 									])
 								}else if(this.ywData.hd.sjywmc.indexOf('资金监管')>=0){
