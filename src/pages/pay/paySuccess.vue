@@ -53,7 +53,7 @@
         },
         methods:{
             back(){
-                this.$router.back()
+                this.$router.replace(`/goPay?ywbh=${this.$route.query.ywbh}&ywxh=${this.$route.query.ywxh}`)
             },
         }
     }

@@ -1083,8 +1083,8 @@ export default {
                 return false
               }
               if(info&&info.status=='1'){
-                this.sse.close()
-                that.$router.replace('/paySuccess?zfddH='+ddh)
+                that.sse.close()
+                that.$router.replace(`/paySuccess?zfddH=${ddh}&ywbh=${that.$route.query.ywbh}&ywxh=${that.$route.query.ywxh}`)
               }
             }
           }
