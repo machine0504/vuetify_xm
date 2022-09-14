@@ -36,9 +36,8 @@ export default {
 						res1.userinfo.dqdwlb = res1.dqdwlb[0].dwlb
 						//存到vuex
 						await this.$store.commit('userInfo/set', res1)
-						let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
 						//铜陵身份二次验证
-						if(grInfo.grqch&&grInfo.zjhm){
+						if(res1.userinfo.grqch&&res1.userinfo.zjhm){
 							await window.bitPlugins.bitKyc({
 								grqch: grInfo.grqch, //姓名
 								zjhm: grInfo.zjhm //身份证号
