@@ -129,7 +129,7 @@
               详情
               <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
             </v-btn>
-            <template v-if="zt==1">
+            <template v-if="zt==1&&item.zt==1">
               <v-btn class="ml-1 l0" color="warning" @click="goReviewsFn(item)">
                 我要评价
                 <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>

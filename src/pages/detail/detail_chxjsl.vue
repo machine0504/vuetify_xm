@@ -53,6 +53,21 @@
               </v-row>
             </v-card-text>
           </v-card>
+           <div  v-if="ywxh == 15761 && ywdy.hddy.sjywmc.indexOf('注销') < 0" class='info-box-item'>
+                <div class='info-title'><span></span>测绘数据重传</div>
+                <div class='info-file'>
+                     <div class='input' >
+                         <label for='shuju'></label>
+                         <input  type="file" id="shuju"
+                            @change="uploadFileExcel($event)"
+                            accept=".csv,.fcy, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+                             />
+                     </div>
+                     <div class='upload-file'  >
+                        <img src="../../assets/add.png" alt />
+                    </div>
+                </div>
+            </div>
         </v-form>
       </div>
 
@@ -365,6 +380,8 @@ export default {
         },
       ],
       isLoad:true,
+      fileFirstName:'',
+      fileid:'',
     };
   },
 
@@ -378,9 +395,62 @@ export default {
 
     this.getDetailDataFn();
     this.initExcel(this.ywbht);
-	this.ywPdfPushTrigger();
+	  this.ywPdfPushTrigger();
   },
   methods: {
+    //新增一个excel文件上传功能
+    uploadFileExcel(e){
+      let that = this
+      let file = e.target.files[0]
+      if(file.name.toUpperCase().indexOf(".FCY")>0 || file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
+        this.$loading.show()
+        let fileType =''
+        let fileFirstName =  file.name
+        this.fileFirstName = fileFirstName
+        this.fileBI = ''
+        if(file.type=='application/vnd.ms-excel'){
+            fileType='xls'
+        }else{
+            fileType='xlsx'
+        }
+        let inpos=fileFirstName.toUpperCase().indexOf(".FCY");
+        if (inpos>0){
+          fileType="mdb";			  
+          fileFirstName=fileFirstName.substring(0,inpos)+".mdb";
+        }
+          let reader = new FileReader();
+          reader.readAsDataURL(file);    // 解析成base64格式
+          reader.onload = function () { 
+            that.$http.post('/file/excelUpload',{
+                excelDate:this.result.split('base64,')[1],
+                fileName:fileFirstName,
+                suffix:fileType,
+                ywbh:this.ywbh
+            }).then(res=>{
+              that.$loading.hide()
+              that.fileid =res.wjxh
+              that.uploadNew()
+            })
+          }
+      }else{
+        this.$message.error("上传格式不正确.014MDX");
+      }
+    },
+    //清用户确认是否上传
+    uploadNew(){
+      this.$confirm('上传新的测绘成果数据将覆盖掉已经上传的数据,请确认是否覆盖!', [
+        {text: '取消',onPress: () => {}},
+        {
+          text: '确定',
+          onPress: () => {
+            let form = {uploadFile:this.fileid,ywxh:15761,syqr:this.saveInfo.jd_gr[0].dwxh,ywbh:this.ywbht}
+            this.$http.post('/chcgba/chsjda',form).then(res=>{
+                this.getDetailDataFn()
+            })
+          }
+        }
+      ]);
+    },
     fnFlat(arr) {
       let arr1 = [];
       arr.forEach((val) => {
@@ -821,4 +891,70 @@ export default {
   border-top: 2px solid rgba(0, 0, 0, 0.12);
   padding-top: 5px;
 }
+.info-file{
+                padding: 12px;
+              
+                height: 126px;
+                box-sizing: border-box;
+                position: relative;
+                .input{
+                    position: absolute;
+                    z-index: 1;
+                    left: 12px;
+                    top: 12px;
+                    width: 102px;
+                    height: 102px;
+                    background: none;
+                    cursor: pointer;
+                    input{
+                        display: none;
+                    }
+                    label{
+                        display: inline-block;
+                        width: 100%;
+                        height: 100%;
+                       cursor: pointer;
+                    }
+                }
+                .upload-file {
+                    width: 102px ;
+                    height: 102px ;
+                    border: 1px dashed #8a8a8a;
+                    padding-top: 0px ;
+                    box-sizing: border-box;
+                    margin-top: 0px ;
+                    border-radius: 10px;
+                    position: relative;
+                    cursor: pointer;
+                   img{
+                        width: 100px ;
+                        height: 100px ;
+                   }
+                   .file-title{
+                       position: absolute;
+                       bottom: -30px;
+                       left: -10px;
+                       height: 30px;
+                       text-align: center;
+                       font-size: 16px;
+                       line-height: 30px;
+                       width: 200px;
+                       overflow:hidden;
+                       text-overflow:ellipsis;
+                        white-space:nowrap;
+                      
+                       margin-left: 10px;
+                     
+                   }
+                   .delete-img{
+                        position: absolute;
+                        top:-15px;
+                        right: -15px;
+                        width: 30px;
+                        height: 30px;
+                        cursor: pointer;
+                   }
+                  
+                  }
+            }
 </style>

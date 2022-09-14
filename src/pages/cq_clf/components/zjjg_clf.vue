@@ -253,18 +253,6 @@
 										>
 										</bit-date>
 									</v-col>
-									<v-col v-if="versionType.indexOf('重庆')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input
-                                            :disabled="!caneditinfo"
-                                            :required="required"
-                                            auto-grow 
-                                            uppercase
-                                            label="其它条款" 
-                                            v-model="datainfo.hd.zjjgqtkx"
-                                            :rules="required?formRules.NOEmpty:[]"
-                                        ></bit-input>
-									</v-col>
-									
 								</template>	
 								<v-col v-if="ywdy.hddy.sjywmc.indexOf('退款')>0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input 

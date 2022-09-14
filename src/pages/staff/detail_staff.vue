@@ -260,7 +260,7 @@
 
       <!-- 土地出让金 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
-        <template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
+        <template v-if="ywdy.hddy.sjywmc.indexOf('注销') == -1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
           <template>
             <v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
               <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_crj_0`&&$bit.deviceType == 'PC'">
@@ -672,21 +672,24 @@ export default {
                 let dwqch = (this.modulesData.yd_gr.filter(val => { return val.qllb === '所有权' }))[0].grqch;
                 let zjhm = (this.modulesData.yd_gr.filter(val => { return val.qllb === '所有权' }))[0].zjhm;
                 await this.$api.getDwInfo({ dwqch: dwqch, zjhm: zjhm }, { errorHandle: false }).then(res => {
-                  this.modulesData.zjr.push({
-                    dwlb: res.dwlb,
-                    dwqch: res.dwqch,
-                    dwxh: res.dwxh,
-                    grqch: res.fddbr.grqch,
-                    grxh: res.fddbr.grxh,
-                    zjhm: res.fddbr.zjhm,
-                    zjlb: res.fddbr.zjlb,
-                    zjrlb: '已登代理人',
-                    qllb: '所有权',
-                    grlb: '出让方法定代理',
-                    lxdh: res.fddbr.lxdh,
-                    wxno: '',
-                    sfyx: '1'
-                  })
+                  if (!res.fddbr) { res.fddbr = {} }
+									this.modulesData.zjr.push({
+									  dwlb: res.dwlb,
+									  dwqch: res.dwqch,
+									  dwxh: res.dwxh,
+									  grqch: res.fddbr.grqch,
+									  grxh: res.fddbr.grxh,
+									  zjhm: res.fddbr.zjhm,
+									  zjlb: res.fddbr.zjlb,
+									  zjrlb: '已登代理人',
+									  qllb: '所有权',
+									  grlb: '出让方法定代理',
+									  lxdh: res.fddbr.lxdh,
+									  wxno: '',
+									  sfyx: '1'
+									})	
+									
+									
                 })
               }
               if (!hasYDSTDLR) {

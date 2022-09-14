@@ -435,8 +435,7 @@ export default {
                          fileName:fileFirstName,
                          suffix:fileType
                      }).then(res=>{
-                          that.$loading.hide()
-						
+                        that.$loading.hide()
                         that.fileBI =res.wjxh
                      })
                    }

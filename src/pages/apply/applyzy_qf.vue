@@ -577,19 +577,10 @@ export default {
 				};
 				await this.$http.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData,{ bitload: false,errorHandle: false }).then(async (res) => {
 					if(handle){
-						if(res.data.type==="success"){
-						 await this.$message.success('获取资金监管子账户成功!');
-						 if(callback){
+						await this.$message.success('获取资金监管子账户成功!');
+						if(callback){
 							callback(); 
-						 }
-						}else{
-						 this.$confirm(res.data.msg, [
-							{
-								text: "知道了",
-							},
-						 ]); 
 						}
-						
 					}else{
 						if(callback){
 							callback(); 

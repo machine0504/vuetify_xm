@@ -542,7 +542,6 @@
                     ywdata.hd.clfzjjgYhkhJdYhkh = data.hd.clfzjjgYhkhJdYhkh 
 
                     ywdata.hd.zjjgydjkrq = data.hd.zjjgydjkrq 
-                    ywdata.hd.zjjgqtkx = data.hd.zjjgqtkx 
                                                 
                     if(data.hd.agentInfo ){
                         ywdata.hd.agentInfo = data.hd.agentInfo 
@@ -587,7 +586,6 @@
                 tk.hd.clfzjjgtkcjjg = item.zzhye -  item.jgzjzje 
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
                 tk.hd.zjjgydjkrq =  zjjg.hd.zjjgydjkrq
-                tk.hd.zjjgqtkx =  zjjg.hd.zjjgqtkx
                 tk.jd_gr = zjjg.jd_gr
                 tk.jd_ql =zjjg.jd_ql
                 tk.yd_f = zjjg.yd_f

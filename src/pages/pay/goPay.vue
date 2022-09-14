@@ -383,7 +383,8 @@ export default {
       miao: 0,
       //是否自动退件
       autoTj: false,
-      peopleType_tyq: ''
+      peopleType_tyq: '',
+      sse:null,
     };
   },
   filters: {
@@ -978,6 +979,7 @@ export default {
             ]);
           } else {
             let zfddh = res.zfddh;
+            this.newSse(zfddh)
             this.posCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${zfddh}`;
             this.posShow = false;
             this.posCodeShow = true;
@@ -1048,7 +1050,47 @@ export default {
           await this.$message.warning('请选择支付方式!')
         }
       }
-    }
+    },
+    //开启一个双向推送信息方法
+    newSse(zfddh){
+      let ddh = zfddh
+      try{
+        let that = this
+        if(this.isyancheng){
+          let url = `https://yancheng.bit-service.com:30004/message-push/message/sse/connect/${this.$route.query.ywbh}`
+          if(window.baseConfig.lb.indexOf('测试')>=0){
+            url = `http://yancheng.bit-service.com:8082/message-push/message/sse/connect/${this.$route.query.ywbh}`
+          }
+          // 监听错误
+          this.sse = new EventSource(url)
+          // this.sse.onopen = function (event) {
+          //    // 与服务器连接成功回调
+          //   console.log(event)
+          // }
+          // this.sse.onerror = function (error) {
+          //   console.log(error)
+          //  }
+          this.sse.onmessage  = function (e) { // 监听消息
+            if(e.data&&e.data!=''){
+              let info = null
+              try{
+                info = JSON.parse(e.data)
+              }catch(e){
+                info = null
+              }
+              if(that.posCodeShow == false){
+                this.sse.close()
+                return false
+              }
+              if(info&&info.status=='1'){
+                that.sse.close()
+                that.$router.replace(`/paySuccess?zfddH=${ddh}&ywbh=${that.$route.query.ywbh}&ywxh=${that.$route.query.ywxh}`)
+              }
+            }
+          }
+			  }
+      }catch(e){}
+    },
   }
 };
 </script>
