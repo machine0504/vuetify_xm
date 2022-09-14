@@ -264,7 +264,7 @@ export default {
     //新增单位
     addNewUnit() {
       if (this.versionType.indexOf('重庆') != -1) {
-        this.$confirm('是否确认为法人审核新增单位?', [
+        this.$confirm('是否确认为法定代表人审核新增单位?', [
           {
             text: '否',
           },
