@@ -171,8 +171,8 @@
       </v-bottom-sheet>
     </div>
     <div class="reload">
-      <v-btn color="blue darken-1" dark @click="showmoney" v-if="isyancheng" style="margin-right:10px">银行支付额度查询</v-btn>
-      <v-btn color="blue darken-1" dark @click="payReload">支付结果查询</v-btn>
+      <v-btn color="blue darken-1" dark @click="showmoney" v-if="isyancheng&&shouQueryInfo" style="margin-right:10px">银行支付额度查询</v-btn>
+      <v-btn color="blue darken-1" v-if='shouQueryInfo' dark @click="payReload">支付结果查询</v-btn>
     </div>
     <!-- POS -->
     <template>
@@ -257,7 +257,9 @@
             <v-img class="white--text align-end" :src="posCodeUrl" max-width="300" max-height="300"></v-img>
           </v-card-text>
           <v-card-actions style="display: flex;justify-content: center;">
+            
             <v-btn color="red darken-1" large dark @click="posCodeFn"> 关 闭 </v-btn>
+            <v-btn v-if='false' color="blue darken-1" large dark > 已支付 </v-btn>
           </v-card-actions>
         </v-card>
       </v-dialog>
@@ -385,6 +387,8 @@ export default {
       autoTj: false,
       peopleType_tyq: '',
       sse:null,
+      //维修资金 联动过户 税务任意一个有数据则显示 支付额度查询 和 支付结果查询
+      shouQueryInfo:false,
     };
   },
   filters: {
@@ -578,6 +582,9 @@ export default {
     async getPayList() {
       Vue.prototype.$loading.show();
       this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
+        if((res.shui&&res.shui.length>0)||(res.wxzj&&res.wxzj.length>0)||(res.ldgh&&res.ldgh.length>0)){
+          this.shouQueryInfo = true
+        }
         Vue.prototype.$loading.hide();
         console.log('获取税费列表');
         console.log(res);
