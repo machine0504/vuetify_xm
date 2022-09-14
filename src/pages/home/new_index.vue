@@ -12,7 +12,7 @@
       <span class="line_span">|</span>
       <span class="dwqch_span">{{ grInfo.dqdwlb == '有房家庭' ? '个人' :grInfo.dwinfo.dwqch}}</span>
     </div>
-    <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="drawer = !drawer" v-if="!(versionType.indexOf('汉中')!=-1||versionType.indexOf('延安')!=-1||(versionType.indexOf('盐城')!=-1&&lb.indexOf('测试')==-1&&gr_dwlb))">
+    <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="drawer = !drawer" v-if="!(versionType.indexOf('汉中')!=-1||versionType.indexOf('延安')!=-1||versionType.indexOf('邢台')!=-1||(versionType.indexOf('盐城')!=-1&&lb.indexOf('测试')==-1&&gr_dwlb))">
       <img src="../../assets/cq/more_icon.svg" alt="">
     </div>
     <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'">

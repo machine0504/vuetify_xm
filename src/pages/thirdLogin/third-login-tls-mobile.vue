@@ -39,8 +39,8 @@ export default {
 						//铜陵身份二次验证
 						if(res1.userinfo.grqch&&res1.userinfo.zjhm){
 							await window.bitPlugins.bitKyc({
-								grqch: grInfo.grqch, //姓名
-								zjhm: grInfo.zjhm //身份证号
+								grqch: res1.userinfo.grqch, //姓名
+								zjhm: res1.userinfo.zjhm //身份证号
 							}).then(async data=>{
 								if(this.$route.query.bittype){
 									if(this.$route.query.bittype==='clf_zy'){
