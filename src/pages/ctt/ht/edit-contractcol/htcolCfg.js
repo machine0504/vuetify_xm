@@ -111,6 +111,8 @@ let htnr_cqclf= {
 		mffwqdfs:{ycsjmc:'卖方房屋取得方式',ycsjz:''},
 		fwqtqdfs:{ycsjmc:'房屋其他取得方式',ycsjz:''},
         cjfs:{ycsjmc:'成交方式',ycsjz:'自行成交'},
+		szfwfe:{ycsjmc:'所占房屋份额',ycsjz:''},
+		szfwfeqt:{ycsjmc:'所占房屋份额其他',ycsjz:''},
 		cjjg:{ycsjmc:'成交价格',ycsjz:''},
         /* jjfwhtbh:{ycsjmc:'居间服务合同编号',ycsjz:''}, */
 		jjjgbazsh:{ycsjmc:'房地产经纪机构备案证书号',ycsjz:''},

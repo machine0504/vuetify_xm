@@ -19,6 +19,15 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-input  @input="watchMoney"  required uppercase auto-grow label="成交价格" v-model="htnr.cjjg.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
+									
+									<!-- 20220915新增 -->
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									  <bit-select required label="所占房屋份额" v-model="htnr.szfwfe.ycsjz" :items="fwfe" :rules="formRules.NOEmpty" @change="fwfechange"></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.szfwfe.ycsjz=='其他'">
+									   <bit-input required auto-grow label="其他" v-model="htnr.szfwfeqt.ycsjz" hint="房屋份额其他请填写百分比、分数或数字" clearable :rules="htnr.szfwfe.ycsjz == '其他' ? formRules.NOEmpty : formRules.ok"></bit-input>
+									</v-col>
+									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									  <bit-select required label="成交方式" disabled v-model="htnr.cjfs.ycsjz" :items="cjfs" :rules="formRules.NOEmpty" @change="cjfschange"></bit-select>
 									</v-col>
@@ -645,6 +654,7 @@
 				jfczqksm:['乙方为该房屋承租人','乙方已知晓该房屋已出租且承租人已放弃优先购买权'],
 				czqk:['有','无'],
 				jzqqk:['有','无'],
+				fwfe:['100%','其他'],
 				/* hjqk:['有','无'], */
 				dydjzxyd:['本合同签订后几日内','乙方按揭贷款审批通过之日起几日内','某年某月某日前','其他'],
 				hjqyyd:['房屋交付前','房屋办理权属转移登记后几日内','某年某月某日前','其他'],
@@ -981,6 +991,13 @@
 				if(this.htnr.cjfs.ycsjz != ""){
 					if(this.htnr.cjfs.ycsjz=='自行成交'){
 						this.htnr.jjjgbazsh.ycsjz=''
+					}
+				}
+			},
+			fwfechange(){
+				if(this.htnr.szfwfe.ycsjz != ""){
+					if(this.htnr.szfwfe.ycsjz=='100%'){
+						this.htnr.szfwfeqt.ycsjz=''
 					}
 				}
 			},
