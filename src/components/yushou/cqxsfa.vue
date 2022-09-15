@@ -61,15 +61,15 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" :rules="formRules.NOEmpty" disabled auto-grow clearable v-model="zh.lh"></bit-input></v-col>
 								<v-col v-if="(zh.sfcpzfjf+'')==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  label="精装修交付样板房坐落" :rules="formRules.NOEmpty" :disabled="!canEdit" clearable v-model="zh.jfybfzl" ></bit-input></v-col>
 								<!-- 判断是否进行价格会商 -->
-								<v-col class="pa-0 px-2" v-if="jiagehuishangzhuang.indexOf(zh.zxh.toString())>=0&&(zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0)" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅建筑面积"  @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.bcxszzmj' hint='请填写预测绘面积'   suffix ="㎡" disabled clearable  ></bit-input></v-col>
-								<v-col class="pa-0 px-2" v-if="jiagehuishangzhuang.indexOf(zh.zxh.toString())<0&&(zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0)" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅建筑面积"  @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.bcxszzmj' hint='请填写预测绘面积'   suffix ="㎡"  :disabled="!canEdit"   clearable  ></bit-input></v-col>
+								<v-col class="pa-0 px-2" v-if="isPassZxh[zh.zxh]&&(zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0)" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅建筑面积"  @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.bcxszzmj' hint='请填写预测绘面积'   suffix ="㎡" disabled clearable  ></bit-input></v-col>
+								<v-col class="pa-0 px-2" v-if="!isPassZxh[zh.zxh]&&(zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0)" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅建筑面积"  @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.bcxszzmj' hint='请填写预测绘面积'   suffix ="㎡"  :disabled="!canEdit"   clearable  ></bit-input></v-col>
 								
 								<v-col class="pa-0 px-2" v-if="zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅套内面积" hint='请填写预测绘面积'  @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.bcxszztnmj'   suffix ="㎡" :disabled="!canEdit" clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" v-if="zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅套数"   :rules="formRules.NOEmpty" v-model='zh.bcxszzts'    :disabled="!canEdit" clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" v-if="zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-select label="本次销售住宅价格折扣"  :rules="formRules.NOEmpty" v-model='zh.bcxszzjgzkyhqk'  :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
 								<!-- 判断是否通过价格会商 -->
-								<v-col v-if="isPassZxh.indexOf(zh.zxh.toString())>=0&&(zh.jzwjbyt.indexOf('住宅')>=0||zhuangfwlxObj)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" :rules="formRules.NOEmpty" v-model='zh.pzzzjj' suffix ="元/㎡"  disabled  ></bit-input></v-col>
-								<v-col v-if="isPassZxh.indexOf(zh.zxh.toString())<0&&(zh.jzwjbyt.indexOf('住宅')>=0||zhuangfwlxObj)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.pzzzjj' suffix ="元/㎡"  :disabled="!canEdit"  ></bit-input></v-col>
+								<v-col v-if="isPassZxh[zh.zxh]&&(zh.jzwjbyt.indexOf('住宅')>=0||zhuangfwlxObj)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" :rules="formRules.NOEmpty" v-model='zh.pzzzjj' suffix ="元/㎡"  disabled  ></bit-input></v-col>
+								<v-col v-if="!isPassZxh[zh.zxh]&&(zh.jzwjbyt.indexOf('住宅')>=0||zhuangfwlxObj)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.pzzzjj' suffix ="元/㎡"  :disabled="!canEdit"  ></bit-input></v-col>
 								
 								<v-col class="pa-0 px-2" v-if="zhuangfwlxObj||zh.jzwjbyt.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅套内均价" v-model='zh.zhuzhaitaonei' :rules="formRules.NOEmpty"  disabled suffix ="元/㎡"  ></bit-input></v-col>
 						        <v-col class="pa-0 px-2" v-if="zhuangfwlxObj||zh.jzwjbyt.indexOf('商业服务用房')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售商业建筑面积"   @input="watchmoney(index,'shangye')" :rules="formRules.NOEmpty" v-model='zh.bcxssymj'   suffix ="㎡" :disabled="!canEdit" clearable  ></bit-input></v-col>
@@ -201,16 +201,10 @@ export default {
 				return {};
 			}
 		},
-		jiagehuishangzhuang:{
-			type:Array,
-			default:()=>{
-				return []
-			}
-		},
 		isPassZxh:{
-			type:Array,
+			type:Object,
 			default:()=>{
-				return []
+				return {}
 			}
 		},
 		
@@ -481,18 +475,7 @@ export default {
 		    
            
 		},
-		canEditjiage(zxh){
-			if(this.canEdit){
-				if(this.jiagehuishangzhuang.indexOf(zxh)>=0){
-					console.log(zxh)
-					return true
-				}else{
-					return false
-				}
-			}else{
-                return true
-			}
-		},
+		
 
 		watchmoney(index,str){
 			if(str=='zhuzhai'){
