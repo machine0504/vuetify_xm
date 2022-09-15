@@ -85,7 +85,7 @@
 					<span>销售方式</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_xiaoshou" key="tab_xiaoshou">
-                    <cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :isPassZxh='isPassZxh' :jiagehuishangzhuang='jiagehuishangzhuang' @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
+                    <cqxsfa ref="xiaoshou" :zhuangfwlxObj='cafwlxshow' :isPassZxh='isPassZxh'  @zhuzhai='fileZhuzhai'  @changexiaoshou='changefujian' :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit' :dwinfoData="dwinfoData"></cqxsfa>
                 </v-tab-item>
 
                 <v-tab  href="#tab_diya"  key="tab_diya" title="抵押情况">
@@ -293,8 +293,8 @@ export default {
 
 			daixiaofujian:{},
 
-			jiagehuishangzhuang:[],
-			isPassZxh:[],
+			
+			isPassZxh:{},
 
 
 			jiagehuishangcailiao:{},
@@ -1048,21 +1048,13 @@ export default {
         //价格会商附件判断
         async getjghsfujian(){
             let zhxarr = []
-			this.jiagehuishangzhuang = []
-			this.isPassZxh = []
-		
+			this.isPassZxh = {}
 			this.ywData.jd_f.zhlist.forEach(item=>{
 				zhxarr.push(item.zxh+'')
 			})
             this.$http.post('/validate/validate/is/complete/pass',[...zhxarr]).then(res=>{
-				for(let i in res){
-					if(res[i].isComplete){
-						this.jiagehuishangzhuang.push(i)
-					}
-					if(res[i].isPass){
-						this.isPassZxh.push(i)
-					}
-				}
+				console.log(res)
+				this.isPassZxh = res
 			})
 			
 		},

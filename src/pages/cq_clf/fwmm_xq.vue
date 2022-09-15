@@ -558,6 +558,7 @@ export default {
                     }
                     else if(this.QianZiZhuangTai.status==0||!this.needscan){
                         if(this.status=='1'){
+                            this.sendMessage()
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
                                 //每一次保存先去除掉买方法定代理人的信息
@@ -953,6 +954,8 @@ export default {
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
+                                            //添加一个发送短信的过程
+                                            this.sendMessage()
                                             if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                                                 await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
                                             }
@@ -1764,6 +1767,22 @@ export default {
                         },
                 ])
             }
+        },
+        //添加开启线下签时发送短信
+        sendMessage(){
+            let phone = []
+            this.modulesData.jd_gr.forEach(jd=>{
+                if(phone.indexOf(jd.lxdh)<0){
+                    phone.push(jd.lxdh)
+                }
+                
+            })
+            this.modulesData.yd_gr.forEach(yd=>{
+                if(phone.indexOf(yd.lxdh)<0){
+                    phone.push(yd.lxdh)
+                }
+            })
+            this.$http.get('/send/mesg/onOffline?phones='+phone.toString())
         },
        
     }

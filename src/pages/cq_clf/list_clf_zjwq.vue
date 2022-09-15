@@ -306,14 +306,7 @@
 			//存量房买卖业务申请
             async clfmmShenQing(item){
                 this.$loading.show()
-                
-                let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
-                if(!issubmit){
-                	this.$loading.hide()
-                	this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-                	return false
-                }
-
+                //
                 let validate = await this.$bit.cqvalidateHouse(2,'',item.ywbh)
                 if(!validate.isPass){
                     this.$loading.hide()
@@ -331,13 +324,7 @@
                
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
-                //需要由同一个人或者单位管理员来发起
-                if(this.isChongQing&&!peopleInfo(infoObj,this.grInfo)){
-                    this.$message.error('需要由委托业务经纪人来申请!')
-                    return false
-                }
-                
-                 //是否在卖方名下
+                //是否在卖方名下
                 let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
                 let mfmx = await this.$http.post('/validate/validate/house/change',obj)
                 if(!mfmx.isPass){
@@ -345,6 +332,7 @@
                     this.$loading.hide()
                     return false
                 }
+                //校验是否存在限制情况
                 let validateObj = {
                     hdjdydm:'',
                     grqch:"",
@@ -364,22 +352,16 @@
                     this.$message.error(houseIsAccept.result)
                     return false
                 }
+
                 this.$loading.show()
-                
                 let data = {}
-                data.hd = {
-                    ywxlxh:'18233'
-                }
-                if(infoObj.hd.agentInfo){
-                    data.hd.agentInfo = infoObj.hd.agentInfo
-                }
-                //20220524 houtai 要求存关联业务编号
-           
+                data.hd = {ywxlxh:'18233'}
+                if(infoObj.hd.agentInfo){data.hd.agentInfo = infoObj.hd.agentInfo}
                 data.ywxh = '15991'
                 data.yd_gr  =  infoObj.jd_gr
-                
                 data.yd_f  =  infoObj.jd_f
                 data.yd_ql  =  infoObj.jd_ql
+                //20220524  后台要求存关联业务编号
                 data.glywbh = item.ywbh
                 data.yd_gr.forEach(item=>{
                     if(item.qllb=='所有权'){
@@ -399,7 +381,6 @@
                         item.grlb = '被限制方'
                     }
                 })
-                
                 data.zjr = infoObj.zjr
                 data.zjr.forEach(zjr=>{
                     if(zjr.grlb=='法定代理人'){
@@ -422,12 +403,7 @@
             //存量房买卖加抵押申请
             async clfmmdyShenQing(item){
                 this.$loading.show()
-                let issubmit =  await this.$http.get('/validate/validate/is/traded?ywbh='+item.ywbh)
-                if(!issubmit){
-                    this.$loading.hide()
-                    this.$message.error('该房源已经申请买卖业务或存在其他限制情况')
-                    return false
-                }
+                
                 //查询是否有有抵押或者查封
                 let validate = await this.$bit.cqvalidateHouse(2,'',item.ywbh)
                 if(!validate.isPass){
@@ -446,12 +422,6 @@
 
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
-                //校验是否是同一个买卖双方
-                //需要由同一个人或者单位管理员来发起
-                if(this.isChongQing&&!peopleInfo(infoObj,this.grInfo)){
-                    this.$message.error('需要由委托业务经纪人来申请!')
-                    return false
-                }
                 //校验是否在卖方名下
                 let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
                 let mfmx = await this.$http.post('/validate/validate/house/change',obj)
