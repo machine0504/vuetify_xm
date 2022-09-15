@@ -23,10 +23,10 @@
         </v-form>
         <template v-if="$bit.deviceType=='Mobile'">
             <template v-if="isAndroid">
-                <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" style="display:none" capture="user"/>
+                <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" style="display:none" multiple="multiple" capture="camcorder"/>
             </template>
             <template v-else>
-                <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" style="display:none"/>
+                <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" style="display:none" capture="camcorder"/>
             </template>
         </template>
         <template v-else>
@@ -159,6 +159,7 @@ export default {
         },
         //开始录制
         startRecord(){
+            alert('开始录像...')
             this.$refs.inputVideo.click();
         },
         //结束录制
