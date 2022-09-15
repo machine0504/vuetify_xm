@@ -1,5 +1,5 @@
 <template>
-    <div class='content'>
+    <div class='content' id="pdfDom">
       <div class='table'>
           <div class='title'>不动产登记簿查询记录</div>
 
@@ -200,10 +200,14 @@
 </template>
 
 <script>
+import html2Canvas from 'html2canvas';
+import JsPDF from 'jspdf';
 export default {
     name:'housedetailesu',
     data(){
         return{
+			html2Canvas,
+			JsPDF,
             houseData: {},
             loadshow:false,
             listData:{},
@@ -220,6 +224,7 @@ export default {
             mianji:'',
 
             xzxx:[],
+			grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
             versionType: window.baseConfig.versionType,
         }
     },
@@ -229,6 +234,7 @@ export default {
        this.listData = JSON.parse(sessionStorage.getItem('houseInfoSu')) 
        this.listData.czlx='ck'
        this.listData.ywxh='15991'
+	   this.$loading.show()
        this.$http.post("/myhouse/business/house/info", this.listData)
         .then((res) => {
         this.$loading.show()
@@ -288,8 +294,9 @@ export default {
          //初始化时间
          this.dateFn()
          this.initSearchId()
-         this.loadshow=true
-           this.$loading.hide()
+		 this.$loading.show()
+		 this.toGetPdf();
+         this.$loading.hide()
       });
     },
     methods:{
@@ -302,8 +309,100 @@ export default {
             }
           return obje
         },
+		toGetPdf(download = true) {
+		  this.$loading.show()
+		  this.$nextTick(() => {
+			setTimeout(() => { 
+			  window.scrollTo(0, 0);     //这行代码很重要，它让页面的滚动条跳到了最上方如果点击打印按钮的时候,滚动条没有在最上方,打印内容会是不完整的,体验也会差
+			  let title ="不动产登簿查询记录"
+			  //download：false为不下载，这里调用了刚刚引用的全局函数，.then得到的值是base64位的pdf文件
+			  this.getPdf(title, download).then((res) => {
+					console.log("准备上传");
+					this.UploadPdf(res);
+				});
+			 }, 100);
+		  }); 
+		},
+		getPdf(reportName, isDownload = true) {
+			return new Promise((resolve, reject) => {
+				let title = reportName
+				html2Canvas(document.querySelector('#pdfDom'), {
+				  allowTaint: true,
+				  taintTest: false,
+				  useCORS: true,
+				  dpi: window.devicePixelRatio * 6, //将分辨率提高到特定的DPI 提高四倍
+				  scale: 6, //按比例增加分辨率
+				  height: document.getElementById('pdfDom').scrollHeight,
+				  windowHeight: document.getElementById('pdfDom').scrollHeight
+				}).then(function (canvas) {
+				  let contentWidth = canvas.width
+				  let contentHeight = canvas.height
+				  let pageHeight = contentWidth / 592.28 * 841.89
+				  let leftHeight = contentHeight
+				  let position = 0
+				  let imgWidth = 595.28
+				  let imgHeight = 592.28 / contentWidth * contentHeight
+				  let pageData = canvas.toDataURL('image/jpeg', 1.0)
+				  let PDF = new JsPDF('', 'pt', 'a4')
+				  if (leftHeight < pageHeight) {
+					PDF.addImage(pageData, 'JPEG', 0, 0, imgWidth, imgHeight)
+				  } else {
+					while (leftHeight > 0) {
+					  PDF.addImage(pageData, 'JPEG', 0, position, imgWidth, imgHeight)
+					  leftHeight -= pageHeight
+					  position -= 841.89
+					  if (leftHeight > 0) {
+						PDF.addPage()
+					  }
+					}
+				  }
+				  //不下载，获取base64文件即可
+				  //PDF.save(title + '.pdf')
+				   // 删除本地存储的base64字段
+				  let pdfData = PDF.output('datauristring')//获取base64Pdf
+				  resolve(pdfData)
+				})
+			})
+		},
+		//上传pdf接口
+		async UploadPdf(res) {
+		 //res拿到base64的pdf
+		  let pdfBase64Str = res;
+		  let subs_Base64Str =pdfBase64Str.split(",")[1];
+		  let title ="不动产登簿查询记录"
+		  var myfile = this.dataURLtoFile(pdfBase64Str, title + ".pdf");//调用一下下面的转文件流函数
+		  var formdata = new FormData();
+		  formdata.append("file", myfile); // 文件对象
+		  
+		  await this.$http.post('/export/getbdcdbcx',{
+		    pdfbase64:subs_Base64Str,
+			grqch:this.grInfo.grqch,
+			zjhm:this.grInfo.zjhm,
+		    formdata:formdata
+		  }).then(res=>{
+			  console.log("上传pdf接口", res);
+			  this.$loading.hide()
+		    this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
+		  })
+		},
+		/*
+		将base64转换为文件,接收2个参数，第一是base64，第二个是文件名字
+		最后返回文件对象
+		*/
+	   dataURLtoFile(dataurl, filename) {
+		  var arr = dataurl.split(","),
+			mime = arr[0].match(/:(.*?);/)[1],
+			bstr = atob(arr[1]),
+			n = bstr.length,
+			u8arr = new Uint8Array(n);
+		  while (n--) {
+			u8arr[n] = bstr.charCodeAt(n);
+		  }
+		  return new File([u8arr], filename, { type: mime });
+		},
         //初始化查询编号
         initSearchId(){
+			this.$loading.show()
             let now = new Date()
             var year = now.getFullYear();
             let month = now.getMonth();//得到月份
@@ -322,7 +421,7 @@ export default {
         },
         //初始化日期格式
         dateFn(){
-         
+          this.$loading.show()
           if(this.houseData.yd_ql.syq[0].qlqsrq!=''&&this.houseData.yd_ql.syq[0].qlqsrq){
             this.houseData.yd_ql.syq[0].qlqsrq =  this.houseData.yd_ql.syq[0].qlqsrq.substring(0,10)
           }else{
