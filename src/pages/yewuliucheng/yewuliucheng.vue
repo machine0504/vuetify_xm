@@ -26,7 +26,7 @@
       </template>
     </bit-title>
     <!-- 单选处理模式 -->
-    <div v-if="ywxh!=80050||zt==1" ref='scroll' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+    <div v-if="ywxh!=80050||zt==1" ref='scroll' id='scrollbox' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
       <v-card :class='{isactive:index+1==pageInfoIndex}' class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
         <v-card-text class="py-0">
           <v-row>
@@ -317,6 +317,11 @@ export default {
       this.searchFn()
     }
   },
+  //记录滚动的位子
+  deactivated () {
+    let el = document.getElementById('scrollbox')
+   console.log(el)
+  },
   data: () => ({
     versionType: window.baseConfig.versionType,
 
@@ -510,7 +515,6 @@ export default {
     },
     //滚动时的方法监听
     watchsrcoll() {
-      console.log('11111')
       let odivArr = document.querySelectorAll('.lighten-5')
       if (odivArr.length != this.dataHeight.length) {
         this.dataHeight = []

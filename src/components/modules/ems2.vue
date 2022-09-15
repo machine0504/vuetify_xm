@@ -3,7 +3,7 @@
 	<div class="modules-div" v-if="!isLoad">
 		<v-form ref="form_ems2" lazy-validation>
 			<!-- 已登快递信息 -->
-			<div v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx_yd' + index">
+			<!-- <div v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx_yd' + index">
 				<template  v-if="confirm.ydQlrLen>0&&kdxx.lb == '已登快递信息'&&(isYD=='是'||isMiddleman=='是'||isStaff=='是'||isAgent=='是')">
 					<div class="bit-title"><bit-title :title="`${configName.ydStr}快递信息`"></bit-title></div>
 					<template>
@@ -105,7 +105,7 @@
 						</div>
 					</template>
 				</template>
-			</div>
+			</div> -->
 			<!-- 将登快递信息 -->
 			<div v-for="(kdxx, index) in data.kdxx" :key="'index_kdxx_jd' + index">
 				<template  v-if="confirm.jdQlrLen>0&&kdxx.lb == '将登快递信息'&&(isJD=='是'||isMiddleman=='是'||isStaff=='是'||isAgent=='是')">
