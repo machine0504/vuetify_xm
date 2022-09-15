@@ -59,15 +59,16 @@ export default {
         let month = new Date().getMonth() + 1;
         let day = new Date().getDate();
         if (year - this.zjhm.substring(6, 10) < 18) {
-          this.$router.push(`/user/myhouses?isSuxiaodeng=${true}&name=${this.name}&zjhm=${this.zjhm}`)
+			this.bdcSelect();
+          //this.$router.push(`/user/myhouses?isSuxiaodeng=${true}&name=${this.name}&zjhm=${this.zjhm}`)
         } else {
           if (year - this.zjhm.substring(6, 10) == 18) {
             if (month - this.zjhm.substring(10, 12) < 0) {
-              this.$router.push(`/user/myhouses?isSuxiaodeng=${true}&name=${this.name}&zjhm=${this.zjhm}`)
+               this.bdcSelect();
             } else {
               if (month - this.zjhm.substring(10, 12) == 0) {
                 if (day - this.zjhm.substring(12, 14) < 0) {
-                  this.$router.push(`/user/myhouses?isSuxiaodeng=${true}&name=${this.name}&zjhm=${this.zjhm}`)
+                   this.bdcSelect();
                 } else {
                   this.$confirm(`${this.name}-已成年,请自行注册查询`, [
                     {
@@ -93,6 +94,15 @@ export default {
         }
       }
     },
+	async bdcSelect() {
+	  await this.$http.post('/export/grfwxxcx',{
+	    grqch:this.name,
+	    zjhm:this.zjhm,
+	    cxyt:'契税缴纳'
+	  }).then(res=>{
+	    this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
+	  })
+	},
   },
 };
 </script>

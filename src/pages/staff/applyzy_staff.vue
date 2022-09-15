@@ -899,6 +899,11 @@ export default {
         if (res.htyl) {
           this.htyl = res.htyl ? res.htyl : [];
         }
+        if(this.versionType.indexOf('延安')!=-1){
+          await this.$http.post(`/jgdzqz/yaXzDzqz`, {
+            ywbh: this.ywbh
+          })
+        }
         if (callback) {
           callback();
         }

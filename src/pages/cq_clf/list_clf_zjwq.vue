@@ -112,6 +112,7 @@
 </template>
 
 <script>
+    import { peopleInfo } from './commonFn.js';
 	export default {
         name:'list_clf_zjwq',
 		components: {
@@ -285,34 +286,7 @@
               
 				this.listData = []
 			},
-            async fbshenqing(item){
-				this.$loading.show()
-                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
-				let data = {}
-				data.hd = {}
-				data.ywxh = '80033';
-                data.hd.ywxlxh =  '80032';
-              
-				data.ssywbh = item.ywbh
-				data.jd_gr  =  weituo.jd_gr.filter(item=>{
-					return item.qllb=='所有权'
-				})
-                data.jd_f  =  weituo.jd_f
-                data.jd_ql  =  weituo.jd_ql
-				data.zjjg   =    weituo.zjjg
-				data.zjr = weituo.zjr
-				this.$loading.show()
-				this.$api.saveData(data).then(async res=>{
-					//房源发布的梯户比例 上次交易 
-					let hunacundata = this.huancun()
-					hunacundata.forEach(data=>{data.ywbh = res})
-					this.$loading.show()
-					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
-					this.$loading.show()
-					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:this.$route.query.ywxh}})
-				})
-            },
-              //缓存数据保存
+            //缓存数据保存
 			huancun(){
 				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc']
 				let huancunArr = []
@@ -348,15 +322,20 @@
                 }
 
                 //校验业务是否进行过买卖业务
-                // let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
-                // if(!cf.isPass){
-                //     this.$loading.hide()
-                //     this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${cf.mesg}`)
-                //     return false
-                // }
+                let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
+                if(!cf.isPass){
+                    this.$loading.hide()
+                    this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${cf.mesg}`)
+                    return false
+                }
                
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
+                //需要由同一个人或者单位管理员来发起
+                if(this.isChongQing&&!peopleInfo(infoObj,this.grInfo)){
+                    this.$message.error('需要由委托业务经纪人来申请!')
+                    return false
+                }
                 
                  //是否在卖方名下
                 let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
@@ -467,7 +446,12 @@
 
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
-
+                //校验是否是同一个买卖双方
+                //需要由同一个人或者单位管理员来发起
+                if(this.isChongQing&&!peopleInfo(infoObj,this.grInfo)){
+                    this.$message.error('需要由委托业务经纪人来申请!')
+                    return false
+                }
                 //校验是否在卖方名下
                 let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
                 let mfmx = await this.$http.post('/validate/validate/house/change',obj)
@@ -555,7 +539,11 @@
                 
                 if(res.haveMortgage!=true&&validate.isPass){
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
-
+                    //需要由同一个人或者单位管理员来发起
+                    if(this.isChongQing&&!peopleInfo(maimai,this.grInfo)){
+                        this.$message.error('需要由买卖业务经纪人来发起，或该单位的管理员发起!')
+                        return false
+                    }
                     //查询是否还在卖方名下
                     let obj = {ywbh:item.ywbh,validateSeller:{grqch:maimai.yd_gr[0].grqch,zjhm:maimai.yd_gr[0].zjhm,hdjdydm:maimai.yd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
                     let mfmx = await this.$http.post('/validate/validate/house/change',obj)
@@ -626,6 +614,11 @@
                     data.ywxh ='16316'
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
 
+                    //需要由同一个人或者单位管理员来发起
+                    if(this.isChongQing&&!peopleInfo(maimai,this.grInfo)){
+                        this.$message.error('需要由买卖业务经纪人来发起，或该单位的管理员发起!')
+                        return false
+                    }
                     if(this.isChongQing){
                         //添加校验 解除-发起时->房源核验卖方名下或回备库数据校验非买方名下可发起
                         let obj = {ywbh:item.ywbh,
@@ -773,7 +766,7 @@
                     }
                 });
             },
-		
+		    
       
 		
 

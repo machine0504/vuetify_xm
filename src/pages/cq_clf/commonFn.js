@@ -40,8 +40,51 @@ function analyzeIDCard(IDCard){
     if (age >= 18) { return true; }
     return false;
 }
-
+//校验变更业务或者注销业务的发起人是否正确   
+function peopleInfo(data,grinfo){
+    let peopleInfo = true
+    data.zjr.forEach(item=>{
+        if(item.grlb=='代理人'&&(item.zjhm!=grinfo.zjhm||item.grqch!=grinfo.grqch)&&grinfo.dwinfo.dwlb=='经纪企业'){
+            peopleInfo = false
+        }
+    })
+    return peopleInfo
+}
+function addzjr(data,grInfo){
+    return new Promise(resolve=>{
+        Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false}).then(dw=>{
+            let zjr = {
+                qllb: '',
+                grlb: '代理人',
+                grqch: grInfo.grqch,
+                zjlb: grInfo.zjlb,
+                zjhm: grInfo.zjhm,
+                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
+                dz: grInfo.dz ? grInfo.dz : '',
+                grxh:grInfo.grxh,
+                js:'代理人',
+                zjrlb:'代理人',
+                dwxx:{
+                    dwqch: dw.dwqch,
+                    zjlb: dw.zjlb,
+                    zjhm: dw.zjhm,
+                    dz: dw.dz ? dw.dz : '',
+                    dwxh: dw.dwxh,
+                    dwlb:dw.dwlb,
+                    js:dw.dwlb,
+                    lxdh: dw.lxdh ? dw.lxdh : '',
+                }
+            }
+            data.zjr.push(zjr)
+            resolve()
+        })
+    })
+    
+    
+}
 export  {
     saveInfoFn,
-    analyzeIDCard
+    analyzeIDCard,
+    peopleInfo,
+    addzjr
 }

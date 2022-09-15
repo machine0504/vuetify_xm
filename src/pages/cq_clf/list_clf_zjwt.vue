@@ -72,6 +72,7 @@
 </template>
 
 <script>
+import { peopleInfo,addzjr } from './commonFn.js';
 	export default {
         name:'list_clf_zjwt',
 		components: {
@@ -297,6 +298,12 @@
 			async zhuxiaoshenqing(item){
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                //需要由同一个人或者单位管理员来发起
+                if(this.isChongQing&&!peopleInfo(weituo,this.grInfo)){
+                    this.$message.error('需要由委托业务经纪人来发起，或该单位的管理员发起!')
+                    this.$loading.hide()
+                    return false
+                }
 				let data = {}
 				data.hd = {}
                 if(weituo.hd.agentInfo){
@@ -344,6 +351,12 @@
                 }
                 this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                //需要由同一个人或者单位管理员来发起
+                if(this.isChongQing&&!peopleInfo(weituo,this.grInfo)){
+                    this.$message.error('需要由委托业务经纪人来发起，或该单位的管理员发起!')
+                    this.$loading.hide()
+                    return false
+                }
 				let data = {}
 				data.hd = {}
                 //存储了代理人与被代理人的关系需要继承
@@ -440,22 +453,36 @@
                 });
             },
             async fabu(item){
-                this.$loading.show()
+                //判断房源委托是否注销
+                let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
+                if(sfzx&&!sfzx.isPass){
+                    this.$message.error(`存在已经发起的房源委托注销业务:${sfzx.mesg}`)
+                    return false
+                }
+                //判断同一个人是否发起过多个房源发布业务
+                let string = `ywbh=${item.ywbh}&name=${this.grInfo.grqch}&idCard=${this.grInfo.zjhm}&dwlb=${this.grInfo.dwinfo.dwlb}`
+                let sfcffb = await this.$http.get('/validate/validate/repeat/publish?'+string)
+                if(sfcffb&&!sfcffb.isPass){
+                    this.$message.error(`存在已经发起的房源发布业务:${sfcffb.mesg}`)
+                    return false
+                }
+
+				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
                 let weituoyc = await this.$http.get(`v2/business/get/pre/store?ywbh=${item.ywbh}&sm=房源委托`)
-				let data = {}
-				data.hd = {}
+
+				let data = {hd:{}}
+                if(weituo.hd.agentInfo){data.hd.agentInfo = weituo.hd.agentInfo}
 				data.ywxh = '80033';
                 data.hd.ywxlxh =  '80032';
-              
 				data.ssywbh = item.ywbh
-				data.jd_gr  =  weituo.jd_gr.filter(item=>{
-					return item.qllb=='所有权'
-				})
+				data.jd_gr  =  weituo.jd_gr.filter(item=>{return item.qllb=='所有权'})
                 data.jd_f  =  weituo.jd_f
                 data.jd_ql  =  weituo.jd_ql
 				data.zjjg   =    weituo.zjjg
 				data.zjr = weituo.zjr
+                data.zjr = data.zjr.filter(item=>{return item.grlb!='代理人'})
+                await addzjr(data,this.grInfo)
 				this.$loading.show()
 				this.$api.saveData(data).then(async res=>{
 					//房源发布的梯户比例 上次交易 
