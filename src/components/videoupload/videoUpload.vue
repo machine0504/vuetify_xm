@@ -3,7 +3,12 @@
         <v-form style="margin-top:20%" v-if="hasVideo">
             <v-row style="display:flex;justify-content: center;">
                 <div style="width:300px;height:300px;position: relative;display:flex;justify-content: center;align-items:center;background:#fff;border-radius:10px;flex-direction: column;">
-                    <img src="../../assets/视频下载.svg" width="200" height="200" class="content" title="点击下载视频" @click="download"/>
+                    <template v-if="$bit.deviceType=='Mobile'"> 
+                        <img src="../../assets/视频下载.svg" width="200" height="200" class="content" title="点击下载视频"/>
+                    </template>
+                    <template v-else>
+                        <img src="../../assets/视频下载.svg" width="200" height="200" class="content" title="点击下载视频" @click="download"/>
+                    </template>
                     <img src="../../assets/delete.png" style="
                         cursor: pointer;
                         position: absolute;
@@ -16,7 +21,18 @@
                 </div>
             </v-row>
         </v-form>
-        <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" title v-show="false" />
+        <template v-if="$bit.deviceType=='Mobile'">
+            <template v-if="isAndroid">
+                <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" style="display:none" capture="user"/>
+            </template>
+            <template v-else>
+                <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" style="display:none"/>
+            </template>
+        </template>
+        <template v-else>
+            <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" title style="display:none"/>
+            <!-- <v-file-input ref="inputVideo" accept="video/*" @change="uploadMp4($event)" v-show="false"></v-file-input> -->
+        </template>
         <div style="display:flex;justify-content: center;align-items:center;width:100%;height:100%" v-if="!hasVideo">
             <div style="padding:16px;width:80%;min-height:60%;border:2px dashed #000;background:#fff;border-radius:10px;display:flex;flex-direction: column;justify-content: center;">
                 <div style="color:orange;font-size:22px;font-weight:500;text-align:center;">请点击开始,对准自己,拍摄视频并用普通话大声朗读以下内容:</div>
@@ -44,6 +60,8 @@ export default {
             videolist:null,
             hasVideo:false,
             submitBtn:false,
+            isAndroid:false,
+            isiOS:false,
             videoOptions: {
                 width:300,
                 height:300,
@@ -67,7 +85,11 @@ export default {
         VideoPlayer
     },
     created(){
-
+        let ua = navigator.userAgent.toLowerCase();
+        //android终端
+        this.isAndroid = ua.indexOf('Android') > -1 || ua.indexOf('Adr') > -1; 
+        //ios终端
+        this.isiOS = !!ua.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
     },
     methods:{
         cancel() {
