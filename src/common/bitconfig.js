@@ -113,13 +113,14 @@ const showJZDYCCZR = ()=>{
 		return false;
 	}
 }
-//显示万元
+//显示万元 20220915 统一成元
 const showWY = ()=>{
-	if(containVersionTypeFn(WY_LIST,WY_LIST_NO)){
-		return true;
-	}else{
-		return false;
-	}
+	return false;
+	// if(containVersionTypeFn(WY_LIST,WY_LIST_NO)){
+	// 	return true;
+	// }else{
+	// 	return false;
+	// }
 }
 //ES配置
 const showES = ()=>{
