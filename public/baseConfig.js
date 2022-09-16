@@ -6,6 +6,8 @@ if(baseObj){
 	const baseUrl = baseObj.apiUrl;
 	const versionUrl = baseObj.versionurl;
 	const lb = baseObj.lb;
+	//是否内网
+	const isnw=baseObj.isnw
 	delete window.baseObj;
 
 	
@@ -14,7 +16,8 @@ if(baseObj){
 		versionType:versionType,
 		baseUrl:baseUrl,
 		versionUrl:versionUrl,
-		lb:lb
+		lb:lb,
+		isnw:isnw
 	}
 	window.baseConfig = baseConfig;
 	window.bitPlugins = {};

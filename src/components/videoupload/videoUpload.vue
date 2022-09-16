@@ -150,21 +150,25 @@ export default {
         startRecord(){
             const that=this
             if(window.cordova){
+            try{
                //开始录像（最长录制时间：15秒）
                navigator.device.capture.captureVideo(onSuccess, onError, {limit: 1,duration: 15,quality: 1});
                //录制成功
-               function onSuccess(mediaFiles) {
+               async function onSuccess(mediaFiles) {
+                alert(1)
                   var i, path, len;
                   //遍历获取录制的文件（iOS只支持一次录制一个视频或音频）
                   for (i = 0, len = mediaFiles.length; i < len; i += 1) {
                     path = mediaFiles[i].fullPath;
-                    window.resolveLocalFileSystemURI(path,
+                    that.$loading.show()
+                    await window.resolveLocalFileSystemURI(path,
                         function (fileEntry) {
                             fileEntry.file(
                                 function(file) {
                                     var reader = new FileReader();
                                     reader.onloadend = function (evt) {
                                         var base64 = evt.target.result; // this is your Base64 string
+                                        that.$loading.hide()
                                         that.$http.post("/file/upload", {
                                             zjxh: that.zjxh,
                                             ywbh: that.ywbh,
@@ -201,11 +205,16 @@ export default {
                     );
                   }
                }
-               //录制失败
-               function onError(error) {
-                  that.$confirm(`操作失败,错误码:${error.code}`,[{
-                    text:'知道了'
-                  }])
+                //录制失败
+                function onError(error) {
+                    that.$confirm(`操作失败,错误码:${error.code}`,[{
+                        text:'知道了'
+                    }])
+                }
+               }
+               catch(err){
+                    alert(err)
+                    alert(JSON.stringify(err))
                }
             }else{
                 this.$refs.inputVideo.click();
