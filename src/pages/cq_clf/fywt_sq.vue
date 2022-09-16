@@ -214,7 +214,8 @@ export default {
                                                 config2: '房源委托',
                                                 config11: '业务编号:',
                                                 config22: this.ywbh,
-                                                config3: `请权利人使用APP应用扫描此二维码`
+                                                config3: `请权利人使用APP应用扫描此二维码`,
+                                                buttonControl:'房源委托申请'
                                                 }   
                                     this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `ywxh=${80020}&ywbh=${this.ywbh}`,false)
                                     })
