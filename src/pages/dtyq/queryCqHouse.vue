@@ -49,7 +49,7 @@
           </tr>
           <tr>
             <td class="zd">居住权</td>
-            <td class="val">{{  }}</td>
+            <td class="val">/</td>
           </tr>
           <tr>
             <td class="zd">建筑面积</td>
