@@ -1,0 +1,28 @@
+<svg id="火箭PC" xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+  <g id="icon_PSD" data-name="icon PSD" transform="translate(0 56.714)">
+    <path id="路径_4" data-name="路径 4" d="M420.993,413.812s-.118-4.191,4.586-4.32c0,0-6.816-8.641,2.821-13.975,0,0,11.048-6.1,21.861,5.209,0,0,4.819-9.02,15.867-2.541,0,0,12.223-25.791,39.02-2.541,0,0,10.813-13.975,29.03-2.668,0,0,13.4-1.524,16.219,7.369,0,0,19.657-.921,20.6,13.562Z" transform="translate(-420.993 -320.621)" fill="#e95b3f" fill-rule="evenodd" opacity="0.9"/>
+    <path id="路径_5" data-name="路径 5" d="M445.229,367.936s4.57-11.244,14.23-5.654a2.8,2.8,0,0,1,3.586-.763s3.182-14.1,14.867-11.561c0,0-1.851-17.978,16.717-15.881,0,0,8.272-.444,11.859,11.371,0,0,5.727-3.367,8.619,4.191,0,0,5.206-5.526,10.3.191,0,0,11.453-12.833,23.717.19,0,0,2.6,3.43,2.025,9.847,0,0,7.752-2.033,9.2,6.479,0,0,8.966-.572,9.2,7.623a22.241,22.241,0,0,0-7.115-.889s-2.14-9.783-16.544-8.195c0,0-12.668-12.133-29.56.381,0,0-21.981-21.281-39.277,3.684,0,0-9.256-4.191-14.693,3.557A18.307,18.307,0,0,0,445.229,367.936Z" transform="translate(-432.688 -295.517)" fill="#ff6d6b" fill-rule="evenodd" opacity="0.8"/>
+    <path id="路径_6" data-name="路径 6" d="M604.05,259.839l10.121,53.552-3.692,2.922Z" transform="translate(-517.091 -259.776)" fill="#eb5e27" fill-rule="evenodd" opacity="0.5"/>
+    <path id="路径_7" data-name="路径 7" d="M600.851,266.223l7.257,51.964-4.075-.19Z" transform="translate(-515.271 -262.856)" fill="#eb5e27" fill-rule="evenodd" opacity="0.8"/>
+    <path id="路径_8" data-name="路径 8" d="M581.045,282.06l2.037,39.322h-1.846Z" transform="translate(-504.672 -270.499)" fill="#eb5e27" fill-rule="evenodd" opacity="0.8"/>
+    <path id="路径_9" data-name="路径 9" d="M575.306,285.006l1.145,38.115-2.419.445Z" transform="translate(-501.02 -271.92)" fill="#eb5e27" fill-rule="evenodd" opacity="0.7"/>
+    <path id="路径_10" data-name="路径 10" d="M549.558,265.855l-2.737,37.734-2.928.254Z" transform="translate(-485.362 -262.679)" fill="#eb5e27" fill-rule="evenodd" opacity="0.7"/>
+    <path id="路径_11" data-name="路径 11" d="M543.646,259.717l-4.9,40.465-4.2.635Z" transform="translate(-480.57 -259.717)" fill="#eb5e27" fill-rule="evenodd" opacity="0.5"/>
+  </g>
+  <g id="Rocket" transform="translate(51.484)">
+    <g id="Wings" transform="translate(0 42.214)">
+      <path id="Wing" d="M542.508,229.58s-12.76,2.369-9.3,34.473l13-10.07Z" transform="translate(-532.612 -229.58)" fill="#e16e37" fill-rule="evenodd"/>
+      <path id="Shadow" d="M533.846,271.233s3.519-26.6,16.465-26.6,5.595,13.5,5.595,13.5l-4.4,14.45Z" transform="translate(-533.208 -236.845)" fill="#fc9252" fill-rule="evenodd"/>
+      <path id="Wing-2" data-name="Wing" d="M601.86,229.58s12.759,2.369,9.3,34.473l-13-10.07Z" transform="translate(-564.243 -229.58)" fill="#e16e36" fill-rule="evenodd"/>
+      <path id="Shadow-2" data-name="Shadow" d="M601.21,271.233s-3.519-26.6-16.465-26.6-5.595,13.5-5.595,13.5l4.4,14.45Z" transform="translate(-554.066 -236.845)" fill="#fc9252" fill-rule="evenodd"/>
+    </g>
+    <g id="Rocket-2" data-name="Rocket" transform="translate(7.918)">
+      <path id="Under_base" data-name="Under base" d="M570.679,224.419H568.31q-1.686-.052-3.488-.055t-3.488.055h-2.37c-5.237-5.692-8.9-18.765-8.9-34,0-20.455,6.609-37.036,14.761-37.036s14.761,16.582,14.761,37.036C579.583,205.656,575.917,218.73,570.679,224.419Z" transform="translate(-548.95 -150.599)" fill="#2dcb73" fill-rule="evenodd"/>
+      <path id="Base_rocket" data-name="Base rocket" d="M573.715,218.883a69.476,69.476,0,0,0-19.858,0c-3.622-7.3-5.943-18.5-5.943-31.06,0-21.992,7.106-39.824,15.872-39.824s15.872,17.83,15.872,39.824C579.658,200.387,577.337,211.584,573.715,218.883Z" transform="translate(-547.914 -148)" fill="#fff" fill-rule="evenodd"/>
+      <circle id="Window_big" data-name="Window big" cx="7.188" cy="7.188" r="7.188" transform="translate(8.68 27.214)" fill="#2dcb73"/>
+      <circle id="Window_small" data-name="Window small" cx="2.862" cy="2.862" r="2.862" transform="translate(13.013 45.156)" fill="#2dcb73"/>
+      <path id="Shadow-3" data-name="Shadow" d="M584.71,218.912c-.555-.091-1.147-.172-1.76-.248a19.469,19.469,0,0,1-2.312,3.185h-2.369q-1.686-.052-3.488-.055t-3.488.055H570.7c14.09-29.081,6.809-64.59,4.544-73.789,8.55.617,15.408,18.191,15.408,39.792C590.653,200.416,588.332,211.613,584.71,218.912Z" transform="translate(-558.909 -148.029)" fill-rule="evenodd" opacity="0.05"/>
+    </g>
+    <path id="Drop" d="M573.814,293.3a5.1,5.1,0,0,1,5.118,5.085c0,5.576-5.118,11.467-5.118,11.467s-5.118-5.984-5.118-11.467A5.1,5.1,0,0,1,573.814,293.3Z" transform="translate(-550.025 -218.114)" fill="#424a5b" fill-rule="evenodd"/>
+  </g>
+</svg>

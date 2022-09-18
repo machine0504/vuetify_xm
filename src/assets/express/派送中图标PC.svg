@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <pattern id="pattern" preserveAspectRatio="none" width="100%" height="100%" viewBox="0 0 36 38">
+      <image width="36" height="38" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAmCAYAAACsyDmTAAAC2UlEQVRYhc2YXYhNURTHf1cHIWEKGflsisKLPJiSZCQf+XigjJIYI0IKER54psTDTMnDkBIPymcoH02KcKUUIh8lTUJEYjDuaLGOTrtzz9773G3yr1v3nLPO2r+z9tp7rXMKxWKRHJoJLAWmA8OM218Cl4CjwHVf175Ao4B9wEJH++PAZqDNdYBuHjCTgFYPGNESjdK40EAjgdMp0+Oi0cB5YGgooAhoAapzwMQaATSHApoHTKsAJtZ8YJbNKDKOh2skfibObQ0AE6sBuOgDtBtYERDA1FSgH/DRFegY8Fj/S5TGAKsCAg3ij8/brkCX9RdrSmAgUVXWRVtS9wnL8lulrIs2oDc2B576oaUlN5Dk06uAQM+A55UAfdFCGUrngO+VAIkO2Jw4Sh7uoM3UBegBsCcAkOxxT0MAiXYBpyqAOQLsdTF0BSppQ9aSA6bZZy/z6Ye+AiuBep1Gm+4Bi4B1QIfrIHlb2B5AHTAXmJjYQD8Dd4EzwDWjSDvJLB2uklV3QX9B5TNlXaK8EYoVaTvRU4/bgU8+OZPm0FVV2uhPBsYCNUBfYLABJPXvA/ACeATcBIpZPZAPULW2sHOAWmCgxb53or2oTZx/rWDS7J9V6FSVW2USiUZgMTDAMYKuegucAA4B9817zKSW153DwC1g9T+AQaO8XqdRNs0h5YDqtbVc3kWrrzuwVvetvy+fcQ5tBPZn3PwOuKpJW/AcWMpOL/0e0D/lukToJLBGpjFSwyyYDi0BrZ4gpmZrUqc9kMxIk6xK+bPD4qjdpW1w0BOgM8NMpnCnAE2w+CqocaVy8VHzv5WOUmQJo6nx+hWjUyMn1f2Gp49M+dayBv3mU1IgeSuZkafNKKfIE2oTsCUBFPKdTRRFumPWZRhJ8xXn2jZggU5RPG3i4wqw3TKY+LDl7ENxtgzYoFu6+cQyoCz7uFLfAb4ZdjKILGmb3utrkNibOSfn2oCmX1SvkOs4uSPuAAAAAElFTkSuQmCC"/>
+    </pattern>
+  </defs>
+  <g id="派送中图标PC" transform="translate(-61.948 -224.877)">
+    <g id="椭圆_3_拷贝_2" data-name="椭圆 3 拷贝 2" transform="translate(61.948 224.877)" fill="#fff" stroke="#d8d8d8" stroke-linejoin="round" stroke-width="2">
+      <circle cx="16" cy="16" r="16" stroke="none"/>
+      <circle cx="16" cy="16" r="15" fill="none"/>
+    </g>
+    <rect id="图层_14" data-name="图层 14" width="15.987" height="17.346" transform="translate(70.115 231.92)" fill="url(#pattern)"/>
+  </g>
+</svg>
