@@ -473,6 +473,8 @@ export default {
                                             {text:'确定',onPress:async ()=>{
                                                 this.$loading.show()
                                                 this.sendMessage()
+                                                this.saveHtcol();
+                                                this.$api.saveData(this.modulesData)
                                                 if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                                                     await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
                                                 }

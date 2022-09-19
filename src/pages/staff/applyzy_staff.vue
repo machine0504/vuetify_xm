@@ -262,7 +262,7 @@
 
       <!-- ems -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
-        <template v-if="$bitconfig.showEMS(ywdy.hddy)&&modulesData.kdxx.length>0">
+        <template v-if="$bitconfig.showEMS(ywdy.hddy,confirmData)&&modulesData.kdxx.length>0">
           <template>
             <v-tab :href="`#tab_ems_0`" :title="'EMS快递'">
               <span>EMS快递</span>
