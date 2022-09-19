@@ -24,7 +24,7 @@
                             <div class='pay-success-card-text  text-first'>订单号:<span style="margin-left:10px">{{this.queryInfo.lzh}}</span></div>
                             <div class='pay-success-card-text'><span>收款人:</span><span style="margin-left:10px">{{this.queryInfo.dwqc}}</span></div>
                             <div class='pay-success-card-text'><span>收款账号:</span><span style="margin-left:10px">{{this.queryInfo.xdzh}}</span></div>
-                            <div class='pay-success-card-text'><span>本次支付金额:</span ><span style="margin-left:10px">{{this.queryInfo.xzhbqfs}}</span></div>
+                            <div class='pay-success-card-text'><span>本次支付金额:</span ><span style="margin-left:10px">{{this.queryInfo.xzhbqfs}}(元)</span></div>
                             <div class='pay-success-card-text'><span>支付方式:</span><span style="margin-left:10px">{{this.queryInfo.fkjd}}</span></div>
                             <div class='pay-success-card-text'><span>支付时间:</span><span style="margin-left:10px">{{this.queryInfo.yjnr}}</span></div>
                         </div>

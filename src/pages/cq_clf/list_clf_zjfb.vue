@@ -292,6 +292,14 @@ import { peopleInfo,addzjr } from './commonFn.js';
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
                 let weituoyc = await this.$http.get(`/v2/business/get/pre/store?ywbh=${item.ywbh}&sm=房源委托`)
+                 //添加校验 同单位下只能发起一笔业务
+                let delegation = {djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布'}
+                let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
+                console.log(ywjy)
+                if(ywjy&&!ywjy.isPass){
+                    this.$message.error(`${ywjy.mesg}`)
+                    return false
+                }
 
 				let data = {hd:{}}
                 if(weituo.hd.agentInfo){data.hd.agentInfo = weituo.hd.agentInfo}
@@ -393,6 +401,14 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 if(this.isChongQing&&!peopleInfo(weituo,this.grInfo)){
                     this.$message.error('需要由发布业务经纪人来发起，或该单位的管理员发起!')
                     this.$loading.hide()
+                    return false
+                }
+                let delegation = {djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布'}
+                //添加校验
+                let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
+                console.log(ywjy)
+                if(ywjy&&!ywjy.isPass){
+                    this.$message.error(`${ywjy.mesg}`)
                     return false
                 }
 				let data = {}
