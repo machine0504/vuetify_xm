@@ -139,6 +139,7 @@ export default {
           to: '/user/menu',
         })
       }
+
   },
   methods: {
     //退出登录

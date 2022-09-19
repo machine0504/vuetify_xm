@@ -90,7 +90,7 @@
                     <div class="qtlogin">其它登录方式</div>
                     <div class="slide"></div>
                 </div>
-                <div class="message" >
+                <div class="message">
                     <img src="../../assets/cq/new_login/短信.svg" alt="" @click="yanzhen">
                     <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing&&$bit.deviceType == 'PC'">
                     <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toYananThirdLogin" style="margin-left:20px;" v-if="isYanan">
