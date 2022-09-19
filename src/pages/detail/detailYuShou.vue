@@ -64,6 +64,13 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
                         </v-col>
+						<!-- 20220916曾彦宁20220908 -->
+						<v-col v-if="versionType.indexOf('北海')>=0 && ywData.jd_ql.syq[0].jyywzmzshm !='' " class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						  <bit-input disabled auto-grow label="预售许可证号" v-model="ywData.jd_ql.syq[0].jyywzmzshm"></bit-input>
+						</v-col>
+						<v-col v-if="versionType.indexOf('北海')>=0 && ywData.jd_ql.syq[0].qlqsrq" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						  <bit-date disabled auto-grow label="发证日期" v-model="ywData.jd_ql.syq[0].qlqsrq" :today="false"></bit-date>
+						</v-col>
                         <v-col v-if="ywdy.ywdy.llywmc.indexOf('注销') !=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input required auto-grow label="注销原因" :disabled="!canEdit_zx" v-model="ywData.jd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                         </v-col>

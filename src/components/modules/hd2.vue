@@ -334,8 +334,10 @@ export default {
 		},
     //首付款校验
     sfkRules(dw) {
-      if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
-      	return false;
+			if(this.versionType.indexOf('北海')!=-1){
+				return [];
+			}else if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
+      	return [];
       }else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
