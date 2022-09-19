@@ -151,13 +151,13 @@ export default {
             const that=this
             if(window.cordova){
             try{
-               //开始录像（最长录制时间：15秒）
+               //开始录像(最长录制时间：15秒)
                navigator.device.capture.captureVideo(onSuccess, onError, {limit: 1,duration: 15,quality: 1});
                //录制成功
                async function onSuccess(mediaFiles) {
                 alert(1)
                   var i, path, len;
-                  //遍历获取录制的文件（iOS只支持一次录制一个视频或音频）
+                  //遍历获取录制的文件(iOS只支持一次录制一个视频或音频)
                   for (i = 0, len = mediaFiles.length; i < len; i += 1) {
                     path = mediaFiles[i].fullPath;
                     that.$loading.show()
