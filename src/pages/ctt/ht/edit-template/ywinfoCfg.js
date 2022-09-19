@@ -411,6 +411,8 @@ let htcolItems_cqclf=[
     {name:'成交方式',id:'htcol#cjfs'},
 	{name:'成交价格',id:'htcol#cjjg'},
 	{name:'成交价格大写',id:'htcol#cjjgdx'},
+	{name:'所占房屋份额',id:'htcol#szfwfe'},
+	{name:'所占房屋份额其他',id:'htcol#szfwfeqt'},
     /* {name:'居间服务合同编号',id:'htcol#jjfwhtbh'}, */
 	{name:'房地产经纪机构备案证书号',id:'htcol#jjjgbazsh'},
     {name:'抵押情况',id:'htcol#dyqk'},
@@ -1177,6 +1179,9 @@ let translateBaseData = (data,htlx) => {
     jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
     jdrResult.gyfe = joinArrayObjProp(sourceData, 'gyfe')
+    if(window.baseConfig.versionType.indexOf('重庆') !== -1) {
+		
+	}
     jdrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     jdrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
     jdrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')

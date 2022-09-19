@@ -252,7 +252,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		path: '/list_collect',
 		name: 'list_collect',
 		component: () => import('@/pages/list/list_collect.vue'),
@@ -943,5 +943,11 @@ export default [
 		path: '/ownershipSearchLog',
 		name: 'ownershipSearchLog',
 		component: () => import('@/pages/ownershipSearch/log')
+	},
+	//2022-9-15 快递信息详情
+	{
+		path: '/expressDetail',
+		name: 'expressDetail',
+		component: () => import('@/pages/express/detail')
 	},
 ]

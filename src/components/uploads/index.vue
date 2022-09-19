@@ -904,6 +904,11 @@ export default {
     compressImg(item, id) {
       if (item.zjlj && id == 0) {
         let a = item.zjlj
+        //如果存在内网 需要替换为内网地址 20220916 王富强提 缪代旭改
+        if(window.baseConfig.isnw){
+          //根据文件夹名 images截取
+          a=window.baseConfig.baseUrl.split('ii-ui')[0]+'images'+a.split('/images')[1]
+        }
         if (a.indexOf('jpg')!=-1) {
           a = a.split('.jpg')[0]
           return a + '_slt.jpg'

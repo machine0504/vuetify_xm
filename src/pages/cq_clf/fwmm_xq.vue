@@ -596,22 +596,21 @@ export default {
                                 }
                                 
                                 //校验人证是否真实
-                                // let peopleInfo = await this.validatePeople()
-                                // let isPeopel = true
-                                // peopleInfo.forEach(item=>{
-                                //     if(item == null||item==undefined||item=='')
-                                //     if(item.YWXX==null||item.YWXX==undefined||item.YWXX==''){
-                                //         isPeopel = false
-                                //     }
-                                //     if(item.YWXX){
+                                let peopleInfo = await this.validatePeople()
+                                let isPeopel = true
+                                peopleInfo.forEach(item=>{
+                                    if(item == null||item==undefined||item==''){
 
-                                //     }
-                                // })
-                                // if(!isPeopel){
-                                //     this.$message.error('人证信息有误,请检查您填写买房身份信息是否正确!')
-                                //     return false
-                                // }
-                                // return false
+                                    }
+                                    else if(item.YWXX==null||item.YWXX==undefined||item.YWXX==''){
+                                        isPeopel = false
+                                    }
+                                })
+                                if(!isPeopel){
+                                    this.$message.error('人证信息有误,请检查您填写买方身份信息是否正确!')
+                                    return false
+                                }
+                            
                                 //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){

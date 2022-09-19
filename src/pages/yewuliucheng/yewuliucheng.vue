@@ -128,7 +128,7 @@
       </v-card>
     </div>
     <!-- 多选处理模式 -->
-    <div v-else ref='scroll' class='table-div'>
+    <div v-else ref='scroll' id='scrollbox' class='table-div'>
       <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listcomputed" hide-default-footer fixed-header disable-pagination show-select item-key="ywbh" :height="resultRefH-1" v-tablePullLoading:[listLoad]="pullLoadingFn" disable-filtering disable-sort v-model="selected">
         <template v-slot:item.btns="{ item}">
           <v-btn v-if="selected.length<=1" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
@@ -309,18 +309,15 @@ export default {
       this.selected.forEach(item => {
         this.ywbhlist.push(item.ywbh)
       })
-      console.log(this.ywbhlist)
     },
   },
   activated() {
     if (this.zt == 0) {
       this.searchFn()
+    }else{
+      let el = document.getElementById('scrollbox')
+      el.scrollTo(0,this.scrollTop)
     }
-  },
-  //记录滚动的位子
-  deactivated () {
-    let el = document.getElementById('scrollbox')
-   console.log(el)
   },
   data: () => ({
     versionType: window.baseConfig.versionType,
@@ -450,6 +447,8 @@ export default {
     resultRefH: 0,
     selected: [],
     ywbhlist: [],
+
+    scrollTop:0,
   }),
   created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -813,10 +812,8 @@ export default {
     goYwrz(item) {
       this.$router.push(`/process?ywxh=${this.$route.query.ywxh}&ywbh=${item.ywbh}`)
     },
-
     //打开审批对话框，数据预处理
     async shenpi(item) {
-      console.log(this.selected)
       this.$loading.show()
       if (this.isChongQing) {
         let data = await this.$api.queryDetailData({ ywbh: item.ywbh })
@@ -903,7 +900,7 @@ export default {
 
     //详情
     async goDetailFn(item) {
-      console.log(item)
+      try{ this.scrollTop = document.getElementById('scrollbox').scrollTop}catch(e){}
       await this.$loading.show();
       if (item.llywmc.indexOf('房屋权属查询证明') != -1) {
         this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh })

@@ -21,18 +21,7 @@
                 </div>
             </v-row>
         </v-form>
-        <template v-if="$bit.deviceType=='Mobile'">
-            <template v-if="isAndroid">
-                <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" style="display:none" multiple="multiple" capture="camcorder"/>
-            </template>
-            <template v-else>
-                <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" style="display:none" capture="camcorder"/>
-            </template>
-        </template>
-        <template v-else>
-            <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" title style="display:none"/>
-            <!-- <v-file-input ref="inputVideo" accept="video/*" @change="uploadMp4($event)" v-show="false"></v-file-input> -->
-        </template>
+        <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" title style="display:none"/>
         <div style="display:flex;justify-content: center;align-items:center;width:100%;height:100%" v-if="!hasVideo">
             <div style="padding:16px;width:80%;min-height:60%;border:2px dashed #000;background:#fff;border-radius:10px;display:flex;flex-direction: column;justify-content: center;">
                 <div style="color:orange;font-size:22px;font-weight:500;text-align:center;">请点击开始,对准自己,拍摄视频并用普通话大声朗读以下内容:</div>
@@ -159,8 +148,77 @@ export default {
         },
         //开始录制
         startRecord(){
-            alert('开始录像...')
-            this.$refs.inputVideo.click();
+            const that=this
+            if(window.cordova){
+            try{
+               //开始录像（最长录制时间：15秒）
+               navigator.device.capture.captureVideo(onSuccess, onError, {limit: 1,duration: 15,quality: 1});
+               //录制成功
+               async function onSuccess(mediaFiles) {
+                alert(1)
+                  var i, path, len;
+                  //遍历获取录制的文件（iOS只支持一次录制一个视频或音频）
+                  for (i = 0, len = mediaFiles.length; i < len; i += 1) {
+                    path = mediaFiles[i].fullPath;
+                    that.$loading.show()
+                    await window.resolveLocalFileSystemURI(path,
+                        function (fileEntry) {
+                            fileEntry.file(
+                                function(file) {
+                                    var reader = new FileReader();
+                                    reader.onloadend = function (evt) {
+                                        var base64 = evt.target.result; // this is your Base64 string
+                                        that.$loading.hide()
+                                        that.$http.post("/file/upload", {
+                                            zjxh: that.zjxh,
+                                            ywbh: that.ywbh,
+                                            zjmc: that.zjmc,
+                                            imgdata: base64.split(",")[1],
+                                            czzt:that.grInfo.grqch,
+                                            czztdm:that.grInfo.zjhm,
+                                            suffix: "mp4",
+                                            sjly: "现场拍摄",
+                                        }).then((res) => {
+                                            that.videolist=res
+                                            if(that.videolist){
+                                                that.hasVideo=true
+                                                that.submitBtn=true
+                                            }
+                                        });
+                                    };
+                                    reader.readAsDataURL(file);
+                                }, 
+                                function (evt) { 
+                                    //failed to get file
+                                    that.$confirm(`读取视频文件错误`,[{
+                                        text:'知道了'
+                                    }])
+                                }
+                            );
+                        },
+                        // error callback
+                        function () { 
+                            that.$confirm(`读取视频文件失败`,[{
+                                text:'知道了'
+                            }])
+                        }
+                    );
+                  }
+               }
+                //录制失败
+                function onError(error) {
+                    that.$confirm(`操作失败,错误码:${error.code}`,[{
+                        text:'知道了'
+                    }])
+                }
+               }
+               catch(err){
+                    alert(err)
+                    alert(JSON.stringify(err))
+               }
+            }else{
+                this.$refs.inputVideo.click();
+            }
         },
         //结束录制
         stopRecord(){
