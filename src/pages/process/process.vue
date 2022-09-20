@@ -143,6 +143,13 @@
                               </v-btn>
                             </template>
                           </div>
+						  <div v-if="versionType.indexOf('延安') != -1 && lc.zt == '0' && lc.hdmc == ht.jd">
+						    <template v-for="(htBt, htBtIndex) in ht.wj">
+						      <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc && htBt.mc.indexOf('不动产登记受理单')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+						        <span>{{ htBt.mc }}</span>
+						      </v-btn>
+						    </template>
+						  </div>
                         </div>
                         <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
                         <div class="sj" v-if="!lc.tips">业务进行中</div>
