@@ -599,10 +599,9 @@ export default {
                                 let peopleInfo = await this.validatePeople()
                                 let isPeopel = true
                                 peopleInfo.forEach(item=>{
-                                    if(item == null||item==undefined||item==''){
+                                    if(item == null||item==undefined||item==''||JSON.stringify(item) == "{}"){
 
-                                    }
-                                    else if(item.YWXX==null||item.YWXX==undefined||item.YWXX==''){
+                                    }else if(item.YWXX==null||item.YWXX==undefined||item.YWXX==''){
                                         isPeopel = false
                                     }
                                 })

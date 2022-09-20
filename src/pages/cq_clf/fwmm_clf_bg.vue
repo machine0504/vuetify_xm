@@ -392,6 +392,7 @@ export default {
                                                 {text:'确定',onPress:async ()=>{
                                                     this.$loading.show()
                                                     await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                                    this.QianZiZhuangTai.status==0
                                                     this.qzIsBegin = {}
                                                     this.btnTypeFn()
                                                     this.$loading.hide()
