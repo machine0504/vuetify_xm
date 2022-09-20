@@ -1,9 +1,9 @@
 <template>
 	<v-container class="pa-5 pa-md-6 pa-lg-10" style="display: flex;justify-content: center;align-items: center;" v-if="!isLoad">
 		<v-card max-width="450" elevation="12" style="position: relative;width: 100%;">
-			<!-- <div class='close-box'>
+			<div  v-if="versionType.indexOf('重庆')!=-1" @click="backDetail" class='close-box'>
 				<img class='delete-img' src='../../assets/delete.png'  />
-			</div> -->
+			</div>
 			<v-row class="ma-0 px-5" justify="center" style="padding-top:20px;flex-direction: column;align-items:center">
 				<template v-if="shareConfig">
 					<div class="t" v-if="shareConfig.config1">
