@@ -91,7 +91,8 @@
                     <div class="slide"></div>
                 </div>
                 <div class="message">
-                    <img src="../../assets/cq/new_login/短信.svg" alt="" @click="yanzhen">
+                    <img src="../../assets/cq/new_login/短信.svg" alt="" @click="dxlogin">
+                    <img src="../../assets/cq/new_login/facelogin.svg" alt="" @click="facelogin" style="margin-left:20px;" v-if="cordova">
                     <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing&&$bit.deviceType == 'PC'">
                     <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toYananThirdLogin" style="margin-left:20px;" v-if="isYanan">
                 </div>
@@ -322,8 +323,12 @@ export default {
             this.$router.push('/service_platform');
         },
         //验证码登录
-        yanzhen() {
+        dxlogin() {
             this.$router.push('checking');
+        },
+        //人脸识别登录
+        facelogin(){
+            this.$router.push('facelogin')
         },
         //渝快办PC登录
         ykbLogin(){

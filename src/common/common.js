@@ -2172,7 +2172,7 @@ const bitFaceFn = async ( grInfo, opts, signType, grType, callBack ) => {
 			}
 		}
 	} ).catch( async err => {
-		if ( deviceType == 'Mobile' ) {
+		if ( deviceType == 'Mobile' && window.baseConfig.versionType.indexOf( '盐城' ) == -1) {
 			await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
 				if ( callBack ) {
 					callBack( {
