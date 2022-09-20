@@ -370,7 +370,7 @@
 							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									   <bit-select required label="付款划转方式" v-model="htnr.fkhzfs.ycsjz" :items="fkhzfs" :rules="formRules.NOEmpty" :hint="htnr.fkhzfs.ycsjz=='存量房交易资金监管账户划转'?htip:''"></bit-select>
+									   <bit-select required label="付款划转方式" @change="changefkhzfs" v-model="htnr.fkhzfs.ycsjz" :items="fkhzfs" :rules="formRules.NOEmpty" :hint="htnr.fkhzfs.ycsjz=='存量房交易资金监管账户划转'?htip:''"></bit-select>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -712,10 +712,11 @@
 
 		mounted() {
 			this.htnr = { ...this.htnr}
-			
 			if(this.htnr.sfkje&&this.htnr.sfkje.ycsjz){
-				console.log('llllssss')
                 this.clfthis.sfkje = this.htnr.sfkje.ycsjz
+			}
+			if(this.htnr.sfkje&&this.htnr.sfkje.ycsjz){
+                this.clfthis.fkhzfs = this.htnr.fkhzfs.ycsjz
 			}
 			/* if(this.htnr.fwlxsx.ycsjz != ""){
 				if(this.htnr.fwlxsx.ycsjz.length==5){
@@ -792,6 +793,13 @@
 		    },
 		},
 		methods: {
+			//监听付款方式
+			changefkhzfs(){
+				try{
+					this.clfthis.fkhzfs = this.htnr.fkhzfs.ycsjz
+				}catch(e){}
+				
+			},
 			//添加一个成交价格监听事件
 			watchMoney(e){
 				try{
