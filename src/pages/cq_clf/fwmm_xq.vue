@@ -144,7 +144,7 @@
                     <span>资金监管</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
-                    <zjjg_clf :sfdlr='sfdlr'  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
+                    <zjjg_clf :sfdlr='sfdlr' :fkhzfs='fkhzfs'  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
                 </v-tab-item>
                 
                 <v-tab v-if="versionType.indexOf('重庆')<0&&versionType.indexOf('延安')<0" href="#tab_gh" key="tab_gh">
@@ -381,6 +381,8 @@ export default {
             stepCount:5,
             //监听首付款金额
             sfkje:0,
+            //查询付款划转方式
+            fkhzfs:'',
         }
     },
     methods:{
@@ -596,20 +598,19 @@ export default {
                                 }
                                 
                                 //校验人证是否真实
-                                let peopleInfo = await this.validatePeople()
-                                let isPeopel = true
-                                peopleInfo.forEach(item=>{
-                                    if(item == null||item==undefined||item==''){
+                                // let peopleInfo = await this.validatePeople()
+                                // let isPeopel = true
+                                // peopleInfo.forEach(item=>{
+                                //     if(item == null||item==undefined||item==''||JSON.stringify(item) == "{}"){
 
-                                    }
-                                    else if(item.YWXX==null||item.YWXX==undefined||item.YWXX==''){
-                                        isPeopel = false
-                                    }
-                                })
-                                if(!isPeopel){
-                                    this.$message.error('人证信息有误,请检查您填写买方身份信息是否正确!')
-                                    return false
-                                }
+                                //     }else if(item.YWXX==null||item.YWXX==undefined||item.YWXX==''){
+                                //         isPeopel = false
+                                //     }
+                                // })
+                                // if(!isPeopel){
+                                //     this.$message.error('人证信息有误,请检查您填写买方身份信息是否正确!')
+                                //     return false
+                                // }
                             
                                 //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
                                 this.modulesData.jd_gr.forEach(item=>{
@@ -680,6 +681,18 @@ export default {
                             })
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                                 fn:async ()=>{
+                                    if( this.status==3&&
+                                        this.fkhzfs=='双方自行划转'&&
+                                        this.modulesData.zjjg&&
+                                        this.modulesData.zjjg.jgxx&&
+                                        this.modulesData.zjjg.jgxx.cjjg){
+                                           this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
+                                           return false
+                                    }
+                                    if(this.fkhzfs=='存量房交易资金监管账户划转'&&this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
+                                        this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
+                                        return false
+                                    }
                                     if(this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
                                         this.$loading.show()
                                         await this.$http.get('/v2/business/delete/fund/'+this.ywbh)

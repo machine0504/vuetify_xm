@@ -912,6 +912,8 @@ select:-ms-input-placeholder {
 	overflow-y: auto;
 	-ms-overflow-style: none;
 	margin: 0 !important;
+	left: 0 !important;
+	top: 0 !important;
 }
 
 .bit-tabs1.v-tabs .v-slide-group__content::-webkit-scrollbar {

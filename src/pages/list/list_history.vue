@@ -88,7 +88,7 @@
               </template>
             </template>
             <template v-else>
-              <template v-if="(item.sjywmc.indexOf('存量房资金监管')<0||item.sjywmc.indexOf('存量房资金监管变更')>=0)&&item.isFQR=='是'&&item.hdmc == '申请'&&item.ywbh.length==13">
+              <template v-if="((item.clfzjjgddfq&&item.clfzjjgddfq=='true')||item.sjywmc.indexOf('存量房资金监管')<0||item.sjywmc.indexOf('存量房资金监管变更')>=0)&&item.isFQR=='是'&&item.hdmc == '申请'&&item.ywbh.length==13">
                 <v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">
                   删除
                   <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
