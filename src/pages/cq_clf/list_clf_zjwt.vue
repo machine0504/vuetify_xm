@@ -358,7 +358,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     return false
                 }
                 //添加校验 同单位下只能发起一笔业务
-                let delegation = {djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布'}
+                let delegation = {ywbh:item.ywbh,djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'委托变更'}
                 let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
                 if(ywjy&&!ywjy.isPass){
                     this.$message.error(`${ywjy.mesg}`)
