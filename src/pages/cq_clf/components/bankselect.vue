@@ -80,6 +80,7 @@ export default {
             },
             isshow:false,
             zhmctext:'',
+            versionType: window.baseConfig.versionType,
         }
     },
     props:{
@@ -100,12 +101,16 @@ export default {
     watch:{
         showbank:function(){
             if(this.showbank==true){
+                
                 this.isshow = this.showbank
                 this.bankArr = []
                 this.search = {
                     zhmc:"",
                     csmc:'',
                     hbdm:'',
+                }
+                if(this.versionType.indexOf('重庆')>=0){
+                    this.search.csmc = '重庆市'
                 }
                 this.bankId = ''
             }

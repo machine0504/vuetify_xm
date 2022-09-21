@@ -392,6 +392,7 @@ export default {
                                                 {text:'确定',onPress:async ()=>{
                                                     this.$loading.show()
                                                     await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                                    this.QianZiZhuangTai.status==0
                                                     this.qzIsBegin = {}
                                                     this.btnTypeFn()
                                                     this.$loading.hide()
@@ -473,6 +474,8 @@ export default {
                                             {text:'确定',onPress:async ()=>{
                                                 this.$loading.show()
                                                 this.sendMessage()
+                                                this.saveHtcol();
+                                                this.$api.saveData(this.modulesData)
                                                 if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                                                     await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
                                                 }
@@ -571,6 +574,7 @@ export default {
                                                 this.$loading.show()
                                                 await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
                                                 this.qzIsBegin = {}
+                                                this.QianZiZhuangTai.status= 0
                                                 this.btnTypeFn()
                                             }},
                                 ])
@@ -616,7 +620,7 @@ export default {
                             if(this.status==2){
                                 if(!this.loginUser){
                                     this.btnType.btns=[{ str:'不同意',color: '#1976d2',fn:()=>{
-                                        //this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', optType: 'clearAll' })
+                                        this.$api.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', optType: 'clearAll' })
                                         this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:1})
                                         this.status = 1 
                                         this.btnTypeFn()

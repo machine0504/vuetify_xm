@@ -641,7 +641,7 @@ export default {
                                 jiagehuishang = await this.priceLAW()
                             }
                             if(!jiagehuishang){
-                                this.$message.error('价格误差过大')
+                                this.$message.error('开盘均价-楼栋均价（各申报栋楼总价之和除以可销售面积之和）≤±1')
                                 return false
                             }
 
@@ -916,13 +916,7 @@ export default {
         },
         //监听输入框数据
         watchMoneyInput($event, fenzu_index,zd){
-            if(!this.saveTime){
-                this.saveTime = setTimeout(() => {
-                    saveInfo(this.data,this.tabArr);
-                    localStorage.setItem('noSaveInfo',JSON.stringify(this.data))
-                    this.saveTime = null
-                }, 60000);
-            }
+            
             
             //监听装配率
             if(zd.zdzwmc=='装配率'&&(this.ywdy.hddy.sjywmc=='进度勘察'||this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商')){

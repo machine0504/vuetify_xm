@@ -371,7 +371,7 @@ export default {
     } else {
       this.disXcz = false
     }
-    if (this.wjmc.indexOf('税票') != -1) {
+    if (this.wjmc.indexOf('税票') != -1 && window.baseConfig.versionType.indexOf('延安') == -1) {
       this.disSp = true
     } else {
       this.disSp = false

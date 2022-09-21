@@ -201,7 +201,7 @@ router.beforeEach(async (to, from, next) => {
 
 
 	//这些路由 不显示 appBar  其他显示
-	if (to.query.tlxx_previewImg || to.path.indexOf('/paySuccess') != -1 || to.path.indexOf('/qianziiframe') != -1 || to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/govlogintuser' || to.path.indexOf('/govlogintext') != -1 || to.path == '/govlogin' || to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList') {
+	if (to.query.tlxx_previewImg || to.path.indexOf('/paySuccess') != -1 || to.path.indexOf('/qianziiframe') != -1 || to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/govlogintuser' || to.path.indexOf('/govlogintext') != -1 || to.path == '/govlogin' || to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking' ||to.path == '/facelogin' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList') {
 		await store.commit('barShow', false);
 
 	} else {
@@ -253,7 +253,7 @@ router.beforeEach(async (to, from, next) => {
 			next();
 		} else {
 			await store.commit('barShow', false);
-			if (to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance' || to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/xxuploads' || to.path == '/websocket' || to.path == '/cardOCR' || to.path == '/pdf-view' || to.path == '/tlys' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/qc_face' || to.path == '/apitest' || to.path == '/view_xm' || to.path == '/view_lpb') {
+			if (to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'||to.path == '/facelogin' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance' || to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/xxuploads' || to.path == '/websocket' || to.path == '/cardOCR' || to.path == '/pdf-view' || to.path == '/tlys' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/qc_face' || to.path == '/apitest' || to.path == '/view_xm' || to.path == '/view_lpb') {
 				next();
 			} else {
 				if (storage.getItem('_fromLogin')) {

@@ -168,7 +168,7 @@ export default {
 			let that = this
 			window.addEventListener('message',that.submitFn,false)
 		}
-
+        
         this.$loading.show()
         if(this.$route.query.signusertype){
             this.signusertype = this.$route.query.signusertype
@@ -268,7 +268,7 @@ export default {
 					if (mesinfo.type != 'success'){
 						this.$loading.hide()
 						if(mesinfo['msg']){
-							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与业务人员签属完成')>=0){
+							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与人员签字')>=0){
 								this.$confirm('请等待其他参与业务人员签属完成', [{
 									text: '知道了',
 									onPress: async () => {
@@ -328,6 +328,13 @@ export default {
 						 this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
 							this.$router.replace('/yewuliucheng?ywxh='+this.ywData.ywxh)
 						}},]);
+					}).catch(e=>{
+						this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+						if(this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0){
+							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
+								this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywData.zjjg.zjjgywbh})
+							}
+						}
 					})
 				}
 			}

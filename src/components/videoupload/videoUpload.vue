@@ -3,21 +3,11 @@
         <v-form style="margin-top:20%" v-if="hasVideo">
             <v-row style="display:flex;justify-content: center;">
                 <div style="width:300px;height:300px;position: relative;display:flex;justify-content: center;align-items:center;background:#fff;border-radius:10px;flex-direction: column;">
-                    <template v-if="$bit.deviceType=='Mobile'"> 
-                        <img src="../../assets/视频下载.svg" width="200" height="200" class="content" title="点击下载视频"/>
-                    </template>
-                    <template v-else>
-                        <img src="../../assets/视频下载.svg" width="200" height="200" class="content" title="点击下载视频" @click="download"/>
-                    </template>
-                    <img src="../../assets/delete.png" style="
-                        cursor: pointer;
-                        position: absolute;
-                        top: 15px;
-                        left: calc(50% - 18px);
-                        z-index: 2;
-                    " width="36" height="36" @click="deleteImg($event)" />
-                    <button style="color: #fff;background: #4CAF50;border-radius: 6px;width: 80px;height:36px;margin-top:16px" @click="stopRecord">确定</button>
-                    <!-- <video-player :options="videoOptions"/> -->
+                    <video-player :options="videoOptions"/>
+                    <div style="margin-top:16px">
+                        <button style="color: #fff;background: #E91E63;border-radius: 6px;width: 70px;height:30px;" @click="deleteImg($event)">删除</button>
+                        <button style="color: #fff;background: #4CAF50;border-radius: 6px;width: 70px;height:30px;margin-left:24px" @click="stopRecord">确定</button>
+                    </div>
                 </div>
             </v-row>
         </v-form>
@@ -36,7 +26,6 @@
 </template>
 <script>
 /*eslint-disable*/
-import axios from "axios";
 import VideoPlayer from './components/videoplayer.vue'
 export default {
     data(){
@@ -57,14 +46,13 @@ export default {
                 language: 'zh-CN', // 设置语言
                 muted: false, // 是否静音
                 inactivityTimeout: false,
-                autoplay: true,
+                autoplay: false,
                 controls: true,
                 playbackRates: [0.5, 1, 1.5, 2, 2.5],//倍速
                 sources: [
                     {
-                        src:"//vjs.zencdn.net/v/oceans.mp4",
+                        src:"",
                         type: "video/mp4",
-                        poster: '//vjs.zencdn.net/v/oceans.png'
                     }
                 ]
             }
@@ -112,29 +100,13 @@ export default {
                 .then((res) => {
                     that.videolist=res
                     if(that.videolist){
+                        that.videoOptions.sources[0].src=that.videolist.zjlj
                         that.hasVideo=true
                         that.submitBtn=true
                     }
                     that.$refs.inputVideo.value = "";
                 });
             };
-        },
-        download() {
-            let suffix = this.videolist.zjlj.substring(this.videolist.zjlj.length - 7, this.videolist.zjlj.length).split('.')[1]
-            let url = window.baseConfig.baseUrl + `/file/download?id=${this.videolist.wjxh}`
-            this.$loading.show()
-            axios.get(url, {
-                responseType: 'arraybuffer'
-            }).then(res => {
-                this.$loading.hide()
-                let blob = new Blob([res.data], { type: `application/${suffix};charset=UTF-8` })
-                let fileNamet = this.videolist.wjmc + `.${suffix}`
-                var link = document.createElement('a');
-                link.href = window.URL.createObjectURL(blob);
-                link.download = fileNamet;
-                link.click();
-                window.URL.revokeObjectURL(link.href) //释放内存
-            })
         },
         //删除视频
         deleteImg(e) {
@@ -150,12 +122,10 @@ export default {
         startRecord(){
             const that=this
             if(window.cordova){
-            try{
                //开始录像(最长录制时间：15秒)
                navigator.device.capture.captureVideo(onSuccess, onError, {limit: 1,duration: 15,quality: 1});
                //录制成功
                async function onSuccess(mediaFiles) {
-                alert(1)
                   var i, path, len;
                   //遍历获取录制的文件(iOS只支持一次录制一个视频或音频)
                   for (i = 0, len = mediaFiles.length; i < len; i += 1) {
@@ -181,6 +151,7 @@ export default {
                                         }).then((res) => {
                                             that.videolist=res
                                             if(that.videolist){
+                                                that.videoOptions.sources[0].src=that.videolist.zjlj
                                                 that.hasVideo=true
                                                 that.submitBtn=true
                                             }
@@ -211,11 +182,6 @@ export default {
                         text:'知道了'
                     }])
                 }
-               }
-               catch(err){
-                    alert(err)
-                    alert(JSON.stringify(err))
-               }
             }else{
                 this.$refs.inputVideo.click();
             }

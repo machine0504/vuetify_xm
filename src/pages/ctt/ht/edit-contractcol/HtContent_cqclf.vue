@@ -110,7 +110,7 @@
 									
 									
 									<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqk.ycsjz=='该房屋已附着户籍'">
-									  <bit-input required uppercase auto-grow label="违约金比例" v-model="htnr.hjwyje.ycsjz" suffix="/万" :rules="formRules.NOEmpty"
+									  <bit-input required uppercase auto-grow label="户籍迁移违约金比例" v-model="htnr.hjwyje.ycsjz" suffix="/万" :rules="formRules.NOEmpty"
 										 hint="未按约定期限履行义务的，每逾期一日，违约方支付房地产价款万分之几的违约金"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -131,7 +131,10 @@
 						<v-card outlined>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" >
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="clfthis&&clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0">
+										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htjgRules(htnr.dj.ycsjz)" @change="dyChange"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-else>
 										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htjgRules(htnr.dj.ycsjz)" @change="dyChange"></bit-input>
 									</v-col>
 									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -141,7 +144,11 @@
 										<bit-input required uppercase auto-grow label="余款付款金额" v-model="htnr.ycxfkje.ycsjz" suffix="元" :rules="htnr.fkfs.ycsjz == '一次性付款' ? formRules.moneyRules : formRules.ok" disabled></bit-input>
 									</v-col>
 									
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" >
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="clfthis&&clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0">
+										<bit-input disabled v-if="clfthis&&clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0" required label="付款方式" v-model="htnr.fkfs.ycsjz"  :rules="formRules.NOEmpty" ></bit-input>
+										<bit-select v-else required label="余款付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty" @change="fkfsChange"></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-else>
 										<bit-input disabled v-if="clfthis&&clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0" required label="付款方式" v-model="htnr.fkfs.ycsjz"  :rules="formRules.NOEmpty" ></bit-input>
 										<bit-select v-else required label="余款付款方式" v-model="htnr.fkfs.ycsjz" :items="fkfs" :rules="formRules.NOEmpty" @change="fkfsChange"></bit-select>
 									</v-col>
@@ -255,7 +262,10 @@
 										<bit-input required auto-grow  label="首付款条件" v-model="htnr.sfktj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'"
 										 :rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.NOEmpty : formRules.ok"></bit-input>
 									</v-col> -->
-									
+									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input @input="watchsfk" required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" @change="dkjeChange"
+											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.sfkje.ycsjz) : formRules.ok"></bit-input>
+									</v-col>
 									
 									<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 									   <bit-select required label="首付款付款约定" v-model="htnr.sfkfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="dkfsfkChange"></bit-select>
@@ -278,13 +288,7 @@
 										 :rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.NOEmpty : formRules.ok" clearable></bit-input>
 									</v-col> -->
 									
-									
-									 
-									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input @input="watchsfk" required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" @change="dkjeChange"
-											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.sfkje.ycsjz) : formRules.ok"></bit-input>
-									</v-col>
-									
+						
 									<!-- <v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required uppercase auto-grow label="首付款金额占比" v-model="htnr.sfkjezb.ycsjz" suffix="%" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" hint="首期房价款占全部房价款的比率"
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.moneyRules : formRules.ok" ></bit-input>
@@ -299,15 +303,15 @@
 										<bit-input required uppercase auto-grow label="商业贷款金额" v-model="htnr.sydkje.ycsjz" :rules="htjgRules(htnr.sydkje.ycsjz)" suffix="元" @change="dkjeChange"></bit-input>
 									</v-col>
 									
-									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<!-- <v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required uppercase auto-grow label="余款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  disabled
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.dkje.ycsjz)  : formRules.ok"></bit-input>
-									</v-col>
+									</v-col> -->
 									
 									
 									<!-- 20220816新增余款付款约定 -->
 									<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-									   <bit-select required label="余款付款约定" v-model="htnr.ykfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="ykfkChange"></bit-select>
+									   <bit-select required label="贷款付款约定" v-model="htnr.ykfkyd.ycsjz" :items="ykfktj" :rules="formRules.NOEmpty" @change="ykfkChange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ykfkyd.ycsjz=='某年某月某日前'">
 									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.ykfkydsz1.ycsjz" hint="余款付款约定维护" clearable ></bit-date>
@@ -366,7 +370,7 @@
 							<v-card-text class="pa-2 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									   <bit-select required label="付款划转方式" v-model="htnr.fkhzfs.ycsjz" :items="fkhzfs" :rules="formRules.NOEmpty" :hint="htnr.fkhzfs.ycsjz=='存量房交易资金监管账户划转'?htip:''"></bit-select>
+									   <bit-select required label="付款划转方式" @change="changefkhzfs" v-model="htnr.fkhzfs.ycsjz" :items="fkhzfs" :rules="formRules.NOEmpty" :hint="htnr.fkhzfs.ycsjz=='存量房交易资金监管账户划转'?htip:''"></bit-select>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -658,6 +662,7 @@
 				/* hjqk:['有','无'], */
 				dydjzxyd:['本合同签订后几日内','乙方按揭贷款审批通过之日起几日内','某年某月某日前','其他'],
 				hjqyyd:['房屋交付前','房屋办理权属转移登记后几日内','某年某月某日前','其他'],
+				ykfktj:['某年某月某日前','本合同签订后几日内','甲乙双方办理权属转移登记手续前','甲乙双方办理权属转移登记且抵押登记完成后','其他'],
 				ycxfktj:['某年某月某日前','本合同签订后几日内','甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）','甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）','其他'],
 				dkwptj:['某年某月某日前','甲乙双方办理权属转移登记前','甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）','甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）','其他'],
 				qszydjtj:['乙方贷款审批通过后几日内','甲方抵押登记注销后几日内','乙方贷款审批通过且甲方抵押登记注销后几日内','本合同签订后几日内','某年某月某日前','其他'],
@@ -707,10 +712,11 @@
 
 		mounted() {
 			this.htnr = { ...this.htnr}
-			
 			if(this.htnr.sfkje&&this.htnr.sfkje.ycsjz){
-				console.log('llllssss')
                 this.clfthis.sfkje = this.htnr.sfkje.ycsjz
+			}
+			if(this.htnr.fkhzfs&&this.htnr.fkhzfs.ycsjz){
+                this.clfthis.fkhzfs = this.htnr.fkhzfs.ycsjz
 			}
 			/* if(this.htnr.fwlxsx.ycsjz != ""){
 				if(this.htnr.fwlxsx.ycsjz.length==5){
@@ -787,6 +793,13 @@
 		    },
 		},
 		methods: {
+			//监听付款方式
+			changefkhzfs(){
+				try{
+					this.clfthis.fkhzfs = this.htnr.fkhzfs.ycsjz
+				}catch(e){}
+				
+			},
 			//添加一个成交价格监听事件
 			watchMoney(e){
 				try{
@@ -1102,7 +1115,7 @@
 					}
 				}
 			},
-			ykfkChange(){
+			ykfkChange(){ 
 				if(this.htnr.ykfkyd.ycsjz != ""){
 					if(this.htnr.ykfkyd.ycsjz=='某年某月某日前'){
 						this.htnr.ykfkydsz2.ycsjz=''
@@ -1110,11 +1123,11 @@
 					}else if(this.htnr.ykfkyd.ycsjz=='本合同签订后几日内'){
 						this.htnr.ykfkydsz1.ycsjz=''
 						this.htnr.ykfkydsz3.ycsjz=''
-					}else if(this.htnr.ykfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）'){
+					}else if(this.htnr.ykfkyd.ycsjz=='甲乙双方办理权属转移登记手续前'){
 						this.htnr.ykfkydsz1.ycsjz=''
 						this.htnr.ykfkydsz2.ycsjz=''
 						this.htnr.ykfkydsz3.ycsjz=''
-					}else if(this.htnr.ykfkyd.ycsjz=='甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）'){
+					}else if(this.htnr.ykfkyd.ycsjz=='甲乙双方办理权属转移登记且抵押登记完成后'){
 						this.htnr.ykfkydsz1.ycsjz=''
 						this.htnr.ykfkydsz2.ycsjz=''
 						this.htnr.ykfkydsz3.ycsjz=''

@@ -10,6 +10,11 @@ export default [
         component: () => import('../pages/login/new_login'),
     },
     {
+        path: '/facelogin',
+        name: 'new_facelogin',
+        component: () => import('../pages/login/new_facelogin'),
+    },
+    {
         path: '/mobilelogin',
         name: 'mobilelogin',
         component: () => import('../pages/login/moblieLogin'),

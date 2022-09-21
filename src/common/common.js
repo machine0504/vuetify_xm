@@ -2305,7 +2305,7 @@ const bitFaceFn = async ( grInfo, opts, signType, grType, callBack ) => {
 			}
 		}
 	} ).catch( async err => {
-		if ( deviceType == 'Mobile' ) {
+		if ( deviceType == 'Mobile' && window.baseConfig.versionType.indexOf( '盐城' ) == -1) {
 			await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
 				if ( callBack ) {
 					callBack( {
@@ -3366,6 +3366,7 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 let throttleMark = 0;
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
+	await fileCheck(ywbh)
 	await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 		if ( hddy.sjywmc.indexOf( '现房买卖' ) != -1 || hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) != -1 ) {
@@ -5008,6 +5009,35 @@ const  judgeJtfcmxInfoFn = async(ywbh,hddy,callback)=>{
 				callback();
 			}
 		}
+	})
+}
+
+
+//20220902 校验家庭房产明细
+const fileCheck = (ywbh)=>{
+	return new Promise(resolve=>{
+		Vue.prototype.$api.getZjList({ ywbh: ywbh }).then(res=>{
+			let fileCheck = {
+				isPass:true,
+				fileName:[]
+			}
+			res.total.forEach(item=>{
+				if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
+					fileCheck.isPass = false
+					fileCheck.fileName.push(item.wjmc)
+				}
+			})
+
+			if(fileCheck.isPass){
+				resolve()
+			}else{
+				Vue.prototype.$loading.hide( );
+                Vue.prototype.$confirm( `附件未上传完成，请先上传${fileCheck.fileName.toString()}`, [ {
+					text: '知道了'
+				} ] );
+			}
+			return false
+		})
 	})
 }
 
