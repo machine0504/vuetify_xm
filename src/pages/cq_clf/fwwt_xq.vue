@@ -583,7 +583,7 @@ export default {
                                     fn: async () =>{
                                         this.$loading.show()
                                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
-                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
                                         }else{
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                                         }
@@ -599,7 +599,7 @@ export default {
                                     this.$loading.show()
                                     this.BeginnewQianZi(()=>{
                                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
-                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
                                         }else{
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                                         }
@@ -610,7 +610,7 @@ export default {
                                 this.btnType.btns.push({str: `前往电子签字`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
                                     if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
-                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
                                     }else{
                                         this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                                     }
