@@ -283,8 +283,8 @@ export default {
 						}
 						return false
 					}		
-					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
+					//await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+					await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
 					
 					
 				    //资金监管自动盖章
@@ -321,7 +321,7 @@ export default {
 							})
 							return false
 						} 
-						if(this.ywData.hd.sjywmc.indexOf('存量房')>=0){
+						if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0){
 							this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 							return false
 						}
