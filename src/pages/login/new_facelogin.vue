@@ -6,11 +6,13 @@
                 <div style="position:absolute;right:12px"><span class="zc_text" @click="login">密码登录</span></div>
             </div>
             <template v-if="isHanzhong">
-                <div class="aside_content_hz" style="display:flex;align-items: center;justify-content: center;">
-                    <img src="../../assets/cq/new_login/hzzjjg.svg" alt="" style="display:block" width="150" height="150">
-                </div>
-                <div class="aside_content_hz" style="display:flex;align-items: center;justify-content: center;">
-                    <img src="../../assets/cq/new_login/hzzjjgpt.png" alt="" style="display:block" width="60%">
+                <div class="aside_content_hz" style="margin-bottom:16px">
+                    <div style="display:flex;align-items: center;justify-content: center;">
+                        <img src="../../assets/cq/new_login/hzzjjg.svg" alt="" style="display:block" width="120" height="120">
+                    </div>
+                    <div style="display:flex;align-items: center;justify-content: center;">
+                        <img src="../../assets/cq/new_login/hzzjjgpt.png" alt="" style="display:block" width="60%">
+                    </div>
                 </div>
             </template>
             <template v-else>
