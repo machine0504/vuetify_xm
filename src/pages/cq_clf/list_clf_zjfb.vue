@@ -403,7 +403,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     this.$loading.hide()
                     return false
                 }
-                let delegation = {djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布'}
+                let delegation = {ywbh:item.ywbh,djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布变更'}
                 //添加校验
                 let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
                 console.log(ywjy)

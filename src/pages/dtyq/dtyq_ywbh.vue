@@ -916,13 +916,7 @@ export default {
         },
         //监听输入框数据
         watchMoneyInput($event, fenzu_index,zd){
-            if(!this.saveTime){
-                this.saveTime = setTimeout(() => {
-                    saveInfo(this.data,this.tabArr);
-                    localStorage.setItem('noSaveInfo',JSON.stringify(this.data))
-                    this.saveTime = null
-                }, 60000);
-            }
+            
             
             //监听装配率
             if(zd.zdzwmc=='装配率'&&(this.ywdy.hddy.sjywmc=='进度勘察'||this.ywdy.hddy.sjywmc=='价格会商'||this.ywdy.hddy.sjywmc=='价格再会商')){

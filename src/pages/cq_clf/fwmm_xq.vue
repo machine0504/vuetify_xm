@@ -1257,7 +1257,7 @@ export default {
                 return false
             }
             if(!this.$refs.zjjg_clf.validate()&&this.status==3){
-                this.$message.error('资金监管信息填写完整')
+                this.$message.error('请将资金监管信息填写完整')
                 return false
             }
             

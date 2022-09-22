@@ -168,7 +168,7 @@ export default {
 			let that = this
 			window.addEventListener('message',that.submitFn,false)
 		}
-
+        
         this.$loading.show()
         if(this.$route.query.signusertype){
             this.signusertype = this.$route.query.signusertype
@@ -268,7 +268,7 @@ export default {
 					if (mesinfo.type != 'success'){
 						this.$loading.hide()
 						if(mesinfo['msg']){
-							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与业务人员签属完成')>=0){
+							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与人员签字')>=0){
 								this.$confirm('请等待其他参与业务人员签属完成', [{
 									text: '知道了',
 									onPress: async () => {
@@ -283,8 +283,8 @@ export default {
 						}
 						return false
 					}		
-					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
+					//await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+					await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
 					
 					
 				    //资金监管自动盖章
@@ -304,11 +304,11 @@ export default {
 					}
 					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
 						this.$loading.hide();
-						if(this.$route.query.yjnr =='房源委托'){
+						if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){
 							this.$loading.show()
 							let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
                             this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:yw.ywxh}).then(async res=>{
-								this.$message.success('房源委托办理完毕')
+								this.$message.success(`${this.$route.query.yjnr}办理完毕`)
 								this.$loading.show()
 								// let urltext = window.baseConfig.baseUrl
                                 // let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
@@ -321,13 +321,20 @@ export default {
 							})
 							return false
 						} 
-						if(this.ywData.hd.sjywmc.indexOf('存量房')>=0){
+						if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0){
 							this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 							return false
 						}
 						 this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
 							this.$router.replace('/yewuliucheng?ywxh='+this.ywData.ywxh)
 						}},]);
+					}).catch(e=>{
+						this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+						if(this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0){
+							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
+								this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywData.zjjg.zjjgywbh})
+							}
+						}
 					})
 				}
 			}

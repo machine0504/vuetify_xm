@@ -384,18 +384,16 @@ export default {
 					}
 					await this.$loading.show();
 					await this.getPageConfigFn(async () => {
-						await this.getzjjgzzhData(this.ywbh,this.ywxh,false,async()=>{
-							await this.getDetailDataFn(async ()=>{
-								await this.getRightHolderConfirmData(async ()=>{
-									await this.getSSYWBH(async()=>{
-										await this.getHtFn(async ()=>{
-											await this.getZjlbFn(async ()=>{
-												this.btnTypeFn();
-											});
-										})
-									})	
-								});
-							})	
+						await this.getDetailDataFn(async ()=>{
+							await this.getRightHolderConfirmData(async ()=>{
+								await this.getSSYWBH(async()=>{
+									await this.getHtFn(async ()=>{
+										await this.getZjlbFn(async ()=>{
+											this.btnTypeFn();
+										});
+									})
+								})	
+							});
 						})
 							
 					});
@@ -489,7 +487,7 @@ export default {
 					"hjVersion":window.baseConfig.versionType
 					//"hjVersion":"盐城"
 				};
-				await this.$http.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData,{ bitload: false,errorHandle: false }).then(async (res) => {
+				await this.$http.post('/spfzjjg/getXnzzh', getZzhData,{ bitload: false,errorHandle: false }).then(async (res) => {
 					if(handle){
 						await this.$message.success('获取资金监管子账户成功!');
 						if(callback){

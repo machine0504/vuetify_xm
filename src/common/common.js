@@ -434,8 +434,8 @@ const numUppercase = ( num ) => {
 	.replace( /^整$/, '零元整' );
 }
 
-//房屋分组
-const housesGroupFn = ( data,hddy ) => {
+//房屋添加层排序号 chpxh
+const housesAddXhFn = (data,hddy)=>{
 	if ( !data ) {
 		data = [ ]
 	}
@@ -501,6 +501,127 @@ const housesGroupFn = ( data,hddy ) => {
 	}
 	dyMask = unique( dyMask );
 	cMask = unique( cMask );
+	for ( let k = 0; k < data.length; k++ ) {
+		let index_dy = dyMask.indexOf( data[ k ].dy );
+		let index_c = cMask.indexOf( data[ k ].qsc);
+		if ( !zhData.dy[ index_dy ] ) {
+			zhData.dy[ index_dy ] = {
+				c: [ ],
+				dy: data[ k ].dy
+			}
+		}
+		if ( !zhData.dy[ index_dy ].c[ index_c ] ) {
+			zhData.dy[ index_dy ].c[ index_c ] = {
+				h: [ ],
+				qsc: data[ k ].zhzhc,
+				zhzhc: data[ k ].zhzhc,
+				dy: data[ k ].dy
+			}
+		}
+		if(reg.test(+( ( data[ k ].fh + '' ).replace(/[^0-9]/ig,'') ))){
+			zhData.dy[ index_dy ].c[ index_c ].h.push( {
+				...data[ k ],
+			} )
+		}else{
+			zhData.dy[ index_dy ].c[ index_c ].h.unshift( {
+				...data[ k ],
+			} )
+		}
+		
+	}
+	//排序 户
+	zhData.dy.forEach( val => {
+		val.c.forEach( va => {
+			va.h.sort( ( a, b ) => {
+				let szA = +( ( a.fh + '' ).replace(/[^0-9]/ig,'') );
+				let szB = +( ( b.fh + '' ).replace(/[^0-9]/ig,'') );
+				if(reg.test(szA)&&reg.test(szB)){
+					return szA - szB;
+				}else{
+					return -1;
+				}
+			} )
+		} )
+	} )
+	
+	let returnData = {
+		data:[],
+		dyMask:dyMask,
+		cMask:cMask,
+		allCount:allCount,
+		syqCount:syqCount,
+		dyqCount:dyqCount,
+		yyqCount:yyqCount,
+		xzqCount:xzqCount,
+		wqlCount:wqlCount,
+	}
+	//...
+	zhData.dy.forEach( val => {
+		val.c.forEach( va => {
+			va.h.forEach((h,index)=>{
+				h.chpxh = (index+1)+'';
+				returnData.data.push(h)
+			})
+		} )
+	} )
+	
+	return returnData;
+}
+
+//房屋分组
+const housesGroupFn = ( hData,hddy ) => {
+	if ( !hData ) {
+		hData = [ ]
+	}
+	if ( hddy == void 0 ) {
+		hddy = {}
+	};
+	let reg = /\d/;
+	let returnData = housesAddXhFn(hData,hddy);
+	let data = returnData.data;
+	let zhData = {
+		dy: [ ]
+	};
+	let dyMask = returnData.dyMask,
+		cMask = returnData.cMask,
+		allCount = returnData.allCount,
+		syqCount = returnData.syqCount,
+		dyqCount = returnData.dyqCount,
+		yyqCount = returnData.yyqCount,
+		xzqCount = returnData.xzqCount,
+		wqlCount = returnData.wqlCount;
+	for ( let i = 0; i < data.length; i++ ) {
+		dyMask.push( data[ i ].dy );
+		if(!data[ i ].zhzhc){
+			data[ i ].zhzhc = data[ i ].qsc;
+		}
+		if(data[ i ].qsc){
+			cMask.push( data[ i ].qsc );
+		}else{
+			cMask.unshift(data[ i ].qsc);
+		}
+		if(data[ i ].zhzhc){
+			cMask.push( data[ i ].zhzhc );
+		}else{
+			cMask.unshift(data[ i ].zhzhc);
+		}
+		data[ i ].canSelect = returnCanSelectFn( data[ i ],hddy );
+		allCount++;
+		if ( data[ i ].syq=='true' ) {
+			syqCount++;
+		}else{
+			wqlCount++;
+		}
+		if ( data[ i ].dyq=='false' ) {
+			dyqCount++;
+		}
+		if ( data[ i ].yyq=='false' ) {
+			yyqCount++;
+		}
+		if ( data[ i ].xzq=='false' ) {
+			xzqCount++;
+		}
+	}
 	for ( let k = 0; k < data.length; k++ ) {
 		let index_dy = dyMask.indexOf( data[ k ].dy );
 		let index_c = cMask.indexOf( data[ k ].zhzhc);
@@ -605,10 +726,22 @@ const housesGroupFn = ( data,hddy ) => {
 			va.h.sort( ( a, b ) => {
 				let szA = +( ( a.fh + '' ).replace(/[^0-9]/ig,'') );
 				let szB = +( ( b.fh + '' ).replace(/[^0-9]/ig,'') );
-				if(reg.test(szA)&&reg.test(szB)){
-					return szA - szB;
+				if(a.chpxh&&b.chpxh){
+					if(a.chpxh!=b.chpxh){
+						return +a.chpxh - +b.chpxh;
+					}else{
+						if(reg.test(szA)&&reg.test(szB)){
+							return szA - szB;
+						}else{
+							return -1;
+						}
+					}
 				}else{
-					return -1;
+					if(reg.test(szA)&&reg.test(szB)){
+						return szA - szB;
+					}else{
+						return -1;
+					}
 				}
 			} )
 		} )
@@ -2935,7 +3068,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 				} );
 			}
 
-			//限售
+			// 生成业务 限售
 			if ( !ywbh || ywbh == '' || ywbh == undefined || ywbh == null ) {
 				xszcFn( modulesData, hddy, async ( ) => {
 					tdhzjgcfFn( modulesData, hddy, async ( ) => {
@@ -2975,7 +3108,6 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 						// }
 						//保存
 						await Vue.prototype.$api.saveData( modulesData ).then( res => {
-							//Vue.prototype.$loading.hide( );
 							resolve( res );
 						} ).catch( err => {
 							Vue.prototype.$loading.hide( );
