@@ -283,8 +283,8 @@ export default {
 						}
 						return false
 					}		
-					await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
+					//await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+					await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
 					
 					
 				    //资金监管自动盖章
@@ -304,11 +304,11 @@ export default {
 					}
 					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
 						this.$loading.hide();
-						if(this.$route.query.yjnr =='房源委托'){
+						if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){
 							this.$loading.show()
 							let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
                             this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:yw.ywxh}).then(async res=>{
-								this.$message.success('房源委托办理完毕')
+								this.$message.success(`${this.$route.query.yjnr}办理完毕`)
 								this.$loading.show()
 								// let urltext = window.baseConfig.baseUrl
                                 // let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
@@ -321,7 +321,7 @@ export default {
 							})
 							return false
 						} 
-						if(this.ywData.hd.sjywmc.indexOf('存量房')>=0){
+						if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0){
 							this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
 							return false
 						}

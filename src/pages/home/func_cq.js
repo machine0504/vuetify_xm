@@ -1725,7 +1725,7 @@ function getData(){
                 name: '买卖合同变更',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/合同网签.png")
                 })(),
                 fn: () => {
                     Vue.prototype.$bit.router.push('/list_clf_zjwq?ywxh=80290')
@@ -1735,7 +1735,7 @@ function getData(){
                 name: '买卖合同解除',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/合同网签.png")
                 })(),
                 fn: () => {
                     Vue.prototype.$bit.router.push('/list_clf_zjwq?ywxh=16316')
@@ -1836,7 +1836,7 @@ function getData(){
                 name: '买卖合同变更',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/合同网签.png")
                 })(),
                 fn: () => {
                     Vue.prototype.$bit.router.push('/list_clf_zjwq?ywxh=80290')
@@ -1846,7 +1846,7 @@ function getData(){
                 name: '买卖合同解除',
                 show:true,
                 src: (function () {
-                    return require("../../assets/icon1.svg")
+                    return require("../../assets/cq/合同网签.png")
                 })(),
                 fn: () => {
                     Vue.prototype.$bit.router.push('/list_clf_zjwq?ywxh=16316')

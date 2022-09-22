@@ -583,7 +583,7 @@ export default {
                                     fn: async () =>{
                                         this.$loading.show()
                                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
-                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
                                         }else{
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                                         }
@@ -598,7 +598,11 @@ export default {
                                 this.btnType.btns.push({str: `开始电子签字`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
                                     this.BeginnewQianZi(()=>{
-                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
+                                        }else{
+                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+                                        }
                                     })
                                 }})
                             }
@@ -606,13 +610,13 @@ export default {
                                 this.btnType.btns.push({str: `前往电子签字`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
                                     if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
-                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托'}})
+                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
                                     }else{
                                         this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
                                     }
                                 }})
                             }
-                            if(this.QianZiZhuangTai.status=='2'){
+                            if(this.QianZiZhuangTai.status=='2'&&this.ywdy.hddy.sjywmc.indexOf('注销')<0){
                                 this.btnType.btns.push({str: `邀请经纪人电子签章`,color: '#1976d2',fn:async()=>{
                                     let shareConfig={
                                         config1: `扫码前往确认信息:`,

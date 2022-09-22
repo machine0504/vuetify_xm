@@ -130,6 +130,12 @@ export default {
                   //遍历获取录制的文件(iOS只支持一次录制一个视频或音频)
                   for (i = 0, len = mediaFiles.length; i < len; i += 1) {
                     path = mediaFiles[i].fullPath;
+                    alert(`fullpath:${path}`)
+                    alert(`localURL:${mediaFiles[i].localURL}`)
+                    if(that.isiOS){
+                        path='file:///'+'var'+path.split('/var')[1]
+                        alert(`path:${path}`)
+                    }
                     that.$loading.show()
                     await window.resolveLocalFileSystemURI(path,
                         function (fileEntry) {
@@ -161,6 +167,7 @@ export default {
                                 }, 
                                 function (evt) { 
                                     //failed to get file
+                                    that.$loading.hide()
                                     that.$confirm(`读取视频文件错误`,[{
                                         text:'知道了'
                                     }])
@@ -168,7 +175,10 @@ export default {
                             );
                         },
                         // error callback
-                        function () { 
+                        function (err) { 
+                            that.$loading.hide()
+                            alert(err)
+                            alert(JSON.stringify(err))
                             that.$confirm(`读取视频文件失败`,[{
                                 text:'知道了'
                             }])

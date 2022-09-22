@@ -263,7 +263,7 @@
 										 :rules="htnr.fkfs.ycsjz == '贷款方式付款' ? formRules.NOEmpty : formRules.ok"></bit-input>
 									</v-col> -->
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input @input="watchsfk" required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" @change="dkjeChange"
+										<bit-input @input="watchsfk" required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" 
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.sfkje.ycsjz) : formRules.ok"></bit-input>
 									</v-col>
 									
@@ -271,6 +271,9 @@
 									   <bit-select required label="首付款付款约定" v-model="htnr.sfkfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="dkfsfkChange"></bit-select>
 									</v-col>
 									
+									<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款' && htnr.sfkfkyd.ycsjz !='某年某月某日前' 
+										&& htnr.sfkfkyd.ycsjz !='本合同签订后几日内'&& htnr.sfkfkyd.ycsjz !='其他'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+									</v-col>
 									<!-- 20220816新增 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='某年某月某日前'">
 									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.sfkfkydsz1.ycsjz" hint="贷款方式付款条件维护" clearable ></bit-date>
@@ -295,12 +298,19 @@
 									</v-col>
 									 -->
 									 
-									<!-- 20220816新增 -->
-									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款' || htnr.dkfs.ycsjz=='公积金贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="公积金贷款金额" v-model="htnr.gjjdkje.ycsjz" :rules="htjgRules(htnr.gjjdkje.ycsjz)" suffix="元" @change="dkjeChange"></bit-input>
+									<!-- 20220921贷款 -->
+									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required uppercase auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  
+											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.dkje.ycsjz)  : formRules.ok"></bit-input>
 									</v-col>
-									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款' || htnr.dkfs.ycsjz=='商业贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="商业贷款金额" v-model="htnr.sydkje.ycsjz" :rules="htjgRules(htnr.sydkje.ycsjz)" suffix="元" @change="dkjeChange"></bit-input>
+									
+									
+									<!-- 20220816新增 -->
+									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required uppercase auto-grow label="贷款中公积金贷款金额" v-model="htnr.gjjdkje.ycsjz" :rules="htjgRules(htnr.gjjdkje.ycsjz)" suffix="元" ></bit-input>
+									</v-col>
+									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input required uppercase auto-grow label="贷款中商业贷款金额" v-model="htnr.sydkje.ycsjz" :rules="htjgRules(htnr.sydkje.ycsjz)" suffix="元" ></bit-input>
 									</v-col>
 									
 									<!-- <v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
