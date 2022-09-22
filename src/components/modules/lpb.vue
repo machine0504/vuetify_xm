@@ -495,7 +495,7 @@ export default {
 				{ text: '限制文号', align: 'center',class: 'bit-table-header font', value: 'xzwh' },
 				{ text: '申请执行人', align: 'center',class: 'bit-table-header font', value: 'sqzxr' },
 				{ text: '业务发起者', align: 'center',class: 'bit-table-header font', value: 'czr' },
-				{ text: '操作时间', align: 'center',class: 'bit-table-header font', value: 'czsj' },
+				{ text: '操作时间', align: 'center',class: 'bit-table-header font ', value: 'czsj',width:'117' },
 				{ text: '状态', align: 'center',class: 'bit-table-header font', value: 'zt' },
 				{ text: '附记', align: 'center',class: 'bit-table-header font', value: 'fj' },
 				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'cfyy' },
@@ -633,6 +633,16 @@ export default {
 				this.dialogInfoHistory.info.djxx = res.djxx?res.djxx:[];
 				this.dialogInfoHistory.info.xzxzxx = res.xzxzxx?res.xzxzxx:[];
 				this.dialogInfoHistory.info.wxzjxx = res.wxzjxx?res.wxzjxx:[];
+				if(this.dialogInfoHistory.info.xzxzxx&&this.dialogInfoHistory.info.xzxzxx.length>1){
+					this.dialogInfoHistory.info.xzxzxx.sort((a,b)=>{
+						if(a.czsj&&b.czsj){
+							return b.czsj>a.czsj?1:-1;
+						}else{
+							return -1;
+						}
+					})
+				}
+				console.log(7755533,this.dialogInfoHistory.info.xzxzxx)
 				await this.$loading.hide();
 				setTimeout(async()=>{
 					this.containerRefOffsetHeight = this.$refs.containerRef.offsetHeight;
