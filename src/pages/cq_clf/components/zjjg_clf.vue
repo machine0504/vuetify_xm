@@ -524,6 +524,9 @@ export default {
 			showbankdialog:false,
 			buyOrSeller:'',
 			titleString:'',
+
+			buyCheckJszh:true,
+			sellerCheckJszh:true,
 		};
 	},
 	async created() {
@@ -646,6 +649,10 @@ export default {
 			if(this.datainfo.zjjg.ydzhxx.khyh==''||this.datainfo.zjjg.ydzhxx.yhzh==''){
                 return false
 			}
+			if(!this.sellerCheckJszh ){
+				return false
+			}
+			this.sellerCheckJszh = false
 			this.loading_seller = false
 			this.$refs.form_zjjg.validate()
 			//校验卖方账号信息
@@ -665,6 +672,7 @@ export default {
 			try{
 				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
 					this.loading_seller=true
+					this.sellerCheckJszh = true
 					if(res.data.type=='success'){
 						this.selle_ruler = true
 						if(res.data.data.state!='1'){
@@ -689,6 +697,10 @@ export default {
 			if(this.datainfo.zjjg.jdzhxx.khyh==''||this.datainfo.zjjg.jdzhxx.yhzh==''){
                 return false
 			}
+			if(!this.buyCheckJszh ){
+				return false
+			}
+			this.buyCheckJszh = false
 			this.loding_Buyers = false
 			this.$refs.form_zjjg.validate()
 			let obj = {
@@ -707,6 +719,7 @@ export default {
 			try{
 				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
 					this.loding_Buyers = true
+					this.buyCheckJszh = true
 					if(res.data.type=='success'){
                         this.Buyers_ruler = true
 						if(res.data.data.state!='1'){
