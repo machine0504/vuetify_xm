@@ -1,19 +1,28 @@
 <template>
     <div class="wrap">
-        <v-container :fluid="$bit.deviceType == 'Mobile'?true:false">
+        <v-container :fluid="$bit.deviceType == 'Mobile'?true:false" style="position:relative">
             <div class="top_content">
-                <div class="ic_text"><v-icon dark color="#333333">mdi-arrow-left</v-icon></div>
                 <div><span class="dl_text">短信登录</span></div>
-                <div><span class="zc_text" @click="login">密码登录</span></div>
+                <div style="position:absolute;right:12px"><span class="zc_text" @click="login">密码登录</span></div>
             </div>
-            <div class="aside_content">
-                <div class="img_logo">
-                    <img src="../../assets/cq/new_login/logo.svg" alt="">
+            <template v-if="isHanzhong">
+                <div class="aside_content_hz" style="display:flex;align-items: center;justify-content: center;">
+                    <img src="../../assets/cq/new_login/hzzjjg.svg" alt="" style="display:block" width="150" height="150">
                 </div>
-                <div class="text_logo">
-                    一体化
+                <div class="aside_content_hz" style="display:flex;align-items: center;justify-content: center;">
+                    <img src="../../assets/cq/new_login/hzzjjgpt.png" alt="" style="display:block" width="60%">
                 </div>
-            </div>
+            </template>
+            <template v-else>
+                <div class="aside_content">
+                    <div class="img_logo">
+                        <img src="../../assets/cq/new_login/logo.svg" alt="">
+                    </div>
+                    <div class="text_logo">
+                        一体化
+                    </div>
+                </div>
+            </template>
             <v-form ref="form" lazy-validation v-model="valid" class="nocq_main_content">
                 <v-row>
                     <v-col cols="12">
@@ -80,7 +89,8 @@ export default {
             uuid: '',
             suffix:false,
             codeText:'',
-            timer:null
+            timer:null,
+            isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
         }
     },
     created(){},
@@ -159,11 +169,8 @@ export default {
         width: 100%;
         height: 5vh;
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
-        .ic_text{
-            opacity: 0;
-        }
         .dl_text{
             width: 80px;
             font-size: 20px;
