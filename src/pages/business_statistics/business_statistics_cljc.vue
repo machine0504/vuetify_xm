@@ -19,11 +19,11 @@
           </v-menu>
         </v-col>
       </v-row>
-      <v-col cols="12" sm="12" md="6" lg="6" v-if="!isXingtai">
-        <div id="tsChart" class="mychart"></div>
+      <v-col cols="12" sm="12" md="12" lg="12" v-if="!isXingtai">
+        <div id="chart" class="mychart"></div>
       </v-col>
-      <v-col cols="12" sm="12" md="6" lg="6" v-if="!isXingtai">
-        <div id="mjChart" class="mychart"></div>
+      <v-col cols="12" sm="12" md="12" lg="12" v-if="!isXingtai">
+        <div id="chart1" class="mychart"></div>
       </v-col>
       <v-col cols="12" sm="12" md="12" lg="12" v-if="isXingtai">
         <div id="tsChart" class="mychart"></div>
@@ -45,91 +45,188 @@ export default {
       date: '',
       menu: false,
       charts: '',
+      yearDate: '',
+      monthDate: '',
+      currentDate: '',
     }
   },
-  mounted() {
+  async mounted() {
     document.documentElement.scrollTop = document.body.scrollTop = 0
     if (!this.isXingtai) {
-      this.drawChart()
+      await this.getCurrentDate()
+      await this.drawChart()
     }
   },
   methods: {
+    async getCurrentDate() {
+      this.now_year = new Date().getFullYear();
+      this.now_month = new Date().getMonth() + 1;
+      this.now_day = new Date().getDate();
+      //now_time 当前日期
+      let now_time = "";
+      let year_time = "";
+      let month_time = "";
+      now_time += this.now_year;
+      if (this.now_month < 10) {
+        now_time += '-0' + this.now_month;
+        if (this.now_day < 10) {
+          now_time += '-0' + this.now_day;
+        } else {
+          now_time += '-' + this.now_day;
+        }
+      } else {
+        now_time += '-' + this.now_month;
+        if (this.now_day < 10) {
+          now_time += '-0' + this.now_day;
+        } else {
+          now_time += '-' + this.now_day;
+        }
+      }
+      this.currentDate = now_time
+      year_time += this.now_year - 1
+      if (this.now_month < 10) {
+        year_time += '-0' + this.now_month;
+        if (this.now_day < 10) {
+          year_time += '-0' + this.now_day;
+        } else {
+          year_time += '-' + this.now_day;
+        }
+      } else {
+        year_time += '-' + this.now_month;
+        if (this.now_day < 10) {
+          year_time += '-0' + this.now_day;
+        } else {
+          year_time += '-' + this.now_day;
+        }
+      }
+      this.yearDate = year_time
+      month_time += this.now_year
+      if (this.now_month < 10) {
+        month_time += '-0' + (this.now_month - 1);
+        if (this.now_day < 10) {
+          month_time += '-0' + this.now_day;
+        } else {
+          month_time += '-' + this.now_day;
+        }
+      } else {
+        month_time += '-' + (this.now_month - 1);
+        if (this.now_day < 10) {
+          month_time += '-0' + this.now_day;
+        } else {
+          month_time += '-' + this.now_day;
+        }
+      }
+      this.monthDate = month_time
+    },
     drawChart() {
       this.$loading.show()
-      var tsChart = echarts.init(document.getElementById('tsChart'))
-      var mjChart = echarts.init(document.getElementById('mjChart'))
-      this.$http.post('/bms/bigData/queryClCountByNow', {
-        "type": '商品房',
+      var chart = echarts.init(document.getElementById('chart'))
+      var chart1 = echarts.init(document.getElementById('chart1'))
+      this.$http.post('/bms/bigData/querySpfkcBh', {
+        "mounthDateStr": this.currentDate,
+        "qxmc": ""
       }).then(async res => {
-        this.$loading.hide()
-        tsChart.setOption({
-          title: {
-            text: '商品房交易套数占比',
-            left: 'center'
-          },
-          tooltip: {
-            trigger: 'item'
-          },
-          legend: {
-            orient: 'vertical',
-            left: 'left',
-          },
-          series: [
-            {
-              name: '套数',
-              type: 'pie',
-              radius: '50%',
-              data: [
-                { value: res[0].clts, name: '存量套数' },
-                { value: res[0].jyts, name: '交易套数' },
-              ],
-              emphasis: {
-                itemStyle: {
-                  shadowBlur: 10,
-                  shadowOffsetX: 0,
-                  shadowColor: 'rgba(0, 0, 0, 0.5)'
-                }
-              }
-            }
-          ]
-        });
-        mjChart.setOption({
-          title: {
-            text: '商品房交易面积占比',
-            left: 'center'
-          },
-          tooltip: {
-            trigger: 'item'
-          },
-          legend: {
-            orient: 'vertical',
-            left: 'left',
-          },
-          series: [
-            {
-              name: '面积',
-              type: 'pie',
-              radius: '50%',
-              data: [
-                { value: res[0].clmj, name: '存量面积' },
-                { value: res[0].jymj, name: '交易面积' },
-              ],
-              emphasis: {
-                itemStyle: {
-                  shadowBlur: 10,
-                  shadowOffsetX: 0,
-                  shadowColor: 'rgba(0, 0, 0, 0.5)'
-                }
-              }
-            }
-          ]
-        });
-        window.addEventListener('resize', () => {
-          tsChart.resize()
-          mjChart.resize()
+        this.$http.post('/bms/bigData/querySpfkc', {
+          "endDateStr": this.currentDate,
+          "qxmc": ""
+        }).then(async res1 => {
+          chart.setOption({
+            title: {
+              text: '当月库存变化',
+              left: 'center'
+            },
+            tooltip: {
+              trigger: 'axis'
+            },
+            legend: {
+              data: ['套数', '面积']
+            },
+            xAxis: {
+              data: res.map(item => item[0])
+            },
+            yAxis: [
+              {
+                type: 'value',
+                name: '套数',
+                position: 'left',
+                offset: 80, // y轴位置的偏移量
+              },
+              {
+                type: 'value',
+                name: '面积',
+                position: 'right',
+              },
+            ],
+            series: [
+              {
+                name: '套数库存减少量',
+                type: 'line',
+                data: res.map(item => Math.abs(item[1])),
+                yAxisIndex: 0,
+                color: '#1976D2'
+              },
+              {
+                name: '面积库存减少量',
+                type: 'line',
+                data: res.map(item => Math.abs(item[2])),
+                yAxisIndex: 1,
+                color: 'rgb(63,218,213)'
+              },
+            ]
+          });
+          chart1.setOption({
+            title: {
+              text: '当前存量',
+              left: 'center'
+            },
+            tooltip: {
+              trigger: 'axis'
+            },
+            legend: {
+              data: ['套数', '面积']
+            },
+            xAxis: {
+              data: res.map(item => item[0])
+            },
+            yAxis: [
+              {
+                type: 'value',
+                name: '套数',
+                position: 'left',
+                offset: 80, // y轴位置的偏移量
+              },
+              {
+                type: 'value',
+                name: '面积',
+                position: 'right',
+              },
+            ],
+            series: [
+              {
+                name: '套数库存量',
+                type: 'bar',
+                barWidth:'50',
+                data: res1.map(item => item[1]),
+                yAxisIndex: 0,
+                color: '#1976D2'
+              },
+              {
+                name: '面积库存量',
+                type: 'bar',
+                barWidth:'50',
+                data: res1.map(item => item[2]),
+                yAxisIndex: 1,
+                color: 'rgb(63,218,213)'
+              },
+            ]
+          });
+          window.addEventListener('resize', () => {
+            chart.resize()
+            chart1.resize()
+          })
+          this.$loading.hide()
         })
       })
-
     },
     drawXingtai() {
       this.$loading.show()

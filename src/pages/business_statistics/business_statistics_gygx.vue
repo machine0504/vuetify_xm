@@ -2,7 +2,7 @@
   <v-container>
     <v-row>
       <v-col cols="12" sm="12" md="6" lg="4">
-        <bit-select label="年份" v-model="year" :items="yearArr" item-text="name" item-value="value"></bit-select>
+        <bit-date label="结束时间" v-model="endTime" :today="false"></bit-date>
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="4">
         <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="drawChart">
@@ -12,10 +12,7 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <div id="tsChart" class="mychart"></div>
-      </v-col>
-      <v-col cols="12">
-        <div id="mjChart" class="mychart"></div>
+        <div id="chart" class="mychart"></div>
       </v-col>
     </v-row>
   </v-container>
@@ -28,8 +25,7 @@ export default {
   data() {
     return {
       charts: '',
-      year: '',
-      yearArr: []
+      endTime: '',
     }
   },
   mounted() {
@@ -50,15 +46,15 @@ export default {
     },
     drawChart() {
       this.$loading.show()
-      var tsChart = echarts.init(document.getElementById('tsChart'))
-      var mjChart = echarts.init(document.getElementById('mjChart'))
-      this.$http.post('/bms/bigData/queryGqCountByYear', {
-        "year": this.year,
+      var chart = echarts.init(document.getElementById('chart'))
+      this.$http.post('/bms/bigData/querySpfkcQh', {
+        "endDateStr": this.endTime,
+        "qxmc": ""
       }).then(async res => {
         this.$loading.hide()
-        tsChart.setOption({
+        chart.setOption({
           title: {
-            text: '商品房套数供求月走势图'
+            text: '去化能力及去化周期'
           },
           tooltip: {
             trigger: 'axis'
@@ -67,68 +63,52 @@ export default {
             data: ['供应套数', '成交套数']
           },
           xAxis: {
-            data: res.map(item => item.sj)
+            data: res.map(item => item[0])
           },
           yAxis: [
             {
               type: 'value',
-              name: '套数',
+              name: '总量',
               position: 'left',
             },
-          ],
-          series: [
-            {
-              name: '供应套数',
-              type: 'bar',
-              data: res.map(item => item.gyts),
-              color: '#1976D2'
-            },
-            {
-              name: '成交套数',
-              type: 'bar',
-              data: res.map(item => item.cjts),
-              color: 'rgb(63,218,213)'
-            },
-          ]
-        })
-        mjChart.setOption({
-          title: {
-            text: '商品房面积供求月走势图'
-          },
-          tooltip: {
-            trigger: 'axis'
-          },
-          legend: {
-            data: ['供应面积', '成交面积']
-          },
-          xAxis: {
-            data: res.map(item => item.sj)
-          },
-          yAxis: [
             {
               type: 'value',
-              name: '面积',
+              name: '月平均量',
               position: 'left',
+              offset: 80, // y轴位置的偏移量
+            },
+            {
+              type: 'value',
+              name: '去化周期',
+              position: 'right',
             },
           ],
           series: [
             {
-              name: '供应面积',
+              name: '总量',
               type: 'bar',
-              data: res.map(item => item.gymj),
-              color: '#1976D2'
+              data: res.map(item => item[16].replace('qh:', '')),
+              color: '#1976D2',
+              yAxisIndex: 0,
             },
             {
-              name: '成交面积',
+              name: '月平均量',
               type: 'bar',
-              data: res.map(item => item.cjmj),
-              color: 'rgb(63,218,213)'
+              data: res.map(item => item[15].replace('qh:', '')),
+              color: 'rgb(63,218,213)',
+              yAxisIndex: 1,
+            },
+            {
+              name: '去化周期',
+              type: 'bar',
+              data: res.map(item => item[17]),
+              color: '#299E58',
+              yAxisIndex: 2,
             },
           ]
         })
         window.addEventListener('resize', () => {
-          tsChart.resize()
-          mjChart.resize()
+          chart.resize()
         })
       })
 
