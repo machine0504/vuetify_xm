@@ -131,8 +131,10 @@ export default {
                   for (i = 0, len = mediaFiles.length; i < len; i += 1) {
                     path = mediaFiles[i].fullPath;
                     alert(`fullpath:${path}`)
+                    alert(`localURL:${mediaFiles[i].localURL}`)
                     if(that.isiOS){
-                        path='cdvfile://'+path
+                        path='file:///'+'var'+path.split('/var')[1]
+                        alert(`path:${path}`)
                     }
                     that.$loading.show()
                     await window.resolveLocalFileSystemURI(path,
