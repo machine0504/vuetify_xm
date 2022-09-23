@@ -3,7 +3,7 @@
     <!-- <v-btn @click="downloadPDf" class="btnDownload" :style="{'top':isComponent?'110px':'65px'}" color="#4caf50" fab small dark>
       <v-icon>mdi-arrow-down-thick</v-icon>
     </v-btn> -->
-    <v-btn @click="deletePDf" class="delete" :style="{'top':isComponent?'110px':'65px'}" color="#ff5252" fab small dark>
+    <v-btn @click="deletePDf" class="delete" :style="{'top':isComponent?'15px':'65px'}" color="#ff5252" fab small dark title="删除">
       <v-icon>mdi-delete-forever-outline</v-icon>
     </v-btn>
     <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
@@ -138,9 +138,9 @@ export default {
   z-index: 10;
 }
 .delete{
-    position: fixed;
+    position: absolute;
     top: 65px;
-    right: 65px;
+    right: 40px;
     z-index: 10;
 }
 .pdfjs .viewerContainer{

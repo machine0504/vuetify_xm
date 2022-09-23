@@ -373,7 +373,7 @@
 								<v-tab :href="`#tab_hxtxx`">
 									<span>户型图信息</span>
 								</v-tab>
-								<v-tab-item  :value="`tab_hxtxx`"  style="padding: 0;">
+								<v-tab-item  :value="`tab_hxtxx`"  style="padding: 0;height: 100%;">
 									<template v-if="uploadhxt">
 										<div class="upload-wrap">
 											<div class='info-file'>
@@ -783,7 +783,7 @@ export default {
 	justify-content: center;
 	align-items: center;
 	width: 100%;
-	margin-top: 60px;
+	height: 100%;
 	.info-file{
 		padding: 12px;
 		height: 126px;
