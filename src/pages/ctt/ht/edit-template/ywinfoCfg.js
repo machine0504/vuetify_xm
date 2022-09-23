@@ -1179,9 +1179,6 @@ let translateBaseData = (data,htlx) => {
     jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
     jdrResult.gyfe = joinArrayObjProp(sourceData, 'gyfe')
-    if(window.baseConfig.versionType.indexOf('重庆') !== -1) {
-		
-	}
     jdrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     jdrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
     jdrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
@@ -1319,7 +1316,7 @@ let translateBaseData = (data,htlx) => {
     //经纪机构
     let jjjgResult = data.jjjg || []
     jjjgResult = jjjgResult[0] || {}
-	
+
 	//连云港合同监证机关判断
 	if(window.baseConfig.versionType.indexOf('连云港') !== -1) {
 		console.log('jjjgResult2========',JSON.stringify(jjjgResult))

@@ -193,6 +193,7 @@
                                                         :items="fkjdArr"
                                                         itemText="dickey"
                                                         itemValue="dicvalue"
+														@change="selectfkjd(indext)"
                                                         returnItem
                                                         noDefault
                                                         v-model='zh.fkjd'
@@ -330,15 +331,26 @@ export default {
 	},
 	watch: {},
 	methods: {
+        //节点核定选择之后
+		selectfkjd(index){
+			if(this.versionType.indexOf('北海')>=0){
+				this.fkjdArr.forEach(item=>{
+					if(item.dicvalue==this.ywData.yd_f.zhlist[index].fkjd){
+						try{
+							let fkjdbl = item.dickey.split('（')[1]
+							this.ywData.yd_f.zhlist[index].fkjdbl = fkjdbl.split('%')[0]
+							this.$forceUpdate()
+						}catch(e){}
+					}
+				}) 
+			}
+		},
 		//初始化tab
 		initTabFn(refTab) {
 			if (this.tabArr.indexOf(refTab) == -1) {
 				this.tabArr.push(refTab);
 			}
 			return '';
-		},
-		selectchange(indext) {
-			console.log(this.zhuang[indext].fkjd);
 		},
 		//初始化
 		async init() {

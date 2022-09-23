@@ -1246,7 +1246,8 @@ export default {
                 (inputConfig.valueKey.key === 'jdr#qm'
                     || inputConfig.valueKey.key === 'ydr#qm'
                     || inputConfig.valueKey.key === 'jdr#dlrqm'
-                    || inputConfig.valueKey.key === 'ydr#dlrqm');
+                    || inputConfig.valueKey.key === 'ydr#dlrqm'
+					|| inputConfig.valueKey.key === 'jjjg#dlrqm');
 
         },
         /**

@@ -7,9 +7,6 @@
       <v-col cols="12" sm="12" md="6" lg="4" v-if="isXingtai">
         <bit-date label="结束时间" v-model="endTime" :today="false"></bit-date>
       </v-col>
-      <v-col cols="12" sm="12" md="6" lg="4" v-if="!isXingtai">
-        <bit-select label="类别" v-model="classification" :items="classificationArr" item-text="name" item-value="value"></bit-select>
-      </v-col>
       <v-col cols="12" sm="12" md="6" lg="4">
         <bit-select label="统计方式" v-model="type" :items="typeArr" item-text="name" item-value="value"></bit-select>
       </v-col>
@@ -58,14 +55,6 @@ export default {
       yearDate: '',
       monthDate: '',
       currentDate: '',
-      classification: '',
-      classificationArr: [{
-        name: '存量房',
-        value: '存量房'
-      }, {
-        name: '商品房',
-        value: '商品房'
-      }],
       type: '',
       typeArr: [],
       year: '',
@@ -112,10 +101,10 @@ export default {
     } else {
       this.typeArr = [{
         name: '月',
-        value: '月'
+        value: 'month'
       }, {
         name: '年',
-        value: '年'
+        value: 'year'
       }]
     }
     this.getCurrentDate()
@@ -195,108 +184,57 @@ export default {
     drawChart() {
       this.$loading.show()
       var chart = echarts.init(document.getElementById('chart'))
-      this.$http.post(this.type == '月' ? '/bms/bigData/querySsDayCountByFwType' : '/bms/bigData/querySsMonthCountByFwType', {
-        "type": this.classification,
-        "beginTime": this.type == '月' ? this.monthDate : this.yearDate,
-        "endTime": this.currentDate
+      this.$http.post('/bms/bigData/querySpfss', {
+        "fwType": '商品房',
+        "rqType": this.type,
+        "beginDateStr": this.type == 'month' ? this.monthDate : this.yearDate,
+        "endDateStr": this.currentDate,
+        "qxmc":"0"
       }).then(async res => {
         this.$loading.hide()
-        if (this.classification == '存量房') {
-          chart.setOption({
-            title: {
-              text: '存量房上市套数面积均价走势图'
+        chart.setOption({
+          title: {
+            text: '商品房上市套数面积走势图'
+          },
+          tooltip: {
+            trigger: 'axis'
+          },
+          legend: {
+            data: ['套数', '面积']
+          },
+          xAxis: {
+            data: res.map(item => item[0])
+          },
+          yAxis: [
+            {
+              type: 'value',
+              name: '套数',
+              position: 'left',
+              offset: 80, // y轴位置的偏移量
             },
-            tooltip: {
-              trigger: 'axis'
+            {
+              type: 'value',
+              name: '面积',
+              position: 'right',
             },
-            legend: {
-              data: ['均价', '套数', '面积']
+          ],
+          series: [
+            {
+              name: '套数',
+              type: 'bar',
+              data: res.map(item => item[2]),
+              yAxisIndex: 0,
+              color: '#1976D2'
             },
-            xAxis: {
-              data: res.map(item => item.wcsj)
+            {
+              name: '面积',
+              type: 'bar',
+              data: res.map(item => item[3]),
+              yAxisIndex: 1,
+              color: 'rgb(63,218,213)'
             },
-            yAxis: [
-              {
-                type: 'value',
-                name: '套数',
-                position: 'left',
-                offset: 80, // y轴位置的偏移量
-              },
-              {
-                type: 'value',
-                name: '面积',
-                position: 'right',
-              },
-            ],
-            series: [
-              {
-                name: '套数',
-                type: 'bar',
-                data: res.map(item => item.ts),
-                yAxisIndex: 0,
-                color: '#1976D2'
-              },
-              {
-                name: '面积',
-                type: 'bar',
-                data: res.map(item => item.mj),
-                yAxisIndex: 1,
-                color: 'rgb(63,218,213)'
-              },
-              {
-                name: '均价',
-                type: 'line',
-                data: res.map(item => item.jj),
-                yAxisIndex: 1,
-                color: 'red'
-              },
-            ]
-          })
-        } else {
-          chart.setOption({
-            title: {
-              text: '商品房上市套数面积走势图'
-            },
-            tooltip: {
-              trigger: 'axis'
-            },
-            legend: {
-              data: ['套数', '面积']
-            },
-            xAxis: {
-              data: res.map(item => item.wcsj)
-            },
-            yAxis: [
-              {
-                type: 'value',
-                name: '套数',
-                position: 'left',
-                offset: 80, // y轴位置的偏移量
-              },
-              {
-                type: 'value',
-                name: '面积',
-                position: 'right',
-              },
-            ],
-            series: [
-              {
-                name: '套数',
-                type: 'bar',
-                data: res.map(item => item.ts),
-                yAxisIndex: 0,
-                color: '#1976D2'
-              },
-              {
-                name: '面积',
-                type: 'bar',
-                data: res.map(item => item.mj),
-                yAxisIndex: 1,
-                color: 'rgb(63,218,213)'
-              },
-            ]
-          })
-        }
+          ]
+        })
         window.addEventListener('resize', () => {
           chart.resize()
         })
