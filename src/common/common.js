@@ -590,38 +590,6 @@ const housesGroupFn = ( hData,hddy ) => {
 		yyqCount = returnData.yyqCount,
 		xzqCount = returnData.xzqCount,
 		wqlCount = returnData.wqlCount;
-	for ( let i = 0; i < data.length; i++ ) {
-		dyMask.push( data[ i ].dy );
-		if(!data[ i ].zhzhc){
-			data[ i ].zhzhc = data[ i ].qsc;
-		}
-		if(data[ i ].qsc){
-			cMask.push( data[ i ].qsc );
-		}else{
-			cMask.unshift(data[ i ].qsc);
-		}
-		if(data[ i ].zhzhc){
-			cMask.push( data[ i ].zhzhc );
-		}else{
-			cMask.unshift(data[ i ].zhzhc);
-		}
-		data[ i ].canSelect = returnCanSelectFn( data[ i ],hddy );
-		allCount++;
-		if ( data[ i ].syq=='true' ) {
-			syqCount++;
-		}else{
-			wqlCount++;
-		}
-		if ( data[ i ].dyq=='false' ) {
-			dyqCount++;
-		}
-		if ( data[ i ].yyq=='false' ) {
-			yyqCount++;
-		}
-		if ( data[ i ].xzq=='false' ) {
-			xzqCount++;
-		}
-	}
 	for ( let k = 0; k < data.length; k++ ) {
 		let index_dy = dyMask.indexOf( data[ k ].dy );
 		let index_c = cMask.indexOf( data[ k ].zhzhc);
