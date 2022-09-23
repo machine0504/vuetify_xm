@@ -2,7 +2,7 @@
     <div class="mask" v-if="isShow">
         <v-form style="margin-top:20%" v-if="hasVideo">
             <v-row style="display:flex;justify-content: center;">
-                <div style="width:300px;height:300px;position: relative;display:flex;justify-content: center;align-items:center;background:#fff;border-radius:10px;flex-direction: column;">
+                <div style="width:320px;height:320px;position: relative;display:flex;justify-content: center;align-items:center;background:#fff;border-radius:10px;flex-direction: column;">
                     <video-player :options="videoOptions"/>
                     <div style="margin-top:16px">
                         <button style="color: #fff;background: #E91E63;border-radius: 6px;width: 70px;height:30px;" @click="deleteImg($event)">删除</button>
@@ -39,8 +39,8 @@ export default {
             hasVideo:false,
             submitBtn:false,
             videoOptions: {
-                width:300,
-                height:300,
+                width:280,
+                height:260,
                 language: 'zh-CN', // 设置语言
                 muted: false, // 是否静音
                 inactivityTimeout: false,
@@ -124,11 +124,9 @@ export default {
                   //遍历获取录制的文件(iOS只支持一次录制一个视频或音频)
                   for (i = 0, len = mediaFiles.length; i < len; i += 1) {
                     path = mediaFiles[i].fullPath;
-                    alert(`fullpath:${path}`)
-                    alert(`localURL:${mediaFiles[i].localURL}`)
-                    alert(isIOS)
-                    path='file:///'+'var'+path.split('/var')[1]
-                    alert(`path:${path}`)
+                    if(isIOS){
+                        path='file:///'+'var'+path.split('/var')[1]
+                    }
                     that.$loading.show()
                     await window.resolveLocalFileSystemURI(path,
                         function (fileEntry) {
