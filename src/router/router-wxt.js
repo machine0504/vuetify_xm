@@ -544,7 +544,7 @@ export default [
 		meta: {
 
 			auth: true
-		}
+		},
 	}, {
 		path: '/detail_tlxx',
 		name: 'detail_tlxx',

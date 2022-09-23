@@ -367,7 +367,31 @@
 									</v-data-table>
 								</v-tab-item>
 							</template>
-								
+
+							<!-- 户型图信息 -->
+							<template v-if="versionType.indexOf('北海')!=-1&&hddy.llywmc.indexOf('测绘成果备案新建')!=-1">
+								<v-tab :href="`#tab_hxtxx`">
+									<span>户型图信息</span>
+								</v-tab>
+								<v-tab-item  :value="`tab_hxtxx`"  style="padding: 0;">
+									<template v-if="uploadhxt">
+										<div class="upload-wrap">
+											<div class='info-file'>
+												<div class='input'>
+													<label for='hxt_pdf'></label>
+													<input type="file" id="hxt_pdf" @change="uploadFilePdf($event)" accept="application/pdf"/>
+												</div>
+												<div class='upload-file'>
+													<img src="../../assets/add.png" alt />
+												</div>
+											</div>
+										</div>
+									</template>
+									<template v-else>
+										<pdfSee :components_wjxh="hxt_wjxh" :components_allurl="pdf_allurl" :components_pdfDownUrl="pdf_downurl" @callFn="deleteByWjxh(data)"></pdfSee>
+									</template>
+								</v-tab-item>
+							</template>
 						</v-tabs>
 					</div>
 					<div class="bit_dialog_info_btn">
@@ -379,8 +403,11 @@
 	</div>
 </template>
 <script>
+import pdfSee from '../pdfSee/pdfSee.vue'
 export default {
-	components: {},
+	components: {
+		pdfSee
+	},
 	props: {
 		zl: {
 			type:String,
@@ -424,6 +451,13 @@ export default {
 	},
 	data() {
 		return {
+			uploadhxt:true,
+			h_fbm:'',
+			hxt_wjxh:'',
+			hxt_zjlj:'',
+			pdf_allurl:'',
+			pdf_downurl:'',
+			//户的房编码 目前 仅户型图上传使用
 			colorToolH:0,
 			canClick:true,
 			containerRefOffsetHeight:0,
@@ -529,6 +563,42 @@ export default {
 				await this.$loading.hide();
 			}, 0)
 		},
+		//上传户型图PDF
+		uploadFilePdf(e) {
+			let pdfBase64=''
+			let file = e.target.files[0];
+			let type = file.type.split('/')[1]
+			if (type == 'pdf') {
+				let reader = new FileReader()
+				reader.readAsDataURL(file)
+				const that = this
+				reader.onload = async function () {
+					pdfBase64 = this.result.split(',')[1]
+					await that.$http.post('/v2/business/bdc/house/uploadFwHxt',{
+						fbm:that.h_fbm?that.h_fbm:'',
+						bdcdhh:that.dialogInfoHistory.info.fwxx[0].djdydm?that.dialogInfoHistory.info.fwxx[0].djdydm:'',
+						hxt:pdfBase64
+					}).then(res=>{
+						if(res.wjxh&&res.zjlj){
+							//上传成功之后 取消掉上传 按钮 改为可以预览的PDF 
+							that.uploadhxt=false
+							that.hxt_wjxh=res.wjxh
+							that.hxt_zjlj=res.zjlj
+							that.pdf_allurl=encodeURIComponent(window.baseConfig.baseUrl + `/file/download?id=${that.hxt_wjxh}`)
+							that.pdf_downurl=encodeURIComponent(that.hxt_zjlj)
+						}
+					})
+				}
+			} else {
+				this.$message.error('仅支持上传PDF格式文件.014MDX')
+			}
+		},
+		//删除户型图通过文件序号
+		deleteByWjxh(data){
+			if(data){//表示文件删除成功
+				this.uploadhxt=true
+			}``
+		},
 		//字段显示
 		zdShowFn(e){
 			if(e&&e.length>0){
@@ -575,6 +645,7 @@ export default {
 		//户点击
 		async hClickFn(h){
 			console.log('h Click')
+			this.h_fbm=h.fbm
 			if(this.canClick&&this.isCheckMore&&h.canSelect===true){
 				h.sfyx = h.sfyx == '1'?'0':'1';
 				await this.ztJudgeFn();
@@ -583,6 +654,7 @@ export default {
 					this.$emit('hClick',h);
 				}else{
 					await this.getHInfoAndHistoryFn(h);
+					await this.selectHouseHxt()
 				}
 			}
 		},
@@ -619,6 +691,22 @@ export default {
 				this.isAllSelected  = false;
 			}
 			await this.$loading.hide();
+		},
+		//查询房屋户型图PDF
+		async selectHouseHxt(){
+			await this.$http.post('/v2/business/bdc/house/queryFwHxt',{
+				fbm:this.h_fbm?this.h_fbm:'',
+				bdcdhh:this.dialogInfoHistory.info.fwxx[0].djdydm?this.dialogInfoHistory.info.fwxx[0].djdydm:''
+			}).then(res=>{
+				console.log(res)
+				if(res[0].wjxh&&res[0].zjlj){
+					this.uploadhxt=false
+					this.hxt_wjxh=res[0].wjxh
+					this.hxt_zjlj=res[0].zjlj
+					this.pdf_allurl=encodeURIComponent(window.baseConfig.baseUrl + `/file/download?id=${this.hxt_wjxh}`)
+					this.pdf_downurl=encodeURIComponent(this.hxt_zjlj)
+				}
+			})
 		},
 		//获取房屋的信息和历史
 		async getHInfoAndHistoryFn(h){
@@ -690,6 +778,78 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.upload-wrap{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	margin-top: 60px;
+	.info-file{
+		padding: 12px;
+		height: 126px;
+		box-sizing: border-box;
+		position: relative;
+		.input{
+			position: absolute;
+			z-index: 1;
+			left: 12px;
+			top: 12px;
+			width: 102px;
+			height: 102px;
+			background: none;
+			cursor: pointer;
+			input{
+				display: none;
+			}
+			label{
+				display: inline-block;
+				width: 100%;
+				height: 100%;
+				cursor: pointer;
+			}
+		}
+		.upload-file {
+			width: 102px ;
+			height: 102px ;
+			border: 1px dashed #8a8a8a;
+			padding-top: 0px ;
+			box-sizing: border-box;
+			margin-top: 0px ;
+			border-radius: 10px;
+			position: relative;
+			cursor: pointer;
+			img{
+				width: 100px ;
+				height: 100px ;
+			}
+			.file-title{
+				position: absolute;
+				bottom: -30px;
+				left: -10px;
+				height: 30px;
+				text-align: center;
+				font-size: 16px;
+				line-height: 30px;
+				width: 200px;
+				overflow:hidden;
+				text-overflow:ellipsis;
+				white-space:nowrap;
+				
+				margin-left: 10px;
+				
+			}
+			.delete-img{
+				position: absolute;
+				top:-15px;
+				right: -15px;
+				width: 30px;
+				height: 30px;
+				cursor: pointer;
+			}
+			
+			}
+	}
+}
 .bit-lpb2-container{
 	position: relative;
 	width: 100%;

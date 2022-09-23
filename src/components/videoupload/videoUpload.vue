@@ -38,8 +38,6 @@ export default {
             videolist:null,
             hasVideo:false,
             submitBtn:false,
-            isAndroid:false,
-            isiOS:false,
             videoOptions: {
                 width:300,
                 height:300,
@@ -60,13 +58,6 @@ export default {
     },
     components: {
         VideoPlayer
-    },
-    created(){
-        let ua = navigator.userAgent.toLowerCase();
-        //android终端
-        this.isAndroid = ua.indexOf('Android') > -1 || ua.indexOf('Adr') > -1; 
-        //ios终端
-        this.isiOS = !!ua.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
     },
     methods:{
         cancel() {
@@ -121,6 +112,9 @@ export default {
         //开始录制
         startRecord(){
             const that=this
+            let u = navigator.userAgent;
+            let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+            let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
             if(window.cordova){
                //开始录像(最长录制时间：15秒)
                navigator.device.capture.captureVideo(onSuccess, onError, {limit: 1,duration: 15,quality: 1});
@@ -132,10 +126,9 @@ export default {
                     path = mediaFiles[i].fullPath;
                     alert(`fullpath:${path}`)
                     alert(`localURL:${mediaFiles[i].localURL}`)
-                    if(that.isiOS){
-                        path='file:///'+'var'+path.split('/var')[1]
-                        alert(`path:${path}`)
-                    }
+                    alert(isIOS)
+                    path='file:///'+'var'+path.split('/var')[1]
+                    alert(`path:${path}`)
                     that.$loading.show()
                     await window.resolveLocalFileSystemURI(path,
                         function (fileEntry) {
