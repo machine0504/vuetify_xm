@@ -641,7 +641,7 @@ export default {
                                 jiagehuishang = await this.priceLAW()
                             }
                             if(!jiagehuishang){
-                                this.$message.error('开盘均价-楼栋均价（各申报栋楼总价之和除以可销售面积之和）≤±1')
+                                this.$message.error('价格误差过大，请核实价格填写是否正确：开盘均价-楼栋均价（各申报栋楼总价之和除以可销售面积之和）≤±1')
                                 return false
                             }
 
