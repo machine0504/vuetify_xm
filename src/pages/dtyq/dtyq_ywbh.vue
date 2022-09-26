@@ -20,6 +20,9 @@
 					<span>{{yq.yqbt}}</span>
 				</v-tab>
 				<v-tab-item :eager='showTabItem' :value="yq.yqbt+'tab'" :key="yq.yqbt+'tab'">
+                    <div class="modules-div jghs-zt" v-if="yq.yqbt=='价格申报'">
+                        温馨提示：开盘均价-楼栋均价（各申报楼栋总价之和除以可销售面积之和）≤±1
+                    </div>
 					<div class="modules-div" v-if="yq.yqbt!='附件'">
                         <!-- 以下为省市区组件 -->
                         <div class="modules-div" v-if="yq.sm.shengshiqu">
@@ -1922,5 +1925,12 @@ export default {
 }
 .titlestring{
     color: #ff5252 !important;
+}
+.jghs-zt{
+    font-size: 16px;
+    height: 20px;
+    line-height: 20px;
+    padding-top: 10px;
+    color: #f6844a;
 }
 </style>
