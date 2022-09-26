@@ -2,10 +2,10 @@
 	<div>
 		<v-row>
 			<!-- 幢和户登记单元代码生成依赖于宗地登记单元代码 -->
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="项目编号" v-model="jsxm.xmbh" :rules="[...validateRules.NOEmpty,...validateRules.onlyNumberAndLetters,...validateRules.length(19)]" maxlength="19" :counter="19" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<template v-if="grInfo.dqdwlb == '开发企业'">
 					<bit-input required label="开发企业" v-model="jsxm.kfqy" auto-grow disabled></bit-input>
@@ -41,10 +41,10 @@
 				<bit-input required auto-grow label="板块/区位" v-model="jsxm.bk" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- 	<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-select required label="方位" v-model="jsxm.fw" :items="$selectList.cx" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 				 :disabled="!ifEdit"></bit-select>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-date required label="项目开始年度" v-model="jsxm.xmksnd" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
 			</v-col>
@@ -56,26 +56,26 @@
 				<bit-input required auto-grow label="四至范围" v-model="jsxm.szfw" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-select required label="建设方式" v-model="jsxm.jsfs" :rules="validateRules.NOEmpty" item-text="text" item-value="value"
-				 :items="jsfsItems" :disabled="!ifEdit"></bit-select>
+				 :items="jsfsItems" :disabled="!ifEdit"></bit-select> -->
 				<!-- <bit-input required auto-grow label="建设方式" v-model="jsxm.jsfs" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
 				 :disabled="!ifEdit"></bit-input> -->
-			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- </v-col> -->
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4"> -->
 				<!-- <bit-select required label="项目性质" v-model="jsxm.xmxz" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 				 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select> -->
-				<bit-input required auto-grow label="项目性质" v-model="jsxm.xmxz" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
+			<!-- 	<bit-input required auto-grow label="项目性质" v-model="jsxm.xmxz" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
 				 :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="项目概算" v-model="jsxm.xmgs" :rules="validateRules.moneyRules" maxlength="10" suffix="万元" :counter="10" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="项目立项批文编号" v-model="jsxm.xmlxspwh" :rules="validateRules.NOEmpty" 
 				 clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="土地出让合同号" v-model="jsxm.tdcrhth" :rules="validateRules.NOEmpty" 
 				 clearable :disabled="!ifEdit"></bit-input>
@@ -138,18 +138,18 @@
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="拟建类型" v-model="jsxm.njlx" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="租赁经营单位" v-model="jsxm.zljydw" clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="建设单位" v-model="jsxm.jsdw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="勘察单位" v-model="jsxm.kcdw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="设计单位" v-model="jsxm.sjdw" clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="施工单位" v-model="jsxm.sgdw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
@@ -177,7 +177,7 @@
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-date required label="拟上市时间" v-model="jsxm.nsssj" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="绿色节能等级" v-model="jsxm.lsjndj" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -185,12 +185,12 @@
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="装配式建筑比例" v-model="jsxm.zpsjzbl" clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="项目总投资" v-model="jsxm.xmztz" :rules="validateRules.moneyRules" maxlength="10" suffix="万元" :counter="10" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="商圈" v-model="jsxm.sq" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -210,7 +210,7 @@
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="公园" v-model="jsxm.gy" clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="规划部门编制幢号" v-model="jsxm.ghbmbzzh" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>

@@ -234,28 +234,28 @@
 			detail(_item) {
 				if (_item) {
 					if ('hb_tx' == this.ywdy || 'hb_sh' == this.ywdy) { //合并
-						this.$bit.router.push('/ctt/res/zh1/merge', {
+						this.$bit.router.push('/ctt/res/jsxm/merge', {
 							ywdy: this.ywdy,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
 					} else if ('cf_tx' == this.ywdy || 'cf_sh' == this.ywdy) { //拆分
-						this.$bit.router.push('/ctt/res/zh1/split', {
+						this.$bit.router.push('/ctt/res/jsxm/split', {
 							ywdy: this.ywdy,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
 					} else if ('bg_tx' == this.ywdy || 'bg_sh' == this.ywdy) { //变更
-						this.$bit.router.push('/ctt/res/zh1/change', {
+						this.$bit.router.push('/ctt/res/jsxm/change', {
 							ywdy: this.ywdy,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
 					} else {
-						this.$bit.router.push('/ctt/res/jsxm/yw/detail', {
+						this.$bit.router.push('/ctt/res/jsxm/detail', {
 							ywdy: this.ywdy,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,

@@ -1,5 +1,5 @@
 <template>
-	<div :class="{hanzhong:versionType.indexOf('汉中')>=0}" class="page-zjjg" ref="pageZjjg" v-if="!isLoad">
+	<div class="page-zjjg" ref="pageZjjg" v-if="!isLoad">
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
