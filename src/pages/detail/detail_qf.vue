@@ -2243,6 +2243,21 @@ export default {
 			}catch (err){
 
 			}
+		},
+		//刷新
+		async refreshFn(){
+			await this.$loading.show();
+			this.hiddenLoadFn(true);
+			this.isLoad = true;
+			await this.getDetailDataFn(async ()=>{
+				await this.getRightHolderConfirmData(async ()=>{
+					await this.getHtFn(async ()=>{
+						await this.getZjlbFn(async ()=>{
+							this.btnTypeFn();
+						})
+					})
+				})
+			})
 		}
 	}
 };
