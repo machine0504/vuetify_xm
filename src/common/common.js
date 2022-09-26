@@ -556,10 +556,10 @@ const housesAddXhFn = (data,hddy)=>{
 		wqlCount:wqlCount,
 	}
 	//...
-	zhData.dy.forEach( val => {
-		val.c.forEach( va => {
-			va.h.forEach((h,index)=>{
-				h.chpxh = (index+1)+'';
+	zhData.dy.forEach( (dy,dyIndex) => {
+		dy.c.forEach( (c,cIndex) => {
+			c.h.forEach((h,hIndex)=>{
+				h.chpxh = `${hIndex+1}`;
 				returnData.data.push(h)
 			})
 		} )
