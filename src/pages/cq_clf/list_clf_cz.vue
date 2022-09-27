@@ -3,8 +3,8 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input v-model='query'  class="search-input"  auto-grow  ></bit-input>
+                    <v-btn @click='searchFn' class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -116,6 +116,8 @@
            
             listLoad:false,
             showLIstMore:false,
+
+            query:'',
            
             }
 		},
@@ -139,6 +141,7 @@
 		
 		methods: {
             searchFndata(){
+                this.query = ''
                 if(this.zt==0){
                     this.headers=[
                         { text: '监管银行 ', align: 'center', value: 'khyh' },
@@ -227,7 +230,7 @@
                         url='/bms/search/pageQueryCQClfZjjgcz'
                         zt = 1
                     }
-					this.$http.post(url,{...this.pageInfo,zt:zt}).then(res=>{
+					this.$http.post(url,{...this.pageInfo,zt:zt,query:this.query}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -247,16 +250,16 @@
 			async searchFn(){
                 this.listData = []
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQLsxx',{... this.pageInfo,zt:0}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQLsxx',{...this.pageInfo,zt:0,query:this.query}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
-                    this.$http.post('/bms/search/pageQueryCQClfZjjgcz',{... this.pageInfo,zt:0}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQClfZjjgcz',{... this.pageInfo,zt:0,query:this.query}).then(res=>{
                         this.listData = res.rows
                     })
                 }
                 else{
-                    this.$http.post('/bms/search/pageQueryCQClfZjjgcz',{... this.pageInfo,zt:1}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQClfZjjgcz',{... this.pageInfo,zt:1,query:this.query}).then(res=>{
                         this.listData = res.rows
                     })
                 }
