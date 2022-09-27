@@ -96,7 +96,6 @@
 										 <span class="dyq" v-if="h.dyq=='false'"></span>
 										 <span class="yyq" v-if="h.yyq=='false'"></span>
 										 <span class="xzq" v-if="h.xzq=='false'"></span>
-										 <span class="fh">{{h.chpxh}}</span>
 										 <span class="fh">{{h.fh}}</span>
 										 <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
 											 <span class="zd-zd">
