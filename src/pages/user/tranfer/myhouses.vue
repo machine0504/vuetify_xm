@@ -305,10 +305,26 @@ export default {
 			if(this.$route.query.isSuxiaodeng){
 				let text = JSON.stringify(item)
 				sessionStorage.setItem('houseInfoSu',text)
-				this.$router.push({path:'/user/housedetailesu',query:{item:item}})
+				let postData = JSON.parse(sessionStorage.getItem('houseInfoSu'))
+				postData.czlx='ck'
+				postData.ywxh='15991'
+				//增加新接口后台生成pdf调用电子签章
+				this.getBdcdjzl(postData);
+				//this.$router.push({path:'/user/housedetailesu',query:{item:item}})
 			}else{
 				this.$router.push({path: "/housesDetail",query: { item: item }});}
 			
+		},
+		getBdcdjzl(listData){
+			this.$http.post('/export/getBdcdjzlCxPdf',{
+			  houseInfo:listData,
+			  grqch:this.grInfo.grqch,
+			  zjhm:this.grInfo.zjhm 
+			}).then(res=>{
+						  console.log("上传pdf接口", res);
+						  this.$loading.hide()
+			  this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
+			})
 		},
 		//登记查询
 		gohouse(item){
