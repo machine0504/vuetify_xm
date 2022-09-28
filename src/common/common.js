@@ -533,8 +533,58 @@ const housesGroupFn = ( data,hddy ) => {
 		}
 		
 	}
-	
-	
+
+	zhData.dy.forEach( valDy => {
+		if ( !valDy.sfyx ) {
+			valDy.sfyx = '0';
+		}
+		valDy.cHMaxNo = 0;
+		valDy.minCNo ='';
+		valDy.maxCNo ='';
+		valDy.c.forEach( valC => {
+			if ( !valC.sfyx ) {
+				valC.sfyx = '0';
+			}
+			valDy.cHMaxNo = valDy.cHMaxNo > valC.h.length ? valDy.cHMaxNo : valC.h.length;
+			valC.h.forEach( ( valH, index ) => {
+				if(valH){
+					if ( !valH.sfyx ) {
+						valH.sfyx = '0';
+					}
+					if(valDy.minCNo+''){
+						valDy.minCNo = valDy.minCNo>valH.qsc?valH.qsc:valDy.minCNo;
+					}else{
+						valDy.minCNo = valH.qsc;
+					}
+					if(valDy.maxCNo+''){
+						valDy.maxCNo = valDy.maxCNo>valH.zhzhc?valDy.maxCNo:valH.zhzhc;
+					}else{
+						valDy.maxCNo = valH.zhzhc;
+					}	
+				}
+				
+			} )
+		} )
+	} )
+	zhData.dy.forEach(valDy=>{
+		for (let i=valDy.minCNo;i<=valDy.maxCNo;i++) {
+			let c = +( ( i + '' ).replace(/[^0-9|-]/ig,'') );
+			if(c!='0'){
+				let cIindex = valDy.c.findIndex((item)=>{return item&&item.qsc&&item.qsc==i});
+				if(cIindex==-1){
+					let cObj = {
+						dy: valDy.dy,
+						h: [],
+						qsc: i,
+						sfyx: "0",
+						zhzhc: i
+					}
+					valDy.c.push(cObj)
+				}
+			}
+		}
+	})
+
 	//排序 单元
 	zhData.dy.sort( ( a, b ) => {
 		let szA = +( ( a.dy + '' ).replace(/[^0-9]/ig,'') );
@@ -603,13 +653,13 @@ const housesGroupFn = ( data,hddy ) => {
 					if(h&&(c1.qsc!=h.zhzhc)){
 						for(let j = 0;j<=c.length;j++){
 							let c2 = c[j];
-							if(c2.qsc==h.zhzhc){
-								if(c2.h.length-1>=i){
+							if(c2&&c2.qsc==h.zhzhc){
+								if(c2.h.length-1>=i&&c2.h[i]){
 									c2.h.splice(i,0,h);
 								}else{
 									c2.h[i] = h;
 								}
-								c1.h.splice(i,1);
+								c1.h[i] = '';
 								i--;
 								break;
 							}
@@ -619,6 +669,7 @@ const housesGroupFn = ( data,hddy ) => {
 			})
 			dy.c.reverse();
 		})
+		
 	}
 	zhData.dy.forEach( valDy => {
 		if ( !valDy.sfyx ) {
@@ -633,41 +684,25 @@ const housesGroupFn = ( data,hddy ) => {
 			}
 			valDy.cHMaxNo = valDy.cHMaxNo > valC.h.length ? valDy.cHMaxNo : valC.h.length;
 			valC.h.forEach( ( valH, index ) => {
-				if ( !valH.sfyx ) {
-					valH.sfyx = '0';
+				if(valH){
+					if ( !valH.sfyx ) {
+						valH.sfyx = '0';
+					}
+					if(valDy.minCNo+''){
+						valDy.minCNo = valDy.minCNo>valH.qsc?valH.qsc:valDy.minCNo;
+					}else{
+						valDy.minCNo = valH.qsc;
+					}
+					if(valDy.maxCNo+''){
+						valDy.maxCNo = valDy.maxCNo>valH.zhzhc?valDy.maxCNo:valH.zhzhc;
+					}else{
+						valDy.maxCNo = valH.zhzhc;
+					}	
 				}
-				if(valDy.minCNo+''){
-					valDy.minCNo = valDy.minCNo>valH.qsc?valH.qsc:valDy.minCNo;
-				}else{
-					valDy.minCNo = valH.qsc;
-				}
-				if(valDy.maxCNo+''){
-					valDy.maxCNo = valDy.maxCNo>valH.zhzhc?valDy.maxCNo:valH.zhzhc;
-				}else{
-					valDy.maxCNo = valH.zhzhc;
-				}	
+				
 			} )
 		} )
-	} )
-	zhData.dy.forEach(valDy=>{
-		for (let i=valDy.minCNo;i<=valDy.maxCNo;i++) {
-			let c = +( ( i + '' ).replace(/[^0-9|-]/ig,'') );
-			if(c!='0'){
-				let cIindex = valDy.c.findIndex((item)=>{return item&&item.qsc&&item.qsc==i});
-				if(cIindex==-1){
-					let cObj = {
-						dy: valDy.dy,
-						h: [],
-						qsc: i,
-						sfyx: "0",
-						zhzhc: i
-					}
-					valDy.c.push(cObj)
-				}
-			}
-		}
-	})
-	
+	} )	
 	return zhData;
 }
 //能否被选择

@@ -91,8 +91,7 @@
 								 <span class="lc"  @click="cClickFn(item)">{{item.qsc}}</span>
 							 </td>
 							 <template v-for="(h,index) in item.h">
-								 <td v-if="!h" class="zw_td" :key="'h_zw'+index"></td>
-								 <td v-if="h" style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="(h.zhzhc&&h.qsc&&(h.zhzhc - h.qsc>0))?(h.zhzhc - h.qsc +1):1">
+								 <td v-if="h" style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="rowspanFn(h)">
 									 <span class="fh-span" :class="{'syq':h.syq=='true','wql':h.syq!='true','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
 										 <span class="dyq" v-if="h.dyq=='false'"></span>
 										 <span class="yyq" v-if="h.yyq=='false'"></span>
@@ -107,6 +106,7 @@
 										 </span>
 									 </span>
 								 </td>
+								 <td v-else-if="h!==''" class="zw_td" :key="'h_zw'+index"></td>
 							 </template>	 
 						 </tr>
 					 </template>
@@ -542,6 +542,17 @@ export default {
 		};
 	},
 	methods: {
+		//计算合并的单元格
+		rowspanFn(h){
+			if(h.qsc==h.zhzhc){
+				return 1;
+			}else if(h.qsc>0||(h.qsc<0&&h.zhzhc<0)){
+				return h.zhzhc - h.qsc +1
+			}else{
+				return h.zhzhc - h.qsc
+			}
+			
+		},
 		//初始化
 		async initFn(){
 			console.log(this.data)
