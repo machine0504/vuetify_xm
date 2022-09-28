@@ -137,7 +137,7 @@ service.interceptors.response.use(async response => {
 	if (response.config&&response.config.url && response.config.url.endsWith('.json')) {
 		return Promise.resolve(response.data);
 	} else {
-		let res = response.data;
+		let res = response.data?response.data:{};
 		if (res.type == 'success') {
 			if (response.config['bitload']) {
 				await Vue.prototype.$loading.hide();

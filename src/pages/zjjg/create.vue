@@ -436,7 +436,7 @@
 															<v-card outlined>
 																<v-card-text class="pa-1 pb-3 pt-1">
 																	<v-row class="pa-0 ma-0">
-																		<lpb :multipleChoice="false" :zl="zh.zl" :data="$bit.housesGroupFn(zh.hlist)" ref="lpb"></lpb>
+																		<lpb :multipleChoice="false" :zl="zh.zl" :data="$bit.housesGroupFn(zh.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>
 																	</v-row>
 																</v-card-text>
 															</v-card>
