@@ -1,5 +1,6 @@
 <template>
-  <div class="page-detail" ref="pageDetail"  v-if="loadshow">
+<div v-if="loadshow">
+    <div class="page-detail" ref="pageDetail" v-if="!pdfshow">
         <v-tabs
         ref="bitTabs"
         v-model="tab"
@@ -11,7 +12,7 @@
         :prev-icon="undefined"
         :next-icon="undefined"
         >
-        			<!-- 已登房 -->
+        <!-- 已登房 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'yd_f'">
@@ -76,7 +77,7 @@
 					</template>
 				</template>
 			</template>
-      			<!-- 已登人 -->
+      	<!-- 已登人 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
 					<template v-if="sort.module == 'yd_gr'">
@@ -111,7 +112,7 @@
 					</template>
 				</template>
 			</template>
-          	<!-- 已登权利 -->
+      <!-- 已登权利 -->
 			<!-- 首次抵押时，不显示此分组；二次抵押时，显示分组名称为：老抵押权。存量房抵押登记申请表v20201128-1 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template v-for="(sort, index) in pageConfig.sort">
@@ -223,11 +224,57 @@
 						</v-tab-item>
         </template>
 			</template>
-        </v-tabs>
+      <!-- 不动产权证 -->
+      <template v-if="bdcqz.length > 0">
+				<template v-for="(sort, index) in bdcqz">
+					<template>
+						<v-tab :href="`#tab_bdcqz_${index}`" :key="'index_bdcqz' + index">
+							<span>不动产权证</span>
+							<span class="bit-hidden">{{initTabFn(`tab_bdcqz_${index}`)}}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_bdcqz_${index}`" :key="'index_bdcqz' + index">
+              <div class="modules-div">
+                <div class="modules-content">
+                  <template v-if="$bit.deviceType == 'PC'">
+                    <iframe :src="base64PDF" style="width:100vw;height:100vh"></iframe>
+                  </template>
+                  <template v-else>
+                    <div style="width:100%;height:60vh;padding:16px;display:flex;justify-content:center;z-index:99">
+                      <v-btn @click="mobilePdfShow" color="primary" dark>点击查看</v-btn>
+                    </div>
+                  </template>
+                </div>
+              </div>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
+      <template v-if="bdcqz.length == 0">
+					<template>
+						<v-tab href="#tab_bdcqz_nodata">
+							<span>不动产权证</span>
+							<span class="bit-hidden">{{initTabFn("tab_bdcqz_nodata")}}</span>
+						</v-tab>
+						<v-tab-item value="tab_bdcqz_nodata">
+              <div class="modules-div">
+                <div class="modules-content">
+                  <div style="width:100%;padding:16px;text-align:center;color:orange">暂未查询到结果</div>
+                </div>
+              </div>
+						</v-tab-item>
+					</template>
+			</template>
+    </v-tabs>
+    </div>
+    <v-btn class="btnClose" color="#929191" fab x-small dark v-if="pdfshow" @click="mobileClosePDF">
+      <v-icon>mdi-close</v-icon>
+    </v-btn>
+    <div id="demo"></div>
   </div>
 </template>
 <script>
 //引入图片预览插件
+import Pdfh5 from 'pdfh5';
 import preview from "@/components/preview/vue-photo-preview.js";
 import Vue from "vue";
 import "@/components/preview/skin.css";
@@ -251,7 +298,11 @@ export default {
       fbm:'',
       hdjdydm:'',
       fcfht:[],
-      zdt:{}
+      zdt:{},
+      bdcqz:[],
+      base64PDF:'',
+      pdfshow:false,
+      grInfo:JSON.parse(localStorage.getItem('_userinfo'))
     };
   },
   async created () {
@@ -272,7 +323,10 @@ export default {
                 if(this.versionType.indexOf('宝鸡')!=-1){
                   await this.getfcfht()
                   await this.getzdt()
+                  await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   this.$previewRefresh();
+                }else{
+                  await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                 }
               });
           })
@@ -283,7 +337,7 @@ export default {
     this.$previewRefresh();
   },
   methods: {
-    		//初始化tab
+    //初始化tab
 		initTabFn(refTab){
       this.$previewRefresh();
 			if(this.tabArr.indexOf(refTab)==-1){
@@ -342,11 +396,52 @@ export default {
       }).then(res=>{
         this.zdt=res
       })
+    },
+    //获取不动产权证
+    async getbdcqz(hdjdydm,bdcqzh){
+      try{
+        await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
+          name:this.grInfo.grqch,
+          zjhm:this.grInfo.zjhm,
+          // bdcqzh:'陕(2022)宝鸡市不动产权第0265734号',
+          bdcqzh:bdcqzh,
+          bdcdyh:hdjdydm
+        },{errorHandle:false}).then(res=>{
+          this.bdcqz=res.dataList
+          if(this.$bit.deviceType == 'PC'){
+            this.base64PDF="data:application/pdf;base64,"+this.bdcqz[0].fileBase64;
+          }
+        })
+      }
+      catch(err){
+
+      }
+    },
+    base64ToArrayBuffer(base64) {
+      let binary_string = window.atob(base64);
+      let rawLength = binary_string.length;
+      let array = new Uint8Array(new ArrayBuffer(rawLength));
+      for (var i = 0; i < rawLength; i++) {
+        array[i] = binary_string.charCodeAt(i) & 0xff;
+      }
+      return array;
+    },
+    mobilePdfShow(){
+      this.pdfshow=true
+      let blob=this.base64ToArrayBuffer(this.bdcqz[0].fileBase64)
+          this.pdfh5 = new Pdfh5("#demo", {
+            data: blob
+        });
+    },
+    mobileClosePDF(){
+      this.pdfshow=false
+      this.$forceUpdate()
     }
   },
 };
 </script>
 <style lang="scss" scoped>
+@import './pdfh5.css';
 .page-detail{
 	box-sizing: border-box;
 	width: 100%;
@@ -358,5 +453,11 @@ export default {
 .modules-content {
   margin: 8px auto;
 	position: relative;
+}
+.btnClose{
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 10;
 }
 </style>
