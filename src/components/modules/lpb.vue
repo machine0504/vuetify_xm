@@ -91,7 +91,8 @@
 								 <span class="lc"  @click="cClickFn(item)">{{item.qsc}}</span>
 							 </td>
 							 <template v-for="(h,index) in item.h">
-								 <td  style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="(h.zhzhc&&h.qsc&&(h.zhzhc - h.qsc>=0))?(h.zhzhc - h.qsc +1):1">
+								 <td v-if="!h" class="zw_td" :key="'h_zw'+index"></td>
+								 <td v-if="h" style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="(h.zhzhc&&h.qsc&&(h.zhzhc - h.qsc>0))?(h.zhzhc - h.qsc +1):1">
 									 <span class="fh-span" :class="{'syq':h.syq=='true','wql':h.syq!='true','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
 										 <span class="dyq" v-if="h.dyq=='false'"></span>
 										 <span class="yyq" v-if="h.yyq=='false'"></span>
@@ -369,7 +370,7 @@
 							</template>
 
 							<!-- 户型图信息 -->
-							<template v-if="versionType.indexOf('北海')!=-1&&hddy.llywmc.indexOf('测绘成果备案新建')!=-1">
+							<template v-if="versionType.indexOf('北海')!=-1&&hddy&&hddy.llywmc&&hddy.llywmc.indexOf('测绘成果备案新建')!=-1">
 								<v-tab :href="`#tab_hxtxx`">
 									<span>户型图信息</span>
 								</v-tab>
@@ -634,7 +635,7 @@ export default {
 			this.data.dy.forEach(dy=>{
 				dy.c.forEach(c=>{
 					c.h.forEach(h=>{
-						if(h.canSelect===true){
+						if(h&&h.canSelect===true){
 							h.sfyx = this.isAllSelected==='1'?'1':'0';
 						}
 					})
@@ -675,7 +676,7 @@ export default {
 			this.data.dy.forEach(dy=>{
 				dy.c.forEach(c=>{
 					c.h.forEach(h=>{
-						if(h.canSelect===true){
+						if(h&&h.canSelect===true){
 							if(h.sfyx!='1'){
 								isAllSelected = false;
 							}else if(h.sfyx=='1'){

@@ -434,8 +434,8 @@ const numUppercase = ( num ) => {
 	.replace( /^整$/, '零元整' );
 }
 
-//房屋添加层排序号 chpxh
-const housesAddXhFn = (data,hddy)=>{
+//房屋分组
+const housesGroupFn = ( data,hddy ) => {
 	if ( !data ) {
 		data = [ ]
 	}
@@ -461,6 +461,7 @@ const housesAddXhFn = (data,hddy)=>{
 	};
 	let dyMask = [ ],
 		cMask = [ ],
+		hasYC = false,
 		allCount = 0,
 		syqCount = 0,
 		dyqCount = 0,
@@ -481,6 +482,9 @@ const housesAddXhFn = (data,hddy)=>{
 			cMask.push( data[ i ].zhzhc );
 		}else{
 			cMask.unshift(data[ i ].zhzhc);
+		}
+		if(data[ i ].qsc!=data[ i ].zhzhc){
+			hasYC = true;
 		}
 		data[ i ].canSelect = returnCanSelectFn( data[ i ],hddy );
 		allCount++;
@@ -513,8 +517,8 @@ const housesAddXhFn = (data,hddy)=>{
 		if ( !zhData.dy[ index_dy ].c[ index_c ] ) {
 			zhData.dy[ index_dy ].c[ index_c ] = {
 				h: [ ],
-				qsc: data[ k ].zhzhc,
-				zhzhc: data[ k ].zhzhc,
+				qsc: data[ k ].qsc,
+				zhzhc: data[ k ].qsc,
 				dy: data[ k ].dy
 			}
 		}
@@ -529,6 +533,30 @@ const housesAddXhFn = (data,hddy)=>{
 		}
 		
 	}
+	
+	
+	//排序 单元
+	zhData.dy.sort( ( a, b ) => {
+		let szA = +( ( a.dy + '' ).replace(/[^0-9]/ig,'') );
+		let szB = +( ( b.dy + '' ).replace(/[^0-9]/ig,'') );
+		if(reg.test(szA)&&reg.test(szB)){
+			return szA - szB;
+		}else{
+			return -1;
+		}
+	} );
+	//排序 层
+	zhData.dy.forEach( val => {
+		val.c.sort( ( a, b ) => {
+			let szA = +( ( b.qsc + '' ).replace(/[^0-9|-]/ig,'') );
+			let szB = +( ( a.qsc + '' ).replace(/[^0-9|-]/ig,'') );
+			if(reg.test(szA)&&reg.test(szB)){
+				return szA - szB;
+			}else{
+				return -1;
+			}
+		} )
+	} )
 	//排序 户
 	zhData.dy.forEach( val => {
 		val.c.forEach( va => {
@@ -543,80 +571,54 @@ const housesAddXhFn = (data,hddy)=>{
 			} )
 		} )
 	} )
-	
-	let returnData = {
-		data:[],
-		dyMask:dyMask,
-		cMask:cMask,
-		allCount:allCount,
-		syqCount:syqCount,
-		dyqCount:dyqCount,
-		yyqCount:yyqCount,
-		xzqCount:xzqCount,
-		wqlCount:wqlCount,
-	}
-	//...
-	zhData.dy.forEach( (dy,dyIndex) => {
-		dy.c.forEach( (c,cIndex) => {
-			c.h.forEach((h,hIndex)=>{
-				h.chpxh = `${hIndex+1}`;
-				returnData.data.push(h)
-			})
+	//删除null dy  c
+	zhData.dy = zhData.dy.filter( ( dy ) => {
+		return dy;
+	} )
+	zhData.dy.forEach( val => {
+		val.c = val.c.filter( ( c ) => {
+			return c;
 		} )
 	} )
 	
-	return returnData;
-}
-
-//房屋分组
-const housesGroupFn = ( hData,hddy ) => {
-	if ( !hData ) {
-		hData = [ ]
+	
+	if ( !zhData.sfyx ) {
+		zhData.sfyx = '0';
 	}
-	if ( hddy == void 0 ) {
-		hddy = {}
-	};
-	let reg = /\d/;
-	let returnData = housesAddXhFn(hData,hddy);
-	let data = returnData.data;
-	let zhData = {
-		dy: [ ]
-	};
-	let dyMask = returnData.dyMask,
-		cMask = returnData.cMask,
-		allCount = returnData.allCount,
-		syqCount = returnData.syqCount,
-		dyqCount = returnData.dyqCount,
-		yyqCount = returnData.yyqCount,
-		xzqCount = returnData.xzqCount,
-		wqlCount = returnData.wqlCount;
-	for ( let k = 0; k < data.length; k++ ) {
-		let index_dy = dyMask.indexOf( data[ k ].dy );
-		let index_c = cMask.indexOf( data[ k ].zhzhc);
-		if ( !zhData.dy[ index_dy ] ) {
-			zhData.dy[ index_dy ] = {
-				c: [ ],
-				dy: data[ k ].dy
-			}
-		}
-		if ( !zhData.dy[ index_dy ].c[ index_c ] ) {
-			zhData.dy[ index_dy ].c[ index_c ] = {
-				h: [ ],
-				qsc: data[ k ].zhzhc,
-				zhzhc: data[ k ].zhzhc,
-				dy: data[ k ].dy
-			}
-		}
-		if(reg.test(+( ( data[ k ].fh + '' ).replace(/[^0-9]/ig,'') ))){
-			zhData.dy[ index_dy ].c[ index_c ].h.push( {
-				...data[ k ],
-			} )
-		}else{
-			zhData.dy[ index_dy ].c[ index_c ].h.unshift( {
-				...data[ k ],
-			} )
-		}
-		
+	zhData.allCount = allCount;
+	zhData.syqCount = syqCount;
+	zhData.dyqCount = dyqCount;
+	zhData.yyqCount = yyqCount;
+	zhData.xzqCount = xzqCount;
+	zhData.wqlCount = wqlCount;
+	
+	//20220927 房排序
+	//这个循环没有跃层时没必要
+	if(hasYC){
+		zhData.dy.forEach(dy=>{
+			let c = dy.c.reverse();
+			c.forEach((c1,i1)=>{
+				for(let i=0;i<=c1.h.length;i++){
+					let h = c1.h[i];
+					if(h&&(c1.qsc!=h.zhzhc)){
+						for(let j = 0;j<=c.length;j++){
+							let c2 = c[j];
+							if(c2.qsc==h.zhzhc){
+								if(c2.h.length-1>=i){
+									c2.h.splice(i,0,h);
+								}else{
+									c2.h[i] = h;
+								}
+								c1.h.splice(i,1);
+								i--;
+								break;
+							}
+						}
+					}
+				}
+			})
+			dy.c.reverse();
+		})
 	}
 	zhData.dy.forEach( valDy => {
 		if ( !valDy.sfyx ) {
@@ -666,72 +668,6 @@ const housesGroupFn = ( hData,hddy ) => {
 		}
 	})
 	
-	//排序 单元
-	zhData.dy.sort( ( a, b ) => {
-		let szA = +( ( a.dy + '' ).replace(/[^0-9]/ig,'') );
-		let szB = +( ( b.dy + '' ).replace(/[^0-9]/ig,'') );
-		if(reg.test(szA)&&reg.test(szB)){
-			return szA - szB;
-		}else{
-			return -1;
-		}
-	} );
-	//排序 层
-	zhData.dy.forEach( val => {
-		val.c.sort( ( a, b ) => {
-			let szA = +( ( b.qsc + '' ).replace(/[^0-9|-]/ig,'') );
-			let szB = +( ( a.qsc + '' ).replace(/[^0-9|-]/ig,'') );
-			if(reg.test(szA)&&reg.test(szB)){
-				return szA - szB;
-			}else{
-				return -1;
-			}
-		} )
-	} )
-	//排序 户
-	zhData.dy.forEach( val => {
-		val.c.forEach( va => {
-			va.h.sort( ( a, b ) => {
-				let szA = +( ( a.fh + '' ).replace(/[^0-9]/ig,'') );
-				let szB = +( ( b.fh + '' ).replace(/[^0-9]/ig,'') );
-				if(a.chpxh&&b.chpxh){
-					if(a.chpxh!=b.chpxh){
-						return +a.chpxh - +b.chpxh;
-					}else{
-						if(reg.test(szA)&&reg.test(szB)){
-							return szA - szB;
-						}else{
-							return -1;
-						}
-					}
-				}else{
-					if(reg.test(szA)&&reg.test(szB)){
-						return szA - szB;
-					}else{
-						return -1;
-					}
-				}
-			} )
-		} )
-	} )
-	//删除null dy  c
-	zhData.dy = zhData.dy.filter( ( dy ) => {
-		return dy;
-	} )
-	zhData.dy.forEach( val => {
-		val.c = val.c.filter( ( c ) => {
-			return c;
-		} )
-	} )
-	if ( !zhData.sfyx ) {
-		zhData.sfyx = '0';
-	}
-	zhData.allCount = allCount;
-	zhData.syqCount = syqCount;
-	zhData.dyqCount = dyqCount;
-	zhData.yyqCount = yyqCount;
-	zhData.xzqCount = xzqCount;
-	zhData.wqlCount = wqlCount;
 	return zhData;
 }
 //能否被选择
@@ -1236,14 +1172,16 @@ const isYDFn = ( modulesData, hddy ) => {
 	return isYDStr;
 }
 
-//20210830 现在抵押注销是发现有 银行和公积金中心用、给开的
+//20210830 现在抵押注销是发现有 银行和公积金中心用"、"隔开的
 
 const dwqchIndexOfFn = ( qchStr1, qchStr2 ) => {
 	let returnBoolean = false;
-	let qchArr1 = qchStr1.split( '、' );
-	let qchArr2 = qchStr2.split( '、' );
-	if ( qchArr1.indexOf( qchStr2 ) != -1 || qchArr2.indexOf( qchStr1 ) != -1 ) {
-		returnBoolean = true;
+	if(qchStr1&&qchStr2){
+		let qchArr1 = qchStr1.split( '、' );
+		let qchArr2 = qchStr2.split( '、' );
+		if ( qchArr1.indexOf( qchStr2 ) != -1 || qchArr2.indexOf( qchStr1 ) != -1 ) {
+			returnBoolean = true;
+		}
 	}
 	return returnBoolean
 }

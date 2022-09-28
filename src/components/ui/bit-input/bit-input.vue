@@ -227,6 +227,12 @@ export default {
 				this.tip = '';
 			}
 		}
+		//默认给面积加上单位
+		if(!this.suffix){
+			if(this.label&&this.label.endsWith('面积')){
+				this.suffix = '㎡';
+			}
+		}
 	},
 	watch: {
 		value(nVal, oVal) {
