@@ -44,6 +44,7 @@ export default {
   left: 0px;
   top: 0px;
   background: rgba(0, 0, 0, 0.2);
+  overflow: scroll;
 }
 .confirm-wrap {
   width: 80%;

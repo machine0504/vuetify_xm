@@ -52,7 +52,7 @@ export default {
         zjhm:this.grInfo.zjhm,
         cxyt:'契税缴纳'
       }).then(res=>{
-        this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
+        this.$router.replace(`/pdf-view?pdfUrl=${encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh)}`)
       })
     },
   },

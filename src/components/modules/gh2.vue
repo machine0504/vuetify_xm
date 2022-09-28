@@ -329,7 +329,7 @@ export default {
     };
   },
   created() {
-    //初始赋值
+    //初始赋值（先不修改data中的值）
     let waterExist = false, electricityExist = false, gasExist = false, tvExist = false;
     this.data.ldgh.forEach(val => {
       if (val.type && val.type === 'water') {
@@ -337,41 +337,41 @@ export default {
         if (val.accountNo != '' && val.accountNo != null && val.accountNo != undefined) {
           val.sfyx = '1';
         }
-        this.water = val;
+        this.water = JSON.parse(JSON.stringify(val));
       }
       if (val.type && val.type === 'electricity') {
         electricityExist = true;
         if (val.accountNo != '' && val.accountNo != null && val.accountNo != undefined) {
           val.sfyx = '1';
         }
-        this.electricity = val;
+        this.electricity = JSON.parse(JSON.stringify(val));
       }
       if (val.type && val.type === 'gas') {
         gasExist = true;
         if (val.accountNo != '' && val.accountNo != null && val.accountNo != undefined) {
           val.sfyx = '1';
         }
-        this.gas = val;
+        this.gas = JSON.parse(JSON.stringify(val));
       }
       if (val.type && val.type === 'tv') {
         tvExist = true;
         if (val.accountNo != '' && val.accountNo != null && val.accountNo != undefined) {
           val.sfyx = '1';
         }
-        this.tv = val;
+        this.tv = JSON.parse(JSON.stringify(val));
       }
     })
     if (!waterExist) {
-      this.data.ldgh.push(this.water);
+      this.data.ldgh.push(JSON.parse(JSON.stringify(this.water)));
     }
     if (!electricityExist) {
-      this.data.ldgh.push(this.electricity);
+      this.data.ldgh.push(JSON.parse(JSON.stringify(this.electricity)));
     }
     if (!gasExist) {
-      this.data.ldgh.push(this.gas);
+      this.data.ldgh.push(JSON.parse(JSON.stringify(this.gas)));
     }
     if (!tvExist) {
-      this.data.ldgh.push(this.tv)
+      this.data.ldgh.push(JSON.parse(JSON.stringify(this.tv)))
     }
     if (this.versionType.indexOf('盐城') != -1) {
       this.showXieyi()
@@ -386,7 +386,7 @@ export default {
       return this.$refs.form_gh2.validate();
     },
     validateRequired(ldgh) {
-      if ((ldgh.accountNo&&ldgh.sfyx=='1')||(!ldgh.accountNo&&ldgh.sfyx=='0')) {
+      if ((ldgh.accountNo && ldgh.sfyx == '1') || (!ldgh.accountNo && ldgh.sfyx == '0')) {
         return true
       } else {
         return '请同意线上过户'
@@ -455,7 +455,7 @@ export default {
                 this.dialogMes = true
                 this.MesData = res
                 this.MesData.isYXDS = false
-                ldgh.ye = res.LZHYE
+                ldgh.ye = res.fy.LZHYE
                 ldgh.showYe = true
                 this.$forceUpdate()
               }
@@ -556,6 +556,12 @@ export default {
       }).then(res => {
         this.currentItem.sfyx = '1'
         this.currentItem = {}
+        // 保存户主之后才修改data中的值
+        this.data.ldgh.forEach(val => {
+          if (val.type && val.type === this.currentItem.type) {
+            val = JSON.parse(JSON.stringify(this.currentItem))
+          }
+        })
         this.dialog1 = false
         this.$message.success('保存成功')
       })

@@ -24,6 +24,15 @@
 				<!-- <v-switch v-if="!isMiddleman&&versionType.indexOf('盐城')!=-1&&listData.length>1" class="bit-list-switch" v-model="showSelect" label="住宅+车库(车位)" @change="headerFn"></v-switch> -->
 			</div>
 		</template>
+		<!-- 查询操作 -->
+		<template v-if="!issxd">
+			<div class="cxcz">
+				<div style="padding:8px 0"><v-btn color="primary" @click="djzlCx">不动产登记资料查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
+				<div style="padding:8px 0"><v-btn color="primary" @click="yfwfCx">有房无房查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
+				<div style="padding:8px 0"><v-btn color="primary" @click="zsztCx">不动产证书状态查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
+				<div style="padding:8px 0"><v-btn color="primary" @click="djtCx">地籍图查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
+			</div>
+		</template>
 		<!-- 查询结果 -->
 		<template>
 			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
@@ -48,7 +57,7 @@
 						<!-- 业务办理 房 -->
 						<template>
 							<v-btn class="ml-1 l0" color="primary"  @click="housesDetail(item)">
-								查看
+								{{issxd?'查询':'查看'}}
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 							<v-btn v-if="versionType.indexOf('铜陵')>=0" class="ml-1 l0" color="primary"  @click="gohouse(item)">
@@ -152,12 +161,16 @@ export default {
 			},
 			btnType:{},
 			zjrData:{},
-			isMiddleman:false
+			isMiddleman:false,
+			issxd:false
 		};
 	},
 	created() {},
 	watch: {},
 	async mounted() {
+		if(this.$route.query.isSuxiaodeng){
+			this.issxd=true
+		}
 		this.isLoad = true;
 		let size = Math.ceil(window.innerHeight/50)+2;
 		console.log('pagesize',size)
@@ -177,6 +190,28 @@ export default {
 		next();
 	},
 	methods: {
+		//1.不动产登记资料查询
+		djzlCx(){
+			this.$router.push({
+				path:'/user/myhouses',
+				query:{
+					isSuxiaodeng:true
+				}
+			})
+		},
+		//2.有房无房查询
+		yfwfCx(){
+			this.$router.push('/user/yfwfcx')
+		},
+		//3.不动产证书状态查询
+		zsztCx(){
+			this.$router.push('/bdcselect')
+		},
+		//4.地籍图查询
+		djtCx(){
+			this.$bit.router.push('/goThreePage', { payUrl: 'http://106.14.236.174:8077/proof-server/mapplat' });
+
+		},
 		//上拉加载
 		async pullLoadingFn(){
 			if(this.listLoad==false){
@@ -305,10 +340,26 @@ export default {
 			if(this.$route.query.isSuxiaodeng){
 				let text = JSON.stringify(item)
 				sessionStorage.setItem('houseInfoSu',text)
-				this.$router.push({path:'/user/housedetailesu',query:{item:item}})
+				let postData = JSON.parse(sessionStorage.getItem('houseInfoSu'))
+				postData.czlx='ck'
+				postData.ywxh='15991'
+				//增加新接口后台生成pdf调用电子签章
+				this.getBdcdjzl(postData);
+				//this.$router.push({path:'/user/housedetailesu',query:{item:item}})
 			}else{
 				this.$router.push({path: "/housesDetail",query: { item: item }});}
 			
+		},
+		getBdcdjzl(listData){
+			this.$http.post('/export/getBdcdjzlCxPdf',{
+			  houseInfo:listData,
+			  grqch:this.grInfo.grqch,
+			  zjhm:this.grInfo.zjhm 
+			}).then(res=>{
+						  console.log("上传pdf接口", res);
+						  this.$loading.hide()
+			  this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
+			})
 		},
 		//登记查询
 		gohouse(item){
@@ -334,6 +385,11 @@ export default {
 	span{
 		display: block;
 	}
+}
+.cxcz{
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
 }
 .result-div{
 	width: 100%;

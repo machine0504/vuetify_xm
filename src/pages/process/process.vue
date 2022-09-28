@@ -143,7 +143,7 @@
                               </v-btn>
                             </template>
                           </div>
-						  <div v-if="versionType.indexOf('延安') != -1 && lc.zt == '0' && lc.hdmc == ht.jd">
+						  <div v-if="versionType.indexOf('延安') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && lc.wcqk[0].name == '登记受理' && lc.wcqk[0].sfwc == '是'">
 						    <template v-for="(htBt, htBtIndex) in ht.wj">
 						      <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc && htBt.mc.indexOf('不动产登记受理单')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
 						        <span>{{ htBt.mc }}</span>

@@ -168,7 +168,6 @@ const pluginsFn = (versionType) => {
 			}
 
 	}
-
 	//铜陵市 皖事通
 	if (versionType.indexOf('铜陵') != -1 || versionType.indexOf('马鞍山') != -1) {
 		//人脸识别-最新对接 202205015
@@ -327,7 +326,6 @@ const pluginsFn = (versionType) => {
 		}
 
 	}
-
 	//连云港市 我的连云港
 	if (versionType.indexOf('连云港') != -1) {
 		let js_sdk_lyg_config = { app_key: 'WDLYG_BDCDJJYSSYTHPT', version: 'V2.0.1' };
@@ -516,7 +514,6 @@ const pluginsFn = (versionType) => {
 			});
 		}
 	}
-
 	//盐城市 我的盐城
 	if (versionType.indexOf('盐城') != -1) {
 		let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
@@ -653,7 +650,6 @@ const pluginsFn = (versionType) => {
 
 			});
 		};
-
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise(async (resolve, reject) => {
@@ -673,8 +669,6 @@ const pluginsFn = (versionType) => {
 				}
 			});
 		};
-
-
 		//分享
 		plugins.bitShare = async (shareObj) => {
 			return new Promise(async (resolve, reject) => {
@@ -724,7 +718,6 @@ const pluginsFn = (versionType) => {
 				}
 			})
 		}
-
 	}
 	//北海市 珠海E登
 	if (versionType.indexOf('北海') != -1) {
@@ -999,7 +992,6 @@ const pluginsFn = (versionType) => {
 			})
 		}
 	}
-
 	//清除缓存
 	plugins.bitCacheClear = () => {
 		return new Promise((resolve, reject) => {
