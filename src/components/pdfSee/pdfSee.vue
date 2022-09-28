@@ -1,8 +1,8 @@
 <template>
-  <div id="pdfSee" v-if="allurl">
-    <!-- <v-btn @click="downloadPDf" class="btnDownload" :style="{'top':isComponent?'110px':'65px'}" color="#4caf50" fab small dark>
+  <div id="pdfSee" v-if="this.components_allurl">
+    <v-btn @click="downloadPDf" class="btnDownload" :style="{'top':isComponent?'15px':'65px'}" color="#4caf50" fab small dark>
       <v-icon>mdi-arrow-down-thick</v-icon>
-    </v-btn> -->
+    </v-btn>
     <v-btn @click="deletePDf" class="delete" :style="{'top':isComponent?'15px':'65px'}" color="#ff5252" fab small dark title="删除">
       <v-icon>mdi-delete-forever-outline</v-icon>
     </v-btn>
@@ -15,7 +15,7 @@
             solo
             name="input-7-4"
             label="Solo textarea"
-            :value="allurl"
+            :value="decodeURIComponent(this.components_allurl)"
             id="form_tone"
           ></v-textarea>
         </v-card-text>
@@ -49,10 +49,6 @@ export default {
 			type:String,
 			default:''
 		},
-		components_pdfDownUrl:{
-			type:String,
-			default:''
-		},
     //删除功能的文件序号
     components_wjxh:{
       type:Number,
@@ -67,16 +63,24 @@ export default {
       dialog:false,
       pdfDownUrl:'',
       isComponent:true,
+      config:{
+        responseType: 'arraybuffer',
+      }
     };
   },
-  mounted() {
-    let config = {
-      responseType: 'arraybuffer',
+  watch:{
+    components_allurl(nval,oval){
+      this.components_allurl=nval
+        axios.get(decodeURIComponent(this.components_allurl), this.config).then(res => {
+          this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+                data: res.data
+              });
+            });
     }
+  },
+  mounted() {
     if(this.components_allurl){
-        this.allurl = decodeURIComponent(this.components_allurl);
-        this.pdfDownUrl = decodeURIComponent(this.components_pdfDownUrl);
-        axios.get(this.allurl, config).then(res => {
+        axios.get(decodeURIComponent(this.components_allurl), this.config).then(res => {
           this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
                 data: res.data
               });
@@ -102,7 +106,7 @@ export default {
             let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
             if(isAndroid){
               //这个是安卓操作系统
-              window.location.href = this.allurl;
+              window.location.href = decodeURIComponent(this.components_allurl);
             }
             if(isIOS){
               //这个是ios操作系统
@@ -110,7 +114,7 @@ export default {
             }
         }else {
           //PC端
-          window.open(this.allurl);
+          window.open(decodeURIComponent(this.components_allurl));
         }
     },
     //删除户型图PDF
@@ -132,7 +136,7 @@ export default {
   height: 100%;
 }
 .btnDownload{
-  position: fixed;
+  position: absolute;
   top: 65px;
   right: 15px;
   z-index: 10;
@@ -140,7 +144,7 @@ export default {
 .delete{
     position: absolute;
     top: 65px;
-    right: 40px;
+    right: 65px;
     z-index: 10;
 }
 .pdfjs .viewerContainer{

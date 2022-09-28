@@ -164,11 +164,11 @@ function menuAddClickFn(menu,shzt,dwlb) {
                         }
                         else {
                             if (grInfo.dwinfo.dwlb == '银行') {
-                                Vue.prototype.$confirm('请等待法人代表或单位负责人审核通过.014MDX', [
+                                Vue.prototype.$confirm('请等待法定代表人或单位负责人审核通过.014MDX', [
                                     { text: '知道啦' }
                                 ])
                             } else {
-                                Vue.prototype.$confirm('请等待法人代表审核通过.014MDX', [
+                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
                                     { text: '知道啦' }
                                 ])
                             }

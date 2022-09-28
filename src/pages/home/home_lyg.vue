@@ -40,7 +40,7 @@
                   <div class="tag"></div>
                   <span class="text">一手商品现房业务</span>
                 </div>
-                <div class="line"></div>
+          <div class="line"></div>
           <v-row>
             <v-col :cols="cols" align="center" justify="center" md="2" @click="jfjbzFn('15951')">
                 <v-img
@@ -129,6 +129,17 @@
                 </div>
                 <div class="line"></div>
           <v-row>
+            <template v-if="grInfo.dwinfo &&(grInfo.dwinfo.dwlb=='有房家庭'||grInfo.dwinfo.dwlb=='牵头单位')&&gr_dwxj.length>0">
+              <v-col :cols="cols" align="center" justify="center" md="2" @click="item.fn" v-for="(item,index) in gr_dwxj" :key="index">
+                  <v-img
+                      width="40"
+                      height="40"
+                      :src="require('../../assets/单位新建(填写).svg')"
+                      lazy-src="../../assets/loading.gif"
+                  ></v-img>
+                  <span class="icon-text banjian">{{item.name}}</span>
+              </v-col>
+            </template>
             <v-col :cols="cols" align="center" justify="center" md="2" @click="seeHome" v-if="grInfo.dwinfo &&(grInfo.dwinfo.dwlb=='有房家庭'||grInfo.dwinfo.dwlb=='有房单位')">
                 <v-img
                     width="40"
@@ -263,7 +274,9 @@ export default {
       isClf:true,
       clfarr:[],
       //首页展示其它业务
-      qtarr:[]
+      qtarr:[],
+      //有房家庭-单位新建(填写)
+      gr_dwxj:[]
     }
   },
   async created() {
@@ -364,7 +377,7 @@ export default {
         this.shzt = res[0].zt
       })
       if (e.dwinfo !== undefined) {
-        if (e.dwinfo.dwlb === '住建/房管' || e.dwinfo.dwlb === '行政审批局') {
+        if (e.dwinfo.dwlb === '住建/房管' || e.dwinfo.dwlb === '行政审批局'|| e.dwinfo.dwlb === '牵头单位') {
           await this.$http
             .post('/qx/tree/getGrantMenus', {
               xtmc: this.$xtmc,
@@ -379,6 +392,8 @@ export default {
                   '期房买卖-申请',
                   '存量房买卖抵(买卖)-申请',
                   '存量房转移（买卖）-申请',
+                  '单位新建-审核',
+                  '单位新建-反馈'
                 ]
               this.typeArray = showMenu(menuarr, this.typeArray, this.roles)
               // this.typeArray = showMenu1(this.typeArray, this.roles)
@@ -386,6 +401,11 @@ export default {
               // this.typeArray = spellRow(this.typeArray)
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb, this.typeArray)
+              this.typeArray.forEach(v=>{
+                if(v.name.indexOf('单位新建')!=-1){
+                  this.gr_dwxj.push(v)
+                }
+              })
               this.groupFunc(this.typeArray)
               arrdata = setting(e.dwinfo.dwlb, arrdata)
               arrdata = spellRow(arrdata)
@@ -586,9 +606,15 @@ export default {
                   '期房买卖',
                   '存量房买卖抵(买卖)',
                   '存量房转移（买卖）',
+                  '单位新建-填写'
                 ]
 
               this.typeArray = showMenu(menuarr, this.typeArray, this.roles)
+              this.typeArray.forEach(v=>{
+                if(v.name.indexOf('单位新建')!=-1){
+                  this.gr_dwxj.push(v)
+                }
+              })
               //中文拼音排序
               // this.typeArray = spellRow(this.typeArray)
               //菜单名称修改
@@ -705,10 +731,18 @@ export default {
               //菜单+路由
               this.typeArray = menuRouter2(res, this.typeArray, this.shzt)
               let arrdata = this.typeArray
-              //中文拼音排序
-              this.typeArray = spellRow(this.typeArray)
+              //临时显示图标
+              let menuarr = [
+                  '期房买卖抵(买卖)',
+                  '期房买卖',
+                  '存量房买卖抵(买卖)',
+                  '存量房转移（买卖）',
+                ]
+              this.typeArray = showMenu(menuarr, this.typeArray, this.roles)
               //菜单名称修改
               this.typeArray = setting(e.dwinfo.dwlb, this.typeArray)
+              //中文拼音排序
+              this.typeArray = spellRow(this.typeArray)
               this.groupFunc(this.typeArray)
               arrdata = setting(e.dwinfo.dwlb, arrdata)
               arrdata = spellRow(arrdata)

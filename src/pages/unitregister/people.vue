@@ -848,7 +848,7 @@ export default {
         config4: `${rgsdata.fzrqch}(${"单位管理员"}),申请注册${rgsdata.dwlb}
                   -
                   ${rgsdata.dwqch}`,
-        config3: `请分享此二维码给法人代表或单位负责人审核`,
+        config3: `请分享此二维码给法定代表人或单位负责人审核`,
       };
       let sessionId = "shareConfig_" + this.$bit.uuid();
       this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
@@ -864,7 +864,7 @@ export default {
         config4: `${rgsdata.fzrqch}(${"单位管理员"}),申请注册${rgsdata.dwlb}
                   -
                   ${rgsdata.dwqch}`,
-        config3: `请分享此二维码给法人代表审核`,
+        config3: `请分享此二维码给法定代表人审核`,
       };
       let sessionId = "shareConfig_" + this.$bit.uuid();
       this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
