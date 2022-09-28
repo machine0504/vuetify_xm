@@ -183,7 +183,7 @@
                     <!-- 附件展示框 -->
                      <div v-if="zjlbData.length>0&&yq.yqbt=='附件'" class="modules-content" >
                         <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-                        <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData">
+                        <up-load  :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh != '首活动'" :zjlbData="zjlbData">
                         </up-load>
                     </div>
 				</v-tab-item>

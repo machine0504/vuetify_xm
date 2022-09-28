@@ -281,7 +281,7 @@ export default {
 	methods: {
 		//监听输入的证件号码
 		changezjhm(gr){
-			if(this.versionType.indexOf('重庆')<0){
+			if(this.versionType.indexOf('重庆')<0&&this.versionType.indexOf('延安')<0&&this.versionType.indexOf('连云港')<0){
                 return false
 			}
 			if(gr.zjhm&&gr.zjhm.length<14){

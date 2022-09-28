@@ -722,12 +722,6 @@
 
 		mounted() {
 			this.htnr = { ...this.htnr}
-			if(this.htnr.sfkje&&this.htnr.sfkje.ycsjz){
-                this.clfthis.sfkje = this.htnr.sfkje.ycsjz
-			}
-			if(this.htnr.fkhzfs&&this.htnr.fkhzfs.ycsjz){
-                this.clfthis.fkhzfs = this.htnr.fkhzfs.ycsjz
-			}
 			/* if(this.htnr.fwlxsx.ycsjz != ""){
 				if(this.htnr.fwlxsx.ycsjz.length==5){
 					this.checkedAll = true;

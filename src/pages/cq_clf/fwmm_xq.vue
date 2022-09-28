@@ -463,7 +463,7 @@ export default {
                     })
                     //是否存在未成年
                     this.modulesData.jd_gr.forEach(gr=>{
-                        if(gr.zjhm&&!analyzeIDCard(gr.zjhm)&&this.versionType.indexOf('重庆')>=0){
+                        if(gr.zjhm&&!analyzeIDCard(gr.zjhm)){
                             this.sfdlr = true
                             if(!(this.modulesData.hd&&this.modulesData.hd.agentInfo&&this.modulesData.hd.agentInfo[gr.zjhm])){
                                  gr.clf_fddlr = [{grlb:'法定代理人',grqch: '',zjlb:  '',zjhm: '',js:'法定代理人'}]
@@ -483,6 +483,14 @@ export default {
                                 this.faceStatus = false
                             }
                         }
+                    }
+
+                    //查询首付款金额
+                    if(this.versionType.indexOf('重庆')>=0){
+                        this.$http.get('/query/sfkje?ywbh='+this.ywbh).then(sfk=>{
+                            this.sfkje = sfk.sfkje
+                            this.fkhzfs = sfk.fkhzfs
+                        })
                     }
                   
                     reslove()
@@ -780,7 +788,7 @@ export default {
                                 }
                             })
                         }
-                        //未成年人代理人模式
+                        //未成年人代理人模式 且是重庆的模式
                         if(this.status=='5'&&this.sfdlr&&this.needscan){
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                                 fn:async ()=>{

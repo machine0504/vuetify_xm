@@ -830,6 +830,7 @@ export default {
 						}
 					}
 					else if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+						console.log(this.sfkje)
 						if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.sfkje)){
 							this.$confirm('监管金额不能大于首付款金额!',[
 								{
