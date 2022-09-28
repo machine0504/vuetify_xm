@@ -36,6 +36,11 @@ const WX_LIST_NO = ['盐城'];
 //资金监管
 const ZJJG_LIST = ['体验区','全部'];
 const ZJJG_LIST_NO = [];
+//存量房多选模式
+const CLFMULTIPLE_LIST = ['体验区','邢台','延安','铜陵'];
+const CLFMULTIPLE_LIST_NO = [];
+
+
 //================//
 //===== 方法 =====//
 //================//
@@ -159,6 +164,14 @@ const showZJJG = (hddy)=>{
 		}
 	}
 }
+//存量房多选模式
+const showCLFMULTIPLE = ()=>{
+	if(containVersionTypeFn(CLFMULTIPLE_LIST,CLFMULTIPLE_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
 export default{
 	showZFTC,
 	showSZC,
@@ -169,5 +182,6 @@ export default{
 	showWY,
 	showES,
 	showWX,
-	showZJJG
+	showZJJG,
+	showCLFMULTIPLE
 }

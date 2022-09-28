@@ -556,10 +556,10 @@ const housesAddXhFn = (data,hddy)=>{
 		wqlCount:wqlCount,
 	}
 	//...
-	zhData.dy.forEach( val => {
-		val.c.forEach( va => {
-			va.h.forEach((h,index)=>{
-				h.chpxh = (index+1)+'';
+	zhData.dy.forEach( (dy,dyIndex) => {
+		dy.c.forEach( (c,cIndex) => {
+			c.h.forEach((h,hIndex)=>{
+				h.chpxh = `${hIndex+1}`;
 				returnData.data.push(h)
 			})
 		} )
@@ -3040,43 +3040,25 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			if ( !ywbh || ywbh == '' || ywbh == undefined || ywbh == null ) {
 				xszcFn( modulesData, hddy, async ( ) => {
 					tdhzjgcfFn( modulesData, hddy, async ( ) => {
-						//业务编号不存在时 未生成业务
-						//抵押 生成债务人
-						//20220407 胜哥后台已自动生成债务人 前端不再生成
-						// if ( hddy.llywmc.indexOf( '存量房' ) != -1 && hddy.hdczqllb == '抵押权' ) {
-						// 	let hasZwr = false;
-						// 	modulesData.yd_gr.forEach( yd => {
-						// 		if ( yd.grlb.indexOf( '债务人' ) != -1 ) {
-						// 			hasZwr = true;
-						// 		}
-						// 	} )
-						// 	if ( !hasZwr ) {
-						// 		console.log( '抵押 生成债务人' )
-						// 		modulesData.yd_gr.forEach( yd => {
-						// 			if ( yd.qllb == '抵押权' && yd.grlb.indexOf( '抵押人' ) != -1 ) {
-						// 				modulesData.yd_gr.push( {
-						// 					qllb: '',
-						// 					grlb: '债务人',
-						// 					js: '债务人',
-						// 					grqch: yd.grqch,
-						// 					zjlb: yd.zjlb,
-						// 					zjhm: yd.zjhm,
-						// 					lxdh: yd.lxdh,
-						// 					hj: yd.hj,
-						// 					wxno: yd.wxno,
-						// 					dz: yd.dz,
-						// 					mz: yd.mz,
-						// 					gj: yd.gj,
-						// 					sshy: yd.sshy,
-						// 					fzjg: yd.fzjg,
-						// 				} );
-						// 			}
-						// 		} )
-						// 	}
-						// }
 						//保存
-						await Vue.prototype.$api.saveData( modulesData ).then( res => {
-							resolve( res );
+						await Vue.prototype.$api.saveData( modulesData ).then( async res => {
+							//生成业务时 期房根据业务编号获取资金监管子账户
+							if(ywxh && (ywxh==15791 || ywxh==17554)){
+								let getZzhData = {
+									"ywbh": res,
+									"hjVersion":window.baseConfig.versionType
+									//"hjVersion":"盐城"
+								};
+								await Vue.prototype.$http.post(window.baseConfig.baseUrl+'/spfzjjg/getXnzzh', getZzhData,{ bitload: false,errorHandle: false }).then(async (r) => {
+									resolve( res );
+								}).catch(async (error) => {
+									await Vue.prototype.$loading.show();
+									resolve( res );
+								});
+							}else{
+								resolve( res );
+							}
+							
 						} ).catch( err => {
 							Vue.prototype.$loading.hide( );
 							reject( err );
