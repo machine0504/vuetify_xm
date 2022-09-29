@@ -1795,8 +1795,12 @@ let translateBaseData = (data,htlx) => {
             htcolResult.fkfs="1"
         }else if(htcolResult.fkfs=="分期付款"){
             htcolResult.fkfs="2"
+			htcolResult.ycxfkje="/"
+			htcolResult.ycxfkjedx="/"
         }else if(htcolResult.fkfs=="贷款方式付款"){
             htcolResult.fkfs="2"
+			htcolResult.ycxfkje="/"
+			htcolResult.ycxfkjedx="/"
         }
 		
 		if(jdqResult.gyqk!="" && jdqResult.gyqk.indexOf('单独所有') !== -1){
@@ -1805,7 +1809,7 @@ let translateBaseData = (data,htlx) => {
 			htcolResult.gmfgyfs=jdqResult.gyqk
 		}
 		
-        if(htcolResult.ycxfkje!=""){
+        if(htcolResult.ycxfkje!="" && htcolResult.ycxfkjedx!="/"){
             htcolResult.ycxfkjedx=digitUppercase(htcolResult.ycxfkje)
         }
         if(htcolResult.fqkzfje1!=""){

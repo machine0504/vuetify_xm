@@ -1244,10 +1244,12 @@
 				if(this.htnr.dkfs.ycsjz != ""){
 					if(this.htnr.dkfs.ycsjz=='商业贷款'){
 						this.htnr.qtdkfs.ycsjz=''
+						this.htnr.sydkje.ycsjz=''
 						this.htnr.gjjdkje.ycsjz=''
 					}else if(this.htnr.dkfs.ycsjz=='公积金贷款'){
 						this.htnr.qtdkfs.ycsjz=''
 						this.htnr.sydkje.ycsjz=''
+						this.htnr.gjjdkje.ycsjz=''
 					}
 				}
 			},
