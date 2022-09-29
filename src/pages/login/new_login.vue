@@ -103,6 +103,7 @@
                 </div>
                 <div class="message">
                     <img src="../../assets/cq/new_login/短信.svg" alt="" @click="dxlogin">
+                    <img src="../../assets/cq/new_login/ah_zww.png" alt="" title="安徽政务网" @click="ahzwwlogin" v-if="versionType.indexOf('铜陵') != -1">
                     <img src="../../assets/cq/new_login/facelogin.svg" alt="" @click="facelogin" style="margin-left:20px;" v-if="cordova">
                     <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing&&$bit.deviceType == 'PC'">
                     <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toYananThirdLogin" style="margin-left:20px;" v-if="isYanan">
@@ -133,6 +134,7 @@ export default {
             usernameRules: [v => !!v || '手机号不能为空'],
             passwordRules: [v => !!v || '密码不能为空'],
             coderules: [v => !!v || "验证码不能为空"],
+						versionType:window.baseConfig.versionType,
             isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
             isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
@@ -385,6 +387,11 @@ export default {
                 this.$router.replace('/websocket');
             }
         },
+				//安徽政务网登录
+				ahzwwlogin(){
+					let tlLoginUrl = 'http://yth.tlsbdc.cn/ii-ui/ahtl/tyrz?callback=' + encodeURIComponent(window.location.origin+'/ii/#/third-login-tls-pc-zww');
+					window.location.replace(tlLoginUrl);
+				}
     }
 }
 </script>
@@ -528,6 +535,7 @@ export default {
             cursor: pointer;
             img{
                 display: block;
+								margin:0 5px;
             }
         }
         .city_wrap{
