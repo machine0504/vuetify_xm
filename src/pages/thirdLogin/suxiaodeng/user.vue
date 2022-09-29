@@ -621,7 +621,7 @@ export default {
       aLink.href = objectUrl;
       aLink.click();
       console.log('aa2');
-      document.body.removeChild(aLink);
+     
     },
 
     //系统内部电子证照

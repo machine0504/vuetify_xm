@@ -2101,7 +2101,7 @@ export default {
 			
 			//这里添加邢台存量房 房屋未完成房源发布则不允许保存数据
 			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&
-			   !this.isHouseInfo&&
+			   this.isHouseInfo&&
 			   this.versionType.indexOf('邢台')>=0&&
 			   this.ywdy.hddy.hdwzh=='首活动'&&
 			   (this.modulesData.hd.ywxlxh=='18176'||this.modulesData.hd.ywxlxh=='17789')){
