@@ -25,7 +25,7 @@
 			</div>
 		</template>
 		<!-- 查询操作 -->
-		<template v-if="!issxd">
+		<template v-if="!issxd&&versionType.indexOf('盐城')!=-1">
 			<div class="cxcz">
 				<div style="padding:8px 0"><v-btn color="primary" @click="djzlCx">不动产登记资料查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
 				<div style="padding:8px 0"><v-btn color="primary" @click="yfwfCx">有房无房查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>

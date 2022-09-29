@@ -428,6 +428,17 @@ export default {
                                     this.$message.error('请将合同填写完整')
                                     return false
                                 }
+								//增加合同价格检验
+								if(this.versionType.indexOf('重庆')!=-1){
+									if(this.$refs.htwh&&!this.$refs.htwh.checkHtallje()&&this.status==2){
+									    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+									    return false
+									}
+									if(this.$refs.htwh&&!this.$refs.htwh.checkGJJhtje()&&this.status==2){
+									    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
+									    return false
+									}
+								}
                                 //添加校验 是否在卖方名下 2022 07 29
                                 let obj = { ywbh:this.ywbh,
                                             validateSeller:{
@@ -534,6 +545,17 @@ export default {
                                             this.$message.error('请将合同填写完整')
                                             return false
                                         }
+										//增加合同价格检验
+										if(this.versionType.indexOf('重庆')!=-1){
+											if(this.$refs.htwh&&!this.$refs.htwh.checkHtallje()&&this.status==2){
+											    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+											    return false
+											}
+											if(this.$refs.htwh&&!this.$refs.htwh.checkGJJhtje()&&this.status==2){
+											    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
+											    return false
+											}
+										}
                                         this.status= 2
                                         this.$loading.show()
                                         await this.saveHtcol()

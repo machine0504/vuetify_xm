@@ -389,7 +389,7 @@
 										</div>
 									</template>
 									<template v-else>
-										<pdfSee :components_wjxh="hxt_wjxh" :components_allurl="pdf_allurl" :components_pdfDownUrl="pdf_downurl" @callFn="deleteByWjxh(data)"></pdfSee>
+										<pdfSee :components_wjxh="hxt_wjxh" :components_allurl="pdf_allurl" @callFn="deleteByWjxh(data)"></pdfSee>
 									</template>
 								</v-tab-item>
 							</template>
@@ -457,7 +457,6 @@ export default {
 			hxt_wjxh:'',
 			hxt_zjlj:'',
 			pdf_allurl:'',
-			pdf_downurl:'',
 			//户的房编码 目前 仅户型图上传使用
 			colorToolH:0,
 			canClick:true,
@@ -597,7 +596,6 @@ export default {
 							that.hxt_wjxh=res.wjxh
 							that.hxt_zjlj=res.zjlj
 							that.pdf_allurl=encodeURIComponent(window.baseConfig.baseUrl + `/file/download?id=${that.hxt_wjxh}`)
-							that.pdf_downurl=encodeURIComponent(that.hxt_zjlj)
 						}
 					})
 				}
@@ -711,12 +709,15 @@ export default {
 				bdcdhh:this.dialogInfoHistory.info.fwxx[0].djdydm?this.dialogInfoHistory.info.fwxx[0].djdydm:''
 			}).then(res=>{
 				console.log(res)
-				if(res[0].wjxh&&res[0].zjlj){
-					this.uploadhxt=false
-					this.hxt_wjxh=res[0].wjxh
-					this.hxt_zjlj=res[0].zjlj
-					this.pdf_allurl=encodeURIComponent(window.baseConfig.baseUrl + `/file/download?id=${this.hxt_wjxh}`)
-					this.pdf_downurl=encodeURIComponent(this.hxt_zjlj)
+				if(res.length>0){
+					if(res[0].wjxh&&res[0].zjlj){
+						this.uploadhxt=false
+						this.hxt_wjxh=res[0].wjxh
+						this.hxt_zjlj=res[0].zjlj
+						this.pdf_allurl=encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${this.hxt_wjxh}`)
+					}
+				}else{
+					this.uploadhxt=true
 				}
 			})
 		},

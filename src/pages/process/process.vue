@@ -143,7 +143,7 @@
                               </v-btn>
                             </template>
                           </div>
-						  <div v-if="versionType.indexOf('延安') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && lc.wcqk[0].name == '登记受理' && lc.wcqk[0].sfwc == '是'">
+						  <div v-if="versionType.indexOf('延安') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && lc.wcqk && lc.wcqk[0].name == '登记受理' && lc.wcqk[0].sfwc == '是'">
 						    <template v-for="(htBt, htBtIndex) in ht.wj">
 						      <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc && htBt.mc.indexOf('不动产登记受理单')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
 						        <span>{{ htBt.mc }}</span>
@@ -770,9 +770,9 @@ export default {
         }
 
         if (window.baseConfig.versionType.indexOf('延安') != -1) {
-          if (this.ywdy.hddy.sjywmc.indexOf('存量房抵押') != -1 || this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(抵押)') != -1 || this.ywdy.hddy.llywmc.indexOf('存量房转移（买卖）') != -1
-            || this.ywdy.hddy.llywmc.indexOf('现房买卖') != -1 || this.ywdy.hddy.llywmc.indexOf('现房买卖抵(抵押)') != -1) {
-            let fileFilterArr = ['申请表', '受理单']
+          if (this.ywdy.hddy.sjywmc.indexOf('存量房抵押') != -1 || this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(抵押)') != -1 || this.ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）') != -1
+            || this.ywdy.hddy.sjywmc.indexOf('现房买卖') != -1 || this.ywdy.hddy.sjywmc.indexOf('现房买卖抵(抵押)') != -1) {
+			let fileFilterArr = ['申请表', '受理单']
             this.processHtData.forEach(item => {
               item.wj = item.wj.filter(wjmc => {
                 return fileFilterArr.indexOf(wjmc.mc) < 0
@@ -872,6 +872,16 @@ export default {
 
           }
         })
+		if (window.baseConfig.versionType.indexOf('延安') != -1) {
+			let fileFilterArr = ['登记受理']
+            this.processData.forEach(item => {
+				if(item.hdmc == '受理'){
+					item.wcqk = item.wcqk.filter(wcqk => {
+						return fileFilterArr.indexOf(wcqk.name) == 0
+					})
+				}
+            })
+		}
         if (window.baseConfig.versionType.indexOf('重庆') != -1) {
           //价格会商去掉前面的特殊标记
           this.processData.forEach(item => {
