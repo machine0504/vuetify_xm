@@ -160,7 +160,7 @@ export default {
     },
     data(){
         return {
-
+			versionType: window.baseConfig.versionType,
             btnType:{},
             fileList:[],
             modulesData:{},

@@ -550,8 +550,8 @@
                         data.hd.agentInfo = maimai.hd.agentInfo
                     }
                     this.$api.saveData(data).then(async res=>{
-                        await this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
-                        await this.$http.get(`v2/business/copy/annex?oldYwbh=${item.ywbh}&newYwbh=${res}`)
+                        await this.$http.get(`/v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                        await this.$http.get(`/v2/business/copy/annex?oldYwbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
                         this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80290}})
                     })
@@ -705,9 +705,12 @@
             },
             detail2(item){
                 if(this.versionType.indexOf('重庆')>=0||this.versionType.indexOf('延安')>=0||this.versionType.indexOf('连云港')>=0){
-                    this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                    if(item.sjywmc.indexOf('更内容')>=0){
+                        this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                    }else{
+                        this.$router.push({path:'fwmm_xq',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+                    }
                 }else{
-                   
                     this.$router.push({path:'detail_clf',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
                 }
             },

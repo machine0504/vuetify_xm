@@ -152,20 +152,20 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		},
-			//清除缓存
-			plugins.bitCacheClear = async () => {
-				return new Promise((resolve, reject) => {
-					if (window.CacheClear) {
-						window.CacheClear(res => {
-							resolve(res);
-						}, err => {
-							reject(err);
-						})
-					} else {
-						reject('window.CacheClear 不存在');
-					}
-				})
-			}
+		//清除缓存
+		plugins.bitCacheClear = async () => {
+			return new Promise((resolve, reject) => {
+				if (window.CacheClear) {
+					window.CacheClear(res => {
+						resolve(res);
+					}, err => {
+						reject(err);
+					})
+				} else {
+					reject('window.CacheClear 不存在');
+				}
+			})
+		}
 
 	}
 	//铜陵市 皖事通
@@ -718,6 +718,96 @@ const pluginsFn = (versionType) => {
 				}
 			})
 		}
+		/* 请不要删除此项代码
+		if(localStorage.getItem('isJWZW')){
+			//人脸识别
+			plugins.bitKyc = async (kycObj) => {
+				return new Promise((resolve,reject)=>{
+					lightAppJssdk.face.face({
+						success: function(data) {
+							if(data.result){
+								data.msg = '活体核验成功';//无人脸截图提供
+								resolve(data)
+							}else{
+								reject('活体核验失败!')
+							}
+						},
+						fail: function(data) {
+							reject('活体核验失败!')
+						}
+					});
+				})
+			}
+			//扫描
+			plugins.bitScan = async () =>{
+				return new Promise((resolve,reject)=>{
+					lightAppJssdk.device.scan ({
+						success:function(data){
+					   	//成功回调
+							resolve(data.text)
+						},
+						fail:function(data){
+						//错误返回
+							reject('扫码失败!')
+						}
+					});
+				})
+			}
+			//分享
+			plugins.bitShare = async (shareObj) => {
+				var titleStr = "二维码分享";//标题，如果没有赋空值
+				var contentStr = "请登录 盐城不动产服务系统 扫描此二维码!";//内容，如果没有赋空值
+				var shareUrlStr = "";//分享的链接，如果没有赋空值
+				var imageStr = shareObj.imageUrl;//图片的url地址,如果没有赋空值
+				var dic = {"titleStr":titleStr,"contentStr":contentStr,"shareUrlStr":shareUrlStr,"imageStr":imageStr};
+				return new Promise((resolve,reject)=>{
+					lightAppJssdk.util.share({
+						arg:dic,
+						success:function(data){
+							resolve('分享成功!')
+						},
+						fail:function(data){
+							reject('分享失败!')
+						}
+					});
+				})
+			}
+			//上传图片
+			plugins.uploadFile = async () =>{
+				return new Promise((resolve,reject)=>{
+					lightAppJssdk.media.chooseVideoAndPic ({
+						arg:'200kb',
+						success:function(data){
+					   	//成功回调
+							if(data.result){
+								//picPath 图片的路径，,数组类型 ***此处需要对图片数组进行转换base64 方便后续使用
+								// resolve(data.picPath)
+								let imgBase64Arr=[]//base64文件 去掉头部
+								var reader = new FileReader();
+								if(data.picPath.length>0){
+									data.picPath.forEach(v=>{
+										reader.onloadend = function (evt) {
+											imgBase64Arr.push(evt.target.result.split(',')[1])// this is your Base64 string
+										};
+										reader.readAsDataURL(v);
+									})
+									resolve(imgBase64Arr)
+								}else{
+									reject('未选中/拍摄图片!')
+								}
+							}else{
+								reject('文件选择失败!')
+							}
+						},
+						fail:function(data){
+						//错误返回
+							reject('相机/相册唤起失败!')
+						}
+					});
+				})
+			}
+		}
+		*/
 	}
 	//北海市 珠海E登
 	if (versionType.indexOf('北海') != -1) {
