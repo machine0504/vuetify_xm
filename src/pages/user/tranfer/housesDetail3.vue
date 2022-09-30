@@ -403,8 +403,7 @@ export default {
         await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
           name:this.grInfo.grqch,
           zjhm:this.grInfo.zjhm,
-          bdcqzh:'陕(2022)宝鸡市不动产权第0265734号',
-          // bdcqzh:bdcqzh,
+          bdcqzh:bdcqzh,
           bdcdyh:hdjdydm
         },{errorHandle:false}).then(res=>{
           if(res.dataList){
