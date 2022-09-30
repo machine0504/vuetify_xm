@@ -153,6 +153,8 @@
 						}else{
 							return true;
 						}
+					}else{
+						return true;
 					}
 				}else{
 					return true;
@@ -301,6 +303,14 @@
 							this.htnr.fwjfrq.ycsjz=this.htnr.fwjfydsz3.ycsjz+'前'
 						}else if(this.htnr.fwjfyd.ycsjz=='其他'){
 							this.htnr.fwjfrq.ycsjz=this.htnr.fwjfydsz4.ycsjz
+						}
+					}
+					
+					if(this.htnr.dkfs.ycsjz != ""){
+						if(this.htnr.dkfs.ycsjz=='商业贷款'){
+							data.htnr.sydkje.ycsjz=this.htnr.dkje.ycsjz
+						}else if(this.htnr.dkfs.ycsjz=='公积金贷款'){
+							data.htnr.gjjdkje.ycsjz=this.htnr.dkje.ycsjz
 						}
 					}
 				}

@@ -640,7 +640,8 @@ export default {
                                     }
                                 })
                                 this.modulesData.zjr.forEach(item=>{if(item.grlb=='法定代理人'){this.sfdlr = true}})
-                                //将存在将登个人上面的值转到将登ql上面
+                                //将存在将登个人上面的值转到将登ql上面 判断持证人数
+                                let sfcz = true
                                 this.modulesData.jd_gr.forEach(item=>{
                                     if(item.qllb=='所有权'){
                                         this.modulesData.jd_ql.syq.forEach(syq=>{
@@ -650,7 +651,15 @@ export default {
                                             }
                                         })
                                     }
+                                    if(item.sfcz=='是'){
+                                        sfcz = false
+                                    }
                                 })
+                                 if(!sfcz&&this.versionType.indexOf('重庆')<0){
+                                    this.$message.error('持证人数需大于等于一')
+                                    this.$loading.hide()
+                                    return false
+                                }
 
                                 //为其他城市添加成交价格
                                 if(this.versionType.indexOf('重庆')<0){

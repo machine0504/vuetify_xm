@@ -55,18 +55,17 @@
 			this.ywdl = this.paramObj.ywdl
 
 			//资源列表过来的  或者业务列表的详细过来
-			if(this.paramObj.item && this.paramObj.item.dwxh){
-				console.log('待变更详细item',this.paramObj.item)
-				let postData = {}
-				postData.dwxh = this.paramObj.item.dwxh
-				zy_query('dw',postData).then(resp => {
-					console.log('待变更详细请求后台返回的参数',resp)
-					if(resp && resp.rows && resp.rows.length>0){
-						this.yw_obj = resp
-						this.oldItems = resp.rows
-						this.newItems = resp.rows
-					}
-				})
+			if(this.paramObj.item){
+				//获取待变更资源信息
+				if(this.paramObj.item.dwxh){
+					this.oldItems.push(this.paramObj.item)
+					//默认将原层信息复制到变更后的幢
+					let newObj  = JSON.parse(JSON.stringify(this.paramObj.item))
+					newObj.dwxh = null
+					this.newItems.push(newObj)
+				}else{
+					this.$message.error("列表界面至变更详情界面数据为空,请核实")
+				}
 				this.checkIfEdit()
 			}else{
 				this.getZdAndYw()

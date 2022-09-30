@@ -90,7 +90,7 @@
 						</v-col>
 
                          <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="买卖业务编号" v-model="item.glywbh" disabled></bit-input>
+							<bit-input auto-grow label="合同编号" v-model="item.glywbh" disabled></bit-input>
 						</v-col>
                         <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="监管银行" v-model="item.jgyhqc" disabled></bit-input>
