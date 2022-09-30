@@ -532,7 +532,7 @@ export default {
 				{ text: '操作时间', align: 'center',class: 'bit-table-header font ', value: 'czsj',width:'117' },
 				{ text: '状态', align: 'center',class: 'bit-table-header font', value: 'zt' },
 				{ text: '附记', align: 'center',class: 'bit-table-header font', value: 'fj' },
-				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'cfyy' },
+				{ text: '限制原因', align: 'center',class: 'bit-table-header font', value: 'xzyy' },
 			],
 			wxzjxxHeaders:[
 				{ text: '合同编号', align: 'center',class: 'bit-table-header font', value: 'htbh' },
