@@ -550,8 +550,8 @@
                         data.hd.agentInfo = maimai.hd.agentInfo
                     }
                     this.$api.saveData(data).then(async res=>{
-                        await this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
-                        await this.$http.get(`v2/business/copy/annex?oldYwbh=${item.ywbh}&newYwbh=${res}`)
+                        await this.$http.get(`/v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                        await this.$http.get(`/v2/business/copy/annex?oldYwbh=${item.ywbh}&newYwbh=${res}`)
                         this.$loading.show()
                         this.$router.push({path:'/fwmm_clf_bg',query:{ywbh:res,ywxh:80290}})
                     })
