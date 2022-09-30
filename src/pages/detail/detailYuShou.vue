@@ -700,7 +700,7 @@
                               <v-col v-if="open" dense float class="float-right">
                                 <v-col class="" v-if="canEdit">
                                   <v-btn top float small right max-width="100" class="mr-2 blue lighten-1 float-right" rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
-                                  <v-btn top float small right max-width="100" class="mr-2 blue lighten-1 float-right" v-if="canAppearImportBtn()" rounded dark @click.stop="openQuick_zdxj(i)">最低限价</v-btn>
+                                  <v-btn top float small right max-width="100" class="mr-2 blue lighten-1 float-right" v-if="canAppearImportBtn(2)" rounded dark @click.stop="openQuick_zdxj(i)">最低限价</v-btn>
                                 </v-col>
                               </v-col>
                             </v-row>
@@ -709,7 +709,7 @@
                         <v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
                           <!-- 颜色表 -->
                           <div>
-                            <div class="color-div" ref="colorDiv" v-if="canAppearImportBtn()">
+                            <div class="color-div" ref="colorDiv" v-if="canAppearImportBtn(1)">
                               <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
                                 <v-row align="center" justify="center" cols="4">
                                   <div class='a-upload'>
@@ -725,7 +725,7 @@
                                 </v-row>
                               </v-row>
                             </div>
-                            <div class="color-div" ref="colorDiv" v-if="canAppearImportBtn()">
+                            <div class="color-div" ref="colorDiv" v-if="canAppearImportBtn(2)">
                               <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
                                 <v-row align="center" justify="center" cols="4">
                                   <div class='a-upload' style="background: aliceblue;">
@@ -1614,14 +1614,26 @@ export default {
       }
     },
     //是否显示导入导出按钮
-    canAppearImportBtn() {
-      if (window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
-        return true;
-      } else if (window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
-        return true;
-      } else {
-        return false;
-      }
+    canAppearImportBtn(value) {
+		///拟售单价
+		if(value==1){
+			if ((window.baseConfig.versionType.indexOf("盐城") !== -1 ||  window.baseConfig.versionType.indexOf("北海") !== -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+			  return true;
+			} else if ((window.baseConfig.versionType.indexOf("盐城") !== -1 ||  window.baseConfig.versionType.indexOf("北海") !== -1)  && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+			  return true;
+			} else {
+			  return false;
+			}
+		//最低限价
+		}else if(value==2){
+			if (window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+			  return true;
+			} else if (window.baseConfig.versionType.indexOf("盐城") !== -1 && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+			  return true;
+			} else {
+			  return false;
+			}
+		}
     },
     //区域联动
     areaChangeFn(data) {
