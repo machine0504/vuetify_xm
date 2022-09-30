@@ -124,7 +124,7 @@ export default {
       //用户ID
       versionType: window.baseConfig.versionType,
       lb:window.baseConfig.lb,
-      gr_dwlb:JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='有房家庭'?1:0,
+      gr_dwlb:(JSON.parse(localStorage.getItem('_userinfo'))&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='有房家庭')?1:0,
       cols: 3,
       typeArray: [],
       //当前单位审核状态

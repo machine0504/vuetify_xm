@@ -234,7 +234,7 @@ router.beforeEach(async (to, from, next) => {
 		next();
 	}else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&to.path=='/register'){
 		let tlLoginUrl = 'http://yth.tlsbdc.cn/ii-ui/ahtl/tyrz?callback=' + encodeURIComponent(window.location.origin+'/ii/#/third-login-tls-pc-zww');
-		let tlRegisterUrl = 'https://sso.ahzwfw.gov.cn/uccp-user/resources/register/register.html?callback='+encodeURIComponent(tlLoginUrl);
+		let tlRegisterUrl = 'https://sso.ahzwfw.gov.cn/uccp-user/resources/register/register.html';
 		window.location.replace(tlRegisterUrl);
 	} else if (to.path == '/dfqgovlogin') {
 		next();
