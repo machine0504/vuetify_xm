@@ -1,3 +1,4 @@
+import Vue from 'vue'
 export default [
     // {
     //     path: '/login',
@@ -7,8 +8,14 @@ export default [
     {
         path: '/login',
         name: 'new_login',
-        component: () => import('../pages/login/new_login'),
+        component: () => (window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) == -1&&Vue.prototype.$bit.deviceType == 'PC')?import('../pages/login/tl_login'):import('../pages/login/new_login'),
     },
+    //铜陵登录界面
+    // {
+    //     path: '/tllogin',
+    //     name: 'tl_login',
+    //     component: () => import('../pages/login/tl_login'),
+    // },
     {
         path: '/facelogin',
         name: 'new_facelogin',

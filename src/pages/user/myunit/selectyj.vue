@@ -229,6 +229,7 @@ export default {
           this.register(json);
         } else if (this.inputData.dwlb === "保证企业") {
           let json = {
+            dwxh:this.inputData.dwxh,
             // dwlb: this.inputData.dwlb,
             // dwqch: this.inputData.dwqch,
             // zjlb: this.inputData.zjlb,
@@ -252,6 +253,7 @@ export default {
           this.register(json);
         } else if (this.inputData.dwlb === "银行") {
           let json = {
+            dwxh:this.inputData.dwxh,
             // dwlb: this.inputData.dwlb,
             // dwqch: this.inputData.dwqch,
             // zjlb: this.inputData.zjlb,
@@ -272,6 +274,7 @@ export default {
           this.register1(json);
         } else {
           let json = {
+            dwxh:this.inputData.dwxh,
             // dwlb: this.inputData.dwlb,
             // dwqch: this.inputData.dwqch,
             // zjlb: this.inputData.zjlb,
