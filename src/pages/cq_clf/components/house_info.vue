@@ -15,12 +15,12 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
                     </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="房屋类型" v-model="f.fwlx"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    </v-col> -->
+                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="房屋结构" v-model="f.hxjg"></bit-input>
-                    </v-col>
+                    </v-col> -->
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
                     </v-col>
