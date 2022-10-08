@@ -250,6 +250,7 @@
 											:rules="formRules.NOEmpty"
 											color="success"
 											:today="false"
+											:allowed-dates="dateRuler.allowedDate"
 										>
 										</bit-date>
 									</v-col>
@@ -527,6 +528,23 @@ export default {
 
 			buyCheckJszh:true,
 			sellerCheckJszh:true,
+
+			dateRuler:{
+				    allowedDate :date=>{
+				        let nowvalDa = new Date()
+				        let valDa = new Date(date)
+				        let riqicha = nowvalDa - valDa
+				        if(riqicha<86400000){
+				            return true
+				        }
+				        if(valDa>=nowvalDa){
+				            return true}
+				        else{
+				            return false
+				        }
+				        
+				    }
+				}
 		};
 	},
 	async created() {

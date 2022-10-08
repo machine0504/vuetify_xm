@@ -334,21 +334,17 @@ export default {
    
     },
     methods:{ 
-        
         dwQuery(v) {
-               
-				this.autocompleteList = this.$http.post("/organization/query", {
-					dwqch: v
-				})
-                return  this.autocompleteList
-			},
+			this.autocompleteList = this.$http.post("/organization/query", {dwqch: v,dwlb:'开发企业'})
+            return  this.autocompleteList
+		},
         autocompleteChange(e){
            this.autocompleteList.then(res=>{
-                  res.forEach(item=>{
-               if(item.dwxh == e) {
-                   this.companyInfo = item
-               }
-           })
+                res.forEach(item=>{
+                    if(item.dwxh == e) {
+                        this.companyInfo = item
+                    }
+                })
            })
         },
         btnTypeFn(){
