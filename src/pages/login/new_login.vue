@@ -134,7 +134,7 @@ export default {
             usernameRules: [v => !!v || '手机号不能为空'],
             passwordRules: [v => !!v || '密码不能为空'],
             coderules: [v => !!v || "验证码不能为空"],
-						versionType:window.baseConfig.versionType,
+			versionType:window.baseConfig.versionType,
             isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
             isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
