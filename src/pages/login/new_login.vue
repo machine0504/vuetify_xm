@@ -156,7 +156,7 @@ export default {
     },
     created(){
         //判断缓存里面是否存有当前的dlzh
-        if (JSON.parse(this.$bit.storage.getItem('dlzh'))) {
+        if(this.$bit.storage.getItem('dlzh')){
             this.username = this.$bit.storage.getItem('dlzh')
         }
         if(window.cordova){
