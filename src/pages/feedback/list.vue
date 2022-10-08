@@ -1,6 +1,6 @@
 <template>
   <div class="page-list pa-4">
-    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail" v-if="grInfo.dqdwlb.indexOf('住建') == -1&&grInfo.dqdwlb.indexOf('资规') == -1">
+    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="deleteCode" v-if="grInfo.dqdwlb.indexOf('住建') == -1&&grInfo.dqdwlb.indexOf('资规') == -1">
       新增
     </v-btn>
     <!-- 查询结果 -->
@@ -42,12 +42,12 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-    <template v-if="!codeShow">
+    <template v-if="!codeShow&&showCode">
       <div class="code-div-1" style="cursor: pointer;" @click="codeShow = true">
         <img v-if="codeObj" :src="codeObj.zjlj" style="width: 50px;height: 50px" />
       </div>
     </template>
-    <template v-if="codeShow">
+    <template v-if="codeShow&&showCode">
       <div class="code-div-2" v-if="codeObj">
         <span style="padding: 5px 0;cursor:pointer;" v-if="(grInfo.dqdwlb.indexOf('住建') != -1 ||
               grInfo.dqdwlb.indexOf('资规局') != -1 ||
@@ -62,7 +62,7 @@
       </div>
       <div v-if="!codeObj" class="code-div-2">
         <span style="padding: 5px 0;">请上传微信群二维码</span>
-        <img :src="addpng" style="width: 220px;height: 220px;margin-bottom: 5px;cursor:pointer;" @click="isShow=true" />
+        <img :src="addpng" style="width: 100px;height: 100px;margin-bottom: 55px;cursor:pointer;" @click="isShow=true" />
       </div>
     </template>
     <div class="mask" v-if="isShow">
@@ -92,6 +92,7 @@ export default {
   name: 'list',
   data() {
     return {
+      showCode: true,
       codeShow: false,
       timer: null,
       // codeUrl: window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent('微信群')}`,
@@ -244,6 +245,14 @@ export default {
               this.codeShow = false;
             }
           }, 5000)
+        } else {
+          if (this.grInfo.dqdwlb.indexOf('住建') == -1 &&
+            this.grInfo.dqdwlb.indexOf('资规局') == -1 &&
+            this.grInfo.dqdwlb.indexOf('行政审批局') == -1 &&
+            this.grInfo.dqdwlb.indexOf('税务局') == -1 &&
+            this.grInfo.dqdwlb.indexOf('公积金中心') == -1) {
+            this.showCode = false
+          }
         }
         this.codeShow = true;
       })
