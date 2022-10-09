@@ -657,7 +657,11 @@ const housesGroupFn = ( data,hddy ) => {
 								if(c2.h.length-1>=i&&c2.h[i]){
 									c2.h.splice(i,0,h);
 								}else{
-									c2.h[i] = h;
+									if(i>0){
+										c2.h[i-1] = h;
+									}else{
+										c2.h[i] = h;
+									}	
 								}
 								c1.h[i] = '';
 								i--;

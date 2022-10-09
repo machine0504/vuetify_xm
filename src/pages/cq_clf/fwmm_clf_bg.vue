@@ -411,6 +411,13 @@ export default {
                                     this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }
                             })
+
+                            
+                            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                               this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
+                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请变更'}})
+                                }})
+                            }
                            
                         }
                         if(this.QianZiZhuangTai.status==0){

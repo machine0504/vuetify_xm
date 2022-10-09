@@ -33,169 +33,221 @@
       </div>
     </template>
     <!-- 业务流程进度 -->
-    <template>
-      <div class="bit-title" v-if='!isChongQing'>
-        <bit-title :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'"></bit-title>
-      </div>
-      <div class="bit-title" v-else>
-        <bit-title title="业务流程进度"></bit-title>
-      </div>
-      <div class="process-content">
-        <template v-if="ifLYG">
-          <div style="display: flex;justify-content: flex-end;flex-wrap: nowrap;">
-            <v-btn class="ml-2" depressed dark color="indigo" @click="godbsqFn"><span style="line-height: 20px;">担保申请</span></v-btn>
-            <v-btn class="ml-2" depressed dark color="indigo" @click="goTqjgzjFn"><span style="line-height: 20px;">申请提取监管资金</span></v-btn>
+    <div class="bit-title">
+      <bit-title title="业务流程进度"></bit-title>
+    </div>
+    <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined">
+      <template>
+        <v-tab :href="`#ywjd`" :key="'index_ywjd'" style="margin-left:0 !impoetant;">
+          <div class="bit-title">
+            <bit-title title="业务进度"></bit-title>
           </div>
-        </template>
-        <div class="process-div my-3">
-          <v-row class="pa-0 ma-0">
-            <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
-            <v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length > 0">
-              <v-stepper vertical class="bit-stepper">
-                <template v-for="(lc, index) in processData">
-                  <div v-if="+lc.sfyx == 1" :key="index">
-                    <template v-if="lc.zt + '' == '1'">
-                      <!-- 已完成的业务 -->
-                      <v-stepper-step complete step="">
-                        <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
-                          <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
-                        </span>
-                        <v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
-                          查明细
-                        </v-btn>
-                      </v-stepper-step>
-                      <v-stepper-content step="" class="py-0">
-                        <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
-                          <div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
-                            <template v-for="(htBt, htBtIndex) in ht.wj">
-                              <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc.indexOf('自律会商统计表')==-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
-                                <span>{{ htBt.mc }}</span>
-                              </v-btn>
-                              <v-btn v-if="isChongQing && htBt.mc.indexOf('自律会商统计表')!=-1 && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
-                                <span>{{ htBt.mc }}</span>
-                              </v-btn>
-                            </template>
-                          </div>
-                          <div v-if="lc.hdmc == ht.jd && lc.zt == '1' && lc.hdmc == '出证'">
-                            <v-btn v-if="jdKdxx" style="margin:5px;" dark small color="indigo" @click="goExpressDetail(jdKdxx,'jd')">
-                              <span>{{ '买方快递信息' }}</span>
-                            </v-btn>
-                            <v-btn v-if="ydKdxx" style="margin:5px;" dark small color="indigo" @click="goExpressDetail(ydKdxx,'yd')">
-                              <span>{{ '卖方快递信息' }}</span>
-                            </v-btn>
-                          </div>
-                        </div>
-                        <!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
-                        <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
-                        <div class="sj">完成时间: {{ lc.wcsj }}</div>
-                        <!-- 重庆要求不展示正向流程 马玉洁 -->
-                        <div class="sj" v-if="lc.yjnr">
-                          <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
-                            <span class="yjnr-span-l">意见内容: </span>
-                            <span class="yjnr-span-r">
-                              <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+        </v-tab>
+        <v-tab-item :value="`ywjd`" :key="'index_ywjd'">
+          <div class="process-content">
+            <template v-if="ifLYG">
+              <div style="display: flex;justify-content: flex-end;flex-wrap: nowrap;">
+                <v-btn class="ml-2" depressed dark color="indigo" @click="godbsqFn"><span style="line-height: 20px;">担保申请</span></v-btn>
+                <v-btn class="ml-2" depressed dark color="indigo" @click="goTqjgzjFn"><span style="line-height: 20px;">申请提取监管资金</span></v-btn>
+              </div>
+            </template>
+            <div class="process-div my-3">
+              <v-row class="pa-0 ma-0">
+                <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
+                <v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length > 0">
+                  <v-stepper vertical class="bit-stepper">
+                    <template v-for="(lc, index) in processData">
+                      <div v-if="+lc.sfyx == 1" :key="index">
+                        <template v-if="lc.zt + '' == '1'">
+                          <!-- 已完成的业务 -->
+                          <v-stepper-step complete step="">
+                            <span class="bz">
+                              {{ index + 1 }}.{{ lc.hdmc }}
+                              <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
-                          </span>
-                        </div>
-                        <!-- 审批意见 -->
-                        <!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
+                            <v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+                              查明细
+                            </v-btn>
+                          </v-stepper-step>
+                          <v-stepper-content step="" class="py-0">
+                            <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
+                              <div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
+                                <template v-for="(htBt, htBtIndex) in ht.wj">
+                                  <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc.indexOf('自律会商统计表')==-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+                                    <span>{{ htBt.mc }}</span>
+                                  </v-btn>
+                                  <v-btn v-if="isChongQing && htBt.mc.indexOf('自律会商统计表')!=-1 && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+                                    <span>{{ htBt.mc }}</span>
+                                  </v-btn>
+                                </template>
+                              </div>
+                              <div v-if="lc.hdmc == ht.jd && lc.zt == '1' && lc.hdmc == '出证'">
+                                <v-btn v-if="jdKdxx" style="margin:5px;" dark small color="indigo" @click="goExpressDetail(jdKdxx,'jd')">
+                                  <span>{{ '买方快递信息' }}</span>
+                                </v-btn>
+                                <v-btn v-if="ydKdxx" style="margin:5px;" dark small color="indigo" @click="goExpressDetail(ydKdxx,'yd')">
+                                  <span>{{ '卖方快递信息' }}</span>
+                                </v-btn>
+                              </div>
+                            </div>
+                            <!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
+                            <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
+                            <div class="sj">完成时间: {{ lc.wcsj }}</div>
+                            <!-- 重庆要求不展示正向流程 马玉洁 -->
+                            <div class="sj" v-if="lc.yjnr">
+                              <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                                <span class="yjnr-span-l">意见内容: </span>
+                                <span class="yjnr-span-r">
+                                  <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                                </span>
+                              </span>
+                            </div>
+                            <!-- 审批意见 -->
+                            <!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 													<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
 														<span >{{itemSp}}</span>
 													</div>
 												</div> -->
-                      </v-stepper-content>
-                    </template>
-                    <template v-if="lc.zt + '' == '0'">
-                      <!-- 进行中的业务 -->
-                      <v-stepper-step complete complete-icon="" step="">
-                        <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
-                          <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
-                          <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
-                        </span>
-                        <v-btn :disabled="lc.zt != '0'" v-if="
+                          </v-stepper-content>
+                        </template>
+                        <template v-if="lc.zt + '' == '0'">
+                          <!-- 进行中的业务 -->
+                          <v-stepper-step complete complete-icon="" step="">
+                            <span class="bz">
+                              {{ index + 1 }}.{{ lc.hdmc }}
+                              <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
+                              <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
+                            </span>
+                            <v-btn :disabled="lc.zt != '0'" v-if="
 														lc.hdmc == '交款' &&
 															(versionType.indexOf('铜陵') != -1 || versionType.indexOf('盐城') != -1) &&
 															(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)
 													" small outlined color="primary" @click="goPosPay">
-                          POS支付
-                        </v-btn>
-                        <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-                        <v-btn :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
-                          去支付
-                        </v-btn>
-                        <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
-                      </v-stepper-step>
-                      <v-stepper-content step="" class="py-0">
-                        <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
-                          <div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
-                            <template v-for="(htBt, htBtIndex) in ht.wj">
-                              <v-btn v-if="showFileList.indexOf(htBt.mc)<0" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
-                                <span>{{ htBt.mc }}</span>
-                              </v-btn>
-                            </template>
-                          </div>
-                          <div v-if="ywdy.hddy.sjywmc.indexOf('价格会商')!=-1 && lc.zt == '0' && lc.hdmc == ht.jd && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))">
-                            <template v-for="(htBt, htBtIndex) in ht.wj">
-                              <v-btn v-if="htBt.mc && htBt.mc.indexOf('自律会商统计表')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
-                                <span>{{ htBt.mc }}</span>
-                              </v-btn>
-                            </template>
-                          </div>
-						  <div v-if="versionType.indexOf('延安') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && lc.wcqk && lc.wcqk[0].name == '登记受理' && lc.wcqk[0].sfwc == '是'">
-						    <template v-for="(htBt, htBtIndex) in ht.wj">
-						      <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc && htBt.mc.indexOf('不动产登记受理单')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
-						        <span>{{ htBt.mc }}</span>
-						      </v-btn>
-						    </template>
-						  </div>
-                        </div>
-                        <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
-                        <div class="sj" v-if="!lc.tips">业务进行中</div>
-                        <div class="sj" v-if="lc.yjnr">
-                          <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
-                            <span class="yjnr-span-l">意见内容: </span>
-                            <span class="yjnr-span-r">
-                              <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
-                            </span>
-                          </span>
-                        </div>
-
-                        <bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
-                      </v-stepper-content>
-                    </template>
-                    <!-- 未进行的业务 -->
-                    <template v-if="lc.zt + '' == 'null'">
-                      <v-stepper-step step="">
-                        <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
-                          <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
-                        </span>
-                      </v-stepper-step>
-                      <v-stepper-content step="" class="py-0">
-                        <div class="zw">
-                          <div class="sj" v-if="lc.yjnr">
-                            <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
-                              <span class="yjnr-span-l">意见内容: </span>
-                              <span class="yjnr-span-r">
-                                <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                              POS支付
+                            </v-btn>
+                            <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
+                            <v-btn :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+                              去支付
+                            </v-btn>
+                            <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
+                          </v-stepper-step>
+                          <v-stepper-content step="" class="py-0">
+                            <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
+                              <div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
+                                <template v-for="(htBt, htBtIndex) in ht.wj">
+                                  <v-btn v-if="showFileList.indexOf(htBt.mc)<0" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+                                    <span>{{ htBt.mc }}</span>
+                                  </v-btn>
+                                </template>
+                              </div>
+                              <div v-if="ywdy.hddy.sjywmc.indexOf('价格会商')!=-1 && lc.zt == '0' && lc.hdmc == ht.jd && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='房地产协会'))">
+                                <template v-for="(htBt, htBtIndex) in ht.wj">
+                                  <v-btn v-if="htBt.mc && htBt.mc.indexOf('自律会商统计表')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+                                    <span>{{ htBt.mc }}</span>
+                                  </v-btn>
+                                </template>
+                              </div>
+                              <div v-if="versionType.indexOf('延安') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && lc.wcqk && lc.wcqk[0].name == '登记受理' && lc.wcqk[0].sfwc == '是'">
+                                <template v-for="(htBt, htBtIndex) in ht.wj">
+                                  <v-btn v-if="showFileList.indexOf(htBt.mc)<0 && htBt.mc && htBt.mc.indexOf('不动产登记受理单')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+                                    <span>{{ htBt.mc }}</span>
+                                  </v-btn>
+                                </template>
+                              </div>
+                            </div>
+                            <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
+                            <div class="sj" v-if="!lc.tips">业务进行中</div>
+                            <div class="sj" v-if="lc.yjnr">
+                              <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                                <span class="yjnr-span-l">意见内容: </span>
+                                <span class="yjnr-span-r">
+                                  <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                                </span>
                               </span>
+                            </div>
+
+                            <bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
+                          </v-stepper-content>
+                        </template>
+                        <!-- 未进行的业务 -->
+                        <template v-if="lc.zt + '' == 'null'">
+                          <v-stepper-step step="">
+                            <span class="bz">
+                              {{ index + 1 }}.{{ lc.hdmc }}
+                              <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
-                          </div>
-                        </div>
-                      </v-stepper-content>
+                          </v-stepper-step>
+                          <v-stepper-content step="" class="py-0">
+                            <div class="zw">
+                              <div class="sj" v-if="lc.yjnr">
+                                <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                                  <span class="yjnr-span-l">意见内容: </span>
+                                  <span class="yjnr-span-r">
+                                    <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                                  </span>
+                                </span>
+                              </div>
+                            </div>
+                          </v-stepper-content>
+                        </template>
+                        <v-divider v-if="index < processData.length - 1" style="display: none !important;"></v-divider>
+                      </div>
                     </template>
-                    <v-divider v-if="index < processData.length - 1" style="display: none !important;"></v-divider>
-                  </div>
-                </template>
-              </v-stepper>
-            </v-col>
-            <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
-          </v-row>
-        </div>
-      </div>
-    </template>
+                  </v-stepper>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
+              </v-row>
+            </div>
+          </div>
+        </v-tab-item>
+      </template>
+      <template>
+        <v-tab :href="`#ywrz`" :key="'index_ywrz'">
+          <div class="bit-title">
+            <bit-title title="业务日志"></bit-title>
+          </div>
+        </v-tab>
+        <v-tab-item :value="`ywrz`" :key="'index_ywrz'">
+          <div class="process-content">
+            <div class="process-div my-3">
+              <v-row class="pa-0 ma-0">
+                <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
+                <v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="rzData.length > 0">
+                  <v-stepper vertical class="bit-stepper">
+                    <template v-for="(rz, index) in rzData">
+                      <div :key="index">
+                        <template>
+                          <v-stepper-step step="" complete>
+                            <span class="bz">
+                              {{ index + 1 }}.{{ rz.hdmc }}
+                            </span>
+                          </v-stepper-step>
+                          <v-stepper-content step="" class="py-0">
+                            <div class="sj">开始时间: {{ rz.cjsj }}</div>
+                            <div class="sj">完成时间: {{ rz.wcsj }}</div>
+                            <div class="sj">完成人: {{ rz.wcrmc }}</div>
+                            <div class="sj" v-if="rz.yjnr">
+                              <span v-if="rz.yjnr" class="yjnr-span">
+                                <span class="yjnr-span-l">意见内容: </span>
+                                <span class="yjnr-span-r">
+                                  <span class="yjnr-span-item">{{rz.yjnr}}</span>
+                                </span>
+                              </span>
+                            </div>
+                          </v-stepper-content>
+                        </template>
+                        <v-divider v-if="index < processData.length - 1" style="display: none !important;"></v-divider>
+                      </div>
+                    </template>
+                  </v-stepper>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
+              </v-row>
+            </div>
+          </div>
+        </v-tab-item>
+      </template>
+    </v-tabs>
     <template>
       <v-row justify="center">
         <v-dialog v-model="dialog_zzhxx" max-width="600px">
@@ -309,6 +361,7 @@ export default {
   components: {},
   data() {
     return {
+      tab: '',
       nameExit,
       zongYongShi: 0,
       jysp: '',
@@ -444,7 +497,8 @@ export default {
       wszmlj: '',
 
       ydKdxx: "",
-      jdKdxx: ""
+      jdKdxx: "",
+      rzData: []
     };
   },
   async mounted() {
@@ -772,7 +826,7 @@ export default {
         if (window.baseConfig.versionType.indexOf('延安') != -1) {
           if (this.ywdy.hddy.sjywmc.indexOf('存量房抵押') != -1 || this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(抵押)') != -1 || this.ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）') != -1
             || this.ywdy.hddy.sjywmc.indexOf('现房买卖') != -1 || this.ywdy.hddy.sjywmc.indexOf('现房买卖抵(抵押)') != -1) {
-			let fileFilterArr = ['申请表', '受理单']
+            let fileFilterArr = ['申请表', '受理单']
             this.processHtData.forEach(item => {
               item.wj = item.wj.filter(wjmc => {
                 return fileFilterArr.indexOf(wjmc.mc) < 0
@@ -846,6 +900,7 @@ export default {
       await this.$api.getProcess({ ywbh: this.paramData.ywbh }).then(async res => {
         console.log(res);
         this.processData = res.ywlc;
+        this.rzData = res.ywrz.reverse()
         this.processData.forEach(val => {
           val.yjnr = [];
           val.sfyx = '1';
@@ -872,16 +927,16 @@ export default {
 
           }
         })
-		if (window.baseConfig.versionType.indexOf('延安') != -1) {
-			let fileFilterArr = ['登记受理']
-            this.processData.forEach(item => {
-				if(item.hdmc == '受理'){
-					item.wcqk = item.wcqk.filter(wcqk => {
-						return fileFilterArr.indexOf(wcqk.name) == 0
-					})
-				}
-            })
-		}
+        if (window.baseConfig.versionType.indexOf('延安') != -1) {
+          let fileFilterArr = ['登记受理']
+          this.processData.forEach(item => {
+            if (item.hdmc == '受理') {
+              item.wcqk = item.wcqk.filter(wcqk => {
+                return fileFilterArr.indexOf(wcqk.name) == 0
+              })
+            }
+          })
+        }
         if (window.baseConfig.versionType.indexOf('重庆') != -1) {
           //价格会商去掉前面的特殊标记
           this.processData.forEach(item => {

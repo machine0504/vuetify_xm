@@ -7,17 +7,22 @@ if(baseObj){
 	const versionUrl = baseObj.versionurl;
 	const lb = baseObj.lb;
 	//是否内网
-	const isnw=baseObj.isnw
+	const isnw=baseObj.isnw;
+	const isapp=baseObj.isapp;
 	delete window.baseObj;
 
 	
 	
 	let baseConfig = {
 		versionType:versionType,
+		isapp:isapp,
 		baseUrl:baseUrl,
 		versionUrl:versionUrl,
 		lb:lb,
 		isnw:isnw
+	}
+	if(!baseConfig.isapp){
+		baseConfig.baseUrl = window.location.origin + '/ii-ui';
 	}
 	window.baseConfig = baseConfig;
 	window.bitPlugins = {};
