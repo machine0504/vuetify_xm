@@ -146,7 +146,7 @@ export default {
 
 <style lang="scss" scoped>
 .hz-content{
-    background: #252e4f;
+    background: #328CD1;
     width: 100%;
     height: 100%;
     padding-right: 10px;

@@ -34,10 +34,10 @@ export default {
         height: 36px;
     }
     span{
-        font-size: 20px;
+        font-size: 16px;
         font-family: Microsoft YaHei-Regular, Microsoft YaHei;
         font-weight: 400;
-        color: #00DCE3;
+       color: #FFFFFF;
         margin-left: 10px;
     }
 }
