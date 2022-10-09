@@ -1,6 +1,6 @@
 <template>
   <div style="height:100%">
-    <v-app  :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
+    <v-app v-if='!isHanZhong'  :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
       <template v-if="appShow">
 
         <!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
@@ -225,12 +225,12 @@
     </v-app>
     <!-- 汉中需要全新的布局 -->
 
-    <v-app v-if='false' id="inspire">
+    <v-app v-if='isHanZhong' id="inspire">
       <template v-if="appShow">
-        <v-system-bar v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#252e4f' app>
+        <v-system-bar v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#328CD1' app>
           <hzheader></hzheader>
         </v-system-bar>
-        <v-navigation-drawer style='background:#252e4f;overflow:hidden;height:100%' v-if="$store.state.tabload.tabload.show" app>
+        <v-navigation-drawer style='background:#328CD1;overflow:hidden;height:100%' v-if="$store.state.tabload.tabload.show" app>
           <leftlist></leftlist>
         </v-navigation-drawer>
 
@@ -1206,6 +1206,7 @@ export default {
 .v-navigation-drawer__border {
   width: 0px !important;
 }
+
 @import url("./common/common.css");
 @import url("./common/ctt_dwgr.css");
 .suxiaodeng {

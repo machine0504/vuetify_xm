@@ -1,7 +1,7 @@
 <template>
     <div class='hz-header'>
         <div @click='goIndex' class='hz-tubiao'>
-            <img class='hz-tbtb' src='../../assets/hz/tbtb.svg'>
+            <img class='hz-tbtb' src='../../assets/cq/new_login/hzzjjg.svg'>
             <span>汉中市预售资金监管</span>
         </div>
     </div>
@@ -30,8 +30,8 @@ export default {
     align-items: center;
     height: 60px;
     .hz-tbtb{
-        width: 25px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
     }
     span{
         font-size: 16px;
