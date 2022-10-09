@@ -84,7 +84,7 @@ export default [
 	//江苏政务APP-苏服办
 	{
 		path: '/third-login-jszw-mobile',
-		name: '/third-login-jszw-mobile',
+		name: 'third-login-jszw-mobile',
 		component: () => import('@/pages/thirdLogin//third-login-jszw-mobile')
 	}
 ]
