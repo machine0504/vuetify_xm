@@ -516,209 +516,7 @@ const pluginsFn = (versionType) => {
 	}
 	//盐城市 我的盐城
 	if (versionType.indexOf('盐城') != -1) {
-		let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
-		//人脸识别
-		plugins.bitKyc = async (kycObj) => {
-			let Base64 = require('js-base64').Base64
-			let data = {};
-			data.appId = APPID;
-			//手机号码
-			data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
-			return new Promise(async (resolve, reject) => {
-				// 人脸识别
-				if (sc.isYCSMT()) {//我的盐城平台
-					sc.faceCheck(
-						{
-							appId: APPID // 政企号appid
-						}, (res) => {
-							const CODE = {
-								// 有效期内，⽆需拉起
-								VALID_TIME: 1,
-								// 成功调起⼈脸核验
-								SUCCESS: 0,
-								// 调起⼈脸核验失败
-								FAILED: -1,
-								// API不⽀持
-								NOT_SUPPORT: -2
-							}
-							if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
-								//获取人脸认证图片
-								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: kycObj.grqch,
-									zjhm: kycObj.zjhm,
-									rzbd: 1,//1是通过 0是不通过
-									cwyy: res
-								}).then(res1 => {
-									if (data.mobileNo) {
-										axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
-											.then((res2) => {
-												res.cameraImage = "";
-												res.msg = '活体核验成功';
-												if (res2.data) {
-													//响应成功
-													if (res2.data.code == '200') {
-														if (res2.data.data) {
-															if (res2.data.data.base64Image) {
-																res.cameraImage = res2.data.data.base64Image;
-																resolve(res)
-															} else {
-																reject('4.4.base64Image不存在!请重试')
-															}
-														} else {
-															reject('3.3.data不能为null!请重试')
-														}
-													}
-													else {
-														reject('2.2.' + res2.data.msg + '/' + data.mobileNo)
-													}
-												} else {
-													reject('1.1.实名认证截图调用失败!请重试')
-												}
-											})
-											.catch((error) => {
-												reject(error)
-											});
-									} else {
-										reject('1.0.手机号获取失败' + '/' + data.mobileNo)
-									}
-								})
-							} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
-								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: kycObj.grqch,
-									zjhm: kycObj.zjhm,
-									rzbd: 1,//1是通过 0是不通过
-									cwyy: res
-								}).then(res1 => {
-									if (data.mobileNo) {
-										//获取人脸认证图片
-										axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
-											.then((res2) => {
-												res.cameraImage = "";
-												res.msg = '活体核验成功';
-												if (res2.data) {
-													//响应成功
-													if (res2.data.code == '200') {
-														if (res2.data.data) {
-															if (res2.data.data.base64Image) {
-																res.cameraImage = res2.data.data.base64Image;
-																resolve(res)
-															} else {
-																reject('4-4.base64Image不存在!请重试')
-															}
-														} else {
-															reject('3-3.data不能为null!请重试')
-														}
-													}
-													else {
-														reject('2-2.' + res2.data.msg + '/' + data.mobileNo)
-													}
-												} else {
-													reject('1-1.实名认证截图调用失败!请重试')
-												}
-											})
-											.catch((error) => {
-												reject(error)
-											});
-									} else {
-										reject('1-0.手机号获取失败' + '/' + data.mobileNo)
-									}
-								})
-							} else {
-								// 其他情况
-								let msg = '活体核验失败';
-								//9.18 人脸识别通过不通过调接口存取状态 张永胜
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: kycObj.grqch,
-									zjhm: kycObj.zjhm,
-									rzbd: 0,//1是通过 0是不通过
-									cwyy: res
-								}).then(res1 => {
-									reject(msg)
-								})
-							}
-						}
-					)
-				} else {
-					//其他平台
-					reject("请从'我的盐城APP'进入")
-				}
-
-			});
-		};
-		//扫描
-		plugins.bitScan = async () => {
-			return new Promise(async (resolve, reject) => {
-				if (sc.isYCSMT()) {//我的盐城平台
-					sc.qrCode(function (res) {
-						if (res.code === 0) {
-							// 成功
-							resolve({ text: res.data.scanString, result: res.data.scanString });
-						} else {
-							// 失败
-							reject('二维码解析失败,请扫码重试');
-						}
-					});
-				} else {
-					//其他平台
-					reject("请从'我的盐城APP'进入")
-				}
-			});
-		};
-		//分享
-		plugins.bitShare = async (shareObj) => {
-			return new Promise(async (resolve, reject) => {
-				if (sc.isYCSMT()) {//我的盐城平台
-					sc.share(
-						{
-							image: shareObj.imageUrl,
-							title: '二维码分享',
-							content: "请登录 不动产服务系统 扫描此二维码!",
-							shareUrl: shareObj.imageUrl
-						},
-						function (res) {
-							if (res.code === 0) {
-								// 成功
-							} else {
-								reject(res.data);
-							}
-						}
-					);
-				} else {
-					//其他平台
-					reject("请从'我的盐城APP'进入")
-				}
-
-			});
-		};
-		//上传图片
-		plugins.uploadFile = async () => {
-			return new Promise(async (resolve, reject) => {
-				if (sc.isYCSMT()) {//我的盐城平台
-					sc.chooseImage({
-						count: 9,
-						sizeType: ['original'],
-						sourceType: ['album', 'camera']
-					},
-						function (res) {
-							if (res.data) {
-								resolve(res.data)
-							} else {
-								reject('调用失败')
-							}
-						}
-					)
-				} else {
-					//其他平台
-					reject("请从'我的盐城APP'进入")
-				}
-			})
-		}
-		/* 请不要删除此项代码
+		//苏服办
 		if(localStorage.getItem('isJWZW')){
 			//人脸识别
 			plugins.bitKyc = async (kycObj) => {
@@ -806,8 +604,211 @@ const pluginsFn = (versionType) => {
 					});
 				})
 			}
+		}else{
+		//我的盐城	
+			let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
+			//人脸识别
+			plugins.bitKyc = async (kycObj) => {
+				let Base64 = require('js-base64').Base64
+				let data = {};
+				data.appId = APPID;
+				//手机号码
+				data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
+				return new Promise(async (resolve, reject) => {
+					// 人脸识别
+					if (sc.isYCSMT()) {//我的盐城平台
+						sc.faceCheck(
+							{
+								appId: APPID // 政企号appid
+							}, (res) => {
+								const CODE = {
+									// 有效期内，⽆需拉起
+									VALID_TIME: 1,
+									// 成功调起⼈脸核验
+									SUCCESS: 0,
+									// 调起⼈脸核验失败
+									FAILED: -1,
+									// API不⽀持
+									NOT_SUPPORT: -2
+								}
+								if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
+									//获取人脸认证图片
+									//9.18 人脸识别通过不通过调接口存取状态 张永胜
+									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+										ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+										grqch: kycObj.grqch,
+										zjhm: kycObj.zjhm,
+										rzbd: 1,//1是通过 0是不通过
+										cwyy: res
+									}).then(res1 => {
+										if (data.mobileNo) {
+											axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+												.then((res2) => {
+													res.cameraImage = "";
+													res.msg = '活体核验成功';
+													if (res2.data) {
+														//响应成功
+														if (res2.data.code == '200') {
+															if (res2.data.data) {
+																if (res2.data.data.base64Image) {
+																	res.cameraImage = res2.data.data.base64Image;
+																	resolve(res)
+																} else {
+																	reject('4.4.base64Image不存在!请重试')
+																}
+															} else {
+																reject('3.3.data不能为null!请重试')
+															}
+														}
+														else {
+															reject('2.2.' + res2.data.msg + '/' + data.mobileNo)
+														}
+													} else {
+														reject('1.1.实名认证截图调用失败!请重试')
+													}
+												})
+												.catch((error) => {
+													reject(error)
+												});
+										} else {
+											reject('1.0.手机号获取失败' + '/' + data.mobileNo)
+										}
+									})
+								} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
+									//9.18 人脸识别通过不通过调接口存取状态 张永胜
+									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+										ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+										grqch: kycObj.grqch,
+										zjhm: kycObj.zjhm,
+										rzbd: 1,//1是通过 0是不通过
+										cwyy: res
+									}).then(res1 => {
+										if (data.mobileNo) {
+											//获取人脸认证图片
+											axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+												.then((res2) => {
+													res.cameraImage = "";
+													res.msg = '活体核验成功';
+													if (res2.data) {
+														//响应成功
+														if (res2.data.code == '200') {
+															if (res2.data.data) {
+																if (res2.data.data.base64Image) {
+																	res.cameraImage = res2.data.data.base64Image;
+																	resolve(res)
+																} else {
+																	reject('4-4.base64Image不存在!请重试')
+																}
+															} else {
+																reject('3-3.data不能为null!请重试')
+															}
+														}
+														else {
+															reject('2-2.' + res2.data.msg + '/' + data.mobileNo)
+														}
+													} else {
+														reject('1-1.实名认证截图调用失败!请重试')
+													}
+												})
+												.catch((error) => {
+													reject(error)
+												});
+										} else {
+											reject('1-0.手机号获取失败' + '/' + data.mobileNo)
+										}
+									})
+								} else {
+									// 其他情况
+									let msg = '活体核验失败';
+									//9.18 人脸识别通过不通过调接口存取状态 张永胜
+									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+										ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+										grqch: kycObj.grqch,
+										zjhm: kycObj.zjhm,
+										rzbd: 0,//1是通过 0是不通过
+										cwyy: res
+									}).then(res1 => {
+										reject(msg)
+									})
+								}
+							}
+						)
+					} else {
+						//其他平台
+						reject("请从'我的盐城APP'进入")
+					}
+	
+				});
+			};
+			//扫描
+			plugins.bitScan = async () => {
+				return new Promise(async (resolve, reject) => {
+					if (sc.isYCSMT()) {//我的盐城平台
+						sc.qrCode(function (res) {
+							if (res.code === 0) {
+								// 成功
+								resolve({ text: res.data.scanString, result: res.data.scanString });
+							} else {
+								// 失败
+								reject('二维码解析失败,请扫码重试');
+							}
+						});
+					} else {
+						//其他平台
+						reject("请从'我的盐城APP'进入")
+					}
+				});
+			};
+			//分享
+			plugins.bitShare = async (shareObj) => {
+				return new Promise(async (resolve, reject) => {
+					if (sc.isYCSMT()) {//我的盐城平台
+						sc.share(
+							{
+								image: shareObj.imageUrl,
+								title: '二维码分享',
+								content: "请登录 不动产服务系统 扫描此二维码!",
+								shareUrl: shareObj.imageUrl
+							},
+							function (res) {
+								if (res.code === 0) {
+									// 成功
+								} else {
+									reject(res.data);
+								}
+							}
+						);
+					} else {
+						//其他平台
+						reject("请从'我的盐城APP'进入")
+					}
+	
+				});
+			};
+			//上传图片
+			plugins.uploadFile = async () => {
+				return new Promise(async (resolve, reject) => {
+					if (sc.isYCSMT()) {//我的盐城平台
+						sc.chooseImage({
+							count: 9,
+							sizeType: ['original'],
+							sourceType: ['album', 'camera']
+						},
+							function (res) {
+								if (res.data) {
+									resolve(res.data)
+								} else {
+									reject('调用失败')
+								}
+							}
+						)
+					} else {
+						//其他平台
+						reject("请从'我的盐城APP'进入")
+					}
+				})
+			}
 		}
-		*/
 	}
 	//北海市 珠海E登
 	if (versionType.indexOf('北海') != -1) {

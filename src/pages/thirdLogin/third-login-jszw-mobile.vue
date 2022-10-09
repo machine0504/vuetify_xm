@@ -10,8 +10,6 @@ export default {
     },
     async created(){
         //江苏政务APP-苏服办 对接
-        //存入缓存中 以便调用插件时和我的盐城区分
-        await this.$bit.storage.setItem('isJSZW', true);
         await this.initUser()
     },
     methods:{
@@ -53,65 +51,31 @@ export default {
                 }
             });
         },
-        verifyTicket(ticket){
+        async verifyTicket(ticket){
             //后台接口提供
-
-            // var data = {
-            //     key: '7dd12acd7af24218bf1111b50db83714',
-            //     secret: 'ec789fcae9fed18abbf7824e955f0f44',
-            //     ticket: ticket
-            // };
-            // lightAppJssdk.request.request({
-            //     url: "http://www.jszwfw.gov.cn/jmopen/interfaces/UserAuth/verifyTicket.do",
-            //     data: data,
-            //     header: '',
-            //     success: function(data) {
-            //         alert(JSON.stringify(data));
-            //         if(data.result == "true") {
-            //             verifyToken(data.token);
-            //         } else {
-            //             alert(data.errormsg);
-            //         }
-            //     },
-            //     fail: function(data) {
-            //         alert("获取令牌失败");
-            //     }
-            // });
-        },
-        verifyToken(){
-            //后台接口提供
-
-            // console.log(token)
-            // var data = {
-            //     key: '7dd12acd7af24218bf1111b50db83714',
-            //     secret: 'ec789fcae9fed18abbf7824e955f0f44',
-            //     token: token
-            // };
-            // lightAppJssdk.request.request({
-            //     url: "http://www.jszwfw.gov.cn/jmopen/interfaces/UserAuth/verifyToken.do",
-            //     data: data,
-            //     header: '',
-            //     success: function(data) {
-            //         alert(JSON.stringify(data));
-            //         if(data.result == "true") {
-            //             var userdetail = data.userdetail;
-            //             var user = JSON.parse(userdetail);
-            //             var name = user.name;
-            //             var cardid = user.cardid;
-            //             var mobile = user.mobile;
-            //             document.getElementById("name").innerText = name;
-            //             document.getElementById("cardid").innerText = cardid;
-            //             document.getElementById("mobile").innerText = mobile;
-            //             document.getElementById("userinfo").innerText = JSON.stringify(data);
-            //         } else {
-            //             alert("获取用户信息失败");
-            //         }
-
-            //     },
-            //     fail: function(data) {
-            //         alert("获取用户信息失败");
-            //     }
-            // });
+            await this.$http.get(`/login/ycsfb/loginWithTicket?tick=${ticket}`).then(async res=>{
+                let deviceNo = localStorage.getItem('deviceNo');
+                let deviceType = localStorage.getItem('deviceType');
+                await this.$bit.storage.clear();
+                await this.$bit.session.clear();
+                await this.$bit.storage.setItem('deviceNo', deviceNo);
+                await this.$bit.storage.setItem('deviceType', deviceType);
+                //存入缓存中 以便调用插件时和我的盐城区分
+                await this.$bit.storage.setItem('isJSZW', true);
+                await this.$bit.storage.setItem('isLogin', true);
+                await this.$bit.storage.setItem('isToken', res.token);
+                let isLogin = Boolean(localStorage['isLogin']);
+                this.$store.commit('isLogin', isLogin);
+                this.$store.commit('isToken', res.token);
+                //获取用户信息
+                this.$loading.show()
+                await this.$api.getGrInfo().then(async res => {
+                    //存到vuex
+                    res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                    await this.$store.commit('userInfo/set', res);
+                    this.$router.replace('/index');
+                });
+            })
         },
         closeWindow(){
             lightAppJssdk.navigation.close({
