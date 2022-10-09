@@ -30,11 +30,11 @@ export default {
     align-items: center;
     height: 60px;
     .hz-tbtb{
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
     span{
-        font-size: 16px;
+        font-size: 18px;
         font-family: Microsoft YaHei-Regular, Microsoft YaHei;
         font-weight: 400;
        color: #FFFFFF;
