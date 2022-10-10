@@ -503,9 +503,9 @@
             },
             async wqbiangeng(item){
                 //校验是否发起了变更
-                let bgyw = await this.$http.get('/validate/validate/can/delete?type=change&ywbh='+item.ywbh)
+                let bgyw = await this.$http.get('/validate/validate/can/delete?type=change&removeYwbh='+item.ywbh)
                 if(bgyw&&!bgyw.isPass){
-                    this.$message.error(`该买卖业务已发起了变更业务:${bgyw.mesg}`)
+                    this.$message.error(`该买卖业务已发起了变更业务`)
                     return false
                 }
                 //查询是否有抵押业务
@@ -573,7 +573,7 @@
                     return false
                 }
                 //校验是否发起了变更
-                let bgyw = await this.$http.get('/validate/validate/can/delete?type=delete&ywbh='+item.ywbh)
+                let bgyw = await this.$http.get('/validate/validate/can/delete?type=cancellation&removeYwbh='+item.ywbh)
                 if(bgyw&&!bgyw.isPass){
                     this.$message.error(`该买卖业务已发起了变更业务:${bgyw.mesg}`)
                     return false
