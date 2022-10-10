@@ -502,6 +502,12 @@
                 })
             },
             async wqbiangeng(item){
+                //校验是否发起了变更
+                let bgyw = await this.$http.get('/validate/validate/can/delete?type=change&ywbh='+item.ywbh)
+                if(bgyw&&!bgyw.isPass){
+                    this.$message.error(`该买卖业务已发起了变更业务:${bgyw.mesg}`)
+                    return false
+                }
                 //查询是否有抵押业务
                 let res =  await this.$http.post('/query/have/mortgage',[item.ywbh])
                 //查询房屋是否查封是否抵押
@@ -564,6 +570,12 @@
                 let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+item.ywbh)
                 if(zxjy&&!zxjy.isPass){
                     this.$message.error(`存在在办或办结的注销业务:${zxjy.mesg}`)
+                    return false
+                }
+                //校验是否发起了变更
+                let bgyw = await this.$http.get('/validate/validate/can/delete?type=delete&ywbh='+item.ywbh)
+                if(bgyw&&!bgyw.isPass){
+                    this.$message.error(`该买卖业务已发起了变更业务:${bgyw.mesg}`)
                     return false
                 }
                 //第一个校验是否有抵押业务
