@@ -178,6 +178,7 @@
 // import Vue from 'vue'
 // import VueTouch from 'vue-touch'
 // Vue.use(VueTouch, {name: 'v-touch'})
+import {EventBus } from '../../../common/eventBus.js'
 export default {
   data: () => {
     return {
@@ -806,6 +807,7 @@ export default {
               //存到vuex
               await this.$store.commit('userInfo/set', res);
               await this.$loading.hide();
+              this.$eventBus.$emit("change", true)
               await this.$message.success('账号切换成功!');
               await this.$router.replace('/index');
             });

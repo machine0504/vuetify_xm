@@ -583,6 +583,7 @@ export default {
 
     //初始化
     async searchFn() {
+      this.pageInfoIndex = 0
       let content = this.$refs.content.offsetHeight
       this.$refs.scroll.style.height = `${content - 125}px`
       this.resultRefH = this.$refs.scroll.offsetHeight

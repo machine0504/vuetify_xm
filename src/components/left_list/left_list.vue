@@ -1,11 +1,11 @@
 <template>
-  <div class='daohang'>
+  <div v-if="grInfo.dwinfo" class='daohang'>
     <div class='user' @click='goUser'>
       <div class='user-img'>
-        <img v-if="grInfo.dwinfo.dwlb=='住建/房管'" src='../../assets/hz/住建.svg'>
-        <img v-if="grInfo.dwinfo.dwlb=='开发企业'" src='../../assets/hz/开发企业.svg'>
-        <img v-if="grInfo.dwinfo.dwlb=='有房家庭'" src='../../assets/hz/有房家庭.svg'>
-        <img v-if="grInfo.dwinfo.dwlb=='银行'" src='../../assets/hz/银行.svg'>
+        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='住建/房管'" src='../../assets/hz/住建.svg'>
+        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='开发企业'" src='../../assets/hz/开发企业.svg'>
+        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='有房家庭'" src='../../assets/hz/有房家庭.svg'>
+        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='银行'" src='../../assets/hz/银行.svg'>
       </div>
       <div class='user-name'>{{grInfo.grqch}}</div>
       <div class='unit-name'  >{{grInfo.dwinfo.dwqch}}</div>
@@ -52,9 +52,11 @@
 </template>
 
 <script>
+
 export default {
   name: "left_list",
   async mounted() {
+    this.$eventBus.$on("change", this.changeFn)
     this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
     let hash = {};
     this.DwItems = this.DwItems.reduce((preVal, curVal) => {
@@ -189,6 +191,21 @@ export default {
     },
     goUser(){
       this.$router.push('/user')
+    },
+
+    async changeFn(){
+      this.grInfo = null
+      this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'))
+      this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
+      let hash = {};
+      this.DwItems = this.DwItems.reduce((preVal, curVal) => {
+        hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+        return preVal;
+      }, []);
+      this.DwItems = this.DwItems.filter(item => {
+        return item.dwqch && item.dwqch != null && item.dwqch != undefined && item.dwqch != '';
+      });
+      await this.getMenusGroup()
     },
     
   }

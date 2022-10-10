@@ -21,9 +21,9 @@ if(baseObj){
 		lb:lb,
 		isnw:isnw
 	}
-	if(!baseConfig.isapp){
-		baseConfig.baseUrl = window.location.origin + '/ii-ui';
-	}
+	// if(!baseConfig.isapp){
+	// 	baseConfig.baseUrl = window.location.origin + '/ii-ui';
+	// }
 	window.baseConfig = baseConfig;
 	window.bitPlugins = {};
 	console.log('当前配置:',JSON.stringify(window.baseConfig));
