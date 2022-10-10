@@ -178,7 +178,6 @@
 // import Vue from 'vue'
 // import VueTouch from 'vue-touch'
 // Vue.use(VueTouch, {name: 'v-touch'})
-import {EventBus } from '../../../common/eventBus.js'
 export default {
   data: () => {
     return {
