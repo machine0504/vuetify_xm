@@ -105,7 +105,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-account"
-        label="法定代表人名称"
+        label="法定代表人姓名"
         color="#9575cd"
         v-model="person"
         :rules="rules"

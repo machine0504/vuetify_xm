@@ -22,7 +22,7 @@ export default {
         gouser(){
             this.$router.replace('/user');  
         },
-        logout() {
+        loginOut() {
             this.$confirm("确定要退出登录?", [
                 {text: "取消",onPress: () => { },},
                 {

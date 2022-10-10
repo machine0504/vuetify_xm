@@ -1,13 +1,13 @@
 <template>
-	<div  class="page-zjjg" ref="pageZjjg" v-if="!isLoad">
+	<div  class="page-zjjg" ref="pageZjjg" v-if="!isLoad" :style="versionType.indexOf('汉中')!=-1?'	position:relative;top:0':''">
 		<v-tabs
 			v-model="tab"
 			class="bit-tabs"
-			:class="{ vertical: $bit.deviceType == 'PC' }"
+			:class="{ vertical: $bit.deviceType == 'PC'&&versionType.indexOf('汉中')==-1 }"
 			dark
 			center-active
 			:centered="false"
-			:vertical="$bit.deviceType == 'PC' ? true : false"
+			:vertical="$bit.deviceType == 'PC'&&versionType.indexOf('汉中')==-1 ? true : false"
 			:grow="$bit.deviceType == 'PC' ? false : true"
 			:prev-icon="undefined"
 			:next-icon="undefined"
