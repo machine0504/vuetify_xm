@@ -42,15 +42,26 @@ export default {
         { text: "其他", value: "其他" },
       ],
       cxyt: "",
+      cxqx:"市本级",
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
     };
   },
   methods: {
     async bdcSelect() {
+      if(localStorage.getItem('panduandfq')){
+        if(JSON.parse(localStorage.getItem('panduandfq'))){
+          this.cxqx='大丰区'
+        }else{
+          this.cxqx='市本级'
+        }
+      }else{
+        this.cxqx='市本级'
+      }
       await this.$http.post('/export/grfwxxcx',{
         grqch:this.grInfo.grqch,
         zjhm:this.grInfo.zjhm,
-        cxyt:'契税缴纳'
+        cxyt:this.cxyt,
+        cxqx:this.cxqx
       }).then(res=>{
         this.$router.replace(`/pdf-view?pdfUrl=${encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh)}`)
       })
