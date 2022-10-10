@@ -1577,6 +1577,26 @@ export default {
                 this.$confirm("未获取到业务编号!", [{ text: "知道了" }]);
             }
 		},
+
+         //添加开启线下签时发送短信
+        sendMessage(){
+            let phone = []
+            this.modulesData.jd_gr.forEach(jd=>{
+                jd.grxx.forEach(people=>{
+                    if(phone.indexOf(people.lxdh)<0){
+                        phone.push(people.lxdh)
+                    }
+                })
+            })
+            this.modulesData.yd_gr.forEach(yd=>{
+                yd.grxx.forEach(people=>{
+                    if(phone.indexOf(people.lxdh)<0){
+                        phone.push(people.lxdh)
+                    }
+                })
+            })
+            this.$http.get('/send/mesg/onOffline?phones='+phone.toString())
+        },
     }
 }
 </script>

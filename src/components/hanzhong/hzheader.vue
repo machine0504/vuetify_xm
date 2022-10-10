@@ -4,6 +4,11 @@
             <img class='hz-tbtb' src='../../assets/cq/new_login/hzzjjg.svg'>
             <span>汉中市预售资金监管</span>
         </div>
+        <div class='right-button'>
+            <img @click="gouser" style="margin-right:40px" src='../../assets/hz/user.svg'>
+            <img @click='goIndex' style="margin-right:40px" src='../../assets/hz/hzindex.svg'>
+            <img @click='loginOut' src='../../assets/hz/out.svg'>
+        </div>
     </div>
 </template>
 
@@ -12,8 +17,33 @@ export default {
     name:"hzheader",
     methods:{
         goIndex(){
-            this.$router.replace('/index');  
-        }
+            this.$router.replace('/hzindex');  
+        },
+        gouser(){
+            this.$router.replace('/user');  
+        },
+        logout() {
+            this.$confirm("确定要退出登录?", [
+                {text: "取消",onPress: () => { },},
+                {
+                    text: "确定",
+                    onPress: () => {
+                        //清除后台token
+                        this.$http.get("/sys/login/logout").then((res) => {
+                        let deviceNo = localStorage.getItem("deviceNo");
+                        let deviceType = localStorage.getItem("deviceType");
+                        let dlzh = localStorage.getItem('dlzh')
+                        this.$bit.storage.clear();
+                        this.$bit.session.clear();
+                        localStorage.setItem('dlzh', dlzh)
+                        localStorage.setItem("deviceNo", deviceNo);
+                        localStorage.setItem("deviceType", deviceType);
+                        this.$router.replace("/login");
+                        });
+                    },
+                },
+            ]);
+    },
     }
 }
 </script>
@@ -24,11 +54,25 @@ export default {
     height: 100%;
     padding-left: 10px;
     box-sizing: border-box;
+    .right-button{
+        float: right;
+        width: 150px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        img{
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+       
+    }
 }
 .hz-tubiao{
     display: flex;
     align-items: center;
     height: 60px;
+    float: left;
     .hz-tbtb{
         width: 44px;
         height: 44px;
@@ -37,7 +81,7 @@ export default {
         font-size: 18px;
         font-family: Microsoft YaHei-Regular, Microsoft YaHei;
         font-weight: 400;
-       color: #FFFFFF;
+        color: #FFFFFF;
         margin-left: 10px;
     }
 }

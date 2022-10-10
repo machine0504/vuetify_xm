@@ -183,11 +183,19 @@
           </div>
 
            <div  class='info-third' style='margin-top:30px;padding-bottom:50px'>
-             <div v-if="versionType.indexOf('盐城')>=0" class='text-info'>
+             <div v-if="versionType.indexOf('盐城')>=0&&!dfq" class='text-info'>
                免责声明<br>
                1. 本次查询范围为市区主城区范围(含亭湖区、盐都区、盐城经济技术开发区、盐南高新区)，查询数据结果来源为盐城市区不动产登记系统<br>
                2. 查询结果不含无身份证号或者已出售、已注销的房屋登记信息，请申请人核实查询结果，如信息有误请及时在APP上反馈错误信息或
                至盐城不动产登记中心现场复核，如电子查询结果与纸质档案不一致的，以纸质档案为准<br>
+               3. 请妥善保管查询结果证明，如涉及国家机密、个人隐私或商业机密，查询人负保管
+               责任；因保管不善、信息泄露或不正当使用产生的一切法律责任，均由查询人自行承担
+             </div>
+             <div v-if="versionType.indexOf('盐城')>=0&&dfq" class='text-info'>
+               免责声明<br>
+               1. 本次查询范围为大丰区范围，查询数据结果来源为大丰区不动产登记系统<br>
+               2. 查询结果不含无身份证号或者已出售、已注销的房屋登记信息，请申请人核实查询结果，如信息有误请及时在APP上反馈错误信息或
+               至大丰区不动产登记中心现场复核，如电子查询结果与纸质档案不一致的，以纸质档案为准<br>
                3. 请妥善保管查询结果证明，如涉及国家机密、个人隐私或商业机密，查询人负保管
                责任；因保管不善、信息泄露或不正当使用产生的一切法律责任，均由查询人自行承担
              </div>
@@ -226,15 +234,21 @@ export default {
             xzxx:[],
 			grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
             versionType: window.baseConfig.versionType,
+            dfq:false,
         }
     },
     mounted(){
-   
+      let isdfq = localStorage.getItem('panduandfq')
+      if(isdfq=='true'){
+          this.dfq = true
+      }else{
+          this.dfq = false
+      }
        //获取列表页存下的参数
        this.listData = JSON.parse(sessionStorage.getItem('houseInfoSu')) 
        this.listData.czlx='ck'
        this.listData.ywxh='15991'
-	   this.$loading.show()
+	     this.$loading.show()
        this.$http.post("/myhouse/business/house/info", this.listData)
         .then((res) => {
         this.$loading.show()

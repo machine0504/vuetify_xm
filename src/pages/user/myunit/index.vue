@@ -806,6 +806,7 @@ export default {
               //存到vuex
               await this.$store.commit('userInfo/set', res);
               await this.$loading.hide();
+              this.$eventBus.$emit("change", true)
               await this.$message.success('账号切换成功!');
               await this.$router.replace('/index');
             });

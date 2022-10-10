@@ -257,6 +257,7 @@ Vue.directive('fixed-scroll', ScrollBar)
 //xtmc
 Vue.prototype.$xtmc = ''
 
+Vue.prototype.$eventBus = new Vue()
 new Vue({
   vuetify,
   store,
