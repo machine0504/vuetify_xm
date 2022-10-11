@@ -19,7 +19,7 @@
 			:error="error"
 			:hint="(versionType.indexOf('连云港')!=-1&&uppercase)?hint:hint||tip"
 			:error-messages="errorMessages"
-			:suffix="suffix"
+			:suffix="suffixStr"
 			:prefix="label?label+' ':''"
 			:clearable="clearable"
 			:uppercase = "uppercase"
@@ -196,10 +196,21 @@ export default {
 			tip:'',
 			offsetWidth:0,
 			versionType:window.baseConfig.versionType,
-			autoGrowShow:false
+			autoGrowShow:false,
+			suffixStr:''
 		};
 	},
 	created() {
+		//默认给面积加上单位
+		if(!this.suffix){
+			if(this.label&&this.label.endsWith('面积')){
+				this.suffixStr = '㎡';
+			}else{
+				this.suffixStr = this.suffix;
+			}
+		}else{
+			this.suffixStr = this.suffix;
+		}
 		this.inputVal = this.date?(this.value?this.value+'':'').split(' ')[0]:this.value;
 		if(this.value+''=='0'|| this.value+''==='0.0'||this.value+'' ==='0.00'){this.inputVal = '0'}
 		if(this.mathRound+''&&+this.mathRound>=0){
@@ -225,12 +236,6 @@ export default {
 				}
 			}else{
 				this.tip = '';
-			}
-		}
-		//默认给面积加上单位
-		if(!this.suffix){
-			if(this.label&&this.label.endsWith('面积')){
-				this.suffix = '㎡';
 			}
 		}
 	},

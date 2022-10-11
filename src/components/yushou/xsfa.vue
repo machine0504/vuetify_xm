@@ -56,7 +56,7 @@
 									</bit-title>
 								</div>
 								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
-									<v-card outlined v-if="(xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销企业')&&xsqy.xsxx[0]&&xsqy.xsxx[0].zhdjdydm==zh.zhdjdydm">
+									<v-card outlined v-if="(xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销企业')&&xsqy.xsxx&&xsqy.xsxx[0]&&xsqy.xsxx[0].zhdjdydm==zh.zhdjdydm">
 										<div class="del-btn-div">
 											<v-btn title="移除"  v-if="canEdit()" class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
