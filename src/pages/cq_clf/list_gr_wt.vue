@@ -389,20 +389,20 @@
 			//买卖业务申请 或者买卖抵业务申请
 			async maimai(item){
 				//申请之前先校验是否 有存量房买卖业务
-				// try{
-				// 	this.$loading.show()
-				// 	await this.$http.post('/v2/business/validateCanDone',  {ywxh:'15991',fwxx:[{...item}]})
-				// }catch(e){
-				// 	this.$loading.hide()
-				// 	return false
-				// }
-				// //重庆添加额外校验
-				// let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
-				// if(!validate.isPass){
-				// 	this.$loading.hide()
-				// 	this.$message.error(validate.mesg)
-				// 	return false
-				// }
+				try{
+					this.$loading.show()
+					await this.$http.post('/v2/business/validateCanDone',  {ywxh:'15991',fwxx:[{...item}]})
+				}catch(e){
+					this.$loading.hide()
+					return false
+				}
+				//重庆添加额外校验
+				let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
+				if(!validate.isPass){
+					this.$loading.hide()
+					this.$message.error(validate.mesg)
+					return false
+				}
 
 				await this.$loading.show()
 				let val = item

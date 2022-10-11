@@ -411,6 +411,13 @@ export default {
                                     this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }
                             })
+
+                            
+                            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                               this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
+                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请变更'}})
+                                }})
+                            }
                            
                         }
                         if(this.QianZiZhuangTai.status==0){
@@ -431,7 +438,7 @@ export default {
 								//增加合同价格检验
 								if(this.versionType.indexOf('重庆')!=-1){
 									if(this.$refs.htwh&&!this.$refs.htwh.checkHtallje()&&this.status==2){
-									    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+									    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
 									    return false
 									}
 									if(this.$refs.htwh&&!this.$refs.htwh.checkGJJhtje()&&this.status==2){

@@ -26,7 +26,9 @@
 					<div class="b" v-if="shareConfig.config3"><bit-tip redBold :tip="shareConfig.config3" center></bit-tip></div>
 				</template>
 			</v-row>
-			<v-row class="ma-0" justify="center"><v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300"></v-img></v-row>
+			<v-row class="ma-0" justify="center">
+				<v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300"></v-img>
+			</v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
 					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')==-1" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
@@ -179,7 +181,12 @@ export default {
 			let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
 			if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
 				this.shareUrl = codeUrl;
-			}else{
+			}else if(window.baseConfig.versionType.indexOf('重庆')!=-1){
+				this.$http.post('/v2/business/create/qr/code',{content:this.shareContent}).then(res=>{
+					this.shareUrl = 'data:image/png;base64,'+ res.code
+				})
+			}
+			else{
 				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
 			}
 			console.log('shareUrl1',this.shareUrl)

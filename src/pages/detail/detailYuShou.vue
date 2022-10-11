@@ -1617,9 +1617,9 @@ export default {
     canAppearImportBtn(value) {
 		///拟售单价
 		if(value==1){
-			if ((window.baseConfig.versionType.indexOf("盐城") !== -1 ||  window.baseConfig.versionType.indexOf("北海") !== -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+			if ((window.baseConfig.versionType.indexOf("邢台") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 			  return true;
-			} else if ((window.baseConfig.versionType.indexOf("盐城") !== -1 ||  window.baseConfig.versionType.indexOf("北海") !== -1)  && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+			} else if ((window.baseConfig.versionType.indexOf("邢台") == -1)  && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 			  return true;
 			} else {
 			  return false;
@@ -1851,21 +1851,22 @@ export default {
           }
           this.zxhItems = this.zhlist;
           this.getZjjgxxByZh1Info(adwxx.dwqch, this.zhlist[i].zxh, this.zhlist[i].zl, this.zhlist[i].zhdjdydm);
-
           for (let l = 0; this.zhlist[i].hlist.length > l; l++) {
             for (let j = 0; this.zhlist[i].hlist[l].c.length > j; j++) {
               for (let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++) {
-                Vue.set(this.zhlist[i].hlist[l].c[j].h[k], "chooseFang", false);
-                Vue.set(this.zhlist[i].hlist[l].c[j].h[k], "choose", "true");
-                Vue.set(this.zhlist[i].hlist[l].c[j].h[k], "syq", "true");
-                this.bcysts++;
-                this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
-              }
+				  console.log('bbb', this.zhlist[i].hlist[l].c[j].h[k])
+				  Vue.set(this.zhlist[i].hlist[l].c[j].h[k], "chooseFang", false);
+				  Vue.set(this.zhlist[i].hlist[l].c[j].h[k], "choose", "true");
+				  Vue.set(this.zhlist[i].hlist[l].c[j].h[k], "syq", "true"); 
+                  this.bcysts++;
+                  this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
+               }
             }
             this.danyuanIndex[i] = 0
             this.allChoose[i] = false
           }
         }
+		console.log('ccc', a)
         this.bcysmj = this.roundFun(this.bcysmj, 2);
         this.jsxmData = res1.jd_f;
         this.xzqhByBdcdyh(hxx.hdjdydm);

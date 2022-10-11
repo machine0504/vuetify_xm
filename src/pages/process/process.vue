@@ -33,14 +33,14 @@
       </div>
     </template>
     <!-- 业务流程进度 -->
+    <div class="bit-title">
+      <bit-title title="业务流程进度"></bit-title>
+    </div>
     <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined">
       <template>
         <v-tab :href="`#ywjd`" :key="'index_ywjd'" style="margin-left:0 !impoetant;">
-          <div class="bit-title" v-if='!isChongQing'>
-            <bit-title :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'"></bit-title>
-          </div>
-          <div class="bit-title" v-else>
-            <bit-title title="业务流程进度"></bit-title>
+          <div class="bit-title">
+            <bit-title title="业务进度"></bit-title>
           </div>
         </v-tab>
         <v-tab-item :value="`ywjd`" :key="'index_ywjd'">

@@ -508,7 +508,7 @@ export default {
           }
         }
         if(item.router.indexOf('地籍图')!=-1){
-          window.location.href='http://106.14.236.174:8077/proof-server/mapplat'
+          window.location.href=`http://106.14.236.174:8077/proof-server/loginSso?appId=YCYTH&token=${localStorage.getItem('isToken')}`
         }else{
           this.$bit.storage.setItem('isfromSxd', 1)
           this.$router.push({

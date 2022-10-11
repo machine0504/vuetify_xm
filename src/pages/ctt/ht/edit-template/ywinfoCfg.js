@@ -408,6 +408,7 @@ let htcolItems_spfjgxy =[
 let htcolItems_cqclf=[
 	{name:'卖方房屋取得方式',id:'htcol#mffwqdfs'},
 	{name:'房屋其他取得方式',id:'htcol#fwqtqdfs'},
+	{name:'土地使用权取得方式',id:'htcol#tdsyqqdfs'},
     {name:'成交方式',id:'htcol#cjfs'},
 	{name:'成交价格',id:'htcol#cjjg'},
 	{name:'成交价格大写',id:'htcol#cjjgdx'},

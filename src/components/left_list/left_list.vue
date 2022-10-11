@@ -1,35 +1,14 @@
 <template>
-  <div class='daohang'>
-    <div class='user'>
+  <div v-if="grInfo.dwinfo" class='daohang'>
+    <div class='user' @click='goUser'>
       <div class='user-img'>
-        <img v-if="grInfo.dwinfo.dwlb=='住建/房管'" src='../../assets/hz/住建.svg'>
-        <img v-if="grInfo.dwinfo.dwlb=='开发企业'" src='../../assets/hz/开发企业.svg'>
-        <img v-if="grInfo.dwinfo.dwlb=='有房家庭'" src='../../assets/hz/有房家庭.svg'>
-        <img v-if="grInfo.dwinfo.dwlb=='银行'" src='../../assets/hz/银行.svg'>
+        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='住建/房管'" src='../../assets/hz/住建.svg'>
+        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='开发企业'" src='../../assets/hz/开发企业.svg'>
+        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='有房家庭'" src='../../assets/hz/有房家庭.svg'>
+        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='银行'" src='../../assets/hz/银行.svg'>
       </div>
       <div class='user-name'>{{grInfo.grqch}}</div>
-      <div class='unit-name'  @click='showUnit= !showUnit'>{{grInfo.dwinfo.dwqch}}<v-icon color='#DCE5EC'>mdi-chevron-down</v-icon>
-     
-        <div color='#F6F7F9' class='unit-array' v-if='showUnit'>
-           <v-card class="mx-auto" max-width="200" tile>
-            <v-list  dense rounded>
-              <v-subheader>请选择您的单位!</v-subheader>
-              <v-list-item-group v-model="selectedItem" color="primary">
-                <v-list-item v-for="(item, i) in DwItems" :key="i">
-                  <v-list-item-content>
-                    <v-list-item-title v-text="item.dwqch" @click="loginFn(item.grxh, item.dwlb)"></v-list-item-title>
-                  </v-list-item-content>
-                </v-list-item>
-                <v-list-item >
-                  <v-list-item-content>
-                    <v-list-item-title v-text="'退出登录'" @click="exitLogin"></v-list-item-title>
-                  </v-list-item-content>
-                </v-list-item>
-              </v-list-item-group>
-            </v-list>
-          </v-card>
-        </div>
-      </div>
+      <div class='unit-name'  >{{grInfo.dwinfo.dwqch}}</div>
     </div>
     <div class='list-hz'>
       <div v-for='item in list' :key='item.text' :class="{'active':active==item.fzmc}" @click='change(item)'  class='list-item-hz'>
@@ -40,8 +19,8 @@
         </div>
         <transition name="plus-icon">
           <div v-if='active==item.fzmc' class='item-children'>
-            <div class='list-item-dh'  @click='to(dh)' v-for='dh in item.children' :key='dh.sjywmc' :class="{'activeText':activeText==dh.hddyymxh}">
-              <span>{{dh.sjywmc}}</span>
+            <div class='list-item-dh'  @click='to(dh)' v-for='(dh,index) in item.children' :key="dh.sjywmc+index" :class="{'activeText':activeText==dh.hddyymxh||activeText==dh.fullPath}">
+              <span>{{(dh.hdzsmc?dh.hdzsmc:dh.sjywmc+'*')+(dh.xtmc == '一体化'&&dh.hdmc=='申请'?'':'-'+dh.hdmc)}}</span>
             </div>
           </div>
         </transition>
@@ -73,9 +52,11 @@
 </template>
 
 <script>
+
 export default {
   name: "left_list",
   async mounted() {
+    this.$eventBus.$on("change", this.changeFn)
     this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
     let hash = {};
     this.DwItems = this.DwItems.reduce((preVal, curVal) => {
@@ -91,11 +72,16 @@ export default {
     $route(to,from){
       this.list.forEach(item=>{
         item.children.forEach(dh=>{
-        let dz = '/'+dh.hddyymxh
-        if(dz==to.fullPath){
-          this.activeText = dh.hddyymxh
-          this.active = item.fzmc
-        }
+          if(dh.hddyymxh){
+            let dz = '/'+dh.hddyymxh
+            if(dz==to.fullPath){
+              this.activeText = dh.hddyymxh
+              this.active = item.fzmc
+            }
+          }else{
+            this.activeText = dh.fullPath
+          }
+         
         })
         
       })
@@ -123,53 +109,6 @@ export default {
     changeActiveFn(child){
       this.activeHref = child.href
     },
-    async loginFn(logData, dwlb) {
-      await this.$loading.show();
-      await this.$http
-        .get(`/sys/login/changeRoleType?grxh=${logData}`, { bitload: false })
-        .then(async res1 => {
-          await this.$bit.storage.clear();
-          await this.$bit.session.clear();
-          await this.$bit.storage.setItem('isLogin', true);
-          await this.$bit.storage.setItem('isToken', res1);
-          await this.$store.commit('isLogin', true);
-          await this.$store.commit('isToken', res1);
-          let timer = setTimeout(async () => {
-            clearTimeout(timer);
-            await this.$api.getGrInfo().then(async res => {
-              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-              //存到vuex
-              await this.$store.commit('userInfo/set', res);
-              if (res.dwinfo) {
-                res.userinfo.dwinfo = res.dwinfo;
-                res.userinfo.dwinfo.dwid = res.dwid;
-              }
-
-              this.grInfo = res.userinfo
-              await this.getMenusGroup()
-              await this.$loading.hide();
-              this.$router.replace('/list_history');
-              await this.$message.success('账号切换成功!');
-           
-            });
-          }, 1000);
-        })
-        .catch(async err => {
-          await this.$loading.hide();
-          await this.$bit.storage.clear();
-          await this.$bit.session.clear();
-          await this.$confirm('角色切换失败,请重新登录.014MDX', [
-            {
-              text: '知道了',
-              onPress: async () => {
-                if (window.baseConfig.versionType.indexOf('体验区') !== -1) {
-                  await this.$router.replace('/login');
-                }
-              }
-            }
-          ]);
-        });
-    },
     //获取单位菜单
     getMenusGroup(){
        this.headerlist = []
@@ -190,6 +129,7 @@ export default {
           this.list.forEach(item=>{
             this.headerlist = [...item.children,...this.headerlist]
           })
+          console.log(this.list)
        
           // this.list = [...[{fzmc:'样式展示',children:[{sjywmc:'首页',hddyymxh:'hzindex'},{sjywmc:'表格样式',hddyymxh:'hztable'},{sjywmc:'表单样式',hddyymxh:'hzdetail'}]}],...this.list]
           
@@ -233,40 +173,40 @@ export default {
         })
       })
     },
-    exitLogin() {
-      this.$confirm('确定要退出登录', [
-        {
-          text: '取消',
-          onPress: () => { }
-        },
-        {
-          text: '确定',
-          onPress: () => {
-            //清除后台token
-            this.$http.get('/sys/login/logout').then(res => {
-              let deviceNo = localStorage.getItem('deviceNo');
-              let deviceType = localStorage.getItem('deviceType');
-              this.$bit.storage.clear();
-              this.$bit.session.clear();
-              localStorage.setItem('deviceNo', deviceNo);
-              localStorage.setItem('deviceType', deviceType);
-              let isdfq = localStorage.getItem('panduandfq')
-              this.$router.replace('/login');
-              this.userInfo = null;
-            });
-          }
-        }
-      ]);
-    },
+    
     to(item){
+      console.log(item)
       if(item.hddyymxh.indexOf('no')>=0){
         return false
       }
-      this.$router.push(item.hddyymxh)
+      if(item.hddyymxh.indexOf('/')>=0){
+        this.$router.push(item.hddyymxh)
+      }else{
+        this.$router.push('/'+item.hddyymxh)
+      }
+      
     },
     change(item){
       this.active = item.fzmc
-    }
+    },
+    goUser(){
+      this.$router.push('/user')
+    },
+
+    async changeFn(){
+      this.grInfo = null
+      this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'))
+      this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
+      let hash = {};
+      this.DwItems = this.DwItems.reduce((preVal, curVal) => {
+        hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+        return preVal;
+      }, []);
+      this.DwItems = this.DwItems.filter(item => {
+        return item.dwqch && item.dwqch != null && item.dwqch != undefined && item.dwqch != '';
+      });
+      await this.getMenusGroup()
+    },
     
   }
 };
@@ -274,7 +214,7 @@ export default {
 
 <style lang="scss" scoped>
 .daohang{
-  background: #252e4f;
+  background: #328CD1;
   height: 100%;
   width: 100%;
 }

@@ -1,5 +1,5 @@
 <template>
-	<div  class="bit-page-container" v-if="!isLoad">
+	<div  class="bit-page-container" v-if="!isLoad" :style="versionType.indexOf('汉中')!=-1?'position:relative;top:0':''">
 		<!-- 横向滚动区域 -->
 		<div class="scroll-area" ref="scrollRef">
 			<template v-if="pageSetData.scrollArea.show">

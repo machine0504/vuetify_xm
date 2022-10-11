@@ -185,6 +185,10 @@ router.beforeEach(async (to, from, next) => {
 			title: 'I I 平台'
 		});
 		await store.commit('barShow', true);
+		if (window.baseConfig.versionType.indexOf('汉中') != -1) {
+			next('/hzindex');
+		}
+
 		
 	} else {
 		await store.commit('appBar/set', {

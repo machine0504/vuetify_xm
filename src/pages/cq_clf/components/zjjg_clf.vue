@@ -566,8 +566,10 @@ export default {
 				this.time = 5
 				this.zjjgxz=false
 				this.firstval='自愿放弃资金监管'
-				this.dialog=true
 				this.zjtg_jd_agree=true
+				if(this.data.hd.sjywmc.indexOf('注销')<0){
+					this.dialog=true
+				}
 			}
 		}
 		
