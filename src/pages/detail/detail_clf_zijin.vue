@@ -250,7 +250,7 @@
 
         </div>
         
-        <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'||ywdy.hddy.hdmc=='发起结算'||ywdy.hddy.hdmc=='结算一审'||ywdy.hddy.hdmc=='结算二审'" :btnType="btnType"></btn>
+        <btn ref="btn"  :btnType="btnType"></btn>
 
         <xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 
@@ -1095,7 +1095,7 @@ export default {
                 }
                 
             } 
-            if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"){
+            if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"||this.grInfo.dwinfo.dwlb=='保证企业'||this.grInfo.dwinfo.dwlb=='银行'){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     backFn:'否',
@@ -1120,6 +1120,8 @@ export default {
                     ]
                 }
             }
+
+            
             
             this.$loading.hide()
             this.ifShow = false
