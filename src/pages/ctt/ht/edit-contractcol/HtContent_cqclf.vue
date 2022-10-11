@@ -19,7 +19,7 @@
 									
 									<!-- 20221009增加土地使用权取得方式 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									   <bit-input required auto-grow label="土地使用权取得方式" v-model="htnr.tdsyqqdfs.ycsjz"></bit-input>
+										<bit-select required label="土地使用权取得方式" v-model="htnr.tdsyqqdfs.ycsjz" :items="tdsyqdfs" :rules="formRules.NOEmpty"></bit-select>
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -686,6 +686,7 @@
 				yjnrList: ['1','2'],
 				dkwpList: ['(1)','(2)','(3)'],
 				fwqdfs:['买卖','受赠','继承','拆迁安置','其他'],
+				tdsyqdfs:['出让','划拨'],
 				cjfs:['自行成交','经纪成交'],
 				dyqk:['该房屋未设定抵押权','该房屋已设定抵押权'],
 				dyzs:['房屋他项权证书号','不动产登记证明证号'],
