@@ -418,7 +418,7 @@
                           <bit-input label="当前工程形象进度" :disabled="!canEdit" v-model="zmx.dqgcxxjd" clearable auto-grow></bit-input>
                         </v-col>
                       </v-row>
-                      <v-row class="pa-0 ma-0">
+                      <v-row class="pa-0 ma-0" v-if="versionType.indexOf('北海')>=0">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="国有土地使用权证号" disabled v-model="ywData.jd_f.tdsyzh" clearable auto-grow></bit-input>
                         </v-col>

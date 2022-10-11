@@ -827,7 +827,16 @@ export default {
           // this.processHtData[i].fab = false;
           this.$set(this.processHtData[i], 'fab', false);
         }
-
+		
+		if (this.ywdy.hddy.sjywmc.indexOf('测绘成果备案') != -1 || this.ywdy.hddy.sjywmc.indexOf('预售许可') != -1 || this.ywdy.hddy.llywmc.indexOf('预售方案') != -1) {
+			let fileFilterArr = ['申请表', '受理单']
+			this.processHtData.forEach(item => {
+			  item.wj = item.wj.filter(wjmc => {
+				return fileFilterArr.indexOf(wjmc.mc) < 0
+			  })
+			})
+		}
+					
         if (window.baseConfig.versionType.indexOf('延安') != -1) {
           if (this.ywdy.hddy.sjywmc.indexOf('存量房抵押') != -1 || this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(抵押)') != -1 || this.ywdy.hddy.sjywmc.indexOf('存量房转移（买卖）') != -1
             || this.ywdy.hddy.sjywmc.indexOf('现房买卖') != -1 || this.ywdy.hddy.sjywmc.indexOf('现房买卖抵(抵押)') != -1) {
