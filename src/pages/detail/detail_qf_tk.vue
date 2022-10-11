@@ -80,9 +80,9 @@
                             <v-card-text class="pa-1 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select :noDefault='true' auto-grow label="退款方式" :items="tkfs"  item-text="text" item-value="text" v-model='modulesData.hd.cancelTheContract.spfzjjgtktkfs' disabled></bit-select></v-col>
-                                    <v-col v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <!-- <v-col v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input auto-grow label="退款账户" v-model='modulesData.hd.cancelTheContract.spfzjjgtktkzh' disabled></bit-input>
-                                    </v-col>
+                                    </v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管子账号" v-model='modulesData.hd.cancelTheContract.xnzzh'  disabled></bit-input></v-col> 
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="子账号余额" v-model='modulesData.hd.cancelTheContract.zzhye'  disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></bit-input></v-col>
@@ -90,13 +90,13 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管主账号" v-model='modulesData.hd.cancelTheContract.jgzzh'   disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
-                                        <bit-input auto-grow label="收款人名称" v-model='modulesData.hd.cancelTheContract.skdw'  disabled></bit-input>
+                                        <bit-input auto-grow label="收款方名称" v-model='modulesData.hd.cancelTheContract.skdw'  disabled></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
-                                        <bit-input auto-grow label="收款人开户行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  disabled></bit-input>
+                                        <bit-input auto-grow label="收款方开户行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  disabled></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
-                                        <bit-input auto-grow label="收款人银行账号" v-model='modulesData.hd.cancelTheContract.skdwyhzh'  disabled></bit-input>
+                                        <bit-input auto-grow label="收款方银行账号" v-model='modulesData.hd.cancelTheContract.skdwyhzh'  disabled></bit-input>
                                     </v-col>
                                 </v-row>
                             </v-card-text>
@@ -110,17 +110,17 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管子账号" v-model='modulesData.hd.cancelTheContract.xnzzh'  disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="子账号余额" v-model='modulesData.hd.cancelTheContract.zzhye' disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select required :noDefault='true' :rules="formRules.NOEmpty" auto-grow label="退款方式" :items="tkfs"   item-text="text" item-value="text" v-model='modulesData.hd.cancelTheContract.spfzjjgtktkfs' :disabled='!canEditInfo'></bit-select></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  :rules="formRules.NOEmpty" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
+                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  :rules="formRules.NOEmpty" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
                                         <bit-input required auto-grow label="退款账户" v-model='modulesData.hd.cancelTheContract.spfzjjgtktkzh' :disabled='!canEditInfo'>
-                                    </bit-input></v-col>
+                                    </bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
-                                        <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款人名称" v-model='modulesData.hd.cancelTheContract.skdw'  :disabled='!canEditInfo'></bit-input>
+                                        <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款方名称" v-model='modulesData.hd.cancelTheContract.skdw'  :disabled='!canEditInfo'></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
-                                        <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款人开户行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  :disabled='!canEditInfo'></bit-input>
+                                        <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款方开户行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  :disabled='!canEditInfo'></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
-                                        <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款人银行账号" v-model='modulesData.hd.cancelTheContract.skdwyhzh'  :disabled='!canEditInfo'></bit-input>
+                                        <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款方银行账号" v-model='modulesData.hd.cancelTheContract.skdwyhzh'  :disabled='!canEditInfo'></bit-input>
                                     </v-col>
                                 </v-row>
                             </v-card-text>
