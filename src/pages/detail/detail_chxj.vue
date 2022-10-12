@@ -1,13 +1,13 @@
 <template>
     <div class='content'>
         <!-- <div class='title'>请提交材料</div> -->
-        <div  v-if='!ishow'>
+        <div  >
         <div class='info-box'>
             <div class='info-box-item info-box-item-first'>
                 <div class='info-title'><span></span>开发企业</div>
                 <div>
-                    <v-row class="pa-0 ma-0">
-						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <v-row v-if="grInfo.dwinfo.dwlb!='开发企业'" class="pa-0 ma-0">
+						<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-autocomplete required  label="开发企业" v-model="zh.kfqy" select :items="dwQuery" :text="zh.text"
 					                 @change='autocompleteChange' item-text="dwqch" item-value="dwxh"  auto-grow></bit-autocomplete>
 						</v-col>
@@ -28,11 +28,36 @@
 									></bit-input>
 						</v-col>
                     </v-row>
+                    <v-row v-else class="pa-0 ma-0">
+						<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+										disabled 
+										auto-grow 
+										label="开发企业证件类别" 
+										v-model="grInfo.dwinfo.dwqch"
+									></bit-input>
+						</v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="开发企业证件类别" 
+										v-model="grInfo.dwinfo.zjlb"
+									></bit-input>
+						</v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="开发企业证件号码" 
+										v-model="grInfo.dwinfo.zjhm"
+									></bit-input>
+						</v-col>
+                    </v-row>
                 </div>
             </div>
             <div class='info-box-item'>
                 <div class='info-title'><span></span>测绘数据上传</div>
-               
                 <div class='info-file'>
                      <div class='input' v-if="fileFirstName==''">
                          <label for='shuju'></label>
@@ -90,81 +115,13 @@
             
         </div>
         <div class='button-box'>
-          
             <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='uploadNew' >
     		测绘新建			
     		</v-btn>
-            
         </div>
         </div>
 
-        <!-- 楼盘表预览 -->
-        <div v-if='ishow' style='height:100%;width:100%' ref="loupanbiaoDiv">
-            <v-container style="text-align: center;padding:0px;">
-                 <v-container ref="topDiv">
-                     <v-card>
-                         <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
-              <!-- {{ZXH}}幢 -->新建楼盘信息
-                          </v-row>
-                          <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
-                          <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-                               <v-col  class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
-                                    楼层
-                              </v-col>
-                               <v-col>
-                                  <v-btn fab @click="moveLeft" x-small color="#77b5e9">
-                                      <v-icon color="#fff">mdi-chevron-left</v-icon>
-                                  </v-btn>
-                                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
-                                      <v-icon color="#fff">mdi-chevron-double-left</v-icon>
-                                  </v-btn>
-                               </v-col>
-                               <v-col  class="pa-3" cols="4">
-                                  一单元
-                                </v-col>
-                               <v-col>
-                                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
-                                      <v-icon color="#fff">mdi-chevron-right</v-icon>
-                                   </v-btn>
-                                   <v-btn fab @click="add" x-small color="#77b5e9" v-if="listData.length > 1">
-                                       <v-icon color="#fff">mdi-chevron-double-right</v-icon>
-                                   </v-btn>
-                                </v-col>
-                          </v-row>
-                          </v-touch>
-                     </v-card>
-                 </v-container>
-                 <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false" :height="carouselHeight" >
-                    <v-carousel-item v-for="(items1,index1) in listData" :key="index1">
-                        <v-container  v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
-                        <v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
-                            <v-col cols="3" style="border: solid 1px #d1d4d6;">
-                            <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.h[0].qsc}}层</v-col><!-- 层号 -->
-                            </v-col>
-                            <v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
-                            <v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
-                                <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                                <v-card class="classCardWu2"  justify="center"  align="center">
-                                    <span class="spanZi">{{items2.fh}}</span>
-                                </v-card>
-                                </div>
-                            </v-col>
-                            </v-col>
-                        </v-row>
-                        </v-container>
-                    </v-carousel-item>
-            </v-carousel>
-            </v-container>
-            <div style='text-align:center'>
-             <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" color="darken-1"  @click='ishow=false' >
-            文件上传
-          </v-btn>
-            <v-btn   class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click='uploadNew'>
-    							测绘新建
-    		</v-btn>
-           
-            </div>
-        </div>
+    
       <v-dialog v-model="dialog" max-width="290">
           <v-list>
               <v-list-item-group color="primary">
@@ -193,87 +150,7 @@
       </v-dialog>
 
 
-      <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
-            <v-card>
-              <v-card-title>房屋信息</v-card-title>
-              <v-divider></v-divider>
-              <v-card-text style="height: 300px;">
-                <v-radio-group  column>
-                
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      登记单元代码：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     测试名称5
-                      </v-col>
-                  </v-row>
-                    <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      坐落：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     测试名称5
-                      </v-col>
-                  </v-row>
-                   <v-row v style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      建筑结构：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     试名称测3
-                      </v-col>
-                  </v-row>
-                   <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      规划用途：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     测试名称4
-                      </v-col>
-                  </v-row>
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      房屋类型：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     测试名称5
-                      </v-col>
-                  </v-row>
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      户型结构：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     测试名称6
-                      </v-col>
-                  </v-row>
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      建筑面积：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     测试名称7
-                      </v-col>
-                  </v-row>
-                   <v-row  style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
-                      <v-col cols="5" class="text-left">
-                      套内建筑面积：
-                      </v-col>
-                      <v-col cols="7" class="text-right">
-                     测试名称8
-                      </v-col>
-                  </v-row>
-                 
-                </v-radio-group>
-              </v-card-text>
-              <v-divider></v-divider>
-              <v-card-actions>
-               
-                <v-btn color="blue darken-1" text @click="dialogFWXX = false">确定</v-btn>
-              </v-card-actions>
-            </v-card>
-          </v-dialog>
+     
     </div>
 </template>
 
@@ -287,51 +164,22 @@ export default {
     name:'detail_chxj',
     data(){
         return{
-            listData:[],
-            carouselModel: 0,
-            zlName:'',
-            animateIn:'',
-            animateOut:'',
-            danyuanIndex:0,
-            danYuanHao:0,
-            carouselHeight:'',
-
-            endPos:{
-                x:null,
-                y:null,
-                timeStemp:null
-          },
-           ifChangeDanyuan:true,
-            ishow:false,
             fileFirstName:'',
             fileSecondName:'',
             fileThirdName:'',
-
             ywbh:'',
-            kfqySHUZHU:[
-                {text:'开发企业1',value:'cc'}
-            ],
-           zh:{
-               kfqy:'',
-               text:''
-           },
-
-           dialog:false,
-           dialogFWXX:false,
-           ywbht:'',
-
-           fileBI:null,
-
-           companyInfo:{
-               zjhm:''
-           },
-
-           autocompleteList:[]
+            zh:{kfqy:'',text:''},
+            dialog:false,
+            fileBI:null,
+            companyInfo:{zjhm:''},
+            autocompleteList:[],
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
         }
     },
     mounted(){
-       
-   
+        if(this.grInfo.dwinfo.dwlb=='开发企业'){
+             this.zh.kfqy = this.grInfo.dwinfo.dwxh
+        }
     },
     methods:{ 
         dwQuery(v) {
@@ -347,14 +195,6 @@ export default {
                 })
            })
         },
-        btnTypeFn(){
-			//动态设置高度
-			let timer = setTimeout(()=>{
-				clearTimeout(timer);
-
-				this.carouselHeight = this.$refs.loupanbiaoDiv.offsetHeight  -  this.$refs.topDiv.offsetHeight-72;
-           },0)
-		},
         //测试一下文件下载
         fileExport(){
             this.$http.get('/file/getExcel?wjxh='+93154).then(res=>{
@@ -469,93 +309,6 @@ export default {
                 this.$message.error("上传格式不正确.014MDX");
             }
         },
-        
-
-        //楼盘表方法
-        add(){
-        if(this.listData.length < 2){//单元数量少于2时，不切换
-            return;
-        }
-        this.carouselModel++;
-
-        this.animateIn = '';
-        this.animateOut = '';
-        if( (this.danyuanIndex + 1) == this.listData.length){
-            this.danyuanIndex = 0;
-        }else{
-            this.danyuanIndex++;
-        }
-        this.danYuanHao = this.listData[this.danyuanIndex].dy;
-
-        this.animateIn = 'animate__animated animate__rotateInDownRight';
-        this.animateOut = 'animate__animated animate__rotateOutDownRight';
-        this.visible = !this.visible;
-        },
-
-        moveLeft(){
-            this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
-        },
-        moveRight(){
-            this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
-        },
-        test() {
-     
-       },
-       start (event) {
-        let tabbarRef = this.$refs.tabbarRef;
-        let touchS = event.targetTouches[0]; //touches数组对象获得屏幕上所有的touch，取第一个touch
-        this.startPos.x = touchS.pageX;//取第一个touch的坐标值  
-        this.startPos.y = touchS.pageY;//取第一个touch的坐标值  
-        this.startPos.time = new Date();//取第一个touch的坐标值  
-        },
-        move (event) {
-            //当屏幕有多个touch或者页面被缩放过，就不执行move操作
-            if(event.targetTouches.length > 1 || event.scale && event.scale !== 1) return;
-        },
-        end (event) {
-            let touchE = event.changedTouches[0];
-            this.endPos.x = touchE.pageX; 
-            this.endPos.y = touchE.pageY;
-            this.endPos.timeStemp = new Date();
-            let direction = this.getDirection(this.startPos.x, this.startPos.y, this.endPos.x, this.endPos.y);
-        },
-        listScroll($event) {               
-            var _this = this                 
-            this.ifChangeDanyuan = false;
-            if ((parseInt($event.target.clientWidth) + parseInt($event.target.scrollLeft)) === parseInt($event.target.scrollWidth)) 
-            {                  
-                this.ifChangeDanyuan = true;
-            }   
-            if (parseInt($event.target.scrollLeft) === 0) 
-            { 
-                this.ifChangeDanyuan = true;
-            }           
-        },
-         reduce(){
-            if(this.listData.length < 2){//单元数量少于2时，不切换
-                return;
-            }
-            
-            if(this.carouselModel == 0){
-                this.carouselModel = this.listData.length - 1;
-            }else{
-                this.carouselModel --;
-            }
-        
-            
-            this.animateIn = '';
-            this.animateOut = '';
-            if( this.danyuanIndex == 0){
-                this.danyuanIndex = this.listData.length - 1;
-            }else{
-                this.danyuanIndex--;
-            }
-            this.danYuanHao = this.listData[this.danyuanIndex].dy;
-
-            this.animateIn = 'animate__animated animate__rotateInDownLeft';
-            this.animateOut = 'animate__animated animate__rotateOutDownLeft';
-            this.visible = !this.visible;
-            },
     },
    
 }
