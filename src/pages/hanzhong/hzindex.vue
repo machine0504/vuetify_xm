@@ -108,7 +108,7 @@ export default {
             let cx = {
                 mx:[{sj:'五月',jgje:151010,bfje:120505},{sj:'六月',jgje:201010,bfje:150505},{sj:'七月',jgje:101010,bfje:50505}]
             }
-		   zhutu.setOption({
+		    zhutu.setOption({
 		        xAxis: {
 					data: cx.mx.map(item => item.sj)
 				},
@@ -139,6 +139,9 @@ export default {
 	            yAxis: {},
   
 		   })
+            window.addEventListener('resize', () => {
+                zhutu.resize()
+            })
         },
     },
 }
