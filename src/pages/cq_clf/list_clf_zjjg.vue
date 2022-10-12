@@ -487,13 +487,16 @@
                     return false
                 }
                 
-                //校验是否在卖方名下
-                let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
-                if(!validate.isPass){
-                    this.$loading.hide()
-                    this.$message.error(validate.mesg)
-                    return false
+                if(this.isChongQing){
+                    //校验是否在卖方名下
+                    let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
+                    if(!validate.isPass){
+                        this.$loading.hide()
+                        this.$message.error(validate.mesg)
+                        return false
+                    }
                 }
+               
 
                 let data =  await this.$api.queryDetailData({ ywbh: item.ywbh })
                 let obj = { ywbh:data.glywbh,

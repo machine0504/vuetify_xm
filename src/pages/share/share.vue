@@ -181,12 +181,7 @@ export default {
 			let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
 			if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
 				this.shareUrl = codeUrl;
-			}else if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-				this.$http.post('/v2/business/create/qr/code',{content:this.shareContent}).then(res=>{
-					this.shareUrl = 'data:image/png;base64,'+ res.code
-				})
-			}
-			else{
+			}else{
 				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
 			}
 			console.log('shareUrl1',this.shareUrl)
