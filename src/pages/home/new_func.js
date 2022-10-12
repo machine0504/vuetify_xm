@@ -40,7 +40,7 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                     m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
                                     true
                                 );
-                            }else if(dwlb.indexOf('住建/房管')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('行政审批局')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('1房地产协会')!=-1||dwlb.indexOf('保证企业')!=-1){
+                            }else if(dwlb.indexOf('住建/房管')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('行政审批局')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('房地产协会')!=-1||dwlb.indexOf('保证企业')!=-1){
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                     
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
