@@ -26,7 +26,9 @@
 					<div class="b" v-if="shareConfig.config3"><bit-tip redBold :tip="shareConfig.config3" center></bit-tip></div>
 				</template>
 			</v-row>
-			<v-row class="ma-0" justify="center"><v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300"></v-img></v-row>
+			<v-row class="ma-0" justify="center">
+				<v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300"></v-img>
+			</v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
 					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')==-1" color="indigo" class="ma-2 white--text" outlined @click="shareFn">

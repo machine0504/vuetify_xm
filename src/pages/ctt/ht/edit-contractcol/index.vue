@@ -29,7 +29,7 @@
 			   color="indigo">
 			返回
 		</v-btn>
-        <HtContent_cqclf  ref="childRules" v-if="collb=='cqclf'&&isyl=='false'" v-model="htnr" :paramData="paramData"/>
+        <HtContent_cqclf  ref="childRules" v-if="collb=='cqclf'&&isyl=='false'" v-model="htnr" :ywbh='ywbh' :wdlb='wdlb' :paramData="paramData"/>
 		<HtContent_cqfwzksms  ref="childRules" v-if="collb=='cqfwzksms'&&isyl=='false'" v-model="htnr" :paramData="paramData"/>
 		<HtContent_lygclf ref="childRules" v-if="collb=='lygclf'&&isyl=='false'" v-model="htnr" />
 		<HtContent_ycclf ref="childRules" v-if="collb=='ycclf'&&isyl=='false'" v-model="htnr" :paramData="paramData" />
@@ -128,7 +128,7 @@
 					if(this.htnr.dkfs.ycsjz=='商业贷款' || this.htnr.dkfs.ycsjz=='公积金贷款' || this.htnr.dkfs.ycsjz=='公积金组合贷款'){
 						//定金金额+首付款金额+贷款金额
 						let alljg=Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)+Number(this.htnr.sfkje.ycsjz=''?0:this.htnr.sfkje.ycsjz)+Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz);
-						if(Number(alljg)>Number(this.htnr.cjjg.ycsjz=''?0:this.htnr.cjjg.ycsjz)){
+						if(Number(alljg) != Number(this.htnr.cjjg.ycsjz=''?0:this.htnr.cjjg.ycsjz)){
 							return false;
 						}else{
 							return true;
@@ -305,6 +305,8 @@
 							this.htnr.fwjfrq.ycsjz=this.htnr.fwjfydsz4.ycsjz
 						}
 					}
+					
+					
 					
 					if(this.htnr.dkfs.ycsjz != ""){
 						if(this.htnr.dkfs.ycsjz=='商业贷款'){

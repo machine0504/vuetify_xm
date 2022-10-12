@@ -89,7 +89,7 @@
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
                 <v-btn v-if="zt==1&&versionType.indexOf('重庆')>=0&&ywxh!=16316&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='80290'))"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
-                <v-btn v-if="zt==1&&ywxh!=80290&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"   @click='wqzhuxiao(item)'    color="primary" >网签解除</v-btn>
+                <v-btn v-if="zt==1&&ywxh!=80290&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"   @click='wqzxts(item)'    color="primary" >网签解除</v-btn>
                 
 				</v-card-actions>
             </v-card>
@@ -502,6 +502,12 @@
                 })
             },
             async wqbiangeng(item){
+                //校验是否发起了变更
+                let bgyw = await this.$http.get('/validate/validate/can/delete?type=change&removeYwbh='+item.ywbh)
+                if(bgyw&&!bgyw.isPass){
+                    this.$message.error(`该买卖业务已发起了变更业务`)
+                    return false
+                }
                 //查询是否有抵押业务
                 let res =  await this.$http.post('/query/have/mortgage',[item.ywbh])
                 //查询房屋是否查封是否抵押
@@ -564,6 +570,12 @@
                 let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+item.ywbh)
                 if(zxjy&&!zxjy.isPass){
                     this.$message.error(`存在在办或办结的注销业务:${zxjy.mesg}`)
+                    return false
+                }
+                //校验是否发起了变更
+                let bgyw = await this.$http.get('/validate/validate/can/delete?type=cancellation&removeYwbh='+item.ywbh)
+                if(bgyw&&!bgyw.isPass){
+                    this.$message.error(`该买卖业务已发起了变更业务:${bgyw.mesg}`)
                     return false
                 }
                 //第一个校验是否有抵押业务
@@ -653,6 +665,16 @@
                     this.$message.error('该业务无法申请注销,原因为:'+res[1].tips+'或已经生成抵押业务')
                 }
             },
+            wqzxts(item){
+                let obj = item
+                this.$confirm(`温馨提示：如您已选择资金监管，买卖合同解除的同时将一并解除资金监管!`,[
+                    {text:'取消',onPress:async ()=>{}},
+                    {text:'确定',onPress:async ()=>{
+                        this.wqzhuxiao(obj)
+                    }},
+                ])
+                
+            },
             //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以
             zjjgzhuxiao(zjjgywbh){
                 //使用资金监管业务编号生成资金监管业务注销
@@ -722,8 +744,6 @@
                 }else{
                     str='买卖合同'
                 }
-                console.log(item)
-                console.log(str)
                 this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh }).then(async res => {
                     let processHtData = res;
                     if(processHtData.length>0){

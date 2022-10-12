@@ -110,6 +110,7 @@ let htnr_yaclf= {
 let htnr_cqclf= {
 		mffwqdfs:{ycsjmc:'卖方房屋取得方式',ycsjz:''},
 		fwqtqdfs:{ycsjmc:'房屋其他取得方式',ycsjz:''},
+		tdsyqqdfs:{ycsjmc:'土地使用权取得方式',ycsjz:''},
         cjfs:{ycsjmc:'成交方式',ycsjz:'自行成交'},
 		szfwfe:{ycsjmc:'所占房屋份额',ycsjz:''},
 		szfwfeqt:{ycsjmc:'所占房屋份额其他',ycsjz:''},

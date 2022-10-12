@@ -151,7 +151,7 @@ export default {
 			return this.$refs.form_dyqk.validate();
 		},
 		canEdit() {
-			if(this.ywdy.hdmc=='申请'&&this.ywdy.hdwzh=='首活动'){
+			if(this.ywdy.hddy.hdmc=='申请'&&this.ywdy.hddy.hdwzh=='首活动'){
 				return true;
 			}else{
 				return false;
