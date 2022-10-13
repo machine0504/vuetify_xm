@@ -432,7 +432,34 @@ export const htjgJYbn = (htjg,cjjg) => {
 			return htjg <= cjjg || `该金额${htjg}不能超过成交价格${cjjg}`
 		},
 	]
-	
+}
+
+//合同定金价格校验
+export const htdjjgJYbn = (cjjg,alljg) => {
+	cjjg = cjjg?parseFloat(cjjg):0;
+	alljg = alljg?parseFloat(alljg):0;
+	return [
+		v => {
+			return alljg < cjjg || `定金、首付款、贷款金额之和${alljg}必须等于成交价格${cjjg}`
+		},
+		v => {
+			return alljg > cjjg || `定金、首付款、贷款金额之和${alljg}必须等于成交价格${cjjg}`
+		},
+	]
+}
+
+//合同公积金价格校验
+export const htgjjjgJYbn = (dkje,alljg) => {
+	dkje = dkje?parseFloat(dkje):0;
+	alljg = alljg?parseFloat(alljg):0;
+	return [
+		v => {
+			return alljg < dkje || `公积金和商业贷款金额之和${alljg}必须等于贷款金额${dkje}`
+		},
+		v => {
+			return alljg > dkje || `公积金和商业贷款金额之和${alljg}必须等于贷款金额${dkje}`
+		},
+	]
 }
 
 //不动产单元号校验
@@ -483,7 +510,9 @@ export const formRules = {
 	zdxjJYbn,
 	qtjgJYbn,
 	bdcdyhRules,
-	htjgJYbn
+	htjgJYbn,
+	htdjjgJYbn,
+	htgjjjgJYbn
 }
 
 export default {
@@ -528,5 +557,7 @@ export default {
 	zdxjJYbn,
 	qtjgJYbn,
 	bdcdyhRules,
-	htjgJYbn
+	htjgJYbn,
+	htdjjgJYbn,
+	htgjjjgJYbn
 }
