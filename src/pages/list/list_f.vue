@@ -109,7 +109,7 @@ import notice from '@/components/notice/notice.vue';
 import lpb from '@/components/modules/lpb.vue';
 import { nameExit } from '@/pages/apply/name';
 export default {
-	name: 'view_lpb',
+	name: 'list_f',
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
 	components: {notice,lpb},
 	data() {

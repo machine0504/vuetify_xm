@@ -91,7 +91,7 @@
 								 <span class="lc"  @click="cClickFn(item)">{{item.qsc}}</span>
 							 </td>
 							 <template v-for="(h,index) in item.h">
-								 <td v-if="h" style="min-width: 150px;" :key="'h_'+index" colspan="1" :rowspan="rowspanFn(h)">
+								 <td v-if="h" style="min-width: 155px;" :key="'h_'+index" colspan="1" :rowspan="rowspanFn(h)">
 									 <span class="fh-span" :class="{'syq':h.syq=='true','wql':h.syq!='true','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
 										 <span class="dyq" v-if="h.dyq=='false'"></span>
 										 <span class="yyq" v-if="h.yyq=='false'"></span>
@@ -205,6 +205,9 @@
 												<v-card outlined class="mt-2 mb-3" :key="'ysxx_'+index">
 													<v-card-text class="pa-1 pb-3 pt-0">
 														<v-row class="pa-0 ma-0">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="拟售单价" v-model="jgbaxx.mpbajj" suffix="元/㎡"></bit-input>
+															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="毛坯备案价" v-model="jgbaxx.mpbajj" suffix="元"></bit-input>
 															</v-col>
@@ -442,6 +445,18 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		allzdProp:{
+			type: Array,
+			default: () => {
+				return [];
+			}
+		},
+		showZDArrProp:{
+			type: Array,
+			default: () => {
+				return [];
+			}
+		}
 	},
 	async mounted(){
 		//20220616 北海需求 资金监管协议备案 只能整幢选择
@@ -539,6 +554,10 @@ export default {
 				{ text: '交存时间', align: 'center',class: 'bit-table-header font', value: 'jcsj' },
 			],
 		};
+	},
+	created() {
+		this.allzd = [...this.allzdProp,...this.allzd];
+		this.showZDArr = [...this.showZDArrProp,...this.showZDArr];
 	},
 	methods: {
 		//计算合并的单元格

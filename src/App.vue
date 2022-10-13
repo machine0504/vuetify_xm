@@ -227,10 +227,11 @@
 
     <v-app v-if='isHanZhong' id="inspire">
       <template v-if="appShow">
-        <v-system-bar v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#328CD1' app>
+        <v-system-bar  v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#328CD1' app>
+          <v-icon class='icon-bar' @click="hzdrawer=!hzdrawer" color='#ffffff' size='22'>mdi-menu</v-icon>
           <hzheader></hzheader>
         </v-system-bar>
-        <v-navigation-drawer style='background:#328CD1;overflow:hidden;height:100%' v-if="$store.state.tabload.tabload.show" app>
+        <v-navigation-drawer v-model="hzdrawer" style='background:#328CD1;overflow:hidden;height:100%;z-index:1000' v-if="$store.state.tabload.tabload.show" app>
           <leftlist></leftlist>
         </v-navigation-drawer>
 
@@ -364,14 +365,15 @@ export default {
       changeCityToPath: null,
 
       isShowSuxiaodeng: false,
-
+      
       searchCityText: '',
       searchCiytList: [
         // {dickey:'北海',dicvalue:'450500'}, {dickey:'铜陵',dicvalue:'340700'}, {dickey:'连云港',dicvalue:'320700'}, {dickey:'宝鸡',dicvalue:'610300'},
         // {dickey:'盐城',dicvalue:'320900'}, {dickey:'马鞍山',dicvalue:'340500'}, {dickey:'邢台',dicvalue:'130500'},{dickey:'重庆',dicvalue:'500100'},
         // {dickey:'延安',dicvalue:'610600'},
       ],
-      allCityList: []
+      allCityList: [],
+      hzdrawer:true
     };
   },
   provide() {
@@ -1429,5 +1431,12 @@ export default {
 //汉中
 .hz-app-header{
   z-index: 999 !important;
+}
+.icon-bar{
+   @media screen and (min-width: 1264px){
+        display: none !important;
+        margin-left: 15px;
+        cursor: pointer;
+    }
 }
 </style>
