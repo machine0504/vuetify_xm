@@ -1,7 +1,7 @@
 <template>
   <v-container>
-    <v-btn @click="faceRecognition('https://www.baidu.com/')">开始识别baidu</v-btn>
-    <v-btn @click="faceRecognition('http://yancheng.bit-service.com:8082/ii-ui/sys/login/login')">开始识别接口</v-btn>
+    <v-btn @click="faceRecognition('http://www.baidu.com/')">开始识别httpbaidu</v-btn>
+    <v-btn @click="faceRecognition('https://yancheng.bit-service.com:30004/ii/#/login')">开始识别https</v-btn>
   </v-container>
 </template>
 <script>
