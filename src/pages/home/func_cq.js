@@ -18,7 +18,7 @@ var fdcxh_arr = []
 var qt_qrr = []
 //添加菜单+路由 
 /*开发企业，银行，法院，有房家庭*/
-function menuRouter(res, dwlb, typeArray, shzt) {
+function menuRouter(res, dwlb, typeArray, shzt,ywmcxh) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
@@ -69,13 +69,25 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                             }
                             else {
                                 if (dwlb == '银行') {
-                                    Vue.prototype.$confirm('请等待法定代表人或单位负责人审核通过.014MDX', [
-                                        { text: '知道啦' }
-                                    ])
+                                    if(ywmcxh&&ywmcxh==7648){
+                                        Vue.prototype.$confirm('请等待法定代表人或单位负责人审核通过.014MDX', [
+                                            { text: '知道啦' }
+                                        ])
+                                    }else{
+                                        Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                            { text: '知道啦' }
+                                        ])
+                                    }
                                 } else {
-                                    Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                        { text: '知道啦' }
-                                    ])
+                                    if(ywmcxh&&ywmcxh==7648){
+                                        Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                            { text: '知道啦' }
+                                        ])
+                                    }else{
+                                        Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                            { text: '知道啦' }
+                                        ])
+                                    }
                                 }
                             }
                         },
@@ -105,9 +117,15 @@ function menuRouter(res, dwlb, typeArray, shzt) {
                                 );
                             }
                             else {
-                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                    { text: '知道啦' }
-                                ])
+                                if(ywmcxh&&ywmcxh==7648){
+                                    Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                        { text: '知道啦' }
+                                    ])
+                                }else{
+                                    Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                        { text: '知道啦' }
+                                    ])
+                                }
                             }
                         },
                         show: true,
@@ -144,7 +162,7 @@ function menuRouter(res, dwlb, typeArray, shzt) {
     return typeArray
 }
 //体验师
-function menuRouter1(res, grlb, typeArray, shzt) {
+function menuRouter1(res, grlb, typeArray, shzt,ywmcxh) {
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
@@ -155,9 +173,15 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                { text: '知道啦' }
-                            ])
+                            if(ywmcxh&&ywmcxh==7648){
+                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }else{
+                                Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         }
                     },
                     show: true,
@@ -179,9 +203,15 @@ function menuRouter1(res, grlb, typeArray, shzt) {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                { text: '知道啦' }
-                            ])
+                            if(ywmcxh&&ywmcxh==7648){
+                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }else{
+                                Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         }
                     },
                     show: true,
@@ -200,7 +230,7 @@ function menuRouter1(res, grlb, typeArray, shzt) {
     return typeArray
 }
 //其它
-function menuRouter2(res, typeArray, shzt,dwlb) {
+function menuRouter2(res, typeArray, shzt,dwlb,ywmcxh) {
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             if (sunItem.xtmc === '一体化'&&sunItem.hdmc=='申请') {
@@ -216,9 +246,15 @@ function menuRouter2(res, typeArray, shzt,dwlb) {
                             );
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                { text: '知道啦' }
-                            ])
+                            if(ywmcxh&&ywmcxh==7648){
+                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }else{
+                                Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         }
                     },
                     show: true,
@@ -235,9 +271,15 @@ function menuRouter2(res, typeArray, shzt,dwlb) {
                             );
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                { text: '知道啦' }
-                            ])
+                            if(ywmcxh&&ywmcxh==7648){
+                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }else{
+                                Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         }
                     },
                     show: true,
@@ -251,7 +293,7 @@ function menuRouter2(res, typeArray, shzt,dwlb) {
 }
 //添加菜单+路由 
 /*住建-资规*/
-function menuRouter3(res, typeArray, shzt) {
+function menuRouter3(res, typeArray, shzt,ywmcxh) {
     let grInfo = JSON.parse(localStorage.getItem('_userinfo'));
     res.forEach((item, i) => {
             for (let sunItem of item.children) {
@@ -275,9 +317,15 @@ function menuRouter3(res, typeArray, shzt) {
                             );
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                { text: '知道啦' }
-                            ])
+                            if(ywmcxh&&ywmcxh==7648){
+                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }else{
+                                Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         }
                     },
                     show: true,
@@ -311,7 +359,7 @@ function staffEdit(data){
 }
 //添加菜单+路由 
 /*消费者*/
-function userRouter(res, grlb, typeArray, shzt) {
+function userRouter(res, grlb, typeArray, shzt,ywmcxh) {
     console.log(res);
     res.forEach( (item, i) => {
         //消费者
@@ -401,9 +449,15 @@ function userRouter(res, grlb, typeArray, shzt) {
                             } 
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                { text: '知道啦' }
-                            ])
+                            if(ywmcxh&&ywmcxh==7648){
+                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }else{
+                                Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         }
                     },
                     show: true,
@@ -425,9 +479,15 @@ function userRouter(res, grlb, typeArray, shzt) {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                         }
                         else {
-                            Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                { text: '知道啦' }
-                            ])
+                            if(ywmcxh&&ywmcxh==7648){
+                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                    { text: '知道啦' }
+                                ])
+                            }else{
+                                Vue.prototype.$confirm('请等待工作人员审核,联系电话:023-88395660', [
+                                    { text: '知道啦' }
+                                ])
+                            }
                         }
                     },
                     show: true,

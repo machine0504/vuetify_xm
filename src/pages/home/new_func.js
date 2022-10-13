@@ -40,7 +40,7 @@ function menuAddClickFn(menu,shzt,dwlb) {
                                     m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
                                     true
                                 );
-                            }else if(dwlb.indexOf('住建/房管')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('行政审批局')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('1房地产协会')!=-1||dwlb.indexOf('保证企业')!=-1){
+                            }else if(dwlb.indexOf('住建/房管')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('行政审批局')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('房地产协会')!=-1||dwlb.indexOf('保证企业')!=-1){
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                     
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
@@ -383,7 +383,7 @@ function customMenuAddGroup(menu){
     if(allArr.length>0){
         allArr.forEach((v,i)=>{
             if(v.fzmc=='商品房业务办理'){
-                if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') == -1 && window.baseConfig.versionType.indexOf('汉中') == -1 && window.baseConfig.versionType.indexOf('邢台') == -1 && window.baseConfig.versionType.indexOf('济源') == -1 &&window.baseConfig.versionType.indexOf('北海') == -1){
+                if(window.baseConfig.versionType.indexOf('马鞍山') == -1 && window.baseConfig.versionType.indexOf('重庆') == -1 && window.baseConfig.versionType.indexOf('汉中') == -1 && window.baseConfig.versionType.indexOf('邢台') == -1 && window.baseConfig.versionType.indexOf('济源') == -1 &&window.baseConfig.versionType.indexOf('北海') == -1 &&window.baseConfig.versionType.indexOf('息县') == -1){
                     if(window.baseConfig.versionType.indexOf('盐城') != -1){
                         if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='资规局'){
                             menu[i].children.push(jfjfz_qk)

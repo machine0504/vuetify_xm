@@ -119,14 +119,11 @@
                 </v-card-text>
                 <v-card-actions :class="{'justify-space-around':isPC}" class="d-flex huanhang ">
                     <v-btn @click='xiangqing(item)' v-if='zt==0'  style='margin-top:10px;margin-left:10px'  color="primary" >详情</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"  style='margin-top:10px'    @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
-                    <!-- <v-btn v-if="grInfo.dwinfo.dwlb=='经纪企业'&&zt==0"    :disabled="item.hdmc=='申请'" @click="biangeng(item)"      color="primary" >我要变更</v-btn> -->
-                    
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'    @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'  @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
+                    <v-btn   style='margin-top:10px'    @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
+                    <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'  @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
                     <v-btn v-if="zt==0"    :disabled="item.hdmc!='发起结算'"  style='margin-top:10px'  @click="biangeng(item)"      color="primary" >监管变更</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"   style='margin-top:10px'   @click="liushui(item)"    color="primary" >银行流水</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  :disabled="item.hdmc!='发起结算'" style='margin-top:10px'   @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
+                    <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  :disabled="item.hdmc!='发起结算'" style='margin-top:10px'   @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
                     
                     <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'  style='margin-top:10px'    color="primary" >详情</v-btn>
                     <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'  style='margin-top:10px'      color="primary" >合同预览</v-btn>
@@ -138,7 +135,7 @@
 				</v-card-actions>
             </v-card>
         </div>
-	    <v-bottom-navigation  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
+	    <v-bottom-navigation v-if="isChongQing" v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
 				<v-btn>
 					<span>资金监管</span>
 					<v-icon>mdi-home-lock</v-icon>
@@ -490,13 +487,16 @@
                     return false
                 }
                 
-                //校验是否在卖方名下
-                let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
-                if(!validate.isPass){
-                    this.$loading.hide()
-                    this.$message.error(validate.mesg)
-                    return false
+                if(this.isChongQing){
+                    //校验是否在卖方名下
+                    let validate = await this.$bit.cqvalidateHouse(5,'',item.ywbh)
+                    if(!validate.isPass){
+                        this.$loading.hide()
+                        this.$message.error(validate.mesg)
+                        return false
+                    }
                 }
+               
 
                 let data =  await this.$api.queryDetailData({ ywbh: item.ywbh })
                 let obj = { ywbh:data.glywbh,

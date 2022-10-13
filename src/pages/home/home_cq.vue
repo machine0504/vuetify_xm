@@ -134,6 +134,7 @@ export default {
       typeArray: [],
       //当前单位审核状态
       shzt: '',
+      ywmcxh:0,
       //根据roleid 判断用户角色
       roles: null,
       grInfo: null,
@@ -236,6 +237,7 @@ export default {
     async rolesData(e) {
       await this.$http.get('/v1/user/getDqdwlbByGrxh').then((res) => {
         this.shzt = res[0].zt
+        this.ywmcxh=res[0].ywmcxh
       })
       if (e.dwinfo !== undefined) {
         await this.$http.post('/qx/tree/getGrantMenus', {
@@ -248,7 +250,7 @@ export default {
             e.dwinfo.dwlb === '行政审批局' ||
             e.dwinfo.dwlb === '资规局'
           ) {
-            this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
+            this.typeArray = menuRouter3(res, this.typeArray, this.shzt,this.ywmcxh)
             let ywxharr = []
             this.typeArray.forEach(item=>{
               ywxharr.push(item.ywxh+"")
@@ -271,7 +273,8 @@ export default {
               res,
               e.dwinfo.dwlb,
               this.typeArray,
-              this.shzt
+              this.shzt,
+              this.ywmcxh
             )
           } else if (e.dwinfo.dwlb === '经纪企业') {
             //经纪企业
@@ -279,7 +282,8 @@ export default {
               res,
               e.grlb,
               this.typeArray,
-              this.shzt
+              this.shzt,
+              this.ywmcxh
             )
           } else if (e.dwinfo.dwlb === '体验师') {
             //体验师
@@ -287,13 +291,14 @@ export default {
               res,
               e.dwinfo.dwlb,
               this.typeArray,
-              this.shzt
+              this.shzt,
+              this.ywmcxh
             )
           } else if (e.dwinfo.dwlb === '房地产协会') {
-            this.typeArray = menuRouter3(res, this.typeArray, this.shzt)
+            this.typeArray = menuRouter3(res, this.typeArray, this.shzt,this.ywmcxh)
           } else {
             //其它
-            this.typeArray = menuRouter2(res, this.typeArray, this.shzt,e.dwinfo.dwlb)
+            this.typeArray = menuRouter2(res, this.typeArray, this.shzt,e.dwinfo.dwlb,this.ywmcxh)
           }
           this.encapsulation(e)
         })
