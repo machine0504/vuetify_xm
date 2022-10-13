@@ -1,6 +1,6 @@
 <template>
     <div class='hz-header'>
-        <div @click='goIndex' class='hz-tubiao'>
+        <div @click='goIndex' class='hz-tubiao title-display'>
             <img class='hz-tbtb' src='../../assets/cq/new_login/hzzjjg.svg'>
             <span>汉中市预售资金监管</span>
         </div>
@@ -85,4 +85,10 @@ export default {
         margin-left: 10px;
     }
 }
+.title-display{
+    @media screen and (max-width: 1264px){
+        display: none !important;
+    }
+}
+
 </style>
