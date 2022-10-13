@@ -445,6 +445,18 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		allzdProp:{
+			type: Array,
+			default: () => {
+				return [];
+			}
+		},
+		showZDArrProp:{
+			type: Array,
+			default: () => {
+				return [];
+			}
+		}
 	},
 	async mounted(){
 		//20220616 北海需求 资金监管协议备案 只能整幢选择
@@ -478,7 +490,7 @@ export default {
 			rowStyleOption:{
 			  hoverHighlight: false,
 			},
-			allzd:[{ zdmc: '规划用途', zd: 'ghyt' },{ zdmc: '套内面积', zd: 'tnjzmj',dw:'㎡' },{ zdmc: '建筑面积', zd: 'jzmj',dw:'㎡' },{ zdmc: '拟售单价', zd: 'nsdj',dw:'元/㎡' }],
+			allzd:[{ zdmc: '规划用途', zd: 'ghyt' },{ zdmc: '套内面积', zd: 'tnjzmj',dw:'㎡' },{ zdmc: '建筑面积', zd: 'jzmj',dw:'㎡' }],
 			showZD:[],
 			showZDArr:['ghyt'],
 			lpbHeaders:[],
@@ -542,6 +554,10 @@ export default {
 				{ text: '交存时间', align: 'center',class: 'bit-table-header font', value: 'jcsj' },
 			],
 		};
+	},
+	created() {
+		this.allzd = [...this.allzdProp,...this.allzd];
+		this.showZDArr = [...this.showZDArrProp,...this.showZDArr];
 	},
 	methods: {
 		//计算合并的单元格

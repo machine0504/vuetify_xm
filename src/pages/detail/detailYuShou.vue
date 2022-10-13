@@ -734,7 +734,7 @@
 						  <v-card outlined style="margin-top: 10px;">
 						  	<v-card-text class="pa-1 pb-3 pt-1">
 						  		<v-row class="pa-0 ma-0">
-						  			<lpb :multipleChoice="false" :zl="item.zl" :data="$bit.housesGroupFn(item.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>
+						  			<lpb :multipleChoice="false" :zl="item.zl" :data="$bit.housesGroupFn(item.hlist)" :hddy="ywdy.hddy" ref="lpb" :allzdProp="[{ zdmc: '拟售单价', zd: 'nsdj',dw:'元' }]" :showZDArrProp="['nsdj']"></lpb>
 						  		</v-row>
 						  	</v-card-text>
 						  </v-card>
