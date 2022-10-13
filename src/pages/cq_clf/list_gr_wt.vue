@@ -395,6 +395,7 @@
                     this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${fwmm.mesg}`)
                     return false
                 }
+				console.log('2222')
 				//重庆添加额外校验
 				let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
 				if(!validate.isPass){
