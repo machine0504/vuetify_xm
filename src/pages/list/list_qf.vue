@@ -117,7 +117,7 @@
 <script>
 import { nameExit } from '@/pages/apply/name';
 export default {
-  name: 'list_xf',
+  name: 'list_qf',
   components: {},
   data() {
     return {

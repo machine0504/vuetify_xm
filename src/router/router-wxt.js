@@ -317,6 +317,13 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/list_xf_lpb',
+		name: 'list_xf_lpb',
+		component: () => import('@/pages/list/list_xf_lpb'),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/list_ysxk',
 		name: 'list_ysxk',
 		component: () => import('@/pages/list/list_ysxk'),
