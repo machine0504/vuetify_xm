@@ -223,7 +223,7 @@
 			
 			<!-- 水电气 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="(ywdy.hddy.llywmc.indexOf('存量房')!=-1||(ywdy.hddy.llywmc.indexOf('现房')!=-1&&versionType.indexOf('铜陵')!=-1))&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+				<template v-if="$bitconfig.showEMS(ywdy.hddy)">
 					<template>
 						<v-tab :href="`#tab_gh_0`">
 							<span>水电气</span>
@@ -326,6 +326,7 @@ export default {
 			isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
 
 			qianzi:{},
+			dyzlData:{},
 		};
 	},
 	async activated() {
@@ -380,8 +381,14 @@ export default {
 						this.$bit.kaiqiDianZi(this.ywbh,this.ywdy);
 					}
 					if(this.isXingTai){
-						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh},{ bitload: false })
+						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh},{ bitload: false });
 					}
+					//20221014 根据ywbh获取抵押信息 抵押直连
+					if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'){
+						this.dyzlData = await this.$http.post('/jgdzqz/dyzlQz', {ywbh: this.ywbh},{ bitload: false });
+						console.log(this.dyzlData)
+					}
+					
 					await this.$loading.show();
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
@@ -518,6 +525,7 @@ export default {
 				}
 			}
 		},
+		
 		//根据ywbh获取合同
 		async getHtFn(callback) {
 			this.htwh = [];
@@ -2170,6 +2178,18 @@ export default {
 					}
 				}
 			}
+			
+			
+			//20221014 抵押直连
+			//dyzlFlag 是否直连 0 1
+			//dyzlAndDyqrQzwc 抵押权人是否签字完成 0 1
+			//dyzlAndDyrQzwc 抵押人是否签字完成 0 1
+			
+			if(this.dyzlData&&this.dyzlData.dyzlFlag&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if()
+			}
+			
+			
 			
 			this.isLoad = false;
 			//动态设置高度
