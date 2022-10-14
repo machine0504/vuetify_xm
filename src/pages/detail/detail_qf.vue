@@ -2186,7 +2186,7 @@ export default {
 			//dyzlAndDyrQzwc 抵押人是否签字完成 0 1
 			
 			if(this.dyzlData&&this.dyzlData.dyzlFlag&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
-				if()
+				
 			}
 			
 			
