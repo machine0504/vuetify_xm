@@ -734,7 +734,7 @@
 						  <v-card outlined style="margin-top: 10px;">
 						  	<v-card-text class="pa-1 pb-3 pt-1">
 						  		<v-row class="pa-0 ma-0">
-						  			<lpb :multipleChoice="false" :zl="item.zl" :data="$bit.housesGroupFn(item.hlist)" :hddy="ywdy.hddy" ref="lpb" :allzdProp="[{ zdmc: '拟售单价', zd: 'nsdj',dw:'元' }]" :showZDArrProp="['nsdj']"></lpb>
+						  			<lpb :multipleChoice="false" :zl="item.zl" :data="$bit.housesGroupFn(item.hlist)" :hddy="ywdy.hddy" ref="lpb" :allzdProp="allzdProp" :showZDArrProp="showZDArrProp"></lpb>
 						  		</v-row>
 						  	</v-card-text>
 						  </v-card>
@@ -1170,6 +1170,9 @@ export default {
       itemsFWXX: {
         ywxl: "",
       },
+	  //楼盘表传值
+	  allzdProp:[{}],
+	  showZDArrProp:[],
       allurl: '',
       fileFirstName: '',
       dialog_xiazai: false,
@@ -1455,7 +1458,16 @@ export default {
         "qljsrq": null,
       };
       this.in_Param();
-
+	  
+	  //判断楼盘表拟售单价显示
+	  if(this.versionType.indexOf('邢台')!=-1){
+		  this.allzdProp = ''
+		  this.showZDArrProp = []
+	  }else{
+		  this.allzdProp = [{ zdmc: '拟售单价', zd: 'nsdj',dw:'元/㎡' }]
+		  this.showZDArrProp = ['nsdj']
+	  }
+	  
       //必须得登录
       if (!this.$bit.storage.getItem('isToken')) {
         this.$confirm('你还没有登录,请先登录。', [{ text: '知道了' }])
@@ -1762,24 +1774,15 @@ export default {
 			  this.ywData.jd_gr.push(aa[j])
 			}
 			
-			
 			this.ywData.jd_f = this.jsxmData;
-			
 			let zlist = this.zhlist
-			
-			
 			for (let i = 0; zlist.length > i; i++) {
 			  console.log("楼房信息=====", this.ywData);
 			  let hlist = [];
 			  // zlist[i].xqyh = zlist[i].xq
 			  for (let j = 0; zlist[i].hlist.length > j; j++) {
-			    for (let k = 0; zlist[i].hlist[j].c.length > k; k++) {
-			      for (let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++) {
-			        hlist.push(zlist[i].hlist[j].c[k].h[l])
-			      }
-			    }
+			      hlist.push(zlist[i].hlist[j])
 			  }
-			
 			  zlist[i].hlist = hlist
 			}
 			this.ywData.jd_f.zhlist = this.zhlist
@@ -1809,10 +1812,6 @@ export default {
 			    await this.query_detail(res)
 			  }
 			}).catch(async err => {
-			  for (let i = 0; this.ywData.jd_f.zhlist.length > i; i++) {
-			    var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
-			    this.ywData.jd_f.zhlist[i].hlist = a
-			  }
 			  await this.$loading.hide();
 			});
 			//this.baocunInfo(callback,1) 
@@ -1899,25 +1898,15 @@ export default {
       for (var j = 0; j < aa.length; j++) {
         this.ywData.jd_gr.push(aa[j])
       }
-
-
       this.ywData.jd_f = this.jsxmData;
-
       let zlist = this.zhlist
-
-
       for (let i = 0; zlist.length > i; i++) {
         console.log("楼房信息=====", this.ywData);
         let hlist = [];
         // zlist[i].xqyh = zlist[i].xq
         for (let j = 0; zlist[i].hlist.length > j; j++) {
-          for (let k = 0; zlist[i].hlist[j].c.length > k; k++) {
-            for (let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++) {
-              hlist.push(zlist[i].hlist[j].c[k].h[l])
-            }
-          }
+             hlist.push(zlist[i].hlist[j])  
         }
-
         zlist[i].hlist = hlist
       }
       this.ywData.jd_f.zhlist = this.zhlist
@@ -1945,10 +1934,6 @@ export default {
           this.tiTiaoData();
         }
       }).catch(async err => {
-        for (let i = 0; this.ywData.jd_f.zhlist.length > i; i++) {
-          var a = this.$bit.housesGroupFn(this.ywData.jd_f.zhlist[i].hlist).dy;
-          this.ywData.jd_f.zhlist[i].hlist = a
-        }
         await this.$loading.hide();
       });
     },

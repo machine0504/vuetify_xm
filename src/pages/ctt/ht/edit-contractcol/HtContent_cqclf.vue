@@ -138,7 +138,7 @@
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="clfthis&&(clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0||isdk)">
-										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htjgRules(htnr.dj.ycsjz)" @change="dyChange"></bit-input>
+										<bit-input  required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htdjjgRules(htnr.dj.ycsjz) "  @change="dyChange"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-else>
 										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htjgRules(htnr.dj.ycsjz)" @change="dyChange"></bit-input>
@@ -270,7 +270,7 @@
 									</v-col> -->
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input @input="watchsfk" required uppercase auto-grow label="首付款金额" v-model="htnr.sfkje.ycsjz" suffix="元" hint="" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" 
-											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.sfkje.ycsjz) : formRules.ok"></bit-input>
+											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htdjjgRules(htnr.sfkje.ycsjz) : formRules.ok"></bit-input>
 									</v-col>
 									
 									<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -306,17 +306,17 @@
 									 
 									<!-- 20220921贷款 -->
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  
-											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htjgRules(htnr.dkje.ycsjz)  : formRules.ok"></bit-input>
+										<bit-input @input="watchdkje" required uppercase auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  
+											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htdjjgRules(htnr.dkje.ycsjz)  : formRules.ok"></bit-input>
 									</v-col>
 									
 									
 									<!-- 20220816新增 -->
 									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="贷款中公积金贷款金额" v-model="htnr.gjjdkje.ycsjz" :rules="htjgRules(htnr.gjjdkje.ycsjz)" suffix="元" ></bit-input>
+										<bit-input required uppercase auto-grow label="贷款中公积金贷款金额" v-model="htnr.gjjdkje.ycsjz" :rules="htggjjgRules(htnr.gjjdkje.ycsjz)" suffix="元" ></bit-input>
 									</v-col>
 									<v-col  v-if="htnr.dkfs.ycsjz=='公积金组合贷款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required uppercase auto-grow label="贷款中商业贷款金额" v-model="htnr.sydkje.ycsjz" :rules="htjgRules(htnr.sydkje.ycsjz)" suffix="元" ></bit-input>
+										<bit-input required uppercase auto-grow label="贷款中商业贷款金额" v-model="htnr.sydkje.ycsjz" :rules="htggjjgRules(htnr.sydkje.ycsjz)" suffix="元" ></bit-input>
 									</v-col>
 									
 									<!-- <v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1031,6 +1031,35 @@
 			validate() {
 				return this.$refs.form_cqclf.validate();
 			},
+			
+			htdjjgRules(htjg){
+				if(this.htnr.cjjg.ycsjz !=""){
+					let alljg=Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)+Number(this.htnr.sfkje.ycsjz=''?0:this.htnr.sfkje.ycsjz)+Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz);
+					if(Number(alljg) != Number(this.htnr.cjjg.ycsjz=''?0:this.htnr.cjjg.ycsjz)){
+						return [...this.formRules.moneyRules, ...this.formRules.htjgJYbn(htjg,this.htnr.cjjg.ycsjz),
+						...this.formRules.htdjjgJYbn(this.htnr.cjjg.ycsjz,alljg)];
+					}else{
+						return [...this.formRules.moneyRules];
+					}
+				}else{
+					return [...this.formRules.moneyRules];
+				}
+			},
+			//组合贷款金额校验
+			htggjjgRules(htjg){
+				if(this.htnr.dkje.ycsjz !=""){
+					let gjjjg=Number(this.htnr.gjjdkje.ycsjz=''?0:this.htnr.gjjdkje.ycsjz)+Number(this.htnr.sydkje.ycsjz=''?0:this.htnr.sydkje.ycsjz);
+					if(Number(gjjjg) != Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz)){
+						return [...this.formRules.moneyRules, ...this.formRules.htjgJYbn(htjg,this.htnr.cjjg.ycsjz),
+						...this.formRules.htgjjjgJYbn(this.htnr.dkje.ycsjz,gjjjg)];
+					}else{
+						return [...this.formRules.moneyRules];
+					}
+				}else{
+					return [...this.formRules.moneyRules];
+				}
+			},
+			
 			htjgRules(htjg){
 				if(this.htnr.cjjg.ycsjz !=""){
 					return [...this.formRules.moneyRules, ...this.formRules.htjgJYbn(htjg,this.htnr.cjjg.ycsjz)];

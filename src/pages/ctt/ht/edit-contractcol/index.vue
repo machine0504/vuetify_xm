@@ -305,8 +305,10 @@
 							this.htnr.fwjfrq.ycsjz=this.htnr.fwjfydsz4.ycsjz
 						}
 					}
-					
-					
+					//房屋所占份额为空 不显示/
+					if(this.htnr.szfwfeqt.ycsjz == ""){
+						this.htnr.szfwfeqt.ycsjz = " "
+					}
 					
 					if(this.htnr.dkfs.ycsjz != ""){
 						if(this.htnr.dkfs.ycsjz=='商业贷款'){
