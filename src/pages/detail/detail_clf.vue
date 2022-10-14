@@ -333,6 +333,7 @@ export default {
 
 			//邢台需要校验是否房源发布
 			isHouseInfo:false,
+			dyzlData:{},
 		};
 	},
 	async activated() {
@@ -433,6 +434,11 @@ export default {
 				this.isLoad = true;
 				this.tabArr = [];
 				await this.getYwdyFn(async () => {
+					//20221014 根据ywbh获取抵押信息 抵押直连
+					if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'){
+						this.dyzlData = await this.$http.post('/jgdzqz/dyzlQz', {ywbh: this.ywbh},{ bitload: false });
+						console.log(this.dyzlData)
+					}
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
 							await this.btnShowPass()
@@ -2135,6 +2141,81 @@ export default {
 						};
 					}
 				})
+			}
+			
+			//20221014 抵押直连
+			//dyzlFlag 是否直连 0 1
+			//dyzlAndDyqrQzwc 抵押权人是否签字完成 0 1
+			//dyzlAndDyrQzwc 抵押人是否签字完成 0 1
+			if(this.dyzlData.dyzlFlag&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if(this.dyzlData.dyzlFlag==1){
+					if(this.confirmData.isYD=='是'||this.confirmData.isFQR=='是'){
+						if(this.dyzlAndDyqrQzwc==1&&this.dyzlAndDyrQzwc==1){
+							console.log('dyzl-1')
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `提交管理部门审核`,
+										color: '#FF9652',
+										fn: async () => {
+											await this.$loading.show();
+											await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+												await this.$loading.hide();
+												await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+													await this.$bit.router.replace('/list_lsjl');
+												}}])
+											})
+										}
+									}
+								]
+							}
+						}else if(this.dyzlAndDyqrQzwc==1&&this.dyzlAndDyrQzwc!=1){
+							console.log('dyzl-2')
+							this.btnType = {
+								tip: `请确认以上信息,如实无误!`,
+								btns:[
+									{
+										str: `同意并签字`,
+										color: '#FF9652',
+										fn: async () => {
+											if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+														this.qianZiScan=true
+														this.signType=0
+														this.grType={sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}
+												})
+											}else{
+												await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+													await this.$loading.show();
+													await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登', qllb:'抵押权', grlb:'抵押人'}).then(async res4=>{
+														await this.$loading.hide();
+													})	
+												})	
+											}	
+										}
+									}
+								]
+							}
+						}else{
+							console.log('dyzl-3')
+							this.btnType = {
+								tip: `请等待银行签署文件完成!`,
+								btns:[
+									
+								]
+							}
+						}
+					}else{
+						console.log('dyzl-4')
+						this.btnType = {
+							tip: `请等待抵押业务完成!`,
+							btns:[
+								
+							]
+						}
+					}
+				}
 			}
 			
 			this.isLoad = false;
