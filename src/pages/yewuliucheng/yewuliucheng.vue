@@ -567,15 +567,13 @@ export default {
           this.$loading.hide()
           this.listLoad = false
           this.pagetotel = res.total
-          if (res.rows.length < 20) {
-            this.showLIstMore = true
-            this.yewuItems = [...this.yewuItems, ...res.rows]
-            return false
-          }
           if (this.pageInfo.currPageNo == 1) {
             this.yewuItems = res.rows
           } else {
             this.yewuItems = [...this.yewuItems, ...res.rows]
+          }
+          if(res.rows.length<1){
+            this.showLIstMore = true
           }
         })
       }

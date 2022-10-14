@@ -816,7 +816,7 @@ export default {
 }
 .page-content-pdf{
     height: calc(100% - 60px);
-    
+    overflow: scroll;
     
 }
 .id-box{

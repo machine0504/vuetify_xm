@@ -1,7 +1,7 @@
 //页面配置 
 import Vue from 'vue';
 
-
+const versionType = window.baseConfig.versionType;
 
 //================//
 //===== 常量配置 =====//
@@ -39,16 +39,17 @@ const ZJJG_LIST_NO = [];
 //存量房多选模式
 const CLFMULTIPLE_LIST = ['体验区','邢台','延安','铜陵'];
 const CLFMULTIPLE_LIST_NO = [];
-
+//水电气过户
+const GH_LIST = ['体验区','全部'];
+const GH_LIST_NO = [];
 
 //================//
 //===== 方法 =====//
 //================//
 //当前versionType是否在配置List中
 const containVersionTypeFn = (list,nolist)=>{
-	let versionType = window.baseConfig.versionType;
-	versionType = versionType.replace('测试','').replace('市','').replace('县','');
-	if(list.indexOf(versionType)!=-1||(list.indexOf('全部')!=-1&&nolist.indexOf(versionType)==-1)){
+	let versionTypeStr = versionType.replace('测试','').replace('市','').replace('县','');
+	if(list.indexOf(versionTypeStr)!=-1||(list.indexOf('全部')!=-1&&nolist.indexOf(versionTypeStr)==-1)){
 		return true;
 	}else{
 		return false;
@@ -91,9 +92,9 @@ const showHJ = ()=>{
 //EMS
 const showEMS = (hddy,confirmData)=>{
 	if(confirmData&&confirmData.jdQlrLen>0){
-		if((hddy.sjywmc.indexOf('注销')!=-1)||(window.baseConfig.versionType.indexOf('盐城')!=-1&&(hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.hdczqllb==='限制权'))){
+		if((hddy.sjywmc.indexOf('注销')!=-1)||(versionType.indexOf('盐城')!=-1&&(hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.hdczqllb==='限制权'))){
 			return false;
-		}else if(window.baseConfig.lb.indexOf('测试')!=-1&&(window.baseConfig.versionType.indexOf('连云港')==-1&&window.baseConfig.versionType.indexOf('延安')==-1)){
+		}else if(window.baseConfig.lb.indexOf('测试')!=-1&&(versionType.indexOf('连云港')==-1&&versionType.indexOf('延安')==-1)){
 			return true;
 		}else{
 			if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
@@ -150,7 +151,7 @@ const showWX = ()=>{
 }
 //资金监管
 const showZJJG = (hddy)=>{
-	if(window.baseConfig.versionType.indexOf('延安')!=-1){
+	if(versionType.indexOf('延安')!=-1){
 		return false;
 	}else{
 		if(containVersionTypeFn(ZJJG_LIST,ZJJG_LIST_NO)){
@@ -167,6 +168,16 @@ const showZJJG = (hddy)=>{
 //存量房多选模式
 const showCLFMULTIPLE = ()=>{
 	if(containVersionTypeFn(CLFMULTIPLE_LIST,CLFMULTIPLE_LIST_NO)){
+		return true;
+	}else{
+		return false;
+	}
+}
+//水电气过户
+const showGH = (hddy)=>{
+	if(versionType.indexOf('济源')!=-1){
+		return false;
+	}else if((hddy.llywmc.indexOf('存量房')!=-1||(hddy.llywmc.indexOf('现房')!=-1&&versionType.indexOf('铜陵')!=-1))&&hddy.hdczqllb.indexOf('所有权')!=-1&&hddy.hdbgdnr.indexOf('转移')!=-1){
 		return true;
 	}else{
 		return false;
