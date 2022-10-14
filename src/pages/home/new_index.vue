@@ -129,6 +129,7 @@ export default {
       typeArray: [],
       //当前单位审核状态
       shzt: '',
+      ywmcxh:0,
       //根据roleid 判断用户角色
       roles: null,
       grInfo: null,
@@ -257,11 +258,12 @@ export default {
     async getMenus(){
         await this.$http.get('/v1/user/getDqdwlbByGrxh').then((res) => {
           this.shzt = res[0].zt
+          this.ywmcxh = res[0].ywmcxh
         })
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
           console.log(5555,res)
           // try{
-          let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb)
+          let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb,this.ywmcxh)
           this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
           this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
             //添加住房建筑审核菜单 红点数字

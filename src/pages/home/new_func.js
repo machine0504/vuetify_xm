@@ -12,7 +12,7 @@ function routerInterceptIgnoreFn(routerStr){
 	return false;
 }
 //给菜单添加点击事件
-function menuAddClickFn(menu,shzt,dwlb) {
+function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
     if(menu.length>0){
         let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
         menu.forEach(v=>{
@@ -164,13 +164,25 @@ function menuAddClickFn(menu,shzt,dwlb) {
                         }
                         else {
                             if (grInfo.dwinfo.dwlb == '银行') {
-                                Vue.prototype.$confirm('请等待法定代表人或单位负责人审核通过.014MDX', [
-                                    { text: '知道啦' }
-                                ])
+                                if(ywmcxh&&ywmcxh==7648){
+                                    Vue.prototype.$confirm('请等待法定代表人或单位负责人审核通过.014MDX', [
+                                        { text: '知道啦' }
+                                    ])
+                                }else{
+                                    Vue.prototype.$confirm('请等待工作人员审核通过.014MDX', [
+                                        { text: '知道啦' }
+                                    ])
+                                }
                             } else {
-                                Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
-                                    { text: '知道啦' }
-                                ])
+                                if(ywmcxh&&ywmcxh==7648){
+                                    Vue.prototype.$confirm('请等待法定代表人审核通过.014MDX', [
+                                        { text: '知道啦' }
+                                    ])
+                                }else{
+                                    Vue.prototype.$confirm('请等待工作人员审核通过.014MDX', [
+                                        { text: '知道啦' }
+                                    ])
+                                }
                             }
                         }
                     }
