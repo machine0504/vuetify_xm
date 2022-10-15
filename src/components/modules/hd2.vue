@@ -85,7 +85,19 @@
                     </template>
                   </v-col>
                   <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
-                    <template>
+										<template v-if="versionType.indexOf('北海')!=-1">
+											<template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												  <bit-select :required="canEdit()" label="贷款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].dklb" :items="dklbData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+												</v-col>
+											</template>
+											<template v-else>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												  <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+												</v-col>
+											</template>
+										</template>
+                    <template v-if="versionType.indexOf('北海')==-1">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                       </v-col>
@@ -228,6 +240,7 @@ export default {
     return {
       formRules,
       fkfsData: [],
+      dklbData: [],
       nameExit,
 			editZdArr:['cjjg',''],
 			versionType:window.baseConfig.versionType,
@@ -244,9 +257,13 @@ export default {
   async created() {
     if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
       this.fkfsData = [{ dickey: '分期付款' }];
+			if(this.versionType.indexOf('北海')!=-1){
+				this.data.yd_ql.syq[0].fkfs = '分期付款';
+			}
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
     }
+		this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
   },
   watch: {},
   mounted() { },
