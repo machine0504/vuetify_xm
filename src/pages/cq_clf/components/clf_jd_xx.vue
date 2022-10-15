@@ -186,7 +186,47 @@
 					</template>
 					
 				</template>
-				
+				<div v-if="versionType.indexOf('延安')>=0">
+					<bit-title :title="'卖方信息'">
+					</bit-title>
+					<template v-for="(gr, index) in datainfo.yd_gr">
+						<template v-if="gr.qllb == '所有权'">
+							<div class="modules-content padding-margin" :key="index+'gr'">
+								<v-card outlined>
+									<v-card-text class="pa-1 pb-3 pt-1">
+										<v-row class="pa-0 ma-0">
+											<!-- 权利人 -->
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow  :label="'姓名'"  v-model="gr.grqch"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled  auto-grow  label="证件名称" v-model="gr.zjlb" ></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input
+											></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+											</v-col>
+										</v-row>
+										<template  v-for='(dlr,index) in datainfo.zjr'>
+											<v-row v-if=' dlr.bdlrzjhm&&dlr.bdlrzjhm==gr.zjhm' :key="'dlr'+index"  class="pa-0 ma-0"  >
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="法定代理人姓名" v-model='dlr.grqch'></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="法定代理人身份证号码" v-model='dlr.bdlrzjhm'></bit-input>
+												</v-col>
+											</v-row>
+										</template>
+									</v-card-text>
+									<familyMembers v-if="versionType.indexOf('重庆')<0" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="ywdy.hddy.hdwzh=='首活动'"></familyMembers>
+								</v-card>
+								
+							</div>
+						</template>
+					</template>
+				</div>
 			</v-form>
 		</div>
 	
@@ -195,9 +235,11 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import { analyzeIDCard } from '../commonFn.js';
+import familyMembers from '@/components/modules/familyMembers.vue';
 // import familyMembersStaff from '@/components/modules/familyMembersStaff.vue';
 
 export default {
+	components:{familyMembers},
 	name: 'clf_jd_xx',
 	props: {
 		datainfo: {
