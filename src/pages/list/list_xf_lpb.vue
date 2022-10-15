@@ -475,7 +475,7 @@ export default {
 								await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 									await this.$loading.hide();
 									await this.$message.success('业务生成成功!');
-									await this.$bit.router.push('/detail_qf',{ywbh:res1,ywxh:this.ywxh});
+									await this.$bit.router.push('/detail_xf',{ywbh:res1,ywxh:this.ywxh});
 								})
 							});
 						})
@@ -493,14 +493,15 @@ export default {
 			let postArr = [];
 			validateArr.forEach(h=>{
 				let url;
-				if(h.ywxl&&(h.ywxl.indexOf('已认购')!=-1||h.ywxl.indexOf('已网签')!=-1||h.ywxl.indexOf('已备案')!=-1)){
-					url = '/businesslpb/getblscqyxx';
-				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
-					//中途上车 购房人发起
-					url = '/businesslpb/getblscqyxx';
-				}else{
-					url = '/businesslpb/getHouseDetail';
-				}
+				url = '/businesslpb/getHouseDetail';
+				// if(h.ywxl&&(h.ywxl.indexOf('已认购')!=-1||h.ywxl.indexOf('已网签')!=-1||h.ywxl.indexOf('已备案')!=-1)){
+				// 	url = '/businesslpb/getblscqyxx';
+				// }else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				// 	//中途上车 购房人发起
+				// 	url = '/businesslpb/getblscqyxx';
+				// }else{
+				// 	url = '/businesslpb/getHouseDetail';
+				// }
 				let data = {...this.searchData,ywxh: this.ywxh,...h,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
 				postArr.push(this.$http.post(url,data,{bitload:false}));	
 			})
