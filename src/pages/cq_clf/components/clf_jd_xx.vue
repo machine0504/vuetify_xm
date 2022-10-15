@@ -14,6 +14,7 @@
 								:disabled="!canEdit()" 
 								:required="canEdit()"
 								auto-grow 
+								uppercase
 								:label="'成交价格'"  
 								v-model="datainfo.yd_ql.syq[0].cjjg"
 								:rules="canEdit()?formRules.NOEmpty:[]"
