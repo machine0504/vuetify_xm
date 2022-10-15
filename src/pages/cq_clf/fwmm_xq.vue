@@ -655,7 +655,7 @@ export default {
                                         sfcz = false
                                     }
                                 })
-                                if(!sfcz&&this.versionType.indexOf('重庆')<0){
+                                if(sfcz&&this.versionType.indexOf('重庆')<0){
                                     this.$message.error('持证人数需大于等于一')
                                     this.$loading.hide()
                                     return false
