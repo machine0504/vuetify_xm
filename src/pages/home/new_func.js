@@ -322,7 +322,7 @@ function customMenuAddGroup(menu){
         hdzsmc:'老旧小区办证',
         sjywmc:'老旧小区办证',
         fn:()=>{
-            Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297');
+            Vue.prototype.$bit.router.push('/list_xf_lpb?ywxh=15951&ywxlxh=18297');
         },
         hdtb:'合同网签.png',
         xtmc:'一体化',
