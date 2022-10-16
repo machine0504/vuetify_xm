@@ -1,5 +1,6 @@
 <template>
   <v-container>
+    <v-btn @click="faceRecognition()">开始识别</v-btn>
     <v-btn @click="faceRecognition('http://www.baidu.com/')">开始识别httpbaidu</v-btn>
     <v-btn @click="faceRecognition('https://yancheng.bit-service.com:30004/ii/#/login')">开始识别https</v-btn>
   </v-container>
@@ -22,7 +23,7 @@ export default {
     faceRecognition(url) {
       let data = {
         // return_url: window.location.href,
-        return_url: url,
+        return_url: url? url:window.location.href,
         notify_url: window.location.href,
         idcard_name: this.userInfo.grqch,
         idcard_number: this.userInfo.zjhm,

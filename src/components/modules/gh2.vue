@@ -458,9 +458,13 @@ export default {
                 ldgh.ye = res.fy.LZHYE
                 ldgh.showYe = true
                 this.$forceUpdate()
+              } else {
+                this.$message.error('未查询到户主信息！');
+                ldgh.ye = '查询失败'
+                ldgh.showYe = true
               }
             } else {
-              this.$message.error('查询失败！');
+              this.$message.error('未查询到户主信息！');
               ldgh.ye = '查询失败'
               ldgh.showYe = true
             }
