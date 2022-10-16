@@ -285,10 +285,14 @@ function customMenuAddGroup(menu){
         sjywmc:'交房即发证(全款)',
         hdtb:'交房即发证(全款).png',
         fn:()=>{
-            if (Vue.prototype.$bit.isStaffFn() === '是') {
-                Vue.prototype.$bit.router.push(`/list_staff?ywxh=15951&jfjfz=1`);
-            } else {
-                Vue.prototype.$bit.router.push(`/list_xf?ywxh=15951&jfjfz=1&type=agent`);
+            if(window.baseConfig.versionType.indexOf('延安') != -1){
+                Vue.prototype.$bit.router.push(`/list_xf_lpb?ywxh=15951&jfjfz=1&type=agent`);
+            }else{
+                if (Vue.prototype.$bit.isStaffFn() === '是') {
+                    Vue.prototype.$bit.router.push(`/list_staff?ywxh=15951&jfjfz=1`);
+                } else {
+                    Vue.prototype.$bit.router.push(`/list_xf?ywxh=15951&jfjfz=1&type=agent`);
+                }
             }
         },
         xtmc:'一体化',
@@ -300,12 +304,27 @@ function customMenuAddGroup(menu){
         sjywmc:'交房即发证(贷款)',
         hdtb:'交房即发证(贷款).png',
         fn:()=>{
-            if (Vue.prototype.$bit.isStaffFn() === '是') {
-                Vue.prototype.$bit.router.push(`/list_staff?ywxh=17709&jfjfz=1`);
-            } else {
-                Vue.prototype.$bit.router.push(`/list_xf?ywxh=17709&jfjfz=1&type=agent`);
+            if(window.baseConfig.versionType.indexOf('延安') != -1){
+                Vue.prototype.$bit.router.push(`/list_xf_lpb?ywxh=17709&jfjfz=1&type=agent`);
+            }else{
+                if (Vue.prototype.$bit.isStaffFn() === '是') {
+                    Vue.prototype.$bit.router.push(`/list_staff?ywxh=17709&jfjfz=1`);
+                } else {
+                    Vue.prototype.$bit.router.push(`/list_xf?ywxh=17709&jfjfz=1&type=agent`);
+                }
             }
         },
+        xtmc:'一体化',
+        hdmc:'申请'
+    }
+    //延安老旧小区办证
+    let ljxqbz={
+        hdzsmc:'老旧小区办证',
+        sjywmc:'老旧小区办证',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297');
+        },
+        hdtb:'合同网签.png',
         xtmc:'一体化',
         hdmc:'申请'
     }
@@ -314,7 +333,7 @@ function customMenuAddGroup(menu){
         hdzsmc:'公积金提取',
         sjywmc:'公积金提取',
         fn:()=>{
-            window.location.href = 'http://61.177.252.162:80/mobileApp/weixin/clound/myycfund.jsp';
+            Vue.prototype.$bit.router.push('/list_tdcrj');
         },
         hdtb:'通用.png',
         xtmc:'一体化',
@@ -402,6 +421,12 @@ function customMenuAddGroup(menu){
                             menu[i].children.push(jfjfz_dk)
                         }
                     }
+                    else if(window.baseConfig.versionType.indexOf('延安') != -1){
+                        if(grInfo.dqdwlb=='资规局'||grInfo.dqdwlb=='开发企业'){
+                            menu[i].children.push(jfjfz_qk)
+                            menu[i].children.push(jfjfz_dk)
+                        }
+                    }
                     else{
                         if(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='资规局'||grInfo.dqdwlb=='有房单位'||grInfo.dqdwlb=='开发企业'){
                             menu[i].children.push(jfjfz_qk)
@@ -409,16 +434,16 @@ function customMenuAddGroup(menu){
                         }
                     }
                 }
-                if(window.baseConfig.versionType.indexOf('连云港') != -1&&grInfo.dqdwlb=='有房家庭'){
+                if((window.baseConfig.versionType.indexOf('铜陵') != -1||window.baseConfig.versionType.indexOf('连云港') != -1)&&grInfo.dqdwlb=='有房家庭'){
                     menu[i].children.push(lygcqaz)
+                }
+                if(window.baseConfig.versionType.indexOf('延安') != -1&&grInfo.dqdwlb=='资规局'){
+                    menu[i].children.push(ljxqbz)
                 }
             }
             else if(v.fzmc=='存量房业务办理'){
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
                     menu[i].children.push(tlfypj)
-                }
-                if(window.baseConfig.versionType.indexOf('铜陵') != -1&&grInfo.dqdwlb=='有房家庭'){
-                    menu[i].children.push(lygcqaz)
                 }
             }
             else if(v.fzmc=='预售许可业务办理'){
