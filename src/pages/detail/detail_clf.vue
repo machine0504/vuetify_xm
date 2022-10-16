@@ -2150,7 +2150,7 @@ export default {
 			if(this.dyzlData.dyzlFlag&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 				if(this.dyzlData.dyzlFlag==1){
 					if(this.confirmData.isYD=='是'||this.confirmData.isFQR=='是'){
-						if(this.dyzlAndDyqrQzwc==1&&this.dyzlAndDyrQzwc==1){
+						if(this.dyzlData.dyzlAndDyqrQzwc==1&&this.dyzlData.dyzlAndDyrQzwc==1){
 							console.log('dyzl-1')
 							this.btnType = {
 								tip: `请确认以上信息,如实无误!`,
@@ -2170,7 +2170,7 @@ export default {
 									}
 								]
 							}
-						}else if(this.dyzlAndDyqrQzwc==1&&this.dyzlAndDyrQzwc!=1){
+						}else if(this.dyzlData.dyzlAndDyqrQzwc==1&&this.dyzlData.dyzlAndDyrQzwc!=1){
 							console.log('dyzl-2')
 							this.btnType = {
 								tip: `请确认以上信息,如实无误!`,
