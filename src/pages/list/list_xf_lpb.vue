@@ -489,7 +489,12 @@ export default {
 								indexModulesData.jd_gr = jdgrArr;
 								indexModulesData.ywxh = this.ywxh;
 								indexModulesData.businessinfo.wqxtywzt = validateArr[0].ywxl?validateArr[0].ywxl:'';
-								indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+								if(this.$route.query.ywxlxh){
+									indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+									indexModulesData.hd.ywxlxhAbled = false;
+								}else{
+									indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+								}		
 								indexModulesData = await this.$bit.modulesDataFn(indexModulesData);
 								if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
 									indexModulesData.sfcjdyyw = '是';
