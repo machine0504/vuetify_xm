@@ -34,7 +34,7 @@
           </v-row>
           <v-col class="pa-8" cols="12" align="center" justify="center">
             <v-btn @click="zxzfShow = true" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">在线支付</v-btn>
-            <v-btn @click="posShow = true" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">POS刷卡支付</v-btn>
+            <v-btn v-if="versionType.indexOf('北海')==-1" @click="posShow = true" style="width:100%;margin-bottom: 5px;" outlined color="#3198df">POS刷卡支付</v-btn>
             <v-btn @click="queryJyzjlsFn" style="width:100%;" outlined color="#3198df">进出账流水</v-btn>
           </v-col>
         </template>
@@ -330,6 +330,7 @@ export default {
       posCodeShow: false,
       zffs: '',
       jyzjls: [],
+			versionType:window.baseConfig.versionType,
       isyancheng: window.baseConfig.versionType.indexOf('盐城') != -1,
       isBaoJi: window.baseConfig.versionType.indexOf('宝鸡') != -1,
       zjeCN: '',

@@ -7,7 +7,7 @@
                 <title_new :title="titleStr">
                 </title_new>
                 <clf_jd_xx ref='jd_xx' :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  @changge_jd='changeJD'></clf_jd_xx>
-                <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('重庆')<0&&versionType.indexOf('延安')<0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
+                <gh2  :title="'水 电 气 有线电视'" :isNewApply='true' v-if="versionType.indexOf('重庆')<0"  :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh2>
             </div>
             <!-- //录入买卖合同 -->
             <div class='page-content-box' v-show="status=='2'">
@@ -655,7 +655,7 @@ export default {
                                         sfcz = false
                                     }
                                 })
-                                if(!sfcz&&this.versionType.indexOf('重庆')<0){
+                                if(sfcz&&this.versionType.indexOf('重庆')<0){
                                     this.$message.error('持证人数需大于等于一')
                                     this.$loading.hide()
                                     return false
