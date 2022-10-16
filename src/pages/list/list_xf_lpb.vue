@@ -223,13 +223,8 @@ export default {
 					show:true,
 					keywordArr:[
 						{
-							label:'全称',
-							value:'grqch',
-							type:'input'
-						},
-						{
-							label:'证件号码',
-							value:'zjhm',
+							label:'幢坐落',
+							value:'zl',
 							type:'input'
 						}
 					]
@@ -246,6 +241,23 @@ export default {
 							fn:async()=>{
 								await this.applyFn();
 							}
+						}
+					]
+				}
+			}
+			if(this.$bit.isStaffFn({},this.ywdy.hddy)==='是'){
+				this.pageSetData.searchArea = {
+					show:true,
+					keywordArr:[
+						{
+							label:'全称',
+							value:'grqch',
+							type:'input'
+						},
+						{
+							label:'幢坐落',
+							value:'zl',
+							type:'input'
 						}
 					]
 				}
@@ -505,7 +517,12 @@ export default {
 									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 										await this.$loading.hide();
 										await this.$message.success('业务生成成功!');
-										await this.$bit.router.push('/detail_xf',{ywbh:res1,ywxh:this.ywxh});
+										if(this.$bit.isStaffFn({},this.ywdy.hddy)==='是'){
+											await this.$bit.router.push('/detail_staff',{ywbh:res1,ywxh:this.ywxh});
+										}else{
+											await this.$bit.router.push('/detail_xf',{ywbh:res1,ywxh:this.ywxh});
+										}
+										
 									})
 								});
 							})
