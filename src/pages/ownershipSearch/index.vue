@@ -262,6 +262,15 @@ export default {
     async getZjlbFn() {
       this.zjlbData = [];
       await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
+        let obj = res.total.filter(item=>item.wjmc.indexOf('房屋权属查询证明')!=-1)[0]
+        res.total.forEach((item,index)=>{
+          if(item.wjmc.indexOf('房屋权属查询证明')!=-1){
+            res.total.splice(index,1)
+          }
+        })
+        if(obj.uploadList.length>0){
+          res.total.push(obj)
+        }
         this.zjlbData = res.total
         this.uoploadDialog = true
         await this.$loading.hide();
