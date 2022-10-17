@@ -555,7 +555,7 @@ export default {
 					postObjData.xfcxtj.zjhm = postObj.zjhm;
 					postObjData.xfcxtj.zl = h.zl;
 				}else{
-					url = '/businesslpb/getHouseDetail';
+					url = '/spxf/business/house/info';
 					dqdwlb = this.grInfo.dqdwlb;
 				}
 				let data = {...this.searchData,ywxh: this.ywxh,...h,...postObjData,...{dqdwlb:dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};

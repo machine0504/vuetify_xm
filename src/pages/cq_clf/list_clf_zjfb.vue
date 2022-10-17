@@ -84,14 +84,14 @@
                     <v-btn @click="fbshenqing(item)"  v-if='zt==0' :disabled="item.hdmc=='申请'"   color="primary" >房源发布</v-btn>
                     
                     <v-btn @click='detail2(item)' v-if='zt==1'   color="primary" >详情</v-btn>
-                    <v-btn @click="fbbiangeng(item)" v-if='zt==1'      color="primary" >房源发布变更</v-btn>
-                    <v-btn @click="zhuxiao(item)"  v-if='zt==1'  color="primary" >房源发布解除</v-btn>
+                    <v-btn @click="fbbiangeng(item)" v-if='zt==1&&ywxh!=80042'      color="primary" >房源发布变更</v-btn>
+                    <v-btn @click="zhuxiao(item)"  v-if='zt==1&&ywxh!=80110'  color="primary" >房源发布解除</v-btn>
                     
 				</v-card-actions>
             </v-card>
         </div>
         <!-- //底部切换栏 -->
-	    <v-bottom-navigation  v-model="zt" @change="searchDataFn()" fixed color="blue lighten-1">
+	    <v-bottom-navigation v-if='ywxh!=80042&&ywxh!=80110'  v-model="zt" @change="searchDataFn()" fixed color="blue lighten-1">
             <v-btn>
                 <span>进行中</span>
                 <v-icon>mdi-clipboard-arrow-right</v-icon>
@@ -148,7 +148,8 @@ import { peopleInfo,addzjr } from './commonFn.js';
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             lsShow:false,
             showLIstMore:false,
-            query:''
+            query:'',
+            ywxh:0,
             }
 		},
         watch: {
@@ -169,8 +170,13 @@ import { peopleInfo,addzjr } from './commonFn.js';
 		    this.searchDataFn()
 		},
         async mounted(){
+            this.ywxh = this.$route.query.ywxh
+            
+            if(this.ywxh==80042||this.ywxh==80110){
+                this.zt=1
+            }
             this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
-              this.$refs.scroll.style.height = `calc(100% - ${120}px)`
+            this.$refs.scroll.style.height = `calc(100% - ${120}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
         },
 		
@@ -361,7 +367,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
                 //需要由同一个人或者单位管理员来发起
-                if(this.isChongQing&&!peopleInfo(weituo,this.grInfo)){
+                if(this.isChongQing&&!peopleInfo(weituo,this.grInfo)&&this.grInfo.dwinfo.dwlb!='有房家庭'){
                     this.$message.error('需要由发布业务经纪人来发起，或该单位的管理员发起!')
                     this.$loading.hide()
                     return false
@@ -382,9 +388,18 @@ import { peopleInfo,addzjr } from './commonFn.js';
 				data.zjr = weituo.zjr
 				this.$loading.show()
 				this.$api.saveData(data).then(async res=>{
-					this.$loading.show()
-                    await this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
-                    this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:'80044'}})
+                    this.$loading.show()
+                    if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+                        await this.$http.get(`v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
+                        this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:'80044'}})
+                    }else{
+                        this.$api.submitData({ hdxh:'80044', ywbh: res, yijian: "同意" }).then(res=>{
+                            this.$loading.hide();
+                            this.$message.success("发布注销成功!");
+                            this.$bit.router.replace("/index");
+                        })
+                    }
+					
 				})
               
             },
@@ -398,7 +413,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
                 //需要由同一个人或者单位管理员来发起
-                if(this.isChongQing&&!peopleInfo(weituo,this.grInfo)){
+                if(this.isChongQing&&!peopleInfo(weituo,this.grInfo)&&this.grInfo.dwinfo.dwlb!='有房家庭'){
                     this.$message.error('需要由发布业务经纪人来发起，或该单位的管理员发起!')
                     this.$loading.hide()
                     return false
@@ -406,7 +421,6 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 let delegation = {ywbh:item.ywbh,djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布变更'}
                 //添加校验
                 let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
-                console.log(ywjy)
                 if(ywjy&&!ywjy.isPass){
                     this.$message.error(`${ywjy.mesg}`)
                     return false
