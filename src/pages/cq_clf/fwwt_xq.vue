@@ -185,8 +185,8 @@
                 <div class="bit-title">
                     <bit-title title="房源核验二维码(微信)"></bit-title>
                 </div>
-                <div  ref ='qrCodeUrl' class='id-box'>
-                    <img :src='shareUrl'>
+                <div  id='qfcodeurl' class='id-box'>
+                    <img v-if="versionType.indexOf('重庆')<0" :src='shareUrl'>
                 </div>
             </div>
 
@@ -216,6 +216,7 @@ import btn from '@/components/modules/btn';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import cq_qianzimixin from './cq_qianzimixin.js'
 import upLoad from '@/components/uploads/zjdata';
+import QRCode from "qrcodejs2";
 export default {
     name:'fywt_xq',
     mixins: [cq_qianzimixin],
@@ -774,18 +775,26 @@ export default {
 		},
          //生成二维码的方法
 		initerweima(){
-                let urltext = window.baseConfig.baseUrl
+                 let urltext = window.baseConfig.baseUrl
             	let url = urltext.split('/ii-ui')[0] 
-                let wxtext = ''
 				if(window.baseConfig.versionType.indexOf('重庆')>=0||window.baseConfig.versionType.indexOf('北海')>=0){
+                    let wxtext = ''
 					wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
-				}
-				
-				else {
+                    new QRCode( document.getElementById('qfcodeurl'), {
+                        text: wxtext,
+                        width: 200,
+                        height: 200,
+                        colorDark: "#333333", //二维码颜色
+                        colorLight: "#ffffff", //二维码背景色
+                        correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
+                    });
+				}else {
+                    let wxtext = ''
+                    wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
 					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
+                    let codeUrl = encodeURIComponent(wxtext);
+			        this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
 				}
-				let codeUrl = encodeURIComponent(wxtext);
-			    this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
 		},
     }
 }

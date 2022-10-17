@@ -40,7 +40,7 @@
 				disable-filtering
 				disable-sort
 				>
-                <template v-slot:item.btns="{  item}">
+                <template v-slot:item.btns="{ item}">
 					<span style="width: 0 !important;"></span>
 					<v-btn v-if="ywxh==17869||ywxh==15991" @click="maimai(item)"    class="ml-1 l0"  color="primary" >
 					    下一步
@@ -48,6 +48,12 @@
                     <v-btn v-else @click="apply(item)"    class="ml-1 l0"  color="primary" >
 					    下一步
 					</v-btn>
+				</template>
+				 <template v-slot:item.sfdy="{ }">
+					<span style="width: 0 !important;">/</span>
+				</template>
+				 <template v-slot:item.sfcf="{}">
+					<span style="width: 0 !important;">/</span>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>

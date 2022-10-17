@@ -2,7 +2,7 @@
   <!-- <v-touch  class="wrapper" style="touch-action: pan-y !important;" :swipeleft="swiperleft" :swiperight="swiperright"> -->
   <v-container class="wrap">
     <v-card elevation="12" style="margin-bottom: 16px" v-if="nousershow">
-      <v-card-title><span class="headline">单位信息管理</span></v-card-title>
+      <v-card-title><span class="headline">单位信息管理1</span></v-card-title>
       <div style="margin-left: 16px; color: #f0ad4e; font-size: 16px" v-if="grInfo.dqdwlb == '有房家庭' && !wxno && !dz">信息不全,不完整,请先完善</div>
       <v-card-text>
         <v-container>
