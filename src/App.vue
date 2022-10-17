@@ -865,7 +865,7 @@ export default {
             this.$bit.router.push(url.result.split('/ii/#')[1])
           }
           else {
-            this.$confirm('扫码失败,请重试', [{ text: '好的' }]);
+            this.$confirm('二维码不清晰,请重试!', [{ text: '好的' }]);
           }
         }).catch(err => {
           this.$message.error(err);
