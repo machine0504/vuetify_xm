@@ -981,6 +981,7 @@ const pluginsFn = (versionType) => {
 							javascript: android.LiveFaceNumber(obj)
 						}
 						window.LiveFaceResult = (str) => {
+							alert(str)
 							let resobj = {
 								msg: '活体核验成功'
 							}
