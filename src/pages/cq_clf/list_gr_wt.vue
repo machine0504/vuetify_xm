@@ -40,7 +40,7 @@
 				disable-filtering
 				disable-sort
 				>
-                <template v-slot:item.btns="{  item}">
+                <template v-slot:item.btns="{ item}">
 					<span style="width: 0 !important;"></span>
 					<v-btn v-if="ywxh==17869||ywxh==15991" @click="maimai(item)"    class="ml-1 l0"  color="primary" >
 					    下一步
@@ -48,6 +48,12 @@
                     <v-btn v-else @click="apply(item)"    class="ml-1 l0"  color="primary" >
 					    下一步
 					</v-btn>
+				</template>
+				 <template v-slot:item.sfdy="{ }">
+					<span style="width: 0 !important;">/</span>
+				</template>
+				 <template v-slot:item.sfcf="{}">
+					<span style="width: 0 !important;">/</span>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
 				<template v-slot:no-data>
@@ -82,6 +88,7 @@
 
 <script>
     import qzhSearch from '@/components/qzhSearch/qzhSearch'
+	import {http_no_response} from '@/common/http'
 	export default {
 		
         name:'list_fyxx',
@@ -224,7 +231,6 @@
 			async apply(item){
 				this.huancun(item)
 				//申请之前先校验是否 有存量房买卖业务
-				
 				let fwmm = await this.$http.post('/validate/validate/is/only',  {ywxh:'15991',fwxx:[{...item}]})
 			     if(!fwmm.isPass){
                     this.$loading.hide()
@@ -238,7 +244,6 @@
 				}else{
                     validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh)
 				}
-				
 				if(!validate.isPass){
 					this.$loading.hide()
 					this.$message.error(validate.mesg)
@@ -249,7 +254,26 @@
 				//调用张凯的接口    但是不支持房源发布业务
 				let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
 				//这里是调取老接口获取数据 拼装
-				let houseInfo =  await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false})
+				let houseInfoObj =  await http_no_response.post('/businesslpb/getHouseDetail',data,{bitload:false})
+				let houseInfo  = {}
+				if(houseInfoObj.data&&houseInfoObj.data.data){
+					houseInfo = houseInfoObj.data.data
+				}else{
+					this.$confirm(houseInfo.msg, [{text: '查询失败请核对信息后重试'}]);
+					this.$loading.hide()
+					return false
+				}
+				if(houseInfo.type=='error'){
+					if(houseInfo.msg.indexOf('找不到节点')>=0){
+                        this.$confirm(houseInfo.msg, [{text: '查询失败请核对信息后重试'}]);
+					}else{
+						this.$confirm(houseInfo.msg, [{text: '知道了'}]);
+					}
+					this.$loading.hide()
+					return false
+				}
+
+				
 				let oldData = await this.$http.get('/v2/business/get/temp/data?ywbh='+ this.$route.query.ywbh)
                 if(oldData==''||oldData==null||oldData==undefined||JSON.stringify(oldData)=='{}'){
 					this.$loading.hide()
@@ -395,7 +419,6 @@
                     this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${fwmm.mesg}`)
                     return false
                 }
-				console.log('2222')
 				//重庆添加额外校验
 				let validate = await this.$bit.cqvalidateHouse(1,item.bdcqzh,'')
 				if(!validate.isPass){
@@ -404,17 +427,33 @@
 					return false
 				}
 
-				await this.$loading.show()
+				this.$loading.show()
 				let val = item
 				//查询房屋数据前组装数据
 				let data = { ywxh: this.ywxh, houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }
-				await this.$http.post('/businesslpb/getHouseDetail', data, { bitload: false }).then(async res => {
+				http_no_response.post('/businesslpb/getHouseDetail', data, { bitload: false }).then(async datat => {
+					let res  = {}
+					if(datat.data&&datat.data.data){
+						res = datat.data.data
+					}else{
+						this.$confirm('查询失败请核对信息后重试', [{text: '知道了'}]);
+						this.$loading.hide()
+						return false
+					}
+					if(res.type=='error'){
+						if(res.msg.indexOf('找不到节点')>=0){
+							this.$confirm('查询失败请核对信息后重试', [{text: '知道了'}]);
+						}else{
+							this.$confirm(res.msg, [{text: '知道了'}]);
+						}
+						this.$loading.hide()
+						return false
+					}
 					let indexModulesData = await this.$bit.modulesDataFn(res)
 					indexModulesData.ywxh = this.ywxh;
 					if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
 					    indexModulesData = this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
 					}
-					
 					if (this.sjly) {
 					    indexModulesData.hd.sjly = this.sjly;
 					}

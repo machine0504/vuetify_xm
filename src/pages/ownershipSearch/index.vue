@@ -187,12 +187,10 @@ export default {
     } else {
       if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
         this.jd_gr.push({
-          // grqch: this.grInfo.grqch,
-          grqch: "叶西旺",
+          grqch: this.grInfo.grqch,
           grxh: this.grInfo.grxh,
           zjlb: '居民身份证',
-          // zjhm: this.grInfo.zjhm,
-          zjhm: "32032219800301421X",
+          zjhm: this.grInfo.zjhm,
           sfyx: '1',
           grlb: '本人'
         })

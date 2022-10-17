@@ -620,11 +620,37 @@ function showMenu( typeArray,roles,dwlb) {
         typeArray.forEach(v=>{
             if(v.name=='房源发布'){
                 gr_arr[0].data.forEach((m,k)=>{
-                    if(m.name.indexOf('房源发布')!=-1){
+                    if(m.name=='房源发布'){
                         gr_arr[0].data[k]=v
                         gr_arr[0].data[k].src=(function () {
                             return require("../../assets/cq/房源发布.png")
                         })()
+                    }
+                })
+            }
+            if(v.name=='房源发布注销'){
+                gr_arr[0].data.forEach((m,k)=>{
+                    if(m.name=='房源发布解除'){
+                        gr_arr[0].data[k]=v
+                        gr_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/房源发布.png")
+                        })()
+                        gr_arr[0].data[k].fn = async ()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_zjfb?ywxh=80042')
+                        }
+                    }
+                })
+            }
+            if(v.name=='房源发布变更'){
+                gr_arr[0].data.forEach((m,k)=>{
+                    if(m.name=='房源发布变更'){
+                        gr_arr[0].data[k]=v
+                        gr_arr[0].data[k].src=(function () {
+                            return require("../../assets/cq/房源发布.png")
+                        })()
+                        gr_arr[0].data[k].fn = async ()=>{
+                            Vue.prototype.$bit.router.push('/list_clf_zjfb?ywxh=80110')
+                        }
                     }
                 })
             }
@@ -1720,6 +1746,22 @@ function getData(){
                     return require("../../assets/icon1.svg")
                 })(),
                 fn: () => { }
+            },
+            {
+                name: '房源发布解除',
+                show:false,
+                src: (function () {
+                    return require("../../assets/cq/合同网签.png")
+                })(),
+                fn: () => { Vue.prototype.$bit.router.push('/list_clf_zjfb?ywxh=16316') }
+            },
+            {
+                name: '房源发布变更',
+                show:false,
+                src: (function () {
+                    return require("../../assets/icon1.svg")
+                })(),
+                fn: () => { Vue.prototype.$bit.router.push('/list_clf_zjfb?ywxh=16316') }
             },
             {
                 name: '核验异议',
