@@ -447,8 +447,6 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 }else{
                     str='买卖合同'
                 }
-                console.log(item)
-                console.log(str)
                 this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh }).then(async res => {
                     let processHtData = res;
                     if(processHtData.length>0){

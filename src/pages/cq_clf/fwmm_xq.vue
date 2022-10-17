@@ -507,6 +507,17 @@ export default {
                         return file.wjmc!='现场照' && file.wjmc!='签字页' && file.wjmc!='身份证'
                     })
                 }
+                let jjht = false
+                this.modulesData.zjr.forEach(item=>{
+                    if(item.grlb=='代理人'){
+                        jjht = true
+                    }
+                })
+                if(jjht){
+                    this.fileList = res.total.filter(file=>{
+                        return file.wjmc!='经纪合同' 
+                    })
+                }
                 this.fileSort()
             })
         },
