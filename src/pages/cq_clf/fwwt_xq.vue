@@ -536,8 +536,9 @@ export default {
                                 }
                             )
                             
-                            this.isLoad = false;
-                            this.initerweima()
+                            this.isLoad = false
+                            let that = this
+                            setTimeout(()=>{that.initerweima()},50)
                             this.$loading.hide()
                             return false
                         }
@@ -750,7 +751,8 @@ export default {
                 
             }
             this.isLoad = false;
-            this.initerweima()
+            let that = this
+            setTimeout(()=>{that.initerweima()},50)
 		    this.$loading.hide()
 			
 		},
