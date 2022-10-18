@@ -200,7 +200,7 @@
     <div class="bit-title" v-if="!isChongQing">
       <bit-title title="业务流程进度"></bit-title>
     </div>
-    <v-tabs v-if="!isChongQing" ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined">
+    <v-tabs v-if="isChongQing" ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined">
       <template>
         <v-tab :href="`#ywjd`" :key="'index_ywjd'" style="margin-left:0 !impoetant;">
           <div class="bit-title">
