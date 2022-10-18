@@ -223,52 +223,6 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     
                 })
 			},
-            async fbshenqing(item){
-                let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
-                if(sfzx&&!sfzx.isPass){
-                    this.$message.error(`存在已经发起的房源委托注销业务:${sfzx.mesg}`)
-                    return false
-                }
-                //判断同一个人是否发起过多个房源发布业务
-                let string = `ywbh=${item.ywbh}&name=${this.grInfo.grqch}&idCard=${this.grInfo.zjhm}&dwlb=${this.grInfo.dwinfo.dwlb}`
-                let sfcffb = await this.$http.get('/validate/validate/repeat/publish?'+string)
-                 if(sfcffb&&!sfcffb.isPass){
-                    this.$message.error(`存在已经发起的房源发布业务:${sfcffb.mesg}`)
-                    return false
-                }
-				this.$loading.show()
-                let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
-                //先判断是否有房源发布业务
-                let fwxx = await this.$http.get('/validate/validate/publish/is/only?bdcqzh='+weituo.jd_ql.syq[0].djywzmzshm)
-                    if(!fwxx.isPass){
-                    this.$loading.hide()
-                    this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
-                    return false
-                }
-				let data = {}
-				data.hd = {}
-				data.ywxh = '80033';
-                data.hd.ywxlxh =  '80032';
-              
-				data.ssywbh = item.ywbh
-				data.jd_gr  =  weituo.jd_gr.filter(item=>{
-					return item.qllb=='所有权'
-				})
-                data.jd_f  =  weituo.jd_f
-                data.jd_ql  =  weituo.jd_ql
-				data.zjjg   =    weituo.zjjg
-				data.zjr = weituo.zjr
-				this.$loading.show()
-				this.$api.saveData(data).then(async res=>{
-					//房源发布的梯户比例 上次交易 
-					let hunacundata = this.huancun()
-					hunacundata.forEach(data=>{data.ywbh = res})
-					this.$loading.show()
-					await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
-					this.$loading.show()
-					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:'80033'}})
-				})
-            },
               //缓存数据保存
 			huancun(item){
                 let ywdy = ''
@@ -484,7 +438,13 @@ import { peopleInfo,addzjr } from './commonFn.js';
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
                 let weituoyc = await this.$http.get(`v2/business/get/pre/store?ywbh=${item.ywbh}&sm=房源委托`)
-                
+                 //先判断是否有房源发布业务
+                let fwxx = await this.$http.get('/validate/validate/publish/is/only?bdcqzh='+weituo.jd_ql.syq[0].djywzmzshm)
+                    if(!fwxx.isPass){
+                    this.$loading.hide()
+                    this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
+                    return false
+                }
                 //添加校验 同单位下只能发起一笔业务
                 let delegation = {djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布'}
                 let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
