@@ -969,6 +969,8 @@ const pluginsFn = (versionType) => {
 							Info: kycObj.grqch + '^' + kycObj.zjhm,
 							brush_number: 2
 						}
+						alert(obj)
+						alert(obj.info)
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器

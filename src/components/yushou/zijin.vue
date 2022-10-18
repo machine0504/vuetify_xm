@@ -51,7 +51,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行名称" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.dwqch" auto-grow clearable ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行账号" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.yhzh" auto-grow clearable ></bit-input></v-col>
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管协议编号"  auto-grow clearable ></bit-input></v-col> -->
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.grxx[0].grqch" auto-grow clearable ></bit-input></v-col>
+                            <v-col v-if="juyh.grxx&&juyh.grxx.length&&juyh.grxx.length>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系人" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.grxx[0].grqch" auto-grow clearable ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="监管银行联系方式" :rules="formRules.NOEmpty" :disabled="!canEdit" v-model="juyh.lxdh" auto-grow clearable ></bit-input></v-col>
                         </v-row>
                     </v-card-text>
