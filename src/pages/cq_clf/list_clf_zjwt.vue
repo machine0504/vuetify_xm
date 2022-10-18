@@ -238,6 +238,13 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 }
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
+                //先判断是否有房源发布业务
+                let fwxx = await this.$http.get('/validate/validate/publish/is/only?bdcqzh='+weituo.jd_ql.syq[0].djywzmzshm)
+                    if(!fwxx.isPass){
+                    this.$loading.hide()
+                    this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
+                    return false
+                }
 				let data = {}
 				data.hd = {}
 				data.ywxh = '80033';

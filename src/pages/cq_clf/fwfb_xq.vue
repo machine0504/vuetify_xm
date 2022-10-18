@@ -228,7 +228,7 @@ export default {
 		},
         //初始化业务信息
 		getYcInfo(){
-            this.$http.get(`v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源发布`).then(res=>{
+            this.$http.get(`/v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源发布`).then(res=>{
                 this.ycDataArr = res
                 this.ycDataArr.forEach(obj=>{
                     for(let key in this.ycDataInfo){

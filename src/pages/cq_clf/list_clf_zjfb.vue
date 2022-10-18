@@ -301,12 +301,17 @@ import { peopleInfo,addzjr } from './commonFn.js';
                  //添加校验 同单位下只能发起一笔业务
                 let delegation = {djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布'}
                 let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
-                console.log(ywjy)
                 if(ywjy&&!ywjy.isPass){
                     this.$message.error(`${ywjy.mesg}`)
                     return false
                 }
-
+                 //先判断是否有房源发布业务
+                let fwxx = await this.$http.get('/validate/validate/publish/is/only?bdcqzh='+weituo.jd_ql.syq[0].djywzmzshm)
+                    if(!fwxx.isPass){
+                    this.$loading.hide()
+                    this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
+                    return false
+                }
 				let data = {hd:{}}
                 if(weituo.hd.agentInfo){data.hd.agentInfo = weituo.hd.agentInfo}
 				data.ywxh = '80033';
