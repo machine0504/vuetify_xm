@@ -37,9 +37,6 @@
       <div class="bit-title">
         <bit-title :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'"></bit-title>
       </div>
-      <div class="bit-title">
-        <bit-title title="业务流程进度"></bit-title>
-      </div>
       <div class="process-content">
         <template v-if="ifLYG">
           <div style="display: flex;justify-content: flex-end;flex-wrap: nowrap;">
