@@ -20,7 +20,7 @@
       </v-card-actions> -->
     </v-card>
     <v-btn color="success" fab class="fab_btn" @click="saveData" small>
-      保存
+      授权
     </v-btn>
     <v-btn color="error" fab class="fab_btn_all" @click="allSelect" small>
       全选
