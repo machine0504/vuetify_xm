@@ -965,34 +965,50 @@ const pluginsFn = (versionType) => {
 				plugins.bitKyc = async (kycObj) => {
 					window.kycObj = kycObj
 					return new Promise((resolve, reject) => {
-						const str = kycObj.grqch + '^' + kycObj.zjhm
+						let obj = {
+							Info: kycObj.grqch + '^' + kycObj.zjhm,
+							brush_number: 2
+						}
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 						//ios终端 
 						if (isiOS) {
-							alert('ios')
-							window.webkit.messageHandlers.LiveFace.postMessage(str)
+							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj)
 						} else {
-							alert('android')
-							javascript: android.LiveFace(str)
+							javascript: android.LiveFaceNumber(obj)
 						}
 						window.LiveFaceResult = (str) => {
-							alert(str)
 							let resobj = {
 								msg: '活体核验成功'
 							}
-							//人脸识别通过调接口存取状态
-							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-								ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-								grqch: window.kycObj.grqch,
-								zjhm: window.kycObj.zjhm,
-								rzbd: 1,//1是通过 0是不通过
-								cwyy: '个人人脸活体认证通过'
-							}).then(res => {
-								resolve(resobj)
-							})
+							let resobj1 = {
+								msg: '活体核验失败'
+							}
+							if (str == kycObj.grqch + '^' + kycObj.zjhm) {
+								//人脸识别通过调接口存取状态
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: window.kycObj.grqch,
+									zjhm: window.kycObj.zjhm,
+									rzbd: 1,//1是通过 0是不通过
+									cwyy: '个人人脸活体认证通过'
+								}).then(res => {
+									resolve(resobj)
+								})
+							} else {
+								//人脸识别通过调接口存取状态
+								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
+									grqch: window.kycObj.grqch,
+									zjhm: window.kycObj.zjhm,
+									rzbd: 0,//1是通过 0是不通过
+									cwyy: '个人人脸活体认证未通过'
+								}).then(res => {
+									resolve(resobj1)
+								})
+							}
 						}
 					})
 				}
@@ -1009,9 +1025,9 @@ const pluginsFn = (versionType) => {
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 						//ios终端 
 						if (isiOS) {
-							window.webkit.messageHandlers.ShareImageToThirdAppWithUrl.postMessage(obj)
+							window.webkit.messageHandlers.ShareImageToThirdAppWithUrl.postMessage(JSON.stringify(obj))
 						} else {
-							javascript: android.ShareImageToThirdAppWithUrl(obj)
+							javascript: android.ShareImageToThirdAppWithUrl(JSON.stringify(obj))
 						}
 					});
 				};
