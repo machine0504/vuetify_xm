@@ -297,6 +297,7 @@ export default {
 			ywdy: null,
       fbm:'',
       hdjdydm:'',
+      zl:'',
       fcfht:[],
       zdt:{},
       bdcqz:[],
@@ -311,18 +312,16 @@ export default {
             this.listData=this.$route.query.item;
             this.listData.czlx='ck'
             this.listData.ywxh='15991'
-            await this.$http
-              .post("/myhouse/business/house/info", 
-              this.listData
-              )
-              .then(async (res) => {
+            await this.$http.post("/myhouse/business/house/info",this.listData).then(async (res) => {
+              console.log(res)
                 this.houseData = res;
                 this.fbm=res.yd_f.zhlist[0].hlist[0].fbm
                 this.hdjdydm=res.yd_f.zhlist[0].hlist[0].hdjdydm
+                this.zl=res.yd_f.zhlist[0].hlist[0].zl
                 this.loadshow=true
                 if(this.versionType.indexOf('宝鸡')!=-1){
-                  await this.getfcfht()
-                  await this.getzdt()
+                  await this.getfcfht(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                  await this.getzdt(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   this.$previewRefresh();
                 }else{
@@ -382,17 +381,23 @@ export default {
 			});
 		},
     //获取房屋分层分布图
-    async getfcfht(){
+    async getfcfht(hdjdydm,bdcqzh){
       await this.$http.post('/myhouse/business/house/fcfht',{
-        fbm:this.fbm
+        fbm:this.fbm,
+        bdcqzh:bdcqzh,
+        bdcdyh:hdjdydm,
+        zl:this.zl
       }).then(res=>{
         this.fcfht=res
       })
     },
     //获取房屋宗地图
-    async getzdt(){
+    async getzdt(hdjdydm,bdcqzh){
       await this.$http.post('/myhouse/business/house/zdt',{
-        hdjdydm:this.hdjdydm
+        hdjdydm:this.hdjdydm,
+        bdcqzh:bdcqzh,
+        bdcdyh:hdjdydm,
+        zl:this.zl
       }).then(res=>{
         this.zdt=res
       })
