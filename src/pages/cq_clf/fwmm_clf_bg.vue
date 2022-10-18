@@ -422,6 +422,21 @@ export default {
                         }
                         if(this.QianZiZhuangTai.status==0){
                             this.btnType.btns.push({str: `保存`,color: '#1976d2',fn:()=>{
+								if(this.$refs['tab_htwh_0'][0]&&this.$refs['tab_htwh_0'][0].validate&&!this.$refs['tab_htwh_0'][0].validate()){
+								    this.$message.error('请将合同填写完整')
+								    return false
+								}
+								//增加合同价格检验
+								if(this.versionType.indexOf('重庆')!=-1){
+									if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
+									    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+									    return false
+									}
+									if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkGJJhtje()){
+									    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
+									    return false
+									}
+								}
                                this.$loading.show()
                                this.saveHtcol();
                                this.$api.saveData(this.modulesData).then(res=>{
@@ -431,21 +446,21 @@ export default {
                                this.$loading.hide()
                             }})
                             this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',fn:async ()=>{
-                                if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
+                                if(this.$refs['tab_htwh_0'][0]&&this.$refs['tab_htwh_0'][0].validate&&!this.$refs['tab_htwh_0'][0].validate()){
                                     this.$message.error('请将合同填写完整')
                                     return false
                                 }
-								//增加合同价格检验
-								if(this.versionType.indexOf('重庆')!=-1){
-									if(this.$refs.htwh&&!this.$refs.htwh.checkHtallje()&&this.status==2){
-									    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
-									    return false
-									}
-									if(this.$refs.htwh&&!this.$refs.htwh.checkGJJhtje()&&this.status==2){
-									    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
-									    return false
-									}
-								}
+                                //增加合同价格检验
+                                if(this.versionType.indexOf('重庆')!=-1){
+                                	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
+                                	    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+                                	    return false
+                                	}
+                                	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkGJJhtje()){
+                                	    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
+                                	    return false
+                                	}
+                                }
                                 //添加校验 是否在卖方名下 2022 07 29
                                 let obj = { ywbh:this.ywbh,
                                             validateSeller:{
@@ -541,6 +556,21 @@ export default {
                             if(this.status==1){
                                 this.btnType.btns = [
                                     {str: `保存`,color: '#1976d2',fn:async()=>{
+										if(this.$refs['tab_htwh_0'][0]&&this.$refs['tab_htwh_0'][0].validate&&!this.$refs['tab_htwh_0'][0].validate()){
+										    this.$message.error('请将合同填写完整')
+										    return false
+										}
+										//增加合同价格检验
+										if(this.versionType.indexOf('重庆')!=-1){
+											if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
+											    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+											    return false
+											}
+											if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkGJJhtje()){
+											    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
+											    return false
+											}
+										}
                                         this.$loading.show()
                                         this.saveHtcol();
                                         this.$api.saveData(this.modulesData)
@@ -548,21 +578,21 @@ export default {
                                         this.$loading.hide()
                                     }},
                                     {str: `线下签`,color: '#1976d2',fn:async ()=>{
-                                        if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
-                                            this.$message.error('请将合同填写完整')
-                                            return false
-                                        }
-										//增加合同价格检验
-										if(this.versionType.indexOf('重庆')!=-1){
-											if(this.$refs.htwh&&!this.$refs.htwh.checkHtallje()&&this.status==2){
-											    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
-											    return false
-											}
-											if(this.$refs.htwh&&!this.$refs.htwh.checkGJJhtje()&&this.status==2){
-											    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
-											    return false
-											}
-										}
+                                       if(this.$refs['tab_htwh_0'][0]&&this.$refs['tab_htwh_0'][0].validate&&!this.$refs['tab_htwh_0'][0].validate()){
+                                           this.$message.error('请将合同填写完整')
+                                           return false
+                                       }
+                                       //增加合同价格检验
+                                       if(this.versionType.indexOf('重庆')!=-1){
+                                       	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
+                                       	    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+                                       	    return false
+                                       	}
+                                       	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkGJJhtje()){
+                                       	    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
+                                       	    return false
+                                       	}
+                                       }
                                         this.status= 2
                                         this.$loading.show()
                                         await this.saveHtcol()
