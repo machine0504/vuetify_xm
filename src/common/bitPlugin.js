@@ -975,9 +975,9 @@ const pluginsFn = (versionType) => {
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 						//ios终端 
 						if (isiOS) {
-							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj)
+							window.webkit.messageHandlers.LiveFaceNumber.postMessage(JSON.stringify(obj))
 						} else {
-							javascript: android.LiveFaceNumber(obj)
+							javascript: android.LiveFaceNumber(JSON.stringify(obj))
 						}
 						window.LiveFaceResult = (str) => {
 							let resobj = {
