@@ -4,7 +4,7 @@
       <input ref="inputVideo" type="file" name="video" id="video-input" accept="video/*" capture="camera" @change="uploadMp4" v-show="false" />
       <v-row align="center">
         <v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
-          <template v-if="$bit.deviceType=='Mobile'"> 
+          <template v-if="$bit.deviceType=='Mobile'">
             <img src="../../assets/mp4.png" width="100" height="100" class="content" title="点击下载视频" />
           </template>
           <template v-else>
@@ -17,6 +17,11 @@
               left: 85px;
               z-index: 2;
             " width="25" height="25" @click="deleteImg($event, item1.wjxh)" />
+        </v-col>
+        <v-col v-if="uploadAble" cols="4" lg="2" xl="1" style="position: relative" @click="()=>{dialog=true}">
+          <div class="upload">
+            <img src="../../assets/add.png" alt />
+          </div>
         </v-col>
         <v-dialog v-model="dialog" max-width="60%" min-height="65%">
           <v-card>
