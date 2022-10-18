@@ -920,7 +920,7 @@ const pluginsFn = (versionType) => {
 			}
 		})
 		const deviceType = flag ? "PC" : "Mobile";
-		if (deviceType == 'PC') {
+		if (deviceType !== 'PC') {
 			plugins.bitKyc = async (kycObj) => {
 				return new Promise((resolve, reject) => {
 					//重庆人脸识别组件
@@ -961,16 +961,15 @@ const pluginsFn = (versionType) => {
 				})
 			};
 		} else {
-			if (localStorage.getItem('isYKB')) {
+			if (!localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
 					window.kycObj = kycObj
 					return new Promise((resolve, reject) => {
-						let obj = {
+						const obj = {
 							Info: kycObj.grqch + '^' + kycObj.zjhm,
 							brush_number: 2
 						}
-						alert(obj)
-						alert(obj.info)
+						alert(JSON.stringify(obj))
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
@@ -978,7 +977,8 @@ const pluginsFn = (versionType) => {
 						//ios终端 
 						if (isiOS) {
 							alert('ios')
-							window.webkit.messageHandlers.LiveFaceNumber.postMessage(obj)
+							alert(JSON.stringify(obj))
+							window.webkit.messageHandlers.LiveFaceNumber.postMessage(JSON.stringify(obj))
 						} else {
 							javascript: android.LiveFaceNumber(obj)
 						}
