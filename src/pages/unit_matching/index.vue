@@ -123,12 +123,12 @@ export default {
     listTypeFn() {
       this.headers = [
         { text: '不动产单元号', align: 'center nowrap', value: 'input' },
-        { text: '房屋id', align: 'center nowrap', value: 'FWBM', width: '100px' },
-        { text: '房屋坐落', align: 'center nowrap', value: 'FWZL', width: '120px' },
-        { text: '楼层', align: 'center nowrap', value: 'ZCS', width: '100px' },
-        { text: '建筑面积', align: 'center nowrap', value: 'JZMJ', width: '100px' },
-        { text: '规划用途', align: 'center nowrap', value: 'FWYT', width: '100px' },
-        { text: '开发商名称', align: 'center nowrap', value: 'JYZQC', width: '120px' }
+        { text: '房屋id', align: 'center nowrap', value: 'FWBM'},
+        { text: '房屋坐落', align: 'center', value: 'FWZL'},
+        { text: '楼层', align: 'center nowrap', value: 'ZCS'},
+        { text: '建筑面积', align: 'center nowrap', value: 'JZMJ'},
+        { text: '规划用途', align: 'center nowrap', value: 'FWYT'},
+        { text: '开发商名称', align: 'center', value: 'JYZQC'}
       ]
     },
     //获取列表数据
