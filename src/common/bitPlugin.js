@@ -1006,7 +1006,7 @@ const pluginsFn = (versionType) => {
 									rzbd: 0,//1是通过 0是不通过
 									cwyy: '个人人脸活体认证未通过'
 								}).then(res => {
-									resolve(resobj1)
+									reject(resobj1)
 								})
 							}
 						}
