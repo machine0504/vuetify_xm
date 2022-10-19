@@ -1007,31 +1007,23 @@ const pluginsFn = (versionType) => {
 						//android终端或者uc浏览器器
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 						//ios终端
-						try {
-							if (isiOS) {
-								window.webkit.messageHandlers.LiveFace.postMessage(obj.Info)
+						if (isiOS) {
+							window.webkit.messageHandlers.LiveFace.postMessage(obj.Info)
+						} else {
+							javascript: android.LiveFaceNumber(obj)
+						}
+						window.LiveFaceResult = (str) => {
+							let resobj = {
+								msg: '活体核验成功'
+							}
+							let resobj1 = {
+								msg: '活体核验失败'
+							}
+							if (str == (kycObj.grqch + '^' + kycObj.zjhm)) {
+								resolve(resobj)
 							} else {
-								javascript: android.LiveFaceNumber(obj)
+								reject(resobj1)
 							}
-							window.LiveFaceResult = (str) => {
-								alert(str)
-								let resobj = {
-									msg: '活体核验成功'
-								}
-								let resobj1 = {
-									msg: '活体核验失败'
-								}
-								if (str == (kycObj.grqch + '^' + kycObj.zjhm)) {
-									alert('success')
-									resolve(resobj)
-								} else {
-									alert('fail')
-									reject(resobj1)
-								}
-							}
-						} catch (error) {
-							alert(error)
-							reject(resobj1)
 						}
 					})
 				}
