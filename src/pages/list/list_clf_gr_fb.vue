@@ -303,13 +303,24 @@ export default {
 			this.$loading.show()
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
+			//发起之前先校验是否存在房源发布业务
+			let fwxx = await this.$http.get('/validate/validate/publish/is/only?bdcqzh='+item.bdcqzh)
+            	if(!fwxx.isPass){
+				this.$loading.hide()
+				this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
+				return false
+			}
+			
 			//申请之前先校验是否 有存量房买卖业务
 			let fwmm = await this.$http.post('/validate/validate/is/only',  {ywxh:'15991',fwxx:[{...data}]})
-				if(!fwmm.isPass){
+			if(!fwmm.isPass){
 				this.$loading.hide()
 				this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${fwmm.mesg}`)
 				return false
 			}
+			
+			
+			return false
 			//这里是调取老接口获取数据 拼装
 		    http_no_response.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(datat=>{
 				let res  = {}
