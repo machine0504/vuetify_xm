@@ -286,23 +286,7 @@
               
 				this.listData = []
 			},
-            //缓存数据保存
-			huancun(){
-				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc']
-				let huancunArr = []
-				key.forEach(key=>{
-					let obj = {
-						ywbh:'',
-						type:'房源发布',
-						name:key,
-						data:'',
-						id:'',
-						sm:"房源发布",
-					}
-					huancunArr.push(obj)
-				})
-				return huancunArr
-			},
+           
 			//存量房买卖业务申请
             async clfmmShenQing(item){
                 this.$loading.show()

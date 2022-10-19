@@ -268,7 +268,7 @@ export default {
 		},
 		 //缓存数据保存
 		huancun(item){
-			let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc','fb_ywdy','fb_ywcf']
+			let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc','fb_ywdy','fb_ywcf','fb_fwjzzt']
 			let huancunArr = []
 			key.forEach(key=>{
 				let obj = {
@@ -284,6 +284,9 @@ export default {
 				}
 				if(key=='fb_ywcf'){
 					obj.data = item.sfcf
+				}
+				if(key=='fb_fwjzzt'){
+					obj.sm = "房屋居住状态"
 				}
 				huancunArr.push(obj)
 			})

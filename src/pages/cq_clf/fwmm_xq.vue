@@ -140,7 +140,7 @@
                     </template>
                 </template>
 
-                <v-tab v-if="versionType.indexOf('延安')<0" href="#tab_zjjg" key="tab_zjjg">
+                <v-tab v-if="versionType.indexOf('延安')<0&&versionType.indexOf('重庆')<0" href="#tab_zjjg" key="tab_zjjg">
                     <span>资金监管</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
@@ -216,7 +216,7 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-        if(this.versionType.indexOf('延安')>=0){
+        if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
             this.stepCount = 4
         }
         if(this.versionType.indexOf('重庆')>=0){
@@ -513,8 +513,8 @@ export default {
                         jjht = true
                     }
                 })
-                if(jjht){
-                    this.fileList = res.total.filter(file=>{
+                if(!jjht){
+                    this.fileList = this.fileList.filter(file=>{
                         return file.wjmc!='经纪合同' 
                     })
                 }
@@ -1658,6 +1658,9 @@ export default {
                     if((this.status==2.2||this.status=='2.2')&&this.versionType.indexOf('邢台')>=0){
                            status = 3
                     }
+                    if((this.status==2||this.status=='2')&&this.versionType.indexOf('重庆')>=0){
+                        status = 4
+                    }
                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
                         resolove()
@@ -1677,6 +1680,9 @@ export default {
                         status = 2
                     }
                     if((this.status==2.1||this.status=='2.1')&&this.versionType.indexOf('邢台')>=0){
+                        status = 2
+                    }
+                    if((this.status==4||this.status=='4')&&this.versionType.indexOf('重庆')>=0){
                         status = 2
                     }
                     if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
