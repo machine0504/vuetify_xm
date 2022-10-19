@@ -1010,7 +1010,7 @@ const pluginsFn = (versionType) => {
 						if (isiOS) {
 							window.webkit.messageHandlers.LiveFace.postMessage(obj.Info)
 						} else {
-							javascript: android.LiveFaceNumber((obj))
+							javascript: android.LiveFaceNumber(obj)
 						}
 						window.LiveFaceResult = (str) => {
 							let resobj = {
@@ -1019,7 +1019,7 @@ const pluginsFn = (versionType) => {
 							let resobj1 = {
 								msg: '活体核验失败'
 							}
-							if (str == kycObj.grqch + '^' + kycObj.zjhm) {
+							if (str == (kycObj.grqch + '^' + kycObj.zjhm)) {
 								resolve(resobj)
 							} else {
 								reject(resobj1)

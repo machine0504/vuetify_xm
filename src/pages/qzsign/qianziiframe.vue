@@ -384,6 +384,7 @@ export default {
 				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源委托')>=0)){
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{
+						alert(res)
 						this.isLoad = false
 						if(this.ywData.hd.faceStatus){
 							for(let key in this.ywData.hd.faceStatus){
@@ -394,6 +395,7 @@ export default {
 							this.$api.saveData(this.ywData)
 						}
 					}).catch(async e=>{
+						alert(e)
 						if(!this.ywData.hd.faceStatus){
 							this.ywData.hd.faceStatus = {}
 							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
