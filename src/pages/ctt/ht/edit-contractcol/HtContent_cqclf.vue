@@ -800,15 +800,6 @@
 					this.htnr.jjjgbazsh.ycsjz = this.grInfo.dwinfo.zzzjhm
 				}
 			} 
-			//余款自动计算：余款=成交价-定金-首付款
-			/* if(this.htnr.fkfs.ycsjz == "贷款方式付款"){
-				if(this.htnr.cjjg.ycsjz != "" && this.htnr.dj.ycsjz != "" && this.htnr.sfkje.ycsjz != ""){
-					this.htnr.dkje.ycsjz = this.htnr.cjjg.ycsjz-this.htnr.dj.ycsjz-this.htnr.sfkje.ycsjz;
-				}
-			} */
-			if(this.htnr.cjjg.ycsjz != ""){
-				this.htnr.ycxfkje.ycsjz = this.htnr.cjjg.ycsjz
-			}
 		    this.getDyAndZlInfo();
 		},
 		watch: {
