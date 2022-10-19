@@ -374,6 +374,36 @@ export default {
 					this.ywxh = res.ywxh;
 					this.ywbh = res.ywbh;
 					this.ywData  =  res
+
+					//循环企业把他放到幢上
+					this.ywData.jd_gr.forEach(qy=>{
+						if(qy.dwlb=='自销企业'||qy.dwlb=='代销企业'){
+							qy.zhinfolist = []
+							qy.xsxx.forEach(xs=>{
+								qy.zhinfolist.push( xs.zhdjdydm)
+							})
+							//循环个人 判断个人是属于那个幢的 并将该幢的登记单元代码放到个人数组中去
+							qy.grxx.forEach(gr=>{
+								gr.zhdjdydmlist = []
+								qy.xsxx.forEach(xs=>{
+									if(xs.xsfzr.indexOf(gr.zjhm)>=0&&gr.zhdjdydmlist.indexOf(xs.zhdjdydm)<0){
+										gr.zhdjdydmlist.push(xs.zhdjdydm)
+									}
+								})
+							})
+
+							
+						}
+					})
+					//将不属于幢的销售人给去除掉
+					this.ywData.jd_gr.forEach(qy=>{
+						if(qy.dwlb=='自销企业'||qy.dwlb=='代销企业'){
+							qy.grxx = qy.grxx.filter(gr=>{
+								return gr.zhdjdydmlist.length>0||gr.grlb=='法定代表人'
+							})
+						}
+					})
+
 					try{
                         this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
 					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
@@ -753,6 +783,22 @@ export default {
 			}catch{
 
 			}
+			
+			this.ywData.jd_gr.forEach(qy=>{
+				if(qy.dwlb=='自销企业'||qy.dwlb=='代销企业'){
+                    qy.xsxx.forEach(xs=>{
+						xs.xsfzr = []
+						qy.grxx.forEach(gr=>{
+							if(gr.grlb=='销售负责人'){
+								if(gr.zjhm!=''&&gr.zhdjdydmlist.indexOf(xs.zhdjdydm)>=0&&xs.xsfzr.indexOf(gr.zjhm)<0){
+									xs.xsfzr.push(gr.zjhm)
+								}
+							}
+							
+						})
+					})
+				}
+			})
 			//修改物业费用
             this.$api.saveData(this.ywData).then(async res => {
                 let httpArr = [];
