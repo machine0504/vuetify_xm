@@ -16,7 +16,7 @@ const SZC_LIST_NO = [];
 const HJ_LIST = [];
 const HJ_LIST_NO = [];
 //EMS
-const EMS_LIST = ['体验区','盐城','铜陵'];
+const EMS_LIST = ['体验区','盐城','铜陵','宝鸡'];
 const EMS_LIST_NO = ['连云港'];
 //交易者性质
 const JYZXZ_LIST = ['体验区','北海'];
