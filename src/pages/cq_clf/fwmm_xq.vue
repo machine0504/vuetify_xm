@@ -347,7 +347,7 @@ export default {
 
             nohtwh:[],
             nohtyl:[],
-            //电子签章签字的判断
+            //电子签章签名的判断
             needscan:false,
             
             qianziobj:{},
@@ -398,9 +398,9 @@ export default {
                     this.modulesData.jd_gr = this.modulesData.jd_gr.filter(gr=>{
                         return gr.qllb == '所有权'
                     })
-                     if(!this.modulesData.hd.agentInfo){
+                    if(!this.modulesData.hd.agentInfo){
                         this.modulesData.hd.agentInfo = {}
-                     }
+                    }
                     this.modulesData.jd_gr.forEach(jd=>{
                         if(jd.qllb=='所有权'){
                             if(jd.grqch==this.grInfo.grqch&&jd.zjhm==this.grInfo.zjhm){
@@ -926,7 +926,7 @@ export default {
                     if(this.QianZiZhuangTai.status==1&&this.needscan){
                         this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                             fn:async ()=>{
-                                this.$confirm('返回上一步将删除电子签字数据,是否返回上一步',[
+                                this.$confirm('返回上一步将删除电子签名数据,是否返回上一步',[
                                     {text:'取消',onPress:()=>{}},
                                     {text:'确定',onPress:async ()=>{
                                         this.$loading.show()
@@ -950,7 +950,7 @@ export default {
                                 ])
                             }
                         })
-                        this.btnType.btns.push({str: `分享签字二维码`,color: '#1976d2',
+                        this.btnType.btns.push({str: `分享签名二维码`,color: '#1976d2',
                             fn:()=>{
                                 this.showScanFn()
                             }
@@ -982,7 +982,7 @@ export default {
                     if(this.QianZiZhuangTai.status==1&&!this.sfdlr&&!this.faceStatus&&this.status=='5'){
                         this.btnType.btns = [
                             {
-                                str: `分享签字二维码`,color: '#1976d2',
+                                str: `分享签名二维码`,color: '#1976d2',
                                 fn:async ()=>{
                                     this.showScanFn()
                                 }
@@ -990,7 +990,7 @@ export default {
                             {
                                 str: `线下签`,color: '#1976d2',
                                 fn:async ()=>{
-                                    this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
+                                    this.$confirm('使用线下签将删除电子签名数据,是否采用线下签署',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
@@ -1048,7 +1048,7 @@ export default {
                 }
                 //有房家庭同意按钮
                 if(this.grInfo.dwinfo.dwlb=='有房家庭' &&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'&&this.showButtonFamily){
-                    //这里是不需要电子签名签字的按钮
+                    //这里是不需要电子签名签名的按钮
                     if(!this.needscan){
                         if(this.status!=5){
                             this.btnType.btns.push({ str:this.modulesData.zjr.length>0?'请填写家庭信息,无误后等待经纪填写信息':'请填写家庭信息,无误后等待卖方填写信息',color: '#FF9652',fn:()=>{}})
@@ -1108,7 +1108,7 @@ export default {
                     }
                     if(this.QianZiZhuangTai.status==1&&this.needscan){
                         this.btnType.btns.push({str: `不同意`,color: '#1976d2',fn:()=>{
-                            this.$confirm('不同意会导致其他业务参与人员的签字数据被清除',[
+                            this.$confirm('不同意会导致其他业务参与人员的签名数据被清除',[
                                         {text:'取消',onPress:()=>{}},
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.show()
@@ -1255,7 +1255,7 @@ export default {
                 callback();
             }
 		},
-        //开始一个新的签字任务
+        //开始一个新的签名任务
 		async BeginnewQianZiMMZJJG(callback){
             this.$loading.show()
             if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
@@ -1507,7 +1507,7 @@ export default {
                                     ])
                                 }
                                 
-                                //生成监管子账号之后再发起签章签字任务
+                                //生成监管子账号之后再发起签章签名任务
                                 this.$loading.show()
                                 await this.initYw()
                                 if(!this.modulesData.zjjg.jgzzh||this.modulesData.zjjg.jgzzh==''){
@@ -1682,7 +1682,7 @@ export default {
         //判断是否进入页面需要弹窗
         changeZjjg(){
             console
-             //如果样式为展示状态  已经开始电子签章签字
+             //如果样式为展示状态  已经开始电子签章签名
             if(!this.isEdit&&this.ywdy.hddy.hdwzh=='首活动'&&(this.QianZiZhuangTai.status!=0||this.status==5)){
                 if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
                     this.zjjgShow = false
@@ -1691,14 +1691,14 @@ export default {
                 }
             }
         },
-        //签字二维码
+        //签名二维码
         showScanFn(){
             let shareConfig={
                 config1: `扫码确认买卖业务信息:`,
                 config2: '有待签署的文件',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请您确认签字信息是否无误`
+                config3: `请您确认签名信息是否无误`
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },

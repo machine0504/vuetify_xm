@@ -1020,27 +1020,9 @@ const pluginsFn = (versionType) => {
 								msg: '活体核验失败'
 							}
 							if (str == kycObj.grqch + '^' + kycObj.zjhm) {
-								//人脸识别通过调接口存取状态
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: window.kycObj.grqch,
-									zjhm: window.kycObj.zjhm,
-									rzbd: 1,//1是通过 0是不通过
-									cwyy: '个人人脸活体认证通过'
-								}).then(res => {
-									resolve(resobj)
-								})
+								resolve(resobj)
 							} else {
-								//人脸识别通过调接口存取状态
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: window.kycObj.grqch,
-									zjhm: window.kycObj.zjhm,
-									rzbd: 0,//1是通过 0是不通过
-									cwyy: '个人人脸活体认证未通过'
-								}).then(res => {
-									reject(resobj1)
-								})
+								reject(resobj1)
 							}
 						}
 					})
