@@ -403,9 +403,6 @@ export default {
 							})
 						}
 					})
-                    this.ywData.jd_gr =  this.ywData.jd_gr.filter(gr=>{
-								return gr.dwlb!='自销企业'&&gr.dwlb!='代销企业'
-							})
 					try{
                         this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
 					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
