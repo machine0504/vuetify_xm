@@ -23,7 +23,7 @@
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									  <bit-input  @input="watchMoney"  required uppercase auto-grow label="成交价格" v-model="htnr.cjjg.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									  <bit-input  @input="watchMoney"  required uppercase auto-grow label="成交价格" v-model="htnr.cjjg.ycsjz" suffix="元" :rules="formRules.moneyRules" @change="dyChange"></bit-input>
 									</v-col>
 									
 									<!-- 20220915新增 -->
