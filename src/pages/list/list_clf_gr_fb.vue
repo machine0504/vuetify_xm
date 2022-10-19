@@ -319,8 +319,6 @@ export default {
 				return false
 			}
 			
-			
-			return false
 			//这里是调取老接口获取数据 拼装
 		    http_no_response.post('/businesslpb/getHouseDetail',data,{bitload:false}).then(datat=>{
 				let res  = {}
