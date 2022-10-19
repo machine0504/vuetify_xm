@@ -105,15 +105,14 @@
 									</bit-title>
 								</div>
 								<div v-for="(xsqy,index1) in data.jd_gr" :key="'indexxsqy_' + index1" :style="{marginTop:index1>0?'12px':''}">
-									<v-card outlined v-if="(xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销企业')&&xsqy.xsxx[0]&&xsqy.xsxx[0].zhdjdydm==zh.zhdjdydm">
+									<v-card outlined v-if="(xsqy.dwlb=='自销企业'||xsqy.dwlb=='代销企业')&&xsqy.zhinfolist.indexOf(zh.zhdjdydm)>=0">
 										<div class="del-btn-div">
 											<v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="xsqyDelFn(xsqy,zh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 										</div>
 										<v-card-text class="pa-2 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-													
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="销售方式" :disabled="!canEdit" noDefault :items="cqxsfs" item-text="text" item-value="value" v-model="xsqy.xsfs" @change="xsfsChangeFn($event,xsqy)"></bit-select>
+													<bit-select label="销售方式" :disabled="!canEdit" noDefault :items="cqxsfs" item-text="text" item-value="value" v-model="xsqy.xsfs" @change="xsfsChangeFn($event,xsqy,zh)"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业全称" :rules="formRules.NOEmpty" auto-grow :disabled="!canEdit"  v-model="xsqy.dwqch"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="企业信用代码" :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow  v-model="xsqy.zjhm"></bit-input></v-col>
@@ -133,14 +132,15 @@
 												<div class="bit-title">
 													<bit-title title="销售负责人">
 														<template slot="btn">
-															<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " depressed text color="primary" @click="xsfzrAddFn(xsqy)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+															<v-btn title="添加" v-if='canEdit' class="add-btn px-0 " depressed text color="primary" @click="xsfzrAddFn(xsqy,zh)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 														</template>
 													</bit-title>
 												</div>
 												<div v-for="(xsfzr,index2) in xsqy.grxx" :key="'indexxsfzr_' + index2" :style="{marginTop:index2>0?'12px':''}">
-													<v-card outlined v-if="xsfzr.grlb=='销售负责人'">
+													<v-card outlined v-if="xsfzr.grlb=='销售负责人'&&xsfzr.zhdjdydmlist.indexOf(zh.zhdjdydm)>=0">
 														<div class="del-btn-div">
-															<v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+															
+															<v-btn title="移除" v-if='canEdit' class="del-btn" depressed text color="error" @click="xsfzrDelFn(xsfzr,xsqy,zh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 														</div>
 														<v-card-text class="pa-2 pb-3 pt-1">
 															<v-row class="pa-0 ma-0">
@@ -311,7 +311,7 @@ export default {
 			return this.$refs.form_xsfa.validate();
 		},
 		//销售方式xsfsChangeFn
-		xsfsChangeFn(e,xsqy){
+		xsfsChangeFn(e,xsqy,zh){
 			if(e==='代销'&&xsqy.dwlb=='代销企业'){
 				return false
 			}
@@ -343,6 +343,7 @@ export default {
 					zjlb:'居民身份证',
 					zjhm:'',
 					lxdh:'',
+					zhdjdydmlist:[zh.zhdjdydm]
 				}
 			]
 			}else if(e==='自销'){
@@ -369,6 +370,7 @@ export default {
 					zjlb:'居民身份证',
 					zjhm:'',
 					lxdh:'',
+					zhdjdydmlist:[zh.zhdjdydm]
 				}]
 			}
 			this.$emit('changexiaoshou')
@@ -381,66 +383,82 @@ export default {
 		},
 		//销售企业添加
 		xsqyAddFn(zh,index){
-			
 			this.data.jd_gr.push({
-			xsfs:'自销',
-			dwqch:this.dwinfoData.dwqch,
-			zjlb:this.dwinfoData.zjlb,
-			zjhm:this.dwinfoData.zjhm,
-			lxdh:this.dwinfoData.lxdh,
-			dz:this.dwinfoData.dz,
-			dwlb:'自销企业',
-			js:'自销企业',
-			xsxx:[
-				{
-					zl:zh.zl,
-					zhdjdydm:zh.zhdjdydm,
-				}
-			],
-			grxx:[
-				{
-					grlb: '法定代表人',
-					js: '法定代表人',
-					grqch: this.dwinfoData.fddbr.grqch,
-					zjhm: this.dwinfoData.fddbr.zjhm,
-					zjlb: '居民身份证',
-					lxdh: this.dwinfoData.fddbr.lxdh,
-				
-				},{
-					grlb:'销售负责人',
-					js:'销售负责人',
-					grqch:'',
-					zjlb:'居民身份证',
-					zjhm:'',
-					lxdh:'',
-				}
-			]
+				xsfs:'自销',
+				dwqch:this.dwinfoData.dwqch,
+				zjlb:this.dwinfoData.zjlb,
+				zjhm:this.dwinfoData.zjhm,
+				lxdh:this.dwinfoData.lxdh,
+				dz:this.dwinfoData.dz,
+				dwlb:'自销企业',
+				js:'自销企业',
+				xsxx:[
+					{
+						zl:zh.zl,
+						zhdjdydm:zh.zhdjdydm,
+					}
+				],
+				grxx:[
+					{
+						grlb: '法定代表人',
+						js: '法定代表人',
+						grqch: this.dwinfoData.fddbr.grqch,
+						zjhm: this.dwinfoData.fddbr.zjhm,
+						zjlb: '居民身份证',
+						lxdh: this.dwinfoData.fddbr.lxdh,
+					
+					},{
+						grlb:'销售负责人',
+						js:'销售负责人',
+						grqch:'',
+						zjlb:'居民身份证',
+						zjhm:'',
+						lxdh:'',
+						zhdjdydmlist:[zh.zhdjdydm]
+					}
+				],
+				zhinfolist:[zh.zhdjdydm]
 		})
 			this.$forceUpdate();
 		},
 		//销售企业删除
 		xsqyDelFn(xsqy,zh){
+			//判断这个幢上有几个销售企业 
 			let xiaoshouqiye = 0
-			
-			 this.data.jd_gr.forEach(item=>{
+			this.data.jd_gr.forEach(item=>{
 				 if(item.dwlb=='自销企业'||item.dwlb=='代销企业'){
-					 if(item.xsxx[0].zhdjdydm==zh.zhdjdydm){
-						 xiaoshouqiye = xiaoshouqiye + 1
-					 }
+					item.xsxx.forEach(item=>{
+						if(item.zhdjdydm==zh.zhdjdydm){
+							xiaoshouqiye = xiaoshouqiye + 1
+						}
+					})
+					
 				 }
-			 })
-			
+			})
 			if(xiaoshouqiye<2){
 				this.$message.error('每一幢下面至少需要一个销售企业')
 				return false
 			}
+			//判断这个销售企业有没有被多个幢使用 如果被多个幢使用则仅仅删除这个幢的引用
+			xsqy.xsxx = xsqy.xsxx.filter(item=>{
+				return item.zhdjdydm != zh.zhdjdydm
+			})
+			if(xsqy.xsxx.length>0){
+				xsqy.zhinfolist = xsqy.zhinfolist.filter(xsqyxs=>{
+					return xsqyxs != zh.zhdjdydm
+				})
+				this.$forceUpdate();
+                return false
+			}
+			
+			//如果没有被多个幢引用则直接删除
 			xsqy.sfyx = '0';
 			let delIndex = this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx == '0');
 			this.data.jd_gr.splice(delIndex, delIndex>-1?1:0);
 			this.$forceUpdate();
 		},
 		//销售负责人添加
-		xsfzrAddFn(xsqy){
+		xsfzrAddFn(xsqy,zh){
 			xsqy.grxx.push({
 				grlb:'销售负责人',
 				js:'销售负责人',
@@ -448,11 +466,20 @@ export default {
 				zjlb:'居民身份证',
 				zjhm:'',
 				lxdh:'',
+				isyxxx:'1',
+				zhdjdydmlist:[zh.zhdjdydm]
 			})
 			this.$forceUpdate();
 		},
 		//销售负责人删除
-		xsfzrDelFn(xsfzr,xsqy){
+		xsfzrDelFn(xsfzr,xsqy,zh){
+			xsfzr.zhdjdydmlist = xsfzr.zhdjdydmlist.filter(item=>{
+				return item!=zh.zhdjdydm
+			})
+			if(xsfzr.zhdjdydmlist.length>0){
+				this.$forceUpdate();
+				return false
+			}
 			xsfzr.sfyx = '0';
 			let delIndex = xsqy.grxx.findIndex(val => val.sfyx && val.sfyx == '0');
 			xsqy.grxx.splice(delIndex, delIndex>-1?1:0);

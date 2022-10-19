@@ -102,6 +102,7 @@
 import btn from '@/components/modules/btn';
 import { nameExit } from '@/pages/apply/name';
 import qzhSearch from '@/components/qzhSearch/qzhSearch'
+import {http_no_response} from '@/common/http'
 export default {
 	name: 'list_fyfh',
 	components: {btn,qzhSearch},
@@ -286,7 +287,25 @@ export default {
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
 			//这里是调取老接口获取数据 拼装
-		    let res =  await this.$http.post('/businesslpb/getHouseDetail',data,{bitload:false})
+		    let res =  {}
+			//这里是调取老接口获取数据 拼装
+			let houseInfoObj =  await http_no_response.post('/businesslpb/getHouseDetail',data,{bitload:false})
+			if(houseInfoObj.data&&houseInfoObj.data.data){
+				res = houseInfoObj.data.data
+			}else{
+				this.$confirm(res.msg, [{text: '查询失败请核对信息后重试'}]);
+				this.$loading.hide()
+				return false
+			}
+			if(res.type=='error'){
+				if(res.msg.indexOf('找不到节点')>=0){
+					this.$confirm(res.msg, [{text: '查询失败请核对信息后重试'}]);
+				}else{
+					this.$confirm(res.msg, [{text: '知道了'}]);
+				}
+				this.$loading.hide()
+				return false
+			}
 			let savedata = {
                 jd_ql:{},
                 jd_gr:[],

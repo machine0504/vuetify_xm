@@ -284,7 +284,7 @@ export default {
                         if(this.grInfo.dqdwlb=='有房家庭'){
                             if(this.QianZiZhuangTai.status==0||this.QianZiZhuangTai.status==1){
                                 this.btnType.btns.push({
-                                    color: '#1976d2',str: `前往电子签字页面`,
+                                    color: '#1976d2',str: `前往电子签名页面`,
                                     fn:()=>{
                                         this.$loading.show()
                                         if(this.QianZiZhuangTai.status==1){
@@ -302,7 +302,7 @@ export default {
                                 if(this.acceptObj.yjnr=='0'){
                                     this.btnType.btns = [
                                         {
-                                            str: '前往电子签字',
+                                            str: '前往电子签名',
                                             color: '#1976d2',
                                             fn: async () =>{
                                                 this.$loading.show()
@@ -348,13 +348,13 @@ export default {
                                 
                             }
                         }else if(this.grInfo.dqdwlb=='经纪企业'){
-                            this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#1976d2',fn:async()=>{
+                            this.btnType.btns.push({str: `邀请委托人电子签名`,color: '#1976d2',fn:async()=>{
                                 let shareConfig={
                                     config1: `扫码前往确认信息:`,
                                     config2: '有待签署的文件',
                                     config11: '业务编号:',
                                     config22: this.ywbh,
-                                    config3: `请您确认签字信息是否无误`,
+                                    config3: `请您确认签名信息是否无误`,
                                     buttonControl:'房源发布'
                                 }
                                 this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
