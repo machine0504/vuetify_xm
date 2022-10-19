@@ -414,7 +414,7 @@
 			async maimai(item){
 				//申请之前先校验是否 有存量房买卖业务
 				let fwmm = await this.$http.post('/validate/validate/is/only',  {ywxh:'15991',fwxx:[{...item}]})
-			     if(!fwmm.isPass){
+			    if(!fwmm.isPass){
                     this.$loading.hide()
                     this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${fwmm.mesg}`)
                     return false

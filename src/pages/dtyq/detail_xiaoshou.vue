@@ -403,7 +403,6 @@ export default {
 							})
 						}
 					})
-
 					try{
                         this.ywData.jd_f.fpq = this.ywData.jd_f.pq.split('/')[0]
 					    this.ywData.jd_f.zpq = this.ywData.jd_f.pq.split('/')[1]
