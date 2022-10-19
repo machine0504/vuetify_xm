@@ -844,6 +844,10 @@ export default {
                                                 clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                                 zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+
+                                                zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
+                                                zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
+                                                zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
                                             }
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                                 hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -1493,6 +1497,10 @@ export default {
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                     zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+
+                                    zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
+                                    zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
+                                    zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
                                 }
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                     hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -1798,6 +1806,10 @@ export default {
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                     zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+
+                                    zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
+                                    zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
+                                    zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
                                 }
                                
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){

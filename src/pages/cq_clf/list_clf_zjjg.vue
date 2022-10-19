@@ -545,6 +545,13 @@
                     ywdata.hd.clfzjjgYhkhJdYhkh = data.hd.clfzjjgYhkhJdYhkh 
 
                     ywdata.hd.zjjgydjkrq = data.hd.zjjgydjkrq 
+
+                    ywdata.hd.zjjgcqddyjy = data.hd.zjjgcqddyjy 
+                    ywdata.hd.zjjgcqyhkyh = data.hd.zjjgcqyhkyh? data.hd.zjjgcqyhkyh:''
+                    ywdata.hd.zjjgcqyhkyhzh = data.hd.zjjgcqyhkyhzh ? data.hd.zjjgcqyhkyhzh:''
+                    
+                     
+
                                                 
                     if(data.hd.agentInfo ){
                         ywdata.hd.agentInfo = data.hd.agentInfo 
