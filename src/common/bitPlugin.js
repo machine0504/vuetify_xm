@@ -277,6 +277,39 @@ const pluginsFn = (versionType) => {
 				})
 			})
 		}
+		//铜陵-我的不动产查看不动产电子证照-龙长红-20221018
+		plugins.myhouse = async (bdcqzh,bdcdyh) => {
+			return new Promise((resolve, reject) => {
+				let grInfo = JSON.parse(localStorage.getItem('_userinfo'))
+				Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
+					name: grInfo.zjhm,
+					zjhm: grInfo.grqch,
+					bdcqzh:bdcqzh,
+					bdcdyh:bdcdyh
+				}).then(res => {
+					if (window.hydra) {
+						window.hydra.customPlugin({
+							action: 'WstFacePlugin.faceConfirmParams',
+							params: { fvtoken: res.fvtoken, key: res.key },
+							success: function (res1) {
+								Vue.prototype.$http.post('/wstRlsb/accessCheck', {
+									accessToken: res1.accessToken
+								}).then(res2 => {
+									res1.fvtoken = res.fvtoken;
+									res1.msg = '活体核验成功'
+									resolve(res1)
+								})
+							},
+							fail: function () {
+								reject('活体核验失败!')
+							}
+						});
+					} else {
+						reject('hydra 不存在')
+					}
+				})
+			})
+		}
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise((resolve, reject) => {
