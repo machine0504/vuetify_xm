@@ -433,7 +433,15 @@
 							this.click_item.ywxh = this.ywxh;
 							this.click_item.ywbh = this.yw_obj.ywbh;
 							this.click_item.handle = handle;
-							this.dialog.flag = true;
+							//重庆注册经纪企业，提交下一步，弹出填写意见框。应不需要注册人填写意见
+							if(this.versionType.indexOf('重庆') == -1){
+								this.dialog.flag = true;
+							}else{
+								this.$ctt_workflow_submit(this.ywxh, this.yw_obj.ywbh, '同意').then(resp => {
+									this.$message.success(this.$CT.OPER_SUCCESS);
+									this.$bit.router.replace('/index');
+								});
+							}
 						}
 					}else{
 						//莫可衡20220624-003 先提交法人扫码 再由法人提交住建审核
@@ -452,7 +460,15 @@
 							this.click_item.ywxh = this.ywxh;
 							this.click_item.ywbh = this.yw_obj.ywbh;
 							this.click_item.handle = handle;
-							this.dialog.flag = true;
+							//重庆注册经纪企业，提交下一步，弹出填写意见框。应不需要注册人填写意见
+							if(this.versionType.indexOf('重庆') == -1){
+								this.dialog.flag = true;
+							}else{
+								this.$ctt_workflow_submit(this.ywxh, this.yw_obj.ywbh, '同意').then(resp => {
+									this.$message.success(this.$CT.OPER_SUCCESS);
+									this.$bit.router.replace('/index');
+								});
+							}
 						}
 					}
 				}

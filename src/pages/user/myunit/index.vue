@@ -735,7 +735,7 @@ export default {
     },
     //移除成员
     async detach() {
-      if (this.dqdwlb.indexOf('有房家庭') !== -1 || this.dqdwlb.indexOf('研发人员') !== -1 || this.dqdwlb.indexOf('体验用户') !== -1 || this.dqdwlb.indexOf('公积金') !== -1) {
+      // if (this.dqdwlb.indexOf('有房家庭') !== -1 || this.dqdwlb.indexOf('研发人员') !== -1 || this.dqdwlb.indexOf('体验用户') !== -1 || this.dqdwlb.indexOf('公积金') !== -1) {
         console.log(this.index);
         this.$confirm('确认移除成员.014MDX', [
           { text: '取消' },
@@ -759,21 +759,21 @@ export default {
             }
           }
         ]);
-      } else {
-        let dqgrqch = this.grInfo.grqch;
-        let shareConfig = {
-          config3: this.yhdwfzr !== '' ? `请分享此二维码给单位负责人审核` : `请分享此二维码给法人代表审核`
-        };
-        let sessionId = 'shareConfig_' + this.$bit.uuid();
-        this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-        this.$bit.router.replace('/share', {
-          share:
-            this.yhdwfzr !== ''
-              ? `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&yhdwfzr=${this.yhdwfzr}`
-              : `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}&fddwtogether=${this.fddwtogether}`,
-          shareType: sessionId
-        });
-      }
+      // } else {
+      //   let dqgrqch = this.grInfo.grqch;
+      //   let shareConfig = {
+      //     config3: this.yhdwfzr !== '' ? `请分享此二维码给单位负责人审核` : `请分享此二维码给法定代表人审核`
+      //   };
+      //   let sessionId = 'shareConfig_' + this.$bit.uuid();
+      //   this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+      //   this.$bit.router.replace('/share', {
+      //     share:
+      //       this.yhdwfzr !== ''
+      //         ? `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&yhdwfzr=${this.yhdwfzr}`
+      //         : `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&fddbrzjhm=${this.fddbrzjhm}&fddwtogether=${this.fddwtogether}`,
+      //     shareType: sessionId
+      //   });
+      // }
     },
     //角色切换
     async loginFn(logData, dwlb) {

@@ -722,7 +722,7 @@ export default {
             }else{
                 this.btnType = {backFn:'否',btns:[]}
                 this.$loading.show()
-                if(this.grInfo.dqdwlb=='有房家庭'){
+                if(this.grInfo.dqdwlb=='有房家庭'&&this.versionType.indexOf('重庆')<0){
                     this.btnType.btns.push({str: `房源复核`,color: '#1976d2',fn:async()=>{
                         this.$confirm(`确认发起房源复核申请业务?`, [
                             { text: '暂不申请' },
