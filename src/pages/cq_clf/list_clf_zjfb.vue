@@ -167,14 +167,14 @@ import { peopleInfo,addzjr } from './commonFn.js';
 			}
 		},
 		async created() {
-		    this.searchDataFn()
-		},
-        async mounted(){
             this.ywxh = this.$route.query.ywxh
-            
             if(this.ywxh==80042||this.ywxh==80110){
                 this.zt=1
             }
+		    this.searchDataFn()
+		},
+        async mounted(){
+           
             this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
             this.$refs.scroll.style.height = `calc(100% - ${120}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
