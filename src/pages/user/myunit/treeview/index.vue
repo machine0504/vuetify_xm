@@ -25,6 +25,9 @@
     <v-btn color="error" fab class="fab_btn_all" @click="allSelect" small>
       全选
     </v-btn>
+        <v-btn color="primary" fab class="fab_btn_noall" @click="noallSelect" small>
+      反选
+    </v-btn>
   </v-container>
 </template>
 
@@ -150,48 +153,21 @@ export default {
     },
     //全选
     allSelect() {
-      this.$confirm('确认全部选中?', [
-        {
-          text: '否',
-        },
-        {
-          text: '是',
-          onPress: () => {
-            let allArr = []
-            this.items.forEach((v) => {
-              allArr.push(v.id)
-              v.children.forEach((m) => {
-                allArr.push(m.id)
-              })
-            })
-            allArr = [...new Set(allArr)]
-            if (this.$route.query.dwxh) {
-              this.$http
-                .post('/qx/management/grant/grantMenusForZdwcy', {
-                  grxh: this.$route.query.grxh,
-                  xtmc: '',
-                  ywdyxhs: allArr,
-                })
-                .then((res) => {
-                  this.$message.success('授权成功')
-                  this.$router.replace('/user/myunit')
-                })
-            } else {
-              this.$http
-                .post('/qx/grant2user', {
-                  targetUserIds: [this.$route.query.grxh],
-                  authList: allArr,
-                  xtmc: this.$xtmc,
-                })
-                .then((res) => {
-                  this.$message.success('授权成功')
-                  this.$router.replace('/user/myunit')
-                })
-            }
-          },
-        },
-      ])
+      let allArr = []
+      this.items.forEach((v) => {
+        allArr.push(v.id)
+        v.children.forEach((m) => {
+          allArr.push(m.id)
+        })
+      })
+      this.newarr = [...new Set(allArr)]
+      this.itemKey=this.newarr
     },
+    //反选
+    noallSelect(){
+      this.itemKey=[]
+      this.newarr=[]
+    }
   },
 }
 </script>
@@ -199,9 +175,14 @@ export default {
 .fab_btn {
   position: fixed;
   top: 160px;
-  right: 100px;
+  right: 150px;
 }
 .fab_btn_all {
+  position: fixed;
+  top: 160px;
+  right: 100px;
+}
+.fab_btn_noall {
   position: fixed;
   top: 160px;
   right: 50px;

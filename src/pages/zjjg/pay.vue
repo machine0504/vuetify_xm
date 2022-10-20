@@ -634,6 +634,18 @@ export default {
 				return false;
 			}
 		},
+		//开发企业放到第一位
+		qypx(){
+			let qy = {}
+			this.ywData.jd_gr.forEach((item,index)=>{
+				if(item.dwlb=='开发企业'){
+					qy = item
+					this.ywData.jd_gr.splice(index,1)
+					return 
+				}
+			})
+			this.ywData.jd_gr.unshift(qy)
+		},
 		//获取业务详情
 		getDetailDataFn(callback) {
 			return new Promise((reslove, rej) => {
@@ -641,6 +653,7 @@ export default {
 					.get('/v2/business/queryDetailData?ywbh=' + this.ywbh)
 					.then(res => {
 						this.ywData = res;
+						this.qypx()
 						this.ywxh = res.ywxh;
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
