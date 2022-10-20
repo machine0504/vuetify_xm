@@ -739,6 +739,7 @@ export default {
 					zh.lpbShow = false;
 				})
 				this.ywData = res;
+				this.qypx()
 			});
 			if (callback) {
 				callback();
@@ -1395,7 +1396,19 @@ export default {
 				console.log(zhdsjgzjzje,zhdxjgzjzje,zh.jgzjzje,xmjgzjzje)
 			});
 			this.ywData.yd_f.jgzjzje = xmjgzjzje;
-		}
+		},
+		//开发企业放到第一位
+		qypx(){
+			let qy = {}
+			this.ywData.jd_gr.forEach((item,index)=>{
+				if(item.dwlb=='开发企业'){
+					qy = item
+					this.ywData.jd_gr.splice(index,1)
+					return 
+				}
+			})
+			this.ywData.jd_gr.unshift(qy)
+		},
 	}
 };
 </script>
