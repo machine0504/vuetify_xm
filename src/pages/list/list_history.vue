@@ -1,5 +1,5 @@
 <template>
-  <div  class="bit-page-container" v-if="!isLoad" :style="versionType.indexOf('汉中')!=-1?'position:relative;top:0':''">
+  <div class="bit-page-container" v-if="!isLoad" :style="versionType.indexOf('汉中')!=-1?'position:relative;top:0':''">
     <!-- 横向滚动区域 -->
     <div class="scroll-area" ref="scrollRef">
       <template v-if="pageSetData.scrollArea.show">
@@ -61,7 +61,7 @@
           <template v-slot:item.btns="{ item }">
             <span style="width: 0 !important;"></span>
             <!-- 撤件 -->
-						<!-- <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
+            <!-- <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
 						  强制删除
 						  <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn> -->
@@ -96,17 +96,17 @@
               </template>
               <template v-if="item.sjywmc.indexOf('存量房资金监管')<0&&(item.isFQR=='是'&&item.hdmc == '受理')">
                 <template v-if="versionType.indexOf('延安')!=-1&&item.sjywmc.indexOf('抵(买卖)') != -1&&(item.llywmc.indexOf('现房')!=-1||item.llywmc.indexOf('存量房')!=-1)">
-									<v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
-									  撤回
-									  <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-									</v-btn>
-								</template>
+                  <v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
+                    撤回
+                    <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+                  </v-btn>
+                </template>
                 <template v-else-if="(item.sjywmc.indexOf('抵(买卖)') == -1) || ((item.sjywmc.indexOf('抵(买卖)') != -1) && (item.sfcjdyyw != '是'))||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请')">
-									<v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
-									  撤回
-									  <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-									</v-btn>
-								</template>	
+                  <v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
+                    撤回
+                    <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+                  </v-btn>
+                </template>
               </template>
               <template v-if="item.hdmc == '申请'&&item.isFQR!='是'&&(item.llywmc.indexOf('房源委托')>=0||item.llywmc.indexOf('房源发布')>=0)&&item.ywbh.length==13&&item.xgrqc==grInfo.grqch&&item.xgrzjhm==grInfo.zjhm">
                 <v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">
@@ -120,12 +120,12 @@
                   <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
-			  <template v-if="item.hdmc == '填写'&&item.llywmc.indexOf('单位新建')>=0">
-			    <v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">
-			      删除
-			      <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-			    </v-btn>
-			  </template>
+              <template v-if="item.hdmc == '填写'&&item.llywmc.indexOf('单位新建')>=0">
+                <v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">
+                  删除
+                  <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+                </v-btn>
+              </template>
             </template>
             <v-btn v-if='item.ywbh.length==13' class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goProcessFn(item)">
               进度
@@ -135,7 +135,7 @@
               详情
               <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
             </v-btn>
-            <template v-if="zt==1&&item.zt==1">
+            <template v-if="zt==1&&item.zt==1&&versionType.indexOf('重庆')==-1">
               <v-btn class="ml-1 l0" color="warning" @click="goReviewsFn(item)">
                 我要评价
                 <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -252,7 +252,7 @@ export default {
   },
   created() { },
   async mounted() {
-     this.searchData = this.$getSearch('list_history')
+    this.searchData = this.$getSearch('list_history')
     await listHistoryFn.init(this)
   },
   methods: {
@@ -355,9 +355,9 @@ export default {
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
-        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh  })
+        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('从业主体管理解除限制') != -1) {
-        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh  })
+        this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh })
       }
       else {
         if (item.llywmc.indexOf('资金监管节点核定') != -1) {
@@ -436,7 +436,7 @@ export default {
           if (this.$bit.isStaffFn(item, item) === '是') {
             this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh })
           } else if (((item.xgrdwjs && item.xgrdwjs.indexOf('经纪企业') != -1) || (item.xgr && item.xgr.yd_xgr && item.xgr.yd_xgr.dwlb.indexOf('经纪企业') != -1)) && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
-            if (this.versionType.indexOf('重庆') != -1 ||this.versionType.indexOf('体验区') != -1 || this.versionType.indexOf('连云港') != -1||this.versionType.indexOf('延安') != -1) {
+            if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('体验区') != -1 || this.versionType.indexOf('连云港') != -1 || this.versionType.indexOf('延安') != -1) {
               this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
             } else {
               this.$bit.router.push('/detail_zjr', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -446,7 +446,7 @@ export default {
           } else if (item.llywmc.indexOf('期房') != -1) {
             this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
           } else if (item.llywmc.indexOf('存量房') != -1) {
-            if (this.versionType.indexOf('重庆') != -1|| this.versionType.indexOf('体验区') != -1 || this.versionType.indexOf('连云港') != -1|| this.versionType.indexOf('延安') != -1) {
+            if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('体验区') != -1 || this.versionType.indexOf('连云港') != -1 || this.versionType.indexOf('延安') != -1) {
               if (item.sjywmc.indexOf('抵(抵押)') > 0) {
                 if (this.versionType.indexOf('重庆') != -1) {
                   this.$bit.router.push('/detail_diya', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -454,7 +454,7 @@ export default {
                   this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
                 }
               }
-              if (item.sjywmc.indexOf('存量房买卖合同注销') >= 0||item.sjywmc.indexOf('存量房买卖抵(买卖)') >= 0 || item.sjywmc.indexOf('存量房转移（买卖）') >= 0) {
+              if (item.sjywmc.indexOf('存量房买卖合同注销') >= 0 || item.sjywmc.indexOf('存量房买卖抵(买卖)') >= 0 || item.sjywmc.indexOf('存量房转移（买卖）') >= 0) {
                 this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
               } else {
                 this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
