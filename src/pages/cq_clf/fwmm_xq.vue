@@ -140,7 +140,7 @@
                     </template>
                 </template>
 
-                <v-tab v-if="versionType.indexOf('延安')<0" href="#tab_zjjg" key="tab_zjjg">
+                <v-tab v-if="versionType.indexOf('延安')<0&&versionType.indexOf('重庆')<0" href="#tab_zjjg" key="tab_zjjg">
                     <span>资金监管</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
@@ -216,7 +216,7 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-        if(this.versionType.indexOf('延安')>=0){
+        if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
             this.stepCount = 4
         }
         if(this.versionType.indexOf('重庆')>=0){
@@ -513,8 +513,8 @@ export default {
                         jjht = true
                     }
                 })
-                if(jjht){
-                    this.fileList = res.total.filter(file=>{
+                if(!jjht){
+                    this.fileList = this.fileList.filter(file=>{
                         return file.wjmc!='经纪合同' 
                     })
                 }
@@ -844,6 +844,10 @@ export default {
                                                 clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                                 zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+
+                                                zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
+                                                zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
+                                                zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
                                             }
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                                 hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -914,7 +918,7 @@ export default {
                                             config2: '有待确认的信息',
                                             config11: '业务编号:',
                                             config22: this.ywbh,
-                                            config3: `请您确认信息是否无误`
+                                            config3: `请买卖双方使用app扫描此二维码`
                                         }
                                         this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                     }
@@ -1286,6 +1290,10 @@ export default {
             }
 			
 			if(this.versionType.indexOf('重庆')!=-1){
+				if(this.$refs.htwh&&!this.$refs.htwh.checkYcxHtallje()&&this.status==2){
+				    this.$message.error('请核对您填写的定金、余款付款金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+				    return false
+				}
 				if(this.$refs.htwh&&!this.$refs.htwh.checkHtallje()&&this.status==2){
 				    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
 				    return false
@@ -1489,6 +1497,10 @@ export default {
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                     zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+
+                                    zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
+                                    zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
+                                    zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
                                 }
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
                                     hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
@@ -1548,7 +1560,7 @@ export default {
                                 config2: '有待确认的信息',
                                 config11: '业务编号:',
                                 config22: this.ywbh,
-                                config3: `请您确认信息是否无误`
+                                config3: `请买卖双方使用app扫描此二维码`
                             }
                             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                         }
@@ -1646,6 +1658,9 @@ export default {
                     if((this.status==2.2||this.status=='2.2')&&this.versionType.indexOf('邢台')>=0){
                            status = 3
                     }
+                    if((this.status==2||this.status=='2')&&this.versionType.indexOf('重庆')>=0){
+                        status = 4
+                    }
                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
                         resolove()
@@ -1665,6 +1680,9 @@ export default {
                         status = 2
                     }
                     if((this.status==2.1||this.status=='2.1')&&this.versionType.indexOf('邢台')>=0){
+                        status = 2
+                    }
+                    if((this.status==4||this.status=='4')&&this.versionType.indexOf('重庆')>=0){
                         status = 2
                     }
                     if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
@@ -1698,7 +1716,7 @@ export default {
                 config2: '有待签署的文件',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请您确认签名信息是否无误`
+                config3: `请买卖双方使用app扫描此二维码`
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
@@ -1709,7 +1727,7 @@ export default {
                 config2: '有待确认的信息',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请您确认买卖业务信息是否无误`
+                config3: `请买卖双方使用app扫描此二维码`
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
@@ -1794,6 +1812,10 @@ export default {
                                     clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
 
                                     zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+
+                                    zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
+                                    zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
+                                    zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
                                 }
                                
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){

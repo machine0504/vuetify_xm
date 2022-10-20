@@ -950,7 +950,7 @@ export default {
 												   { 
 													text: '知道了',
 														onPress: async () => {
-															await this.$bit.router.replace('/list_lsjl');
+															await this.$bit.router.replace('/list_history');
 														}
 												   }
 											   ])

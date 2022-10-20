@@ -26,6 +26,21 @@
                                 <bit-select auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_thbi" :disabled='!canEdit' :items="$selectList.thbl" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow :noDefault='true' required label="房屋居住状态" v-model="ycDataInfo.fb_fwjzzt" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow :noDefault='true' required label="总层数" v-model="saveObj.jd_f.zhlist[0].zcs" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow :noDefault='true' required label="所在楼层 " v-model="saveObj.jd_f.zhlist[0].hlist[0].qsc" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow :noDefault='true' required label="户型结构 " v-model="saveObj.jd_f.zhlist[0].hlist[0].hxjg" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select auto-grow :noDefault='true' required label="是否配备电梯" v-model="saveObj.jd_f.zhlist[0].sfydt" :disabled='!canEdit' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input auto-grow   label="小区名称" v-model="saveObj.jd_f.zhlist[0].xmmc"  disabled  ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
@@ -196,6 +211,7 @@ export default {
               fb_xqmc:'',
               fb_ywdy:'',
               fb_ywcf:'',
+              fb_fwjzzt:""
            },
 
             canEdit:false,

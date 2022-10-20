@@ -1,0 +1,755 @@
+<template>
+  <v-row class="pa-0 ma-0">
+    <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" style="margin-top:20px;">
+      <div style="float:right;">
+        <v-btn class="add-btn px-0 " depressed text color="primary" @click="()=>{isShow = true}" style="margin-right:5px;" v-if="!disabled">
+          上传身份证添加
+        </v-btn>
+        <v-btn title="添加查询人" class="add-btn px-0 " depressed text color="primary" @click="addFn" style="margin-right:5px;" v-if="!disabled">
+          <v-icon size="36">mdi-plus-circle</v-icon>
+        </v-btn>
+      </div>
+    </v-col>
+    <v-form ref="form_family_members" lazy-validation style="width:100%;">
+      <template v-for="(gr,index) in jd_gr">
+        <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_gr'+index">
+          <bit-title :title="`查询人`+(+index+1)">
+            <template slot="btn" v-if="!disabled">
+              <div class="tool-btn-div">
+                <template>
+                  <v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delFn(gr)" v-if="gr.zjhm!=grInfo.zjhm">
+                    <v-icon size="36">mdi-minus-circle</v-icon>
+                  </v-btn>
+                </template>
+              </div>
+            </template>
+          </bit-title>
+          <v-row class="pa-0 ma-0 mb-2">
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input required auto-grow label="姓名" v-model="gr.grqch" :rules="formRules.NOEmpty" :disabled="disabled||gr.zjhm==grInfo.zjhm"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" :disabled="disabled||gr.zjhm==grInfo.zjhm" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :disabled="disabled||gr.zjhm==grInfo.zjhm" :rules="formRules.NOEmpty"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-select required auto-grow label="关系" v-model="gr.grlb" :items="relationshipArr" :disabled="disabled||gr.zjhm==grInfo.zjhm" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+            </v-col>
+          </v-row>
+        </v-col>
+      </template>
+    </v-form>
+    <v-col class="d-flex justify-space-around" cols="12">
+      <v-btn color="primary" @click="getYwbh" v-if="!disabled">
+        保存并上传文件
+      </v-btn>
+      <v-btn color="primary" @click="(uoploadDialog=true)" v-if="disabled&&!canShenhe">
+        查看文件
+      </v-btn>
+      <v-btn color="primary" @click="back">
+        返回
+      </v-btn>
+    </v-col>
+    <v-dialog v-model="uoploadDialog" hide-overlay transition="dialog-bottom-transition">
+      <v-card>
+        <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :uploadAble="!disabled" :ywxlxh="'ownershipSearch'" :sfzupload="false"></up-load>
+        <v-col class="d-flex justify-space-around" cols="12">
+          <v-btn color="primary" @click="submit" v-if="!disabled">
+            保存
+          </v-btn>
+          <v-btn color="primary" @click="shenhe" v-if="canShenhe">
+            提交审核
+          </v-btn>
+          <v-btn color="primary" @click="()=>{uoploadDialog=false}">
+            返回
+          </v-btn>
+        </v-col>
+      </v-card>
+    </v-dialog>
+    <div class="mask" v-if="isShow">
+      <div class="idcard-wrap">
+        <div class="message" style="position:relative">
+          <span class="title">身份证:</span>
+          <img src="../../assets/close.png" alt="" width="30" height="30" style="position:absolute;top:16px;right:16px" @click="closeYW">
+        </div>
+        <div>
+          <div class="upload" @click="takePhoto(1)" v-if="!imgsrczok" data-cy="upload_z">
+            <img :src="imgsrcz" alt width="200" height="150" />
+          </div>
+          <div class="upload" v-else style="position: relative">
+            <img v-lazy="imgsrczm" width="200" height="150" class="content" />
+            <img src="../../assets/delete.png" class="delete" width="30" height="30" @click="deleteImgz" />
+          </div>
+          <hr />
+          <template>
+            <div class="upload" @click="takePhoto(2)" v-if="!imgsrcfok" data-cy="upload_f">
+              <img :src="imgsrcf" alt width="200" height="150" />
+            </div>
+            <div class="upload" v-else style="position: relative">
+              <img v-lazy="imgsrcfm" width="200" height="150" class="content" />
+              <img class="delete" src="../../assets/delete.png" width="30" height="30" @click="deleteImgf" />
+            </div>
+          </template>
+        </div>
+      </div>
+      <div class="file-wrap" v-if="dialog">
+        <div class="file">
+          <span>相册上传</span>
+          <input type="file" @change="uploadFile1($event)" title class="upload-file" ref="inputer" :capture="platform ? ios : android" accept="image/*" />
+        </div>
+        <div class="file" v-if="cordovash" @click="carmerFold">
+          <span>拍照上传</span>
+        </div>
+      </div>
+      <!-- <externalDevices ref="externalDevices" v-show="false"></externalDevices> -->
+    </div>
+  </v-row>
+</template>
+<script>
+import { formRules } from '@/common/validate-rules.js';
+import upLoad from '@/components/uploads/zjdata';
+export default {
+  name: '',
+  components: {
+    upLoad,
+  },
+  data() {
+    return {
+      formRules,
+      tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
+      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
+      jd_gr: [],
+      ywbh: '',
+      hdxh: '',
+      disabled: false,
+      canShenhe: false,
+      versionType: window.baseConfig.versionType,
+      isShow: false,
+      dqgrInfo: JSON.parse(localStorage.getItem("_userinfo")),
+      imgzf: 1, //上传代身份证 1正面 2反面
+      imgsrcz: require("../../assets/idcardz.png"),
+      imgsrczok: false,
+      imgsrczm: null,
+      imgsrcf: require("../../assets/idcardf.png"),
+      imgsrcfok: false,
+      imgsrcfm: null,
+      platform: true, //终端判断
+      android: "camera",
+      ios: false,
+      dialog: false,
+      cordovash: true,
+      valueUrl: "",
+      carmerShow: false,
+      //是否调用图片合成方法
+      mergeImg: true,
+
+      relationshipArr: ['配偶', '子女', '本人'],
+      uoploadDialog: false,
+      zjlbData: []
+    }
+  },
+  created() {
+    this.cordovash = this.$app();
+    if (/iphone/i.test(navigator.userAgent)) {
+      this.platform = true;
+    } else if (/Android/i.test(navigator.userAgent)) {
+      this.platform = false;
+    }
+  },
+  mounted() {
+    if (this.$route.query.ywbh) {
+      this.ywbh = this.$route.query.ywbh
+      this.hdxh = this.$route.query.ywxh
+      this.$api.queryDetailData({ ywbh: this.ywbh }).then(res => {
+        if (res.hd.hdmc == '申请') {
+          this.canShenhe = true
+          this.disabled = false
+        } else if (res.hd.hdmc == '审核') {
+          this.canShenhe = false
+          this.disabled = true
+        } else if (res.hd.hdmc == '办结') {
+          this.disabled = true
+        }
+        res.jd_gr.forEach(item => {
+          this.jd_gr.push({
+            grqch: item.grqch,
+            grxh: item.grxh,
+            zjlb: item.zjlb,
+            zjhm: item.zjhm,
+            grlb: item.js,
+            sfyx: '1'
+          })
+        })
+        this.getZjlbFn()
+      });
+    } else {
+      if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+        this.jd_gr.push({
+          grqch: this.grInfo.grqch,
+          grxh: this.grInfo.grxh,
+          zjlb: '居民身份证',
+          zjhm: this.grInfo.zjhm,
+          sfyx: '1',
+          grlb: '本人'
+        })
+      } else {
+        this.jd_gr.push({
+          grqch: '',
+          grxh: '',
+          zjlb: '居民身份证',
+          zjhm: '',
+          sfyx: '1',
+          grlb: ''
+        })
+      }
+    }
+
+  },
+  methods: {
+    //添加
+    addFn() {
+      this.jd_gr.unshift({
+        grqch: '',
+        grxh: '',
+        zjlb: '居民身份证',
+        zjhm: '',
+        sfyx: '1',
+        grlb: ''
+      });
+    },
+    //删除
+    async delFn(gr) {
+      await this.$loading.show();
+      if (this.jd_gr.length == 1) {
+        this.$message.warning('至少要有一位查询人!')
+        await this.$loading.hide();
+        return
+      }
+      gr.sfyx = '0';
+      this.jd_gr.splice(this.jd_gr.findIndex(val => val.sfyx == '0'), 1);
+      await this.$loading.hide();
+    },
+    //根据ywbh获取合同
+    async getHtFn(ywbh) {
+      await this.$api.queryhtpage({ ywbh: ywbh }).then(async res => {
+        console.log("调用输出");
+      }).catch(async err => {
+        await this.$loading.hide();
+      });
+    },
+    shenhe() {
+      this.$confirm("提交后不可修改，是否继续?", [{
+        text: "取消",
+        onPress: () => {
+        }
+      },
+      {
+        text: "确认",
+        onPress: () => {
+          this.$loading.show();
+          this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+            this.$message.success('提交成功')
+            this.$loading.hide()
+            this.$router.back()
+          })
+        }
+      }
+      ]);
+    },
+    //获取资料上传列表
+    async getZjlbFn() {
+      this.zjlbData = [];
+      await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
+        let obj = res.total.filter(item=>item.wjmc.indexOf('房屋权属查询证明')!=-1)[0]
+        res.total.forEach((item,index)=>{
+          if(item.wjmc.indexOf('房屋权属查询证明')!=-1){
+            res.total.splice(index,1)
+          }
+        })
+        if(obj.uploadList.length>0){
+          res.total.push(obj)
+        }
+        this.zjlbData = res.total
+        this.uoploadDialog = true
+        await this.$loading.hide();
+      }).catch(async err => {
+        await this.$loading.hide();
+      });
+    },
+    getYwbh() {
+      if (this.$refs.form_family_members.validate()) {
+        if (this.zjlbData.length > 0) {
+          this.uoploadDialog = true
+        } else {
+          this.$http.post('fwqsCxzm/apply', {
+            jd_gr: this.jd_gr,
+            businessinfo: {},
+            glywbh: null,
+            hd: {},
+            jd_f: null,
+            jd_jbr: null,
+            jd_ql: {},
+            kdxx: [],
+            ldgh: [],
+            optUserID: null,
+            sfcjdyyw: "",
+            ssywbh: null,
+            tdcrj: [],
+            xgr: {},
+            yd_f: {},
+            yd_gr: [],
+            yd_jbr: null,
+            yd_ql: {},
+            ywbh: null,
+            ywxh: null,
+            zjjg: {},
+            zjr: []
+          }).then(res => {
+            this.ywbh = res.ywbh
+            this.getZjlbFn()
+          })
+        }
+      } else {
+        this.$message.warning('请完善查询人信息!')
+      }
+    },
+    async submit() {
+      let isUploaded = true
+      this.zjlbData.forEach((item, index) => {
+        if (index != 0 && (item.wjmc == '身份证' || item.wjmc == '户口簿图片')) {
+          if (item.uploadList.length < 1) {
+            this.$message.error(`请上传${item.wjmc}!`)
+            isUploaded = false
+          }
+        }
+      })
+      if (!isUploaded) {
+        return
+      }
+      this.$loading.show()
+      this.$http.post('fwqsCxzm/apply', {
+        jd_gr: this.jd_gr,
+        businessinfo: {},
+        glywbh: null,
+        hd: {},
+        jd_f: null,
+        jd_jbr: null,
+        jd_ql: {},
+        kdxx: [],
+        ldgh: [],
+        optUserID: null,
+        sfcjdyyw: "",
+        ssywbh: null,
+        tdcrj: [],
+        xgr: {},
+        yd_f: {},
+        yd_gr: [],
+        yd_jbr: null,
+        yd_ql: {},
+        ywbh: this.ywbh,
+        ywxh: null,
+        zjjg: {},
+        zjr: []
+      }).then(async res => {
+        if (this.versionType.indexOf('铜陵') != -1) {
+          await this.isSpouse()
+        } else {
+          this.$loading.hide()
+          this.$message.success('提交成功')
+          await this.$router.push('/list_history')
+        }
+      })
+    },
+    isSpouse() {
+      let arr = this.jd_gr.filter(item => item.grlb == '本人' || item.grlb == '配偶').map(item => {
+        item.js = item.grlb
+        return item
+      })
+      this.$loading.show()
+      this.$http.post('/fwqsCxzm/verifyMaritalInfo', {
+        jtcys: arr,
+        ywbh: this.ywbh
+      }).then(res => {
+        if (res.sfspo == '是') {
+          this.$api.submitData({ hdxh: 83005, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+            this.$api.submitData({ hdxh: 83006, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+              this.$api.submitData({ hdxh: 83007, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+                this.$loading.hide()
+                this.$router.push('/list_history')
+              })
+            })
+          })
+        } else {
+          this.$loading.hide()
+          this.$router.push('/list_history')
+        }
+      }).catch(() => {
+        this.$loading.hide()
+        this.$router.push('/list_history')
+      })
+    },
+    back() {
+      this.$router.back()
+    },
+    /*eslint-disable*/
+    //关闭窗口
+    closeYW() {
+      this.isShow = false
+    },
+    //拍照
+    async GrabImage() {
+      return new Promise((resolve, reject) => {
+        let params = {
+          camidx: this.camidx,
+          make_uuid: "0", //是否生成UUID
+          image_storage_info: {
+            xdpi: "200", //图像 dpi。默认"200"。
+            ydpi: "200", //图像 dpi。默认"200"。
+            jpg_quality: "72", //图片质量10-100
+          },
+          image_process_info: {
+            cut_type: "0", //切边方式："0"不切边：即不对页面进行裁剪 "1"自动切边：主要针对文档/证件采集时，根据材料边缘进行自动裁剪 "2" 自定义切边 "3" 书刊展平：对曲面书籍进行展平处理。 该功能仅对部分型号提供支持 "4" 人脸切边：对人脸自动进行裁剪
+            multi_object: "1", //是否启用多图像输出，默认不启用。当 cut_type 为"1"时，可能会裁剪出多个子图像。此时该参数指示是否同时将这些图像输出，若否，则输出最大的图像。"0"或"false"：不启用,"1"或"true"：启用
+            rotate: "0", //旋转角度，必须为 90 的倍数，默认为"0"。
+          },
+        };
+        let url = "http://127.0.0.1:38088/video=grabimage";
+        this.$http
+          .post(url, params)
+          .then((res) => {
+            resolve(res);
+          })
+          .catch((err) => {
+            reject(err);
+          });
+      });
+    },
+    takePhoto(id) {
+      this.imgzf = id;
+      //判断是否是盐城app
+      if (
+        window.baseConfig.versionType.indexOf("盐城") != -1 &&
+        this.$bit.deviceType == "Mobile" &&
+        !this.cordovash
+      ) {
+        window.bitPlugins.uploadFile().then((data) => {
+          data.forEach(async (v) => {
+            await this.$bit.dealImage(
+              "data:image/jpeg;base64," + v,
+              1400,
+              (dataurl) => {
+                this.uploadImg(dataurl);
+              }
+            );
+          });
+        });
+      } else {
+        //高拍仪
+        if (this.carmerShow) {
+          this.GrabImage().then(async (res) => {
+            this.carmerData = res.images[0].base64;
+            await this.$bit.dealImage(
+              "data:image/jpeg;base64," + this.carmerData,
+              1400,
+              (dataurl) => {
+                this.uploadImg(dataurl);
+              }
+            );
+          });
+        } else {
+          //盐城一体机高拍仪
+          if (
+            window.baseConfig.versionType.indexOf("盐城") != -1 &&
+            this.$bit.deviceType == "PC" &&
+            this.dqgrInfo.dqdwlb.indexOf("资规") != -1
+          ) {
+            /*王剑峰20220513-003 盐城线下身份证上传图片不清晰 不合并身份证 mergeImg:false*/
+            this.mergeImg = false
+            if (this.$refs.externalDevices) {
+              this.externalDevices = this.$refs.externalDevices;
+              let data = {
+                uuid: this.$bit.uuid(),
+                sysIp: localStorage.getItem('deviceNo')
+              };
+              this.externalDevices
+                .gpyRequest1(data)
+                .then((res) => {
+                  if (res.length > 1) {
+                    this.$confirm("请只拍摄一张", [
+                      {
+                        text: "知道啦",
+                      },
+                    ]);
+                  } else {
+                    this.$bit.dealImage(
+                      "data:image/jpeg;base64," + res[0],
+                      1400,
+                      (dataurl) => {
+                        this.uploadImg(dataurl);
+                      }
+                    );
+                  }
+                })
+                .catch((err) => {
+                  this.$message.error(err);
+                });
+            }
+          } else {
+            this.dialog = true;
+          }
+        }
+      }
+    },
+    //相册上传
+    uploadFile1(e) {
+      this.dialog = false;
+      let file = e.target.files[0];
+      let reader = new FileReader();
+      reader.readAsDataURL(file);
+      const that = this;
+      reader.onload = function () {
+        that.valueUrl = this.result;
+        let img = new Image();
+        img.src = that.valueUrl;
+        if (that.imgzf == 1) {
+          that.imgsrczok = true
+          that.imgsrczm = that.valueUrl;
+        } else if (that.imgzf == 2) {
+          that.imgsrcfok = true
+          that.imgsrcfm = that.valueUrl;
+        }
+        img.onload = function () {
+          if (that.imgsrczok && that.imgsrcfok) {
+            that.$bit.dealImage(that.imgsrczm, 1400, (imageData) => {
+              that.$http
+                .post("/idcardorc/idcardOrc", {
+                  idcardstr: imageData,
+                })
+                .then((res) => {
+                  if (res) {
+                    that.jd_gr.unshift({
+                      grqch: res.name.result,
+                      grxh: '',
+                      zjlb: '居民身份证',
+                      zjhm: res.idcard_number.result,
+                      sfyx: '1',
+                      grlb: ''
+                    });
+                    that.$message.success('添加成功!');
+                    that.imgsrcfm = null
+                    that.imgsrcfok = false
+                    that.imgsrczm = null
+                    that.imgsrczok = false
+                    that.isShow = false
+                  }
+                  else {
+                    that.$message.error(res.msg);
+                  }
+                })
+            }
+            )
+          }
+        }
+      }
+    },
+    //删除图片、pdf
+    deleteImgz(e) {
+      //阻止冒泡
+      e.stopPropagation();
+      this.imgsrczok = false;
+      this.imgsrczm = null;
+    },
+    deleteImgf(e) {
+      //阻止冒泡
+      e.stopPropagation();
+      this.imgsrcfok = false;
+      this.imgsrcfm = null;
+    },
+    //拍照上传
+    carmerFold() {
+      this.dialog = false;
+      let cordova = window.cordova;
+      const that = this;
+      if (cordova) {
+        navigator.camera.getPicture(takeSuccess, onFail, {
+          quality: 50, //像素质量[0,100]
+          destinationType: Camera.DestinationType.DATA_URL,
+        });
+        //成功回调
+        async function takeSuccess(imageData) {
+          await that.$bit.dealImage(
+            "data:image/jpeg;base64," + imageData,
+            1400,
+            (dataurl) => {
+              that.uploadImg(dataurl);
+            }
+          );
+        }
+        //失败回调
+        function onFail(message) {
+          that.$message.error("拍照失败.014MDX");
+        }
+      } else {
+        that.$message.error("请在app中进行操作.014MDX");
+      }
+    },
+  },
+
+}
+</script>
+<style scoped >
+.mask {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  z-index: 900;
+  left: 0px;
+  top: 0px;
+  background: rgba(0, 0, 0, 0.2);
+}
+.idcard-wrap {
+  width: 80%;
+  max-width: 400px;
+  height: auto;
+  background-color: #ffffff;
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+}
+.idcard-wrap .message {
+  display: flex;
+  align-items: center;
+}
+.idcard-wrap .message .title {
+  margin-left: 10px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 18px;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+}
+.idcard-wrap .message .btn {
+  color: #2196f3;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: 14px;
+  margin-left: 5px;
+  height: 40px;
+  line-height: 40px;
+  outline: none;
+}
+.closegpy {
+  background: #f44336;
+  color: #ffffff;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+  height: 24px;
+  width: 100px;
+  line-height: 24px;
+  outline: none;
+  border-radius: 5px;
+  margin-left: 50px;
+}
+.opengpy {
+  background: #2196f3;
+  color: #ffffff;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+  height: 24px;
+  width: 100px;
+  line-height: 24px;
+  outline: none;
+  border-radius: 5px;
+  margin-left: 50px;
+}
+.upload {
+  margin: 10px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.upload .delete {
+  cursor: pointer;
+  position: absolute;
+  top: 15px;
+  left: calc(50% + 50px);
+  z-index: 2;
+}
+.upload-file {
+  width: 258px !important;
+  height: 56px !important;
+  opacity: 0;
+  padding-top: 0px !important;
+  margin-top: 0px !important;
+  z-index: 1;
+  cursor: pointer;
+  position: absolute;
+}
+.file-wrap {
+  display: flex;
+  /* justify-content: space-around; */
+  flex-direction: column;
+  align-items: center;
+  width: 40%;
+  max-width: 300px;
+  height: auto;
+  background-color: #bdbdbd;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+}
+.file {
+  position: relative;
+  display: inline-block;
+  background: #ffffff;
+  /* border: 1px solid #99d3f5; */
+  border-radius: 6px;
+  padding: 4px 12px;
+  overflow: hidden;
+  color: #000;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  line-height: 20px;
+  margin: 10px 0;
+}
+.file input {
+  position: absolute;
+  font-size: 100px;
+  right: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.submit {
+  display: flex;
+  width: 100%;
+  height: 60px;
+  justify-content: center;
+  align-items: center;
+}
+.submit .btn {
+  background: #2196f3;
+  color: #ffffff;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+  height: 30px;
+  width: 80px;
+  line-height: 30px;
+  outline: none;
+  border-radius: 5px;
+}
+</style>

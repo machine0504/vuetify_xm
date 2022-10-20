@@ -10,7 +10,6 @@ async function saveInfoFn(ywData,ycData,ycArr,callback){
         }
     })
     //预存数据保存
-    console.log(ycArr)
     await Vue.prototype.$http.post('/v2/business/save/pre/store',[...ycArr])
     await Vue.prototype.$api.saveData(ywData)
     if(callback){

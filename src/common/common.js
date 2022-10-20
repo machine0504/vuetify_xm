@@ -192,45 +192,21 @@ const retrunRouterParamId = ( param ) => {
 const router = {
 	push: ( path, data, session ) => {
 		if ( data == void 0 ) {
-			if ( path == '/list_lsjl' ) {
-				Router.push( {
-					path: '/list_history',
-				} )
-			} else {
-				Router.push( {
-					path: path
-				} )
-			}
 			Router.push( {
 				path: path
 			} )
 		} else {
 			if ( session === true ) {
-				if ( path == '/list_lsjl' ) {
-					Router.push( {
-						path: '/list_history',
-						query: retrunRouterParamId( data )
-					} )
-				} else {
-					Router.push( {
-						path: path,
-						query: retrunRouterParamId( data )
-					} )
-				}
+				Router.push( {
+					path: path,
+					query: retrunRouterParamId( data )
+				} )
 
 			} else {
-				if ( path == '/list_lsjl' ) {
-					Router.push( {
-						path: '/list_history',
-						query: data
-					} )
-				} else {
-					Router.push( {
-						path: path,
-						query: data
-					} )
-				}
-
+				Router.push( {
+					path: path,
+					query: data
+				} )
 			}
 		}
 	},
@@ -242,42 +218,21 @@ const router = {
 	},
 	replace: ( path, data, session ) => {
 		if ( data == void 0 ) {
-			if ( path == '/list_lsjl' ) {
-				Router.replace( {
-					path: '/list_history'
-				} )
-			} else {
-				Router.replace( {
-					path: path
-				} )
-			}
+			Router.replace( {
+				path: path
+			} )
 
 		} else {
 			if ( session === true ) {
-				if ( path == '/list_lsjl' ) {
-					Router.replace( {
-						path: '/list_history',
-						query: retrunRouterParamId( data )
-					} )
-				} else {
-					Router.replace( {
-						path: path,
-						query: retrunRouterParamId( data )
-					} )
-				}
+				Router.replace( {
+					path: path,
+					query: retrunRouterParamId( data )
+				} )
 			} else {
-				if ( path == '/list_lsjl' ) {
-					Router.replace( {
-						path: '/list_history',
-						query: data
-					} )
-				} else {
-					Router.replace( {
-						path: path,
-						query: data
-					} )
-				}
-
+				Router.replace( {
+					path: path,
+					query: data
+				} )
 			}
 		}
 	},

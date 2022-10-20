@@ -47,20 +47,11 @@
 						</template>
 					</template>
 					<!-- 是否已查封 -->
-					<template v-slot:item.sfcf="{ item }">
-						<!-- 业务办理 房 -->
-						<template>
-							<span v-if="item.sfcf == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfcf }}</span>
-							<span v-else style="font-weight: 700;">{{ item.sfcf }}</span>
-						</template>
+					<template v-slot:item.sfdy="{ }">
+						<span style="width: 0 !important;">/</span>
 					</template>
-					<!-- 是否已抵押 -->
-					<template v-slot:item.sfdy="{ item }">
-						<!-- 业务办理 房 -->
-						<template>
-							<span v-if="item.sfdy == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfdy }}</span>
-							<span v-else style="font-weight: 700;">{{ item.sfdy }}</span>
-						</template>
+					<template v-slot:item.sfcf="{}">
+						<span style="width: 0 !important;">/</span>
 					</template>
 				
 					<!-- 是否已落宗 -->
@@ -277,7 +268,7 @@ export default {
 		},
 		 //缓存数据保存
 		huancun(item){
-			let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc','fb_ywdy','fb_ywcf']
+			let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc','fb_ywdy','fb_ywcf','fb_fwjzzt']
 			let huancunArr = []
 			key.forEach(key=>{
 				let obj = {
@@ -293,6 +284,9 @@ export default {
 				}
 				if(key=='fb_ywcf'){
 					obj.data = item.sfcf
+				}
+				if(key=='fb_fwjzzt'){
+					obj.sm = "房屋居住状态"
 				}
 				huancunArr.push(obj)
 			})

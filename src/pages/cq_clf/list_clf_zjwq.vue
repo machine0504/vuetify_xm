@@ -286,23 +286,7 @@
               
 				this.listData = []
 			},
-            //缓存数据保存
-			huancun(){
-				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc']
-				let huancunArr = []
-				key.forEach(key=>{
-					let obj = {
-						ywbh:'',
-						type:'房源发布',
-						name:key,
-						data:'',
-						id:'',
-						sm:"房源发布",
-					}
-					huancunArr.push(obj)
-				})
-				return huancunArr
-			},
+           
 			//存量房买卖业务申请
             async clfmmShenQing(item){
                 this.$loading.show()
@@ -632,6 +616,10 @@
                         data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh 
 
                         data.hd.zjjgydjkrq = maimai.hd.zjjgydjkrq 
+
+                        data.hd.zjjgcqddyjy = maimai.hd.zjjgcqddyjy 
+                        data.hd.zjjgcqyhkyh = maimai.hd.zjjgcqyhkyh? maimai.hd.zjjgcqyhkyh:''
+                        data.hd.zjjgcqyhkyhzh = maimai.hd.zjjgcqyhkyhzh ? maimai.hd.zjjgcqyhkyhzh:''
                     }catch{}
                    
                     data.jd_gr  =  maimai.jd_gr
@@ -700,6 +688,11 @@
                             datat.hd.clfzjjgYhkhJdYhkh = zjjg.hd.clfzjjgYhkhJdYhkh 
 
                             datat.hd.zjjgydjkrq = zjjg.hd.zjjgydjkrq 
+
+                            datat.hd.zjjgcqddyjy = zjjg.hd.zjjgcqddyjy 
+                            datat.hd.zjjgcqyhkyh = zjjg.hd.zjjgcqyhkyh? zjjg.hd.zjjgcqyhkyh:''
+                            datat.hd.zjjgcqyhkyhzh = zjjg.hd.zjjgcqyhkyhzh ? zjjg.hd.zjjgcqyhkyhzh:''
+
                             if(zjjg.hd.agentInfo ){
                                  datat.hd.agentInfo = zjjg.hd.agentInfo 
                             }

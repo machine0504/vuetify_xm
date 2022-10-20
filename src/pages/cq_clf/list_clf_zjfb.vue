@@ -347,7 +347,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                         ywdy = item.data
                     }
                 })
-				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc','fb_ywdy','fb_ywcf']
+				let key = ['fb_scjy','fb_thbi','fb_cqnx','fb_xqmc','fb_ywdy','fb_ywcf','fb_fwjzzt']
 				let huancunArr = []
 				key.forEach(key=>{
 					let obj = {
@@ -363,6 +363,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     }
                     if(key=='fb_ywcf'){
                         obj.data = ywcf
+                    }
+                    if(key=='fb_fwjzzt'){
+                        obj.sm = "房屋居住状态"
                     }
 					huancunArr.push(obj)
 				})

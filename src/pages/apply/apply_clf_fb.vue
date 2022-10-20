@@ -352,7 +352,7 @@ export default {
 		//二维码关闭按钮
         async close(data){
 			this.qianZiScan=data
-			//this.$bit.router.replace('/list_lsjl');
+			//this.$bit.router.replace('/list_history');
 			await this.refreshFn();
 		},
 		//页面刷新函数

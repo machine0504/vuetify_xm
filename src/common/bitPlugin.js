@@ -278,14 +278,14 @@ const pluginsFn = (versionType) => {
 			})
 		}
 		//铜陵-我的不动产查看不动产电子证照-龙长红-20221018
-		plugins.myhouse = async (bdcqzh,bdcdyh) => {
+		plugins.myhouse = async (bdcqzh, bdcdyh) => {
 			return new Promise((resolve, reject) => {
 				let grInfo = JSON.parse(localStorage.getItem('_userinfo'))
 				Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
 					name: grInfo.zjhm,
 					zjhm: grInfo.grqch,
-					bdcqzh:bdcqzh,
-					bdcdyh:bdcdyh
+					bdcqzh: bdcqzh,
+					bdcdyh: bdcdyh
 				}).then(res => {
 					if (window.hydra) {
 						window.hydra.customPlugin({
@@ -1006,11 +1006,11 @@ const pluginsFn = (versionType) => {
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
-						//ios终端 
+						//ios终端
 						if (isiOS) {
 							window.webkit.messageHandlers.LiveFace.postMessage(obj.Info)
 						} else {
-							javascript: android.LiveFaceNumber((obj))
+							javascript: android.LiveFaceNumber(obj)
 						}
 						window.LiveFaceResult = (str) => {
 							let resobj = {
@@ -1019,7 +1019,7 @@ const pluginsFn = (versionType) => {
 							let resobj1 = {
 								msg: '活体核验失败'
 							}
-							if (str == kycObj.grqch + '^' + kycObj.zjhm) {
+							if (str == (kycObj.grqch + '^' + kycObj.zjhm)) {
 								resolve(resobj)
 							} else {
 								reject(resobj1)

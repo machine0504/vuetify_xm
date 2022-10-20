@@ -197,13 +197,6 @@ export default [
 			auth: true
 		}
 	}, {
-		path: '/list_lsjl',
-		name: 'list_lsjl',
-		component: () => import('@/pages/list/list_lsjl'),
-		meta: {
-			auth: true
-		}
-	}, {
 		path: '/list_history',
 		name: 'list_history',
 		component: () => import('@/pages/list/list_history.vue'),
