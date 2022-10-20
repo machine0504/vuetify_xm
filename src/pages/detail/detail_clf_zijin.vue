@@ -446,12 +446,12 @@ export default {
             loginUser:false,
             faceStatus:true,
             
-            //是否需要电子签名签字
+            //是否需要电子签名签名
             needQianZi:true,
 
             grlb:'',
             sfyd:"",
-            //判断经纪人是否开始进行签字或者进行分享同意阶段
+            //判断经纪人是否开始进行签名或者进行分享同意阶段
 			acceptObj:{},
 
             yinhangselect:[],
@@ -772,9 +772,9 @@ export default {
                     return false
                 }
                 
-                //先判断是否拥有监管资金子账号 没有则显示获取按钮  判断是否为注销业务  注销业务直接开始签字
+                //先判断是否拥有监管资金子账号 没有则显示获取按钮  判断是否为注销业务  注销业务直接开始签名
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
-                    //判断是否需要电子签名签字 不需要电子签名签字 就走系统的同意流程
+                    //判断是否需要电子签名签名 不需要电子签名签名 就走系统的同意流程
                     if(!this.needQianZi){
                         //判断是否所有人都同意
                         if(this.submitISshow){
@@ -795,7 +795,7 @@ export default {
                                this.shareCodeBtnFn()
                             }
                             if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-                                //判断当前登录人是否同意 同意则展示分享二维码签字 如果为不同意的状态则展示同意按钮
+                                //判断当前登录人是否同意 同意则展示分享二维码签名 如果为不同意的状态则展示同意按钮
                                 if(this.loginUser){
                                     this.shareCodeBtnFn()
                                 }else{
@@ -818,7 +818,7 @@ export default {
                             }
                         }
                     }else{
-                        //判断签字是否完成且判断是否需要第三方签字
+                        //判断签名是否完成且判断是否需要第三方签名
                         if(this.QianZiZhuangTai.status==1){
                             if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                                 this.btnType = {
@@ -826,21 +826,21 @@ export default {
                                     backFn:'否',
                                     btns:[
                                         {
-                                            str: `分享签字二维码`,
+                                            str: `分享签名二维码`,
                                             color: '#FF9652',
                                             fn: async () =>{
                                                 let shareConfig={
-                                                        config1: `扫码前往电子签字页面:`,
+                                                        config1: `扫码前往电子签名页面:`,
                                                         config2: '有待签署的文件',
                                                         config11: '业务编号:',
                                                         config22: this.ywbh,
-                                                        config3: `请您确认签字信息是否无误`
+                                                        config3: `请您确认签名信息是否无误`
                                                         }
                                                 this.$bit.shareCodeFn(shareConfig, '/detail_clf_zijin', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                             }
                                         },
                                         {
-                                            str: `前往电子签字页面`,
+                                            str: `前往电子签名页面`,
                                             color: '#FF9652',
                                             fn: async () =>{
                                                 this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请资金监管'}})
@@ -854,15 +854,15 @@ export default {
                                     backFn:'否',
                                     btns:[
                                         {
-                                            str: `分享签字二维码给买卖双方`,
+                                            str: `分享签名二维码给买卖双方`,
                                             color: '#FF9652',
                                             fn: async () =>{
                                                 let shareConfig={
-                                                        config1: `扫码前往电子签字页面:`,
+                                                        config1: `扫码前往电子签名页面:`,
                                                         config2: '有待签署的文件',
                                                         config11: '业务编号:',
                                                         config22: this.ywbh,
-                                                        config3: `请您确认签字信息是否无误`
+                                                        config3: `请您确认签名信息是否无误`
                                                         }
                                                 this.$bit.shareCodeFn(shareConfig, '/detail_clf_zijin', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                             }
@@ -891,7 +891,7 @@ export default {
                                 backFn:'否',
                                 btns:[
                                     {tip: `请确认以上信息,如实无误!`,
-                                        str: `开始签字任务`,
+                                        str: `开始签名任务`,
                                         color: '#FF9652',
                                         fn: async () =>{
                                         this.BeginnewQianZi(()=>{
@@ -964,7 +964,7 @@ export default {
                                             this.$api.getXnzzh({ywbh: this.ywbh}).then(res=>{
                                                 this.$message.success('生成监管子账号成功')
                                                 this.$loading.show()
-                                                //生成监管子账号之后再发起签章签字任务
+                                                //生成监管子账号之后再发起签章签名任务
                                                 if(this.needQianZi){
                                                     this.BeginnewQianZi(()=>{
                                                         this.$loading.show()
@@ -974,7 +974,7 @@ export default {
                                                         })
                                                     })
                                                 }else{
-                                                    //不需要电子签名签字就保存个信息为1
+                                                    //不需要电子签名签名就保存个信息为1
                                                     this.$loading.show()
                                                     this.getdata(async ()=>{
                                                          await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"add",yjnr:'1'})
@@ -1286,7 +1286,7 @@ export default {
             this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
                 btns:[{str: `线下签`,color: '#FF961976d252',backFn:'否',fn: async () =>{
-                    // this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
+                    // this.$confirm('使用线下签将删除电子签名数据,是否采用线下签署',[
                     //     {text:'取消',onPress:()=>{}},
                     //     {text:'确定',onPress:async ()=>{
                     //         this.$loading.show()
@@ -1305,7 +1305,7 @@ export default {
             }
             if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                 this.btnType.push({
-                    str: `前往电子签字页面`,color: '#FF9652',fn: async () =>{
+                    str: `前往电子签名页面`,color: '#FF9652',fn: async () =>{
                         this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请资金监管'}})
                     }
                 })
@@ -1495,7 +1495,7 @@ export default {
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns:[{str: `提交`,color: '#FF9652',backFn:'否',fn: async () =>{
-                        this.$confirm('确定买卖双方已签字确认!',[
+                        this.$confirm('确定买卖双方已签名确认!',[
                             {text:'取消',onPress:()=>{
                                 this.tab = 'tab_danwei'
                             }},
@@ -1526,7 +1526,7 @@ export default {
             return false
         },
         
-        //外设签名(先实名在签字)
+        //外设签名(先实名在签名)
 		signature(gr) {
             if (this.data.ywbh) {
                 //北海 延安线下不进行身份证固化

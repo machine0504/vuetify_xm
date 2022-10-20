@@ -26,6 +26,21 @@
                                 <bit-select auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_thbi" :disabled='!canEdit' :items="$selectList.thbl" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow :noDefault='true' required label="房屋居住状态" v-model="ycDataInfo.fb_fwjzzt" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow :noDefault='true' required label="总层数" v-model="saveObj.jd_f.zhlist[0].zcs" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow :noDefault='true' required label="所在楼层 " v-model="saveObj.jd_f.zhlist[0].hlist[0].qsc" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input auto-grow :noDefault='true' required label="户型结构 " v-model="saveObj.jd_f.zhlist[0].hlist[0].hxjg" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select auto-grow :noDefault='true' required label="是否配备电梯" v-model="saveObj.jd_f.zhlist[0].sfydt" :disabled='!canEdit' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input auto-grow   label="小区名称" v-model="saveObj.jd_f.zhlist[0].xmmc"  disabled  ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
@@ -196,6 +211,7 @@ export default {
               fb_xqmc:'',
               fb_ywdy:'',
               fb_ywcf:'',
+              fb_fwjzzt:""
            },
 
             canEdit:false,
@@ -284,7 +300,7 @@ export default {
                         if(this.grInfo.dqdwlb=='有房家庭'){
                             if(this.QianZiZhuangTai.status==0||this.QianZiZhuangTai.status==1){
                                 this.btnType.btns.push({
-                                    color: '#1976d2',str: `前往电子签字页面`,
+                                    color: '#1976d2',str: `前往电子签名页面`,
                                     fn:()=>{
                                         this.$loading.show()
                                         if(this.QianZiZhuangTai.status==1){
@@ -302,7 +318,7 @@ export default {
                                 if(this.acceptObj.yjnr=='0'){
                                     this.btnType.btns = [
                                         {
-                                            str: '前往电子签字',
+                                            str: '前往电子签名',
                                             color: '#1976d2',
                                             fn: async () =>{
                                                 this.$loading.show()
@@ -348,13 +364,13 @@ export default {
                                 
                             }
                         }else if(this.grInfo.dqdwlb=='经纪企业'){
-                            this.btnType.btns.push({str: `邀请委托人电子签字`,color: '#1976d2',fn:async()=>{
+                            this.btnType.btns.push({str: `邀请委托人电子签名`,color: '#1976d2',fn:async()=>{
                                 let shareConfig={
                                     config1: `扫码前往确认信息:`,
                                     config2: '有待签署的文件',
                                     config11: '业务编号:',
                                     config22: this.ywbh,
-                                    config3: `请您确认签字信息是否无误`,
+                                    config3: `请您确认签名信息是否无误`,
                                     buttonControl:'房源发布'
                                 }
                                 this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)

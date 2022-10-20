@@ -387,7 +387,7 @@ export default {
                     if(this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是'){
                         if(this.QianZiZhuangTai.status==1){
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{
-                                    this.$confirm('回到上一步会导致其他业务参与人员的签字数据被清除',[
+                                    this.$confirm('回到上一步会导致其他业务参与人员的签名数据被清除',[
                                                 {text:'取消',onPress:()=>{}},
                                                 {text:'确定',onPress:async ()=>{
                                                     this.$loading.show()
@@ -399,14 +399,14 @@ export default {
                                                 }},
                                     ])
                                 }})
-                            this.btnType.btns.push({str: `分享签字二维码`,color: '#1976d2',
+                            this.btnType.btns.push({str: `分享签名二维码`,color: '#1976d2',
                                 fn:()=>{
                                     let shareConfig={
                                         config1: `扫码确认买卖业务信息:`,
                                         config2: '有待签署的文件',
                                         config11: '业务编号:',
                                         config22: this.ywbh,
-                                        config3: `请您确认签字信息是否无误`
+                                        config3: `请您确认签名信息是否无误`
                                     }
                                     this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }
@@ -428,6 +428,10 @@ export default {
 								}
 								//增加合同价格检验
 								if(this.versionType.indexOf('重庆')!=-1){
+									if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkYcxHtallje()){
+									    this.$message.error('请核对您填写的定金、余款付款金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+									    return false
+									}
 									if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
 									    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
 									    return false
@@ -452,6 +456,10 @@ export default {
                                 }
                                 //增加合同价格检验
                                 if(this.versionType.indexOf('重庆')!=-1){
+									if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkYcxHtallje()){
+									    this.$message.error('请核对您填写的定金、余款付款金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+									    return false
+									}
                                 	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
                                 	    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
                                 	    return false
@@ -493,7 +501,7 @@ export default {
                         if(this.QianZiZhuangTai.status==1&&!this.faceStatus){
                             this.btnType.btns = [
                                 {
-                                    str: `分享签字二维码`,color: '#1976d2',
+                                    str: `分享签名二维码`,color: '#1976d2',
                                     fn:async ()=>{
                                         this.showScanFn()
                                     }
@@ -502,7 +510,7 @@ export default {
                                     str: `线下签`,color: '#1976d2',
                                     fn:async ()=>{
                                         
-                                        this.$confirm('使用线下签将删除电子签字数据,是否采用线下签署',[
+                                        this.$confirm('使用线下签将删除电子签名数据,是否采用线下签署',[
                                             {text:'取消',onPress:()=>{}},
                                             {text:'确定',onPress:async ()=>{
                                                 this.$loading.show()
@@ -562,6 +570,10 @@ export default {
 										}
 										//增加合同价格检验
 										if(this.versionType.indexOf('重庆')!=-1){
+											if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkYcxHtallje()){
+											    this.$message.error('请核对您填写的定金、余款付款金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+											    return false
+											}
 											if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
 											    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
 											    return false
@@ -584,14 +596,18 @@ export default {
                                        }
                                        //增加合同价格检验
                                        if(this.versionType.indexOf('重庆')!=-1){
-                                       	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
-                                       	    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
-                                       	    return false
-                                       	}
-                                       	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkGJJhtje()){
-                                       	    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
-                                       	    return false
-                                       	}
+										    if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkYcxHtallje()){
+										       this.$message.error('请核对您填写的定金、余款付款金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+										       return false
+										    }
+											if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
+												this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+												return false
+											}
+											if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkGJJhtje()){
+												this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
+												return false
+											}
                                        }
                                         this.status= 2
                                         this.$loading.show()
@@ -627,7 +643,7 @@ export default {
                     }else{
                         if(this.QianZiZhuangTai.status==1){
                             this.btnType.btns.push({str: `不同意`,color: '#1976d2',fn:()=>{
-                                this.$confirm('不同意会导致其他业务参与人员的签字数据被清除',[
+                                this.$confirm('不同意会导致其他业务参与人员的签名数据被清除',[
                                             {text:'取消',onPress:()=>{}},
                                             {text:'确定',onPress:async ()=>{
                                                 this.$loading.show()
@@ -728,14 +744,14 @@ export default {
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
-        //签字二维码
+        //签名二维码
         showScanFn(){
             let shareConfig={
                 config1: `扫码确认买卖业务信息:`,
                 config2: '有待签署的文件',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请您确认签字信息是否无误`
+                config3: `请您确认签名信息是否无误`
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },

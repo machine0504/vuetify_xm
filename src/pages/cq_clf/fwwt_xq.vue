@@ -290,7 +290,7 @@ export default {
 					wt_ywzl:'',
 					wt_ywwq:'',
 				},
-            //电子签章签字的判断
+            //电子签章签名的判断
             needscan:this.$bit.isScanBegin(),
 
             userInfo:[],
@@ -434,7 +434,7 @@ export default {
 		},
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
-            //房源委托的流程分为签字和不电子签字  电子签字则在电子签字成功之后自动提交流程 不签字则在同意之后直接提交流程
+            //房源委托的流程分为签名和不电子签名  电子签名则在电子签名成功之后自动提交流程 不签名则在同意之后直接提交流程
             this.isLoad = true
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.saveObj.hd.hdwzh=='首活动'){
                 this.btnType = {backFn:'否',btns:[]}
@@ -447,7 +447,7 @@ export default {
                         this.canEdit = true
                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){this.canEdit = false}
                         this.btnType.btns.push({
-                            str:  this.needscan&&!this.sfdlr?'修改信息,并邀请卖方签字':"修改信息",
+                            str:  this.needscan&&!this.sfdlr?'修改信息,并邀请卖方签名':"修改信息",
 							color: '#1976d2',
                             fn:async()=>{
                                if(this.yjnr=='其他'){
@@ -475,11 +475,11 @@ export default {
                                     if(this.needscan&&!this.sfdlr){
                                         this.BeginnewQianZi(()=>{
                                             let shareConfig={
-                                                config1: `邀请卖方扫码签字:`,
+                                                config1: `邀请卖方扫码签名:`,
                                                 config2: '有待签署的文件',
                                                 config11: '业务编号:',
                                                 config22: this.ywbh,
-                                                config3: `请您确认签字信息是否无误`,
+                                                config3: `请您确认签名信息是否无误`,
                                                 buttonControl:'房源委托'
                                             }
                                             this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
@@ -504,7 +504,7 @@ export default {
                                     str: '不同意',
                                     color: '#1976d2',
                                     fn: async () =>{
-                                        //判断是否需要电子签名签字
+                                        //判断是否需要电子签名签名
                                         this.$loading.show()
                                         await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'2'})
                                         if(this.needscan){
@@ -523,7 +523,7 @@ export default {
                                     str: '同意并提交',
                                     color: '#1976d2',
                                     fn: async () =>{
-                                        //判断是否需要电子签名签字
+                                        //判断是否需要电子签名签名
                                         this.$loading.show()
                                         this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
                                             this.$loading.show()
@@ -580,7 +580,7 @@ export default {
                             )
                             this.btnType.btns.push(
                                 {
-                                    str: '前往电子签字',
+                                    str: '前往电子签名',
                                     color: '#1976d2',
                                     fn: async () =>{
                                         this.$loading.show()
@@ -597,7 +597,7 @@ export default {
                         //常规电子签名签章流程
                         if(!this.sfdlr&&this.rlrz){
                             if(this.QianZiZhuangTai.status=='0'){
-                                this.btnType.btns.push({str: `开始电子签字`,color: '#1976d2',fn:async()=>{
+                                this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
                                     this.BeginnewQianZi(()=>{
                                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
@@ -609,7 +609,7 @@ export default {
                                 }})
                             }
                             if(this.QianZiZhuangTai.status=='1'){
-                                this.btnType.btns.push({str: `前往电子签字`,color: '#1976d2',fn:async()=>{
+                                this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
                                     if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
                                         this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
@@ -625,7 +625,7 @@ export default {
                                         config2: '有待签署的文件',
                                         config11: '业务编号:',
                                         config22: this.ywbh,
-                                        config3: `请您确认签字信息是否无误`,
+                                        config3: `请您确认签名信息是否无误`,
                                         buttonControl:'房源委托'
                                     }
                                     this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
@@ -666,13 +666,13 @@ export default {
                         } 
                         if(this.needscan&&!this.sfdlr&&this.rlrz){
                             if(this.QianZiZhuangTai.status!='2'){
-                                this.btnType.btns.push({str: `邀请卖方电子签字`,color: '#1976d2',fn:async()=>{
+                                this.btnType.btns.push({str: `邀请卖方电子签名`,color: '#1976d2',fn:async()=>{
                                         let shareConfig={
                                             config1: `扫码前往确认信息:`,
                                             config2: '有待签署的文件',
                                             config11: '业务编号:',
                                             config22: this.ywbh,
-                                            config3: `请您确认签字信息是否无误`,
+                                            config3: `请您确认签名信息是否无误`,
                                             buttonControl:'房源委托'
                                         }
                                         this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
@@ -705,7 +705,7 @@ export default {
                                         this.$message.error('请先上传附件')
                                         return false
                                     }
-                                    //判断是否需要电子签名签字
+                                    //判断是否需要电子签名签名
                                     this.$loading.show()
                                     this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
                                         this.$loading.show()

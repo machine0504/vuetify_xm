@@ -2117,8 +2117,12 @@ export default {
           const that = this;
           reader.onload = async function () {
             that.valueUrl = this.result;
+			let uploadUrl="/saveHuNsdjByBatchImport";
+			if(window.baseConfig.versionType.indexOf('北海') != -1){
+				uploadUrl="/saveBHHuNsdjByBatchImport";
+			}
             await that.$http
-              .post("/saveHuNsdjByBatchImport", {
+              .post(uploadUrl, {
                 ywbh: that.ywbh,
                 fileName: v.name,
                 fileData: that.valueUrl.split(",")[1]

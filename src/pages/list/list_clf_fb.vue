@@ -56,20 +56,11 @@
 						</template>
 					</template>
 					<!-- 是否已查封 -->
-					<template v-slot:item.sfcf="{ item }">
-						<!-- 业务办理 房 -->
-						<template>
-							<span v-if="item.sfcf == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfcf }}</span>
-							<span v-else style="font-weight: 700;">{{ item.sfcf }}</span>
-						</template>
+					<template v-slot:item.sfdy="{ }">
+						<span style="width: 0 !important;">/</span>
 					</template>
-					<!-- 是否已抵押 -->
-					<template v-slot:item.sfdy="{ item }">
-						<!-- 业务办理 房 -->
-						<template>
-							<span v-if="item.sfdy == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfdy }}</span>
-							<span v-else style="font-weight: 700;">{{ item.sfdy }}</span>
-						</template>
+					<template v-slot:item.sfcf="{}">
+						<span style="width: 0 !important;">/</span>
 					</template>
 				
 					<!-- 是否已落宗 -->

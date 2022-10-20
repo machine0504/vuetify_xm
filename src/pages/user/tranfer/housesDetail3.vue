@@ -199,7 +199,7 @@
 						<v-tab-item :value="`tab_fcfht_${index}`" :key="'index_fcfht' + index">
               <div class="modules-div">
                 <div class="modules-content">
-                   <img :src="'data:image/jpeg;base64,'+sort" alt="" style="width:100%;max-width:350px;height:350px" :preview="index"
+                   <img :src="'data:image/jpeg;base64,'+sort.base64" alt="" style="width:100%;max-width:350px;height:350px" :preview="index"
                     :preview-text="'分层分户图'">
                 </div>
               </div>
@@ -208,20 +208,22 @@
 				</template>
 			</template>
       <!-- 宗地图 -->
-      <template v-if="JSON.stringify(zdt) !='{}'">
-        <template v-if="zdt.data">
-          	<v-tab :href="`#tab_zdt_1`">
+      <template v-if="zdt.length>0">
+        <template v-for="(sort1,index1) in zdt">
+        <template>
+          	<v-tab :href="`#tab_zdt_${index1}`" :key="'index_zdt' + index1">
 							<span>宗地图</span>
 							<span class="bit-hidden">{{initTabFn(`tab_zdt_1`)}}</span>
 						</v-tab>
-						<v-tab-item :value="`tab_zdt_1`">
+						<v-tab-item :value="`tab_zdt_${index1}`" :key="'index_zdt' + index1">
               <div class="modules-div">
                 <div class="modules-content">
-                <img :src="'data:image/jpeg;base64,'+zdt.data" alt="" style="width:100%;max-width:350px;height:350px" :preview="1"
+                <img :src="'data:image/jpeg;base64,'+sort1.base64" alt="" style="width:100%;max-width:350px;height:350px" :preview="1"
                   :preview-text="'宗地图'">
                 </div>
               </div>
 						</v-tab-item>
+        </template>
         </template>
 			</template>
       <!-- 不动产权证 -->
@@ -258,7 +260,8 @@
 						<v-tab-item value="tab_bdcqz_nodata">
               <div class="modules-div">
                 <div class="modules-content">
-                  <div style="width:100%;padding:16px;text-align:center;color:orange">暂未查询到结果</div>
+                  <div style="width:100%;padding:16px;text-align:center;color:orange" v-if="versionType.indexOf('铜陵')!=-1 && $bit.deviceType == 'PC'">请前往皖事通-不动产服务一体化平台查看</div>
+                  <div style="width:100%;padding:16px;text-align:center;color:orange" v-else>暂未查询到结果</div>
                 </div>
               </div>
 						</v-tab-item>
@@ -299,7 +302,7 @@ export default {
       hdjdydm:'',
       zl:'',
       fcfht:[],
-      zdt:{},
+      zdt:[],
       bdcqz:[],
       base64PDF:'',
       pdfshow:false,
@@ -325,7 +328,12 @@ export default {
                   await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   this.$previewRefresh();
                 }else{
-                  await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                  if(this.versionType.indexOf('铜陵')!=-1 && this.$bit.deviceType == 'Mobile' && !window.cordova){
+                    //铜陵 只有经过人脸识别 才能获取到不动产电子证照
+                    await this.getTLbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                  }else{
+                    await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                  }
                 }
               });
           })
@@ -388,7 +396,7 @@ export default {
         bdcdyh:hdjdydm,
         zl:this.zl
       }).then(res=>{
-        this.fcfht=res
+        this.fcfht=res.DZZZ
       })
     },
     //获取房屋宗地图
@@ -399,7 +407,7 @@ export default {
         bdcdyh:hdjdydm,
         zl:this.zl
       }).then(res=>{
-        this.zdt=res
+        this.zdt=res.DZZZ
       })
     },
     //获取不动产权证
@@ -422,6 +430,30 @@ export default {
       catch(err){
 
       }
+    },
+    //获取不动产权证-铜陵
+    async getTLbdcqz(hdjdydm,bdcqzh){
+      await window.plugins.myhouse(bdcqzh,hdjdydm).then(async res=>{
+        try{
+          await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
+            name:this.grInfo.grqch,
+            zjhm:this.grInfo.zjhm,
+            bdcqzh:bdcqzh,
+            bdcdyh:hdjdydm,
+            accessToken:res.fvtoken
+          },{errorHandle:false}).then(res=>{
+            if(res.dataList){
+              this.bdcqz=res.dataList
+              if(this.$bit.deviceType == 'PC'){
+                this.base64PDF="data:application/pdf;base64,"+this.bdcqz[0].fileBase64;
+              }
+            }
+          })
+        }
+        catch(err){
+
+        }
+      })
     },
     base64ToArrayBuffer(base64) {
       let binary_string = window.atob(base64);

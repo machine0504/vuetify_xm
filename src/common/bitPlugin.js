@@ -277,6 +277,39 @@ const pluginsFn = (versionType) => {
 				})
 			})
 		}
+		//铜陵-我的不动产查看不动产电子证照-龙长红-20221018
+		plugins.myhouse = async (bdcqzh, bdcdyh) => {
+			return new Promise((resolve, reject) => {
+				let grInfo = JSON.parse(localStorage.getItem('_userinfo'))
+				Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
+					name: grInfo.zjhm,
+					zjhm: grInfo.grqch,
+					bdcqzh: bdcqzh,
+					bdcdyh: bdcdyh
+				}).then(res => {
+					if (window.hydra) {
+						window.hydra.customPlugin({
+							action: 'WstFacePlugin.faceConfirmParams',
+							params: { fvtoken: res.fvtoken, key: res.key },
+							success: function (res1) {
+								Vue.prototype.$http.post('/wstRlsb/accessCheck', {
+									accessToken: res1.accessToken
+								}).then(res2 => {
+									res1.fvtoken = res.fvtoken;
+									res1.msg = '活体核验成功'
+									resolve(res1)
+								})
+							},
+							fail: function () {
+								reject('活体核验失败!')
+							}
+						});
+					} else {
+						reject('hydra 不存在')
+					}
+				})
+			})
+		}
 		//扫描
 		plugins.bitScan = async () => {
 			return new Promise((resolve, reject) => {
@@ -973,11 +1006,11 @@ const pluginsFn = (versionType) => {
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
 						var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
-						//ios终端 
+						//ios终端
 						if (isiOS) {
 							window.webkit.messageHandlers.LiveFace.postMessage(obj.Info)
 						} else {
-							javascript: android.LiveFaceNumber((obj))
+							javascript: android.LiveFaceNumber(obj)
 						}
 						window.LiveFaceResult = (str) => {
 							let resobj = {
@@ -986,28 +1019,10 @@ const pluginsFn = (versionType) => {
 							let resobj1 = {
 								msg: '活体核验失败'
 							}
-							if (str == kycObj.grqch + '^' + kycObj.zjhm) {
-								//人脸识别通过调接口存取状态
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: window.kycObj.grqch,
-									zjhm: window.kycObj.zjhm,
-									rzbd: 1,//1是通过 0是不通过
-									cwyy: '个人人脸活体认证通过'
-								}).then(res => {
-									resolve(resobj)
-								})
+							if (str == (kycObj.grqch + '^' + kycObj.zjhm)) {
+								resolve(resobj)
 							} else {
-								//人脸识别通过调接口存取状态
-								Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-									ywbh: window.kycObj.ywbh ? kycObj.ywbh : '1001',
-									grqch: window.kycObj.grqch,
-									zjhm: window.kycObj.zjhm,
-									rzbd: 0,//1是通过 0是不通过
-									cwyy: '个人人脸活体认证未通过'
-								}).then(res => {
-									reject(resobj1)
-								})
+								reject(resobj1)
 							}
 						}
 					})

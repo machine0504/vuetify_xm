@@ -1,9 +1,12 @@
 <template>
     <div class='iframe' v-if='!isLoad'>
-		<div class="silde-tools" @click='huitui'>
-			<span class="tool" title="回到顶部" >
+		<div class="silde-tools" >
+			<!-- <span class="tool" title="回到顶部" >
 				<v-icon>mdi-arrow-left</v-icon>
-			</span>
+			</span> -->
+			<v-btn @click='huitui'  color="primary" style="margin: 0 1px;">
+			   返回
+			</v-btn>
 		</div>
 		<!-- //重庆和邢台只有一个文件的时候可以直接开始签字 -->
         <iframe width="100%" :src='this.href' height="100%" v-if='(isChongQing||isXingTai)&&!showTab'>
