@@ -763,7 +763,7 @@ export default {
 								if (index == this.selected.length - 1) {
 									await this.$loading.hide();
 									await this.$confirm('授权成功',[{text:'知道了',onPress:async()=>{
-										await this.$bit.router.replace('/list_lsjl');
+										await this.$bit.router.replace('/list_history');
 									}}])
 								}
 							})

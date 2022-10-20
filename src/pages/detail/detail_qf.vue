@@ -968,7 +968,7 @@ export default {
 																		await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																			await this.$loading.hide();
 																			await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																						await this.$bit.router.replace('/list_lsjl');
+																						await this.$bit.router.replace('/list_history');
 																					}
 																				}
 																			]);
@@ -1006,7 +1006,7 @@ export default {
 																		await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																			await this.$loading.hide();
 																			await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																						await this.$bit.router.replace('/list_lsjl');
+																						await this.$bit.router.replace('/list_history');
 																					}
 																				}
 																			]);
@@ -1222,7 +1222,7 @@ export default {
 															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																await this.$loading.hide();
 																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																			await this.$bit.router.replace('/list_lsjl');
+																			await this.$bit.router.replace('/list_history');
 																		}
 																	}
 																]);
@@ -1258,7 +1258,7 @@ export default {
 														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 															await this.$loading.hide();
 															await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
-																await this.$bit.router.replace('/list_lsjl');
+																await this.$bit.router.replace('/list_history');
 															}}])
 														})
 													}
@@ -1374,7 +1374,7 @@ export default {
 													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 														await this.$loading.hide();
 														await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
-															await this.$bit.router.replace('/list_lsjl');
+															await this.$bit.router.replace('/list_history');
 														}}])
 													})
 												}
@@ -1640,7 +1640,7 @@ export default {
 																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																	await this.$loading.hide();
 																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																				await this.$bit.router.replace('/list_lsjl');
+																				await this.$bit.router.replace('/list_history');
 																			}
 																		}
 																	]);
@@ -1824,7 +1824,7 @@ export default {
 															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																await this.$loading.hide();
 																await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
-																			await this.$bit.router.replace('/list_lsjl');
+																			await this.$bit.router.replace('/list_history');
 																		}
 																	}
 																]);
@@ -2133,7 +2133,7 @@ export default {
 											if (res.ywbh && res.ywxh) {
 												await this.$bit.router.replace('/detail_qf',{ywbh:res.ywbh,ywxh:res.ywxh});
 											} else {
-												await this.$bit.router.replace('/list_lsjl');
+												await this.$bit.router.replace('/list_history');
 											}
 										})
 									}
@@ -2202,7 +2202,7 @@ export default {
 													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 														await this.$loading.hide();
 														await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
-															await this.$bit.router.replace('/list_lsjl');
+															await this.$bit.router.replace('/list_history');
 														}}])
 													})
 												}
@@ -2264,7 +2264,7 @@ export default {
 												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 													await this.$loading.hide();
 													await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
-														await this.$bit.router.replace('/list_lsjl');
+														await this.$bit.router.replace('/list_history');
 													}}])
 												})
 											}

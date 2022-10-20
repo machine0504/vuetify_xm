@@ -1,7 +1,7 @@
 import Vue from "vue"
 //忽略拦截
 function routerInterceptIgnoreFn(routerStr){
-	let routerInterceptIgnoreArr = ['list_history','list_zhx','list_bz'];
+	let routerInterceptIgnoreArr = ['list_lsjl','list_history','list_zhx','list_bz'];
 	for (let item of routerInterceptIgnoreArr) {
 		console.log(routerStr,routerStr.indexOf(item))
 		if(routerStr.indexOf(item)!=-1){

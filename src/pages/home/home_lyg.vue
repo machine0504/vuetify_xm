@@ -765,7 +765,7 @@ export default {
         }
     },
     mylist() {
-      this.$router.push('list_lsjl')
+      this.$router.push('list_history')
     },
     eslist() {
       this.$router.push('list_history')

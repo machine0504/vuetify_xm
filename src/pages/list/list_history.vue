@@ -250,8 +250,9 @@ export default {
       zt: 0,
     };
   },
-  created() { },
+  created() { console.log(1111111111) },
   async mounted() {
+		console.log(222222222)
      this.searchData = this.$getSearch('list_history')
     await listHistoryFn.init(this)
   },

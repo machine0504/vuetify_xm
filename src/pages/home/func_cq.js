@@ -1703,7 +1703,7 @@ function getData(){
                     if(Vue.prototype.$bitconfig.showES()){
                         Vue.prototype.$bit.router.push('/list_history')
                     }else{
-                        Vue.prototype.$bit.router.push('/list_lsjl')
+                        Vue.prototype.$bit.router.push('/list_history')
                     }
                 }
             }, {
@@ -1864,7 +1864,7 @@ function getData(){
                 if(Vue.prototype.$bitconfig.showES()){
                     Vue.prototype.$bit.router.push('/list_history')
                 }else{
-                    Vue.prototype.$bit.router.push('/list_lsjl')
+                    Vue.prototype.$bit.router.push('/list_history')
                 }
             }
         }, {
@@ -1985,7 +1985,7 @@ function getData(){
                 if(Vue.prototype.$bitconfig.showES()){
                     Vue.prototype.$bit.router.push('/list_history')
                 }else{
-                    Vue.prototype.$bit.router.push('/list_lsjl')
+                    Vue.prototype.$bit.router.push('/list_history')
                 }
             }
         }, {
@@ -2268,7 +2268,7 @@ function getData(){
                 if(Vue.prototype.$bitconfig.showES()){
                     Vue.prototype.$bit.router.push('/list_history')
                 }else{
-                    Vue.prototype.$bit.router.push('/list_lsjl')
+                    Vue.prototype.$bit.router.push('/list_history')
                 }
             }
         },
@@ -2349,7 +2349,7 @@ function getData(){
                     if(Vue.prototype.$bitconfig.showES()){
                         Vue.prototype.$bit.router.push('/list_history')
                     }else{
-                        Vue.prototype.$bit.router.push('/list_lsjl')
+                        Vue.prototype.$bit.router.push('/list_history')
                     }
                 }
             }, {
@@ -2555,7 +2555,7 @@ function getData(){
                     if(Vue.prototype.$bitconfig.showES()){
                         Vue.prototype.$bit.router.push('/list_history')
                     }else{
-                        Vue.prototype.$bit.router.push('/list_lsjl')
+                        Vue.prototype.$bit.router.push('/list_history')
                     }
                 }
             }, {
@@ -2642,7 +2642,7 @@ function getData(){
                     if(Vue.prototype.$bitconfig.showES()){
                         Vue.prototype.$bit.router.push('/list_history')
                     }else{
-                        Vue.prototype.$bit.router.push('/list_lsjl')
+                        Vue.prototype.$bit.router.push('/list_history')
                     }
                 }
             }, {
@@ -2674,7 +2674,7 @@ function getData(){
                     if(Vue.prototype.$bitconfig.showES()){
                         Vue.prototype.$bit.router.push('/list_history')
                     }else{
-                        Vue.prototype.$bit.router.push('/list_lsjl')
+                        Vue.prototype.$bit.router.push('/list_history')
                     }
                 }
             }

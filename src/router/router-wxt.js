@@ -206,7 +206,7 @@ export default [
 	}, {
 		path: '/list_history',
 		name: 'list_history',
-		component: () => import('@/pages/list/list_history.vue'),
+		component: () => import('@/pages/list/list_history'),
 		meta: {
 			auth: true
 		}
