@@ -131,7 +131,7 @@
 					    link
 					    @click="
 					      () => {
-					        $router.push({ path: '/list_lsjl' });
+					        $router.push({ path: '/list_history' });
 					      }
 					    "
 					  >

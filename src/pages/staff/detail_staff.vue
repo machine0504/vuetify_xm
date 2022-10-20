@@ -992,7 +992,7 @@ export default {
                                           }
                                           ]);
                                         } else {
-                                          await this.$bit.router.replace('/list_lsjl');
+                                          await this.$bit.router.replace('/list_history');
                                         }
                                       })
                                     } else {
@@ -1001,7 +1001,7 @@ export default {
                                         {
                                           text: '知道了',
                                           onPress: async () => {
-                                            await this.$bit.router.replace('/list_lsjl');
+                                            await this.$bit.router.replace('/list_history');
                                           }
                                         }
                                       ]);
@@ -1036,7 +1036,7 @@ export default {
                                 {
                                   text: '知道了',
                                   onPress: async () => {
-                                    await this.$bit.router.replace('/list_lsjl');
+                                    await this.$bit.router.replace('/list_history');
                                   }
                                 }
                               ]);
@@ -1130,7 +1130,7 @@ export default {
                                       {
                                         text: '知道了',
                                         onPress: async () => {
-                                          await this.$bit.router.replace('/list_lsjl');
+                                          await this.$bit.router.replace('/list_history');
                                         }
                                       }
                                     ]);
@@ -1170,7 +1170,7 @@ export default {
                                 {
                                   text: '知道了',
                                   onPress: async () => {
-                                    await this.$bit.router.replace('/list_lsjl');
+                                    await this.$bit.router.replace('/list_history');
                                   }
                                 }
                               ]);
@@ -1257,7 +1257,7 @@ export default {
                       if (res.ywbh && res.ywxh) {
                         await this.$bit.router.replace('/detail_staff', { ywbh: res.ywbh, ywxh: res.ywxh });
                       } else {
-                        await this.$bit.router.replace('/list_lsjl');
+                        await this.$bit.router.replace('/list_history');
                       }
                     })
                   }
