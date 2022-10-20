@@ -233,6 +233,7 @@ const router = {
 					path: path,
 					query: data
 				} )
+			}
 		}
 	},
 	back: ( num ) => {
