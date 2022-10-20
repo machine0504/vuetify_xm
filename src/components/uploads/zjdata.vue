@@ -133,8 +133,8 @@
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
               <!-- 延安-登记申请表 可点击预览 20220806 -->
-              <v-btn class="add-btn" color="primary" depressed text @click="seeDjSqb" v-if="
-              versionType.indexOf('延安') !== -1 &&up.wjmc.indexOf('登记申请表')!=-1 && uploadEdit
+              <v-btn class="add-btn" color="primary" depressed text @click="seeDjSqb(up.wjmc)" v-if="
+              versionType.indexOf('延安') !== -1 && (up.wjmc.indexOf('登记申请表')!=-1 || up.wjmc.indexOf('委托书')!=-1) && uploadEdit
               "><span style="font-size: 16px">点击预览</span>
               </v-btn>
               <!-- 王剑峰20220412-001 -->
@@ -566,16 +566,22 @@ export default {
       this.noCutPage();
     },
     //查看登记申请表-延安
-    async seeDjSqb() {
+    async seeDjSqb(wjmc) {
       await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
         let id;
-        if (res.hddy.llywmc.indexOf('存量房转移') != -1) {
-          id = 52187
-        } else if (res.hddy.llywmc.indexOf('存量房抵押') != -1 || res.hddy.llywmc.indexOf('商品现房抵押') != -1) {
-          id = 52184
-        } else {
-          id = 52188
-        }
+		if(wjmc.indexOf('登记申请表')!=-1){
+			if (res.hddy.llywmc.indexOf('存量房转移') != -1 || res.hddy.llywmc.indexOf('商品现房转移') != -1) {
+			  id = 52187
+			} else if (res.hddy.llywmc.indexOf('存量房抵押') != -1 || res.hddy.llywmc.indexOf('商品现房抵押') != -1) {
+			  id = 52184
+			} else {
+			  id = 52188
+			}
+		} else if (wjmc.indexOf('委托书')!=-1){
+			if(res.hddy.llywmc.indexOf('商品现房转移') != -1) {
+				id = 52192
+			}
+		}
         await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
           var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
           var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
