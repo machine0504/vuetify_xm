@@ -199,14 +199,7 @@ export default [
 	}, {
 		path: '/list_history',
 		name: 'list_history',
-		component: () => import('@/pages/list/list_history'),
-		meta: {
-			auth: true
-		}
-	}, {
-		path: '/list_history',
-		name: 'list_history',
-		component: () => import('@/pages/list/list_history'),
+		component: () => import('@/pages/list/list_history.vue'),
 		meta: {
 			auth: true
 		}
