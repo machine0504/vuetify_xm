@@ -395,6 +395,10 @@ export default {
 							
 						}
 					})
+					//把没有幢相关的企业过滤掉
+					this.ywData.jd_gr = this.ywData.jd_gr.filter(qy=>{
+						return (qy.xsxx&&qy.xsxx>0)||(qy.dwlb!='自销企业'&&qy.dwlb!='代销企业')
+					})
 					//将不属于幢的销售人给去除掉
 					this.ywData.jd_gr.forEach(qy=>{
 						if(qy.dwlb=='自销企业'||qy.dwlb=='代销企业'){

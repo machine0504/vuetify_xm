@@ -918,7 +918,7 @@ export default {
                                             config2: '有待确认的信息',
                                             config11: '业务编号:',
                                             config22: this.ywbh,
-                                            config3: `请您确认信息是否无误`
+                                            config3: `请买卖双方使用app扫描此二维码`
                                         }
                                         this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                     }
@@ -1560,7 +1560,7 @@ export default {
                                 config2: '有待确认的信息',
                                 config11: '业务编号:',
                                 config22: this.ywbh,
-                                config3: `请您确认信息是否无误`
+                                config3: `请买卖双方使用app扫描此二维码`
                             }
                             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                         }
@@ -1716,7 +1716,7 @@ export default {
                 config2: '有待签署的文件',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请您确认签名信息是否无误`
+                config3: `请买卖双方使用app扫描此二维码`
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
@@ -1727,7 +1727,7 @@ export default {
                 config2: '有待确认的信息',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请您确认买卖业务信息是否无误`
+                config3: `请买卖双方使用app扫描此二维码`
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },

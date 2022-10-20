@@ -162,10 +162,12 @@
                                 <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
                             </v-col>
                             <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
+                                <bit-input v-if="versionType.indexOf('重庆')<0" disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
+                                <bit-input v-else disabled auto-grow label="有无抵押" v-model='cqxg'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="有无查封" v-model='ycDataInfo.wt_ywcf'></bit-input>
+                                <bit-input v-if="versionType.indexOf('重庆')<0" disabled auto-grow label="有无查封" v-model='ycDataInfo.wt_ywcf'></bit-input>
+                                 <bit-input  v-else disabled auto-grow label="有无查封" v-model='cqxg'></bit-input>
                             </v-col>
                         </v-row>
                     </v-card-text>
@@ -321,6 +323,8 @@ export default {
             //是否人脸认证失败
             rlrz:true,
             fileList:[],
+
+            cqxg:"/"
         }
     },
     methods:{
