@@ -27,6 +27,7 @@ export default {
         notify_url: window.location.href,
         idcard_name: this.userInfo.grqch,
         idcard_number: this.userInfo.zjhm,
+        action_http_method:'Get'
       }
       this.$http.post('/appfaceication/getFaceIDtoken', data)
         .then(res => {
