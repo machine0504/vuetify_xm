@@ -331,6 +331,19 @@ export default {
 	},
 	watch: {},
 	methods: {
+		//开发企业放到第一位
+		qypx(){
+			let qy = {}
+			this.ywData.jd_gr.forEach((item,index)=>{
+				if(item.dwlb=='开发企业'){
+					qy = item
+					this.ywData.jd_gr.splice(index,1)
+					return 
+				}
+			})
+			this.ywData.jd_gr.unshift(qy)
+		},
+
         //节点核定选择之后
 		selectfkjd(index){
 			if(this.versionType.indexOf('北海')>=0){
@@ -438,7 +451,7 @@ export default {
 						this.ywData = res;
 						this.ywxh = res.ywxh;
 						this.zhuang = [];
-
+                        this.qypx()
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
 							

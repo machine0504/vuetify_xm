@@ -445,6 +445,7 @@ export default {
 			await this.$http.get(`/v2/business/getBusinessDetailData?ywbh=${this.ywbh}&ywxh=${this.ywdyxh}`).then(res=>{
 				console.log(12,res)
 				this.ywData=res
+				this.qypx()
 			})
 			if (callback) {
 				callback();
@@ -497,6 +498,18 @@ export default {
 				}).catch(async err => {
 					await this.$loading.hide();
 			});
+		},
+		//开发企业放到第一位
+		qypx(){
+			let qy = {}
+			this.ywData.jd_gr.forEach((item,index)=>{
+				if(item.dwlb=='开发企业'){
+					qy = item
+					this.ywData.jd_gr.splice(index,1)
+					return 
+				}
+			})
+			this.ywData.jd_gr.unshift(qy)
 		},
 	}
 };
