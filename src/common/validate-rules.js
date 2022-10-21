@@ -395,6 +395,20 @@ export const zdxjJYbn = ( zj,dj,zdxj,mj) => {
 		},
 	]
 }
+//拟售单价和90折校验
+export const nsdjBHJYbn = ( zj,dj,mj) => {
+	return [
+		v => {
+			zj = zj?zj:0;
+			return v/mj<=dj||`合同单价应小于等于拟售单价${dj}`
+		},
+		v => {
+			zj = zj?zj:0;
+			dj = dj?dj:0;
+			return v/mj>=dj*0.9||`合同单价不能低于发改委备案单价${dj}的90％`
+		}
+	]	
+}
 
 //拟售单价和85折校验
 export const nsdjJYbn = ( zj,dj,mj) => {
@@ -512,7 +526,8 @@ export const formRules = {
 	bdcdyhRules,
 	htjgJYbn,
 	htdjjgJYbn,
-	htgjjjgJYbn
+	htgjjjgJYbn,
+	nsdjBHJYbn
 }
 
 export default {
@@ -559,5 +574,6 @@ export default {
 	bdcdyhRules,
 	htjgJYbn,
 	htdjjgJYbn,
-	htgjjjgJYbn
+	htgjjjgJYbn,
+	nsdjBHJYbn
 }

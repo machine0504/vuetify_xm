@@ -194,5 +194,6 @@ export default{
 	showES,
 	showWX,
 	showZJJG,
-	showCLFMULTIPLE
+	showCLFMULTIPLE,
+	showGH
 }
