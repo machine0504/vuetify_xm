@@ -135,7 +135,7 @@ export default {
           })
           .then((res) => {
             this.$message.success('授权成功')
-            this.$router.replace('/user/myunit')
+            this.$router.replace('/user/childunit')
           })
       } else {
         //单位管理员

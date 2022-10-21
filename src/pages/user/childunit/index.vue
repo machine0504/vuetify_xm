@@ -6,6 +6,7 @@
       append-icon="mdi-account-search"
       @click:append="searchDw"
     ></v-text-field>
+    <v-btn color="primary" :disabled="btnObj.dis" @click="getMenus" class="fabtn">权限管理</v-btn>
     <template v-if="zdwcy.length > 0">
       <v-card
         elevation="12"
@@ -31,7 +32,7 @@
             <v-expansion-panel
               v-for="(item1, k) in zdwcyList"
               :key="k"
-              @click="sureMember(i, k, item1.grxh)"
+              @click="sureMember(i, k, item1.grxh,item1.dwxh)"
             >
               <v-expansion-panel-header>
                 {{ item1.grqch }}
@@ -71,7 +72,7 @@
             </v-expansion-panel>
           </v-expansion-panels>
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
             color="primary"
@@ -79,7 +80,7 @@
             :disabled="i != btnObj.num ? true : btnObj.dis"
             >权限管理</v-btn
           >
-        </v-card-actions>
+        </v-card-actions> -->
       </v-card>
     </template>
   </v-container>
@@ -93,6 +94,8 @@ export default {
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       //子单位成员个人序号
       zdwgrxh: '',
+      //子单位成员单位序号
+      zdwdwxh:'',
       disabled: true,
       checkbox: false,
       checkObj: {},
@@ -129,12 +132,13 @@ export default {
   methods: {
     getMenus(dwxh) {
       this.$router.push(
-        `/user/myunit/treeview?grxh=${this.zdwgrxh}&dwxh=${dwxh}`
+        `/user/myunit/treeview?grxh=${this.zdwgrxh}&dwxh=${this.zdwdwxh}`
       )
     },
     //选中成员
-    sureMember(i, k, grxh) {
+    sureMember(i, k, grxh,dwxh) {
       this.zdwgrxh = grxh
+      this.zdwdwxh = dwxh
       if (this.btnObj.index == k && this.btnObj.num == i) {
         this.btnObj.dis = !this.btnObj.dis
       } else {
@@ -185,3 +189,11 @@ export default {
   },
 }
 </script>
+<style scoped>
+.fabtn{
+  position: fixed;
+  top: 150px;
+  right:12px;
+  z-index: 99;
+}
+</style>
