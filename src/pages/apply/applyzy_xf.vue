@@ -189,7 +189,7 @@
 			
 			<!-- 水电气 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
-				<template v-if="$bitconfig.showEMS(ywdy.hddy)">
+				<template v-if="$bitconfig.showGH(ywdy.hddy)">
 					<template>
 						<v-tab :href="`#tab_gh_0`">
 							<span>水电气</span>
