@@ -433,7 +433,7 @@ export default {
     },
     //获取不动产权证-铜陵
     async getTLbdcqz(hdjdydm,bdcqzh){
-      await window.plugins.myhouse(bdcqzh,hdjdydm).then(async res=>{
+      await window.bitPlugins.myhouse(bdcqzh,hdjdydm).then(async res=>{
         try{
           await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
             name:this.grInfo.grqch,
