@@ -409,7 +409,7 @@ export default {
 										...ysH
 									}
 									if(zhIndex>-1){
-										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
+										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.uuid==zh.uuid});
 										if(hIndex>-1){
 											returnData[zhIndex].hlist[hIndex] = hObj;
 										}else{

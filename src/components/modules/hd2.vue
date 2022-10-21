@@ -388,29 +388,36 @@ export default {
 	    return [];
 	  } else {
 		if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
-			//吴同20220517-004,规划用途”为“车库等”不需要进行85折的校验。
-		    if(this.data.yd_f.zhlist[0].hlist[0].zdxj && this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
-				if(this.versionType.indexOf('盐城')!=-1 ){
-					return [...this.formRules.moneyRules, ...this.formRules.zdxjJYbn(this.data.yd_ql.syq[0].cjjg,
-					this.data.yd_f.zhlist[0].hlist[0].nsdj,
-					this.data.yd_f.zhlist[0].hlist[0].zdxj,
-					this.data.yd_f.zhlist[0].hlist[0].jzmj)];
-				}
+			//北海曾彦宁20220921-003  需求清单
+			if(this.versionType.indexOf('北海')!=-1 ){
+				return [...this.formRules.moneyRules, ...this.formRules.nsdjBHJYbn(this.data.yd_ql.syq[0].cjjg,
+				this.data.yd_f.zhlist[0].hlist[0].nsdj,
+				this.data.yd_f.zhlist[0].hlist[0].jzmj)];
 			}else{
-				if(this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
+				//吴同20220517-004,规划用途”为“车库等”不需要进行85折的校验。
+				if(this.data.yd_f.zhlist[0].hlist[0].zdxj && this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
 					if(this.versionType.indexOf('盐城')!=-1 ){
-						return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
+						return [...this.formRules.moneyRules, ...this.formRules.zdxjJYbn(this.data.yd_ql.syq[0].cjjg,
 						this.data.yd_f.zhlist[0].hlist[0].nsdj,
+						this.data.yd_f.zhlist[0].hlist[0].zdxj,
 						this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+					}
+				}else{
+					if(this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
+						if(this.versionType.indexOf('盐城')!=-1 ){
+							return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
+							this.data.yd_f.zhlist[0].hlist[0].nsdj,
+							this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+						}else{
+							return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
+							this.data.yd_f.zhlist[0].hlist[0].nsdj,
+							this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+						}
 					}else{
 						return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
 						this.data.yd_f.zhlist[0].hlist[0].nsdj,
 						this.data.yd_f.zhlist[0].hlist[0].jzmj)];
 					}
-				}else{
-					return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
-					this.data.yd_f.zhlist[0].hlist[0].nsdj,
-					this.data.yd_f.zhlist[0].hlist[0].jzmj)];
 				}
 			}
 	    } else {

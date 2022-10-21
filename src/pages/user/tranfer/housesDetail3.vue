@@ -483,7 +483,7 @@ export default {
 .page-detail{
 	box-sizing: border-box;
 	width: 100%;
-	position: fixed;
+	// position: fixed;
 	z-index: 4;
 	top: 60px;
 	left: 0;

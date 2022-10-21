@@ -441,6 +441,7 @@ const housesGroupFn = ( data,hddy ) => {
 		if(data[ i ].qsc!=data[ i ].zhzhc){
 			hasYC = true;
 		}
+		data[ i ].uuid = uuid( );
 		data[ i ].canSelect = returnCanSelectFn( data[ i ],hddy );
 		allCount++;
 		if ( data[ i ].syq=='true' ) {
