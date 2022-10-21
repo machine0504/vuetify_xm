@@ -834,7 +834,7 @@ export default {
 					existSgqy = true;
 				}
 			});
-			if (this.type === 'validatecode_jgyh'||(this.confirmData.isFQR === '是'&&this.versionType.indexOf('北海')!=-1)) {
+			if (this.type === 'validatecode_jgyh'||(this.confirmData.isFQR === '是'&&(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('汉中')!=-1))) {
 				//添加监管银行
 				if (!existJgyh) {
 					data.jd_gr.push({
@@ -1049,7 +1049,7 @@ export default {
 						};
 					}
 					if (this.confirmData.isFQR === '是') {
-						if(this.versionType.indexOf('北海')!=-1){
+						if((this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('汉中')!=-1)){
 							this.btnType = {
 								tip: '请确认以上信息,如实无误!',
 								btns: [
@@ -1277,7 +1277,7 @@ export default {
 			}
 		},
 		canEditYHFn() {
-			if(this.versionType.indexOf('北海')!=-1){
+			if((this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('汉中')!=-1)){
 				return this.canEditFn();
 			}else if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
 				if (this.confirmData.isJGYH === '是' && this.type === 'validatecode_jgyh') {
