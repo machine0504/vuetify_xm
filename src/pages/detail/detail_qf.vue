@@ -292,7 +292,7 @@ import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import scan from '@/components/modules/scan.vue';
 
-import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
@@ -301,7 +301,7 @@ export default {
 		return {
 			tabArr:[],
 			tab:'',
-			updateContractContentTb,
+			updateWdTb,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
@@ -930,7 +930,7 @@ export default {
 														if(this.formValidateFn()){
 															await this.$loading.show();
 															if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
-																await updateContractContentTb(this.ywbh); //更新輸出
+																await updateWdTb(this.ywbh); //更新輸出
 															}
 															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
@@ -1008,7 +1008,7 @@ export default {
 																		await this.$loading.show();
 																		//20221022盐城期房业务提交时输出内容显示不完整，提交前需要更新输出
 																		if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
-																			await updateContractContentTb(this.ywbh); //更新輸出
+																			await updateWdTb(this.ywbh); //更新輸出
 																		}
 																		await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																			await this.$loading.hide();
@@ -1177,7 +1177,7 @@ export default {
 														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 															await this.$loading.show();
 															if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
-																await updateContractContentTb(this.ywbh); //更新輸出
+																await updateWdTb(this.ywbh); //更新輸出
 															}
 															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
@@ -1230,7 +1230,7 @@ export default {
 														await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 															await this.$loading.show();
 															if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
-																await updateContractContentTb(this.ywbh); //更新輸出
+																await updateWdTb(this.ywbh); //更新輸出
 															}
 															await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																await this.$loading.hide();
@@ -1385,7 +1385,7 @@ export default {
 												fn: async () => {
 													await this.$loading.show();
 													if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
-														await updateContractContentTb(this.ywbh); //更新輸出
+														await updateWdTb(this.ywbh); //更新輸出
 													}
 													await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 														await this.$loading.hide();
@@ -1654,7 +1654,7 @@ export default {
 															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$loading.show();
 																if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
-																	await updateContractContentTb(this.ywbh); //更新輸出
+																	await updateWdTb(this.ywbh); //更新輸出
 																}
 																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																	await this.$loading.hide();
