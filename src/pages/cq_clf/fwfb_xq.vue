@@ -10,7 +10,7 @@
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-if='saveObj&&saveObj.ssywbh' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
+                                <bit-input v-if='!changeMoney' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
                                 <bit-input v-else required :rules="formRules.NOEmpty" :disabled='!canEdit' auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -226,7 +226,8 @@ export default {
 
             acceptObj:{},
 
-            fileList:[]
+            fileList:[],
+            changeMoney:true,
         }
     },
     methods:{
@@ -275,6 +276,9 @@ export default {
                                     }
                                 }
                             }
+                        }
+                        if(item.grlb=='代理人'){
+                            this.changeMoney = false
                         }
                     })
                     if(this.saveObj.hd.faceStatus){

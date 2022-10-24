@@ -788,9 +788,11 @@ export default {
                                             if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                                                 await this.$bit.ywConfirm(this.ywbh,{sfyd:this.sfyd,qllb:'所有权',grlb:this.grlb})
                                             }
-                                            this.CJZJJG(()=>{
+                                            if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.needscan){
+                                                this.CJZJJG(()=>{this.statusChange('add')})
+                                            }else{
                                                 this.statusChange('add')
-                                            })
+                                            }
                                         }else{
                                             this.StatusFourFn()
                                         }
@@ -1462,6 +1464,7 @@ export default {
         //状态为4的情况需要单独起方法
         //还需要判断是否需要电子签名签章
         StatusFourFn(){
+            console.log('2222')
             //先判断是否已经生成了监管子账号
             if(this.modulesData.zjjg.jgzhmc){
                 if(this.needscan&&this.QianZiZhuangTai.status==0){
