@@ -189,7 +189,7 @@
 				</template>
 			</template>
       <!-- 分层分户图 -->
-      <template v-if="fcfht.length > 0">
+      <template v-if="fcfht&&fcfht.length > 0">
 				<template v-for="(sort, index) in fcfht">
 					<template>
 						<v-tab :href="`#tab_fcfht_${index}`" :key="'index_fcfht' + index">
@@ -208,7 +208,7 @@
 				</template>
 			</template>
       <!-- 宗地图 -->
-      <template v-if="zdt.length>0">
+      <template v-if="zdt&&zdt.length>0">
         <template v-for="(sort1,index1) in zdt">
         <template>
           	<v-tab :href="`#tab_zdt_${index1}`" :key="'index_zdt' + index1">
@@ -328,7 +328,7 @@ export default {
                   await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   this.$previewRefresh();
                 }else{
-                  if(this.versionType.indexOf('铜陵')!=-1 && this.$bit.deviceType == 'Mobile' && !window.cordova){
+                  if(this.versionType.indexOf('铜陵')!=-1){
                     //铜陵 只有经过人脸识别 才能获取到不动产电子证照
                     await this.getTLbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   }else{
@@ -419,6 +419,7 @@ export default {
           bdcqzh:bdcqzh,
           bdcdyh:hdjdydm
         },{errorHandle:false}).then(res=>{
+          console.log(2552,res)
           if(res.dataList){
             this.bdcqz=res.dataList
             if(this.$bit.deviceType == 'PC'){
