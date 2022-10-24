@@ -953,7 +953,7 @@ const pluginsFn = (versionType) => {
 			}
 		})
 		const deviceType = flag ? "PC" : "Mobile";
-		if (deviceType != 'PC') {
+		if (deviceType == 'PC') {
 			plugins.bitKyc = async (kycObj) => {
 				return new Promise((resolve, reject) => {
 					//重庆人脸识别组件
@@ -994,7 +994,7 @@ const pluginsFn = (versionType) => {
 				})
 			};
 		} else {
-			if (!localStorage.getItem('isYKB')) {
+			if (localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
 					window.kycObj = kycObj
 					return new Promise((resolve, reject) => {
