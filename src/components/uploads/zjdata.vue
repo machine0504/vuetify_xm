@@ -40,7 +40,7 @@
             <v-icon>mdi-cached</v-icon>
           </v-btn>
         </template>
-        <template v-if="$bit.deviceType == 'PC'&&uploadEdit&&refreshOrupload">
+        <template v-if="$bit.deviceType == 'PC'&&uploadEdit&&refreshOrupload&&versionType.indexOf('重庆') == -1">
           <v-tooltip bottom>
             <template v-slot:activator="{ on, attrs }">
               <v-icon color="primary" @click="refresh" dark v-bind="attrs" v-on="on" style="position: fixed; top: 140px; right: 70px">
