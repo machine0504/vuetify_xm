@@ -339,7 +339,7 @@ export default {
 			await this.$loading.show();
 			//组装数据 目前开发企业发起
 			let applyData = {};
-			let zhlist =  this.dealHDataFn();			
+			let zhlist =  this.dealHDataFn();
 			if(zhlist.length>0&&zhlist[0].hlist.length>0){
 				//20220924 取第一个房子校验validateCanDone
 				await this.$http.post('/v2/business/validateCanDone', {ywxh:this.$route.query.ywxh,fwxx:[{...zhlist[0].hlist[0]}]}).then(async r=>{
@@ -611,21 +611,7 @@ export default {
 								}
 								if(h.sfyx=='1'){
 									if(zhIndex>-1){
-										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
-										if(hIndex>-1){
-											returnData[zhIndex].hlist[hIndex] = hObj;
-										}else{
-											returnData[zhIndex].hlist.push(hObj);
-										}	
-									}else{
-										returnData.push({
-											hlist:[hObj],
-											...ysZh
-										})
-									}
-								}else{
-									if(zhIndex>-1){
-										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.hdjdydm==zh.hdjdydm});
+										let hIndex = returnData[zhIndex].hlist.findIndex(val=>{return val.uuid==h.uuid});
 										if(hIndex>-1){
 											returnData[zhIndex].hlist[hIndex] = hObj;
 										}else{

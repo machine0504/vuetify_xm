@@ -343,6 +343,13 @@ export default {
 				let postData = JSON.parse(sessionStorage.getItem('houseInfoSu'))
 				postData.czlx='ck'
 				postData.ywxh='15991'
+				if(this.$route.query.isSuxiaodeng){
+					if(this.$route.query.isdfq){
+						postData.cxqx='大丰区'
+					}else{
+						postData.cxqx='市本级'
+					}
+				}
 				//增加新接口后台生成pdf调用电子签章
 				this.getBdcdjzl(postData);
 				//this.$router.push({path:'/user/housedetailesu',query:{item:item}})

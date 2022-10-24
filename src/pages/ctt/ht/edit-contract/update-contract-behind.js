@@ -416,6 +416,33 @@ let timer_tb = async (ywbh,justsqb='' ) => {
 }
 export const updateContractContentTb = timer_tb
 
+//同步更新文档+输出
+let wd_tb = async (ywbh) => {
+	let justwd='justwd'
+    let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmTb', {
+        ywbh,justwd
+    })
+    wdbmList = wdbmList || {}
+    wdbmList = wdbmList.wdbm
+    wdbmList = wdbmList || []
+
+    console.log(wdbmList)
+    let mustqm = false
+    for (let wdbm of wdbmList) {
+        console.log(wdbm)
+        if (wdbm) {
+            try {
+                await contractInitOnMounted(wdbm, ywbh, mustqm,1)
+                mustqm = false
+            } catch (err) {
+                console.log(err)
+            }
+        }
+    }
+
+}
+export const updateWdTb = wd_tb
+
 //异步更新输出
 let export_yb = (ywbh,justht) => {
     setTimeout(async () => {

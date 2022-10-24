@@ -1002,6 +1002,12 @@ const pluginsFn = (versionType) => {
 							Info: kycObj.grqch + '^' + kycObj.zjhm,
 							brush_number: 2
 						}
+						let timer = setTimeout(() => {
+							let resobj1 = {
+								msg: '活体核验失败'
+							}
+							reject(resobj1)
+						}, 45000);
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
@@ -1013,6 +1019,7 @@ const pluginsFn = (versionType) => {
 							javascript: android.LiveFaceNumber(obj)
 						}
 						window.LiveFaceResult = (str) => {
+							clearInterval(timer)
 							let resobj = {
 								msg: '活体核验成功'
 							}

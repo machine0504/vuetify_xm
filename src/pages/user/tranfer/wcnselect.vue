@@ -49,6 +49,7 @@ export default {
       valid: true,
       name: "",
       zjhm: "",
+	  cxqx:"市本级"
     };
   },
   created() {},
@@ -95,13 +96,23 @@ export default {
       }
     },
 	async bdcSelect() {
-	  await this.$http.post('/export/grfwxxcx',{
-	    grqch:this.name,
-	    zjhm:this.zjhm,
-	    cxyt:'契税缴纳'
-	  }).then(res=>{
-	    this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
-	  })
+		if(localStorage.getItem('panduandfq')){
+		  if(JSON.parse(localStorage.getItem('panduandfq'))){
+		    this.cxqx='大丰区'
+		  }else{
+		    this.cxqx='市本级'
+		  }
+		}else{
+		  this.cxqx='市本级'
+		}
+		  await this.$http.post('/export/grfwxxcx',{
+			grqch:this.name,
+			zjhm:this.zjhm,
+			cxyt:'契税缴纳',
+			cxqx:this.cxqx
+		  }).then(res=>{
+			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
+		  })
 	},
   },
 };
