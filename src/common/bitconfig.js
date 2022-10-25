@@ -22,7 +22,7 @@ const EMS_LIST_NO = ['连云港'];
 const JYZXZ_LIST = ['体验区','北海'];
 const JYZXZ_LIST_NO = [];
 //禁止抵押财产转让
-const JZDYCCZR_LIST = ['体验区','盐城'];
+const JZDYCCZR_LIST = ['体验区','盐城','济源'];
 const JZDYCCZR_LIST_NO = [];
 //显示万元
 const WY_LIST = ['体验区','全部'];
