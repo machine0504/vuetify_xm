@@ -298,7 +298,7 @@ export default {
       tabArr:[],
 			tab:'',
 			versionType: window.baseConfig.versionType,
-      lb:window.baseConfig.versionType,
+      lb:window.baseConfig.lb,
 			pageConfig: null,
 			configName:{},
 			ywxh: '15991',
