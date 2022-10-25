@@ -1104,6 +1104,8 @@ export default {
 		gyqkCanEdit(ql){
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
+			}else if(this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'&&this.ywdy.hddy.sjywmc=='期房开发企业更内容'&&this.ywdy.hddy.hdwzh=='首活动'){
+                return true;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1){
 				return false;
 			}else if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'){
