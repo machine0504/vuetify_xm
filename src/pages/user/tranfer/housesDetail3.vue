@@ -260,7 +260,11 @@
 						<v-tab-item value="tab_bdcqz_nodata">
               <div class="modules-div">
                 <div class="modules-content">
-                  <div style="width:100%;padding:16px;text-align:center;color:orange" v-if="versionType.indexOf('铜陵')!=-1 && $bit.deviceType == 'PC'">请前往皖事通-不动产服务一体化平台查看</div>
+                  <div class="wstcode" style="width:100%;padding:16px;text-align:center;color:orange" v-if="versionType.indexOf('铜陵')!=-1 && $bit.deviceType == 'PC'">
+                    <span style="display:block">请使用皖事通扫描此二维码,扫码以后,再点击下载按钮</span>
+                    <img :src="wstcode" alt="" style="display:block">
+                    <v-btn color="primary" @click="wstDownload" style="display:block">下载</v-btn>
+                  </div>
                   <div style="width:100%;padding:16px;text-align:center;color:orange" v-else>暂未查询到结果</div>
                 </div>
               </div>
@@ -306,7 +310,8 @@ export default {
       bdcqz:[],
       base64PDF:'',
       pdfshow:false,
-      grInfo:JSON.parse(localStorage.getItem('_userinfo'))
+      grInfo:JSON.parse(localStorage.getItem('_userinfo')),
+      wstcode:''
     };
   },
   async created () {
@@ -328,11 +333,11 @@ export default {
                   await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   this.$previewRefresh();
                 }else{
-                  if(this.versionType.indexOf('铜陵')!=-1){
+                  if(this.versionType.indexOf('铜陵')!=-1 && this.$bit.deviceType == 'Mobile' && !window.cordova){
                     //铜陵 只有经过人脸识别 才能获取到不动产电子证照
                     await this.getTLbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   }else{
-                    await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                    await this.getWstCode(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   }
                 }
               });
@@ -419,7 +424,6 @@ export default {
           bdcqzh:bdcqzh,
           bdcdyh:hdjdydm
         },{errorHandle:false}).then(res=>{
-          console.log(2552,res)
           if(res.dataList){
             this.bdcqz=res.dataList
             if(this.$bit.deviceType == 'PC'){
@@ -434,7 +438,7 @@ export default {
     },
     //获取不动产权证-铜陵
     async getTLbdcqz(hdjdydm,bdcqzh){
-      await window.bitPlugins.myhouse(bdcqzh,hdjdydm).then(async res=>{
+      await window.bitPlugins.myhouse(hdjdydm,bdcqzh).then(async res=>{
         try{
           await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
             name:this.grInfo.grqch,
@@ -452,9 +456,27 @@ export default {
           })
         }
         catch(err){
-
+          
         }
+      }).then(err=>{
+        this.$message.error(err)
       })
+    },
+    //获取皖事通二维码
+    getWstCode(hdjdydm,bdcqzh){
+				this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
+					name: this.grInfo.grqch,
+					zjhm: this.grInfo.zjhm,
+					bdcdyh: hdjdydm,
+          bdcqzh: bdcqzh,
+					useMobileTerminal:"false"
+				}).then(res => {
+          this.wstcode='data:image/jpeg;base64,'+res.qrCode
+        })
+    },
+    //皖事通下载不动产产权证
+    wstDownload(){
+
     },
     base64ToArrayBuffer(base64) {
       let binary_string = window.atob(base64);
@@ -498,5 +520,11 @@ export default {
   top: 100px;
   right: 20px;
   z-index: 10;
+}
+.wstcode{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 </style>
