@@ -3,6 +3,7 @@
         <div class="btn">
             <button class="do" style="background:#247cff" @click="login">登录</button>
             <button class="do" style="background:#0670c3" @click="register">注册</button>
+            <!-- <button class="do" style="background:#0670c3" @click="dxlogin">短信登录</button> -->
         </div>
     </div>
 </template>
@@ -23,6 +24,9 @@ export default {
         },
         register(){
             window.open('https://sso.ahzwfw.gov.cn/uccp-user/resources/register/register.html')
+        },
+        dxlogin(){
+            this.$router.push('/tl_yzm_login')
         }
     }
 }

@@ -191,12 +191,16 @@ const pluginsFn = (versionType) => {
 								success: function (res1) {
 									Vue.prototype.$http.post('/wstRlsb/accessCheck', {
 										accessToken: res1.accessToken
-									}).then(res2 => {
+									},{errorHandle:false}).then(res2 => {
 										if (res1.facePhoto) {
 											res1.cameraImage = res1.facePhoto;//res1.facePhoto需要再申请备案
 										}
 										res1.msg = '活体核验成功';
 										resolve(res1)
+									}).catch(err2=>{
+										Vue.prototype.$confirm(`人脸识别调用失败!accessToken:${res1.accessToken}`,[{
+											text:'知道了'
+										}])
 									})
 								},
 								fail: function () {
@@ -278,14 +282,14 @@ const pluginsFn = (versionType) => {
 			})
 		}
 		//铜陵-我的不动产查看不动产电子证照-龙长红-20221018
-		plugins.myhouse = async (bdcqzh, bdcdyh) => {
+		plugins.myhouse = async (hdjdydm,bdcqzh) => {
 			return new Promise((resolve, reject) => {
 				let grInfo = JSON.parse(localStorage.getItem('_userinfo'))
 				Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
-					name: grInfo.zjhm,
-					zjhm: grInfo.grqch,
+					name: grInfo.grqch,
+					zjhm: grInfo.zjhm,
+					bdcdyh: hdjdydm,
 					bdcqzh: bdcqzh,
-					bdcdyh: bdcdyh
 				}).then(res => {
 					if (window.hydra) {
 						window.hydra.customPlugin({
@@ -294,10 +298,14 @@ const pluginsFn = (versionType) => {
 							success: function (res1) {
 								Vue.prototype.$http.post('/wstRlsb/accessCheck', {
 									accessToken: res1.accessToken
-								}).then(res2 => {
+								},{errorHandle:false}).then(res2 => {
 									res1.fvtoken = res.fvtoken;
 									res1.msg = '活体核验成功'
 									resolve(res1)
+								}).catch(err2=>{
+									Vue.prototype.$confirm(`人脸识别调用失败!accessToken:${res1.accessToken}`,[{
+										text:'知道了'
+									}])
 								})
 							},
 							fail: function () {
@@ -953,7 +961,7 @@ const pluginsFn = (versionType) => {
 			}
 		})
 		const deviceType = flag ? "PC" : "Mobile";
-		if (deviceType != 'PC') {
+		if (deviceType == 'PC') {
 			plugins.bitKyc = async (kycObj) => {
 				return new Promise((resolve, reject) => {
 					//重庆人脸识别组件
@@ -994,7 +1002,7 @@ const pluginsFn = (versionType) => {
 				})
 			};
 		} else {
-			if (!localStorage.getItem('isYKB')) {
+			if (localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
 					window.kycObj = kycObj
 					return new Promise((resolve, reject) => {
@@ -1007,7 +1015,7 @@ const pluginsFn = (versionType) => {
 								msg: '活体核验失败'
 							}
 							reject(resobj1)
-						}, 45000);
+						}, 20000);
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器

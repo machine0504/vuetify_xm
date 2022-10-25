@@ -281,6 +281,16 @@
 					return false
 				}
 				let savedata =  JSON.parse(oldData).data
+
+				//添加一个新的校验
+				 let delegation = {ywbh:'',djdydm:houseInfo.yd_f.zhlist[0].hlist[0].hdjdydm, dwqch:savedata.jd_gr[0].dwqch.dwqch,type:'委托'}
+                //添加校验
+                let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
+                if(ywjy&&!ywjy.isPass){
+                    this.$message.error(`${ywjy.mesg}`)
+					this.$loading.hide()
+                    return false
+                }
 				savedata.ywbh = this.$route.query.ywbh
 				savedata.hd.agentInfo = {}
 				savedata.jd_f =houseInfo.yd_f

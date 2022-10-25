@@ -10,7 +10,7 @@
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-if='saveObj&&saveObj.ssywbh' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
+                                <bit-input v-if='!changeMoney' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
                                 <bit-input v-else required :rules="formRules.NOEmpty" :disabled='!canEdit' auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -226,7 +226,8 @@ export default {
 
             acceptObj:{},
 
-            fileList:[]
+            fileList:[],
+            changeMoney:true,
         }
     },
     methods:{
@@ -276,6 +277,9 @@ export default {
                                 }
                             }
                         }
+                        if(item.grlb=='代理人'){
+                            this.changeMoney = false
+                        }
                     })
                     if(this.saveObj.hd.faceStatus){
                         for(let key in this.saveObj.hd.faceStatus){
@@ -293,155 +297,156 @@ export default {
             //this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
             if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {
                 this.canEdit = true;
-                if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
-                    this.canEdit = false
-                    this.btnType = { backFn:'否',btns:[]}
-                    if(this.needscan){
-                        if(this.grInfo.dqdwlb=='有房家庭'){
-                            if(this.QianZiZhuangTai.status==0||this.QianZiZhuangTai.status==1){
-                                this.btnType.btns.push({
-                                    color: '#1976d2',str: `前往电子签名页面`,
-                                    fn:()=>{
-                                        this.$loading.show()
-                                        if(this.QianZiZhuangTai.status==1){
-                                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
-                                        }else{
-                                            this.$loading.show()
-                                            this.BeginnewQianZi(()=>{
-                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
-                                            })
-                                        }
-                                    }
-                                })
-                            }
-                            if(!this.rlrz){
-                                if(this.acceptObj.yjnr=='0'){
-                                    this.btnType.btns = [
-                                        {
-                                            str: '前往电子签名',
-                                            color: '#1976d2',
-                                            fn: async () =>{
-                                                this.$loading.show()
-                                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
-                                            }
-                                        },
-                                        {
-                                            color: '#1976d2',
-                                            str: `同意,线下签`,
-                                            fn:()=>{
-                                                this.$loading.show()
-                                                this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'1'}).then(res=>{
-                                                    this.acceptObj = res
-                                                    this.btnTypeFn()
-                                                })
-                                            }
-                                        }
-                                    ]
-                                }
-                                if(this.acceptObj.yjnr=='1'){
-                                    this.btnType.btns = [{color: '#1976d2',str: `等待经纪企业上传附件并提交`,fn:()=>{}}]
-                                }
-                            }
-                            if(this.sfdlr){
-                                if(this.acceptObj.yjnr=='0'){
-                                    this.btnType.btns = [
-                                        {
-                                            color: '#1976d2',
-                                            str: `同意,线下签`,
-                                            fn:()=>{
-                                                this.$loading.show()
-                                                this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'1'}).then(res=>{
-                                                    this.acceptObj = res
-                                                    this.btnTypeFn()
-                                                })
-                                            }
-                                        }
-                                    ]
-                                }
-                                if(this.acceptObj.yjnr=='1'){
-                                    this.btnType.btns = [{color: '#1976d2',str: `等待经纪企业上传附件并提交`,fn:()=>{}}]
-                                }
+                //2022/10/25 房源发布要求不签字    吴主任要求的
+                // if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+                //     this.canEdit = false
+                //     this.btnType = { backFn:'否',btns:[]}
+                //     if(this.needscan){
+                //         if(this.grInfo.dqdwlb=='有房家庭'){
+                //             if(this.QianZiZhuangTai.status==0||this.QianZiZhuangTai.status==1){
+                //                 this.btnType.btns.push({
+                //                     color: '#1976d2',str: `前往电子签名页面`,
+                //                     fn:()=>{
+                //                         this.$loading.show()
+                //                         if(this.QianZiZhuangTai.status==1){
+                //                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                //                         }else{
+                //                             this.$loading.show()
+                //                             this.BeginnewQianZi(()=>{
+                //                                 this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                //                             })
+                //                         }
+                //                     }
+                //                 })
+                //             }
+                //             if(!this.rlrz){
+                //                 if(this.acceptObj.yjnr=='0'){
+                //                     this.btnType.btns = [
+                //                         {
+                //                             str: '前往电子签名',
+                //                             color: '#1976d2',
+                //                             fn: async () =>{
+                //                                 this.$loading.show()
+                //                                 this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源发布注销'}})
+                //                             }
+                //                         },
+                //                         {
+                //                             color: '#1976d2',
+                //                             str: `同意,线下签`,
+                //                             fn:()=>{
+                //                                 this.$loading.show()
+                //                                 this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'1'}).then(res=>{
+                //                                     this.acceptObj = res
+                //                                     this.btnTypeFn()
+                //                                 })
+                //                             }
+                //                         }
+                //                     ]
+                //                 }
+                //                 if(this.acceptObj.yjnr=='1'){
+                //                     this.btnType.btns = [{color: '#1976d2',str: `等待经纪企业上传附件并提交`,fn:()=>{}}]
+                //                 }
+                //             }
+                //             if(this.sfdlr){
+                //                 if(this.acceptObj.yjnr=='0'){
+                //                     this.btnType.btns = [
+                //                         {
+                //                             color: '#1976d2',
+                //                             str: `同意,线下签`,
+                //                             fn:()=>{
+                //                                 this.$loading.show()
+                //                                 this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"modify",yjnr:'1'}).then(res=>{
+                //                                     this.acceptObj = res
+                //                                     this.btnTypeFn()
+                //                                 })
+                //                             }
+                //                         }
+                //                     ]
+                //                 }
+                //                 if(this.acceptObj.yjnr=='1'){
+                //                     this.btnType.btns = [{color: '#1976d2',str: `等待经纪企业上传附件并提交`,fn:()=>{}}]
+                //                 }
                                 
-                            }
-                        }else if(this.grInfo.dqdwlb=='经纪企业'){
-                            this.btnType.btns.push({str: `邀请委托人电子签名`,color: '#1976d2',fn:async()=>{
-                                let shareConfig={
-                                    config1: `扫码前往确认信息:`,
-                                    config2: '有待签署的文件',
-                                    config11: '业务编号:',
-                                    config22: this.ywbh,
-                                    config3: `请您确认签名信息是否无误`,
-                                    buttonControl:'房源发布'
-                                }
-                                this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
-                            }})
-                            if(this.sfdlr||!this.rlrz){
-                                if(this.acceptObj.yjnr=='0'){
-                                    this.btnType.btns = [
-                                        {color: '#1976d2',str: `等待卖方同意线下签写`,fn:()=>{}}
-                                    ]
-                                }
-                                if(this.acceptObj.yjnr=='1'){
-                                    this.btnType.btns = [
-                                        {
-                                            color: '#1976d2',
-                                            str: `提交`,
-                                            fn:()=>{
-                                                let validate = true
-                                                this.fileList.forEach(item=>{
-                                                    if(item.wjmc!='电子签名'&&item.uploadList.length<1){
-                                                        validate = false
-                                                    }
-                                                })
-                                                if(!validate){
-                                                    this.$message.error('请先上传附件')
-                                                    return false
-                                                }
-                                                this.$loading.show()
-                                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                                    this.$message.success('提交业务成功')
-                                                    this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
-                                                })
-                                            }
-                                        }
-                                    ]
-                                }
-                            }
-                        }
-                    }else{
-                        if(this.grInfo.dqdwlb=='有房家庭'){
-                            this.btnType.btns.push(
-                                {
-                                    str: `同意并注销`,
-                                    color: '#1976d2',
-                                    fn: async () => {
-                                        this.$loading.show()
-                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
-                                            await this.$loading.hide();
-                                            await this.$message.success("成功!");
-                                            this.$bit.router.replace("/index");
-                                        })
-                                    }
-                                }
-                            ) 
-                        }else{
-                            this.btnType.btns.push({
-                                color: '#1976d2',str: `邀请卖方核实信息并提交`,
-                                fn:()=>{
-                                    let shareConfig={
-                                        config1: `扫码前往确认信息:`,
-                                        config2: '有待提交的业务',
-                                        config11: '业务编号:',
-                                        config22: this.ywbh,
-                                        config3: `请您确认业务信息是否无误`,
-                                        buttonControl:'房源发布'
-                                    }
-                                    this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
-                                }
-                            })
-                        }
-                    }
-                }else{
+                //             }
+                //         }else if(this.grInfo.dqdwlb=='经纪企业'){
+                //             this.btnType.btns.push({str: `邀请委托人电子签名`,color: '#1976d2',fn:async()=>{
+                //                 let shareConfig={
+                //                     config1: `扫码前往确认信息:`,
+                //                     config2: '有待签署的文件',
+                //                     config11: '业务编号:',
+                //                     config22: this.ywbh,
+                //                     config3: `请您确认签名信息是否无误`,
+                //                     buttonControl:'房源发布'
+                //                 }
+                //                 this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                //             }})
+                //             if(this.sfdlr||!this.rlrz){
+                //                 if(this.acceptObj.yjnr=='0'){
+                //                     this.btnType.btns = [
+                //                         {color: '#1976d2',str: `等待卖方同意线下签写`,fn:()=>{}}
+                //                     ]
+                //                 }
+                //                 if(this.acceptObj.yjnr=='1'){
+                //                     this.btnType.btns = [
+                //                         {
+                //                             color: '#1976d2',
+                //                             str: `提交`,
+                //                             fn:()=>{
+                //                                 let validate = true
+                //                                 this.fileList.forEach(item=>{
+                //                                     if(item.wjmc!='电子签名'&&item.uploadList.length<1){
+                //                                         validate = false
+                //                                     }
+                //                                 })
+                //                                 if(!validate){
+                //                                     this.$message.error('请先上传附件')
+                //                                     return false
+                //                                 }
+                //                                 this.$loading.show()
+                //                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                //                                     this.$message.success('提交业务成功')
+                //                                     this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+                //                                 })
+                //                             }
+                //                         }
+                //                     ]
+                //                 }
+                //             }
+                //         }
+                //     }else{
+                //         if(this.grInfo.dqdwlb=='有房家庭'){
+                //             this.btnType.btns.push(
+                //                 {
+                //                     str: `同意并注销`,
+                //                     color: '#1976d2',
+                //                     fn: async () => {
+                //                         this.$loading.show()
+                //                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                //                             await this.$loading.hide();
+                //                             await this.$message.success("成功!");
+                //                             this.$bit.router.replace("/index");
+                //                         })
+                //                     }
+                //                 }
+                //             ) 
+                //         }else{
+                //             this.btnType.btns.push({
+                //                 color: '#1976d2',str: `邀请卖方核实信息并提交`,
+                //                 fn:()=>{
+                //                     let shareConfig={
+                //                         config1: `扫码前往确认信息:`,
+                //                         config2: '有待提交的业务',
+                //                         config11: '业务编号:',
+                //                         config22: this.ywbh,
+                //                         config3: `请您确认业务信息是否无误`,
+                //                         buttonControl:'房源发布'
+                //                     }
+                //                     this.$bit.shareCodeFn(shareConfig, '/fwfb_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
+                //                 }
+                //             })
+                //         }
+                //     }
+                // }else{
                     if((this.grInfo.dqdwlb=='经纪企业'&&this.saveObj.zjr&&this.saveObj.zjr.length>0)||(this.grInfo.dqdwlb=='有房家庭'&&this.saveObj.zjr.length<=0)){
                        this.canEdit = true;
                        this.btnType = {
@@ -498,8 +503,7 @@ export default {
                             ]
                         }
                     }
-                    
-                }
+               // }
             }
              this.isLoad = false;
             let that = this
