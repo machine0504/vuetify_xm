@@ -201,9 +201,10 @@ export default {
         this.ywxh = this.$route.query.ywxh
         this.$loading.show()
         this.ywdy = await this.getYwdy()
-        this.getFileList()
+      
         await this.AcceptStatusFn()
         await this.initYw()
+        this.getFileList()
 
         if(this.sfdlr){
              //业务状态记录
@@ -244,6 +245,17 @@ export default {
                 }else{
                     this.fileList = res.total.filter(file=>{
                         return file.wjmc!='现场照' && file.wjmc!='签字页' && file.wjmc!='身份证'
+                    })
+                }
+                let jjht = false
+                this.modulesData.zjr.forEach(item=>{
+                    if(item.grlb=='代理人'){
+                        jjht = true
+                    }
+                })
+                if(!jjht){
+                    this.fileList = this.fileList.filter(file=>{
+                        return file.wjmc!='经纪合同' 
                     })
                 }
                 this.fileSort()

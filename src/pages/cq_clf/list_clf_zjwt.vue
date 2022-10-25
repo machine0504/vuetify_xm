@@ -95,7 +95,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 { text: '卖方姓名', align: 'center', value: 'grqch' },
                 { text: '卖方联系电话', align: 'center', value: 'lxdh' },
                 { text: '委托机构', align: 'center', value: 'wtjg' },
-                { text: '当前步骤', align: 'center', value: 'hdmc' },
+                { text: '签署状态', align: 'center', value: 'hdmc' },
                 { text: '房源是否发布', align: 'center', value: 'fyfb' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
@@ -147,7 +147,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     }
                     if(item.ywqzzt){
                         if(item.ywqzzt.qszt!=null&&item.ywqzzt.qszt!=undefined&item.ywqzzt.qszt==false){
-                             item.hdmc2 = '签署失败' 
+                            item.hdmc2 = '签署失败' 
                             return false
                         }
                         if(item.ywqzzt.JF&&item.ywqzzt.JF.qswc==1&&item.ywqzzt.YF&&item.ywqzzt.YF.qswc==1){
@@ -158,10 +158,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
                             item.hdmc2 = '甲方签署完成，等待乙方签署'
                             return false
                         }
-                        
                         item.hdmc2 = '甲方签署(进行中)'
                     }else{
-                        item.hdmc2 = '草拟'
+                        item.hdmc2 = '待签署'
                     }
                     
                     

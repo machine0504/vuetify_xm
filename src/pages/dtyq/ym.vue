@@ -46,6 +46,8 @@
                         <input type="button" @click="deleteYm(ym.ymxh)" value="删除"/>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         <input type="button" @click="copyYm(ym)" value="复制"/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="button" @click="goYm(ym)" value="查看"/>
                     </td>
                 </tr>
                 </tbody>
@@ -224,7 +226,10 @@
                         console.log(this.lists)
                     }
                 })
-            }
+            },
+            goYm(ym){
+                this.$router.push({path:"/dtyq_pz",query:{ym:ym.ymly}})
+            },
         }
     }
 </script>
