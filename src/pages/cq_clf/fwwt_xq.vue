@@ -138,7 +138,7 @@
                                 <bit-input disabled auto-grow label="经办人姓名" v-model='saveObj.zjr[0].grqch'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input   disabled auto-grow label="经办人身份证号码" v-model='saveObj.zjr[0].zjhm'></bit-input>
+                                <bit-input   disabled auto-grow label="经办人身份证号码" v-model='saveObj.zjr[0].zjhmtm'></bit-input>
                             </v-col>
                         </v-row>
                     </v-card-text>
@@ -411,6 +411,7 @@ export default {
                                 }
                             }
                         }
+                        this.saveObj.zjr[0].zjhmtm =  this.saveObj.zjr[0].zjhm.replace(/^(.{3})(?:\d+)(.{4})$/, "$1****$2")
                         reslove()
                 })
             })
