@@ -260,7 +260,7 @@
 						<v-tab-item value="tab_bdcqz_nodata">
               <div class="modules-div">
                 <div class="modules-content">
-                  <div class="wstcode" style="width:100%;padding:16px;text-align:center;color:orange" v-if="versionType.indexOf('铜陵')!=-1 && $bit.deviceType == 'PC'">
+                  <div class="wstcode" style="width:100%;padding:16px;text-align:center;color:orange" v-if="versionType.indexOf('铜陵')!=-1 && $bit.deviceType == 'PC'&&lb.indexOf('测试')==-1">
                     <span style="display:block">请使用皖事通扫描此二维码,扫码以后,再点击下载按钮</span>
                     <img :src="wstcode" alt="" style="display:block">
                     <v-btn color="primary" @click="wstDownload" style="display:block">下载</v-btn>
@@ -298,6 +298,7 @@ export default {
       tabArr:[],
 			tab:'',
 			versionType: window.baseConfig.versionType,
+      lb:window.baseConfig.versionType,
 			pageConfig: null,
 			configName:{},
 			ywxh: '15991',
@@ -332,13 +333,20 @@ export default {
                   await this.getzdt(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   this.$previewRefresh();
-                }else{
-                  if(this.versionType.indexOf('铜陵')!=-1 && this.$bit.deviceType == 'Mobile' && !window.cordova){
-                    //铜陵 只有经过人脸识别 才能获取到不动产电子证照
-                    await this.getTLbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                }else if(this.versionType.indexOf('铜陵')!=-1){
+                  if(this.lb.indexOf('测试')!=-1){
+                    await this.getfcfht(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                    await this.getzdt(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   }else{
-                    await this.getWstCode(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                    if(this.$bit.deviceType == 'Mobile' && !window.cordova){
+                      //铜陵 只有经过人脸识别 才能获取到不动产电子证照
+                      await this.getTLbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                    }else{
+                      await this.getWstCode(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                    }
                   }
+                }else{
+                  await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                 }
               });
           })
@@ -463,8 +471,9 @@ export default {
       })
     },
     //获取皖事通二维码
-    getWstCode(hdjdydm,bdcqzh){
-				this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
+    async getWstCode(hdjdydm,bdcqzh){
+      try{
+				await this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
 					name: this.grInfo.grqch,
 					zjhm: this.grInfo.zjhm,
 					bdcdyh: hdjdydm,
@@ -473,6 +482,9 @@ export default {
 				}).then(res => {
           this.wstcode='data:image/jpeg;base64,'+res.qrCode
         })
+      }catch(err){
+
+      }
     },
     //皖事通下载不动产产权证
     wstDownload(){

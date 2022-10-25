@@ -191,12 +191,16 @@ const pluginsFn = (versionType) => {
 								success: function (res1) {
 									Vue.prototype.$http.post('/wstRlsb/accessCheck', {
 										accessToken: res1.accessToken
-									}).then(res2 => {
+									},{errorHandle:false}).then(res2 => {
 										if (res1.facePhoto) {
 											res1.cameraImage = res1.facePhoto;//res1.facePhoto需要再申请备案
 										}
 										res1.msg = '活体核验成功';
 										resolve(res1)
+									}).catch(err2=>{
+										Vue.prototype.$confirm(`人脸识别调用失败!accessToken:${res1.accessToken}`,[{
+											text:'知道了'
+										}])
 									})
 								},
 								fail: function () {
