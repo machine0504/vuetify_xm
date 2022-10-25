@@ -422,7 +422,7 @@ export default {
 						this.$confirm(`人脸识别失败,是否需要再次人脸识别认证`,[
 							{text: '取消',onPress: async () =>{
 								if(this.ywData.hd.sjywmc.indexOf('存量房买卖合同注销')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖更内容')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
-									this.$confirm(`请联系中介,进行线下签署`,[
+									this.$confirm(`请联系中介或卖方,进行线下签署`,[
 										{text:'确定',onPress: async () =>{
 											this.$router.replace(`/index`)
 										}}

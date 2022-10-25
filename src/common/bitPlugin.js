@@ -1011,7 +1011,7 @@ const pluginsFn = (versionType) => {
 								msg: '活体核验失败'
 							}
 							reject(resobj1)
-						}, 45000);
+						}, 20000);
 						var u = navigator.userAgent, app = navigator.appVersion;
 						var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
 						//android终端或者uc浏览器器
