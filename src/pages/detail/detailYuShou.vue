@@ -2135,13 +2135,23 @@ export default {
                   for (let i = 0; zlist.length > i; i++) {
                     for (let j = 0; zlist[i].hlist.length > j; j++) {
                         for (let f = 0; res.hList.length > f; f++) {
-                            if (zlist[i].hlist[j].hdjdydm == res.hList[f].hdjdydm) {
-								  console.log("===4=====", 4);
-								  zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
-								  zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
-								  zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
-								  zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
-                            }
+							if(window.baseConfig.versionType.indexOf('北海') != -1){
+								if (zlist[i].hlist[j].fbm == res.hList[f].fbm) {
+									  console.log("===4=====", 4);
+									  zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
+									  zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
+									  zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
+									  zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
+								}
+							}else{
+								if (zlist[i].hlist[j].hdjdydm == res.hList[f].hdjdydm) {
+									  console.log("===5=====", 5);
+									  zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
+									  zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
+									  zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
+									  zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
+								}
+							} 
                         }
                     }
                   }
