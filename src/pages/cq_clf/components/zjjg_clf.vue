@@ -157,7 +157,7 @@
 									</v-col>
 									<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()"
+											:disabled="!canEdit('变更')"
 											:required="required"
 											auto-grow 
 											:label="'卖方储蓄卡号'"  
@@ -185,7 +185,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" v-else cols="12" sm="12" md="6" lg="4">
 										<bit-input
-											:disabled="!canEdit()"
+											:disabled="!canEdit('变更')"
 											:required="required"
 											auto-grow 
 											:label="'卖方开卡银行'"  
@@ -214,7 +214,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()"
+											:disabled="!canEdit('变更')"
 											:required="required"
 											auto-grow 
 											:label="'买方储蓄卡号'"
@@ -244,7 +244,7 @@
 									</v-col>
 									<v-col v-else  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
-											:disabled="!canEdit()"
+											:disabled="!canEdit('变更')"
 											:required="required"
 											auto-grow 
 											:label="'买方开卡银行'"
@@ -1097,6 +1097,11 @@ export default {
 			
 		},
 		canEdit(str){
+			if(this.ywdy.hddy.sjywmc.indexOf('存量房资金监管变更')>=0&&str=='变更'&&this.versionType.indexOf('北海')>=0){
+				if(this.caneditinfo){
+					return true
+				}
+			}
 			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
 				return false
 			}
