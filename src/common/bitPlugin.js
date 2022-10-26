@@ -152,20 +152,20 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		},
-		//清除缓存
-		plugins.bitCacheClear = async () => {
-			return new Promise((resolve, reject) => {
-				if (window.CacheClear) {
-					window.CacheClear(res => {
-						resolve(res);
-					}, err => {
-						reject(err);
-					})
-				} else {
-					reject('window.CacheClear 不存在');
-				}
-			})
-		}
+			//清除缓存
+			plugins.bitCacheClear = async () => {
+				return new Promise((resolve, reject) => {
+					if (window.CacheClear) {
+						window.CacheClear(res => {
+							resolve(res);
+						}, err => {
+							reject(err);
+						})
+					} else {
+						reject('window.CacheClear 不存在');
+					}
+				})
+			}
 
 	}
 	//铜陵市 皖事通
@@ -191,15 +191,15 @@ const pluginsFn = (versionType) => {
 								success: function (res1) {
 									Vue.prototype.$http.post('/wstRlsb/accessCheck', {
 										accessToken: res1.accessToken
-									},{errorHandle:false}).then(res2 => {
+									}, { errorHandle: false }).then(res2 => {
 										if (res1.facePhoto) {
 											res1.cameraImage = res1.facePhoto;//res1.facePhoto需要再申请备案
 										}
 										res1.msg = '活体核验成功';
 										resolve(res1)
-									}).catch(err2=>{
-										Vue.prototype.$confirm(`人脸识别调用失败!accessToken:${res1.accessToken}`,[{
-											text:'知道了'
+									}).catch(err2 => {
+										Vue.prototype.$confirm(`人脸识别调用失败!accessToken:${res1.accessToken}`, [{
+											text: '知道了'
 										}])
 									})
 								},
@@ -282,7 +282,7 @@ const pluginsFn = (versionType) => {
 			})
 		}
 		//铜陵-我的不动产查看不动产电子证照-龙长红-20221018
-		plugins.myhouse = async (hdjdydm,bdcqzh) => {
+		plugins.myhouse = async (hdjdydm, bdcqzh) => {
 			return new Promise((resolve, reject) => {
 				let grInfo = JSON.parse(localStorage.getItem('_userinfo'))
 				Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
@@ -298,13 +298,13 @@ const pluginsFn = (versionType) => {
 							success: function (res1) {
 								Vue.prototype.$http.post('/wstRlsb/accessCheck', {
 									accessToken: res1.accessToken
-								},{errorHandle:false}).then(res2 => {
+								}, { errorHandle: false }).then(res2 => {
 									res1.fvtoken = res.fvtoken;
 									res1.msg = '活体核验成功'
 									resolve(res1)
-								}).catch(err2=>{
-									Vue.prototype.$confirm(`人脸识别调用失败!accessToken:${res1.accessToken}`,[{
-										text:'知道了'
+								}).catch(err2 => {
+									Vue.prototype.$confirm(`人脸识别调用失败!accessToken:${res1.accessToken}`, [{
+										text: '知道了'
 									}])
 								})
 							},
@@ -1005,6 +1005,7 @@ const pluginsFn = (versionType) => {
 			if (localStorage.getItem('isYKB')) {
 				plugins.bitKyc = async (kycObj) => {
 					window.kycObj = kycObj
+					Vue.prototype.$loading.show()
 					return new Promise((resolve, reject) => {
 						let obj = {
 							Info: kycObj.grqch + '^' + kycObj.zjhm,
@@ -1014,6 +1015,7 @@ const pluginsFn = (versionType) => {
 							let resobj1 = {
 								msg: '活体核验失败'
 							}
+							Vue.prototype.$loading.hide()
 							reject(resobj1)
 						}, 20000);
 						var u = navigator.userAgent, app = navigator.appVersion;
@@ -1027,6 +1029,7 @@ const pluginsFn = (versionType) => {
 							javascript: android.LiveFaceNumber(obj)
 						}
 						window.LiveFaceResult = (str) => {
+							Vue.prototype.$loading.hide()
 							clearInterval(timer)
 							let resobj = {
 								msg: '活体核验成功'

@@ -49,7 +49,7 @@ export default {
 	methods:{
         progresslength(){
             if(timeout){
-                 clearInterval(timeout)
+                clearInterval(timeout)
             }
             this.percent = 0
             let timeout =  setInterval(()=>{
