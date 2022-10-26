@@ -85,7 +85,6 @@ export default {
             valid:true,
             mobile:'',
             usernameRules: [v => !!v || '手机号不能为空'],
-            passwordRules: [v => !!v || '密码不能为空'],
             coderules: [v => !!v || "验证码不能为空"],
             code:'',
             uuid: '',
