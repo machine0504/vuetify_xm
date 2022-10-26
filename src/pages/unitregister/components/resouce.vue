@@ -40,6 +40,7 @@
     </v-col>
     <template v-if="listShow">
     <v-col cols="12" sm="6">
+      <input ref="inputYyzz" type="file" accept="image/*" @change="uploadYyzz($event)" title style="display:none"/>
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
@@ -47,6 +48,8 @@
         color="#9575cd"
         v-model="yyzz"
         :rules="rules"
+        :append-icon="(versionType.indexOf('铜陵')==-1)?'':'mdi-camera'"
+        @click:append="cameraFunc"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -196,6 +199,56 @@ export default {
     this.wtdlrlxdh=_userinfo.lxdh
   },
   methods: {
+    //铜陵营业执照OCR
+    yyzzOcr(dataurl){
+      this.$http.post('/WordsOrc/businessLicens',{
+        image:dataurl
+      }).then(res=>{
+        if(this.yyzz){
+          if(res.zjhm!==this.yyzz){
+            this.$confirm('营业执照信息与录入信息不一致!',[{
+              text:'知道了'
+            }])
+          }
+        }else{
+          this.yyzz=res.zjhm
+        }
+      })
+    },
+    uploadYyzz(e) {
+        let file = e.target.files[0];
+        let reader = new FileReader();
+        reader.readAsDataURL(file);
+        const that = this
+        reader.onload = async function () {
+            that.valueUrl = this.result;
+            await that.yyzzOcr(that.valueUrl.split(",")[1])
+        };
+    },
+    cameraFunc(){
+        //一体化app
+        let cordova = window.cordova;
+        const that = this;
+        if (cordova) {
+          navigator.camera.getPicture(takeSuccess, onFail, {
+            quality: 50, //像素质量[0,100]
+            destinationType: Camera.DestinationType.DATA_URL,
+          });
+          //成功回调
+          async function takeSuccess(imageData) {
+            await that.$bit.dealImage("data:image/jpeg;base64," + imageData,1400,(dataurl) => {
+                that.yyzzOcr(dataurl)
+              }
+            );
+          }
+          //失败回调
+          function onFail(message) {
+            that.$message.error("拍照失败.014MDX");
+          }
+        } else {
+          that.$refs.inputYyzz.click();
+        }
+		},
     async selectCont() {
       if (this.name === "" && this.card === "") {
         this.$confirm("请输入单位全称.014MDX", [

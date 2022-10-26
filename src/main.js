@@ -100,6 +100,10 @@ Vue.use(idcardUpload)
 import videoUpload from './components/videoupload/index'
 Vue.use(videoUpload)
 
+//引入视频上传组件
+import videoUpload_register from './components/videoupload_register/index'
+Vue.use(videoUpload_register)
+
 //重庆人脸识别-pc组件
 import cqface from './components/cqface/index'
 Vue.use(cqface)
