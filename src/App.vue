@@ -691,7 +691,7 @@ export default {
           this.searchCityText = '',
             this.searchCiytList = [],
             cityindexof = true
-          window.baseConfig = val;
+          window.baseConfig = {...window.baseConfig,...val};
           this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
           this.dqCity = window.baseConfig.versionType;
           this.overlay_city = false;
@@ -721,7 +721,7 @@ export default {
           if (val.versionType == '体验区' || val.versionType == ('体验区' + '').replace('市', '')) {
             this.searchCityText = '',
               this.searchCiytList = [],
-              window.baseConfig = val;
+              window.baseConfig = {...window.baseConfig,...val};
             this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
             this.dqCity = window.baseConfig.versionType;
             this.overlay_city = false;
