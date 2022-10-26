@@ -1,7 +1,6 @@
 <template>
 	<div class="page-detail" ref="pageDetail" v-if="!isLoad" :style="{width:versionType.indexOf('汉中')!=-1?'calc(100% - 256px)':'100%',left:versionType.indexOf('汉中')!=-1?'256px':'100%'}">
-		<v-tabs v-model="tab" class="bit-tabs" dark center-active :centered="false" :prev-icon="undefined" :next-icon="undefined">
-		
+		<v-tabs v-model="tab" class="bit-tabs" dark center-active :centered="false" :prev-icon="undefined" :next-icon="undefined" ref="bitTabsRef">
 			<!-- 业务 -->
 			<template >
 				<v-tab href="#tab_hd_0">
@@ -17,7 +16,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="llywmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh" :hint="'保存后回显业务编号'"></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -147,8 +146,16 @@
 				<v-tab href="#tab_zh_0">
 					<span>幢</span>
 				</v-tab>
-				<v-tab-item :eager="false" :value="`tab_zh_0`">
-					444
+				<v-tab-item :eager="false" :value="`tab_zh_0`" style="width: 100%;height: 100%;">
+					<div class="list-div">
+						<div class="list-div-l">
+							1111
+						</div>
+						<div class="list-div-r">
+							{{listDivW}}
+							{{listDivH}}
+						</div>
+					</div>
 				</v-tab-item>
 			</template>
 			<!-- 附件 -->
@@ -157,7 +164,12 @@
 					<span>附件</span>
 				</v-tab>
 				<v-tab-item :eager="false" :value="`tab_fj_0`">
-					55
+					<template v-if="ywbh">
+						<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+					</template>
+					<template>
+						<span style="display: flex;justify-content: center;align-items: center;color: rgba(0,0,0,.6);line-height: 50px;">保存后显示附件列表</span>
+					</template>
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -170,9 +182,11 @@
 <script>
 	
 import btn from '@/components/modules/btn';
+import upLoad from '@/components/uploads/zjdata';
+
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { btn },
+	components: { btn,upLoad },
 	data() {
 		return {
 			tab:'tab_hd_0',
@@ -188,6 +202,16 @@ export default {
 			btnType:{},
 			ywData:{},
 			dwinfoData:{},
+			zjlbData: [],
+			listData:[],
+			tablePageData: {
+				currPageNo: 1, //当前页
+				pageSize: 20, //每页显示多少
+				pageTotal: 0, //总页数
+				total: 0 //总数
+			},
+			listDivW:0,
+			listDivH:0,
 		};
 	},
 	async activated() {
@@ -229,7 +253,9 @@ export default {
 					await this.getLpbZh1Fn(async()=>{
 						if(this.ywbh){
 							await this.getDetailDataFn(async()=>{
-								this.btnTypeFn();
+								await this.getZjlbFn(async () => {
+									this.btnTypeFn();
+								});
 							})
 						}else{
 							this.ywData = await this.$bit.modulesDataFn({});
@@ -264,10 +290,11 @@ export default {
 								]
 							}]
 							this.ywData.yd_f = this.xmData;
-							this.ywData.yd_f.zhlist = [];
-							
+							this.ywData.yd_f.zhlist = [];	
 							console.log(88555,this.ywData)
-							this.btnTypeFn();
+							await this.getZjlbFn(async () => {
+								this.btnTypeFn();
+							});
 						}
 					})
 				})
@@ -299,11 +326,22 @@ export default {
 		//查询交易系统楼盘数据：businesslpb/getLpbZh1Leach
 		//{"grqch":"汉中华方房地产开发有限公司","zjhm":"71973565-7","dqdwlb":"开发企业","ywxh":"7923","llywmc":"幢新建"}
 		async getLpbZh1Fn(callback){
-			await this.$http.post('businesslpb/getLpbZh1Leach',{grqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm,dqdwlb:this.grInfo.dwinfo.dwlb,"ywxh":"8029","llywmc":"幢新建"},{ bitload: false }).then(async res=>{
+			if(this.ywdy.hddy.hdwzh=='首活动'){
+				await this.$http.post('businesslpb/getLpbZh1Leach',{...this.tablePageData,grqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm,dqdwlb:this.grInfo.dwinfo.dwlb,"ywxh":"8029","llywmc":"幢新建"},{ bitload: false }).then(async res=>{
+					if(this.tablePageData.currPageNo==1){
+						this.listData = res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+					}else{
+						this.listData = [...this.listData,...res.zhList.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+					}
+					if(callback){
+						callback();
+					}
+				})
+			}else{
 				if(callback){
 					callback();
 				}
-			})
+			}	
 		},
 		//获取业务详情
 		async getDetailDataFn(callback){
@@ -325,6 +363,13 @@ export default {
 			      str: `保存`,
 			      color: '#FF9652',
 			      fn: async () => {
+							console.log(this.ywData)
+							if(this.ywData.yd_f&&this.ywData.yd_f.zhlist&&this.ywData.yd_f.zhlist.length>0){
+								
+							}else{
+								await this.$message.warning('请先选择幢！')
+								this.tab = 'tab_zh_0';
+							}
 			      }
 			    },
 			    {
@@ -342,6 +387,8 @@ export default {
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
 				this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight+60}px)`;
+				this.listDivW = (this.$refs.bitTabsRef.$el.offsetWidth - 20)/2;
+				this.listDivH = this.$refs.bitTabsRef.$el.offsetHeight -52;
 			},0);
 			this.hiddenLoadFn(false)
 			await this.$loading.hide();
@@ -360,6 +407,28 @@ export default {
 			this.ywData.yd_f.shi = data.shi;
 			this.ywData.yd_f.qx = data.qx;
 		},
+		//获取资料上传列表
+		async getZjlbFn(callback) {
+			this.zjlbData = [];
+			if(this.ywbh){
+				await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
+					this.zjlbData = res.total;
+					if (callback) {
+						callback();
+					} else {
+						await this.$loading.hide();
+					}
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
+			}else{
+				if (callback) {
+					callback();
+				} else {
+					await this.$loading.hide();
+				}
+			}	
+		},
 	}
 };
 </script>
@@ -371,5 +440,31 @@ export default {
 	z-index: 4;
 	top: 60px;
 	left: 0;
+}
+.list-div{
+	width: 100%;
+	height: 100%;
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: nowrap;
+	.list-div-l{
+		flex: 1;
+		position: relative;
+		box-sizing: border-box;
+		height: 100%;
+		outline: 1px solid red;
+		
+	}
+	.list-div-r{
+		flex: 1;
+		position: relative;
+		box-sizing: border-box;
+		height: 100%;
+		outline: 1px solid red;
+		
+	}
 }
 </style>
