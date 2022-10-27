@@ -742,19 +742,22 @@ export default {
               color: 'primary',
               fn: async () => {
                 console.log(this.selected);
-                // if (this.selected.length == 1) {
-                //   await this.goApplyFn(this.selected[0], async () => {
-                //     await this.$loading.show();
-                //     await this.middlemanCreateYWBBHFn();
-                //   });
-                // } else if (this.selected.length > 1) {
-                //   await this.goApplyFn1(async () => {
-                //     await this.$loading.show();
-                //     await this.middlemanCreateYWBBHFn();
-                //   });
-                // }
-								await this.$loading.show();
-								await this.middlemanCreateYWBBHFn();
+								if(this.versionType.indexOf('连云港')!=-1){
+									await this.$loading.show();
+									await this.middlemanCreateYWBBHFn();
+								}else{
+									if (this.selected.length == 1) {
+									  await this.goApplyFn(this.selected[0], async () => {
+									    await this.$loading.show();
+									    await this.middlemanCreateYWBBHFn();
+									  });
+									} else if (this.selected.length > 1) {
+									  await this.goApplyFn1(async () => {
+									    await this.$loading.show();
+									    await this.middlemanCreateYWBBHFn();
+									  });
+									}	
+								}  
               }
             }
           ]
