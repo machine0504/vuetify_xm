@@ -1,17 +1,27 @@
 <template>
   <div class="table">
-    <div class="mask" v-show="flag">
-      <div class="content">
-        <p>页签标题：<input type="text" v-model="editDetail.yqbt"></p>
-        <p>页签描述：<input type="text" v-model="editDetail.yqms"></p>
-        <p>页签每行个数：<input type="text" v-model="editDetail.mhgs"></p>
-        <p>页签显示顺序：<input type="text" v-model="editDetail.yqsx"></p>
-        <p>所属页面：<input type="text" v-model="editDetail.suym"></p>
-        <p>说明：<input type="text" v-model="editDetail.sm"></p>
-        <input type="button" @click="editYq()" value="编辑" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <input type="button" @click="flag=false" value="取消" />
-      </div>
-    </div>
+    <v-dialog v-model="flag" max-width="90%">
+      <v-card>
+      <v-card-text style='padding-top:20px'>
+          <v-form ref="submit_form" >
+              <v-textarea rows="1" auto-grow v-model="editDetail.yqbt"   label="请输入页签标题" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="editDetail.yqms"  label="请输入页签描述" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="editDetail.mhgs"  label="请输入页签每行个数" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="editDetail.yqsx"   label="请输入页签显示顺序" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="editDetail.suym"   label="请输入页签所属页面" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="editDetail.sm"   label="请输入说明" ></v-textarea>
+          </v-form>
+      </v-card-text>
+      <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn  class='huituianniu' rounded @click="flag=false">取消</v-btn>
+          <v-btn style='margin-left:30px'  class='tijiaoanniu' rounded @click="editYq()">
+            确定
+          </v-btn>
+      </v-card-actions>
+      </v-card>
+    </v-dialog>
+   
     <div class="add">
       <table>
         <thead>

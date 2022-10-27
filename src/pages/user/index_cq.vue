@@ -139,6 +139,12 @@ export default {
           to: '/user/menu',
         })
       }
+
+      if(this.versionType.indexOf('重庆')!=-1){
+        this.items = this.items.filter(item=>{
+          return item.text!='意见反馈'
+        })
+      }
   },
   methods: {
     //退出登录
