@@ -15,7 +15,7 @@
         </v-col>
       </v-row>
     </div>
-    <v-data-table v-if="show" class="bit-table" :headers="headers" :items="listData" :mobile-breakpoint="959" no-data-text="未查询到任何评价" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+    <v-data-table v-if="show" class="bit-table" :headers="headers" :items="listData" :mobile-breakpoint="959" no-data-text="未查询到任何抵押信息" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
     </v-data-table>
   </div>
 </template>
