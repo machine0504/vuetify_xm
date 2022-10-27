@@ -3,7 +3,9 @@
         <div class="btn">
             <button class="do" style="background:#247cff" @click="login">登录</button>
             <button class="do" style="background:#0670c3" @click="register">注册</button>
-            <!-- <button class="do" style="background:#0670c3" @click="dxlogin">短信登录</button> -->
+        </div>
+        <div class="dxlogin">
+            <img src="../../assets/cq/new_login/短信.svg" alt="" @click="dxlogin">
         </div>
     </div>
 </template>
@@ -43,6 +45,12 @@ export default {
 }
 .btn{
     z-index: 99;
+}
+.dxlogin{
+    position: fixed;
+    bottom: 40px;
+    right: calc(50vw - 40);
+    cursor: pointer;
 }
 .do{
     display: block;

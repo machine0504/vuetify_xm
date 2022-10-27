@@ -111,6 +111,10 @@
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
+              <v-btn class="add-btn" color="primary" depressed text @click="tlGetTdXx(up.wjmc, up.wjxh, index)" v-if="
+              versionType.indexOf('铜陵') !== -1 && uploadEdit && up.wjmc=='土地房屋资产调拨信息'
+              "><span style="font-size: 16px">获取电子证照</span>
+              </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="renlian(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'Mobile'  && 
                 zjSet(up.wjmc) &&
@@ -534,6 +538,39 @@ export default {
     },
   },
   methods: {
+    //铜陵演示拉取土地信息
+    tlGetTdXx(wjmc, wjxh, index){
+      this.$http.post("/adiAllPost/dsj-dzzz-zzxz", {
+            CertificateType: wjmc,
+          }).then((res) => {
+            if (res.dataList) {
+              //证件压缩
+              this.$bit.dealImage(
+                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                1400,
+                (dataurl) => {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: wjmc,
+                      imgdata: dataurl,
+                      sjly: "大数据中心"
+                    })
+                    .then((res) => {
+                      this.zjlistData[index].uploadList.push(res);
+                    });
+                }
+              );
+            } else {
+              this.$confirm("未找到,请手动上传.014MDX", [
+                {
+                  text: "知道啦",
+                },
+              ]);
+            }
+        });
+    },
     //启动高拍仪
     startGpy() {
       //高拍仪

@@ -1138,12 +1138,18 @@ export default {
                             this.$loading.show()
                             this.jgyhData.forEach(item=>{
                                 if(item.dwqch == this.data.zjjg.jgxx.dwqch){
-                                        this.data.zjjg.jgxx.dwxh = item.dwxh
+                                    this.data.zjjg.jgxx.dwxh = item.dwxh
                                 }
                             })
                             try{
                                 this.data.zjjg.cjjg =  this.data.zjjg.jgxx.cjjg
                                 this.data.zjjg.dwxh =  this.data.zjjg.jgxx.dwxh
+
+                                this.data.hd.clfzjjgYhkhJdYhmc  = this.data.zjjg.jdzhxx.khyh
+                                this.data.hd.clfzjjgYhkhJdYhkh  = this.data.zjjg.jdzhxx.yhzh
+
+                                this.data.hd.clfzjjgYhkhYdYhmc = this.data.zjjg.ydzhxx.khyh
+                                this.data.hd.clfzjjgYhkhYdYhkh = this.data.zjjg.ydzhxx.yhzh
                             }catch(e){
 
                             }

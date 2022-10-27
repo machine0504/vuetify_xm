@@ -20,6 +20,11 @@ export default [{
     component: () => import('../pages/home/help'), 
 },
 {
+    path: '/adi_manage',
+    name: 'adi_manage',
+    component: () => import('../pages/home/adi_manage'), 
+},
+{
     path: '/help/img',
     name: 'helpimg',
     component: () => import('../pages/home/helpimg'), 

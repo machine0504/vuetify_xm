@@ -537,7 +537,7 @@ export default {
             cursor: pointer;
             img{
                 display: block;
-								margin:0 5px;
+				margin:0 5px;
             }
         }
         .city_wrap{
