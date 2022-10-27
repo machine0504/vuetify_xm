@@ -348,7 +348,9 @@ export default {
     async goDetailFn(item) {
       console.log(item)
       await this.$loading.show();
-      if (item.llywmc.indexOf('房屋权属查询证明') != -1) {
+			if(this.versionType.indexOf('汉中') != -1&&item.llywmc.indexOf('户新建') != -1){
+				this.$bit.router.push('/detail_zhxj', { ywbh: item.ywbh, ywxh: item.hddyxh })
+			}else if (item.llywmc.indexOf('房屋权属查询证明') != -1) {
         this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });

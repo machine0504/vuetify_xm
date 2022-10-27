@@ -980,23 +980,17 @@ export default {
 										if(this.formValidateFn()){
 											await this.$loading.show();
 											await this.$api.saveData(this.ywData).then(async res1 => {
-												await this.$api
-													.submitData({
-														hdxh: this.ywxh,
-														ywbh: this.ywbh,
-														yijian: '同意'
-													})
-													.then(async res => {
-														await this.$loading.hide();
-														await this.$confirm('提交成功!', [
-															{
-																text: '知道了',
-																onPress: async () => {
-																	await this.$bit.router.replace('/list_history');
-																}
+												await this.$api.submitData({hdxh: this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(async res => {
+													await this.$loading.hide();
+													await this.$confirm('提交成功!', [
+														{
+															text: '知道了',
+															onPress: async () => {
+																await this.$bit.router.replace('/list_history');
 															}
-														]);
-													});
+														}
+													]);
+												});
 											});
 										}
 									}
@@ -1294,6 +1288,7 @@ export default {
 			if (this.tabArr.length > 0) {
 				await this.$loading.show();
 				let count = 1;
+				this.hiddenLoadFn(true);
 				let timer = setInterval(async () => {
 					await this.$loading.show();
 					count++;
