@@ -1,18 +1,28 @@
 <template>
   <div class="table">
-    <!-- 编辑&更新内容区域 -->
-    <div class="mask" v-show="isShow">
-      <div class="content">
-        <p>字段中文名称 <input type="text" v-model="ziduanData.zdzwmc"></p>
-        <p>字段英文名称 <input type="text" v-model="ziduanData.zdywmc"></p>
-        <p>字段顺序 <input type="text" v-model="ziduanData.zdsx"></p>
-        <p>所属分组 <input type="text" v-model="ziduanData.ssfz"></p>
-        <p>显示类型 <input type="text" v-model="ziduanData.xslx"></p>
-        <p>说明 <input type="text" v-model="ziduanData.sm"></p>
-        <input type="button" @click="updateZd()" value="更新" />
-        <input type="button" @click="isShow=false" value="取消" />
-      </div>
-    </div>
+    <v-dialog v-model="isShow" max-width="90%">
+      <v-card>
+      <v-card-text style='padding-top:20px'>
+          <v-form ref="submit_form" >
+              <v-textarea rows="1" auto-grow v-model="ziduanData.zdzwmc"   label="字段中文名称" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="ziduanData.zdywmc"  label="字段英文名称" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="ziduanData.zdsx" label="字段顺序" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="ziduanData.ssfz"   label="所属分组" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="ziduanData.xslx"   label="显示类型" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="ziduanData.sm"   label="说明" ></v-textarea>
+          </v-form>
+      </v-card-text>
+      <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn  class='huituianniu' rounded @click="isShow=false">取消</v-btn>
+          <v-btn style='margin-left:30px'  class='tijiaoanniu' rounded @click="updateZd()">
+            确定
+          </v-btn>
+      </v-card-actions>
+      </v-card>
+    </v-dialog>
+   
+    
     <!-- 新增区域 -->
     <div class="insert">
       <table>
