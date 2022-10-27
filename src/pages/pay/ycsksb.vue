@@ -19,7 +19,8 @@ export default {
     name:'YCsksb',
     data(){
         return {
-            ywbh:''
+            ywbh:'',
+            versionType:window.baseConfig.versionType,
         }
     },
     mounted(){
@@ -42,16 +43,25 @@ export default {
         },
         async tijiao(){
             this.$loading.show()
-            let flowid =  await this.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: this.ywbh} )
-            await this.$http.post( '/jgdzqz/tlbcdzqzflowid', {ywbh: this.ywbh,flowId: flowid.flowId} )
-            this.$loading.show()
-            this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh} ).then(res=>{
-                this.$loading.show()
+            if(this.versionType.indexOf('连云港')>=0){
                 this.$http.post('/sfzj/taxDeclaration', { ywbh: this.ywbh }).then(res=>{
                     this.$message.success('税款申报成功')
                     this.$router.replace(`/goPay?ywbh=${this.ywbh}&ywxh=${this.$route.query.ywxh}`)
                 })
-            })
+            }else{
+                let flowid =  await this.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: this.ywbh} )
+                await this.$http.post( '/jgdzqz/tlbcdzqzflowid', {ywbh: this.ywbh,flowId: flowid.flowId} )
+                this.$loading.show()
+                this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh} ).then(res=>{
+                    this.$loading.show()
+                    this.$http.post('/sfzj/taxDeclaration', { ywbh: this.ywbh }).then(res=>{
+                        this.$message.success('税款申报成功')
+                        this.$router.replace(`/goPay?ywbh=${this.ywbh}&ywxh=${this.$route.query.ywxh}`)
+                    })
+                })
+            }
+            
+           
             
         },
         huitui(){
