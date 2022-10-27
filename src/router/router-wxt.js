@@ -974,4 +974,10 @@ export default [
 		name: 'yw_reviews_list',
 		component: () => import('@/pages/yw_reviews/list')
 	},
+	//20221027 抵押查询
+	{
+		path: '/list_dycx',
+		name: 'list_dycx',
+		component: () => import('@/pages/list/list_dycx')
+	},
 ]
