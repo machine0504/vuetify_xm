@@ -6,7 +6,7 @@
             </div>
         </div>
         <div class='button-box'>
-            	<v-btn   class='huituianniu' rounded @click="huitui"> 取消</v-btn>
+            	<v-btn class='huituianniu' rounded @click="huitui"> 取消</v-btn>
                 <v-btn class='tijiaoanniu' rounded @click='tijiao' style='margin-left:30px'>同意</v-btn>
         </div>
     </div>
