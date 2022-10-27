@@ -87,6 +87,7 @@
                     <span>合同内容</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_hetong" key="tab_hetong">
+
                 </v-tab-item>
 
 				
@@ -137,7 +138,7 @@ export default {
         return {
 			versionType: window.baseConfig.versionType,
             tab:'',
-         
+            jjhtlv:[]
         }
     },
     async mounted(){
