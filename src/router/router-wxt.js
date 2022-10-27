@@ -636,8 +636,16 @@ export default [
 			auth: true
 		}
 	},
-	//不带业务编号的动态表单
 	//带业务编号的动态表单
+	{
+		path: '/change_file',
+		name: 'changeFile',
+		component: () => import('@/pages/dtyq/changeFile'),
+		meta: {
+			auth: true
+		}
+	},
+	//不带业务编号的动态表单
 	{
 		path: '/dtyq_pz',
 		name: 'dtyq_pz',
