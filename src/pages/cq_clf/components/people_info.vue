@@ -38,6 +38,9 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
                                 </v-col>
+                                <v-col v-if="versionType.indexOf('连云港')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input required disabled auto-grow label="家庭住房套次" v-model="gr.jtzfts"></bit-input>
+                                </v-col>
                             </v-row>
                             <template  v-for='(dlr,index) in datainfo.zjr'>
                                 <v-row v-if=' dlr.bdlrzjhm&&dlr.bdlrzjhm==gr.zjhm' :key="'dlr'+index"  class="pa-0 ma-0"  >
@@ -76,6 +79,10 @@
                                 ></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+                                    
+                                </v-col>
+                                <v-col v-if="versionType.indexOf('连云港')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input required disabled auto-grow label="家庭住房套次" v-model="gr.jtzfts"></bit-input>
                                 </v-col>
                             </v-row>
                             <template  v-for='(dlr,index) in datainfo.zjr'>
