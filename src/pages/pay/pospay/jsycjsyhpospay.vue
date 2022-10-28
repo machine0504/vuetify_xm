@@ -675,39 +675,39 @@ export default {
       })
 
     },
-	//重打印
-	async rePrint(){
-		let posord = this.ddh;//pos流水号
-		let trantp = "01";//交易指令 银行卡消费交易为1
-		let merord = this.ddh;//政融订单号(merord)  政融平台下单交易返回的订单号定长30位
-		
+    //重打印
+    async rePrint(){
+      let posord = this.ddh;//pos流水号
+      let trantp = "01";//交易指令 银行卡消费交易为1
+      let merord = this.ddh;//政融订单号(merord)  政融平台下单交易返回的订单号定长30位
+      
 
-		
-		//判断传递给POS机的数据是否符合要求
-		if( this.isEmpty(merord)){
-		  this.$message.error(` 订单号为空，请联系管理人员。`);
-		  return;
-		}
-		
-		
-		let data = `<?xml version="1.0" encoding="GBK"?>
-		              <singlee>
-		                <TransId>12</TransId>
-		                <OriPosser>${posord}</OriPosser>
-		                <CardType>${trantp}</CardType>
-		                <TranSerial>${merord}</TranSerial>
-		              </singlee>`;
-		
-		if(data.indexOf('<TranSerial></TranSerial>') != -1){
-		  this.$message.error('错误订单号为空。三个参数中至少有一个出现问题，请刷新页面尝试几次，多次出现联系工程师处理。');
-		  return;
-		}
-		
-		this.ajax("POST",'http://127.0.0.1:9000',data,(res)=>{
-		  console.log('重打印结果----->',res);
-		  }	
-		
-	}
+      
+      //判断传递给POS机的数据是否符合要求
+      if( this.isEmpty(merord)){
+        this.$message.error(` 订单号为空，请联系管理人员。`);
+        return;
+      }
+      
+      
+      let data = `<?xml version="1.0" encoding="GBK"?>
+                    <singlee>
+                      <TransId>12</TransId>
+                      <OriPosser>${posord}</OriPosser>
+                      <CardType>${trantp}</CardType>
+                      <TranSerial>${merord}</TranSerial>
+                    </singlee>`;
+      
+      if(data.indexOf('<TranSerial></TranSerial>') != -1){
+        this.$message.error('错误订单号为空。三个参数中至少有一个出现问题，请刷新页面尝试几次，多次出现联系工程师处理。');
+        return;
+      }
+      
+      this.ajax("POST",'http://127.0.0.1:9000',data,(res)=>{
+        console.log('重打印结果----->',res);
+        })
+      
+    },
     //我自己封装的ajax post请求
     //method : 请求类型POST、GET  url：为连接地址，如果method为GET那么参数在url中
     ajax(method,url, data, successCallBack, failCallBack) {
