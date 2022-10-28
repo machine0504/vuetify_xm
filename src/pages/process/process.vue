@@ -1023,13 +1023,13 @@ export default {
             || this.ywdy.hddy.sjywmc.indexOf('现房买卖') != -1 || this.ywdy.hddy.sjywmc.indexOf('现房买卖抵(抵押)') != -1) {
             let fileFilterArr = ['申请表', '受理单']
             this.processHtData.forEach(item => {
-              item.wj = item.wj.filter(wjmc => {
-                if (wjmc.lj && wjmc.lj.indexOf('downloadofd') != -1) {
-                  wjmc.mc = '产权证（ofd下载）';
-                }
-                return fileFilterArr.indexOf(wjmc.mc) < 0
-              })
-
+				item.wj = item.wj.filter(wjmc => {
+					if(wjmc.lj && wjmc.lj.indexOf('downloadofd') != -1){
+						wjmc.mc='产权证(ofd下载)';
+					}
+				    return fileFilterArr.indexOf(wjmc.mc) < 0
+				})
+              
             })
           }
         }
@@ -1275,12 +1275,19 @@ export default {
           this.getNumPages(url);
           this.dialog = true
         } else {
-          if (url.indexOf("downloadofd") != -1) {
-            this.cqzOfdUrl = window.baseConfig.baseUrl + url;
-            this.downloadOFD();
-          } else {
-            this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
-          }
+            if(url.indexOf("downloadofd") != -1){
+				this.cqzOfdUrl = window.baseConfig.baseUrl + url;
+				this.downloadOFD();
+			}else{
+        //铜陵正式 查看 电子产权证
+        if(this.versionType.indexOf('铜陵')!=-1&&window.baseConfig.lb.indexOf('测试')==-1&&htmc=='产权证'){
+          this.$confirm('请买方登录皖事通一体化平台,在我的不动产中查看!',[{
+            text:'知道了'
+          }])
+        }else{
+          this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+        }
+			}
         }
       }
     },

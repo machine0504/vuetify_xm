@@ -5,8 +5,8 @@
             <v-card-text v-if='modulesData&&modulesData.hd&&modulesData.hd.cancelTheContract' style='padding-top:20px'>
                 <v-form ref="submit_form" >
                     <v-textarea rows="1" auto-grow  :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr"></v-textarea>
-                    <!-- <v-textarea rows="1" auto-grow  label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></v-textarea>
-                    <v-textarea rows="1" auto-grow :rules="validateRules.NOEmpty" label="保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  ></v-textarea> -->
+                    <v-textarea rows="1" auto-grow  v-if="versionType.indexOf('盐城')>=0" label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></v-textarea>
+                    <v-textarea rows="1" auto-grow  v-if="versionType.indexOf('盐城')>=0" :rules="validateRules.NOEmpty" label="保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  ></v-textarea>
                     <v-textarea rows="1" auto-grow  label="监管主账号" v-model='modulesData.hd.cancelTheContract.jgzzh'   disabled></v-textarea>
                     <v-textarea rows="1" auto-grow  :rules="validateRules.NOEmpty" label="监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   ></v-textarea>
                 </v-form>
@@ -70,6 +70,8 @@ export default {
 			},
             showdio:false,
             modulesData:{},
+
+            versionType: window.baseConfig.versionType,
             
             
         }

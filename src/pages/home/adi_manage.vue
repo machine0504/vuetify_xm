@@ -10,7 +10,12 @@ export default {
     },
     created(){
         this.$loading.show()
-        window.location.href=(window.baseConfig.baseUrl.split('/ii-ui')[0]+'/adi/login/jsp/yth_login.jsp')
+        if(this.$bit.deviceType=='PC'){
+            window.open(window.baseConfig.baseUrl.split('/ii-ui')[0]+'/adi/login/jsp/yth_login.jsp')
+            this.$router.replace('/index')
+        }else{
+            window.location.href=(window.baseConfig.baseUrl.split('/ii-ui')[0]+'/adi/login/jsp/yth_login.jsp')
+        }
     }
 }
 </script>
