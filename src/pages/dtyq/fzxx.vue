@@ -1,17 +1,26 @@
 <template>
   <div class="table">
-    <!-- 编辑&更新内容区域 -->
-    <div class="mask" v-show="isShow">
-      <div class="content">
-        <p>分组名称 <input type="text" v-model="fzxxData.fzmc"></p>
-        <p>所属页签 <input type="text" v-model="fzxxData.ssyq"></p>
-        <p>分组排序 <input type="text" v-model="fzxxData.fzpx"></p>
-        <p>父级分组 <input type="text" v-model="fzxxData.fjfz"></p>
-        <p>说明 <input type="text" v-model="fzxxData.sm"></p>
-        <input type="button" @click="updateFzxx()" value="更新" />
-        <input type="button" @click="isShow=false" value="取消" />
-      </div>
-    </div>
+    <v-dialog v-model="isShow" max-width="90%">
+      <v-card>
+      <v-card-text style='padding-top:20px'>
+          <v-form ref="submit_form" >
+              <v-textarea rows="1" auto-grow v-model="fzxxData.fzmc"   label="分组名称" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="fzxxData.ssyq"  label="所属页签" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="fzxxData.fzpx" label="分组排序" ></v-textarea>
+              <v-textarea rows="1" auto-grow v-model="fzxxData.fjfz"   label="父级分组" ></v-textarea>
+              <v-textarea rows="1" auto-grow  v-model="fzxxData.sm"   label="说明" ></v-textarea>
+          </v-form>
+      </v-card-text>
+      <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn  class='huituianniu' rounded @click="isShow=false">取消</v-btn>
+          <v-btn style='margin-left:30px'  class='tijiaoanniu' rounded @click="updateFzxx()">
+            确定
+          </v-btn>
+      </v-card-actions>
+      </v-card>
+    </v-dialog>
+   
     <!-- 新增区域 -->
     <div class="insert">
       <table>

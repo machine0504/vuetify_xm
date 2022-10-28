@@ -383,7 +383,7 @@ export default {
         zjr: []
       }).then(res => {
         this.ywbh = res.ywbh
-        this.hdxh = res.ywxh
+        // this.hdxh = res.ywxh
         this.getZjlbFn()
       })
     },
@@ -429,13 +429,13 @@ export default {
         zjjg: {},
         zjr: []
       }).then(async res => {
-        if (this.versionType.indexOf('铜陵') != -1) {
-          await this.isSpouse()
-        } else {
+        // if (this.versionType.indexOf('铜陵') != -1) {
+        //   await this.isSpouse()
+        // } else {
           this.$loading.hide()
           this.$message.success('保存成功')
-          await this.$router.push('/ownershipSearch?ywbh=' + this.ywbh + '&ywxh=', this.hdxh)
-        }
+          await this.$router.push('/list_history')
+        // }
       })
     },
     isSpouse() {

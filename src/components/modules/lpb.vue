@@ -2,7 +2,7 @@
 	<div class="bit-lpb2-container" ref="bitLpb2ContainerRef">
 		<template v-if="show">
 			<!-- 颜色表 -->
-			<div class="bit-lpb2-color" ref="colorRef">
+			<div class="bit-lpb2-color" :class="{small:small}" ref="colorRef">
 				<div class="color-div">
 					<div class="color-div-item all">
 						<span class="color-div-item-l">全部(<span style="letter-spacing: -0.5px;">{{data.allCount}}</span>)</span>
@@ -456,7 +456,11 @@ export default {
 			default: () => {
 				return [];
 			}
-		}
+		},
+		small:{
+			type: Boolean,
+			default: false
+		},
 	},
 	async mounted(){
 		//20220616 北海需求 资金监管协议备案 只能整幢选择
@@ -1042,6 +1046,16 @@ export default {
 					min-width: 90px !important;
 				}
 				min-width: 160px !important;
+			}
+		}
+		&.small{
+			.color-div{
+				.color-div-item{
+					&.all{
+						min-width: 90px !important;
+					}
+					min-width: 128px !important;
+				}
 			}
 		}
 	}

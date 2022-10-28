@@ -1065,6 +1065,15 @@ export default {
             })
           }
         }
+		
+		if (window.baseConfig.versionType.indexOf('府谷') != -1) {
+		    let fileFilterArr = ['受理单']
+		    this.processHtData.forEach(item => {
+		      item.wj = item.wj.filter(wjmc => {
+		        return fileFilterArr.indexOf(wjmc.mc) < 0
+		      })
+		    })
+		}
 
         //吴冰20220525-003,使用“一窗受理申请表”，所以需要把“申请表”给去掉
         if (window.baseConfig.versionType.indexOf('连云港') != -1) {

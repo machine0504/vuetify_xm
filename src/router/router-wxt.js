@@ -636,8 +636,16 @@ export default [
 			auth: true
 		}
 	},
-	//不带业务编号的动态表单
 	//带业务编号的动态表单
+	{
+		path: '/change_file',
+		name: 'changeFile',
+		component: () => import('@/pages/dtyq/changeFile'),
+		meta: {
+			auth: true
+		}
+	},
+	//不带业务编号的动态表单
 	{
 		path: '/dtyq_pz',
 		name: 'dtyq_pz',
@@ -959,5 +967,17 @@ export default [
 		path: '/expressDetail',
 		name: 'expressDetail',
 		component: () => import('@/pages/express/detail')
+	},
+	//20221027 查看评价
+	{
+		path: '/yw_reviews_list',
+		name: 'yw_reviews_list',
+		component: () => import('@/pages/yw_reviews/list')
+	},
+	//20221027 抵押查询
+	{
+		path: '/list_dycx',
+		name: 'list_dycx',
+		component: () => import('@/pages/list/list_dycx')
 	},
 ]

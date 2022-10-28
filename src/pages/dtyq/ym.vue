@@ -1,15 +1,5 @@
 <template>
     <div class="table">
-            <div class="mask" v-show="flag">
-                <div class="content">
-                    <p>页面路由：<input type="text" v-model="editDetail.ymly"></p>
-                    <p>说明：<input type="text" v-model="editDetail.sm"></p>
-                    <p>页面标题：<input type="text" v-model="editDetail.ymbt"></p>
-                    <p>页面描述：<input type="text" v-model="editDetail.ymms"></p>
-                    <input type="button" @click="editYm()" value="编辑"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <input type="button" @click="flag=false" value="取消"/>
-                </div>
-            </div>
         <div class="add">
             <label>页面路由：<input type="text" v-model="ymly"></label>
             <label>说明：<input type="text" v-model="sm"></label>
@@ -60,7 +50,25 @@
             </div>
 
         </div>
-
+         <v-dialog v-model="flag" max-width="90%">
+            <v-card>
+            <v-card-text style='padding-top:20px'>
+                <v-form ref="submit_form" >
+                    <v-textarea rows="1" auto-grow v-model="editDetail.ymly"   label="请输入页面路由" ></v-textarea>
+                    <v-textarea rows="1" auto-grow v-model="editDetail.sm"  label="请输入说明" ></v-textarea>
+                    <v-textarea rows="1" auto-grow v-model="editDetail.ymbt"  label="请输入页面标题" ></v-textarea>
+                    <v-textarea rows="1" auto-grow v-model="editDetail.ymms"   label="请输入页面描述" ></v-textarea>
+                </v-form>
+            </v-card-text>
+            <v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn  class='huituianniu' rounded @click="flag=false">取消</v-btn>
+					<v-btn style='margin-left:30px'  class='tijiaoanniu' rounded @click="editYm()">
+						确定
+					</v-btn>
+			</v-card-actions>
+            </v-card>
+        </v-dialog>
     </div>
 </template>
 

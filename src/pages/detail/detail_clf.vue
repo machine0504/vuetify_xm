@@ -2319,6 +2319,7 @@ export default {
 			if(this.tabArr.length>0){
 				await this.$loading.show();
 				let count = 1;
+				this.hiddenLoadFn(true);
 				let timer = setInterval(async ()=>{
 					await this.$loading.show();
 					count++;

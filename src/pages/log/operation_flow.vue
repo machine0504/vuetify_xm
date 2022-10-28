@@ -18,9 +18,35 @@
               mdi-brightness-1
             </v-icon>
           </template>
+          <template v-slot:append="{ item }">
+            <v-icon v-if="item.fjywdyxh" @click="edit(item)" color="#1876d3">
+              mdi-pencil
+            </v-icon>
+            <!-- <v-icon v-if="item.fjywdyxh" @click="edit(item)" color="#1876d3" style="margin-left:20px;">
+              mdi-delete
+            </v-icon> -->
+          </template>
         </v-treeview>
       </div>
     </template>
+    <v-dialog v-model="dialog" max-width="90%">
+      <v-card>
+        <v-card-title>
+          修改定义
+        </v-card-title>
+        <v-card-text>
+          <bit-input auto-grow label="活动名称" v-model="currentItem.hdmc"></bit-input>
+          <bit-input auto-grow label="业务办理时长" v-model="currentItem.ywblsc"></bit-input>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red lighten-4" @click="()=>{dialog = false,currentItem = {} }" rounded>取消</v-btn>
+          <v-btn color="blue lighten-4" rounded @click="saveEdit">
+            确认
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -35,6 +61,8 @@ export default {
       listData: [],
       llywmc: '',
       sjywmc: '',
+      dialog: '',
+      currentItem: {},
     };
   },
   async mounted() {
@@ -70,6 +98,24 @@ export default {
         await this.$loading.hide();
       })
     },
+    edit(item) {
+      this.currentItem.ywdyxh = item.ywdyxh
+      this.currentItem.hdmc = item.hdmc
+      this.currentItem.ywblsc = item.ywblsc
+      this.dialog = true
+    },
+    saveEdit() {
+      this.$http.post("/ywdy/updateYwdy", {
+        ywdyxh: this.currentItem.ywdyxh,
+        hdmc: this.currentItem.hdmc,
+        ywblsc: this.currentItem.ywblsc,
+      }).then(async res => {
+        this.$message.success("修改成功")
+        this.dialog = false
+        this.currentItem = {}
+        this.init()
+      })
+    }
   }
 };
 </script>
