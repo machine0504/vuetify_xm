@@ -3276,7 +3276,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 						sqzxrValidateFn( modulesData, hddy, async ( ) => {
 							if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
 								modulesData.jd_ql.syq.forEach( val => {
-									val.htsxrq = returnTodayFn( ).dateStr;
+									if(!val.htsxrq){
+										val.htsxrq = returnTodayFn( ).dateStr;	
+									}
 								} )
 							}
 							await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
