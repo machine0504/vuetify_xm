@@ -231,6 +231,14 @@
                             </v-btn>
                           </v-stepper-step>
                           <v-stepper-content step="" class="py-0">
+                            <div v-if="lc.zt == '1' && lc.hdmc == '出证'">
+                              <v-btn v-if="jdKdxx" style="margin:5px;" dark small color="indigo" @click="goExpressDetail(jdKdxx,'jd')">
+                                <span>{{ '买方快递信息' }}</span>
+                              </v-btn>
+                              <v-btn v-if="ydKdxx" style="margin:5px;" dark small color="indigo" @click="goExpressDetail(ydKdxx,'yd')">
+                                <span>{{ '卖方快递信息' }}</span>
+                              </v-btn>
+                            </div>
                             <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
                               <div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
                                 <template v-for="(htBt, htBtIndex) in ht.wj">
@@ -241,14 +249,6 @@
                                     <span>{{ htBt.mc }}</span>
                                   </v-btn>
                                 </template>
-                              </div>
-                              <div v-if="lc.hdmc == ht.jd && lc.zt == '1' && lc.hdmc == '出证'">
-                                <v-btn v-if="jdKdxx" style="margin:5px;" dark small color="indigo" @click="goExpressDetail(jdKdxx,'jd')">
-                                  <span>{{ '买方快递信息' }}</span>
-                                </v-btn>
-                                <v-btn v-if="ydKdxx" style="margin:5px;" dark small color="indigo" @click="goExpressDetail(ydKdxx,'yd')">
-                                  <span>{{ '卖方快递信息' }}</span>
-                                </v-btn>
                               </div>
                             </div>
                             <!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
@@ -483,24 +483,24 @@
         </v-dialog>
       </v-row>
     </template>
-	<v-dialog v-model="dialog_xiazai" max-width="290">
-	  <v-card>
-	    <v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开下载</v-card-title>
-	    <v-card-text>
-	      <v-textarea solo name="input-7-4" label="Solo textarea" :value="cqzOfdUrl" id="form_tone"></v-textarea>
-	    </v-card-text>
-	    <v-card-actions>
-	      <v-spacer></v-spacer>
-	      <v-btn color="green darken-1" text @click="copy">
-	        复制
-	      </v-btn>
-	
-	      <v-btn color="green darken-1" text @click="dialog_xiazai = false">
-	        取消
-	      </v-btn>
-	    </v-card-actions>
-	  </v-card>
-	</v-dialog>
+    <v-dialog v-model="dialog_xiazai" max-width="290">
+      <v-card>
+        <v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开下载</v-card-title>
+        <v-card-text>
+          <v-textarea solo name="input-7-4" label="Solo textarea" :value="cqzOfdUrl" id="form_tone"></v-textarea>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="green darken-1" text @click="copy">
+            复制
+          </v-btn>
+
+          <v-btn color="green darken-1" text @click="dialog_xiazai = false">
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
       <v-card>
         <v-toolbar dark color="primary">
@@ -551,9 +551,9 @@ export default {
       jysp: '',
       swsp: '',
       djsp: '',
-      cqzOfdUrl:'',
+      cqzOfdUrl: '',
       allUrlBazm: null,
-	  dialog_xiazai: false,
+      dialog_xiazai: false,
       dialog: false,
       dialog_img: false,
       imgUrl: null,
@@ -1023,13 +1023,13 @@ export default {
             || this.ywdy.hddy.sjywmc.indexOf('现房买卖') != -1 || this.ywdy.hddy.sjywmc.indexOf('现房买卖抵(抵押)') != -1) {
             let fileFilterArr = ['申请表', '受理单']
             this.processHtData.forEach(item => {
-				item.wj = item.wj.filter(wjmc => {
-					if(wjmc.lj && wjmc.lj.indexOf('downloadofd') != -1){
-						wjmc.mc='产权证（ofd下载）';
-					}
-				    return fileFilterArr.indexOf(wjmc.mc) < 0
-				})
-              
+              item.wj = item.wj.filter(wjmc => {
+                if (wjmc.lj && wjmc.lj.indexOf('downloadofd') != -1) {
+                  wjmc.mc = '产权证（ofd下载）';
+                }
+                return fileFilterArr.indexOf(wjmc.mc) < 0
+              })
+
             })
           }
         }
@@ -1065,15 +1065,15 @@ export default {
             })
           }
         }
-		
-		if (window.baseConfig.versionType.indexOf('府谷') != -1) {
-		    let fileFilterArr = ['受理单']
-		    this.processHtData.forEach(item => {
-		      item.wj = item.wj.filter(wjmc => {
-		        return fileFilterArr.indexOf(wjmc.mc) < 0
-		      })
-		    })
-		}
+
+        if (window.baseConfig.versionType.indexOf('府谷') != -1) {
+          let fileFilterArr = ['受理单']
+          this.processHtData.forEach(item => {
+            item.wj = item.wj.filter(wjmc => {
+              return fileFilterArr.indexOf(wjmc.mc) < 0
+            })
+          })
+        }
 
         //吴冰20220525-003,使用“一窗受理申请表”，所以需要把“申请表”给去掉
         if (window.baseConfig.versionType.indexOf('连云港') != -1) {
@@ -1275,12 +1275,12 @@ export default {
           this.getNumPages(url);
           this.dialog = true
         } else {
-            if(url.indexOf("downloadofd") != -1){
-				this.cqzOfdUrl = window.baseConfig.baseUrl + url;
-				this.downloadOFD();
-			}else{
-				this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
-			}
+          if (url.indexOf("downloadofd") != -1) {
+            this.cqzOfdUrl = window.baseConfig.baseUrl + url;
+            this.downloadOFD();
+          } else {
+            this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+          }
         }
       }
     },
@@ -1329,74 +1329,74 @@ export default {
         ]);
       });
     },
-	//下载产权证OFD文件
-	downloadOFD() {
-	    function checkMobile() {
-	        var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
-	                "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
-	                "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
-	                "Opera Mini", "Opera Mobi",
-	                "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
-	                "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
-	                "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
-	        var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
-	        var user_agent = navigator.userAgent.toString();
-	        for (let i = 0; i < pda_user_agent_list.length; i++) {
-	            if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
-	                return true;
-	            }
-	        }
-	        var appName = navigator.appName.toString();
-	        for (let i = 0; i < pda_app_name_list.length; i++) {
-	            if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
-	                return true;
-	            }
-	        }
-	        return false;
-	    }
-	    if (checkMobile()) {
-	        //移动端------
-	        let u = navigator.userAgent;
-	        let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-	        let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-	        if(isAndroid){
-	            //这个是安卓操作系统
-	            axios.get(this.cqzOfdUrl, {
-	              responseType: 'arraybuffer',
-	              headers : {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
-	              }).then(res=>{
-	            	this.$loading.hide()
-	            	let blob = new Blob([res.data],{type: 'application/ofd;charset=UTF-8'})
-	            	let fileNamet ='不动产登记证明证书.ofd'
-	            	var link = document.createElement('a');
-	            	link.href = window.URL.createObjectURL(blob);
-	            	link.download = fileNamet;
-	            	link.click();               
-	            	window.URL.revokeObjectURL(link.href) //释放内存
-	              })  
-	        }
-	        if(isIOS){
-	          //这个是ios操作系统
-	          this.dialog_xiazai = true;//使用复制链接的方法
-	        }
-	    }else {
-	        let pdfViewer = document.querySelector('.pdfViewer')
-	        //pc端------------
-			axios.get(this.cqzOfdUrl, {
-			  responseType: 'arraybuffer',
-			  headers : {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
-			  }).then(res=>{
-				this.$loading.hide()
-				let blob = new Blob([res.data],{type: 'application/ofd;charset=UTF-8'})
-				let fileNamet ='不动产登记证明证书.ofd'
-				var link = document.createElement('a');
-				link.href = window.URL.createObjectURL(blob);
-				link.download = fileNamet;
-				link.click();               
-				window.URL.revokeObjectURL(link.href) //释放内存
-			  })  
-	    }
-	},
+    //下载产权证OFD文件
+    downloadOFD() {
+      function checkMobile() {
+        var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+          "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+          "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+          "Opera Mini", "Opera Mobi",
+          "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+          "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+          "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+        var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+        var user_agent = navigator.userAgent.toString();
+        for (let i = 0; i < pda_user_agent_list.length; i++) {
+          if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+            return true;
+          }
+        }
+        var appName = navigator.appName.toString();
+        for (let i = 0; i < pda_app_name_list.length; i++) {
+          if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+            return true;
+          }
+        }
+        return false;
+      }
+      if (checkMobile()) {
+        //移动端------
+        let u = navigator.userAgent;
+        let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+        let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+        if (isAndroid) {
+          //这个是安卓操作系统
+          axios.get(this.cqzOfdUrl, {
+            responseType: 'arraybuffer',
+            headers: { AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' }
+          }).then(res => {
+            this.$loading.hide()
+            let blob = new Blob([res.data], { type: 'application/ofd;charset=UTF-8' })
+            let fileNamet = '不动产登记证明证书.ofd'
+            var link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = fileNamet;
+            link.click();
+            window.URL.revokeObjectURL(link.href) //释放内存
+          })
+        }
+        if (isIOS) {
+          //这个是ios操作系统
+          this.dialog_xiazai = true;//使用复制链接的方法
+        }
+      } else {
+        let pdfViewer = document.querySelector('.pdfViewer')
+        //pc端------------
+        axios.get(this.cqzOfdUrl, {
+          responseType: 'arraybuffer',
+          headers: { AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' }
+        }).then(res => {
+          this.$loading.hide()
+          let blob = new Blob([res.data], { type: 'application/ofd;charset=UTF-8' })
+          let fileNamet = '不动产登记证明证书.ofd'
+          var link = document.createElement('a');
+          link.href = window.URL.createObjectURL(blob);
+          link.download = fileNamet;
+          link.click();
+          window.URL.revokeObjectURL(link.href) //释放内存
+        })
+      }
+    },
     //完税证明下载
     downloadPDf() {//下载文件
       function checkMobile() {
