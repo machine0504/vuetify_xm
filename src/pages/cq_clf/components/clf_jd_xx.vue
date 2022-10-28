@@ -116,6 +116,14 @@
 														itemText="dicValue"
 													></bit-select>
 												</v-col>
+												<v-col v-if="versionType.indexOf('连云港')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<span style="color:red;font-size:16px;">家庭住房套次：</span>
+														<v-radio-group :disabled="(!canEdit(gr))" v-model="gr.jtzfts" row  :rules="formRules.NOEmpty" required>
+																	<v-radio label="一套" value="1"></v-radio>
+																	<v-radio label="两套" value="2"></v-radio>
+																	<v-radio label="三套及以上" value="3"></v-radio>
+														</v-radio-group>
+												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                      <bit-select 
                                                         :disabled="!canEdit(gr)"
@@ -176,6 +184,79 @@
 													></bit-input>
 												</v-col>
 										</v-row>
+
+									</v-card-text>
+								</v-card>
+							</div>
+						</template>
+					
+						
+					</template>
+					
+				</template>
+				<div v-if="versionType.indexOf('连云港')>=0" class="bit-title">
+					<bit-title :title="'录入卖方信息'"></bit-title>
+				</div>
+				<template v-if="datainfo&&datainfo.yd_gr&&datainfo.yd_gr.length > 0&&versionType.indexOf('连云港')>=0">
+					<template v-for="(gr, index) in datainfo.yd_gr">
+						<template v-if="gr.qllb == ywdy.hddy.hdczqllb&&(gr.grlb == '出让方')">
+							<div class="modules-content" :key="'index_yd_gr' + index">
+								<v-card outlined>
+									<v-card-text class="pa-1 pb-3 pt-1">
+										<v-row class="pa-0 ma-0">
+											<!-- 权利人 -->
+											<template v-if="gr.grlb == '出让方'">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input 
+														disabled
+														auto-grow 
+														:label="'姓名'"  
+														v-model="gr.grqch"
+														:rules="canEdit(gr)?formRules.NOEmpty:[]"
+														@input='changegrqch(gr,index)'
+													></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-select
+														disabled
+														noDefault
+														auto-grow 
+														label="证件名称" 
+														v-model="gr.zjlb" 
+														:items="tempSelectList.zjzl_ty" 
+														itemValue="dickey" 
+														itemText="dicvalue" 
+													></bit-select>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+														disabled
+														auto-grow 
+														label="证件号码" 
+														v-model="gr.zjhm"
+													></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+														disabled 
+														:required="canEdit(gr)"
+														auto-grow 
+														label="电话号码" 
+														v-model="gr.lxdh"
+														@input='changelxdh(gr,index)'
+													></bit-input>
+												</v-col>
+												<v-col v-if="versionType.indexOf('连云港')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<span style="color:red;font-size:16px;">家庭住房套次：</span>
+														<v-radio-group :disabled="(!canEdit(gr))" v-model="gr.jtzfts" row  :rules="formRules.NOEmpty" required>
+																	<v-radio label="一套" value="1"></v-radio>
+																	<v-radio label="两套" value="2"></v-radio>
+																	<v-radio label="三套及以上" value="3"></v-radio>
+														</v-radio-group>
+												</v-col>
+											</template>
+										</v-row>
+									
 
 									</v-card-text>
 								</v-card>
