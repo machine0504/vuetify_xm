@@ -734,7 +734,7 @@ export default {
                         if(this.status=='4'){
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{this.noValidateSave()}})
                             let str = ''
-                            if( this.needscan){if(this.sfdlr||!this.faceStatus){str ='线下签'}else{str ='开始电子签名'}}else{str ='开始邀请买卖双方扫码'}
+                            if( this.needscan){if(this.sfdlr||!this.faceStatus){str ='线下签'}else{str ='开始电子签名'}}else{str ='邀请买卖双方扫码确认'}
                             this.btnType.btns.push({str: str,color: '#1976d2',
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()

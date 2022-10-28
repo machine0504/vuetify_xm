@@ -968,4 +968,16 @@ export default [
 		name: 'expressDetail',
 		component: () => import('@/pages/express/detail')
 	},
+	//20221027 查看评价
+	{
+		path: '/yw_reviews_list',
+		name: 'yw_reviews_list',
+		component: () => import('@/pages/yw_reviews/list')
+	},
+	//20221027 抵押查询
+	{
+		path: '/list_dycx',
+		name: 'list_dycx',
+		component: () => import('@/pages/list/list_dycx')
+	},
 ]

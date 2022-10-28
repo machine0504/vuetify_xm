@@ -1025,7 +1025,7 @@ export default {
             this.processHtData.forEach(item => {
 				item.wj = item.wj.filter(wjmc => {
 					if(wjmc.lj && wjmc.lj.indexOf('downloadofd') != -1){
-						wjmc.mc='产权证（ofd下载）';
+						wjmc.mc='产权证(ofd下载)';
 					}
 				    return fileFilterArr.indexOf(wjmc.mc) < 0
 				})
@@ -1279,7 +1279,14 @@ export default {
 				this.cqzOfdUrl = window.baseConfig.baseUrl + url;
 				this.downloadOFD();
 			}else{
-				this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+        //铜陵正式 查看 电子产权证
+        if(this.versionType.indexOf('铜陵')!=-1&&window.baseConfig.lb.indexOf('测试')==-1&&htmc=='产权证'){
+          this.$confirm('请买方登录皖事通一体化平台,在我的不动产中查看!',[{
+            text:'知道了'
+          }])
+        }else{
+          this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+        }
 			}
         }
       }

@@ -146,6 +146,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import { http_noLoadingAndErrorMsg } from '../../common/http';
 export default {
 	name: 'familyMembers',
 	props: {
@@ -237,8 +238,8 @@ export default {
 			});
 		},
 		//获取家庭成员
-		async getFamily() {
-		  await this.$http.post("/family/getSpouseAndChildren", {
+		getFamily() {
+		    http_noLoadingAndErrorMsg.post("/family/getSpouseAndChildren", {
 		      zjhm: this.data.zjhm,
 		      grqch: this.data.grqch,
 		    }).then(async (res) => {

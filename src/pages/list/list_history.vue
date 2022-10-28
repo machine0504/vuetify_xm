@@ -135,9 +135,23 @@
               详情
               <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
             </v-btn>
-            <template v-if="zt==1&&item.zt==1&&versionType.indexOf('重庆')==-1">
+            <template v-if="(zt==1&&item.zt==1&&versionType.indexOf('重庆')==-1)&&(grInfo.dqdwlb.indexOf('住建') == -1 &&
+              grInfo.dqdwlb.indexOf('资规局') == -1 &&
+              grInfo.dqdwlb.indexOf('行政审批局') == -1 &&
+              grInfo.dqdwlb.indexOf('税务局') == -1 &&
+              grInfo.dqdwlb.indexOf('公积金中心') == -1)">
               <v-btn class="ml-1 l0" color="warning" @click="goReviewsFn(item)">
                 我要评价
+                <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+              </v-btn>
+            </template>
+            <template v-if="(zt==1&&item.zt==1&&versionType.indexOf('重庆')==-1)&&(grInfo.dqdwlb.indexOf('住建') != -1 ||
+              grInfo.dqdwlb.indexOf('资规局') != -1 ||
+              grInfo.dqdwlb.indexOf('行政审批局') != -1 ||
+              grInfo.dqdwlb.indexOf('税务局') != -1 ||
+              grInfo.dqdwlb.indexOf('公积金中心') != -1)">
+              <v-btn class="ml-1 l0" color="warning" @click="goReviewsListFn(item)">
+                查看评价
                 <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
               </v-btn>
             </template>
@@ -473,6 +487,9 @@ export default {
     },
     goReviewsFn(item) {
       this.$bit.router.push('/yw_reviews', { ywbh: item.ywbh, ywxh: item.hddyxh });
+    },
+    goReviewsListFn(item) {
+      this.$bit.router.push('/yw_reviews_list', { ywbh: item.ywbh, ywxh: item.hddyxh });
     }
   }
 };
