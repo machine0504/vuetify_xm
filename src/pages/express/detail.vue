@@ -6,7 +6,7 @@
           <span class="title">订单正向你飞奔过去！</span>
           <span>收货人：{{kdxx? kdxx.grqch:'-'}}</span>
           <span>电话：{{kdxx? kdxx.yddhhm:'-'}}</span>
-          <span>订单编号：{{paramData.waybillNo}}</span>
+          <span>订单编号：<a href="https://www.ems.com.cn/queryList" target="_blank">{{paramData.waybillNo}}</a></span>
           <span> 收货地址：{{kdxx? kdxx.lxxxdz:'-'}}</span>
         </div>
         <div>
