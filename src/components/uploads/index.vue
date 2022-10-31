@@ -72,7 +72,7 @@
           cols="4"
           lg="2"
           xl="1"
-          v-if="uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm"
+          v-if="uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht"
         >
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
@@ -301,6 +301,7 @@ export default {
       disWszm: false, //完税证明
       disCdzm: false,//查档证明
       disSp: false,
+      disWqbaht:false,//网签备案合同
 
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     }
@@ -366,6 +367,7 @@ export default {
     },
   },
   created() {
+    console.log(9999555,this.modulesData)
     if (this.wjmc.indexOf('现场照') != -1) {
       this.disXcz = this.xczuploadxcz
     } else {
@@ -385,6 +387,10 @@ export default {
       this.disWszm = true
     } else {
       this.disWszm = false
+    }
+    //网签备案合同能否上传
+    if(this.modulesData.businessinfo.sfczdsfht=='是'&&this.wjmc.indexOf('网签备案合同')!=-1){
+      this.disWqbaht=true
     }
     //只限延安查档证明
     // if(window.baseConfig.versionType.indexOf('延安') != -1){
