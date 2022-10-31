@@ -1,5 +1,5 @@
 <template>
-  <div v-if="grInfo.dwinfo" class='daohang'>
+  <div v-if="grInfo&&grInfo.dwinfo" class='daohang'>
     <div class='user' @click='goUser'>
       <div class='user-img'>
         <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='住建/房管'" src='../../assets/hz/住建.svg'>
@@ -57,16 +57,21 @@ export default {
   name: "left_list",
   async mounted() {
     this.$eventBus.$on("change", this.changeFn)
-    this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
-    let hash = {};
-    this.DwItems = this.DwItems.reduce((preVal, curVal) => {
-      hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
-      return preVal;
-    }, []);
-    this.DwItems = this.DwItems.filter(item => {
-      return item.dwqch && item.dwqch != null && item.dwqch != undefined && item.dwqch != '';
-    });
-    await this.getMenusGroup()
+    try{
+     this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
+      let hash = {};
+      this.DwItems = this.DwItems.reduce((preVal, curVal) => {
+        hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+        return preVal;
+      }, []);
+      this.DwItems = this.DwItems.filter(item => {
+        return item.dwqch && item.dwqch != null && item.dwqch != undefined && item.dwqch != '';
+      });
+      await this.getMenusGroup()
+    }catch(e){
+      this.$loading.hide()
+    }
+   
   },
   watch:{
     $route(to,from){
@@ -111,7 +116,7 @@ export default {
     },
     //获取单位菜单
     getMenusGroup(){
-       this.headerlist = []
+      this.headerlist = []
       return new Promise(resolove=>{
         this.$http.post("/qx/getGrantMenusGrouped", {}).then((res) => {
           this.list = res;
