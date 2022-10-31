@@ -97,7 +97,7 @@
 			合并
 		</v-btn>
 		<div v-if="dialog.flag">
-			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog"></bit-res-txyj>
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" width="50%"></bit-res-txyj>
 		</div>
 	</v-container>
 </template>
