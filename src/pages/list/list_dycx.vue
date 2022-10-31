@@ -55,10 +55,10 @@ export default {
         { text: '抵押方式', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dyfs' },
         { text: '当前抵押顺位', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dqdysw' },
         { text: '被担保主债权数额（抵押金额）', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'bdbzzqse' },
-        { text: '登记时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'djsj' },
-        { text: '查询时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cxsj' },
         { text: '抵押起始时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dyqssj' },
         { text: '抵押结束时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dyjssj' },
+        { text: '登记时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'djsj' },
+        { text: '查询时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cxsj' },
       ]
     },
     async getList(callback) {

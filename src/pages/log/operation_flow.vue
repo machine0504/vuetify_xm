@@ -19,12 +19,15 @@
             </v-icon>
           </template>
           <template v-slot:append="{ item }">
+            <v-icon v-if="!item.fjywdyxh" @click="add(item)" color="#1876d3">
+              mdi-plus
+            </v-icon>
             <v-icon v-if="item.fjywdyxh" @click="edit(item)" color="#1876d3">
               mdi-pencil
             </v-icon>
-            <!-- <v-icon v-if="item.fjywdyxh" @click="edit(item)" color="#1876d3" style="margin-left:20px;">
+            <v-icon v-if="item.fjywdyxh" @click="del(item)" color="#1876d3" style="margin-left:20px;">
               mdi-delete
-            </v-icon> -->
+            </v-icon>
           </template>
         </v-treeview>
       </div>
@@ -40,9 +43,12 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="red lighten-4" @click="()=>{dialog = false,currentItem = {} }" rounded>取消</v-btn>
-          <v-btn color="blue lighten-4" rounded @click="saveEdit">
-            确认
+          <v-btn color="red lighten-4" @click="()=>{dialog = false,currentItem = {},type='' }" rounded>取消</v-btn>
+          <v-btn v-if="type=='edit'" color="blue lighten-4" rounded @click="saveEdit">
+            保存
+          </v-btn>
+          <v-btn v-if="type=='add'" color="blue lighten-4" rounded @click="saveAdd">
+            保存
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -62,6 +68,7 @@ export default {
       llywmc: '',
       sjywmc: '',
       dialog: '',
+      type: '',
       currentItem: {},
     };
   },
@@ -98,13 +105,51 @@ export default {
         await this.$loading.hide();
       })
     },
+    add(item) {
+      this.type = 'add'
+      this.currentItem.fjywdyxh = item.ywdyxh
+      this.currentItem.hdmc = ""
+      this.currentItem.ywblsc = ""
+      this.dialog = true
+    },
+    saveAdd() {
+      if (!this.currentItem.hdmc) {
+        this.$$message.warning("请输入活动名称！")
+        return
+      }
+      if (!this.currentItem.ywblsc) {
+        this.$$message.warning("请输入业务办理时长！")
+        return
+      }
+      this.$http.post("/ywdy/newYwdy", {
+        fjywdyxh: this.currentItem.fjywdyxh,
+        hdmc: this.currentItem.hdmc,
+        ywblsc: this.currentItem.ywblsc,
+        xtmc:'一体化',
+        SM:'关系类',
+      }).then(async res => {
+        this.$message.success("保存成功")
+        this.dialog = false
+        this.currentItem = {}
+        this.init()
+      })
+    },
     edit(item) {
+      this.type = 'edit'
       this.currentItem.ywdyxh = item.ywdyxh
       this.currentItem.hdmc = item.hdmc
       this.currentItem.ywblsc = item.ywblsc
       this.dialog = true
     },
     saveEdit() {
+      if (!this.currentItem.hdmc) {
+        this.$$message.warning("请输入活动名称！")
+        return
+      }
+      if (!this.currentItem.ywblsc) {
+        this.$$message.warning("请输入业务办理时长！")
+        return
+      }
       this.$http.post("/ywdy/updateYwdy", {
         ywdyxh: this.currentItem.ywdyxh,
         hdmc: this.currentItem.hdmc,
@@ -115,7 +160,28 @@ export default {
         this.currentItem = {}
         this.init()
       })
-    }
+    },
+    del(item) {
+      this.$confirm("删除后无法恢复，是否确认删除？", [
+        {
+          text: "取消",
+          onPress: () => {
+
+          },
+        },
+        {
+          text: "确认",
+          onPress: () => {
+            this.$http.post("/ywdy/deleteYwdy", {
+              ywdyxh: item.ywdyxh,
+            }).then(async res => {
+              this.$message.success("删除成功")
+              this.init()
+            })
+          },
+        }
+      ])
+    },
   }
 };
 </script>

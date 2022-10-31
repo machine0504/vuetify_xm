@@ -122,7 +122,7 @@
 			合并
 		</v-btn>
 		<div v-if="dialog.flag">
-			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog"></bit-res-txyj>
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" width="50%"></bit-res-txyj>
 		</div>
 	</v-container>
 </template>
@@ -156,6 +156,7 @@
 			dialog:{
 				flag:false
 			},
+			versionType: window.baseConfig.versionType,
 		}),
 		created() {
 			this.$getTop()
@@ -307,12 +308,16 @@
 							ywxh:this.ywxh,
 						},true)
 					}else{
-						this.$bit.router.push('/ctt/res/h/yw/detail',{
-							ywdy:this.ywdy,
-							ywbh:_item.ywbh,
-							ywdl:this.ywdl,
-							ywxh:this.ywxh,
-						},true)
+						if(this.versionType.indexOf('汉中') != -1&&_item.llywmc.indexOf('户新建') != -1){
+							this.$bit.router.push('/detail_zhxj', { ywbh: _item.ywbh, ywxh: _item.ywxh })
+						}else{
+							this.$bit.router.push('/ctt/res/h/yw/detail',{
+								ywdy:this.ywdy,
+								ywbh:_item.ywbh,
+								ywdl:this.ywdl,
+								ywxh:this.ywxh,
+							},true)
+						}
 					}
 				}else{
 					this.$bit.router.push('/ctt/res/h/yw/detail',{

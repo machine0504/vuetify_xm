@@ -4,10 +4,10 @@
       <v-col cols="12" sm="12" md="6" lg="4" class="flex-s" style="align-items:flex-end;height:170px;">
         <div class="left">
           <span class="title">订单正向你飞奔过去！</span>
-          <span>收货人：{{kdxx.grqch}}</span>
-          <span>电话：{{kdxx.yddhhm}}</span>
+          <span>收货人：{{kdxx? kdxx.grqch:'-'}}</span>
+          <span>电话：{{kdxx? kdxx.yddhhm:'-'}}</span>
           <span>订单编号：{{paramData.waybillNo}}</span>
-          <span> 收货地址：{{kdxx.lxxxdz}}</span>
+          <span> 收货地址：{{kdxx? kdxx.lxxxdz:'-'}}</span>
         </div>
         <div>
           <img :src="huojian">
@@ -15,14 +15,14 @@
       </v-col>
     </v-row>
     <div class="divider"></div>
-    <v-row class="flex">
+    <v-row class="flex" v-if="expressData.length!=0">
       <v-col cols="12" sm="12" md="6" lg="4">
         <v-stepper vertical class="bit-stepper">
           <div>
             <template>
               <v-stepper-step complete step="" color="#15A873" complete-icon="收">
                 <span class="sj" style="color:#15A873；margin-bottom:0">
-                  [收货地址]{{kdxx.lxxxdz}}
+                  [收货地址]{{kdxx? kdxx.lxxxdz:'-'}}
                 </span>
               </v-stepper-step>
               <v-stepper-content step="">
@@ -54,6 +54,11 @@
             </div>
           </template>
         </v-stepper>
+      </v-col>
+    </v-row>
+    <v-row v-else>
+      <v-col cols="12">
+        <div class="noDetail">当前邮件暂无轨迹信息！</div>
       </v-col>
     </v-row>
   </div>
@@ -94,6 +99,10 @@ export default {
           ywbh: this.paramData.ywbh,
           waybillNo: this.paramData.waybillNo,
         }).then(res => {
+          if (res.responseItems.length == 0) {
+            this.showExpress = true
+            return
+          }
           if (res.responseItems.filter(item => item.opCode == '704').length > 0) {
             this.expressData.push({
               step: '派送中',
@@ -194,5 +203,13 @@ body {
   height: 8px;
   background-color: #9c9c9c;
   border-radius: 50%;
+}
+
+.noDetail {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  width: 100%;
 }
 </style>

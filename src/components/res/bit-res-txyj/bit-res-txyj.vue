@@ -1,7 +1,7 @@
 <template>
 	<div>
 		<template>
-			<v-dialog v-model="dialog.flag" max-width="90%">
+			<v-dialog v-model="dialog.flag" :max-width="width">
 				<v-card v-if="dialog.flag">
 					<v-card-title class="headline">
 						填写意见
@@ -49,6 +49,10 @@
 				},
 				handle: {
 					type: String,
+				},
+				width: {
+					type: String,
+					default: "90%"
 				}
 			},
 			data() {
