@@ -559,9 +559,9 @@ export default {
         'systemName': this.$data[this.currentItem.type].companyList.length > 0 ? this.$data[this.currentItem.type].companyList[this.$data[this.currentItem.type].companyIndex - 1].systemName : ''
       }).then(res => {
         // 保存户主之后才修改data中的值
-        this.data.ldgh.forEach(val => {
-          if (val.type && val.type === this.currentItem.type) {
-            val = JSON.parse(JSON.stringify(this.currentItem))
+        this.data.ldgh.forEach((val, i) => {
+          if (val.type && val.type == this.currentItem.type) {
+            this.data.ldgh[i] = JSON.parse(JSON.stringify(this.currentItem))
           }
         })
         this.currentItem.sfyx = '1'
