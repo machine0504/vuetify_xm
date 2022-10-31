@@ -468,7 +468,7 @@ export default {
       this.urlObj.ywxh = 18125
     }
     if (this.grInfo) {
-      if (this.grInfo.dwinfo.dwlb.indexOf('住建/房管') != -1) {
+      if (this.grInfo.dwinfo.dwlb.indexOf('住建/房管') != -1||this.grInfo.dwinfo.dwlb.indexOf('审批') != -1) {
         this.xzqhList.forEach(item => {
           if (this.grInfo.dwinfo.dwqch.indexOf(item.dickey) != -1) {
             this.searchData.xzqhmc = item.dickey
