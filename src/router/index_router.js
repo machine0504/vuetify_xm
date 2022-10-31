@@ -191,5 +191,17 @@ export default [{
         name:'tlys',
         component:()=>import('@/pages/websocket/tlys')
     },
+    //办事指南
+    {
+        path:'/third_page/bszn',
+        name:'bszn',
+        component:()=>import('@/pages/thirdPage/bszn')
+    },
+    //智能客服
+    {
+        path:'/third_page/znkf',
+        name:'znkf',
+        component:()=>import('@/pages/thirdPage/znkf')
+    },
 
 ]
