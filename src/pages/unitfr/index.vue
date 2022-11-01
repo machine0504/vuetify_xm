@@ -93,7 +93,7 @@
         <v-btn color="green" style="color: #fff" @click="agree">同意</v-btn>
       </v-row>
 
-      <v-dialog v-model="dialog.flag" max-width="90%">
+      <v-dialog v-model="dialog.flag" width="90%" max-width="600px">
         <v-card v-if="dialog.flag">
           <v-card-title class="headline">
             填写意见
