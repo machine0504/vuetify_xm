@@ -227,6 +227,7 @@ export default {
       yhzh: "",
       //新增
       listShow: false,
+      versionType:window.baseConfig.versionType,
     };
   },
   created() {

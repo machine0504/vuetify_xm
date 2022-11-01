@@ -178,6 +178,7 @@ export default {
       wtdlrlxdh: "",
       //新增
       listShow: false,
+      versionType:window.baseConfig.versionType,
     };
   },
   created() {
