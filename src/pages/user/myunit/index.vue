@@ -146,26 +146,48 @@
         </v-list-item-group>
       </v-list>
     </v-card>
-    <v-dialog v-model="dialog" max-width="300px" persistent>
+    <v-dialog v-model="dialog" width="90%" persistent max-width="600px">
       <v-card>
         <v-card-text style="padding:0px 12px">
           <v-form ref="form_gz" lazy-validation v-model="valid_gz">
             <v-row>
               <v-col cols="12">
-                <v-text-field label="上级单位全称" prepend-icon="mdi-domain" required dense :rules="Idrules" v-model="gz_dwqch"></v-text-field>
+                <v-autocomplete
+                  v-model="gz_zjhm"
+                  itemText="dwqch"
+                  itemValue="zjhm"
+                  :items="states"
+                  label="上级单位名称"
+                  placeholder="请输入关键字查找,支持模糊搜索"
+                  hide-no-data
+                  :loading="isLoading"
+                  :search-input.sync="gz_dwqch"
+                >
+                  <template v-slot:append-outer>
+                    <v-slide-x-reverse-transition
+                      mode="out-in"
+                    >
+                      <v-icon
+                        color="info"
+                        @click="searchDw"
+                        v-text="'mdi-database-search'"
+                      ></v-icon>
+                    </v-slide-x-reverse-transition>
+                  </template>
+                </v-autocomplete>
               </v-col>
               <v-col cols="12">
-                <v-text-field label="上级单位统一社会信用代码" prepend-icon="mdi-badge-account-horizontal-outline" required dense :rules="Idrules" v-model="gz_zjhm"></v-text-field>
+                <v-text-field label="上级单位统一社会信用代码" prepend-icon="mdi-badge-account-horizontal-outline" required dense :rules="Idrules" v-model="gz_zjhm" disabled></v-text-field>
               </v-col>
             </v-row>
           </v-form>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="blue darken-1" text @click="dialog = false">
+          <v-btn color="error" text @click="dialog = false">
             取消
           </v-btn>
-          <v-btn color="blue darken-1" text @click="gzShare">
+          <v-btn color="success" text @click="gzShare">
             确认
           </v-btn>
         </v-card-actions>
@@ -235,6 +257,8 @@ export default {
       Idrules: [v => !!v || "不能为空"],
       gz_dwqch: '',
       gz_zjhm: '',
+      states:[],
+      isLoading: false,
       //如果fjdwxh有值 表示是子单位 不展示权限管理按钮
       fjdwxh: null,
       fjdwqch: null,
@@ -257,6 +281,17 @@ export default {
     })
   },
   methods: {
+    //查找单位
+    searchDw(){
+      this.isLoading=true
+      this.$http.post('/organization/getExaminedDwList',{
+        dwqch:this.gz_dwqch,
+      }).then(res=>{
+        console.log(res)
+        this.isLoading=false
+        this.states=res
+      })
+    },
     //挂载弹窗
     mountUnit() {
       this.dialog = true
