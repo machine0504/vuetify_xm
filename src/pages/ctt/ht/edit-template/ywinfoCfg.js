@@ -1309,6 +1309,12 @@ let translateBaseData = (data,htlx) => {
 			zjtgResult.jgzizh=zjtgResult.jgzizh+"(子账号)"
 		}
 	}
+	//20221101连云港存量房合同账户名称默认显示连云港市房屋产权管理中心
+	if(window.baseConfig.versionType.indexOf('连云港') !== -1 && sjywmc.indexOf('存量房') !== -1) {
+		if(zjtgResult.jgzhm){
+			zjtgResult.jgzhm = "连云港市房屋产权管理中心"
+		}
+	}
 	
 	//商品房资金监管协议
 	let spfzjjgxyResult = data.spfzjjgxy || []
