@@ -980,4 +980,10 @@ export default [
 		name: 'list_dycx',
 		component: () => import('@/pages/list/list_dycx')
 	},
+	//2022111 超期统计
+	{
+		path: '/overdate',
+		name: 'overdate',
+		component: () => import('@/pages/log/overdate')
+	},
 ]
