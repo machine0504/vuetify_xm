@@ -39,7 +39,7 @@
               </v-btn>
             </div>
           </v-col>
-          <v-form ref="form_family_members" lazy-validation style="width:100%;">
+          <v-form ref="tab_yd_gr_1" style="width:100%;">
             <template v-for="(gr,index) in jd_gr">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_gr'+index">
                 <bit-title :title="`查询人`+(+index+1)">
@@ -310,7 +310,7 @@ export default {
     },
     shenhe() {
       let isUploaded = true
-      if (!this.$refs.form_family_members.validate()) {
+      if (!this.formValidateFn()) {
         this.$message.warning('请完善查询人信息!')
         return
       }
@@ -417,7 +417,7 @@ export default {
     },
     async submit() {
       let isUploaded = true
-      if (!this.$refs.form_family_members.validate()) {
+      if (!this.formValidateFn()) {
         this.$message.warning('请完善查询人信息!')
         return
       }
@@ -494,6 +494,37 @@ export default {
         this.$router.push('/list_history')
       })
     },
+    	//表单验证
+		formValidateFn(validate){
+			if(validate == void 0){validate = false}
+			if(validate){
+				return validate;
+			}else{
+				let returnValidate = true;
+				let falseTab = null;
+				if(this.tabArr.length>0){
+					this.tabArr.forEach(val=>{
+						if(this.$refs[val]&&this.$refs[val].validate){
+							if(!this.$refs[val].validate()){
+								falseTab = falseTab?falseTab:val;
+								returnValidate = false;
+							}
+						}
+						if(this.$refs[val]&&this.$refs[val][0]&&this.$refs[val][0].validate){
+							if(!this.$refs[val][0].validate()){
+								falseTab = falseTab?falseTab:val;
+								returnValidate = false;
+							}
+						}
+					})
+				}
+				if(falseTab&&!returnValidate&&!validate){
+					this.tab = falseTab;
+				}
+				console.log('表单验证：',returnValidate)
+				return returnValidate;
+			}
+		},
     /*eslint-disable*/
     //关闭窗口
     closeYW() {
