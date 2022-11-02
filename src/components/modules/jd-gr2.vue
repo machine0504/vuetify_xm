@@ -217,7 +217,8 @@
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
 													></bit-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
+												<!-- 20221101 住建 审批局 隐藏是否持证 -->
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'&&(grInfo.dwinfo.dwlb.indexOf('住建')==-1&&grInfo.dwinfo.dwlb.indexOf('审批')==-1)">
 													<bit-select
 														:disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))"
 														:required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)"
@@ -229,7 +230,7 @@
 														:rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]"
 														itemValue="dicKey" 
 														itemText="dicValue"
-													></bit-select>
+													></bit-select>	
 												</v-col>
 												<!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
