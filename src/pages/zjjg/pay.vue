@@ -209,6 +209,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
                                                         disabled
+														v-if="zh.zjlb=='重点'"
                                                         label="付款节点"
                                                         :items="fkjdArr"
                                                         itemText="dickey"
@@ -218,9 +219,21 @@
                                                         noDefault
                                                         v-model='zh.fkjd'
                                                     ></bit-select>
+													<bit-select
+                                                        disabled
+														v-else
+                                                        label="付款节点"
+                                                        :items="fkjdArr"
+                                                        itemText="dickey"
+                                                        itemValue="dicvalue"
+                                                        returnItem
+                                                        noDefault
+                                                        v-model='zh.fkjd'
+                                                    ></bit-select>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input  disabled :rules="formRules.NOEmpty"  v-model='zh.fkjdbl' auto-grow label="节点比例" suffix="%"></bit-input>
+                                                    <bit-input v-if="zh.zjlb=='重点'"  disabled :rules="formRules.NOEmpty"  v-model='zh.fkjdbl' auto-grow label="节点比例" suffix="%"></bit-input>
+												    <bit-input v-else  disabled   v-model='zh.fkjdbl' auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
