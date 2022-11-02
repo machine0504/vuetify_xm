@@ -10,23 +10,62 @@
         <v-btn class="search-btn mb-2 ml-2" large color="primary" @click="getList">
           查询
         </v-btn>
+        <v-btn class="search-btn mb-2 ml-2" large color="primary" @click="add">
+          新建
+        </v-btn>
       </div>
     </div>
     <!-- 查询结果 -->
     <template>
       <div class="result-div mt-4 mt-md-8 mt-lg-10">
         <v-data-table class="bit-table" :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+          <template v-slot:item.btns="{ item }">
+            <v-btn class="ml-1 l0" color="primary" @click="edit(item)">
+              修改
+            </v-btn>
+            <v-btn class="ml-1 l0" color="primary" @click="del(item)">
+              删除
+            </v-btn>
+          </template>
         </v-data-table>
       </div>
     </template>
+    <v-dialog v-model="dialog" max-width="50%">
+      <v-card>
+        <v-card-text>
+          <v-form ref="form">
+            <bit-input :rules="formRules.NOEmpty" auto-grow label="税费资金名称" v-model="currentItem.sfzjmc"></bit-input>
+            <bit-input :rules="formRules.NOEmpty" auto-grow label="税费资金别名" v-model="currentItem.sfzjbm"></bit-input>
+            <bit-input :rules="formRules.NOEmpty" auto-grow label="国家" v-model="currentItem.gj"></bit-input>
+            <bit-input :rules="formRules.NOEmpty" auto-grow label="省" v-model="currentItem.sheng"></bit-input>
+            <bit-input :rules="formRules.NOEmpty" auto-grow label="市" v-model="currentItem.shi"></bit-input>
+            <bit-input :rules="formRules.NOEmpty" auto-grow label="房屋性质" v-model="currentItem.fwxz"></bit-input>
+            <bit-input :rules="formRules.NOEmpty" auto-grow label="房屋用途" v-model="currentItem.fwyt"></bit-input>
+            <bit-input auto-grow label="说明" v-model="currentItem.shm"></bit-input>
+          </v-form>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red lighten-4" @click="()=>{dialog = false,currentItem = {},type='' }" rounded>取消</v-btn>
+          <v-btn v-if="type=='edit'" color="blue lighten-4" rounded @click="saveEdit">
+            保存
+          </v-btn>
+          <v-btn v-if="type=='add'" color="blue lighten-4" rounded @click="saveAdd">
+            保存
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
 <script>
+import { formRules } from '@/common/validate-rules.js';
 export default {
   name: 'list',
   data() {
     return {
+      formRules: formRules,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
       headers: [],
@@ -36,6 +75,9 @@ export default {
       gj: '',
       sheng: '',
       shi: '',
+      dialog: false,
+      currentItem: {},
+      type: '',
     };
   },
   async mounted() {
@@ -60,6 +102,7 @@ export default {
         { text: '房屋性质', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'fwxz' },
         { text: '房屋用途', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'fwyt' },
         { text: '说明', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'shm' },
+        { text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
       ]
     },
     async getList() {
@@ -74,6 +117,65 @@ export default {
         this.listData = res
         await this.$loading.hide();
       })
+    },
+    add() {
+      this.type = 'add'
+      this.currentItem = {}
+      this.dialog = true
+    },
+    saveAdd() {
+      if (!this.$refs.form.validate()) {
+        return
+      }
+      this.$http.post("/sfzjdy/saveSfzjdy", {
+        ...this.currentItem,
+      }).then(async res => {
+        this.$message.success("保存成功")
+        this.dialog = false
+        this.currentItem = {}
+        this.getList()
+      })
+    },
+    edit(item) {
+      this.type = 'edit'
+      this.currentItem = {
+        ...item
+      }
+      this.dialog = true
+    },
+    saveEdit() {
+      if (!this.$refs.form.validate()) {
+        return
+      }
+      this.$http.post("/sfzjdy/updateSfzjdy", {
+        ...this.currentItem
+      }).then(async res => {
+        this.$message.success("修改成功")
+        this.dialog = false
+        this.currentItem = {}
+        this.getList()
+      })
+    },
+    del(item) {
+      this.$confirm("删除后无法恢复，是否确认删除？", [
+        {
+          text: "取消",
+          onPress: () => {
+
+          },
+        },
+        {
+          text: "确认",
+          onPress: () => {
+            this.$http.post("/sfzjdy/deleteSfzjdy", {
+              sfzjxh: item.sfzjxh,
+            }).then(async res => {
+              this.$message.success("删除成功")
+              this.getList()
+            })
+          },
+        }
+      ])
     },
   }
 };

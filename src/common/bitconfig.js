@@ -1,7 +1,6 @@
 //页面配置 
 import Vue from 'vue';
 
-const versionType = window.baseConfig.versionType;
 
 //================//
 //===== 常量配置 =====//
@@ -48,6 +47,7 @@ const GH_LIST_NO = [];
 //================//
 //当前versionType是否在配置List中
 const containVersionTypeFn = (list,nolist)=>{
+	let versionType = window.baseConfig.versionType;
 	let versionTypeStr = versionType.replace('测试','').replace('市','').replace('县','');
 	if(list.indexOf(versionTypeStr)!=-1||(list.indexOf('全部')!=-1&&nolist.indexOf(versionTypeStr)==-1)){
 		return true;
@@ -63,6 +63,7 @@ const containVersionTypeFn = (list,nolist)=>{
 //================//
 //住房套次
 const showZFTC = (hddy)=>{
+	let versionType = window.baseConfig.versionType;
 	if((hddy.hdczqllb=='所有权'||hddy.hdczqllb=='抵押权')&&hddy.hdbgdnr.indexOf('转移')!=-1){	
 		if(containVersionTypeFn(ZFTC_LIST,ZFTC_LIST_NO)){
 			return true;
@@ -75,6 +76,7 @@ const showZFTC = (hddy)=>{
 }
 //所在层
 const showSZC = ()=>{
+	let versionType = window.baseConfig.versionType;
 	if(containVersionTypeFn(SZC_LIST,SZC_LIST_NO)){
 		return true;
 	}else{
@@ -83,6 +85,7 @@ const showSZC = ()=>{
 }
 //户籍
 const showHJ = ()=>{
+	let versionType = window.baseConfig.versionType;
 	if(containVersionTypeFn(HJ_LIST,HJ_LIST_NO)){
 		return true;
 	}else{
@@ -91,6 +94,7 @@ const showHJ = ()=>{
 }
 //EMS
 const showEMS = (hddy,confirmData)=>{
+	let versionType = window.baseConfig.versionType;
 	if(confirmData&&confirmData.jdQlrLen>0){
 		if((hddy.sjywmc.indexOf('注销')!=-1)||(versionType.indexOf('盐城')!=-1&&(hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.hdczqllb==='限制权'))){
 			return false;
@@ -110,6 +114,7 @@ const showEMS = (hddy,confirmData)=>{
 }
 //交易者性质
 const showJYZXZ = ()=>{
+	let versionType = window.baseConfig.versionType;
 	if(containVersionTypeFn(JYZXZ_LIST,JYZXZ_LIST_NO)){
 		return true;
 	}else{
@@ -118,6 +123,7 @@ const showJYZXZ = ()=>{
 }
 //禁止抵押财产转让
 const showJZDYCCZR = ()=>{
+	let versionType = window.baseConfig.versionType;
 	if(containVersionTypeFn(JZDYCCZR_LIST,JZDYCCZR_LIST_NO)){
 		return true;
 	}else{
@@ -126,6 +132,7 @@ const showJZDYCCZR = ()=>{
 }
 //显示万元 20220915 统一成元
 const showWY = ()=>{
+	let versionType = window.baseConfig.versionType;
 	return false;
 	// if(containVersionTypeFn(WY_LIST,WY_LIST_NO)){
 	// 	return true;
@@ -135,6 +142,7 @@ const showWY = ()=>{
 }
 //ES配置
 const showES = ()=>{
+	let versionType = window.baseConfig.versionType;
 	if(containVersionTypeFn(ES_LIST,ES_LIST_NO)){
 		return true;
 	}else{
@@ -143,6 +151,7 @@ const showES = ()=>{
 }
 //显示微信
 const showWX = ()=>{
+	let versionType = window.baseConfig.versionType;
 	if(containVersionTypeFn(WX_LIST,WX_LIST_NO)){
 		return true;
 	}else{
@@ -151,6 +160,7 @@ const showWX = ()=>{
 }
 //资金监管
 const showZJJG = (hddy)=>{
+	let versionType = window.baseConfig.versionType;
 	if(versionType.indexOf('延安')!=-1){
 		return false;
 	}else{
@@ -167,6 +177,7 @@ const showZJJG = (hddy)=>{
 }
 //存量房多选模式
 const showCLFMULTIPLE = ()=>{
+	let versionType = window.baseConfig.versionType;
 	if(containVersionTypeFn(CLFMULTIPLE_LIST,CLFMULTIPLE_LIST_NO)){
 		return true;
 	}else{
@@ -175,6 +186,7 @@ const showCLFMULTIPLE = ()=>{
 }
 //水电气过户
 const showGH = (hddy)=>{
+	let versionType = window.baseConfig.versionType;
 	if(versionType.indexOf('济源')!=-1){
 		return false;
 	}else if((hddy.llywmc.indexOf('存量房')!=-1||(hddy.llywmc.indexOf('现房')!=-1&&versionType.indexOf('铜陵')!=-1))&&hddy.hdczqllb.indexOf('所有权')!=-1&&hddy.hdbgdnr.indexOf('转移')!=-1){

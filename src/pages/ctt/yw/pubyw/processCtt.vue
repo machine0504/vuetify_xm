@@ -254,6 +254,15 @@
 							})
 						}
 					}
+					//府谷环境交易进度不需要显示受理单
+					if(window.baseConfig.versionType.indexOf('府谷') !=-1){
+						let fileFilterArr = ['受理单']
+						this.processHtData.forEach(item=>{
+							item.wj = item.wj.filter(wjmc=>{
+								return  fileFilterArr.indexOf(wjmc.mc)<0
+							})
+						})
+					}
 					console.log(this.processHtData)
 				});
 			},

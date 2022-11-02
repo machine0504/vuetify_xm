@@ -39,7 +39,7 @@
               </v-btn>
             </div>
           </v-col>
-          <v-form ref="form_family_members" lazy-validation style="width:100%;">
+          <v-form ref="tab_yd_gr_1" style="width:100%;">
             <template v-for="(gr,index) in jd_gr">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_gr'+index">
                 <bit-title :title="`查询人`+(+index+1)">
@@ -126,6 +126,7 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import btn from '@/components/modules/btn';
+import { http_no_response } from '@/common/http.js';
 export default {
   name: '',
   components: {
@@ -270,6 +271,18 @@ export default {
             },
           ]
         }
+      } else if (this.disabled) {
+        this.btnType = {
+          btns: [
+            {
+              str: `查看房屋权属证明`,
+              color: '#FF9652',
+              fn: async () => {
+                this.printHt()
+              }
+            },
+          ]
+        }
       }
     },
     //添加
@@ -295,17 +308,9 @@ export default {
       this.jd_gr.splice(this.jd_gr.findIndex(val => val.sfyx == '0'), 1);
       await this.$loading.hide();
     },
-    //根据ywbh获取合同
-    async getHtFn(ywbh) {
-      await this.$api.queryhtpage({ ywbh: ywbh }).then(async res => {
-        console.log("调用输出");
-      }).catch(async err => {
-        await this.$loading.hide();
-      });
-    },
     shenhe() {
       let isUploaded = true
-      if (!this.$refs.form_family_members.validate()) {
+      if (!this.formValidateFn()) {
         this.$message.warning('请完善查询人信息!')
         return
       }
@@ -330,6 +335,7 @@ export default {
         onPress: () => {
           this.$loading.show();
           this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+			this.ywPdfPushTrigger();
             this.$message.success('提交成功')
             this.$loading.hide()
             this.$router.push('/list_history')
@@ -338,6 +344,28 @@ export default {
       }
       ]);
     },
+	//202211.01增加房屋权属证明预览
+	async printHt(){
+		let url = '';
+		await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: `${this.ywbh}` }).then(async res => {
+			let processHtData = res;
+			if(processHtData.length>0){
+				for(let i = 0; processHtData.length > i; i++) {
+					for (let j = 0; processHtData[i].wj.length > j; j++) {
+						if(processHtData[i].wj[j].mc=='房屋权属查询证明'){
+							url=processHtData[i].wj[j].lj;
+						}
+					}
+				}
+			}
+		});
+		this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+	},
+	//生成房屋权属证明
+	ywPdfPushTrigger() {
+	    let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1640&ywbh=${this.ywbh}&isup=1&wjxh=80&mustupload=true`
+	    http_no_response.post(pdfUrl)
+	},
     //获取资料上传列表
     async getZjlbFn() {
       this.zjlbData = [];
@@ -389,7 +417,7 @@ export default {
     },
     async submit() {
       let isUploaded = true
-      if (!this.$refs.form_family_members.validate()) {
+      if (!this.formValidateFn()) {
         this.$message.warning('请完善查询人信息!')
         return
       }
@@ -466,6 +494,37 @@ export default {
         this.$router.push('/list_history')
       })
     },
+    	//表单验证
+		formValidateFn(validate){
+			if(validate == void 0){validate = false}
+			if(validate){
+				return validate;
+			}else{
+				let returnValidate = true;
+				let falseTab = null;
+				if(this.tabArr.length>0){
+					this.tabArr.forEach(val=>{
+						if(this.$refs[val]&&this.$refs[val].validate){
+							if(!this.$refs[val].validate()){
+								falseTab = falseTab?falseTab:val;
+								returnValidate = false;
+							}
+						}
+						if(this.$refs[val]&&this.$refs[val][0]&&this.$refs[val][0].validate){
+							if(!this.$refs[val][0].validate()){
+								falseTab = falseTab?falseTab:val;
+								returnValidate = false;
+							}
+						}
+					})
+				}
+				if(falseTab&&!returnValidate&&!validate){
+					this.tab = falseTab;
+				}
+				console.log('表单验证：',returnValidate)
+				return returnValidate;
+			}
+		},
     /*eslint-disable*/
     //关闭窗口
     closeYW() {
