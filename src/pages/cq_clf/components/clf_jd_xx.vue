@@ -134,6 +134,7 @@
                                                         :items="gyqk"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
+														:rules="formRules.gyfeRules"
 														@input="selectchange"
                                                         noDefault
                                                         >
