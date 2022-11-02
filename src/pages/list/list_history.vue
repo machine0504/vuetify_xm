@@ -298,11 +298,14 @@ export default {
     },
     //取消
     async cancelFn(item) {
-      //北海存量房买卖删除业务添加校验 
-      // if(this.versionType.indexOf('重庆')>=0){
-      //   let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
-      //   return false
-      // }
+      //北海存量房买卖删除业务添加校验  如果有买方同意则不允许删除业务 需要走存量房买卖业务注销 2022/11/02
+      if((item.sjywmc=='存量房买卖抵(买卖)'||item.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0){
+        let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
+        if(sfty&&!sfty.isPass){
+          this.$message.error(`买方已签字确认,无法直接删除买卖业务,请办理买卖注销业务!`)
+          return false
+        }
+      }
       await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
         { text: '暂不取消' },
         {
