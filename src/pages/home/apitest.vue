@@ -434,8 +434,7 @@ export default {
       }
     },
     test1() {
-      window.bitPlugins
-        .bitKyc({
+      window.bitPlugins.bitKyc({
           grqch: this.grqch, //姓名
           zjhm: this.Idcard, //身份证号
           options: this.options,

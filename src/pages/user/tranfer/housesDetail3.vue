@@ -305,6 +305,7 @@ export default {
 			ywdy: null,
       fbm:'',
       hdjdydm:'',
+      bdcqzh:'',
       zl:'',
       fcfht:[],
       zdt:[],
@@ -312,7 +313,8 @@ export default {
       base64PDF:'',
       pdfshow:false,
       grInfo:JSON.parse(localStorage.getItem('_userinfo')),
-      wstcode:''
+      wstcode:'',
+      wstfvToken:''
     };
   },
   async created () {
@@ -326,6 +328,7 @@ export default {
                 this.houseData = res;
                 this.fbm=res.yd_f.zhlist[0].hlist[0].fbm
                 this.hdjdydm=res.yd_f.zhlist[0].hlist[0].hdjdydm
+                this.bdcqzh=res.yd_ql.syq[0].djywzmzshm
                 this.zl=res.yd_f.zhlist[0].hlist[0].zl
                 this.loadshow=true
                 if(this.versionType.indexOf('宝鸡')!=-1){
@@ -353,7 +356,7 @@ export default {
       })
   },
   mounted(){
-        //异步插入的图片
+    //异步插入的图片
     this.$previewRefresh();
   },
   methods: {
@@ -425,24 +428,65 @@ export default {
     },
     //获取不动产权证
     async getbdcqz(hdjdydm,bdcqzh){
-      try{
-        await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
-          name:this.grInfo.grqch,
-          zjhm:this.grInfo.zjhm,
-          bdcqzh:bdcqzh,
-          bdcdyh:hdjdydm
-        },{errorHandle:false}).then(res=>{
-          if(res.dataList){
-            this.bdcqz=res.dataList
-            if(this.$bit.deviceType == 'PC'){
-              this.base64PDF="data:application/pdf;base64,"+this.bdcqz[0].fileBase64;
-            }
+        if(this.lb.indexOf('测试')==-1){
+          if(this.$bit.deviceType == 'Mobile'){
+            await window.bitPlugins.bitKyc({
+                grqch: this.grInfo.grqch,
+                zjhm: this.grInfo.zjhm
+            }).then(async data=>{
+              if(data.msg == '活体核验成功'){
+                await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
+                  name:this.grInfo.grqch,
+                  zjhm:this.grInfo.zjhm,
+                  bdcqzh:bdcqzh,
+                  bdcdyh:hdjdydm
+                },{errorHandle:false}).then(res=>{
+                  if(res.dataList){
+                    this.bdcqz=res.dataList
+                    if(this.$bit.deviceType == 'PC'){
+                      this.base64PDF="data:application/pdf;base64,"+this.bdcqz[0].fileBase64;
+                    }
+                  }
+                })
+              }else{
+                this.$confirm('活体检验失败!',[{
+                  text:'知道了',
+                  onPress:()=>{
+                    this.$router.replace('/index')
+                  }
+                }])
+              }
+            }).catch(err=>{
+              this.$confirm(err,[{
+                text:'知道了',
+                onPress:()=>{
+                  this.$router.replace('/index')
+                }
+              }])
+            })
+          }else{
+            this.$confirm('请在移动设备上完成人脸识别!',[{
+              text:'知道了',
+              onPress:()=>{
+                this.$router.replace('/index')
+              }
+            }])
           }
-        })
-      }
-      catch(err){
-
-      }
+        }else{
+          await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
+            name:this.grInfo.grqch,
+            zjhm:this.grInfo.zjhm,
+            bdcqzh:bdcqzh,
+            bdcdyh:hdjdydm
+          },{errorHandle:false}).then(res=>{
+            if(res.dataList){
+              this.bdcqz=res.dataList
+              if(this.$bit.deviceType == 'PC'){
+                this.base64PDF="data:application/pdf;base64,"+this.bdcqz[0].fileBase64;
+              }
+            }
+          })
+        }
     },
     //获取不动产权证-铜陵
     async getTLbdcqz(hdjdydm,bdcqzh){
@@ -481,14 +525,28 @@ export default {
 					useMobileTerminal:"false"
 				}).then(res => {
           this.wstcode='data:image/jpeg;base64,'+res.qrCode
+          this.wstfvToken=res.fvtoken
         })
       }catch(err){
 
       }
     },
     //皖事通下载不动产产权证
-    wstDownload(){
-
+    async wstDownload(){
+      await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
+        name:this.grInfo.grqch,
+        zjhm:this.grInfo.zjhm,
+        bdcqzh:this.bdcqzh,
+        bdcdyh:this.hdjdydm,
+        accessToken:this.wstfvToken
+      },{errorHandle:false}).then(res=>{
+        if(res.dataList){
+          this.bdcqz=res.dataList
+          if(this.$bit.deviceType == 'PC'){
+            this.base64PDF="data:application/pdf;base64,"+this.bdcqz[0].fileBase64;
+          }
+        }
+      })
     },
     base64ToArrayBuffer(base64) {
       let binary_string = window.atob(base64);
