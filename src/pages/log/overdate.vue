@@ -74,6 +74,7 @@ export default {
       this.headers = [
         { text: '业务编号', align: 'center', value: 'ywbh' },
         { text: '业务名称', align: 'center', value: 'ywmc' },
+        { text: '接口名称', align: 'center', value: 'jkmc' },
         { text: '坐落', align: 'center', value: 'zl' },
         { text: '数据发出时间', align: 'center', value: 'sjfcsj' },
       ]
