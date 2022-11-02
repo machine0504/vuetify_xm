@@ -60,7 +60,7 @@
 								{{issxd?'查询':'查看'}}
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<v-btn v-if="versionType.indexOf('铜陵')>=0" class="ml-1 l0" color="primary"  @click="gohouse(item)">
+							<v-btn v-if="false" class="ml-1 l0" color="primary"  @click="gohouse(item)">
 								登记查询
 							</v-btn>
 						</template>

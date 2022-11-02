@@ -298,6 +298,11 @@ export default {
     },
     //取消
     async cancelFn(item) {
+      //北海存量房买卖删除业务添加校验 
+      // if(this.versionType.indexOf('重庆')>=0){
+      //   let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
+      //   return false
+      // }
       await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
         { text: '暂不取消' },
         {
