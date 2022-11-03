@@ -134,7 +134,7 @@
                                                         :items="gyqk"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
-														:rules="formRules.gyfeRules"
+														:rules="formRules.NOEmpty"
 														@input="selectchange"
                                                         noDefault
                                                         >
@@ -515,6 +515,7 @@ export default {
 		},
 		//修改
 		canEdit(gr,zd){
+			return true
 			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
 				return false
 			}

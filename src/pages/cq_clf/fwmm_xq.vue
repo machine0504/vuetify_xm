@@ -57,7 +57,10 @@
 						<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
 					</div>
 				</template>
-                <up-load :ywbh="ywbh" :sfzupload='false' :data='modulesData' :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
+                <up-load v-if="versionType.indexOf('重庆')<0||!faceStatus" :ywbh="ywbh" :sfzupload='false' :data='modulesData' :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
+                
+                <title_new v-if="versionType.indexOf('重庆')>=0&&faceStatus" :title="`请确认买卖双方信息无误后再开始电子签名`"></title_new>
+                <people_info v-if="versionType.indexOf('重庆')>=0&&faceStatus" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh='ywbh' :datainfo="modulesData"></people_info>
             </div>
             <!-- //预览合同信息 -->
             <div v-show="status=='5'">
@@ -519,6 +522,9 @@ export default {
                     })
                 }
                 this.fileSort()
+                if(this.faceStatus&&this.versionType.indexOf('重庆')>=0){
+                    this.fileList = []
+                }
             })
         },
         //生产按钮，以及页面样式大小生成
