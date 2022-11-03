@@ -7,10 +7,10 @@
             <div class="content_form">
                 <v-form ref="form" lazy-validation v-model="valid">
                     <v-row>
-                        <v-col cols="12">
+                        <v-col cols="12" style="padding:0">
                             <v-text-field
                                 v-model="username"
-                                placeholder="请输入账号"
+                                placeholder="请输入手机号"
                                 prepend-inner-icon="mdi-account-outline"
                                 filled
                                 rounded
@@ -58,6 +58,9 @@
                     </v-row>
                 </v-form>
             </div>
+            <div class="content_gly">
+                <span class="content_gly_sp" @click="adlogin">AITT登录</span>
+            </div>
             <div class="content_btn">
                 <button class="btn" @click="login">
                     <span style="margin-right:20px">登</span>
@@ -95,6 +98,10 @@ export default {
             if (this.$refs.form.validate()) {
                 this.hzLogin()
             }
+        },
+        //管理员登录
+        adlogin(){
+            this.$router.push('/ad_login')
         },
         async hzLogin(){
             this.$loading.show()
@@ -214,7 +221,7 @@ export default {
     border-radius: 16px;
     box-shadow: 0px 10px 29px 0px rgba(194,215,252,0.2), 0px 2px 4px 0px rgba(0,0,0,0.2);
     position: absolute;
-    top: calc(50vh - 200px);
+    top: calc(50vh - 180px);
     right: 180px;
     box-sizing: border-box;
 }
@@ -241,6 +248,18 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.content_gly{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.content_gly_sp{
+    color: #3274D5;
+    display: block;
+    height: 40px;
+    line-height: 40px;
+    cursor: pointer;
 }
 .content_btn{
     display: flex;
