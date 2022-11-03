@@ -10,6 +10,11 @@ export default [
         name: 'new_login',
         component: () => (window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) == -1&&Vue.prototype.$bit.deviceType == 'PC')?import('../pages/login/tl_login'):(window.baseConfig.versionType.indexOf( '汉中' ) != -1&&Vue.prototype.$bit.deviceType == 'PC')?import('../pages/login/hz_login'):import('../pages/login/new_login'),
     },
+    {
+        path:'/ad_login',
+        name:'ad_login',
+        component: () => import('../pages/login/ad_login'), 
+    },
     //铜陵正式验证码登录
     {
         path: '/tl_yzm_login',

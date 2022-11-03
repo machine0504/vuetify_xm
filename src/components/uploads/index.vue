@@ -875,7 +875,7 @@ export default {
           zjxh: this.wjxh,
           ywbh: this.ywbh,
           zjmc: this.wjmc,
-          imgdata: dataURL,
+          imgdata:dataURL,
           sjly: '现场拍摄',
         })
         .then((res) => {

@@ -79,8 +79,31 @@
                                 ></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
-                                    
                                 </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                     <bit-select 
+                                                        disabled
+                                                        auto-grow 
+                                                        label="共有情况" 
+                                                        v-model="gr.ql_gyqk"
+                                                        :items="gyqk"
+                                                        itemValue="dicvalue" 
+                                                        itemText="dickey"
+														@input="selectchange"
+                                                        noDefault
+                                                        >
+                                                     </bit-select>
+                                                </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.ql_gyqk == '按份共有'">
+                                                    <bit-input
+                                                        disabled
+                                                        auto-grow 
+                                                        label="共有份额"
+                                                        v-model="gr.ql_gyfe"
+                                                        suffix="%"
+                                                        :rules="formRules.gyfeRules">
+                                                     </bit-input>
+                                                </v-col>
                                 <v-col v-if="versionType.indexOf('连云港')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input required disabled auto-grow label="家庭住房套次" v-model="gr.jtzfts"></bit-input>
                                 </v-col>
