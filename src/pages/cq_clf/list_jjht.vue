@@ -23,36 +23,16 @@
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="业务创建时间" v-model="item.cjsj2" disabled></bit-input>
+							<bit-input auto-grow label="经纪机构全称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
+							<bit-input auto-grow label="权证号" v-model="item.tdsyzh" disabled></bit-input>
 						</v-col>
-                         <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="委托开始时间" v-model="item.qlqsrq" disabled></bit-input>
-						</v-col>
-                         <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="委托结束时间" v-model="item.qljsrqshow" disabled></bit-input>
-						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="卖方姓名" v-model="item.grqch" disabled></bit-input>
-						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="卖方联系电话" v-model="item.lxdh" disabled></bit-input>
-						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="委托机构" v-model="item.wtjg" disabled></bit-input>
-						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="当前步骤" v-model="item.hdmc2" disabled></bit-input>
-						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="房源是否发布" v-model="item.fyfb2" disabled></bit-input>
-						</v-col>
-                    </v-row>
+                    </v-row>  
+                       
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
                     <v-btn  @click='detail(item)'   color="primary" >详情</v-btn>
@@ -87,8 +67,8 @@
 	
 		methods: {
             listInfo(){
-                this.$http.post('/v2/business/query/contract/info/list',{pageNum:1,size:10}).then(res=>{
-
+                this.$http.post('/v2/business/query/contract/info/list',{pageNum:0,size:100}).then(res=>{
+                    this.listData = res
                 })
             },
             detail(item){

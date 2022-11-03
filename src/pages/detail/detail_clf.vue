@@ -2255,7 +2255,16 @@ export default {
 					}
 				}
 			}
-			
+
+			//添加存量房买卖加买卖抵押北海按钮过滤 如果存在子账号则不允许分享二维码给转入方 2022/11/02
+			if((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）')&&
+			    this.versionType.indexOf('北海')>=0&&
+				this.modulesData.zjjg&&
+				this.modulesData.zjjg.jgzhmc){
+                this.btnType.btns = this.btnType.btns.filter(item=>{
+					return item.str!='分享二维码给转入方'
+				})
+			}
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{

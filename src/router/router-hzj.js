@@ -366,6 +366,12 @@ export default [
 	
 	},
 	{
+		path: '/clf_jjht',
+		name: 'clf_jjht',
+		component: ( ) => import( '@/pages/cq_clf/clf_jjht.vue' ),
+	
+	},
+	{
 		path: '/list_clf_fyhy',
 		name: 'list_clf_fyhy',
 		component: ( ) => import( '@/pages/cq_clf/list_clf_fyhy.vue' ),

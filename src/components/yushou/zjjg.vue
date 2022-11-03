@@ -156,6 +156,12 @@ export default {
 		await this.getZjjgxxListByDwqchFn(async ()=>{
 			await this.getYsxkdyxxFn(async ()=>{
 				this.show = true;
+				if(this.versionType.indexOf('北海')>=0){
+					console.log('资金监管信息获取值',this.zjjgxxData);
+					if(this.zjjgxxData && this.zjjgxxData.length==0){
+						this.zjjgAddFn();
+					}
+				}
 			});
 		})
 	},

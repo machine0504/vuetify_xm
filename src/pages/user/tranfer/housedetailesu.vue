@@ -309,7 +309,10 @@ export default {
          this.dateFn()
          this.initSearchId()
 		 this.$loading.show()
-		 this.toGetPdf();
+     if(this.versionType.indexOf('盐城')>=0){
+       this.toGetPdf();
+     }
+		 
          this.$loading.hide()
       });
     },
@@ -487,8 +490,9 @@ export default {
 
 <style lang="scss" scoped>
 .content{
-    height:500px;
+    height:100%;
     width:100%;
+    overflow-x: auto;
     .table{
         width:800px;
         margin-left:auto;
