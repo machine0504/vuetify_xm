@@ -27,7 +27,7 @@
           <!-- 操作 -->
           <template v-slot:item.input=" { item }">
             <span style="width: 0 !important;"></span>
-            <bit-input v-model="item.BDCDYDM" clearable :rules="formrules.bdcdydmrules" maxlength="28"></bit-input>
+            <bit-input v-model="item.BDCDYDM" clearable :rules="formRules.length(28)" maxlength="28"></bit-input>
           </template>
           <!-- 未获取到或匹配到数据 -->
           <template v-slot:no-data>
@@ -55,6 +55,7 @@
 </template>
 
 <script>
+import { formRules } from '@/common/validate-rules.js';
 export default {
   name: 'list',
   data() {
@@ -72,9 +73,7 @@ export default {
       },
       headers: [],
       listData: [],
-      formrules: {
-        bdcdydmrules: [(v) => /^\d{28}$/.test(v) || "不动产单元号格式不正确"]
-      },
+      formRules
     };
   },
   watch: {
