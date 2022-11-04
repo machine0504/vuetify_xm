@@ -43,7 +43,7 @@
       </v-card>
     </v-dialog>
     <template v-if="!codeShow&&showCode">
-      <div class="code-div-1" style="cursor: pointer;" title="查看大图" @click="codeShow = true">
+      <div class="code-div-1" style="cursor: pointer;" title="查看二维码" @click="codeShow = true">
         <img v-if="codeObj" :src="codeObj.zjlj" style="width: 50px;height: 50px" />
       </div>
     </template>
