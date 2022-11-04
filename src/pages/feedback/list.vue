@@ -43,25 +43,27 @@
       </v-card>
     </v-dialog>
     <template v-if="!codeShow&&showCode">
-      <div class="code-div-1" style="cursor: pointer;" @click="codeShow = true">
+      <div class="code-div-1" style="cursor: pointer;" title="查看大图" @click="codeShow = true">
         <img v-if="codeObj" :src="codeObj.zjlj" style="width: 50px;height: 50px" />
       </div>
     </template>
     <template v-if="codeShow&&showCode">
       <div class="code-div-2" v-if="codeObj">
-        <span style="padding: 5px 0;cursor:pointer;" v-if="(grInfo.dqdwlb.indexOf('住建') != -1 ||
-              grInfo.dqdwlb.indexOf('资规局') != -1 ||
-              grInfo.dqdwlb.indexOf('行政审批局') != -1 ||
-              grInfo.dqdwlb.indexOf('税务局') != -1 ||
-              grInfo.dqdwlb.indexOf('公积金中心') != -1)" @click="isShow=true">重新上传二维码</span>
-        <span style="padding: 5px 0;" v-else>进群沟通更便捷</span>
-        <span style="position: absolute;top: 0;right: 5px;cursor: pointer;" title="关闭" @click="codeShow = false">
+				<template  v-if="(grInfo.dqdwlb.indexOf('住建') != -1 || grInfo.dqdwlb.indexOf('资规局') != -1 || grInfo.dqdwlb.indexOf('行政审批局') != -1)" >
+					<span style="padding-top: 5px;;cursor:pointer;color: #6595f4;" @click="isShow=true">重新上传二维码</span>
+					<span style="font-size: 12px;line-height: 12px;color: #ff5252;">申请人微信群</span>
+				</template>
+				<template v-else>
+					<span style="padding-top: 5px;">进群沟通更便捷</span>
+					<span style="font-size: 12px;line-height: 12px;color: #ff5252;">请使用微信扫描此二维码</span>
+				</template>
+        <span style="position: absolute;top: 0;right: 5px;cursor: pointer;" title="关闭" @click="closeCodeFn">
           <v-icon size="30" color="error">mdi-close</v-icon>
         </span>
         <img :src="codeObj.zjlj" style="width: 220px;height: 220px;margin-bottom: 5px;" />
       </div>
       <div v-if="!codeObj" class="code-div-2">
-        <span style="padding: 5px 0;">请上传微信群二维码</span>
+        <span style="padding-top: 5px;">请上传申请人微信群二维码</span>
         <img :src="addpng" style="width: 100px;height: 100px;margin-bottom: 55px;cursor:pointer;" @click="isShow=true" />
       </div>
     </template>
@@ -235,7 +237,7 @@ export default {
       }).then((res) => {
         this.codeObj = ''
         if (res.length > 0) {
-          this.codeObj = res[0]
+          this.codeObj = res[0];
           this.codeShow = true;
           this.timer = setTimeout(() => {
             if (this.timer) {
@@ -248,15 +250,19 @@ export default {
         } else {
           if (this.grInfo.dqdwlb.indexOf('住建') == -1 &&
             this.grInfo.dqdwlb.indexOf('资规局') == -1 &&
-            this.grInfo.dqdwlb.indexOf('行政审批局') == -1 &&
-            this.grInfo.dqdwlb.indexOf('税务局') == -1 &&
-            this.grInfo.dqdwlb.indexOf('公积金中心') == -1) {
+            this.grInfo.dqdwlb.indexOf('行政审批局') == -1) {
             this.showCode = false
           }
         }
         this.codeShow = true;
       })
     },
+		closeCodeFn(){
+			if (this.timer) {
+				clearTimeout(this.timer);
+			}
+			this.codeShow = false;
+		},
     deleteCode() {
       this.$http.post("/dzzz/deleteWeiXinEwm", {
         wjxh: this.codeObj.wjxh
@@ -328,7 +334,7 @@ export default {
 .code-div-2 {
   outline: 1px solid #ccc;
   width: 250px;
-  height: 265px;
+  height: 280px;
   position: fixed;
   top: calc(50% - 115px);
   right: 16px;
