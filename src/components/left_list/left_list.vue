@@ -3,9 +3,9 @@
     <div class='user' @click='goUser'>
       <div class='user-img'>
         <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='住建/房管'" src='../../assets/hz/住建.svg'>
-        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='开发企业'" src='../../assets/hz/开发企业.svg'>
-        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='有房家庭'" src='../../assets/hz/有房家庭.svg'>
-        <img v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='银行'" src='../../assets/hz/银行.svg'>
+        <img v-else-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb=='开发企业'" src='../../assets/hz/开发企业.svg'>
+        <img v-else src='../../assets/hz/有房家庭.svg'>
+        
       </div>
       <div class='user-name'>{{grInfo.grqch}}</div>
       <div class='unit-name'  >{{grInfo.dwinfo.dwqch}}</div>
