@@ -58,7 +58,10 @@ export default {
   async mounted() {
     this.$eventBus.$on("change", this.changeFn)
     try{
-     this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
+      if(!this.$bit.storage.getItem('isToken')){
+				return false;
+			}
+      this.DwItems =  await this.$http.get('/v1/user/getSsdwlbByGrxh')
       let hash = {};
       this.DwItems = this.DwItems.reduce((preVal, curVal) => {
         hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
