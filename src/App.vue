@@ -236,10 +236,15 @@
         </v-navigation-drawer>
 
         <v-content v-if="routerShow" style="width: 100%;height:100%;" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
-          <keep-alive>
-            <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
-          </keep-alive>
-          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+          <div class="hz-content">
+            <div class='hz-secondarya'>
+              <keep-alive>
+                <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
+              </keep-alive>
+              <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+            </div>
+          </div>
+         
         </v-content>
       </template>
 
@@ -1438,5 +1443,19 @@ export default {
         margin-left: 15px;
         cursor: pointer;
     }
+}
+.hz-content{
+    background: #328CD1;
+    width: 100%;
+    height: 100%;
+    padding-right: 10px;
+    box-sizing: border-box;
+}
+.hz-secondarya{
+    width: 100%;
+    height: 100%;
+    background: #F0F0F0 ;
+    border-radius: 10px 10px 0 0;
+    box-sizing: border-box;
 }
 </style>

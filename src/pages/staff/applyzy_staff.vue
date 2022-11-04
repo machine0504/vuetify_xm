@@ -618,7 +618,6 @@ export default {
     async getRightHolderConfirmData(callback) {
       if (this.ywbh) {
         await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(async res => {
-          this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
           //工作人员
           this.isStaff = this.$bit.isStaffFn(this.modulesData, this.ywdy.hddy);
           if (this.isStaff == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.modulesData, this.ywdy.hddy) == '是') {
@@ -799,7 +798,9 @@ export default {
 							})
 						}
 					}
-          if (callback) {
+          this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
+          
+					if (callback) {
             callback();
           }
         }).catch(async err => {
