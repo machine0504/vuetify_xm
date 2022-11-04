@@ -10,7 +10,7 @@
                         <v-col cols="12" style="padding:0">
                             <v-text-field
                                 v-model="username"
-                                placeholder="请输入手机号"
+                                placeholder="请输入账号"
                                 prepend-inner-icon="mdi-account-outline"
                                 filled
                                 rounded

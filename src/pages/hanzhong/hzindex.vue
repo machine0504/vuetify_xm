@@ -1,6 +1,5 @@
 <template>
-    <div class='hz-content'>
-        <div class='hz-secondarya'>
+    <div class='hz-content-two'>
             <v-card class='hz-card'>
                 <div class='hz-card-title'>
                     <div class='hz-card-title-sign'></div>
@@ -90,7 +89,7 @@
                 </div>
                 <div class='tubiao'  id='zhutu'></div>
             </v-card>
-        </div>
+        
         
     </div>
 </template>
@@ -148,23 +147,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.hz-content{
-    background: #328CD1;
+.hz-content-two{
     width: 100%;
     height: 100%;
-    padding-right: 10px;
-    
+    padding: 10px;
     box-sizing: border-box;
+
 }
-.hz-secondarya{
-    
-    width: 100%;
-    height: 100%;
-    background: #F0F0F0 ;
-    border-radius: 10px 10px 0 0;
-    box-sizing: border-box;
-    padding: 20px;
-}
+
 .hz-card{
     width:100%;
     padding-top: 10px;
