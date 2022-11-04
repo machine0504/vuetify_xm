@@ -475,10 +475,9 @@ export default {
         })
     },
     test3() {
-      let shareObj = {
-        imageUrl: `bit-service/test`,
-      }
-      window.bitPlugins.bitShare(shareObj)
+       this.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
+      	alert(77777777777777)
+      } )
     },
     async test4() {
       await this.getConfigJson(async () => {

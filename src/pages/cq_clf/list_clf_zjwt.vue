@@ -1,9 +1,11 @@
 <template>
 	<div ref='content' class='yewu-box'>
         <div class="search-area" ref="searchRef">
-             <div class='search'  ref='search'>
+             <div class='search-div'  ref='search'>
                 <div class="r">
-                    <bit-input v-model='query'  class="search-input"  auto-grow  ></bit-input>
+                <bit-input class="search-input"  required v-model="searchData.grqch" auto-grow label="卖方姓名" placeholder="请输入全称"></bit-input>
+				<bit-input class="search-input"  required v-model="searchData.zjhm" auto-grow label="卖方证件号码" placeholder="请输入证件号码"></bit-input>
+                <bit-input v-model='query'  class="search-input"  auto-grow  ></bit-input>
                     <v-btn @click="searchFn" class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
@@ -111,7 +113,8 @@ import { peopleInfo,addzjr } from './commonFn.js';
             lsShow:false,
             showLIstMore:false,
             showstr:'',
-            query:''
+            query:'',
+            searchData:{},
             }
 		},
 		async created() {
@@ -177,6 +180,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     currPageNo : 1,
                     pageSize : 20,
                 }
+                this.searchData = {}
                 this.searchFn()
             },
             //搜索时点击的方法
@@ -198,7 +202,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-					this.$http.post('/bms/search/pageQueryCQWeituoList',{...this.pageInfo}).then(res=>{
+					this.$http.post('/bms/search/pageQueryCQWeituoList',{...this.pageInfo,...this.searchData}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
@@ -217,7 +221,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,query:this.query}).then(res=>{
+                this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,query:this.query,...this.searchData}).then(res=>{
                     this.listData = res.rows
                     
                 })
@@ -509,19 +513,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
     flex-wrap: nowrap;
     flex-direction: column;
      box-shadow: 0 1px 10px 0px rgb(0 0 0 / 12%), 0 4px 5px 0 rgb(0 0 0 / 14%), 0 1px 10px 0 rgb(0 0 0 / 12%);
-    .r {
-        width: 80%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: nowrap;
-        padding: 0 8px;
-        margin-bottom: 10px;
-        .search-input {
-            flex: 2;
-            margin-right: 20px;
-        }
-    }
+  
 }
 .button-area{
     height: 60px;
@@ -543,5 +535,35 @@ import { peopleInfo,addzjr } from './commonFn.js';
 	border-color: #f54743 !important;
 	color:#fff;
 	border-radius: 3px;
+}
+@media screen and (min-width: 960px) {
+  .search-div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    .r {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      padding: 0 8px;
+      margin-bottom: 10px;
+      .search-input {
+        flex: 2;
+        margin-right: 20px;
+      }
+    }
+  }
+}
+@media screen and (max-width: 959px) {
+  .search-div {
+    .r {
+      text-align: right;
+    }
+  }
 }
 </style>
