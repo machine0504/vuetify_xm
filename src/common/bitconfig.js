@@ -161,7 +161,7 @@ const showWX = ()=>{
 //资金监管
 const showZJJG = (hddy)=>{
 	let versionType = window.baseConfig.versionType;
-	if(versionType.indexOf('延安')!=-1){
+	if(versionType.indexOf('延安')!=-1&&versionType.indexOf('铜陵')!=-1){
 		return false;
 	}else{
 		if(containVersionTypeFn(ZJJG_LIST,ZJJG_LIST_NO)){
