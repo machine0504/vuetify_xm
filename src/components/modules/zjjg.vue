@@ -146,7 +146,7 @@
 											@change="ydChange"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -170,7 +170,7 @@
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
-									<!-- <v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -182,7 +182,7 @@
 											@click:append="ydBank"
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
-									</v-col> -->
+									</v-col>
 
 								</template>
 								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry||showInfo">
@@ -200,7 +200,7 @@
 											@change="jdChange"
 										></bit-select>
 									</v-col>
-									<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col  v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
@@ -225,7 +225,7 @@
 											:rules="required?formRules.NOEmpty:[]"
 										></bit-input>
 									</v-col>
-									<!-- <v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('buy')" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('buy')" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
@@ -238,7 +238,7 @@
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										>
 										</bit-input>
-									</v-col> -->
+									</v-col>
 								</template>	
 							</v-row>
 						</v-card-text>

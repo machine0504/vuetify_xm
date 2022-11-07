@@ -84,14 +84,14 @@
                     <v-btn @click="fbshenqing(item)"  v-if='zt==0' :disabled="item.hdmc=='申请'"   color="primary" >房源发布</v-btn>
                     
                     <v-btn @click='detail2(item)' v-if='zt==1'   color="primary" >详情</v-btn>
-                    <v-btn @click="fbbiangeng(item)" v-if='zt==1&&ywxh!=80042'      color="primary" >房源发布变更</v-btn>
-                    <v-btn @click="zhuxiao(item)"  v-if='zt==1&&ywxh!=80110'  color="primary" >房源发布解除</v-btn>
+                    <v-btn @click="fbbiangeng(item)" v-if='zt==1&&ywxh!=80044'      color="primary" >房源发布变更</v-btn>
+                    <v-btn @click="zhuxiao(item)"  v-if='zt==1&&ywxh!=80130'  color="primary" >房源发布解除</v-btn>
                     
 				</v-card-actions>
             </v-card>
         </div>
         <!-- //底部切换栏 -->
-	    <v-bottom-navigation v-if='ywxh!=80042&&ywxh!=80110'  v-model="zt" @change="searchDataFn()" fixed color="blue lighten-1">
+	    <v-bottom-navigation v-if='ywxh!=80044&&ywxh!=80130'  v-model="zt" @change="searchDataFn()" fixed color="blue lighten-1">
             <v-btn>
                 <span>进行中</span>
                 <v-icon>mdi-clipboard-arrow-right</v-icon>
