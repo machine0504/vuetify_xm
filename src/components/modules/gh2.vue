@@ -415,6 +415,11 @@ export default {
     changeFn(ldgh) {
       if (ldgh.accountNo == '' || ldgh.accountNo == null || ldgh.accountNo == undefined) {
         ldgh.sfyx = '0';
+        this.data.ldgh.forEach((val, i) => {
+          if (val.type && val.type == ldgh.type) {
+            this.data.ldgh[i] = JSON.parse(JSON.stringify(ldgh))
+          }
+        })
       }
     },
     blurFn(ldgh) {
@@ -476,11 +481,14 @@ export default {
       })
     },
     checkboxChange(ldgh) {
+      if (ldgh.sfyx != 1) {
+        return
+      }
       this.$http.post(`/adiAllPost/yth-sdq-mfxx`, { ywbh: this.ywbh }).then(res => {
         this.currentItem = ldgh
         this.currentItem.hzList = res.arrayList
+        this.dialog1 = true
       })
-      this.dialog1 = true
     },
     cancelCompany() {
       this.dialogCompany = false
