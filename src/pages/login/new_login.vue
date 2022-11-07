@@ -107,6 +107,7 @@
                     <img src="../../assets/cq/new_login/facelogin.svg" alt="" @click="facelogin" style="margin-left:20px;" v-if="cordova">
                     <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing&&$bit.deviceType == 'PC'">
                     <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toYananThirdLogin" style="margin-left:20px;" v-if="isYanan">
+                    <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toBaojiThirdLogin" style="margin-left:20px;" v-if="isBaoJi">
                 </div>
                 <template v-if="dqCity">
                     <div class="city_wrap">
@@ -354,6 +355,10 @@ export default {
         //延安第三方登录
         toYananThirdLogin(){
             this.$router.push('/third-login-yanan-mobile');
+        },
+        //宝鸡第三方登录
+        toBaojiThirdLogin(){
+            this.$router.push('/third-login-bj-pc');
         },
         //忘记密码
         forgetPassworld() {

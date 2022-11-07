@@ -52,9 +52,9 @@ export default {
           this.items = res
           this.items.forEach((value) => {
             value.id = value.ywdyxh
-            value.name = value.hdmc
+            value.name = value.hdzsmc
             delete value.ywdyxh
-            delete value.hdmc
+            delete value.hdzsmc
             value.children.forEach((val) => {
               val.id = val.ywdyxh
               val.name = val.hdmc
@@ -79,15 +79,15 @@ export default {
       //获取用户所有菜单
       await this.$http
         .post('/qx/management/menus/tree', {
-          xtmc: this.$xtmc,
+          xtmc: '',
         })
         .then((res) => {
           this.items = res
           this.items.forEach((value) => {
             value.id = value.ywdyxh
-            value.name = value.hdmc
+            value.name = value.hdzsmc
             delete value.ywdyxh
-            delete value.hdmc
+            delete value.hdzsmc
             value.children.forEach((val) => {
               val.id = val.ywdyxh
               val.name = val.hdmc
@@ -99,7 +99,7 @@ export default {
       //获取当前用户权限
       await this.$http
         .post('/qx/getGrantMenuIDsByGrxh', {
-          xtmc: this.$xtmc,
+          xtmc: '',
           grxh: this.$route.query.grxh,
         })
         .then((res) => {
@@ -143,7 +143,7 @@ export default {
           .post('/qx/grant2user', {
             targetUserIds: [this.$route.query.grxh],
             authList: this.newarr,
-            xtmc: this.$xtmc,
+            xtmc: '',
           })
           .then((res) => {
             this.$message.success('授权成功')
