@@ -455,7 +455,7 @@ export default {
                 this.dialogMes = true
                 this.MesData = res
                 this.MesData.isYXDS = false
-                ldgh.ye = res.fy.LZHYE
+                ldgh.ye = res.LZHYE
                 ldgh.showYe = true
                 this.$forceUpdate()
               } else {
