@@ -88,7 +88,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     }
                                     //lch 添加重庆配置 房源发布 合同注销  中介发起的网签业务
                                 }else if(m.sjywmc.indexOf('合同注销')!=-1){
-                                    Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:80290})
+                                    Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:16316})
                                 }else if(m.sjywmc.indexOf('存量房转移（买卖）')!=-1&&window.baseConfig.versionType.indexOf('重庆')>=0){
                                     Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:15991})
                                 }else if(m.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1&&window.baseConfig.versionType.indexOf('重庆')>=0){
