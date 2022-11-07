@@ -15,7 +15,7 @@ const SZC_LIST_NO = [];
 const HJ_LIST = [];
 const HJ_LIST_NO = [];
 //EMS
-const EMS_LIST = ['体验区','盐城','铜陵','宝鸡'];
+const EMS_LIST = ['体验区','盐城','铜陵','宝鸡','延安'];
 const EMS_LIST_NO = ['连云港'];
 //交易者性质
 const JYZXZ_LIST = ['体验区','北海'];
@@ -98,7 +98,7 @@ const showEMS = (hddy,confirmData)=>{
 	if(confirmData&&confirmData.jdQlrLen>0){
 		if((hddy.sjywmc.indexOf('注销')!=-1)||(versionType.indexOf('盐城')!=-1&&(hddy.sjywmc.indexOf('期房买卖')!=-1||hddy.hdczqllb==='限制权'))){
 			return false;
-		}else if(window.baseConfig.lb.indexOf('测试')!=-1&&(versionType.indexOf('连云港')==-1&&versionType.indexOf('延安')==-1)){
+		}else if(window.baseConfig.lb.indexOf('测试')!=-1&&(versionType.indexOf('连云港')==-1)){
 			return true;
 		}else{
 			if(containVersionTypeFn(EMS_LIST,EMS_LIST_NO)){
@@ -161,7 +161,7 @@ const showWX = ()=>{
 //资金监管
 const showZJJG = (hddy)=>{
 	let versionType = window.baseConfig.versionType;
-	if(versionType.indexOf('延安')!=-1){
+	if(versionType.indexOf('延安')!=-1&&versionType.indexOf('铜陵')!=-1){
 		return false;
 	}else{
 		if(containVersionTypeFn(ZJJG_LIST,ZJJG_LIST_NO)){
