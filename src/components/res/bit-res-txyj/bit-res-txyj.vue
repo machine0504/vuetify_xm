@@ -1,7 +1,7 @@
 <template>
 	<div>
 		<template>
-			<v-dialog v-model="dialog.flag" :max-width="width">
+			<v-dialog v-model="dialog.flag" :width="width" max-width="600px">
 				<v-card v-if="dialog.flag">
 					<v-card-title class="headline">
 						填写意见
