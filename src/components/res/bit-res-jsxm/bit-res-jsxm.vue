@@ -17,30 +17,41 @@
 				</template>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="宗地不动产单元号码" maxlength="19" :counter="19" v-model="jsxm.zdbdcdyhm" clearable :disabled="!ifEdit"></bit-input>
+				<bit-input required label="宗地不动产单元号码" maxlength="19" :counter="19" v-model="jsxm.xmbh" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="宗地坐落" v-model="jsxm.zdzl" clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="宗地坐落" v-model="jsxm.xmzl1" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<v-col :class="class_in" cols="12" sm="12" lg="12">
+				<add-ress default :edit="ifEdit" :area="{ sheng: jsxm.sheng, shi: jsxm.shi, qx: jsxm.qx }" @areaChange="areaChangeFn"></add-ress>
+				<!-- <bit-input required label="上报组织" maxlength="19" :counter="19" v-model="jsxm.zdbdcdyhm" clearable :disabled="!ifEdit"></bit-input> -->
+			</v-col>
+			<v-col v-if="this.versionType.indexOf('汉中') !== -1" :class="class_in" cols="12" sm="6" lg="4">
+				<bit-select required noDefault label="所属街道" :disabled="!ifEdit" v-model="jsxm.xzjdb" auto-grow :items="xzjdb" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
+			</v-col>
+			<v-col v-else :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow label="所属街道" v-model="jsxm.xzjdb" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
+				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="项目名称" v-model="jsxm.xmmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
+				<bit-input required label="项目规划名称" v-model="jsxm.xmmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="项目推广名" v-model="jsxm.xmtgm" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required auto-grow label="区县" v-model="jsxm.qx" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
+				 :disabled="!ifEdit"></bit-input>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="项目坐落"  v-model="jsxm.xmzl" :rules="validateRules.NOEmpty" :disabled="!ifEdit" maxlength="100" :counter="100" clearable auto-grow></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="区县" v-model="jsxm.qx" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
-				 :disabled="!ifEdit"></bit-input>
-			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="板块/区位" v-model="jsxm.bk" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
 				 clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 		<!-- 	<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-select required label="方位" v-model="jsxm.fw" :items="$selectList.cx" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 				 :disabled="!ifEdit"></bit-select>
@@ -52,10 +63,10 @@
 				<bit-input required auto-grow label="项目开发周期" v-model="jsxm.xmkfzq" :rules="validateRules.NOEmpty" 
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="四至范围" v-model="jsxm.szfw" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
 				 :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-select required label="建设方式" v-model="jsxm.jsfs" :rules="validateRules.NOEmpty" item-text="text" item-value="value"
 				 :items="jsfsItems" :disabled="!ifEdit"></bit-select> -->
@@ -68,19 +79,19 @@
 			<!-- 	<bit-input required auto-grow label="项目性质" v-model="jsxm.xmxz" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col> -->
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="项目概算" v-model="jsxm.xmgs" :rules="validateRules.moneyRules" maxlength="10" suffix="万元" :counter="10" clearable
 				 :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="项目立项批文编号" v-model="jsxm.xmlxspwh" :rules="validateRules.NOEmpty" 
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col> -->
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="土地出让合同号" v-model="jsxm.tdcrhth" :rules="validateRules.NOEmpty" 
 				 clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			</v-col> -->
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="建设用地批准书号" v-model="jsxm.jsydpzsh" :rules="validateRules.NOEmpty" 
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
@@ -137,7 +148,7 @@
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="拟建类型" v-model="jsxm.njlx" clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="租赁经营单位" v-model="jsxm.zljydw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col> -->
@@ -157,9 +168,12 @@
 				<bit-input label="监理单位" v-model="jsxm.jldw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="总幢数" v-model="jsxm.zzs" :rules="validateRules.intMaxLength(3)" clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="勘察单位" v-model="jsxm.kcdw" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
+				<bit-input required label="总幢数" v-model="jsxm.zzs" :rules="validateRules.intMaxLength(3)" clearable :disabled="!ifEdit"></bit-input>
+			</v-col>
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="土地使用权取得方式" v-model="jsxm.tdsyqqdfs" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -167,7 +181,7 @@
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="土地使用年限" v-model="jsxm.tdsynx" clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-date required label="开工日期" v-model="jsxm.kgrq" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
 			</v-col>
@@ -267,7 +281,10 @@
 <script>
 	import validateRules from '@/common/validate-rules'
 	import { zy_query } from '@/apis/ctt-yw/zy.js'
+	import addRess from '@/components/address/index.vue';
+	import Vue from 'vue'
 	export default {
+		components: { addRess },
 		props: {
 			jsxm: {
 				type: Object,
@@ -303,7 +320,7 @@
 			ywbh:{
 				type: String,
 				default: ""
-			},
+			}
 		},
 		data() {
 			return {
@@ -322,6 +339,8 @@
 					}
 				],
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+				versionType: window.baseConfig.versionType,
+				xzjdb: []
 			}
 		},
 		created() {
@@ -329,6 +348,10 @@
 				if(!this.jsxm.kfqy){
 					this.jsxm.kfqy = this.grInfo.dwinfo.dwqch;
 				}
+			}
+			if(this.versionType.indexOf('汉中') !== -1){
+				this.jsxm.sheng = 610000;
+				this.jsxm.shi = 610700;
 			}
 		},
 		methods: {
@@ -342,6 +365,14 @@
 					dwlb: '开发企业',
 					dwqch: v
 				})
+			},
+			//区域联动
+			areaChangeFn(data) {
+				this.jsxm.sheng = data.sheng;
+				this.jsxm.shi = data.shi;
+				this.jsxm.qx = data.qx;
+				this.xzjdb = Vue.prototype.$selectList[`${this.jsxm.qx}`];
+				
 			},
 		}
 	}

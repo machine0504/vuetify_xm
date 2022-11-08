@@ -276,7 +276,7 @@
     <v-btn class="btnClose" color="#929191" fab x-small dark v-if="pdfshow" @click="mobileClosePDF">
       <v-icon>mdi-close</v-icon>
     </v-btn>
-    <div id="demo"></div>
+    <div id="demo" ref="bdcqz"></div>
   </div>
 </template>
 <script>
@@ -491,32 +491,26 @@ export default {
     //获取不动产权证-铜陵
     async getTLbdcqz(hdjdydm,bdcqzh){
       await window.bitPlugins.myhouse(hdjdydm,bdcqzh).then(async res=>{
-        try{
           await this.$http.post('adiAllPost/dsj-dzzz-bdcqz',{
             name:this.grInfo.grqch,
             zjhm:this.grInfo.zjhm,
             bdcqzh:bdcqzh,
             bdcdyh:hdjdydm,
             accessToken:res.fvtoken
-          },{errorHandle:false}).then(res=>{
-            if(res.dataList){
-              this.bdcqz=res.dataList
+          },{errorHandle:false}).then(res1=>{
+            if(res1.dataList){
+              this.bdcqz=res1.dataList
               if(this.$bit.deviceType == 'PC'){
                 this.base64PDF="data:application/pdf;base64,"+this.bdcqz[0].fileBase64;
               }
             }
           })
-        }
-        catch(err){
-          
-        }
       }).then(err=>{
         this.$message.error(err)
       })
     },
     //获取皖事通二维码
     async getWstCode(hdjdydm,bdcqzh){
-      try{
 				await this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken-bdcqz', {
 					name: this.grInfo.grqch,
 					zjhm: this.grInfo.zjhm,
@@ -527,9 +521,6 @@ export default {
           this.wstcode='data:image/jpeg;base64,'+res.qrCode
           this.wstfvToken=res.fvtoken
         })
-      }catch(err){
-
-      }
     },
     //皖事通下载不动产产权证
     async wstDownload(){
@@ -559,6 +550,7 @@ export default {
     },
     mobilePdfShow(){
       this.pdfshow=true
+      this.$refs.bdcqz.style.display='block'
       let blob=this.base64ToArrayBuffer(this.bdcqz[0].fileBase64)
           this.pdfh5 = new Pdfh5("#demo", {
             data: blob
@@ -566,6 +558,7 @@ export default {
     },
     mobileClosePDF(){
       this.pdfshow=false
+      this.$refs.bdcqz.style.display='none'
       this.$forceUpdate()
     }
   },

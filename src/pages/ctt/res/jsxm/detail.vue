@@ -2,7 +2,7 @@
 	<div class="page-detail pa-3">
 		<!-- 业务基本信息 -->
 		<div v-if="!paramObj.xh">
-			<bit-hd :data="yw_obj"></bit-hd>
+			<bit-hd :data="yw_obj" :ifEdit="!is_success"></bit-hd>
 		</div>
 
 		<!-- 建设项目信息 -->
@@ -231,6 +231,7 @@ export default {
 					const postData = {
 						ywxh: this.ywxh,
 						ywbh: this.yw_obj.ywbh,
+						xzqhdm: this.yw_obj.xzqhdm,
 						jsxm: this.bussinfoItems
 					}
 					zy_add('jsxm',postData).then(resp => {

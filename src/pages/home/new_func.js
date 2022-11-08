@@ -86,8 +86,13 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
                                         Vue.prototype.$bit.router.push(m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh, true);
                                     }
+                                    //lch 添加重庆配置 房源发布 合同注销  中介发起的网签业务
                                 }else if(m.sjywmc.indexOf('合同注销')!=-1){
-                                    Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:80290})
+                                    Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:16316})
+                                }else if(m.sjywmc.indexOf('存量房转移（买卖）')!=-1&&window.baseConfig.versionType.indexOf('重庆')>=0){
+                                    Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:15991})
+                                }else if(m.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1&&window.baseConfig.versionType.indexOf('重庆')>=0){
+                                    Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:17869})
                                 }else if(m.llywmc.indexOf('买卖更内容')!=-1){
                                     Vue.prototype.$bit.router.push('/list_clf_zjwq',{ywxh:80290})
                                 }else if(m.llywmc.indexOf('房源发布注销')!=-1){
@@ -101,38 +106,8 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
                                     }
                                 }else if (m.llywmc.indexOf('房源委托')!=-1){
-                                            let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
-                                            let data =  await Vue.prototype.$bit.modulesDataFn({})
-                                                let zjr = {
-                                                    qllb: '',
-                                                    grlb: '代理人',
-                                                    grqch: grInfo.grqch,
-                                                    zjlb: grInfo.zjlb,
-                                                    zjhm: grInfo.zjhm,
-                                                    lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-                                                    dz: grInfo.dz ? grInfo.dz : '',
-                                                    grxh:grInfo.grxh,
-                                                    js:'代理人',
-                                                    zjrlb:'代理人',
-                                                    sfyd:'将登',
-                                                    dwxx:{
-                                                        dwqch: dw.dwqch,
-                                                        zjlb: dw.zjlb,
-                                                        zjhm: dw.zjhm,
-                                                        dz: dw.dz ? dw.dz : '',
-                                                        dwxh: dw.dwxh,
-                                                        js:dw.dwlb,
-                                                        lxdh: dw.lxdh ? dw.lxdh : '',
-                                                       
-                                                        dwlb:dw.dwlb,
-                                                    }
-                                                }
-                                                data.zjr.push(zjr)
-                                                data.ywxh = 80020
-                                                data.hd.ywxlxh = '80011'
-                                                let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80011,optId:grInfo.grxh})
-                                                await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
-                                                Vue.prototype.$bit.router.push('/fywt_sq?ywbh',{ywbh:ywbh,ywxh:80020})
+                                    Vue.prototype.$bit.router.push('/list_clf_zjwt?')
+                                    // lch 配置结束
                                 }else if (m.llywmc.indexOf('存量房') != -1) {
                                     if (grInfo.dwinfo.dwlb == '经纪企业') {
                                         if(window.baseConfig.versionType.indexOf('重庆') !== -1){

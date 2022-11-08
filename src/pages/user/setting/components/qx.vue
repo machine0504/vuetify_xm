@@ -176,7 +176,7 @@ export default {
       states:[],
       isLoading: false,
       //点击跳过仅针对单位类别进行授权
-      dwlb_qx:false
+      dwlb_qx:false,
     };
   },
   async created() {

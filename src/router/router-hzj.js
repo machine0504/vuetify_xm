@@ -366,9 +366,21 @@ export default [
 	
 	},
 	{
+		path: '/list_zjjg_js',
+		name: 'list_zjjg_js',
+		component: ( ) => import( '@/pages/cq_clf/list_zjjg_js.vue' ),
+	
+	},
+	{
 		path: '/clf_jjht',
 		name: 'clf_jjht',
 		component: ( ) => import( '@/pages/cq_clf/clf_jjht.vue' ),
+	
+	},
+	{
+		path: '/clf_zjjg_lx',
+		name: 'clf_zjjg_lx',
+		component: ( ) => import( '@/pages/cq_clf/clf_zjjg_lx.vue' ),
 	
 	},
 	{
