@@ -10,7 +10,7 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-			<bit-select :noDefault='true' required label="行政区划"  readonly  v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.xzqhItem"
+			<bit-select :noDefault='true' required label="行政区划"  readonly  v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.allxzqhItem"
 			item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -141,12 +141,11 @@
 			</v-col>
 		</v-row>
 	</template>
-	<bit-res-xzqh :ifEdit="ifEdit" @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
+	<bit-res-xzqh :ifEdit="ifEdit" @getXzqh="getXzqhdw" :dialog="dia"></bit-res-xzqh>
 	</div>
 </template>
 <script>
 	import validateRules from '@/common/validate-rules'
-	import { zy_query } from '@/apis/ctt-yw/zy.js'
 	export default {
 		props: {
 			dw: {
@@ -334,8 +333,8 @@
 			            dwqch: v
 			        })
 			},
-			getXzqhM(xzqh) {
-				this.dw.xzqhxh = xzqh.xzqhxh;
+			getXzqhdw(xzqh) {
+				this.dw.xzqhxh = xzqh.lxqx;
 				this.$forceUpdate();
 			},
 			zzquery(){
