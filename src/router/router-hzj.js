@@ -366,7 +366,7 @@ export default [
 	
 	},
 	{
-		path: '/list_zjjg_js',
+		path: '/zjjg_js',
 		name: 'list_zjjg_js',
 		component: ( ) => import( '@/pages/cq_clf/list_zjjg_js.vue' ),
 	
