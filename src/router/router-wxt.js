@@ -986,4 +986,9 @@ export default [
 		name: 'overdate',
 		component: () => import('@/pages/log/overdate')
 	},
+	{
+		path: '/iframe_page',
+		name: 'iframe_page',
+		component: () => import('@/pages/thirdPage/iframe_page')
+	},
 ]
