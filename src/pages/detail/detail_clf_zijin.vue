@@ -1518,14 +1518,14 @@ export default {
                     }}]
                 }
             }else{
-                this.btnType = {
-                    tip: `请确认以上信息,如实无误!`,
-                    btns:[{str: `窗口办理`,color: '#FF9652',backFn:'否',fn: async () =>{
-                        this.$confirm('存在代理人时,需前往线下窗口办理!',[
-                            {text:'确定',onPress:()=>{}},
-                        ])
-                    }} ]
-                }
+                // this.btnType = {
+                //     tip: `请确认以上信息,如实无误!`,
+                //     btns:[{str: `窗口办理`,color: '#FF9652',backFn:'否',fn: async () =>{
+                //         this.$confirm('存在代理人时,需前往线下窗口办理!',[
+                //             {text:'确定',onPress:()=>{}},
+                //         ])
+                //     }} ]
+                // }
             }
             this.$loading.hide()
             this.ifShow = false

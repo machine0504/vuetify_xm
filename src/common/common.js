@@ -3250,7 +3250,10 @@ let throttleMark = 0;
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
 	await fileCheck(ywbh)
-	await zjjgComFn( modulesData, ywxh, ywbh, hddy );
+	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){
+        await zjjgComFn( modulesData, ywxh, ywbh, hddy );
+	}
+	
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 		if ( hddy.sjywmc.indexOf( '现房买卖' ) != -1 || hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) != -1 ) {
 			await DianZiQianZi( ywbh )
@@ -3476,6 +3479,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 										} else {
 											if(!throttleMark){
 												throttleMark = 1;
+												await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 												await Vue.prototype.$api.submitData( {
 													hdxh: ywxh,
 													ywbh: ywbh,
