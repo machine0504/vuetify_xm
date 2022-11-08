@@ -348,6 +348,7 @@ export const ctt_getXzqh = () => {
 				res[i].dicvalue += ''
 			}
 			Vue.prototype.$CT.xzqhItem = res
+			Vue.prototype.$CT.allxzqhItem = res
 		})
 	}
 	

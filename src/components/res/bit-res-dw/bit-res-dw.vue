@@ -334,6 +334,7 @@
 			        })
 			},
 			getXzqhdw(xzqh) {
+				console.log(xzqh)
 				this.dw.xzqhxh = xzqh.lxqx;
 				this.$forceUpdate();
 			},
