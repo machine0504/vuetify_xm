@@ -1435,7 +1435,7 @@ export default {
 }
 //汉中
 .hz-app-header{
-  z-index: 999 !important;
+  z-index: 100 !important;
 }
 .icon-bar{
    @media screen and (min-width: 1264px){
