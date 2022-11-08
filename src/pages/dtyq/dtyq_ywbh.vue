@@ -1310,7 +1310,21 @@ export default {
                     }
                 })
                 this.$http.post('/file/file/relate/adjuncts',{jsxmxh:this.data.jd_f.zhlist[0].jsxmxh,uintName:uintName,ywbh:this.$route.query.ywbh,zxh:[...Zxharr],excludeYwbh:this.$route.query.ywbh}).then(res=>{
-                    this.xiangguanfujian = res.data
+                    this.xiangguanfujian = []
+                    let wjmc = []
+                    res.data.forEach(item=>{
+						if(wjmc.indexOf(item.wjmc)<0){
+                            wjmc.push(item.wjmc)
+							this.xiangguanfujian.push(item)
+						}else{
+							 this.xiangguanfujian.forEach(wj=>{
+								if(wj.wjmc==item.wjmc){
+                                    wj.uploadList = [...item.uploadList,...wj.uploadList]
+								}
+							})
+						}
+						
+					})
                     if (callback) {
                         callback();
                     }
