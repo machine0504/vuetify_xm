@@ -347,13 +347,7 @@ export const ctt_getXzqh = () => {
 			for(let i = 0; i < res.length; i++){
 				res[i].dicvalue += ''
 			}
-			res.forEach(item=>{
-				if(item.dickey=='涪陵区'){
-					console.log(item)
-				}
-			})
 			Vue.prototype.$CT.xzqhItem = res
-			Vue.prototype.$CT.allxzqhItem = res
 		})
 	}
 	
