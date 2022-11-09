@@ -107,9 +107,9 @@ export default {
     };
   },
   async created() {
-		if(this.data.tdcrj.length==0&&this.isStaff == '是'){
-			this.addCrjFn();
-		}
+		// if(this.data.tdcrj.length==0&&this.isStaff == '是'){
+		// 	this.addCrjFn();
+		// }
   },
   watch: {
 		'data.yd_gr':{
