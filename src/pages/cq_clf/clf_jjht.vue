@@ -111,7 +111,7 @@
                     </div>
                     <v-card outlined >
                         <v-card-text class="pa-1 pb-3 pt-1"  >
-                           <div class='font'>丙方提供的中介服务自<span>{{ywdata.tradeInfo.ZJFWKS}}</span>时起,至房屋交付之日止</div>
+                           <div class='font'>丙方提供的中介服务自<span>{{ywdata.tradeInfo.other.ZJFWKS}}</span>时起,至房屋交付之日止</div>
                         </v-card-text>
                     </v-card>
                     <div class="bit-title">
