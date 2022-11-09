@@ -16,7 +16,7 @@
             </div>
         </div>
       
-        <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+        <div ref='scroll'  class='table-div' >
             <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
                 <v-card-text class="py-0">
                     <v-row>
@@ -52,6 +52,12 @@
                 </v-card-text>
             </v-card>
         </div>
+
+        <div class='button-area'>
+            <v-btn   @click='apply'   class="ml-1 l0"  color="primary" >
+                解缴新建
+            </v-btn>
+        </div>
 	</div>
 </template>
 
@@ -74,7 +80,7 @@
 		},
         mounted(){
             let height = this.$refs.content.offsetHeight
-            this.$refs.scroll.style.height = `${height - 120}px`
+            this.$refs.scroll.style.height = `${height - 60}px`
         },
 	
 		methods: {
@@ -82,6 +88,9 @@
                 this.$http.get('/v2/business/query/all').then(res=>{
                     this.listData = res
                 })
+            },
+            apply(){
+                this.$router.push({path:"/clf_zjjg_lx"})
             },
       
         }

@@ -76,6 +76,12 @@
       @click="ReadIDCard"
       >读卡测试</v-btn
     >
+		<v-btn
+		  color="info"
+		  style="margin-right: 16px; margin-bottom: 12px"
+		  @click="test12"
+		  >铜陵跳转测试</v-btn
+		>
   </v-container>
 </template>
 <script>
@@ -563,6 +569,11 @@ export default {
         `ywbh=2022070500041&ywxh=15791&autofill=yd_syq`
       )
     },
+		async test12(){
+			let wstToken = this.$bit.storage.getItem('_wstToken');
+			let url = encodeURIComponent(`https://www.tlsbdc.cn/tlweb/app/tlcx.html?token=${wstToken}`);
+			this.$bit.router.push('/iframe_page',{iframeUrl: url,marginTop:60});
+		}
   },
 }
 </script>

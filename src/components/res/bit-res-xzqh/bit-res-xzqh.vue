@@ -112,9 +112,10 @@
 					this.dialog.text = false
 					zy_query("xzqh", {sh1dm : this.obj.lxs, sh2dm : this.obj.lxshi ,qxdm : this.obj.lxqx}).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
-							this.$emit('getXzqh', resp.rows[0]);
+							this.$emit('getXzqh', this.obj);
 						}
 					})
+					this.$emit('getXzqhdw', this.obj);
 				},
 
 				shengchange(e){

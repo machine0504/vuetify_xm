@@ -231,7 +231,7 @@
           <v-icon class='icon-bar' @click="hzdrawer=!hzdrawer" color='#ffffff' size='22'>mdi-menu</v-icon>
           <hzheader></hzheader>
         </v-system-bar>
-        <v-navigation-drawer v-model="hzdrawer" style='background:#328CD1;overflow:hidden;height:100%;z-index:1000' v-if="$store.state.tabload.tabload.show" app>
+        <v-navigation-drawer v-model="hzdrawer" style='background:#328CD1;overflow:hidden;height:100%;z-index:10' v-if="$store.state.tabload.tabload.show" app>
           <leftlist></leftlist>
         </v-navigation-drawer>
 
@@ -1435,7 +1435,7 @@ export default {
 }
 //汉中
 .hz-app-header{
-  z-index: 999 !important;
+  z-index: 100 !important;
 }
 .icon-bar{
    @media screen and (min-width: 1264px){

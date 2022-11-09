@@ -224,7 +224,7 @@ export default {
 					if(this.$route.query.isdfq){
 						payLoad.qxmc='大丰区'
 					}else{
-						payLoad.qxmc='盐城市'
+						payLoad.qxmc=' '
 					}
 				}
 				await this.$http.post('/myhouse/business/house/list', payLoad,{bitload:false}).then(async res=>{
@@ -282,17 +282,17 @@ export default {
 			console.log(1,this.searchData)
 			console.log(2,this.pageData)
 			let payLoad={ ...this.searchData,...this.pageData,dqdwlb:this.grInfo.dqdwlb}
-			let qx = {}
 			if(this.$route.query.isSuxiaodeng){
 				payLoad.isSuxiaodeng=this.$route.query.isSuxiaodeng
-				if(this.$route.query.isdfq){
+				if(this.$route.query.isdfq&&this.$route.query.isdfq=='true'){
 					payLoad.qxmc='大丰区'
-					qx.xzqhdm = '320904'
+					payLoad.xzqhdm = '320904'
 				}else{
 					payLoad.qxmc='盐城市'
 				}
 			}
-			await this.$http.post('/myhouse/business/house/list',...qx, payLoad,{bitload:false}).then(async res=>{
+			
+			await this.$http.post('/myhouse/business/house/list', payLoad,{bitload:false}).then(async res=>{
 				this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				this.listLoad = false;
 				if(btnFn){

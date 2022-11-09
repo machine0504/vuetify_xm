@@ -175,6 +175,7 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
+											readonly
 											label="出卖人开户银行"  
 											v-model="data.zjjg.ydzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
@@ -230,6 +231,7 @@
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
+											readonly
 											label="买受人开户银行"
 											v-model="data.zjjg.jdzhxx.khyh"
 											:rules="required?formRules.NOEmpty:[]"
@@ -507,6 +509,9 @@ export default {
 				return false
 			}
 			if(!this.canEdit()){
+				if(this.canEditJD()){
+					return true
+				}
 				return false
 			}
 			if(string=='buy'){

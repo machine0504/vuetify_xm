@@ -111,7 +111,7 @@ import { formRules } from '@/common/validate-rules.js';
                         this.$loading.show()
                         this.$http.post('/v2/business/create/submit',{...this.ywdata}).then(res=>{
                             this.$message.success('提交成功')
-                            this.$router.push({path:"/list_zjjg_js"})
+                            this.$router.push({path:"/zjjg_js"})
                         })
                     }else{
                         this.$message.error('必填信息未填写完整，或格式错误')
