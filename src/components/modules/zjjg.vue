@@ -508,10 +508,7 @@ export default {
 			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){
 				return false
 			}
-			if(!this.canEdit()){
-				if(this.canEditJD()){
-					return true
-				}
+			if(!this.canEdit()&&(!this.canEditJD()||string!='buy')){
 				return false
 			}
 			if(string=='buy'){
