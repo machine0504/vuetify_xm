@@ -35,9 +35,9 @@
                                 </div>
                                 <v-row class="pa-0 ma-0"  >
                                     
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch'  auto-grow label="姓名" ></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm'  auto-grow label="身份证号码" ></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh'  auto-grow label="电话号码"></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm' :rules="formRules.NOEmpty" auto-grow label="身份证号码" ></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' :rules="formRules.NOEmpty" auto-grow label="电话号码"></bit-input></v-col>
                                 </v-row>
                             </div>
                         </v-card-text>
@@ -47,9 +47,9 @@
                         </bit-title>
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <v-row class="pa-0 ma-0"  >
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.tradeInfo.legalRepresentativeInfo.grqch'  auto-grow label="姓名" ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.tradeInfo.legalRepresentativeInfo.zjhm'  auto-grow label="身份证号码" ></bit-input></v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.tradeInfo.legalRepresentativeInfo.lxdh'  auto-grow label="电话号码"></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.tradeInfo.legalRepresentativeInfo.grqch' :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.tradeInfo.legalRepresentativeInfo.zjhm' :rules="formRules.NOEmpty"  auto-grow label="身份证号码" ></bit-input></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.tradeInfo.legalRepresentativeInfo.lxdh' :rules="formRules.NOEmpty"  auto-grow label="电话号码"></bit-input></v-col>
                             </v-row>
                         </v-card-text>
                     </v-card>
@@ -110,26 +110,62 @@
                 <v-tab href="#tab_hetong" key="tab_hetong">
                     <span>合同内容</span>
                 </v-tab>
-                <v-tab-item :eager='false' value="tab_hetong" key="tab_hetong">
-                   
+                <v-tab-item :eager='true' value="tab_hetong" key="tab_hetong">
+                        <v-row class="pa-0 ma-0"  >
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <v-select
+                                label="中介服务内容"
+                                v-model="ywdata.tradeInfo.other.ZJFWNR"
+                                :items="fwnr"
+                                item-text="text"
+                                item-value="value"
+                                auto-grow
+                                :rules="formRules.NOEmpty"
+                                multiple
+                                ></v-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-date  :today="false" v-model='ywdata.tradeInfo.other.ZJFWKS' :rules="formRules.NOEmpty" auto-grow label="中介服务开始时间"></bit-date>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-date  :today="false" v-model='ywdata.tradeInfo.other.YJXGGD_YJFKSJ' :rules="formRules.NOEmpty" auto-grow label="佣金付款时间"></bit-date>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_YJFKTJ' :rules="formRules.NOEmpty" auto-grow label="佣金付款条件"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_JFFWFBL' suffix="%" :rules="formRules.NOEmpty" auto-grow label="甲方付费百分比"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_JFFWFJE' suffix="元" :rules="formRules.NOEmpty" auto-grow label="甲方付费金额"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_YFFWFBL' suffix="%" :rules="formRules.NOEmpty" auto-grow label="乙方付费百分比"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_YFFWFJE' suffix="元" :rules="formRules.NOEmpty" auto-grow label="乙方付费金额"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <v-select
+                                label="争议解决方式"
+                                v-model="ywdata.tradeInfo.other.ZYJJFS"
+                                :items="zhengyi"
+                                auto-grow
+                                :rules="formRules.NOEmpty"
+                                ></v-select>
+                            </v-col>
+                        </v-row>
                 </v-tab-item>
   
 				<v-tab href="#tab_FUJIAN" key="tab_FUJIAN">
                     <span>附件信息</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_FUJIAN" key="tab_FUJIAN">
-                     <div class="bit-title">
-                         <bit-title title="附件信息"></bit-title>
-                    </div>
-                    <div class='info-file'>
-                            <div class='img-show' v-for="(item,index) in ywdata.fileInfos" :key="'img'+index">
-                                <img class='show-img-item'    :src="'data:image/jpeg;base64,'+item.base64" />
-                            </div>
-                        </div>
+                    <up-load :ywbh="zjhtywbh"   :uploadAble="true" :zjlbData="fileList"></up-load>
                 </v-tab-item>
             </v-tabs>
             </v-form>
-            
+
             <btn ref="btn" :btnType="btnType"></btn>
         </div>
         
@@ -144,10 +180,11 @@
 <script>
 import btn from '@/components/modules/btn';
 import { formRules } from '@/common/validate-rules.js';
+import upLoad from '@/components/uploads/zjdata';
 export default {
     name:'clf_jjht',
     components:{
-        btn
+        btn,upLoad
     },
     data(){
         return {
@@ -157,25 +194,34 @@ export default {
             jjhtlv:[],
             ywdata:{},
             show:true,
-            fwnr:['提供房屋信息和签约机会',
-                  '实地看房',
-                  '协助查看房屋权属证明文件，促成甲乙双方达成交易意向',
-                  '根据《中华人民共和国民法典》等法律、法规，为甲方、乙方提供与房屋买卖相关的法律法规、政策等信息咨询',
-                  '协助甲方、乙方完成《重庆市房屋买卖合同》网上签约及合同备案',
-                  '协助办理解押、抵押贷款等手续',
-                  '协助办理房屋交易资金监管手续',
-                  '协助办理不动产转移登记手续',
-                  '协助办理房屋交接手续',
-                  '其他（详见中介合同）',
+            fwnr:[{text:'提供房屋信息和签约机会',value:'1'},
+                  {text:'实地看房',value:'2'},
+                  {text:'协助查看房屋权属证明文件，促成甲乙双方达成交易意向',value:'3'},
+                  {text:'根据《中华人民共和国民法典》等法律、法规，为甲方、乙方提供与房屋买卖相关的法律法规、政策等信息咨询',value:'4'},
+                  {text:'协助甲方、乙方完成《重庆市房屋买卖合同》网上签约及合同备案',value:'5'},
+                  {text:'协助办理解押、抵押贷款等手续',value:'6'},
+                  {text:'协助办理房屋交易资金监管手续',value:'7'},
+                  {text:'协助办理不动产转移登记手续',value:'8'},
+                  {text:'协助办理房屋交接手续',value:'9'},
+                  {text:'其他（详见中介合同）',value:'10'},
+                 
+                 
+
             ],
             fywtywbh:"",
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-            btnType:{}
+            btnType:{},
+            fileList:[],
+            zjhtywbh:"",
+            zhengyi:['向仲裁委员会申请仲裁','向房屋所在地人民法院提起诉讼']
         }
     },
     async mounted(){
         this.fywtywbh = this.$route.query.fywtywbh
+        this.zjhtywbh = this.$route.query.zjhtywbh 
         this.intInfo()
+        this.btnTypeFn()
+        this.fujian()
     },
    
     methods:{
@@ -194,10 +240,10 @@ export default {
                     tradeInfo:{
                         unitInfo:{
                             dwlb: "经纪机构",
-                            dwqch:'',
+                            dwqch:this.grInfo.dwinfo.dwqch,
                             lxxxdz:"",
-                            zjhm:"",
-                            yyzz:''
+                            zjhm:this.grInfo.dwinfo.zjhm,
+                            yyzz:this.grInfo.dwinfo.zjhm
                         },
                    
                         brokerInfo:{
@@ -239,8 +285,7 @@ export default {
                 res.zjr.forEach(item => {
                     if(item.grlb=='代理人'){
                         this.ywdata.tradeInfo.unitInfo.dwqch = item.dwqch
-                        this.ywdata.tradeInfo.unitInfo.dwqch = item.dwxx.zjhm
-                        this.ywdata.tradeInfo.unitInfo.yyzz = item.dwxx.zjhm
+                      
 
                         this.ywdata.tradeInfo.brokerInfo.grqch = item.grqch
                         this.ywdata.tradeInfo.brokerInfo.lxdh = item.lxdh
@@ -262,6 +307,14 @@ export default {
                         this.ywdata.tradeInfo.partBs.push(obj)
                     }
                 })
+                this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res=>{
+                     this.ywdata.tradeInfo.contactPerson.grqch = res.fddbr.grqch
+                     this.ywdata.tradeInfo.contactPerson.lxdh = res.fddbr.lxdh
+                     this.ywdata.tradeInfo.contactPerson.zjhm = res.fddbr.zjhm
+                     this.ywdata.tradeInfo.unitInfo.lxxxdz = res.dz
+                     
+                })
+                
                 this.show = false
            })
        },
@@ -297,7 +350,16 @@ export default {
 							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
-                                   
+                                    if(this.ywdata.tradeInfo.other.ZJFWNR.indexOf('其他')>=0){
+                                        this.ywdata.tradeInfo.other.YJXGGDOTHER=false
+                                    }else{
+                                        this.ywdata.tradeInfo.other.YJXGGDOTHER=true
+                                    }
+                                    this.ywdata.tradeInfo.other.ZJFWNR = this.ywdata.tradeInfo.other.ZJFWNR.toString()
+                                   this.$http.post('/v2/business/create/direct',this.ywdata).then(res=>{
+                                    this.$message.success('提交成功')
+                                    this.$router.push({path:"/jjht_lb"})
+                                   })
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')
                                 }
@@ -310,6 +372,11 @@ export default {
         
 			
 		},
+        fujian(){
+            this.$api.getZjList({ ywbh: this.$route.query.zjhtywbh }).then(res=>{
+                this.fileList = res.total
+            })
+        },
     },
 }
 </script>

@@ -8,7 +8,7 @@
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
-                    <v-btn style='margin-left:5px'  color="primary" @click="searchFndata"><v-icon size="18">mdi-refresh</v-icon>
+                    <v-btn style='margin-left:5px'  color="primary" @click="listInfo"><v-icon size="18">mdi-refresh</v-icon>
                         <span style="line-height: 20px;">刷新</span>
 				    </v-btn>
                 </div>    
