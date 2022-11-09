@@ -30,13 +30,6 @@
 
 <script>
 import Pdfh5 from 'pdfh5';
-import img1 from '../../../assets/政策1.jpg'
-import img2 from '../../../assets/政策2.jpg'
-import img3 from '../../../assets/政策3.jpg'
-
-import img4 from '../../../assets/公告1.jpg'
-import img5 from '../../../assets/公告2.jpg'
-import img6 from '../../../assets/公告3.jpg'
 import axios from 'axios';
 export default {
     name:'textcontent',
@@ -49,30 +42,6 @@ export default {
              type:null,
              baseurl:'',
              pdfh5:null,
-             imgarr:[{
-                 img:img1,
-                 cc:'政策1',
-             },
-             {
-                 img:img1,
-                 cc:'政策2',
-             },
-             {
-                 img:img3,
-                 cc:'政策3',
-             },
-             {
-                 img:img4,
-                 cc:'公告1',
-             },
-             {
-                 img:img5,
-                 cc:'公告2',
-             },
-              {
-                 img:img6,
-                 cc:'公告3',
-             },],
              ceshicc:'',
              src:"",
              pdfid:'',
