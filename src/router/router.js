@@ -56,6 +56,11 @@ router.beforeEach(async (to, from, next) => {
 		let code = window.location.href.split('code=')[1].split('&')[0]
 		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-yanan-mobile' + '?code=' + code)
 	}
+	//2022-11-09 宝鸡单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-bj-pc
+	if (((window.location.href.indexOf('client_id=UA1LWC5LUDNPEV') != -1 && window.location.href.indexOf('code') != -1) || (window.location.href.indexOf('sysType') != -1 && window.location.href.indexOf('code') != -1)) && window.location.href.indexOf('/third-login-bj-pc?code=') == -1) {
+		let code = window.location.href.split('code=')[1].split('&')[0]
+		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-bj-pc' + '?code=' + code)
+	}
 	let storageZdVersion = storage.getItem('zdVersion') ? storage.getItem('zdVersion') : '';
 	let storageXzqhVersion = storage.getItem('xzqhVersion') ? storage.getItem('xzqhVersion') : '';
 	// //2022-6-16 渝快办单点登录一体化
