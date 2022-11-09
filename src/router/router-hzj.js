@@ -360,7 +360,7 @@ export default [
 	
 	},
 	{
-		path: '/list_jjht',
+		path: '/jjht_lb',
 		name: 'list_jjht',
 		component: ( ) => import( '@/pages/cq_clf/list_jjht.vue' ),
 	
