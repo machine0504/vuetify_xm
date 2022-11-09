@@ -5,13 +5,15 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
-    <v-tabs v-model="tab" class="bit-tabs" :class="{'vertical':$bit.deviceType=='PC'}" dark center-active :centered="false" :vertical="$bit.deviceType=='PC'?true:false" :grow="$bit.deviceType=='PC'?false:true" :prev-icon="undefined" :next-icon="undefined">
+    <v-tabs v-model="tab" class="bit-tabs1" :class="{'vertical':$bit.deviceType=='PC'}" dark center-active :centered="false" :vertical="$bit.deviceType=='PC'?true:false" :grow="$bit.deviceType=='PC'?false:true" :prev-icon="undefined" :next-icon="undefined">
       <!-- 2020-12-22 最新排序 -->
       <!-- 业务 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'hd'">
             <v-tab :href="`#tab_hd_${index}`" :key="'index_hd' + index" :title="configName.group_hd_name">
+              <img src="../../assets/new_staff/业务选中.svg" v-if="tab==`tab_hd_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/业务.svg" v-if="tab!=`tab_hd_${index}`&&$bit.deviceType == 'PC'">
               <span>{{configName.group_hd_name}}</span>
               <span class="bit-hidden">{{initTabFn(`tab_hd_${index}`)}}</span>
             </v-tab>
@@ -27,6 +29,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'yd_f'">
             <v-tab :href="`#tab_yd_f_${index}`" :key="'index_yd_f' + index" :title="configName.group_yd_f_name">
+              <img src="../../assets/new_staff/不动产选中.svg" v-if="tab==`tab_yd_f_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/不动产.svg" v-if="tab!=`tab_yd_f_${index}`&&$bit.deviceType == 'PC'">
               <span>{{configName.group_yd_f_name}}</span>
               <span class="bit-hidden">{{initTabFn(`tab_yd_f_${index}`)}}</span>
             </v-tab>
@@ -42,6 +46,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'jd_f'">
             <v-tab :href="`#tab_jd_f_${index}`" :key="'index_jd_f' + index" :title="configName.group_jd_f_name">
+              <img src="../../assets/new_staff/不动产选中.svg" v-if="tab==`tab_jd_f_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/不动产.svg" v-if="tab!=`tab_jd_f_${index}`&&$bit.deviceType == 'PC'">
               <span>{{configName.group_jd_f_name}}</span>
               <span class="bit-hidden">{{initTabFn(`tab_jd_f_${index}`)}}</span>
             </v-tab>
@@ -60,12 +66,16 @@
                            sort.module == 'yd_ql'&&(ywdy.hddy.hdczqllb!='抵押权'||(ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'))">
             <template v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'">
               <v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index" :title="'老抵押权'">
+                <img src="../../assets/new_staff/转出方物权选中.svg" v-if="tab==`tab_yd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转出方物权.svg" v-if="tab!=`tab_yd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>老抵押权</span>
                 <span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
               </v-tab>
             </template>
             <template v-else>
               <v-tab :href="`#tab_yd_ql_${index}`" :key="'index_yd_ql' + index" :title="configName.group_yd_ql_name">
+                <img src="../../assets/new_staff/转出方物权选中.svg" v-if="tab==`tab_yd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转出方物权.svg" v-if="tab!=`tab_yd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>{{configName.group_yd_ql_name}}</span>
                 <span class="bit-hidden">{{initTabFn(`tab_yd_ql_${index}`)}}</span>
               </v-tab>
@@ -82,6 +92,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'yd_gr'">
             <v-tab :href="`#tab_yd_gr_${index}`" :key="'index_yd_gr' + index" :title="configName.group_yd_gr_name">
+              <img src="../../assets/new_staff/转出方选中.svg" v-if="tab==`tab_yd_gr_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/转出方.svg" v-if="tab!=`tab_yd_gr_${index}`&&$bit.deviceType == 'PC'">
               <span>{{configName.group_yd_gr_name}}</span>
               <span class="bit-hidden">{{initTabFn(`tab_yd_gr_${index}`)}}</span>
             </v-tab>
@@ -110,6 +122,8 @@
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="sort.module == 'jd_gr'">
             <v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index" :title="configName.group_jd_gr_name">
+              <img src="../../assets/new_staff/存入方选中.svg" v-if="tab==`tab_jd_gr_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/存入方.svg" v-if="tab!=`tab_jd_gr_${index}`&&$bit.deviceType == 'PC'">
               <span>{{configName.group_jd_gr_name}}</span>
               <span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
             </v-tab>
@@ -125,22 +139,28 @@
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-for="(sort, index) in pageConfig.sort">
           <template v-if="!qlhb&&showql&&sort.module == 'jd_ql'">
-            <template v-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '是'">
+            <template v-if="ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '是'">
               <v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="'抵押权'">
+                <img src="../../assets/new_staff/转入方物权选中.svg" v-if="tab==`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转入方物权.svg" v-if="tab!=`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>抵押权</span>
-                <span class="bit-hidden">{{initTabFn(`tab_jd_ql_${index}`)}}</span>
+                <span class="bit-hidden">{{ initTabFn(`tab_jd_ql_${index}`) }}</span>
               </v-tab>
             </template>
-            <template v-else-if="ywdy.hddy.hdczqllb=='抵押权'&&$bit.isSCDYFn(modulesData) == '否'">
+            <template v-else-if="ywdy.hddy.hdczqllb == '抵押权' && $bit.isSCDYFn(modulesData) == '否'">
               <v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="'新抵押权'">
+                <img src="../../assets/new_staff/转入方物权选中.svg" v-if="tab==`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转入方物权.svg" v-if="tab!=`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
                 <span>新抵押权</span>
-                <span class="bit-hidden">{{initTabFn(`tab_jd_ql_${index}`)}}</span>
+                <span class="bit-hidden">{{ initTabFn(`tab_jd_ql_${index}`) }}</span>
               </v-tab>
             </template>
             <template v-else>
               <v-tab :href="`#tab_jd_ql_${index}`" :key="'index_jd_ql' + index" :title="configName.group_jd_ql_name">
-                <span>{{configName.group_jd_ql_name}}</span>
-                <span class="bit-hidden">{{initTabFn(`tab_jd_ql_${index}`)}}</span>
+                <img src="../../assets/new_staff/转入方物权选中.svg" v-if="tab==`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <img src="../../assets/new_staff/转入方物权.svg" v-if="tab!=`tab_jd_ql_${index}`&&$bit.deviceType == 'PC'">
+                <span>{{ configName.group_jd_ql_name }}</span>
+                <span class="bit-hidden">{{ initTabFn(`tab_jd_ql_${index}`) }}</span>
               </v-tab>
             </template>
             <v-tab-item :value="`tab_jd_ql_${index}`" :key="'index_jd_ql' + index">
@@ -155,6 +175,8 @@
         <template v-if="$bitconfig.showGH(ywdy.hddy)">
           <template>
             <v-tab :href="`#tab_gh_0`" :title="'水 电 气 有线电视'">
+              <img src="../../assets/new_staff/水电选中.svg" v-if="tab==`tab_gh_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/水电.svg" v-if="tab!=`tab_gh_0`&&$bit.deviceType == 'PC'">
               <span>水 电 气 有线电视</span>
               <span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
             </v-tab>
@@ -169,7 +191,13 @@
         <template>
           <template v-for="(ht, index) in htwh">
             <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index" :title="ht.mc">
-              <span>{{ht.mc}}</span>
+              <img src="../../assets/new_staff/买卖合同选中.svg" v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
+              <img src="../../assets/new_staff/买卖合同.svg" v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
+              <img src="../../assets/new_staff/询问笔录（转入方）选中.svg" v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
+              <img src="../../assets/new_staff/询问笔录（转入方）.svg" v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
+              <img src="../../assets/new_staff/询问笔录（转出方）选中.svg" v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转出方)'||ht.mc=='询问笔录(抵押权人)')">
+              <img src="../../assets/new_staff/询问笔录（转出方）.svg" v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转出方)'||ht.mc=='询问笔录(抵押权人)')">
+              <span>{{ ht.mc }}</span>
               <span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
             </v-tab>
             <v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -192,6 +220,8 @@
         <template>
           <template v-for="(ht, index) in htyl">
             <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index" :title="ht.mc">
+              <img src="../../assets/new_staff/买卖合同选中.svg" v-if="tab==`tab_htyl_${index}`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/买卖合同.svg" v-if="tab!=`tab_htyl_${index}`&&$bit.deviceType == 'PC'">
               <span>{{ht.mc}}</span>
               <span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
             </v-tab>
@@ -214,6 +244,8 @@
         <template v-if="ywdy.hddy.sjywmc.indexOf('注销') == -1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
           <template>
             <v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
+              <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_crj_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/默认.svg" v-if="tab!=`tab_crj_0`&&$bit.deviceType == 'PC'">
               <span>土地出让金</span>
               <span class="bit-hidden">{{ initTabFn(`tab_crj_0`) }}</span>
             </v-tab>
@@ -223,11 +255,13 @@
           </template>
         </template>
       </template>
-      <!-- 资金监管 莫可衡20220427-002--> 
+      <!-- 资金监管 莫可衡20220427-002-->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-if="$bitconfig.showZJJG(ywdy.hddy)">
           <template>
             <v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
+              <img src="../../assets/new_staff/资金监管选中.svg" v-if="tab==`tab_zjjg_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/资金监管.svg" v-if="tab!=`tab_zjjg_0`&&$bit.deviceType == 'PC'">
               <span>资金监管</span>
               <span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
             </v-tab>
@@ -241,22 +275,18 @@
       <!-- 上传资料 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-if="zjlbData.length>0">
-					<template>
-						<v-tab :href="`#tab_zjlb_0`" :title="'上传资料'" :key="'index_zjlb0'">
-							<span>上传资料</span>
-							<span class="bit-hidden">{{ initTabFn(`tab_zjlb_0`) }}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_zjlb_0`" :key="'index_zjlb0'">
-							<!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
-							<up-load
-								:ref="`tab_zjlb_0`"
-								:ywbh="ywbh"
-								:zjlbData="zjlbData"
-								:data="modulesData"
-								:uploadAble="ywdy.hddy.hdwzh == '首活动'"
-							></up-load>
-						</v-tab-item>
-					</template>
+          <template>
+            <v-tab :href="`#tab_zjlb_0`" :title="'上传资料'" :key="'index_zjlb0'">
+              <img src="../../assets/new_staff/上传资料选中.svg" v-if="tab==`tab_zjlb_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/上传资料.svg" v-if="tab!=`tab_zjlb_0`&&$bit.deviceType == 'PC'">
+              <span>上传资料</span>
+              <span class="bit-hidden">{{ initTabFn(`tab_zjlb_0`) }}</span>
+            </v-tab>
+            <v-tab-item :value="`tab_zjlb_0`" :key="'index_zjlb0'">
+              <!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
+              <up-load :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" :data="modulesData" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+            </v-tab-item>
+          </template>
         </template>
       </template>
 
@@ -265,6 +295,8 @@
         <template v-if="$bitconfig.showEMS(ywdy.hddy,confirmData)&&modulesData.kdxx.length>0">
           <template>
             <v-tab :href="`#tab_ems_0`" :title="'EMS快递'">
+              <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_ems_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/默认.svg" v-if="tab!=`tab_ems_0`&&$bit.deviceType == 'PC'">
               <span>EMS快递</span>
               <span class="bit-hidden">{{initTabFn(`tab_ems_0`)}}</span>
             </v-tab>
@@ -303,7 +335,7 @@ import crj from '@/components/modules/crj.vue';
 
 import { updateExportYb, updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
-import {formRules} from '@/common/validate-rules.js';
+import { formRules } from '@/common/validate-rules.js';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
   components: { hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg, crj },
@@ -338,9 +370,9 @@ export default {
       uploadState: true,
       externalDevices: null,
 
-      showql:true,
+      showql: true,
       //抵押权 是否需要合并到 抵押权人上面
-			qlhb:false,
+      qlhb: false,
     };
   },
   async activated() {
@@ -456,7 +488,7 @@ export default {
         if (this.ywdy.ywxl.length == 0) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
-        if (this.ywdy.hddy.hdczqllb == '限制权'&&this.versionType.indexOf('邢台')==-1) {
+        if (this.ywdy.hddy.hdczqllb == '限制权' && this.versionType.indexOf('邢台') == -1) {
           if (this.grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
             this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '司法限制');
           } else if (this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
@@ -464,12 +496,12 @@ export default {
           }
         }
         //添加延安判断方法
-        if(this.versionType.indexOf('延安')>=0){
-          if(this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.sjywmc.indexOf('存量房')>=0&&this.ywdy.hddy.llywmc.indexOf('存量房抵押')<0){
+        if (this.versionType.indexOf('延安') >= 0) {
+          if (this.ywdy.hddy.hdczqllb == '所有权' && this.ywdy.hddy.sjywmc.indexOf('存量房') >= 0 && this.ywdy.hddy.llywmc.indexOf('存量房抵押') < 0) {
             this.showql = false
           }
         }
-        if(this.versionType.indexOf('延安')>=0&&this.ywdy.hddy.sjywmc=='存量房抵押'){
+        if (this.versionType.indexOf('延安') >= 0 && this.ywdy.hddy.sjywmc == '存量房抵押') {
           this.qlhb = true
         }
         if (callback) {
@@ -508,14 +540,14 @@ export default {
         let data = { ...this.paramData, ywxh: this.ywxh, ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } };
         let url;
         if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-          if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
-          	if(this.ywdy.hddy.hdczqllb=='抵押权'){
-          		url = '/zxyw/business/dyzx/info';
-          	}else{
-          		url = '/zxyw/business/house/info'; 
-          	}
-          }else{
-          	url = '/businesslpb/getHouseDetail'; 
+          if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
+            if (this.ywdy.hddy.hdczqllb == '抵押权') {
+              url = '/zxyw/business/dyzx/info';
+            } else {
+              url = '/zxyw/business/house/info';
+            }
+          } else {
+            url = '/businesslpb/getHouseDetail';
           }
         } else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
           if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
@@ -534,84 +566,84 @@ export default {
             url = '/spxf/business/house/info';
           }
         }
-				await this.$loading.hide();
-				await this.$bit.inputDataPopFn(this.ywdy.hddy).then(async inputData=>{
-					await this.$loading.show();
-					await this.$http.post(url, {...data,...inputData}, { bitload: false }).then(async res => {
-					  let indexModulesData = await this.$bit.modulesDataFn(res);
-					  indexModulesData.ywxh = this.ywxh;
-					  if (this.$route.query.ywxlxh) {
-					    indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
-					    indexModulesData.hd.ywxlxhAbled = false;
-					  } else {
-					    indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-					  }
-					  //期房 不动产单元号为空或部位28位可修改
-					  if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
-					    if (!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm || indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length != 28) {
-					      indexModulesData.hd.hdjdydmAbled = true;
-					    }
-					  }
-					  indexModulesData.sfcjdyyw = val.sfcjdyyw;
-					  //获取联系信息
-					  await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
-					    console.log(2222222)
-					    indexModulesData = resModulesData;
-					    //初始化快递信息
-					    indexModulesData = this.$bit.initKDXXFn(indexModulesData);
-					    //获取房屋信息之后先保存一次,即先生成业务编号
-					    console.log('初次保存的数据:', indexModulesData)
-					    if (index == 0) {
-					      this.modulesData = indexModulesData;
-					    } else {
-					      indexModulesData.glywbh = this.ywbh;
-					    }
-					    if (this.ywdy.hddy.hdczqllb == '限制权' && this.ywdy.hddy.sjywmc.indexOf('注销') == -1) {
-					      console.log('限制权：', this.$bit.returnQLRLenFn(indexModulesData, this.ywdy.hddy).jdLen)
-					      if (this.$bit.returnQLRLenFn(indexModulesData, this.ywdy.hddy).jdLen == 0) {
-					        indexModulesData = this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
-					        indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy);
-					      }
-					    }
-					    console.log('indexModulesData', indexModulesData)
-					    await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
-					      if (index == 0) {
-					        this.ywbh = res1;
-					        //将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
-					        this.$bit.session.setItem(`${this.paramId}`, JSON.stringify({ ...this.paramData, ...{ ywbh: this.ywbh } }))
-					      }
-					      if (index == this.paramData.houseArr.length - 1) {
-					        await this.getDetailDataFn(async () => {
-					          await this.getRightHolderConfirmData(async () => {
-					            //获取合同
-					            await this.getHtFn(async () => {
-					              await this.getZjlbFn(async () => {
-					                //判断房屋是否存在
-					                if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-					                  await this.$loading.hide();
-					                  await this.$confirm('无房屋信息!', [
-					                    {
-					                      text: '知道了',
-					                      onPress: () => {
-					                        this.$bit.router.back();
-					                      }
-					                    }
-					                  ]);
-					                  return false;
-					                }
-					                this.btnTypeFn();
-					              });
-					            });
-					          })
-					        });
-					      }
-					    })
-					  });
-					})
-					  .catch(async err => {
-					    await this.$loading.hide();
-					  });
-				})  
+        await this.$loading.hide();
+        await this.$bit.inputDataPopFn(this.ywdy.hddy).then(async inputData => {
+          await this.$loading.show();
+          await this.$http.post(url, { ...data, ...inputData }, { bitload: false }).then(async res => {
+            let indexModulesData = await this.$bit.modulesDataFn(res);
+            indexModulesData.ywxh = this.ywxh;
+            if (this.$route.query.ywxlxh) {
+              indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
+              indexModulesData.hd.ywxlxhAbled = false;
+            } else {
+              indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+            }
+            //期房 不动产单元号为空或部位28位可修改
+            if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
+              if (!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm || indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length != 28) {
+                indexModulesData.hd.hdjdydmAbled = true;
+              }
+            }
+            indexModulesData.sfcjdyyw = val.sfcjdyyw;
+            //获取联系信息
+            await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+              console.log(2222222)
+              indexModulesData = resModulesData;
+              //初始化快递信息
+              indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+              //获取房屋信息之后先保存一次,即先生成业务编号
+              console.log('初次保存的数据:', indexModulesData)
+              if (index == 0) {
+                this.modulesData = indexModulesData;
+              } else {
+                indexModulesData.glywbh = this.ywbh;
+              }
+              if (this.ywdy.hddy.hdczqllb == '限制权' && this.ywdy.hddy.sjywmc.indexOf('注销') == -1) {
+                console.log('限制权：', this.$bit.returnQLRLenFn(indexModulesData, this.ywdy.hddy).jdLen)
+                if (this.$bit.returnQLRLenFn(indexModulesData, this.ywdy.hddy).jdLen == 0) {
+                  indexModulesData = this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
+                  indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy);
+                }
+              }
+              console.log('indexModulesData', indexModulesData)
+              await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+                if (index == 0) {
+                  this.ywbh = res1;
+                  //将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
+                  this.$bit.session.setItem(`${this.paramId}`, JSON.stringify({ ...this.paramData, ...{ ywbh: this.ywbh } }))
+                }
+                if (index == this.paramData.houseArr.length - 1) {
+                  await this.getDetailDataFn(async () => {
+                    await this.getRightHolderConfirmData(async () => {
+                      //获取合同
+                      await this.getHtFn(async () => {
+                        await this.getZjlbFn(async () => {
+                          //判断房屋是否存在
+                          if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+                            await this.$loading.hide();
+                            await this.$confirm('无房屋信息!', [
+                              {
+                                text: '知道了',
+                                onPress: () => {
+                                  this.$bit.router.back();
+                                }
+                              }
+                            ]);
+                            return false;
+                          }
+                          this.btnTypeFn();
+                        });
+                      });
+                    })
+                  });
+                }
+              })
+            });
+          })
+            .catch(async err => {
+              await this.$loading.hide();
+            });
+        })
       }
     },
     //根据业务编号获取是否同意
@@ -624,68 +656,68 @@ export default {
             if (this.ywdy.hddy.hdczqllb == '限制权' && this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
 
             } else {
-              if(this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen >0){
-              	//延安 抵押权 将登 显示银行法定委托代理
-              	if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'&&this.grInfo.dwinfo.dwlb=='银行'&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
-              		let hasJDFDDLR = false;
-              		let hasJDSTDLR = false;
-              		this.modulesData.jd_gr.forEach(val=>{
-              			if((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1)){
-              				hasJDFDDLR = true;
-              			}
-              			if((val.grlb&&val.grlb.indexOf('委托代理')!=-1)||(val.js&&val.js.indexOf('委托代理')!=-1)){
-              				hasJDSTDLR = true;
-              			}
-              		})
-              		if(this.modulesData.zjr&&this.modulesData.zjr.length>0){
-              			this.modulesData.zjr.forEach(val=>{
-              				if(val.zjrlb=='将登代理人'&&((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1))){
-              					hasJDFDDLR = true;
-              				}
-              				if(val.zjrlb=='将登代理人'&&((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1))){
-              					hasJDSTDLR = true;
-              				}
-              			})
-              		}
-              		if(!hasJDFDDLR){
-              			await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res=>{
-              				if(!res.fddbr){res.fddbr = {}}
-											this.modulesData.zjr.push({
-              					dwlb: res.dwlb,
-              					dwqch: res.dwqch,
-              					dwxh: res.dwxh,
-              					grqch: res.fddbr.grqch,
-              					grxh: res.fddbr.grxh,
-              					zjhm: res.fddbr.zjhm,
-              					zjlb: res.fddbr.zjlb,
-              					zjrlb: '将登代理人',
-              					qllb: '抵押权',
-              					grlb: '抵押权人法定代理',
-              					lxdh:res.fddbr.lxdh,
-              					wxno:'',
-              					sfyx: '1'
-              				})
-              			})
-              		}
-              		if(!hasJDSTDLR){
-              			this.modulesData.zjr.push({
-              				dwlb: this.grInfo.dwinfo.dwlb,
-              				dwqch: this.grInfo.dwinfo.dwqch,
-              				dwxh: this.grInfo.dwinfo.dwxh,
-              				grqch: this.grInfo.grqch,
-              				grxh: this.grInfo.grxh,
-              				zjhm: this.grInfo.zjhm,
-              				zjlb: this.grInfo.zjlb,
-              				zjrlb: '将登代理人',
-              				qllb: '抵押权',
-              				grlb: '抵押权人受托代理',
-              				lxdh:this.grInfo.lxdh,
-              				wxno:'',
-              				sfyx: '1'
-              			})
-              		}
-              	}
-              }else if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
+              if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen > 0) {
+                //延安 抵押权 将登 显示银行法定委托代理
+                if (this.versionType.indexOf('延安') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动' && this.grInfo.dwinfo.dwlb == '银行' && this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') == -1) {
+                  let hasJDFDDLR = false;
+                  let hasJDSTDLR = false;
+                  this.modulesData.jd_gr.forEach(val => {
+                    if ((val.grlb && val.grlb.indexOf('法定代理') != -1) || (val.js && val.js.indexOf('法定代理') != -1)) {
+                      hasJDFDDLR = true;
+                    }
+                    if ((val.grlb && val.grlb.indexOf('委托代理') != -1) || (val.js && val.js.indexOf('委托代理') != -1)) {
+                      hasJDSTDLR = true;
+                    }
+                  })
+                  if (this.modulesData.zjr && this.modulesData.zjr.length > 0) {
+                    this.modulesData.zjr.forEach(val => {
+                      if (val.zjrlb == '将登代理人' && ((val.grlb && val.grlb.indexOf('法定代理') != -1) || (val.js && val.js.indexOf('法定代理') != -1))) {
+                        hasJDFDDLR = true;
+                      }
+                      if (val.zjrlb == '将登代理人' && ((val.grlb && val.grlb.indexOf('受托代理') != -1) || (val.js && val.js.indexOf('受托代理') != -1))) {
+                        hasJDSTDLR = true;
+                      }
+                    })
+                  }
+                  if (!hasJDFDDLR) {
+                    await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
+                      if (!res.fddbr) { res.fddbr = {} }
+                      this.modulesData.zjr.push({
+                        dwlb: res.dwlb,
+                        dwqch: res.dwqch,
+                        dwxh: res.dwxh,
+                        grqch: res.fddbr.grqch,
+                        grxh: res.fddbr.grxh,
+                        zjhm: res.fddbr.zjhm,
+                        zjlb: res.fddbr.zjlb,
+                        zjrlb: '将登代理人',
+                        qllb: '抵押权',
+                        grlb: '抵押权人法定代理',
+                        lxdh: res.fddbr.lxdh,
+                        wxno: '',
+                        sfyx: '1'
+                      })
+                    })
+                  }
+                  if (!hasJDSTDLR) {
+                    this.modulesData.zjr.push({
+                      dwlb: this.grInfo.dwinfo.dwlb,
+                      dwqch: this.grInfo.dwinfo.dwqch,
+                      dwxh: this.grInfo.dwinfo.dwxh,
+                      grqch: this.grInfo.grqch,
+                      grxh: this.grInfo.grxh,
+                      zjhm: this.grInfo.zjhm,
+                      zjlb: this.grInfo.zjlb,
+                      zjrlb: '将登代理人',
+                      qllb: '抵押权',
+                      grlb: '抵押权人受托代理',
+                      lxdh: this.grInfo.lxdh,
+                      wxno: '',
+                      sfyx: '1'
+                    })
+                  }
+                }
+              } else if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
                 this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
               }
               if (this.ywdy.hddy.hdczqllb == '所有权' && this.modulesData.jd_ql.syq.length == 0) {
@@ -700,107 +732,107 @@ export default {
             }
 
             this.modulesData = this.$bit.initKDXXFn(this.modulesData);
-						this.modulesData = this.$bit.initSQZXRFn(this.modulesData,this.ywdy.hddy);
+            this.modulesData = this.$bit.initSQZXRFn(this.modulesData, this.ywdy.hddy);
           }
-					//20220808 延安双预告买卖默认显示代理人
-					if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'&&this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(买卖)')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
-						let hasYDFDDLR = false;
-						let hasYDSTDLR = false;
-						let hasJDFDDLR = false;
-						let hasJDSTDLR = false;
-						this.modulesData.yd_gr.forEach(val=>{
-							if((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1)){
-								hasYDFDDLR = true;
-							}
-							if((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1)){
-								hasYDSTDLR = true;
-							}
-						})
-						this.modulesData.jd_gr.forEach(val=>{
-							if((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1)){
-								hasJDFDDLR = true;
-							}
-							if((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1)){
-								hasJDSTDLR = true;
-							}
-						})
-						if(this.modulesData.zjr&&this.modulesData.zjr.length>0){
-							this.modulesData.zjr.forEach(val=>{
-								if(val.zjrlb=='已登代理人'&&((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1))){
-									hasYDFDDLR = true;
-								}
-								if(val.zjrlb=='已登代理人'&&((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1))){
-									hasYDSTDLR = true;
-								}
-								if(val.zjrlb=='将登代理人'&&((val.grlb&&val.grlb.indexOf('法定代理')!=-1)||(val.js&&val.js.indexOf('法定代理')!=-1))){
-									hasJDFDDLR = true;
-								}
-								if(val.zjrlb=='将登代理人'&&((val.grlb&&val.grlb.indexOf('受托代理')!=-1)||(val.js&&val.js.indexOf('受托代理')!=-1))){
-									hasJDSTDLR = true;
-								}
-							})
-						}
-						console.log(852357888888,hasYDFDDLR,hasYDSTDLR,hasJDFDDLR,hasJDSTDLR)
-						if(!hasYDFDDLR){
-							let dwqch = (this.modulesData.yd_gr.filter(val=>{return val.qllb==='所有权'}))[0].grqch;
-							let zjhm = (this.modulesData.yd_gr.filter(val=>{return val.qllb==='所有权'}))[0].zjhm;
-							await this.$api.getDwInfo({ dwqch: dwqch, zjhm: zjhm }, { errorHandle: false }).then(res=>{
-								if (!res.fddbr) { res.fddbr = {} }
-								this.modulesData.zjr.push({
-									dwlb: res.dwlb,
-									dwqch: res.dwqch,
-									dwxh: res.dwxh,
-									grqch: res.fddbr.grqch,
-									grxh: res.fddbr.grxh,
-									zjhm: res.fddbr.zjhm,
-									zjlb: res.fddbr.zjlb,
-									zjrlb: '已登代理人',
-									qllb: '所有权',
-									grlb: '出让方法定代理',
-									lxdh:res.fddbr.lxdh,
-									wxno:'',
-									sfyx: '1'
-								})
-							})
-						}
-						if(!hasYDSTDLR){
-							this.modulesData.zjr.push({
-								dwlb: '',
-								dwqch: '',
-								dwxh: '',
-								grqch: '',
-								grxh: '',
-								zjhm: '',
-								zjlb: '居民身份证',
-								zjrlb: '已登代理人',
-								qllb: this.ywdy.hddy.hdczqllb,
-								grlb: '出让方受托代理',
-								lxdh:'',
-								wxno:'',
-								sfyx: '1'
-							})
-						}
-						if(!hasJDSTDLR){
-							this.modulesData.zjr.push({
-								dwlb: '',
-								dwqch: '',
-								dwxh: '',
-								grqch: '',
-								grxh: '',
-								zjhm: '',
-								zjlb: '居民身份证',
-								zjrlb: '将登代理人',
-								qllb: this.ywdy.hddy.hdczqllb,
-								grlb: '受让方受托代理',
-								lxdh:'',
-								wxno:'',
-								sfyx: '1'
-							})
-						}
-					}
+          //20220808 延安双预告买卖默认显示代理人
+          if (this.versionType.indexOf('延安') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动' && this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(买卖)') != -1 && this.ywdy.hddy.hdczqllb == '所有权' && this.ywdy.hddy.llywmc.indexOf('注销') == -1) {
+            let hasYDFDDLR = false;
+            let hasYDSTDLR = false;
+            let hasJDFDDLR = false;
+            let hasJDSTDLR = false;
+            this.modulesData.yd_gr.forEach(val => {
+              if ((val.grlb && val.grlb.indexOf('法定代理') != -1) || (val.js && val.js.indexOf('法定代理') != -1)) {
+                hasYDFDDLR = true;
+              }
+              if ((val.grlb && val.grlb.indexOf('受托代理') != -1) || (val.js && val.js.indexOf('受托代理') != -1)) {
+                hasYDSTDLR = true;
+              }
+            })
+            this.modulesData.jd_gr.forEach(val => {
+              if ((val.grlb && val.grlb.indexOf('法定代理') != -1) || (val.js && val.js.indexOf('法定代理') != -1)) {
+                hasJDFDDLR = true;
+              }
+              if ((val.grlb && val.grlb.indexOf('受托代理') != -1) || (val.js && val.js.indexOf('受托代理') != -1)) {
+                hasJDSTDLR = true;
+              }
+            })
+            if (this.modulesData.zjr && this.modulesData.zjr.length > 0) {
+              this.modulesData.zjr.forEach(val => {
+                if (val.zjrlb == '已登代理人' && ((val.grlb && val.grlb.indexOf('法定代理') != -1) || (val.js && val.js.indexOf('法定代理') != -1))) {
+                  hasYDFDDLR = true;
+                }
+                if (val.zjrlb == '已登代理人' && ((val.grlb && val.grlb.indexOf('受托代理') != -1) || (val.js && val.js.indexOf('受托代理') != -1))) {
+                  hasYDSTDLR = true;
+                }
+                if (val.zjrlb == '将登代理人' && ((val.grlb && val.grlb.indexOf('法定代理') != -1) || (val.js && val.js.indexOf('法定代理') != -1))) {
+                  hasJDFDDLR = true;
+                }
+                if (val.zjrlb == '将登代理人' && ((val.grlb && val.grlb.indexOf('受托代理') != -1) || (val.js && val.js.indexOf('受托代理') != -1))) {
+                  hasJDSTDLR = true;
+                }
+              })
+            }
+            console.log(852357888888, hasYDFDDLR, hasYDSTDLR, hasJDFDDLR, hasJDSTDLR)
+            if (!hasYDFDDLR) {
+              let dwqch = (this.modulesData.yd_gr.filter(val => { return val.qllb === '所有权' }))[0].grqch;
+              let zjhm = (this.modulesData.yd_gr.filter(val => { return val.qllb === '所有权' }))[0].zjhm;
+              await this.$api.getDwInfo({ dwqch: dwqch, zjhm: zjhm }, { errorHandle: false }).then(res => {
+                if (!res.fddbr) { res.fddbr = {} }
+                this.modulesData.zjr.push({
+                  dwlb: res.dwlb,
+                  dwqch: res.dwqch,
+                  dwxh: res.dwxh,
+                  grqch: res.fddbr.grqch,
+                  grxh: res.fddbr.grxh,
+                  zjhm: res.fddbr.zjhm,
+                  zjlb: res.fddbr.zjlb,
+                  zjrlb: '已登代理人',
+                  qllb: '所有权',
+                  grlb: '出让方法定代理',
+                  lxdh: res.fddbr.lxdh,
+                  wxno: '',
+                  sfyx: '1'
+                })
+              })
+            }
+            if (!hasYDSTDLR) {
+              this.modulesData.zjr.push({
+                dwlb: '',
+                dwqch: '',
+                dwxh: '',
+                grqch: '',
+                grxh: '',
+                zjhm: '',
+                zjlb: '居民身份证',
+                zjrlb: '已登代理人',
+                qllb: this.ywdy.hddy.hdczqllb,
+                grlb: '出让方受托代理',
+                lxdh: '',
+                wxno: '',
+                sfyx: '1'
+              })
+            }
+            if (!hasJDSTDLR) {
+              this.modulesData.zjr.push({
+                dwlb: '',
+                dwqch: '',
+                dwxh: '',
+                grqch: '',
+                grxh: '',
+                zjhm: '',
+                zjlb: '居民身份证',
+                zjrlb: '将登代理人',
+                qllb: this.ywdy.hddy.hdczqllb,
+                grlb: '受让方受托代理',
+                lxdh: '',
+                wxno: '',
+                sfyx: '1'
+              })
+            }
+          }
           this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
-          
-					if (callback) {
+
+          if (callback) {
             callback();
           }
         }).catch(async err => {
@@ -818,27 +850,27 @@ export default {
     async getDetailDataFn(callback) {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
         this.modulesData = await this.$bit.modulesDataFn(res);
-				if(this.grInfo.dwinfo.dwlb=='银行'&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1){
-					if(this.$bit.returnQLRLenFn(this.modulesData,this.ywdy.hddy).jdLen==0){
-						this.modulesData = this.$bit.addJDGRFn(this.modulesData,this.ywdy.hddy);
-						this.modulesData = this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,this.grInfo);
-					}
-				}
+        if (this.grInfo.dwinfo.dwlb == '银行' && this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') == -1) {
+          if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
+            this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
+            this.modulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy, this.grInfo);
+          }
+        }
         //延安存量房数据格式转换
-        if(!this.showql){
-            this.modulesData.jd_gr.forEach(jd=>{
-              this.modulesData.jd_ql.syq.forEach(syq=>{
-                  if(syq.grqch==jd.grqch&&syq.zjhm==jd.zjhm){
-                      jd.ql_gyqk = syq.gyqk 
-                      jd.ql_gyfe = syq.gyfe 
-                  }
-              })
+        if (!this.showql) {
+          this.modulesData.jd_gr.forEach(jd => {
+            this.modulesData.jd_ql.syq.forEach(syq => {
+              if (syq.grqch == jd.grqch && syq.zjhm == jd.zjhm) {
+                jd.ql_gyqk = syq.gyqk
+                jd.ql_gyfe = syq.gyfe
+              }
+            })
           })
         }
         //延安存量房抵押数据格式转换
-				if(this.qlhb){
+        if (this.qlhb) {
           this.yananQuery()
-				}
+        }
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
       })
       if (callback) {
@@ -900,7 +932,7 @@ export default {
         if (res.htyl) {
           this.htyl = res.htyl ? res.htyl : [];
         }
-        if(this.versionType.indexOf('延安')!=-1){
+        if (this.versionType.indexOf('延安') != -1) {
           await this.$http.post(`/jgdzqz/yaXzDzqz`, {
             ywbh: this.ywbh
           })
@@ -982,11 +1014,11 @@ export default {
                     await this.$loading.show();
                     await this.saveDataFn();
                     //处理将登人与将登权
-                    if(!this.showql){
-											this.yananSave()
-										}else{
+                    if (!this.showql) {
+                      this.yananSave()
+                    } else {
                       this.modulesData = this.dealJDRQFn();
-										}
+                    }
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
                       await this.reloadHtFn()
@@ -1020,7 +1052,7 @@ export default {
                             if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
                               await this.$loading.show();
                               await this.saveDataFn();
-                              if(!this.showql){
+                              if (!this.showql) {
                                 this.yananSave()
                               }
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
@@ -1037,33 +1069,33 @@ export default {
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
                                   await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-																		if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1||this.ywdy.hddy.llywmc.indexOf('存量房')!=-1)&&(this.ywdy.hddy.hdczqllb=='所有权'||this.ywdy.hddy.hdczqllb=='抵押权'||this.ywdy.hddy.hdczqllb=='用益权'||this.ywdy.hddy.hdczqllb=='限制权')){
-																			await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res=>{
-																				console.log('下手信息:',res);
-																				await this.$loading.hide();
-																				if (res.ywbh && res.ywxh) {
-																					await this.$confirm('提交成功!', [{
-																					  text: '知道了', onPress: async () => {
-																					    await this.$bit.router.replace('/detail_staff',{ywbh:res.ywbh,ywxh:res.ywxh});
-																					  }
-																					}
-																					]);
-																				} else {
-																					await this.$bit.router.replace('/list_history');
-																				}
-																			})
-																		}else{
-																			await this.$loading.hide();
-																			await this.$confirm('提交成功!', [
-																				{
-																					text: '知道了',
-																					onPress: async () => {
-																						await this.$bit.router.replace('/list_history');
-																					}
-																				}
-																			]);
-																		}
-                                    
+                                    if ((this.ywdy.hddy.llywmc.indexOf('期房') != -1 || this.ywdy.hddy.llywmc.indexOf('现房') != -1 || this.ywdy.hddy.llywmc.indexOf('存量房') != -1) && (this.ywdy.hddy.hdczqllb == '所有权' || this.ywdy.hddy.hdczqllb == '抵押权' || this.ywdy.hddy.hdczqllb == '用益权' || this.ywdy.hddy.hdczqllb == '限制权')) {
+                                      await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
+                                        console.log('下手信息:', res);
+                                        await this.$loading.hide();
+                                        if (res.ywbh && res.ywxh) {
+                                          await this.$confirm('提交成功!', [{
+                                            text: '知道了', onPress: async () => {
+                                              await this.$bit.router.replace('/detail_staff', { ywbh: res.ywbh, ywxh: res.ywxh });
+                                            }
+                                          }
+                                          ]);
+                                        } else {
+                                          await this.$bit.router.replace('/list_history');
+                                        }
+                                      })
+                                    } else {
+                                      await this.$loading.hide();
+                                      await this.$confirm('提交成功!', [
+                                        {
+                                          text: '知道了',
+                                          onPress: async () => {
+                                            await this.$bit.router.replace('/list_history');
+                                          }
+                                        }
+                                      ]);
+                                    }
+
                                   })
                                 })
                               })
@@ -1118,15 +1150,15 @@ export default {
                     await this.saveDataFn();
                     //处理将登人与将登权
                     //处理将登人与将登权
-										if(!this.showql){
-											this.yananSave()
-										}else{
+                    if (!this.showql) {
+                      this.yananSave()
+                    } else {
                       this.modulesData = this.dealJDRQFn();
-										}
+                    }
                     //处理合并抵押权
-										if(this.qlhb){
+                    if (this.qlhb) {
                       this.qlinfoSave()
-										}
+                    }
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
                       await this.reloadHtFn()
@@ -1161,10 +1193,10 @@ export default {
                             if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
                               await this.$loading.show();
                               await this.saveDataFn();
-                              if(!this.showql){
+                              if (!this.showql) {
                                 this.yananSave()
                               }
-                              if(this.qlhb){
+                              if (this.qlhb) {
                                 this.qlinfoSave()
                               }
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
@@ -1199,11 +1231,11 @@ export default {
                     } else {
                       if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
                         await this.$loading.show();
-                        if(this.qlhb){
+                        if (this.qlhb) {
                           this.qlinfoSave()
                         }
                         await this.saveDataFn();
-                        
+
                         await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                           //更新输出
                           await this.reloadHtFn(true)
@@ -1277,7 +1309,7 @@ export default {
 
         }
         //串案提示
-        if (isCA &&this.ywdy.hddy.hdwzh == '首活动'&& this.modulesData.hd.hdwzh != '首活动') {
+        if (isCA && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh != '首活动') {
           this.btnType = {
             tip: '请买方继续完成抵押业务!',
             btns: []
@@ -1285,35 +1317,35 @@ export default {
         }
 
       }
-			
-			//20220811 买卖抵 买卖不在申请步骤时，查询是否有抵押业务 若无则显示按钮“生成抵押业务”
-			if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1&&this.ywdy.hddy.hdmc!='申请'&&this.modulesData.hd.hdmc!='申请'){
-				await this.$http.post('/v1/business/queryCanCreateDyywByMmywbh',{ywbh:this.ywbh},{bitload: false,errorHandle: false}).then(async res=>{
-					if(res.canCreateDy&&res.canCreateDy===true){
-						this.btnType = {
-							tip: `请确认以上信息,如实无误!`,
-							btns: [
-								{
-									str: `生成抵押业务`,
-									color: '#FF9652',
-									fn: async () => {
-										await this.$loading.show();
-										await this.$http.post('/v1/business/createDyywByMmywbh',{ywbh:this.ywbh},{bitload: false}).then(async res=>{
-											this.btnType = {tip:'',btns:[]}
-											await this.$loading.hide();
-											await this.$message.success('抵押业务创建成功');
-											if (res.ywbh && res.ywxh) {
-												await this.$bit.router.replace('/detail_staff',{ywbh:res.ywbh,ywxh:res.ywxh});
-											} else {
-												await this.$bit.router.replace('/list_history');
-											}
-										})
-									}
-								}]
-						};
-					}
-				})
-			}
+
+      //20220811 买卖抵 买卖不在申请步骤时，查询是否有抵押业务 若无则显示按钮“生成抵押业务”
+      if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1 && this.ywdy.hddy.hdmc != '申请' && this.modulesData.hd.hdmc != '申请') {
+        await this.$http.post('/v1/business/queryCanCreateDyywByMmywbh', { ywbh: this.ywbh }, { bitload: false, errorHandle: false }).then(async res => {
+          if (res.canCreateDy && res.canCreateDy === true) {
+            this.btnType = {
+              tip: `请确认以上信息,如实无误!`,
+              btns: [
+                {
+                  str: `生成抵押业务`,
+                  color: '#FF9652',
+                  fn: async () => {
+                    await this.$loading.show();
+                    await this.$http.post('/v1/business/createDyywByMmywbh', { ywbh: this.ywbh }, { bitload: false }).then(async res => {
+                      this.btnType = { tip: '', btns: [] }
+                      await this.$loading.hide();
+                      await this.$message.success('抵押业务创建成功');
+                      if (res.ywbh && res.ywxh) {
+                        await this.$bit.router.replace('/detail_staff', { ywbh: res.ywbh, ywxh: res.ywxh });
+                      } else {
+                        await this.$bit.router.replace('/list_history');
+                      }
+                    })
+                  }
+                }]
+            };
+          }
+        })
+      }
 
       this.isLoad = false;
       //动态设置高度
@@ -1363,7 +1395,7 @@ export default {
       if (this.tabArr.length > 0) {
         await this.$loading.show();
         let count = 1;
-				this.hiddenLoadFn(true);
+        this.hiddenLoadFn(true);
         let timer = setInterval(async () => {
           await this.$loading.show();
           count++;
@@ -1375,7 +1407,7 @@ export default {
             clearInterval(timer);
             this.hiddenLoadFn(false);
             //10-19电子签名签章调用
-            this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
+            this.$bit.kaiqiDianZi(this.ywbh, this.ywdy)
             await this.$loading.hide();
             this.firstLoad = false;
           }
@@ -1564,64 +1596,64 @@ export default {
       // 	}
       // })
     },
-    yananSave(){
-			this.modulesData.jd_gr =  this.modulesData.jd_gr.filter(item=>{
-				return item.zjhm!=''&&/(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test( item.zjhm)&&item.grqch!=''
-			})
-			 //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
-			this.modulesData.jd_ql = {dyq:[],syq: [],xzq: [],yyq: []}
-			this.modulesData.jd_gr.forEach(item=>{
-				if(item.qllb=='所有权'){
-					let addql =true
-					//如果在将登权利里面存在将登个人的信息则不为这个人添加将登信息
-					this.modulesData.jd_ql.syq.forEach(syq=>{
-						if(syq.grqch==item.grqch&&syq.zjhm==item.zjhm){
-							addql = false
-						}
-					})
-					
-					if(addql){
-						this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,item);
-					}
-				}
-			})
-			this.modulesData.jd_gr.forEach(item=>{
-				if(item.qllb=='所有权'){
-					this.modulesData.jd_ql.syq.forEach(syq=>{
-						if(syq.grqch==item.grqch&&syq.zjhm==item.zjhm){
-							syq.gyqk = item.ql_gyqk
-							syq.gyfe = item.ql_gyfe
-						}
-					})
-				}
-			})
-		},
-    yananQuery(){
-			this.modulesData.jd_gr.forEach(item=>{
-				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
-					item.dyxxsz = []
-					this.modulesData.jd_ql.dyq.forEach(ql=>{
-						if(item.zjhm==ql.zjhm){
-               item.dyxxsz.push(ql)
-						}
-					})
-				}
-			})
-		},
+    yananSave() {
+      this.modulesData.jd_gr = this.modulesData.jd_gr.filter(item => {
+        return item.zjhm != '' && /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(item.zjhm) && item.grqch != ''
+      })
+      //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
+      this.modulesData.jd_ql = { dyq: [], syq: [], xzq: [], yyq: [] }
+      this.modulesData.jd_gr.forEach(item => {
+        if (item.qllb == '所有权') {
+          let addql = true
+          //如果在将登权利里面存在将登个人的信息则不为这个人添加将登信息
+          this.modulesData.jd_ql.syq.forEach(syq => {
+            if (syq.grqch == item.grqch && syq.zjhm == item.zjhm) {
+              addql = false
+            }
+          })
 
-		qlinfoSave(){
-			this.modulesData.jd_ql.dyq = []
-			this.modulesData.jd_gr.forEach(item=>{
-				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
-					item.dyxxsz.forEach(ql=>{
-						ql.grqch = item.grqch
-						ql.zjhm = item.zjhm
-						ql.zjlb = item.zjlb
-					})
-					this.modulesData.jd_ql.dyq = [...this.modulesData.jd_ql.dyq,...item.dyxxsz]
-				}
-			})
-		},
+          if (addql) {
+            this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy, item);
+          }
+        }
+      })
+      this.modulesData.jd_gr.forEach(item => {
+        if (item.qllb == '所有权') {
+          this.modulesData.jd_ql.syq.forEach(syq => {
+            if (syq.grqch == item.grqch && syq.zjhm == item.zjhm) {
+              syq.gyqk = item.ql_gyqk
+              syq.gyfe = item.ql_gyfe
+            }
+          })
+        }
+      })
+    },
+    yananQuery() {
+      this.modulesData.jd_gr.forEach(item => {
+        if (item.qllb == '抵押权' && item.grlb == '抵押权人') {
+          item.dyxxsz = []
+          this.modulesData.jd_ql.dyq.forEach(ql => {
+            if (item.zjhm == ql.zjhm) {
+              item.dyxxsz.push(ql)
+            }
+          })
+        }
+      })
+    },
+
+    qlinfoSave() {
+      this.modulesData.jd_ql.dyq = []
+      this.modulesData.jd_gr.forEach(item => {
+        if (item.qllb == '抵押权' && item.grlb == '抵押权人') {
+          item.dyxxsz.forEach(ql => {
+            ql.grqch = item.grqch
+            ql.zjhm = item.zjhm
+            ql.zjlb = item.zjlb
+          })
+          this.modulesData.jd_ql.dyq = [...this.modulesData.jd_ql.dyq, ...item.dyxxsz]
+        }
+      })
+    },
   }
 };
 </script>

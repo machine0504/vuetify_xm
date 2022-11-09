@@ -15,7 +15,7 @@
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="自来水用户号" :disabled="!canEdit()" v-model="water.accountNo" @change="changeFn(water)" @blur="blurFn(water)"></bit-input>
-                <span class="ye" v-if="water.showYe">余额：{{water.ye}}</span>
+                <span class="ye" v-if="water.showYe">余额：{{water.ye?water.ye:'查询失败'}}</span>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
                 <div style="display: flex; align-items: center">
@@ -44,7 +44,7 @@
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="供电用户号" :disabled="!canEdit()" v-model="electricity.accountNo" @change="changeFn(electricity)" @blur="blurFn(electricity)"></bit-input>
-                <span class="ye" v-if="electricity.showYe">余额：{{electricity.ye}}</span>
+                <span class="ye" v-if="electricity.showYe">余额：{{electricity.ye?electricity.ye:'查询失败'}}</span>
               </v-col>
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -68,7 +68,7 @@
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="燃气用户号" :disabled="!canEdit()" v-model="gas.accountNo" @change="changeFn(gas)" @blur="blurFn(gas)"></bit-input>
-                <span class="ye" v-if="gas.showYe">余额：{{gas.ye}}</span>
+                <span class="ye" v-if="gas.showYe">余额：{{gas.ye?gas.ye:'查询失败'}}</span>
               </v-col>
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -92,7 +92,7 @@
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="有线电视用户号" :disabled="!canEdit()" v-model="tv.accountNo" @change="changeFn(tv)" @blur="blurFn(tv)"></bit-input>
-                <span class="ye" v-if="tv.showYe">余额：{{tv.ye}}</span>
+                <span class="ye" v-if="tv.showYe">余额：{{tv.ye?tv.ye:'查询失败'}}</span>
               </v-col>
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -465,16 +465,13 @@ export default {
                 this.$forceUpdate()
               } else {
                 this.$message.error('未查询到户主信息！');
-                ldgh.ye = '查询失败'
                 ldgh.showYe = true
               }
             } else {
               this.$message.error('未查询到户主信息！');
-              ldgh.ye = '查询失败'
               ldgh.showYe = true
             }
           }).catch(() => {
-            ldgh.ye = '查询失败'
             ldgh.showYe = true
           })
         }
@@ -533,15 +530,14 @@ export default {
           ldgh.showYe = true
           this.$forceUpdate()
         } else {
-          this.$message.error('查询失败！');
+          this.$message.error('未查询到户主信息！');
           ldgh.dialogCompany = false
-          ldgh.ye = '查询失败'
           ldgh.showYe = true
         }
       }).catch(() => {
+        this.$message.error('未查询到户主信息！');
         this.dialogCompany = false
         ldgh.dialogCompany = false
-        ldgh.ye = '查询失败'
         ldgh.showYe = true
       })
     },
