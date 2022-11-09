@@ -73,7 +73,7 @@
                             <div >
                                 <v-row class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.houseInfo.zl' disabled auto-grow label="不动产坐落" ></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.houseInfo.hdjdydm' disabled auto-grow label="不动产权证号" ></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.houseInfo.tdsyzh' disabled auto-grow label="不动产权证号" ></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.houseInfo.ghyt' disabled auto-grow label="房屋用途"></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.houseInfo.jzmj' disabled auto-grow label="建筑面积"></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='ywdata.houseInfo.tnjzmj' disabled auto-grow label="套内面积"></bit-input></v-col>
@@ -111,7 +111,7 @@
                     </div>
                     <v-card outlined >
                         <v-card-text class="pa-1 pb-3 pt-1"  >
-                           <div class='font'>丙方提供的中介服务自(时间或条件)<span>{{ywdata.tradeInfo.ZJFWKS}}</span>时起,至房屋交付之日止</div>
+                           <div class='font'>丙方提供的中介服务自<span>{{ywdata.tradeInfo.ZJFWKS}}</span>时起,至房屋交付之日止</div>
                         </v-card-text>
                     </v-card>
                     <div class="bit-title">
