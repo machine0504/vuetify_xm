@@ -284,7 +284,7 @@ export default {
 			let payLoad={ ...this.searchData,...this.pageData,dqdwlb:this.grInfo.dqdwlb}
 			if(this.$route.query.isSuxiaodeng){
 				payLoad.isSuxiaodeng=this.$route.query.isSuxiaodeng
-				if(this.$route.query.isdfq&&this.$route.query.isdfq=='true'){
+				if(this.$route.query.isdfq){
 					payLoad.qxmc='大丰区'
 					payLoad.xzqhdm = '320904'
 				}else{
