@@ -5,15 +5,15 @@
         <v-icon>mdi-silverware</v-icon>
         <v-toolbar-title>权限管理</v-toolbar-title>
       </v-toolbar>
-      <v-treeview
-        selectable
-        selected-color="red"
-        :items="items"
-        @input="selectData"
-        hoverable
-        rounded
-        v-model="itemKey"
-      ></v-treeview>
+            <v-treeview
+              selectable
+              selected-color="red"
+              :items="items"
+              @input="selectData"
+              hoverable
+              rounded
+              v-model="itemKey"
+          ></v-treeview>
       <!-- <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn color="success" @click="saveData">保存</v-btn>
@@ -44,22 +44,28 @@ export default {
     //如果dwxh存在 则表明是父级单位对子单位进行授权
     if (this.$route.query.dwxh) {
       await this.$http
-        .post('/qx/menus/getMenus4fjdwsq', {
+        .post('/qx/menus/getMenusGrouped4fjdwsq', {
           dwxh: this.$route.query.dwxh,
           xtmc: '',
         })
         .then((res) => {
           this.items = res
           this.items.forEach((value) => {
-            value.id = value.ywdyxh
-            value.name = value.hdzsmc
-            delete value.ywdyxh
-            delete value.hdzsmc
+            value.id = value.xh
+            value.name = value.fzmc
+            delete value.xh
+            delete value.fzmc
             value.children.forEach((val) => {
               val.id = val.ywdyxh
-              val.name = val.hdmc
+              val.name = val.hdzsmc
               delete val.ywdyxh
-              delete val.hdmc
+              delete val.hdzsmc
+              val.children.forEach((data)=>{
+                data.id=data.ywdyxh
+                data.name = data.hdmc
+                delete data.ywdyxh
+                delete data.hdmc
+              })
             })
           })
         })
@@ -78,21 +84,27 @@ export default {
     } else {
       //获取用户所有菜单
       await this.$http
-        .post('/qx/management/menus/tree', {
+        .post('/qx/management/menus/groupedtree', {
           xtmc: '',
         })
         .then((res) => {
           this.items = res
           this.items.forEach((value) => {
-            value.id = value.ywdyxh
-            value.name = value.hdzsmc
-            delete value.ywdyxh
-            delete value.hdzsmc
+            value.id=value.xh
+            value.name=value.fzmc
+            delete value.xh
+            delete value.fzmc
             value.children.forEach((val) => {
               val.id = val.ywdyxh
-              val.name = val.hdmc
+              val.name = val.hdzsmc
               delete val.ywdyxh
-              delete val.hdmc
+              delete val.hdzsmc
+              val.children.forEach((data)=>{
+                data.id=data.ywdyxh
+                data.name = data.hdmc
+                delete data.ywdyxh
+                delete data.hdmc
+              })
             })
           })
         })
