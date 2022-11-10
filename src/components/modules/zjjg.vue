@@ -165,9 +165,20 @@
 											:disabled="!canEdit()"
 											:required="required"
 											auto-grow 
+											v-if="versionType.indexOf('北海')<0"
 											label="出卖人银行账号"  
 											v-model="data.zjjg.ydzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
+										></bit-input>
+										<bit-input 
+											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											v-if="versionType.indexOf('北海')>=0"
+											label="出卖人银行账号"  
+											v-model="data.zjjg.ydzhxx.yhzh"
+											:rules="sellerRulers"
+											:loading='!loading_seller'
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
@@ -178,7 +189,8 @@
 											readonly
 											label="出卖人开户银行"  
 											v-model="data.zjjg.ydzhxx.khyh"
-											:rules="required?formRules.NOEmpty:[]"
+											:rules="sellerRulers"
+											:loading='!loading_seller'
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 											@click:append="ydBank"
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
@@ -218,12 +230,23 @@
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
+										    v-if="versionType.indexOf('北海')<0"
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
 											label="买受人银行账号"
 											v-model="data.zjjg.jdzhxx.yhzh"
 											:rules="required?formRules.NOEmpty:[]"
+										></bit-input>
+										<bit-input 
+											:disabled="!(canEditJD()||canEdit())"
+											v-if="versionType.indexOf('北海')>=0"
+											:required="required"
+											auto-grow 
+											label="买受人银行账号"
+											v-model="data.zjjg.jdzhxx.yhzh"
+											:rules="buyersRulers"
+											:loading='!loding_Buyers'
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('buy')" cols="12" sm="12" md="6" lg="4">
@@ -234,7 +257,8 @@
 											readonly
 											label="买受人开户银行"
 											v-model="data.zjjg.jdzhxx.khyh"
-											:rules="required?formRules.NOEmpty:[]"
+											:rules="buyersRulers"
+											:loading='!loding_Buyers'
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 											@click:append="jdBank"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
@@ -445,6 +469,19 @@ export default {
 			showbankdialog:false,
 			buyOrSeller:'',
 			titleString:'',
+
+			loading_seller:true,
+			selle_ruler:true,
+			Buyers_ruler:true,
+			loding_Buyers:true,
+			sellerRulers:[
+				v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',v=>this.selle_ruler||'请输入正确的银行卡号和对应的开卡银行名称',
+				    v=>this.loading_seller||'正在校验中',
+				],
+			buyersRulers:[
+				v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',v=>this.Buyers_ruler||'请输入正确的银行卡号和对应的开卡银行名称',
+				    v=>this.loding_Buyers||'正在校验中',
+				],
 		};
 	},
 	async created() {
@@ -499,10 +536,107 @@ export default {
 			if(this.buyOrSeller=='buy'){
                 this.data.zjjg.jdzhxx.khyh = obj.yhmc
 				this.data.hd.clfzjjgYhkhJdLianHangHao = obj.lhh
+				this.validataBuyersFn()
 			}else if(this.buyOrSeller=='seller'){
                 this.data.zjjg.ydzhxx.khyh = obj.yhmc
 				this.data.hd.clfzjjgYhkhYdLianHangHao = obj.lhh
+				this.validataSellerFn()
 			}
+		},
+		//校验卖方的账号信息
+        validataSellerFn(e){
+			if(this.data.zjjg.ydzhxx.khyh==''||this.data.zjjg.ydzhxx.yhzh==''){
+                return false
+			}
+			if(!this.sellerCheckJszh ){
+				return false
+			}
+			this.sellerCheckJszh = false
+			this.loading_seller = false
+			this.$refs.form_zjjg.validate()
+			//校验卖方账号信息
+			let obj = {
+                ckrxm:this.data.zjjg.ydzhxx.grqch,
+				ckrsfzhm:'',
+				khyh:this.data.zjjg.ydzhxx.khyh,
+				yhkh:this.data.zjjg.ydzhxx.yhzh,
+				zjlx:"",
+			}
+			this.yd_gr_data.forEach(item=>{
+				if(item.grqch==this.data.zjjg.ydzhxx.grqch){
+                    obj.ckrsfzhm=item.zjhm
+					obj.zjlx = item.zjlb
+				}
+			})
+			try{
+				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+					this.loading_seller=true
+					this.sellerCheckJszh = true
+					if(res.data.type=='success'){
+						this.selle_ruler = true
+						if(res.data.data.state!='1'){
+                            this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
+								{text:'确定',onPress:async ()=>{}},
+							])
+						}
+					}else{
+						this.selle_ruler = false
+					}
+					console.log(this.selle_ruler)
+					this.$refs.form_zjjg.validate()
+				})
+			}catch(e){
+				this.selle_ruler = true
+				this.loading_seller=true
+				this.$refs.form_zjjg.validate()
+			}
+        },
+		//校验买方的账号信息
+		validataBuyersFn(){
+			if(this.data.zjjg.jdzhxx.khyh==''||this.data.zjjg.jdzhxx.yhzh==''){
+                return false
+			}
+			if(!this.buyCheckJszh ){
+				return false
+			}
+			this.buyCheckJszh = false
+			this.loding_Buyers = false
+			this.$refs.form_zjjg.validate()
+			let obj = {
+                ckrxm:this.data.zjjg.jdzhxx.grqch,
+				ckrsfzhm:'',
+				khyh:this.data.zjjg.jdzhxx.khyh,
+				yhkh:this.data.zjjg.jdzhxx.yhzh,
+				zjlx:"",
+			}
+			this.jd_gr_data.forEach(item=>{
+				if(item.grqch==this.data.zjjg.jdzhxx.grqch){
+                    obj.ckrsfzhm=item.zjhm
+					obj.zjlx = item.zjlb
+				}
+			})
+			try{
+				http_no_response.post('/clfzjjg/checkJszh',{...obj}).then(res=>{
+					this.loding_Buyers = true
+					this.buyCheckJszh = true
+					if(res.data.type=='success'){
+                        this.Buyers_ruler = true
+						if(res.data.data.state!='1'){
+                            this.$confirm(`请确认开卡银行为:${obj.khyh},银行卡号为:${obj.yhkh}信息正确、可正常使用`,[
+								{text:'确定',onPress:async ()=>{}},
+							])
+						}
+					}else{
+						this.Buyers_ruler = false
+					}
+					this.$refs.form_zjjg.validate()
+				})
+			}catch(e){
+				this.Buyers_ruler = true
+				this.loding_Buyers = true
+				this.$refs.form_zjjg.validate()
+			}
+			
 		},
 		showbankdialogFn(string){
 			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){

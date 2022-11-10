@@ -314,8 +314,8 @@
         <template v-if="$bitconfig.showEMS(ywdy.hddy,confirmData)&&modulesData.kdxx.length>0">
           <template>
             <v-tab :href="`#tab_ems_0`" :title="'EMS快递'">
-              <img src="../../assets/new_staff/资金监管选中.svg" v-if="tab==`tab_ems_0`&&$bit.deviceType == 'PC'">
-              <img src="../../assets/new_staff/资金监管.svg" v-if="tab!=`tab_ems_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_ems_0`&&$bit.deviceType == 'PC'">
+              <img src="../../assets/new_staff/默认.svg" v-if="tab!=`tab_ems_0`&&$bit.deviceType == 'PC'">
               <span>EMS快递</span>
               <span class="bit-hidden">{{ initTabFn(`tab_ems_0`) }}</span>
             </v-tab>

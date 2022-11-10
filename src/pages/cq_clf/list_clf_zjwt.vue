@@ -61,7 +61,7 @@
                     <v-btn  @click="biangeng(item)"   :disabled="item.hdmc=='申请'"  color="primary" >房源委托变更</v-btn>
                     <v-btn  @click="zhuxiaoshenqing(item)"   :disabled="item.hdmc=='申请'" color="primary" >房源委托解除</v-btn>
                     <v-btn  @click="fabu(item)" :disabled="item.hdmc=='申请'||item.fyfb2=='是'"   color="primary" >房源发布</v-btn>
-                    <v-btn  @click="applyjjht(item)" :disabled="item.hdmc=='申请'||item.fyfb2=='是'"   color="primary" >经纪合同新建</v-btn>
+                    <v-btn  @click="applyjjht(item)" :disabled="item.hdmc=='申请'"  color="primary" >经纪合同新建</v-btn>
                     
 				</v-card-actions>
             </v-card>
@@ -483,8 +483,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
 					this.$router.push({path:'/fwfb_xq',query:{ywbh:res,ywxh:80033}})
 				})
             },
-            applyjjht(item){
-                
+            async applyjjht(item){
+                let ywbh =  await this.$http.post('/v2/business/getYwbh/direct',{ywxh:800190,ywxlxh:800180,optId:this.grInfo.grxh})
+                this.$router.push({path:'/clf_jjht_apply',query:{zjhtywbh:ywbh,fywtywbh:item.ywbh}})
             }
     }
 }
