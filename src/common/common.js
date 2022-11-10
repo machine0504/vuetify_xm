@@ -11,7 +11,7 @@ const storageVar = window.localStorage || localStorage;
 
 const session = {
 	clear: ( ) => {
-		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation' ];
+		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation' ,'_wstToken'];
 		let notClearKeyValues = [ ];
 		for ( let i = 0; notClearNames.length > i; i++ ) { //取出不清空的对象名和值
 			let keyValue = {};
@@ -40,7 +40,7 @@ const session = {
 
 const storage = {
 	clear: ( ) => {
-		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation', 'noSaveInfo', 'panduandfq' ];
+		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation', 'noSaveInfo', 'panduandfq' ,'_wstToken'];
 		let notClearKeyValues = [ ];
 		for ( let i = 0; notClearNames.length > i; i++ ) { //取出不清空的对象名和值
 			let keyValue = {};
