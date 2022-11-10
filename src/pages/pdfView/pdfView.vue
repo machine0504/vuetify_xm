@@ -81,44 +81,7 @@ export default {
     };
   },
   mounted() {
-    let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
-    let config = {
-		responseType: 'arraybuffer',
-    }
-    if(this.isChongQing){
-        config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
-    }
-	if(this.isComponent){
-        this.allurl = window.baseConfig.baseUrl+this.urlStr
-        //this.allurl = `${this.allurl}&token=${token}` 
-		console.log('合同预览',this.allurl)
-		axios.get(this.allurl, config).then(res => {
-			console.log(res.data)
-			this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
-			  data: res.data
-			});
-		});
-	}else if(this.$route.query.pdfUrl){
-		console.log(this.$route.query.pdfUrl)
-		this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
-		//this.allurl = `${this.allurl}&token=${token}` 
-		console.log(this.allurl)
-		console.log('合同预览123',this.allurl)
-		this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
-		axios.get(this.allurl, config).then(res => {
-			this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
-            data: res.data,
-			cMapUrl:'font_family'
-          });
-			console.log(this.pdfh5)
-        });
-    }else{
-		this.$message.error('paf路径不存在。015HZJ');
-		let timer = setTimeout(()=>{
-        clearTimeout(timer);
-			this.$bit.router.back();
-		},1500)
-    }
+    this.inintPdf();
   },
   methods: {
 		copy() {
@@ -134,8 +97,50 @@ export default {
 			let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
 			http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(res => {
 				this.$message.success('家庭房产明细刷新成功！');
+				this.allurl = window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh;
+				this.inintPdf();
 			    //this.$router.replace(`/pdf-view?pdfUrl=${encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh)}`)
 			});
+		}
+	},
+	inintPdf(){
+		let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
+		let config = {
+			responseType: 'arraybuffer',
+		}
+		if(this.isChongQing){
+		    config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
+		}
+		if(this.isComponent){
+		    this.allurl = window.baseConfig.baseUrl+this.urlStr
+		    //this.allurl = `${this.allurl}&token=${token}` 
+			console.log('合同预览',this.allurl)
+			axios.get(this.allurl, config).then(res => {
+				console.log(res.data)
+				this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+				  data: res.data
+				});
+			});
+		}else if(this.$route.query.pdfUrl){
+			console.log(this.$route.query.pdfUrl)
+			this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
+			//this.allurl = `${this.allurl}&token=${token}` 
+			console.log(this.allurl)
+			console.log('合同预览123',this.allurl)
+			this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
+			axios.get(this.allurl, config).then(res => {
+				this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+		        data: res.data,
+				cMapUrl:'font_family'
+		      });
+				console.log(this.pdfh5)
+		    });
+		}else{
+			this.$message.error('paf路径不存在。015HZJ');
+			let timer = setTimeout(()=>{
+		    clearTimeout(timer);
+				this.$bit.router.back();
+			},1500)
 		}
 	},
     downloadPDf() {//下载文件
