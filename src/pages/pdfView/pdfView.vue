@@ -110,7 +110,6 @@ export default {
 						http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(res => {
 							this.isRefresh = false;
 							this.$message.success('家庭房产明细刷新成功！');
-							this.allurl = window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh;
 							this.inintPdf();
 						});
 					 }
