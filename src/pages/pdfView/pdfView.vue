@@ -78,6 +78,7 @@ export default {
 		pdfDownUrl:'',
 		isTongling: window.baseConfig.versionType.indexOf('铜陵') != -1,
 		isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+		isRefresh: false,
     };
   },
   mounted() {
@@ -93,24 +94,31 @@ export default {
       this.$message.success("链接复制成功!");
 		},
 	async refresh() {
-		await this.$confirm('是否确认要刷新家庭房产明细?', [
-			  {
-				text: '取消'
-			  },
-			  {
-				text: '确认',
-				onPress: async () => {
-				 if(this.urlStr){
-					let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
-					http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(res => {
-						this.$message.success('家庭房产明细刷新成功！');
-						this.allurl = window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh;
-						this.inintPdf();
-					});
-				 }
-				}
-			  }
-			])
+		if(this.isRefresh){
+			this.$message.warning("正在查询，请稍后再试!");
+		}else{
+			await this.$confirm('是否确认要刷新家庭房产明细?', [
+				  {
+					text: '取消'
+				  },
+				  {
+					text: '确认',
+					onPress: async () => {
+					 if(this.urlStr){
+						let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
+						this.isRefresh = true;
+						http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(res => {
+							this.isRefresh = false;
+							this.$message.success('家庭房产明细刷新成功！');
+							this.allurl = window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh;
+							this.inintPdf();
+						});
+					 }
+					}
+				  }
+				])
+		}
+		
 	},
 	inintPdf(){
 		let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
