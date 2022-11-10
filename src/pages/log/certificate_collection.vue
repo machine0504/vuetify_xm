@@ -48,6 +48,7 @@
             <bit-select :rules="formRules.NOEmpty" label="收发类别" clearable noDefault v-model="currentItem.sfbz" item-text="key" item-value="value" :items="sfbzArr"></bit-select>
             <v-select :rules="formRules.NOEmpty" multiple label="收缴部门" clearable noDefault v-model="currentItem.sjbm" item-text="key" item-value="value" :items="sjbmArr"></v-select>
             <bit-input :rules="formRules.NOEmpty" auto-grow label="介质类别" v-model="currentItem.jzlb"></bit-input>
+            <bit-input label="文件展示顺序号" v-model.number="currentItem.wjzssxh"></bit-input>
             <bit-input auto-grow label="说明" v-model="currentItem.shm"></bit-input>
             <bit-input :rules="formRules.NOEmpty" auto-grow label="模板名称" v-model="currentItem.mbmc"></bit-input>
           </v-form>

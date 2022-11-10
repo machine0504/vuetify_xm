@@ -92,7 +92,7 @@
                   <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
                       <v-row class="pa-0 ma-0">
-
+      
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="企业全称" v-model="gr.dwqch" disabled></bit-input>
                         </v-col>
@@ -101,54 +101,54 @@
                         </v-col>
                         <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="企业资质等级" v-model="gr.zzzjhm" :items="[{dickey:'暂定二级',dicvalue:'暂定二级'},{dickey:'主建',dicvalue:'主建'},{dickey:'从建',dicvalue:'从建'}]" itemValue="dickey" itemText="dicvalue"></bit-select></v-col> -->
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业资质证书号码" auto-grow v-model="gr.zzzjhm" :disabled="!canEdit_dw"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业资质等级" auto-grow v-model="gr.zzzjqc" :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业资质等级" auto-grow v-model="gr.zzzjqc" :disabled="!canEdit_dw"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-date label="资质有效开始日期" auto-grow v-model="gr.zzsx1rq" clearable :today="false" :disabled="!canEdit"></bit-date>
+                          <bit-date label="资质有效开始日期" auto-grow v-model="gr.zzsx1rq" clearable :today="false" :disabled="!canEdit_dw"></bit-date>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-date label="资质有效结束日期" auto-grow v-model="gr.zzsx2rq" clearable :today="false" :disabled="!canEdit"></bit-date>
+                          <bit-date label="资质有效结束日期" auto-grow v-model="gr.zzsx2rq" clearable :today="false" :disabled="!canEdit_dw"></bit-date>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业电话号码" auto-grow v-model="gr.lxdh" :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业电话号码" auto-grow v-model="gr.lxdh" :disabled="!canEdit_dw"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业地址" auto-grow v-model="gr.dz" :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业地址" auto-grow v-model="gr.dz" :disabled="!canEdit_dw"></bit-input>
                         </v-col>
-
+      
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业法人代表全称" v-model="fr.grqch" :disabled="!canEdit"></bit-input>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业法人代表身份证号码" v-model="fr.zjhm" auto-grow :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业法人代表全称" v-model="fr.grqch" :disabled="!canEdit_dw"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业法人代表电话号码" v-model="fr.lxdh" auto-grow :disabled="!canEdit"></bit-input>
-                        </v-col>
-
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业委托代理人全称" v-model="dlr.grqch" :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业法人代表身份证号码" v-model="fr.zjhm" auto-grow :disabled="!canEdit_dw"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业委托代理人身份证号码" v-model="dlr.zjhm" auto-grow :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业法人代表电话号码" v-model="fr.lxdh" auto-grow :disabled="!canEdit_dw"></bit-input>
+                        </v-col>
+      
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input label="企业委托代理人全称" v-model="dlr.grqch" :disabled="!canEdit_dw"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="企业委托代理人电话号码" v-model="dlr.lxdh" auto-grow :disabled="!canEdit"></bit-input>
-                        </v-col>
-
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="项目负责人全称" v-model="xmfzr.grqch" :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业委托代理人身份证号码" v-model="dlr.zjhm" auto-grow :disabled="!canEdit_dw"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="项目负责人身份证号码" v-model="xmfzr.zjhm" auto-grow :disabled="!canEdit"></bit-input>
+                          <bit-input label="企业委托代理人电话号码" v-model="dlr.lxdh" auto-grow :disabled="!canEdit_dw"></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="项目负责人电话号码" v-model="xmfzr.lxdh" auto-grow :disabled="!canEdit"></bit-input>
+      
+                        <v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input label="项目负责人全称" v-model="xmfzr.grqch" :disabled="!canEdit_dw"></bit-input>
                         </v-col>
-
+                        <v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input label="项目负责人身份证号码" v-model="xmfzr.zjhm" auto-grow :disabled="!canEdit_dw"></bit-input>
+                        </v-col>
+                        <v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input label="项目负责人电话号码" v-model="xmfzr.lxdh" auto-grow :disabled="!canEdit_dw"></bit-input>
+                        </v-col>
+      
                       </v-row>
                     </v-card-text>
                   </v-card>
@@ -708,7 +708,7 @@
 			                  <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 			                    <v-row align="center" justify="center" cols="4">
 			                      <div class='a-upload'>
-			                        <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span style="margin-bottom: 3px;">
+			                        <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span>
 			                            导出拟售单价表</span></v-btn>
 			                      </div>
 			                    </v-row>
@@ -1243,6 +1243,7 @@ export default {
       htwh: null,
       isgetList: true,
       canEdit: false,
+	  canEdit_dw: false,
       ButtonIsHide: false,
       //楼盘表
       carouselModel: 0,
@@ -1515,10 +1516,16 @@ export default {
 
         if (this.ywdy.hddy.hdwzh == '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           this.canEdit = true;
+          if(this.versionType.indexOf('北海')!=-1){
+        	  this.canEdit_dw = false;
+          }else{
+        	  this.canEdit_dw = true;
+          }
           this.ButtonIsHide = true;
         } else {
           this.checkbox = true;
           this.canEdit = false;
+          this.canEdit_dw = false;
         }
         if (window.baseConfig.versionType.indexOf('邢台') != -1) {
           this.$bit.kaiqiDianZi(this.ywbh, this.ywdy)
