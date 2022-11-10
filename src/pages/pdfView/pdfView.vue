@@ -92,16 +92,25 @@ export default {
       document.execCommand("Copy"); // 执行浏览器复制命令
       this.$message.success("链接复制成功!");
 		},
-	refresh() {
-		if(this.urlStr){
-			let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
-			http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(res => {
-				this.$message.success('家庭房产明细刷新成功！');
-				this.allurl = window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh;
-				this.inintPdf();
-			    //this.$router.replace(`/pdf-view?pdfUrl=${encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh)}`)
-			});
-		}
+	async refresh() {
+		await this.$confirm('是否确认要刷新家庭房产明细?', [
+			  {
+				text: '取消'
+			  },
+			  {
+				text: '确认',
+				onPress: async () => {
+				 if(this.urlStr){
+					let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
+					http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(res => {
+						this.$message.success('家庭房产明细刷新成功！');
+						this.allurl = window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh;
+						this.inintPdf();
+					});
+				 }
+				}
+			  }
+			])
 	},
 	inintPdf(){
 		let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
