@@ -899,7 +899,7 @@ export default {
       if (current && current.ywdy && current.ywdy.hddy && current.ywdy.hddy.hdwzh == '首活动') {
         if (current.btnType && current.btnType.btns && current.btnType.btns.length > 0 && current.btnType.backFn != '否' && JSON.stringify(current.btnType) != '{}') {
           if (current.confirmData && ((current.confirmData.isYDXgr === '是' && current.confirmData.yd_hasty != '是') || (current.confirmData.isJDXgr === '是' && current.confirmData.jd_hasty != '是'))) {
-            await this.$confirm('您还有信息未保存,是否继续返回?', [
+            await this.$confirm('您可能未保存的信息,是否保存?', [
               {
                 text: '取消'
               },
@@ -924,7 +924,19 @@ export default {
                     }
                   })
                 }
-              }
+              },
+							{
+							  text: '直接返回',
+								onPress:async () =>{
+									if (this.$route.Path !== '/index') {
+									  if (window.history.length > 1) {
+									    this.$router.back();
+									  } else {
+									    window.close();
+									  }
+									}
+								}
+							}
             ])
           } else {
             if (this.$route.Path !== '/index') {

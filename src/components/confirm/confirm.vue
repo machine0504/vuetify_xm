@@ -2,15 +2,25 @@
   <div class="mask" v-if="isShow">
     <div class="confirm-wrap">
       <div class="message">{{msg}}</div>
-      <div class="handle">
-        <div
-          class="btn"
-          :data-cy="'close'+index"
-          v-for="(item,index) in btns"
-          :key="index"
-          @click="handleBtn(index)"
-          :class="{active:index===1}"
-        >{{item.text}}</div>
+      <div class="handle" v-if="btns.length>0">
+				<template v-if="btns.length==1">
+					<div
+					  class="btn"
+					  :data-cy="'close0'"
+						:style="{'backgroundColor':'#4caf50'}"
+					  @click="handleBtn(0)"
+					>{{btns[0].text}}</div>
+				</template>
+				<template v-else>
+					<div
+					  class="btn"
+					  :data-cy="'close'+index"
+					  v-for="(item,index) in btns"
+						:style="{'backgroundColor':item.backgroundColor?item.backgroundColor:(index<colorArr.length?colorArr[index]:'#1976d2')}"
+					  :key="index"
+					  @click="handleBtn(index)"
+					>{{item.text}}</div>
+				</template>
       </div>
     </div>
   </div>
@@ -22,7 +32,8 @@ export default {
     return {
       msg: "",
       btns: [],
-      isShow: false
+      isShow: false,
+			colorArr:['#ff5252','#4caf50','#1976d2']
     };
   },
   methods: {
@@ -73,24 +84,21 @@ export default {
   width: 100%;
   display: flex;
   justify-content: center;
-  margin-top: 25px;
+  margin: 25px 0 10px;
   box-sizing: border-box;
-  margin-bottom: 25px;
 }
 .confirm-wrap .handle .btn {
-  background-color: #CFD8DC;
-  font-size: 16px;
+  background-color: #2196f3;
+  font-size: 14px;
   cursor: pointer;
-  color: #ffffff;
-  width: 40%;
-  height: 45px;
+  color: #fff;
+	padding: 0 12px;
+	min-width: 70px;
+  height: 38px;
   border-radius: 5px;
   text-align: center;
-  line-height: 45px;
-}
-.confirm-wrap .handle .active {
-  background-color: #4CAF50;
-  margin-left: 10px;
-  color: #ffffff;
+  line-height: 38px;
+	letter-spacing: 1px;
+	margin: 0 5px;
 }
 </style>

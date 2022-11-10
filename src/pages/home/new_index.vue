@@ -178,11 +178,7 @@ export default {
       if(this.$bit.deviceType == 'Mobile'){
         this.topBannerImg=require('../../assets/cq/ty_home_mobile.svg')
       }else{
-        if(this.versionType.indexOf('汉中')!=-1){
-          this.topBannerImg=require('../../assets/cq/hz_home_pc.svg')
-        }else{
-          this.topBannerImg=require('../../assets/cq/ty_home_pc.svg')
-        }
+        this.topBannerImg=require('../../assets/cq/ty_home_pc.svg')
       }
     }
     this.$emit('dqbotval',0)

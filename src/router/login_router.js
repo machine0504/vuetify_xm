@@ -22,11 +22,11 @@ export default [
         component: () => import('../pages/login/tl_yzm_login'),
     },
     //铜陵登录界面
-    // {
-    //     path: '/tllogin',
-    //     name: 'tl_login',
-    //     component: () => import('../pages/login/tl_login'),
-    // },
+    {
+        path: '/tl_login',
+        name: 'tl_login',
+        component: () => import('../pages/login/new_login'),
+    },
     {
         path: '/facelogin',
         name: 'new_facelogin',

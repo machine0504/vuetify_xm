@@ -159,11 +159,6 @@ import img1 from '../../assets/banner4.jpg'
 import img2 from '../../assets/banner5.jpg'
 import img3 from '../../assets/banner6.jpg'
 
-import img4 from '../../assets/lianyungang1.png'
-import img5 from '../../assets/lianyungang2.jpg'
-import img6 from '../../assets/lianyungang3.jpg'
-
-
 import { loginApi } from "../../apis/login-login";
 export default {
     name:'logingov',
