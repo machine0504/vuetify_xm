@@ -183,6 +183,19 @@
 											color="success"
 										></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2"  @click="showbankdialogFn('seller')" v-else-if="versionType.indexOf('北海')>=0"  cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="!canEdit('变更')"
+											:required="required"
+											auto-grow 
+											:label="'卖方开卡银行'"  
+											v-model="datainfo.zjjg.ydzhxx.khyh"
+											:rules="sellerRulers"
+											:loading='!loading_seller'
+											readonly
+											color="success"
+										></bit-input>
+									</v-col>
 									<v-col class="pa-0 px-2" v-else cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit('变更')"
@@ -230,6 +243,21 @@
 									<v-col v-if="versionType.indexOf('重庆')>=0" @click="showbankdialogFn('buy')"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit()"
+											:required="required"
+											auto-grow 
+											:label="'买方开卡银行'"
+											v-model="datainfo.zjjg.jdzhxx.khyh"
+											:rules="buyersRulers"
+											:loading='!loding_Buyers'
+											color="success"
+											readonly
+											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
+										>
+										</bit-input>
+									</v-col>
+									<v-col v-else-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('buy')"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input 
+											:disabled="!canEdit('变更')"
 											:required="required"
 											auto-grow 
 											:label="'买方开卡银行'"
@@ -657,7 +685,7 @@ export default {
 			}
 		},
 		showbankdialogFn(string){
-			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
+			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc&&this.ywdy.hddy.sjywmc.indexOf('变更')<0){
 				return false
 			}
 			if(this.caneditinfo==false){
