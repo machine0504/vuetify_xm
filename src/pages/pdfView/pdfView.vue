@@ -6,6 +6,9 @@
     <v-btn @click="()=>{$router.back()}" class="btnBack" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
       <v-icon>mdi-arrow-left-thick</v-icon>
     </v-btn>
+	<v-btn v-if="isTongling && allurl.indexOf('downloadjtfc')!=-1" @click="refresh" class="refresh" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
+	  <v-icon>mdi-cached</v-icon>
+	</v-btn>
 
     <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
 
@@ -72,6 +75,7 @@ export default {
 		allurl:'',
 		dialog:false,
 		pdfDownUrl:'',
+		isTongling: window.baseConfig.versionType.indexOf('铜陵') != -1,
 		isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     };
   },
@@ -124,6 +128,17 @@ export default {
       document.execCommand("Copy"); // 执行浏览器复制命令
       this.$message.success("链接复制成功!");
 		},
+	async refresh() {
+		if(this.urlStr){
+			let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
+			await this.$http.post('/export/exportJtfcmxfile', { ywbh: ywbh }).then(async res => {
+			    await this.$loading.hide();
+			    this.$message.success('刷新成功！');
+			}).then(res=>{
+			  this.$router.replace(`/pdf-view?pdfUrl=${encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh)}`)
+			}) 
+		}
+	},
     downloadPDf() {//下载文件
       
         // setTimeout(()=>{
@@ -240,6 +255,14 @@ export default {
   top: 65px;
   right: 50px;
   z-index: 10;
+}
+.refresh{
+  position: fixed;
+  top: 65px;
+  right: 90px;
+  z-index: 10;
+  font-weight:bold;
+  //color: #229211;
 }
 .pdfjs .viewerContainer{
 	height: auto !important;

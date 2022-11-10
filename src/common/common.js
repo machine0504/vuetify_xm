@@ -2328,7 +2328,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								}
 							} )
 						}
-					}else if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){
+					}else if(window.baseConfig.versionType.indexOf( '盐城' ) != -1){
 						if(v.wjmc.indexOf('视频询问')!=-1){
 							bjspxwupload=true
 							spxwwjxh = v.wjxh;
@@ -4518,12 +4518,13 @@ const DianZiQianZi = ( ywbh, callback ) => {
 	return new Promise( async ( resolve, reject ) => {
 		let qianziywbh = ywbh
 		let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: qianziywbh} )
-		let shifouqianziqianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-queryUseSign', {ywbh: qianziywbh} )
-		if ( !( shifoubaocun.ywsfxyqz && shifoubaocun.ywsfyjqz ) ) {
-			resolve( )
-		} else if ( shifouqianziqianzhang.sfbz == '否' ) {
-			resolve( )
-		} else if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
+		// let shifouqianziqianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-queryUseSign', {ywbh: qianziywbh} )
+		// if ( !( shifoubaocun.ywsfxyqz && shifoubaocun.ywsfyjqz ) ) {
+		// 	resolve( )
+		// } else if ( shifouqianziqianzhang.sfbz == '否' ) {
+		// 	resolve( )
+		// } else
+		 if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
 			//判断业务是否需要签章 如果不需要则不电子签名签章 邢台为回退之后 不需要再次电子签名签章 可以直接提交
 			resolve( )
 		}else {

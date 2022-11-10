@@ -154,8 +154,8 @@
               </v-btn>
             </div>
             <up-load v-if="up.wjmc!='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
-            <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') == -1" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
-            <bjvideoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') != -1" :imgdata="up.uploadList"></bjvideoupload>
+            <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('盐城') == -1" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
+            <bjvideoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('盐城') != -1" :imgdata="up.uploadList"></bjvideoupload>
           </template>
         </div>
         <template v-if="captureDeviceTlShow">
