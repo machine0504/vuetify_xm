@@ -2328,7 +2328,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								}
 							} )
 						}
-					}else if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){
+					}else if(window.baseConfig.versionType.indexOf( '盐城' ) != -1){
 						if(v.wjmc.indexOf('视频询问')!=-1){
 							bjspxwupload=true
 							spxwwjxh = v.wjxh;

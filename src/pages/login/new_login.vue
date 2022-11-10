@@ -156,6 +156,11 @@ export default {
         }
     },
     created(){
+        //跳转苏服办
+        // console.log(window.lightAppJssdk.user.getTicket)
+        // if(window.lightAppJssdk.lightAppJssdk.user.getTicket){
+        //     this.$router.push('/third-login-jszw-mobile')
+        // }
         //判断缓存里面是否存有当前的dlzh
         if(this.$bit.storage.getItem('dlzh')){
             if(JSON.parse(this.$bit.storage.getItem('dlzh'))){

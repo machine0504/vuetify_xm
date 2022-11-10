@@ -313,7 +313,7 @@ function customMenuAddGroup(menu){
         hdzsmc:'公积金提取',
         sjywmc:'公积金提取',
         fn:()=>{
-            Vue.prototype.$bit.router.push('/list_tdcrj');
+            window.location.href = 'http://61.177.252.162:80/mobileApp/weixin/clound/myycfund.jsp';
         },
         hdtb:'通用.png',
         xtmc:'一体化',
