@@ -158,7 +158,7 @@
           </template>
           <!-- 业务名称 -->
           <template v-slot:item.sjywmc="{ item }">
-            <span>{{nameExit(item.sjywmc)}}</span>
+            <span>{{item.hdzsmc?item.hdzsmc:item.sjywmc}}</span>
           </template>
           <!-- 坐落 -->
           <template v-slot:item.zl="{ item }">

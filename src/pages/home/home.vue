@@ -188,6 +188,17 @@
 							align="center"
 							justify="center"
 							md="2"
+							v-if="listshow && (versionType.indexOf('铜陵') != -1&&wstToken)"
+							@click="tlbdccxFn"
+						>
+							<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+							<span class="icon-text">不动产查询</span>
+						</v-col>
+						<v-col
+							:cols="cols"
+							align="center"
+							justify="center"
+							md="2"
 							v-if="listshow && (wfqtest === '511022198203255536' || wfqtest === '510311199505042334' || wfqtest === '513021198907262174')"
 							@click="
 								() => {
@@ -198,6 +209,7 @@
 							<v-img width="40" height="40" src="../../assets/sendmoney.svg" lazy-src="../../assets/loading.gif"></v-img>
 							<span class="icon-text">API测试</span>
 						</v-col>
+						
 						<!-- <v-col
               :cols="cols"
               align="center"
@@ -325,6 +337,7 @@ export default {
 			versionType: window.baseConfig.versionType,
 			isYancheng: window.baseConfig.versionType.indexOf('盐城') != -1,
 			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+			wstToken: this.$bit.storage.getItem('_wstToken'),
 			grInfo: {},
 			height: 150,
 			listshow: true,
@@ -747,6 +760,17 @@ export default {
 		//盐城-公积金提取
 		ycGjj() {
 			window.location.href = 'http://61.177.252.162:80/mobileApp/weixin/clound/myycfund.jsp';
+		},
+		//铜陵不动产查询
+		tlbdccxFn(){
+			let wstToken = this.$bit.storage.getItem('_wstToken');
+			if(this.$bit.deviceType=='Mobile'){
+				let url = encodeURIComponent(`https://www.tlsbdc.cn/tlweb/app/tlcx.html?token=${wstToken}`);
+				this.$bit.router.push('/iframe_page',{iframeUrl: url,marginTop:60});
+			}else{
+				let url = `https://www.tlsbdc.cn/tlweb/bdc_search.html?token=${wstToken}`;
+				window.open(url,"_blank");
+			}
 		}
 	}
 };
