@@ -75,10 +75,11 @@ export default {
 .confirm-wrap .message {
   text-align: center;
   font-size: 18px;
-  margin: 30px 15px 0;
+  margin: 24px 15px 0;
   font-weight: bold;
   color: #ffffff;
   word-break:break-all;
+	line-height: 30px;
 }
 .confirm-wrap .handle {
   width: 100%;
