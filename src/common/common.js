@@ -4518,19 +4518,11 @@ const DianZiQianZi = ( ywbh, callback ) => {
 	return new Promise( async ( resolve, reject ) => {
 		let qianziywbh = ywbh
 		let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: qianziywbh} )
-		// let shifouqianziqianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-queryUseSign', {ywbh: qianziywbh} )
-		// if ( !( shifoubaocun.ywsfxyqz && shifoubaocun.ywsfyjqz ) ) {
-		// 	resolve( )
-		// } else if ( shifouqianziqianzhang.sfbz == '否' ) {
-		// 	resolve( )
-		// } else
 		if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
 			//判断业务是否需要签章 如果不需要则不电子签名签章 邢台为回退之后 不需要再次电子签名签章 可以直接提交
 			resolve( )
 		}else {
 			await Vue.prototype.$api.queryhtpage( {ywbh: qianziywbh} )
-			//需要签章的文件注入签章列表
-			//await Vue.prototype.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:qianziywbh,ywsfxyqz:'是'})
 			//查询是否有签章文件
 			let qianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-getSignTask', {ywbh: qianziywbh} )
 			let qianzhangdata = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {ywbh: qianziywbh} )
@@ -4552,41 +4544,35 @@ const DianZiQianZi = ( ywbh, callback ) => {
 				} ] );
 				return false
 			} else {
-				//上传需要电子签字的文件
-				let res = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: qianziywbh,signusertype: 1} )
-				let name = []
-				try{
-					res.signUrlData.forEach(item=>{
-						name.push(item.userName)
-					})
-					name = name.toString()
-				}catch(e){}
-				
-				await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {ywbh: qianziywbh,flowId: res.flowId} )
-				if ( res.isJumpOther ) {
-					//在需要第三方签字的情况下  先判断是否签字完成  
-					if ( res.isFinish ) {
-						Vue.prototype.$loading.show( )
-						await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: qianziywbh}, {bitload: false} )
-						Vue.prototype.$loading.show( )
-						//签字已经完成
-						resolve( )
-					} else {
-						let shareConfig = {
-							config1: `前往签字确认页面:`,
-							config2: '有待签署的文件',
-							config11: '业务编号:',
-							config22: qianziywbh,
-							config3: `请${name}扫码签字`
-						}
-						Vue.prototype.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${qianziywbh}&signusertype=1`, false )
-						return false
+				let resArr = await Promise.all([Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:ywbh}),Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})])
+				if(resArr[0].isExist&&resArr[1].type=='fail'){
+					if(resArr[0].signData.isFinish){ 
+						await Vue.prototype.$http.post('/jgdzqz/tldzqzxz',{ywbh:ywbh},{bitload:false})
+						await Vue.prototype.$http.post('/jgdzqz/update/updateGrKey',{ywbh:ywbh})
 					}
-				} else {
-					Vue.prototype.$loading.show( )
-					await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: qianziywbh}, {bitload: false} )
-					Vue.prototype.$loading.show( )
-					//不需要第三方签字的情况
+				}
+				let QianZiZhuangTai = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})
+				if(QianZiZhuangTai.status=='0'||QianZiZhuangTai.status=='1'){
+                    //上传需要电子签字的文件
+					let res = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: qianziywbh,signusertype: 1} )
+					await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
+					let name = []
+					try{
+						res.signUrlData.forEach(item=>{name.push(item.userName)})
+						name = name.toString()
+					}catch(e){}
+					await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {ywbh: qianziywbh,flowId: res.flowId} )
+					let shareConfig = {
+						config1: `前往签字确认页面:`,
+						config2: '有待签署的文件',
+						config11: '业务编号:',
+						config22: qianziywbh,
+						config3: `请${name}扫码签字`
+					}
+					Vue.prototype.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${qianziywbh}&signusertype=1`, false )
+					return false
+				}else{
+                    await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: qianziywbh}, {bitload: false} )
 					resolve( )
 				}
 			}
@@ -5001,52 +4987,7 @@ const fileCheck = (ywbh)=>{
 	})
 }
 
-const KSDZQZQZ = ( ywbh ) => {
-    return new Promise( async ( resolve, reject ) =>{
-        await Vue.prototype.$api.queryhtpage( {ywbh: ywbh} )
-        let qianzhang = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-getSignTask', {ywbh: ywbh} )
-        let qianzhangdata = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {ywbh: ywbh} )
-        if ( qianzhang.isExist && qianzhangdata.type == 'fail' ) {
-            //判断是否签章成果
-            if ( qianzhang.signData.isFinish ) {
-                //如果签章成果下载签章文件
-                await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: ywbh}, {bitload: false} )
-                //更新企业key的状态
-                await Vue.prototype.$http.post( '/jgdzqz/update/data', {ywbh: ywbh} )
-            }
-        }
-        let rest = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {ywbh: ywbh} )
-        if ( rest.type == 'fail' ) {
-            Vue.prototype.$confirm( rest.message, [ {
-                text: '知道了'
-            } ] );
-            return false
-        } else {
-            let grzt = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
-            if(grzt.status==0||grzt.status=='0'){
-                let qzsz = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
-                await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
-                let name = []
-                try{
-					qzsz.signUrlData.forEach(item=>{
-						name.push(item.userName)
-					})
-					name = name.toString()
-				}catch(e){}
-                let shareConfig = {
-                    config1: `前往签字确认页面:`,
-                    config2: '有待签署的文件',
-                    config11: '业务编号:',
-                    config22: qianziywbh,
-                    config3: `请${qzsz}扫码签字`
-                }
-                Vue.prototype.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${qianziywbh}&signusertype=1`, false )
-                return false
-            }
-            
-        }
-    })
-}
+
 
 
 const  qzqzzt = async (ywbh,callback)=>{
@@ -5068,11 +5009,6 @@ const  qzqzzt = async (ywbh,callback)=>{
                 await Vue.prototype.$http.post('/jgdzqz/update/updateGrKey',{ywbh:ywbh})
             }
         }
-        if(resArr[1].status==0){
-            await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
-            await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
-        }
-        let QianZiZhuangTai = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})
     }
     if(callback){
         callback()
@@ -5159,6 +5095,6 @@ export default {
 	zjjgComFn,
 	inputDataPopFn,
 	mergeModulesDataFn,
-	KSDZQZQZ,
+	
 	qzqzzt
 }
