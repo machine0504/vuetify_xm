@@ -465,6 +465,7 @@ export default {
             this.$loading.show()
             await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
             await this.$http.post('/jgdzqz/bcywsfxyqz', {ywbh:this.ywbh,ywsfxyqz:'否'} )
+            this.$eventBus.$emit("dzqzqz", '否')
             this.$loading.hide()
           }},
         ] )
@@ -476,6 +477,7 @@ export default {
           {text: '确定',onPress:async()=>{
             this.$loading.show()
             await this.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
+            this.$eventBus.$emit("dzqzqz", '是')
             this.$loading.hide()
           }},
 				] )
