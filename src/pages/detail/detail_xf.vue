@@ -208,7 +208,7 @@
 							<span class="bit-hidden">{{ initTabFn(`tab_zjlb_0`) }}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`" :key="'index_zjlb0'">
-							<up-load notitle :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" :data="modulesData" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load>
+							<up-load notitle :ref="`tab_zjlb_0`" :ywbh="ywbh" @dzqmqz="dzqmqz" :zjlbData="zjlbData" :data="modulesData" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
@@ -2081,7 +2081,6 @@ export default {
 					}
 				}
 			}
-			
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(() => {
@@ -2260,7 +2259,11 @@ export default {
 				}
 			});
 			return modulesData;
-		}
+		},
+
+		dzqmqz(){
+		    this.init()
+		},
 	}
 };
 </script>

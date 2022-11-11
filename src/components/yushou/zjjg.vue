@@ -36,7 +36,7 @@
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管协议项目" auto-grow v-model="jg.xyxm"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled label="监管协议项目" auto-grow v-model="jg.xyxm"></bit-input></v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -56,7 +56,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管协议编号" auto-grow v-model="jg.jgxybh"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管协议项目" auto-grow :value="jg.xmmc + jg.xmzl + jg.lhStr"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled label="监管协议项目" auto-grow :value="jg.xmmc + jg.xmzl + jg.lhStr"></bit-input></v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>

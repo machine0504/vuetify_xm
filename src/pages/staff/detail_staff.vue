@@ -304,7 +304,7 @@
             </v-tab>
             <v-tab-item :value="`tab_zjlb_0`" :key="'index_zjlb0'">
               <!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
-              <up-load :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
+              <up-load :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" @dzqmqz="dzqmqz" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
             </v-tab-item>
           </template>
         </template>
@@ -390,6 +390,7 @@ export default {
       //抵押权 是否需要合并到 抵押权人上面
       qlhb: false,
       formRules,
+     
     };
   },
   async activated() {
@@ -1267,6 +1268,7 @@ export default {
           }
         })
       }
+
       this.isLoad = false;
       //动态设置高度
       let timer = setTimeout(() => {
@@ -1578,6 +1580,9 @@ export default {
           this.modulesData.jd_ql.dyq = [...this.modulesData.jd_ql.dyq, ...item.dyxxsz]
         }
       })
+    },
+    dzqmqz(){
+      this.init()
     },
   }
 };

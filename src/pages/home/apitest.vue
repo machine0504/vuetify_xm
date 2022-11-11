@@ -77,10 +77,10 @@
       >读卡测试</v-btn
     >
 		<v-btn
-		  color="info"
+		  color="success"
 		  style="margin-right: 16px; margin-bottom: 12px"
 		  @click="test12"
-		  >铜陵跳转测试</v-btn
+		  >测试12</v-btn
 		>
   </v-container>
 </template>
@@ -570,9 +570,11 @@ export default {
       )
     },
 		async test12(){
-			let wstToken = this.$bit.storage.getItem('_wstToken');
-			let url = encodeURIComponent(`https://www.tlsbdc.cn/tlweb/app/tlcx.html?token=${wstToken}`);
-			this.$bit.router.push('/iframe_page',{iframeUrl: url,marginTop:60});
+			await this.$confirm('您可能未保存的信息,是否保存?', [
+			  {
+			    text: '取消'
+			  }
+			])
 		}
   },
 }

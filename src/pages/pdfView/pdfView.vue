@@ -6,6 +6,9 @@
     <v-btn @click="()=>{$router.back()}" class="btnBack" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
       <v-icon>mdi-arrow-left-thick</v-icon>
     </v-btn>
+	<v-btn v-if="isTongling && allurl.indexOf('downloadjtfc')!=-1" @click="refresh" class="refresh" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
+	  <v-icon>mdi-cached</v-icon>
+	</v-btn>
 
     <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
 
@@ -54,6 +57,7 @@
 <script>
 import Pdfh5 from 'pdfh5';
 import axios from 'axios';
+import { http_noLoadingAndErrorMsg } from '../../common/http';
 export default {
 	props:{
 		isComponent:{
@@ -72,48 +76,13 @@ export default {
 		allurl:'',
 		dialog:false,
 		pdfDownUrl:'',
+		isTongling: window.baseConfig.versionType.indexOf('铜陵') != -1,
 		isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+		isRefresh: false,
     };
   },
   mounted() {
-    let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
-    let config = {
-		responseType: 'arraybuffer',
-    }
-    if(this.isChongQing){
-        config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
-    }
-	if(this.isComponent){
-        this.allurl = window.baseConfig.baseUrl+this.urlStr
-        //this.allurl = `${this.allurl}&token=${token}` 
-		console.log('合同预览',this.allurl)
-		axios.get(this.allurl, config).then(res => {
-			console.log(res.data)
-			this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
-			  data: res.data
-			});
-		});
-	}else if(this.$route.query.pdfUrl){
-		console.log(this.$route.query.pdfUrl)
-		this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
-		//this.allurl = `${this.allurl}&token=${token}` 
-		console.log(this.allurl)
-		console.log('合同预览123',this.allurl)
-		this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
-		axios.get(this.allurl, config).then(res => {
-			this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
-            data: res.data,
-			cMapUrl:'font_family'
-          });
-			console.log(this.pdfh5)
-        });
-    }else{
-		this.$message.error('paf路径不存在。015HZJ');
-		let timer = setTimeout(()=>{
-        clearTimeout(timer);
-			this.$bit.router.back();
-		},1500)
-    }
+    this.inintPdf();
   },
   methods: {
 		copy() {
@@ -124,6 +93,75 @@ export default {
       document.execCommand("Copy"); // 执行浏览器复制命令
       this.$message.success("链接复制成功!");
 		},
+	async refresh() {
+		if(this.isRefresh){
+			this.$message.warning("正在查询，请稍后再试!");
+		}else{
+			await this.$confirm('是否确认要刷新家庭房产明细?', [
+				  {
+					text: '取消'
+				  },
+				  {
+					text: '确认',
+					onPress: async () => {
+					 if(this.urlStr){
+						let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
+						this.isRefresh = true;
+						http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(async res => {
+							this.isRefresh = false;
+							await this.$confirm('家庭房产明细刷新成功！', [{text: '知道了',onPress: async () => {
+										this.inintPdf();
+									}
+								}
+							]);
+						});
+					 }
+					}
+				  }
+				])
+		}
+		
+	},
+	inintPdf(){
+		let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
+		let config = {
+			responseType: 'arraybuffer',
+		}
+		if(this.isChongQing){
+		    config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
+		}
+		if(this.isComponent){
+		    this.allurl = window.baseConfig.baseUrl+this.urlStr
+		    //this.allurl = `${this.allurl}&token=${token}` 
+			console.log('合同预览',this.allurl)
+			axios.get(this.allurl, config).then(res => {
+				console.log(res.data)
+				this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+				  data: res.data
+				});
+			});
+		}else if(this.$route.query.pdfUrl){
+			console.log(this.$route.query.pdfUrl)
+			this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
+			//this.allurl = `${this.allurl}&token=${token}` 
+			console.log(this.allurl)
+			console.log('合同预览123',this.allurl)
+			this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
+			axios.get(this.allurl, config).then(res => {
+				this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+		        data: res.data,
+				cMapUrl:'font_family'
+		      });
+				console.log(this.pdfh5)
+		    });
+		}else{
+			this.$message.error('paf路径不存在。015HZJ');
+			let timer = setTimeout(()=>{
+		    clearTimeout(timer);
+				this.$bit.router.back();
+			},1500)
+		}
+	},
     downloadPDf() {//下载文件
       
         // setTimeout(()=>{
@@ -240,6 +278,14 @@ export default {
   top: 65px;
   right: 50px;
   z-index: 10;
+}
+.refresh{
+  position: fixed;
+  top: 65px;
+  right: 90px;
+  z-index: 10;
+  font-weight:bold;
+  //color: #229211;
 }
 .pdfjs .viewerContainer{
 	height: auto !important;

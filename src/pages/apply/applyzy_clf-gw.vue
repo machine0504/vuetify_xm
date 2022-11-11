@@ -345,14 +345,14 @@ export default {
 					if(this.tabTimer){
 						clearTimeout(this.tabTimer);
 					}
-					await this.$loading.show();
-					await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
-						this.modulesData = this.$bit.initKDXXFn(this.modulesData);
-						await this.$loading.hide();
-					}).catch(async err=>{
-						this.modulesData = this.$bit.initKDXXFn(this.modulesData);
-						await this.$loading.hide();
-					})
+					// await this.$loading.show();
+					// await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+					// 	this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+					// 	await this.$loading.hide();
+					// }).catch(async err=>{
+					// 	this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+					// 	await this.$loading.hide();
+					// })
 				},0)
 			}	
 		}
