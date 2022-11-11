@@ -300,6 +300,7 @@ export default {
 			giveupzjtg:false,
 
 			isHouseInfo:false,
+
 		};
 	},
 	async activated() {
@@ -353,6 +354,7 @@ export default {
 				//这里添加以下调用电子签名签章
 				if(this.isChongQing||this.versionType.indexOf('邢台')>=0||this.versionType.indexOf('铜陵')>=0){
                     this.$bit.kaiqiDianZi(this.ywbh,this.ywdy)
+					//铜陵修改为新模式 2022/11/10
 				}
 				this.isLoad = true;
 				this.tabArr = [];

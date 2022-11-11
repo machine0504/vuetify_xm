@@ -334,7 +334,6 @@ export default {
 			//邢台需要校验是否房源发布
 			isHouseInfo:false,
 			dyzlData:{},
-			sfqzqz:{}
 		};
 	},
 	async activated() {
@@ -434,10 +433,6 @@ export default {
 				this.hiddenLoadFn(true);
 				this.isLoad = true;
 				this.tabArr = [];
-				//铜陵修改为新模式
-				this.$http.post( '/jgdzqz/hqywqzzt', {ywbh: this.ywbh} ).then(res=>{
-					this.sfqzqz = res
-				})
 				await this.getYwdyFn(async () => {
 					//20221014 根据ywbh获取抵押信息 抵押直连
 					if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'){
@@ -2276,26 +2271,7 @@ export default {
 
 
 
-			//添加铜陵允许发起或者取消电子签字签章
-			if(this.versionType.indexOf('铜陵')>=0){
-                if(this.sfqzqz&&this.sfqzqz.ywsfxyqz=='是'){
-					this.btnType.btns.unshift({
-						str: `取消电子签章或签名`,
-						color: '#FF9652',
-						fn: async () =>{
-							this.$confirm( '确认取消电子签名或签章,如果取消将删除所有的电子签名签章数据!', [
-								{text: '取消',onPress:async()=>{}},
-                                {text: '确定',onPress:async()=>{
-                                    this.$loading.show()
-									await this.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
-									await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-									this.init()
-								}},
-							] )
-						}
-					})
-				} 
-			}
+			
 
 			this.isLoad = false;
 			//动态设置高度

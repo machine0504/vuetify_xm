@@ -390,6 +390,7 @@ export default {
       //抵押权 是否需要合并到 抵押权人上面
       qlhb: false,
       formRules,
+     
     };
   },
   async activated() {
@@ -1267,6 +1268,7 @@ export default {
           }
         })
       }
+
       this.isLoad = false;
       //动态设置高度
       let timer = setTimeout(() => {
