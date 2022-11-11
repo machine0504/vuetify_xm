@@ -3478,8 +3478,8 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 											} )
 										} else {
 											if(!throttleMark){
-												throttleMark = 1;
 												await zjjgComFn( modulesData, ywxh, ywbh, hddy );
+												throttleMark = 1;
 												await Vue.prototype.$api.submitData( {
 													hdxh: ywxh,
 													ywbh: ywbh,
