@@ -156,9 +156,9 @@ export default {
         }
     },
     created(){
-        //跳转苏服办
-        // console.log(window.lightAppJssdk.user.getTicket)
-        // if(window.lightAppJssdk.lightAppJssdk.user.getTicket){
+        //跳转苏服办 =>应用压缩包上传的方式
+        //1.mobile 2.连云港或者盐城 3.不存在third-login 4.不存在cordova =>表示是苏服办登录
+        // if(this.$bit.deviceType != 'PC' && (this.versionType.indexOf('连云港')!=-1||this.versionType.indexOf('盐城')!=-1) && window.location.href.indexOf('third-login')==-1 && !window.cordova){
         //     this.$router.push('/third-login-jszw-mobile')
         // }
         //判断缓存里面是否存有当前的dlzh

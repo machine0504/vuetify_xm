@@ -193,15 +193,13 @@ export default {
         this.items.forEach((value) => {
           value.id = value.ywdyxh;
           value.name =
-            value.hdmc +
+            value.hdzsmc +
             "|" +
             value.ywdyxh +
             "|" +
-            value.llywmc +
-            "|" +
-            value.xtmc;
+            value.llywmc
           delete value.ywdyxh;
-          delete value.hdmc;
+          delete value.hdzsmc;
           value.children.forEach((val) => {
             val.id = val.ywdyxh;
             val.name = val.hdmc+"|"+val.ywdyxh;
@@ -236,15 +234,13 @@ export default {
         this.items.forEach((value) => {
           value.id = value.ywdyxh;
           value.name =
-            value.hdmc +
+            value.hdzsmc +
             "|" +
             value.ywdyxh +
             "|" +
-            value.llywmc +
-            "|" +
-            value.xtmc;
+            value.llywmc
           delete value.ywdyxh;
-          delete value.hdmc;
+          delete value.hdzsmc;
           value.children.forEach((val) => {
             val.id = val.ywdyxh;
             val.name = val.hdmc+"|"+val.ywdyxh;
