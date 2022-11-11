@@ -5017,6 +5017,8 @@ const  qzqzzt = async (ywbh,callback)=>{
         }
 		let QianZiZhuangTai = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})
 		if(QianZiZhuangTai.status!='2'){
+			await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
+			await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
 			Vue.prototype.$confirm( '业务未签署完成无法更新文件,是否需要分享签字二维码给签署人员？', [
 				{text: '取消',onPress:async()=>{
 				  
