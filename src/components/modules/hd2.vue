@@ -182,6 +182,9 @@
                   </v-col>
                 </template>
               </template>
+              <v-col v-if="versionType.indexOf('铜陵')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-select :disabled="!canEdit()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
+							</v-col>
             </v-row>
           </v-card-text>
         </v-card>
@@ -256,7 +259,10 @@ export default {
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
 
       //20200316重庆用户要求写死
-      chhongqingmc:'存量房买卖'
+      chhongqingmc:'存量房买卖',
+
+      sfqzqzvalue:'',
+      sfqzqzxz:[{text:'是',value:"是"},{text:'否',value:"否"}],
     };
   },
   async created() {
@@ -269,6 +275,13 @@ export default {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
     }
 		this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
+    if(this.versionType.indexOf('铜陵')>=0){
+      this.$http.post('/jgdzqz/hqywqzzt',{ywbh: this.ywbh} ).then(res=>{
+        if(res&&res.ywsfxyqz=='是'){
+          this.sfqzqzvalue = '是'
+        }
+      })
+    }
   },
   watch: {},
   mounted() { },
@@ -441,6 +454,34 @@ export default {
       } else {
         return this.ywdy.ywxl;
       }
+    },
+    selectchange(e){
+      if(e=='否'){
+        this.$confirm( '确认取消电子签名或签章,如果取消将删除所有的电子签名签章数据!', [
+          {text: '取消',onPress:async()=>{
+            this.sfqzqzvalue = '是'
+          }},
+          {text: '确定',onPress:async()=>{
+            this.$loading.show()
+            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+            await this.$http.post('/jgdzqz/bcywsfxyqz', {ywbh:this.ywbh,ywsfxyqz:'否'} )
+            this.$loading.hide()
+          }},
+        ] )
+      }else{
+        this.$confirm( '确认需要开启电子签名签章？', [
+          {text: '取消',onPress:async()=>{
+            this.sfqzqzvalue = '否'
+          }},
+          {text: '确定',onPress:async()=>{
+            this.$loading.show()
+            await this.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
+            this.$loading.hide()
+          }},
+				] )
+						
+				
+      }
     }
   }
 };
@@ -471,4 +512,10 @@ export default {
   min-width: initial !important;
   padding: 0 !important;
 }
+.select-container {
+	position: relative;
+	padding: 0;
+	margin-bottom: 2px;
+}
+
 </style>

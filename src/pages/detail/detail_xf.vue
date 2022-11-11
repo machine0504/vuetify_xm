@@ -2081,7 +2081,6 @@ export default {
 					}
 				}
 			}
-			
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(() => {
