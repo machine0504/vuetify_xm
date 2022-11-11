@@ -551,8 +551,8 @@ export default {
 			if (gr.grlb.indexOf('代理') != -1) {
 				await this.$loading.show();
 				gr.sfyx = '0';
-				this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
-				this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+				this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
+				this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0')>-1?1:0);
 				await this.$loading.hide();
 			} else {
 				await this.$loading.hide();
