@@ -5,9 +5,10 @@
       <div v-if="!uploadState || !uploadEdit">
         <div class="bit-title" v-if="!notitle">
           <bit-title title="附件资料">
-
             <slot name='title'></slot>
-
+            <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
+            获取签署文件
+            </v-btn>
             <template slot="btn" v-if="uploadEdit">
               <v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList && $bit.deviceType == 'Mobile'">
                 <span style="font-size: 16px">获取电子证照</span>
@@ -358,6 +359,9 @@ export default {
       sfjnqs: null,
       formRules,
       gpyVideoSrc: `http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`,
+
+      //铜陵添加一个更新签署文件的值
+      sfqzqzvalue:'否'
     };
   },
   props: {
@@ -412,6 +416,15 @@ export default {
     },
   },
   async created() {
+    //铜陵添加监听事件
+    this.$eventBus.$on("dzqzqz", this.dzqsxg)
+    if(this.versionType.indexOf('铜陵')>=0){
+      this.$http.post('/jgdzqz/hqywqzzt',{ywbh: this.ywbh} ).then(res=>{
+        if(res&&res.ywsfxyqz=='是'){
+          this.sfqzqzvalue = '是'
+        }
+      })
+    }
     /*判断是否已经上传了完税证明*/
     this.zjlbData.forEach(v => {
       if (v.wjmc == '完税证明' && v.uploadList.length > 0) {
@@ -1282,6 +1295,25 @@ export default {
       await this.$http.post('/blsc/swWsxxGet', { ywbh: this.ywbh }).then(async res => {
         await this.refresh();
       })
+    },
+
+    gxqzqzwj(){
+      this.$confirm( '是否需要下载已签署完成的电子签名签章文件？', [
+				{text: '取消',onPress:async()=>{
+				  
+				}},
+				{text: '确定',onPress:async()=>{
+          this.$loading.show()
+          this.$bit.qzqzzt(this.ywbh,()=>{
+            this.$confirm('下载电子签名签章文件成功!',[{text: '确定',onPress:async()=>{this.$emit('dzqmqz')}}])
+          })
+          
+				}},
+			] )
+     
+    },
+    dzqsxg(e){
+      this.sfqzqzvalue = e
     }
   },
 };

@@ -5000,6 +5000,12 @@ const  qzqzzt = async (ywbh,callback)=>{
         }
     }
     let qianZhangObj = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:ywbh})
+	if ( qianZhangObj.type == 'fail' ) {
+		Vue.prototype.$confirm( rest.message, [ {
+			text: '知道了'
+		} ] );
+		return false
+	}
     if(qianZhangObj.status=='2'){
         let resArr = await Promise.all([Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:ywbh}),
                                 Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})])
@@ -5009,9 +5015,30 @@ const  qzqzzt = async (ywbh,callback)=>{
                 await Vue.prototype.$http.post('/jgdzqz/update/updateGrKey',{ywbh:ywbh})
             }
         }
-    }
-    if(callback){
-        callback()
+		let QianZiZhuangTai = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})
+		if(QianZiZhuangTai.status!='2'){
+			await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
+			await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
+			Vue.prototype.$confirm( '业务未签署完成无法更新文件,是否需要分享签字二维码给签署人员？', [
+				{text: '取消',onPress:async()=>{
+				  
+				}},
+				{text: '确定',onPress:async()=>{
+					let shareConfig = {
+						config1: `前往签字确认页面:`,
+						config2: '有待签署的文件',
+						config11: '业务编号:',
+						config22: ywbh,
+						config3: `业务未签署完成`
+					}
+					Vue.prototype.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${ywbh}&signusertype=1`, false )
+				}},
+			] )
+			return false
+		}
+		if(callback){
+			callback()
+		}
     }
 }
 
