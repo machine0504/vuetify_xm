@@ -87,8 +87,17 @@
 			
 		}),
 		created() {
+			
+		},
+		mounted(){
 			this.$getTop()
-			this.paramObj = this.$bit.router.get(this)
+			this.paramObj = this.$bit.router.get(this);
+			if(this.$route.query.ywdl && this.$route.query.ywxh){
+				this.paramObj = {
+					ywdl:this.$route.query.ywdl,
+					ywxh:this.$route.query.ywxh,
+				}
+			}
 			if(this.paramObj && this.paramObj.params){
 				this.registerParam = this.paramObj.params;
 				console.log('注册页面传参=====',this.registerParam)
@@ -101,14 +110,13 @@
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.dwxh || this.paramObj.ywbh){
 				this.getZdAndYw(()=>{
-                    this.getZjlbFn(this.paramObj.ywbh)
+			              this.getZjlbFn(this.paramObj.ywbh)
 				})
 				
 			}else{
 				this.checkIfEdit()
 			}
 		},
-		computed: {},
 		watch: {
 		},
 

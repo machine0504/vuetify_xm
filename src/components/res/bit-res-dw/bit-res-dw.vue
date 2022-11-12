@@ -14,7 +14,7 @@
 			item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select required :noDefault='true' label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
+			<bit-select required :noDefault='isHanZhong?false:true' label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
 			 item-value="dickey" @change='changedw' :rules="validateRules.NOEmpty" :items="dwlb"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -181,6 +181,7 @@
 				},
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+				isHanZhong: window.baseConfig.versionType.indexOf('汉中') != -1,
 				dwlb:[],
 				//马玉杰20220630-004
 				dwlb_zjqy:true,
@@ -206,7 +207,11 @@
 		},
 		created() {
 			console.log("公共户组件", this.dw)
-			if(this.isChongQing){
+			if(this.isHanZhong){
+				this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx.filter(item=>{
+					return item.dickey=='监管银行';
+				})
+			}else if(this.isChongQing){
                 try{
 					this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
 					let text = ['开发企业','经纪企业','银行','住建/房管','公积金中心','担保企业','房地产协会','保证企业']
@@ -219,6 +224,7 @@
 			}else{
 				this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
 			}
+			console.log('dwlb=====',this.dwlb);
 			console.log('单位类型=====',this.grInfo);
 			if(this.grInfo){
 				this.dw.dlrzjhm =this.grInfo.zjhm;

@@ -183,7 +183,7 @@
 										楼盘表
 										<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 									</v-btn>
-									<template v-if="item.isSelected">
+									<template v-if="item.isSelected&&ywdy.hddy.hdwzh=='首活动'">
 										<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="warning" @click="delFn(item)">
 											移除
 											<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -293,7 +293,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<btn ref="btn" :btnType="btnType"></btn>
+		<btn ref="btn" :btnType="btnType" style="background-color: #fff;padding-left: 256px;"></btn>
 		
 	</div>
 </template>
