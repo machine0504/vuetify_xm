@@ -4425,7 +4425,7 @@ const biangengguanxi = (ywbh,sjywmc)=>{
 
 const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 	Vue.prototype.$loading.show( )
-	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 ||
+	if ( 
 		window.baseConfig.versionType.indexOf( '重庆' ) != -1
 		||window.baseConfig.versionType.indexOf( '邢台' ) != -1
 	) {

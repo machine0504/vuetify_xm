@@ -107,10 +107,13 @@ export default {
 					 if(this.urlStr){
 						let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
 						this.isRefresh = true;
-						http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(res => {
+						http_noLoadingAndErrorMsg.post("/export/exportJtfcmxfile", { ywbh: ywbh }).then(async res => {
 							this.isRefresh = false;
-							this.$message.success('家庭房产明细刷新成功！');
-							this.inintPdf();
+							await this.$confirm('家庭房产明细刷新成功！', [{text: '知道了',onPress: async () => {
+										this.inintPdf();
+									}
+								}
+							]);
 						});
 					 }
 					}
