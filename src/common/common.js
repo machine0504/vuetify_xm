@@ -4562,7 +4562,6 @@ const DianZiQianZi = ( ywbh, callback ) => {
 						res.signUrlData.forEach(item=>{name.push(item.userName)})
 						name = name.toString()
 					}catch(e){}
-					await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {ywbh: qianziywbh,flowId: res.flowId} )
 					let shareConfig = {
 						config1: `前往签字确认页面:`,
 						config2: '有待签署的文件',
