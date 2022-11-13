@@ -4573,7 +4573,6 @@ const DianZiQianZi = ( ywbh, callback ) => {
 					Vue.prototype.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${qianziywbh}&signusertype=1`, false )
 					return false
 				}else{
-                    await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: qianziywbh}, {bitload: false} )
 					resolve( )
 				}
 			}
