@@ -218,7 +218,7 @@ export default {
 					}
 				
 				}
-				this.$http.post('adiAllPost/dsj-dzyq-ckqyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm}).then(qiyekey=>{
+				this.$http.post('/adiAllPost/dsj-dzyq-ckqyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm}).then(async qiyekey=>{
 					if(qiyekey.isExist=='true'){
 						if(qiyekey.sealKey.sfbz=='是'){
 						   this.$message.success('该业务已经签章完毕')
@@ -269,9 +269,9 @@ export default {
 								}
 							})
 						}else{
+							await this.$http.post('/jgdzqz/tlbcdzqzQyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm,certinfo:this.grInfo.zjhm})
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
 								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
-								await this.$http.post('/jgdzqz/tlbcdzqzQyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm,certinfo:this.grInfo.zjhm})
 								let isshow = false
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
