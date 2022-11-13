@@ -4555,6 +4555,7 @@ const DianZiQianZi = ( ywbh, callback ) => {
 				if(QianZiZhuangTai.status=='0'||QianZiZhuangTai.status=='1'){
                     //上传需要电子签字的文件
 					let res = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: qianziywbh,signusertype: 1} )
+					await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:ywbh,flowId:res.flowId})
 					await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
 					let name = []
 					try{
@@ -5001,7 +5002,7 @@ const  qzqzzt = async (ywbh,callback)=>{
     }
     let qianZhangObj = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:ywbh})
 	if ( qianZhangObj.type == 'fail' ) {
-		Vue.prototype.$confirm( rest.message, [ {
+		Vue.prototype.$confirm( qianZhangObj.message, [ {
 			text: '知道了'
 		} ] );
 		return false
@@ -5017,7 +5018,8 @@ const  qzqzzt = async (ywbh,callback)=>{
         }
 		let QianZiZhuangTai = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})
 		if(QianZiZhuangTai.status!='2'){
-			await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
+			let res = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
+			await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:ywbh,flowId:res.flowId})
 			await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
 			Vue.prototype.$confirm( '业务未签署完成无法更新文件,是否需要分享签字二维码给签署人员？', [
 				{text: '取消',onPress:async()=>{
