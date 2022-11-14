@@ -262,10 +262,8 @@ export default {
 
 <style lang="scss" scoped>
 .bit-page-container {
-  position: fixed;
-  top: 60px;
   padding: 0 !important;
-  height: calc(100% - 60px) !important;
+  height:100% !important;
   width: 100%;
   height: 100%;
   box-sizing: border-box;
