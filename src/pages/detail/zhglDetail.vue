@@ -49,13 +49,6 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled auto-grow label="证件号码" v-model="ywData.kfqy.zjhm"></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="电话" v-model="ywData.kfqy.lxdh"></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="8">
-												<bit-input :disabled="!canEditFn()" auto-grow label="地址" v-model="ywData.kfqy.dz"></bit-input>
-											</v-col>
-											
 											<!-- 法定代表人 -->
 										</v-row>
 									</v-card-text>
