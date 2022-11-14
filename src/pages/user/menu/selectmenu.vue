@@ -1,28 +1,46 @@
 <template>
   <v-container fluid>
-    <div style="color: orange; font-size: 18px">选择系统名称:</div>
-    <v-radio-group v-model="xtmcVal" row @change="selectXtmc">
-      <v-radio
-        v-for="(item, i) in xtmc"
-        :key="i + '_xtmc'"
-        :label="item"
-        :value="item"
-      ></v-radio>
-    </v-radio-group>
-    <v-card style="overflow: auto; margin-bottom: 24px" max-height="500px">
-      <v-card-title>实际业务名称|业务定义序号|理论业务名称|(系统名称)</v-card-title>
-      <v-treeview
-        selectable
-        selected-color="primary"
-        :items="items"
-        hoverable
-        rounded
-        v-model="itemKey"
-        @input="selectData"
-        :search="search"
-        :filter="filter"
-      ></v-treeview>
-    </v-card>
+    <template v-if="versionType.indexOf('汉中')==-1">
+      <div style="color: orange; font-size: 18px">选择系统名称:</div>
+      <v-radio-group v-model="xtmcVal" row @change="selectXtmc">
+        <v-radio
+          v-for="(item, i) in xtmc"
+          :key="i + '_xtmc'"
+          :label="item"
+          :value="item"
+        ></v-radio>
+      </v-radio-group>
+      <v-card style="overflow: auto; margin-bottom: 24px" max-height="500px">
+        <v-card-title>活动展示名称|业务定义序号|理论业务名称|(系统名称)</v-card-title>
+        <v-treeview
+          selectable
+          selected-color="primary"
+          :items="items"
+          hoverable
+          rounded
+          v-model="itemKey"
+          @input="selectData"
+          :search="search"
+          :filter="filter"
+        ></v-treeview>
+      </v-card>
+    </template>
+    <template v-else>
+      <v-card style="overflow: auto; margin-bottom: 24px" max-height="500px">
+        <v-card-title>活动展示名称|业务定义序号|理论业务名称</v-card-title>
+        <v-treeview
+          selectable
+          selected-color="primary"
+          :items="items"
+          hoverable
+          rounded
+          v-model="itemKey"
+          @input="selectData"
+          :search="search"
+          :filter="filter"
+        ></v-treeview>
+      </v-card>
+    </template>
     <v-btn color="primary" fab class="fab_btn" @click="saveData">
       保存
     </v-btn>
@@ -38,6 +56,7 @@ export default {
       search: null,
       xtmc: ['一体化', '交易', '公共'],
       xtmcVal: '一体化',
+      versionType: window.baseConfig.versionType,
     }
   },
   computed: {
@@ -46,25 +65,39 @@ export default {
     },
   },
   async created() {
-    //await this.getMenu()
+    if(this.versionType.indexOf('汉中')!=-1){
+      this.xtmcVal=''
+    }
     await this.getFjMenu()
-    //await this.getImgList()
   },
   methods: {
-    //查询当前分组下面的，和所有未被分组的菜单
-    async getMenu() {
-      if (this.$route.query.hdfzxh) {
-        await this.$http
-          .post('/qx/getMenusDqfzxdHSywbfzd', {
-            hdfzxh: this.$route.query.hdfzxh,
-          })
-          .then((res) => {
-            console.log(res)
-            this.items = res
+    //查询当前分组下面的，和所有未被分组的菜单（只查询父级菜单）
+    async getFjMenu() {
+      this.$http
+        .post('/qx/getFjMenusDqfzxdHSywbfzd', {
+          hdfzxh: this.$route.query.hdfzxh,
+          xtmc: this.xtmcVal,
+        })
+        .then((res) => {
+          console.log(res)
+          this.items = res
+          if(this.versionType.indexOf('汉中')!=-1){
             this.items.forEach((value) => {
               value.id = value.ywdyxh
               value.name =
-                value.hdmc +
+                value.hdzsmc +
+                '|' +
+                value.ywdyxh +
+                '|' +
+                value.llywmc
+              delete value.ywdyxh
+              delete value.hdzsmc
+            })
+          }else{
+            this.items.forEach((value) => {
+              value.id = value.ywdyxh
+              value.name =
+                value.hdzsmc +
                 '|' +
                 value.ywdyxh +
                 '|' +
@@ -73,47 +106,9 @@ export default {
                 value.xtmc +
                 ')'
               delete value.ywdyxh
-              delete value.hdmc
-              value.children.forEach((val) => {
-                val.id = val.ywdyxh
-                val.name = val.hdmc
-                delete val.ywdyxh
-                delete val.hdmc
-              })
+              delete value.hdzsmc
             })
-          })
-      }
-    },
-    //查询当前分组下面的，和所有未被分组的菜单（只查询父级菜单）
-    async getFjMenu(xtmc = '一体化') {
-      this.$http
-        .post('/qx/getFjMenusDqfzxdHSywbfzd', {
-          hdfzxh: this.$route.query.hdfzxh,
-          xtmc: xtmc,
-        })
-        .then((res) => {
-          console.log(res)
-          this.items = res
-          this.items.forEach((value) => {
-            value.id = value.ywdyxh
-            value.name =
-              value.hdmc +
-              '|' +
-              value.ywdyxh +
-              '|' +
-              value.llywmc +
-              '(' +
-              value.xtmc +
-              ')'
-            delete value.ywdyxh
-            delete value.hdmc
-            // value.children.forEach((val) => {
-            //   val.id = val.ywdyxh
-            //   val.name = val.hdmc
-            //   delete val.ywdyxh
-            //   delete val.hdmc
-            // })
-          })
+          }
         })
     },
     //选中数据
@@ -151,7 +146,7 @@ export default {
         })
     },
     selectXtmc() {
-      this.getFjMenu(this.xtmcVal)
+      this.getFjMenu()
     },
   },
 }
