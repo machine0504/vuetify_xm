@@ -334,6 +334,9 @@ export default {
 			//邢台需要校验是否房源发布
 			isHouseInfo:false,
 			dyzlData:{},
+
+			//北海附件需要保存一个原始值
+			fileInfo:[]
 		};
 	},
 	async activated() {
@@ -361,6 +364,38 @@ export default {
 			console.log(nVal,oVal)
 			this.ywxlChangeFn(nVal);
 		},
+		'modulesData.zjjg'(nVal, oVal) {
+             //北海添加监听 如果是选择了资金监管则添加附件
+			if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg){
+				if(this.versionType.indexOf('北海')>=0){
+					let zr = true
+					let zc = true
+					this.zjlbData.forEach(item=>{
+						if(item.wjmc=='转出方银行卡'){
+							zc = false
+						}
+						if(item.wjmc=='转入方银行卡'){
+							zc = zr
+						}
+					})
+				this.fileInfo.forEach(item=>{
+					if(item.wjmc=='转出方银行卡'&&zc){
+						this.zjlbData.unshift(item)
+					}
+					if(item.wjmc=='转入方银行卡'&&zr){
+						this.zjlbData.unshift(item)
+					}
+				})
+				}
+			}else{
+				if(this.versionType.indexOf('北海')>=0){
+					this.zjlbData = this.zjlbData.filter(item=>{
+						return item.wjmc!='转出方银行卡'&&item.wjmc!='转入方银行卡'
+					})
+				}
+				
+			}
+	    },
 	},
 	methods: {
 		exportWord(index){
@@ -571,6 +606,12 @@ export default {
 			this.zjlbData = [];
 			await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res => {
 					this.zjlbData = res.total;
+					this.fileInfo = res.total
+					if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg)){
+						this.zjlbData = this.zjlbData.filter(item=>{
+						    return item.wjmc!='转出方银行卡'&&item.wjmc!='转入方银行卡'
+						})
+					}
 					if (callback) {
 						callback();
 					} else {
