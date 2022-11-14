@@ -89,6 +89,7 @@ export default {
 		this.$getTop()
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)
+		this.yw_obj.ywdl = this.paramObj.ywdl
 		this.ywdl = this.paramObj.ywdl
 		this.ywxh = this.paramObj.ywxh
 		this.ywdy = this.paramObj.ywdy

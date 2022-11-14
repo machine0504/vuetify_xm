@@ -3249,7 +3249,7 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 let throttleMark = 0;
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
-	await fileCheck(ywbh)
+	await fileCheck(ywbh,modulesData)
 	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){
         await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 	}
@@ -4425,7 +4425,7 @@ const biangengguanxi = (ywbh,sjywmc)=>{
 
 const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 	Vue.prototype.$loading.show( )
-	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 ||
+	if ( 
 		window.baseConfig.versionType.indexOf( '重庆' ) != -1
 		||window.baseConfig.versionType.indexOf( '邢台' ) != -1
 	) {
@@ -4518,7 +4518,9 @@ const DianZiQianZi = ( ywbh, callback ) => {
 	return new Promise( async ( resolve, reject ) => {
 		let qianziywbh = ywbh
 		let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: qianziywbh} )
-		if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
+		if ( !( shifoubaocun.ywsfxyqz && shifoubaocun.ywsfyjqz ) ) {
+			resolve( )
+		}else if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
 			//判断业务是否需要签章 如果不需要则不电子签名签章 邢台为回退之后 不需要再次电子签名签章 可以直接提交
 			resolve( )
 		}else {
@@ -4555,13 +4557,13 @@ const DianZiQianZi = ( ywbh, callback ) => {
 				if(QianZiZhuangTai.status=='0'||QianZiZhuangTai.status=='1'){
                     //上传需要电子签字的文件
 					let res = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: qianziywbh,signusertype: 1} )
+					await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:ywbh,flowId:res.flowId})
 					await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
 					let name = []
 					try{
 						res.signUrlData.forEach(item=>{name.push(item.userName)})
 						name = name.toString()
 					}catch(e){}
-					await Vue.prototype.$http.post( '/jgdzqz/tlbcdzqzflowid', {ywbh: qianziywbh,flowId: res.flowId} )
 					let shareConfig = {
 						config1: `前往签字确认页面:`,
 						config2: '有待签署的文件',
@@ -4572,7 +4574,6 @@ const DianZiQianZi = ( ywbh, callback ) => {
 					Vue.prototype.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${qianziywbh}&signusertype=1`, false )
 					return false
 				}else{
-                    await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: qianziywbh}, {bitload: false} )
 					resolve( )
 				}
 			}
@@ -4959,15 +4960,28 @@ const  judgeJtfcmxInfoFn = async(ywbh,hddy,callback)=>{
 }
 
 
-//20220902 校验家庭房产明细
-const fileCheck = (ywbh)=>{
+//20220902 校验附件修改
+const fileCheck = (ywbh,data)=>{
 	return new Promise(resolve=>{
 		Vue.prototype.$api.getZjList({ ywbh: ywbh }).then(res=>{
+			let file = res
 			let fileCheck = {
 				isPass:true,
 				fileName:[]
 			}
-			res.total.forEach(item=>{
+			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
+				if(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg)){
+					file.forEach(item=>{
+						if(item.wjmc=='转出方银行卡'){
+                            item.sfbc = 0
+						}
+						if(item.wjmc=='转入方银行卡'){
+							item.sfbc = 0
+						}
+					})
+				}
+			}
+			file.total.forEach(item=>{
 				if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
 					fileCheck.isPass = false
 					fileCheck.fileName.push(item.wjmc)
@@ -5001,7 +5015,7 @@ const  qzqzzt = async (ywbh,callback)=>{
     }
     let qianZhangObj = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:ywbh})
 	if ( qianZhangObj.type == 'fail' ) {
-		Vue.prototype.$confirm( rest.message, [ {
+		Vue.prototype.$confirm( qianZhangObj.message, [ {
 			text: '知道了'
 		} ] );
 		return false
@@ -5017,7 +5031,8 @@ const  qzqzzt = async (ywbh,callback)=>{
         }
 		let QianZiZhuangTai = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})
 		if(QianZiZhuangTai.status!='2'){
-			await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
+			let res = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
+			await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:ywbh,flowId:res.flowId})
 			await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
 			Vue.prototype.$confirm( '业务未签署完成无法更新文件,是否需要分享签字二维码给签署人员？', [
 				{text: '取消',onPress:async()=>{

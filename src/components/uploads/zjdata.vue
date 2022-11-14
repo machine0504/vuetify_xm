@@ -6,7 +6,7 @@
         <div class="bit-title" v-if="!notitle">
           <bit-title title="附件资料">
             <slot name='title'></slot>
-            <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
+            <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
             获取签署文件
             </v-btn>
             <template slot="btn" v-if="uploadEdit">

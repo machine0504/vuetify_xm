@@ -485,6 +485,14 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/zhglDetail',
+		name: 'zhglDetail',
+		component: () => import('@/pages/detail/zhglDetail'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
 		path: '/detail_xf',
 		name: 'detail_xf',
 		component: () => import('@/pages/detail/detail_xf'),

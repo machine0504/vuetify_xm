@@ -200,6 +200,18 @@ export default {
 			
 			let isshow = false
 			this.ywData =  await this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+			let pdqz =await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.$route.query.ywbh})
+			if(!pdqz.isExist){
+				this.$confirm('该业务已签署完成或未发起签署任务',[
+					{
+						text:'知道了',
+						onPress:async ()=>{
+							this.$router.push('/index')
+						}
+					}
+				])
+				return false
+			}
 			this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywData.ywxh })
             let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:this.signusertype})
 			this.$loading.show()
