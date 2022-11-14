@@ -3249,7 +3249,7 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 let throttleMark = 0;
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await document.activeElement.blur( );
-	await fileCheck(ywbh)
+	await fileCheck(ywbh,modulesData)
 	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){
         await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 	}
@@ -4518,7 +4518,9 @@ const DianZiQianZi = ( ywbh, callback ) => {
 	return new Promise( async ( resolve, reject ) => {
 		let qianziywbh = ywbh
 		let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: qianziywbh} )
-		if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
+		if ( !( shifoubaocun.ywsfxyqz && shifoubaocun.ywsfyjqz ) ) {
+			resolve( )
+		}else if(shifoubaocun&&shifoubaocun.ywsfxyqz=='否'){
 			//判断业务是否需要签章 如果不需要则不电子签名签章 邢台为回退之后 不需要再次电子签名签章 可以直接提交
 			resolve( )
 		}else {
@@ -4958,15 +4960,28 @@ const  judgeJtfcmxInfoFn = async(ywbh,hddy,callback)=>{
 }
 
 
-//20220902 校验家庭房产明细
-const fileCheck = (ywbh)=>{
+//20220902 校验附件修改
+const fileCheck = (ywbh,data)=>{
 	return new Promise(resolve=>{
 		Vue.prototype.$api.getZjList({ ywbh: ywbh }).then(res=>{
+			let file = res
 			let fileCheck = {
 				isPass:true,
 				fileName:[]
 			}
-			res.total.forEach(item=>{
+			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
+				if(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg)){
+					file.forEach(item=>{
+						if(item.wjmc=='转出方银行卡'){
+                            item.sfbc = 0
+						}
+						if(item.wjmc=='转入方银行卡'){
+							item.sfbc = 0
+						}
+					})
+				}
+			}
+			file.total.forEach(item=>{
 				if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
 					fileCheck.isPass = false
 					fileCheck.fileName.push(item.wjmc)

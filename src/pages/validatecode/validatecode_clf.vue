@@ -586,6 +586,11 @@ export default {
 			this.zjlbData = [];
 			await this.$api.getZjList({ywbh: `${this.ywbh}`}).then(async res => {
 					this.zjlbData = res.total;
+					if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg)){
+						this.zjlbData = this.zjlbData.filter(item=>{
+						    return item.wjmc!='转出方银行卡'&&item.wjmc!='转入方银行卡'
+						})
+					}
 					if (callback) {
 						callback();
 					} else {
