@@ -206,10 +206,9 @@ export default {
 		},
 		
         async qianzhang(item){
-			
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
 			//获取电子签章状态
-			await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
+			this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}).then(async qianzhang=>{
 				if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 					//如果签章状态是完成，就调取签章文件下载接口，签章文件电子调取企业key接口
 					if(qianzhang.signData.isFinish){
@@ -218,6 +217,12 @@ export default {
 					}
 				
 				}
+				let Sealkey = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:item.ywbh})
+				if(Sealkey.status=='2'){
+					this.$message.success('该业务已经签章完毕') 
+					return false
+				}
+				let SignTask = this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh})
 				this.$http.post('/adiAllPost/dsj-dzyq-ckqyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm}).then(async qiyekey=>{
 					if(qiyekey.isExist=='true'){
 						if(qiyekey.sealKey.sfbz=='是'){
@@ -247,7 +252,7 @@ export default {
 							})
 						}
 					}else{
-						if(qianzhang.isExist){
+						if(SignTask.isExist){
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
 								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
