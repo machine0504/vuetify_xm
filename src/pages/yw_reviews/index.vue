@@ -30,12 +30,12 @@
           <v-card-title>评价打分</v-card-title>
           <v-card-text class="pa-1 pb-3">
             <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12" style="display: flex;justify-content: space-between;align-items: center;flex-wrap: nowrap;">
+              <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12">
+                <span style="font-size: 14px;margin: 0;white-space: nowrap;display: inline-block;margin-top: 4px;opacity: .7;">{{pjTransform(rating)}}</span>
                 <div style="display: flex;justify-content: flex-start;align-items: center;flex-wrap: nowrap;line-height: 80px;">
                   <p style="font-size: 16px;margin: 0;white-space: nowrap;">满意度 : </p>
                   <v-rating class="bit-rating" v-model="rating" length="5" color="orange lighten-1" background-color="grey lighten-1" large></v-rating>
                 </div>
-                <span style="font-size: 14px;margin: 0;white-space: nowrap;display: inline-block;margin-top: 4px;opacity: .7;">{{pjTransform(rating)}}</span>
               </v-col>
             </v-row>
             <v-row class="pa-0 ma-0" v-if="pjItems[rating]">
@@ -99,9 +99,9 @@ export default {
       selected: []
     };
   },
-  watch:{
-    rating(oldValue,newValue){
-      if(oldValue!=newValue){
+  watch: {
+    rating(oldValue, newValue) {
+      if (oldValue != newValue) {
         this.selected = []
       }
     },
@@ -141,19 +141,19 @@ export default {
     },
     async getItems() {
       await this.$http.get("/dictionary/getDic/pjxm_fcmy").then((res) => {
-        this.pjItems[5] = res.map(item=>item.dicvalue);
+        this.pjItems[5] = res.map(item => item.dicvalue);
       });
       await this.$http.get("/dictionary/getDic/pjxm_my").then((res) => {
-        this.pjItems[4] = res.map(item=>item.dicvalue);
+        this.pjItems[4] = res.map(item => item.dicvalue);
       });
       await this.$http.get("/dictionary/getDic/pjxm_jbmy").then((res) => {
-        this.pjItems[3] = res.map(item=>item.dicvalue);
+        this.pjItems[3] = res.map(item => item.dicvalue);
       });
       await this.$http.get("/dictionary/getDic/pjxm_bmy").then((res) => {
-        this.pjItems[2] = res.map(item=>item.dicvalue);
+        this.pjItems[2] = res.map(item => item.dicvalue);
       });
       await this.$http.get("/dictionary/getDic/pjxm_fcbmy").then((res) => {
-        this.pjItems[1] = res.map(item=>item.dicvalue);
+        this.pjItems[1] = res.map(item => item.dicvalue);
       });
     },
     //页面区域显示设置

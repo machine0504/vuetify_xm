@@ -43,12 +43,12 @@
         <v-card-title>评价打分</v-card-title>
         <v-card-text class="pa-1 pb-3">
           <v-row class="pa-0 ma-0">
-            <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12" style="display: flex;justify-content: space-between;align-items: center;flex-wrap: nowrap;">
+            <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12">
+              <span style="font-size: 14px;margin: 0;white-space: nowrap;display: inline-block;margin-top: 4px;opacity: .7;">{{pjTransform(currentItem.rating)}}</span>
               <div style="display: flex;justify-content: flex-start;align-items: center;flex-wrap: nowrap;line-height: 80px;">
                 <p style="font-size: 16px;margin: 0;white-space: nowrap;">满意度 : </p>
                 <v-rating class="bit-rating" :readonly="!canEdit()" v-model="currentItem.rating" length="5" color="orange lighten-1" background-color="grey lighten-1" large></v-rating>
               </div>
-              <span style="font-size: 14px;margin: 0;white-space: nowrap;display: inline-block;margin-top: 4px;opacity: .7;">{{pjTransform(currentItem.rating)}}</span>
             </v-col>
           </v-row>
           <v-row class="pa-0 ma-0" v-if="pjItems[currentItem.rating]">
@@ -117,7 +117,7 @@ export default {
   },
   watch: {
     'currentItem.rating'() {
-      if(!this.dialog){
+      if (!this.dialog) {
         return
       }
       if (this.count > 0) {
