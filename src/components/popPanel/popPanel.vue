@@ -9,12 +9,12 @@
     <v-dialog v-model="dialog" max-width="290">
       <v-list>
         <v-list-item-group color="primary">
-          <v-list-item style="relative">
+          <v-list-item style="position: relative;z-index: 1;">
             <input
               type="file"
+							capture="camera" 
               @change="uploadFile1($event)"
               accept="image/*"
-              title
               class="upload-file"
               ref="inputer"
               multiple
@@ -24,7 +24,7 @@
             </v-list-item-icon>
             <v-list-item-content>
               <v-list-item-title>
-                <v-list-item-title>相册上传</v-list-item-title>
+                <v-list-item-title>拍照上传</v-list-item-title>
               </v-list-item-title>
             </v-list-item-content>
           </v-list-item>
@@ -228,7 +228,7 @@ export default {
   opacity: 0;
   padding-top: 0px !important;
   margin-top: 0px !important;
-  z-index: 1;
+  z-index: 2;
   cursor: pointer;
   position: absolute;
 }
