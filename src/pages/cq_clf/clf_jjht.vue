@@ -164,7 +164,26 @@
                         </v-card-text>
                     </v-card>
                 </v-tab-item>
-  
+
+                <template v-for="(ht, index) in nohtyl">
+                    <template >
+                        <v-tab :href="`#tab_htylno_${index}`" :key="'index_htylno' + index">
+                            <span>{{ht.mc}}</span>
+                        </v-tab>
+                        <v-tab-item :eager='false' :value="`tab_htylno_${index}`" :key="'index_htylno' + index">
+                            <template v-if="ht.lj.indexOf('editContractCol') != -1">
+                                <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htylno_${index}`"></htcol>
+                            </template>
+                            <template v-else-if="ht.lj.indexOf('editContract') != -1">
+                                <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+                            </template>
+                            <template v-else>
+                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                            </template>
+                        </v-tab-item>
+                    </template>
+                </template>
+
 				<v-tab href="#tab_FUJIAN" key="tab_FUJIAN">
                     <span>附件信息</span>
                 </v-tab>
@@ -202,6 +221,9 @@
 <script>
 
 import preview from "@/components/preview/vue-photo-preview.js";
+import htwh from '@/pages/ctt/ht/edit-contract';
+import htyl from '@/pages/pdfView/pdfView.vue';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
 import Vue from "vue";
 import "@/components/preview/skin.css";
 var options = {
@@ -210,7 +232,7 @@ var options = {
 Vue.use(preview, options);
 export default {
     name:'clf_jjht',
-   
+    components:{htyl,htwh,htcol},
     data(){
         return {
 			versionType: window.baseConfig.versionType,
@@ -228,11 +250,13 @@ export default {
                   '协助办理不动产转移登记手续',
                   '协助办理房屋交接手续',
                   '其他（详见中介合同）',
-            ]
+            ],
+            nohtyl:[]
         }
     },
     async mounted(){
         this.intInfo()
+        this.getFileInfo()
     },
    
     methods:{
@@ -240,6 +264,11 @@ export default {
         this.$http.get('/v2/business/query/contract/ywbh?ywbh='+this.$route.query.ywbh).then(res=>{
             this.ywdata = res
             this.show = false
+        })
+       },
+       getFileInfo(){
+        this.$api.queryhtpage({ywbh: `${this.$route.query.ywbh}`,dqwqlb:'所有权',ydjd:'已登',sfkbj:1}).then(res=>{
+            this.nohtyl = res.htyl
         })
        },
        compressImg(item, id) {

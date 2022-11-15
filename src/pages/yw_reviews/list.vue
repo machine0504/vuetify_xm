@@ -8,35 +8,71 @@
         <span>{{item.pjsj.slice(0,10)}}</span>
       </template>
       <template v-slot:item.btns="{ item }">
-        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="showDetail(item)">
+        <v-btn v-if="!canEdit()" class="mb-1 ml-2 mt-1" color="primary" @click="showDetail(item)">
           查看详情
+        </v-btn>
+        <v-btn v-if="canEdit()" class="mb-1 ml-2 mt-1" color="primary" @click="showDetail(item)">
+          修改评价
         </v-btn>
       </template>
     </v-data-table>
     <v-dialog v-model="dialog" max-width="960">
       <v-card outlined max-width="960" width="100%">
-        <v-card-text class="pa-1 pb-3 pt-5">
+        <v-card-title>服务项评价</v-card-title>
+        <v-card-text class="pa-1 pb-3">
           <v-row class="pa-0 ma-0">
             <v-col class="pa-0 px-2" cols="12" sm="6" md="6" lg="6">
-              <bit-input disabled label="业务编号" v-model="ywbh"></bit-input>
+              <bit-input disabled label="事项名称" v-model="jbxx.sxmc"></bit-input>
             </v-col>
             <v-col class="pa-0 px-2" cols="12" sm="6" md="6" lg="6">
-              <bit-select label="步骤" disabled v-model="currentItem.ywdyxh" :items="ywlc" itemText="hdmc" itemValue="ywxh"></bit-select>
+              <bit-input disabled label="申请人/单位" v-model="jbxx.sqr"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="6" md="6" lg="6">
+              <bit-input disabled label="申请时间" v-model="jbxx.sqsj"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="6" md="6" lg="6">
+              <bit-select disabled label="评价服务" v-model="currentItem.ywdyxh" :items="ywlc" itemText="hdmc" itemValue="ywxh"></bit-select>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="6" md="6" lg="6">
+              <bit-input disabled label="评价对象" v-model="currentItem.wtfl"></bit-input>
             </v-col>
           </v-row>
+        </v-card-text>
+      </v-card>
+      <v-card outlined max-width="960" width="100%">
+        <v-card-title>评价打分</v-card-title>
+        <v-card-text class="pa-1 pb-3">
           <v-row class="pa-0 ma-0">
-            <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12" style="display: flex;justify-content: space-between;align-items: center;flex-wrap: nowrap;">
+            <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12">
+              <span style="font-size: 14px;margin: 0;white-space: nowrap;display: inline-block;margin-top: 4px;opacity: .7;">{{pjTransform(currentItem.rating)}}</span>
               <div style="display: flex;justify-content: flex-start;align-items: center;flex-wrap: nowrap;line-height: 80px;">
                 <p style="font-size: 16px;margin: 0;white-space: nowrap;">满意度 : </p>
-                <v-rating class="bit-rating" :value="pjTransform(currentItem.pj)" disabled length="4" color="orange lighten-1" background-color="grey lighten-1" large></v-rating>
+                <v-rating class="bit-rating" :readonly="!canEdit()" v-model="currentItem.rating" length="5" color="orange lighten-1" background-color="grey lighten-1" large></v-rating>
               </div>
-              <span style="font-size: 14px;margin: 0;white-space: nowrap;display: inline-block;margin-top: 4px;opacity: .7;">{{currentItem.pj}}</span>
+            </v-col>
+          </v-row>
+          <v-row class="pa-0 ma-0" v-if="pjItems[currentItem.rating]">
+            <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12">
+              <p>请在下方选择您觉得<span style="color:red">{{pjTransform(currentItem.rating)}}</span>的地方</p>
+              <template v-for="(item,index) in pjItems[currentItem.rating]">
+                <div :key="'checkbox_' + index" class="checkbox">
+                  <span>{{item}}</span>
+                  <v-checkbox :key="'checkbox_' + index" v-model="currentItem.wtyy" :disabled="!canEdit()" :value="item" style="margin-left:20px"></v-checkbox>
+                </div>
+              </template>
             </v-col>
           </v-row>
           <v-row class="pa-0 ma-0">
             <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12">
-              <p style="font-size: 16px;">评价描述 : </p>
-              <v-textarea solo label="填写评价描述以便提供更好的服务" v-model="currentItem.wt" rows="10" auto-grow disabled></v-textarea>
+              <p style="font-size: 16px;">其他意见 : </p>
+              <v-textarea solo label="填写意见以便提供更好的服务" v-model="currentItem.wt" rows="10" auto-grow :disabled="!canEdit()"></v-textarea>
+            </v-col>
+          </v-row>
+          <v-row class="pa-0 ma-0" v-if="canEdit()">
+            <v-col class="pa-0 px-3" cols="12" sm="12" md="12" lg="12">
+              <v-btn class="mb-1 mx-1 mt-1 font-size-16" style="float:right" color="primary" large @click="submitPjFn">
+                保存
+              </v-btn>
             </v-col>
           </v-row>
         </v-card-text>
@@ -59,9 +95,11 @@ export default {
       headers: [],
       listData: [],
       dialog: '',
-      currentItem: '',
+      currentItem: {},
       ywlc: [],
-      pjArr: []
+      jbxx: {},
+      pjItems: [],
+      count: 0
     };
   },
   async mounted() {
@@ -78,20 +116,29 @@ export default {
     }
   },
   watch: {
-    bz(nVal, oVal) {
-      let index = this.pjArr.findIndex(v => v.ywdyxh == nVal);
-      if (index > -1) {
-        this.rating = this.pjTransform(this.pjArr[index].pj);
-        this.content = this.pjArr[index].wt;
+    'currentItem.rating'() {
+      if (!this.dialog) {
+        return
       }
-      console.log(this.rating, this.content)
-    }
+      if (this.count > 0) {
+        console.log(111)
+        this.currentItem.wtyy = []
+      }
+      this.count++
+    },
+    dialog(val) {
+      if (!val) {
+        this.count = 0
+        this.currentItem = {}
+      }
+    },
   },
   methods: {
     //初始化
     async init() {
       window.scrollTo(0, 0);
       this.listData = [];
+      await this.getItems()
       await this.listTypeFn();
       await this.getYwdyFn(async () => {
         await this.getYwlcFn(async () => {
@@ -104,13 +151,30 @@ export default {
     },
     listTypeFn() {
       this.headers = [
-        { text: '步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc', },
+        { text: '评价服务', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc', },
         { text: '评价', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'pj' },
-        { text: '评价描述', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'wt' },
         { text: '评价时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'pjsj' },
+        { text: '其他意见', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'wt' },
         { text: '评价人', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'txrqch' },
         { text: '操作', value: 'btns', align: 'center', class: 'bit-table-header', sortable: false }
       ]
+    },
+    async getItems() {
+      await this.$http.get("/dictionary/getDic/pjxm_fcmy").then((res) => {
+        this.pjItems[5] = res.map(item => item.dicvalue);
+      });
+      await this.$http.get("/dictionary/getDic/pjxm_my").then((res) => {
+        this.pjItems[4] = res.map(item => item.dicvalue);
+      });
+      await this.$http.get("/dictionary/getDic/pjxm_jbmy").then((res) => {
+        this.pjItems[3] = res.map(item => item.dicvalue);
+      });
+      await this.$http.get("/dictionary/getDic/pjxm_bmy").then((res) => {
+        this.pjItems[2] = res.map(item => item.dicvalue);
+      });
+      await this.$http.get("/dictionary/getDic/pjxm_fcbmy").then((res) => {
+        this.pjItems[1] = res.map(item => item.dicvalue);
+      });
     },
     async getList(callback) {
       await this.$loading.show();
@@ -124,7 +188,7 @@ export default {
       })
     },
     showDetail(item) {
-      this.currentItem = item
+      this.currentItem = { ...item, rating: this.pjTransform(item.pj), wtyy: item.wtyy.split(',') }
       this.dialog = true
     },
     //根据ywxh获取业务定义
@@ -143,15 +207,12 @@ export default {
     //根据ywbh获取业务流程
     async getYwlcFn(callback) {
       await this.$api.getProcess({ ywbh: this.ywbh }).then(async res => {
+        this.jbxx = {
+          sxmc: res.jbxx.sjywmc,
+          sqr: res.jbxx.cjrmc,
+          sqsj: res.jbxx.cjsj,
+        }
         this.ywlc = [...res.ywlc];
-        this.ywlc.forEach(val => {
-          this.pjArr.push({
-            ywbh: this.ywbh,
-            ywdyxh: val.ywxh,
-            wt: '',
-            pj: ''
-          })
-        })
         if (callback) {
           callback();
         }
@@ -161,36 +222,78 @@ export default {
     pjTransform(pj) {
       switch (pj) {
         case 1:
-          return '不满意'
+          return '非常不满意'
           break;
         case 2:
-          return '较满意'
+          return '不满意'
           break;
         case 3:
-          return '满意'
+          return '基本满意'
           break;
         case 4:
-          return '很满意'
+          return '满意'
           break;
-        case '不满意':
+        case 5:
+          return '非常满意'
+          break;
+        case '非常不满意':
           return 1
           break;
-        case '较满意':
+        case '不满意':
           return 2
           break;
-        case '满意':
+        case '基本满意':
           return 3
           break;
-        case '很满意':
+        case '满意':
           return 4
+          break;
+        case '非常满意':
+          return 5
+          break;
+        default:
+          return 5
           break;
       }
     },
+    //submitFn 保存评价
+    async submitPjFn() {
+      await this.$loading.show();
+      let postData = {
+        ywbh: this.currentItem.ywbh,
+        ywdyxh: this.currentItem.ywdyxh,
+        wt: this.currentItem.wt,
+        pj: this.pjTransform(this.currentItem.rating),
+        wtyy: this.currentItem.wtyy.join(','),
+        wtfl: this.currentItem.wtfl
+      }
+      await this.$http.post('/wyd/saveEvaluation', { pjxx: [postData] }, { bitload: false }).then(async res => {
+        this.dialog = false
+        await this.getList();
+        await this.$loading.hide();
+        await this.$message.success('保存成功');
+      });
+    },
+    canEdit() {
+      if (this.grInfo.dqdwlb.indexOf('住建') != -1 ||
+        this.grInfo.dqdwlb.indexOf('资规局') != -1 ||
+        this.grInfo.dqdwlb.indexOf('行政审批局') != -1 ||
+        this.grInfo.dqdwlb.indexOf('税务局') != -1 ||
+        this.grInfo.dqdwlb.indexOf('公积金中心') != -1) {
+        return false
+      } else {
+        return true
+      }
+    }
   }
 };
 </script>
 
 <style lang="scss" scoped>
+.checkbox {
+  display: flex;
+  align-items: center;
+}
 .bit-page-container {
   position: fixed;
   top: 60px;
