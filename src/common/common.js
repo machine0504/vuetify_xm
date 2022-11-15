@@ -3482,7 +3482,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 											} )
 										} else {
 											if(!throttleMark){
-												await zjjgComFn( modulesData, ywxh, ywbh, hddy );
+												if ( window.baseConfig.versionType.indexOf( '北海' ) >=0){
+													await zjjgComFn( modulesData, ywxh, ywbh, hddy );
+												}
 												throttleMark = 1;
 												await Vue.prototype.$api.submitData( {
 													hdxh: ywxh,
