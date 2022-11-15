@@ -346,7 +346,7 @@ export default {
           }
         });
         await this.$http.get('/v1/user/getSsdwlbByGrxh').then(res => {
-          console.log(res);
+          console.log(123,res);
           this.items = res;
         });
         await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res => {
@@ -556,6 +556,15 @@ export default {
             this.items.splice(i, 1)
           }
         })
+        //汉中不展示有房家庭
+        if(this.versionType.indexOf('汉中')!=-1){
+          this.items.forEach((v, i) => {
+            //汉中不展示有房家庭
+            if(v.dwlb.indexOf('有房家庭')!=-1){
+              this.items.splice(i, 1)
+            }
+          })
+        }
         //角色切换
         this.items.map((v, i) => {
           if (v.dwxh === this.dwxh) {

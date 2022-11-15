@@ -6,7 +6,7 @@
             </div>
             <div class="content_form">
                 <v-form ref="form" lazy-validation v-model="valid">
-                    <v-row>
+                    <v-row style="width:90%;margin:0 5%">
                         <v-col cols="12" style="padding:0">
                             <v-text-field
                                 v-model="username"
@@ -18,6 +18,8 @@
                                 color="#3B94FF"
                                 :rules="usernameRules"
                             ></v-text-field>
+                        </v-col>
+                        <v-col cols="12" style="padding:0">
                             <v-text-field
                                 v-model="password"
                                 placeholder="请输入密码"
@@ -30,8 +32,9 @@
                                 :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShow ? 'text' : 'password'" 
                                 @click:append="pasShow = !pasShow"
                             ></v-text-field>
-                            <v-text-field
-                                v-if="suffix"
+                        </v-col>
+                        <v-col cols="12" style="padding:0;display:flex">
+                            <v-text-field style="width:65%"
                                 v-model="code"
                                 placeholder="请输入短信验证码"
                                 prepend-inner-icon="mdi-android-messages"
@@ -39,12 +42,12 @@
                                 rounded
                                 dense
                                 color="#3B94FF"
-                                :suffix="codeText"
                             ></v-text-field>
-                            <v-text-field
+                            <v-btn @click="dialog=true" style="width:30%;margin-left:5%" color="primary" :disabled="suffix">{{codeText}}</v-btn>
+                            <!-- <v-text-field
                                 v-else
                                 v-model="code"
-                                placeholder="请输入验证码"
+                                placeholder="请输入短信验证码"
                                 prepend-inner-icon="mdi-android-messages"
                                 filled
                                 rounded
@@ -53,7 +56,7 @@
                                 :rules="coderules"
                                 append-icon="mdi-email-send-outline"
                                 @click:append="sendCode"
-                            ></v-text-field>
+                            ></v-text-field> -->
                         </v-col>
                     </v-row>
                 </v-form>
@@ -68,10 +71,37 @@
                 </button>
             </div>
         </div>
+    <v-dialog v-model="dialog" width="90%" persistent max-width="600px">
+      <v-card>
+        <v-card-text  style="display:flex;align-items: center;justify-content: center;padding:30px 0 0 0">
+            <slide-verify 
+                :r="10"
+                :w="320"
+                :h="160"
+                ref="slideblock"
+                @success="onSuccess"
+                @fail="onFail"
+                @refresh="onRefresh"
+                :accuracy="accuracy"
+                slider-text="向右滑动"
+                :imgs="imgarr"
+            ></slide-verify>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="error" text @click="dialog = false">
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     </div>
 </template>
 <script>
+import Vue from 'vue';
 import { ChongQingLogin } from '../../apis/login-login';
+import SlideVerify from 'vue-monoplasty-slide-verify';
+Vue.use(SlideVerify);
 export default {
     data(){
         return{
@@ -85,14 +115,35 @@ export default {
             coderules: [v => !!v || "验证码不能为空"],
             uuid: '',
             suffix:false,
-            codeText:'',
+            codeText:'点击获取',
             timer:null,
+            //
+            dialog:false,
+            // 精确度小，可允许的误差范围小；为1时，则表示滑块要与凹槽完全重叠，才能验证成功。默认值为5
+            accuracy: 3,
+            imgarr:[
+                'https://img1.baidu.com/it/u=3443670360,1452319546&fm=253&fmt=auto&app=138&f=JPEG?w=761&h=500',
+                'https://img1.baidu.com/it/u=1414422826,1120188394&fm=253&fmt=auto&app=120&f=JPEG?w=1422&h=800',
+                'https://img2.baidu.com/it/u=4091180573,2438402802&fm=253&fmt=auto&app=138&f=JPEG?w=889&h=500',
+                'https://img1.baidu.com/it/u=4211516160,8560457&fm=253&fmt=auto&app=120&f=JPEG?w=1280&h=800',
+                'https://img0.baidu.com/it/u=1540087360,2619938965&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500'
+            ]
         }
     },
     created(){
 
     },
     methods:{
+        onSuccess(times){
+            this.dialog=false
+            this.sendCode()
+        },
+        onFail(){
+
+        },
+        onRefresh(){
+
+        },
         //登录
         login(){
             if (this.$refs.form.validate()) {
@@ -186,7 +237,7 @@ export default {
                 this.codeText = numStr + "秒";
             } else {
                 clearInterval(this.timer);
-                this.codeText = "";
+                this.codeText = "点击获取";
                 this.suffix=false
             }
             }, 1000);
@@ -197,7 +248,7 @@ export default {
                 this.uuid = res;
             }).catch(err=>{
                 clearInterval(this.timer);
-                this.codeText = "";
+                this.codeText = "点击获取";
                 this.suffix=false
             });
         }

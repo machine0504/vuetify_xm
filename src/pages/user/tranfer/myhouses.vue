@@ -30,7 +30,7 @@
 				<div style="padding:8px 0"><v-btn color="primary" @click="djzlCx">不动产登记资料查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
 				<div style="padding:8px 0"><v-btn color="primary" @click="yfwfCx">有房无房查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
 				<div style="padding:8px 0"><v-btn color="primary" @click="zsztCx">不动产证书状态查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
-				<div style="padding:8px 0"><v-btn color="primary" @click="djtCx">地籍图查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
+				<div v-if="$bit.deviceType == 'PC'" style="padding:8px 0"><v-btn color="primary" @click="djtCx">地籍图查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
 			</div>
 		</template>
 		<!-- 查询结果 -->
@@ -210,7 +210,6 @@ export default {
 		//4.地籍图查询
 		djtCx(){
 			this.$bit.router.push('/goThreePage', { payUrl: 'http://106.14.236.174:8077/proof-server/mapplat' });
-
 		},
 		//上拉加载
 		async pullLoadingFn(){
