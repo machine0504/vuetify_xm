@@ -695,7 +695,7 @@ export default {
 			this.zjjgxz=false
 			this.dialog=false
 			this.data.zjjg=this.origin_data_zjjg
-			this.data.zjjg.jgxx.cjjg = null
+			try{this.data.zjjg.jgxx.cjjg = null}catch(e){}
 			this.$emit('giveup',false)
 		},
 		btnRefuseJD(){
