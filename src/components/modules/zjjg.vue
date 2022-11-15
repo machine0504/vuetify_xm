@@ -529,6 +529,14 @@ export default {
 		await this.jdDataFn();
 		console.log('资金监管可编辑:',this.canEdit(),this.canEditYD(),this.canEditJD())
 	},
+	watch:{
+		'data.jd_gr':{
+			deep: true,
+			handler(nVal, oVal){
+				this.jdDataFn()
+			}
+		}
+	},
 	mounted() {},
 	methods: {
 		//接受开户银行的信息
