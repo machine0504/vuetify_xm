@@ -359,9 +359,10 @@
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
-import { formRules } from '@/common/validate-rules.js';
+import { formRules ,checkIdNumberValid} from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
  import bankselect from '../../pages/cq_clf/components/bankselect.vue'
+
 export default {
 	name: 'zjjg',
 	props: {
@@ -970,10 +971,18 @@ export default {
 			if(e){
 				this.jd_gr_data.forEach(val=>{
 					if(val.grqch==e){
-						this.data.zjjg.jdzhxx.grqch=val.grqch;
-						this.data.zjjg.jdzhxx.zjhm=val.zjhm;
-						this.data.zjjg.jdzhxx.zjlb=val.zjlb;
-						this.data.zjjg.jdzhxx.grxh=val.grxh;
+						if(val.zjhm==''||val.zjhm==null||val.zjhm==undefined){
+							this.$message.error('选择的买受人证件号码有误!')
+							this.data.zjjg.jdzhxx.grqch=''
+							this.data.zjjg.jdzhxx.zjhm=''
+							this.data.zjjg.jdzhxx.zjlb=''
+							this.data.zjjg.jdzhxx.grxh=''
+						}else{
+							this.data.zjjg.jdzhxx.grqch=val.grqch;
+							this.data.zjjg.jdzhxx.zjhm=val.zjhm;
+							this.data.zjjg.jdzhxx.zjlb=val.zjlb;
+							this.data.zjjg.jdzhxx.grxh=val.grxh;
+						}
 					}
 				})
 			}else{
