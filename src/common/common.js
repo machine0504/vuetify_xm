@@ -4975,7 +4975,7 @@ const fileCheck = (ywbh,data)=>{
 			}
 			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
 				if(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg)){
-					file.forEach(item=>{
+					file.total.forEach(item=>{
 						if(item.wjmc=='转出方银行卡'){
                             item.sfbc = 0
 						}
