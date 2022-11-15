@@ -49,22 +49,36 @@
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select v-model="dw.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"></bit-select>
 			</v-col>
-			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<v-col v-if='!isChongQing&&!isHanZhong' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input label="发证机关" :disabled="!ifEdit" v-model="dw.fzjg" maxlength="50" :counter="50"
 				auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-				<bit-input v-model="dw.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+				<template v-if="isHanZhong">
+					<bit-input v-model="dw.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" disabled clearable auto-grow ></bit-input>
+				</template>
+				<template v-else>
+					<bit-input v-model="dw.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+				</template>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-				<bit-input v-model="dw.zzzjhm" maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+				<bit-input v-model="dw.zzzjhm" maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :counter="50" :label="isHanZhong?'金融许可证编码':'资质证件号码'" :disabled="!ifEdit" clearable auto-grow ></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-				<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
+				<bit-date  :today="false" :label="isHanZhong?'有效起始日期':'资质生效日期'" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-				<bit-date  :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
+				<bit-date  :today="false" :label="isHanZhong?'有效终止日期':'资质失效日期'" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
 			</v-col>
+			<template v-if="isHanZhong">
+				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+					<bit-select required :noDefault='isHanZhong?false:true' label="所属银行" :disabled="!ifEdit" v-model="dw.fjdwxh" item-text="dwqch" item-value="dwxh" :rules="validateRules.NOEmpty" :items="hzDwArr"></bit-select>
+				</v-col>
+				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+					<bit-input required label="联行号" v-model="dw.yhzh" :rules="validateRules.NOEmpty"
+					maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+				</v-col>
+			</template>
 			<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required label="法定代表人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
@@ -89,12 +103,22 @@
 				<bit-input required label="委托代理人联系电话" v-model="dw.dlrlxdh" :rules="validateRules.NOEmpty"
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
+			<template v-if="isHanZhong">
+				<template v-for="(lxObj,j) in dw.lx">
+					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" :key="'index_gddhhm_'+j">
+						<bit-input required auto-grow v-model="lxObj.gddhhm" :disabled="!ifEdit" maxlength="15" :counter="15" label="固定电话" clearable  :rules="validateRules.fixedPhoneRules"></bit-input>
+					</v-col>
+					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" :key="'index_lxxxdz_'+j">
+						<bit-input required v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="详细地址" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
+					</v-col>
+				</template>
+			</template>
 			<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
-			</v-col>	
+			</v-col>
 		</template>	
 	</v-row>
-	<template v-if="showMore">
+	<template v-if="showMore&&!isHanZhong">
 		<!-- 联系信息 -->
 		<v-row v-for="(lxObj,j) in dw.lx" :key="j" class="pa-0 ma-0">
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -136,8 +160,8 @@
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input required v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="详细地址" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-				<bit-input v-if='!isChongQing' required auto-grow v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if='!isChongQing'>
+				<bit-input required auto-grow v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
 			</v-col>
 		</v-row>
 	</template>
@@ -183,6 +207,7 @@
 				isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 				isHanZhong: window.baseConfig.versionType.indexOf('汉中') != -1,
 				dwlb:[],
+				hzDwArr:[],//汉中银行字典
 				//马玉杰20220630-004
 				dwlb_zjqy:true,
 				zjlbHasVlue:false,
@@ -205,11 +230,15 @@
 				}
 			}
 		},
-		created() {
+		async created() {
 			console.log("公共户组件", this.dw)
 			if(this.isHanZhong){
 				this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx.filter(item=>{
 					return item.dickey=='监管银行';
+				})
+				this.dw.zzzjqc = '金融许可证';
+				await this.$http.post('/organization/getExaminedDwList',{dwqch: "",dwlb: "银行"}).then(res=>{
+					this.hzDwArr = res;
 				})
 			}else if(this.isChongQing){
                 try{
