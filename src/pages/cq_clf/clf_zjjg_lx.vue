@@ -106,6 +106,14 @@ import { formRules } from '@/common/validate-rules.js';
             },
             btnTypeFn(){
                 this.btnType = {backFn:'否',btns:[]}
+                if(this.ywdata.kjjlx==''||this.ywdata.kjjlx==null||this.ywdata.kjjlx==undefined){
+                    this.$message.error('可解缴利息必须大于0')
+                    return false
+                }
+                if(this.ywdata.jjje>this.ywdata.kjjlx){
+                    this.$message.error('本次解缴金额必须小于可解缴利息')
+                    return false
+                }
                 this.btnType.btns.push({str: `提交解税利息`,color: '#1976d2',fn:async()=>{
                     if(this.$refs.submitform.validate()){
                         this.$loading.show()

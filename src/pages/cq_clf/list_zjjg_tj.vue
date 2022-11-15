@@ -22,10 +22,11 @@
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                     <v-btn @click='searchFn'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
+                    <v-btn @click='exportExcel' style="margin-left:5px"  color="primary">导出</v-btn>
                 </v-col>
             </v-row>
         </div>
-        <div class='table-div'  ref='resultRef'>
+        <!-- <div class='table-div'  ref='resultRef'>
             <el-table
                 :data="listData"
                 show-summary
@@ -46,14 +47,15 @@
         
         <div class="text-center pt-2" >
             <v-pagination @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
-        </div>
+        </div> -->
+        <div class='table-div'  v-html='html'></div>
 
        
 	</div>
 </template>
 
 <script>
-    import echarts from 'echarts'
+    import {http_no_response} from '@/common/http'
 	export default {
         name:'list_clf_zjwt',
 		components: {
@@ -79,6 +81,8 @@
             dates:[],
             jglx:[{dickey:'全款',dicvalue:'全款'},{dickey:'首付款',dicvalue:'首付款'},{dickey:'首付款+按揭款',dicvalue:'首付款+按揭款'}],
             jgzt:[{dickey:'监管中',dicvalue:'监管中'},{dickey:'监管完成',dicvalue:'监管完成'},{dickey:'监管解除',dicvalue:'监管解除'}],
+            html:"",
+            fileInfo:"",
             }
 		},
 		async created() {
@@ -106,10 +110,9 @@
                     jssj:this.$bit.bitDateFormat(),
                    
                 }
-                this.$http.post('/clfzjjg/getClfzjjgData',{...pagesearch}).then(res=>{
-                    this.allData = res.mx
-                    this.pageCount =Math.ceil( this.allData.length/10)
-                    this.paginationFn()
+                http_no_response.post('/clfzjjg/getClfzjjgData',{...pagesearch}).then(res=>{
+                    this.html = res.data.htmlStr
+                    this.fileInfo = res.data.htmlid
                     
                 })
             },
@@ -128,15 +131,33 @@
                     let jssj = this.searchInfo.jssj.toString()
                     searchInfoFn.jssj = jssj.substring(0,10)
                 }
-                this.$http.post('/clfzjjg/getClfzjjgData',{...searchInfoFn}).then(res=>{
-                    this.allData = res.mx
-                    this.pageCount =Math.ceil( this.allData.length/10)
-                    this.paginationFn()
-                    
+                http_no_response.post('/clfzjjg/getClfzjjgData',{...searchInfoFn}).then(res=>{
+                    this.html = res.data.htmlStr
+                    this.htmlid = res.data.htmlid
                 })
             },
             paginationFn(){
                 this.listData = this.allData.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10)
+            },
+            exportExcel(){
+                if(this.fileInfo.fileuuid!=''&&this.fileInfo.fileuuid!=null&&this.fileInfo.fileuuid!=undefined){
+                    this.$loading.show()
+                    let filename = '存量房统计报表'
+                    let filetype = 'xlsx'
+                    http_no_response.get(`/export/downloadExcelExportAfterPreview?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}`,{responseType: 'arraybuffer'}).then(res=>{
+                        let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
+                        let objectUrl = URL.createObjectURL(blob);
+                        let aLink =  document.createElement('a');//新添加的  尝试
+                        let evt = document.createEvent("HTMLEvents");
+                        evt.initEvent("click",true,true);
+                        aLink.download = filename+'.'+filetype;//新添加的  尝试
+                        aLink.href= objectUrl;
+                        aLink.click() 
+                        this.$loading.hide()
+                    })
+                }else{
+                     this.$message.error('请先查询信息')
+                }
             },
         }
 }

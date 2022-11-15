@@ -570,11 +570,9 @@ export default {
       )
     },
 		async test12(){
-			await this.$confirm('您可能未保存的信息,是否保存?', [
-			  {
-			    text: '取消'
-			  }
-			])
+			await this.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
+				console.log(res)
+			} )
 		}
   },
 }
