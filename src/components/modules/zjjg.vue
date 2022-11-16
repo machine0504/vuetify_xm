@@ -885,10 +885,26 @@ export default {
 			})
 		},
 		//11.25增加资金监管协议预览
-		printHt(){
-			let pdfUrl;
+		async printHt(){
+			let pdfUrl=`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52120&ywbh=${this.data.zjjg.zjjgywbh}`;
 			if(window.baseConfig.versionType.indexOf('北海') !=-1){
-				pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.data.zjjg.zjjgywbh}`
+				if(this.data.zjjg.zjjgywbh !='' && this.data.zjjg.zjjgywbh !=null){
+					await this.$http.post('v1/business/queryPdfForWorkflow', { ywbh: this.data.zjjg.zjjgywbh }).then(async res => {
+						let processHtData = res;
+						if(processHtData.length>0){
+							for(let i = 0; processHtData.length > i; i++) {
+								for (let j = 0; processHtData[i].wj.length > j; j++) {
+									if(processHtData[i].wj[j].mc=='资金委托协议'){
+										pdfUrl=processHtData[i].wj[j].lj;
+									}
+								}
+							}
+						}
+					});
+				}else{
+					that.$message.error("存量房资金监管业务编号不存在.00ZYX");
+				}
+				pdfUrl = window.baseConfig.baseUrl + pdfUrl;
 			}else{
 				pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=52120&ywbh=${this.ywbh}`
 			}
