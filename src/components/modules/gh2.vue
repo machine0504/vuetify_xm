@@ -15,7 +15,7 @@
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="自来水用户号" :disabled="!canEdit()" v-model="water.accountNo" @change="changeFn(water)" append-icon="mdi-magnify" @click:append="blurFn(water)"></bit-input>
-                <span class="ye" v-if="water.showYe">余额：{{water.ye?water.ye:'查询失败'}}</span>
+                <span class="ye" v-if="water.showYe">余额：{{water.ye||water.ye==0?water.ye:'查询失败'}}</span>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
                 <div style="display: flex; align-items: center">
@@ -44,7 +44,7 @@
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="供电用户号" :disabled="!canEdit()" v-model="electricity.accountNo" @change="changeFn(electricity)" append-icon="mdi-magnify" @click:append="blurFn(electricity)"></bit-input>
-                <span class="ye" v-if="electricity.showYe">余额：{{electricity.ye?electricity.ye:'查询失败'}}</span>
+                <span class="ye" v-if="electricity.showYe">余额：{{electricity.ye||electricity.ye==0?electricity.ye:'查询失败'}}</span>
               </v-col>
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -68,7 +68,7 @@
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="燃气用户号" :disabled="!canEdit()" v-model="gas.accountNo" @change="changeFn(gas)" append-icon="mdi-magnify" @click:append="blurFn(gas)"></bit-input>
-                <span class="ye" v-if="gas.showYe">余额：{{gas.ye?gas.ye:'查询失败'}}</span>
+                <span class="ye" v-if="gas.showYe">余额：{{gas.ye||gas.ye==0?gas.ye:'查询失败'}}</span>
               </v-col>
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -92,7 +92,7 @@
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
                 <bit-input auto-grow label="有线电视用户号" :disabled="!canEdit()" v-model="tv.accountNo" @change="changeFn(tv)" append-icon="mdi-magnify" @click:append="blurFn(tv)"></bit-input>
-                <span class="ye" v-if="tv.showYe">余额：{{tv.ye?tv.ye:'查询失败'}}</span>
+                <span class="ye" v-if="tv.showYe">余额：{{tv.ye||tv.ye==0?tv.ye:'查询失败'}}</span>
               </v-col>
 
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -485,12 +485,47 @@ export default {
     },
     checkboxChange(ldgh) {
       if (ldgh.sfyx != 1) {
+        ldgh.accountNo = null
+        this.data.ldgh.forEach((val, i) => {
+          if (val.type && val.type == ldgh.type) {
+            this.data.ldgh[i] = JSON.parse(JSON.stringify(ldgh))
+          }
+        })
         return
       }
+      if (this.versionType.indexOf('铜陵') != -1) {
+        this.tonglingConfirmHz(ldgh)
+      } else {
+        this.$http.post(`/adiAllPost/yth-sdq-mfxx`, { ywbh: this.ywbh }).then(res => {
+          this.currentItem = ldgh
+          this.currentItem.hzList = res.arrayList
+          this.dialog1 = true
+        })
+      }
+    },
+    // 铜陵直接选择第一位户主保存
+    tonglingConfirmHz(ldgh) {
       this.$http.post(`/adiAllPost/yth-sdq-mfxx`, { ywbh: this.ywbh }).then(res => {
-        this.currentItem = ldgh
-        this.currentItem.hzList = res.arrayList
-        this.dialog1 = true
+        console.log(res)
+        this.$http.post(`/houseInput/saveSDQUserInfo`, {
+          "ywbh": this.ywbh,
+          "grqch": res.arrayList[0].grqch,
+          "zjhm": res.arrayList[0].zjhm,
+          "lxdh": res.arrayList[0].lxdh,
+          "lzh": ldgh.accountNo,
+          "lzhye": ldgh.ye,
+          "sfzjlb": this.typeCN[ldgh.type],
+          'systemCode': this.$data[ldgh.type].companyList.length > 0 ? this.$data[ldgh.type].companyList[this.$data[ldgh.type].companyIndex - 1].systemCode : '',
+          'systemName': this.$data[ldgh.type].companyList.length > 0 ? this.$data[ldgh.type].companyList[this.$data[ldgh.type].companyIndex - 1].systemName : ''
+        }).then(res => {
+          // 保存户主之后才修改data中的值
+          this.data.ldgh.forEach((val, i) => {
+            if (val.type && val.type == ldgh.type) {
+              this.data.ldgh[i] = JSON.parse(JSON.stringify(ldgh))
+            }
+          })
+          this.$message.success('保存成功')
+        })
       })
     },
     cancelCompany() {
