@@ -4,6 +4,7 @@
     <v-text-field label="身份证号码" v-model="Idcard"></v-text-field>
     <v-img v-if="imgSrc" :src="imgSrc"></v-img>
     <v-text-field label="options" v-model="options"></v-text-field>
+		<bit-input v-model="testInput" label="测试"  :rules="[v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',]"></bit-input>
     <v-btn
       color="info"
       style="margin-right: 16px; margin-bottom: 12px"
@@ -92,6 +93,7 @@ export default {
       grqch: '',
       Idcard: '',
       options: "{'sycj':'mdm'}",
+      testInput: "",
       appShow: true,
       dqCity: '',
       cityOpts: [],
@@ -570,9 +572,7 @@ export default {
       )
     },
 		async test12(){
-			await this.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
-				console.log(res)
-			} )
+			console.log(this.testInput.replaceAll(' ',''))
 		}
   },
 }
