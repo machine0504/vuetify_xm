@@ -7,7 +7,7 @@
           <bit-title title="附件资料">
             <slot name='title'></slot>
             <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
-            获取签署文件
+              获取签署文件
             </v-btn>
             <template slot="btn" v-if="uploadEdit">
               <v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList && $bit.deviceType == 'Mobile'">
@@ -361,7 +361,7 @@ export default {
       gpyVideoSrc: `http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`,
 
       //铜陵添加一个更新签署文件的值
-      sfqzqzvalue:'否'
+      sfqzqzvalue: '否'
     };
   },
   props: {
@@ -418,9 +418,9 @@ export default {
   async created() {
     //铜陵添加监听事件
     this.$eventBus.$on("dzqzqz", this.dzqsxg)
-    if(this.versionType.indexOf('铜陵')>=0){
-      this.$http.post('/jgdzqz/hqywqzzt',{ywbh: this.ywbh} ).then(res=>{
-        if(res&&res.ywsfxyqz=='是'){
+    if (this.versionType.indexOf('铜陵') >= 0) {
+      this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh }).then(res => {
+        if (res && res.ywsfxyqz == '是') {
           this.sfqzqzvalue = '是'
         }
       })
@@ -552,37 +552,37 @@ export default {
   },
   methods: {
     //铜陵演示拉取土地信息
-    tlGetTdXx(wjmc, wjxh, index){
+    tlGetTdXx(wjmc, wjxh, index) {
       this.$http.post("/adiAllPost/dsj-dzzz-zzxz", {
-            CertificateType: wjmc,
-          }).then((res) => {
-            if (res.dataList) {
-              //证件压缩
-              this.$bit.dealImage(
-                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
-                1400,
-                (dataurl) => {
-                  this.$http
-                    .post("/file/upload", {
-                      zjxh: wjxh,
-                      ywbh: this.ywbh,
-                      zjmc: wjmc,
-                      imgdata: dataurl,
-                      sjly: "大数据中心"
-                    })
-                    .then((res) => {
-                      this.zjlistData[index].uploadList.push(res);
-                    });
-                }
-              );
-            } else {
-              this.$confirm("未找到,请手动上传.014MDX", [
-                {
-                  text: "知道啦",
-                },
-              ]);
+        CertificateType: wjmc,
+      }).then((res) => {
+        if (res.dataList) {
+          //证件压缩
+          this.$bit.dealImage(
+            "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+            1400,
+            (dataurl) => {
+              this.$http
+                .post("/file/upload", {
+                  zjxh: wjxh,
+                  ywbh: this.ywbh,
+                  zjmc: wjmc,
+                  imgdata: dataurl,
+                  sjly: "大数据中心"
+                })
+                .then((res) => {
+                  this.zjlistData[index].uploadList.push(res);
+                });
             }
-        });
+          );
+        } else {
+          this.$confirm("未找到,请手动上传.014MDX", [
+            {
+              text: "知道啦",
+            },
+          ]);
+        }
+      });
     },
     //启动高拍仪
     startGpy() {
@@ -619,19 +619,19 @@ export default {
     async seeDjSqb(wjmc) {
       await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
         let id;
-		if(wjmc.indexOf('登记申请表')!=-1){
-			if (res.hddy.llywmc.indexOf('存量房转移') != -1 || res.hddy.llywmc.indexOf('商品现房转移') != -1) {
-			  id = 52187
-			} else if (res.hddy.llywmc.indexOf('存量房抵押') != -1 || res.hddy.llywmc.indexOf('商品现房抵押') != -1) {
-			  id = 52184
-			} else {
-			  id = 52188
-			}
-		} else if (wjmc.indexOf('委托书')!=-1){
-			if(res.hddy.llywmc.indexOf('商品现房转移') != -1) {
-				id = 52192
-			}
-		}
+        if (wjmc.indexOf('登记申请表') != -1) {
+          if (res.hddy.llywmc.indexOf('存量房转移') != -1 || res.hddy.llywmc.indexOf('商品现房转移') != -1) {
+            id = 52187
+          } else if (res.hddy.llywmc.indexOf('存量房抵押') != -1 || res.hddy.llywmc.indexOf('商品现房抵押') != -1) {
+            id = 52184
+          } else {
+            id = 52188
+          }
+        } else if (wjmc.indexOf('委托书') != -1) {
+          if (res.hddy.llywmc.indexOf('商品现房转移') != -1) {
+            id = 52192
+          }
+        }
         await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
           var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
           var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
@@ -1039,24 +1039,39 @@ export default {
           fvtoken: res.fvtoken,
         }).then(res => {
           if (res.dataList) {
-            //证件压缩
-            this.$bit.dealImage(
-              "data:image/jpeg;base64," + res.dataList[0].imgBase64,
-              1400,
-              (dataurl) => {
-                this.$http
-                  .post("/file/upload", {
-                    zjxh: wjxh,
-                    ywbh: this.ywbh,
-                    zjmc: wjmc,
-                    imgdata: dataurl,
-                    sjly: "大数据中心"
-                  })
-                  .then((res) => {
-                    this.zjlistData[index].uploadList.push(res);
-                  });
-              }
-            );
+            if (res.dataList[0].format == 'pdf') {
+              this.$http
+                .post("/file/upload", {
+                  zjxh: wjxh,
+                  ywbh: this.ywbh,
+                  zjmc: wjmc,
+                  imgdata: res.dataList[0].imgBase64,
+                  sjly: "大数据中心",
+                  suffix: "pdf"
+                })
+                .then((res) => {
+                  this.zjlistData[index].uploadList.push(res);
+                });
+            } else {
+              //证件压缩
+              this.$bit.dealImage(
+                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                1400,
+                (dataurl) => {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: wjmc,
+                      imgdata: dataurl,
+                      sjly: "大数据中心"
+                    })
+                    .then((res) => {
+                      this.zjlistData[index].uploadList.push(res);
+                    });
+                }
+              )
+            }
           } else {
             this.$confirm("未找到,请手动上传.014MDX", [
               {
@@ -1297,22 +1312,26 @@ export default {
       })
     },
 
-    gxqzqzwj(){
-      this.$confirm( '是否需要下载已签署完成的电子签名签章文件？', [
-				{text: '取消',onPress:async()=>{
-				  
-				}},
-				{text: '确定',onPress:async()=>{
-          this.$loading.show()
-          this.$bit.qzqzzt(this.ywbh,()=>{
-            this.$confirm('下载电子签名签章文件成功!',[{text: '确定',onPress:async()=>{this.$emit('dzqmqz')}}])
-          })
-          
-				}},
-			] )
-     
+    gxqzqzwj() {
+      this.$confirm('是否需要下载已签署完成的电子签名签章文件？', [
+        {
+          text: '取消', onPress: async () => {
+
+          }
+        },
+        {
+          text: '确定', onPress: async () => {
+            this.$loading.show()
+            this.$bit.qzqzzt(this.ywbh, () => {
+              this.$confirm('下载电子签名签章文件成功!', [{ text: '确定', onPress: async () => { this.$emit('dzqmqz') } }])
+            })
+
+          }
+        },
+      ])
+
     },
-    dzqsxg(e){
+    dzqsxg(e) {
       this.sfqzqzvalue = e
     }
   },
