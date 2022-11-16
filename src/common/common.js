@@ -1205,7 +1205,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 		if(window.baseConfig.versionType.indexOf( '马鞍山' ) != -1){
 			sjywmcArr = ['存量房抵押','存量房最高额抵押']
 		}
-		if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){
+		if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){  
 			sjywmcArr = ['存量房抵押','存量房最高额抵押']
 		}
 		let sjywmc = ( hddy && hddy.sjywmc ) ? hddy.sjywmc : '';
