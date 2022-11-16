@@ -32,7 +32,7 @@
 										</v-col>
 									</template>	
 								</template>
-                <template v-else-if="ywdy.hddy.llywmc.indexOf('期房')==-1&&data.hd.ywxlxhAbled==false">
+                <template v-else-if="data.hd.ywxlxhAbled==false">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                   </v-col>
@@ -298,8 +298,6 @@ export default {
 			}else if(this.forceNoChange){
 				//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
 				return false
-			}else if(this.data.hd.ywxlxhAbled==false){
-				return false;
 			}else if (this.data.hd.type == 'revoke') {
         return false;
       } else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
