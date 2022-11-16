@@ -36,7 +36,11 @@ const getZjList = async (data) => http.get('/file/getYwZjLb/upload', { params: d
 const qRCode = async (data) => http.post('/common/QRCode', data, { bitload: false });
 
 //根据业务编号获取详情
-const queryDetailData = async (data) => http.get('/v2/business/queryDetailData', { params: {...data,...{ermuuid:Vue.prototype.$bit.session.getItem('ermuuid')}}, bitload: false });
+const queryDetailData = async (data) => {
+	let ermuuid = Vue.prototype.$bit.session.getItem('ermuuid');
+	Vue.prototype.$bit.session.removeItem('ermuuid');
+	return http.get('/v2/business/queryDetailData', { params: {...data,...{ermuuid:ermuuid}}, bitload: false });
+}
 
 //获取历史记录(单位)(新)
 const getHandleBussDataList = async (data) => http.post('/v2/business/getHandleBussDataList', data, { bitload: false });
