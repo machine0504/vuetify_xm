@@ -548,7 +548,7 @@ export default {
 			}
 			validateArr.forEach(h=>{
 				let url,dqdwlb;
-				if(this.versionType.indexOf('延安')!=-1&&this.jfjfz){
+				if(this.versionType.indexOf('延安')!=-1){
 					url = '/v1/business/getJfjfzDetail';
 					dqdwlb = this.grInfo.dqdwlb;
 					postObjData.xfcxtj.jyywzmzshm = postObj.jyywzmzshm;
