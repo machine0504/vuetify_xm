@@ -510,5 +510,10 @@ export default [
 		name: 'ycsksb',
 		component: ( ) => import( '@/pages/pay/ycsksb.vue' ),
 	},
+	{
+		path: '/hz_zjjg_lb',
+		name: 'hz_zjjg_lb',
+		component: ( ) => import( '@/pages/list/hz_zjjg_lb.vue' ),
+	},
 	
 ] 
