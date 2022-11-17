@@ -440,10 +440,10 @@ export default {
 						postData.jd_f = {...res.jd_f,zhlist:zhlist};
 					}
 					if(res.jd_gr&&res.jd_gr.length>0){
-						postData.jd_gr = res.jd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理人')==-1});
+						postData.jd_gr = res.jd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理')==-1});
 					}
 					if(res.yd_gr&&res.yd_gr.length>0){
-						postData.yd_gr = res.yd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理人')==-1});
+						postData.yd_gr = res.yd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理')==-1});
 					}
 					//生成业务
 					console.log('申请数据：',postData)	
