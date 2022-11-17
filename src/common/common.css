@@ -1138,6 +1138,7 @@ select:-ms-input-placeholder {
 .bit-lpb2-data-table.v-data-table .v-data-table__wrapper {
 	height: initial;
 	overflow-y: scroll;
+	min-height: 80px;
 }
 
 .bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr:hover {
