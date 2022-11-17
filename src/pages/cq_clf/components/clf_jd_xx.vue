@@ -515,7 +515,6 @@ export default {
 		},
 		//修改
 		canEdit(gr,zd){
-			return true
 			if(this.datainfo&&this.datainfo.zjjg&&this.datainfo.zjjg.jgzhmc){
 				return false
 			}

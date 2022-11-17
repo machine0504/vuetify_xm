@@ -1452,6 +1452,12 @@ export default {
         window.open(this.wszmlj);
       }
     },
+	copy() {
+	  var copycode = document.getElementById("form_tone");
+	  copycode.select(); // 选择对象
+	  document.execCommand("Copy"); // 执行浏览器复制命令
+	  this.$message.success("链接复制成功!");
+	},
     async hasExpress() {
       await this.$http
         .post("/adiAllPost/yth-ems-isExist", {

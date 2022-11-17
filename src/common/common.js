@@ -3256,11 +3256,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){
         await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 	}
-	if(window.baseConfig.versionType.indexOf('延安')!=-1){
-		await Vue.prototype.$http.post(`/jgdzqz/yaXzDzqz`, {
-			ywbh: ywbh
-		})
-	}
+	// if(window.baseConfig.versionType.indexOf('延安')!=-1){
+	// 	await Vue.prototype.$http.post(`/jgdzqz/yaXzDzqz`, {
+	// 		ywbh: ywbh
+	// 	})
+	// }
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 		if ( hddy.sjywmc.indexOf( '现房买卖' ) != -1 || hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) != -1 ) {
 			await DianZiQianZi( ywbh )
@@ -5041,6 +5041,11 @@ const  qzqzzt = async (ywbh,callback)=>{
 		let QianZiZhuangTai = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:ywbh})
 		if(QianZiZhuangTai.status!='2'){
 			let res = await Vue.prototype.$http.post('/adiAllPost/dsj-dzyq-scqzwj', {ywbh: ywbh,signusertype: 1} )
+			let name = []
+			try{
+				res.signUrlData.forEach(item=>{name.push(item.userName)})
+				name = name.toString()
+			}catch(e){}
 			await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:ywbh,flowId:res.flowId})
 			await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
 			Vue.prototype.$confirm( '业务未签署完成无法更新文件,是否需要分享签字二维码给签署人员？', [
@@ -5053,7 +5058,7 @@ const  qzqzzt = async (ywbh,callback)=>{
 						config2: '有待签署的文件',
 						config11: '业务编号:',
 						config22: ywbh,
-						config3: `业务未签署完成`
+						config3: `请${name}扫码签字`
 					}
 					Vue.prototype.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${ywbh}&signusertype=1`, false )
 				}},

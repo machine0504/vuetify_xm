@@ -89,7 +89,6 @@
                                                         :items="gyqk"
                                                         itemValue="dicvalue" 
                                                         itemText="dickey"
-														@input="selectchange"
                                                         noDefault
                                                         >
                                                      </bit-select>
@@ -210,8 +209,14 @@ export default {
     data() {
 		return {
 			versionType:window.baseConfig.versionType,
+            gyqk:[],
+            tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 		};
 	},
+    mounted(){
+         this.gyqk = this.tempSelectList.gyqk
+        
+    }
 }
 </script>
 
