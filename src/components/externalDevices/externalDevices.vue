@@ -221,7 +221,7 @@ export default {
       timeoutObj: null, //心跳心跳倒计时
       serverTimeoutObj: null, //心跳倒计时
       signatureImg: null, //签字图片
-      firstConc:1,//第一次连接
+      firstConc:1,//第一次连接,
     };
   },
   created() {
@@ -534,101 +534,75 @@ export default {
     */
     async signature(data) {
       return new Promise((resolve, reject) => {
-        if (this.deviceType == "pingban") {
-          if (!this.connectOk) {
-            this.$message.warning("请先链接设备!");
-            reject("请先链接设备!");
-          } else {
-            if (!window.cordova) {
-              this.resDataResetFn();
-              this.resData.dqca = "签名";
-              this.resData.grInfo = data.gr;
-              this.websocket.send(
-                JSON.stringify({
-                  name: data.name, //websocketServer执行事件依据
-                  uuid: data.uuid, //序号
-                  grInfo: data.gr, //身份信息
-                })
-              );
-              this.openFn();
-              //接收到消息的回调方法
-              this.websocket.onmessage = (event) => {
-                console.log(577,event.data)
-                this.reset();
-                let res = this.wsAccept(event.data);
-                if (res.name == "heartOk") {
-                  return;
-                }
-                //返回ipad人脸识别标志-msg 表示人脸识别不通过 ipad不读取身份证
-                if (res.value.msg) {
-                  reject(res);
-                } else {
-                  console.log(45,res)
-                  this.resData.resSignImg = res.value.img;
-                  if (res.value.cameraImage) {
-                    //人脸核身签名
-                    this.resData.resMouseImg = res.value.cameraImage;
-                  }
-                  this.resData.confirmBtn = () => {
-                    this.closeFn();
-                    this.resDataResetFn();
-                  };
-                  this.resData.isRes = true;
-                  this.openFn();
-                  resolve(res);
-                }
-              };
-            }
-          }
-        } else {
-          this.resDataResetFn();
-          this.resData.dqca = "签名";
-          this.resData.grInfo = data.gr;
-          this.openFn();
-          if (data.name == "signature") {
-            //只签名
-            this.qmRequest(data)
-              .then((res) => {
-                console.log(res);
-                let sendData = {};
-                sendData.value = res[0];
-                sendData.name = data.name;
-                sendData.uuid = data.uuid;
-                this.resData.resSignImg = sendData.value.namePhoto;
-                this.resData.confirmBtn = () => {
-                  this.closeFn();
-                  this.resDataResetFn();
-                  resolve(sendData);
-                };
-                this.resData.isRes = true;
+        //宝鸡银行使用线下模式-app
+        if(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='银行'){
+            this.$bit.cordovaFaceSign(data.gr,data.name).then(res=>{
+              resolve(res)
+            }).catch(err=>{
+               this.$message.error(err)
+            })
+        }else{
+          if (this.deviceType == "pingban") {
+            if (!this.connectOk) {
+              this.$message.warning("请先链接设备!");
+              reject("请先链接设备!");
+            } else {
+              if (!window.cordova) {
+                this.resDataResetFn();
+                this.resData.dqca = "签名";
+                this.resData.grInfo = data.gr;
+                this.websocket.send(
+                  JSON.stringify({
+                    name: data.name, //websocketServer执行事件依据
+                    uuid: data.uuid, //序号
+                    grInfo: data.gr, //身份信息
+                  })
+                );
                 this.openFn();
-              })
-              .catch((err) => {
-                reject(err);
-              });
-          }
-          if (data.name == "signbitKycFn") {
-            console.log(this.sysIp)
-            //先人脸识别再签名
-            this.rzbdRequest(data)
-              .then((res) => {
-                console.log(409, res);
-                if (
-                  res.rz.cardNum == data.gr.zjhm &&
-                  res.rz.name == data.gr.grqch
-                ) {
-                  let sendData = {
-                    name: data.name,
-                    uuid: data.uuid,
-                    value: {
-                      cameraImage: res.rz.realPhoto,
-                      gr: data.gr,
-                      IDCardInfo: res.rz.cardNum,
-                    },
-                  };
-                  sendData.value.img = res.qm[0].namePhoto;
-                  this.resData.resSignImg = sendData.value.img;
-                  this.resData.resMouseImg = sendData.value.cameraImage;
+                //接收到消息的回调方法
+                this.websocket.onmessage = (event) => {
+                  console.log(577,event.data)
+                  this.reset();
+                  let res = this.wsAccept(event.data);
+                  if (res.name == "heartOk") {
+                    return;
+                  }
+                  //返回ipad人脸识别标志-msg 表示人脸识别不通过 ipad不读取身份证
+                  if (res.value.msg) {
+                    reject(res);
+                  } else {
+                    console.log(45,res)
+                    this.resData.resSignImg = res.value.img;
+                    if (res.value.cameraImage) {
+                      //人脸核身签名
+                      this.resData.resMouseImg = res.value.cameraImage;
+                    }
+                    this.resData.confirmBtn = () => {
+                      this.closeFn();
+                      this.resDataResetFn();
+                    };
+                    this.resData.isRes = true;
+                    this.openFn();
+                    resolve(res);
+                  }
+                };
+              }
+            }
+          } else {
+            this.resDataResetFn();
+            this.resData.dqca = "签名";
+            this.resData.grInfo = data.gr;
+            this.openFn();
+            if (data.name == "signature") {
+              //只签名
+              this.qmRequest(data)
+                .then((res) => {
+                  console.log(res);
+                  let sendData = {};
+                  sendData.value = res[0];
+                  sendData.name = data.name;
+                  sendData.uuid = data.uuid;
+                  this.resData.resSignImg = sendData.value.namePhoto;
                   this.resData.confirmBtn = () => {
                     this.closeFn();
                     this.resDataResetFn();
@@ -636,15 +610,50 @@ export default {
                   };
                   this.resData.isRes = true;
                   this.openFn();
-                } else {
-                  this.closeFn();
-                  this.resDataResetFn();
-                  reject("识别的传入的个人身份不一致");
-                }
-              })
-              .catch((err) => {
-                reject(err);
-              });
+                })
+                .catch((err) => {
+                  reject(err);
+                });
+            }
+            if (data.name == "signbitKycFn") {
+              console.log(this.sysIp)
+              //先人脸识别再签名
+              this.rzbdRequest(data)
+                .then((res) => {
+                  console.log(409, res);
+                  if (
+                    res.rz.cardNum == data.gr.zjhm &&
+                    res.rz.name == data.gr.grqch
+                  ) {
+                    let sendData = {
+                      name: data.name,
+                      uuid: data.uuid,
+                      value: {
+                        cameraImage: res.rz.realPhoto,
+                        gr: data.gr,
+                        IDCardInfo: res.rz.cardNum,
+                      },
+                    };
+                    sendData.value.img = res.qm[0].namePhoto;
+                    this.resData.resSignImg = sendData.value.img;
+                    this.resData.resMouseImg = sendData.value.cameraImage;
+                    this.resData.confirmBtn = () => {
+                      this.closeFn();
+                      this.resDataResetFn();
+                      resolve(sendData);
+                    };
+                    this.resData.isRes = true;
+                    this.openFn();
+                  } else {
+                    this.closeFn();
+                    this.resDataResetFn();
+                    reject("识别的传入的个人身份不一致");
+                  }
+                })
+                .catch((err) => {
+                  reject(err);
+                });
+            }
           }
         }
       });
@@ -665,54 +674,63 @@ export default {
             this.$message.error(err)
           })
         }else{
-          let value = {};
-          if (this.deviceType == "pingban") {
-            if (!this.connectOk) {
-              this.$message.warning("请先链接设备!");
-              reject("请先链接设备!");
-            } else {
-              //平板
-              if (!window.cordova) {
-                this.resDataResetFn();
-                this.resData.dqca = "读卡";
-                console.log('duka',data)
-                this.websocket.send(
-                  JSON.stringify({
-                    name: data.name, //websocketServer执行事件依据
-                    uuid: data.uuid, //序号
-                  })
-                );
-                //接收到消息的回调方法
-                this.websocket.onmessage = (event) => {
-                  this.reset();
+          //宝鸡银行使用线下模式-app
+          if(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='银行'){
+            this.$bit.cordovaImg().then(res=>{
+              resolve(res)
+            }).catch(err=>{
+               this.$message.error(err)
+            })
+          }else{
+            let value = {};
+            if (this.deviceType == "pingban") {
+              if (!this.connectOk) {
+                this.$message.warning("请先链接设备!");
+                reject("请先链接设备!");
+              } else {
+                //平板
+                if (!window.cordova) {
                   this.resDataResetFn();
-                  let res = this.wsAccept(event.data);
-                  if (res.name == "heartOk") {
-                    return;
-                  }
-                  resolve(res);
-                };
+                  this.resData.dqca = "读卡";
+                  console.log('duka',data)
+                  this.websocket.send(
+                    JSON.stringify({
+                      name: data.name, //websocketServer执行事件依据
+                      uuid: data.uuid, //序号
+                    })
+                  );
+                  //接收到消息的回调方法
+                  this.websocket.onmessage = (event) => {
+                    this.reset();
+                    this.resDataResetFn();
+                    let res = this.wsAccept(event.data);
+                    if (res.name == "heartOk") {
+                      return;
+                    }
+                    resolve(res);
+                  };
+                }
               }
+            } else {
+              this.resDataResetFn();
+              this.resData.dqca = "读卡";
+              this.dqsfzRequest(data)
+                .then((res) => {
+                  let sendData = {};
+                  value.grqch = res.name;
+                  value.zjhm = res.cardNum;
+                  value.zjlb = "居民身份证";
+                  value.dz = res.address;
+                  sendData.value = value;
+                  sendData.name = data.name;
+                  sendData.uuid = data.uuid;
+                  this.resDataResetFn();
+                  resolve(sendData);
+                })
+                .catch((err) => {
+                  reject(err);
+                });
             }
-          } else {
-            this.resDataResetFn();
-            this.resData.dqca = "读卡";
-            this.dqsfzRequest(data)
-              .then((res) => {
-                let sendData = {};
-                value.grqch = res.name;
-                value.zjhm = res.cardNum;
-                value.zjlb = "居民身份证";
-                value.dz = res.address;
-                sendData.value = value;
-                sendData.name = data.name;
-                sendData.uuid = data.uuid;
-                this.resDataResetFn();
-                resolve(sendData);
-              })
-              .catch((err) => {
-                reject(err);
-              });
           }
         }
       });

@@ -889,7 +889,7 @@ select:-ms-input-placeholder {
 .bit-tabs1.v-tabs .v-tabs-bar {
 	box-sizing: border-box;
 	height: 44px;
-	background-color: #309BC9 !important;
+	background-color: #6595f4 !important;
 	color: #fff !important;
 	padding: 2px 0;
 	border-bottom: 3px solid rgba(0, 0, 0, 0.12);
@@ -977,7 +977,7 @@ select:-ms-input-placeholder {
 }
 
 .bit-tabs1.v-tabs .v-tab.v-tab--active {
-	color: #309BC9 !important;
+	color: #6595f4 !important;
 	background: #fff;
 	font-weight: bold;
 }
