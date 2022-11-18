@@ -89,7 +89,10 @@
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
                 <v-btn v-if="zt==1&&versionType.indexOf('重庆')>=0&&ywxh!=16316&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='80290'))"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
-                <v-btn v-if="zt==1&&ywxh!=80290&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"   @click='wqzxts(item)'    color="primary" >网签解除</v-btn>
+                <v-btn v-if="zt==1&&ywxh!=80290&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"   @click='wqzxts(item)'    color="primary" >
+                    <span v-if="versionType.indexOf('北海')>=0">解除买卖合同</span>
+                    <span v-else>网签解除</span>
+                </v-btn>
                 
 				</v-card-actions>
             </v-card>
@@ -655,12 +658,22 @@
             },
             wqzxts(item){
                 let obj = item
-                this.$confirm(`温馨提示：如您已选择资金监管，买卖合同解除的同时将一并解除资金监管!`,[
-                    {text:'取消',onPress:async ()=>{}},
-                    {text:'确定',onPress:async ()=>{
-                        this.wqzhuxiao(obj)
-                    }},
-                ])
+                if(this.versionType.indexOf('北海')>=0){
+                    this.$confirm(`温馨提示：（1）解除买卖合同的同时将一并申请买卖合同网签备案撤销;（2）如您已选择资金监管，解除买卖合同的同时将一并申请资金监管撤销！`,[
+                        {text:'取消',onPress:async ()=>{}},
+                        {text:'确定',onPress:async ()=>{
+                            this.wqzhuxiao(obj)
+                        }},
+                    ])
+                }else{
+                    this.$confirm(`温馨提示：如您已选择资金监管，买卖合同解除的同时将一并解除资金监管!`,[
+                        {text:'取消',onPress:async ()=>{}},
+                        {text:'确定',onPress:async ()=>{
+                            this.wqzhuxiao(obj)
+                        }},
+                    ])
+                }
+                
                 
             },
             //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以

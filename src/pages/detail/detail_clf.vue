@@ -336,7 +336,8 @@ export default {
 			dyzlData:{},
 
 			//北海附件需要保存一个原始值
-			fileInfo:[]
+			fileInfo:[],
+			sfzx:true,
 		};
 	},
 	async activated() {
@@ -470,11 +471,18 @@ export default {
 				this.hiddenLoadFn(true);
 				this.isLoad = true;
 				this.tabArr = [];
+				
 				await this.getYwdyFn(async () => {
 					//20221014 根据ywbh获取抵押信息 抵押直连
 					if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'){
 						this.dyzlData = await this.$http.post('/jgdzqz/dyzlQz', {ywbh: this.ywbh},{ bitload: false });
 						console.log(this.dyzlData)
+					}
+
+					//北海添加存量房判断
+					if(((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'))&&this.versionType.indexOf('北海')>=0){
+						let zxjy = await this.$http.get('/validate/validate/is/delete?ywbh='+this.ywbh)
+						this.sfzx = zxjy.isPass
 					}
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
@@ -2310,6 +2318,20 @@ export default {
                 this.btnType.btns = this.btnType.btns.filter(item=>{
 					return item.str!='分享二维码给转入方'
 				})
+			}
+
+			if((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0&&!this.sfzx){
+                this.btnType.btns = {
+					btns:[
+						{
+							str: `存在注销业务`,
+							color: '#FF9652',
+							fn: async () => {
+								this.$message.error('该业务已发起网签注销业务,无法继续办理网签!')
+							}
+						}
+					]
+				}
 			}
 
 

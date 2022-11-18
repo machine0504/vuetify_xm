@@ -3503,6 +3503,10 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 															Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
 														}
 													}
+													//北海添加存量房注销提交时同步调用接口
+													if ( window.baseConfig.versionType.indexOf( '北海' ) <0&&hddy.sjywmc=='存量房买卖合同注销'){
+														Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
+													}
 													throttleMark = 0;
 													Vue.prototype.$loading.hide( );
 													reject( err );

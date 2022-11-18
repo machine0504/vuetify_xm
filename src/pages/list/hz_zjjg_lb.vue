@@ -99,7 +99,7 @@
                 this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
-                    pageFrom : 0,
+                    currPageNo : 0,
                     pageSize : 20,
                 }
                 this.searchFn()
@@ -149,7 +149,18 @@
                     this.listData = res.rows
                 })
 			},
-            apply(){},
+            apply(item){
+                this.$confirm(`确认对${item.ywbh}进行收款`,[
+                    {text:'取消'},
+                    {text:'确定',onPress: ()=>{
+                        this.$loading.show()
+                        this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res=>{
+                            this.$message.succcess('收款成功')
+                            this.searchDataFn()
+                        })
+                    }},
+                ])
+            },
 		   
             
     }
