@@ -4,14 +4,15 @@
       <div class="box">
         <div class="flex">
           <bit-select noDefault label="监管银行" v-model="yh" :items="yhList" item-text="dickey" item-value="dickey" clearable></bit-select>
-          <bit-date label="开始时间" v-model="startTime" clearable :today="false"></bit-date>
-          <bit-date label="结束时间" v-model="endTime" clearable :today="false"></bit-date>
-        </div>
-        <div class="flex">
+          <el-date-picker v-model="time" value-format="yyyy-MM-dd HH:mm:ss" type="datetimerange" style="margin-top:10px;" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间">
+          </el-date-picker>
           <bit-input label="坐落" v-model="fwzl"></bit-input>
           <bit-input label="出卖方" v-model="zmf"></bit-input>
           <bit-input label="买受方" v-model="msf"></bit-input>
           <bit-input label="托管协议编号" v-model="ywbh"></bit-input>
+        </div>
+        <div class="flex">
+
         </div>
       </div>
       <el-table ref="lpbTable" :data="list" border style="width:100%;margin-top: 10px">
@@ -56,15 +57,14 @@ export default {
           param: "52166"
         },
       ],
-			versionType: window.baseConfig.versionType,
+      versionType: window.baseConfig.versionType,
       link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
       // link: `http://gznftz.natappfree.cc/ii-ui/export/downloadTableFile?parameter=`,
       yhList: [
         { dickey: '建设银行' }, { dickey: '大丰农商行' }, { dickey: '江苏银行' }, { dickey: '中国银行' }, { dickey: '交通银行' }, { dickey: '光大银行' }, { dickey: '上海银行' }, { dickey: '苏州银行' }, { dickey: '长江银行' }, { dickey: '射阳农商行' }, { dickey: '盐城农商行' }, { dickey: '浦发银行' }, { dickey: '滨海农商行' }, { dickey: '民生银行' }
       ],
       yh: '',
-      startTime: "",
-      endTime: "",
+      time: '',
       fwzl: '',
       zmf: '',
       msf: '',
@@ -121,15 +121,15 @@ export default {
       }
       let a = document.createElement("a")
       let str = this.link + param
-      if (this.startTime) {
-        str += `_kssj:${this.startTime}`
+      if (this.time) {
+        str += `_kssj:${this.time[0]}`
       } else {
-        str += `_kssj:1970-01-01`
+        str += `_kssj:1970-01-01 00:00:00`
       }
-      if (this.endTime) {
-        str += `_jssj:${this.endTime}`
+      if (this.time) {
+        str += `_jssj:${this.time[1]}`
       } else {
-        str += `_jssj:${this.$bit.bitDateFormat(new Date()).slice(0, 10)}`
+        str += `_jssj:${this.$bit.bitDateFormat(new Date()).slice(0, 10)} 00:00:00`
       }
       if (this.yh) {
         if (param == 52160 || param == 52163) {
