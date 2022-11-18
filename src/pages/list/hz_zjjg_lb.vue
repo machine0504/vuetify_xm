@@ -63,7 +63,7 @@
           
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
-                currPageNo : 0,
+                currPageNo : 1,
 				pageSize : 20,
             },
 
@@ -89,17 +89,17 @@
             searchFndata(){
                 this.headers=[
                     { text: '业务编号', align: 'center', value: 'ywbh' },
-                    { text: '买方全称', align: 'center', value: 'cjrdwmc' },
+                    { text: '买方全称', align: 'center', value: 'gfrgrqch' },
                     { text: '卖方全称', align: 'center', value: 'grqch' },
                     { text: '房屋坐落', align: 'center', value: 'zl' },
-                    { text: '资金监管子账号', align: 'center', value: '' },
-                    { text: '收款金额', align: 'center', value: '' },
+                    { text: '资金监管子账号', align: 'center', value: 'yhzh' },
+                    { text: '收款金额', align: 'center', value: 'xzhbqfs' },
                     { text: '操作', align: 'center', value: 'btns' },
                 ]
                 this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
-                    currPageNo : 0,
+                    currPageNo : 1,
                     pageSize : 20,
                 }
                 this.searchFn()
@@ -108,7 +108,7 @@
             searchDataFn(){
                 this.$loading.show()
 			    this.pageInfo={
-                    currPageNo : 0,
+                    currPageNo : 1,
 				    pageSize : 20,
                 }
                 this.searchFn()
@@ -119,7 +119,6 @@
                     this.$message.error('已无更多数据')
 					return false
 				}
-               
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
@@ -134,7 +133,7 @@
 							this.listData = [...this.listData,...res.rows]
 							this.showLIstMore = true
 						}
-						if(this.pageInfo.currPageNo==0){
+						if(this.pageInfo.currPageNo==1){
 							this.listData = res.rows
 						}else{
 							this.listData = [...this.listData,...res.rows]
@@ -145,7 +144,7 @@
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,xtmc:'交易',hddyxh:this.ywxh,zt:1}).then(res=>{
+                this.$http.post('/bms/search/pageSearch',{...this.pageInfo,xtmc:'交易',hddyxh:this.ywxh,zt:0}).then(res=>{
                     this.listData = res.rows
                 })
 			},
@@ -169,8 +168,6 @@
 
 <style lang="scss" scoped>
 .yewu-box{
-    display: flex;
-    flex-direction:column;
     height: 100%;
     box-sizing: border-box;
     padding: 10px;
