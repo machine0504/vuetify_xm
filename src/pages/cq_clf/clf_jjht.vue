@@ -170,7 +170,7 @@
                         <v-tab :href="`#tab_htylno_${index}`" :key="'index_htylno' + index">
                             <span>{{ht.mc}}</span>
                         </v-tab>
-                        <v-tab-item :eager='false' :value="`tab_htylno_${index}`" :key="'index_htylno' + index">
+                        <v-tab-item :eager='true'  :value="`tab_htylno_${index}`" :key="'index_htylno' + index">
                             <template v-if="ht.lj.indexOf('editContractCol') != -1">
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htylno_${index}`"></htcol>
                             </template>

@@ -235,7 +235,6 @@ export default {
             let fyfb =  await this.$http.get(`/validate/validate/is/pub?hoseId=${hdjdydm}&fbm=${fbm}`)
             this.isHouseInfo  = fyfb.isPass
         }
-
         //不等于首活动
         if(this.ywdy.hddy.hdmc!='申请'){
             this.isEdit = false

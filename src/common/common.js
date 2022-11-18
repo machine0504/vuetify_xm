@@ -169,7 +169,74 @@ const sfzduka = () =>{
 		});
 	})
 }
+//cordova拍照上传
+const cordovaImg = () =>{
+	return new Promise((resolve,reject)=>{
+		let cordova = window.cordova;
+		const that = Vue.prototype;
+		  if (cordova) {
+			navigator.camera.getPicture(takeSuccess, onFail, {
+			quality: 50, //像素质量[0,100]
+			destinationType: Camera.DestinationType.DATA_URL,
+		});
+		//成功回调
+		function takeSuccess(imageData) {
+			//身份证识别
+			that.$http.post("/idcardorc/idcardOrc", {
+				idcardstr: imageData,
+			}).then((res) => {
+				let sfzobj={
+					value: {
+						grqch: res.name.result,
+						zjhm: res.idcard_number.result,
+						zjlb: "居民身份证",
+						dz:res.address.result
+					  },
+				}
+				resolve(sfzobj)
+			});
 
+		}
+		//失败回调
+		function onFail(message) {
+			reject('拍照失败!')
+		}
+		} else {
+			reject('请在app中进行操作!')
+		}
+	})
+}
+//cordova人脸识别+签名
+const cordovaFaceSign = (grInfo,name) =>{
+	return new Promise((resolve,reject)=>{
+		window.bitPlugins.bitKyc({
+			grqch: grInfo.grqch,
+			zjhm: grInfo.zjhm,
+			options: "{'sycj':'mdm'}",
+		  }).then(res1 => {
+			if (res1.msg == "活体核验成功") {
+			  Vue.prototype.$signature({ name: name }).then(res2 => {
+					let FaceSignObj={
+						value: {
+							img: res2.split(",")[1],
+							gr: grInfo,
+							IDCardInfo: grInfo,
+							cameraImage: res1.data.image.image_best,
+						},
+					}
+					resolve(FaceSignObj)
+				}).catch(err2 => {
+					reject('签字失败!')
+				});
+			} else {
+				reject('活体核验失败-1!')
+			}
+		  }).catch((err1) => {
+			Vue.$message.error(err1)
+			reject('活体核验失败-2!')
+		  });
+	})
+}
 //随机uuid
 const uuid = ( ) => {
 	function ran( ) {
@@ -2401,7 +2468,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 									resolve( '1' )
 								}
-								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0 )) {
+								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0 || hddy.sjywmc.indexOf( '期房开发企业更内容' ) >= 0 )) {
 									resolve( '1' )
 								}
 								else {
@@ -3502,6 +3569,10 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 														if (  ( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0)   ) {
 															Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
 														}
+													}
+													//北海添加存量房注销提交时同步调用接口
+													if ( window.baseConfig.versionType.indexOf( '北海' ) <0&&hddy.sjywmc=='存量房买卖合同注销'){
+														Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
 													}
 													throttleMark = 0;
 													Vue.prototype.$loading.hide( );
@@ -5079,6 +5150,8 @@ export default {
 	geolocation,
 	returnImgUrl,
 	sfzduka,
+	cordovaImg,
+	cordovaFaceSign,
 	uuid,
 	router,
 	subStr,

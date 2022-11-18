@@ -997,4 +997,10 @@ export default [
 		name: 'iframe_page',
 		component: () => import('@/pages/thirdPage/iframe_page')
 	},
+	//20221118 汉中手机号维护
+	{
+		path: '/sjhwh',
+		name: 'sjhwh',
+		component: () => import('@/pages/hanzhong/sjhwh')
+	},
 ]

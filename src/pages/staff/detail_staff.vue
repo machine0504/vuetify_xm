@@ -392,7 +392,8 @@ export default {
       formRules,
 
       //北海附件需要保存一个原始值
-      fileInfo:[]
+      fileInfo:[],
+      sfzx:true,
      
     };
   },
@@ -496,6 +497,11 @@ export default {
         this.isLoad = true;
         this.tabArr = [];
         await this.getYwdyFn(async () => {
+          //北海添加存量房判断
+					if(((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'))&&this.versionType.indexOf('北海')>=0){
+						let zxjy = await this.$http.get('/validate/validate/is/delete?ywbh='+this.ywbh)
+						this.sfzx = zxjy.isPass
+					}
           await this.getPageConfigFn(async () => {
             await this.getDetailDataFn(async () => {
               await this.getRightHolderConfirmData(async () => {
@@ -1317,6 +1323,20 @@ export default {
         })
       }
 
+      //判断北海的网签业务是否存在有效的注销业务
+      if((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0&&!this.sfzx){
+        this.btnType.btns = {
+					btns:[
+						{
+							str: `存在注销业务`,
+							color: '#FF9652',
+							fn: async () => {
+								this.$message.error('该业务已发起网签注销业务,无法继续办理网签!')
+							}
+						}
+					]
+				}
+			}
       this.isLoad = false;
       //动态设置高度
       let timer = setTimeout(() => {

@@ -710,6 +710,7 @@
 	</div>
 </template>
 <script>
+/*eslint-disable*/
 import { formRules } from '@/common/validate-rules.js';
 import familyMembers from '@/components/modules/familyMembers.vue';
 import familyMembersStaff from '@/components/modules/familyMembersStaff.vue';
@@ -1189,8 +1190,8 @@ export default {
 		//外设读卡
 		async cardOCR(gr){
 			let params = {
-			  name:'cardOCR',
-			  uuid:this.$bit.uuid()
+			name:'cardOCR',
+			uuid:this.$bit.uuid()
 			}
 			await this.externalDevices.cardOCR(params).then(res=>{
 				console.log('返回的数据:',res)

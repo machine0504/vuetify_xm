@@ -3,8 +3,8 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input v-model='query'  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn @click="searchFn" class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input   class="search-input"  auto-grow  ></bit-input>
+                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -18,7 +18,7 @@
         <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
             <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
                 <v-card-text class="py-0">
-                    <v-row>
+                    <v-row v-if="zt==1">
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
@@ -32,13 +32,45 @@
 							<bit-input auto-grow label="权证号" v-model="item.tdsyzh" disabled></bit-input>
 						</v-col>
                     </v-row>  
+
+                    <v-row v-if="zt==0">
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="卖方姓名" v-model="item.grqch" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="卖方联系电话" v-model="item.lxdh" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="委托机构" v-model="item.wtjg" disabled></bit-input>
+						</v-col>
+                    </v-row>
                        
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
                     <v-btn  @click='detail(item)'   color="primary" >详情</v-btn>
+                    <v-btn v-if="zt==1" @click='deleteyw(item)'   color="primary" >删除</v-btn>
 				</v-card-actions>
             </v-card>
         </div>
+        <v-bottom-navigation  v-model="zt" @change="searchFndata()" fixed color="blue lighten-1">
+            <v-btn>
+                <span>房源委托</span>
+                <v-icon>mdi-clipboard-arrow-right</v-icon>
+            </v-btn>
+            <v-btn>
+                <span>经纪合同</span>
+                <v-icon>mdi-clipboard-check</v-icon>
+            </v-btn>
+		</v-bottom-navigation>
 	</div>
 </template>
 
@@ -54,11 +86,16 @@
 			versionType:window.baseConfig.versionType,
 			ywbh: "",
 			listData: [],
+            zt:0,
+            pageinfo:{},
+            showLIstMore:false,
+            listLoadt:false,
+            listLoad:false,
             }
 		},
 		async created() {
           
-            this.listInfo()
+            this.searchFndata()
 		},
         mounted(){
             let height = this.$refs.content.offsetHeight
@@ -66,14 +103,96 @@
         },
 	
 		methods: {
+            searchFndata(){
+                this.$loading.show()
+                this.listData = 0
+                if(this.zt==0){
+                    this.pageinfo = {currPageNo : 1,pageSize : 20,}
+                    this.wtlistinfo()
+                }else{
+                    this.pageinfo = {pageNum:0,size:20}
+                    this.listInfo()
+                }
+            },
             listInfo(){
-                this.$http.post('/v2/business/query/contract/info/list',{pageNum:0,size:100}).then(res=>{
+                this.$http.post('/v2/business/query/contract/info/list',{...this.pageinfo}).then(res=>{
                     this.listData = res
+                    this.$loading.hide()
+                })
+            },
+            wtlistinfo(){
+                this.$http.post('/bms/search/pageQueryCQWeituoList',{...this.pageinfo}).then(res=>{
+                    this.listData = res.rows
+                    this.$loading.hide()
                 })
             },
             detail(item){
                 this.$router.push({path:'clf_jjht',query:{ywbh:item.ywbh}})
-            }
+            },
+            deleteyw(item){
+                this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
+                    { text: '暂不取消' },
+                    {
+                        text: '确认取消',
+                        onPress: async () => {
+                            await this.$loading.show();
+                            await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+                                this.$loading.show()
+                                this.listInfo()
+                            });
+                        }
+                    }
+                ]);
+            },
+            //滚动时列表查询
+            pullLoadingFn(){
+				if(this.showLIstMore){
+                    this.$message.error('已无更多数据')
+					return false
+				}
+            
+                
+                    this.$loading.show()
+                    if(this.listLoadt){
+                        return false
+                    }
+                    this.listLoadt = true
+                    if(this.zt==0){
+                        this.pageinfo.currPageNo =  this.pageinfo.currPageNo + 1
+                        this.$http.post('/bms/search/pageQueryCQWeituoList',{...this.pageinfo}).then(res=>{
+                            this.$loading.hide()
+                            this.listLoadt = false
+                            if(res.rows.length<20){
+                                this.$message.error('已无更多数据')
+                                this.listData = [...this.listData,...res.rows]
+                                this.showLIstMore = true
+                            }
+                            if(this.pageinfo.currPageNo==1){
+                                this.listData = res.rows
+                            }else{
+                                this.listData = [...this.listData,...res.rows]
+                            }
+                        })
+                    }else{
+                        this.pageinfo.pageNum =  this.pageinfo.pageNum + 1
+                        this.$http.post('/v2/business/query/contract/info/list',{...this.pageinfo}).then(res=>{
+                            this.$loading.hide()
+                            this.listLoadt = false
+                            if(res.rows.length<20){
+                                this.$message.error('已无更多数据')
+                                this.listData = [...this.listData,...res]
+                                this.showLIstMore = true
+                            }
+                            if(this.pageinfo.pageNum==1){
+                                this.listData = res
+                            }else{
+                                this.listData = [...this.listData,...res]
+                            }
+                        })
+                    }
+                   
+                
+            },
         }
 }
 </script>

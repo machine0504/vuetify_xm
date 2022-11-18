@@ -42,7 +42,7 @@
       </v-card-actions>
       <!-- <v-divider light inset></v-divider> -->
       <div style="width: 100%; height: 1px; border-top: solid #acc0d8 1px"></div>
-      <v-card-actions>
+      <v-card-actions v-if="versionType.indexOf('汉中')==-1">
         <v-spacer></v-spacer>
         <v-btn color="blue darken-1" dark @click="editfr">更改法定代表人</v-btn>
       </v-card-actions>
@@ -51,14 +51,14 @@
         <v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/headimg')}">个人头像上传</v-btn>
         <v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/companylogo')}" v-if="(memberShow || adminshow)">企业logo上传</v-btn>
       </v-card-actions>
-      <v-card-actions v-if="isHaveChildUnit&&(memberShow || adminshow)">
+      <v-card-actions v-if="isHaveChildUnit&&(memberShow || adminshow)&&versionType.indexOf('汉中')==-1">
         <v-spacer></v-spacer>
         <v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/childunit')}">我的子单位</v-btn>
       </v-card-actions>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'">挂载到上级单位</v-btn>
-        <v-btn color="blue darken-1" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1">新增单位</v-btn>
+        <v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'&&versionType.indexOf('汉中')==-1">挂载到上级单位</v-btn>
+        <v-btn color="blue darken-1" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
         <v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'">录入未成年信息</v-btn>
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1">邀请成员</v-btn>
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
@@ -110,7 +110,7 @@
         <v-btn color="red" :disabled="disabled" :dark="!disabled" @click="retadmin">取消单位管理员</v-btn>
       </v-card-actions>
     </v-card>
-    <v-card elevation="12">
+    <v-card elevation="12" v-if="versionType.indexOf('汉中')==-1">
       <v-toolbar color="primary" dark flat>
         <v-icon>mdi-silverware</v-icon>
         <v-toolbar-title>单位切换</v-toolbar-title>
