@@ -90,7 +90,7 @@
                 this.headers=[
                     { text: '业务编号', align: 'center', value: 'ywbh' },
                     { text: '买方全称', align: 'center', value: 'gfrgrqch' },
-                    { text: '卖方全称', align: 'center', value: 'grqch' },
+                    { text: '卖方全称', align: 'center', value: 'mfrdwqch' },
                     { text: '房屋坐落', align: 'center', value: 'zl' },
                     { text: '资金监管子账号', align: 'center', value: 'yhzh' },
                     { text: '收款金额', align: 'center', value: 'xzhbqfs' },
