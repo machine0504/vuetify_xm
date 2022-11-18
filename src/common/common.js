@@ -212,19 +212,19 @@ const cordovaFaceSign = (grInfo,name) =>{
 		window.bitPlugins.bitKyc({
 			grqch: grInfo.grqch,
 			zjhm: grInfo.zjhm,
-			options: { sycj: "mdm" },
+			options: "{'sycj':'mdm'}",
 		  }).then(res1 => {
 			if (res1.msg == "活体核验成功") {
-			  this.$signature({ name: name }).then(res2 => {
-				let FaceSignObj={
-					value: {
-						img: res2.split(",")[1],
-						gr: grInfo,
-						IDCardInfo: grInfo,
-						cameraImage: res1.data.image.image_best,
-					},
-				}
-				resolve(FaceSignObj)
+			  Vue.prototype.$signature({ name: name }).then(res2 => {
+					let FaceSignObj={
+						value: {
+							img: res2.split(",")[1],
+							gr: grInfo,
+							IDCardInfo: grInfo,
+							cameraImage: res1.data.image.image_best,
+						},
+					}
+					resolve(FaceSignObj)
 				}).catch(err2 => {
 					reject('签字失败!')
 				});
@@ -232,6 +232,7 @@ const cordovaFaceSign = (grInfo,name) =>{
 				reject('活体核验失败-1!')
 			}
 		  }).catch((err1) => {
+			Vue.$message.error(err1)
 			reject('活体核验失败-2!')
 		  });
 	})

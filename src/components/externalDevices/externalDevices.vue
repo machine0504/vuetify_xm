@@ -535,7 +535,7 @@ export default {
     async signature(data) {
       return new Promise((resolve, reject) => {
         //宝鸡银行使用线下模式-app
-        if(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='银行'){
+        if(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='银行'&&this.$bit.deviceType == 'Mobile'){
             this.$bit.cordovaFaceSign(data.gr,data.name).then(res=>{
               resolve(res)
             }).catch(err=>{
@@ -675,7 +675,7 @@ export default {
           })
         }else{
           //宝鸡银行使用线下模式-app
-          if(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='银行'){
+          if(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&JSON.parse(localStorage.getItem('_userinfo')).dqdwlb=='银行'&&this.$bit.deviceType == 'Mobile'){
             this.$bit.cordovaImg().then(res=>{
               resolve(res)
             }).catch(err=>{
