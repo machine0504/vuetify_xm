@@ -84,7 +84,7 @@
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-				<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="validateRules.IDRules" 
+				<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="qtzjhmRules" 
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -199,6 +199,7 @@
 				validateRules: {
 					...validateRules
 				},
+				qtzjhmRules: [v => !!v || "证件号码不能为空"],
 				ywxh: null,
 				dia:{
 					text:false
