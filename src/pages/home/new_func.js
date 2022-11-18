@@ -101,6 +101,10 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80130})
                                 }else if(m.llywmc.indexOf('房源委托变更')!=-1){
                                     Vue.prototype.$bit.router.push('/list_clf_zjwt',{ywxh:80090})
+                                }else if(m.llywmc.indexOf('资金监管')!=-1){
+                                    if (grInfo.dwinfo.dwlb == '经纪企业'){
+                                        Vue.prototype.$bit.router.push('/list_clf_zjjg')
+                                    }
                                 }else if(m.llywmc.indexOf('房源发布')!=-1){
                                     if (grInfo.dwinfo.dwlb == '经纪企业'){
                                         Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
