@@ -300,6 +300,7 @@ export default {
 			giveupzjtg:false,
 
 			isHouseInfo:false,
+			sfzx:true,
 
 		};
 	},
@@ -359,6 +360,11 @@ export default {
 				this.isLoad = true;
 				this.tabArr = [];
 				await this.getYwdyFn(async () => {
+					//北海添加存量房判断
+					if(((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'))&&this.versionType.indexOf('北海')>=0){
+						let zxjy = await this.$http.get('/validate/validate/is/delete?ywbh='+this.ywbh)
+						this.sfzx = zxjy.isPass
+					}
 					await this.getPageConfigFn(async () => {
 						await this.getDetailDataFn(async ()=>{
 							await this.btnShowPass()
@@ -721,6 +727,20 @@ export default {
 			   this.versionType.indexOf('邢台')>=0&&
 			   (this.modulesData.hd.ywxlxh=='18176'||this.modulesData.hd.ywxlxh=='17789')){
                    this.btnType = {tip: `请确认以上信息,如实无误!`,backFn:'否',btns:[{   str: `请先完成房源发布`,color: '#808080',}]}
+			}
+
+			if((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0&&!this.sfzx){
+                this.btnType.btns = {
+					btns:[
+						{
+							str: `存在注销业务`,
+							color: '#FF9652',
+							fn: async () => {
+								this.$message.error('该业务已发起网签注销业务,无法继续办理网签!')
+							}
+						}
+					]
+				}
 			}
 			
 			//20220811 买卖抵 买卖不在申请步骤时，查询是否有抵押业务 若无则显示按钮“生成抵押业务”

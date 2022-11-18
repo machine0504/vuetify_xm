@@ -36,7 +36,7 @@
 					<v-form ref="tab_kfqy_0" lazy-validation>
 						<template v-for="(gr, index) in ywData.jd_gr">
 							<!-- 开发企业 -->
-							<div v-if="gr.js === '开发企业'" :key="index">
+							<div v-if="gr.js === '开发企业'||gr.dwlb === '开发企业'" :key="index">
 								<div class="modules-content">
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-3 pt-1">

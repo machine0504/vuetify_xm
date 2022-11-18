@@ -440,10 +440,17 @@ export default {
 						postData.jd_f = {...res.jd_f,zhlist:zhlist};
 					}
 					if(res.jd_gr&&res.jd_gr.length>0){
-						postData.jd_gr = res.jd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理人')==-1});
+						postData.jd_gr = res.jd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理')==-1});
 					}
 					if(res.yd_gr&&res.yd_gr.length>0){
-						postData.yd_gr = res.yd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理人')==-1});
+						postData.yd_gr = res.yd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理')==-1});
+					}
+					//添加代理人
+					if(this.$bit.isYDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+						postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'yd');
+					}
+					if(this.$bit.isJDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+						postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'jd');
 					}
 					//生成业务
 					console.log('申请数据：',postData)	
