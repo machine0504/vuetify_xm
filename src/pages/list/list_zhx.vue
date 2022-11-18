@@ -187,7 +187,7 @@ export default {
 			if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 				this.searchData.grqch = this.grInfo.grqch;
 				this.searchData.zjhm = this.grInfo.zjhm;
-			}else if(this.grInfo.dwinfo.dwlb.indexOf('住建')==-1&&this.grInfo.dwinfo.dwlb.indexOf('资规')==-1&&this.grInfo.dwinfo.dwlb.indexOf('法院')==-1){
+			}else if(this.grInfo.dwinfo.dwlb.indexOf('审批')==-1&&this.grInfo.dwinfo.dwlb.indexOf('住建')==-1&&this.grInfo.dwinfo.dwlb.indexOf('资规')==-1&&this.grInfo.dwinfo.dwlb.indexOf('法院')==-1){
 				this.searchData.grqch = this.grInfo.dwinfo.dwqch;
 				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 			}else{

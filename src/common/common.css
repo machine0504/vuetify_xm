@@ -571,12 +571,13 @@ select:-ms-input-placeholder {
 	align-items: center;
 }
 
+
 .bit-table-2.v-data-table td .v-data-table__mobile-row__header {
 	font-size: 16px;
 	color: rgba(0, 0, 0, 0.8);
 	white-space: nowrap;
 	padding: 6px 0;
-	margin-right: 9%;
+	margin-right: 20px;
 }
 
 .bit-table-2.v-data-table td .v-data-table__mobile-row__cell {
