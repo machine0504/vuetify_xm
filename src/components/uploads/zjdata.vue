@@ -1208,6 +1208,7 @@ export default {
                   this.paramData = {}
                   this.setDataList = []
                 }
+                this.$forceUpdate()
               });
           } else {
             this.$http
@@ -1230,9 +1231,9 @@ export default {
                   this.paramData = {}
                   this.setDataList = []
                 }
+                this.$forceUpdate()
               });
           }
-
         })
       }
     },
