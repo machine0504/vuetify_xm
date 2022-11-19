@@ -256,7 +256,7 @@ let htnr_cqclf= {
 }
 
 let htnr_spfjgxy = {
-        zjjgzhmc:{ycsjmc:'资金监管账户名称',ycsjz:''},
+        /* zjjgzhmc:{ycsjmc:'资金监管账户名称',ycsjz:''}, */
         bzzzhmc:{ycsjmc:'保证子账户名称',ycsjz:''},
         bzzzhzh:{ycsjmc:'保证子账户账号',ycsjz:''},
 }

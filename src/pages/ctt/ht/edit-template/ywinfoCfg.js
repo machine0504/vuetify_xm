@@ -400,7 +400,7 @@ let htcolItems_zjjgmzxy= [
 ]
 
 let htcolItems_spfjgxy =[
-    {name:'资金监管账户名称',id:'htcol#zjjgzhmc'},
+    /* {name:'资金监管账户名称',id:'htcol#zjjgzhmc'}, */
     {name:'保证子账户名称',id:'htcol#bzzzhmc'},
     {name:'保证子账户账号',id:'htcol#bzzzhzh'}
 ]
