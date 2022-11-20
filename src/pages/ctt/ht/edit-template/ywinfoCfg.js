@@ -400,7 +400,7 @@ let htcolItems_zjjgmzxy= [
 ]
 
 let htcolItems_spfjgxy =[
-    {name:'资金监管账户名称',id:'htcol#zjjgzhmc'},
+    /* {name:'资金监管账户名称',id:'htcol#zjjgzhmc'}, */
     {name:'保证子账户名称',id:'htcol#bzzzhmc'},
     {name:'保证子账户账号',id:'htcol#bzzzhzh'}
 ]
@@ -1313,6 +1313,18 @@ let translateBaseData = (data,htlx) => {
 	if(window.baseConfig.versionType.indexOf('连云港') !== -1 && sjywmc.indexOf('存量房') !== -1) {
 		if(zjtgResult.jgzhm){
 			zjtgResult.jgzhm = "连云港市房屋产权管理中心"
+		}
+	}
+	//20221119北海用户买卖合同中第五条（四）资金监管1、“资金监管账户名称”、“开户行为”、“账户”请设置不导入内容，填入“ /  ”  
+	if(window.baseConfig.versionType.indexOf('北海') !== -1 && sjywmc.indexOf('存量房') !== -1) {
+		if(zjtgResult.jgzizhm){
+			zjtgResult.jgzizhm = "/"
+		}
+		if(zjtgResult.jgkhh){
+			zjtgResult.jgkhh = "/"
+		}
+		if(zjtgResult.jgzizh){
+			zjtgResult.jgzizh = "/"
 		}
 	}
 	
