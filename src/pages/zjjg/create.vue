@@ -265,10 +265,10 @@
 												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账户名称" v-model="ywData.yd_f.jgzhmc"></bit-input>
+												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账户名称" v-model="ywData.yd_f.jgzhmc" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh"></bit-input>
+												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input disabled uppercase auto-grow label="项目监管资金" suffix="元" v-model="ywData.yd_f.jgzjzje"></bit-input>
@@ -402,23 +402,27 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEditFn()"
+														:required="canEditFn()"
 														uppercase
 														auto-grow
 														label="地上监管资金"
 														suffix="元/平米"
 														v-model="zh.dsjgzj"
 														@change="jgzjzjeChangeFn"
+														:rules="canEditFn()?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 														:disabled="!canEditFn()"
+														:required="canEditFn()"
 														uppercase
 														auto-grow
 														label="地下监管资金"
 														suffix="元/平米"
 														v-model="zh.dxjgzj"
 														@change="jgzjzjeChangeFn"
+														:rules="canEditFn()?formRules.NOEmpty:[]"
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

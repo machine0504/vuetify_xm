@@ -195,6 +195,10 @@ export default {
       }
     }
     console.log(this.isMiddleman)
+		//行政区划
+		if(this.versionType.indexOf('延安')!=-1){
+			this.xzqhdmArr = this.$bit.returnQXArrFn('610600');
+		}
     await this.init();
   },
   async beforeRouteEnter(to, from, next) {
@@ -373,27 +377,29 @@ export default {
     },
     //获取数据
     async getListDataFn(btnFn) {
-      let url;
-      if (this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
-        url = '/zxyw/business/dyzx/list';
-      } else {
-        url = '/v2/business/bdc/house/list';
-      }
-      await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh, houseType: '存量房', ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
-        this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });
-        this.listLoad = false;
-        if (res.length == 0) {
-          this.$confirm('未查询到不动产信息,无法申请此业务!', [{
-            text: '知道了',
-          }])
-        }
-        if (btnFn) {
-          this.btnTypeFn();
-        } else {
-          this.isLoad = false;
-          await this.$loading.hide();
-        }
-      })
+			await this.inputDataPopFn(async inputRes=>{
+				let url;
+				if (this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
+				  url = '/zxyw/business/dyzx/list';
+				} else {
+				  url = '/v2/business/bdc/house/list';
+				}
+				await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh, houseType: '存量房', ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+				  this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });
+				  this.listLoad = false;
+				  if (res.length == 0) {
+				    this.$confirm('未查询到不动产信息,无法申请此业务!', [{
+				      text: '知道了',
+				    }])
+				  }
+				  if (btnFn) {
+				    this.btnTypeFn();
+				  } else {
+				    this.isLoad = false;
+				    await this.$loading.hide();
+				  }
+				})
+			})	
     },
     //2022-3-16 获取存量房合同注销数据
     async getListDataFn1(btnFn) {
@@ -723,6 +729,25 @@ export default {
         window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`);
       }
     },
+		//inputDataPopFn
+		async inputDataPopFn(callback){
+			if(this.versionType.indexOf('延安')!=-1){
+				if(this.searchData.xzqhdm){
+					if(callback){callback()}
+				}else{
+					await this.$loading.hide();
+					this.$inputDialog([{text:'区划',value:'xzqhdm',type:'select',items:this.xzqhdmArr,itemText:'dickey',itemValue:'dicvalue'}],async res=>{
+						this.searchData.xzqhdm = res.xzqhdm;
+						await this.$loading.show ();
+						if(callback){callback()}
+					},async colse=>{
+						await this.$bit.router.back();
+					})	
+				}
+			}else{
+				if(callback){callback()}
+			}
+		},
     //按钮判断
     btnTypeFn() {
       if (this.isMiddleman) {

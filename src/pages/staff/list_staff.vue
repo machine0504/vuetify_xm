@@ -36,9 +36,12 @@
           <div class="r">
             <!-- 存量房 -->
             <template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
+							<template v-if="versionType.indexOf('延安')!=-1&&grInfo.dwinfo.dwlb=='银行'">
+								<bit-select class="search-input" v-model="searchData.xzqhdm" required auto-grow label="区划" :items="xzqhdmArr" itemValue="dicvalue" itemText="dickey"></bit-select>
+							</template>
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
             </template>
             <!-- 现房 -->
             <template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
@@ -57,14 +60,14 @@
 							<template v-else>
 								<bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
 								<bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-								<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
+								<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 							</template>
             </template>
             <!-- 期房 -->
             <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
             </template>
           </div>
           <div class="r" style="justify-content: flex-end;">
@@ -217,6 +220,7 @@ export default {
     return {
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
+			xzqhdmArr:[],
       isLoad: true,
       listLoad: true,
       selectDivShow: false,
@@ -261,6 +265,10 @@ export default {
     }
 		if(+this.$route.query.jfjfz==1){
 			this.jfjfz = true;
+		}
+		//行政区划
+		if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+			this.xzqhdmArr = this.$bit.returnQXArrFn('610600');
 		}
     await this.init();
   },
@@ -493,6 +501,12 @@ export default {
       this.pageData.currPageNo = 1;
       await this.$loading.show();
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
+				if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+					if(!this.searchData.xzqhdm){
+						await this.$message.warning('请选择区划!');
+						return false;
+					}
+				}
         await this.getListDataCLFFn(this.searchData);
       } else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
         await this.getListDataQFFn(this.searchData);
@@ -540,6 +554,12 @@ export default {
           this.searchData.grqch = res.value.grqch;
           this.searchData.zjhm = res.value.zjhm;
           this.ydgr_dz = res.value.dz;
+					if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+						if(!this.searchData.xzqhdm){
+							await this.$message.warning('请选择区划!');
+							return false;
+						}
+					}
           await this.getDwListByZjhmFn(this.searchData);
         })
       }
@@ -580,7 +600,13 @@ export default {
 				this.getListDataXFFn(this.searchData);
 				return false;
 			}
-      if (!this.searchData.grqch || !this.searchData.zjhm) {
+      if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+      	if(!this.searchData.xzqhdm){
+      		await this.$message.warning('请选择区划!');
+      		return false;
+      	}
+      }
+			if (!this.searchData.grqch || !this.searchData.zjhm) {
         await this.$message.warning('请输入要查询的全称和证件号码!');
         return false;
       }
