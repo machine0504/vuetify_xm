@@ -565,6 +565,15 @@
                     this.$message.error(`该买卖业务已发起了变更业务:${bgyw.mesg}`)
                     return false
                 }
+                //判断北海是否过户
+                if(this.versionType.indexOf('北海')>=0){
+                    let dengbu = await this.$http.get(`/validate/validate/can/cancel?ywbh=${item.ywbh}`)
+                    if(!dengbu){
+                        this.$message.error('该买卖业务已完成登簿')
+                        return false
+                    }
+                }
+                
                 //第一个校验是否有抵押业务
                 //第二个校验是否有 过户
                 this.$loading.show()

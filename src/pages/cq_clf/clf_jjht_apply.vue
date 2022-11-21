@@ -134,16 +134,16 @@
                                 <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_YJFKTJ' :rules="formRules.NOEmpty" auto-grow label="佣金付款条件"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_JFFWFBL' suffix="%" :rules="formRules.NOEmpty" auto-grow label="甲方付费百分比"></bit-input>
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_JFFWFBL' suffix="%" :rules="formRules.NUMRules" auto-grow label="甲方付费百分比"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_JFFWFJE' suffix="元" :rules="formRules.NOEmpty" auto-grow label="甲方付费金额"></bit-input>
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_JFFWFJE' suffix="元" :rules="formRules.NUMRules" auto-grow label="甲方付费金额"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_YFFWFBL' suffix="%" :rules="formRules.NOEmpty" auto-grow label="乙方付费百分比"></bit-input>
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_YFFWFBL' suffix="%" :rules="formRules.NUMRules" auto-grow label="乙方付费百分比"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_YFFWFJE' suffix="元" :rules="formRules.NOEmpty" auto-grow label="乙方付费金额"></bit-input>
+                                <bit-input   v-model='ywdata.tradeInfo.other.YJXGGD_YFFWFJE' suffix="元" :rules="formRules.NUMRules" auto-grow label="乙方付费金额"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <v-select
