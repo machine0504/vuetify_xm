@@ -1017,75 +1017,84 @@ export default {
       }
     },
     async wqzhuxiao(item) {
+      this.$loading.show()
       //查询是否已经发起了注销业务
       let zxjy =  await this.$http.get('/validate/validate/repeat/cancel?ywbh='+item.ywbh)
       if(zxjy&&!zxjy.isPass){
         this.$message.error(`存在在办或办结的注销业务:${zxjy.mesg}`)
         return false
       }
+      //判断北海是否过户
+      if(this.versionType.indexOf('北海')>=0){
+          let dengbu = await this.$http.get(`/validate/validate/can/cancel?ywbh=${item.ywbh}`)
+          if(!dengbu){
+              this.$message.error('该买卖业务已完成登簿')
+              return false
+          }
+      }
       //第一个校验是否有抵押业务
       //第二个校验是否有 过户
       this.$loading.show()
-      let res = await this.$http.all([this.$http.post('/query/have/mortgage', [item.ywbh]),
-      this.$http.post('/validate/validate/house/byType', { ywbh: item.ywbh, type: '买卖业务' })
-      ])
-      this.$loading.show()
-      if (res[0][0].haveMortgage != true && res[1].result) {
-        this.$loading.show()
-        let data = {}
-        data.hd = {}
-        data.ssywbh = item.ywbh
-        data.hd.ywxlxh = 16311
-        data.ywxh = '16316'
-
-        let maimai = await this.$api.queryDetailData({ ywbh: item.ywbh })
-        let zjjgywbh = ''
-        if (maimai.zjjg && maimai.zjjg.zjjgywbh) {
-          zjjgywbh = maimai.zjjg.zjjgywbh
+      if(this.versionType.indexOf('重庆')>=0){
+        let res = await this.$http.all([this.$http.post('/query/have/mortgage', [item.ywbh]),this.$http.post('/validate/validate/house/byType', { ywbh: item.ywbh, type: '买卖业务' })])
+        if (!(res[0][0].haveMortgage != true && res[1].result)){
+          this.$loading.hide()
+          this.$message.error('该业务无法申请注销,原因为:' + res[1].tips + '或已经生成抵押业务')
+          return false
         }
-        try {
-          data.hd.clfzjjgYhkhJdZjhm = maimai.hd.clfzjjgYhkhJdZjhm
-          data.hd.clfzjjgYhkhYdZjhm = maimai.hd.clfzjjgYhkhYdZjhm
-          data.hd.clfzjjgYhkhJdLianHangHao = maimai.hd.clfzjjgYhkhJdLianHangHao
-          data.hd.clfzjjgYhkhYdLianHangHao = maimai.hd.clfzjjgYhkhYdLianHangHao
-
-          data.hd.clfzjjgYhkhYdHm = maimai.hd.clfzjjgYhkhYdHm
-          data.hd.clfzjjgYhkhYdYhmc = maimai.hd.clfzjjgYhkhYdYhmc
-          data.hd.clfzjjgYhkhYdYhkh = maimai.hd.clfzjjgYhkhYdYhkh
-
-          data.hd.clfzjjgYhkhJdHm = maimai.hd.clfzjjgYhkhJdHm,
-          data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc
-          data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh
-        } catch { }
-
-        data.jd_gr = maimai.jd_gr
-        data.jd_f = maimai.jd_f
-        data.jd_ql = maimai.jd_ql
-        data.yd_gr = maimai.yd_gr
-        data.yd_f = maimai.yd_f
-        data.yd_ql = maimai.yd_ql
-        data.zjjg = maimai.zjjg
-        data.zjr = maimai.zjr
-
-        this.$loading.show()
-        this.$api.saveData(data).then(async res => {
-          this.$loading.show()
-          if (zjjgywbh != '' && zjjgywbh != null && zjjgywbh != undefined) {
-            let zjjgzxywbh = await this.zjjgzhuxiao(zjjgywbh)
-            this.$api.queryhtpage({ ywbh: zjjgzxywbh })
-            await this.$http.post('/v2/business/save/pre/store', [{ ywbh: res, type: '存量房网签注销', name: 'clfzjjgzxywbh', data: zjjgzxywbh, sm: '存量房网签注销', }])
-          }
-          if (this.versionType.indexOf('重庆') >= 0) {
-            this.$router.push({ path: '/fwmm_xq', query: { ywbh: res, ywxh: 16316 } })
-          } else {
-            this.$router.push({ path: '/detail_staff', query: { ywbh: res, ywxh: 16316 } })
-          }
-
-        })
-      } else {
-        this.$loading.hide()
-        this.$message.error('该业务无法申请注销,原因为:' + res[1].tips + '或已经生成抵押业务')
       }
+      this.$loading.show()
+      let data = {}
+      data.hd = {}
+      data.ssywbh = item.ywbh
+      data.hd.ywxlxh = 16311
+      data.ywxh = '16316'
+
+      let maimai = await this.$api.queryDetailData({ ywbh: item.ywbh })
+      let zjjgywbh = ''
+      if (maimai.zjjg && maimai.zjjg.zjjgywbh) {
+        zjjgywbh = maimai.zjjg.zjjgywbh
+      }
+      try {
+        data.hd.clfzjjgYhkhJdZjhm = maimai.hd.clfzjjgYhkhJdZjhm
+        data.hd.clfzjjgYhkhYdZjhm = maimai.hd.clfzjjgYhkhYdZjhm
+        data.hd.clfzjjgYhkhJdLianHangHao = maimai.hd.clfzjjgYhkhJdLianHangHao
+        data.hd.clfzjjgYhkhYdLianHangHao = maimai.hd.clfzjjgYhkhYdLianHangHao
+
+        data.hd.clfzjjgYhkhYdHm = maimai.hd.clfzjjgYhkhYdHm
+        data.hd.clfzjjgYhkhYdYhmc = maimai.hd.clfzjjgYhkhYdYhmc
+        data.hd.clfzjjgYhkhYdYhkh = maimai.hd.clfzjjgYhkhYdYhkh
+
+        data.hd.clfzjjgYhkhJdHm = maimai.hd.clfzjjgYhkhJdHm,
+        data.hd.clfzjjgYhkhJdYhmc = maimai.hd.clfzjjgYhkhJdYhmc
+        data.hd.clfzjjgYhkhJdYhkh = maimai.hd.clfzjjgYhkhJdYhkh
+      } catch { }
+
+      data.jd_gr = maimai.jd_gr
+      data.jd_f = maimai.jd_f
+      data.jd_ql = maimai.jd_ql
+      data.yd_gr = maimai.yd_gr
+      data.yd_f = maimai.yd_f
+      data.yd_ql = maimai.yd_ql
+      data.zjjg = maimai.zjjg
+      data.zjr = maimai.zjr
+
+      this.$loading.show()
+      this.$api.saveData(data).then(async res => {
+        this.$loading.show()
+        if (zjjgywbh != '' && zjjgywbh != null && zjjgywbh != undefined) {
+          let zjjgzxywbh = await this.zjjgzhuxiao(zjjgywbh)
+          this.$api.queryhtpage({ ywbh: zjjgzxywbh })
+          await this.$http.post('/v2/business/save/pre/store', [{ ywbh: res, type: '存量房网签注销', name: 'clfzjjgzxywbh', data: zjjgzxywbh, sm: '存量房网签注销', }])
+        }
+        if (this.versionType.indexOf('重庆') >= 0) {
+          this.$router.push({ path: '/fwmm_xq', query: { ywbh: res, ywxh: 16316 } })
+        } else {
+          this.$router.push({ path: '/detail_staff', query: { ywbh: res, ywxh: 16316 } })
+        }
+
+      })
+     
     },
     //同步生成资金监管注销业务 不需要等待注销业务生成完毕  只需要调用到生成就可以
     zjjgzhuxiao(zjjgywbh) {
