@@ -1,8 +1,8 @@
 <template>
 	<div class="page-detail pa-3">
 		<!-- 业务基本信息 -->
-		<div v-if="!paramObj.dwxh">
-			<bit-hd :data="yw_obj"></bit-hd>
+		<div v-if="!paramObj||!paramObj.dwxh">
+			<bit-hd :data="yw_obj" :ifEdit="!is_success"></bit-hd>
 		</div>
 		<!-- 单位信息 -->
 		<template>
@@ -87,16 +87,14 @@
 			
 		}),
 		created() {
-			
-		},
-		mounted(){
-			this.$getTop()
 			this.paramObj = this.$bit.router.get(this);
 			if(this.$route.query.ywdl && this.$route.query.ywxh){
 				this.paramObj = {
 					ywdl:this.$route.query.ywdl,
 					ywxh:this.$route.query.ywxh,
 				}
+				this.yw_obj.ywdl = this.$route.query.ywdl;
+				this.yw_obj.ywxh = this.$route.query.ywxh;
 			}
 			if(this.paramObj && this.paramObj.params){
 				this.registerParam = this.paramObj.params;
@@ -108,7 +106,7 @@
 			//this.zjlbData = [];
 			this.setTitle()
 			//资源列表过来的  或者业务列表的详细过来
-			if(this.paramObj.dwxh || this.paramObj.ywbh){
+			if(this.paramObj&&(this.paramObj.dwxh || this.paramObj.ywbh)){
 				this.getZdAndYw(()=>{
 			              this.getZjlbFn(this.paramObj.ywbh)
 				})
@@ -116,6 +114,10 @@
 			}else{
 				this.checkIfEdit()
 			}
+		},
+		mounted(){
+			this.$getTop()
+			
 		},
 		watch: {
 		},
@@ -263,7 +265,10 @@
 					postData.ywbh = this.paramObj.ywbh
 					zy_queryywdetail('dw',postData).then(resp => {
 						//获取数据并校验数据
-						this.yw_obj = resp
+						this.yw_obj = resp;
+						if(!this.yw_obj.ywdl){
+							this.yw_obj.ywdl = this.paramObj.ywdl;
+						}
 						if(resp && resp.dw && resp.dw.length>0){
 							this.bussinfoItems = resp.dw
 						}
@@ -329,18 +334,23 @@
 			 * 保存
 			 */
 			save() {
-                this.$refs.form.resetValidation()
+                this.$refs.form.resetValidation();
+								console.log(this.bussinfoItems)
                 setTimeout(() => {
                     this.$refs.form.validate()
                     if (this.valid) {
                         const postData = {
                             ywxh: this.ywxh,
                             ywbh: this.yw_obj.ywbh,
+                            xzqhdm: this.yw_obj.xzqhdm,
                             dw: this.bussinfoItems
                         }
                         zy_add('dw', postData).then(resp => {
                             if(resp){
-                                this.yw_obj = resp
+                                this.yw_obj = resp;
+																if(!this.yw_obj.ywdl){
+																	this.yw_obj.ywdl = this.paramObj.ywdl;
+																}
 								this.getZjlbFn(this.yw_obj.ywbh,()=>{
                                     this.dwChangeFile( this.bussinfoItems[0].dwlb)
 								})

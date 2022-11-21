@@ -11,7 +11,7 @@
 						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" hint="保存后自动回显" v-model="hdData.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col v-if="this.versionType.indexOf('汉中') !== -1 && hdData.ywdl && hdData.ywdl == '18069'" :class="class_in" cols="12" sm="6" lg="4">
+						<v-col v-if="versionType.indexOf('汉中') != -1 && hdData.ywdl &&( hdData.ywdl == '18069'|| hdData.ywdl == '6518')" :class="class_in" cols="12" sm="6" lg="4">
 							<bit-select required noDefault label="上报组织" :disabled="!ifEdit" v-model="hdData.xzqhdm" auto-grow :items="$selectList.sbzz" item-text="dickey" item-value="dicvalue" :rules="formRules.NOEmpty"></bit-select>
 						</v-col>
 						
