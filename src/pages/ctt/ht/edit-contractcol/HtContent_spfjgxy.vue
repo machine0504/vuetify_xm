@@ -13,9 +13,9 @@
 									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required uppercase auto-grow label="资金监管金额" v-model="htnr.zjjgje.ycsjz" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col> -->
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="资金监管账户名称" v-model="htnr.zjjgzhmc.ycsjz" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
+									</v-col> -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input required auto-grow label="保证子账户名称" v-model="htnr.bzzzhmc.ycsjz" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>

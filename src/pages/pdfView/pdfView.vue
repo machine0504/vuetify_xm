@@ -6,7 +6,7 @@
     <v-btn @click="()=>{$router.back()}" class="btnBack" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
       <v-icon>mdi-arrow-left-thick</v-icon>
     </v-btn>
-	<v-btn v-if="isTongling && allurl.indexOf('downloadjtfc')!=-1" @click="refresh" class="refresh" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
+	<v-btn v-if="isTongling && allurl.indexOf('downloadjtfc')!=-1" @click="freshJtfcmx" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
 	  <v-icon>mdi-cached</v-icon>
 	</v-btn>
 
@@ -93,7 +93,7 @@ export default {
       document.execCommand("Copy"); // 执行浏览器复制命令
       this.$message.success("链接复制成功!");
 		},
-	async refresh() {
+	async freshJtfcmx() {
 		if(this.isRefresh){
 			this.$message.warning("正在查询，请稍后再试!");
 		}else{
@@ -279,7 +279,7 @@ export default {
   right: 50px;
   z-index: 10;
 }
-.refresh{
+.freshJtfcmx{
   position: fixed;
   top: 65px;
   right: 90px;

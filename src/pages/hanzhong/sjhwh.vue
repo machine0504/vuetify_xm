@@ -65,8 +65,8 @@ export default {
   methods: {
     getList() {
       this.$http.post('/v1/user/findUsers', {
-        grqch: '朱炳昌',
-        zjhm: '513401199303194212'
+        grqch: this.grqch,
+        zjhm: this.zjhm
       }).then(res => {
         this.listData = res
       })

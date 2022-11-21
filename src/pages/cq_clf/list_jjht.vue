@@ -56,6 +56,7 @@
                        
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
+                    <v-btn  v-if="zt==0" @click="applyjjht(item)" :disabled="item.hdmc=='申请'"  color="primary" >经纪合同新建</v-btn>
                     <v-btn  @click='detail(item)'   color="primary" >详情</v-btn>
                     <v-btn v-if="zt==1" @click='deleteyw(item)'   color="primary" >删除</v-btn>
 				</v-card-actions>
@@ -128,6 +129,10 @@
             },
             detail(item){
                 this.$router.push({path:'clf_jjht',query:{ywbh:item.ywbh}})
+            },
+            async applyjjht(item){
+                let ywbh =  await this.$http.post('/v2/business/getYwbh/direct',{ywxh:800190,ywxlxh:800180,optId:this.grInfo.grxh})
+                this.$router.push({path:'/clf_jjht_apply',query:{zjhtywbh:ywbh,fywtywbh:item.ywbh}})
             },
             deleteyw(item){
                 this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
