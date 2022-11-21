@@ -1037,6 +1037,7 @@ export default {
   overflow: hidden;
   width: 100%;
   box-sizing: border-box;
+  padding: 10px;
 }
 .table-div {
   width: 100%;
