@@ -1078,7 +1078,12 @@ const retrunGRLBFn = ( hddy ) => {
 //调用原生方法
 const pluginsInit = ( ) => {
 	if ( window.cordova ) {
-		pluginsFn( '体验区' )
+		//连云港-江苏政务办
+		if(localStorage.getItem('isJSZW')){
+			pluginsFn( window.baseConfig.versionType )
+		}else{
+			pluginsFn( '体验区' )
+		}
 	} else if ( !window.cordova ) {
 		pluginsFn( window.baseConfig.versionType );
 	}

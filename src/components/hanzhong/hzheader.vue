@@ -5,8 +5,18 @@
             <span>汉中市预售资金监管</span>
         </div>
         <div class='right-button'>
-            <img @click='goIndex' style="margin-right:40px" src='../../assets/hz/hzindex.svg'>
-            <img @click='loginOut' src='../../assets/hz/out.svg'>
+            <v-tooltip bottom>
+                <template v-slot:activator="{ on, attrs }">
+                    <img @click='goIndex' style="margin-right:40px" src='../../assets/hz/hzindex.svg' v-bind="attrs" v-on="on">
+                </template>
+                <span>返回首页</span>
+            </v-tooltip>
+            <v-tooltip bottom>
+                <template v-slot:activator="{ on, attrs }">
+                    <img @click='loginOut' src='../../assets/hz/out.svg' v-on="on" v-bind="attrs">
+                </template>
+                <span>退出登录</span>
+            </v-tooltip>
         </div>
     </div>
 </template>

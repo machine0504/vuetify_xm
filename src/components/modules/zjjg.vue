@@ -360,6 +360,7 @@ import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import { formRules ,checkIdNumberValid} from '@/common/validate-rules.js';
+import { http_no_response } from '@/common/http';
 import { nameExit } from '@/pages/apply/name';
  import bankselect from '../../pages/cq_clf/components/bankselect.vue'
 
@@ -483,6 +484,8 @@ export default {
 				v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',v=>this.Buyers_ruler||'请输入正确的银行卡号和对应的开卡银行名称',
 				    v=>this.loding_Buyers||'正在校验中',
 				],
+				sellerCheckJszh:true,
+				buyCheckJszh:true,
 		};
 	},
 	async created() {
@@ -542,6 +545,7 @@ export default {
 	methods: {
 		//接受开户银行的信息
 		khyhFn(obj){
+			console.log(this.buyOrSeller)
 			if(this.buyOrSeller=='buy'){
                 this.data.zjjg.jdzhxx.khyh = obj.yhmc
 				this.data.hd.clfzjjgYhkhJdLianHangHao = obj.lhh
@@ -1020,7 +1024,10 @@ export default {
 			}
 			if(this.isMiddleman=='是'&&(this.confirm.jd_hasty=='是'||this.confirm.yd_hasty=='是')){
 				return false;
-			}else{
+			}else if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+				return true;
+			}
+			else{
 				return this.$bit.canEditFn(this.data,this.confirm,this.ywdy);
 			}	
 		},

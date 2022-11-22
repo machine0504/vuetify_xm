@@ -276,7 +276,7 @@
 			//复制拷贝
 			copy(item) {
 				let wdmcc;
-				if(this.versionType.indexOf('邢台')!=-1){
+				if(this.versionType.indexOf('邢台')!=-1 || this.versionType.indexOf('府谷')!=-1){
 					wdmcc = "";
 				}else{
 					wdmcc = this.grInfo.dwinfo.dwlb.indexOf('开发企业')!==-1?(item.wdmc.indexOf("【")!=-1?item.wdmc:'【'+item.wdmc+'】'):"";

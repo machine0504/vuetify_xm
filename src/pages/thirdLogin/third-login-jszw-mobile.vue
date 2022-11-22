@@ -17,7 +17,6 @@ export default {
         initUser(){
             lightAppJssdk.user.getTicket({
                 success: (data)=> {
-                    alert('1'+data)
                     if(data == '未登录') {
                         this.openUserLogin();
                     } else {
@@ -38,7 +37,6 @@ export default {
         openUserLogin(){
             lightAppJssdk.user.loginapp({
                 success: (data)=> {
-                    alert('2'+data)
                     if(data == '未登录') {
                         this.closeWindow();
                     } else {
@@ -61,7 +59,10 @@ export default {
                 await this.$bit.storage.setItem('deviceNo', deviceNo);
                 await this.$bit.storage.setItem('deviceType', deviceType);
                 //存入缓存中 以便调用插件时和我的盐城区分
-                await this.$bit.storage.setItem('isJSZW', true);
+                if(window.cordova){
+                    window.cordova=null
+                }
+                await this.$bit.storage.setItem('isJSZW', 'isJSZW');
                 await this.$bit.storage.setItem('isLogin', true);
                 await this.$bit.storage.setItem('isToken', res.token);
                 let isLogin = Boolean(localStorage['isLogin']);

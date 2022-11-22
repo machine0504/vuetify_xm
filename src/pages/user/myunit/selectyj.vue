@@ -20,7 +20,6 @@
           <bit-input
             label="单位全称"
             v-model="item.dwqch"
-            disabled
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -28,7 +27,6 @@
           <bit-input
             label="统一社会信用代码"
             v-model="item.zjhm"
-            disabled
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -36,7 +34,6 @@
           <bit-input
             label="所属行业"
             v-model="item.sshy"
-            :disabled="edit"
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -44,7 +41,6 @@
           <bit-input
             label="企业资质证书号"
             v-model="item.qyzzzsh"
-            :disabled="edit"
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -52,7 +48,6 @@
           <bit-input
             label="营业执照"
             v-model="item.yyzz"
-            :disabled="edit"
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -60,7 +55,6 @@
           <bit-input
             label="组织机构代码"
             v-model="item.zzjgdm"
-            :disabled="edit"
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -68,7 +62,6 @@
           <bit-input
             label="开户银行"
             v-model="item.khyh"
-            :disabled="edit"
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -76,7 +69,6 @@
           <bit-input
             label="银行账号"
             v-model="item.yhzh"
-            :disabled="edit"
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
@@ -147,7 +139,7 @@
         large
         >查看进度</v-btn
       >
-      <v-btn color="green" style="color: #fff" v-if="edit" @click="share" large
+      <v-btn color="green" style="color: #fff" v-if="edit" @click="submit" large
         >重新分享</v-btn
       >
     </v-row>
@@ -210,9 +202,9 @@ export default {
           let json = {
             dwxh:this.inputData.dwxh,
             // dwlb: this.inputData.dwlb,
-            // dwqch: this.inputData.dwqch,
+            dwqch: this.inputData.dwqch,
             // zjlb: this.inputData.zjlb,
-            // zjhm: this.inputData.zjhm,
+            zjhm: this.inputData.zjhm,
             yyzz: this.inputData.yyzz,
             zzjgdm: this.inputData.zzjgdm,
             sshy: this.inputData.sshy,
@@ -231,9 +223,9 @@ export default {
           let json = {
             dwxh:this.inputData.dwxh,
             // dwlb: this.inputData.dwlb,
-            // dwqch: this.inputData.dwqch,
+            dwqch: this.inputData.dwqch,
             // zjlb: this.inputData.zjlb,
-            // zjhm: this.inputData.zjhm,
+            zjhm: this.inputData.zjhm,
             yyzz: this.inputData.yyzz,
             zzjgdm: this.inputData.zzjgdm,
             sshy: this.inputData.sshy,
@@ -255,9 +247,9 @@ export default {
           let json = {
             dwxh:this.inputData.dwxh,
             // dwlb: this.inputData.dwlb,
-            // dwqch: this.inputData.dwqch,
+            dwqch: this.inputData.dwqch,
             // zjlb: this.inputData.zjlb,
-            // zjhm: this.inputData.zjhm,
+            zjhm: this.inputData.zjhm,
             yyzz: this.inputData.yyzz,
             zzjgdm: this.inputData.zzjgdm,
             sshy: this.inputData.sshy,
@@ -276,9 +268,9 @@ export default {
           let json = {
             dwxh:this.inputData.dwxh,
             // dwlb: this.inputData.dwlb,
-            // dwqch: this.inputData.dwqch,
+            dwqch: this.inputData.dwqch,
             // zjlb: this.inputData.zjlb,
-            // zjhm: this.inputData.zjhm,
+            zjhm: this.inputData.zjhm,
             yyzz: this.inputData.yyzz,
             zzjgdm: this.inputData.zzjgdm,
             sshy: this.inputData.sshy,
@@ -364,35 +356,47 @@ export default {
       });
     },
     async register(json) {
-      await this.$http.post('/v1/user/updateDw',json).then(res=>{
-        let inputData = {
-          fzrqch: this.inputData.fzrqch,
-          dwlb: this.inputData.dwlb,
-          dwqch: this.inputData.dwqch,
-          // ywbh: res.ywbh,
-          // hdxh: res.hdxh,
-          ywbh:this.inputData.ywbh,
-          hdxh:this.inputData.ywmcxh,
-          fddbrqc: this.inputData.fddbrqc,
-        };
-        this.cxshare(inputData);
+      await this.$http.post('/v1/user/updateDw',json).then(async res=>{
+        await this.$http
+        .post("/organization/queryByYwbh", {
+          ywbh: this.$route.query.ywbh,
+        })
+        .then((res1) => {
+          let inputData = {
+            fzrqch: this.inputData.fzrqch,
+            dwlb: this.inputData.dwlb,
+            dwqch: this.inputData.dwqch,
+            // ywbh: res.ywbh,
+            // hdxh: res.hdxh,
+            ywbh:this.inputData.ywbh,
+            hdxh:res1.ywmcxh,
+            fddbrqc: this.inputData.fddbrqc,
+          };
+          this.cxshare(inputData);
+        });
       })
     },
   //银行
     async register1(json) {
-       await this.$http.post('/v1/user/updateDw',json).then(res=>{
-        let inputData = {
-          fzrqch: this.inputData.fzrqch,
-          dwlb: this.inputData.dwlb,
-          dwqch: this.inputData.dwqch,
-          // ywbh: res.ywbh,
-          // hdxh: res.hdxh,
-          ywbh:this.inputData.ywbh,
-          hdxh:this.inputData.ywmcxh,
-          fddbrqc: this.inputData.fddbrqc,
-          dwfzrmc: this.inputData.dwdbrmc,
-        };
-        this.cxshare1(inputData);
+       await this.$http.post('/v1/user/updateDw',json).then(async res=>{
+        await this.$http
+        .post("/organization/queryByYwbh", {
+          ywbh: this.$route.query.ywbh,
+        })
+        .then((res1) => {
+          let inputData = {
+            fzrqch: this.inputData.fzrqch,
+            dwlb: this.inputData.dwlb,
+            dwqch: this.inputData.dwqch,
+            // ywbh: res.ywbh,
+            // hdxh: res.hdxh,
+            ywbh:this.inputData.ywbh,
+            hdxh:res1.ywmcxh,
+            fddbrqc: this.inputData.fddbrqc,
+            dwfzrmc: this.inputData.dwdbrmc,
+          };
+          this.cxshare1(inputData);
+        });
       })
     },
   },

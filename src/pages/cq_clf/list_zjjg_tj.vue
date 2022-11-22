@@ -164,6 +164,7 @@
 </script>
 
 <style lang="scss" scoped>
+table{width: 100% !important;}
 .yewu-box{
     display: flex;
    

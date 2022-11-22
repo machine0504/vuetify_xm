@@ -85,6 +85,6 @@ export default [
 	{
 		path: '/third-login-jszw-mobile',
 		name: 'third-login-jszw-mobile',
-		component: () => import('@/pages/thirdLogin//third-login-jszw-mobile')
+		component: () => import('@/pages/thirdLogin/third-login-jszw-mobile')
 	}
 ]
