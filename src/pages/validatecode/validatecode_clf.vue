@@ -908,7 +908,11 @@ export default {
 					]);
 				}
 			}
-			
+			if(this.versionType.indexOf('北海')>=0&&this.modulesData.zjjg.jgzzh&&this.modulesData.zjjg.jgzzh!=''&&this.modulesData.zjjg.jgzzh!=undefined&&this.modulesData.zjjg.jgzzh!=null){
+                this.btnType.btns = this.btnType.btns.filter(item=>{
+					return item.str!='不同意'
+				})
+			}
 			
 			this.isLoad = false;
 			//动态设置高度
