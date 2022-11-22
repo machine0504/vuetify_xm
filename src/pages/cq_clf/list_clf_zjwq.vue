@@ -567,9 +567,9 @@
                 }
                 //判断北海是否过户
                 if(this.versionType.indexOf('北海')>=0){
-                    let dengbu = await this.$http.get(`/validate/validate/can/cancel?ywbh=${item.ywbh}`)
-                    if(!dengbu){
-                        this.$message.error('该买卖业务已完成登簿')
+                    let dengbu = await this.$http.get(`/validate/validate/is/complete?ywbh=${item.ywbh}`)
+                    if(dengbu&&!dengbu.isPass){
+                        this.$message.error(dengbu.mesg)
                         return false
                     }
                 }

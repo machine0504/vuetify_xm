@@ -480,8 +480,15 @@ export default {
         if (item.ywbh) {
           this.$loading.show()
           //判断能否注销
-          await this.$http.get(`/validate/validate/can/cancel?ywbh=${item.ywbh}`).then(async res => {
-            if (res) {
+               //判断北海是否过户
+              if(this.versionType.indexOf('北海')>=0){
+                    let dengbu = await this.$http.get(`/validate/validate/is/complete?ywbh=${item.ywbh}`)
+                    if(dengbu&&!dengbu.isPass){
+                        this.$message.error(dengbu.mesg)
+                        return false
+                    }
+              }
+           
               //获取详情
               await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res => {
                 //组装数据生成新业务
@@ -509,10 +516,8 @@ export default {
                   }
                 })
               })
-            } else {
-              this.$message.error('申请失败！')
-            }
-          })
+            
+         
         }
         return
       }
