@@ -594,8 +594,12 @@ export default {
 						}
 					}else{
 						this.selle_ruler = false
+						this.$confirm(`您的银行卡号有误或银行名称信息选择有误,请您确认相关信息是否正确!`,[
+							{text:'确定',onPress:async ()=>{
+                                this.data.zjjg.ydzhxx.khyh = ''
+							}},
+						])
 					}
-					console.log(this.selle_ruler)
 					this.$refs.form_zjjg.validate()
 				})
 			}catch(e){
@@ -641,6 +645,11 @@ export default {
 						}
 					}else{
 						this.Buyers_ruler = false
+						this.$confirm(`您的银行卡号有误或银行名称信息选择有误,请您确认相关信息是否正确!`,[
+							{text:'确定',onPress:async ()=>{
+                                this.data.zjjg.jdzhxx.khyh = ''
+							}},
+						])
 					}
 					this.$refs.form_zjjg.validate()
 				})
