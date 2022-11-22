@@ -2,18 +2,23 @@
   <div class="mask bit-inputDialog" v-if="isShow">
 		<v-card outlined width="90%" max-width="650" >
 			<v-card-title>
-				<span>{{data.length>1?('请输入'):('请输入'+data[0].text)}}</span>
+				<span>{{data.length>1?('请输入'):(data[0].type=='select'?('请选择'+data[0].text):('请输入'+data[0].text))}}</span>
 			</v-card-title>
 			<v-card-text>
 				<v-row >
 					<v-form ref="form_inputDialog" lazy-validation style="width: 100%;">
 						<template v-for="(item,index) in data">
 							<v-col :key="'bit_inputDialog_'+index" class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-								<bit-input auto-grow :label="data.length>1?item.text:''" :placeholder="item.placeholder?item.placeholder:''" v-model="dialogData[item.value]" :rules="formRules.NOEmpty">
-									<template v-if="item.ocr" slot="bitappend">
-										<span class="ocr-span" @click="cardOCR(item)">读卡</span>
-									</template>
-								</bit-input>
+								<template v-if="item.type=='select'">
+									<bit-select auto-grow :label="item.text" v-model="dialogData[item.value]" :items="item.items" :itemText="item.itemText" :itemValue="item.itemValue" :rules="formRules.NOEmpty"></bit-select>
+								</template>
+								<template v-else>
+									<bit-input auto-grow :label="data.length>1?item.text:''" :placeholder="item.placeholder?item.placeholder:''" v-model="dialogData[item.value]" :rules="formRules.NOEmpty">
+										<template v-if="item.ocr" slot="bitappend">
+											<span class="ocr-span" @click="cardOCR(item)">读卡</span>
+										</template>
+									</bit-input>
+								</template>
 							</v-col>
 						</template>
 					</v-form>

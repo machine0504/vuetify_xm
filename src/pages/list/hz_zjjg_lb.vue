@@ -94,7 +94,7 @@
                     { text: '房屋坐落', align: 'center', value: 'zl' },
                     { text: '资金监管子账号', align: 'center', value: 'yhzh' },
                     { text: '收款金额', align: 'center', value: 'xzhbqfs' },
-                    { text: '操作', align: 'center', value: 'btns' },
+                    // { text: '操作', align: 'center', value: 'btns' },
                 ]
                 this.showLIstMore = false
                 this.listData = []
@@ -153,7 +153,7 @@
                     {text:'取消'},
                     {text:'确定',onPress: ()=>{
                         this.$loading.show()
-                        this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res=>{
+                        this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian:'同意' }).then(res=>{
                             this.$message.succcess('收款成功')
                             this.searchDataFn()
                         })

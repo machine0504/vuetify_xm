@@ -3,7 +3,7 @@
     <v-row class="flex">
       <v-col cols="12" sm="12" md="6" lg="4" class="flex-s" style="align-items:flex-end;height:170px;">
         <div class="left">
-          <span class="title">订单正向你飞奔过去！</span>
+          <span class="title">{{isSignin? '订单已完成！':'订单正向你飞奔过去！'}}</span>
           <span>收货人：{{kdxx? kdxx.grqch:'-'}}</span>
           <span>电话：{{kdxx? kdxx.yddhhm:'-'}}</span>
           <span>订单编号：<a href="https://www.ems.com.cn/queryList" target="_blank">{{paramData.waybillNo}}</a></span>
@@ -20,8 +20,13 @@
         <v-stepper vertical class="bit-stepper">
           <div>
             <template>
-              <v-stepper-step complete step="" color="#15A873" complete-icon="收">
-                <span class="sj" style="color:#15A873；margin-bottom:0">
+              <v-stepper-step v-if="isSignin" complete step="" color="#9C9C9C" complete-icon="收">
+                <span class="sj" style="margin-bottom:0">
+                  [收货地址]{{kdxx? kdxx.lxxxdz:'-'}}
+                </span>
+              </v-stepper-step>
+              <v-stepper-step v-if="!isSignin" complete step="" color="#15A873" complete-icon="收">
+                <span class="sj" style="color:#15A873;margin-bottom:0">
                   [收货地址]{{kdxx? kdxx.lxxxdz:'-'}}
                 </span>
               </v-stepper-step>
@@ -33,8 +38,8 @@
           <template v-for="(step, index) in expressData">
             <div :key="index">
               <template>
-                <v-stepper-step complete step="" :color="index==0? '#15A873':'#9C9C9C'" :complete-icon="step.icon">
-                  <span class="bz" :style="index==0? 'color:#15A873':''">
+                <v-stepper-step complete step="" :color="index==0&&!isSignin? '#15A873':'#9C9C9C'" :complete-icon="step.icon">
+                  <span class="bz" :style="index==0&&!isSignin?  'color:#15A873':''">
                     {{step.step}}
                   </span>
                 </v-stepper-step>
@@ -74,7 +79,9 @@ export default {
       paramData: '',
       expressData: [],
       kdxx: '',
-      showExpress: false
+      showExpress: false,
+      //是否已签收
+      isSignin: false
     }
   },
   async mounted() {
@@ -103,18 +110,33 @@ export default {
             this.showExpress = true
             return
           }
+          // res.responseItems = res.responseItems.reverse()
+          console.log(res.responseItems)
+          let idx = undefined
           if (res.responseItems.filter(item => item.opCode == '704').length > 0) {
+            res.responseItems.forEach((item, index) => {
+              if (item.opCode == '704') {
+                idx = index
+              }
+            })
+            if (res.responseItems.slice(idx).some(item => item.opDesc.indexOf('已签收') != -1)) {
+              this.isSignin = true
+            }
             this.expressData.push({
-              step: '派送中',
+              step: this.isSignin ? '已签收' : '派送中',
               icon: 'mdi-account',
-              arr: res.responseItems.filter(item => item.opCode == '704')
+              arr: res.responseItems.slice(idx).reverse()
             })
           }
-          if (res.responseItems.filter(item => item.opCode != '704' && item.opCode != '203').length > 0) {
+          if (res.responseItems.filter(item => item.opCode != 704 && item.opCode != 203).length > 0) {
             this.expressData.push({
               step: '运输中',
               icon: 'mdi-truck',
-              arr: res.responseItems.filter(item => item.opCode != '704' && item.opCode != '203')
+              arr: idx ? res.responseItems.filter(item => item.opCode != '203').filter(itemAll => {
+                return res.responseItems.slice(idx).every(itemPSZ => {
+                  return itemAll.opCode != itemPSZ.opCode
+                })
+              }).reverse() : res.responseItems.filter(item => item.opCode != '203').reverse()
             })
           }
           if (res.responseItems.filter(item => item.opCode == '203').length > 0) {

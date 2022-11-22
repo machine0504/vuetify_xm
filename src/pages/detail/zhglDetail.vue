@@ -122,7 +122,7 @@
 																			auto-grow 
 																			label="账户类别" 
 																			v-model="zh.zhlb" 
-																			:items="[{dicKey:'一般户',dicValue:'一般户'},{dicKey:'基本户',dicValue:'基本户'},{dicKey:'监管户',dicValue:'监管户'}]" 
+																			:items="[{dicKey:'一般户',dicValue:'一般户'},{dicKey:'基本户',dicValue:'基本户'}]" 
 																			:rules="(canEditFn())?formRules.NOEmpty:[]"
 																			itemValue="dicKey" 
 																			itemText="dicValue"

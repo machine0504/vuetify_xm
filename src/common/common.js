@@ -1266,8 +1266,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 	}else if ( ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
 		let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
 		if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
-			sjywmcArr.push('现房抵押');
-			sjywmcArr.push('现房最高额抵押');
+			sjywmcArr.push(...['现房最高额抵押','现房抵押','存量房买卖抵']);
 		}
 		if(window.baseConfig.versionType.indexOf( '马鞍山' ) != -1){
 			sjywmcArr = ['存量房抵押','存量房最高额抵押']
@@ -2577,7 +2576,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 							resolve( '1' )
 						} 
-						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0) ) {
+						else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0|| hddy.sjywmc.indexOf( '期房开发企业更内容' ) >= 0)  ) {
 							resolve( '1' )
 						} 
 						else {
@@ -5142,6 +5141,15 @@ const  qzqzzt = async (ywbh,callback)=>{
     }
 }
 
+const returnQXArrFn = (qxdm)=>{
+	let returnArr = [],allXZQH;
+	allXZQH = (JSON.parse(Vue.prototype.$bit.storage.getItem('allXZQH'))).find(val=>val.dicvalue==(qxdm.substring(0, 2) + '0000'));
+	allXZQH = allXZQH.shiList.find(val=>val.dicvalue==qxdm);
+	returnArr = [...allXZQH.qxList];
+	returnArr.find(val=>{if(val.dicvalue==610602){val.dickey='市本级'}});
+	return returnArr;
+}
+
 export default {
 	sm2EncryptionFn,
 	session,
@@ -5224,6 +5232,6 @@ export default {
 	zjjgComFn,
 	inputDataPopFn,
 	mergeModulesDataFn,
-	
-	qzqzzt
+	qzqzzt,
+	returnQXArrFn,
 }

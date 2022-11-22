@@ -1,155 +1,10 @@
 <template>
 	<div class="page-detail" ref="pageDetail" v-if="!isLoad" :style="{width:versionType.indexOf('汉中')!=-1?'calc(100% - 256px)':'100%',left:versionType.indexOf('汉中')!=-1?'256px':'100%'}">
 		<v-tabs v-model="tab" class="bit-tabs" dark center-active :centered="false" :prev-icon="undefined" :next-icon="undefined" ref="bitTabsRef">
-			<!-- 业务 -->
-			<template >
-				<v-tab href="#tab_hd_0">
-					<span>业务</span>
-					<span class="bit-hidden">{{ initTabFn(`tab_hd_0`) }}</span>
-				</v-tab>
-				<v-tab-item :eager="false" :value="`tab_hd_0`" :key="`tab_hd_0`">
-					<div class="modules-div">
-						<v-form ref="form_hd_1" lazy-validation>
-							<div class="modules-content">
-								<v-card outlined>
-									<v-card-text class="pa-1 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="llywmc" itemValue="ywdyxh"></bit-select>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh" :hint="ywbh?'':'保存后回显业务编号'"></bit-input></v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div>
-						</v-form>
-					</div>
-				</v-tab-item>
-			</template>
-			<!-- 开发企业 -->
-			<template >
-				<v-tab href="#tab_kfqy_0">
-					<span>开发企业</span>
-					<span class="bit-hidden">{{ initTabFn(`tab_kfqy_0`) }}</span>
-				</v-tab>
-				<v-tab-item :eager="false" :value="`tab_kfqy_0`" :key="`tab_kfqy_0`">
-					<v-form ref="tab_kfqy_0" lazy-validation>
-						<template v-for="(gr, index) in ywData.jd_gr">
-							<!-- 开发企业 -->
-							<div v-if="gr.js === '开发企业'||gr.dwlb === '开发企业'" :key="index">
-								<div class="modules-content">
-									<v-card outlined>
-										<v-card-text class="pa-1 pb-3 pt-1">
-											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="开发企业名称" v-model="gr.dwqch"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="开发企业信用代码" v-model="gr.zjhm"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :disabled="!canEditFn()" auto-grow label="开发企业地址" v-model="gr.dz"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :disabled="!canEditFn()" auto-grow label="开发企业电话" v-model="gr.lxdh"></bit-input>
-												</v-col>
-												<!-- 法定代表人 -->
-												<template v-for="(fd, index2) in gr.grxx">
-													<template v-if="fd.grlb === '法定代表人'">
-														<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人全称" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="fd.grqch"></bit-input>
-														</v-col>
-														<v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人身份证号码" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="fd.zjhm"></bit-input>
-														</v-col>
-														<v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="法定代表人电话" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="fd.lxdh"></bit-input>
-														</v-col>
-													</template>
-												</template>
-											</v-row>
-										</v-card-text>
-									</v-card>
-								</div>
-								<!-- 代理人 -->
-								<template v-for="(dl, index1) in gr.grxx">
-									<div class="modules-content mt-2" :key="index1" v-if="dl.grlb === '代理人'">
-										<v-card outlined>
-											<v-card-text class="pa-1 pb-3 pt-1">
-												<v-row class="pa-0 ma-0">
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="代理人全称" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="dl.grqch"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="代理人身份证号码" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="dl.zjhm"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="代理人电话" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="dl.lxdh"></bit-input>
-													</v-col>
-												</v-row>
-											</v-card-text>
-										</v-card>
-									</div>
-								</template>
-							</div>
-						</template>
-					</v-form>
-				</v-tab-item>
-			</template>
-			<!-- 项目 -->
-			<template >
-				<v-tab href="#tab_xm_0">
-					<span>项目</span>
-					<span class="bit-hidden">{{ initTabFn(`tab_xm_0`) }}</span>
-				</v-tab>
-				<v-tab-item :eager="false" :value="`tab_xm_0`" :key="`tab_xm_0`">
-					<div class="modules-content">
-						<v-card outlined>
-							<v-card-text class="pa-1 pb-3 pt-1">
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="项目名称" v-model="ywData.yd_f.xmmc"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="项目推广名" v-model="ywData.yd_f.xmtgm"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="项目坐落" v-model="ywData.yd_f.xmzl"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="区县" v-model="ywData.yd_f.qx"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="板块/区位" v-model="ywData.yd_f.bk"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="占地面积" suffix="㎡" v-model="ywData.yd_f.zdmj"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="建筑面积" suffix="㎡" v-model="ywData.yd_f.jzmj"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="总幢数" v-model="ywData.yd_f.zzs"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="开工日期" v-model="ywData.yd_f.kgrq"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="项目概算" suffix="万元" uppercase v-model="ywData.yd_f.xmgs"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="项目总投资" suffix="万元" uppercase v-model="ywData.yd_f.xmztz"></bit-input>
-									</v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-				</v-tab-item>
-			</template>
 			<!-- 幢 -->
 			<template >
 				<v-tab href="#tab_zh_0">
-					<span>幢</span>
+					<span>楼栋</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_zh_0`) }}</span>
 				</v-tab>
 				<v-tab-item :eager="false" :value="`tab_zh_0`" :key="`tab_zh_0`" style="width: 100%;height: 100%;">
@@ -209,7 +64,7 @@
 						<div class="list-div-r" :style="{width:listDivW+'px',height:listDivH+'px'}" v-if="ywdy.hddy.hdwzh=='首活动'">
 							<bit-title title="幢列表:"></bit-title>
 							<div class="list-search-div">
-								<bit-input class="search-input  bit-search-input" auto-grow label=""  placeholder="请输入幢序号" v-model="tablePageData.keyWord">
+								<bit-input class="search-input  bit-search-input" auto-grow label=""  placeholder="请输入项目名称" v-model="tablePageData.keyWord">
 									<template v-slot:bitappend>
 										<template>
 											<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
@@ -275,21 +130,6 @@
 					</div>
 				</v-tab-item>
 			</template>
-			<!-- 附件 -->
-			<template >
-				<v-tab href="#tab_fj_0">
-					<span>附件</span>
-					<span class="bit-hidden">{{ initTabFn(`tab_fj_0`) }}</span>
-				</v-tab>
-				<v-tab-item :eager="false" :value="`tab_fj_0`" :key="`tab_fj_0`">
-					<template v-if="ywbh">
-						<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
-					</template>
-					<template v-else>
-						<span style="display: flex;justify-content: center;align-items: center;color: rgba(0,0,0,.6);line-height: 50px;">保存后显示附件列表</span>
-					</template>
-				</v-tab-item>
-			</template>
 		</v-tabs>
 		
 		<!-- 按钮 -->
@@ -300,16 +140,15 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
-import upLoad from '@/components/uploads/zjdata';
 import lpb from '@/components/modules/lpb.vue';
 
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { btn,upLoad,lpb },
+	components: { btn,lpb },
 	data() {
 		return {
 			formRules,
-			tab:'tab_hd_0',
+			tab:'tab_zh_0',
 			tabArr: [],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,

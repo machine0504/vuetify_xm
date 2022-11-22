@@ -5,7 +5,6 @@
             <span>汉中市预售资金监管</span>
         </div>
         <div class='right-button'>
-            <img @click="gouser" style="margin-right:40px" src='../../assets/hz/user.svg'>
             <img @click='goIndex' style="margin-right:40px" src='../../assets/hz/hzindex.svg'>
             <img @click='loginOut' src='../../assets/hz/out.svg'>
         </div>
@@ -56,7 +55,7 @@ export default {
     box-sizing: border-box;
     .right-button{
         float: right;
-        width: 150px;
+        width: 100px;
         height: 100%;
         display: flex;
         align-items: center;
