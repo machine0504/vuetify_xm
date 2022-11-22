@@ -144,14 +144,28 @@ export default {
             this.headerlist = [...item.children,...this.headerlist]
           })
           console.log(this.list)
-          this.list.push({
-            fzmc:'我的',
-            children:[
-              {sjywmc:'修改手机',hdzsmc:'修改手机',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/resetmobile/mobile'},
-              {sjywmc:'我的单位',hdzsmc:'我的单位',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/myunit'},
-              {sjywmc:'修改密码',hdzsmc:'修改密码',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/resetpassword'},
-            ]
-          })
+          //超级管理员
+          if (this.grInfo.grxh === 1) {
+            this.list.push({
+              fzmc:'个人中心',
+              children:[
+                {sjywmc:'修改手机',hdzsmc:'修改手机',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/resetmobile/mobile'},
+                {sjywmc:'修改密码',hdzsmc:'修改密码',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/resetpassword'},
+                {sjywmc:'我的单位',hdzsmc:'我的单位',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/myunit'},
+                {sjywmc:'管理设置',hdzsmc:'管理设置',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/setting'},
+                {sjywmc:'菜单设置',hdzsmc:'菜单设置',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/menu'},
+              ]
+            })
+          }else{
+            this.list.push({
+              fzmc:'个人中心',
+              children:[
+                {sjywmc:'修改手机',hdzsmc:'修改手机',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/resetmobile/mobile'},
+                {sjywmc:'修改密码',hdzsmc:'修改密码',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/resetpassword'},
+                {sjywmc:'我的单位',hdzsmc:'我的单位',xtmc:'一体化',hdmc:"申请",hddyymxh:'/user/myunit'},
+              ]
+            })
+          }
        
           // this.list = [...[{fzmc:'样式展示',children:[{sjywmc:'首页',hddyymxh:'hzindex'},{sjywmc:'表格样式',hddyymxh:'hztable'},{sjywmc:'表单样式',hddyymxh:'hzdetail'}]}],...this.list]
           
