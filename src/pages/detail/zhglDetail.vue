@@ -71,7 +71,7 @@
 							<bit-title title="银行">
 								<template slot="btn">
 									<template v-if="canEditFn()">
-										<v-btn title="添加银行" class="add-btn px-0 ml-3" depressed text color="primary" @click="addYHFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+										<v-btn title="添加银行" class="add-btn px-0 ml-3" style="padding:0 8px !important" depressed color="primary" @click="addYHFn">添加银行</v-btn>
 									</template>
 								</template>
 							</bit-title>
@@ -82,7 +82,7 @@
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<div class="tool-btn-div">
 											<template v-if="canEditFn()">
-												<v-btn title="移除银行" class="del-btn" depressed text color="error" @click="delYHFn(yh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+												<v-btn title="移除银行" class="del-btn"  style="padding:0 8px !important"  depressed color="error" @click="delYHFn(yh)">移除银行</v-btn>
 											</template>	
 										</div>
 										<v-row class="pa-0 ma-0">
@@ -99,7 +99,7 @@
 													<bit-title title="账户">
 														<template slot="btn">
 															<template v-if="canEditFn()">
-																<v-btn title="添加账户" class="add-btn px-0 ml-3" depressed text color="primary" @click="addZHFn(yh)"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+																<v-btn title="添加账户" class="add-btn px-0 ml-3" style="padding:0 8px !important" depressed color="primary" @click="addZHFn(yh)">添加账户</v-btn>
 															</template>
 														</template>
 													</bit-title>
@@ -110,7 +110,7 @@
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<div class="tool-btn-div">
 																	<template v-if="canEditFn()">
-																		<v-btn title="移除账户" class="del-btn" depressed text color="error" @click="delZHFn(zh,yh)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+																		<v-btn title="移除账户" class="del-btn" style="padding:0 8px !important" depressed color="error" @click="delZHFn(zh,yh)">移除账户</v-btn>
 																	</template>	
 																</div>
 																<v-row class="pa-0 ma-0">
@@ -122,7 +122,7 @@
 																			auto-grow 
 																			label="账户类别" 
 																			v-model="zh.zhlb" 
-																			:items="[{dicKey:'一般户',dicValue:'一般户'},{dicKey:'基本户',dicValue:'基本户'}]" 
+																			:items="[{dicKey:'一般户',dicValue:'一般户'},{dicKey:'基本户',dicValue:'基本户'},{dicKey:'监管户',dicValue:'监管户'}]" 
 																			:rules="(canEditFn())?formRules.NOEmpty:[]"
 																			itemValue="dicKey" 
 																			itemText="dicValue"

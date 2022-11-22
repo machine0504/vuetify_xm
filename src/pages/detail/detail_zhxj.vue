@@ -10,7 +10,7 @@
 				<v-tab-item :eager="false" :value="`tab_zh_0`" :key="`tab_zh_0`" style="width: 100%;height: 100%;">
 					<div class="list-div">
 						<div class="list-div-l" :style="{width:ywdy.hddy.hdwzh=='首活动'?(listDivW+'px'):('100%'),height:listDivH+'px'}">
-							<bit-title :title="ywdy.hddy.hdwzh=='首活动'?'已选择幢:':'幢:'"></bit-title>
+							<bit-title :title="ywdy.hddy.hdwzh=='首活动'?'已选择楼栋:':'楼栋:'"></bit-title>
 							<div class="list-search-div">
 								<bit-input class="search-input  bit-search-input" auto-grow label="" placeholder="请输入关键词筛选" v-model="searchL">
 								</bit-input>
@@ -62,7 +62,7 @@
 							</div>
 						</div>
 						<div class="list-div-r" :style="{width:listDivW+'px',height:listDivH+'px'}" v-if="ywdy.hddy.hdwzh=='首活动'">
-							<bit-title title="幢列表:"></bit-title>
+							<bit-title title="楼栋列表:"></bit-title>
 							<div class="list-search-div">
 								<bit-input class="search-input  bit-search-input" auto-grow label=""  placeholder="请输入项目名称" v-model="tablePageData.keyWord">
 									<template v-slot:bitappend>
@@ -179,7 +179,7 @@ export default {
 			expanded2:[],
 			listLoad:false,
 			headers:[
-				{ text: '幢', align: 'center', value: 'lh' },
+				{ text: '楼栋', align: 'center', value: 'lh' },
 				{ text: '坐落', align: 'center', value: 'zl' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' },
 			],
@@ -417,7 +417,7 @@ export default {
 												}
 										})
 									}else{
-										await this.$message.warning('请先选择幢！')
+										await this.$message.warning('请先选择楼栋！')
 										this.tab = 'tab_zh_0';
 									}
 								}	
@@ -452,7 +452,7 @@ export default {
 											});
 										})
 									}else{
-										await this.$message.warning('请先选择幢！')
+										await this.$message.warning('请先选择楼栋！')
 										this.tab = 'tab_zh_0';
 									}
 								}
@@ -548,7 +548,7 @@ export default {
 					await this.$loading.hide();
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('未查询到该幢下户信息!',[{text:'知道了'}])
+					await this.$confirm('未查询到该楼栋下户信息!',[{text:'知道了'}])
 				}	
 			}
 		},
@@ -579,7 +579,7 @@ export default {
 					await this.$loading.hide();
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('未查询到该幢下户信息!',[{text:'知道了'}])
+					await this.$confirm('未查询到该楼栋下户信息!',[{text:'知道了'}])
 				}	
 			}
 		},
