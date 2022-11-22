@@ -131,7 +131,7 @@
 									</v-col>
 								</template>
 								<!-- 莫可衡20220429-005 -->
-								<template v-if="yd_gr_data.length>0&&confirm.isYD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry||showInfo">
+								<template v-if="yd_gr_data.length>0&&(confirm.isYD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry||showInfo)">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!canEdit()"
@@ -198,7 +198,7 @@
 									</v-col>
 
 								</template>
-								<template v-if="jd_gr_data.length>0&&confirm.isJD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry||showInfo">
+								<template v-if="jd_gr_data.length>0&&(confirm.isJD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry||showInfo)">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select
 											:disabled="!(canEditJD()||canEdit())"
@@ -953,6 +953,7 @@ export default {
 					return val;
 				}
 			})
+			console.log(this.jd_gr_data)
 		},
 		yhChange(e){
 			console.log(e)
