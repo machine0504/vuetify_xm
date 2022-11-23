@@ -32,6 +32,15 @@
 					</v-col>
 				</template>
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+					<bit-input required label="法定代表人全称" :disabled="!ifEdit" v-model="dw.grqch" :rules="validateRules.NOEmpty" clearable auto-grow></bit-input>
+				</v-col>
+				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+					<bit-input required label="法定代表人证件号码" :disabled="!ifEdit" v-model="dw.grzjhm" :rules="validateRules.NOEmpty" clearable auto-grow></bit-input>
+				</v-col>
+				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+					<bit-input required label="法定代表人电话" :disabled="!ifEdit" v-model="dw.grlxdh" :rules="validateRules.NOEmpty" clearable auto-grow></bit-input>
+				</v-col>
+				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 					<bit-input required label="负责人全称" :disabled="!ifEdit" v-model="dw.dlrqch" :rules="validateRules.NOEmpty" clearable auto-grow></bit-input>
 				</v-col>
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -288,7 +297,7 @@
 			}
 			console.log('dwlb=====',this.dwlb);
 			console.log('单位类型=====',this.grInfo);
-			if(this.grInfo){
+			if(this.grInfo&&!this.isHanZhong){
 				this.dw.dlrzjhm =this.grInfo.zjhm;
 				this.dw.dlrqch = this.grInfo.grqch;
 				this.dw.dlrlxdh = this.grInfo.lxdh;
