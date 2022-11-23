@@ -554,10 +554,12 @@ export default {
           this.searchData.grqch = res.value.grqch;
           this.searchData.zjhm = res.value.zjhm;
           this.ydgr_dz = res.value.dz;
-					if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
-						if(!this.searchData.xzqhdm){
-							await this.$message.warning('请选择区划!');
-							return false;
+					if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
+						if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+							if(!this.searchData.xzqhdm){
+								await this.$message.warning('请选择区划!');
+								return false;
+							}
 						}
 					}
           await this.getDwListByZjhmFn(this.searchData);
@@ -600,12 +602,14 @@ export default {
 				this.getListDataXFFn(this.searchData);
 				return false;
 			}
-      if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
-      	if(!this.searchData.xzqhdm){
-      		await this.$message.warning('请选择区划!');
-      		return false;
-      	}
-      }
+      if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
+				if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+					if(!this.searchData.xzqhdm){
+						await this.$message.warning('请选择区划!');
+						return false;
+					}
+				}
+			}
 			if (!this.searchData.grqch || !this.searchData.zjhm) {
         await this.$message.warning('请输入要查询的全称和证件号码!');
         return false;
