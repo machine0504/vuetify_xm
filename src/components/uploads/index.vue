@@ -935,7 +935,7 @@ export default {
     },
     //购房发票识别
     wordOcr(wjmc, ywbh, base64) {
-      if (wjmc != '购房发票') {
+      if (wjmc != '购房发票'&&wjmc!='销售发票') {
         return
       }
       //调用发票识别接口

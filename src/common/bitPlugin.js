@@ -378,10 +378,12 @@ const pluginsFn = (versionType) => {
 					lightAppJssdk.face.face({
 						success: function(data) {
 							console.log('face',data,data.result)
-							if(data.result=='true'){
-								data.msg = '活体核验成功';//无人脸截图提供
-								data.cameraImage = data.photoString
-								resolve(data)
+							console.log('face_result',data.result)
+							let faceResult=JSON.parse(data)
+							if(faceResult.result=='true'){
+								faceResult.msg = '活体核验成功';//无人脸截图提供
+								faceResult.cameraImage = data.photoString
+								resolve(faceResult)
 							}else{
 								reject('活体检测失败!')
 							}
@@ -400,7 +402,7 @@ const pluginsFn = (versionType) => {
 						success:function(data){
 							console.log('scan',data)
 					   	//成功回调
-							resolve(data)
+							resolve({result:data})
 						},
 						fail:function(data){
 						//错误返回
