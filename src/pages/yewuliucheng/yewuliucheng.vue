@@ -132,7 +132,7 @@
       <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listcomputed" hide-default-footer fixed-header disable-pagination show-select item-key="ywbh" :height="resultRefH-1" v-tablePullLoading:[listLoad]="pullLoadingFn" disable-filtering disable-sort v-model="selected">
         <template v-slot:item.btns="{ item}">
           <v-btn v-if="selected.length<=1" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
-          <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">批量复核</v-btn>
+          <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">批量划款</v-btn>
           <!-- 显示进出账流水 -->
           <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
           <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goDetailFn(item)">详细</v-btn>
@@ -544,6 +544,7 @@ export default {
       this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
         this.$loading.hide()
         this.yewuItems = []
+        this.selected = []
         this.yewuItems = res.rows
         this.$refs.scroll.scrollTop = 0
         this.pagetotel = res.total
@@ -612,6 +613,7 @@ export default {
       this.$http.post('/bms/search/pageSearch', esobj).then(res => {
         this.$loading.hide()
         this.yewuItems = []
+        this.selected = []
         this.yewuItems = res.rows
         this.$refs.scroll.scrollTop = 0
         this.pagetotel = res.total
@@ -661,6 +663,7 @@ export default {
           this.dialog = false
           //这里等待0.5秒  让后台流程代码走完再刷新列表
           setTimeout(() => {
+            this.$loading.show()
             this.searchFn();
             this.getHtFn(item);
             this.ywPdfPushTrigger(item);
