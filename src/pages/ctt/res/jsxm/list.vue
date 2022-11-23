@@ -38,7 +38,7 @@
 			</v-card>
 		</div>
 		<!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
-		<template v-if="ywdy.substring(ywdy.length-2) == 'tx'">
+		<template v-if="ywdy.substring(ywdy.length-2) == 'tx' && versionType.indexOf('汉中') == -1">
 			<div class="bit-title">
 				<bit-title title="建设项目筛选"></bit-title>
 			</div>
@@ -122,7 +122,8 @@
 			dialog:{
 				flag:false
 			},
-			zl:null
+			zl:null,
+			versionType: window.baseConfig.versionType
 		}),
 		created() {
 			this.$getTop()
@@ -140,7 +141,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh();
-				if(this.ywdy.substring(this.ywdy.length-2) == 'tx'){
+				if(this.ywdy.substring(this.ywdy.length-2) == 'tx' && this.versionType.indexOf('汉中') == -1){
 					this.ziyuanFresh();
 				}
 			}
@@ -349,7 +350,7 @@
 			submit() {
 				this.drawer = !this.drawer;
 				this.yewuFresh()
-				this.ziyuanFresh()
+				if(this.versionType.indexOf('汉中') == -1){this.ziyuanFresh()}
 			},
 			clear() {
 				this.jzhwzht = null;

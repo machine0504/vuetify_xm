@@ -332,7 +332,7 @@ export default {
 		//{"grqch":"汉中华方房地产开发有限公司","zjhm":"71973565-7","dqdwlb":"开发企业","ywxh":"7923","llywmc":"幢新建"}
 		async getLpbZh1Fn(callback){
 			if(this.ywdy.hddy.hdwzh=='首活动'){
-				await this.$http.post('businesslpb/getLpbZh1Leach',{...this.tablePageData,zxh:this.tablePageData.keyWord,grqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm,dqdwlb:this.grInfo.dwinfo.dwlb,"ywxh":"8029","llywmc":"幢新建"},{ bitload: false }).then(async res=>{
+				await this.$http.post('businesslpb/getLpbZh1Leach',{...this.tablePageData,xmmc:this.tablePageData.keyWord,grqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm,dqdwlb:this.grInfo.dwinfo.dwlb,"ywxh":"8029","llywmc":"幢新建"},{ bitload: false }).then(async res=>{
 					if(this.tablePageData.currPageNo==1){
 						this.listData = [];
 						this.listData = res.zhlist.filter(val=>{
