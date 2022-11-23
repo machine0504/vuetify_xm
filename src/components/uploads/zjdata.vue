@@ -1300,7 +1300,7 @@ export default {
     zjTitle(wjmc) {
       if (wjmc.indexOf("现场照") != -1) {
         return '自动获取,无需上传'
-      } else if (wjmc.indexOf("购房发票") != -1) {
+      } else if (wjmc.indexOf("购房发票") != -1||wjmc.indexOf("销售发票") != -1) {
         return '请上传/拍摄完整清晰发票'
       } else {
         return false

@@ -397,6 +397,8 @@ const pluginsFn = (versionType) => {
 			//扫描
 			plugins.bitScan = async () =>{
 				console.log('jszw_scan')
+				let ua = navigator.userAgent
+				console.log('ua',ua)
 				return new Promise((resolve,reject)=>{
 					lightAppJssdk.device.scan ({
 						success:function(data){
