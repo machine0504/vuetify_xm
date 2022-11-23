@@ -19,7 +19,7 @@
         </div>
         <transition name="plus-icon">
           <div v-if='active==item.fzmc' class='item-children'>
-            <div class='list-item-dh'  @click='to(dh)' v-for='(dh,index) in item.children' :key="dh.sjywmc+index" :class="{'activeText':activeText==dh.hddyymxh||activeText==dh.fullPath}">
+            <div class='list-item-dh'  @click='to(dh)' v-for='(dh,index) in item.children' :key="dh.sjywmc+index" :class="{'activeText':activeText==dh.hddyymxh||activeText==dh.fullPath}" :id="dh.ywdyxh+'cd'">
               <span>{{(dh.hdzsmc?dh.hdzsmc:dh.sjywmc+'*')+(dh.xtmc == '一体化'&&dh.hdmc=='申请'?'':'-'+dh.hdmc)}}</span>
             </div>
           </div>

@@ -280,7 +280,8 @@ function customMenuAddGroup(menu){
             }
         },
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'jfjfz_qk'
     }
     //交房即发证(贷款)
     let jfjfz_dk={
@@ -299,7 +300,8 @@ function customMenuAddGroup(menu){
             }
         },
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'jfjfz_dk'
     }
     //延安老旧小区办证
     let ljxqbz={
@@ -310,7 +312,8 @@ function customMenuAddGroup(menu){
         },
         hdtb:'合同网签.png',
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'ljxqbz'
     }
     //盐城公积金提取
     let ycgjjtq={
@@ -321,7 +324,8 @@ function customMenuAddGroup(menu){
         },
         hdtb:'通用.png',
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'ycgjjtq'
     }
     //铜陵土地出让金录入
     let tltdcrj={
@@ -332,7 +336,8 @@ function customMenuAddGroup(menu){
         },
         hdtb:'通用.png',
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'tltdcrj'
     }
     //连云港拆迁安置房
     let lygcqaz={
@@ -343,7 +348,8 @@ function customMenuAddGroup(menu){
         },
         hdtb:'通用.png',
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'lygcqaz'
     }
     //铜陵法院判决
     let tlfypj={
@@ -354,7 +360,8 @@ function customMenuAddGroup(menu){
         },
         hdtb:'法院判决.png',
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'tlfypj'
     }
     //API测试
     let apitest={
@@ -365,7 +372,8 @@ function customMenuAddGroup(menu){
         },
         hdtb:'通用.png',
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'apitest'
     }
     //预售许可反馈
     let ysxkfk={
@@ -376,7 +384,8 @@ function customMenuAddGroup(menu){
         },
         hdtb:'通用.png',
         xtmc:'一体化',
-        hdmc:'申请'
+        hdmc:'申请',
+        ywdyxh:'ysxkfk'
     }
     let objArr=menu
     //如果没有以下这三个分组 创建分组 为了放自定义菜单

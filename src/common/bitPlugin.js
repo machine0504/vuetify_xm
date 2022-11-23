@@ -368,7 +368,7 @@ const pluginsFn = (versionType) => {
 
 	}
 	//连云港市 我的连云港
-	if (versionType.indexOf('连云港') != -1) {
+	if (versionType.indexOf('连云港') != -1){
 		//苏服办
 		if(localStorage.getItem('isJSZW')){
 			//人脸识别
@@ -377,12 +377,13 @@ const pluginsFn = (versionType) => {
 				return new Promise((resolve,reject)=>{
 					lightAppJssdk.face.face({
 						success: function(data) {
-							console.log('face',data)
-							if(data.result){
+							console.log('face',data,data.result)
+							if(data.result=='true'){
 								data.msg = '活体核验成功';//无人脸截图提供
+								data.cameraImage = data.photoString
 								resolve(data)
 							}else{
-								reject('活体核验失败!')
+								reject('活体检测失败!')
 							}
 						},
 						fail: function(data) {
@@ -399,7 +400,7 @@ const pluginsFn = (versionType) => {
 						success:function(data){
 							console.log('scan',data)
 					   	//成功回调
-							resolve(data.text)
+							resolve(data)
 						},
 						fail:function(data){
 						//错误返回

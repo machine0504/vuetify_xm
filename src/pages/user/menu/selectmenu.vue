@@ -85,19 +85,19 @@ export default {
             this.items.forEach((value) => {
               value.id = value.ywdyxh
               value.name =
-                value.hdzsmc +
+                value.sjywmc +
                 '|' +
                 value.ywdyxh +
                 '|' +
                 value.llywmc
               delete value.ywdyxh
-              delete value.hdzsmc
+              delete value.sjywmc
             })
           }else{
             this.items.forEach((value) => {
               value.id = value.ywdyxh
               value.name =
-                value.hdzsmc +
+                value.sjywmc +
                 '|' +
                 value.ywdyxh +
                 '|' +
@@ -106,7 +106,7 @@ export default {
                 value.xtmc +
                 ')'
               delete value.ywdyxh
-              delete value.hdzsmc
+              delete value.sjywmc
             })
           }
         })

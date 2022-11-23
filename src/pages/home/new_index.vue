@@ -45,6 +45,7 @@
                           width="160px"
                           height="60px"
                           class="cont_col"
+                          :class="item1.ywdyxh+'cd'"
                           style="
                             display: flex;
                             align-items: center;
