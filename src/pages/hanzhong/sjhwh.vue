@@ -3,13 +3,16 @@
     <div class='hz-secondarya'>
       <v-card class='hz-card'>
         <div class='search'>
-          <bit-input class="hz-input" label="用户名称" v-model="grqch"></bit-input>
-          <bit-input class="hz-input" style="margin-left:20px;" label="证件号码" v-model="zjhm"></bit-input>
-          <button class='primary-btn' @click="getList">查询</button>
-          <button class='exit-btn' @click="()=>{grqch='',zjhm=''}">重置</button>
+          <bit-input class="hz-input" style="margin-left:20px;width:250px !important" label="用户名称" v-model="grqch"></bit-input>
+          <bit-input class="hz-input" style="margin-left:20px;width:300px !important" label="证件号码" v-model="zjhm"></bit-input>
+          <bit-input class="hz-input" style="margin-left:20px;width:320px !important" label="单位全称" v-model="dwqch"></bit-input>
+					<span style="display: flex;justify-content: center;align-items: center;">
+						<button class='primary-btn' @click="getList">查询</button>
+						<button class='exit-btn' @click="()=>{grqch='',zjhm='',dwqch=''}">重置</button>
+					</span>
         </div>
         <div class='table-box'></div>
-        <v-data-table :headers="headers" :items="listData" style="margin-top:20px" hide-default-footer class="elevation-1">
+        <v-data-table :headers="headers" :items="listData" style="margin-top:20px"  class="elevation-1">
           <template v-slot:item.btns="{ item }">
             <v-btn class="ml-1 l0" color="primary" @click="edit(item)">
               修改手机号
@@ -48,11 +51,13 @@ export default {
       headers: [{ text: '用户名称', align: 'center', value: 'grqch' },
       { text: '证件号码', align: 'center', value: 'zjhm' },
       { text: '证件类型', align: 'center', value: 'zjlb' },
+      { text: '单位全称', align: 'center', value: 'dwqch' },
       { text: '联系电话', align: 'center', value: 'lxdh' },
       { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }],
       listData: [],
       grqch: '',
       zjhm: '',
+			dwqch:'',
       dialog: false,
       currentItem: '',
       mobileRules: [
@@ -66,7 +71,8 @@ export default {
     getList() {
       this.$http.post('/v1/user/findUsers', {
         grqch: this.grqch,
-        zjhm: this.zjhm
+        zjhm: this.zjhm,
+				dwqch: this.dwqch
       }).then(res => {
         this.listData = res
       })
@@ -117,10 +123,13 @@ export default {
   height: 50px;
   width: 100%;
   padding-left: 40px;
+	display:flex;
+	justify-content: flex-start;
+	align-items: center;
 }
 .hz-input {
   height: 40px !important;
-  width: 320px !important;
+  width: 300px !important;
   padding: 0px;
   margin: 0px;
   float: left;
