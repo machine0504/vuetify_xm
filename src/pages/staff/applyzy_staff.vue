@@ -403,6 +403,41 @@ export default {
     'modulesData.hd.ywxlxh'(nVal, oVal) {
       this.ywxlChangeFn(nVal);
     },
+    'modulesData.zjjg':{
+			deep: true,
+			handler(nVal, oVal){
+        console.log(this.modulesData.zjjg)
+				if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg){
+          if(this.versionType.indexOf('北海')>=0){
+            let zr = true
+            let zc = true
+            this.zjlbData.forEach(item=>{
+              if(item.wjmc=='转出方银行卡'){
+                zc = false
+              }
+              if(item.wjmc=='转入方银行卡'){
+                zr = false
+              }
+            })
+            this.fileInfo.forEach(item=>{
+              if(item.wjmc=='转出方银行卡'&&zc==true){
+                this.zjlbData.unshift(item)
+              }
+              if(item.wjmc=='转入方银行卡'&&zr==true){
+                this.zjlbData.unshift(item)
+              }
+            })
+          }
+        }else{
+          if(this.versionType.indexOf('北海')>=0){
+            this.zjlbData = this.zjlbData.filter(item=>{
+              return item.wjmc!='转出方银行卡'&&item.wjmc!='转入方银行卡'
+            })
+          }
+        }
+        console.log(this.zjlbData)
+			}
+		},
     tab(nVal, oVal) {
       //modulesData, hddy, ywxh, ywbh
       if (!this.firstLoad && this.ywdy.hddy.hdmc == '申请') {
@@ -944,6 +979,7 @@ export default {
       this.zjlbData = [];
       await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
         this.zjlbData = res.total;
+        this.fileInfo = res.total
         if (callback) {
           callback();
         } else {
