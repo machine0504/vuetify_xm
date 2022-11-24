@@ -391,7 +391,8 @@
                           <v-stepper-content step="" class="py-0">
                             <div class="sj">开始时间: {{ rz.cjsj }}</div>
                             <div class="sj">完成时间: {{ rz.wcsj }}</div>
-                            <div class="sj">完成人: {{ rz.wcrmc }}</div>
+                            <div class="sj" v-if="isBeihai&&rz.cjrmc">创建人: {{ rz.cjrmc }}</div>
+                            <div class="sj">{{isBeihai? '操作者':'完成人'}}: {{ rz.wcrmc }}</div>
                             <div class="sj" v-if="rz.yjnr">
                               <span v-if="rz.yjnr" class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
@@ -676,6 +677,7 @@ export default {
       lb: window.baseConfig.lb,
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+      isBeihai: window.baseConfig.versionType.indexOf('北海') != -1,
       isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
       showFileList: ['商品房预售方案备案申请审批表'],
 
@@ -1023,13 +1025,13 @@ export default {
             || this.ywdy.hddy.sjywmc.indexOf('现房买卖') != -1 || this.ywdy.hddy.sjywmc.indexOf('现房买卖抵(抵押)') != -1) {
             let fileFilterArr = ['申请表', '受理单']
             this.processHtData.forEach(item => {
-				item.wj = item.wj.filter(wjmc => {
-					if(wjmc.lj && wjmc.lj.indexOf('downloadofd') != -1){
-						wjmc.mc='产权证(ofd下载)';
-					}
-				    return fileFilterArr.indexOf(wjmc.mc) < 0
-				})
-              
+              item.wj = item.wj.filter(wjmc => {
+                if (wjmc.lj && wjmc.lj.indexOf('downloadofd') != -1) {
+                  wjmc.mc = '产权证(ofd下载)';
+                }
+                return fileFilterArr.indexOf(wjmc.mc) < 0
+              })
+
             })
           }
         }
@@ -1275,19 +1277,19 @@ export default {
           this.getNumPages(url);
           this.dialog = true
         } else {
-            if(url.indexOf("downloadofd") != -1){
-				this.cqzOfdUrl = window.baseConfig.baseUrl + url;
-				this.downloadOFD();
-			}else{
-        //铜陵正式 查看 电子产权证
-        if(this.versionType.indexOf('铜陵')!=-1&&window.baseConfig.lb.indexOf('测试')==-1&&htmc=='产权证'){
-          this.$confirm('请买方登录皖事通一体化平台,在我的不动产中查看!',[{
-            text:'知道了'
-          }])
-        }else{
-          this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
-        }
-			}
+          if (url.indexOf("downloadofd") != -1) {
+            this.cqzOfdUrl = window.baseConfig.baseUrl + url;
+            this.downloadOFD();
+          } else {
+            //铜陵正式 查看 电子产权证
+            if (this.versionType.indexOf('铜陵') != -1 && window.baseConfig.lb.indexOf('测试') == -1 && htmc == '产权证') {
+              this.$confirm('请买方登录皖事通一体化平台,在我的不动产中查看!', [{
+                text: '知道了'
+              }])
+            } else {
+              this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+            }
+          }
         }
       }
     },
@@ -1452,12 +1454,12 @@ export default {
         window.open(this.wszmlj);
       }
     },
-	copy() {
-	  var copycode = document.getElementById("form_tone");
-	  copycode.select(); // 选择对象
-	  document.execCommand("Copy"); // 执行浏览器复制命令
-	  this.$message.success("链接复制成功!");
-	},
+    copy() {
+      var copycode = document.getElementById("form_tone");
+      copycode.select(); // 选择对象
+      document.execCommand("Copy"); // 执行浏览器复制命令
+      this.$message.success("链接复制成功!");
+    },
     async hasExpress() {
       await this.$http
         .post("/adiAllPost/yth-ems-isExist", {
