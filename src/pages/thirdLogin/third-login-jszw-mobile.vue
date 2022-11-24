@@ -58,11 +58,6 @@ export default {
                 await this.$bit.session.clear();
                 await this.$bit.storage.setItem('deviceNo', deviceNo);
                 await this.$bit.storage.setItem('deviceType', deviceType);
-                //存入缓存中 以便调用插件时和我的盐城区分
-                if(window.cordova){
-                    window.cordova=null
-                }
-                await this.$bit.storage.setItem('isJSZW', 'isJSZW');
                 await this.$bit.storage.setItem('isLogin', true);
                 await this.$bit.storage.setItem('isToken', res.token);
                 let isLogin = Boolean(localStorage['isLogin']);

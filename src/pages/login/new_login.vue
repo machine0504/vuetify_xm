@@ -413,6 +413,8 @@ export default {
     height:100vh;
     overflow: hidden;
     background: linear-gradient(180deg, #AECEF9 0%, #FFFFFF 100%);
+    // background-image: url(../../assets/cq/new_login/延安登录移动.svg);
+    // background-size: 100% 100%;
     .top_content{
         width: 100%;
         height: 5vh;

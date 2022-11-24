@@ -370,7 +370,8 @@ const pluginsFn = (versionType) => {
 	//连云港市 我的连云港
 	if (versionType.indexOf('连云港') != -1){
 		//苏服办
-		if(localStorage.getItem('isJSZW')){
+		let ua = navigator.userAgent
+		if(ua.indexOf('hanweb')!=-1){
 			//人脸识别
 			plugins.bitKyc = async (kycObj) => {
 				console.log('jszw_face')
@@ -397,8 +398,6 @@ const pluginsFn = (versionType) => {
 			//扫描
 			plugins.bitScan = async () =>{
 				console.log('jszw_scan')
-				let ua = navigator.userAgent
-				console.log('ua',ua)
 				return new Promise((resolve,reject)=>{
 					lightAppJssdk.device.scan ({
 						success:function(data){
