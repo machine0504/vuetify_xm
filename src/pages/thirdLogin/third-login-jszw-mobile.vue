@@ -56,6 +56,9 @@ export default {
                 let deviceType = localStorage.getItem('deviceType');
                 await this.$bit.storage.clear();
                 await this.$bit.session.clear();
+                if(window.cordova){
+                    window.cordova=null
+                }
                 await this.$bit.storage.setItem('deviceNo', deviceNo);
                 await this.$bit.storage.setItem('deviceType', deviceType);
                 await this.$bit.storage.setItem('isLogin', true);
