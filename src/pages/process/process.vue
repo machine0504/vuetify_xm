@@ -391,8 +391,9 @@
                           <v-stepper-content step="" class="py-0">
                             <div class="sj">开始时间: {{ rz.cjsj }}</div>
                             <div class="sj">完成时间: {{ rz.wcsj }}</div>
-                            <div class="sj" v-if="isBeihai&&rz.cjrmc">创建人: {{ rz.cjrmc }}</div>
-                            <div class="sj">{{isBeihai? '操作者':'完成人'}}: {{ rz.wcrmc }}</div>
+
+                            <div class="sj" v-if="isBeihai">操作者: {{index==0? cjr:rz.wcrmc }}</div>
+                            <div class="sj" v-if="!isBeihai">完成人：{{ rz.wcrmc }}</div>
                             <div class="sj" v-if="rz.yjnr">
                               <span v-if="rz.yjnr" class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
@@ -686,7 +687,8 @@ export default {
 
       ydKdxx: "",
       jdKdxx: "",
-      rzData: []
+      rzData: [],
+      czr: ''
     };
   },
   async mounted() {
@@ -1109,7 +1111,9 @@ export default {
     async getProcessFn() {
       await this.$api.getProcess({ ywbh: this.paramData.ywbh }).then(async res => {
         console.log(res);
+        console.log(res['cjrmc-dw']);
         this.processData = res.ywlc;
+        this.cjr = res['cjrmc-dw']
         this.rzData = res.ywrz.reverse()
         this.processData.forEach(val => {
           val.yjnr = [];
