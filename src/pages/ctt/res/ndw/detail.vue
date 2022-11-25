@@ -65,6 +65,7 @@
 			is_btn_zx: false,
 			ywxh: null,//相当于原来的业务大类
 			ywdl: null,
+			fkywbh:null,
 			paramObj: null,
 			zjlbData: [],
 			yw_obj:{},
@@ -103,12 +104,13 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywdl = this.paramObj.ywdl
 			this.ywxh = this.paramObj.ywxh
+			this.fkywbh=this.paramObj.ywbh
 			//this.zjlbData = [];
 			this.setTitle()
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj&&(this.paramObj.dwxh || this.paramObj.ywbh)){
 				this.getZdAndYw(()=>{
-			              this.getZjlbFn(this.paramObj.ywbh)
+			        this.getZjlbFn(this.paramObj.ywbh)
 				})
 				
 			}else{
@@ -216,7 +218,7 @@
 			},
 			//获取单位法人信息
 			async getDwfrInfo(ywbh) {
-				await this.$http.get( `/get/legalRepresentative/info?ywbh=${ywbh}`).then(res=>{
+				await this.$http.get(`/get/legalRepresentative/info?ywbh=${ywbh}`).then(res=>{
 					if(res){
 						for(let i = 0; res.length > i; i++){
 							if(res[i].type=='法定代表人'){
@@ -240,13 +242,19 @@
 				let postData = {}
 				if(this.paramObj.dwxh){
 					if(this.paramObj.type==='zyfk'){
-						postData.zyxh = this.paramObj.dwxh
-						zy_queryFkxx("dw",this.ywxh,postData).then(resp => {
-							if(resp && resp.rows && resp.rows.length>0){
-								this.bussinfoItems = resp.rows
-								
+						postData.ywbh = this.fkywbh
+						zy_queryywdetail('dw',postData).then(resp => {
+							//获取数据并校验数据
+							this.yw_obj = resp;
+							if(!this.yw_obj.ywdl){
+								this.yw_obj.ywdl = this.paramObj.ywdl;
 							}
-							this.checkIfEdit()
+							if(resp && resp.dw && resp.dw.length>0){
+								this.bussinfoItems = resp.dw
+							}
+							if(callback){callback()}
+							this.getDwfrInfo(this.fkywbh);
+							this.checkIfEdit();
 						})
 					}else{
 						postData.dwxh = this.paramObj.dwxh
