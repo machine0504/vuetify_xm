@@ -145,7 +145,7 @@
               <!-- 王剑峰20220412-001 -->
               <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&(modulesData.ywxh=='15951'||modulesData.ywxh=='17709')">
                 <span style="color:red">是否已经缴纳契税:</span>
-                <v-radio-group row dense @change="ycQsGet" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit">
+                <v-radio-group row dense @change="dzsphmDialogFn" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit">
                   <v-radio label="是" value="是"></v-radio>
                   <v-radio label="否" value="否"></v-radio>
                 </v-radio-group>
@@ -294,6 +294,31 @@
           </v-card-actions>
         </v-card>
       </v-dialog>
+      <!-- 盐城电子税票号码填写 -->
+      <v-dialog v-model="ycdzspDialog" max-width="500">
+        <v-card>
+          <v-card-text style="padding:0px 12px">
+            <v-form ref="form_gz" lazy-validation v-model="valid_gz">
+              <v-row>
+                <v-col cols="12">
+                  <v-text-field placeholder="请输入电子税票号码"
+                   prepend-icon="mdi-badge-account-horizontal-outline"
+                   dense :rules="dzsphmRules" v-model="dzsphm"></v-text-field>
+                </v-col>
+              </v-row>
+            </v-form>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="error" text @click="canceldzsphmDialogFn">
+              取消
+            </v-btn>
+            <v-btn color="success" text @click="ycQsGet">
+              确认
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
     </v-form>
   </div>
 </template>
@@ -361,7 +386,12 @@ export default {
       gpyVideoSrc: `http://127.0.0.1:38088/video=stream&camidx=0&uuid=${this.$bit.uuid()}`,
 
       //铜陵添加一个更新签署文件的值
-      sfqzqzvalue: '否'
+      sfqzqzvalue: '否',
+      ycdzspDialog:false,
+      dzsphmRules: [v => !!v || '电子税票号码不能为空'],
+      valid_gz:true,
+      //电子税票号码
+      dzsphm:''
     };
   },
   props: {
@@ -684,10 +714,19 @@ export default {
     validate() {
       return this.$refs.form_upload.validate();
     },
+    canceldzsphmDialogFn(){
+      this.ycdzspDialog = false
+    },
+    dzsphmDialogFn(){
+      if(this.sfjnqs == '是'){
+        this.ycdzspDialog = true
+      }
+    },
     //盐城完税证明获取
     async ycQsGet() {
-      if (this.sfjnqs == '是') {
-        await this.$http.post('/blsc/swWsxxGet', { ywbh: this.ywbh }).then(async res => {
+      this.ycdzspDialog = false
+      if (this.$refs.form_gz.validate()) {
+        await this.$http.post('/blsc/swWsxxGet', { ywbh: this.ywbh,dzsphm:this.dzsphm }).then(async res => {
           await this.refresh();
         }).catch(err => {
           this.$confirm('未能获取您的电子完税证明信息,请于线下窗口处理', [{
