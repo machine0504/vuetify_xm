@@ -257,6 +257,7 @@
 					pData.hxh = _item.hxh
 				}else if(this.res==='dw'){
 					pData.dwxh = _item.dwxh
+					pData.ywbh = _item.dh
 				}else if(this.res==='gr'){
 					pData.grxh = _item.grxh
 				}else if(this.res==='qzx'){
