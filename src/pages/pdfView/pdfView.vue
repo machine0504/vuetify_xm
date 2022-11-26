@@ -9,8 +9,11 @@
 	<v-btn v-if="isTongling && allurl.indexOf('downloadjtfc')!=-1" @click="freshJtfcmx" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
 	  <v-icon>mdi-cached</v-icon>
 	</v-btn>
-	<v-btn v-if="isBaoji && isAppear" @click="freshBqcqzs" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
+	<!-- <v-btn v-if="isBaoji && isAppear" @click="freshBqcqzs" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
 	  <v-icon>mdi-cached</v-icon>
+	</v-btn> -->
+	<v-btn v-if="isBaoji && isAppear" @click="freshBqcqzs" class="freshBqcqzs" :style="{'top':isComponent?'110px':'68px'}" small >
+	  获取最新证照
 	</v-btn>
 
     <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
@@ -339,6 +342,15 @@ export default {
   z-index: 10;
   font-weight:bold;
   //color: #229211;
+}
+.freshBqcqzs{
+  position: fixed;
+  top: 69px;
+  right: 90px;
+  z-index: 10;
+  font-family: PingFangSC;
+  color:white;
+  background-color: #3f51b5 !important;
 }
 .pdfjs .viewerContainer{
 	height: auto !important;
