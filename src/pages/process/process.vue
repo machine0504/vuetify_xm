@@ -1280,7 +1280,9 @@ export default {
           this.wszmlj = window.baseConfig.baseUrl + url
           this.getNumPages(url);
           this.dialog = true
-        } else {
+        }else if(this.versionType.indexOf('宝鸡') >= 0 && htmc == '抵押证明'){
+			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) ,wjmc:htmc,ywbh:this.ywbh});
+		} else {
           if (url.indexOf("downloadofd") != -1) {
             this.cqzOfdUrl = window.baseConfig.baseUrl + url;
             this.downloadOFD();
