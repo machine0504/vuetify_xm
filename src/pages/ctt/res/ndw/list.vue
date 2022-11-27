@@ -222,6 +222,7 @@
 				let postData = {
 					dwqch:this.dwqch,
 					zjhm:this.zjhm,
+					//ywxh:this.ywxh
 				}
 				zy_querybycjrdwmc_all('dw', postData).then(resp => {
 					this.ziyuanItems = resp.rows

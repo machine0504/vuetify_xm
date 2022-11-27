@@ -1,12 +1,13 @@
 
 // 导入自己需要的组件
-import {Table,TableColumn,DatePicker,Button} from 'element-ui'
+import {Table,TableColumn,DatePicker,Button,Pagination} from 'element-ui'
 const element = {
   install: function (Vue) {
     Vue.use(Table)
     Vue.use(TableColumn)
     Vue.use(DatePicker)
     Vue.use(Button)
+    Vue.use(Pagination)
   }
 }
 export default element

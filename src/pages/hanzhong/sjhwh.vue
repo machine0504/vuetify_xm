@@ -6,19 +6,20 @@
           <bit-input class="hz-input" style="margin-left:20px;width:250px !important" label="用户名称" v-model="grqch"></bit-input>
           <bit-input class="hz-input" style="margin-left:20px;width:300px !important" label="证件号码" v-model="zjhm"></bit-input>
           <bit-input class="hz-input" style="margin-left:20px;width:320px !important" label="单位全称" v-model="dwqch"></bit-input>
-					<span style="display: flex;justify-content: center;align-items: center;">
-						<button class='primary-btn' @click="getList">查询</button>
-						<button class='exit-btn' @click="()=>{grqch='',zjhm='',dwqch=''}">重置</button>
-					</span>
+          <span style="display: flex;justify-content: center;align-items: center;">
+            <button class='primary-btn' @click="getList()">查询</button>
+            <button class='exit-btn' @click="reset">重置</button>
+          </span>
         </div>
         <div class='table-box'></div>
-        <v-data-table :headers="headers" :items="listData" style="margin-top:20px"  class="elevation-1">
+        <v-data-table :headers="headers" :items="listData" style="margin-top:20px" class="elevation-1" disable-pagination hide-default-footer>
           <template v-slot:item.btns="{ item }">
             <v-btn class="ml-1 l0" color="primary" @click="edit(item)">
               修改手机号
             </v-btn>
           </template>
         </v-data-table>
+        <bit-pagenation :total="tablePageData.total" :pageSize="tablePageData.pageSize" :currentPage="tablePageData.currPageNo" @sizeChange="handleSizeChange" @currentPageChange="handleCurrentPageChange"></bit-pagenation>
       </v-card>
       <v-dialog v-model="dialog" max-width="50%">
         <v-card style="padding-top:30px;">
@@ -57,14 +58,19 @@ export default {
       listData: [],
       grqch: '',
       zjhm: '',
-			dwqch:'',
+      dwqch: '',
       dialog: false,
       currentItem: '',
       mobileRules: [
         v => !!v || "手机号不能为空",
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
       ],
-      newLxdh: ''
+      newLxdh: '',
+      tablePageData: {
+        currPageNo: 1, //当前页
+        pageSize: 10, //每页显示多少
+        total: 0 //总数
+      },
     }
   },
   methods: {
@@ -72,10 +78,24 @@ export default {
       this.$http.post('/v1/user/findUsers', {
         grqch: this.grqch,
         zjhm: this.zjhm,
-				dwqch: this.dwqch
+        dwqch: this.dwqch,
+        currPageNo: this.tablePageData.currPageNo,
+        pageSize: this.tablePageData.pageSize,
       }).then(res => {
-        this.listData = res
+        this.tablePageData.total = res.total
+        this.listData = res.rows
       })
+    },
+    reset() {
+      this.grqch = ''
+      this.zjhm = ''
+      this.dwqch = ''
+      this.tablePageData = {
+        currPageNo: 1,
+        pageSize: 10,
+        total: 0
+      },
+        this.getList()
     },
     edit(item) {
       this.currentItem = item
@@ -93,6 +113,15 @@ export default {
           this.getList()
         })
       }
+    },
+    handleSizeChange(val) {
+      this.tablePageData.pageSize = val
+      this.tablePageData.currPageNo = 1
+      this.getList()
+    },
+    handleCurrentPageChange(val) {
+      this.tablePageData.currPageNo = val
+      this.getList()
     },
   },
 }
@@ -123,9 +152,9 @@ export default {
   height: 50px;
   width: 100%;
   padding-left: 40px;
-	display:flex;
-	justify-content: flex-start;
-	align-items: center;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
 }
 .hz-input {
   height: 40px !important;

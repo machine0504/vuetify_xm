@@ -6,7 +6,7 @@
 				<bit-title v-if="!notitle" :title="title"></bit-title>
 				<!-- <span  class="tip-span" style="color:#B71C1C">主动放弃资金监管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金监管。</span> -->
 			</div>
-			<v-btn v-if="zjjgxz && (data.zjjg && data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+			<v-btn v-if="zjjgxz && (data.zjjg && data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
 				监管协议预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金监管</div>
@@ -178,6 +178,7 @@
 											label="出卖人银行账号"  
 											v-model="data.zjjg.ydzhxx.yhzh"
 											:rules="sellerRulers"
+											@input="changeng('seller')"
 											:loading='!loading_seller'
 										></bit-input>
 									</v-col>
@@ -246,6 +247,7 @@
 											label="买受人银行账号"
 											v-model="data.zjjg.jdzhxx.yhzh"
 											:rules="buyersRulers"
+											@input="changeng('buy')"
 											:loading='!loding_Buyers'
 										></bit-input>
 									</v-col>
@@ -543,6 +545,21 @@ export default {
 	},
 	mounted() {},
 	methods: {
+		//北海银行卡号去掉空格
+		changeng(str){
+			if(str=='buy'){
+				console.log('1111')
+                let yhzh = this.data.zjjg.jdzhxx.yhzh.replace(/\s+/g,'')
+				this.$nextTick(()=>{
+					this.data.zjjg.jdzhxx.yhzh = yhzh
+				})
+			}else{
+                let yhzh = this.data.zjjg.ydzhxx.yhzh.replace(/\s+/g,'')
+				this.$nextTick(()=>{
+					this.data.zjjg.ydzhxx.yhzh = yhzh
+				})
+			}
+		},
 		//接受开户银行的信息
 		khyhFn(obj){
 			console.log(this.buyOrSeller)
@@ -558,6 +575,7 @@ export default {
 		},
 		//校验卖方的账号信息
         validataSellerFn(e){
+			return false
 			if(this.data.zjjg.ydzhxx.khyh==''||this.data.zjjg.ydzhxx.yhzh==''){
                 return false
 			}
@@ -610,6 +628,7 @@ export default {
         },
 		//校验买方的账号信息
 		validataBuyersFn(){
+			return false
 			if(this.data.zjjg.jdzhxx.khyh==''||this.data.zjjg.jdzhxx.yhzh==''){
                 return false
 			}

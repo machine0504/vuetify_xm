@@ -9,6 +9,12 @@
 	<v-btn v-if="isTongling && allurl.indexOf('downloadjtfc')!=-1" @click="freshJtfcmx" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
 	  <v-icon>mdi-cached</v-icon>
 	</v-btn>
+	<!-- <v-btn v-if="isBaoji && isAppear" @click="freshBqcqzs" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
+	  <v-icon>mdi-cached</v-icon>
+	</v-btn> -->
+	<v-btn v-if="isBaoji && isAppear" @click="freshBqcqzs" class="freshBqcqzs" :style="{'top':isComponent?'110px':'68px'}" small >
+	  获取最新证照
+	</v-btn>
 
     <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
 
@@ -74,10 +80,15 @@ export default {
 		uuid:this.$bit.uuid(),
 		pdfh5: null,
 		allurl:'',
+		wjmc:null,
+		pdf_ywbh:null,
+		newUrl:null,
 		dialog:false,
+		isAppear:false,
 		pdfDownUrl:'',
 		isTongling: window.baseConfig.versionType.indexOf('铜陵') != -1,
 		isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+		isBaoji: window.baseConfig.versionType.indexOf('宝鸡') != -1,
 		isRefresh: false,
     };
   },
@@ -122,6 +133,39 @@ export default {
 		}
 		
 	},
+	//宝鸡环境输出页面刷新产权证书信息
+	async freshBqcqzs() {
+		if(this.isRefresh){
+			this.$message.warning("正在刷新...，请稍后再试!");
+		}else{
+			await this.$confirm('是否需要刷新'+this.wjmc+'?', [
+				  {
+					text: '取消'
+				  },
+				  {
+					text: '确认',
+					onPress: async () => {
+					 if(this.pdf_ywbh){
+						this.$http.post("/export/updateBjbdcqz", { ywbh: this.pdf_ywbh }).then(async res => {
+						  await this.$loading.hide();
+						  this.isRefresh = false;
+						  if(res.wjxh){
+							   console.log("存在pdf文件序号");
+							   let pdf_url='/file/downloadpdf?id='+res.wjxh
+							   this.newUrl=decodeURIComponent(window.baseConfig.baseUrl + pdf_url)
+							   this.inintPdf();
+						  }
+						  this.$message.success('刷新成功！');
+						}).catch(async error => {
+							this.$message.error('刷新成功！'+error);
+						    await this.$loading.hide();
+						});
+					 }
+					}
+				  }
+			])
+		}
+	},
 	inintPdf(){
 		let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
 		let config = {
@@ -142,7 +186,19 @@ export default {
 			});
 		}else if(this.$route.query.pdfUrl){
 			console.log(this.$route.query.pdfUrl)
+			console.log('文件名称',this.$route.query.wjmc)
 			this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
+			if(this.$route.query.wjmc && this.$route.query.ywbh){
+				this.wjmc = this.$route.query.wjmc;
+				this.pdf_ywbh = this.$route.query.ywbh;
+				if(this.wjmc=='抵押证明'){
+					this.isAppear = true
+				}
+			}
+			if(this.newUrl){
+				console.log('新的返回的文件路径：',this.newUrl);
+				this.allurl = this.newUrl;
+			}
 			//this.allurl = `${this.allurl}&token=${token}` 
 			console.log(this.allurl)
 			console.log('合同预览123',this.allurl)
@@ -286,6 +342,15 @@ export default {
   z-index: 10;
   font-weight:bold;
   //color: #229211;
+}
+.freshBqcqzs{
+  position: fixed;
+  top: 69px;
+  right: 90px;
+  z-index: 10;
+  font-family: PingFangSC;
+  color:white;
+  background-color: #3f51b5 !important;
 }
 .pdfjs .viewerContainer{
 	height: auto !important;

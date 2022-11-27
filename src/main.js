@@ -249,6 +249,10 @@ Vue.use(BitResUpload)
 import BitHd from '@/components/res/bit-hd/index.js'
 Vue.use(BitHd)
 
+//引入分页组件
+import BitPagenation from '@/components/pagenation/index.js'
+Vue.use(BitPagenation)
+
 //公共加载更多组件
 import BitLoadmore from '@/components/loadmore/index.js'
 Vue.use(BitLoadmore)
