@@ -8,7 +8,7 @@ export default [
     {
         path: '/login',
         name: 'new_login',
-        component: () => (window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) == -1&&Vue.prototype.$bit.deviceType == 'PC')?import('../pages/login/tl_login'):(window.baseConfig.versionType.indexOf( '汉中' ) != -1&&Vue.prototype.$bit.deviceType == 'PC')?import('../pages/login/hz_login'):import('../pages/login/new_login'),
+        component: () => (window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) == -1&&Vue.prototype.$bit.deviceType == 'PC')?import('../pages/login/tl_login'):(window.baseConfig.versionType.indexOf( '汉中' ) != -1&&Vue.prototype.$bit.deviceType == 'PC')?import('../pages/login/hz_login'):window.baseConfig.versionType.indexOf( '延安' ) != -1?import('../pages/login/yanan_login'):import('../pages/login/new_login'),
     },
     {
         path:'/ad_login',
