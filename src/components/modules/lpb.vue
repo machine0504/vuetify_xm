@@ -206,13 +206,13 @@
 													<v-card-text class="pa-1 pb-3 pt-0">
 														<v-row class="pa-0 ma-0">
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="拟售单价" v-model="jgbaxx.mpbajj" suffix="元/㎡"></bit-input>
+																<bit-input disabled auto-grow label="拟售单价" v-model="jgbaxx.nsdj" suffix="元/㎡"></bit-input>
 															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="毛坯备案价" v-model="jgbaxx.mpbajj" suffix="元"></bit-input>
+																<bit-input disabled auto-grow label="其中毛坯备案价" v-model="jgbaxx.mpbajj" suffix="元/㎡"></bit-input>
 															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="装修备案价" v-model="jgbaxx.zxbajg" suffix="元"></bit-input>
+																<bit-input disabled auto-grow label="其中装修备案价" v-model="jgbaxx.zxbajg" suffix="元/㎡"></bit-input>
 															</v-col>
 														</v-row>
 													</v-card-text>
