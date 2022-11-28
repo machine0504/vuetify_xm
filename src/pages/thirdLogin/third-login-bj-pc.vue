@@ -1,20 +1,22 @@
 <template>
-  <span></span>
+  <div class="wrap">
+  </div>
 </template>
 <script>
 // 忽略代码语法检查
 /*eslint-disable*/
+document.addEventListener('touchstart', function (ev) {
+  ev.preventDefault() //全面禁止事件的默认行为
+})
 export default {
   components: {},
   data() {
     return {
-      code: ''
+      code: '',
+      lb:window.baseConfig.lb
     };
   },
   async created() {
-    document.addEventListener('touchstart',function(ev){
-      ev.preventDefault()  //全免禁止事件的默认行为
-    })
     if (window.location.href.indexOf('code') == -1) {
       await this.getCode()
     }
@@ -24,19 +26,25 @@ export default {
     }
   },
   methods: {
-    // isLogin() {
-    //   let a = document.createElement("a");
-    //   a.href = `https://sfrz.shaanxi.gov.cn/sysauthserver/authorize?authCheck=true&needAuth=true&client_id=0Y3IGGSKREHT2D&redirect_uri=http://192.168.31.75:8080/ii/#/third-login-yanan-mobile`;
-    //   a.click();
-    // },
     getCode() {
-      let a = document.createElement("a");
-      if (window.baseConfig.lb.indexOf('测试') != -1) {
-         a.href = `http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn:30003/ii/#/third-login-bj-pc`;
-      } else {
-         a.href = `http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn/ii/#/third-login-bj-pc`;
+      let u = navigator.userAgent;
+      let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+      let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+      if(isAndroid){
+        if (window.baseConfig.lb.indexOf('测试') != -1) {
+          this.$bit.router.push('/goThreePage', { payUrl: `http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn:30003/ii/#/third-login-bj-pc` });
+        } else {
+          this.$bit.router.push('/goThreePage', { payUrl: `http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn/ii/#/third-login-bj-pc` });
+        }
+      }else{
+        let a = document.createElement("a");
+        if (window.baseConfig.lb.indexOf('测试') != -1) {
+          a.href = `http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn:30003/ii/#/third-login-bj-pc`;
+        } else {
+          a.href = `http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn/ii/#/third-login-bj-pc`;
+        }
+        a.click();
       }
-      a.click();
     },
     thirdLogin() {
       this.$loading.show()
@@ -67,4 +75,12 @@ export default {
   }
 };
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+// .wrap{
+//   width: 100vw;
+//   height: 100vh;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+// }
+</style>

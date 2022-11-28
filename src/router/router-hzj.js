@@ -366,6 +366,18 @@ export default [
 	
 	},
 	{
+		path: '/clf_dz_yw',
+		name: 'clf_dz_yw',
+		component: ( ) => import( '@/pages/cq_clf/clf_dz_yw.vue' ),
+	
+	},
+	{
+		path: '/clf_dz_yw_xq',
+		name: 'clf_dz_yw_xq',
+		component: ( ) => import( '@/pages/cq_clf/clf_dz_yw_xq.vue' ),
+	
+	},
+	{
 		path: '/clf_jjht_apply',
 		name: 'clf_jjht_apply',
 		component: ( ) => import( '@/pages/cq_clf/clf_jjht_apply.vue' ),

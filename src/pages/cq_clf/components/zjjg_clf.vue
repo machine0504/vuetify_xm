@@ -2,8 +2,11 @@
 	<!-- 资金监管 -->
 	<div class="modules-div" v-if="show">
 		<v-form ref="form_zjjg" lazy-validation>
-			<v-btn v-if="zjjgxz&& (datainfo.zjjg && datainfo.zjjg.zjjgywbh)" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
+			<!-- <v-btn v-if="zjjgxz&& (datainfo.zjjg && datainfo.zjjg.zjjgywbh)" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed fab bottom right dark class="btn_fab_r_3" color="green">
 				预览
+			</v-btn> -->
+			<v-btn v-if="zjjgxz&& (datainfo.zjjg && datainfo.zjjg.zjjgywbh)" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
+				监管协议预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金监管</div>
 			<v-radio-group v-model="firstval" @change="selectType(firstval)" :disabled="!canEdit('group')" dense style="margin-left:26px">

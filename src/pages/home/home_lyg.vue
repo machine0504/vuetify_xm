@@ -219,6 +219,10 @@
         </v-form>
       </v-col>
     </v-row>
+    <div class="bottom_content" v-if="jszw_show">
+      <div class="bottom_content_text">江苏政务服务网</div>
+      <div class="bottom_content_text">连云港市政务服务管理办公室</div>
+    </div>
   </v-container>
   </div>
 </template>
@@ -276,7 +280,9 @@ export default {
       //首页展示其它业务
       qtarr:[],
       //有房家庭-单位新建(填写)
-      gr_dwxj:[]
+      gr_dwxj:[],
+      //江苏政务网
+      jszw_show:false
     }
   },
   async created() {
@@ -293,6 +299,11 @@ export default {
       this.height = 300
     } else {
       this.height = 150
+    }
+    //苏服办
+		let ua = navigator.userAgent
+		if(ua.indexOf('hanweb')!=-1){
+      this.jszw_show=true
     }
     //判断是否登录没有登录跳往登录页
     if (
@@ -863,5 +874,15 @@ export default {
     height: 1px;
     background-color: rgba($color: #ccc, $alpha: 0.5);
   }
+}
+.bottom_content{
+  position: fixed;
+  bottom: 20px;
+  width:100%;
+  height:auto
+}
+.bottom_content_text{
+  text-align: center;
+  color: #ccc;
 }
 </style>
