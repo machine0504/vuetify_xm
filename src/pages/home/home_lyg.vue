@@ -818,6 +818,7 @@ export default {
   width: 100vw;
   height: calc(100vh - 60px);
   background-color: rgb(245, 245, 245);
+  position: relative;
 }
 .icon-text {
   // overflow: hidden; /*自动隐藏文字*/
@@ -876,13 +877,17 @@ export default {
   }
 }
 .bottom_content{
-  position: fixed;
-  bottom: 20px;
+  // position: absolute;
+  // bottom: 20px;
   width:100%;
-  height:auto
+  height:auto;
+  padding: 8px 0;
+  background-color: rgb(245, 245, 245);
 }
 .bottom_content_text{
   text-align: center;
   color: #ccc;
+  font-size: 12px;
+  font-family: PingFang SC-Semibold, PingFang SC;
 }
 </style>
