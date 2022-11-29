@@ -191,7 +191,7 @@ export default {
 			if(this.$route.query.wjmc && this.$route.query.ywbh){
 				this.wjmc = this.$route.query.wjmc;
 				this.pdf_ywbh = this.$route.query.ywbh;
-				if(this.wjmc=='抵押证明'){
+				if(this.wjmc=='抵押证明'  || this.wjmc == '产权证'){
 					this.isAppear = true
 				}
 			}

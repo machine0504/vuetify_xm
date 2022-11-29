@@ -239,7 +239,7 @@ export default {
 					tip:'',
 					btns:[
 						{
-							text:this.ywxh==19211?'变更':'注销',
+							text:(this.ywxh==19211||this.ywxh==16921)?'变更':'注销',
 							fn:async ()=>{
 								await this.applyFn();
 							}

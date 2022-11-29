@@ -117,7 +117,8 @@
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
           <!-- 反馈界面时，不显示审核菜单 -->
-          <v-btn v-if="zt == 0&&ywxh!=18629" color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
+          <!-- 20221128 sg zyj先去掉18629业务序号的判断 -->
+          <v-btn v-if="zt == 0" color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
           <!-- 显示进出账流水 -->
           <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)" color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
           <v-btn v-if="ywxh==800350&&zt==1" color="primary" @click="js_dialog(item)">解除限制</v-btn>

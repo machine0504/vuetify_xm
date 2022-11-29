@@ -199,7 +199,7 @@
                     kssj:jyfqsj,
                     jssj:this.$bit.bitDateFormat().substring(0,10),
                 }
-                await this.$http.post('/clfzjjg/checkClfzjjgAccount',{...pagesearch})
+                // await this.$http.post('/clfzjjg/checkClfzjjgAccount',{...pagesearch})
                 this.searchFn()
             },
 
