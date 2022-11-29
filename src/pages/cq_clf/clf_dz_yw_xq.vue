@@ -64,7 +64,7 @@
 	        resultRefH:0,
 			headers:[
                 { text: '业务编号 ', align: 'center', value: 'ywbh' },
-                { text: '记账号', align: 'center', value: 'cjsj' },
+                { text: '记账号', align: 'center', value: 'xnzzh' },
                 { text: '房屋坐落', align: 'center', value: 'zl' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
@@ -111,7 +111,12 @@
                     this.listData = res
                 })
 			},
-           apply(){},
+            apply(){
+                this.$loading.show()
+                this.$http.post('/v2/business/query/all/transfer',{}).then(res=>{
+
+                })
+           },
         
 		   
 		

@@ -500,12 +500,25 @@ export default {
             
         },
         getBuyFile(){
-            this.$api.getZjList({ ywbh: this.data.glywbh }).then(res=>{
-                this.xiangguan =  res.total
-                this.xiangguan = this.xiangguan.filter(file=>{
-                    return  file.uploadList.length && file.uploadList.length>0
+            if(this.data.hd.sjywmc=='存量房资金监管注销'){
+                if(this.data.hd.mmzxywbh){
+                    this.$api.getZjList({ ywbh: this.data.hd.mmzxywbh }).then(res=>{
+                        this.xiangguan =  res.total
+                        this.xiangguan = this.xiangguan.filter(file=>{
+                            return  file.uploadList.length && file.uploadList.length>0
+                        })
+                    })
+                }
+             
+            }else{
+                this.$api.getZjList({ ywbh: this.data.glywbh }).then(res=>{
+                    this.xiangguan =  res.total
+                    this.xiangguan = this.xiangguan.filter(file=>{
+                        return  file.uploadList.length && file.uploadList.length>0
+                    })
                 })
-            })
+            }
+          
         },
         //获取业务数据
         getdata(callback){
