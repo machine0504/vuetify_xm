@@ -79,6 +79,7 @@
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             lsShow:false,
             showLIstMore:false,
+            data:{},
             }
 		},
   
@@ -108,12 +109,24 @@
 			async searchFn(){
                 this.listData = []
                 this.$http.post('/clfzjjg/cxjzhxxByYhk',{fkfyhkh:this.$route.query.fkfyhhm}).then(res=>{
-                    this.listData = res
+                    this.listData = res.hinfos
+                    this.data = {
+                        jgzzh:res.xdzh,
+                        jgyh:res.dwqc,
+                        dzje:res.xzhbqfs,
+                        lzkh:res.fkfyhkh,
+                        jylsh:res.jylsh,
+                        dzsj:res.jyfqsj,
+                        jzh:"",
+                        zl:''
+                    }
                 })
 			},
-            apply(){
+            apply(item){
                 this.$loading.show()
-                this.$http.post('/v2/business/query/all/transfer',{}).then(res=>{
+                this.data.zl = item.zl
+                this.data.jzh = item.xnzzh
+                this.$http.post('/v2/business/query/all/transfer',{...this.data}).then(res=>{
 
                 })
            },
