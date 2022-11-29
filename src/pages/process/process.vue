@@ -224,6 +224,7 @@
                           <v-stepper-step complete step="">
                             <span class="bz">
                               {{ index + 1 }}.{{ lc.hdmc }}
+                              <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a>
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
                             <v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
@@ -276,6 +277,7 @@
                           <v-stepper-step complete complete-icon="" step="">
                             <span class="bz">
                               {{ index + 1 }}.{{ lc.hdmc }}
+                              <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a>
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                               <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
                             </span>
@@ -335,6 +337,7 @@
                           <v-stepper-step step="">
                             <span class="bz">
                               {{ index + 1 }}.{{ lc.hdmc }}
+                              <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a>
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
                           </v-stepper-step>
@@ -678,6 +681,7 @@ export default {
       lb: window.baseConfig.lb,
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+      isTongLing: window.baseConfig.versionType.indexOf('铜陵') != -1,
       isBeihai: window.baseConfig.versionType.indexOf('北海') != -1,
       isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
       showFileList: ['商品房预售方案备案申请审批表'],
@@ -688,7 +692,8 @@ export default {
       ydKdxx: "",
       jdKdxx: "",
       rzData: [],
-      czr: ''
+      czr: '',
+      paymentCode: ''
     };
   },
   async mounted() {
@@ -705,6 +710,8 @@ export default {
       await this.getProcessHt();
       //2022-9-15 判断是否有快递信息
       await this.hasExpress();
+      //2022-11-29 缴款码
+      await this.getPaymentCode()
     }
 
     let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -1280,9 +1287,9 @@ export default {
           this.wszmlj = window.baseConfig.baseUrl + url
           this.getNumPages(url);
           this.dialog = true
-        }else if(this.versionType.indexOf('宝鸡') >= 0 && (htmc == '抵押证明' || htmc == '产权证')){
-			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) ,wjmc:htmc,ywbh:this.ywbh});
-		} else {
+        } else if (this.versionType.indexOf('宝鸡') >= 0 && (htmc == '抵押证明' || htmc == '产权证')) {
+          this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
+        } else {
           if (url.indexOf("downloadofd") != -1) {
             this.cqzOfdUrl = window.baseConfig.baseUrl + url;
             this.downloadOFD();
@@ -1477,7 +1484,28 @@ export default {
     },
     goExpressDetail(kdxx, type) {
       this.$router.push(`/expressDetail?ywbh=${kdxx.ywbh}&waybillNo=${kdxx.waybillNo}&type=${type}`)
-    }
+    },
+    async getPaymentCode() {
+      await this.$http
+        .post("/sfzj/getJksbm", {
+          ywbh: this.paramData.ywbh
+        }).then(res => {
+          this.paymentCode = res
+        })
+    },
+    copyPaymentCode() {
+      const el = document.createElement('input')
+      // 给input元素赋值需要复制的文本
+      el.setAttribute('value', this.paymentCode)
+      // 将input元素插入页面
+      document.body.appendChild(el)
+      // 选中input元素的文本
+      el.select()
+      // 复制内容到剪贴板
+      document.execCommand('copy')
+      // 删除input元素
+      document.body.removeChild(el)
+    },
   }
 };
 </script>
