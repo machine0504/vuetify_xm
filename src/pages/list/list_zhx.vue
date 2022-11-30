@@ -440,10 +440,10 @@ export default {
 						postData.jd_f = {...res.jd_f,zhlist:zhlist};
 					}
 					if(res.jd_gr&&res.jd_gr.length>0){
-						postData.jd_gr = res.jd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理')==-1});
+						postData.jd_gr = res.jd_gr.filter(gr=>{return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb)});
 					}
 					if(res.yd_gr&&res.yd_gr.length>0){
-						postData.yd_gr = res.yd_gr.filter(gr=>{return gr.grlb&&gr.grlb.indexOf('代理')==-1});
+						postData.yd_gr = res.yd_gr.filter(gr=>{return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb)});
 					}
 					//添加代理人
 					if(this.$bit.isYDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
