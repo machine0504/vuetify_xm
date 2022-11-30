@@ -1,6 +1,6 @@
 <template>
-<div class="conetnt_bg">
-  <v-container fluid style="padding:0">
+<div class="conetnt_bg" ref="content_wrap">
+  <v-container fluid style="padding:0" ref="content_container">
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
@@ -219,11 +219,11 @@
         </v-form>
       </v-col>
     </v-row>
-    <div class="bottom_content" v-if="jszw_show">
-      <div class="bottom_content_text">江苏政务服务网</div>
-      <div class="bottom_content_text">连云港市政务服务管理办公室</div>
-    </div>
   </v-container>
+    <div :class="overClientHeight?'bottom_content':'bottom_content_fixed'" v-if="!jszw_show">
+        <div class="bottom_content_text">江苏政务服务网</div>
+        <div class="bottom_content_text">连云港市政务服务管理办公室</div>
+    </div>
   </div>
 </template>
 <script>
@@ -282,7 +282,8 @@ export default {
       //有房家庭-单位新建(填写)
       gr_dwxj:[],
       //江苏政务网
-      jszw_show:false
+      jszw_show:false,
+      overClientHeight:false
     }
   },
   async created() {
@@ -376,6 +377,14 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  },
+  mounted(){
+    let container=this.$refs.content_container.offsetHeight
+    let wrap=this.$refs.content_wrap.offsetHeight
+    console.log(123,container,wrap)
+    if(container.clientHeight>wrap.clientHeight){
+      this.overClientHeight=true
+    }
   },
   methods: {
       //个人房产查询
@@ -878,10 +887,16 @@ export default {
 }
 .bottom_content{
   // position: absolute;
-  // bottom: 20px;
+  // bottom: 0px;
   width:100%;
   height:auto;
-  padding: 8px 0;
+  background-color: rgb(245, 245, 245);
+}
+.bottom_content_fixed{
+  position: fixed;
+  bottom: 0px;
+  width:100%;
+  height:auto;
   background-color: rgb(245, 245, 245);
 }
 .bottom_content_text{
