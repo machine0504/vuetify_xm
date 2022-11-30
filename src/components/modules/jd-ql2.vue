@@ -1031,6 +1031,10 @@ export default {
 		//没有将登修改人的
 		
 		canEdit(ql,zd){
+			//添加北海是否能编辑判断 产生资金监管子账号后不可编辑数据
+			if(this.versionType.indexOf('北海')>=0&&this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc&&this.data.hd.sjywmc=='存量房转移（买卖）'){
+				return false
+			}
 			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
 				return false;
 			}

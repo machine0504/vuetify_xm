@@ -821,10 +821,19 @@ export default {
 							if(type=='yd'){
 								this.data.zjjg.ydzhxx.khyh=res.value.bank
 								this.data.zjjg.ydzhxx.yhzh=res.value.number
+								if(this.versionType.indexOf('北海')>=0){
+									this.data.zjjg.ydzhxx.yhzh = this.data.zjjg.ydzhxx.yhzh+''
+								    this.data.zjjg.ydzhxx.yhzh = this.data.zjjg.ydzhxx.yhzh.replace(/\s+/g,'')
+								}
 								this.$forceUpdate()
 							}else{
 								this.data.zjjg.jdzhxx.khyh=res.value.bank
 								this.data.zjjg.jdzhxx.yhzh=res.value.number
+								if(this.versionType.indexOf('北海')>=0){
+									this.data.zjjg.jdzhxx.yhzh = this.data.zjjg.jdzhxx.yhzh+''
+								    this.data.zjjg.jdzhxx.yhzh = this.data.zjjg.jdzhxx.yhzh.replace(/\s+/g,'')
+								}
+								
 								this.$forceUpdate()
 							}
 						}).catch(err=>{

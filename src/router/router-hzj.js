@@ -378,6 +378,12 @@ export default [
 	
 	},
 	{
+		path: '/zx_yw_lb',
+		name: 'zx_yw_lb',
+		component: ( ) => import( '@/pages/cq_clf/zx_yw_lb.vue' ),
+	
+	},
+	{
 		path: '/clf_jjht_apply',
 		name: 'clf_jjht_apply',
 		component: ( ) => import( '@/pages/cq_clf/clf_jjht_apply.vue' ),

@@ -64,7 +64,7 @@
 	        resultRefH:0,
 			headers:[
                 { text: '业务编号 ', align: 'center', value: 'ywbh' },
-                { text: '记账号', align: 'center', value: 'cjsj' },
+                { text: '记账号', align: 'center', value: 'xnzzh' },
                 { text: '房屋坐落', align: 'center', value: 'zl' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
@@ -79,6 +79,7 @@
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             lsShow:false,
             showLIstMore:false,
+            data:{},
             }
 		},
   
@@ -108,10 +109,27 @@
 			async searchFn(){
                 this.listData = []
                 this.$http.post('/clfzjjg/cxjzhxxByYhk',{fkfyhkh:this.$route.query.fkfyhhm}).then(res=>{
-                    this.listData = res
+                    this.listData = res.hinfos
+                    this.data = {
+                        jgzzh:res.xdzh,
+                        jgyh:res.dwqc,
+                        dzje:res.xzhbqfs,
+                        lzkh:res.fkfyhkh,
+                        jylsh:res.jylsh,
+                        dzsj:res.jyfqsj,
+                        jzh:"",
+                        zl:''
+                    }
                 })
 			},
-           apply(){},
+            apply(item){
+                this.$loading.show()
+                this.data.zl = item.zl
+                this.data.jzh = item.xnzzh
+                this.$http.post('/v2/business/query/all/transfer',{...this.data}).then(res=>{
+
+                })
+           },
         
 		   
 		
