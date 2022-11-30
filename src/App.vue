@@ -1004,7 +1004,9 @@ export default {
     //更新APP
     async updateAppFn() {
       let _this = this;
-      if (window.cordova && !this.appShow) {
+      		//苏服办
+      let ua = navigator.userAgent
+      if (window.cordova && !this.appShow&&ua.indexOf('hanweb')==-1) {
 
         //android更新
         if (/(Android)/i.test(navigator.userAgent)) {
