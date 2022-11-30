@@ -220,7 +220,7 @@
       </v-col>
     </v-row>
   </v-container>
-    <div :class="overClientHeight?'bottom_content':'bottom_content_fixed'" v-if="!jszw_show">
+    <div :class="overClientHeight?'bottom_content':'bottom_content_fixed'" v-if="jszw_show">
         <div class="bottom_content_text">江苏政务服务网</div>
         <div class="bottom_content_text">连云港市政务服务管理办公室</div>
     </div>
