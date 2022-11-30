@@ -575,7 +575,6 @@ export default {
 		},
 		//校验卖方的账号信息
         validataSellerFn(e){
-			return false
 			if(this.data.zjjg.ydzhxx.khyh==''||this.data.zjjg.ydzhxx.yhzh==''){
                 return false
 			}
@@ -589,7 +588,7 @@ export default {
 			let obj = {
                 ckrxm:this.data.zjjg.ydzhxx.grqch,
 				ckrsfzhm:'',
-				khyh:this.data.zjjg.ydzhxx.khyh,
+				khyh:this.data.zjjg.jgxx.dwqch,
 				yhkh:this.data.zjjg.ydzhxx.yhzh,
 				zjlx:"",
 			}
@@ -628,7 +627,6 @@ export default {
         },
 		//校验买方的账号信息
 		validataBuyersFn(){
-			return false
 			if(this.data.zjjg.jdzhxx.khyh==''||this.data.zjjg.jdzhxx.yhzh==''){
                 return false
 			}
@@ -641,7 +639,7 @@ export default {
 			let obj = {
                 ckrxm:this.data.zjjg.jdzhxx.grqch,
 				ckrsfzhm:'',
-				khyh:this.data.zjjg.jdzhxx.khyh,
+				khyh:this.data.zjjg.jgxx.dwqch,
 				yhkh:this.data.zjjg.jdzhxx.yhzh,
 				zjlx:"",
 			}
@@ -684,6 +682,10 @@ export default {
 				return false
 			}
 			if(!this.canEdit()&&(!this.canEditJD()||string!='buy')){
+				return false
+			}
+			if(this.data.zjjg.jgxx.dwqch==''||this.data.zjjg.jgxx.dwqch==null||this.data.zjjg.jgxx.dwqch==undefined){
+				this.$message.error('请先选择监管银行')
 				return false
 			}
 			if(string=='buy'){
@@ -819,10 +821,19 @@ export default {
 							if(type=='yd'){
 								this.data.zjjg.ydzhxx.khyh=res.value.bank
 								this.data.zjjg.ydzhxx.yhzh=res.value.number
+								if(this.versionType.indexOf('北海')>=0){
+									this.data.zjjg.ydzhxx.yhzh = this.data.zjjg.ydzhxx.yhzh+''
+								    this.data.zjjg.ydzhxx.yhzh = this.data.zjjg.ydzhxx.yhzh.replace(/\s+/g,'')
+								}
 								this.$forceUpdate()
 							}else{
 								this.data.zjjg.jdzhxx.khyh=res.value.bank
 								this.data.zjjg.jdzhxx.yhzh=res.value.number
+								if(this.versionType.indexOf('北海')>=0){
+									this.data.zjjg.jdzhxx.yhzh = this.data.zjjg.jdzhxx.yhzh+''
+								    this.data.zjjg.jdzhxx.yhzh = this.data.zjjg.jdzhxx.yhzh.replace(/\s+/g,'')
+								}
+								
 								this.$forceUpdate()
 							}
 						}).catch(err=>{

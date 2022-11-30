@@ -165,7 +165,7 @@ const showZJJG = (hddy)=>{
 		return false;
 	}else{
 		if(containVersionTypeFn(ZJJG_LIST,ZJJG_LIST_NO)){
-			if(hddy.sjywmc.indexOf('存量房')!=-1&&hddy.hdczqllb!='抵押权'&&hddy.sjywmc.indexOf('存量房买卖合同注销')==-1){
+			if(hddy.sjywmc.indexOf('存量房')!=-1&&hddy.hdczqllb!='抵押权'){
 				return true;
 			}else{
 				return false;
