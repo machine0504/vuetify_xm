@@ -20,12 +20,11 @@
                 .substring($bit.returnImgUrl(item1).length - 3) != 'PDF'
             "
             v-lazy="compressImg(item1, 0)"
+            :src="$bit.returnImgUrl(item1)"
             width="100"
             height="100"
             class="content"
-            :large="compressImg(item1, 1)"
-            :preview="item1.fjwjxh"
-            :preview-text="item1.wjmc"
+            @click="priviewImg(item1)"
           />
           <img
             v-else
@@ -247,14 +246,6 @@
 <script>
 import axios from 'axios'
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
-//引入图片预览插件
-import preview from '@/components/preview/vue-photo-preview.js'
-import Vue from 'vue'
-import '@/components/preview/skin.css'
-var options = {
-  fullscreenEl: false, //关闭全屏按钮
-}
-Vue.use(preview, options)
 /*eslint-disable*/
 // import axios from "axios";
 export default {
@@ -469,6 +460,10 @@ export default {
     this.$previewRefresh()
   },
   methods: {
+    //放大展示图片
+    priviewImg(item){
+      this.$hevueImgPreview(this.compressImg(item, 1))
+    },
     download(item) {
       console.log(item)
       var strFilter = '.jpeg|.gif|.jpg|.png|.bmp|.pic|.svg|'

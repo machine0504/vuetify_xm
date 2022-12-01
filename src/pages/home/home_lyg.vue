@@ -378,14 +378,6 @@ export default {
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
-  mounted(){
-    let container=this.$refs.content_container.offsetHeight
-    let wrap=this.$refs.content_wrap.offsetHeight
-    console.log(123,container,wrap)
-    if(container.clientHeight>wrap.clientHeight){
-      this.overClientHeight=true
-    }
-  },
   methods: {
       //个人房产查询
     seeHome(){
