@@ -954,7 +954,7 @@ export default {
 			console.log('业务数据:', this.ywData);
 			console.log('确认:',this.confirmData);
 			if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+				if(false){
 					if (this.confirmData.isFQR === '是'){
 						this.btnType = {
 							tip: '请确认以上信息,如实无误!',
