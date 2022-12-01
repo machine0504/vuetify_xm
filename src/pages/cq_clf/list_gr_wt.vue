@@ -281,9 +281,8 @@
 					return false
 				}
 				let savedata =  JSON.parse(oldData).data
-
 				//添加一个新的校验
-				 let delegation = {ywbh:'',djdydm:houseInfo.yd_f.zhlist[0].hlist[0].hdjdydm, dwqch:savedata.jd_gr[0].dwqch.dwqch,type:'委托'}
+				 let delegation = {ywbh:'',djdydm:houseInfo.yd_f.zhlist[0].hlist[0].hdjdydm, dwqch:savedata.zjr[0].dwxx.dwqch,type:'委托'}
                 //添加校验
                 let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
                 if(ywjy&&!ywjy.isPass){
