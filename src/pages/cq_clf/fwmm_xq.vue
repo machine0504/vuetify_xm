@@ -142,8 +142,8 @@
                         </v-tab-item>
                     </template>
                 </template>
-
-                <v-tab v-if="versionType.indexOf('延安')<0&&versionType.indexOf('重庆')<0" href="#tab_zjjg" key="tab_zjjg">
+                <!-- 20221130 添加资金监管相关信息 -->
+                <v-tab v-if="versionType.indexOf('延安')<0" href="#tab_zjjg" key="tab_zjjg">
                     <span>资金监管</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
@@ -219,7 +219,10 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-        if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
+        // if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
+        //     this.stepCount = 4
+        // }
+        if(this.versionType.indexOf('延安')>=0){
             this.stepCount = 4
         }
         if(this.versionType.indexOf('重庆')>=0){
@@ -1661,9 +1664,9 @@ export default {
                     if((this.status==2.2||this.status=='2.2')&&this.versionType.indexOf('邢台')>=0){
                            status = 3
                     }
-                    if((this.status==2||this.status=='2')&&this.versionType.indexOf('重庆')>=0){
-                        status = 4
-                    }
+                    // if((this.status==2||this.status=='2')&&this.versionType.indexOf('重庆')>=0){
+                    //     status = 4
+                    // }
                     this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'modify',yjnr:status}).then(res=>{
                         this.status = res.yjnr
                         resolove()
@@ -1685,9 +1688,9 @@ export default {
                     if((this.status==2.1||this.status=='2.1')&&this.versionType.indexOf('邢台')>=0){
                         status = 2
                     }
-                    if((this.status==4||this.status=='4')&&this.versionType.indexOf('重庆')>=0){
-                        status = 2
-                    }
+                    // if((this.status==4||this.status=='4')&&this.versionType.indexOf('重庆')>=0){
+                    //     status = 2
+                    // }
                     if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
                         status = 1
                     }

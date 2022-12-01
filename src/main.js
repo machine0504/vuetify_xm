@@ -11,6 +11,11 @@ Vue.use(VueLazyload, {
   error: require('./assets/imgerr.jpg'),
   loading: require('./assets/loading.gif')
 })
+
+import hevueImgPreview from 'hevue-img-preview'
+Vue.use(hevueImgPreview)
+
+
 import element from './element/index'
 Vue.use(element)
 //视频播放器

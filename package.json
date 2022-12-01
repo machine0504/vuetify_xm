@@ -16,6 +16,7 @@
 		"core-js": "^3.6.5",
 		"echarts": "^4.8.0",
 		"element-ui": "^2.15.6",
+		"hevue-img-preview": "^6.0.1",
 		"html2canvas": "^1.3.2",
 		"jquery": "^3.5.1",
 		"js-base64": "^3.6.0",
