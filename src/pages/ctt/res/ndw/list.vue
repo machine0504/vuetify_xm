@@ -75,9 +75,23 @@
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="单位全称" v-model="item.dwqch" disabled></bit-input>
 							</v-col>
-							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="所属行业" v-model="item.sshy" disabled></bit-input>
-							</v-col>
+							<template v-if="ywxh==7663">
+								<template v-if="item.zjlb=='统一社会信用代码'">
+									<v-col cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="统一社会信用代码" v-model="item.zjhm" disabled></bit-input>
+									</v-col>	
+								</template>
+								<template v-else>
+									<v-col cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="zjhm" v-model="item.zjhm" disabled></bit-input>
+									</v-col>
+								</template>
+							</template>
+							<template v-else>
+								<v-col cols="12" sm="12" md="6" lg="4">
+									<bit-input auto-grow label="所属行业" v-model="item.sshy" disabled></bit-input>
+								</v-col>
+							</template>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="单位类别" v-model="item.dwlb" disabled></bit-input>
 							</v-col>
@@ -222,10 +236,17 @@
 				let postData = {
 					dwqch:this.dwqch,
 					zjhm:this.zjhm,
-					//ywxh:this.ywxh
+				}
+				if(this.ywxh==7663){
+					postData = {
+						dwqch:this.dwqch,
+						zjhm:this.zjhm,
+						ywxh:this.ywxh,
+						dwlb: "监管银行",
+					}
 				}
 				zy_querybycjrdwmc_all('dw', postData).then(resp => {
-					this.ziyuanItems = resp.rows
+					this.ziyuanItems = resp.rows;
 				})
 			},
 			//过滤资源信息
