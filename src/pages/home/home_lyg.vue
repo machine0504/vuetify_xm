@@ -291,7 +291,6 @@ export default {
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //判断屏幕大小 向下兼容5s等小屏设备
-    alert(5666)
     if (document.body.clientWidth <= 320) {
       this.cols = 4
     } else {
