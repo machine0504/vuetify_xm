@@ -1,6 +1,6 @@
 <template>
-<div class="conetnt_bg" ref="content_wrap">
-  <v-container fluid style="padding:0" ref="content_container">
+<div class="conetnt_bg">
+  <v-container fluid style="padding:0">
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
@@ -220,7 +220,7 @@
       </v-col>
     </v-row>
   </v-container>
-    <div :class="overClientHeight?'bottom_content':'bottom_content_fixed'" v-if="jszw_show">
+    <div class="bottom_content_fixed" v-if="jszw_show">
         <div class="bottom_content_text">江苏政务服务网</div>
         <div class="bottom_content_text">连云港市政务服务管理办公室</div>
     </div>
@@ -283,10 +283,10 @@ export default {
       gr_dwxj:[],
       //江苏政务网
       jszw_show:false,
-      overClientHeight:false
     }
   },
   async created() {
+    console.log('5666466')
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

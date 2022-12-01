@@ -80,49 +80,49 @@ export default {
 			name: "监管协议下全部楼栋信息",
 			path: "1.监管协议下楼栋信息",
 			param: "52133",
-			show: "住建/房管,开发企业,银行"
+			show: "住建/房管,行政审批局,开发企业,银行"
         },
 		{
 			name: "商品房预售许可列表",
 			path: "7.商品房预售许可列表",
 			param: "1210",
-			show: "住建/房管,开发企业"
+			show: "住建/房管,行政审批局,开发企业"
         },
         {
 			name: "商品房合同管理列表",
 			path: "8.商品房合同管理列表",
 			param: "52131",
-			show: "住建/房管,开发企业"
+			show: "住建/房管,行政审批局,开发企业"
         },
 		{
 			name: "单位汇总",
 			path: "单位汇总",
 			param: "",
-			show: "住建/房管"
+			show: "住建/房管,行政审批局"
 		},
 		{
 			name: "项目汇总",
 			path: "项目汇总",
 			param: "",
-			show: "住建/房管"
+			show: "住建/房管,行政审批局"
 		},
 		{
 			name: "业务统计",
 			path: "业务统计",
 			param: "",
-			show: "住建/房管"
+			show: "住建/房管,行政审批局"
 		},
 		{
 			name: "住建部报表",
 			path: "住建部报表",
 			param: "",
-			show: "住建/房管"
+			show: "住建/房管,行政审批局"
 		},
 		{
 			name: "任意查询",
 			path: "任意查询",
 			param: "",
-			show: "住建/房管"
+			show: "住建/房管,行政审批局"
 		}
       ],
 	  dialog_xiazai:false,
@@ -222,7 +222,7 @@ export default {
       let pentaho;
       let xzqh = null;
       let userXzqh = this.grInfo.dwinfo.xzqhxh;
-	  if(this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管'){
+	  if(this.grInfo.dwinfo && (this.grInfo.dwinfo.dwlb == '住建/房管' || this.grInfo.dwinfo.dwlb == '行政审批局')){
 			if(userXzqh){
 		  		if(userXzqh == '320900'){
 		  		  	xzqh = null
