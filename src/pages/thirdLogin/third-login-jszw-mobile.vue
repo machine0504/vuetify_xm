@@ -17,9 +17,11 @@ export default {
         initUser(){
             lightAppJssdk.user.getTicket({
                 success: (data)=> {
+                    console.log(1,data)
                     if(data == '未登录') {
                         this.openUserLogin();
                     } else {
+                       console.log(11111)
                         var obj = JSON.parse(data);
                         this.verifyTicket(obj.ticket);
                     }
@@ -50,6 +52,8 @@ export default {
             });
         },
         async verifyTicket(ticket){
+            console.log(22222)
+            console.log(2,ticket)
             //后台接口提供
             await this.$http.get(`/login/ycsfb/loginWithTicket?tick=${ticket}`).then(async res=>{
                 let deviceNo = localStorage.getItem('deviceNo');
@@ -72,6 +76,7 @@ export default {
                     //存到vuex
                     res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
                     await this.$store.commit('userInfo/set', res);
+                    console.log(33333)
                     this.$router.replace('/index');
                 });
             })

@@ -291,6 +291,7 @@ export default {
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //判断屏幕大小 向下兼容5s等小屏设备
+    alert(5666)
     if (document.body.clientWidth <= 320) {
       this.cols = 4
     } else {
@@ -377,14 +378,6 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-  },
-  mounted(){
-    let container=this.$refs.content_container.offsetHeight
-    let wrap=this.$refs.content_wrap.offsetHeight
-    console.log(123,container,wrap)
-    if(container.clientHeight>wrap.clientHeight){
-      this.overClientHeight=true
-    }
   },
   methods: {
       //个人房产查询

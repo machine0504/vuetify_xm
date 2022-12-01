@@ -1006,6 +1006,7 @@ export default {
       let _this = this;
       		//苏服办
       let ua = navigator.userAgent
+      
       if (window.cordova && !this.appShow&&ua.indexOf('hanweb')==-1) {
 
         //android更新
