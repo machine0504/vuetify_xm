@@ -19,6 +19,7 @@
                 .returnImgUrl(item1)
                 .substring($bit.returnImgUrl(item1).length - 3) != 'PDF'
             "
+            v-lazy="compressImg(item1, 0)"
             :src="$bit.returnImgUrl(item1)"
             width="100"
             height="100"
@@ -461,8 +462,7 @@ export default {
   methods: {
     //放大展示图片
     priviewImg(item){
-      this.$hevueImgPreview(this.$bit.returnImgUrl(item))
-      
+      this.$hevueImgPreview(this.compressImg(item, 1))
     },
     download(item) {
       console.log(item)
