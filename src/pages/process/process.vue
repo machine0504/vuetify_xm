@@ -1121,7 +1121,7 @@ export default {
         this.processData = res.ywlc;
         if (this.isBeihai) {
           this.cjr = res['cjrmc-dw'].indexOf('有房家庭') != -1 ? res['cjrmc-dw'].split('-')[0] : res['cjrmc-dw']
-          this.rzData = res['flow-status'].reverse()
+          this.rzData = res['flow-status']
         } else {
           this.rzData = res.ywrz.reverse()
         }
