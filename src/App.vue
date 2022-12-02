@@ -1006,11 +1006,9 @@ export default {
       let _this = this;
       		//苏服办
       let ua = navigator.userAgent
-      
-      if (window.cordova && !this.appShow&&ua.indexOf('hanweb')==-1) {
-
+      if (window.cordova && !this.appShow) {
         //android更新
-        if (/(Android)/i.test(navigator.userAgent)) {
+        if (/(Android)/i.test(navigator.userAgent)&&ua.indexOf('hanweb')==-1) {
           console.log('进入cordova');
           document.addEventListener('deviceready', () => {
             console.log('cordova初始化完成');

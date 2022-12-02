@@ -58,8 +58,7 @@
 				}
 			} )
 			const deviceType = flag ? "PC" : "Mobile";
-			if(window.baseConfig.lb.indexOf('测试')!=-1&&deviceType!='PC'){
-				console.log('测试console')
+			if(window.baseConfig.lb.indexOf('测试')!=-1&&deviceType!='PC'&&window.baseConfig.versionType.indexOf('重庆')==-1){
 				var vConsole = new window.VConsole();
 			}
 		</script>
