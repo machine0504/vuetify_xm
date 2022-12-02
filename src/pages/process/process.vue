@@ -392,9 +392,11 @@
                             </span>
                           </v-stepper-step>
                           <v-stepper-content step="" class="py-0">
-                            <div class="sj">开始时间: {{ new Date(new Date(new Date(rz.cjsj).toJSON()) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '') }}</div>
-                            <div class="sj">完成时间: {{ new Date(new Date(new Date(rz.wcsj).toJSON()) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '') }}</div>
+                            <div class="sj" v-if="isBeihai">开始时间: {{ new Date(new Date(new Date(rz.cjsj).toJSON()) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '') }}</div>
+                            <div class="sj" v-if="isBeihai">完成时间: {{ new Date(new Date(new Date(rz.wcsj).toJSON()) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '') }}</div>
                             <div class="sj" v-if="isBeihai">操作者: {{index==0? cjr:grInfo.dwinfo.dwlb.indexOf('住建')!=-1? rz.wcrdwmc:rz.wcrmc }}</div>
+                            <div class="sj" v-if="!isBeihai">开始时间: {{ rz.cjsj }}</div>
+                            <div class="sj" v-if="!isBeihai">完成时间: {{ rz.wcsj }}</div>
                             <div class="sj" v-if="!isBeihai">完成人：{{ rz.wcrmc }}</div>
                             <div class="sj" v-if="rz.yjnr">
                               <span v-if="rz.yjnr" class="yjnr-span">
@@ -1117,10 +1119,12 @@ export default {
     async getProcessFn() {
       await this.$api.getProcess({ ywbh: this.paramData.ywbh }).then(async res => {
         this.processData = res.ywlc;
-        this.cjr = res['cjrmc-dw'].indexOf('有房家庭') != -1 ? res['cjrmc-dw'].split('-')[0] : res['cjrmc-dw']
-        this.rzData = res['flow-status'].reverse()
-        console.log(11111,res['flow-status'].reverse())
-        console.log(this.rzData)
+        if (this.isBeihai) {
+          this.cjr = res['cjrmc-dw'].indexOf('有房家庭') != -1 ? res['cjrmc-dw'].split('-')[0] : res['cjrmc-dw']
+          this.rzData = res['flow-status'].reverse()
+        } else {
+          this.rzData = res.ywrz.reverse()
+        }
         this.processData.forEach(val => {
           val.yjnr = [];
           val.sfyx = '1';
