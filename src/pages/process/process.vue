@@ -1117,10 +1117,12 @@ export default {
     async getProcessFn() {
       await this.$api.getProcess({ ywbh: this.paramData.ywbh }).then(async res => {
         this.processData = res.ywlc;
-        this.cjr = res['cjrmc-dw'].indexOf('有房家庭') != -1 ? res['cjrmc-dw'].split('-')[0] : res['cjrmc-dw']
-        this.rzData = res['flow-status'].reverse()
-        console.log(11111,res['flow-status'].reverse())
-        console.log(this.rzData)
+        if (this.isBeihai) {
+          this.cjr = res['cjrmc-dw'].indexOf('有房家庭') != -1 ? res['cjrmc-dw'].split('-')[0] : res['cjrmc-dw']
+          this.rzData = res['flow-status'].reverse()
+        } else {
+          this.rzData = res.ywrz.reverse()
+        }
         this.processData.forEach(val => {
           val.yjnr = [];
           val.sfyx = '1';
