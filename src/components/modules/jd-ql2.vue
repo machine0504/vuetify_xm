@@ -316,7 +316,7 @@
 											<bit-date 
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:required="canEdit(ql)"
-												:today="canEdit(ql)"
+												:today="false"
 												auto-grow 
 												date 
 												label="债务履行起始日期" 
@@ -330,7 +330,7 @@
 											<bit-date 
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
 												:required="canEdit(ql)"
-												:today="canEdit(ql)"
+												:today="false"
 												auto-grow 
 												date 
 												label="债务履行终止日期" 
@@ -1044,8 +1044,10 @@ export default {
 			if(this.data.hd.type=='revoke'){
 				return false;
 			}else if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				if(this.ywdy.hddy.hdczqllb=='限制权'&&zd=='qljsrq'){
-					if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+				if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+					if(this.ywdy.hddy.hdczqllb=='抵押权'){
+						return true;
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&zd=='qljsrq'){
 						return true;
 					}else{
 						return false;
@@ -1053,6 +1055,7 @@ export default {
 				}else{
 					return false;
 				}
+				
 			}else if(this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
 				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 				  if(zd&&this.editZdArr.indexOf(zd)!=-1){
