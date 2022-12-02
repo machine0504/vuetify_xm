@@ -930,7 +930,7 @@ export default {
     },
     //购房发票识别
     wordOcr(wjmc, ywbh, base64) {
-      if (wjmc != '购房发票'&&wjmc!='销售发票') {
+      if (wjmc != '购房发票') {//延安取消销售发票的OCR识别
         return
       }
       //调用发票识别接口
