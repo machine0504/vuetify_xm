@@ -127,8 +127,8 @@ import { peopleInfo,addzjr } from './commonFn.js';
 		},
         mounted(){
             let height = this.$refs.content.offsetHeight
-            console.log(height)
-            this.$refs.scroll.style.height = `${height - 120}px`
+            let searchheight = this.$refs.searchRef?this.$refs.searchRef.offsetHeight:0
+            this.$refs.scroll.style.height = `${height - 60 - searchheight}px`
         },
 		watch: {
 			listData: function () {
