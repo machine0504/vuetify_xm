@@ -641,7 +641,36 @@
                     data.yd_f  =  maimai.yd_f
                     data.yd_ql  =  maimai.yd_ql
                     data.zjjg =  maimai.zjjg
-                    data.zjr = maimai.zjr
+                    //data.zjr = maimai.zjr
+                    data.zjr = []
+                    if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                        let dw = await this.$api.getDwInfo({dwqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:''},{errorHandle:false})
+                        data.zjr.push(
+                            {
+                                qllb: '',
+                                grlb: '代理人',
+                                grqch: this.grInfo.grqch,
+                                zjlb: this.grInfo.zjlb,
+                                zjhm: this.grInfo.zjhm,
+                                lxdh: this.grInfo.lxdh ? this.grInfo.lxdh : '',
+                                dz: this.grInfo.dz ? this.grInfo.dz : '',
+                                grxh:this.grInfo.grxh,
+                                js:'代理人',
+                                zjrlb:'代理人',
+                                sfyd:'将登',
+                                dwxx:{
+                                    dwqch: dw.dwqch,
+                                    zjlb: dw.zjlb,
+                                    zjhm: dw.zjhm,
+                                    dz: dw.dz ? dw.dz : '',
+                                    dwxh: dw.dwxh,
+                                    js:dw.dwlb,
+                                    lxdh: dw.lxdh ? dw.lxdh : '',
+                                    dwlb:dw.dwlb,
+                                }
+                            }
+						)
+                    }
                     if(maimai.hd.agentInfo){
                         data.hd.agentInfo = maimai.hd.agentInfo
                     }
