@@ -67,7 +67,12 @@
             <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+							<template v-if="versionType.indexOf('铜陵')!=-1&&grInfo.dwinfo.dwlb=='银行'&&ywxh=='17554'">
+								<bit-input class="search-input" v-model="searchData.fwzl" required auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
+							</template>
+							<template v-else>
+								<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+							</template>
             </template>
           </div>
           <div class="r" style="justify-content: flex-end;">
@@ -466,6 +471,13 @@ export default {
     },
     //期房获取数据
     async getListDataQFFn(searchObj, connect) {
+			if(this.versionType.indexOf('铜陵')!=-1&&this.grInfo.dwinfo.dwlb=='银行'&&this.ywxh=='17554'){
+				if(!this.searchData.fwzl){
+					await this.$loading.hide();
+					await this.$message.warning('请输入要查询的不动产坐落!');
+					return false;
+				}
+			}
       let url;
       url = '/businesslpb/getLpbZh1';
       await this.$http.post(url, { ...searchObj, zl: searchObj.fwzl, xmmc: this.xmmc, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
@@ -619,6 +631,12 @@ export default {
         await this.$message.warning('请输入要查询的全称和证件号码!');
         return false;
       }
+			if(this.versionType.indexOf('铜陵')!=-1&&this.grInfo.dwinfo.dwlb=='银行'&&this.ywxh=='17554'){
+				if(!this.searchData.fwzl){
+					await this.$message.warning('请输入要查询的不动产坐落!');
+					return false;
+				}
+			}
       /*2022-3-16
       存量房买卖合同注销 住建通过姓名 身份证号 不动产单元号搜索业务进行操作
       */
@@ -983,6 +1001,15 @@ export default {
             if (this.$bit.isYDFn(indexModulesData, this.ywdy.hddy) == '是') {
               indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
             }
+						if(indexModulesData.jd_ql&&indexModulesData.jd_ql.dyq&&indexModulesData.jd_ql.dyq.length>0){
+							indexModulesData.jd_ql.dyq.forEach(val=>{
+								val.cjjg = '';
+								val.qlqsrq = '';
+								val.qljsrq = '';
+								val.pgjg = '';
+								val.wqqk = '';
+							})
+						}
           }
           indexModulesData.ywxh = this.ywxh;
           if (this.sjly) {
