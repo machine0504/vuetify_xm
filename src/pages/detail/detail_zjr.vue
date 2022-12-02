@@ -773,8 +773,8 @@ export default {
 			}
 
 			if((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0&&!this.sfzx){
-                this.btnType.btns = {
-					btns:[
+				this.btnType.btns = 
+					[
 						{
 							str: `存在注销业务`,
 							color: '#FF9652',
@@ -783,7 +783,6 @@ export default {
 							}
 						}
 					]
-				}
 			}
 			
 			//20220811 买卖抵 买卖不在申请步骤时，查询是否有抵押业务 若无则显示按钮“生成抵押业务”
