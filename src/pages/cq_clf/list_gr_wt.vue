@@ -293,57 +293,38 @@
 				savedata.ywbh = this.$route.query.ywbh
 				savedata.hd.agentInfo = {}
 				savedata.jd_f =houseInfo.yd_f
+                savedata.jd_ql = {}
+                savedata.jd_gr = []
+				savedata.jd_gr = houseInfoObj.yd_gr
+				savedata.jd_ql = houseInfoObj.yd_ql
 
-				let idarr = [item.zjhm]
-				let nameArr = [item.grqch]
-				let syqobj = JSON.parse(JSON.stringify(savedata.jd_ql.syq[0]))
-				if(item.zjhm.indexOf('/')!=-1){
-					idarr = item.zjhm.split('/')
-					nameArr = item.grqch.split('/')
-				}
-				nameArr.forEach((e,index)=>{
-					let geren  = {
-						grqch: nameArr[index],
-						zjlb: '居民身份证',
-						zjhm: idarr[index],
-						grlb:'受让方',
-						js:'受让方',
-						dwlb:'有房家庭',
-						qllb:'所有权'
-					}
-					if(geren.zjhm==this.grInfo.zjhm){
-						geren.lxdh = this.grInfo.lxdh
-					}
-					savedata.jd_gr.push(geren)
-					let qlobj = {
-						cjjg:syqobj.cjjg,
-						grqch: nameArr[index],
-						qljsrq: syqobj.qljsrq,
-						qlqsrq:syqobj.qlqsrq,
-						zjhm:idarr[index],
-						sm:syqobj.sm,
-						djywzmzshm:houseInfo.yd_ql.syq[0].djywzmzshm
-					}
-					
-					savedata.jd_ql.syq.push(qlobj)
-					//这里将法定代理人添加为已登代理人
-					if(this.zt==0){
-						savedata.zjr.push(
-							{
-								grlb:'法定代理人',
-								grqch: this.grInfo.grqch,
-								zjlb:  this.grInfo.zjlb,
-								zjhm: this.grInfo.zjhm,
-								dwxh:this.grInfo.dwinfo.dwxh,
-								js:'法定代理人',
-								zjrlb:'将登代理人'
-							}
-						)
-						
-						//被代理人与代理人的关系对应在预存数据表 
-						savedata.hd.agentInfo[idarr[index]] = this.grInfo.zjhm
+				savedata.jd_gr.forEach(item=>{
+					if(item.qllb=='所有权'){
+						item.grlb = '受让方'
+						item.js = '受让方'
+						savedata.hd.agentInfo[item.zjhm] = this.grInfo.zjhm
 					}
 				})
+				savedata.jd_ql.syq.forEach(item=>{
+					item.djywzmzshm = houseInfoObj.yd_ql.syq[0].djywzmzshm
+				})
+				
+				
+				//这里将法定代理人添加为已登代理人
+				if(this.zt==0){
+					savedata.zjr.push(
+						{
+							grlb:'法定代理人',
+							grqch: this.grInfo.grqch,
+							zjlb:  this.grInfo.zjlb,
+							zjhm: this.grInfo.zjhm,
+							dwxh:this.grInfo.dwinfo.dwxh,
+							js:'法定代理人',
+							zjrlb:'将登代理人'
+						}
+					)
+				}
+				
 
 				//默认改变业务系类
 				await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${savedata.hd.ywxlxh}`)
