@@ -1,6 +1,6 @@
 <template>
-<div class="conetnt_bg">
-  <v-container fluid style="padding:0">
+<div class="conetnt_bg" ref="searchWrap">
+  <v-container fluid style="padding:0" ref="searchText">
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
@@ -220,7 +220,7 @@
       </v-col>
     </v-row>
   </v-container>
-    <div class="bottom_content_fixed" v-if="jszw_show">
+    <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'" v-if="jszw_show">
         <div class="bottom_content_text">江苏政务服务网</div>
         <div class="bottom_content_text">连云港市政务服务管理办公室</div>
     </div>
@@ -283,6 +283,7 @@ export default {
       gr_dwxj:[],
       //江苏政务网
       jszw_show:false,
+      offsetclass:false
     }
   },
   async created() {
@@ -768,6 +769,12 @@ export default {
     async useInitFn() {
       let res = JSON.parse(localStorage.getItem('_userinfo'))
       await this.rolesData(res)
+      await this.getoffset()
+    },
+    getoffset(){
+      if(this.$refs.searchText.offsetHeight>this.$refs.searchWrap.offsetHeight){
+        this.offsetclass=true
+      }
     },
     golist(){
         if(this.$bitconfig.showES()){
@@ -881,15 +888,17 @@ export default {
   // position: absolute;
   // bottom: 0px;
   width:100%;
-  height:auto;
+  height:50px;
   background-color: rgb(245, 245, 245);
+  padding: 8px;
 }
 .bottom_content_fixed{
   position: fixed;
   bottom: 0px;
   width:100%;
-  height:auto;
+  height:50px;
   background-color: rgb(245, 245, 245);
+  padding: 8px;
 }
 .bottom_content_text{
   text-align: center;
