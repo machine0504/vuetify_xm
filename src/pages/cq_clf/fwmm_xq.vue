@@ -1705,7 +1705,6 @@ export default {
         },
         //判断是否进入页面需要弹窗
         changeZjjg(){
-            console
              //如果样式为展示状态  已经开始电子签章签名
             if(!this.isEdit&&this.ywdy.hddy.hdwzh=='首活动'&&(this.QianZiZhuangTai.status!=0||this.status==5)){
                 if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&& this.modulesData.zjjg.jgxx.cjjg){
