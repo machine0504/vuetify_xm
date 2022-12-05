@@ -295,8 +295,8 @@
 				savedata.jd_f =houseInfo.yd_f
                 savedata.jd_ql = {}
                 savedata.jd_gr = []
-				savedata.jd_gr = houseInfoObj.yd_gr
-				savedata.jd_ql = houseInfoObj.yd_ql
+				savedata.jd_gr = houseInfo.yd_gr
+				savedata.jd_ql = houseInfo.yd_ql
 
 				savedata.jd_gr.forEach(item=>{
 					if(item.qllb=='所有权'){
@@ -306,7 +306,7 @@
 					}
 				})
 				savedata.jd_ql.syq.forEach(item=>{
-					item.djywzmzshm = houseInfoObj.yd_ql.syq[0].djywzmzshm
+					item.djywzmzshm = houseInfo.yd_ql.syq[0].djywzmzshm
 				})
 				
 				

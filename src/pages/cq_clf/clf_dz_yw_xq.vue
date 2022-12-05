@@ -109,8 +109,8 @@
 			async searchFn(){
                 this.listData = []
                 this.$http.post('/clfzjjg/cxjzhxxByYhk',{fkfyhkh:this.$route.query.fkfyhhm}).then(res=>{
-                    //this.listData = res.hinfos
-                    this.listData.push({})
+                    this.listData = res.hinfos
+                   
                     this.data = {
                         jgzzh:res.xdzh,
                         jgyh:res.dwqc,
