@@ -128,32 +128,23 @@
                 </div>
             </template>
         </template>
-        
-        <template v-for="(zjr,index) in datainfo.zjr">
-            <div :key='zjr.zjhm' v-if="zjr.grlb!='法定代理人'" class="bit-title">
-                <bit-title title="经办人信息"></bit-title>
-            </div>
-            <v-card :key="index+'dlrkey'" v-if="zjr.grlb!='法定代理人'" outlined >
+        <bit-title v-if="versionType.indexOf('重庆')>=0" :title="'抵押信息'">
+        </bit-title>
+            <v-card v-for="(d,index) in diya" :key="index+'diya'"  outlined >
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input disabled auto-grow label="企业名称" v-model='zjr.dwqch'></bit-input>
+                            <bit-input disabled auto-grow label="全称" v-model='d.grqch'></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-                            <bit-input disabled auto-grow label="企业信用代码" v-model='zjr.dwxx.zjhm'></bit-input>
+                            <bit-input disabled auto-grow label="证件号码" v-model='d.zjhm'></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input disabled auto-grow label="经办人姓名" v-model='zjr.grqch'></bit-input>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input   disabled auto-grow label="经办人身份证号码" v-model='zjr.zjhm'></bit-input>
+                            <bit-input disabled auto-grow label="证件类别" v-model='d.zjlb'></bit-input>
                         </v-col>
                     </v-row>
                 </v-card-text>
             </v-card>
-        </template>
-       
-
         <div v-if="versionType.indexOf('重庆')<0" class="bit-title">
             <bit-title :title="'成交价格'"></bit-title>
         </div>
@@ -211,10 +202,18 @@ export default {
 			versionType:window.baseConfig.versionType,
             gyqk:[],
             tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
+
+            diya:[]
 		};
 	},
     mounted(){
          this.gyqk = this.tempSelectList.gyqk
+         if(this.versionType.indexOf('重庆')>=0)
+         this.datainfo.yd_gr.forEach(item=>{
+             if(item.grlb=='抵押人'){
+                this.diya.push(item)
+             }
+         })
         
     }
 }
