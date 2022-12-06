@@ -224,7 +224,7 @@
 				<template v-if="$bitconfig.showGH(ywdy.hddy)">
 					<template>
 						<v-tab :href="`#tab_gh_0`">
-							<span>水电气</span>
+							<span>联动过户</span>
 							<span class="bit-hidden">{{initTabFn(`tab_gh_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_gh_0`">
