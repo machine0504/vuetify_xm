@@ -1,6 +1,6 @@
 <template>
   <div id="pdfView2" v-if="allurl">
-    <v-btn @click="downloadPDf" class="btnDownload" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
+    <v-btn v-if="isShowDloadBtn && isAppearWqht" @click="downloadPDf" class="btnDownload" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
       <v-icon>mdi-arrow-down-thick</v-icon>
     </v-btn>
     <v-btn @click="()=>{$router.back()}" class="btnBack" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
@@ -73,6 +73,10 @@ export default {
 		urlStr:{
 			type:String,
 			default:''
+		},
+		ywbh:{
+			type:String,
+			default:''
 		}
 	},
   data() {
@@ -85,11 +89,15 @@ export default {
 		newUrl:null,
 		dialog:false,
 		isAppear:false,
+		isAppearWqht:true,
+		isShowDloadBtn:true,
 		pdfDownUrl:'',
 		isTongling: window.baseConfig.versionType.indexOf('铜陵') != -1,
 		isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
 		isBaoji: window.baseConfig.versionType.indexOf('宝鸡') != -1,
+		isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
 		isRefresh: false,
+		ht_ywbh:null,
     };
   },
   mounted() {
@@ -105,6 +113,12 @@ export default {
       this.$message.success("链接复制成功!");
 		},
 	async freshJtfcmx() {
+		/* let ywbh = this.urlStr.match(/ywbh=(\S*)&canedit/)[1];
+		await this.$http.post('/v1/business/storeQklHtInfo',{ywbh:ywbh}).then(async res=>{
+			if (res){
+				alert('成功')
+			}
+		}) */
 		if(this.isRefresh){
 			this.$message.warning("正在查询，请稍后再试!");
 		}else{
@@ -166,6 +180,26 @@ export default {
 			])
 		}
 	},
+	//判断是否显示下载按钮（北海）
+	isShowDownloadBtn(){
+		console.log("传过来的业务编号入参",this.ht_ywbh);
+		if(this.ht_ywbh){
+			this.$http.post('/v1/business/judgeHtIsCancel', { ywbh: this.ht_ywbh }).then(async res => {
+				if (res && res.htHasCancel && res.htHasCancel=="YES"){
+					console.log("合同已注销,不显示下载按钮");
+					if(this.isComponent){
+						this.isAppearWqht = false;
+						this.isShowDloadBtn = false;
+					}else{
+						if(this.wjmc=='买卖合同'){
+							this.isAppearWqht = false;
+							this.isShowDloadBtn = false;
+						}
+					}
+				}
+			})
+		}
+	},
 	inintPdf(){
 		let token =  window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''
 		let config = {
@@ -177,6 +211,8 @@ export default {
 		if(this.isComponent){
 		    this.allurl = window.baseConfig.baseUrl+this.urlStr
 		    //this.allurl = `${this.allurl}&token=${token}` 
+			this.ht_ywbh=this.ywbh;
+			console.log("传过来的业务编号isComponent",this.ywbh);
 			console.log('合同预览',this.allurl)
 			axios.get(this.allurl, config).then(res => {
 				console.log(res.data)
@@ -188,10 +224,12 @@ export default {
 			console.log(this.$route.query.pdfUrl)
 			console.log('文件名称',this.$route.query.wjmc)
 			this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
-			if(this.$route.query.wjmc && this.$route.query.ywbh){
+			if(this.$route.query.ywbh && this.$route.query.wjmc){
+				this.ht_ywbh=this.$route.query.ywbh;
+				console.log("传过来的业务编号--进度",this.$route.query.ywbh);
 				this.wjmc = this.$route.query.wjmc;
 				this.pdf_ywbh = this.$route.query.ywbh;
-				if(this.wjmc=='抵押证明'  || this.wjmc == '产权证'){
+				if(this.isBaoji && (this.wjmc=='抵押证明'  || this.wjmc == '产权证')){
 					this.isAppear = true
 				}
 			}
@@ -216,6 +254,10 @@ export default {
 		    clearTimeout(timer);
 				this.$bit.router.back();
 			},1500)
+		}
+		if(this.isBeiHai){
+			console.log("判断是否显示下载按钮");
+			this.isShowDownloadBtn();
 		}
 	},
     downloadPDf() {//下载文件

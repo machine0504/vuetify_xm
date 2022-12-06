@@ -536,7 +536,7 @@ export default {
       return new Promise((resolve, reject) => {
         //宝鸡银行/资规使用线下模式-app
         if(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&(JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('银行')!=-1||JSON.parse(localStorage.getItem('_userinfo')).dqdwlb.indexOf('资规')!=-1)&&this.$bit.deviceType == 'Mobile'){
-            this.$bit.cordovaFaceSign(data.gr,data.name).then(res=>{
+            this.$bit.cordovaFaceSign(data.gr,data.name,data.ywbh).then(res=>{
               resolve(res)
             }).catch(err=>{
                this.$message.error(err)

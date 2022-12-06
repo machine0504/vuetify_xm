@@ -251,7 +251,7 @@
                 <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htwh>
               </template>
               <template v-else>
-                <htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htyl>
+                <htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`" :ywbh="ywbh"></htyl>
               </template>
             </v-tab-item>
           </template>
