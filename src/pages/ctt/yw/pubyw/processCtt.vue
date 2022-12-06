@@ -49,7 +49,7 @@
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<div v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1')">
 													<v-btn v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo"
-													 @click="goPdfViewFn(htBt.lj)">
+													 @click="goPdfViewFn(htBt.lj,htBt.mc)">
 														<span>{{htBt.mc}}</span>
 													</v-btn>
 												</div>
@@ -72,19 +72,19 @@
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<div v-if="(lc.hdmc==ht.jd) && (lc.hdmc=='受理')">
 													<v-btn v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo"
-													 @click="goPdfViewFn(htBt.lj)">
+													 @click="goPdfViewFn(htBt.lj,htBt.mc)">
 														<span>{{htBt.mc}}</span>
 													</v-btn>
 												</div>
 												<div v-if="(lc.hdmc==ht.jd) && ywmc.indexOf('幢') !=-1 && (lc.hdmc=='填写')">
 													<v-btn v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo"
-													 @click="goPdfViewFn(htBt.lj)">
+													 @click="goPdfViewFn(htBt.lj,htBt.mc)">
 														<span>{{htBt.mc}}</span>
 													</v-btn>
 												</div>
 												<div v-if="(lc.hdmc==ht.jd) && ywmc.indexOf('幢') !=-1 && (lc.hdmc=='审核')">
 													<v-btn v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo"
-													 @click="goPdfViewFn(htBt.lj)">
+													 @click="goPdfViewFn(htBt.lj,htBt.mc)">
 														<span>{{htBt.mc}}</span>
 													</v-btn>
 												</div>
@@ -348,9 +348,9 @@
 				await this.getProcessHt();
 			},
 			//查看合同
-			goPdfViewFn(url) {
+			goPdfViewFn(url, htmc) {
 				this.$bit.router.push('/pdf-view', {
-					pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url)
+					pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.paramData.ywbh 
 				});
 			},
 		}
