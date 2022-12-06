@@ -1213,6 +1213,7 @@ export default {
 						zjhm: gr.zjhm,
 						zjlb: gr.zjlb,
 					},
+					ywbh: this.data.ywbh,
 					name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 					uuid: this.$bit.uuid(),
 					};
@@ -1285,6 +1286,7 @@ export default {
 								zjhm: gr.zjhm,
 								zjlb: gr.zjlb,
 							},
+							ywbh: this.data.ywbh,
 							name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 							uuid: this.$bit.uuid(),
 							};
@@ -1329,6 +1331,7 @@ export default {
 								zjhm: gr.zjhm,
 								zjlb: gr.zjlb,
 							},
+							ywbh: this.data.ywbh,
 							name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
 							uuid: this.$bit.uuid(),
 							};

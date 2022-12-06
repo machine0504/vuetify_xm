@@ -207,12 +207,13 @@ const cordovaImg = () =>{
 	})
 }
 //cordova人脸识别+签名
-const cordovaFaceSign = (grInfo,name) =>{
+const cordovaFaceSign = (grInfo,name,ywbh) =>{
 	return new Promise((resolve,reject)=>{
 		window.bitPlugins.bitKyc({
 			grqch: grInfo.grqch,
 			zjhm: grInfo.zjhm,
 			options: "{'sycj':'mdm'}",
+			ywbh:ywbh
 		  }).then(res1 => {
 			if (res1.msg == "活体核验成功") {
 			  Vue.prototype.$signature({ name: name }).then(res2 => {
@@ -3560,6 +3561,13 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 												if ( window.baseConfig.versionType.indexOf( '北海' ) >=0){
 													await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 												}
+											   //宝鸡银行提交时 校验人脸识别是否做了
+												if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){
+													let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+													if(grInfo.dqdwlb.indexOf('银行')!=-1){
+														await jyFaceList(ywbh)
+													}
+												}
 												throttleMark = 1;
 												await Vue.prototype.$api.submitData( {
 													hdxh: ywxh,
@@ -3602,7 +3610,45 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		})
 	})
 }
-
+/*宝鸡银行校验人脸识别是否都做了*/
+const jyFaceList=(ywbh)=>{
+	return new Promise((resolve,reject)=>{
+		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/listRzbd',{
+			ywbh:ywbh
+		}).then(res=>{
+			console.log('facelist',res)
+			if(res.length>0){
+				let faceList=[]
+				res.forEach(v=>{
+					if(v.rzbd==0){
+						faceList.push({
+							rzbd:v.rzbd,
+							grqch:v.czzt,
+							zjhm:v.czztdm
+						})
+					}
+				})
+				if(faceList.length>0){
+					faceList.map(v=>{
+						if(v.rzbd==0){
+							Vue.prototype.$confirm(`请${v.grqch}签字确认`,[{
+								text:'知道了'
+							}])
+							return false
+						}
+					})
+				}else{
+					resolve()
+				}
+			}else{
+				Vue.prototype.$confirm('请转出方/转入方签字确认',[{
+					text:'知道了'
+				}])
+				return false
+			}
+		})
+	})
+}
 /*北海 提交管理部门时 如果选择资金监管 则转入方银行卡、转出方银行卡必填校验 莫可衡20220506-004*/
 const jyBhYhk=(modulesData,ywbh)=>{
 	console.log(88888,modulesData)
@@ -4764,7 +4810,6 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 	return returnStr;
 }
 
-
 //存量房资金监管
 //20220419 北海重庆
 //提交管理部门之前 
@@ -5236,6 +5281,7 @@ export default {
 	sqzxrValidateFn,
 	returnArrStringFn,
 	zjjgComFn,
+	jyFaceList,
 	inputDataPopFn,
 	mergeModulesDataFn,
 	qzqzzt,
