@@ -182,7 +182,7 @@
 									<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
 								</template>
 								<template v-else>
-									<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+									<htyl :isComponent="true" :urlStr="ht.lj" :ywbh="ywbh"></htyl>
 								</template>
 							</v-tab-item>
 						</template>
