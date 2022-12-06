@@ -337,51 +337,22 @@ export default {
                 data.ywxh = this.$route.query.ywxh
                 data.hd.ywxlxh = '80032'
                 data.jd_f  =res.yd_f
-                data.jd_ql = {syq:[],dyq:[],xzq:[],yyq:[],}
-                data.jd_gr = []
-                if(item.zjhm.indexOf('/')!=-1){
-						let idArr = item.zjhm.split('/')
-					    let nameArr = item.grqch.split('/')
-						data.jd_ql.syq = []
-						nameArr.forEach((e,index)=>{
-							let geren  = {
-								grqch: nameArr[index],
-								zjlb: '居民身份证',
-								zjhm: idArr[index],
-								grlb:'受让方',
-								js:'受让方',
-								dwlb:'有房家庭',
-								qllb:'所有权'
-							}
-							if(geren.zjhm==this.grInfo.zjhm){
-								geren.lxdh = this.grInfo.lxdh
-							}
-							data.jd_gr.push(geren)
 
-							let qlobj = {
-								grqch: nameArr[index],
-								zjhm:idArr[index],
-								djywzmzshm:res.yd_ql.syq[0].djywzmzshm
-							}
-							data.jd_ql.syq.push(qlobj)
-					    })
-                }else{
-                    let weituodw  = {
-                        grlb: '受让方',
-                        grqch: this.grInfo.grqch,
-                        zjlb:  this.grInfo.zjlb,
-                        zjhm: this.grInfo.zjhm,
-                        dwlb:'有房家庭',
-                        js:'受让方',
-                        qllb:'所有权',
-						lxdh: this.grInfo.lxdh,
-                    }
-                    data.jd_gr.push(weituodw)
-                    data.jd_ql.syq[0] = {}
-                    data.jd_ql.syq[0].grqch = this.grInfo.grqch
-                    data.jd_ql.syq[0].zjhm = this.grInfo.zjhm
-                    data.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
-                }
+                data.jd_ql = {}
+                data.jd_gr = []
+				data.jd_gr = res.yd_gr
+				data.jd_ql = res.yd_ql
+
+				data.jd_gr.forEach(item=>{
+					if(item.qllb=='所有权'){
+						item.grlb = '受让方'
+						item.js = '受让方'
+					}
+				})
+				data.jd_ql.syq.forEach(item=>{
+					item.djywzmzshm = res.yd_ql.syq[0].djywzmzshm
+				})
+               
                 this.$api.saveData(data).then(async res=>{
 					let hunacundata = this.huancun(item)
 					hunacundata.forEach(data=>{data.ywbh = res})
