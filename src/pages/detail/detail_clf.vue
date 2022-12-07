@@ -2316,7 +2316,7 @@ export default {
 				this.modulesData.zjjg&&
 				this.modulesData.zjjg.jgzhmc){
                 this.btnType.btns = this.btnType.btns.filter(item=>{
-					return item.str!='分享二维码给转入方'
+					return item.str=='提交管理部门'
 				})
 			}
 

@@ -254,10 +254,13 @@ export default {
 		let o = 1
 		for(let i=0;i<99;i++){
 			o = (o*1000 - 10)/1000
+			let str = this.changeNumber(o+"")
+			
 		    let obj = {
-                text :o+'',
+                text :str,
 				value:o +''
 			}
+			console.log(obj)
 			this.youhui.unshift(obj)
 		}
 		this.youhui.unshift({text:'无',value:'无'})
@@ -295,6 +298,28 @@ export default {
 		},50)
 	},
 	methods: {
+		changeNumber(o){
+			let str = ''
+			let arr = o.toString().split('')
+		    arr.shift()
+			if(arr.length<2){
+                arr.unshift('0')
+			}
+			arr.forEach(item=>{
+                 if(item=='0'){str = str + '零'}
+				 if(item=='1'){str = str + '一'}
+				 if(item=='2'){str = str + '二'}
+				 if(item=='3'){str = str + '三'}
+				 if(item=='4'){str = str + '四'}
+				 if(item=='5'){str = str + '五'}
+				 if(item=='6'){str = str + '六'}
+				 if(item=='7'){str = str + '七'}
+				 if(item=='8'){str = str + '八'}
+				 if(item=='9'){str = str + '九'}
+			})
+			str = str +'折'
+			return str
+		},
 		savexiaoshou(){
 			//因为每一幢的数据相同 
 			this.data.jd_f.zhlist.forEach(item=>{
