@@ -191,14 +191,14 @@
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-if="$bitconfig.showGH(ywdy.hddy)">
           <template>
-            <v-tab :href="`#tab_gh_0`" :title="'水 电 气 有线电视'">
+            <v-tab :href="`#tab_gh_0`" :title="'联动过户'">
               <img src="../../assets/new_staff/水电选中.svg" v-if="tab==`tab_gh_0`&&$bit.deviceType == 'PC'">
               <img src="../../assets/new_staff/水电.svg" v-if="tab!=`tab_gh_0`&&$bit.deviceType == 'PC'">
-              <span>水 电 气 有线电视</span>
+              <span>联动过户</span>
               <span class="bit-hidden">{{ initTabFn(`tab_gh_0`) }}</span>
             </v-tab>
             <v-tab-item :value="`tab_gh_0`">
-              <gh :ref="`tab_gh_0`" title="水 电 气 有线电视" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
+              <gh :ref="`tab_gh_0`" title="联动过户" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></gh>
             </v-tab-item>
           </template>
         </template>
