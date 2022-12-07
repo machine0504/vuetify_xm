@@ -1002,13 +1002,6 @@ export default {
               indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
             }
 						if(indexModulesData.jd_ql&&indexModulesData.jd_ql.dyq&&indexModulesData.jd_ql.dyq.length>0){
-							indexModulesData.jd_ql.dyq.forEach(val=>{
-								val.cjjg = '';
-								val.qlqsrq = '';
-								val.qljsrq = '';
-								val.pgjg = '';
-								val.wqqk = '';
-							})
 						}
           }
           indexModulesData.ywxh = this.ywxh;

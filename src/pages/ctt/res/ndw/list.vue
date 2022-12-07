@@ -75,7 +75,7 @@
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="单位全称" v-model="item.dwqch" disabled></bit-input>
 							</v-col>
-							<template v-if="ywxh==7663">
+							<template v-if="ywxh==7663||ywxh==7653">
 								<template v-if="item.zjlb=='统一社会信用代码'">
 									<v-col cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="统一社会信用代码" v-model="item.zjhm" disabled></bit-input>
@@ -237,7 +237,7 @@
 					dwqch:this.dwqch,
 					zjhm:this.zjhm,
 				}
-				if(this.ywxh==7663){
+				if(this.ywxh==7663||this.ywxh==7653){
 					postData = {
 						dwqch:this.dwqch,
 						zjhm:this.zjhm,
