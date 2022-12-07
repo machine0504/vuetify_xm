@@ -6,6 +6,7 @@ import $ from 'jquery'
 
 import modulesConfig from '@/common/modulesConfig.js';
 
+
 const sessionVar = window.sessionStorage || sessionStorage;
 const storageVar = window.localStorage || localStorage;
 
@@ -207,12 +208,13 @@ const cordovaImg = () =>{
 	})
 }
 //cordova人脸识别+签名
-const cordovaFaceSign = (grInfo,name) =>{
+const cordovaFaceSign = (grInfo,name,ywbh) =>{
 	return new Promise((resolve,reject)=>{
 		window.bitPlugins.bitKyc({
 			grqch: grInfo.grqch,
 			zjhm: grInfo.zjhm,
 			options: "{'sycj':'mdm'}",
+			ywbh:ywbh
 		  }).then(res1 => {
 			if (res1.msg == "活体核验成功") {
 			  Vue.prototype.$signature({ name: name }).then(res2 => {
@@ -3560,6 +3562,13 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 												if ( window.baseConfig.versionType.indexOf( '北海' ) >=0){
 													await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 												}
+											   //宝鸡银行提交时 校验人脸识别是否做了
+												if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){
+													let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+													if(grInfo.dqdwlb.indexOf('银行')!=-1){
+														await jyFaceList(ywbh,modulesData)
+													}
+												}
 												throttleMark = 1;
 												await Vue.prototype.$api.submitData( {
 													hdxh: ywxh,
@@ -3602,7 +3611,94 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		})
 	})
 }
-
+/*宝鸡银行校验人脸识别是否都做了*/
+const jyFaceList=(ywbh,modulesData)=>{
+	console.log('modulesData',modulesData)
+	let modulesData_jdyd_gr=[]
+	//如果是代理人模式 则不需要将登/已登签字
+	let dl_yd=[]
+	let dl_jd=[]
+	modulesData.yd_gr.forEach(r=>{
+		if(r.js.indexOf('代理')!=-1){
+			dl_yd.push(r)
+		}
+	})
+	modulesData.jd_gr.forEach(t=>{
+		if(t.js.indexOf('代理')!=-1){
+			dl_jd.push(t)
+		}
+	})
+	if(dl_yd.length>0&&dl_jd.length>0){
+		modulesData_jdyd_gr=dl_yd.concat(dl_jd)
+	}else if(dl_yd.length>0&&dl_jd.length==0){
+		modulesData_jdyd_gr=dl_yd.concat(modulesData.jd_gr)
+	}else if(dl_yd.length==0&&dl_jd.length>0){
+		modulesData_jdyd_gr=dl_jd.concat(modulesData.yd_gr)
+	}else{
+		modulesData_jdyd_gr=modulesData.yd_gr.concat(modulesData.jd_gr)
+	}
+	let gr_data=[]
+	let gr_qxdata=[]
+	//去重
+	modulesData_jdyd_gr.forEach(m=>{
+		//债务人 不需要人脸签字 
+		if(m.zjlb=='居民身份证'&&m.js!='债务人'){
+			gr_data.push(m)
+		}
+	})
+	console.log('modulesData_jdyd_gr',modulesData_jdyd_gr)
+	gr_qxdata=gr_data.filter((currentValue, currentIndex, selfArr)=>{
+		return selfArr.findIndex(x=>x.zjhm===currentValue.zjhm)===currentIndex
+	})
+	console.log('jd_gr_qxdata',gr_qxdata)
+	return new Promise((resolve,reject)=>{
+		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/listRzbd',{
+			ywbh:ywbh
+		}).then(res=>{
+			if(res.length>0){
+				let faceList=[]
+				gr_qxdata.forEach(k=>{
+					res.forEach(v=>{
+						if(k.grqch==v.czzt&&k.zjhm==v.czztdm){
+							if(v.rzbd==0){
+								faceList.push({
+									rzbd:v.rzbd,
+									grqch:v.czzt,
+									zjhm:v.czztdm
+								})
+							}
+						}else{
+							//未做人脸识别
+							faceList.push({
+								rzbd:0,
+								grqch:k.grqch,
+								zjhm:k.zjhm
+							})
+						}
+					})
+				})
+				console.log('faceList',faceList)
+				if(faceList.length>0){
+					faceList.map(v=>{
+						if(v.rzbd==0){
+							Vue.prototype.$confirm(`请${v.grqch}签字确认`,[{
+								text:'知道了'
+							}])
+							return false
+						}
+					})
+				}else{
+					resolve()
+				}
+			}else{
+				Vue.prototype.$confirm('请转出方/转入方签字确认',[{
+					text:'知道了'
+				}])
+				return false
+			}
+		})
+	})
+}
 /*北海 提交管理部门时 如果选择资金监管 则转入方银行卡、转出方银行卡必填校验 莫可衡20220506-004*/
 const jyBhYhk=(modulesData,ywbh)=>{
 	console.log(88888,modulesData)
@@ -4764,7 +4860,6 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 	return returnStr;
 }
 
-
 //存量房资金监管
 //20220419 北海重庆
 //提交管理部门之前 
@@ -5236,6 +5331,7 @@ export default {
 	sqzxrValidateFn,
 	returnArrStringFn,
 	zjjgComFn,
+	jyFaceList,
 	inputDataPopFn,
 	mergeModulesDataFn,
 	qzqzzt,

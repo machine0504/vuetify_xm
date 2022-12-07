@@ -305,52 +305,20 @@ export default {
 				savedata.ywbh = this.$route.query.ywbh
 				savedata.jd_f =res.yd_f
 				
-				if(item.zjhm.indexOf('/')!=-1){
-					let idArr = item.zjhm.split('/')
-					let nameArr = item.grqch.split('/')
-					let syqobj = JSON.parse(JSON.stringify(savedata.jd_ql.syq[0]))
-					savedata.jd_ql.syq = []
-					nameArr.forEach((e,index)=>{
-						let geren  = {
-							grqch: nameArr[index],
-							zjlb: '居民身份证',
-							zjhm: idArr[index],
-							grlb:'受让方',
-							js:'受让方',
-							dwlb:'有房家庭',
-							qllb:'所有权'
-						}
-						if(geren.zjhm==this.grInfo.zjhm){
-							geren.lxdh = this.grInfo.lxdh
-						}
-						savedata.jd_gr.push(geren)
-						let qlobj = {
-							cjjg:syqobj.cjjg,
-							grqch: nameArr[index],
-							qljsrq: syqobj.qljsrq,
-							qlqsrq:syqobj.qlqsrq,
-							zjhm:idArr[index],
-							sm:syqobj.sm,
-							djywzmzshm:res.yd_ql.syq[0].djywzmzshm
-						}
-						savedata.jd_ql.syq.push(qlobj)
-					})
-				}else{
-					let weituodw  = {
-						grlb: '受让方',
-						grqch: this.grInfo.grqch,
-						zjlb:  this.grInfo.zjlb,
-						zjhm: this.grInfo.zjhm,
-						dwlb:'有房家庭',
-						js:'受让方',
-						qllb:'所有权',
-						lxdh: this.grInfo.lxdh,
+				data.jd_ql = {}
+                data.jd_gr = []
+				data.jd_gr = res.yd_gr
+				data.jd_ql = res.yd_ql
+
+				data.jd_gr.forEach(item=>{
+					if(item.qllb=='所有权'){
+						item.grlb = '受让方'
+						item.js = '受让方'
 					}
-					savedata.jd_gr.push(weituodw)
-					savedata.jd_ql.syq[0].grqch = this.grInfo.grqch
-					savedata.jd_ql.syq[0].zjhm = this.grInfo.zjhm
-					savedata.jd_ql.syq[0].djywzmzshm = res.yd_ql.syq[0].djywzmzshm
-				}
+				})
+				data.jd_ql.syq.forEach(item=>{
+					item.djywzmzshm = res.yd_ql.syq[0].djywzmzshm
+				})
 
 				//默认改变业务系类
 				await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${savedata.hd.ywxlxh}`)

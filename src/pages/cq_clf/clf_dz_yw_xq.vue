@@ -30,7 +30,7 @@
             <template v-slot:item.btns="{item}">
                 <div style="text-align:right">
                 <v-btn @click='apply(item)'  class="ml-1 l0"  color="primary" >
-                    详情
+                    发起调账
                 </v-btn>
                 </div>
             </template>
@@ -110,6 +110,7 @@
                 this.listData = []
                 this.$http.post('/clfzjjg/cxjzhxxByYhk',{fkfyhkh:this.$route.query.fkfyhhm}).then(res=>{
                     this.listData = res.hinfos
+                   
                     this.data = {
                         jgzzh:res.xdzh,
                         jgyh:res.dwqc,

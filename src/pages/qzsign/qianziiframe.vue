@@ -408,17 +408,16 @@ export default {
 							}
 							this.$api.saveData(this.ywData)
 						}
+						//this.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {ywbh: this.ywbh,grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm,rzbd: 1,cwyy: ''})
 					}).catch(async e=>{
+						//this.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {ywbh: this.ywbh,grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm,rzbd: 0,cwyy: ''})
 						if(!this.ywData.hd.faceStatus){
 							this.ywData.hd.faceStatus = {}
 							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
 						}else{
 							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
 						}
-						//资金监管自动盖章
-						// if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
-						// 	await this.qianzhang(this.$route.query.ywbh)
-						// }
+						
 						if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
 							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
 								await this.qianzhang(this.ywData.zjjg.zjjgywbh)

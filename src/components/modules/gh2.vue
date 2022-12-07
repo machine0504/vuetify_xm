@@ -83,8 +83,32 @@
             </v-row>
           </v-card-text>
         </v-card>
+        <!-- 宝鸡供暖 -->
+        <v-card outlined class="mb-2" v-if="versionType.indexOf('宝鸡')!=-1">
+          <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
+            线上过户时需填写,如不需要线上过户请勿填写
+          </span>
+          <v-card-text class="pa-1 pb-3">
+            <v-row class="pa-0 ma-0">
+              <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
+                <bit-input auto-grow label="供暖用户号" :disabled="!canEdit()" v-model="heating.accountNo" @change="changeFn(heating)" append-icon="mdi-magnify" @click:append="blurFn(heating)"></bit-input>
+                <span class="ye" v-if="heating.showYe">余额：{{heating.ye||heating.ye==0?heating.ye:'查询失败'}}</span>
+              </v-col>
+
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+                <div style="display: flex; align-items: center">
+                  <v-checkbox style="margin: 0;height: 32px;margin-right: -2px;" :rules="[validateRequired(heating)]" @change="checkboxChange(heating)" v-model="heating.sfyx" value="1" :disabled="heating.accountNo==''||heating.ye=='查询失败'||!canEdit()" :checked="heating.accountNo!=''&&heating.sfyx=='1'"></v-checkbox>
+                  <span style="font-size: 16px">
+                    <!-- 我已确认以上燃气用户号及信息无误,同意<span style="color: #1976d2;cursor: pointer;">《燃气用户过户协议》</span>及线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span> -->
+                    我已确认以上供暖用户号及信息无误,同意线上过户。<span style="color:#e6091a">如有欠费,请抓紧结清。</span>
+                  </span>
+                </div>
+              </v-col>
+            </v-row>
+          </v-card-text>
+        </v-card>
         <!-- 有线电视 -->
-        <v-card outlined class="mb-2">
+        <v-card outlined class="mb-2" v-if="versionType.indexOf('宝鸡')==-1">
           <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
             线上过户时需填写,如不需要线上过户请勿填写
           </span>
@@ -136,6 +160,13 @@
               </span>
             </v-radio-group>
           </template>
+          <template v-if="heating.dialogCompany&&versionType.indexOf('宝鸡')!=-1">
+            <v-radio-group v-model="heating.companyIndex">
+              <span class="my-1" v-for="(company,index) in heating.companyList" :key="index">
+                <v-radio :value="index+1" :label="'公司全称：' + company.systemName + ' 证件号码：' + company.systemCode"></v-radio>
+              </span>
+            </v-radio-group>
+          </template>
           <template v-if="tv.dialogCompany">
             <v-radio-group v-model="tv.companyIndex">
               <span class="my-1" v-for="(company,index) in tv.companyList" :key="index">
@@ -149,7 +180,10 @@
           <v-btn color="green darken-1" text @click="cancelCompany">
             返回
           </v-btn>
-          <v-btn color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':'tv')">
+          <v-btn v-if="versionType.indexOf('宝鸡')==-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':'tv')">
+            确认
+          </v-btn>
+          <v-btn v-if="versionType.indexOf('宝鸡')!=-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':heating.dialogCompany? 'heating':'tv')">
             确认
           </v-btn>
         </v-card-actions>
@@ -307,6 +341,18 @@ export default {
         companyIndex: '',
         dialogCompany: false,
       },
+      heating: {
+        type: 'heating',
+        accountNo: '',
+        zl: "",
+        ye: '',
+        sfyx: "0",
+        yeApi: 'yth-heating-qfxx',
+        showYe: false,
+        companyList: [],
+        companyIndex: '',
+        dialogCompany: false,
+      },
       tv: {
         type: 'tv',
         typeCN: "广电费",
@@ -324,6 +370,7 @@ export default {
         water: '水费',
         electricity: '电费',
         gas: '燃气费',
+        heating: '暖气费',
         tv: '广电费',
       },
       dialog1: false,
@@ -335,7 +382,7 @@ export default {
   },
   created() {
     //初始赋值（先不修改data中的值）
-    let waterExist = false, electricityExist = false, gasExist = false, tvExist = false;
+    let waterExist = false, electricityExist = false, gasExist = false, gnExist = false, tvExist = false;
     this.data.ldgh.forEach(val => {
       if (val.type && val.type === 'water') {
         waterExist = true;
@@ -358,6 +405,13 @@ export default {
         }
         this.gas = JSON.parse(JSON.stringify(val));
       }
+      if (val.type && val.type === 'heating') {
+        gnExist = true;
+        if (val.accountNo != '' && val.accountNo != null && val.accountNo != undefined) {
+          val.sfyx = '1';
+        }
+        this.heating = JSON.parse(JSON.stringify(val));
+      }
       if (val.type && val.type === 'tv') {
         tvExist = true;
         if (val.accountNo != '' && val.accountNo != null && val.accountNo != undefined) {
@@ -374,6 +428,9 @@ export default {
     }
     if (!gasExist) {
       this.data.ldgh.push(JSON.parse(JSON.stringify(this.gas)));
+    }
+    if (!gnExist) {
+      this.data.ldgh.push(JSON.parse(JSON.stringify(this.heating)));
     }
     if (!tvExist) {
       this.data.ldgh.push(JSON.parse(JSON.stringify(this.tv)))
@@ -447,6 +504,9 @@ export default {
             }
             if (ldgh.type == 'gas') {
               ldgh.yeApi = 'yth-trq-qfxx'
+            }
+            if (ldgh.type == 'heating') {
+              ldgh.yeApi = 'yth-heating-qfxx'
             }
             if (ldgh.type == 'tv') {
               ldgh.yeApi = 'yth-yxds-qfxx'
@@ -533,6 +593,7 @@ export default {
       this.water.dialogCompany = false
       this.electricity.dialogCompany = false
       this.gas.dialogCompany = false
+      this.heating.dialogCompany = false
       this.tv.dialogCompany = false
     },
     confirmCompany(str) {
@@ -546,6 +607,9 @@ export default {
         }
         if (ldgh.type == 'gas') {
           ldgh.yeApi = 'yth-trq-qfxx'
+        }
+        if (ldgh.type == 'heating') {
+          ldgh.yeApi = 'yth-heating-qfxx'
         }
         if (ldgh.type == 'tv') {
           ldgh.yeApi = 'yth-yxds-qfxx'
@@ -617,9 +681,9 @@ export default {
     },
     canEdit() {
       //添加北海是否能编辑判断 产生资金监管子账号后不可编辑数据
-			if(this.versionType.indexOf('北海')>=0&&this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc&&this.data.hd.sjywmc=='存量房转移（买卖）'){
-				return false
-			}
+      if (this.versionType.indexOf('北海') >= 0 && this.data && this.data.zjjg && this.data.zjjg.jgzhmc && this.data.hd.sjywmc == '存量房转移（买卖）') {
+        return false
+      }
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
         return false;
       }

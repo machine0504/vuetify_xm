@@ -1467,7 +1467,6 @@ export default {
         //状态为4的情况需要单独起方法
         //还需要判断是否需要电子签名签章
         StatusFourFn(){
-            console.log('2222')
             //先判断是否已经生成了监管子账号
             if(this.modulesData.zjjg.jgzhmc){
                 if(this.needscan&&this.QianZiZhuangTai.status==0){
