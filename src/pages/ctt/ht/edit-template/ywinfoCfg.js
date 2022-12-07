@@ -229,6 +229,7 @@ let hdItems = [
 
     {name: '托管合同号', id: 'hd#tghth'},
     {name: '托管合同二维码', id: 'hd#tghtewm'},
+	{name: '区块链编码', id: 'hd#qklbm'},
 ]
 
 let xsxxItems = [

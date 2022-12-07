@@ -2,7 +2,7 @@
   <!-- <v-touch  class="wrapper" style="touch-action: pan-y !important;" :swipeleft="swiperleft" :swiperight="swiperright"> -->
   <v-container class="wrap">
     <v-card elevation="12" style="margin-bottom: 16px" v-if="nousershow">
-      <v-card-title><span class="headline">单位信息管理</span></v-card-title>
+      <v-card-title><span class="headline">单位信息展示</span></v-card-title>
       <div style="margin-left: 16px; color: #f0ad4e; font-size: 16px" v-if="grInfo.dqdwlb == '有房家庭' && !wxno && !dz">信息不全,不完整,请先完善</div>
       <v-card-text>
         <v-container>
@@ -184,6 +184,12 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
+          <v-btn color="primary" @click="()=>$router.push('/user/jcgzunit')" small>
+            解除挂载上级单位
+          </v-btn>
+        </v-card-actions>
+        <v-card-actions>
+          <v-spacer></v-spacer>
           <v-btn color="error" text @click="dialog = false">
             取消
           </v-btn>
@@ -274,7 +280,7 @@ export default {
       await this.$http.post('/organization/getChildDw', {
         fjdwxh: this.dwxh
       }).then(res => {
-        if (res) {
+        if (res&& JSON.stringify(res) != "{}") {
           this.isHaveChildUnit = true
         }
       })

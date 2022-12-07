@@ -176,6 +176,12 @@ export default [{
   name:'gzunit',
   component: () => import('../pages/user/myunit/gzunit')
 },
+//解除挂载
+{
+  path:'/user/jcgzunit',
+  name:'jcgzunit',
+  component: () => import('../pages/user/myunit/jcgzunit')
+},
 //发起单位限制
 {
   path:'/fz/dw_limit',

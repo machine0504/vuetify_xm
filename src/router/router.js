@@ -17,6 +17,7 @@ import stats from './router-stats'
 import advice from './advice'
 import halfdayNews from './halfdayNews'
 import hz_router from './hz_router'
+import setPageTitle from '@/common/setpagetitle.js'
 import { http_noLoadingAndErrorMsg } from '../common/http';
 Vue.use(Router)
 let router = new Router({
@@ -51,6 +52,7 @@ const xzqhVersion = '20211214-001';
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next) => {
 	console.log(to)
+	document.title=setPageTitle()
 	//2022-8-18 延安单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-yanan-mobile
 	if (((window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1 && window.location.href.indexOf('code') != -1) || (window.location.href.indexOf('sysType') != -1 && window.location.href.indexOf('code') != -1)) && window.location.href.indexOf('/third-login-yanan-mobile?code=') == -1) {
 		let code = window.location.href.split('code=')[1].split('&')[0]

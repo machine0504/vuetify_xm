@@ -1,0 +1,14 @@
+const title = "不动产登记交易";//可以在这里直接定义，也可以在一个地方统一设置再在这里引入
+
+export default function setPageTitle(pageTitle) {
+    //苏服办
+    let ua = navigator.userAgent
+    if (ua.indexOf('hanweb') != -1) {
+        if (pageTitle) {
+            return `${pageTitle} - ${title}`;
+        }
+        return `${title}`;
+    }else{
+        return ''
+    }
+}
