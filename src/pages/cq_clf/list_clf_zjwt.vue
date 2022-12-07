@@ -265,6 +265,11 @@ import { peopleInfo,addzjr } from './commonFn.js';
 			},
 			async zhuxiaoshenqing(item){
 				this.$loading.show()
+                let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
+                if(sfzx&&!sfzx.isPass){
+                    this.$message.error(`存在已经发起的房源委托注销业务:${sfzx.mesg}`)
+                    return false
+                }
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
                 //需要由同一个人或者单位管理员来发起
                 if(this.isChongQing&&!peopleInfo(weituo,this.grInfo)){

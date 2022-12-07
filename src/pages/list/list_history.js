@@ -78,7 +78,7 @@ export default {
 	//列表头部
 	headersFn:function(){
 		_this.headers = [
-			{ text: '创建时间', align: 'center', value: 'cjsj' },
+			{ text: '创建时间', align: 'center', value: 'cjsjstr' },
 			{ text: '业务编号', align: 'center', value: 'ywbh' },
 			{ text: '业务名称', align: 'center', value: 'sjywmc' },
 			{ text: '坐落', align: 'center', value: 'zl' },
