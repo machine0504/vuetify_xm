@@ -417,7 +417,7 @@
 											:disabled="!hthEdit(ql)"
 											auto-grow 
 											label="抵押合同号" 
-											v-model="data.hd.ywbh" 
+											v-model="data.hd.dyhth" 
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -425,7 +425,7 @@
 											:disabled="!hthEdit(ql)"
 											auto-grow 
 											label="借款合同号" 
-											v-model="data.hd.ywbh" 
+											v-model="data.hd.jkhth" 
 										></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1110,13 +1110,9 @@ export default {
 		//20210424 对于只有备案、没有预告、没有预抵的情况:请把共有情况放开，可以由经纪人录入
 		//抵押合同 借款合同 注销时可修改
 		hthEdit(ql){
-			if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-				if(this.isStaff=='是'&&this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
-					if(this.ywdy.hddy.hdczqllb=='抵押权'){
-						return true;
-					}else{
-						return false;
-					}
+			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
+				if(this.ywdy.hddy.hdczqllb=='抵押权'){
+					return true;
 				}else{
 					return false;
 				}
