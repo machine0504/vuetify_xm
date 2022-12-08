@@ -9,6 +9,6 @@ export default function setPageTitle(pageTitle) {
         }
         return `${title}`;
     }else{
-        return '不动产登记交易'
+        return ''
     }
 }
