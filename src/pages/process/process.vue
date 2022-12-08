@@ -394,7 +394,7 @@
                           <v-stepper-content step="" class="py-0">
                             <div class="sj">开始时间: {{ rz.cjsj||'' }}</div>
                             <div class="sj">完成时间: {{ rz.wcsj||'' }}</div>
-                            <div class="sj" v-if="isBeihai">操作者: {{index==0? cjr:grInfo.dwinfo.dwlb.indexOf('住建')!=-1? rz.wcrdwmc:rz.wcrmc }}</div>
+                            <div class="sj" v-if="isBeihai">操作者: {{index==0? cjr:grInfo.dwinfo.dwlb.indexOf('住建')!=-1||(rz.hdmc=='受理'||rz.hdmc=='办结')? rz.wcrdwmc:rz.wcrmc }}</div>
                             <div class="sj" v-if="!isBeihai">完成人：{{ rz.wcrmc }}</div>
                             <div class="sj" v-if="rz.yjnr">
                               <span v-if="rz.yjnr" class="yjnr-span">
