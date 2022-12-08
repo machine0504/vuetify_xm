@@ -83,6 +83,7 @@
 		  @click="test12"
 		  >测试12</v-btn
 		>
+		<bit-pagenation :currentPage="2" :pageSize="20" :total="333" @sizeChange="sizeChange" @currentPageChange="currentPageChange"></bit-pagenation>
   </v-container>
 </template>
 <script>
@@ -150,6 +151,12 @@ export default {
 
   },
   methods: {
+		sizeChange(e){
+			console.log(e)
+		},
+		currentPageChange(e){
+			console.log(e)
+		},
     async ReadIDCard() {
       await this.$bit.sfzduka().then(res=>{
         console.log(res)

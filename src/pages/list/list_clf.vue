@@ -199,6 +199,9 @@ export default {
 		if(this.versionType.indexOf('延安')!=-1){
 			this.xzqhdmArr = this.$bit.returnQXArrFn('610600');
 		}
+		if(this.versionType.indexOf('宝鸡')!=-1){
+			this.xzqhdmArr = this.$bit.returnQXArrFn('610300');
+		}
     await this.init();
   },
   async beforeRouteEnter(to, from, next) {
@@ -552,7 +555,7 @@ export default {
             if (this.$route.query.ywxlxh) {
               this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}` + (this.sjly ? ('&sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             } else {
-              if ((this.ywxh=='15991'||this.ywxh=='17869')&&(this.versionType.indexOf('体验区') != -1 ||window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0|| window.baseConfig.versionType.indexOf('延安') >= 0)) {
+              if ((this.ywxh=='15991'||this.ywxh=='17869')&&(this.versionType.indexOf('体验区') != -1 ||window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0|| window.baseConfig.versionType.indexOf('延安') >= 0|| window.baseConfig.versionType.indexOf('宝鸡') >= 0)) {
                 this.createGRMM(item)
                 return false
               }
@@ -736,7 +739,7 @@ export default {
     },
 		//inputDataPopFn
 		async inputDataPopFn(callback){
-			if(this.versionType.indexOf('延安')!=-1){
+			if(this.versionType.indexOf('延安')!=-1||this.versionType.indexOf('宝鸡')!=-1){
 				if(this.searchData.xzqhdm){
 					if(callback){callback()}
 				}else{

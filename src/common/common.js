@@ -5247,7 +5247,6 @@ const returnQXArrFn = (qxdm)=>{
 	allXZQH = (JSON.parse(Vue.prototype.$bit.storage.getItem('allXZQH'))).find(val=>val.dicvalue==(qxdm.substring(0, 2) + '0000'));
 	allXZQH = allXZQH.shiList.find(val=>val.dicvalue==qxdm);
 	returnArr = [...allXZQH.qxList];
-	returnArr.find(val=>{if(val.dicvalue==610602){val.dickey='市本级'}});
 	return returnArr;
 }
 
