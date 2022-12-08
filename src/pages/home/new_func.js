@@ -13,6 +13,7 @@ function routerInterceptIgnoreFn(routerStr){
 }
 //给菜单添加点击事件
 function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
+   
     if(menu.length>0){
         let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
         menu.forEach(v=>{
@@ -20,7 +21,6 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                 v.children.forEach(m=>{
                     m.hdczqllb=m.hdczqllb?m.hdczqllb=='无'?'其它':m.hdczqllb:'其它'
                     m.fn=async ()=>{
-                        console.log(m)
                         if (shzt === '已审核') {
                             if(dwlb.indexOf('开发企业')!=-1||dwlb.indexOf('银行')!=-1||dwlb.indexOf('权籍调查企业')!=-1||dwlb.indexOf('测绘企业')!=-1||dwlb.indexOf('法院')!=-1||dwlb.indexOf('有房单位')!=-1||dwlb.indexOf('有房家庭')!=-1){
                                 console.log('2222')
@@ -30,7 +30,12 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
                                     }
-                                }else if (m.sjywmc == '存量房买卖合同注销'&&dwlb.indexOf('有房家庭')!=-1) {
+                                }else if(m.sjywmc == '存量房买卖合同注销'&&dwlb.indexOf('有房单位')!=-1){
+                                    if (m.xtmc == '一体化') {
+                                        m.hddyymxh = m.hddyymxh.replace('list_staff', 'list_clf_zjwq');
+                                    }
+                                }
+                                else if (m.sjywmc == '存量房买卖合同注销'&&dwlb.indexOf('有房家庭')!=-1) {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list_staff', 'list_clf_zjwq');
                                     }
