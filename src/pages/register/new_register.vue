@@ -213,6 +213,7 @@
 </template>
 <script>
 import { loginApi } from "../../apis/login-login";
+import {checkCard} from '@/common/idcardcheck'
 export default {
     data(){
         return{
@@ -235,9 +236,6 @@ export default {
             qtzjhmRules: [v => !!v || "证件号码不能为空"],
             zjhmRules: [
                 v => !!v || "身份证不能为空",
-                v =>
-                /(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
-                "身份证格式不正确"
             ],
             grqchRules: [v => !!v || "姓名不能为空"],
             wxnoRules:[v => !!v || "微信号不能为空"],
@@ -514,22 +512,48 @@ export default {
         },
         //身份证检测
         zjhmTest() {
-            this.$http.post("/v1/user/register/exist",
-                {
-                    type: "idcard",
-                    data: this.zjhm.toLocaleUpperCase()
-                }).then(res => {
-                if(window.baseConfig.versionType.indexOf('重庆')!==-1||window.baseConfig.versionType.indexOf('宝鸡')!==-1){
-                    if(Number(this.$bit.analyzeIDCard(this.zjhm.toLocaleUpperCase()).age)<18){
-                        this.$confirm('未成年人暂不允许注册!',[{
-                            text:'知道了',
-                            onPress:()=>{
-                                this.zjhm=''
+            if(this.zjhm){
+                //正式
+                if(window.baseConfig.lb.indexOf('测试') == -1){
+                    if(checkCard(this.zjhm)){
+                        this.$http.post("/v1/user/register/exist",
+                            {
+                                type: "idcard",
+                                data: this.zjhm.toLocaleUpperCase()
+                            }).then(res => {
+                            if(window.baseConfig.versionType.indexOf('重庆')!==-1||window.baseConfig.versionType.indexOf('宝鸡')!==-1){
+                                if(Number(this.$bit.analyzeIDCard(this.zjhm.toLocaleUpperCase()).age)<18){
+                                    this.$confirm('未成年人暂不允许注册!',[{
+                                        text:'知道了',
+                                        onPress:()=>{
+                                            this.zjhm=''
+                                        }
+                                    }])
+                                }
                             }
-                        }])
+                        })
+                    }else{
+                        this.zjhm=''
                     }
+                }else{
+                    this.$http.post("/v1/user/register/exist",
+                        {
+                            type: "idcard",
+                            data: this.zjhm.toLocaleUpperCase()
+                        }).then(res => {
+                        if(window.baseConfig.versionType.indexOf('重庆')!==-1||window.baseConfig.versionType.indexOf('宝鸡')!==-1){
+                            if(Number(this.$bit.analyzeIDCard(this.zjhm.toLocaleUpperCase()).age)<18){
+                                this.$confirm('未成年人暂不允许注册!',[{
+                                    text:'知道了',
+                                    onPress:()=>{
+                                        this.zjhm=''
+                                    }
+                                }])
+                            }
+                        }
+                    })
                 }
-            })
+            }
         },
         //查看注册协议
         seeAgreement() {
