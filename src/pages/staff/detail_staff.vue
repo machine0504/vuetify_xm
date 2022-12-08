@@ -278,7 +278,7 @@
       <!-- 资金监管 莫可衡20220427-002-->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-if="$bitconfig.showZJJG(ywdy.hddy)">
-          <template>
+          <template  v-if="(ywdy.hddy&&ywdy.hddy.sjywmc!='存量房买卖合同注销')||(modulesData.zjjg&&modulesData.zjjg.jgzhmc)">
             <v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
               <img src="../../assets/new_staff/资金监管选中.svg" v-if="tab==`tab_zjjg_0`&&$bit.deviceType == 'PC'">
               <img src="../../assets/new_staff/资金监管.svg" v-if="tab!=`tab_zjjg_0`&&$bit.deviceType == 'PC'">
