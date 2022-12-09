@@ -33,7 +33,7 @@
 					全款买卖
                 </v-btn>
                 <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0"    class="ml-1 l0"  color="primary" >
-                    存量房买卖抵
+                    发起买卖合同网签(买家贷款)
                 </v-btn>
                  <v-btn @click='detail(item)' v-if="zt==0"  class="ml-1 l0"  color="primary" >
                     详情
@@ -84,7 +84,7 @@
                 <v-card-actions class="d-flex justify-space-around">
                 <!-- <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn> -->
                 <v-btn @click="clfmmShenQing(item)" v-if="zt==0&&ywxh=='15991'"     color="primary" >全款合同网签</v-btn>
-                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"    color="primary" >按揭合同网签</v-btn>
+                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"    color="primary" >发起买卖合同网签(买家贷款)</v-btn>
                 
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
