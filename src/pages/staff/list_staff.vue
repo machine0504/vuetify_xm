@@ -36,7 +36,7 @@
           <div class="r">
             <!-- 存量房 -->
             <template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
-							<template v-if="versionType.indexOf('延安')!=-1&&grInfo.dwinfo.dwlb=='银行'">
+							<template v-if="(versionType.indexOf('延安')!=-1||versionType.indexOf('宝鸡')!=-1)&&grInfo.dwinfo.dwlb=='银行'">
 								<bit-select class="search-input" v-model="searchData.xzqhdm" required auto-grow label="区划" :items="xzqhdmArr" itemValue="dicvalue" itemText="dickey"></bit-select>
 							</template>
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
@@ -305,7 +305,7 @@ export default {
         this.listData = [];
         await this.getYwdyFn(async () => {
 					//行政区划
-					if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1&&this.versionType.indexOf('延安')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1&&(this.versionType.indexOf('延安')!=-1||this.versionType.indexOf('宝鸡')!=-1)){
 						if(this.grInfo.dwinfo.dwlb=='银行'){
 							this.xzqhdmArr = this.$bit.returnQXArrFn('610600');
 						}else if(this.grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || this.grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || this.grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 || this.grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1){
@@ -518,7 +518,7 @@ export default {
       this.pageData.currPageNo = 1;
       await this.$loading.show();
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-				if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+				if((this.versionType.indexOf('延安')!=-1||this.versionType.indexOf('宝鸡')!=-1)&&this.grInfo.dwinfo.dwlb=='银行'){
 					if(!this.searchData.xzqhdm){
 						await this.$message.warning('请选择区划!');
 						return false;
@@ -572,7 +572,7 @@ export default {
           this.searchData.zjhm = res.value.zjhm;
           this.ydgr_dz = res.value.dz;
 					if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
-						if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+						if((this.versionType.indexOf('延安')!=-1||this.versionType.indexOf('宝鸡')!=-1)&&this.grInfo.dwinfo.dwlb=='银行'){
 							if(!this.searchData.xzqhdm){
 								await this.$message.warning('请选择区划!');
 								return false;
@@ -620,7 +620,7 @@ export default {
 				return false;
 			}
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1){
-				if(this.versionType.indexOf('延安')!=-1&&this.grInfo.dwinfo.dwlb=='银行'){
+				if((this.versionType.indexOf('延安')!=-1||this.versionType.indexOf('宝鸡')!=-1)&&this.grInfo.dwinfo.dwlb=='银行'){
 					if(!this.searchData.xzqhdm){
 						await this.$message.warning('请选择区划!');
 						return false;

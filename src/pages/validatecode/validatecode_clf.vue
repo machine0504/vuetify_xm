@@ -192,7 +192,7 @@
 			<!-- 资金监管 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<!-- 存量房抵押业务不展示资金托管页签 李祥 20211217 -->
-				<template v-if="$bitconfig.showZJJG(ywdy.hddy)">
+				<template v-if="$bitconfig.showZJJG(ywdy.hddy,modulesData)">
 					<template>
 						<v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
 							<span>资金监管</span>
@@ -909,9 +909,12 @@ export default {
 				}
 			}
 			if(this.versionType.indexOf('北海')>=0&&this.modulesData.zjjg.jgzzh&&this.modulesData.zjjg.jgzzh!=''&&this.modulesData.zjjg.jgzzh!=undefined&&this.modulesData.zjjg.jgzzh!=null){
-                this.btnType.btns = this.btnType.btns.filter(item=>{
-					return item.str!='不同意'
-				})
+              
+				try{
+					this.btnType.btns = this.btnType.btns.filter(item=>{
+						return item.str!='不同意'
+					})
+				}catch(e){}
 			}
 			
 			this.isLoad = false;

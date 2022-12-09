@@ -108,7 +108,7 @@
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/clfzjjg/cxjzhxxByYhk',{fkfyhkh:this.$route.query.fkfyhhm}).then(res=>{
+                this.$http.post('/clfzjjg/cxjzhxxByYhk',{fkfyhkh:this.$route.query.fkfyhhm,jylsh:this.$route.query.jylsh}).then(res=>{
                     this.listData = res.hinfos
                    
                     this.data = {
@@ -127,7 +127,7 @@
                 this.$loading.show()
                 this.data.zl = item.zl
                 this.data.jzh = item.xnzzh
-                this.$http.post('/v2/business/query/all/transfer',{...this.data}).then(res=>{
+                this.$http.post('/v2/business/create/transfer',{...this.data}).then(res=>{
 
                 })
            },
