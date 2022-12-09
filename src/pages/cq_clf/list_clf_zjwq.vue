@@ -194,7 +194,7 @@
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
-                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{query:this.query,...this.pageInfo,non:'false'}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{query:this.query,...this.pageInfo,nonZjjg:'false'}).then(res=>{
                         this.listData = res.rows
                     })
                 }
