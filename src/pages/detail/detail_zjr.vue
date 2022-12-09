@@ -169,7 +169,7 @@
 
       <!-- 资金托管 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
-        <template v-if="$bitconfig.showZJJG(ywdy.hddy)">
+        <template v-if="$bitconfig.showZJJG(ywdy.hddy,modulesData)">
           <template>
             <v-tab :href="`#tab_zjjg_0`" :key="'index_zjjg0'">
               <span>资金托管</span>

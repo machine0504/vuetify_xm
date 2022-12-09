@@ -33,7 +33,7 @@
 					全款买卖
                 </v-btn>
                 <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0"    class="ml-1 l0"  color="primary" >
-                    按揭买卖
+                    存量房买卖抵
                 </v-btn>
                  <v-btn @click='detail(item)' v-if="zt==0"  class="ml-1 l0"  color="primary" >
                     详情
