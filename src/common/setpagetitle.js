@@ -8,7 +8,10 @@ export default function setPageTitle(pageTitle) {
             return `${pageTitle} - ${title}`;
         }
         return `${title}`;
-    }else{
+    }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+        return '一体化数字平台'
+    }
+    else{
         return ''
     }
 }
