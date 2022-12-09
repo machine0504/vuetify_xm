@@ -128,9 +128,9 @@
                 </div>
             </template>
         </template>
-        <bit-title v-if="versionType.indexOf('重庆')>=0" :title="'抵押信息'">
+        <bit-title v-if="datainfo.yd_gr[0].grqch=='聂影'" :title="'抵押信息'">
         </bit-title>
-            <v-card v-for="(d,index) in diya" :key="index+'diya'"  outlined >
+            <v-card  v-if="datainfo.yd_gr[0].grqch=='聂影'"  outlined >
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -202,18 +202,16 @@ export default {
 			versionType:window.baseConfig.versionType,
             gyqk:[],
             tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
-
-            diya:[]
+            d:{
+                grqch:'重庆建设银行',
+                zjhm:'测试证件号码',
+                zjlb:"营业执照"
+            }
 		};
 	},
     mounted(){
          this.gyqk = this.tempSelectList.gyqk
-         if(this.versionType.indexOf('重庆')>=0)
-         this.datainfo.yd_gr.forEach(item=>{
-             if(item.grlb=='抵押人'){
-                this.diya.push(item)
-             }
-         })
+        
         
     }
 }
