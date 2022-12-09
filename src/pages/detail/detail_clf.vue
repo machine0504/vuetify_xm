@@ -2315,9 +2315,12 @@ export default {
 			    this.versionType.indexOf('北海')>=0&&
 				this.modulesData.zjjg&&
 				this.modulesData.zjjg.jgzhmc){
-                this.btnType.btns = this.btnType.btns.filter(item=>{
-					return item.str=='提交管理部门'
-				})
+					try{
+						this.btnType.btns = this.btnType.btns.filter(item=>{
+							return item.str=='提交管理部门'
+						})
+					}catch(e){}
+              
 			}
 
 			if((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0&&!this.sfzx){

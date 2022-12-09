@@ -257,7 +257,7 @@
                         pagesearch.nonWq = 'true'
                     }else if(this.zt==1){
                         url='/bms/search/pageQueryCQNonZjjgList'
-                        pagesearch.non =false
+                        pagesearch.nonZjjg =false
                     }
 					this.$http.post(url,{...pagesearch}).then(res=>{
 						this.$loading.hide()
@@ -282,7 +282,7 @@
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
-                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo,non:'false'}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQNonZjjgList',{... this.pageInfo,nonZjjg:'false'}).then(res=>{
                         this.listData = res.rows
                     })
                 }
