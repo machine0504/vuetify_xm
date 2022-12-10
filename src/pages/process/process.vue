@@ -337,7 +337,7 @@
                           <v-stepper-step step="">
                             <span class="bz">
                               {{ index + 1 }}.{{ lc.hdmc }}
-                              <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a>
+                              <!-- <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a> -->
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
                           </v-stepper-step>
