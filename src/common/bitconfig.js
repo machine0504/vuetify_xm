@@ -159,12 +159,19 @@ const showWX = ()=>{
 	}
 }
 //资金监管
-const showZJJG = (hddy)=>{
+const showZJJG = (hddy,modulesData)=>{
 	let versionType = window.baseConfig.versionType;
 	if(versionType.indexOf('延安')!=-1||versionType.indexOf('铜陵')!=-1){
 		return false;
 	}else{
 		if(containVersionTypeFn(ZJJG_LIST,ZJJG_LIST_NO)){
+			if(hddy.sjywmc=='存量房买卖合同注销'){
+                if(modulesData.zjjg&&modulesData.zjjg.jgzhmc){
+					return true
+				}else{
+					return false
+				}
+			}
 			if(hddy.sjywmc.indexOf('存量房')!=-1&&hddy.hdczqllb!='抵押权'){
 				return true;
 			}else{
