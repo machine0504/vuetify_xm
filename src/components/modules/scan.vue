@@ -76,6 +76,12 @@ export default {
         return {};
       },
     },
+    cancel: {
+      type: String,
+      default: () => {
+        return '';
+      },
+    },
   },
   created() {},
   mounted: function () {
@@ -104,7 +110,7 @@ export default {
         this.ywbh
       }&grInfo=${JSON.stringify(gr)}&signType=${
         this.signType
-      }&grType=${JSON.stringify(this.grType)}`;
+      }&grType=${JSON.stringify(this.grType)}&cancel=${this.cancel}`;
       if (this.$refs.qrCodeDiv) {
         this.$refs.qrCodeDiv.innerHTML = "";
       }

@@ -29,8 +29,8 @@
                             </template>
                         </bit-title>
                         <v-card-text class="pa-1 pb-3 pt-1"  >
-                            <div  v-for='(gr,index) in ywdata.tradeInfo.partAs' :key="index+'jiafang'">
-                                <div class="tool-btn-div" v-if=" ywdata.tradeInfo.partAs.length>1">
+                            <div  v-for='(gr,index) in ywdata.tradeInfo.partBs' :key="index+'jiafang'">
+                                <div class="tool-btn-div" v-if=" ywdata.tradeInfo.partBs.length>1">
                                         <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                                 </div>
                                 <v-row class="pa-0 ma-0"  >
@@ -59,7 +59,7 @@
                     <v-card outlined >
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <div >
-                                <v-row v-for='(gr,index) in ywdata.tradeInfo.partBs' :key="index+'yifang'" class="pa-0 ma-0"  >
+                                <v-row v-for='(gr,index) in ywdata.tradeInfo.partAs' :key="index+'yifang'" class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' disabled auto-grow label="姓名" ></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm' disabled auto-grow label="身份证号码" ></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' disabled auto-grow label="电话号码"></bit-input></v-col>
@@ -267,7 +267,7 @@ export default {
                             zjhm:"",
                             zjlb:"居民身份证",
                         },
-                        partAs:[
+                        partBs:[
                             {
                                 grqch:"",
                                 js: "甲方",
@@ -276,7 +276,7 @@ export default {
                                 zjlb:"居民身份证",
                             }
                         ],
-                        partBs:[],
+                        partAs:[],
                         partaAgents:null,
                         partbAgents:null,
                         other:{}
@@ -304,7 +304,7 @@ export default {
                         obj.grqch = item.grqch
                         obj.zjhm = item.zjhm
                         obj.lxdh = item.lxdh
-                        this.ywdata.tradeInfo.partBs.push(obj)
+                        this.ywdata.tradeInfo.partAs.push(obj)
                     }
                 })
                 this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res=>{
@@ -335,10 +335,10 @@ export default {
                 zjhm:"",
                 zjlb:"居民身份证",
             }
-            this.ywdata.tradeInfo.partAs.push(obj)
+            this.ywdata.tradeInfo.partBs.push(obj)
         },
         delGrFn(gr,index){
-            this.ywdata.tradeInfo.partAs.splice(index,1);
+            this.ywdata.tradeInfo.partBs.splice(index,1);
         },
         btnTypeFn(){
           

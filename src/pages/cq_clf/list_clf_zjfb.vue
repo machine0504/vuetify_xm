@@ -284,7 +284,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 //判断房源委托是否注销
                 let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
                 if(sfzx&&!sfzx.isPass){
-                    this.$message.error(`该业务已被注销,房源委托注销业务编号:${sfzx.mesg}`)
+                    this.$message.error(`${sfzx.mesg}`)
                     return false
                 }
                 //判断同一个人是否发起过多个房源发布业务
@@ -415,7 +415,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 //判断房源委托是否注销
                 let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
                 if(sfzx&&!sfzx.isPass){
-                    this.$message.error(`存在已经发起的房源发布注销业务:${sfzx.mesg}`)
+                    this.$message.error(`${sfzx.mesg}`)
                     return false
                 }
                 this.$loading.show()
