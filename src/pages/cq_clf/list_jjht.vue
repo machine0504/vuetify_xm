@@ -140,8 +140,8 @@
                     {
                         text: '确认取消',
                         onPress: async () => {
-                            await this.$loading.show();
-                            await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+                            this.$loading.show();
+                            this.$htttp.get('/v2/business/delete/ywbhs?ywbhs='+item.ywbh).then(async res => {
                                 this.$loading.show()
                                 this.listInfo()
                             });
