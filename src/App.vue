@@ -45,14 +45,14 @@
                 </div>
                 <div class="lyg_app_rank_name">扫码</div>
               </div>
-              <div class="lyg_app_rank">
+              <!-- <div class="lyg_app_rank">
                 <div>
                   <v-btn icon style="margin: 0 1px;" @click="openqy">
                     <v-icon style="color: #fff;">mdi-face-agent</v-icon>
                   </v-btn>
                 </div>
                 <div class="lyg_app_rank_name">客服</div>
-              </div>
+              </div> -->
               <div class="lyg_app_rank">
                 <div>
                   <v-btn icon style="margin: 0 1px;" @click="goUser($event)">
