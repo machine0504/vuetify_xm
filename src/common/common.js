@@ -231,11 +231,11 @@ const cordovaFaceSign = (grInfo,name,ywbh) =>{
 					reject('签字失败!')
 				});
 			} else {
-				reject('活体核验失败-1!')
+				reject('活体检测失败!')
 			}
 		  }).catch((err1) => {
-			Vue.$message.error(err1)
-			reject('活体核验失败-2!')
+			// Vue.prototype.$message.error(err1)
+			reject('活体核验失败!')
 		  });
 	})
 }
@@ -3681,7 +3681,7 @@ const jyFaceList=(ywbh,modulesData)=>{
 				if(faceList.length>0){
 					faceList.map(v=>{
 						if(v.rzbd==0){
-							Vue.prototype.$confirm(`请${v.grqch}签字确认`,[{
+							Vue.prototype.$confirm(`${v.grqch}未通过人脸识别,请完成人脸识别后在提交管理部门!`,[{
 								text:'知道了'
 							}])
 							return false
@@ -3691,7 +3691,8 @@ const jyFaceList=(ywbh,modulesData)=>{
 					resolve()
 				}
 			}else{
-				Vue.prototype.$confirm('请转出方/转入方签字确认',[{
+				//所有人都未进行人脸识别
+				Vue.prototype.$confirm('请抵押业务相关人员进行人脸识别以后,在提交管理部门!',[{
 					text:'知道了'
 				}])
 				return false
