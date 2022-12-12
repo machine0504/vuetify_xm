@@ -21,7 +21,7 @@
                     <v-card outlined >
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <div >
-                                <v-row v-for='(gr,index) in ywdata.tradeInfo.partAs' :key="index+'jiafang'" class="pa-0 ma-0"  >
+                                <v-row v-for='(gr,index) in ywdata.tradeInfo.partBs' :key="index+'jiafang'" class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' disabled auto-grow label="姓名" ></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm' disabled auto-grow label="身份证号码" ></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' disabled auto-grow label="电话号码"></bit-input></v-col>
@@ -35,7 +35,7 @@
                     <v-card outlined >
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <div >
-                                <v-row v-for='(gr,index) in ywdata.tradeInfo.partBs' :key="index+'yifang'" class="pa-0 ma-0"  >
+                                <v-row v-for='(gr,index) in ywdata.tradeInfo.partAs' :key="index+'yifang'" class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' disabled auto-grow label="姓名" ></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm' disabled auto-grow label="身份证号码" ></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' disabled auto-grow label="电话号码"></bit-input></v-col>
