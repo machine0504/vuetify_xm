@@ -281,6 +281,7 @@
 					return false
 				}
 				let savedata =  JSON.parse(oldData).data
+				let json = JSON.parse(oldData).data
 				//添加一个新的校验
 				 let delegation = {ywbh:'',djdydm:houseInfo.yd_f.zhlist[0].hlist[0].hdjdydm, dwqch:savedata.zjr[0].dwxx.dwqch,type:'委托'}
                 //添加校验
@@ -307,6 +308,9 @@
 				})
 				savedata.jd_ql.syq.forEach(item=>{
 					item.djywzmzshm = houseInfo.yd_ql.syq[0].djywzmzshm
+					item.qljsrq = json.jd_ql.syq[0].qljsrq
+				    item.qlqsrq = json.jd_ql.syq[0].qlqsrq
+					item.cjjg =  json.jd_ql.syq[0].cjjg
 				})
 				
 				

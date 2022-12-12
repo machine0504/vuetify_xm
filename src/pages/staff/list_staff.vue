@@ -307,7 +307,11 @@ export default {
 					//行政区划
 					if(this.ywdy.hddy.llywmc.indexOf('存量房') != -1&&(this.versionType.indexOf('延安')!=-1||this.versionType.indexOf('宝鸡')!=-1)){
 						if(this.grInfo.dwinfo.dwlb=='银行'){
-							this.xzqhdmArr = this.$bit.returnQXArrFn('610600');
+							if(this.versionType.indexOf('延安')!=-1){
+								this.xzqhdmArr = this.$bit.returnQXArrFn('610600');
+							}else if(this.versionType.indexOf('宝鸡')!=-1){
+								this.xzqhdmArr = this.$bit.returnQXArrFn('610300');
+							}
 						}else if(this.grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || this.grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || this.grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 || this.grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1){
 							this.searchData.xzqhdm = this.grInfo.dwinfo.xzqhxh;
 						}
