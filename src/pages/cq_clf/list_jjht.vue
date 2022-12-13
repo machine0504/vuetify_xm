@@ -92,6 +92,7 @@
             showLIstMore:false,
             listLoadt:false,
             listLoad:false,
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             }
 		},
 		async created() {
@@ -141,7 +142,7 @@
                         text: '确认取消',
                         onPress: async () => {
                             this.$loading.show();
-                            this.$htttp.get('/v2/business/delete/ywbhs?ywbhs='+item.ywbh).then(async res => {
+                            this.$http.get('/v2/business/delete/ywbhs?ywbhs='+item.ywbh).then(async res => {
                                 this.$loading.show()
                                 this.listInfo()
                             });

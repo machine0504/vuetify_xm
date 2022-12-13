@@ -3597,6 +3597,10 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													yijian: str
 												} ).then( res4 => {
 													throttleMark = 0;
+													//连云港调用下载接口
+													if ( window.baseConfig.versionType.indexOf( '连云港' ) <0&&hddy.sjywmc=='存量房买卖抵(买卖)'){
+														Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: ywbh}, {bitload: false} )
+													}
 													resolve( res4 );
 												} ).catch( err => {
 													//这里添加删除电子签章接口
@@ -3609,6 +3613,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													if ( window.baseConfig.versionType.indexOf( '北海' ) <0&&hddy.sjywmc=='存量房买卖合同注销'){
 														Vue.prototype.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:ywbh})
 													}
+													
 													throttleMark = 0;
 													Vue.prototype.$loading.hide( );
 													reject( err );

@@ -946,13 +946,30 @@ export default {
 									this.signType=0
 									this.grType={sfyd,qllb:'所有权',grlb}
 								}else{
-									await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy)
-									await this.$loading.show();
-									await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
-											await this.$loading.hide();
-											await this.$bit.router.back();
-										
+									this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res=>{
+										let sfyd = ''
+										let qllb = '所有权'
+										let grlb= ''
+										this.modulesData.jd_gr.forEach(item=>{
+											if(item.zjhm==this.grInfo.zjhm){
+												sfyd = '将登'
+												grlb = '受让方'
+											}
+										})
+										this.modulesData.yd_gr.forEach(item=>{
+											if(item.zjhm==this.grInfo.zjhm){
+												sfyd = '已登'
+												grlb = '出让方'
+											}
+										})
+										await this.$loading.show();
+										await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
+												await this.$loading.hide();
+												this.$bit.router.replace('/list_history')
+											
+										})
 									})
+									
 								}
 								
 							}
