@@ -92,6 +92,7 @@
             showLIstMore:false,
             listLoadt:false,
             listLoad:false,
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             }
 		},
 		async created() {
