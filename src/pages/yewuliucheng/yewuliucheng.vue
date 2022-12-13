@@ -11,6 +11,9 @@
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
               搜索
             </v-btn>
+            <v-btn @click='()=>{dialog2 = true}' class="mb-1 ml-2 mt-1" color="primary" v-if="(ywxh==18656||ywxh==18658)&&versionType.indexOf('北海')!=-1">
+              导出
+            </v-btn>
           </div>
         </div>
       </div>
@@ -240,6 +243,49 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <!-- 2022-12-12 北海审批单报表导出 -->
+    <v-dialog v-model="dialog2" max-width="90%">
+      <v-card v-if="dialog2">
+        <v-card-title class="headline">
+          导出审批单
+          <v-btn icon color="red" absolute :right="true" @click="()=>{  obj_daochu={
+            yh: '',
+            time: '',
+            fwzl: '',
+            zmf: '',
+            msf: '',
+            ywbh: ''
+          },dialog2 = !dialog2}">
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+        </v-card-title>
+        <v-card-text>
+          <v-form ref="form" v-model="valid">
+            <bit-select noDefault label="监管银行" v-model="obj_daochu.yh" :items="yhList" item-text="dickey" item-value="dickey" clearable></bit-select>
+            <el-date-picker v-model="obj_daochu.time" value-format="yyyy-MM-dd HH:mm:ss" type="datetimerange" style="margin-top:10px;" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间">
+            </el-date-picker>
+            <bit-input label="坐落" v-model="obj_daochu.fwzl"></bit-input>
+            <bit-input label="出卖方" v-model="obj_daochu.zmf"></bit-input>
+            <bit-input label="买受方" v-model="obj_daochu.msf"></bit-input>
+            <bit-input label="托管协议编号" v-model="obj_daochu.ywbh"></bit-input>
+          </v-form>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red lighten-4" @click="()=>{obj_daochu={
+            yh: '',
+            time: '',
+            fwzl: '',
+            zmf: '',
+            msf: '',
+            ywbh: ''
+          },dialog2 = false}" rounded>取消</v-btn>
+          <v-btn color="blue lighten-4" rounded @click="output">
+            导出
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <!-- 特殊提交方式 -->
     <submit :dialog='showsubmitbox' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbox=false'></submit>
     <submitjd :dialog='showsubmitJD' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitJD=false'></submitjd>
@@ -315,9 +361,9 @@ export default {
   activated() {
     if (this.zt == 0) {
       this.searchFn()
-    }else{
+    } else {
       let el = document.getElementById('scrollbox')
-      el.scrollTo(0,this.scrollTop)
+      el.scrollTo(0, this.scrollTop)
     }
   },
   data: () => ({
@@ -449,7 +495,20 @@ export default {
     selected: [],
     ywbhlist: [],
 
-    scrollTop:0,
+    scrollTop: 0,
+    link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
+    yhList: [
+      { dickey: '建设银行' }, { dickey: '大丰农商行' }, { dickey: '江苏银行' }, { dickey: '中国银行' }, { dickey: '交通银行' }, { dickey: '光大银行' }, { dickey: '上海银行' }, { dickey: '苏州银行' }, { dickey: '长江银行' }, { dickey: '射阳农商行' }, { dickey: '盐城农商行' }, { dickey: '浦发银行' }, { dickey: '滨海农商行' }, { dickey: '民生银行' }
+    ],
+    obj_daochu: {
+      yh: '',
+      time: '',
+      fwzl: '',
+      zmf: '',
+      msf: '',
+      ywbh: ''
+    },
+    dialog2: false
   }),
   created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -491,12 +550,12 @@ export default {
       this.$loading.show();
       let cxywbh = ''
       cxywbh = item.ywbh
-      if(item.sjywmc.indexOf('存量房资金监管注销')>=0){
+      if (item.sjywmc.indexOf('存量房资金监管注销') >= 0) {
         let zjjg = await this.$api.queryDetailData({ ywbh: cxywbh })
-        cxywbh =  zjjg.ssywbh
+        cxywbh = zjjg.ssywbh
       }
-      this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh:cxywbh }).then(async res => {
-         this.$loading.hide();
+      this.$http.post('/pay/queryJyzjls', { bitload: false, ywbh: cxywbh }).then(async res => {
+        this.$loading.hide();
         if (res && res.ls && res.ls.length > 0) {
           this.jyzjlsarr = res.ls;
           this.liushuidio = true;
@@ -574,7 +633,7 @@ export default {
           } else {
             this.yewuItems = [...this.yewuItems, ...res.rows]
           }
-          if(res.rows.length<1){
+          if (res.rows.length < 1) {
             this.showLIstMore = true
           }
         })
@@ -683,9 +742,9 @@ export default {
           }
         } else if (this.versionType.indexOf('北海') != -1) {
           this.$http.post("/saveYsxkzh", { ywbh: item.ywbh, qlqsrq: this.fzrq }).then(async res => {
-			  //预售业务提交到初审时候，数据库无法查到刚填入的值，这里主动写入es
-			  await this.$http.post('/bms/search/updateZjjgJyywzmzshm', { ywbh: item.ywbh, jyywzmzshm: this.ysxkzh , qlqsrq: this.fzrq  }, { bitload: false })
-              await this.submitYsxk(item);
+            //预售业务提交到初审时候，数据库无法查到刚填入的值，这里主动写入es
+            await this.$http.post('/bms/search/updateZjjgJyywzmzshm', { ywbh: item.ywbh, jyywzmzshm: this.ysxkzh, qlqsrq: this.fzrq }, { bitload: false })
+            await this.submitYsxk(item);
           }).catch(async error => {
             await this.$loading.hide();
           });
@@ -903,7 +962,7 @@ export default {
 
     //详情
     async goDetailFn(item) {
-      try{ this.scrollTop = document.getElementById('scrollbox').scrollTop}catch(e){}
+      try { this.scrollTop = document.getElementById('scrollbox').scrollTop } catch (e) { }
       await this.$loading.show();
       if (item.llywmc.indexOf('房屋权属查询证明') != -1) {
         this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh })
@@ -1031,6 +1090,49 @@ export default {
         }
       }
     },
+    output() {
+      let a = document.createElement("a")
+      let str = this.link + 52184
+      if (this.obj_daochu.time) {
+        str += `_kssj:${this.obj_daochu.time[0]}`
+      } else {
+        str += `_kssj:1970-01-01 00:00:00`
+      }
+      if (this.obj_daochu.time) {
+        str += `_jssj:${this.obj_daochu.time[1]}`
+      } else {
+        str += `_jssj:${this.$bit.bitDateFormat(new Date()).slice(0, 10)} 00:00:00`
+      }
+      if (this.obj_daochu.yh) {
+        str += `_jdyh:${this.obj_daochu.yh}`
+      } else {
+        str += `_jdyh:`
+      }
+      if (this.obj_daochu.fwzl) {
+        str += `_fwzl:${this.obj_daochu.fwzl}`
+      } else {
+        str += `_fwzl:`
+      }
+      if (this.obj_daochu.msf) {
+        str += `_msf:${this.obj_daochu.msf}`
+      } else {
+        str += `_msf:`
+      }
+      if (this.obj_daochu.zmf) {
+        str += `_zmf:${this.obj_daochu.zmf}`
+      } else {
+        str += `_zmf:`
+      }
+      if (this.obj_daochu.ywbh) {
+        str += `_ywbh:${this.obj_daochu.ywbh}`
+      } else {
+        str += `_ywbh:`
+      }
+      a.setAttribute("href", str)
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    }
   }
 }
 </script>

@@ -298,14 +298,18 @@ export default {
     },
     //取消
     async cancelFn(item) {
-      //北海存量房买卖删除业务添加校验  如果有买方同意则不允许删除业务 需要走存量房买卖业务注销 2022/11/02
-      // if((item.sjywmc=='存量房买卖抵(买卖)'||item.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0){
-      //   let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
-      //   if(sfty&&!sfty.isPass){
-      //     this.$message.error(`买方已签字确认,无法直接删除买卖业务,请办理买卖注销业务!`)
-      //     return false
-      //   }
-      // }
+      //北海存量房买卖删除业务添加校验  如果有买方同意则不允许删除业务 需要买卖双方签字确认才能删除  有子账号则要注销业务才能删除
+      if((item.sjywmc=='存量房买卖抵(买卖)'||item.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0){
+        let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
+        if(sfty&&!sfty.isPass){
+          if(sfty.sfczzzh){
+            this.$message.error(sfty.mesg)
+            return false
+          }
+          this.cancelYwFn(item,sfty)
+          return false
+        }
+      }
       await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
         { text: '暂不取消' },
         {
@@ -320,6 +324,29 @@ export default {
           }
         }
       ]);
+    },
+    cancelYwFn(item,sfty){
+      let shareConfig1={
+				config1: '业务类被:',
+				config2: '买卖业务申请删除',
+				config11: '业务编号:',
+				config22: item.ywbh,
+				config3: `请共有人使用APP应用扫描此二维码`
+			}
+      this.$confirm(`买方已签字确认,无法直接删除买卖业务,是否需要分享二维码给买卖双方确认删除业务?`,[
+        {
+          text: '取消',
+          onPress: async () => {
+            
+          }
+        },
+        {
+          text: '确定',
+          onPress: async () => {
+            this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&cancel=cancel`)
+          }
+        }
+      ])
     },
     //撤回
     async revokeFn(item) {

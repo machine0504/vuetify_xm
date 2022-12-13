@@ -259,7 +259,7 @@
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
+		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData" :cancel="cancel"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
 		<!-- 意见内容 -->
@@ -337,7 +337,8 @@ export default {
 			grType:null,
 			signType:null,
 			//自愿放弃资金托管确认书
-			giveupzjtg:false
+			giveupzjtg:false,
+			cancel:""
 		};
 	},
 	async created() {
@@ -915,6 +916,49 @@ export default {
 						return item.str!='不同意'
 					})
 				}catch(e){}
+			}
+			if(this.versionType.indexOf('北海')>=0&&(this.$route.query.cancel&&this.$route.query.cancel==='cancel')){
+				let sfyd = ''
+				let qllb = '所有权'
+				let grlb= ''
+				this.modulesData.jd_gr.forEach(item=>{
+					if(item.zjhm==this.grInfo.zjhm){
+						sfyd = '将登'
+						grlb = '受让方'
+					}
+				})
+				this.modulesData.yd_gr.forEach(item=>{
+					if(item.zjhm==this.grInfo.zjhm){
+						sfyd = '已登'
+						grlb = '出让方'
+					}
+				})
+                this.btnType = {
+					tip:'确认同意删除将重置申请人确认状态!',
+					btns:[
+						{
+							str: `同意删除`,
+							color: '#FF9652',
+							fn: async () => {
+								if(this.$bit.deviceType=='PC'){
+									this.cancel= 'cancel'
+                                    this.qianZiScan=true
+									this.signType=0
+									this.grType={sfyd,qllb:'所有权',grlb}
+								}else{
+									await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy)
+									await this.$loading.show();
+									await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
+											await this.$loading.hide();
+											await this.$bit.router.back();
+										
+									})
+								}
+								
+							}
+						},
+					]
+				}
 			}
 			
 			this.isLoad = false;
