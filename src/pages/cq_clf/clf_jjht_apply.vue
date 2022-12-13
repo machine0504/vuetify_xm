@@ -270,7 +270,7 @@ export default {
                         partBs:[
                             {
                                 grqch:"",
-                                js: "甲方",
+                                js: "乙方",
                                 lxdh:"",
                                 zjhm:"",
                                 zjlb:"居民身份证",
@@ -296,7 +296,7 @@ export default {
                     if(item.qllb=='所有权'){
                         let obj = {
                             grqch:"",
-                            js: "乙方",
+                            js: "甲方",
                             lxdh:"",
                             zjhm:"",
                             zjlb:"居民身份证",
@@ -350,7 +350,7 @@ export default {
 							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
-                                    if(this.ywdata.tradeInfo.other.ZJFWNR.indexOf('其他')>=0){
+                                    if(this.ywdata.tradeInfo.other.ZJFWNR.indexOf('10')>=0){
                                         this.ywdata.tradeInfo.other.YJXGGDOTHER=false
                                     }else{
                                         this.ywdata.tradeInfo.other.YJXGGDOTHER=true
