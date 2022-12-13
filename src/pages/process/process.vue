@@ -216,6 +216,7 @@
               <v-row class="pa-0 ma-0">
                 <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
                 <v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length > 0">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="10" lg="10" style="font-weight:bold;margin-bottom:10px;" v-if="versionType.indexOf('盐城') != -1">总用时：{{zongYongShi}}</v-col>
                   <v-stepper vertical class="bit-stepper">
                     <template v-for="(lc, index) in processData">
                       <div v-if="+lc.sfyx == 1" :key="index">
