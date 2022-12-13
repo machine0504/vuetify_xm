@@ -347,7 +347,7 @@ export default {
         zl: "",
         ye: '',
         sfyx: "0",
-        yeApi: 'yth-heating-qfxx',
+        yeApi: 'yth-gn-qfxx',
         showYe: false,
         companyList: [],
         companyIndex: '',
@@ -506,7 +506,7 @@ export default {
               ldgh.yeApi = 'yth-trq-qfxx'
             }
             if (ldgh.type == 'heating') {
-              ldgh.yeApi = 'yth-heating-qfxx'
+              ldgh.yeApi = 'yth-gn-qfxx'
             }
             if (ldgh.type == 'tv') {
               ldgh.yeApi = 'yth-yxds-qfxx'
@@ -609,7 +609,7 @@ export default {
           ldgh.yeApi = 'yth-trq-qfxx'
         }
         if (ldgh.type == 'heating') {
-          ldgh.yeApi = 'yth-heating-qfxx'
+          ldgh.yeApi = 'yth-gn-qfxx'
         }
         if (ldgh.type == 'tv') {
           ldgh.yeApi = 'yth-yxds-qfxx'
