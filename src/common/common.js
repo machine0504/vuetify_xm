@@ -239,6 +239,21 @@ const cordovaFaceSign = (grInfo,name,ywbh) =>{
 		  });
 	})
 }
+//北海正式 签字前添加提示
+const bhqzts = () =>{
+	return new Promise((resolve,rejct)=>{
+		if(window.baseConfig.versionType.indexOf('北海')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
+			Vue.prototype.$confirm('请签正楷字,该电子签名将一并用于存量房买卖合同、监管协议(若已选择资金监管),并同意向交易管理部门提交备案申请!',[{
+				text:'知道了',
+				onPress:()=>{
+					resolve(true)
+				}
+			}])
+		}else{
+			resolve(false)
+		}
+	})
+}
 //随机uuid
 const uuid = ( ) => {
 	function ran( ) {
@@ -2318,33 +2333,35 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						opts = options;
 					}
 					bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-						Vue.prototype.$signature( {
-							ywbh: ywbh,
-							hddy: hddy
-						} ).then( async base64 => {
-							await Vue.prototype.$loading.show( );
-							let arr = [ {
-								zjmc: '电子签名',
-								czzt: grInfo.grqch,
-								czztdm: grInfo.zjhm,
-								suffix: 'png',
-								imgdata: base64.split( ',' )[ 1 ]
-							} ]
-							if ( res1.cameraImage ) {
-								arr.unshift( {
-									zjmc: '现场照',
+						bhqzts().then(zt=>{
+							Vue.prototype.$signature( {
+								ywbh: ywbh,
+								hddy: hddy
+							} ).then( async base64 => {
+								await Vue.prototype.$loading.show( );
+								let arr = [ {
+									zjmc: '电子签名',
 									czzt: grInfo.grqch,
 									czztdm: grInfo.zjhm,
-									imgdata: res1.cameraImage
+									suffix: 'png',
+									imgdata: base64.split( ',' )[ 1 ]
+								} ]
+								if ( res1.cameraImage ) {
+									arr.unshift( {
+										zjmc: '现场照',
+										czzt: grInfo.grqch,
+										czztdm: grInfo.zjhm,
+										imgdata: res1.cameraImage
+									} )
+								}
+								await autoUpLoadFn( arr, ywbh ).then( res2 => {
+									resolve( res2 );
 								} )
-							}
-							await autoUpLoadFn( arr, ywbh ).then( res2 => {
-								resolve( res2 );
-							} )
-						} ).catch( err => {
-							Vue.prototype.$loading.hide( );
-							reject( err );
-						} );
+							} ).catch( err => {
+								Vue.prototype.$loading.hide( );
+								reject( err );
+							} );
+						})
 					} )
 				} else {
 					Vue.prototype.$loading.hide( );
@@ -5336,4 +5353,5 @@ export default {
 	mergeModulesDataFn,
 	qzqzzt,
 	returnQXArrFn,
+	bhqzts
 }

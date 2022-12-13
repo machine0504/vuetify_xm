@@ -482,28 +482,30 @@ export default {
               options: { sycj: "mdm" },
             }).then(async (res1) => {
               if (res1.msg == "活体核验成功") {
-                await this.$signature({ name: name }).then(res2 => {
-                    try{
-                      this.wsserver.send(
-                          { uuid: conn.uuid },
-                          JSON.stringify({
-                            name: name,
-                            value: {
-                              img: res2.split(",")[1],
-                              gr: grInfo,
-                              IDCardInfo: grInfo,
-                              cameraImage: res1.data.image.image_best,
-                            },
-                            uuid: uuid,
-                          })
-                      );
-                    }catch(error){
-                      this.$message.error('格式转换错误');
-                      this.$message.error(error);
-                    }
-                  }).catch(err1 => {
-                    this.$message.error(err1);
-                  });
+                await this.$bit.bhqzts().then(async zt=>{
+                  await this.$signature({ name: name }).then(res2 => {
+                      try{
+                        this.wsserver.send(
+                            { uuid: conn.uuid },
+                            JSON.stringify({
+                              name: name,
+                              value: {
+                                img: res2.split(",")[1],
+                                gr: grInfo,
+                                IDCardInfo: grInfo,
+                                cameraImage: res1.data.image.image_best,
+                              },
+                              uuid: uuid,
+                            })
+                        );
+                      }catch(error){
+                        this.$message.error('格式转换错误');
+                        this.$message.error(error);
+                      }
+                    }).catch(err1 => {
+                      this.$message.error(err1);
+                    });
+                })
               } else {
                 this.wsserver.send(
                   { uuid: conn.uuid },
