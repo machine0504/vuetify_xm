@@ -964,8 +964,17 @@ export default {
 										})
 										await this.$loading.show();
 										await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
-												await this.$loading.hide();
-												this.$bit.router.replace('/list_history')
+												this.$loading.show()
+												let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+this.ywbh)
+												if(sfty&&!sfty.isPass){
+													this.$message.success('同意成功')
+                                                    this.$bit.router.replace('/list_history')
+												}else{
+													await this.$api.ywCancel({ ywbh: this.ywbh, hddyxh: this.hddyxh })
+													this.$message.success('业务已删除完成')
+													this.$bit.router.replace('/index')
+												}
+												
 											
 										})
 									})
