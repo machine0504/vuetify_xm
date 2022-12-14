@@ -37,7 +37,8 @@
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'"  color="red" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
 					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
-					<v-btn v-if="item.zt == 0" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '尾活动'" color="primary" @click="shenpi(item, 'submit')">审核</v-btn>
 					<v-btn color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
 					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
