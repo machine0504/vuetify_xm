@@ -550,6 +550,15 @@ export default {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmDataResItems = res.items;
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						//添加北海删除业务的判断 删除业务时需要所有人同意 当只有操作者为撤件同意时不动原有流程
+						if(this.versionType.indexOf('北海')>=0&&this.confirmData.isFQR=='是'&&this.grInfo.dwinfo.dwlb=='有房家庭'){
+							this.confirmDataResItems.forEach(item=>{
+								if(item.grqch==this.grInfo.grqch&&item.qlrsfty=='撤件同意'){
+									item.qlrsfty = '同意'
+								}
+							})
+							this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						}
 						console.log(this.confirmData)
 						if(this.$bit.canEditJDFn(this.modulesData,this.confirmData)||this.$bit.canEditYDFn(this.modulesData,this.confirmData)||this.$bit.canEditFn(this.modulesData,this.confirmData,this.ywdy)){
 							console.log(123123)
@@ -2038,7 +2047,7 @@ export default {
 				for(let i =0;i<this.confirmDataResItems.length;i++){
 					let _item = this.confirmDataResItems[i];
 					if(_item.qllb===this.ywdy.hddy.hdczqllb){
-						if(_item.qlrsfty==='撤件同意'){
+						if(_item.qlrsfty==='撤件同意'&&this.versionType.indexOf('北海')<0){
 							isRevoke = true;
 							break;
 						}
