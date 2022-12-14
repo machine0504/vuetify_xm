@@ -216,6 +216,7 @@
               <v-row class="pa-0 ma-0">
                 <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
                 <v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length > 0">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="10" lg="10" style="font-weight:bold;margin-bottom:10px;" v-if="versionType.indexOf('盐城') != -1">总用时：{{zongYongShi}}</v-col>
                   <v-stepper vertical class="bit-stepper">
                     <template v-for="(lc, index) in processData">
                       <div v-if="+lc.sfyx == 1" :key="index">
@@ -394,7 +395,7 @@
                           <v-stepper-content step="" class="py-0">
                             <div class="sj">开始时间: {{ rz.cjsj||'' }}</div>
                             <div class="sj">完成时间: {{ rz.wcsj||'' }}</div>
-                            <div class="sj" v-if="isBeihai">操作者: {{index==0? cjr:grInfo.dwinfo.dwlb.indexOf('住建')==-1||(rz.hdmc=='受理'||rz.hdmc=='办结')? rz.wcrdwmc?rz.wcrdwmc:'北海市房地产交易中心':rz.wcrmc }}</div>
+                            <div class="sj" v-if="isBeihai">操作者: {{!rz.wcsj&&(rz.hdmc=='受理'||rz.hdmc=='办结')? '':index==0? cjr:grInfo.dwinfo.dwlb.indexOf('住建')==-1||(rz.hdmc=='受理'||rz.hdmc=='办结')? rz.wcrdwmc?rz.wcrdwmc:'北海市房地产交易中心':rz.wcrmc}}</div>
                             <div class="sj" v-if="!isBeihai">完成人：{{ rz.wcrmc }}</div>
                             <div class="sj" v-if="rz.yjnr">
                               <span v-if="rz.yjnr" class="yjnr-span">

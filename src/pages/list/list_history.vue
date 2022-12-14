@@ -262,6 +262,7 @@ export default {
       headers: [],
       listData: [],
       zt: 0,
+      ywdy:{},
     };
   },
   created() { },
@@ -306,7 +307,7 @@ export default {
             this.$message.error(sfty.mesg)
             return false
           }
-          this.cancelYwFn(item,sfty)
+          this.cancelYwFn(item)
           return false
         }
       }
@@ -325,7 +326,7 @@ export default {
         }
       ]);
     },
-    cancelYwFn(item,sfty){
+    cancelYwFn(item){
       let shareConfig1={
 				config1: '业务类被:',
 				config2: '买卖业务申请删除',
@@ -343,7 +344,20 @@ export default {
         {
           text: '确定',
           onPress: async () => {
-            this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&cancel=cancel`)
+            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+              if(this.$bit.deviceType=='PC'){
+                this.$message.error('请使用手机确认删除业务')
+              }else{
+                this.ywdy = await this.$api.getYwdy({ ywmcxh: item.hddyxh })
+                this.$bit.bitFaceSignUpload(item.ywbh,this.ywdy.hddy).then(async res=>{
+                  await this.$bit.ywConfirm(item.ywbh,{sfty:'撤件同意',sfyd:'已登',qllb:'所有权',grlb:'出让方'})
+                  this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&cancel=cancel`)
+                })
+              }
+            }else{
+              this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&cancel=cancel`)
+            }
+            
           }
         }
       ])
