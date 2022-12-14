@@ -79,6 +79,10 @@
         </v-col>
       </v-row>
     </v-container>
+    <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'" v-if="jszw_show">
+        <div class="bottom_content_text">江苏政务服务网</div>
+        <div class="bottom_content_text">盐城市自然资源规划局</div>
+    </div>
     <div style="width:100%;height:85px"></div>
     <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
 					<v-card>
@@ -144,7 +148,9 @@ export default {
       menusNoGroup:[],
 
       //审核端红点数字
-      count:[]
+      count:[],
+      jszw_show:false,
+      offsetclass:false
     }
   },
   async created() {
@@ -161,6 +167,11 @@ export default {
       this.cols = 6
     } else {
       this.cols = 6
+    }
+    //苏服办
+		let ua = navigator.userAgent
+		if(ua.indexOf('hanweb')!=-1){
+      this.jszw_show=true
     }
     if(this.versionType.indexOf('重庆')!=-1){
       if(this.$bit.deviceType == 'Mobile'){
@@ -410,5 +421,27 @@ export default {
   text-align: center;
   font-size: 12px;
   line-height: 20px;
+}
+.bottom_content{
+  // position: absolute;
+  // bottom: 0px;
+  width:100%;
+  height:50px;
+  background-color: rgb(245, 245, 245);
+  padding: 8px;
+}
+.bottom_content_fixed{
+  position: fixed;
+  bottom: 70px;
+  width:100%;
+  height:50px;
+  background-color: rgb(245, 245, 245);
+  padding: 8px;
+}
+.bottom_content_text{
+  text-align: center;
+  color: #ccc;
+  font-size: 12px;
+  font-family: PingFang SC-Semibold, PingFang SC;
 }
 </style>

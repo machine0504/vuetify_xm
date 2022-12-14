@@ -2422,7 +2422,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								}
 							} )
 						}
-					}else if(window.baseConfig.versionType.indexOf( 'xxx' ) != -1){//暂时取消没有地方用 用xxx代替
+					}else if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){//暂时取消没有地方用 用xxx代替
 						if(v.wjmc.indexOf('视频询问')!=-1){
 							bjspxwupload=true
 							spxwwjxh = v.wjxh;
