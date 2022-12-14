@@ -225,7 +225,12 @@
                           <v-stepper-step complete step="">
                             <span class="bz">
                               {{ index + 1 }}.{{ lc.hdmc }}
-                              <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a>
+                              <template v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">
+                                <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
+                                <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
+                                  <span>复制</span>
+                                </v-btn>
+                              </template>
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
                             <v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
@@ -278,7 +283,12 @@
                           <v-stepper-step complete complete-icon="" step="">
                             <span class="bz">
                               {{ index + 1 }}.{{ lc.hdmc }}
-                              <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a>
+                              <template v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">
+                                <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
+                                <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
+                                  <span>复制</span>
+                                </v-btn>
+                              </template>
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                               <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
                             </span>
@@ -1511,6 +1521,7 @@ export default {
       document.execCommand('copy')
       // 删除input元素
       document.body.removeChild(el)
+      this.$message.success('已复制缴款码到剪贴板！')
     },
   }
 };
