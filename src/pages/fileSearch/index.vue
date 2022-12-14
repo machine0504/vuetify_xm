@@ -173,7 +173,8 @@ export default {
       });
     },
     getXzqhM(xzqh) {
-      this.range = xzqh.xzqhxh;
+      console.log(xzqh)
+      this.range = xzqh.lxqx;
       this.$forceUpdate();
     },
     async getCurrentDate() {
