@@ -304,7 +304,7 @@ export default {
         let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
         if(sfty&&!sfty.isPass){
           if(sfty.sfczzzh){
-            this.$message.error(sfty.mesg)
+            this.$message.error('该业务已生成监管子账号,需前往存量房注销模块注销业务!')
             return false
           }
           this.cancelYwFn(item)
@@ -335,7 +335,7 @@ export default {
 				config3: `请买卖双方使用APP应用扫描此二维码`,
         config4:`坐落:${item.zl}`
 			}
-      this.$confirm(`买方已签字确认,无法直接删除买卖业务,是否需要分享二维码给买卖双方确认删除业务?`,[
+      this.$confirm(`买卖双方已签字确认,无法直接删除买卖业务,是否需要分享二维码给买卖双方确认删除业务?`,[
         {
           text: '取消',
           onPress: async () => {
