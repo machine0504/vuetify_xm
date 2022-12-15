@@ -1094,16 +1094,16 @@ const retrunGRLBFn = ( hddy ) => {
 
 //调用原生方法
 const pluginsInit = ( ) => {
-	if ( window.cordova ) {
-		//连云港-江苏政务办-标识
-		let ua = navigator.userAgent
-		if(ua.indexOf('hanweb')!=-1){
-			pluginsFn( window.baseConfig.versionType )
-		}else{
+	//江苏政务办-标识
+	let ua = navigator.userAgent
+	if(ua.indexOf('hanweb')!=-1){
+		pluginsFn( window.baseConfig.versionType )
+	}else{
+		if ( window.cordova ) {
 			pluginsFn( '体验区' )
+		} else if ( !window.cordova ) {
+			pluginsFn( window.baseConfig.versionType );
 		}
-	} else if ( !window.cordova ) {
-		pluginsFn( window.baseConfig.versionType );
 	}
 };
 pluginsInit( );

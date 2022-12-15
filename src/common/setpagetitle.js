@@ -1,4 +1,4 @@
-const title = "不动产登记交易";//可以在这里直接定义，也可以在一个地方统一设置再在这里引入
+const title = window.baseConfig.versionType.indexOf('盐城')!=-1?"不动产登记交易纳税":"不动产登记交易";//可以在这里直接定义，也可以在一个地方统一设置再在这里引入
 
 export default function setPageTitle(pageTitle) {
     //苏服办
@@ -9,7 +9,7 @@ export default function setPageTitle(pageTitle) {
         }
         return `${title}`;
     }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){
-        return '一体化数字平台'
+        return '不动产登记交易纳税'
     }
     else{
         return ''

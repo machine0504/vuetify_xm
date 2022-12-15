@@ -303,9 +303,14 @@ export default {
       this.height = 150
     }
     //苏服办
+    //苏服办
 		let ua = navigator.userAgent
 		if(ua.indexOf('hanweb')!=-1){
       this.jszw_show=true
+      if(!sessionStorage.getItem('jszw_refresh')){
+        window.location.reload()
+        sessionStorage.setItem('jszw_refresh','first_refresh')
+      }
     }
     //判断是否登录没有登录跳往登录页
     if (

@@ -172,6 +172,10 @@ export default {
 		let ua = navigator.userAgent
 		if(ua.indexOf('hanweb')!=-1){
       this.jszw_show=true
+      if(!sessionStorage.getItem('jszw_refresh')){
+        window.location.reload()
+        sessionStorage.setItem('jszw_refresh','first_refresh')
+      }
     }
     if(this.versionType.indexOf('重庆')!=-1){
       if(this.$bit.deviceType == 'Mobile'){

@@ -86,7 +86,7 @@ export default {
           this.cordova = window.cordova
       //配置菜单
       if(this.grInfo.dqdwlb.indexOf('有房家庭') !== -1||this.grInfo.dqdwlb.indexOf('有房单位') !== -1){
-        if (this.cordova ||this.$bit.deviceType == 'PC') {
+        if (this.cordova ||this.$bit.deviceType == 'PC'||window.baseConfig.lb.indexOf('测试')!=-1) {
           this.items = [
             { text: '返回首页', icon: 'mdi-home', to: '/index' },
             { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
@@ -105,7 +105,7 @@ export default {
           ]
         }
       }else{
-        if (this.cordova ||this.$bit.deviceType == 'PC') {
+        if (this.cordova ||this.$bit.deviceType == 'PC'||window.baseConfig.lb.indexOf('测试')!=-1) {
           this.items = [
             { text: '返回首页', icon: 'mdi-home', to: '/index' },
             { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
