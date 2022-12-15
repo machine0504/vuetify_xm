@@ -1,8 +1,14 @@
 export default function isapp() {
     let cordova = window.cordova;
-    if (cordova) {
-        return true;
+    //苏服办
+    let ua = navigator.userAgent
+    if (ua.indexOf('hanweb') != -1) {
+        return false
     } else {
-        return false;
+        if (cordova) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

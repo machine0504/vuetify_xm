@@ -303,7 +303,6 @@ export default {
       this.height = 150
     }
     //苏服办
-    //苏服办
 		let ua = navigator.userAgent
 		if(ua.indexOf('hanweb')!=-1){
       this.jszw_show=true
