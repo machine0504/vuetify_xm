@@ -357,6 +357,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
+		try{this.closeFn()}catch(e){console.log(e)}
 		this.hiddenLoadFn(false);
 		next();
 	},
@@ -2448,6 +2449,17 @@ export default {
 
 		dzqmqz(){
 		    this.init()
+		},
+
+		closeFn(e, res) {
+			// 创建自定义事件
+			var event = document.createEvent("HTMLEvents");
+			// 初始化testEvent事件
+			event.initEvent("signatureBack", false, true);
+			event.data = { imgdata: res };
+			document.querySelector(".bit-signature").remove();
+			// 触发自定义事件
+			window.dispatchEvent(event);
 		},
 	}
 };
