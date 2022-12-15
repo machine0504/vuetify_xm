@@ -750,6 +750,14 @@ export default {
                     this.xxqms()
                     return false
                 }
+                if(this.data.hd.sjywmc.indexOf('注销')>=0&&this.versionType.indexOf('北海')>=0){
+                    this.btnType = {
+                        btn:[]
+                    }
+                    this.$loading.hide()
+                    this.ifShow = false
+                    return false
+                }
                 //买卖业务是代理人模式 或者人脸认证失败
                 if((this.sfdlr||!this.mmface)&&this.isChongQing){
                     this.zjxxqms()
@@ -780,10 +788,10 @@ export default {
                     return false
                 }
                 //北海注销业务 窗口模式
-                if(this.jdyddlr&&this.versionType.indexOf('北海')>=0){
-                    this.bhckzx()
-                    return false
-                }
+                // if(this.jdyddlr&&this.versionType.indexOf('北海')>=0){
+                //     this.bhckzx()
+                //     return false
+                // }
                 
                 //先判断是否拥有监管资金子账号 没有则显示获取按钮  判断是否为注销业务  注销业务直接开始签名
                 if(this.data.zjjg.jgzzh!=''&&this.data.zjjg.jgzzh!=null&&this.data.zjjg.jgzzh!=undefined){
