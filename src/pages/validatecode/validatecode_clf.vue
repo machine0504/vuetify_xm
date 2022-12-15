@@ -641,21 +641,24 @@ export default {
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请共有人使用APP应用扫描此二维码`
+				config3: `请共有人使用APP应用扫描此二维码`,
+				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let shareConfig2={
 				config1: '坐落:',
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`
+				config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`,
+				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let shareConfig3={
 				config1: '坐落:',
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
+				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`,
+				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			console.log('同意状态:',this.confirmData)
 			
@@ -909,7 +912,7 @@ export default {
 					]);
 				}
 			}
-			if(this.versionType.indexOf('北海')>=0&&this.modulesData.zjjg.jgzzh&&this.modulesData.zjjg.jgzzh!=''&&this.modulesData.zjjg.jgzzh!=undefined&&this.modulesData.zjjg.jgzzh!=null){
+			if(this.versionType.indexOf('北海')>=0){
               
 				try{
 					this.btnType.btns = this.btnType.btns.filter(item=>{
@@ -921,16 +924,19 @@ export default {
 				let sfyd = ''
 				let qllb = '所有权'
 				let grlb= ''
+				let shouwbtn = false
 				this.modulesData.jd_gr.forEach(item=>{
 					if(item.zjhm==this.grInfo.zjhm){
 						sfyd = '将登'
 						grlb = '受让方'
+						shouwbtn = true
 					}
 				})
 				this.modulesData.yd_gr.forEach(item=>{
 					if(item.zjhm==this.grInfo.zjhm){
 						sfyd = '已登'
 						grlb = '出让方'
+						shouwbtn = true
 					}
 				})
                 this.btnType = {
@@ -984,6 +990,9 @@ export default {
 							}
 						},
 					]
+				}
+				if(!shouwbtn){
+					this.btnType.btns = []
 				}
 			}
 			

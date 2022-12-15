@@ -357,6 +357,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
+		try{this.closeFn()}catch(e){console.log(e)}
 		this.hiddenLoadFn(false);
 		next();
 	},
@@ -550,6 +551,15 @@ export default {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
 						this.confirmDataResItems = res.items;
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						//添加北海删除业务的判断 删除业务时需要所有人同意 当只有操作者为撤件同意时不动原有流程
+						if(this.versionType.indexOf('北海')>=0&&this.confirmData.isFQR=='是'&&this.grInfo.dwinfo.dwlb=='有房家庭'){
+							this.confirmDataResItems.forEach(item=>{
+								if(item.grqch==this.grInfo.grqch&&item.qlrsfty=='撤件同意'){
+									item.qlrsfty = '同意'
+								}
+							})
+							this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						}
 						console.log(this.confirmData)
 						if(this.$bit.canEditJDFn(this.modulesData,this.confirmData)||this.$bit.canEditYDFn(this.modulesData,this.confirmData)||this.$bit.canEditFn(this.modulesData,this.confirmData,this.ywdy)){
 							console.log(123123)
@@ -673,21 +683,23 @@ export default {
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请共有人使用APP应用扫描此二维码`
+				config3: `请共有人使用APP应用扫描此二维码`,
+				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let shareConfig2={
 				config1: '坐落:',
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`
+				config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`,
+				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let shareConfig3={
 				config1: '坐落:',
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
+				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`,config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
@@ -2038,7 +2050,7 @@ export default {
 				for(let i =0;i<this.confirmDataResItems.length;i++){
 					let _item = this.confirmDataResItems[i];
 					if(_item.qllb===this.ywdy.hddy.hdczqllb){
-						if(_item.qlrsfty==='撤件同意'){
+						if(_item.qlrsfty==='撤件同意'&&this.versionType.indexOf('北海')<0){
 							isRevoke = true;
 							break;
 						}
@@ -2437,6 +2449,17 @@ export default {
 
 		dzqmqz(){
 		    this.init()
+		},
+
+		closeFn(e, res) {
+			// 创建自定义事件
+			var event = document.createEvent("HTMLEvents");
+			// 初始化testEvent事件
+			event.initEvent("signatureBack", false, true);
+			event.data = { imgdata: res };
+			document.querySelector(".bit-signature").remove();
+			// 触发自定义事件
+			window.dispatchEvent(event);
 		},
 	}
 };

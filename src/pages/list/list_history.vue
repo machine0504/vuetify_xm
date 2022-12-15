@@ -328,11 +328,12 @@ export default {
     },
     cancelYwFn(item){
       let shareConfig1={
-				config1: '业务类被:',
+				config1: '业务类型:',
 				config2: '买卖业务申请删除',
 				config11: '业务编号:',
 				config22: item.ywbh,
-				config3: `请共有人使用APP应用扫描此二维码`
+				config3: `请买卖双方使用APP应用扫描此二维码`,
+        config4:`坐落:${item.zl}`
 			}
       this.$confirm(`买方已签字确认,无法直接删除买卖业务,是否需要分享二维码给买卖双方确认删除业务?`,[
         {
