@@ -662,7 +662,8 @@ export default {
                       config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                       config11: '业务编号:',
                       config22: this.ywbh,
-                      config3: `请分享二维码给${this.configName.jdStr}授权`
+                      config3: `请分享二维码给${this.configName.jdStr}授权`,
+                      config4:`业务类型:${this.ywdy.hddy.sjywmc}`
                     }
                     await this.$loading.show();
                     this.saveHtcol();//保存合同字段
@@ -689,7 +690,8 @@ export default {
                       config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                       config11: '业务编号:',
                       config22: this.ywbh,
-                      config3: `请分享二维码给${this.configName.jdStr}授权`
+                      config3: `请分享二维码给${this.configName.jdStr}授权`,
+                      config4:`业务类型:${this.ywdy.hddy.sjywmc}`
                     }
                     await this.$loading.show();
                     this.saveHtcol();//保存合同字段
@@ -711,7 +713,8 @@ export default {
                         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                         config11: '业务编号:',
                         config22: this.ywbh,
-                        config3: `请分享二维码给${this.configName.ydStr}${this.configName.jdStr}确认`
+                        config3: `请分享二维码给${this.configName.ydStr}${this.configName.jdStr}确认`,
+                        config4:`业务类型:${this.ywdy.hddy.sjywmc}`
                       }
                       this.saveHtcol();//保存合同字段
                       await this.saveDataFn();
@@ -741,7 +744,8 @@ export default {
                       config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                       config11: '业务编号:',
                       config22: this.ywbh,
-                      config3: `请分享二维码给${this.configName.ydStr}${this.configName.jdStr}确认`
+                      config3: `请分享二维码给${this.configName.ydStr}${this.configName.jdStr}确认`,
+                      config4:`业务类型:${this.ywdy.hddy.sjywmc}`
                     }
                     this.$bit.shareCodeFn(shareConfig, '/validatecode_zjr', `tokenInfo=${this.$bit.storage.getItem('isToken')}&ywxh=${this.ywxh}&ywbh=${this.ywbh}`);
                   }

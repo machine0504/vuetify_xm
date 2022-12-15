@@ -641,21 +641,24 @@ export default {
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请共有人使用APP应用扫描此二维码`
+				config3: `请共有人使用APP应用扫描此二维码`,
+				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let shareConfig2={
 				config1: '坐落:',
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`
+				config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`,
+				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let shareConfig3={
 				config1: '坐落:',
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`
+				config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`,
+				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			console.log('同意状态:',this.confirmData)
 			
