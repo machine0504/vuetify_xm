@@ -39,12 +39,14 @@
 					</span>
 				</div>
 				<div class="bit-lpb2-tool-2">
-					<template v-if="multipleChoice">
-						<template v-if="isCheckMore">
-							<bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="isAllSelected" radio :items="[{ text: '全选', value: '1' }]" @change="selectAllFn"></bit-checkbox>
-						</template>
-						<template>
-							<v-switch class="bit-list-switch" :ripple="false" v-model="isCheckMore" :label="isCheckMore?'选择模式':'查看模式'" style="margin:0 0 5px 15px;height: 26px;line-height: 26px;"></v-switch>
+					<template v-if="!viewOnly">
+						<template v-if="multipleChoice">
+							<template v-if="isCheckMore">
+								<bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="isAllSelected" radio :items="[{ text: '全选', value: '1' }]" @change="selectAllFn"></bit-checkbox>
+							</template>
+							<template>
+								<v-switch class="bit-list-switch" :ripple="false" v-model="isCheckMore" :label="isCheckMore?'选择模式':'查看模式'" style="margin:0 0 5px 15px;height: 26px;line-height: 26px;"></v-switch>
+							</template>
 						</template>
 					</template>
 				</div>
@@ -413,6 +415,10 @@ export default {
 		pdfSee
 	},
 	props: {
+		viewOnly:{
+			type: Boolean,
+			default: false
+		},
 		zl: {
 			type:String,
 			default: ''
