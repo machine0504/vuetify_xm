@@ -722,23 +722,24 @@ const pluginsFn = (versionType) => {
 				return new Promise((resolve,reject)=>{
 					lightAppJssdk.media.chooseVideoAndPic ({
 						arg:'200kb',
+						type:'1',
 						success:function(data){
 							console.log('chooseVideoAndPic',data)
 					   	//成功回调
-							if(data.result){
+							if(data.result=='true'){
 								//picPath 图片的路径，,数组类型 ***此处需要对图片数组进行转换base64 方便后续使用
 								// resolve(data.picPath)
-								let imgBase64Arr=[]//base64文件 去掉头部
-								var reader = new FileReader();
+								// let imgBase64Arr=[]//base64文件 去掉头部
+								// var reader = new FileReader();
 								if(data.picPath.length>0){
 									try{
-										data.picPath.forEach(v=>{
-											reader.onloadend = function (evt) {
-												imgBase64Arr.push(evt.target.result.split(',')[1])// this is your Base64 string
-											};
-											reader.readAsDataURL(v);
-										})
-										resolve(imgBase64Arr)
+										// data.picPath.forEach(v=>{
+										// 	reader.onloadend = function (evt) {
+										// 		imgBase64Arr.push(evt.target.result.split(',')[1])// this is your Base64 string
+										// 	};
+										// 	reader.readAsDataURL(v);
+										// })
+										resolve(data.picPath)
 									}catch(err){
 										console.log(123,err)
 									}

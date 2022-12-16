@@ -542,6 +542,14 @@ export default [
 		}
 	},
 	{
+		path: '/detail_qzx',
+		name: 'detail_qzx',
+		component: () => import('@/pages/detail/detail_qzx'),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/detail_zjr',
 		name: 'detail_zjr',
 		component: () => import('@/pages/detail/detail_zjr'),

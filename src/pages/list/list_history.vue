@@ -304,7 +304,7 @@ export default {
         let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
         if(sfty&&!sfty.isPass){
           if(sfty.sfczzzh){
-            this.$message.error('该业务已生成监管子账号,需前往存量房注销模块注销业务!')
+            this.$message.error('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“存量房买卖合同网签备案撤销”业务申请解除买卖合同!')
             return false
           }
           this.cancelYwFn(item)
@@ -365,6 +365,10 @@ export default {
     },
     //撤回
     async revokeFn(item) {
+      if(window.baseConfig.versionType.indexOf( '北海' ) >=0&&(item.sjywmc=='存量房买卖抵(买卖)'||item.sjywmc=='存量房转移（买卖）')){
+        this.$message.error('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“存量房买卖合同网签备案撤销”业务申请解除买卖合同!')
+        return false
+      }
       await this.$confirm(`业务编号:${item.ywbh},确认撤回此业务?`, [
         { text: '暂不撤回' },
         {
