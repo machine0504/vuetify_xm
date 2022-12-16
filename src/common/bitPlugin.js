@@ -720,11 +720,11 @@ const pluginsFn = (versionType) => {
 			//上传图片
 			plugins.uploadFile = async () =>{
 				return new Promise((resolve,reject)=>{
-					lightAppJssdk.media.chooseVideoAndPic ({
-						arg:'200kb',
+					lightAppJssdk.media.chooseImage ({
+						arg:'arg0',
 						type:'1',
 						success:function(data){
-							console.log('chooseVideoAndPic',data)
+							console.log('chooseImage',data)
 					   	//成功回调
 							if(data.result=='true'){
 								//picPath 图片的路径，,数组类型 ***此处需要对图片数组进行转换base64 方便后续使用
