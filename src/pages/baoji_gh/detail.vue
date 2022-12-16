@@ -109,7 +109,7 @@
         <v-card-text>
           <v-form ref="form">
             <bit-select style="flex:1" label="审批结果" :items="results" item-text="label" item-value="value" v-model="result"></bit-select>
-            <bit-input auto-grow :rules="mobileRules" label="审批意见" v-model="yjnr"></bit-input>
+            <bit-input auto-grow label="审批意见" v-model="yjnr"></bit-input>
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -117,7 +117,7 @@
           <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="dialog = false">
             取消
           </v-btn>
-          <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="save">
+          <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="save" style="margin-right:20px;">
             保存
           </v-btn>
         </v-card-actions>
@@ -165,24 +165,23 @@ export default {
   },
   methods: {
     async getDetail() {
-      await axios.get('http://113.200.250.16:30003/adi/bitapi/yth-ldgh-ywxq', {
-        params: {
-          type: this.paramData.type,
-          ywbh: this.paramData.ywbh
-        }
+      await this.$http.post('/adiAllPost/yth-ldgh-ywxq', {
+        type: this.paramData.type,
+        ywbh: this.paramData.ywbh
       }).then(res => {
         console.log(res)
-        this.detailData = res.data.data
+        this.detailData = res
         this.isLoad = false
       })
     },
-    save() {
-      if (this.result == 'false') {
+    async save() {
+      if (this.result == 'fail') {
         if (!this.yjnr) {
           this.$message.error('审批失败请填写意见内容！')
           return
         }
       }
+      await this.$loading.show();
       this.$http.post('/houseInput/saveGhJg', {
         type: this.paramData.type,
         ywbh: this.paramData.ywbh,
@@ -190,7 +189,8 @@ export default {
         msg: this.yjnr,
         opName: this.grInfo.grqch,
         opZjhm: this.grInfo.zjhm
-      }).then(res => {
+      }).then(async res => {
+        await this.$loading.hide();
         this.$message.success('保存成功！')
         this.$router.back()
       })

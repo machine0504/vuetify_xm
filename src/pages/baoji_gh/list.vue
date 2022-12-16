@@ -57,7 +57,7 @@ export default {
         value: 'water'
       },
       {
-        label: '电',
+        label: '供电',
         value: 'electricity'
       },
       {
@@ -65,7 +65,7 @@ export default {
         value: 'gas'
       },
       {
-        label: '暖气',
+        label: '供暖',
         value: 'heating'
       }],
       zt: 0,
@@ -82,24 +82,14 @@ export default {
   },
   methods: {
     getList() {
-      // this.$http.post('/adiAllPost/yth-ldgh-ywlb', {
-      //   type: this.type,
-      //   finish: this.zt == 1 ? true : false,
-      //   pageNum: this.tablePageData.currPageNo,
-      //   pageSize: this.tablePageData.pageSize,
-      // }).then(res => {
-      //   this.listData = res.data
-      // })
-      axios.get('http://113.200.250.16:30003/adi/bitapi/yth-ldgh-ywlb', {
-        params: {
-          type: this.type,
-          finish: this.zt == 1 ? true : false,
-          pageNum: this.tablePageData.currPageNo,
-          pageSize: this.tablePageData.pageSize,
-        }
+      this.$http.post('/adiAllPost/yth-ldgh-ywlb', {
+        type: this.type,
+        finish: this.zt == 1 ? true : false,
+        pageNum: this.tablePageData.currPageNo,
+        pageSize: this.tablePageData.pageSize,
       }).then(res => {
         console.log(res)
-        this.listData = res.data.data.data
+        this.listData = res.data
       })
     },
     reset() {
