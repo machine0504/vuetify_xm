@@ -5,10 +5,10 @@
 
         <template>
           <v-row>
-            <v-col cols="12" sm="12" md="6" lg="3">
+            <v-col v-if="!isBeiHai" cols="12" sm="12" md="6" lg="3">
               <bit-input auto-grow label="业务关键字" v-model="searchData.query"></bit-input>
             </v-col>
-            <v-col v-if='isChongQing||showxzqh' cols="12" sm="12" md="6" lg="3">
+            <v-col v-if='(isChongQing||showxzqh)&&!isBeiHai' cols="12" sm="12" md="6" lg="3">
               <bit-select auto-grow :noDefault='true' :items='chongqingqx' :clearable="true" item-text="dickey" item-value="dicvalue" label="所属区域" v-model="searchData.ssqx"></bit-select>
             </v-col>
             <v-col v-if='isChongQing' cols="12" sm="12" md="6" lg="3">
@@ -23,7 +23,7 @@
             <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="3">
               <v-autocomplete item-text="key" item-value="value" v-model="searchData.llywmc" :items="llywmcArr" dense chips no-data-text='搜索不到相关数据' label="请选择业务类别"></v-autocomplete>
             </v-col>
-            <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="3">
+            <v-col v-if='!isChongQing&&!isBeiHai' cols="12" sm="12" md="6" lg="3">
               <bit-select auto-grow :noDefault='true' :items='ywztsz' :clearable="true" item-text="text" item-value="value" label="业务状态" v-model="searchData.ywzt"></bit-select>
             </v-col>
             <!-- <v-col v-if="!isChongQing&&searchData.llywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="3">
@@ -35,6 +35,7 @@
             <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>搜索
             </v-btn>
+            
           </v-row>
         </template>
 
@@ -138,6 +139,7 @@ export default {
     titletext: '业务数据汇总',
     listLoad: false,
     isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+    isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
     chongqingqx: [],
     yewuleibie: [
       { key: '21216', text: '单位管理一审' },
@@ -226,7 +228,10 @@ export default {
 
     this.ywxh = this.$route.query.ywxh;
     this.searchData = this.$getSearch('queryListInfo')
-    this.searchFn()
+    if(!this.isBeiHai){
+      this.searchFn()
+    }
+   
   },
   computed: {
 
@@ -241,6 +246,10 @@ export default {
   methods: {
     //搜索时点击的方法
     searchDataFn() {
+      if(this.isBeiHai){
+        this.beihaisousuo()
+        return false
+      }
       console.log(this.searchData)
       console.log(this.searchData.hddyxh)
       this.$setSearch('queryListInfo', this.searchData)
@@ -279,7 +288,7 @@ export default {
         this.$loading.hide()
         this.yewuItems = res.rows
         this.$refs.scroll.scrollTop = 0
-        this.pagetotel = res.total
+        this.pageotel = res.total
         console.log(res.rows)
         if (res.rows.length > 0) {
           this.pageInfoIndex = 1
@@ -291,7 +300,9 @@ export default {
     },
     //滚动时列表查询
     pullLoadingFn() {
-      console.log('2222')
+      if(this.isBeiHai){
+        return false
+      }
       if (this.showLIstMore) {
         this.$message.error('已无更多数据')
         return false
@@ -343,6 +354,12 @@ export default {
 
     //初始化
     async searchFn() {
+      if(this.isBeiHai){
+        this.yewuItems = []
+        this.pageotel  = 0
+        this.searchData ={}
+        return false
+      }
       this.$loading.show()
       this.showLIstMore = false
       this.zt = 0
@@ -393,6 +410,17 @@ export default {
       // if(this.pageInfoIndex>this.pagetotel){
       // 	this.pageInfoIndex = this.pagetotel
       // }
+    },
+
+    beihaisousuo(){
+      if(this.searchData.llywmc==''||this.searchData.llywmc==null||this.searchData.llywmc==undefined){
+        this.$message.error('请先选择业务类型！')
+        return false
+      }
+      this.$http.post('/v2/business/query/all/param',{llywmc:this.searchData.llywmc,start:this.searchData.beginDateStr,end:this.searchData.endDateStr}).then(res=>{
+        this.yewuItems = res
+        this.pageotel = res.length
+      })
     },
 
 

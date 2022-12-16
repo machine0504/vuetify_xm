@@ -72,11 +72,17 @@
 						楼盘表
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
+					<template v-if="ywxh==='8093'">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="toXApplyFn(item)">
+							期转现
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 				</template>
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers,item }">
 					<td :colspan="headers.length" class="py-3 px-3 pt-2">
-						<lpb :hddy="ywdy.hddy" :zl="item.zl" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
+						<lpb :viewOnly="ywdy.hddy.llywmc.indexOf('期转现')!=-1?true:false" :hddy="ywdy.hddy" :zl="item.zl" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -170,6 +176,9 @@ export default {
 			await this.getYwdyFn(async ()=>{
 				await this.headersFn();
 				await this.pageSetAreaShowFn();
+				if(this.ywxh=='8093'){
+					this.pageSetData.btnArea.show = false;
+				}
 				if(this.$bit.isStaffFn({},this.ywdy.hddy)==='是'){
 					this.searchData.grqch = '';
 					this.searchData.zjhm = '';
@@ -348,7 +357,7 @@ export default {
 			let url = '';
 			let getListData = {};
 			getListData = {...this.searchData,...this.tablePageData,ywxh:this.ywxh,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}
-			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 				url = '/businesslpb/getLpbZh1';
 			}else{
 				url = '/v2/business/bdc/house/list';
@@ -356,14 +365,14 @@ export default {
 
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
-					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 						this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					}else{
 						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					}
 					
 				}else{
-					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					}else{
 						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
@@ -517,7 +526,21 @@ export default {
 				postArr.push(this.$http.post(url,data,{bitload:false}));	
 			})
 			return postArr;
-		}
+		},
+		//期转现 生成业务
+		toXApplyFn(item){
+			let postL = {...item};
+			delete postL.lpb;
+			let postData = {
+				
+				ywxh:this.ywxh,
+				hd:{
+					ywxlxh:this.ywdy.ywxl[0].ywdyxh
+				},
+				f:[]
+			}
+			console.log(postData);
+		},
 		
 	}
 };

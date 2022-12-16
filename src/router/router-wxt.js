@@ -542,6 +542,14 @@ export default [
 		}
 	},
 	{
+		path: '/detail_qzx',
+		name: 'detail_qzx',
+		component: () => import('@/pages/detail/detail_qzx'),
+		meta: {
+			auth: true
+		}
+	},
+	{
 		path: '/detail_zjr',
 		name: 'detail_zjr',
 		component: () => import('@/pages/detail/detail_zjr'),
@@ -1009,5 +1017,16 @@ export default [
 		path: '/sjhwh',
 		name: 'sjhwh',
 		component: () => import('@/pages/hanzhong/sjhwh')
+	},
+	//20221216 宝鸡水电气过户
+	{
+		path: '/baoji_gh_list',
+		name: 'baoji_gh_list',
+		component: () => import('@/pages/baoji_gh/list')
+	},
+	{
+		path: '/baoji_gh_detail',
+		name: 'baoji_gh_detail',
+		component: () => import('@/pages/baoji_gh/detail')
 	},
 ]

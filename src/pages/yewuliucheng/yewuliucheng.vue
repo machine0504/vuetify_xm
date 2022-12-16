@@ -1092,7 +1092,7 @@ export default {
     },
     output() {
       let a = document.createElement("a")
-      let str = this.link + 52184
+      let str = this.link + 52185
       if (this.obj_daochu.time) {
         str += `_kssj:${this.obj_daochu.time[0]}`
       } else {
