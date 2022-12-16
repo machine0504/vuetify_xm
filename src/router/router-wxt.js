@@ -1010,4 +1010,15 @@ export default [
 		name: 'sjhwh',
 		component: () => import('@/pages/hanzhong/sjhwh')
 	},
+	//20221216 宝鸡水电气过户
+	{
+		path: '/baoji_gh_list',
+		name: 'baoji_gh_list',
+		component: () => import('@/pages/baoji_gh/list')
+	},
+	{
+		path: '/baoji_gh_detail',
+		name: 'baoji_gh_detail',
+		component: () => import('@/pages/baoji_gh/detail')
+	},
 ]
