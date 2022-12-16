@@ -206,7 +206,6 @@ export default {
         //获取ywdy
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
-        
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
@@ -901,6 +900,10 @@ export default {
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             await this.$loading.hide();
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+                                                if ( window.baseConfig.versionType.indexOf( '连云港' ) >=0&&(this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）')){
+                                                    await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:'defaultFlowId'})
+                                                    await this.$http.post( '/jgdzqz/tldzqzxz', {ywbh: this.ywbh}, {bitload: false} )
+                                                }
                                                 if(this.versionType.indexOf('延安')>=0){
                                                     await this.$confirm('提交成功，请买方在房屋过户完成后继续办理抵押业务！',[{text:'知道了',onPress:async()=>{this.$bit.router.replace("/index")}}])
                                                 }else{

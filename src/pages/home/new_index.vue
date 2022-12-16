@@ -280,7 +280,7 @@ export default {
           this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
             //添加住房建筑审核菜单 红点数字
           if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管') !== -1){
-            if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1){
+            if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('重庆')!=-1){
               let ywxharr = []
               this.menusGroup.forEach(fz=>{
                 fz.children.forEach(caidan=>{

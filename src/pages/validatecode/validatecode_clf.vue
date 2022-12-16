@@ -940,7 +940,7 @@ export default {
 					}
 				})
                 this.btnType = {
-					tip:'确认同意删除将重置申请人确认状态!',
+					tip:'确认同意删除该笔存量房买卖业务!',
 					btns:[
 						{
 							str: `同意删除`,
