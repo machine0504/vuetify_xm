@@ -30,16 +30,25 @@ import axios from 'axios'
 export default {
   name: 'hztable',
   mounted() {
+    if (this.grInfo.dwinfo.dwlb.indexOf('自来水单位') != -1) {
+      this.type = 'water'
+    } else if (this.grInfo.dwinfo.dwlb.indexOf('暖气单位') != -1) {
+      this.type = 'heating'
+    } else if (this.grInfo.dwinfo.dwlb.indexOf('燃气单位') != -1) {
+      this.type = 'gas'
+    } else if (this.grInfo.dwinfo.dwlb.indexOf('电力单位') != -1) {
+      this.type = 'electricity'
+    }
     this.getList()
   },
   data() {
     return {
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       zt: 0,
+      type: '',
       headers: [{ text: '业务编号', align: 'center', value: 'ywbh' },
       { text: '意见内容', align: 'center', value: 'yjnr' },
       { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }],
-      type: '',
       listData: [],
       tablePageData: {
         currPageNo: 1, //当前页
@@ -49,18 +58,8 @@ export default {
   },
   methods: {
     getList() {
-      let type = ''
-      if (this.grInfo.dwinfo.dwlb.indexOf('自来水单位')!=-1) {
-        type = 'water'
-      } else if (this.grInfo.dwinfo.dwlb.indexOf('暖气单位')!=-1) {
-        type = 'heating'
-      } else if (this.grInfo.dwinfo.dwlb.indexOf('燃气单位')!=-1) {
-        type = 'gas'
-      } else if (this.grInfo.dwinfo.dwlb.indexOf('电力单位')!=-1) {
-        type = 'electricity'
-      }
       this.$http.post('/adiAllPost/yth-ldgh-ywlb', {
-        type,
+        type: this.type,
         finish: this.zt == 1 ? true : false,
         pageNum: this.tablePageData.currPageNo,
         pageSize: this.tablePageData.pageSize,
@@ -70,7 +69,6 @@ export default {
       })
     },
     reset() {
-      this.type = 'water'
       this.tablePageData = {
         currPageNo: 1,
         pageSize: 10,
