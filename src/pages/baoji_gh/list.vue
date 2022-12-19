@@ -2,24 +2,6 @@
   <div class="bit-page-container">
     <!-- 内容区域 -->
     <div class="content-area pt-1 px-4 pb-3" ref="contentRef">
-      <!-- 搜索区域 -->
-      <div class="search-area" ref="searchRef">
-        <div class="search-div">
-          <div class="r">
-            <bit-select style="flex:1" label="查询类型" :items="types" item-text="label" item-value="value" v-model="type"></bit-select>
-            <template>
-              <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="getList">
-                <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-                查询
-              </v-btn>
-              <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="reset">
-                <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-                重置
-              </v-btn>
-            </template>
-          </div>
-        </div>
-      </div>
       <!-- 结果区域 -->
       <div class="result-area" ref="resultRef">
         <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
@@ -48,31 +30,25 @@ import axios from 'axios'
 export default {
   name: 'hztable',
   mounted() {
+    if (this.grInfo.dwinfo.dwlb.indexOf('自来水单位') != -1) {
+      this.type = 'water'
+    } else if (this.grInfo.dwinfo.dwlb.indexOf('暖气单位') != -1) {
+      this.type = 'heating'
+    } else if (this.grInfo.dwinfo.dwlb.indexOf('燃气单位') != -1) {
+      this.type = 'gas'
+    } else if (this.grInfo.dwinfo.dwlb.indexOf('电力单位') != -1) {
+      this.type = 'electricity'
+    }
     this.getList()
   },
   data() {
     return {
-      types: [{
-        label: '自来水',
-        value: 'water'
-      },
-      {
-        label: '供电',
-        value: 'electricity'
-      },
-      {
-        label: '天然气',
-        value: 'gas'
-      },
-      {
-        label: '供暖',
-        value: 'heating'
-      }],
+      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       zt: 0,
+      type: '',
       headers: [{ text: '业务编号', align: 'center', value: 'ywbh' },
       { text: '意见内容', align: 'center', value: 'yjnr' },
       { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }],
-      type: '',
       listData: [],
       tablePageData: {
         currPageNo: 1, //当前页
@@ -93,7 +69,6 @@ export default {
       })
     },
     reset() {
-      this.type = 'water'
       this.tablePageData = {
         currPageNo: 1,
         pageSize: 10,

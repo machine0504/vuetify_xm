@@ -284,7 +284,11 @@ export default {
         v.dickey.indexOf("装修企业") !== -1||
         v.dickey.indexOf("勘查企业") !== -1||
         v.dickey.indexOf("勘测企业") !== -1||
-        v.dickey.indexOf("租赁企业") !== -1
+        v.dickey.indexOf("租赁企业") !== -1||
+        v.dickey.indexOf("电力单位") !== -1||
+        v.dickey.indexOf("燃气单位") !== -1||
+        v.dickey.indexOf("暖气单位") !== -1||
+        v.dickey.indexOf("自来水单位") !== -1
       ) {
         this.qyitems.push(v);
       } else if (
