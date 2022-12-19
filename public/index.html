@@ -45,7 +45,17 @@
 		<!-- 我的盐城 -->
 		<script src="./jsSDK/jpasc-0.4.0.js"></script>
 		<!-- 苏服办 -->
-		<script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script>
+		<!-- <script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script> -->
+		<script>
+			let ua = navigator.userAgent
+			if(ua.indexOf('hanweb')==-1){
+				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
+					document.write("<script type='text/javascript' src='https://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
+				}else{
+					document.write("<script type='text/javascript' src='http://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
+				}
+			}
+		</script>
 		<!-- 手机端打印查看 -->
 		<script src="https://unpkg.com/vconsole/dist/vconsole.min.js"></script>
 		<script>
