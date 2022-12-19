@@ -47,6 +47,20 @@
 		<!-- 苏服办 -->
 		<!-- <script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script> -->
 		<script>
+			var head= document.getElementsByTagName('head')[0]; 
+			var script= document.createElement('script');
+			script.type= 'text/javascript';
+			let ua = navigator.userAgent
+			if(ua.indexOf('hanweb')!=-1){
+				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
+					script.src= 'https://www.jszwfw.gov.cn/jmopen/jssdk/index.js';
+				}else{
+					script.src= 'http://www.jszwfw.gov.cn/jmopen/jssdk/index.js';
+				}
+			}
+			head.appendChild(script);
+		</script>
+		<!-- <script>
 			let ua = navigator.userAgent
 			if(ua.indexOf('hanweb')==-1){
 				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
@@ -55,7 +69,7 @@
 					document.write("<script type='text/javascript' src='http://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
 				}
 			}
-		</script>
+		</script> -->
 		<!-- 手机端打印查看 -->
 		<script src="https://unpkg.com/vconsole/dist/vconsole.min.js"></script>
 		<script>
