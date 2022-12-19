@@ -4944,33 +4944,41 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
  //20220425
  //延安，马鞍山 连云港 期房买卖/期房买卖抵，需要手动录入合同号
  const inputDataPopFn = async (hddy,inputConfig,back)=>{
-	 return new Promise((resolve, reject)=>{
-		 if(back === void 0){
-			 back = true;
-		 }
-		 if((inputConfig === void 0)||inputConfig.length==0){
-		 		inputConfig = [{text:'合同号',value:'jyywzmhm',type:'input'}]
-		 }
-		 let dqArr = ['延安','马鞍山','连云港'];
-		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
-		 if(versionType.indexOf('延安')!=-1){
-		 	inputConfig.push({text:'证件号码',value:'bahtmfzjhm',type:'input',placeholder:'请输入任意一位买方证件号码',ocr:true})
-		 }
-		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){ 
-			 Vue.prototype.$inputDialog(inputConfig,async res=>{
-				 resolve(res);
-			 },async colse=>{
-				 if(back){
-					 await Vue.prototype.$bit.router.back();
-				 }else{
-					return false; 
-				 }
-			 })
-		 }else{
-			 resolve({});
-		 }
-	 })
+ 	 return new Promise((resolve, reject)=>{
+ 		 if(back === void 0){
+ 			 back = true;
+ 		 }
+ 		 if((inputConfig === void 0)||inputConfig.length==0){
+ 		 		inputConfig = [{text:'合同号',value:'jyywzmhm',type:'input'}]
+ 		 }
+ 		 let dqArr = ['延安','马鞍山','连云港'];
+ 		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
+ 		 let defaultObj = {};
+ 		 if(versionType.indexOf('延安')!=-1){ 
+ 			let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+ 		 	inputConfig.push({text:'证件号码',value:'bahtmfzjhm',type:'input',placeholder:'请输入任意一位买方证件号码',ocr:true});
+ 			if(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1){
+ 				defaultObj.xzqhdm = grInfo.dwinfo.xzqhxh;
+ 			}else{
+ 				inputConfig.unshift({text:'区划',value:'xzqhdm',type:'select',items:returnQXArrFn('610600'),itemText:'dickey',itemValue:'dicvalue'});
+ 			}
+ 		 }
+ 		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){ 
+ 			 Vue.prototype.$inputDialog(inputConfig,async res=>{
+ 				 resolve({...defaultObj,...res});
+ 			 },async colse=>{
+ 				 if(back){
+ 					 await Vue.prototype.$bit.router.back();
+ 				 }else{
+ 					return false; 
+ 				 }
+ 			 })
+ 		 }else{
+ 			 resolve({});
+ 		 }
+ 	 })
  }
+ 
 
 //合并七大段
 const mergeModulesDataFn = async(modulesDataArr)=>{
