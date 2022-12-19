@@ -3591,6 +3591,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 												if( window.baseConfig.versionType.indexOf( '北海' ) >=0&&hddy.sjywmc=='存量房转移（买卖）'){
 													str = '买卖双方共同申请存量房买卖合同网签备案'
 												}
+												if( window.baseConfig.versionType.indexOf( '北海' ) >=0&&hddy.sjywmc=='存量房买卖合同注销'){
+													str = '买卖双方共同申请存量房买卖合同网签备案撤销'
+												}
 												await Vue.prototype.$api.submitData( {
 													hdxh: ywxh,
 													ywbh: ywbh,
