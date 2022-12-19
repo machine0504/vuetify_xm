@@ -3683,26 +3683,65 @@ const jyFaceList=(ywbh,modulesData)=>{
 			ywbh:ywbh
 		}).then(res=>{
 			if(res.length>0){
+				//人脸识别统计结果
 				let faceList=[]
-				gr_qxdata.forEach(k=>{
-					res.forEach(v=>{
-						if(k.grqch==v.czzt&&k.zjhm==v.czztdm){
-							if(v.rzbd==0){
-								faceList.push({
-									rzbd:v.rzbd,
-									grqch:v.czzt,
-									zjhm:v.czztdm
-								})
-							}
-						}else{
-							//未做人脸识别
-							faceList.push({
-								rzbd:0,
-								grqch:k.grqch,
-								zjhm:k.zjhm
-							})
+				//查找对象数组的不同数据
+				let result = [];
+				for(var i = 0; i < gr_qxdata.length; i++){
+					var obj = gr_qxdata[i];
+					var zjhm = obj.zjhm;
+					var isExist = false;
+					for(var j = 0; j < res.length; j++){
+						var aj = res[j];
+						var czztdm = aj.czztdm;
+						if(zjhm == czztdm){
+							isExist = true;
+							break;
 						}
+					}
+					if(!isExist){
+						result.push(obj);
+					}
+				}
+				console.log('result',result)
+				//查找对象数组的相同数据
+				let xtresult=[]
+				for(var i = 0; i < gr_qxdata.length; i++){
+					var obj = gr_qxdata[i];
+					var zjhm = obj.zjhm;
+					var isExist = false;
+					for(var j = 0; j < res.length; j++){
+						var aj = res[j];
+						var czztdm = aj.czztdm;
+						if(zjhm == czztdm){
+							isExist = true;
+							break;
+						}
+					}
+					if(isExist){
+						xtresult.push(aj);
+					}
+				}
+				console.log('xtresult',xtresult)
+				//未做人脸识别的相关人员
+				if(result.length>0){
+					result.forEach(m=>{
+						faceList.push({
+							rzbd:0,
+							grqch:m.grqch,
+							zjhm:m.zjhm
+						})
 					})
+				}
+				//已做人脸识别的相关人员
+				xtresult.forEach(v=>{
+					if(v.rzbd==0){
+						faceList.push({
+							rzbd:v.rzbd,
+							grqch:v.czzt,
+							zjhm:v.czztdm
+						})
+					}
 				})
 				console.log('faceList',faceList)
 				if(faceList.length>0){
