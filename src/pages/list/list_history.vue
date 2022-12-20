@@ -270,6 +270,11 @@ export default {
     this.searchData = this.$getSearch('list_history')
     await listHistoryFn.init(this)
   },
+  async beforeRouteLeave(to, from, next) {
+		try{this.closeFn()}catch(e){console.log(e)}
+		
+		next();
+	},
   methods: {
     //上拉加载
     async pullLoadingFn() {
@@ -304,7 +309,7 @@ export default {
         let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
         if(sfty&&!sfty.isPass){
           if(sfty.sfczzzh){
-            this.$message.error('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“存量房买卖合同网签备案撤销”业务申请解除买卖合同!')
+            this.$confirm('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“存量房买卖合同网签备案撤销”业务申请解除买卖合同!',[{ text: '确定' }])
             return false
           }
           this.cancelYwFn(item)
@@ -546,7 +551,17 @@ export default {
     },
     goReviewsListFn(item) {
       this.$bit.router.push('/yw_reviews_list', { ywbh: item.ywbh, ywxh: item.hddyxh });
-    }
+    },
+    closeFn(e, res) {
+			// 创建自定义事件
+			var event = document.createEvent("HTMLEvents");
+			// 初始化testEvent事件
+			event.initEvent("signatureBack", false, true);
+			event.data = { imgdata: res };
+			document.querySelector(".bit-signature").remove();
+			// 触发自定义事件
+			window.dispatchEvent(event);
+		},
   }
 };
 </script>

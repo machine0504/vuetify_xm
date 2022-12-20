@@ -135,6 +135,7 @@ const pluginsFn = (versionType) => {
 						if (url.result === "cancel") {
 							return;
 						} else {
+							alert('sm:'+error)
 							reject('扫描调取失败,请重试!')
 						}
 					}

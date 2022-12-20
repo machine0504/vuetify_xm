@@ -657,6 +657,15 @@ export default {
 				};
 			}
 			
+
+			if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc.indexOf('存量房')>=0){
+              
+				try{
+					this.btnType.btns = this.btnType.btns.filter(item=>{
+						return item.str!='不同意'
+					})
+				}catch(e){}
+			}
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{

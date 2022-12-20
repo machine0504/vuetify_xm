@@ -2,6 +2,40 @@
   <div id="app" v-if="!isLoad">
     <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined">
       <template>
+        <v-tab :href="`#yw`" :key="'index_yw'" style="margin-left:0 !impoetant;">
+          <div class="bit-title">
+            <bit-title title="业务"></bit-title>
+          </div>
+        </v-tab>
+        <v-tab-item :value="`yw`" :key="'index_yw'">
+          <div class="modules-content" :key="'index2_' + index">
+            <v-card class="pt-6">
+              <v-card-text class="pa-2 pb-3 pt-1">
+                <v-row class="pa-0 ma-0">
+                  <template>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="业务编号" v-model="detailData.ywInfo.ywbh"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="过户账号" v-model="detailData.ywInfo.lzh"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="账户余额" v-model="detailData.ywInfo.ye"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="房屋坐落" v-model="detailData.ywInfo.zl"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="不动产单元号" v-model="detailData.ywInfo.bdcdyh"></bit-input>
+                    </v-col>
+                  </template>
+                </v-row>
+              </v-card-text>
+            </v-card>
+          </div>
+        </v-tab-item>
+      </template>
+      <template>
         <v-tab :href="`#crf`" :key="'index_crf'" style="margin-left:0 !impoetant;">
           <div class="bit-title">
             <bit-title title="出让方"></bit-title>
