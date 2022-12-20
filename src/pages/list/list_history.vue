@@ -309,7 +309,7 @@ export default {
         let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+item.ywbh)
         if(sfty&&!sfty.isPass){
           if(sfty.sfczzzh){
-            this.$message.error('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“存量房买卖合同网签备案撤销”业务申请解除买卖合同!')
+            this.$confirm('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“存量房买卖合同网签备案撤销”业务申请解除买卖合同!',[{ text: '确定' }])
             return false
           }
           this.cancelYwFn(item)
