@@ -45,60 +45,17 @@
 		<!-- 我的盐城 -->
 		<script src="./jsSDK/jpasc-0.4.0.js"></script>
 		<!-- 苏服办 -->
-		<script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script>
-		<!-- <script>
-			var head= document.getElementsByTagName('head')[0]; 
-			var script= document.createElement('script');
-			script.type= 'text/javascript';
-			script.onload= function(){
-				callback();
-			}
-			script.src= 'helper.js';
-			head.appendChild(script);
+		<!-- <script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script> -->
+		<script>
 			let ua = navigator.userAgent
 			if(ua.indexOf('hanweb')!=-1){
-				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
-					script.src= 'https://www.jszwfw.gov.cn/jmopen/jssdk/index.js';
-				}else{
-					script.src= 'http://www.jszwfw.gov.cn/jmopen/jssdk/index.js';
-				}
-			}
-			head.appendChild(script);
-			function loadScript(src, callback) {
-			var script = document.createElement('script'),
-				head = document.getElementsByTagName('head')[0];
-			script.type = 'text/javascript';
-			script.charset = 'UTF-8';
-			script.src = src;
-			if (script.addEventListener) {
-				script.addEventListener('load', function () {
-					callback();
-				}, false);
-			} else if (script.attachEvent) {
-				script.attachEvent('onreadystatechange', function () {
-					var target = window.event.srcElement;
-					if (target.readyState == 'loaded') {
-						callback();
-					}
-				});
-			}
-			head.appendChild(script);
-		}
-			var that=this;//监听函数中的this不再指向组件本身，而是指向事件监听者,所以需要提前保存this指针
-			this.loadScript('xxx.js',function(){
-				console.log('加载完成');
-			});
-		</script> -->
-		<!-- <script>
-			let ua = navigator.userAgent
-			if(ua.indexOf('hanweb')==-1){
 				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
 					document.write("<script type='text/javascript' src='https://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
 				}else{
 					document.write("<script type='text/javascript' src='http://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
 				}
 			}
-		</script> -->
+		</script>
 		<!-- 手机端打印查看 -->
 		<script src="https://unpkg.com/vconsole/dist/vconsole.min.js"></script>
 		<script>

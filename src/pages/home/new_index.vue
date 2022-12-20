@@ -81,7 +81,7 @@
     </v-container>
     <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'" v-if="jszw_show">
         <div class="bottom_content_text">江苏政务服务网</div>
-        <div class="bottom_content_text">盐城市自然资源规划局</div>
+        <div class="bottom_content_text">盐城市行政审批局</div>
     </div>
     <div style="width:100%;height:85px"></div>
     <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
@@ -172,6 +172,7 @@ export default {
 		let ua = navigator.userAgent
 		if(ua.indexOf('hanweb')!=-1){
       this.jszw_show=true
+      //进入应用以后 需要刷新一次才能正常调用api功能 原因暂未知
       if(!sessionStorage.getItem('jszw_refresh')){
         window.location.reload()
         sessionStorage.setItem('jszw_refresh','first_refresh')
