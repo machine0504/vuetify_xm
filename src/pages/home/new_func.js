@@ -320,6 +320,30 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'ljxqbz'
     }
+    //延安涉企不动产登记
+    let sqbdcdj={
+        hdzsmc:'涉企不动产登记',
+        sjywmc:'涉企不动产登记',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_staff?ywxh=15991');
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'sqbdcdj'
+    }
+    //延安二手房转移登记及水电气(暖)联动过户
+    let esfzydj={
+        hdzsmc:'二手房转移登记及水电气(暖)联动过户',
+        sjywmc:'二手房转移登记及水电气(暖)联动过户',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_staff?ywxh=15991');
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'esfzydj'
+    }
     //盐城公积金提取
     let ycgjjtq={
         hdzsmc:'公积金提取',
@@ -399,6 +423,9 @@ function customMenuAddGroup(menu){
     objArr.forEach(v=>{
         arr.push(v.fzmc)
     })
+    if(arr.indexOf('一件事一次办专栏')==-1){
+        objArr.push({children:[],fzmc:'一件事一次办专栏',zssxh:0})
+    }
     if(arr.indexOf('商品房业务办理')==-1){
         objArr.push({children:[],fzmc:'商品房业务办理',zssxh:0})
     }
@@ -437,6 +464,16 @@ function customMenuAddGroup(menu){
                 }
                 if(window.baseConfig.versionType.indexOf('延安') != -1&&grInfo.dqdwlb=='资规局'){
                     menu[i].children.push(ljxqbz)
+                }
+            }
+            else if(v.fzmc.indexOf('一件事')!=-1){
+                if(window.baseConfig.versionType.indexOf('延安') != -1){
+                    if(grInfo.dqdwlb=='资规局'){
+                        menu[i].children.push(sqbdcdj)
+                        menu[i].children.push(esfzydj)
+                        menu[i].children.push(jfjfz_qk)
+                        menu[i].children.push(jfjfz_dk)
+                    }
                 }
             }
             else if(v.fzmc=='存量房业务办理'){
