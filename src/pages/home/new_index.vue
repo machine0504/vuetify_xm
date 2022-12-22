@@ -1,5 +1,5 @@
 <template>
-  <div class="content_bg" style="position: relative">
+  <div class="content_bg" style="position: relative" ref="searchWrap">
     <div :style="$bit.deviceType == 'Mobile'?'height:240px':'height:300px'">
       <v-img width="100%" height="100%" :src="topBannerImg"></v-img>
     </div>
@@ -15,7 +15,7 @@
     <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="drawer = !drawer" v-if="!(versionType.indexOf('汉中')!=-1||versionType.indexOf('延安')!=-1||(versionType.indexOf('盐城')!=-1&&lb.indexOf('测试')==-1&&gr_dwlb))">
       <img src="../../assets/cq/more_icon.svg" alt="">
     </div>
-    <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'">
+    <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'" ref="searchText">
       <v-row no-gutters>
         <v-col cols="12">
           <v-form>
@@ -81,7 +81,7 @@
     </v-container>
     <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'" v-if="jszw_show">
         <div class="bottom_content_text">江苏政务服务网</div>
-        <div class="bottom_content_text">盐城市行政审批局</div>
+        <div class="bottom_content_text">本服务由盐城市行政审批局提供</div>
     </div>
     <div style="width:100%;height:85px"></div>
     <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
@@ -302,6 +302,12 @@ export default {
           //   }])
           // }
       })
+      await this.getoffset()
+    },
+    getoffset(){
+      if(this.$refs.searchText.offsetHeight>this.$refs.searchWrap.offsetHeight-310){
+        this.offsetclass=true
+      }
     },
     //有目标页跳转目标页
     topathFn() {
@@ -432,7 +438,7 @@ export default {
   // bottom: 0px;
   width:100%;
   height:50px;
-  background-color: rgb(245, 245, 245);
+  // background-color: rgb(245, 245, 245);
   padding: 8px;
 }
 .bottom_content_fixed{
@@ -440,7 +446,7 @@ export default {
   bottom: 70px;
   width:100%;
   height:50px;
-  background-color: rgb(245, 245, 245);
+  // background-color: rgb(245, 245, 245);
   padding: 8px;
 }
 .bottom_content_text{

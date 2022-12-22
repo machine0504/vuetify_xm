@@ -2449,35 +2449,70 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 									} else {
 										opts = options;
 									}
-									bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-										Vue.prototype.$signature( {
-											ywbh: ywbh,
-											hddy: hddy
-										} ).then( async base64 => {
-											await Vue.prototype.$loading.show( );
-											let arr = [ {
-												zjmc: '电子签名',
-												czzt: grInfo.grqch,
-												czztdm: grInfo.zjhm,
-												suffix: 'png',
-												imgdata: base64.split( ',' )[ 1 ]
-											} ]
-											if ( res1.cameraImage ) {
-												arr.unshift( {
-													zjmc: '现场照',
+									//宝鸡视频询问
+									if(bjspxwupload){
+										Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(response=>{
+											bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
+												Vue.prototype.$signature( {
+													ywbh: ywbh,
+													hddy: hddy
+												} ).then( async base64 => {
+													await Vue.prototype.$loading.show( );
+													let arr = [ {
+														zjmc: '电子签名',
+														czzt: grInfo.grqch,
+														czztdm: grInfo.zjhm,
+														suffix: 'png',
+														imgdata: base64.split( ',' )[ 1 ]
+													} ]
+													if ( res1.cameraImage ) {
+														arr.unshift( {
+															zjmc: '现场照',
+															czzt: grInfo.grqch,
+															czztdm: grInfo.zjhm,
+															imgdata: res1.cameraImage
+														} )
+													}
+													await autoUpLoadFn( arr, ywbh ).then( res2 => {
+														resolve( res2 );
+													} )
+												} ).catch( err => {
+													Vue.prototype.$loading.hide( );
+													reject( err );
+												} );
+											} )
+										})
+									}else{
+										bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
+											Vue.prototype.$signature( {
+												ywbh: ywbh,
+												hddy: hddy
+											} ).then( async base64 => {
+												await Vue.prototype.$loading.show( );
+												let arr = [ {
+													zjmc: '电子签名',
 													czzt: grInfo.grqch,
 													czztdm: grInfo.zjhm,
-													imgdata: res1.cameraImage
+													suffix: 'png',
+													imgdata: base64.split( ',' )[ 1 ]
+												} ]
+												if ( res1.cameraImage ) {
+													arr.unshift( {
+														zjmc: '现场照',
+														czzt: grInfo.grqch,
+														czztdm: grInfo.zjhm,
+														imgdata: res1.cameraImage
+													} )
+												}
+												await autoUpLoadFn( arr, ywbh ).then( res2 => {
+													resolve( res2 );
 												} )
-											}
-											await autoUpLoadFn( arr, ywbh ).then( res2 => {
-												resolve( res2 );
-											} )
-										} ).catch( err => {
-											Vue.prototype.$loading.hide( );
-											reject( err );
-										} );
-									} )
+											} ).catch( err => {
+												Vue.prototype.$loading.hide( );
+												reject( err );
+											} );
+										} )
+									}
 								} else {
 									Vue.prototype.$loading.hide( );
 									Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
@@ -2558,35 +2593,70 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 							} else {
 								opts = options;
 							}
-							bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-								Vue.prototype.$signature( {
-									ywbh: ywbh,
-									hddy: hddy
-								} ).then( async base64 => {
-									await Vue.prototype.$loading.show( );
-									let arr = [ {
-										zjmc: '电子签名',
-										czzt: grInfo.grqch,
-										czztdm: grInfo.zjhm,
-										suffix: 'png',
-										imgdata: base64.split( ',' )[ 1 ]
-									} ]
-									if ( res1.cameraImage ) {
-										arr.unshift( {
-											zjmc: '现场照',
+							//宝鸡视频询问
+							if(bjspxwupload){
+								Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(response=>{
+									bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
+										Vue.prototype.$signature( {
+											ywbh: ywbh,
+											hddy: hddy
+										} ).then( async base64 => {
+											await Vue.prototype.$loading.show( );
+											let arr = [ {
+												zjmc: '电子签名',
+												czzt: grInfo.grqch,
+												czztdm: grInfo.zjhm,
+												suffix: 'png',
+												imgdata: base64.split( ',' )[ 1 ]
+											} ]
+											if ( res1.cameraImage ) {
+												arr.unshift( {
+													zjmc: '现场照',
+													czzt: grInfo.grqch,
+													czztdm: grInfo.zjhm,
+													imgdata: res1.cameraImage
+												} )
+											}
+											await autoUpLoadFn( arr, ywbh ).then( res2 => {
+												resolve( res2 );
+											} )
+										} ).catch( err => {
+											Vue.prototype.$loading.hide( );
+											reject( err );
+										} );
+									} )
+								})
+							}else{
+								bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
+									Vue.prototype.$signature( {
+										ywbh: ywbh,
+										hddy: hddy
+									} ).then( async base64 => {
+										await Vue.prototype.$loading.show( );
+										let arr = [ {
+											zjmc: '电子签名',
 											czzt: grInfo.grqch,
 											czztdm: grInfo.zjhm,
-											imgdata: res1.cameraImage
+											suffix: 'png',
+											imgdata: base64.split( ',' )[ 1 ]
+										} ]
+										if ( res1.cameraImage ) {
+											arr.unshift( {
+												zjmc: '现场照',
+												czzt: grInfo.grqch,
+												czztdm: grInfo.zjhm,
+												imgdata: res1.cameraImage
+											} )
+										}
+										await autoUpLoadFn( arr, ywbh ).then( res2 => {
+											resolve( res2 );
 										} )
-									}
-									await autoUpLoadFn( arr, ywbh ).then( res2 => {
-										resolve( res2 );
-									} )
-								} ).catch( err => {
-									Vue.prototype.$loading.hide( );
-									reject( err );
-								} );
-							} )
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
+								} )
+							}
 						} else {
 							Vue.prototype.$loading.hide( );
 							Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
