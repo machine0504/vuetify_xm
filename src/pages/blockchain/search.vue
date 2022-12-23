@@ -4,7 +4,7 @@
     <div class="content-area pt-1 px-4 pb-3" ref="contentRef">
       <div class="search-div" ref="searchDiv">
         <div class="r">
-          <bit-input class="search-input" v-model="baseKey" auto-grow label="baseKey"></bit-input>
+          <bit-input class="search-input" v-model="baseKey" auto-grow label="区块链链码"></bit-input>
           <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="getList">
             <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
             搜索
