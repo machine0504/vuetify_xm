@@ -6,6 +6,12 @@
       <div class="result-area" ref="resultRef">
         <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
           <template v-slot:item.btns="{ item }">
+            <v-btn v-if="zt==1&&item.yjnr=='success'" class="mb-1 ml-2 mt-1" color="success">
+              过户成功
+            </v-btn>
+            <v-btn v-if="zt==1&&item.yjnr!='success'" class="mb-1 ml-2 mt-1" color="red">
+              <span style="color:#fff;">过户失败</span>
+            </v-btn>
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goDetail(item)">
               详情
             </v-btn>
@@ -77,7 +83,7 @@ export default {
       this.getList()
     },
     goDetail(item) {
-      this.$router.push(`/baoji_gh_detail?ywbh=${item.ywbh}&type=${this.type}`)
+      this.$router.push(`/baoji_gh_detail?ywbh=${item.ywbh}&type=${this.type}&isFinished=${this.zt == 1 ? true : false}`)
     }
   },
 }
