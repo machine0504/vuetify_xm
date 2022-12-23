@@ -288,7 +288,7 @@ export default {
         this.$loading.hide()
         this.yewuItems = res.rows
         this.$refs.scroll.scrollTop = 0
-        this.pageotel = res.total
+        this.pagetotel = res.total
         console.log(res.rows)
         if (res.rows.length > 0) {
           this.pageInfoIndex = 1
