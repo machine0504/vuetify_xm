@@ -546,6 +546,7 @@ export default [
 		name: 'detail_qzx',
 		component: () => import('@/pages/detail/detail_qzx'),
 		meta: {
+			keepAlive: true,
 			auth: true
 		}
 	},

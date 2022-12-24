@@ -1,5 +1,5 @@
 <template>
-	<div class="page-detail" ref="pageDetail" v-if="!isLoad" :style="{width:versionType.indexOf('汉中')!=-1?'calc(100% - 256px)':'100%',left:versionType.indexOf('汉中')!=-1?'256px':'100%'}">
+	<div class="page-detail" ref="pageDetail" v-if="!isLoad" :style="{width:versionType.indexOf('汉中')!=-1?'calc(100% - 256px)':'100%',left:versionType.indexOf('汉中')!=-1?'256px':'0'}">
 		<v-tabs v-model="tab" class="bit-tabs" dark center-active :centered="false" :prev-icon="undefined" :next-icon="undefined" ref="bitTabsRef">
 			<!-- 业务 -->
 			<template >
@@ -17,7 +17,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="llywmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh" :hint="ywbh?'':'保存后回显业务编号'"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh" :hint="ywbh?'':'保存后回显业务编号'"></bit-input>
+											</v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -26,144 +28,80 @@
 					</div>
 				</v-tab-item>
 			</template>
-			<!-- 开发企业 -->
-			<template >
-				<v-tab href="#tab_kfqy_0">
-					<span>开发企业</span>
-					<span class="bit-hidden">{{ initTabFn(`tab_kfqy_0`) }}</span>
-				</v-tab>
-				<v-tab-item :eager="false" :value="`tab_kfqy_0`" :key="`tab_kfqy_0`">
-					<v-form ref="tab_kfqy_0" lazy-validation>
-						<!-- 开发企业 -->
-						<div>
-							<div class="modules-content">
-								<v-card outlined>
-									<v-card-text class="pa-1 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="全称" v-model="ywData.kfqy.dwqch"></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="证件类别" v-model="ywData.kfqy.zjlb"></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="证件号码" v-model="ywData.kfqy.zjhm"></bit-input>
-											</v-col>
-											<!-- 法定代表人 -->
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div>
-							<!-- 代理人 -->
-						</div>
-					</v-form>
-				</v-tab-item>
-			</template>
-			<!-- 账户管理 -->
+			<!-- 楼栋 -->
 			<template >
 				<v-tab href="#tab_zh_0">
-					<span>账户管理</span>
+					<span>楼栋</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_zh_0`) }}</span>
 				</v-tab>
 				<v-tab-item :eager="false" :value="`tab_zh_0`" :key="`tab_zh_0`">
-					<v-form ref="tab_zh_0" lazy-validation>
-						<div class="bit-title">
-							<bit-title title="银行">
-								<template slot="btn">
-									<template v-if="canEditFn()">
-										<v-btn title="添加银行" class="add-btn px-0 ml-3" style="padding:0 8px !important" depressed color="primary" @click="addYHFn">添加银行</v-btn>
-									</template>
-								</template>
-							</bit-title>
-						</div>
-						<template v-for="(yh, index) in ywData.yhlist">
-							<div class="modules-content" :key="'index_yh' + index" style="margin-bottom: 10px;">
-								<v-card outlined>
-									<v-card-text class="pa-1 pb-3 pt-1">
-										<div class="tool-btn-div">
-											<template v-if="canEditFn()">
-												<v-btn title="移除银行" class="del-btn"  style="padding:0 8px !important"  depressed color="error" @click="delYHFn(yh)">移除银行</v-btn>
-											</template>	
-										</div>
-										<v-row class="pa-0 ma-0">
-											<!-- 银行 -->
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="8">
-												<bit-input :disabled="!canEditFn()" auto-grow label="开户行" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="yh.khf"></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" auto-grow label="联行号" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="yh.lhh"></bit-input>
-											</v-col>
-											<!-- 账户 -->
-											<v-col class="pa-0 px-2 pt-3" cols="12" sm="12" md="12" lg="12">
-												<div class="bit-title">
-													<bit-title title="账户">
-														<template slot="btn">
-															<template v-if="canEditFn()">
-																<v-btn title="添加账户" class="add-btn px-0 ml-3" style="padding:0 8px !important" depressed color="primary" @click="addZHFn(yh)">添加账户</v-btn>
-															</template>
-														</template>
-													</bit-title>
-												</div>
-												<template v-for="(zh, index1) in yh.zhlist">
-													<div class="modules-content" :key="'index_zh' + index1">
-														<v-card outlined>
-															<v-card-text class="pa-1 pb-3 pt-1">
-																<div class="tool-btn-div">
-																	<template v-if="canEditFn()">
-																		<v-btn title="移除账户" class="del-btn" style="padding:0 8px !important" depressed color="error" @click="delZHFn(zh,yh)">移除账户</v-btn>
-																	</template>	
-																</div>
-																<v-row class="pa-0 ma-0">
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																		<bit-select
-																			:disabled="!canEditFn()"
-																			:required="canEditFn()"
-																			noDefault
-																			auto-grow 
-																			label="账户类别" 
-																			v-model="zh.zhlb" 
-																			:items="[{dicKey:'一般户',dicValue:'一般户'},{dicKey:'基本户',dicValue:'基本户'},{dicKey:'监管户',dicValue:'监管户'}]" 
-																			:rules="(canEditFn())?formRules.NOEmpty:[]"
-																			itemValue="dicKey" 
-																			itemText="dicValue"
-																		></bit-select>
-																	</v-col>
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																		<bit-input :disabled="!canEditFn()" auto-grow label="账户名" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="zh.zhm"></bit-input>
-																	</v-col>
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																		<bit-input :disabled="!canEditFn()" auto-grow label="账户" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="zh.zh"></bit-input>
-																	</v-col>
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																		<bit-select
-																			:disabled="!canEditFn()"
-																			:required="canEditFn()"
-																			noDefault
-																			auto-grow 
-																			label="是否已申领POS机" 
-																			
-																			:items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" 
-																			:rules="(canEditFn())?formRules.NOEmpty:[]"
-																			@change="getPosChangeFn($event,zh)"
-																			itemValue="dicKey" 
-																			itemText="dicValue"
-																		></bit-select>
-																	</v-col>
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="zh.getPos=='是'">
-																		<bit-input :disabled="!canEditFn()" auto-grow label="POS机编号" :required="canEditFn()" :rules="canEditFn()?formRules.NOEmpty:[]" v-model="zh.posnum"></bit-input>
-																	</v-col>
-																</v-row>
-															</v-card-text>
-														</v-card>
-													</div>
-												</template>
-											</v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
+					<div style="display: flex;justify-content: space-between;align-items: flex-start;">
+						<div class="l" style="flex: 1;margin-right: 5px;">
+							<bit-title title="期楼栋"></bit-title>
+							<div class="modules-div">
+								<div class="modules-content">
+									<v-card outlined>
+										<v-card-text class="pa-1 pb-3 pt-1">
+											<v-row class="pa-0 ma-0">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="楼号" v-model="ywData.zh.qzh.lh"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="坐落" v-model="ywData.zh.qzh.zl"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="楼号" v-model="ywData.zh.qzh.lh"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="坐落" v-model="ywData.zh.qzh.zl"></bit-input>
+												</v-col>
+											</v-row>
+										</v-card-text>
+									</v-card>
+								</div>
 							</div>
-						</template>
-					</v-form>
+						</div>
+						<div class="r" style="flex: 1;margin-left: 5px;">
+							<bit-title title="现楼栋"></bit-title>
+							<div class="modules-div">
+								<v-form ref="form_zh_0" lazy-validation>
+									<div class="modules-content">
+										<v-card outlined>
+											<v-card-text class="pa-1 pb-3 pt-1">
+												<v-row class="pa-0 ma-0">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input auto-grow label="坐落" v-model="ywData.zh.xzh.zl"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input auto-grow label="坐落" v-model="ywData.zh.xzh.zl"></bit-input>
+													</v-col>
+												</v-row>
+											</v-card-text>
+										</v-card>
+									</div>
+								</v-form>
+							</div>
+						</div>
+					</div>
+				</v-tab-item>
+			</template>
+			<!-- 房屋 -->
+			<template >
+				<v-tab href="#tab_f_0">
+					<span>房屋</span>
+					<span class="bit-hidden">{{ initTabFn(`tab_f_0`) }}</span>
+				</v-tab>
+				<v-tab-item :eager="false" :value="`tab_f_0`" :key="`tab_f_0`">
+					<div class="f_div">
+						<div class="f_tool_div">1</div>
+						<div class="f_list_div">2</div>
+					</div>
 				</v-tab-item>
 			</template>
 			<!-- 附件 -->
@@ -173,18 +111,13 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_fj_0`) }}</span>
 				</v-tab>
 				<v-tab-item :eager="false" :value="`tab_fj_0`" :key="`tab_fj_0`">
-					<template v-if="ywbh">
 						<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
-					</template>
-					<template v-else>
-						<span style="display: flex;justify-content: center;align-items: center;color: rgba(0,0,0,.6);line-height: 50px;">保存后显示附件列表</span>
-					</template>
 				</v-tab-item>
 			</template>
 		</v-tabs>
 		
 		<!-- 按钮 -->
-		<btn ref="btn" :btnType="btnType" style="background-color: #fff;padding-left: 256px;"></btn>
+		<btn ref="btn" :btnType="btnType" style="background-color: #fff;"></btn>
 		
 	</div>
 </template>
@@ -195,7 +128,8 @@ import upLoad from '@/components/uploads/zjdata';
 
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { btn },
+	components: { btn,upLoad },
+	name:'detail_qzx',
 	data() {
 		return {
 			formRules,
@@ -203,13 +137,11 @@ export default {
 			tabArr: [],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
-			zhlbArr:[],
 			isLoad: true,
 			ywbh: '',
 			ywxh: '',
 			ywdy: null,
 			ywData:{},
-			dwinfoData:{},
 			btnType:{},
 			zjlbData: [],
 			listLoad:false,
@@ -219,15 +151,13 @@ export default {
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
-		if( this.$route.query.ywxh){
+		if(this.$route.query.ywxh&&this.$route.query.ywbh){
 			this.ywxh = this.$route.query.ywxh;
-			if(this.$route.query.ywbh){
-				this.ywbh = this.$route.query.ywbh;	
-			}
+			this.ywbh = this.$route.query.ywbh;	
 			await this.init();
 		}else{
 			await this.$loading.hide();
-			await this.$confirm('参数错误,缺少ywxh!', [
+			await this.$confirm('参数错误,缺少ywxh或ywbh!', [
 				{
 					text: '知道了'
 				}
@@ -253,62 +183,12 @@ export default {
 			this.hiddenLoadFn(true);
 			this.isLoad = true;
 			await this.getYwdyFn(async () => {
-				if(this.ywbh){
-					await this.getDetailDataFn(async ()=>{
-						await this.getZjlbFn(async () => {
-							this.btnTypeFn();
-						})
-					})
-				}else{
-					await this.getDwInfo(async()=>{
-						//初始数据
-						this.ywData.hd = {};
-						this.ywData.ywxh = this.ywxh;
-						this.ywData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-						this.ywData.kfqy = {
-							dwlb: '开发企业',
-							js: '开发企业',
-							dwqch: this.dwinfoData.dwqch,
-							zjlb: this.dwinfoData.zjlb,
-							zjhm: this.dwinfoData.zjhm,
-							lxdh:this.dwinfoData.lxdh,
-							dz:this.dwinfoData.dz
-						}
-						this.ywData.yhlist = [
-							{
-								khf:'',
-								lhh:'',
-								zhlist:[
-									{
-										zhm:'',
-										zh:'',
-										zhlb:'',
-										getPos:'',
-										posnum:''
-									}
-								]
-							}
-						];
-						this.isFQR = '是';
+				await this.getDetailDataFn(async ()=>{
+					await this.getZjlbFn(async () => {
 						this.btnTypeFn();
 					})
-				}
+				})
 			});
-		},
-		//获取单位详细信息
-		async getDwInfo(callback) {
-			if(this.ywdy.hddy.hdwzh=='首活动'){
-				await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false }).then(res => {
-					this.dwinfoData = res ? res : {};
-					if (callback) {
-						callback();
-					}		
-				});
-			}else{
-				if (callback) {
-					callback();
-				}	
-			}
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
@@ -326,15 +206,460 @@ export default {
 		},
 		//获取业务详情
 		async getDetailDataFn(callback){
-			await this.$http.post('/zhgl/getZhglDetail',{ ywbh: this.ywbh },{ bitload: false }).then(async res=>{
-				this.ywData = res;
-				if(this.ywData.hd&&this.ywData.hd.cjrdwmc==this.grInfo.dwinfo.dwqch&&(this.ywData.hd.cjrxh==this.grInfo.grxh||(this.ywData.hd.cjrmc==this.grInfo.grqch&&this.ywData.hd.cjrzjhm==this.grInfo.zjhm))){
-					this.isFQR = '是';
-				}
-				if (callback) {
+			this.isFQR = '是';
+			this.ywData = {
+    "ywxh": "8093",
+		ywbh:'123456789',
+    "hd": {
+        "ywxlxh": 8093,
+				ywbh:'123456789'
+    },
+    "zh": {
+        "qzh": {
+            "zhbm": "",
+            "jzjg3": "",
+            "jzjg1": "",
+            "jzjg2": "",
+            "jgrq": "",
+            "dscs": "",
+            "zhdjdydm": "中兴西大街100号保利云上3号楼",
+            "dwqch": "",
+            "lxh": "",
+            "jzwjbjg": "",
+            "dwzjhm": "",
+            "ghyt1": "",
+            "ghyt2": "",
+            "zcs": "",
+            "dxcs": "",
+            "xqyh": "100号保利云上",
+            "zl": "中兴西大街100号保利云上3号楼",
+            "jzhwzht": 2,
+            "xmmc": "100号保利云上",
+            "zts": "",
+            "jzwjbyt": "",
+            "xq": "100号保利云上",
+            "ljx": "中兴西大街",
+            "sfxs": true,
+            "lh": "3号楼",
+            "uuid": "bujwdzy1f30f23f"
+        },
+        "xzh": {
+            "zhbm": "",
+            "jzjg3": "",
+            "jzjg1": "",
+            "jzjg2": "",
+            "jgrq": "",
+            "dscs": "",
+            "zhdjdydm": "中兴西大街100号保利云上3号楼",
+            "dwqch": "",
+            "lxh": "",
+            "jzwjbjg": "",
+            "dwzjhm": "",
+            "ghyt1": "",
+            "ghyt2": "",
+            "zcs": "",
+            "dxcs": "",
+            "xqyh": "100号保利云上",
+            "zl": "中兴西大街100号保利云上3号楼",
+            "jzhwzht": 2,
+            "xmmc": "100号保利云上",
+            "zts": "",
+            "jzwjbyt": "",
+            "xq": "100号保利云上",
+            "ljx": "中兴西大街",
+            "sfxs": true,
+            "lh": "3号楼",
+            "uuid": "bujwdzy1f30f23f"
+        },
+        "f": [
+            {
+                "qf": {
+                    "hh": "",
+                    "qsc": -1,
+                    "fh": "-102",
+                    "ywbjsj": "2022-01-26 11:40:18",
+                    "choose": "true",
+                    "syq": "true",
+                    "ghyt": "地下室",
+                    "mylc": "-1",
+                    "hx": "一居室",
+                    "yyq": "true",
+                    "dy": "无单元",
+                    "tnjzmj": 90,
+                    "ftjzmj": 10,
+                    "jzmj": 100,
+                    "fwxz": "市场化商品房",
+                    "ywxl": "",
+                    "ywlb": "测绘成果备案新建",
+                    "fwlx": "仓储用房",
+                    "xzq": "true",
+                    "zhzhc": -1,
+                    "fbm": "9876540000024097",
+                    "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
+                    "chx": "东",
+                    "hxjg": "平层",
+                    "hdjdydm": "9876543211000000000F00010002",
+                    "dyq": "true",
+                    "jzjg": "钢筋混凝土结构"
+                },
+                "xf": [
+                    {
+                        "hh": "",
+                        "qsc": -1,
+                        "fh": "-102",
+                        "ywbjsj": "2022-01-26 11:40:18",
+                        "choose": "true",
+                        "syq": "true",
+                        "ghyt": "地下室",
+                        "mylc": "-1",
+                        "hx": "一居室",
+                        "yyq": "true",
+                        "dy": "无单元",
+                        "tnjzmj": 90,
+                        "ftjzmj": 10,
+                        "jzmj": 100,
+                        "fwxz": "市场化商品房",
+                        "ywxl": "",
+                        "ywlb": "测绘成果备案新建",
+                        "fwlx": "仓储用房",
+                        "xzq": "true",
+                        "zhzhc": -1,
+                        "fbm": "9876540000024097",
+                        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
+                        "chx": "东",
+                        "hxjg": "平层",
+                        "hdjdydm": "9876543211000000000F00010002",
+                        "dyq": "true",
+                        "jzjg": "钢筋混凝土结构"
+                    }
+                ]
+            },
+            {
+                "qf": {
+                    "hh": "",
+                    "qsc": -1,
+                    "fh": "-101",
+                    "ywbjsj": "2022-01-26 11:40:18",
+                    "choose": "true",
+                    "syq": "true",
+                    "ghyt": "地下室",
+                    "mylc": "-1",
+                    "hx": "一居室",
+                    "yyq": "true",
+                    "dy": "无单元",
+                    "tnjzmj": 90,
+                    "ftjzmj": 10,
+                    "jzmj": 100,
+                    "fwxz": "市场化商品房",
+                    "ywxl": "",
+                    "ywlb": "测绘成果备案新建",
+                    "fwlx": "仓储用房",
+                    "xzq": "true",
+                    "zhzhc": -1,
+                    "fbm": "9876540000024096",
+                    "zl": "中兴西大街100号保利云上3号楼-1层无单元-101",
+                    "chx": "东",
+                    "hxjg": "平层",
+                    "hdjdydm": "9876543211000000000F00010001",
+                    "dyq": "true",
+                    "jzjg": "钢筋混凝土结构"
+                },
+                "xf": [
+                    {
+                        "hh": "",
+                        "qsc": -1,
+                        "fh": "-101",
+                        "ywbjsj": "2022-01-26 11:40:18",
+                        "choose": "true",
+                        "syq": "true",
+                        "ghyt": "地下室",
+                        "mylc": "-1",
+                        "hx": "一居室",
+                        "yyq": "true",
+                        "dy": "无单元",
+                        "tnjzmj": 90,
+                        "ftjzmj": 10,
+                        "jzmj": 100,
+                        "fwxz": "市场化商品房",
+                        "ywxl": "",
+                        "ywlb": "测绘成果备案新建",
+                        "fwlx": "仓储用房",
+                        "xzq": "true",
+                        "zhzhc": -1,
+                        "fbm": "9876540000024096",
+                        "zl": "中兴西大街100号保利云上3号楼-1层无单元-101",
+                        "chx": "东",
+                        "hxjg": "平层",
+                        "hdjdydm": "9876543211000000000F00010001",
+                        "dyq": "true",
+                        "jzjg": "钢筋混凝土结构"
+                    }
+                ]
+            },
+            {
+                "qf": {
+                    "hh": "",
+                    "qsc": 1,
+                    "fh": "102",
+                    "ywbjsj": "2022-01-26 11:40:18",
+                    "choose": "true",
+                    "syq": "true",
+                    "ghyt": "住宅",
+                    "mylc": "1",
+                    "hx": "一居室",
+                    "yyq": "true",
+                    "dy": "无单元",
+                    "tnjzmj": 90,
+                    "ftjzmj": 10,
+                    "jzmj": 100,
+                    "fwxz": "市场化商品房",
+                    "ywxl": "",
+                    "ywlb": "测绘成果备案新建",
+                    "fwlx": "住宅",
+                    "xzq": "true",
+                    "zhzhc": 1,
+                    "fbm": "9876540000024099",
+                    "zl": "中兴西大街100号保利云上3号楼1层无单元102室",
+                    "chx": "东",
+                    "hxjg": "平层",
+                    "hdjdydm": "9876543211000000000F00010004",
+                    "dyq": "true",
+                    "jzjg": "钢筋混凝土结构"
+                },
+                "xf": [
+                    {
+                        "hh": "",
+                        "qsc": 1,
+                        "fh": "102",
+                        "ywbjsj": "2022-01-26 11:40:18",
+                        "choose": "true",
+                        "syq": "true",
+                        "ghyt": "住宅",
+                        "mylc": "1",
+                        "hx": "一居室",
+                        "yyq": "true",
+                        "dy": "无单元",
+                        "tnjzmj": 90,
+                        "ftjzmj": 10,
+                        "jzmj": 100,
+                        "fwxz": "市场化商品房",
+                        "ywxl": "",
+                        "ywlb": "测绘成果备案新建",
+                        "fwlx": "住宅",
+                        "xzq": "true",
+                        "zhzhc": 1,
+                        "fbm": "9876540000024099",
+                        "zl": "中兴西大街100号保利云上3号楼1层无单元102室",
+                        "chx": "东",
+                        "hxjg": "平层",
+                        "hdjdydm": "9876543211000000000F00010004",
+                        "dyq": "true",
+                        "jzjg": "钢筋混凝土结构"
+                    }
+                ]
+            },
+            {
+                "qf": {
+                    "hh": "",
+                    "qsc": 1,
+                    "fh": "101",
+                    "ywbjsj": "2022-01-26 11:40:18",
+                    "choose": "true",
+                    "syq": "true",
+                    "ghyt": "住宅",
+                    "mylc": "1",
+                    "hx": "一居室",
+                    "yyq": "true",
+                    "dy": "无单元",
+                    "tnjzmj": 90,
+                    "ftjzmj": 10,
+                    "jzmj": 100,
+                    "fwxz": "市场化商品房",
+                    "ywxl": "",
+                    "ywlb": "测绘成果备案新建",
+                    "fwlx": "住宅",
+                    "xzq": "true",
+                    "zhzhc": 1,
+                    "fbm": "9876540000024098",
+                    "zl": "中兴西大街100号保利云上3号楼1层无单元101室",
+                    "chx": "东",
+                    "hxjg": "平层",
+                    "hdjdydm": "9876543211000000000F00010003",
+                    "dyq": "true",
+                    "jzjg": "钢筋混凝土结构"
+                },
+                "xf": [
+                    {
+                        "hh": "",
+                        "qsc": 1,
+                        "fh": "101",
+                        "ywbjsj": "2022-01-26 11:40:18",
+                        "choose": "true",
+                        "syq": "true",
+                        "ghyt": "住宅",
+                        "mylc": "1",
+                        "hx": "一居室",
+                        "yyq": "true",
+                        "dy": "无单元",
+                        "tnjzmj": 90,
+                        "ftjzmj": 10,
+                        "jzmj": 100,
+                        "fwxz": "市场化商品房",
+                        "ywxl": "",
+                        "ywlb": "测绘成果备案新建",
+                        "fwlx": "住宅",
+                        "xzq": "true",
+                        "zhzhc": 1,
+                        "fbm": "9876540000024098",
+                        "zl": "中兴西大街100号保利云上3号楼1层无单元101室",
+                        "chx": "东",
+                        "hxjg": "平层",
+                        "hdjdydm": "9876543211000000000F00010003",
+                        "dyq": "true",
+                        "jzjg": "钢筋混凝土结构"
+                    }
+                ]
+            },
+            {
+                "qf": {
+                    "hh": "",
+                    "qsc": 2,
+                    "fh": "202",
+                    "ywbjsj": "2022-01-26 11:40:18",
+                    "choose": "true",
+                    "syq": "true",
+                    "ghyt": "住宅",
+                    "mylc": "2",
+                    "hx": "一居室",
+                    "yyq": "true",
+                    "dy": "无单元",
+                    "tnjzmj": 90,
+                    "ftjzmj": 10,
+                    "jzmj": 100,
+                    "fwxz": "市场化商品房",
+                    "ywxl": "",
+                    "ywlb": "测绘成果备案新建",
+                    "fwlx": "住宅",
+                    "xzq": "true",
+                    "zhzhc": 2,
+                    "fbm": "9876540000024101",
+                    "zl": "中兴西大街100号保利云上3号楼2层无单元202室",
+                    "chx": "东",
+                    "hxjg": "平层",
+                    "hdjdydm": "9876543211000000000F00010006",
+                    "dyq": "true",
+                    "jzjg": "钢筋混凝土结构"
+                },
+                "xf": [
+                    {
+                        "hh": "",
+                        "qsc": 2,
+                        "fh": "202",
+                        "ywbjsj": "2022-01-26 11:40:18",
+                        "choose": "true",
+                        "syq": "true",
+                        "ghyt": "住宅",
+                        "mylc": "2",
+                        "hx": "一居室",
+                        "yyq": "true",
+                        "dy": "无单元",
+                        "tnjzmj": 90,
+                        "ftjzmj": 10,
+                        "jzmj": 100,
+                        "fwxz": "市场化商品房",
+                        "ywxl": "",
+                        "ywlb": "测绘成果备案新建",
+                        "fwlx": "住宅",
+                        "xzq": "true",
+                        "zhzhc": 2,
+                        "fbm": "9876540000024101",
+                        "zl": "中兴西大街100号保利云上3号楼2层无单元202室",
+                        "chx": "东",
+                        "hxjg": "平层",
+                        "hdjdydm": "9876543211000000000F00010006",
+                        "dyq": "true",
+                        "jzjg": "钢筋混凝土结构"
+                    }
+                ]
+            },
+            {
+                "qf": {
+                    "hh": "",
+                    "qsc": 2,
+                    "fh": "201",
+                    "ywbjsj": "2022-01-26 11:40:18",
+                    "choose": "true",
+                    "syq": "true",
+                    "ghyt": "住宅",
+                    "mylc": "2",
+                    "hx": "一居室",
+                    "yyq": "true",
+                    "dy": "无单元",
+                    "tnjzmj": 90,
+                    "ftjzmj": 10,
+                    "jzmj": 100,
+                    "fwxz": "市场化商品房",
+                    "ywxl": "",
+                    "ywlb": "测绘成果备案新建",
+                    "fwlx": "住宅",
+                    "xzq": "true",
+                    "zhzhc": 2,
+                    "fbm": "9876540000024100",
+                    "zl": "中兴西大街100号保利云上3号楼2层无单元201室",
+                    "chx": "东",
+                    "hxjg": "平层",
+                    "hdjdydm": "9876543211000000000F00010005",
+                    "dyq": "true",
+                    "jzjg": "钢筋混凝土结构"
+                },
+                "xf": [
+                    {
+                        "hh": "",
+                        "qsc": 2,
+                        "fh": "201",
+                        "ywbjsj": "2022-01-26 11:40:18",
+                        "choose": "true",
+                        "syq": "true",
+                        "ghyt": "住宅",
+                        "mylc": "2",
+                        "hx": "一居室",
+                        "yyq": "true",
+                        "dy": "无单元",
+                        "tnjzmj": 90,
+                        "ftjzmj": 10,
+                        "jzmj": 100,
+                        "fwxz": "市场化商品房",
+                        "ywxl": "",
+                        "ywlb": "测绘成果备案新建",
+                        "fwlx": "住宅",
+                        "xzq": "true",
+                        "zhzhc": 2,
+                        "fbm": "9876540000024100",
+                        "zl": "中兴西大街100号保利云上3号楼2层无单元201室",
+                        "chx": "东",
+                        "hxjg": "平层",
+                        "hdjdydm": "9876543211000000000F00010005",
+                        "dyq": "true",
+                        "jzjg": "钢筋混凝土结构"
+                    }
+                ]
+            }
+        ]
+    }
+};
+			console.log(this.ywData)
+			if (callback) {
 					callback();
 				}	
-			})
+			//await this.$http.post('/zhgl/getZhglDetail',{ ywbh: this.ywbh },{ bitload: false }).then(async res=>{
+			// 	this.ywData = res;
+			// 	if(this.ywData.hd&&this.ywData.hd.cjrdwmc==this.grInfo.dwinfo.dwqch&&(this.ywData.hd.cjrxh==this.grInfo.grxh||(this.ywData.hd.cjrmc==this.grInfo.grqch&&this.ywData.hd.cjrzjhm==this.grInfo.zjhm))){
+			// 		this.isFQR = '是';
+			// 	}
+			// 	if (callback) {
+			// 		callback();
+			// 	}	
+			// })
 		},
 		//按钮判断
 		async btnTypeFn(){
@@ -362,11 +687,7 @@ export default {
 									})
 								}
 				      }
-				    }
-				  ]
-				};
-				if(this.ywbh){
-					this.btnType.btns.push(
+				    },
 						{
 						  str: `提交管理部门审核`,
 						  color: '#FF9652',
@@ -394,8 +715,8 @@ export default {
 								}
 						  }
 						}
-					)
-				}
+				  ]
+				};
 			}
 			
 			this.isLoad = false;
@@ -404,8 +725,6 @@ export default {
 				clearTimeout(timer);
 				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
 				this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight+60}px)`;
-				this.listDivW = (this.$refs.bitTabsRef.$el.offsetWidth - 40)/2;
-				this.listDivH = this.$refs.bitTabsRef.$el.offsetHeight -52;
 				this.loadOnceFn();
 			},0);
 			this.hiddenLoadFn(false)
@@ -432,81 +751,18 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(callback) {
 			this.zjlbData = [];
-			if(this.ywbh){
-				await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-					this.zjlbData = res.total;
-					if (callback) {
-						callback();
-					} else {
-						await this.$loading.hide();
-					}
-				}).catch(async err => {
-					await this.$loading.hide();
-				});
-			}else{
+			await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
+				this.zjlbData = res.total;
 				if (callback) {
 					callback();
 				} else {
 					await this.$loading.hide();
 				}
-			}	
+			}).catch(async err => {
+				await this.$loading.hide();
+			});
 		},
-		//添加银行
-		addYHFn(){
-			this.ywData.yhlist.push(
-				{
-					khf:'',
-					lhh:'',
-					zhlist:[
-						{
-							zhm:'',
-							zh:'',
-							zhlb:'',
-							getPos:'',
-							posnum:''
-						}
-					]
-				}
-			)
-			this.$forceUpdate();
-		},
-		//删除银行
-		async delYHFn(yh){
-			await this.$loading.show();
-			yh.sfyx = '0';
-			let index = this.ywData.yhlist.findIndex(val => val.sfyx && val.sfyx === '0');
-			this.ywData.yhlist.splice(index,index>-1?1:0);
-			this.$forceUpdate();
-			await this.$loading.hide();
-		},
-		//添加账户
-		addZHFn(yh){
-			yh.zhlist.push(
-				{
-					zhm:'',
-					zh:'',
-					zhlb:'',
-					getPos:'',
-					posnum:''
-				}
-			);
-			this.$forceUpdate();
-		},
-		//删除账户
-		async delZHFn(zh,yh){
-			await this.$loading.show();
-			zh.sfyx = '0';
-			let index = yh.zhlist.findIndex(val => val.sfyx && val.sfyx === '0');
-			yh.zhlist.splice(index,index>-1?1:0);
-			this.$forceUpdate();
-			await this.$loading.hide();
-		},
-		//getPosChangeFn
-		getPosChangeFn(e,zh){
-			this.$set(zh,'getPos',e);
-			this.$set(zh,'posnum','');
-			this.$forceUpdate();
-		},
+		
 		//验证
 		formValidateFn(validate){
 			if(validate == void 0){validate = false}
