@@ -246,6 +246,9 @@
                                 <span>{{ '卖方快递信息' }}</span>
                               </v-btn>
                             </div>
+                            <v-btn v-if="lc.hdmc == '申请'&&transferResult&&transferResult.isExit" style="margin:5px;" dark small color="indigo" @click="transferResultDialog = true">
+                              <span>{{ '过户结果' }}</span>
+                            </v-btn>
                             <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
                               <div v-if="lc.hdmc == ht.jd && (lc.zt == '1' || lc.hdmc == '申请')">
                                 <template v-for="(htBt, htBtIndex) in ht.wj">
@@ -405,7 +408,7 @@
                           <v-stepper-content step="" class="py-0">
                             <div class="sj">开始时间: {{ rz.cjsj||'' }}</div>
                             <div class="sj">完成时间: {{ rz.wcsj||'' }}</div>
-                            <div class="sj" v-if="isBeihai">操作者: {{!rz.wcsj&&(rz.hdmc=='受理'||rz.hdmc=='办结')? '':index==0? cjr:grInfo.dwinfo.dwlb.indexOf('住建')==-1||(rz.hdmc=='受理'||rz.hdmc=='办结')? rz.wcrdwmc?rz.wcrdwmc:'北海市房地产交易中心':rz.wcrmc}}</div>
+                            <div class="sj" v-if="isBeihai">操作者: {{!rz.wcsj&&(rz.hdmc=='受理'||rz.hdmc=='办结')? '':rz.hdmc=='申请'? cjr:grInfo.dwinfo.dwlb.indexOf('住建')==-1||(rz.hdmc=='受理'||rz.hdmc=='办结')? rz.wcrdwmc?rz.wcrdwmc:'北海市房地产交易中心':rz.wcrmc}}</div>
                             <div class="sj" v-if="!isBeihai">完成人：{{ rz.wcrmc }}</div>
                             <div class="sj" v-if="rz.yjnr">
                               <span v-if="rz.yjnr" class="yjnr-span">
@@ -548,6 +551,36 @@
           </v-row>
         </v-list>
         <v-divider></v-divider>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="transferResultDialog" max-width="500">
+      <v-card>
+        <v-card-title class="headline" style="font-size: 30px;color:#929191;">过户结果</v-card-title>
+        <v-card-text>
+          <div>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="transferResult.water">
+              <bit-input disabled auto-grow label="自来水" :value="transferResult.water.isFinish? transferResult.water.type=='success'?'过户成功':`过户失败(${transferResult.water.msg})`:'未完成过户'"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="transferResult.electricity">
+              <bit-input disabled auto-grow label="供电" :value="transferResult.electricity.isFinish? transferResult.electricity.type=='success'?'过户成功':`过户失败(${transferResult.electricity.msg})`:'未完成过户'"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="transferResult.gas">
+              <bit-input disabled auto-grow label="天然气" :value="transferResult.gas.isFinish? transferResult.gas.type=='success'?'过户成功':`过户失败(${transferResult.gas.msg})`:'未完成过户'"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="transferResult.heating">
+              <bit-input disabled auto-grow label="供暖" :value="transferResult.heating.isFinish? transferResult.heating.type=='success'?'过户成功':`过户失败(${transferResult.heating.msg})`:'未完成过户'"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="transferResult.tv">
+              <bit-input disabled auto-grow label="有限电视" :value="transferResult.tv.isFinish? transferResult.tv.type=='success'?'过户成功':`过户失败(${transferResult.tv.msg})`:'未完成过户'"></bit-input>
+            </v-col>
+          </div>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="green darken-1" text @click="transferResultDialog = false">
+            关闭
+          </v-btn>
+        </v-card-actions>
       </v-card>
     </v-dialog>
   </div>
@@ -703,7 +736,9 @@ export default {
       jdKdxx: "",
       rzData: [],
       czr: '',
-      paymentCode: ''
+      paymentCode: '',
+      transferResult: '',
+      transferResultDialog: false
     };
   },
   async mounted() {
@@ -729,6 +764,9 @@ export default {
     if (grInfo.dqdwlb && grInfo.dqdwlb == '开发企业') {
       //if(grInfo.dqdwlb && grInfo.dqdwlb=="开发企业" && window.baseConfig.versionType.indexOf('盐城')!=-1){
       this.isAppear = true;
+    }
+    if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
+      await this.getTransferResult()
     }
     await this.$loading.hide();
   },
@@ -1523,6 +1561,14 @@ export default {
       document.body.removeChild(el)
       this.$message.success('已复制缴款码到剪贴板！')
     },
+    //2022-12-20 查询过户结果
+    async getTransferResult() {
+      await this.$http.post('/adiAllPost/yth-ldgh-ghjg', {
+        ywbh: this.paramData.ywbh
+      }).then(res => {
+        this.transferResult = res
+      })
+    }
   }
 };
 </script>

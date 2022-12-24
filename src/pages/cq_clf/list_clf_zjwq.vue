@@ -89,7 +89,7 @@
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
                 <v-btn v-if="zt==1&&versionType.indexOf('重庆')>=0&&ywxh!=16316&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='80290'))"  :disabled="item.hdmc=='申请'"  @click='wqbiangeng(item)'    color="primary" >网签变更</v-btn>
-                <v-btn v-if="zt==1&&ywxh!=80290&&(grInfo.dwinfo.dwlb=='经纪企业'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"   @click='wqzxts(item)'    color="primary" >
+                <v-btn v-if="zt==1&&ywxh!=80290&&(grInfo.dwinfo.dwlb=='经纪企业'||grInfo.dwinfo.dwlb=='有房单位'||(grInfo.dwinfo.dwlb=='有房家庭'&&ywxh=='16316'))"   @click='wqzxts(item)'    color="primary" >
                     <span v-if="versionType.indexOf('北海')>=0">解除买卖合同</span>
                     <span v-else>网签解除</span>
                 </v-btn>
@@ -277,6 +277,7 @@
             },
             //初始化
 			async searchFn(){
+                this.listData = []
                 if(this.zt==0){
                     this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,nonWq:'true'}).then(res=>{
                         this.listData = res.rows
@@ -286,8 +287,7 @@
                         this.listData = res.rows
                     })
                 }
-              
-				this.listData = []
+                
 			},
            
 			//存量房买卖业务申请

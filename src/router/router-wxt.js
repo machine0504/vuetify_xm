@@ -1030,4 +1030,10 @@ export default [
 		name: 'baoji_gh_detail',
 		component: () => import('@/pages/baoji_gh/detail')
 	},
+	// 20221220 区块链查询
+	{
+		path: '/blockchain_search',
+		name: 'blockchain_search',
+		component: () => import('@/pages/blockchain/search')
+	},
 ]
