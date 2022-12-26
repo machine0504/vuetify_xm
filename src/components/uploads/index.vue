@@ -747,7 +747,7 @@ export default {
             if (
               window.baseConfig.versionType.indexOf('北海') != -1 &&
               this.$bit.deviceType == 'PC' &&
-              this.grInfo.dqdwlb.indexOf('住建') == -1
+              this.grInfo.dqdwlb.indexOf('住建') != -1
             ) {
               if (this.$root.$children[0].$refs.externalDevices) {
                 this.externalDevices =
