@@ -528,18 +528,43 @@ export default {
 			return postArr;
 		},
 		//期转现 生成业务
-		toXApplyFn(item){
-			let postL = {...item};
-			delete postL.lpb;
-			let postData = {
-				
-				ywxh:this.ywxh,
-				hd:{
-					ywxlxh:this.ywdy.ywxl[0].ywdyxh
-				},
-				f:[]
-			}
-			console.log(postData);
+		async toXApplyFn(item){
+			let postZH = {...item};
+			delete postZH.lpb;
+			//获取房屋
+			await this.$loading.show();
+			await this.$http.post("/businesslpb/getlpb", {...this.searchData,ywxh:this.ywxh,...postZH},{bitload:false}).then(async res=>{
+				if(res.lpb&&res.lpb.length>0){
+					let postData = {
+						ywxh:this.ywxh,
+						hd:{
+							ywxlxh:this.ywdy.ywxl[0].ywdyxh
+						},
+						zh:{
+							qzh:postZH,
+							xzh:postZH,
+							f:[]
+						},
+					}
+					res.lpb.forEach(val=>{
+						postData.zh.f.push({
+							qf:val,
+							xf:[val]
+						})
+					})
+					//生成业务
+					await this.$loading.hide();
+					console.log(postData);
+					this.$bit.router.push('detail_qzx',{ywxh:8093,ywbh:123456789})
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('未查询到该幢下户信息!',[{text:'知道了'}])
+				}	
+			}).catch(async err=>{
+				await this.$loading.hide();
+				await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
+			})
+			
 		},
 		
 	}

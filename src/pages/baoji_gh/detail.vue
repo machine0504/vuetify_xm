@@ -111,7 +111,7 @@
           </v-row>
           <v-row style="padding-left:30px;margin-top:30px;">
             <v-col class="flex">
-              <img v-for="(ht,index) in detailData.mmhtList" :key="'ht_' + index" src="@/assets/Pdf.png" width="100" height="100" class="content" @click="showHt(ht.fileUrl)" />
+              <img v-for="(ht,index) in detailData.mmhtList" :key="'ht_' + index" src="@/assets/Pdf.png" width="100" height="100" class="content" @click="showHt(ht.wjxh)" />
             </v-col>
           </v-row>
           <v-row style="padding-left:10px;margin-top:20px;">
@@ -134,7 +134,7 @@
       </template>
     </v-tabs>
     <div class="flex-center">
-      <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="dialog=true">
+      <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="dialog=true" v-if="paramData.isFinished!='true'">
         保存过户
       </v-btn>
     </div>
@@ -233,8 +233,10 @@ export default {
     priviewImg(item) {
       this.$hevueImgPreview(item)
     },
-    showHt(url) {
-      window.open(url)
+    showHt(wjxh) {
+      this.$bit.router.push('/pdf-view', {
+        pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${wjxh}`)
+      });
     }
   }
 }
