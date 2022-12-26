@@ -1034,10 +1034,8 @@ export default {
                                     }
                                   }
                                 }); */
-								if(this.ywdy.hddy.llywmc.indexOf('现房转移')!=-1 || this.ywdy.hddy.llywmc.indexOf('存量房转移')!=-1){
-									console.log('提交先更新合同',222222);
-									await updateWdTb(this.ywbh); //更新輸出
-								}
+								console.log('提交先更新合同',222222);
+								await updateWdTb(this.ywbh); //更新輸出
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
                                   await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
@@ -1182,10 +1180,8 @@ export default {
                                     }
                                   }
                                 }); */
-								if(this.ywdy.hddy.llywmc.indexOf('现房转移')!=-1 || this.ywdy.hddy.llywmc.indexOf('存量房转移')!=-1){
-									console.log('提交先更新合同',222222);
-									await updateWdTb(this.ywbh); //更新輸出
-								}
+								console.log('提交先更新合同',222222);
+								await updateWdTb(this.ywbh); //更新輸出
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
 																	await this.$loading.show();
@@ -1226,10 +1222,8 @@ export default {
                           if (this.qlhb) {
                             this.qlinfoSave()
                           }
-						  if(this.ywdy.hddy.llywmc.indexOf('现房转移')!=-1 || this.ywdy.hddy.llywmc.indexOf('存量房转移')!=-1){
-						  	console.log('提交先更新合同',222222);
-						  	await updateWdTb(this.ywbh); //更新輸出
-						  }
+						  console.log('提交先更新合同',222222);
+						  await updateWdTb(this.ywbh); //更新輸出
                           //签名判断
                           await this.verifySignatureFn(async () => {
                             await this.$loading.hide();
