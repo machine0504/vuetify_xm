@@ -61,10 +61,6 @@
           <template v-slot:item.btns="{ item }">
             <span style="width: 0 !important;"></span>
             <!-- 撤件 -->
-            <!-- <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
-						  强制删除
-						  <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-						</v-btn> -->
             <template v-if="versionType.indexOf('盐城')!=-1&&item.ywbh.length==13">
               <template v-if="item.hdmc=='申请'&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
                 <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
@@ -72,7 +68,7 @@
                   <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
-              <template v-if="item.sjywmc.indexOf('存量房资金监管')<0&&lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
+              <template v-if="item.jfjfz!='是'&&item.sjywmc.indexOf('存量房资金监管')<0&&lcArr.indexOf(item.hdmc)!=-1&&item.isFQR=='是'&&((item.sjywmc.indexOf('抵(买卖)') == -1)||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw!='是')||(item.sjywmc.indexOf('抵(买卖)') != -1&&item.sfcjdyyw=='是'&&item.hdmc=='申请'))">
                 <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="revokeFn2(item)">
                   撤件
                   <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -244,7 +240,7 @@ export default {
   data() {
     return {
       nameExit,
-      lcArr: ['受理', '交款', '审批'],//1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结
+      lcArr: ['申请','受理', '交款', '审批'],//1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
       isLoad: true,

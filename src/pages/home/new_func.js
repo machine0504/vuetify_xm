@@ -272,7 +272,7 @@ function customMenuAddGroup(menu){
     let jfjfz_qk={
         hdzsmc:dealCustomMenu('交房即发证(全款)'),
         sjywmc:'交房即发证(全款)',
-        hdtb:'交房即发证(全款).png',
+        hdtb:window.baseConfig.versionType.indexOf('宝鸡') != -1?'宝鸡_交房即发证(全款).png':'交房即发证(全款).png',
         fn:()=>{
             if(window.baseConfig.versionType.indexOf('延安') != -1){
                 Vue.prototype.$bit.router.push(`/list_xf_lpb?ywxh=15951&jfjfz=1&type=agent`);
@@ -292,7 +292,7 @@ function customMenuAddGroup(menu){
     let jfjfz_dk={
         hdzsmc:dealCustomMenu('交房即发证(贷款)'),
         sjywmc:'交房即发证(贷款)',
-        hdtb:'交房即发证(贷款).png',
+        hdtb:window.baseConfig.versionType.indexOf('宝鸡') != -1?'宝鸡_交房即发证(贷款).png':'交房即发证(贷款).png',
         fn:()=>{
             if(window.baseConfig.versionType.indexOf('延安') != -1){
                 Vue.prototype.$bit.router.push(`/list_xf_lpb?ywxh=17709&jfjfz=1&type=agent`);
@@ -327,7 +327,7 @@ function customMenuAddGroup(menu){
         fn:()=>{
             Vue.prototype.$bit.router.push('/list_staff?ywxh=15991');
         },
-        hdtb:'合同网签.png',
+        hdtb:window.baseConfig.versionType.indexOf('宝鸡') != -1?'宝鸡_合同网签.png':'合同网签.png',
         xtmc:'一体化',
         hdmc:'申请',
         ywdyxh:'sqbdcdj'
@@ -339,7 +339,7 @@ function customMenuAddGroup(menu){
         fn:()=>{
             Vue.prototype.$bit.router.push('/list_staff?ywxh=15991');
         },
-        hdtb:'合同网签.png',
+        hdtb:window.baseConfig.versionType.indexOf('宝鸡') != -1?'宝鸡_合同网签.png':'合同网签.png',
         xtmc:'一体化',
         hdmc:'申请',
         ywdyxh:'esfzydj'
@@ -467,13 +467,13 @@ function customMenuAddGroup(menu){
                 }
             }
             else if(v.fzmc.indexOf('一件事')!=-1){
-                if(window.baseConfig.versionType.indexOf('延安') != -1){
-                    if(grInfo.dqdwlb=='资规局'){
+                if(window.baseConfig.versionType.indexOf('延安') != -1||window.baseConfig.versionType.indexOf('宝鸡') != -1){
+                    // if(grInfo.dqdwlb=='资规局'){
                         menu[i].children.push(sqbdcdj)
                         menu[i].children.push(esfzydj)
                         menu[i].children.push(jfjfz_qk)
                         menu[i].children.push(jfjfz_dk)
-                    }
+                    // }
                 }
             }
             else if(v.fzmc=='存量房业务办理'){

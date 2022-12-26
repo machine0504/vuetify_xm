@@ -643,6 +643,12 @@
                     data.zjjg =  maimai.zjjg
                     //data.zjr = maimai.zjr
                     data.zjr = []
+                    data.jd_gr = data.jd_gr.filter(item=>{
+                        return item.js.indexOf('代理')<0&&item.grlb.indexOf('代理')<0
+                    })
+                    data.yd_gr = data.yd_gr.filter(item=>{
+                        return item.js.indexOf('代理')<0&&item.grlb.indexOf('代理')<0
+                    })
                     if(this.grInfo.dwinfo.dwlb=='经纪企业'){
                         let dw = await this.$api.getDwInfo({dwqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:''},{errorHandle:false})
                         data.zjr.push(

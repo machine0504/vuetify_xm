@@ -5,7 +5,7 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
-    <v-tabs v-model="tab" class="bit-tabs1" :class="{'vertical':$bit.deviceType=='PC'}" dark center-active :centered="false" :vertical="$bit.deviceType=='PC'?true:false" :grow="$bit.deviceType=='PC'?false:true" :prev-icon="undefined" :next-icon="undefined">
+    <v-tabs v-model="tab" :id="versionType.indexOf('宝鸡')!=-1?'bit-tabs2':''" class="bit-tabs1" :class="{'vertical':$bit.deviceType=='PC'}" dark center-active :centered="false" :vertical="$bit.deviceType=='PC'?true:false" :grow="$bit.deviceType=='PC'?false:true" :prev-icon="undefined" :next-icon="undefined">
       <!-- 2020-12-22 最新排序 -->
       <!-- 业务 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
