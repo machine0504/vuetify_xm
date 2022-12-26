@@ -32,19 +32,18 @@ export default {
     };
   },
   async created() {
-    if (window.location.href.indexOf('code') == -1) {
-      await this.getCode()
-    }
-    if (this.$route.query.code) {
-      this.code = this.$route.query.code
-      await this.thirdLogin()
-    }
+		if (this.$route.query.code) {
+			this.code = this.$route.query.code;
+			await this.thirdLogin()
+		}else{
+			await this.getCode()
+		}
   },
   methods: {
     returnLogin(){
       this.$router.push('/login')
     },
-    getCode() {
+    async getCode() {
       /*
       安卓app打开第三方链接 会唤起默认的浏览器打开 这个暂时网上没有找到解决的办法
       准备采用提示 告知用户 即将跳转第三方链接 登录成功后请切换到一体化app使用 默认密码Bit@123456
@@ -55,39 +54,46 @@ export default {
       if(isAndroid){
         this.Android=isAndroid
       }else{
-        let a = document.createElement("a");
+				let herfStr = window.location.href;
+				let bjzwLoginUrl; 
         if (window.baseConfig.lb.indexOf('测试') != -1) {
-          a.href = `http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn:30003/ii/#/third-login-bj-pc`;
+          bjzwLoginUrl =  'http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
         } else {
-          a.href = `http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn/ii/#/third-login-bj-pc`;
+					bjzwLoginUrl =  'http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
         }
-        a.click();
+				window.location.replace(bjzwLoginUrl);
+				
       }
     },
-    thirdLogin() {
-      this.$loading.show()
-      this.$http.get(`/login/sxbj/login?code=${this.code}`).then(async res => {
-        let deviceNo = localStorage.getItem('deviceNo');
-        let deviceType = localStorage.getItem('deviceType');
-        await this.$bit.storage.clear();
-        await this.$bit.session.clear();
-        await this.$bit.storage.setItem('deviceNo', deviceNo);
-        await this.$bit.storage.setItem('deviceType', deviceType);
+    async thirdLogin() {
+      await this.$loading.show()
+      await this.$http.get(`/login/sxbj/login?code=${this.code}`,{ bitload: false }).then(async res => {
         await this.$bit.storage.setItem('isLogin', true);
         await this.$bit.storage.setItem('isToken', res.token);
-        let isLogin = Boolean(localStorage['isLogin']);
-        this.$store.commit('isLogin', isLogin);
-        this.$store.commit('isToken', res.token);
+				if(this.$route.query.bittype){
+					await this.$bit.storage.setItem('_fromLogin', '/third-login-lyg-mobile');
+				}
+        await this.$store.commit('isLogin', true);
         //获取用户信息
-        this.$loading.show()
-        await this.$api.getGrInfo().then(async res => {
+        await this.$api.getGrInfo().then(async res1 => {
           //存到vuex
-          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-          await this.$store.commit('userInfo/set', res);
-          this.$router.replace('/index');
+					let _topath = 'index';
+          res1.userinfo.dqdwlb = res1.dqdwlb[0].dwlb;
+          await this.$store.commit('userInfo/set', res1);
+					if(this.$route.query.bittype){
+						if(this.$route.query.bittype=='clf_zy'){
+							_topath = 'list_clf?ywxh=15991';
+						}else if(this.$route.query.bittype=='xf_zy_jfjfz'){
+							_topath = 'list_xf?ywxh=15951&jfjfz=1&type=agent';
+						}
+					}
+					await this.$loading.hide();
+					console.log('/'+_topath)
+					await this.$bit.router.replace('/'+_topath);
+					
         });
-      }).catch(() => {
-        this.$loading.hide()
+      }).catch(async () => {
+        await this.$loading.hide();
       })
     },
   }
