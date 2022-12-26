@@ -6,14 +6,16 @@
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
+      :style="versionType.indexOf('宝鸡')!=-1?{'background':'#CFD8DC'}:''"
       v-if="grInfo"
     >
       <span class="grqch_span">{{ grInfo.grqch }}</span>
       <span class="line_span">|</span>
       <span class="dwqch_span">{{ grInfo.dqdwlb == '有房家庭' ? '个人' :grInfo.dwinfo.dwqch}}</span>
     </div>
-    <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="drawer = !drawer" v-if="!(versionType.indexOf('汉中')!=-1||versionType.indexOf('延安')!=-1||(versionType.indexOf('盐城')!=-1&&lb.indexOf('测试')==-1&&gr_dwlb))">
-      <img src="../../assets/cq/more_icon.svg" alt="">
+    <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="clickMoreFn" v-if="!(versionType.indexOf('汉中')!=-1||versionType.indexOf('延安')!=-1||(versionType.indexOf('盐城')!=-1&&lb.indexOf('测试')==-1&&gr_dwlb))">
+      <v-icon color="#fff" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'" size="36">mdi-account</v-icon>
+      <img src="../../assets/cq/more_icon.svg" alt="" v-else>
     </div>
     <v-container fluid :style="$bit.deviceType == 'Mobile'?'padding: 0 2.5%':'padding:0'" ref="searchText">
       <v-row no-gutters>
@@ -28,7 +30,7 @@
               >
                 <div class="cont_clf" :style="$bit.deviceType == 'Mobile'?'':'width:80%;margin-left:10%'">
                   <div class="group">
-                    <div class="tag"></div>
+                    <div class="tag" :style="versionType.indexOf('宝鸡')!=-1?{'background':'#66A077'}:''"></div>
                     <span class="text">{{ item.fzmc }}</span>
                   </div>
                    <v-row style="padding:0 0 8px 0">
@@ -146,7 +148,6 @@ export default {
       menusGroup:[],
       //获取未被分组的菜单
       menusNoGroup:[],
-
       //审核端红点数字
       count:[],
       jszw_show:false,
@@ -190,6 +191,12 @@ export default {
         this.topBannerImg=require('../../assets/cq/yc_home_mobile.svg')
       }else{
         this.topBannerImg=require('../../assets/cq/yc_home_pc.svg')
+      }
+    }else if(this.versionType.indexOf('宝鸡')!=-1){
+      if(this.$bit.deviceType == 'Mobile'){
+        this.topBannerImg=require('../../assets/cq/bj_home_mobile.svg')
+      }else{
+        this.topBannerImg=require('../../assets/cq/bj_home_pc.svg')
       }
     }else{
       if(this.$bit.deviceType == 'Mobile'){
@@ -265,6 +272,14 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
   methods: {
+    //更多选项
+    clickMoreFn(){
+      if(this.versionType.indexOf('宝鸡')!=-1&&this.$bit.deviceType == 'PC'){
+        this.$router.push('/user')
+      }else{
+        this.drawer=!this.drawer
+      }
+    },
     async useInitFn() {
       await this.getMenus()
     },

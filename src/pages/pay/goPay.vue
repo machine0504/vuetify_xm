@@ -864,6 +864,10 @@ export default {
           data.source = 'yanChengH5';
         }
       }
+      //20221224 宝鸡支付加上payUrl
+      if(window.baseConfig.versionType.indexOf('宝鸡') != -1){
+        data.payUrl='http://debug.epayservice.cn/thirdpay/charge/cashier.do'
+      }
       await this.$http.post('/pay/createOrder', data).then(res => {
         // console.log('发起下单');
         // console.log(res);
@@ -927,6 +931,15 @@ export default {
               this.getPayList();
             }
           }
+        } else if(window.baseConfig.versionType.indexOf('宝鸡') != -1){
+          // 必须要存进localstorage，否则会报错，显示不完全
+          window.localStorage.removeItem('callbackHTML')
+          window.localStorage.setItem('callbackHTML', res.payUrl)
+          // 读取本地保存的html数据，使用新窗口打开
+          var newWin = window.open('', '_blank')
+          newWin.document.write(localStorage.getItem('callbackHTML'))
+          // 关闭输出流
+          newWin.document.close()
         } else {
           this.$bit.router.push('/goThreePage', { payUrl: res.payUrl });
         }
