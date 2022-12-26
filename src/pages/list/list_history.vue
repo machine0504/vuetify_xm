@@ -330,7 +330,7 @@ export default {
     cancelYwFn(item){
       let shareConfig1={
 				config1: '业务类型:',
-				config2: '买卖业务申请删除',
+				config2: '存量房买卖合同网签备案撤销',
 				config11: '业务编号:',
 				config22: item.ywbh,
 				config3: `请买卖双方使用APP应用扫描此二维码`,
@@ -346,7 +346,7 @@ export default {
         {
           text: '确定',
           onPress: async () => {
-            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+            if(this.grInfo.dwinfo.dwlb=='有房家庭'||this.grInfo.dwinfo.dwlb=='有房单位'){
               if(this.$bit.deviceType=='PC'){
                 this.$message.error('请使用手机确认删除业务')
               }else{
