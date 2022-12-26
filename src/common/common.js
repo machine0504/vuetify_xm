@@ -5075,7 +5075,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
  				inputConfig.unshift({text:'区划',value:'xzqhdm',type:'select',items:returnQXArrFn('610600'),itemText:'dickey',itemValue:'dicvalue'});
  			}
  		 }
- 		 if(dqArr.indexOf(versionType)!=-1&&hddy.llywmc.indexOf('期房')!=-1&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){ 
+ 		 if(dqArr.indexOf(versionType)!=-1&&(hddy.llywmc.indexOf('期房')!=-1||(versionType.indexOf('延安')!=-1&&hddy.llywmc.indexOf('现房')!=-1))&&hddy.llywmc.indexOf('转移')!=-1&&hddy.hdczqllb==='所有权'&&hddy.sjywmc.indexOf('注销')==-1){ 
  			 Vue.prototype.$inputDialog(inputConfig,async res=>{
  				 resolve({...defaultObj,...res});
  			 },async colse=>{

@@ -553,9 +553,11 @@ export default {
 						})
 					})
 					//生成业务
-					await this.$loading.hide();
+					await this.$http.post("/v2/business/saveQzxData", postData,{bitload:false}).then(async res1=>{
+						await this.$loading.hide();
+					})
 					console.log(postData);
-					this.$bit.router.push('detail_qzx',{ywxh:8093,ywbh:123456789})
+					//this.$bit.router.push('detail_qzx',{ywxh:8093,ywbh:123456789})
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('未查询到该幢下户信息!',[{text:'知道了'}])
