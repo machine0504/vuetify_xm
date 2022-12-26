@@ -334,8 +334,8 @@ function customMenuAddGroup(menu){
     }
     //延安二手房转移登记及水电气(暖)联动过户
     let esfzydj={
-        hdzsmc:'二手房转移登记及水电气(暖)联动过户',
-        sjywmc:'二手房转移登记及水电气(暖)联动过户',
+        hdzsmc:'二手房转移及水电气(暖)联动过户',
+        sjywmc:'二手房转移及水电气(暖)联动过户',
         fn:()=>{
             Vue.prototype.$bit.router.push('/list_staff?ywxh=15991');
         },
@@ -468,12 +468,12 @@ function customMenuAddGroup(menu){
             }
             else if(v.fzmc.indexOf('一件事')!=-1){
                 if(window.baseConfig.versionType.indexOf('延安') != -1||window.baseConfig.versionType.indexOf('宝鸡') != -1){
-                    // if(grInfo.dqdwlb=='资规局'){
+                    if(grInfo.dqdwlb=='资规局'){
                         menu[i].children.push(sqbdcdj)
                         menu[i].children.push(esfzydj)
                         menu[i].children.push(jfjfz_qk)
                         menu[i].children.push(jfjfz_dk)
-                    // }
+                    }
                 }
             }
             else if(v.fzmc=='存量房业务办理'){
