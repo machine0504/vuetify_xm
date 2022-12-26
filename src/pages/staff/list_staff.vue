@@ -1110,8 +1110,13 @@ export default {
       data.yd_f = maimai.yd_f
       data.yd_ql = maimai.yd_ql
       data.zjjg = maimai.zjjg
-      data.zjr = maimai.zjr
-
+      data.zjr = []
+      data.jd_gr = data.jd_gr.filter(item=>{
+        return item.js.indexOf('代理')<0&&item.grlb.indexOf('代理')<0
+      })
+      data.yd_gr = data.yd_gr.filter(item=>{
+        return item.js.indexOf('代理')<0&&item.grlb.indexOf('代理')<0
+      })
       this.$loading.show()
       this.$api.saveData(data).then(async res => {
         this.$loading.show()
