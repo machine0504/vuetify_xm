@@ -297,7 +297,7 @@ import zjjg from '@/components/modules/zjjg.vue';
 import scan from '@/components/modules/scan.vue';
 import crj from '@/components/modules/crj.vue';
 
-import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateContractContent,updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
@@ -307,6 +307,7 @@ export default {
 			allurl:'',
 			tabArr:[],
 			tab:'',
+			updateWdTb,
 			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
@@ -735,6 +736,8 @@ export default {
 												}
 												}
 												await this.$loading.show();
+												//更新輸出
+												await updateWdTb(this.ywbh); 
 												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 													await this.$loading.hide();
 													await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
@@ -790,6 +793,8 @@ export default {
 											color: '#FF9652',
 											fn: async () => {
 												await this.$loading.show();
+												//更新輸出
+												await updateWdTb(this.ywbh);
 												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 													await this.$loading.hide();
 													await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
@@ -1215,6 +1220,8 @@ export default {
 												fn: async () => {
 													if(this.formValidateFn()){
 														await this.$loading.show();
+														//更新輸出
+														await updateWdTb(this.ywbh);
 														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 															await this.$api.getXSYWBH({ ywbh: this.ywbh }).then(async res => {
 																console.log('下手信息:',res);
@@ -1254,6 +1261,8 @@ export default {
 														else{
 															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$loading.show();
+																//更新輸出
+																await updateWdTb(this.ywbh);
 																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																	await this.$loading.hide();
 																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {
@@ -1411,6 +1420,8 @@ export default {
 											color: '#FF9652',
 											fn: async () => {
 												await this.$loading.show();
+												//更新輸出
+												await updateWdTb(this.ywbh);
 												await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 													await this.$loading.hide();
 													await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
@@ -1710,6 +1721,8 @@ export default {
 														else{
 															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$loading.show();
+																//更新輸出
+																await updateWdTb(this.ywbh);
 																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
 																	await this.$loading.hide();
 																	await this.$confirm('提交成功!', [{text: '知道了',onPress: async () => {

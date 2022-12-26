@@ -134,7 +134,7 @@
           </keep-alive>
           <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
-        <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app color="#3B94FF" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)">
+        <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app :color="dqCity.indexOf('宝鸡')!=-1?'#66A077':'#3B94FF'" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)&&(dqCity.indexOf('宝鸡')==-1||$bit.deviceType == 'Mobile')">
           <v-btn @click="()=>{$router.replace('/index')}">
             <span style="display:block;margin-top:4px">首页</span>
             <!-- <v-icon large>mdi-home</v-icon> -->
@@ -410,9 +410,13 @@ export default {
       else {
         this.helpDoc = false
       }
-      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('宝鸡') != -1|| this.dqCity.indexOf('济源') != -1||this.dqCity.indexOf('体验') != -1||this.dqCity.indexOf('息县') != -1||this.dqCity.indexOf('府谷') != -1||((this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
+      if (this.dqCity.indexOf('连云港') != -1 || this.dqCity.indexOf('重庆') != -1 || this.dqCity.indexOf('盐城') != -1 || this.dqCity.indexOf('延安') != -1 || this.dqCity.indexOf('邢台') != -1 || this.dqCity.indexOf('北海') != -1 || this.dqCity.indexOf('济源') != -1||this.dqCity.indexOf('体验') != -1||this.dqCity.indexOf('息县') != -1||this.dqCity.indexOf('府谷') != -1||((this.dqCity.indexOf('铜陵') != -1 || this.dqCity.indexOf('汉中') != -1) && window.baseConfig.lb.indexOf('测试') != -1)) {
         this.class_bar = 'lianyungang'
         this.class_grqch = 'lianyungang_grqch'
+      }
+      if(this.dqCity.indexOf('宝鸡') != -1){
+        this.class_bar = 'baoji'
+        this.class_grqch = 'baoji_grqch'
       }
     },
     $route: function (to, from) {
@@ -473,33 +477,33 @@ export default {
   methods: {
     clickImg() {
       if (this.bot_val == 0) {
-        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index_c.svg') : require('./assets/cq/ty_index_c.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') : require('./assets/cq/ty_scan.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') : require('./assets/cq/ty_user.svg')
+        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index_c.svg') :this.dqCity.indexOf('宝鸡') != -1?require('./assets/cq/bj_index_c.svg'): require('./assets/cq/ty_index_c.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') :require('./assets/cq/ty_scan.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') :require('./assets/cq/ty_user.svg')
       } else if (this.bot_val == 1) {
         this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index.svg') : require('./assets/cq/ty_index.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan_c.svg') : require('./assets/cq/ty_scan_c.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan_c.svg') :this.dqCity.indexOf('宝鸡') != -1?require('./assets/cq/bj_scan_c.svg'): require('./assets/cq/ty_scan_c.svg')
         this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') : require('./assets/cq/ty_user.svg')
       } else if (this.bot_val == 2) {
         this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index.svg') : require('./assets/cq/ty_index.svg')
         this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') : require('./assets/cq/ty_scan.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user_c.svg') : require('./assets/cq/ty_user_c.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user_c.svg') :this.dqCity.indexOf('宝鸡') != -1?require('./assets/cq/bj_user_c.svg'): require('./assets/cq/ty_user_c.svg')
       }
     },
     bottomVal(data) {
       this.bot_val = data
       if (this.bot_val == 0) {
-        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index_c.svg') : require('./assets/cq/ty_index_c.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') : require('./assets/cq/ty_scan.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') : require('./assets/cq/ty_user.svg')
+        this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index_c.svg') :this.dqCity.indexOf('宝鸡') != -1?require('./assets/cq/bj_index_c.svg'): require('./assets/cq/ty_index_c.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') :require('./assets/cq/ty_scan.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') :require('./assets/cq/ty_user.svg')
       } else if (this.bot_val == 1) {
         this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index.svg') : require('./assets/cq/ty_index.svg')
-        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan_c.svg') : require('./assets/cq/ty_scan_c.svg')
+        this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan_c.svg') :this.dqCity.indexOf('宝鸡') != -1?require('./assets/cq/bj_scan_c.svg'): require('./assets/cq/ty_scan_c.svg')
         this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user.svg') : require('./assets/cq/ty_user.svg')
       } else if (this.bot_val == 2) {
         this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index.svg') : require('./assets/cq/ty_index.svg')
         this.scanImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/scan.svg') : require('./assets/cq/ty_scan.svg')
-        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user_c.svg') : require('./assets/cq/ty_user_c.svg')
+        this.userImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/user_c.svg') :this.dqCity.indexOf('宝鸡') != -1?require('./assets/cq/bj_user_c.svg'): require('./assets/cq/ty_user_c.svg')
       }
     },
     newPageFn(data) {
@@ -1243,6 +1247,13 @@ export default {
     color: #ffffff !important;
   }
 }
+.baoji {
+  .theme--light.v-app-bar.v-toolbar.v-sheet {
+    background-color: #66A077;
+    box-shadow: none !important;
+    color: #ffffff !important;
+  }
+}
 .otherCity {
   .theme--light.v-app-bar.v-toolbar.v-sheet {
     background-image: linear-gradient(
@@ -1263,6 +1274,9 @@ export default {
 }
 .lianyungang_grqch {
   color: #6595f4;
+}
+.baoji_grqch{
+  color: #66A077;
 }
 #YSF-BTN-HOLDER {
   right: 20px !important;

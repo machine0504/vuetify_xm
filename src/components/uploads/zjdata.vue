@@ -145,7 +145,7 @@
               <!-- 王剑峰20220412-001 -->
               <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&(modulesData.ywxh=='15951'||modulesData.ywxh=='17709')">
                 <span style="color:red">是否已经缴纳契税:</span>
-                <v-radio-group row dense @change="dzsphmDialogFn" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit">
+                <v-radio-group row dense @change="dzsphmDialogFn" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit||modulesData.hd.sfjnwszm=='否'||modulesData.hd.sfjnwszm=='是'">
                   <v-radio label="是" value="是"></v-radio>
                   <v-radio label="否" value="否"></v-radio>
                 </v-radio-group>
@@ -464,6 +464,9 @@ export default {
     if (this.ywbh) {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
         this.modulesData = await this.$bit.modulesDataFn(res);
+        if(this.modulesData.hd.sfjnwszm){
+          this.sfjnqs=this.modulesData.hd.sfjnwszm
+        }
       });
     }
     if (this.$root.$children[0].$refs.externalDevices) {
@@ -717,23 +720,42 @@ export default {
     canceldzsphmDialogFn(){
       this.ycdzspDialog = false
     },
-    dzsphmDialogFn(){
+    async dzsphmDialogFn(){
+      console.log(62325,this.data,this.modulesData)
       if(this.sfjnqs == '是'){
         this.ycdzspDialog = true
+      }
+      else{
+        await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
+          this.data.hd.sfjnwszm='否'
+          await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
+            
+          })
+        })
       }
     },
     //盐城完税证明获取
     async ycQsGet() {
       this.ycdzspDialog = false
       if (this.$refs.form_gz.validate()) {
-        await this.$http.post('/blsc/swWsxxGet', { ywbh: this.ywbh,dzsphm:this.dzsphm }).then(async res => {
-          await this.refresh();
-        }).catch(err => {
-          this.$confirm('未能获取您的电子完税证明信息,请于线下窗口处理', [{
+        await this.$http.post('/blsc/swWsxxGet', { ywbh: this.ywbh,dzsphm:this.dzsphm },{ errorHandle: false }).then(async res => {
+          await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
+              this.data.hd.sfjnwszm='是'
+              await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
+                  await this.refresh();
+              })
+          })
+        }).catch(async err => {
+          await this.$confirm('未能获取您的电子完税证明信息,请于线下窗口处理', [{
             text: '知道了',
-            onPress: () => {
-              this.sfjnqs = null
-              this.$router.push('/index')
+            onPress: async () => {
+            await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
+              this.sfjnqs = '否'
+              this.data.hd.sfjnwszm='否'
+              await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
+                await this.$router.push('/index')
+              })
+            })
             }
           }])
         })

@@ -24,7 +24,7 @@
       <v-list-item-group color="primary">
         <v-list-item v-for="(item, i) in items" :key="i" :to="item.to">
           <v-list-item-icon>
-            <v-icon v-text="item.icon" color="info"></v-icon>
+            <v-icon v-text="item.icon" :color="versionType.indexOf('宝鸡')==-1?'info':'#66A077'"></v-icon>
           </v-list-item-icon>
           <v-list-item-content v-if="item.text === '退出登录'" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
@@ -66,8 +66,16 @@ export default {
         this.$emit('dqbotval',2)
         //给app.vue传递值表示是新版界面 
         this.$emit('newpage',true)
-        if(this.$bit.deviceType == 'PC'){
-            this.topImg=require('../../assets/cq/user_page_bg_pc.svg')
+        if(this.versionType.indexOf('宝鸡')!=-1){
+          if(this.$bit.deviceType == 'PC'){
+            this.topImg=require('../../assets/cq/bj_user_page_bg_pc.svg')
+          }else{
+            this.topImg=require('../../assets/cq/bj_user_page_bg.svg')
+          }
+        }else{
+          if(this.$bit.deviceType == 'PC'){
+              this.topImg=require('../../assets/cq/user_page_bg_pc.svg')
+          }
         }
       this.dwlb =
         this.grInfo.dqdwlb.indexOf('消费者') !== -1
@@ -123,7 +131,7 @@ export default {
         }
       }
       //重庆移除返回首页按钮
-      if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1||this.versionType.indexOf('宝鸡')!=-1||this.versionType.indexOf('济源')!=-1||this.versionType.indexOf( '延安' ) != -1||this.versionType.indexOf( '邢台' ) != -1||this.versionType.indexOf( '体验' ) != -1||this.versionType.indexOf( '息县' ) != -1||this.versionType.indexOf( '府谷' ) != -1){
+      if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1||(this.versionType.indexOf('宝鸡')!=-1&&this.$bit.deviceType != 'PC')||this.versionType.indexOf('济源')!=-1||this.versionType.indexOf( '延安' ) != -1||this.versionType.indexOf( '邢台' ) != -1||this.versionType.indexOf( '体验' ) != -1||this.versionType.indexOf( '息县' ) != -1||this.versionType.indexOf( '府谷' ) != -1){
         this.items.shift()
       }
       //超级管理员
