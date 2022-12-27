@@ -87,7 +87,7 @@
               versionType.indexOf('盐城') !== -1
             ">请转出方、转入方都授权/录入完毕以后再拉取</span>
             <div class="zj-title" style="display: flex; align-items: center">
-              <span>{{ up.wjmc }}:</span>
+              <span>{{ up.wjmc }} <span v-if="up.sfbc==1" style="color:red;">*</span>:</span>
               <v-btn class="add-btn" color="primary" depressed text @click="getYCmarry(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('盐城') !== -1 &&
                 zjSet(up.wjmc) &&
@@ -301,9 +301,7 @@
             <v-form ref="form_gz" lazy-validation v-model="valid_gz">
               <v-row>
                 <v-col cols="12">
-                  <v-text-field placeholder="请输入电子税票号码"
-                   prepend-icon="mdi-badge-account-horizontal-outline"
-                   dense :rules="dzsphmRules" v-model="dzsphm"></v-text-field>
+                  <v-text-field placeholder="请输入电子税票号码" prepend-icon="mdi-badge-account-horizontal-outline" dense :rules="dzsphmRules" v-model="dzsphm"></v-text-field>
                 </v-col>
               </v-row>
             </v-form>
@@ -387,11 +385,11 @@ export default {
 
       //铜陵添加一个更新签署文件的值
       sfqzqzvalue: '否',
-      ycdzspDialog:false,
+      ycdzspDialog: false,
       dzsphmRules: [v => !!v || '电子税票号码不能为空'],
-      valid_gz:true,
+      valid_gz: true,
       //电子税票号码
-      dzsphm:''
+      dzsphm: ''
     };
   },
   props: {
@@ -464,8 +462,8 @@ export default {
     if (this.ywbh) {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
         this.modulesData = await this.$bit.modulesDataFn(res);
-        if(this.modulesData.hd.sfjnwszm){
-          this.sfjnqs=this.modulesData.hd.sfjnwszm
+        if (this.modulesData.hd.sfjnwszm) {
+          this.sfjnqs = this.modulesData.hd.sfjnwszm
         }
       });
     }
@@ -715,21 +713,30 @@ export default {
       this.$refs.form_upload.reset();
     },
     validate() {
-      return this.$refs.form_upload.validate();
+      let flag = true
+      this.zjlistData.forEach(item => {
+        if (item.sfbc == 1 && item.uploadList.length == 0) {
+          this.$message.error('请先上传' + item.wjmc + '!')
+          flag = false
+          return flag
+        }
+      })
+      return flag
+      // return this.$refs.form_upload.validate();
     },
-    canceldzsphmDialogFn(){
+    canceldzsphmDialogFn() {
       this.ycdzspDialog = false
     },
-    async dzsphmDialogFn(){
-      console.log(62325,this.data,this.modulesData)
-      if(this.sfjnqs == '是'){
+    async dzsphmDialogFn() {
+      console.log(62325, this.data, this.modulesData)
+      if (this.sfjnqs == '是') {
         this.ycdzspDialog = true
       }
-      else{
+      else {
         await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
-          this.data.hd.sfjnwszm='否'
+          this.data.hd.sfjnwszm = '否'
           await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
-            
+
           })
         })
       }
@@ -738,24 +745,24 @@ export default {
     async ycQsGet() {
       this.ycdzspDialog = false
       if (this.$refs.form_gz.validate()) {
-        await this.$http.post('/blsc/swWsxxGet', { ywbh: this.ywbh,dzsphm:this.dzsphm },{ errorHandle: false }).then(async res => {
+        await this.$http.post('/blsc/swWsxxGet', { ywbh: this.ywbh, dzsphm: this.dzsphm }, { errorHandle: false }).then(async res => {
           await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
-              this.data.hd.sfjnwszm='是'
-              await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
-                  await this.refresh();
-              })
+            this.data.hd.sfjnwszm = '是'
+            await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
+              await this.refresh();
+            })
           })
         }).catch(async err => {
           await this.$confirm('未能获取您的电子完税证明信息,请于线下窗口处理', [{
             text: '知道了',
             onPress: async () => {
-            await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
-              this.sfjnqs = '否'
-              this.data.hd.sfjnwszm='否'
-              await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
-                await this.$router.push('/index')
+              await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
+                this.sfjnqs = '否'
+                this.data.hd.sfjnwszm = '否'
+                await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
+                  await this.$router.push('/index')
+                })
               })
-            })
             }
           }])
         })
@@ -1361,7 +1368,7 @@ export default {
     zjTitle(wjmc) {
       if (wjmc.indexOf("现场照") != -1) {
         return '自动获取,无需上传'
-      } else if (wjmc.indexOf("购房发票") != -1||wjmc.indexOf("销售发票") != -1) {
+      } else if (wjmc.indexOf("购房发票") != -1 || wjmc.indexOf("销售发票") != -1) {
         return '请上传/拍摄完整清晰发票'
       } else {
         return false
