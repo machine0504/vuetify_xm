@@ -23,7 +23,10 @@
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <bit-input disabled auto-grow label="业务大类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
                 </v-col>
-                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-col v-if="ywdy.ywdy.hdmc=='存量房买卖合同注销'&&versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input disabled auto-grow label="业务细类名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
+                </v-col>
+                <v-col v-else class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <bit-select disabled label="业务细类名称" v-model="hdbh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                 </v-col>
               </v-row>

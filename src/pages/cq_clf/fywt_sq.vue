@@ -67,6 +67,45 @@
             </v-form>
             </v-card-text>
             </v-card>
+            <v-card outlined >
+                <bit-title :title="'录入卖方信息'">
+                    <template slot="btn">
+                        <!-- 代理人模式 所有权-->
+                        <template >
+                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                        </template>
+                    </template>
+                </bit-title>
+                <v-card-text class="pa-1 pb-3 pt-1"  >
+                    <div  v-for='(gr,index) in saveObj.jd_gr' :key="index+'jiafang'">
+                        <div class="tool-btn-div" v-if=" saveObj.jd_gr.length>1">
+                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                        </div>
+                        <v-row class="pa-0 ma-0"  >
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm' :rules="formRules.NOEmpty" auto-grow label="身份证号码" ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' :rules="formRules.NOEmpty" auto-grow label="电话号码"></bit-input></v-col>
+                        </v-row>
+                    </div>
+                </v-card-text>
+            </v-card>
+            <v-card outlined >
+                <bit-title :title="'录入房屋信息'">
+                  
+                </bit-title>
+                <v-card-text class="pa-1 pb-3 pt-1"  >
+                    <v-row class="pa-0 ma-0"  >
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.hbdcdyhRules" v-model="saveObj.jd_f.zhlist[0].hlist[0].hdjdydm"  auto-grow label="不动产单元号" ></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].zl" auto-grow label="房屋坐落" ></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].jzmj" auto-grow label="建筑面积"></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].tnjzmj" auto-grow label="套内面积"></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" auto-grow label="建筑结构"  v-model='saveObj.jd_f.zhlist[0].hlist[0].jzjg'></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" auto-grow label="房屋户型"  v-model='saveObj.jd_f.zhlist[0].hlist[0].hx'></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].xmmc" auto-grow label="小区名称"></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].ghyt" auto-grow label="规划用途"></bit-input></v-col>
+                    </v-row>
+                </v-card-text>
+            </v-card>
         </div>
         <btn ref="btn" :btnType="btnType"></btn>
     </div>
@@ -133,7 +172,8 @@ export default {
                     }
                     
                 }
-            }
+            },
+            data:{}
         }
     },
     methods:{
@@ -186,7 +226,14 @@ export default {
                         }catch(e){
 
                         }
-                        
+                        if( this.saveObj.jd_gr.length<1){
+                            this.addGrFn()
+                        }
+                        this.saveObj.jd_f = {
+                            zhlist:[
+                               { hlist:[{}]}
+                            ]
+                        }
                         reslove()
                 })
             })
@@ -205,20 +252,43 @@ export default {
                                     if(this.yjnr == '其他'){
                                         this.saveObj.jd_ql.syq[0].sm = this.bcyjnr
                                     }else{
-                                            this.saveObj.jd_ql.syq[0].sm =  this.yjnr 
-                                    
+                                        this.saveObj.jd_ql.syq[0].sm =  this.yjnr 
                                     }
-                                    this.$http.post('/v2/business/save/temp/data',{ywbh:this.ywbh,data:this.saveObj}).then(async res=>{
-                                            let shareConfig={
-                                                config1: `经办人${ this.grInfo.grqch}邀请您授权:`,
-                                                config2: '房源委托',
-                                                config11: '业务编号:',
-                                                config22: this.ywbh,
-                                                config3: `请权利人使用APP应用扫描此二维码`,
-                                                buttonControl:'房源委托申请'
-                                                }   
-                                    this.$bit.shareCodeFn(shareConfig, '/list_clf_fb', `ywxh=${80020}&ywbh=${this.ywbh}`,false)
+                                    let obj = this.saveObj.jd_ql.syq[0]
+                                    this.saveObj.jd_ql.syq = []
+                                    this.saveObj.jd_gr.forEach(item=>{
+                                        let qlobj = {}
+                                        qlobj = {
+                                            cjjg:obj.cjjg,
+                                            grqch: item.grqch,
+                                            qljsrq: obj.qljsrq,
+                                            qlqsrq:obj.qlqsrq,
+                                            zjhm:item.zjhm,
+                                            sm:obj.sm,
+                                        }
+                                        this.saveObj.jd_ql.syq.push(qlobj)
                                     })
+
+                                    //默认改变业务系类
+				                    await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${this.saveObj.hd.ywxlxh}`)
+                                    this.$loading.show()
+                                    let res = await this.$api.saveData(this.saveObj)
+                                    let hunacundata = this.huancun({})
+                                    hunacundata.forEach(data=>{
+                                        data.ywbh = res
+                                        data.sm = '房源委托'
+                                    })
+                                    await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
+                                    let shareConfig={
+                                        config1: `经办人${ this.grInfo.grqch}邀请您签字:`,
+                                        config2: '房源委托',
+                                        config11: '业务编号:',
+                                        config22: res,
+                                        config3: `请权利人使用APP应用扫描此二维码`,
+                                        buttonControl:'房源委托申请'
+                                    }   
+                                    this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywxh=${80020}&ywbh=${res}`,false)
+                                   
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')
                                 }
@@ -231,6 +301,54 @@ export default {
 		    this.$loading.hide()
 			
 		},
+        addGrFn(){
+            this.saveObj.jd_gr.push({
+                grqch: '',
+                zjlb: '居民身份证',
+                zjhm: '',
+                grlb:'受让方',
+                js:'受让方',
+                dwlb:'有房家庭',
+                qllb:'所有权'
+					
+            })
+        },
+        delGrFn(gr,index){
+            this.saveObj.jd_gr.splice(index,1);
+        },
+        huancun(item){
+            console.log(item)
+            let key = ['wt_ywdy','wt_ywcf','wt_ywyg','wt_ywzl','wt_ywwq']
+            let huancunArr = []
+            key.forEach(key=>{
+                let obj = {
+                    ywbh:'',
+                    type:'房源委托',
+                    name:key,
+                    data:'',
+                    id:'',
+                }
+                huancunArr.push(obj)
+            })
+            huancunArr.forEach(data=>{
+                if(data.name=='wt_ywdy'){
+                    data.data = item.sfdy? item.sfdy:''
+                }
+                if(data.name=='wt_ywcf'){
+                    data.data = item.sfcf? item.sfcf:''
+                }
+                if(data.name=='wt_ywzl'){
+                    data.data = item.sfzl ? item.sfzl:''
+                }
+                if(data.name=='wt_ywyg'||data.name=='wt_ywwq'){
+                    data.data = '无'
+                }
+            })
+            console.log(huancunArr)
+            return huancunArr
+            
+            
+        },
     }
 }
 </script>
