@@ -803,7 +803,6 @@ export default {
     },
     //上传图片、pdf
     uploadFile1(e) {
-      alert('1')
       this.dialog = false
       //let file = e.target.files[0];
       let file = e.target.files
