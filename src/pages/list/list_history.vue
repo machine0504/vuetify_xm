@@ -330,7 +330,7 @@ export default {
     cancelYwFn(item){
       let shareConfig1={
 				config1: '业务类型:',
-				config2: '存量房买卖合同网签备案撤销',
+				config2: '买卖业务申请删除',
 				config11: '业务编号:',
 				config22: item.ywbh,
 				config3: `请买卖双方使用APP应用扫描此二维码`,
