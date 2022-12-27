@@ -56,11 +56,13 @@ export default {
       }else{
 				let herfStr = window.location.href;
 				let bjzwLoginUrl; 
-        if (window.baseConfig.lb.indexOf('测试') != -1) {
-          bjzwLoginUrl =  'http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
-        } else {
-					bjzwLoginUrl =  'http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
-        }
+				bjzwLoginUrl =  'http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
+				
+     //    if (window.baseConfig.lb.indexOf('测试') != -1) {
+     //      bjzwLoginUrl =  'http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
+     //    } else {
+					// bjzwLoginUrl =  'http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
+     //    }
 				window.location.replace(bjzwLoginUrl);
 				
       }
