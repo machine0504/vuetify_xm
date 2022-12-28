@@ -417,7 +417,9 @@ export default {
     async goDetailFn(item) {
       console.log(item)
       await this.$loading.show();
-			if(this.versionType.indexOf('汉中') != -1&&item.llywmc.indexOf('账户管理') != -1){
+			if(item.llywmc.indexOf('期转现') != -1){
+				this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
+			}else if(this.versionType.indexOf('汉中') != -1&&item.llywmc.indexOf('账户管理') != -1){
 				this.$bit.router.push('/zhglDetail', { ywbh: item.ywbh, ywxh: item.hddyxh })
 			}else if(this.versionType.indexOf('汉中') != -1&&item.llywmc.indexOf('户新建') != -1){
 				this.$bit.router.push('/detail_zhxj', { ywbh: item.ywbh, ywxh: item.hddyxh })

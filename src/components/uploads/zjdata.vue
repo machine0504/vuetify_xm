@@ -456,12 +456,14 @@ export default {
       })
     }
     /*判断是否已经上传了完税证明*/
+		let needGetwszm = false;
     this.zjlbData.forEach(v => {
       if (v.wjmc == '完税证明' && v.uploadList.length > 0) {
-        this.sfjnqs = '是'
+        this.sfjnqs = '是';
+				needGetwszm = true;
       }
     })
-    if (this.ywbh) {
+    if (this.ywbh&&needGetwszm) {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
         this.modulesData = await this.$bit.modulesDataFn(res);
         if(this.modulesData.hd.sfjnwszm){
