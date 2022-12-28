@@ -294,12 +294,12 @@
             async clfmmShenQing(item){
                 this.$loading.show()
                 //
-                let validate = await this.$bit.cqvalidateHouse(2,'',item.ywbh)
-                if(!validate.isPass){
-                    this.$loading.hide()
-                    this.$message.error(validate.mesg)
-                    return false
-                }
+                // let validate = await this.$bit.cqvalidateHouse(2,'',item.ywbh)
+                // if(!validate.isPass){
+                //     this.$loading.hide()
+                //     this.$message.error(validate.mesg)
+                //     return false
+                // }
 
                 //校验业务是否进行过买卖业务
                 let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
@@ -312,13 +312,13 @@
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
                 //是否在卖方名下
-                let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
-                let mfmx = await this.$http.post('/validate/validate/house/change',obj)
-                if(!mfmx.isPass){
-                    this.$message.error(mfmx.mesg)
-                    this.$loading.hide()
-                    return false
-                }
+                // let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
+                // let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                // if(!mfmx.isPass){
+                //     this.$message.error(mfmx.mesg)
+                //     this.$loading.hide()
+                //     return false
+                // }
                 //校验是否存在限制情况
                 let validateObj = {
                     hdjdydm:'',
@@ -392,12 +392,12 @@
                 this.$loading.show()
                 
                 //查询是否有有抵押或者查封
-                let validate = await this.$bit.cqvalidateHouse(2,'',item.ywbh)
-                if(!validate.isPass){
-                    this.$loading.hide()
-                    this.$message.error(validate.mesg)
-                    return false
-                }
+                // let validate = await this.$bit.cqvalidateHouse(2,'',item.ywbh)
+                // if(!validate.isPass){
+                //     this.$loading.hide()
+                //     this.$message.error(validate.mesg)
+                //     return false
+                // }
 
                 //校验业务是否进行过买卖业务
                 let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
@@ -410,13 +410,13 @@
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
                 //校验是否在卖方名下
-                let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
-                let mfmx = await this.$http.post('/validate/validate/house/change',obj)
-                if(!mfmx.isPass){
-                    this.$message.error(mfmx.mesg)
-                    this.$loading.hide()
-                    return false
-                }
+                // let obj = {ywbh:item.ywbh,validateSeller:{grqch:infoObj.jd_gr[0].grqch,zjhm:infoObj.jd_gr[0].zjhm,hdjdydm:infoObj.jd_f.zhlist[0].hlist[0].hdjdydm},validateBuyer:null}
+                // let mfmx = await this.$http.post('/validate/validate/house/change',obj)
+                // if(!mfmx.isPass){
+                //     this.$message.error(mfmx.mesg)
+                //     this.$loading.hide()
+                //     return false
+                // }
 
                 let validateObj = {
                     hdjdydm:'',

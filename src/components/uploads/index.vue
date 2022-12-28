@@ -360,9 +360,13 @@ export default {
   created() {
     console.log(9999555,this.modulesData)
     if (this.wjmc.indexOf('现场照') != -1) {
-      this.disXcz = this.xczuploadxcz
+      if(window.baseConfig.versionType.indexOf('邢台') != -1&&this.modulesData.hd.sjywmc.indexOf('期房买卖注销')!=-1){
+        this.disXcz=false
+      }else{
+        this.disXcz = this.xczuploadxcz
+      }
     } else {
-      this.disXcz = false
+        this.disXcz = false
     }
     if (this.wjmc.indexOf('税票') != -1 && window.baseConfig.versionType.indexOf('延安') == -1) {
       this.disSp = true

@@ -203,5 +203,11 @@ export default [{
         name:'znkf',
         component:()=>import('@/pages/thirdPage/znkf')
     },
+    //新版办件查询
+    {
+        path:'/new_list_history',
+        name:'new_list_history',
+        component:()=>import('@/pages/list/new_list_history')
+    }
 
 ]

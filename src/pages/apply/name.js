@@ -27,6 +27,10 @@ function nameExit(data) {
         else if (data.indexOf('现房买卖抵') !== -1) {
             data = '新购商品房办证(买方贷款)'
         }
+    }else if (window.baseConfig.versionType.indexOf('北海') !== -1){
+        if (data.indexOf('存量房买卖合同注销') !== -1) {
+            data = '存量房买卖合同网签备案撤销'
+        }
     }
     return data
 }

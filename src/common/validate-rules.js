@@ -481,7 +481,11 @@ export const bdcdyhRules = [
 	v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',
 	v=>/^[0-9]{12}[A-Z]{2}[0-9]{5}$/.test(v)||'请输入正确不动产单元号'
 ]
-
+//不动产单元号校验
+export const hbdcdyhRules = [
+	v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',
+	v=>/^[0-9]{12}[A-Z]{2}[0-9]{5}F[0-9]{8}$/.test(v)||'请输入正确不动产单元号'
+]
 export const formRules = {
 	NOEmpty,
 	IDRules,
@@ -527,7 +531,8 @@ export const formRules = {
 	htjgJYbn,
 	htdjjgJYbn,
 	htgjjjgJYbn,
-	nsdjBHJYbn
+	nsdjBHJYbn,
+	hbdcdyhRules
 }
 
 export default {
@@ -575,5 +580,6 @@ export default {
 	htjgJYbn,
 	htdjjgJYbn,
 	htgjjjgJYbn,
-	nsdjBHJYbn
+	nsdjBHJYbn,
+	hbdcdyhRules
 }
