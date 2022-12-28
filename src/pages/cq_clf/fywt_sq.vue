@@ -99,10 +99,27 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].zl" auto-grow label="房屋坐落" ></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].jzmj" auto-grow label="建筑面积"></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].tnjzmj" auto-grow label="套内面积"></bit-input></v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" auto-grow label="建筑结构"  v-model='saveObj.jd_f.zhlist[0].hlist[0].jzjg'></bit-input></v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" auto-grow label="房屋户型"  v-model='saveObj.jd_f.zhlist[0].hlist[0].hx'></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select label="建筑结构"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].jzjg' :items="$selectList.jzjg" item-text="dickey" item-value="dickey"></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select label="房屋户型"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].hx' :items="$selectList.hxjg" item-text="dickey" item-value="dickey"></bit-select>
+                        </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].xmmc" auto-grow label="小区名称"></bit-input></v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].ghyt" auto-grow label="规划用途"></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select label="规划用途"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt' :items="$selectList.fwlx" item-text="dickey" item-value="dickey"></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input></v-col>
+
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select label="是否抵押"  :rules="formRules.NOEmpty"  :noDefault='true' v-model="sfdy" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select label="是否查封"  :rules="formRules.NOEmpty"   :noDefault='true' v-model="sfcf" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select label="居住权有无" :rules="formRules.NOEmpty"  :noDefault='true' v-model="sfjz" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+                        </v-col>
                     </v-row>
                 </v-card-text>
             </v-card>
@@ -173,7 +190,11 @@ export default {
                     
                 }
             },
-            data:{}
+            data:{},
+
+            sfdy:'',
+            sfcf:'',
+            sfjz:''
         }
     },
     methods:{
@@ -265,6 +286,7 @@ export default {
                                             qlqsrq:obj.qlqsrq,
                                             zjhm:item.zjhm,
                                             sm:obj.sm,
+                                            djywzmzshm:obj.djywzmzshm
                                         }
                                         this.saveObj.jd_ql.syq.push(qlobj)
                                     })
@@ -332,19 +354,18 @@ export default {
             })
             huancunArr.forEach(data=>{
                 if(data.name=='wt_ywdy'){
-                    data.data = item.sfdy? item.sfdy:''
+                    data.data = this.sfdy
                 }
                 if(data.name=='wt_ywcf'){
-                    data.data = item.sfcf? item.sfcf:''
+                    data.data = this.sfcf
                 }
                 if(data.name=='wt_ywzl'){
-                    data.data = item.sfzl ? item.sfzl:''
+                    data.data = this.sfjz
                 }
                 if(data.name=='wt_ywyg'||data.name=='wt_ywwq'){
                     data.data = '无'
                 }
             })
-            console.log(huancunArr)
             return huancunArr
             
             
