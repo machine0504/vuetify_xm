@@ -13,6 +13,9 @@
       <span class="line_span">|</span>
       <span class="dwqch_span">{{ grInfo.dqdwlb == '有房家庭' ? '个人' :grInfo.dwinfo.dwqch}}</span>
     </div>
+    <div style="position: absolute; top: 40px; right: 15%;z-index:99;cursor: pointer" @click="selectAppScanFn" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'&&grInfo&&grInfo.zjhm=='610302196611131019'">
+      <v-icon color="#fff" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'" size="36" class="home_scan">mdi-credit-card-scan-outline</v-icon>
+    </div>
     <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="clickMoreFn" v-if="!(versionType.indexOf('汉中')!=-1||versionType.indexOf('延安')!=-1||(versionType.indexOf('盐城')!=-1&&lb.indexOf('测试')==-1&&gr_dwlb))">
       <v-icon color="#fff" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'" size="36">mdi-account</v-icon>
       <img src="../../assets/cq/more_icon.svg" alt="" v-else>
@@ -151,7 +154,7 @@ export default {
       //审核端红点数字
       count:[],
       jszw_show:false,
-      offsetclass:false
+      offsetclass:false,
     }
   },
   async created() {
@@ -271,6 +274,7 @@ export default {
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
+  
   methods: {
     //更多选项
     clickMoreFn(){
@@ -279,6 +283,9 @@ export default {
       }else{
         this.drawer=!this.drawer
       }
+    },
+    selectAppScanFn(){
+      this.$root.$children[0].selectInput()
     },
     async useInitFn() {
       await this.getMenus()

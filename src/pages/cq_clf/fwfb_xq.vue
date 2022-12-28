@@ -448,8 +448,8 @@ export default {
                 //     }
                 // }else{
                     if((this.grInfo.dqdwlb=='经纪企业'&&this.saveObj.zjr&&this.saveObj.zjr.length>0)||(this.grInfo.dqdwlb=='有房家庭'&&this.saveObj.zjr.length<=0)){
-                       this.canEdit = true;
-                       this.btnType = {
+                        this.canEdit = true;
+                        this.btnType = {
                             backFn:'否',
                             btns:[
                                 {
@@ -501,6 +501,46 @@ export default {
                                     }
                                 }
                             ]
+                        }
+                        if(this.saveObj.hd.sjywmc.indexOf('注销')>=0){
+                            this.canEdit = false
+                            this.btnType = {
+                                backFn:'否',
+                                btns:[
+                                    {
+                                        str: `房源下架`,
+                                        color: '#1976d2',
+                                        fn: async () => {
+                                            if(this.$refs.submitform.validate()){
+                                            this.$loading.show()
+                                                saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                                    this.$loading.show()
+                                                    this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
+                                                        if(this.versionType.indexOf('重庆')>=0){
+                                                            let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''})
+                                                            this.$loading.show()
+                                                            this.$api.submitData({ hdxh:yw.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
+                                                                this.$loading.hide();
+                                                                this.$message.success("成功!");
+                                                                this.$bit.router.replace("/index");
+                                                            })
+                                                        }else{
+                                                            await this.$loading.hide();
+                                                            await this.$message.success("成功!");
+                                                            this.$bit.router.replace("/index");
+                                                        }
+                                                        
+                                                        
+                                                    })
+                                                })
+                                            }else{
+                                                this.$message.error('必填信息未填写完整，或格式错误')
+                                            }
+                                        
+                                        }
+                                    }
+                                ]
+                            }
                         }
                     }
                // }

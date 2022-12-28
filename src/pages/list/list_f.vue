@@ -328,7 +328,6 @@ export default {
 				}).catch(async err=>{
 					console.log(err)
 					await this.$loading.hide();
-					await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
 				})
 			}
 		},
@@ -555,16 +554,15 @@ export default {
 					//生成业务
 					await this.$http.post("/v2/business/saveQzxData", postData,{bitload:false}).then(async res1=>{
 						await this.$loading.hide();
+						await this.$message.success('业务生成成功!');
+						await this.$bit.router.push('detail_qzx',{ywxh:this.ywxh,ywbh:res1});
 					})
-					console.log(postData);
-					//this.$bit.router.push('detail_qzx',{ywxh:8093,ywbh:123456789})
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('未查询到该幢下户信息!',[{text:'知道了'}])
 				}	
 			}).catch(async err=>{
 				await this.$loading.hide();
-				await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
 			})
 			
 		},

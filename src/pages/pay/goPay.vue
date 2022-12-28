@@ -935,11 +935,24 @@ export default {
           // 必须要存进localstorage，否则会报错，显示不完全
           window.localStorage.removeItem('callbackHTML')
           window.localStorage.setItem('callbackHTML', res.payUrl)
-          // 读取本地保存的html数据，使用新窗口打开
-          var newWin = window.open('', '_blank')
-          newWin.document.write(localStorage.getItem('callbackHTML'))
-          // 关闭输出流
-          newWin.document.close()
+          //1.组装数据 使用iframe打开
+          var action = ''
+          var param = ''
+          var value = ''
+          action = window.localStorage.getItem('callbackHTML').split('action="')[1].split('"')[0]
+          param = window.localStorage.getItem('callbackHTML').split('name="')[1].split('"')[0]
+          value = window.localStorage.getItem('callbackHTML').split('value="')[1].split('"')[0]
+          console.log(action, param, value)
+          let payUrl = action + '?' + param + '=' + encodeURIComponent(value)
+          console.log(payUrl)
+          this.$bit.router.push('/goThreePage', { payUrl: payUrl })
+          //2.读取本地保存的html数据，使用新窗口打开
+          // var newWin = window.open('', '_blank')
+          // newWin.document.write(localStorage.getItem('callbackHTML'))
+          // // 关闭输出流
+          // newWin.document.close()
+          //3.使用当前页面打开
+          // this.$bit.router.push('/go_page_html')
         } else {
           this.$bit.router.push('/goThreePage', { payUrl: res.payUrl });
         }

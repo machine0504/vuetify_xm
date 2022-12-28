@@ -152,22 +152,56 @@
                 <v-card outlined >
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
-                            <v-col @click='showHouse=true' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+
+                            <v-col v-if="versionType.indexOf('重庆')<0" @click='showHouse=true' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" append-icon="mdi-magnify" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            </v-col >
+                            <v-col v-if="versionType.indexOf('重庆')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if="versionType.indexOf('重庆')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
                             </v-col>
+                            
+                            <v-col  v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input :rules="formRules.hbdcdyhRules" :disabled='!canEdit' v-model="saveObj.jd_f.zhlist[0].hlist[0].hdjdydm"  auto-grow label="不动产单元号" ></bit-input>
+                            </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input>
+                            </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" @click='showHouse=true' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="坐落" append-icon="mdi-magnify" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
+                            </v-col >
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' auto-grow :rules="formRules.NOEmpty" label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
+                            </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].tnjzmj" auto-grow label="套内面积"></bit-input>
+                            </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select :disabled='!canEdit' label="建筑结构"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].jzjg' :items="$selectList.jzjg" item-text="dickey" item-value="dickey"></bit-select>
+                            </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select :disabled='!canEdit' label="房屋户型"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].hx' :items="$selectList.hxjg" item-text="dickey" item-value="dickey"></bit-select>
+                            </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].xmmc" auto-grow label="小区名称"></bit-input>
+                            </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select :disabled='!canEdit' label="规划用途"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt' :items="$selectList.fwlx" item-text="dickey" item-value="dickey"></bit-select>
+                            </v-col>
+                            
+
                             <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input v-if="versionType.indexOf('重庆')<0" disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
-                                <bit-input v-else disabled auto-grow label="有无抵押" v-model='cqxg'></bit-input>
+                                <bit-select :disabled='!canEdit' v-else label="是否抵押"  :rules="formRules.NOEmpty"  :noDefault='true' v-model="ycDataInfo.wt_ywdy" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input v-if="versionType.indexOf('重庆')<0" disabled auto-grow label="有无查封" v-model='ycDataInfo.wt_ywcf'></bit-input>
-                                 <bit-input  v-else disabled auto-grow label="有无查封" v-model='cqxg'></bit-input>
+                                <bit-select :disabled='!canEdit' v-else label="是否查封"  :rules="formRules.NOEmpty"   :noDefault='true' v-model="ycDataInfo.wt_ywcf" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+                            </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select :disabled='!canEdit'  label="居住权有无"  :rules="formRules.NOEmpty"   :noDefault='true' v-model="ycDataInfo.wt_ywzl" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
                             </v-col>
                         </v-row>
                     </v-card-text>
@@ -219,6 +253,7 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import cq_qianzimixin from './cq_qianzimixin.js'
 import upLoad from '@/components/uploads/zjdata';
 import QRCode from "qrcodejs2";
+import { saveInfoFn } from './commonFn.js';
 export default {
     name:'fywt_xq',
     mixins: [cq_qianzimixin],
@@ -292,6 +327,7 @@ export default {
 					wt_ywzl:'',
 					wt_ywwq:'',
 				},
+            ycDataArr:[],
             //电子签章签名的判断
             needscan:this.$bit.isScanBegin(),
 
@@ -449,6 +485,11 @@ export default {
                         this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#808080',fn:async()=>{}})
                     }
                     if(this.grInfo.dqdwlb=='经纪企业'){
+                        
+                        if(!this.$refs.submitform.validate()){
+                            this.$message.error('请将信息填写完整或正确')
+                            return false
+                        }
                         this.canEdit = true
                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){this.canEdit = false}
                         this.btnType.btns.push({
@@ -476,7 +517,11 @@ export default {
                                         h.cjjg = this.saveObj.jd_ql.syq[0].cjjg
                                     })
                                 })
-                                this.$api.saveData(this.saveObj).then(async (res) => {
+                                //权证号保存
+                                this.saveObj.jd_ql.syq.forEach(item=>{
+                                    item.djywzmzshm = this.saveObj.jd_ql.syq[0].djywzmzshm
+                                })
+                                saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
                                     if(this.needscan&&!this.sfdlr){
                                         this.BeginnewQianZi(()=>{
                                             let shareConfig={
@@ -494,8 +539,7 @@ export default {
                                         this.init()
                                         this.$message.success('保存成功')
                                     }
-                                    
-								}); 
+                                })
                             }
                         })
                     }
@@ -764,13 +808,14 @@ export default {
         //初始化业务信息
 		getYcInfo(){
 			this.$http.get(`v2/business/get/pre/store?ywbh=${this.ywbh}&sm=房源委托`).then(res=>{
+                this.ycDataArr = res
                 res.forEach(obj=>{
 					for(let key in this.ycDataInfo){
 						if(obj.name==key){
 							if(obj.data=='否'){
-                                this.ycDataInfo[key] = '无'
+                                this.ycDataInfo[key] = '否'
 							}else if(obj.data=='是'){
-								this.ycDataInfo[key] = '有'
+								this.ycDataInfo[key] = '是'
 							}else{
                                 this.ycDataInfo[key]  = obj.data
 							} 

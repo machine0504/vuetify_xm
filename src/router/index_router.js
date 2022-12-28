@@ -208,6 +208,12 @@ export default [{
         path:'/new_list_history',
         name:'new_list_history',
         component:()=>import('@/pages/list/new_list_history')
+    },
+    //跳转第三方页面-html内容行啥
+    {
+        path:'/go_page_html',
+        name:'go_page_html',
+        component:()=>import('@/pages/pay/go_page_html')
     }
 
 ]
