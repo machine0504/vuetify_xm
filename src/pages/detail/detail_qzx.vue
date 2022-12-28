@@ -37,7 +37,7 @@
 				<v-tab-item :eager="false" :value="`tab_zh_0`" :key="`tab_zh_0`">
 					<div style="display: flex;justify-content: space-between;align-items: flex-start;">
 						<div class="l" style="flex: 1;margin-right: 5px;">
-							<bit-title title="期楼栋"></bit-title>
+							<bit-title title="期幢"></bit-title>
 							<div class="modules-div">
 								<div class="modules-content">
 									<v-card outlined>
@@ -47,10 +47,28 @@
 													<bit-input disabled auto-grow label="楼号" v-model="ywData.zh.qzh.lh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="坐落" v-model="ywData.zh.qzh.zl"></bit-input>
+													<bit-input disabled auto-grow label="小区院号" v-model="ywData.zh.qzh.xqyh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="楼号" v-model="ywData.zh.qzh.lh"></bit-input>
+													<bit-input disabled auto-grow label="总层数" v-model="ywData.zh.qzh.zcs"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="建筑面积" v-model="ywData.zh.qzh.jzmj"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="地上层数" v-model="ywData.zh.qzh.dscs"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="地下层数" v-model="ywData.zh.qzh.dxcs"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="地上面积" v-model="ywData.zh.qzh.dsmj"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="地下面积" v-model="ywData.zh.qzh.dxmj"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+													<bit-input disabled auto-grow label="路街巷" v-model="ywData.zh.qzh.ljx"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 													<bit-input disabled auto-grow label="坐落" v-model="ywData.zh.qzh.zl"></bit-input>
@@ -62,7 +80,7 @@
 							</div>
 						</div>
 						<div class="r" style="flex: 1;margin-left: 5px;">
-							<bit-title title="现楼栋"></bit-title>
+							<bit-title title="现幢"></bit-title>
 							<div class="modules-div">
 								<v-form ref="form_zh_0" lazy-validation>
 									<div class="modules-content">
@@ -70,16 +88,34 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-														<bit-input auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-														<bit-input auto-grow label="坐落" v-model="ywData.zh.xzh.zl"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="小区院号" v-model="ywData.zh.xzh.xqyh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-														<bit-input auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="总层数" v-model="ywData.zh.xzh.zcs"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-														<bit-input auto-grow label="坐落" v-model="ywData.zh.xzh.zl"></bit-input>
+														<bit-input :disabled="!canEditFn()" auto-grow label="建筑面积" v-model="ywData.zh.xzh.jzmj"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input :disabled="!canEditFn()" auto-grow label="地上层数" v-model="ywData.zh.xzh.dscs"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input :disabled="!canEditFn()" auto-grow label="地下层数" v-model="ywData.zh.xzh.dxcs"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input :disabled="!canEditFn()" auto-grow label="地上面积" v-model="ywData.zh.xzh.dsmj"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input :disabled="!canEditFn()" auto-grow label="地下面积" v-model="ywData.zh.xzh.dxmj"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input :disabled="!canEditFn()" auto-grow label="路街巷" v-model="ywData.zh.xzh.ljx"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+														<bit-input :disabled="!canEditFn()" auto-grow label="坐落" v-model="ywData.zh.xzh.zl"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -144,6 +180,12 @@
 																		<bit-input disabled auto-grow label="不动产单元号" v-model="item.qf.hdjdydm"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																		<bit-input disabled auto-grow label="户型" v-model="item.qf.hx"></bit-input>
+																	</v-col>																
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																		<bit-input disabled auto-grow label="名义层" v-model="item.qf.mylc"></bit-input>
+																	</v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																		<bit-input disabled auto-grow label="起始层" v-model="item.qf.qsc"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
@@ -159,7 +201,7 @@
 																		<bit-input disabled auto-grow label="规划用途" v-model="item.qf.ghyt"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																		<bit-input disabled auto-grow label="户型" v-model="item.qf.hx"></bit-input>
+																		<bit-input disabled auto-grow label="建筑结构" v-model="item.qf.jzjg"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 																		<bit-input disabled auto-grow label="坐落" v-model="item.qf.zl"></bit-input>
@@ -184,6 +226,12 @@
 																		<bit-input :disabled="!canEditFn()" auto-grow label="不动产单元号" v-model="f.hdjdydm"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																		<bit-input :disabled="!canEditFn()" auto-grow label="户型" v-model="f.hx"></bit-input>
+																	</v-col>																	
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																		<bit-input :disabled="!canEditFn()" auto-grow label="名义层" v-model="f.mylc"></bit-input>
+																	</v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																		<bit-input :disabled="!canEditFn()" auto-grow label="起始层" v-model="f.qsc"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
@@ -199,7 +247,7 @@
 																		<bit-input :disabled="!canEditFn()" auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																		<bit-input :disabled="!canEditFn()" auto-grow label="户型" v-model="f.hx"></bit-input>
+																		<bit-input :disabled="!canEditFn()" auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 																		<bit-input :disabled="!canEditFn()" auto-grow label="坐落" v-model="f.zl"></bit-input>
@@ -232,7 +280,7 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_fj_0`) }}</span>
 				</v-tab>
 				<v-tab-item :eager="false" :value="`tab_fj_0`" :key="`tab_fj_0`">
-						<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+						<up-load notitle :ywbh="ywbh" :needGetwszm="false" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
 				</v-tab-item>
 			</template>
 		</v-tabs>
@@ -270,7 +318,7 @@ export default {
 			headers:[
 				{ text: '房号', align: 'center', value: 'qf.fh' },
 				{ text: '规划用途', align: 'center', value: 'qf.ghyt' },
-				{ text: '建筑面积', align: 'center', value: 'qf.jzmj' },
+				{ text: '建筑面积(㎡)', align: 'center', value: 'qf.jzmj' },
 				{ text: '坐落', align: 'center', value: 'qf.zl' },
 				{ text: '操作', align: 'center nowrap', value: 'btns',width:'80px' }
 			],
@@ -337,1641 +385,21 @@ export default {
 		},
 		//获取业务详情
 		async getDetailDataFn(callback){
-			this.isFQR = '是';
-			this.ywData = {
-    "ywxh": "8093",
-		ywbh:'123456789',
-    "hd": {
-        "ywxlxh": 8093,
-				ywbh:'123456789'
-    },
-    "zh": {
-        "qzh": {
-            "zhbm": "",
-            "jzjg3": "",
-            "jzjg1": "",
-            "jzjg2": "",
-            "jgrq": "",
-            "dscs": "",
-            "zhdjdydm": "中兴西大街100号保利云上3号楼",
-            "dwqch": "",
-            "lxh": "",
-            "jzwjbjg": "",
-            "dwzjhm": "",
-            "ghyt1": "",
-            "ghyt2": "",
-            "zcs": "",
-            "dxcs": "",
-            "xqyh": "100号保利云上",
-            "zl": "中兴西大街100号保利云上3号楼",
-            "jzhwzht": 2,
-            "xmmc": "100号保利云上",
-            "zts": "",
-            "jzwjbyt": "",
-            "xq": "100号保利云上",
-            "ljx": "中兴西大街",
-            "sfxs": true,
-            "lh": "3号楼",
-            "uuid": "bujwdzy1f30f23f"
-        },
-        "xzh": {
-            "zhbm": "",
-            "jzjg3": "",
-            "jzjg1": "",
-            "jzjg2": "",
-            "jgrq": "",
-            "dscs": "",
-            "zhdjdydm": "中兴西大街100号保利云上3号楼",
-            "dwqch": "",
-            "lxh": "",
-            "jzwjbjg": "",
-            "dwzjhm": "",
-            "ghyt1": "",
-            "ghyt2": "",
-            "zcs": "",
-            "dxcs": "",
-            "xqyh": "100号保利云上",
-            "zl": "中兴西大街100号保利云上3号楼",
-            "jzhwzht": 2,
-            "xmmc": "100号保利云上",
-            "zts": "",
-            "jzwjbyt": "",
-            "xq": "100号保利云上",
-            "ljx": "中兴西大街",
-            "sfxs": true,
-            "lh": "3号楼",
-            "uuid": "bujwdzy1f30f23f"
-        },
-        "f": [
-            {
-                "qf": {
-                    "hh": "",
-                    "qsc": -1,
-                    "fh": "-102",
-                    "ywbjsj": "2022-01-26 11:40:18",
-                    "choose": "true",
-                    "syq": "true",
-                    "ghyt": "地下室",
-                    "mylc": "-1",
-                    "hx": "一居室",
-                    "yyq": "true",
-                    "dy": "无单元",
-                    "tnjzmj": 90,
-                    "ftjzmj": 10,
-                    "jzmj": 100,
-                    "fwxz": "市场化商品房",
-                    "ywxl": "",
-                    "ywlb": "测绘成果备案新建",
-                    "fwlx": "仓储用房",
-                    "xzq": "true",
-                    "zhzhc": -1,
-                    "fbm": "9876540000024097",
-                    "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-                    "chx": "东",
-                    "hxjg": "平层",
-                    "hdjdydm": "9876543211000000000F00010002",
-                    "dyq": "true",
-                    "jzjg": "钢筋混凝土结构"
-                },
-                "xf": [
-                    {
-                        "hh": "",
-                        "qsc": -1,
-                        "fh": "-102",
-                        "ywbjsj": "2022-01-26 11:40:18",
-                        "choose": "true",
-                        "syq": "true",
-                        "ghyt": "地下室",
-                        "mylc": "-1",
-                        "hx": "一居室",
-                        "yyq": "true",
-                        "dy": "无单元",
-                        "tnjzmj": 90,
-                        "ftjzmj": 10,
-                        "jzmj": 100,
-                        "fwxz": "市场化商品房",
-                        "ywxl": "",
-                        "ywlb": "测绘成果备案新建",
-                        "fwlx": "仓储用房",
-                        "xzq": "true",
-                        "zhzhc": -1,
-                        "fbm": "9876540000024097",
-                        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-                        "chx": "东",
-                        "hxjg": "平层",
-                        "hdjdydm": "9876543211000000000F00010002",
-                        "dyq": "true",
-                        "jzjg": "钢筋混凝土结构"
-                    }
-                ]
-            },
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-						{
-						    "qf": {
-						        "hh": "",
-						        "qsc": -1,
-						        "fh": "-102",
-						        "ywbjsj": "2022-01-26 11:40:18",
-						        "choose": "true",
-						        "syq": "true",
-						        "ghyt": "地下室",
-						        "mylc": "-1",
-						        "hx": "一居室",
-						        "yyq": "true",
-						        "dy": "无单元",
-						        "tnjzmj": 90,
-						        "ftjzmj": 10,
-						        "jzmj": 100,
-						        "fwxz": "市场化商品房",
-						        "ywxl": "",
-						        "ywlb": "测绘成果备案新建",
-						        "fwlx": "仓储用房",
-						        "xzq": "true",
-						        "zhzhc": -1,
-						        "fbm": "9876540000024097",
-						        "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						        "chx": "东",
-						        "hxjg": "平层",
-						        "hdjdydm": "9876543211000000000F00010002",
-						        "dyq": "true",
-						        "jzjg": "钢筋混凝土结构"
-						    },
-						    "xf": [
-						        {
-						            "hh": "",
-						            "qsc": -1,
-						            "fh": "-102",
-						            "ywbjsj": "2022-01-26 11:40:18",
-						            "choose": "true",
-						            "syq": "true",
-						            "ghyt": "地下室",
-						            "mylc": "-1",
-						            "hx": "一居室",
-						            "yyq": "true",
-						            "dy": "无单元",
-						            "tnjzmj": 90,
-						            "ftjzmj": 10,
-						            "jzmj": 100,
-						            "fwxz": "市场化商品房",
-						            "ywxl": "",
-						            "ywlb": "测绘成果备案新建",
-						            "fwlx": "仓储用房",
-						            "xzq": "true",
-						            "zhzhc": -1,
-						            "fbm": "9876540000024097",
-						            "zl": "中兴西大街100号保利云上3号楼-1层无单元-102",
-						            "chx": "东",
-						            "hxjg": "平层",
-						            "hdjdydm": "9876543211000000000F00010002",
-						            "dyq": "true",
-						            "jzjg": "钢筋混凝土结构"
-						        }
-						    ]
-						},
-            {
-                "qf": {
-                    "hh": "",
-                    "qsc": -1,
-                    "fh": "-101",
-                    "ywbjsj": "2022-01-26 11:40:18",
-                    "choose": "true",
-                    "syq": "true",
-                    "ghyt": "地下室",
-                    "mylc": "-1",
-                    "hx": "一居室",
-                    "yyq": "true",
-                    "dy": "无单元",
-                    "tnjzmj": 90,
-                    "ftjzmj": 10,
-                    "jzmj": 100,
-                    "fwxz": "市场化商品房",
-                    "ywxl": "",
-                    "ywlb": "测绘成果备案新建",
-                    "fwlx": "仓储用房",
-                    "xzq": "true",
-                    "zhzhc": -1,
-                    "fbm": "9876540000024096",
-                    "zl": "中兴西大街100号保利云上3号楼-1层无单元-101",
-                    "chx": "东",
-                    "hxjg": "平层",
-                    "hdjdydm": "9876543211000000000F00010001",
-                    "dyq": "true",
-                    "jzjg": "钢筋混凝土结构"
-                },
-                "xf": [
-                    {
-                        "hh": "",
-                        "qsc": -1,
-                        "fh": "-101",
-                        "ywbjsj": "2022-01-26 11:40:18",
-                        "choose": "true",
-                        "syq": "true",
-                        "ghyt": "地下室",
-                        "mylc": "-1",
-                        "hx": "一居室",
-                        "yyq": "true",
-                        "dy": "无单元",
-                        "tnjzmj": 90,
-                        "ftjzmj": 10,
-                        "jzmj": 100,
-                        "fwxz": "市场化商品房",
-                        "ywxl": "",
-                        "ywlb": "测绘成果备案新建",
-                        "fwlx": "仓储用房",
-                        "xzq": "true",
-                        "zhzhc": -1,
-                        "fbm": "9876540000024096",
-                        "zl": "中兴西大街100号保利云上3号楼-1层无单元-101",
-                        "chx": "东",
-                        "hxjg": "平层",
-                        "hdjdydm": "9876543211000000000F00010001",
-                        "dyq": "true",
-                        "jzjg": "钢筋混凝土结构"
-                    }
-                ]
-            },
-            {
-                "qf": {
-                    "hh": "",
-                    "qsc": 1,
-                    "fh": "102",
-                    "ywbjsj": "2022-01-26 11:40:18",
-                    "choose": "true",
-                    "syq": "true",
-                    "ghyt": "住宅",
-                    "mylc": "1",
-                    "hx": "一居室",
-                    "yyq": "true",
-                    "dy": "无单元",
-                    "tnjzmj": 90,
-                    "ftjzmj": 10,
-                    "jzmj": 100,
-                    "fwxz": "市场化商品房",
-                    "ywxl": "",
-                    "ywlb": "测绘成果备案新建",
-                    "fwlx": "住宅",
-                    "xzq": "true",
-                    "zhzhc": 1,
-                    "fbm": "9876540000024099",
-                    "zl": "中兴西大街100号保利云上3号楼1层无单元102室",
-                    "chx": "东",
-                    "hxjg": "平层",
-                    "hdjdydm": "9876543211000000000F00010004",
-                    "dyq": "true",
-                    "jzjg": "钢筋混凝土结构"
-                },
-                "xf": [
-                    {
-                        "hh": "",
-                        "qsc": 1,
-                        "fh": "102",
-                        "ywbjsj": "2022-01-26 11:40:18",
-                        "choose": "true",
-                        "syq": "true",
-                        "ghyt": "住宅",
-                        "mylc": "1",
-                        "hx": "一居室",
-                        "yyq": "true",
-                        "dy": "无单元",
-                        "tnjzmj": 90,
-                        "ftjzmj": 10,
-                        "jzmj": 100,
-                        "fwxz": "市场化商品房",
-                        "ywxl": "",
-                        "ywlb": "测绘成果备案新建",
-                        "fwlx": "住宅",
-                        "xzq": "true",
-                        "zhzhc": 1,
-                        "fbm": "9876540000024099",
-                        "zl": "中兴西大街100号保利云上3号楼1层无单元102室",
-                        "chx": "东",
-                        "hxjg": "平层",
-                        "hdjdydm": "9876543211000000000F00010004",
-                        "dyq": "true",
-                        "jzjg": "钢筋混凝土结构"
-                    }
-                ]
-            },
-            {
-                "qf": {
-                    "hh": "",
-                    "qsc": 1,
-                    "fh": "101",
-                    "ywbjsj": "2022-01-26 11:40:18",
-                    "choose": "true",
-                    "syq": "true",
-                    "ghyt": "住宅",
-                    "mylc": "1",
-                    "hx": "一居室",
-                    "yyq": "true",
-                    "dy": "无单元",
-                    "tnjzmj": 90,
-                    "ftjzmj": 10,
-                    "jzmj": 100,
-                    "fwxz": "市场化商品房",
-                    "ywxl": "",
-                    "ywlb": "测绘成果备案新建",
-                    "fwlx": "住宅",
-                    "xzq": "true",
-                    "zhzhc": 1,
-                    "fbm": "9876540000024098",
-                    "zl": "中兴西大街100号保利云上3号楼1层无单元101室",
-                    "chx": "东",
-                    "hxjg": "平层",
-                    "hdjdydm": "9876543211000000000F00010003",
-                    "dyq": "true",
-                    "jzjg": "钢筋混凝土结构"
-                },
-                "xf": [
-                    {
-                        "hh": "",
-                        "qsc": 1,
-                        "fh": "101",
-                        "ywbjsj": "2022-01-26 11:40:18",
-                        "choose": "true",
-                        "syq": "true",
-                        "ghyt": "住宅",
-                        "mylc": "1",
-                        "hx": "一居室",
-                        "yyq": "true",
-                        "dy": "无单元",
-                        "tnjzmj": 90,
-                        "ftjzmj": 10,
-                        "jzmj": 100,
-                        "fwxz": "市场化商品房",
-                        "ywxl": "",
-                        "ywlb": "测绘成果备案新建",
-                        "fwlx": "住宅",
-                        "xzq": "true",
-                        "zhzhc": 1,
-                        "fbm": "9876540000024098",
-                        "zl": "中兴西大街100号保利云上3号楼1层无单元101室",
-                        "chx": "东",
-                        "hxjg": "平层",
-                        "hdjdydm": "9876543211000000000F00010003",
-                        "dyq": "true",
-                        "jzjg": "钢筋混凝土结构"
-                    }
-                ]
-            },
-            {
-                "qf": {
-                    "hh": "",
-                    "qsc": 2,
-                    "fh": "202",
-                    "ywbjsj": "2022-01-26 11:40:18",
-                    "choose": "true",
-                    "syq": "true",
-                    "ghyt": "住宅",
-                    "mylc": "2",
-                    "hx": "一居室",
-                    "yyq": "true",
-                    "dy": "无单元",
-                    "tnjzmj": 90,
-                    "ftjzmj": 10,
-                    "jzmj": 100,
-                    "fwxz": "市场化商品房",
-                    "ywxl": "",
-                    "ywlb": "测绘成果备案新建",
-                    "fwlx": "住宅",
-                    "xzq": "true",
-                    "zhzhc": 2,
-                    "fbm": "9876540000024101",
-                    "zl": "中兴西大街100号保利云上3号楼2层无单元202室",
-                    "chx": "东",
-                    "hxjg": "平层",
-                    "hdjdydm": "9876543211000000000F00010006",
-                    "dyq": "true",
-                    "jzjg": "钢筋混凝土结构"
-                },
-                "xf": [
-                    {
-                        "hh": "",
-                        "qsc": 2,
-                        "fh": "202",
-                        "ywbjsj": "2022-01-26 11:40:18",
-                        "choose": "true",
-                        "syq": "true",
-                        "ghyt": "住宅",
-                        "mylc": "2",
-                        "hx": "一居室",
-                        "yyq": "true",
-                        "dy": "无单元",
-                        "tnjzmj": 90,
-                        "ftjzmj": 10,
-                        "jzmj": 100,
-                        "fwxz": "市场化商品房",
-                        "ywxl": "",
-                        "ywlb": "测绘成果备案新建",
-                        "fwlx": "住宅",
-                        "xzq": "true",
-                        "zhzhc": 2,
-                        "fbm": "9876540000024101",
-                        "zl": "中兴西大街100号保利云上3号楼2层无单元202室",
-                        "chx": "东",
-                        "hxjg": "平层",
-                        "hdjdydm": "9876543211000000000F00010006",
-                        "dyq": "true",
-                        "jzjg": "钢筋混凝土结构"
-                    }
-                ]
-            },
-            {
-                "qf": {
-                    "hh": "",
-                    "qsc": 2,
-                    "fh": "201",
-                    "ywbjsj": "2022-01-26 11:40:18",
-                    "choose": "true",
-                    "syq": "true",
-                    "ghyt": "住宅",
-                    "mylc": "2",
-                    "hx": "一居室",
-                    "yyq": "true",
-                    "dy": "无单元",
-                    "tnjzmj": 90,
-                    "ftjzmj": 10,
-                    "jzmj": 100,
-                    "fwxz": "市场化商品房",
-                    "ywxl": "",
-                    "ywlb": "测绘成果备案新建",
-                    "fwlx": "住宅",
-                    "xzq": "true",
-                    "zhzhc": 2,
-                    "fbm": "9876540000024100",
-                    "zl": "中兴西大街100号保利云上3号楼2层无单元201室",
-                    "chx": "东",
-                    "hxjg": "平层",
-                    "hdjdydm": "9876543211000000000F00010005",
-                    "dyq": "true",
-                    "jzjg": "钢筋混凝土结构"
-                },
-                "xf": [
-                    {
-                        "hh": "",
-                        "qsc": 2,
-                        "fh": "201",
-                        "ywbjsj": "2022-01-26 11:40:18",
-                        "choose": "true",
-                        "syq": "true",
-                        "ghyt": "住宅",
-                        "mylc": "2",
-                        "hx": "一居室",
-                        "yyq": "true",
-                        "dy": "无单元",
-                        "tnjzmj": 90,
-                        "ftjzmj": 10,
-                        "jzmj": 100,
-                        "fwxz": "市场化商品房",
-                        "ywxl": "",
-                        "ywlb": "测绘成果备案新建",
-                        "fwlx": "住宅",
-                        "xzq": "true",
-                        "zhzhc": 2,
-                        "fbm": "9876540000024100",
-                        "zl": "中兴西大街100号保利云上3号楼2层无单元201室",
-                        "chx": "东",
-                        "hxjg": "平层",
-                        "hdjdydm": "9876543211000000000F00010005",
-                        "dyq": "true",
-                        "jzjg": "钢筋混凝土结构"
-                    }
-                ]
-            }
-        ]
-    }
-};
-			this.ywData.zh.f.forEach(val=>{
-				val.uuid = this.$bit.uuid();
-			})
-			console.log(this.ywData)
-			if (callback) {
+			await this.$http.post('/v2/business/queryQzxData',{ ywbh: this.ywbh },{ bitload: false }).then(async res=>{
+				this.ywData = res;
+				if(this.ywData.hd&&this.ywData.hd.cjrdwmc==this.grInfo.dwinfo.dwqch&&(this.ywData.hd.cjrxh==this.grInfo.grxh||(this.ywData.hd.cjrmc==this.grInfo.grqch&&this.ywData.hd.cjrzjhm==this.grInfo.zjhm))){
+					this.isFQR = '是';
+				}
+				this.ywData.zh.f.sort((a,b)=>{
+					if(!a.uuid){
+						a.uuid = this.$bit.uuid();
+					}
+					return a.qf.fh - b.qf.fh;
+				})
+				if (callback) {
 					callback();
 				}	
-			//await this.$http.post('/zhgl/getZhglDetail',{ ywbh: this.ywbh },{ bitload: false }).then(async res=>{
-			// 	this.ywData = res;
-			// 	if(this.ywData.hd&&this.ywData.hd.cjrdwmc==this.grInfo.dwinfo.dwqch&&(this.ywData.hd.cjrxh==this.grInfo.grxh||(this.ywData.hd.cjrmc==this.grInfo.grqch&&this.ywData.hd.cjrzjhm==this.grInfo.zjhm))){
-			// 		this.isFQR = '是';
-			// 	}
-			// 	if (callback) {
-			// 		callback();
-			// 	}	
-			// })
+			})
 		},
 		//按钮判断
 		async btnTypeFn(){
@@ -1987,15 +415,8 @@ export default {
 									//保存
 									await this.$loading.show();
 									await this.saveFn(this.ywData,async(res)=>{
-										if(!this.ywbh){
-												this.ywbh = res.ywbh;
-												await this.$loading.hide();
-												await this.$message.success('业务生成成功!');
-												await this.$bit.router.replace('/zhglDetail',{ywbh:this.ywbh,ywxh:this.ywxh});
-											}else{
-												await this.$loading.hide();
-												await this.$message.success('保存成功!');
-											}
+										await this.$loading.hide();
+										await this.$message.success('保存成功!');
 									})
 								}
 				      }
@@ -2008,9 +429,6 @@ export default {
 									//保存
 									await this.$loading.show();
 									await this.saveFn(this.ywData,async(res)=>{
-										if(!this.ywbh){
-											this.ywbh = res.ywbh;
-										}
 										//提交流程
 										await this.$api.submitData({hdxh: this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(async res => {
 											await this.$loading.hide();
@@ -2043,8 +461,8 @@ export default {
 			await this.$loading.hide();
 		},
 		//保存saveData
-		async saveFn(modulesData,callback){
-			await this.$http.post('/zhgl/saveZhglInfo',modulesData,{ bitload: false }).then(async res=>{
+		async saveFn(ywData,callback){
+			await this.$http.post('/v2/business/saveQzxData',ywData,{ bitload: false }).then(async res=>{
 				if(callback){
 					callback(res);
 				}
@@ -2076,20 +494,17 @@ export default {
 		},
 		//switchExpandFn
 		async switchExpandFn(item){
+			await this.$loading.show();
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
 			if(index!=-1){
 				this.expanded.splice(index,index>-1?1:0);
+				await this.$loading.hide();
 			}else{
 				if(this.singleExpand){
-					this.expanded = [];
-					setTimeout(()=>{
-						this.expanded.push(item)
-					},0)
-				}else{
-					setTimeout(()=>{
-						this.expanded.push(item)
-					},0)
-				}	
+					this.expanded = [];		
+				}
+				this.expanded.push(item);
+				await this.$loading.hide();
 			}
 		},
 		//验证
@@ -2128,7 +543,6 @@ export default {
 			if (this.tabArr.length > 0) {
 				await this.$loading.show();
 				let count = 1;
-				this.hiddenLoadFn(true);
 				this.hiddenLoadFn(true);
 				let timer = setInterval(async () => {
 					await this.$loading.show();
