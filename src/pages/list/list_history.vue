@@ -240,7 +240,7 @@ export default {
   data() {
     return {
       nameExit,
-      lcArr: ['申请','受理', '交款', '审批'],//1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结
+      lcArr: ['受理', '交款', '审批'],//1申请-2受理-3支付-4审批-5簿记-6出证-7归档-8办结
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
       isLoad: true,
