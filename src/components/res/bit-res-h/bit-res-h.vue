@@ -50,7 +50,7 @@
 				  :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('cg') == -1" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="层高" v-model="h.cg" :rules="validateRules.mjRules"
+				<bit-input auto-grow label="层高" v-model="h.cg"
 				:disabled="!ifEdit" suffix="m" clearable></bit-input>
 			</v-col>
 			<!-- <v-col v-if="hideCols.indexOf('qxfmc') == -1" class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -97,7 +97,7 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('ftxs') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="分摊系数" v-model="h.ftxs"  :rules="validateRules.float6Rules" maxlength="10" :counter="10" clearable
+				<bit-input auto-grow label="分摊系数" v-model="h.ftxs"   maxlength="10" :counter="10" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('jsh') == -1" class="py-0" cols="12" sm="6" lg="4">
