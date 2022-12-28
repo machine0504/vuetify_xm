@@ -3417,6 +3417,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){
         await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 	}
+	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
+		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
+			ywbh: ywbh
+		})
+	}
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==16071||hddy.ywdyxh==15991||hddy.ywdyxh==17869||hddy.ywdyxh==18019)){
 		await Vue.prototype.$http.post(`/jgdzqz/yaXzDzqz`, {
 			ywbh: ywbh
