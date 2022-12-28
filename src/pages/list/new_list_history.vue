@@ -1,7 +1,7 @@
 <template>
   <div>
-    <v-row class="wrap" ref="scroll" @mousewheel="scrollInit"  >
-      <v-col :cols="cols"  class="content" >
+    <v-row class="wrap" ref="scroll"  >
+      <v-col :cols="cols"  class="content" v-pullLoading:[listLoad]="pullLoadingFn" >
         <div class="search">
           <v-text-field
             placeholder="请输入关键词搜索"
@@ -82,16 +82,9 @@ export default {
     this.init()
   },
   mounted(){
-    window.onscroll = function() {
-      var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      console.log("滚动距离" + scrollTop);
-    }
 
   },
   methods: {
-    scrollInit(e){
-      console.log(this.$refs.scroll.offsetTop)
-    },
     //选择tab
     selectTab(tab) {
       this.tab = tab
@@ -110,14 +103,59 @@ export default {
           this.yw_items = res.rows
         })
       }
+      if(this.tab=='发布'){
+        this.search = {currPageNo :1,pageSize :20,...this.$route.query}
+        this.$http.post('/bms/search/pageQueryCQFyfbList',{...this.search,query:this.query}).then(res=>{
+          this.yw_items = res.rows
+        })
+      }
+      if(this.tab=='网签'){
+        this.search = {currPageNo :1,pageSize :20,...this.$route.query}
+        this.$http.post('/bms/search/pageQueryCQNonZjjgList',{...this.search,query:this.query,nonZjjg:'false'}).then(res=>{
+          this.yw_items = res.rows
+        })
+      }
+      if(this.tab=='监管'){
+        this.search = {currPageNo :1,pageSize :20,...this.$route.query}
+        this.$http.post('/bms/search/pageQueryCQzjjgTKList',{...this.search,query:this.query}).then(res=>{
+          this.yw_items = res.rows
+        })
+      }
     },
     pullLoadingFn(){
-      alert('1')
       if(!this.listLoad){
         this.listLoad = true
         if(this.tab=='全部'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageSearch',{...this.search,query:this.query}).then(res=>{
+            this.listLoad = false
+            this.yw_items = [...this.yw_items,...res.rows]
+          })
+        }
+        if(this.tab=='委托'){
+          this.search.currPageNo =  this.search.currPageNo + 1
+          this.$http.post('/bms/search/pageQueryCQWeituoList',{...this.search,query:this.query}).then(res=>{
+            this.listLoad = false
+            this.yw_items = [...this.yw_items,...res.rows]
+          })
+        }
+        if(this.tab=='发布'){
+          this.search.currPageNo =  this.search.currPageNo + 1
+          this.$http.post('/bms/search/pageQueryCQFyfbList',{...this.search,query:this.query}).then(res=>{
+            this.listLoad = false
+            this.yw_items = [...this.yw_items,...res.rows]
+          })
+        }
+        if(this.tab=='网签'){
+          this.search.currPageNo =  this.search.currPageNo + 1
+          this.$http.post('/bms/search/pageQueryCQNonZjjgList',{...this.search,query:this.query,nonZjjg:'false'}).then(res=>{
+            this.listLoad = false
+            this.yw_items = [...this.yw_items,...res.rows]
+          })
+        }
+        if(this.tab=='监管'){
+          this.search.currPageNo =  this.search.currPageNo + 1
+          this.$http.post('/bms/search/pageQueryCQzjjgTKList',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
             this.yw_items = [...this.yw_items,...res.rows]
           })
@@ -392,5 +430,10 @@ export default {
       }
     }
   }
+}
+.content::-webkit-scrollbar{
+ 
+ display:none;/*隐藏滚动条*/
+  
 }
 </style>

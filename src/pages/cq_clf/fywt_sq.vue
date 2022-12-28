@@ -96,6 +96,7 @@
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.hbdcdyhRules" v-model="saveObj.jd_f.zhlist[0].hlist[0].hdjdydm"  auto-grow label="不动产单元号" ></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].zl" auto-grow label="房屋坐落" ></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].jzmj" auto-grow label="建筑面积"></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].tnjzmj" auto-grow label="套内面积"></bit-input></v-col>
@@ -109,7 +110,7 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-select label="规划用途"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt' :items="$selectList.fwlx" item-text="dickey" item-value="dickey"></bit-select>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input></v-col>
+                       
 
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-select label="是否抵押"  :rules="formRules.NOEmpty"  :noDefault='true' v-model="sfdy" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>

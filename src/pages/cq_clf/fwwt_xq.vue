@@ -166,11 +166,14 @@
                             <v-col  v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input :rules="formRules.hbdcdyhRules" :disabled='!canEdit' v-model="saveObj.jd_f.zhlist[0].hlist[0].hdjdydm"  auto-grow label="不动产单元号" ></bit-input>
                             </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input>
+                            </v-col>
                             <v-col v-if="versionType.indexOf('重庆')>=0" @click='showHouse=true' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled='!canEdit' auto-grow label="坐落" append-icon="mdi-magnify" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
+                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="坐落" append-icon="mdi-magnify" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
                             </v-col >
                             <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled='!canEdit' auto-grow label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
+                                <bit-input :disabled='!canEdit' auto-grow :rules="formRules.NOEmpty" label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
                             </v-col>
                             <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].tnjzmj" auto-grow label="套内面积"></bit-input>
@@ -187,9 +190,7 @@
                             <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select :disabled='!canEdit' label="规划用途"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt' :items="$selectList.fwlx" item-text="dickey" item-value="dickey"></bit-select>
                             </v-col>
-                            <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled='!canEdit' :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input>
-                            </v-col>
+                            
 
                             <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input v-if="versionType.indexOf('重庆')<0" disabled auto-grow label="有无抵押" v-model='ycDataInfo.wt_ywdy'></bit-input>
@@ -484,6 +485,11 @@ export default {
                         this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#808080',fn:async()=>{}})
                     }
                     if(this.grInfo.dqdwlb=='经纪企业'){
+                        
+                        if(!this.$refs.submitform.validate()){
+                            this.$message.error('请将信息填写完整或正确')
+                            return false
+                        }
                         this.canEdit = true
                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){this.canEdit = false}
                         this.btnType.btns.push({
