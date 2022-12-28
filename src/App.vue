@@ -134,6 +134,7 @@
           </keep-alive>
           <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
+        <input ref="inputSelect" type="file" @change="handleFiles($event)" style="display:none" capture="camera" accept=".png, .jpg, .jpeg" />
         <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app :color="dqCity.indexOf('宝鸡')!=-1?'#66A077':'#3B94FF'" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)&&(dqCity.indexOf('宝鸡')==-1||$bit.deviceType == 'Mobile')">
           <v-btn @click="()=>{$router.replace('/index')}">
             <span style="display:block;margin-top:4px">首页</span>
@@ -475,6 +476,9 @@ export default {
     }
   },
   methods: {
+    selectInput(){
+      this.$refs.inputSelect.click()
+    },
     clickImg() {
       if (this.bot_val == 0) {
         this.indexImg = this.dqCity.indexOf('重庆') != -1 ? require('./assets/cq/index_c.svg') :this.dqCity.indexOf('宝鸡') != -1?require('./assets/cq/bj_index_c.svg'): require('./assets/cq/ty_index_c.svg')
