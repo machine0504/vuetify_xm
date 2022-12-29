@@ -6,7 +6,7 @@
         <div class="bit-title" v-if="!notitle">
           <bit-title title="附件资料">
             <slot name='title'></slot>
-            <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
+            <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
               获取签署文件
             </v-btn>
             <template slot="btn" v-if="uploadEdit">
@@ -385,6 +385,7 @@ export default {
 
       //铜陵添加一个更新签署文件的值
       sfqzqzvalue: '否',
+      shenqing:false,
       ycdzspDialog: false,
       dzsphmRules: [v => !!v || '电子税票号码不能为空'],
       valid_gz: true,
@@ -462,12 +463,15 @@ export default {
       }
     })
     if (this.ywbh&&needGetwszm) {
-      await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (res) => {
-        this.modulesData = await this.$bit.modulesDataFn(res);
-        if (this.modulesData.hd.sfjnwszm) {
-          this.sfjnqs = this.modulesData.hd.sfjnwszm
-        }
-      });
+      let res = await this.$api.queryDetailData({ ywbh: this.ywbh })
+      this.modulesData = await this.$bit.modulesDataFn(res);
+      if (this.modulesData.hd.sfjnwszm) {
+        this.sfjnqs = this.modulesData.hd.sfjnwszm
+      }
+      
+    }
+    if(this.data.hd&&this.data.hd.hdmc=='申请'){
+      this.shenqing = true
     }
     if (this.$root.$children[0].$refs.externalDevices) {
       this.externalDevices = this.$root.$children[0].$refs.externalDevices;
@@ -530,7 +534,7 @@ export default {
     },
     zjlistData(nVal, oVal) {
       if (this.isgetList) {
-        if (this.modulesData.hd.ywxlxh == "18297" || this.ywxlxh == "18297") {
+        if (this.modulesData.hd&&this.modulesData.hd.ywxlxh == "18297" || this.ywxlxh == "18297") {
           nVal.forEach((v) => {
             if (v.wjmc == "不动产权证") {
               v.wjmc = "不动产权证+申请表";

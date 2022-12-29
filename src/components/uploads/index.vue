@@ -384,7 +384,7 @@ export default {
       this.disWszm = false
     }
     //网签备案合同能否上传
-    if(this.modulesData.businessinfo.sfczdsfht=='是'&&this.wjmc.indexOf('网签备案合同')!=-1){
+    if(this.modulesData.businessinfo&&this.modulesData.businessinfo.sfczdsfht&&this.modulesData.businessinfo.sfczdsfht=='是'&&this.wjmc.indexOf('网签备案合同')!=-1){
       this.disWqbaht=true
     }
     //只限延安查档证明
