@@ -50,7 +50,7 @@
             <span style="display:block" class="span">创建时间:{{yw.cjsjstr}}</span>
           </div>
           <div class="yw-cz">
-            <button  @click="cancelFn(yw)"  class="btn" :style="{'color':'#F23F52'}">删除</button>
+            <button  @click="cancelFn(yw)" v-if="((yw.clfzjjgddfq&&yw.clfzjjgddfq=='true')||yw.sjywmc.indexOf('存量房资金监管')<0||yw.sjywmc.indexOf('存量房资金监管变更')>=0)&&yw.isFQR=='是'&&yw.hdmc == '申请'&&yw.ywbh.length==13"  class="btn" :style="{'color':'#F23F52'}">删除</button>
             <button  @click="goProcessFn(yw)"  class="btn" >进度</button>
             <button  @click="goDetailFn(yw)"  class="btn" >详情</button>
           </div>
@@ -73,6 +73,7 @@ export default {
       ],
       listLoad:false,
       query:'',
+      versionType: window.baseConfig.versionType,
     }
   },
   created() {
