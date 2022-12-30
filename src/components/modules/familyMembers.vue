@@ -112,26 +112,17 @@
 												itemValue="dickey" 
 												itemText="dicvalue" 
 												:rules="formRules.NOEmpty"
+												@change="zjlbChange(children.zjlb)"
 											></bit-select>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="children.zjlb=='居民身份证'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
 												:disabled="!canEdit"
 												required
 												auto-grow 
 												label="证件号码" 
 												v-model="children.zjhm"
-												:rules="Idrules"
-											></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else>
-											<bit-input 
-												:disabled="!canEdit"
-												required
-												auto-grow 
-												label="证件号码" 
-												v-model="children.zjhm"
-												:rules="formRules.NOEmpty"
+												:rules="children.zjlb=='居民身份证'?Idrules:formRules.maxLength(50)"
 											></bit-input>
 										</v-col>
 									</v-row>
@@ -236,6 +227,11 @@ export default {
 				lxdh:'',
 				sfyx: '1'
 			});
+		},
+		zjlbChange(e){
+			setTimeout(()=>{
+				this.validate();
+			},0)
 		},
 		//获取家庭成员
 		getFamily() {

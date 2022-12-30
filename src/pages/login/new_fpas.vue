@@ -120,13 +120,14 @@ import {
   changePassworldApi,
   loginApi,
 } from "../../apis/login-login";
+import { formRules } from '@/common/validate-rules.js';
 export default {
     data(){
         return{
             valid:true,
             mobile:'',
-            usernameRules: [v => !!v || '手机号不能为空'],
-            codeRules: [v => !!v || "验证码不能为空"],
+            usernameRules: [...[v => !!v || "手机号不能为空"],...formRules.mobileRules],
+            codeRules: [...[v => !!v || "验证码不能为空"],...formRules.length(6)],
             code:'',
             uuid: '',
             suffix:false,

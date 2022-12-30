@@ -213,7 +213,8 @@
 </template>
 <script>
 import { loginApi } from "../../apis/login-login";
-import {checkCard} from '@/common/idcardcheck'
+import {checkCard} from '@/common/idcardcheck';
+import { formRules } from '@/common/validate-rules.js';
 export default {
     data(){
         return{
@@ -233,17 +234,12 @@ export default {
             pasShow: false,
             pasShowSet:false,
             checkbox: false,
-            qtzjhmRules: [v => !!v || "证件号码不能为空"],
-            zjhmRules: [
-                v => !!v || "身份证不能为空",
-            ],
-            grqchRules: [v => !!v || "姓名不能为空"],
+            qtzjhmRules: [...[v => !!v || "证件号码不能为空"],...formRules.maxLength(50)],
+            zjhmRules: [...[v => !!v || "身份证不能为空"],...formRules.IDRules],
+            grqchRules: [...[v => !!v || "姓名不能为空"],...formRules.maxLength(20)],
             wxnoRules:[v => !!v || "微信号不能为空"],
-            dzRules:[v => !!v || "联系地址不能为空"],
-            mobileRules: [
-                v => !!v || "手机号不能为空",
-                v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
-            ],
+            dzRules:[...[v => !!v || "联系地址不能为空"],...formRules.maxLength(200)],
+            mobileRules: [...[v => !!v || "手机号不能为空"],...formRules.mobileRules],
             codeRules: [v => !!v || "验证码不能为空"],
             passwordRules: [
                 v => !!v || "密码不能为空",

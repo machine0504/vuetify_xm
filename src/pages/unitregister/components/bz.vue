@@ -10,7 +10,7 @@
         label="单位全称"
         color="#9575cd"
         v-model="name"
-        :rules="rules"
+        :rules="[...rules,...formRules.zfRules,...formRules.maxLength(100)]"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -20,7 +20,7 @@
         label="统一社会信用代码"
         color="#9575cd"
         v-model="card"
-        :rules="rules"
+        :rules="[...rules,...formRules.onlyNumberAndUppercase,...formRules.length(18)]"
       ></v-text-field>
     </v-col>
     <v-col cols="12" style="display: flex; justify-content: flex-end">
@@ -47,7 +47,7 @@
         label="营业执照"
         color="#9575cd"
         v-model="yyzz"
-        :rules="rules"
+        :rules="[...rules,...formRules.zfRules,...formRules.maxLength(20)]"
         :append-icon="(versionType.indexOf('铜陵')==-1)?'':'mdi-camera'"
         @click:append="cameraFunc"
       ></v-text-field>
@@ -59,7 +59,7 @@
         label="组织机构代码"
         color="#9575cd"
         v-model="zzjgdm"
-        :rules="rules"
+        :rules="[...rules,...formRules.maxLength(10)]"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -69,7 +69,7 @@
         label="所属行业"
         color="#9575cd"
         v-model="sshy"
-        :rules="rules"
+        :rules="[...rules,...formRules.maxLength(20)]"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -79,7 +79,7 @@
         label="通讯地址"
         color="#9575cd"
         v-model="txdz"
-        :rules="rules"
+        :rules="[...rules,...formRules.maxLength(200)]"
         auto-grow
         rows="1"
       ></v-textarea>
@@ -91,7 +91,7 @@
           label="单位联系电话"
           color="#9575cd"
           v-model="dwlxdh"
-          :rules="rules"
+          :rules="[...rules,...formRules.maxLength(11)]"
         ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -101,7 +101,7 @@
         label="企业资质证书号"
         color="#9575cd"
         v-model="qyzzzsh"
-        :rules="rules"
+        :rules="[...rules,...formRules.maxLength(100)]"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -184,9 +184,11 @@
 </template>
 <script>
 /*eslint-disable*/
+import {formRules} from '@/common/validate-rules.js';
 export default {
   data() {
     return {
+			formRules,
       itemval: JSON.parse(window.localStorage.getItem("tempSelectList")).dw_zhlb,
       rules: [(v) => !!v || "不能为空"],
       unitrules: [(v) => !!v || "单位名称不能为空"],

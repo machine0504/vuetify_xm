@@ -352,7 +352,7 @@
 												:label="'抵押物价值'" 
 												v-model="ql.pgjg" 
 												suffix="万元" 
-												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+												:rules="canEdit(ql)?formRules.moneyRules:[]"
 											></bit-input-2>
 										</template>
 										<template v-else>
@@ -364,7 +364,7 @@
 												:label="'抵押物价值'" 
 												v-model="ql.pgjg" 
 												suffix="元" 
-												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+												:rules="canEdit(ql)?formRules.moneyRules:[]"
 											></bit-input>
 										</template>
 										
@@ -380,7 +380,7 @@
 												placeholder="请输入金额"
 												v-model="ql.cjjg" 
 												suffix="万元" 
-												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+												:rules="canEdit(ql)?formRules.moneyRules:[]"
 											></bit-input-2>
 										</template>
 										<template v-else>
@@ -393,7 +393,7 @@
 												placeholder="请输入金额"
 												v-model="ql.cjjg" 
 												suffix="元" 
-												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+												:rules="canEdit(ql)?formRules.moneyRules:[]"
 											></bit-input>
 										</template>
 										
@@ -434,7 +434,7 @@
 											:required="canEdit(ql)&&wqqkRequiredFn()"
 											auto-grow 
 											label="担保范围"
-											:rules="(canEdit(ql)&&wqqkRequiredFn())?formRules.NOEmpty:[]"
+											:rules="(canEdit(ql)&&wqqkRequiredFn())?formRules.maxLength(500):formRules.nullableAndMaxLength(5)"
 											v-model="ql.wqqk" 
 										></bit-input>
 									</v-col>

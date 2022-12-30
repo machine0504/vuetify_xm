@@ -10,7 +10,7 @@
         label="单位名称"
         color="#9575cd"
         v-model="name"
-        :rules="rules"
+        :rules="[...rules,...formRules.zfRules,...formRules.maxLength(100)]"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -20,7 +20,7 @@
         label="统一社会信用代码"
         color="#9575cd"
         v-model="card"
-        :rules="rules"
+        :rules="[...rules,...formRules.onlyNumberAndUppercase,...formRules.length(18)]"
       ></v-text-field>
     </v-col>
     <v-col cols="12" style="display: flex; justify-content: flex-end">
@@ -47,7 +47,7 @@
           label="所属行业"
           color="#9575cd"
           v-model="sshy"
-          :rules="rules"
+          :rules="[...rules,...formRules.maxLength(20)]"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
@@ -57,7 +57,7 @@
           label="通讯地址"
           color="#9575cd"
           v-model="txdz"
-          :rules="rules"
+          :rules="[...rules,...formRules.maxLength(200)]"
           auto-grow
           rows="1"
         ></v-textarea>
@@ -69,7 +69,7 @@
           label="单位联系电话"
           color="#9575cd"
           v-model="dwlxdh"
-          :rules="rules"
+          :rules="[...rules,...formRules.maxLength(11)]"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
@@ -79,7 +79,7 @@
           label="法定代表人姓名"
           color="#9575cd"
           v-model="person"
-          :rules="rules"
+          :rules="[...rules,...formRules.maxLength(20)]"
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
@@ -119,10 +119,12 @@
 </template>
 <script>
 /*eslint-disable*/
-import addRess from '@/components/address/index.vue'
+import addRess from '@/components/address/index.vue';
+import {formRules} from '@/common/validate-rules.js';
 export default {
   data() {
     return {
+			formRules,
       rules: [(v) => !!v || "不能为空"],
       unitrules: [(v) => !!v || "单位名称不能为空"],
       Companyrules: [(v) => !!v || "社会信用代码不能为空"],

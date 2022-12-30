@@ -110,7 +110,7 @@
           <v-card-text>
             <v-form ref="form" v-model="valid">
               <text-area-auto-complete
-                :rules="validateRules.NOEmpty"
+                :rules="[...validateRules.NOEmpty,...validateRules.maxLength(500)]"
                 label="请输入意见内容"
                 v-model="yijian"
               />
@@ -222,8 +222,7 @@ export default {
     },
     //确认
     submit() {
-      this.$refs.form.validate();
-      if (this.valid) {
+      if (this.valid&&this.$refs.form.validate()) {
         if (this.isAgree) {
           this.dialog.flag = false;
           this.$http

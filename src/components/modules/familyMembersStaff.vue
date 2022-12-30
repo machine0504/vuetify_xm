@@ -123,7 +123,7 @@
 												auto-grow 
 												label="姓名" 
 												v-model="children.grqch"
-												:rules="formRules.NOEmpty"
+												:rules="[...formRules.NOEmpty,...formRules.maxLength(20)]"
 											></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -137,27 +137,18 @@
 												itemValue="dickey" 
 												itemText="dicvalue" 
 												:rules="formRules.NOEmpty"
+												@change="zjlbChange(children.zjlb)"
 											></bit-select>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="children.zjlb=='居民身份证'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input 
 												:disabled="!canEdit"
 												required
 												auto-grow 
 												label="证件号码" 
 												v-model="children.zjhm"
-												:rules="Idrules"
-												@blur="sfzvalidate(children.grqch,children.zjhm)"
-											></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else>
-											<bit-input 
-												:disabled="!canEdit"
-												required
-												auto-grow 
-												label="证件号码" 
-												v-model="children.zjhm"
-												:rules="formRules.NOEmpty"
+												:rules="children.zjlb=='居民身份证'?Idrules:formRules.maxLength(50)"
+												@blur="sfzvalidate(children.grqch,children.zjlb,children.zjhm)"
 											></bit-input>
 										</v-col>
 									</v-row>
@@ -298,21 +289,28 @@ export default {
 			});
 		},
 		//验证身份证信息
-		async sfzvalidate(grqch,zjhm){
-			if(grqch&&zjhm){
-				await this.$http.post('/adiAllPost/dsj-ga-gmsfxxcx',{
-					name:grqch,
-					zjhm:zjhm
-				}).then(res=>{
-					if(!res.YWXX){
-						this.$confirm(`未查询到${grqch}的证件号码信息 请确认无误!`,[{
-							text:'取消'
-						},{
-							text:'确定'
-						}])
-					}
-				})
-			}
+		async sfzvalidate(grqch,zjlb,zjhm){
+			if(this.validate()){
+				if(zjlb=='居民身份证'&&grqch&&zjhm){
+					await this.$http.post('/adiAllPost/dsj-ga-gmsfxxcx',{
+						name:grqch,
+						zjhm:zjhm
+					}).then(res=>{
+						if(!res.YWXX){
+							this.$confirm(`未查询到${grqch}的证件号码信息 请确认无误!`,[{
+								text:'取消'
+							},{
+								text:'确定'
+							}])
+						}
+					})
+				}
+			}	
+		},
+		zjlbChange(e){
+			setTimeout(()=>{
+				this.validate();
+			},0)
 		},
 		//删除配偶
 		async delSpouseFn(spouse){

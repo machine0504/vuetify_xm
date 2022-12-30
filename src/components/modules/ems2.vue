@@ -118,7 +118,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
 												:required="kdxx.needeRequired ? true : false"
-												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												:rules="kdxx.needeRequired ? formRules.nullableAndMaxLength(20) : formRules.ok"
 												auto-grow
 												label="收件人姓名"
 												:disabled="!canEdit()"
@@ -128,7 +128,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input
 												:required="kdxx.needeRequired ? true : false"
-												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												:rules="kdxx.needeRequired ? formRules.nullableAndMaxLength(11) : formRules.ok"
 												auto-grow
 												label="收件人电话"
 												:disabled="!canEdit()"
@@ -187,7 +187,7 @@
 											<bit-input
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
-												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												:rules="kdxx.needeRequired ? formRules.nullableAndMaxLength(200) : formRules.ok"
 												auto-grow
 												label="详细地址"
 												v-model="kdxx.lxxxdz"
@@ -197,7 +197,7 @@
 											<bit-input
 												:disabled="!canEdit()"
 												:required="kdxx.needeRequired ? true : false"
-												:rules="kdxx.needeRequired ? formRules.NOEmpty : formRules.ok"
+												:rules="kdxx.needeRequired ? [...formRules.NUMRules,...formRules.length(6)] : formRules.ok"
 												auto-grow
 												label="收件人邮编"
 												v-model="kdxx.yzbm"

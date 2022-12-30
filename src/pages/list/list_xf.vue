@@ -190,12 +190,14 @@
 <script>
 import btn from '@/components/modules/btn';
 import { nameExit } from '@/pages/apply/name';
+import { formRules } from '@/common/validate-rules.js';
 export default {
 	name: 'list_xf',
 	components: {btn},
 	data() {
 		return {
 			nameExit,
+			formRules,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
@@ -451,6 +453,26 @@ export default {
 							return false;
 						}
 					}else{
+						if(this.versionType.indexOf('宝鸡')!=-1&&!this.$bit.bitRulesValidateFn([
+							{
+								val:this.searchData.grqch,
+								text:'全称',
+								rules:this.formRules.nullableAndMaxLength(100)
+							},
+							{
+								val:this.searchData.zjhm,
+								text:'证件号码',
+								rules:this.formRules.nullableAndMaxLength(50)
+							},
+							{
+								val:this.searchData.hdjdydm,
+								text:'不动产单元号',
+								rules:this.formRules.nullableAndMaxLength(28)
+							}
+						])){
+							await this.$loading.hide();
+							return false;
+						}
 						if(!this.searchData.grqch){
 							await this.$message.warning('请输入购房人全称');
 							return false;

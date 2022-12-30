@@ -271,7 +271,7 @@
 												<!-- 债务人 -->
 												<template>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch" :rules="canEdit1()?formRules.NOEmpty:[]"></bit-input>
+														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch" :rules="canEdit1()?formRules.maxLength(20):[]"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-select
@@ -288,15 +288,15 @@
 														></bit-select>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow label="证件号码" v-model="gr.zjhm" :rules="canEdit1()?formRules.NOEmpty:[]"></bit-input>
+														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow label="证件号码" v-model="gr.zjhm" :rules="canEdit1()?(gr.zjlb=='居民身份证'?formRules.IDRules:formRules.maxLength(50)):[]"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit1()?formRules.NOEmpty:[]"></bit-input>
+														<bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit1()?formRules.maxLength(11):[]"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
-														<bit-input :disabled="!canEdit1()" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+														<bit-input :disabled="!canEdit1()" auto-grow label="微信号" v-model="gr.wxno" :rules="formRules.nullableAndMaxLength(40)"></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit1()" auto-grow label="联系地址" v-model="gr.dz"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEdit1()" auto-grow label="联系地址" v-model="gr.dz" :rules="formRules.nullableAndMaxLength(200)"></bit-input></v-col>
 												</template>
 											</v-row>
 										</v-card-text>

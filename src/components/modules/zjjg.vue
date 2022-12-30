@@ -75,7 +75,7 @@
 												label="监管金额" 
 												suffix="万元"
 												v-model="data.zjjg.jgxx.cjjg"
-												:rules="required?formRules.NOEmpty:[]"
+												:rules="required?formRules.moneyRules:[]"
 												@blur="jgpd"
 											></bit-input-2>
 										</template>
@@ -88,7 +88,7 @@
 												label="监管金额" 
 												suffix="元"
 												v-model="data.zjjg.jgxx.cjjg"
-												:rules="required?formRules.NOEmpty:[]"
+												:rules="required?formRules.moneyRules:[]"
 												@blur="jgpd"
 											></bit-input>
 										</template>
@@ -141,7 +141,7 @@
 											:items="yd_gr_data"
 											itemText="grqch"
 											itemValue="grqch"
-											:rules="required?formRules.NOEmpty:[]"
+											:rules="required?formRules.maxLength(20):[]"
 											noDefault
 											@change="ydChange"
 										></bit-select>
@@ -209,7 +209,7 @@
 											:items="jd_gr_data"
 											itemText="grqch"
 											itemValue="grqch"
-											:rules="required?formRules.NOEmpty:[]"
+											:rules="required?formRules.maxLength(20):[]"
 											noDefault
 											@change="jdChange"
 										></bit-select>
@@ -221,7 +221,7 @@
 											auto-grow 
 											label="买受人开户银行"
 											v-model="data.zjjg.jdzhxx.khyh"
-											:rules="required?formRules.NOEmpty:[]"
+											:rules="required?formRules.maxLength(50):[]"
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 											@click:append="jdBank"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"

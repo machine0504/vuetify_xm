@@ -286,7 +286,11 @@ export default {
     async searchFn() {
       await document.activeElement.blur();
       console.log(this.searchData)
-      this.$setSearch('list_history', this.searchData)
+      this.$setSearch('list_history', this.searchData);
+			if(this.searchData.keyword&&this.searchData.keyword.length>100){
+				this.$message.warning(`搜索词最大长度为100位!`);
+				return false;
+			}
       await this.$loading.show()
       this.tablePageData.currPageNo = 1;
       await listHistoryFn.getListDataFn();

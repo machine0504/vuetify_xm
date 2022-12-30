@@ -5398,6 +5398,40 @@ const returnQXArrFn = (qxdm)=>{
 	return returnArr;
 }
 
+//validateArr 需要验证的数组
+//validateArr {val,rules}
+const bitRulesValidateFn= (validateArr)=>{
+	if(!(validateArr instanceof Array)&&(validateArr instanceof Object)){
+		validateArr = [validateArr];
+	}
+	if(validateArr instanceof Array){
+		let returnVal = true,text = '';
+		if(validateArr&&validateArr.length>0){
+			for (let item of validateArr) {
+				for (let rule of item.rules) {
+					if(rule(item.val)!==true){
+						returnVal = rule(item.val);
+						text = item.text?item.text:'';
+						break;
+					}
+				}
+				if(returnVal!==true){
+					break;
+				}
+			}
+		}
+		if(returnVal===true){
+			return returnVal;
+		}else{
+			Vue.prototype.$message.warning(`${text} ${returnVal}`);
+			return false;
+		}
+	}else{
+		throw 'common.js: bitRulesValidateFn 参数错误! ';
+		return false;
+	}
+}
+
 export default {
 	sm2EncryptionFn,
 	session,
@@ -5483,5 +5517,6 @@ export default {
 	mergeModulesDataFn,
 	qzqzzt,
 	returnQXArrFn,
-	bhqzts
+	bhqzts,
+	bitRulesValidateFn
 }

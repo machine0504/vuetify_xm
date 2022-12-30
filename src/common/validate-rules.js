@@ -247,7 +247,7 @@ export const intMaxLengthNull = ( len ) => {
 	]
 }
 
-//只能位数组和字母
+//只能位数字和字母
 export const onlyNumberAndLetters = [
 	v => /^[0-9a-zA-Z]*$/.test( v ) || '只能输入数字和字母',
 ]
@@ -307,8 +307,7 @@ export const length = ( len ) => {
 export const nullableAndMinLength = ( len ) => {
 	return [
 		v => {
-			v = v + ''
-			return v === '' || v === 'null' || v === 'undefined' || ( v && v.length && v.length >= len ) || `长度最小为${len}位`
+			return !v || ( v && v.length && v.length >= len ) || `长度最小为${len}位`
 		},
 	]
 }
@@ -317,8 +316,7 @@ export const nullableAndMinLength = ( len ) => {
 export const nullableAndMaxLength = ( len ) => {
 	return [
 		v => {
-			v = v + ''
-			return v === 'null' || v === 'undefined' || ( v && v.length && v.length <= len ) || `长度最大为${len}位`
+			return !v || ( v && v.length && v.length <= len ) || `长度最大为${len}位`
 		},
 	]
 }
@@ -328,7 +326,7 @@ export const nullableAndLength = ( len ) => {
 	return [
 		v => {
 			v = v + ''
-			return v === 'null' || v === 'undefined' || ( v && v.length && v.length === len ) || `长度最小为${len}位`
+			return !v || ( v && v.length && v.length === len ) || `长度最小为${len}位`
 		},
 	]
 }
@@ -486,6 +484,27 @@ export const hbdcdyhRules = [
 	v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',
 	v=>/^[0-9]{12}[A-Z]{2}[0-9]{5}F[0-9]{8}$/.test(v)||'请输入正确不动产单元号'
 ]
+const strIndexOfFn = (str,arr)=>{
+	let returnBoolean = false;
+	if(str&&arr&&arr.length>0){
+		for (let item of arr) {
+			if (str.indexOf(item)!=-1){
+				returnBoolean = true;
+				break;
+			}
+		}
+	}
+	return returnBoolean
+}
+//不允许有特殊字符
+export const zfRules = [
+	v=>!(/[`~,.<>;':"/[\]|{}()*?=_+-]/.test(v)||strIndexOfFn(v,['《','》','（','）','。','【','】','·']))||'不能出现特殊字符'
+]
+//只能位数字和大写字母
+export const onlyNumberAndUppercase = [
+	v => /^[0-9A-Z]*$/.test( v ) || '只能输入数字和大写字母',
+]
+
 export const formRules = {
 	NOEmpty,
 	IDRules,
@@ -532,9 +551,10 @@ export const formRules = {
 	htdjjgJYbn,
 	htgjjjgJYbn,
 	nsdjBHJYbn,
-	hbdcdyhRules
+	hbdcdyhRules,
+	zfRules,
+	onlyNumberAndUppercase
 }
-
 export default {
 	NOEmpty,
 	IDRules,
@@ -581,5 +601,7 @@ export default {
 	htdjjgJYbn,
 	htgjjjgJYbn,
 	nsdjBHJYbn,
-	hbdcdyhRules
+	hbdcdyhRules,
+	zfRules,
+	onlyNumberAndUppercase
 }

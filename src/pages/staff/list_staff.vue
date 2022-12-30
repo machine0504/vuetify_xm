@@ -218,11 +218,13 @@
 </template>
 
 <script>
+import { formRules } from '@/common/validate-rules.js';
 export default {
   name: 'list_staff',
   components: {},
   data() {
     return {
+			formRules,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
 			xzqhdmArr:[],
@@ -589,7 +591,37 @@ export default {
     },
     //搜索2
     async searchFn2() {
-      this.$setSearch('list_staff', this.searchData)
+      this.$setSearch('list_staff', this.searchData);
+			if(this.versionType.indexOf('宝鸡')!=-1&&!this.$bit.bitRulesValidateFn([
+				{
+					val:this.searchData.grqch,
+					text:'全称',
+					rules:this.formRules.nullableAndMaxLength(100)
+				},
+				{
+					val:this.searchData.zjhm,
+					text:'证件号码',
+					rules:this.formRules.nullableAndMaxLength(50)
+				},
+				{
+					val:this.searchData.hdjdydm,
+					text:'不动产单元号',
+					rules:this.formRules.nullableAndMaxLength(28)
+				},
+				{
+					val:this.searchData.djywzmzshm,
+					text:'所有权证号',
+					rules:this.formRules.nullableAndMaxLength(50)
+				},
+				{
+					val:this.searchData.fwzl,
+					text:'坐落',
+					rules:this.formRules.nullableAndMaxLength(200)
+				}
+			])){
+				await this.$loading.hide();
+				return false;
+			}
 			if(this.jfjfz){
 				if(this.versionType.indexOf('延安')!=-1){
 					if(!this.searchData.jyywzmzshm){

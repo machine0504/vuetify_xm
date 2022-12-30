@@ -62,18 +62,17 @@
   </v-container>
 </template>
 <script>
+import {formRules} from '@/common/validate-rules.js';
 export default {
   data() {
     return {
+			formRules,
       valid: true,
       olxdh: "",
       nlxdh: "",
       code: "",
       uuid: "",
-      Mobilerules: [
-        (v) => !!v || "手机号不能为空",
-        (v) => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确",
-      ],
+      Mobilerules: formRules.mobileRules,
       Cardrules: [(v) => !!v || "验证码不能为空"],
       noteCodeText: "点击获取", //获取验证码按钮的文字,
       timer: null, //短信验证码的定时器
