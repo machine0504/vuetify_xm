@@ -17,7 +17,7 @@
 								uppercase
 								:label="'成交价格'"  
 								v-model="datainfo.yd_ql.syq[0].cjjg"
-								:rules="canEdit()?formRules.NOEmpty:[]"
+								:rules="canEdit()?formRules.moneyRules:[]"
 								suffix="元"
 							></bit-input>
 							</v-col>
@@ -55,6 +55,7 @@
 														v-model="gr.grqch"
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
 														@input='changegrqch(gr,index)'
+														maxlength="20"
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -78,6 +79,7 @@
 														auto-grow 
 														label="证件号码" 
 														@input='changezjhm(gr,index)'
+														maxlength="50"
 														v-model="gr.zjhm"
 														:rules="(gr.zjlb=='居民身份证'&&canEdit(gr))?[...formRules.NOEmpty,...formRules.IDRules]:(canEdit(gr)?formRules.NOEmpty:[])"
 													></bit-input>
@@ -87,6 +89,7 @@
 														:disabled="!canEdit(gr,'lxdh')" 
 														:required="canEdit(gr)"
 														auto-grow 
+														:rules="formRules.mobileRules"
 														label="电话号码" 
 														v-model="gr.lxdh"
 														@input='changelxdh(gr,index)'
@@ -99,6 +102,7 @@
 														:required="(canEdit(gr))"
 														label="通讯地址" 
 														:rules="formRules.NOEmpty"
+														maxlength="200"
 														v-model="gr.dz"
 													></bit-input>
 												</v-col>

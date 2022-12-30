@@ -46,7 +46,7 @@
                                             label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
-                                            :rules="required?formRules.NOEmpty:[]"
+                                            :rules="required?formRules.moneyRules:[]"
                                             @blur="jgpd"
                                         ></bit-input>
 										<bit-input
@@ -58,7 +58,7 @@
                                             label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
-                                            :rules="required?formRules.NOEmpty:[]"
+                                            :rules="required?formRules.moneyRules:[]"
                                             @blur="jgpd2"
                                         ></bit-input>
 									</v-col>
@@ -71,7 +71,7 @@
                                             label="首付款监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
-                                            :rules="required?formRules.NOEmpty:[]"
+                                            :rules="required?formRules.moneyRules:[]"
                                             @blur="jgpd"
                                         ></bit-input>
 									</v-col>
@@ -167,6 +167,7 @@
 											v-model="datainfo.zjjg.ydzhxx.yhzh"
 										    :rules="sellerRulers"
 											:loading='!loading_seller'
+											maxlength="20"
 											@change='changeInfo'
 											@input="changekahao('yd')"
 											color="success"
@@ -204,7 +205,8 @@
 											:disabled="!canEdit('变更')"
 											:required="required"
 											auto-grow 
-											:label="'卖方开卡银行'"  
+											:label="'卖方开卡银行'" 
+											maxlength="50" 
 											v-model="datainfo.zjjg.ydzhxx.khyh"
 											:rules="formRules.NOEmpty"
 											color="success"
@@ -239,6 +241,7 @@
 											:loading='!loding_Buyers'
 											@change='changeInfo'
 											@input="changekahao('jd')"
+											maxlength="20"
 											color="success"
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管解除时接收回退的监管资金'"
 										></bit-input>
@@ -281,6 +284,7 @@
 											:label="'买方开卡银行'"
 											v-model="datainfo.zjjg.jdzhxx.khyh"
 											:rules="formRules.NOEmpty"
+											maxlength="50"
 											color="success"
 										>
 										</bit-input>
