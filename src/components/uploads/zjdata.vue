@@ -443,6 +443,10 @@ export default {
       type: Boolean,
       default: true
     },
+    needGetwszm: {
+      type: Boolean,
+      default: true
+    }
   },
   async created() {
     //铜陵添加监听事件
@@ -455,20 +459,17 @@ export default {
       })
     }
     /*判断是否已经上传了完税证明*/
-		let needGetwszm = false;
     this.zjlbData.forEach(v => {
       if (v.wjmc == '完税证明' && v.uploadList.length > 0) {
         this.sfjnqs = '是';
-				needGetwszm = true;
       }
     })
-    if (this.ywbh&&needGetwszm) {
+    if (this.ywbh&&this.needGetwszm) {
       let res = await this.$api.queryDetailData({ ywbh: this.ywbh })
       this.modulesData = await this.$bit.modulesDataFn(res);
       if (this.modulesData.hd.sfjnwszm) {
         this.sfjnqs = this.modulesData.hd.sfjnwszm
       }
-      
     }
     if(this.data.hd&&this.data.hd.hdmc=='申请'){
       this.shenqing = true
