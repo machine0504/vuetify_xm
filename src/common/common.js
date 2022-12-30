@@ -3417,6 +3417,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){
         await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 	}
+	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
+		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
+			ywbh: ywbh
+		})
+	}
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==16071||hddy.ywdyxh==15991||hddy.ywdyxh==17869||hddy.ywdyxh==18019)){
 		await Vue.prototype.$http.post(`/jgdzqz/yaXzDzqz`, {
 			ywbh: ywbh
@@ -3429,7 +3434,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		}
 	}
 	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-		if (hddy.sjywmc.indexOf( '期房开发企业更内容' ) != -1|| hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0 ) {
+		if ( hddy.sjywmc.indexOf( '期房买卖注销' ) < 0&&(hddy.sjywmc.indexOf( '期房开发企业更内容' ) != -1|| hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0) ) {
 			let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: ywbh} )
 			if(shifoubaocun&&shifoubaocun.ywsfxyqz!='否'){
 				await Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: ywbh,ywsfxyqz: '是'} )

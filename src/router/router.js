@@ -184,7 +184,19 @@ router.beforeEach(async (to, from, next) => {
 	if (document.querySelector('.bit-inputDialog') && document.querySelector('.bit-inputDialog').remove) {
 		document.querySelector('.bit-inputDialog').remove();
 	}
-
+    //重庆添加新的办件查询
+	if (to.path.indexOf('/list_history') == 0){
+        let grInfo = JSON.parse(storage.getItem('_userinfo'))
+		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
+			if(grInfo.dwinfo.dwlb=='有房家庭'||grInfo.dwinfo.dwlb=='经纪企业'){
+                next('/new_list_history')
+			}else{
+				next()
+			}
+		}else{
+			next()
+		}
+	}
 	//index 一级页面 其他二级
 	if (to.path.indexOf('/index') == 0) {
 		//2022-7-29 回到首页删除存储的查询条件
