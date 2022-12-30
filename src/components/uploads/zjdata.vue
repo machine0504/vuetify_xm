@@ -385,7 +385,7 @@ export default {
 
       //铜陵添加一个更新签署文件的值
       sfqzqzvalue: '否',
-      shenqing:false,
+      shenqing: false,
       ycdzspDialog: false,
       dzsphmRules: [v => !!v || '电子税票号码不能为空'],
       valid_gz: true,
@@ -464,14 +464,14 @@ export default {
         this.sfjnqs = '是';
       }
     })
-    if (this.ywbh&&this.needGetwszm) {
+    if (this.ywbh && this.needGetwszm) {
       let res = await this.$api.queryDetailData({ ywbh: this.ywbh })
       this.modulesData = await this.$bit.modulesDataFn(res);
       if (this.modulesData.hd.sfjnwszm) {
         this.sfjnqs = this.modulesData.hd.sfjnwszm
       }
     }
-    if(this.data.hd&&this.data.hd.hdmc=='申请'){
+    if (this.data.hd && this.data.hd.hdmc == '申请') {
       this.shenqing = true
     }
     if (this.$root.$children[0].$refs.externalDevices) {
@@ -535,7 +535,7 @@ export default {
     },
     zjlistData(nVal, oVal) {
       if (this.isgetList) {
-        if (this.modulesData.hd&&this.modulesData.hd.ywxlxh == "18297" || this.ywxlxh == "18297") {
+        if (this.modulesData.hd && this.modulesData.hd.ywxlxh == "18297" || this.ywxlxh == "18297") {
           nVal.forEach((v) => {
             if (v.wjmc == "不动产权证") {
               v.wjmc = "不动产权证+申请表";
@@ -726,6 +726,11 @@ export default {
           this.$message.error('请先上传' + item.wjmc + '!')
           flag = false
           return flag
+        } else if (item.wjmc == '完税证明' && (this.modulesData.ywxh == '15951' || this.modulesData.ywxh == '17709') && this.versionType.indexOf('盐城') !== -1) {
+          if (this.sfjnqs == null) {
+            this.$message.error('请选择是否已经缴纳契税!')
+            return false
+          }
         }
       })
       return flag
