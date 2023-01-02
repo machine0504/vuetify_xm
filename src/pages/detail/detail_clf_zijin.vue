@@ -1014,7 +1014,7 @@ export default {
                     }
                 }
             } 
-            if(this.ywdy.hddy.hdmc == "发起结算"&&!this.beihai){
+            if(false&&this.ywdy.hddy.hdmc == "发起结算"&&!this.beihai){
                 if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
@@ -1114,7 +1114,6 @@ export default {
                         ]
                     }
                 }
-                
             } 
             if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"||this.grInfo.dwinfo.dwlb=='保证企业'||this.grInfo.dwinfo.dwlb=='银行'){
                 this.btnType = {
