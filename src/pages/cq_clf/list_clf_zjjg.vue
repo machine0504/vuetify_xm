@@ -688,6 +688,11 @@
                     hd:{}
                 }
                 let data = await this.$api.queryDetailData({ ywbh: item.ywbh })
+                if(data.hd.hdmc=='申请'){
+                    this.$message.error('请网签完成后，再申请资金监管')
+                    this.$loading.hide()
+                    return false
+                }
                 let obj = { ywbh:item.ywbh,
                             validateSeller:{
                                 grqch:data.yd_gr[0].grqch,
