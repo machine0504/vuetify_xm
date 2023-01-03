@@ -113,7 +113,7 @@
     <v-card elevation="12" v-if="versionType.indexOf('汉中')==-1">
       <v-toolbar color="primary" dark flat>
         <v-icon>mdi-silverware</v-icon>
-        <v-toolbar-title>单位切换</v-toolbar-title>
+        <v-toolbar-title>{{versionType.indexOf('重庆')!=-1?'账号切换':'单位切换'}}</v-toolbar-title>
       </v-toolbar>
       <v-list shaped rounded>
         <v-list-item-group color="primary" v-model="item">
@@ -123,7 +123,7 @@
 									item.dwlb === '消费者'
 										? '游客'
 										: (item.dwlb.indexOf('有房家庭') !== -1
-												? '购房家庭和有房家庭'
+												? '个人'
 												: item.dwlb.indexOf('有房单位') !== -1
 												? '购房企业和有房企业'
 												: item.dwlb.indexOf('住建/房管') !== -1

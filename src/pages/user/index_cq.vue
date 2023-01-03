@@ -99,7 +99,7 @@ export default {
             { text: '返回首页', icon: 'mdi-home', to: '/index' },
             { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
             { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile',},
-            { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+            { text: this.versionType.indexOf('重庆')!=-1?'我的账号':'我的单位', icon: 'mdi-account', to: '/user/myunit' },
             { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList',},
             { text: '我的收藏', icon: 'mdi-android-messages', to: '/list_collect',},
             { text: '退出登录', icon: 'mdi-handball', to: '' },
@@ -107,7 +107,7 @@ export default {
         } else {
           this.items = [
             { text: '返回首页', icon: 'mdi-home', to: '/index' },
-            { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+            { text: this.versionType.indexOf('重庆')!=-1?'我的账号':'我的单位', icon: 'mdi-account', to: '/user/myunit' },
             { text: '意见反馈', icon: 'mdi-message-text',to: '/feedList',},
             { text: '我的收藏', icon: 'mdi-android-messages', to: '/list_collect',},
           ]
@@ -118,14 +118,14 @@ export default {
             { text: '返回首页', icon: 'mdi-home', to: '/index' },
             { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
             { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile',},
-            { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+            { text: this.versionType.indexOf('重庆')!=-1?'我的账号':'我的单位', icon: 'mdi-account', to: '/user/myunit' },
             { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList',},
             { text: '退出登录', icon: 'mdi-handball', to: '' },
           ]
         } else {
           this.items = [
             { text: '返回首页', icon: 'mdi-home', to: '/index' },
-            { text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+            { text: this.versionType.indexOf('重庆')!=-1?'我的账号':'我的单位', icon: 'mdi-account', to: '/user/myunit' },
             { text: '意见反馈', icon: 'mdi-message-text',to: '/feedList',},
           ]
         }
