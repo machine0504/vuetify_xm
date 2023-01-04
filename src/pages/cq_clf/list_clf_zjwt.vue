@@ -4,8 +4,8 @@
              <div class='search-div'  ref='search'>
                 <div class="r">
                 <bit-input class="search-input"  required v-model="searchData.grqch" auto-grow label="卖方姓名" placeholder="请输入全称"></bit-input>
-				<bit-input class="search-input"  required v-model="searchData.zjhm" auto-grow label="卖方证件号码" placeholder="请输入证件号码"></bit-input>
-                <bit-input v-model='query'  class="search-input" placeholder="请输入业务编号,坐落,卖方姓名,买方姓名查询"  auto-grow  ></bit-input>
+				<bit-input class="search-input"  required v-model="searchData.zjhm" auto-grow label="卖方证件号码" placeholder="请输入身份证号码"></bit-input>
+                <bit-input v-model='query'  class="search-input" placeholder="请输入业务编号/坐落/卖方姓名/买方姓名查询"  auto-grow  ></bit-input>
                     <v-btn @click="searchFn" class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
