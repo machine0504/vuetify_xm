@@ -3,7 +3,7 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input  v-model='query' class="search-input"  auto-grow  ></bit-input>
+                    <bit-input placeholder="请输入业务编号/坐落/卖方姓名/买方姓名查询"  v-model='query' class="search-input"  auto-grow  ></bit-input>
                     <v-btn @click='searchClick' class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
@@ -83,8 +83,8 @@
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
                 <!-- <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn> -->
-                <v-btn @click="clfmmShenQing(item)" v-if="zt==0&&ywxh=='15991'"     color="primary" >全款买房</v-btn>
-                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"    color="primary" >贷款买房</v-btn>
+                <v-btn @click="clfmmShenQing(item)" v-if="zt==0&&ywxh=='15991'"  :disabled="item.hdmc=='申请'"   color="primary" >全款买房</v-btn>
+                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"  :disabled="item.hdmc=='申请'"  color="primary" >贷款买房</v-btn>
                 
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>

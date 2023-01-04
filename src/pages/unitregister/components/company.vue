@@ -131,7 +131,7 @@
           label="法定代表人姓名"
           color="#9575cd"
           v-model="person"
-          :rules="rules"
+          :rules="[...rules,...formRules.maxLength(20)]"
           data-cy="person"
         ></v-text-field>
       </v-col>
