@@ -434,7 +434,7 @@
 											:required="canEdit(ql)&&wqqkRequiredFn()"
 											auto-grow 
 											label="担保范围"
-											:rules="(canEdit(ql)&&wqqkRequiredFn())?formRules.maxLength(500):formRules.nullableAndMaxLength(5)"
+											:rules="(canEdit(ql)&&wqqkRequiredFn())?formRules.maxLength(500):formRules.nullableAndMaxLength(500)"
 											v-model="ql.wqqk" 
 										></bit-input>
 									</v-col>
