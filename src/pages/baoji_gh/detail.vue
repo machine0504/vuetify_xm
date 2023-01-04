@@ -111,7 +111,10 @@
           </v-row>
           <v-row style="padding-left:30px;margin-top:30px;">
             <v-col class="flex">
-              <img v-for="(ht,index) in detailData.mmhtList" :key="'ht_' + index" src="@/assets/Pdf.png" width="100" height="100" class="content" @click="showHt(ht.wjxh)" />
+              <template v-for="(wj,index) in detailData.mmhtList">
+                <img v-if="!wj.wjxh" :key="'ht_' + index" :src="wj.fileUrl" width="100" height="100" class="content" @click="priviewImg(wj.fileUrl)" />
+                <img v-if="wj.wjxh" :key="'ht_' + index" src="@/assets/Pdf.png" width="100" height="100" class="content" @click="showHt(wj.wjxh)" />
+              </template>
             </v-col>
           </v-row>
           <v-row style="padding-left:10px;margin-top:20px;">
@@ -119,7 +122,10 @@
           </v-row>
           <v-row style="padding-left:30px;margin-top:30px;">
             <v-col class="flex">
-              <img v-for="(wj,index) in detailData.bdcqzList" :key="'bdc_' + index" :src="wj.fileUrl" width="100" height="100" class="content" @click="priviewImg(wj.fileUrl)" />
+              <template v-for="(wj,index) in detailData.bdcqzList">
+                <img v-if="!wj.wjxh" :key="'bdc_' + index" :src="wj.fileUrl" width="100" height="100" class="content" @click="priviewImg(wj.fileUrl)" />
+                <img v-if="wj.wjxh" :key="'bdc_' + index" src="@/assets/Pdf.png" width="100" height="100" class="content" @click="showHt(wj.wjxh)" />
+              </template>
             </v-col>
           </v-row>
           <v-row style="padding-left:10px;margin-top:30px;" v-if="detailData.otherFileList&&detailData.otherFileList.length>0">
@@ -127,7 +133,10 @@
           </v-row>
           <v-row style="padding-left:30px;margin-top:30px;" v-if="detailData.otherFileList&&detailData.otherFileList.length>0">
             <v-col class="flex">
-              <img v-for="(wj,index) in detailData.otherFileList" :key="'qtwj_' + index" :src="wj.fileUrl" width="100" height="100" class="content" @click="priviewImg(wj.fileUrl)" />
+              <template v-for="(wj,index) in detailData.otherFileList">
+                <img v-if="!wj.wjxh" :key="'qtwj_' + index" :src="wj.fileUrl" width="100" height="100" class="content" @click="priviewImg(wj.fileUrl)" />
+                <img v-if="wj.wjxh" :key="'qtwj_' + index" src="@/assets/Pdf.png" width="100" height="100" class="content" @click="showHt(wj.wjxh)" />
+              </template>
             </v-col>
           </v-row>
         </v-tab-item>
