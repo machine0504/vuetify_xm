@@ -153,7 +153,7 @@
 											auto-grow 
 											label="出卖人开户银行"  
 											v-model="data.zjjg.ydzhxx.khyh"
-											:rules="required?formRules.NOEmpty:[]"
+											:rules="required?formRules.maxLength(50):[]"
 											:append-icon="($bit.deviceType=='PC'&&grInfo.dqdwlb.indexOf('资规') == -1&&grInfo.dqdwlb.indexOf('住建') == -1)?'':'mdi-camera'"
 											@click:append="ydBank"
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
@@ -168,7 +168,7 @@
 											v-if="versionType.indexOf('北海')<0"
 											label="出卖人银行账号"  
 											v-model="data.zjjg.ydzhxx.yhzh"
-											:rules="required?formRules.NOEmpty:[]"
+											:rules="required?formRules.maxLength(20):[]"
 										></bit-input>
 										<bit-input 
 											:disabled="!canEdit()"
@@ -237,7 +237,7 @@
 											auto-grow 
 											label="买受人银行账号"
 											v-model="data.zjjg.jdzhxx.yhzh"
-											:rules="required?formRules.NOEmpty:[]"
+											:rules="required?formRules.maxLength(20):[]"
 										></bit-input>
 										<bit-input 
 											:disabled="!(canEditJD()||canEdit())"

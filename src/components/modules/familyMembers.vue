@@ -98,7 +98,7 @@
 												auto-grow 
 												label="姓名" 
 												v-model="children.grqch"
-												:rules="formRules.NOEmpty"
+												:rules="[...formRules.NOEmpty,...formRules.maxLength(20)]"
 											></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
