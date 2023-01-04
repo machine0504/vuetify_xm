@@ -555,7 +555,7 @@ export default {
             if (this.$route.query.ywxlxh) {
               this.$bit.router.push(`/applyzy_clf?ywxlxh=${this.$route.query.ywxlxh}` + (this.sjly ? ('&sjly=' + this.sjly) : ''), { ywxh: this.ywxh, ...this.searchData, houseArr: [item] }, true);
             } else {
-              if ((this.ywxh=='15991'||this.ywxh=='17869')&&(this.versionType.indexOf('体验区') != -1 ||window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0|| window.baseConfig.versionType.indexOf('延安') >= 0|| window.baseConfig.versionType.indexOf('宝鸡') >= 0)) {
+              if ((this.ywxh=='15991'||this.ywxh=='17869')&&(this.versionType.indexOf('体验区') != -1 ||window.baseConfig.versionType.indexOf('重庆') >= 0 || window.baseConfig.versionType.indexOf('连云港') >= 0|| window.baseConfig.versionType.indexOf('延安') >= 0)) {
                 this.createGRMM(item)
                 return false
               }
@@ -969,13 +969,7 @@ export default {
     },
     //个人发起直接生成业务
     async createGRMM(item) {
-      //校验房屋是否有查封抵押 或者不在申请人名下
-      let validate = await this.$bit.cqvalidateHouse(1, item.bdcqzh, '')
-      if (!validate.isPass) {
-        this.$loading.hide()
-        this.$message.error(validate.mesg)
-        return false
-      }
+      
       await this.$loading.show()
       let val = item
       let data = { ywxh: this.ywxh, houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }

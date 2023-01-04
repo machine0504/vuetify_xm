@@ -74,6 +74,7 @@ export default {
       listLoad:false,
       query:'',
       versionType: window.baseConfig.versionType,
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
     }
   },
   created() {
@@ -95,31 +96,31 @@ export default {
       if(this.tab=='全部'){
         this.search = {currPageNo :1,pageSize :20,...this.$route.query}
         this.$http.post('/bms/search/pageSearch',{...this.search,query:this.query}).then(res=>{
-          this.yw_items = res.rows
+          this.yw_items = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})
         })
       }
       if(this.tab=='委托'){
         this.search = {currPageNo :1,pageSize :20,...this.$route.query}
         this.$http.post('/bms/search/pageQueryCQWeituoList',{...this.search,query:this.query}).then(res=>{
-          this.yw_items = res.rows
+          this.yw_items = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})
         })
       }
       if(this.tab=='发布'){
         this.search = {currPageNo :1,pageSize :20,...this.$route.query}
         this.$http.post('/bms/search/pageQueryCQFyfbList',{...this.search,query:this.query}).then(res=>{
-          this.yw_items = res.rows
+          this.yw_items = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})
         })
       }
       if(this.tab=='网签'){
         this.search = {currPageNo :1,pageSize :20,...this.$route.query}
         this.$http.post('/bms/search/pageQueryCQNonZjjgList',{...this.search,query:this.query,nonZjjg:'false'}).then(res=>{
-          this.yw_items = res.rows
+          this.yw_items = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})
         })
       }
       if(this.tab=='监管'){
         this.search = {currPageNo :1,pageSize :20,...this.$route.query}
         this.$http.post('/bms/search/pageQueryCQzjjgTKList',{...this.search,query:this.query}).then(res=>{
-          this.yw_items = res.rows
+          this.yw_items = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})
         })
       }
     },
@@ -130,35 +131,35 @@ export default {
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageSearch',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
-            this.yw_items = [...this.yw_items,...res.rows]
+            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
         if(this.tab=='委托'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQWeituoList',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
-            this.yw_items = [...this.yw_items,...res.rows]
+            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
         if(this.tab=='发布'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQFyfbList',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
-            this.yw_items = [...this.yw_items,...res.rows]
+            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
         if(this.tab=='网签'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQNonZjjgList',{...this.search,query:this.query,nonZjjg:'false'}).then(res=>{
             this.listLoad = false
-            this.yw_items = [...this.yw_items,...res.rows]
+            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
         if(this.tab=='监管'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQzjjgTKList',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
-            this.yw_items = [...this.yw_items,...res.rows]
+            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
       }
@@ -332,6 +333,44 @@ export default {
           }
         }
       ]);
+    },
+    isFQRFn1(item) {
+      let isFQR = false;
+      let useruuid = item.xgr_useruuid;
+      let qllb = item.hdczqllb;
+      let dwqch = item.xgrdwqc;
+      let dwlb = item.xgrdwjs;
+      if (qllb != '限制权') {
+        if((qllb == '抵押权'&&item.xgr&&item.sjywmc&&item.sjywmc.indexOf('注销')==-1)||(!useruuid)||(item.xgr&&item.sjywmc&&item.sjywmc.indexOf('测绘成果备案')!=-1)){
+          if(item.xgr&&item.xgr.jd_xgr){
+            dwlb = item.xgr.jd_xgr.dwlb;
+            dwqch = item.xgr.jd_xgr.dwqch;
+            useruuid = item.xgr.jd_xgr.useruuid;
+          }else if(item.xgr&&item.xgr.yd_xgr){
+            dwlb = item.xgr.yd_xgr.dwlb;
+            dwqch = item.xgr.yd_xgr.dwqch;
+            useruuid = item.xgr.yd_xgr.useruuid;
+          }		
+        }else{
+          if(item.xgr&&item.xgr.yd_xgr){
+            dwlb = item.xgr.yd_xgr.dwlb;
+            dwqch = item.xgr.yd_xgr.dwqch;
+            useruuid = item.xgr.yd_xgr.useruuid;
+          }else if(item.xgr&&item.xgr.jd_xgr){
+            dwlb = item.xgr.jd_xgr.dwlb;
+            dwqch = item.xgr.jd_xgr.dwqch;
+            useruuid = item.xgr.jd_xgr.useruuid;
+          }
+        }
+        if (useruuid == this.grInfo.useruuid && dwqch == this.grInfo.dwinfo.dwqch) {
+          isFQR = true;
+        }
+      } else {
+        if (this.grInfo.dwinfo && (this.$bit.isStaffFn(item,item)=='是'||this.grInfo.dwinfo.dwlb.indexOf('法院')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1|| this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)) {
+          isFQR = true;
+        }
+      }
+      return isFQR?'是':'否';
     },
   },
 }

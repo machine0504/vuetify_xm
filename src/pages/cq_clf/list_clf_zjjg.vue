@@ -3,7 +3,7 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input v-model='query'  class="search-input"  auto-grow  ></bit-input>
+                    <bit-input v-model='query' placeholder="请输入业务编号,坐落,卖方姓名,买方姓名查询"  class="search-input"  auto-grow  ></bit-input>
                     <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
@@ -688,6 +688,11 @@
                     hd:{}
                 }
                 let data = await this.$api.queryDetailData({ ywbh: item.ywbh })
+                if(data.hd.hdmc=='申请'){
+                    this.$message.error('请网签完成后，再申请资金监管')
+                    this.$loading.hide()
+                    return false
+                }
                 let obj = { ywbh:item.ywbh,
                             validateSeller:{
                                 grqch:data.yd_gr[0].grqch,

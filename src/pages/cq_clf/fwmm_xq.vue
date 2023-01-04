@@ -974,7 +974,12 @@ export default {
                         })
                         if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                             this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
-                                this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
+                                this.$confirm('甲乙双方同意乙方按揭贷款银行,甲方借款银行可使用上述房屋买卖合同信息',[
+                                    {text:'取消',onPress:async ()=>{}},
+                                    {text:'我已知悉',onPress:async ()=>{
+                                        this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
+                                    }}
+                                ])
                             }})
                         }
                         
@@ -1147,7 +1152,13 @@ export default {
                             ])
                         }})
                         this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
-                            this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
+                            
+                            this.$confirm('甲乙双方同意乙方按揭贷款银行,甲方借款银行可使用上述房屋买卖合同信息',[
+                                {text:'取消',onPress:async ()=>{}},
+                                {text:'我已知悉',onPress:async ()=>{
+                                    this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
+                                }}
+                            ])
                         }})
                     }
                     if(this.QianZiZhuangTai.status==0&&!this.faceStatus&&this.status=='5'){
@@ -1481,7 +1492,13 @@ export default {
             }else{
                 //再判断是否使用了资金监管 连云港无法生成监管子账号直接走不生成资金监管业务的方案
                 if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.needscan){
-                    this.$confirm(this.needscan?'开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？':'下一步将生成监管子账号,生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
+                    let str1 = '开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
+                    let str2 = '下一步将生成监管子账号,生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
+                    if(this.versionType.indexOf('重庆')>=0){
+                        str1 = '开始电子签名将生成签署文件，确认继续操作吗？'
+                        str2 = '下一步将邀请买卖双方确认，确认继续操作吗？'
+                    }
+                    this.$confirm(this.needscan?str1:str2,[ 
                         {text:'取消',onPress:()=>{}},
                         {
                             text:'确定',
@@ -1531,8 +1548,12 @@ export default {
                                 this.$loading.show()
                                 await this.initYw()
                                 if(!this.modulesData.zjjg.jgzzh||this.modulesData.zjjg.jgzzh==''){
-                                     this.$loading.hide()
-                                    this.$confirm('未能成功生成监管子账号',[
+                                    this.$loading.hide()
+                                    let str = '未能成功生成监管子账号'
+                                    if(this.versionType.indexOf('重庆')>=0){
+                                        str ='监管业务信息生成有误'
+                                    }
+                                    this.$confirm(str,[
                                         {text:'确定',onPress:async ()=>{
                                             this.$loading.hide()
                                             this.$bit.router.replace("/index");
