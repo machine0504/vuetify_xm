@@ -142,6 +142,10 @@
               versionType.indexOf('延安') !== -1 && (up.wjmc.indexOf('登记申请表')!=-1 || up.wjmc.indexOf('委托书')!=-1) && uploadEdit
               "><span style="font-size: 16px">点击预览</span>
               </v-btn>
+              <v-btn class="add-btn" color="primary" depressed text @click="seeDjSqs(up.wjmc)" v-if="
+              versionType.indexOf('盐城') !== -1 && up.wjmc.indexOf('登记申请书')!=-1 && uploadEdit
+              "><span style="font-size: 16px">点击预览</span>
+              </v-btn>
               <!-- 王剑峰20220412-001 -->
               <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&(modulesData.ywxh=='15951'||modulesData.ywxh=='17709')">
                 <span style="color:red">是否已经缴纳契税:</span>
@@ -672,6 +676,22 @@ export default {
         }
         await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
           var pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=17&id=${id}&ywbh=${this.ywbh}&canedit=false&canbasedata=false`
+          var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+          this.$router.push(allUrl)
+        })
+      })
+    },
+    //查看登记申请书-盐城
+    async seeDjSqs(){
+      await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
+        let exportFileUrl=''
+          if (res.hddy.llywmc.indexOf('商品现房转移') != -1) {
+            exportFileUrl = `/export/file/download?isup=1&wjxh=90&id=2720&ywbh=${this.ywbh}`
+          } else if (res.hddy.llywmc.indexOf('商品现房抵押') != -1) {
+            exportFileUrl = `/export/file/download?isup=1&wjxh=95&id=52188&ywbh=${this.ywbh}`
+          }
+        await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
+          var pdfUrl = `${window.baseConfig.baseUrl}${exportFileUrl}`
           var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
           this.$router.push(allUrl)
         })

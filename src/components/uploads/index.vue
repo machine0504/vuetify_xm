@@ -2,77 +2,35 @@
   <v-container>
     <v-form>
       <v-row align="center">
-        <v-col
-          v-for="(item1, index1) in uoloadList"
-          :key="index1"
-          cols="4"
-          lg="2"
-          xl="1"
-          style="position: relative"
-        >
-          <img
-            v-if="
+        <v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
+          <img v-if="
               $bit
                 .returnImgUrl(item1)
                 .substring($bit.returnImgUrl(item1).length - 3) != 'pdf' &&
               $bit
                 .returnImgUrl(item1)
                 .substring($bit.returnImgUrl(item1).length - 3) != 'PDF'
-            "
-            v-lazy="compressImg(item1, 0)"
-            :src="$bit.returnImgUrl(item1)"
-            width="100"
-            height="100"
-            class="content"
-            @click="priviewImg(item1)"
-          />
-          <img
-            v-else
-            src="../../assets/Pdf.png"
-            width="100"
-            height="100"
-            class="content"
-            @click="seePDF(item1, item1.wjxh)"
-          />
-          <img
-            src="../../assets/delete.png"
-            v-if="uploadAble && !disCdzm"
-            style="
+            " v-lazy="compressImg(item1, 0)" :src="$bit.returnImgUrl(item1)" width="100" height="100" class="content" @click="priviewImg(item1)" />
+          <img v-else src="../../assets/Pdf.png" width="100" height="100" class="content" @click="seePDF(item1, item1.wjxh)" />
+          <img src="../../assets/delete.png" v-if="uploadAble && !disCdzm" style="
               cursor: pointer;
               position: absolute;
               top: 15px;
               left: 85px;
               z-index: 2;
-            "
-            width="25"
-            height="25"
-            @click="deleteImg($event, item1.wjxh)"
-          />
-          <div
-            v-if="!uploadAble && isChongQing"
-            style="
+            " width="25" height="25" @click="deleteImg($event, item1.wjxh)" />
+          <div v-if="!uploadAble && isChongQing" style="
               cursor: pointer;
               position: absolute;
               top: 15px;
               left: 85px;
               z-index: 2;
               background: #fff;
-            "
-            width="25"
-            height="25"
-            @click="download(item1)"
-          >
-            <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e"
-              >mdi-arrow-down-bold-outline</v-icon
-            >
+            " width="25" height="25" @click="download(item1)">
+            <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e">mdi-arrow-down-bold-outline</v-icon>
           </div>
         </v-col>
-        <v-col
-          cols="4"
-          lg="2"
-          xl="1"
-          v-if="uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht"
-        >
+        <v-col cols="4" lg="2" xl="1" v-if="uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht">
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
           </div>
@@ -81,15 +39,7 @@
           <v-list>
             <v-list-item-group color="primary">
               <v-list-item style="relative">
-                <input
-                  type="file"
-                  @change="uploadFile1($event)"
-                  accept="image/*,application/pdf"
-                  title
-                  class="upload-file"
-                  ref="inputer"
-                  multiple
-                />
+                <input type="file" @change="uploadFile1($event)" accept="image/*,application/pdf" title class="upload-file" ref="inputer" multiple />
                 <v-list-item-icon>
                   <v-icon>mdi-folder-image</v-icon>
                 </v-list-item-icon>
@@ -102,9 +52,7 @@
               <v-list-item style="relative" v-if="ifTLXX">
                 <v-list-item-content>
                   <v-list-item-title>
-                    <v-list-item-title @click="goCameraPage"
-                      >拍照</v-list-item-title
-                    >
+                    <v-list-item-title @click="goCameraPage">拍照</v-list-item-title>
                   </v-list-item-title>
                 </v-list-item-content>
               </v-list-item>
@@ -129,10 +77,7 @@
         <v-card-text>
           <v-row>
             <v-col cols="12">
-              <v-text-field
-                prefix="联机编号："
-                v-model="machineCode"
-              ></v-text-field>
+              <v-text-field prefix="联机编号：" v-model="machineCode"></v-text-field>
             </v-col>
           </v-row>
         </v-card-text>
@@ -153,23 +98,8 @@
         <v-card-title class="headline"> 点击进入高拍仪 </v-card-title>
         <v-card-text>
           <v-row class="mx-6">
-            <v-btn
-              title="点击进入高拍仪"
-              style="margin-right: 10px"
-              class="search-btn mb-2 ml-2"
-              large
-              color="primary"
-              @click="goGpy"
-              >进入高拍仪</v-btn
-            >
-            <v-btn
-              title="返回主页"
-              class="search-btn mb-2 ml-2"
-              large
-              color="primary"
-              @click="goIndex"
-              >返回主页</v-btn
-            >
+            <v-btn title="点击进入高拍仪" style="margin-right: 10px" class="search-btn mb-2 ml-2" large color="primary" @click="goGpy">进入高拍仪</v-btn>
+            <v-btn title="返回主页" class="search-btn mb-2 ml-2" large color="primary" @click="goIndex">返回主页</v-btn>
           </v-row>
         </v-card-text>
         <v-card-actions>
@@ -186,15 +116,7 @@
         <v-card-title class="headline"> 点击获取摄像头列表 </v-card-title>
         <v-card-text>
           <v-row class="mx-6">
-            <v-btn
-              title="点击进入高拍仪"
-              style="margin-right: 10px"
-              class="search-btn mb-2 ml-2"
-              large
-              color="primary"
-              @click="goList"
-              >获取摄像头列表</v-btn
-            >
+            <v-btn title="点击进入高拍仪" style="margin-right: 10px" class="search-btn mb-2 ml-2" large color="primary" @click="goList">获取摄像头列表</v-btn>
           </v-row>
         </v-card-text>
         <v-card-actions>
@@ -213,19 +135,14 @@
           <v-row class="mx-6">
             <v-list>
               摄像头列表：
-              <v-list-item
-                v-for="(item, index) in cameraDeviceList"
-                :key="index"
-              >
+              <v-list-item v-for="(item, index) in cameraDeviceList" :key="index">
                 <span>摄像头{{ index + 1 }}</span>
-                <v-btn color="primary" x-small @click="useOneCameraDevice(item)"
-                  >选择
+                <v-btn color="primary" x-small @click="useOneCameraDevice(item)">选择
                 </v-btn>
               </v-list-item>
             </v-list>
             <v-list>
-              <v-btn color="primary" class="ml-2" @click="readCameraFirstImg"
-                >拍照
+              <v-btn color="primary" class="ml-2" @click="readCameraFirstImg">拍照
               </v-btn>
             </v-list>
             <v-col cols="6">
@@ -245,6 +162,8 @@
 </template>
 <script>
 import axios from 'axios'
+import SparkMD5 from 'spark-md5'
+import md5 from 'js-md5';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
 /*eslint-disable*/
 // import axios from "axios";
@@ -287,12 +206,12 @@ export default {
       externalDevices: null,
       //不用在附件资料那里在单独上传身份证、现场照
       disSfz: false,
-      sfzlist:['身份证','居民身份证','转入方身份证','转出方身份证'],//不能上传的身份证列表
+      sfzlist: ['身份证', '居民身份证', '转入方身份证', '转出方身份证'],//不能上传的身份证列表
       disXcz: false,
       disWszm: false, //完税证明
       disCdzm: false,//查档证明
       disSp: false,
-      disWqbaht:false,//网签备案合同
+      disWqbaht: false,//网签备案合同
 
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     }
@@ -358,15 +277,15 @@ export default {
     },
   },
   created() {
-    console.log(9999555,this.modulesData)
+    console.log(9999555, this.modulesData)
     if (this.wjmc.indexOf('现场照') != -1) {
-      if(window.baseConfig.versionType.indexOf('邢台') != -1&&this.modulesData.hd.sjywmc.indexOf('期房买卖注销')!=-1){
-        this.disXcz=false
-      }else{
+      if (window.baseConfig.versionType.indexOf('邢台') != -1 && this.modulesData.hd.sjywmc.indexOf('期房买卖注销') != -1) {
+        this.disXcz = false
+      } else {
         this.disXcz = this.xczuploadxcz
       }
     } else {
-        this.disXcz = false
+      this.disXcz = false
     }
     if (this.wjmc.indexOf('税票') != -1 && window.baseConfig.versionType.indexOf('延安') == -1) {
       this.disSp = true
@@ -384,8 +303,8 @@ export default {
       this.disWszm = false
     }
     //网签备案合同能否上传
-    if(this.modulesData.businessinfo&&this.modulesData.businessinfo.sfczdsfht&&this.modulesData.businessinfo.sfczdsfht=='是'&&this.wjmc.indexOf('网签备案合同')!=-1){
-      this.disWqbaht=true
+    if (this.modulesData.businessinfo && this.modulesData.businessinfo.sfczdsfht && this.modulesData.businessinfo.sfczdsfht == '是' && this.wjmc.indexOf('网签备案合同') != -1) {
+      this.disWqbaht = true
     }
     //只限延安查档证明
     // if(window.baseConfig.versionType.indexOf('延安') != -1){
@@ -397,24 +316,24 @@ export default {
     // }
     //北海 延安 重庆放开身份证上传 因为不做人证固化
     //2021016 张老师指示 铜陵线下放开身份证上传 不做人证固化
-    if (window.baseConfig.versionType.indexOf('北海') != -1||window.baseConfig.versionType.indexOf('重庆') != -1||window.baseConfig.versionType.indexOf('延安') != -1) {
+    if (window.baseConfig.versionType.indexOf('北海') != -1 || window.baseConfig.versionType.indexOf('重庆') != -1 || window.baseConfig.versionType.indexOf('延安') != -1) {
       this.disSfz = false
-    }else {
+    } else {
       if (
         window.baseConfig.versionType.indexOf('铜陵') != -1 &&
         this.grInfo.dqdwlb.indexOf('资规') != -1
       ) {
         this.disSfz = false
       } else {
-        if (this.sfzlist.indexOf(this.wjmc)!=-1) {
-            if (
-              this.$bit.isAgentFn(this.modulesData) == '否' &&
-              this.$bit.isMiddlemanFn(this.modulesData) == '否'
-            ) {
-              this.disSfz = this.sfuploadsfz
-            } else {
-              this.disSfz = false
-            }
+        if (this.sfzlist.indexOf(this.wjmc) != -1) {
+          if (
+            this.$bit.isAgentFn(this.modulesData) == '否' &&
+            this.$bit.isMiddlemanFn(this.modulesData) == '否'
+          ) {
+            this.disSfz = this.sfuploadsfz
+          } else {
+            this.disSfz = false
+          }
         }
       }
     }
@@ -465,7 +384,7 @@ export default {
   },
   methods: {
     //放大展示图片
-    priviewImg(item){
+    priviewImg(item) {
       this.$hevueImgPreview(this.compressImg(item, 1))
     },
     download(item) {
@@ -686,8 +605,8 @@ export default {
       } else {
         //高拍仪
         if (this.carmerShow) {
-          if(this.wjmc.indexOf('身份证')!=-1){
-            let sfz='1'
+          if (this.wjmc.indexOf('身份证') != -1) {
+            let sfz = '1'
             this.$parent.$parent.GrabImage(sfz).then(async (res) => {
               this.carmerData = res.images[0].base64
               //文件上传
@@ -700,7 +619,7 @@ export default {
                 }
               )
             })
-          }else{
+          } else {
             this.$parent.$parent.GrabImage().then(async (res) => {
               this.carmerData = res.images[0].base64
               //文件上传
@@ -810,6 +729,7 @@ export default {
       this.dialog = false
       //let file = e.target.files[0];
       let file = e.target.files
+      console.log(file)
       file.forEach((v) => {
         let type = v.type.split('/')[1]
         if (
@@ -827,7 +747,15 @@ export default {
             reader.onload = function () {
               that.valueUrl = this.result
               that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
-                that.uploadImg(dataurl)
+                if (v.size > 1024 * 1024 * 100) {
+                  if (that.versionType.indexOf('重庆') != -1) {
+                    that.segmentedUpload(v)
+                  } else {
+                    that.uploadImg(dataurl)
+                  }
+                } else {
+                  that.uploadImg(dataurl)
+                }
               })
               // let img = new Image();
               // img.src = that.valueUrl;
@@ -866,6 +794,193 @@ export default {
         }
       })
     },
+    //大文件分片上传
+    async segmentedUpload(file) {
+      let _this = this
+      //获取文件hash
+      const retriveHash = function retriveHash(file) {
+        return new Promise((resolve, reject) => {
+          let spark = new SparkMD5.ArrayBuffer();
+          let fr = new FileReader();
+          fr.readAsArrayBuffer(file);
+          fr.onload = (ev) => {
+            spark.append(ev.target.result);
+            let hash = spark.end();
+            let suffix = file.name.indexOf('.') != -1 ? /\.([0-9a-zA-Z]+)$/.exec(file.name)[1] : '';
+            resolve({
+              hash,
+              suffix
+            });
+          };
+        });
+      }
+      // 获取切片
+      const retriveChunks = function retriveChunks(file, count, maxSize) {
+        return new Promise(async (resolve, reject) => {
+          let chunks = [], fragmentInfos = {}
+          for (var index = 0; index < count; index++) {
+            if (index < count) {
+              const currentIndex = index
+              const blob = file.slice(currentIndex * maxSize, (currentIndex + 1) * maxSize)
+              const chunk = new File([blob], currentIndex)
+              const chunkHash = await retriveHash(chunk);
+              const fr = new FileReader();
+              fr.readAsDataURL(chunk);
+              fr.onload = () => {
+                chunks.push({
+                  "data": fr.result,
+                  "fileMd5": hash,
+                  "fragmentMd5": chunkHash.hash,
+                  "order": currentIndex + 1,
+                  "path": null,
+                  "success": false,
+                  "uploadTime": 1
+                })
+                fragmentInfos[chunkHash.hash] = {
+                  "data": "",
+                  "fileMd5": hash,
+                  "fragmentMd5": chunkHash.hash,
+                  "order": currentIndex + 1,
+                  "path": null,
+                  "success": false
+                }
+                if (currentIndex == (count - 1)) {
+                  resolve({
+                    chunks,
+                    fragmentInfos
+                  });
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // 上传分片
+      const uploadChunks = function uploadChunks(chunks) {
+        return new Promise((resolve, reject) => {
+          chunks.forEach(item => {
+            if (item.uploadTime > 4) {
+              _this.$message.error("上传发送错误，请重试！")
+              return
+            }
+          })
+          //上传分片
+          axios.all(chunks.map((item) => {
+            return axios.post(window.baseConfig.baseUrl + '/sharding/save/fragment', {
+              "data": item.data,
+              "fileMd5": item.fileMd5,
+              "fragmentMd5": item.fragmentMd5,
+              "order": item.order,
+              "path": item.path,
+              "success": item.success
+            }, { headers: { AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
+          }))
+            .then(
+              axios.spread(async (...a) => {
+                await axios.get(window.baseConfig.baseUrl + '/sharding/get/info', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
+                  .then(async (res) => {
+                    let { flag, uploadFalseArr } = await uploadComplete(res.data.data.fragmentInfos)
+                    console.log('flag:', flag)
+                    console.log('uploadFalseArr:', uploadFalseArr)
+                    resolve({
+                      flag, uploadFalseArr
+                    })
+                  })
+              })
+            )
+            .catch(async err => {
+              await axios.get(window.baseConfig.baseUrl + '/sharding/get/info', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
+                .then(async (res) => {
+                  let { flag, uploadFalseArr } = await uploadComplete(res.data.data.fragmentInfos)
+                  console.log('flag:', flag)
+                  console.log('uploadFalseArr:', uploadFalseArr)
+                  resolve({
+                    flag, uploadFalseArr
+                  })
+                })
+            })
+        });
+      }
+      // 判断切片是否上传完毕
+      const uploadComplete = function uploadComplete(fragmentInfos) {
+        return new Promise((resolve, reject) => {
+          let uploadFalseArr = []
+          for (var key in fragmentInfos) {
+            if (!fragmentInfos[key].success) {
+              chunks.forEach(item => {
+                if (item.fragmentMd5 == key) {
+                  item.uploadTime++
+                  uploadFalseArr.push(item)
+                }
+              })
+            }
+          }
+          if (uploadFalseArr.length > 0) {
+            resolve({
+              flag: false,
+              uploadFalseArr
+            })
+          } else {
+            resolve({
+              flag: true,
+              uploadFalseArr
+            })
+          }
+        });
+      }
+
+      let {
+        hash,
+        suffix
+      } = await retriveHash(file);
+
+      let maxSize = 1024 * 1024 * 10; //10MB
+      let count = Math.ceil(file.size / maxSize);
+      //限制切片的数量不能超过20个，并重新计算每个切片的大小
+      if (count > 20) {
+        maxSize = file.size / 20;
+        count = 20;
+      }
+
+      let {
+        chunks,
+        fragmentInfos
+      } = await retriveChunks(file, count, maxSize);
+      //开启切片任务
+      await axios.post(window.baseConfig.baseUrl + '/sharding/start', {
+        "extentionInfo": {
+          zjxh: _this.wjxh,
+          ywbh: _this.ywbh,
+          zjmc: _this.wjmc,
+          imgdata: "",
+          sjly: '现场拍摄',
+        },
+        "fileMd5": hash,
+        "fileName": file.name.split('.')[0],
+        "fileSize": file.size,
+        "fragmentInfos": fragmentInfos,
+        "numberOfFragments": count,
+        "shuffix": suffix
+      }, { headers: { AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
+        .then(async (res) => {
+          let { flag, uploadFalseArr } = await uploadChunks(chunks)
+          let flag1 = flag
+          let uploadFalseArr1 = uploadFalseArr
+          console.log("flag1:", flag1)
+          console.log('uploadFalseArr1:', uploadFalseArr1)
+          while (!flag1) {
+            let { flag, uploadFalseArr } = await uploadChunks(uploadFalseArr1)
+            flag1 = flag
+            uploadFalseArr1 = uploadFalseArr
+          }
+          await axios.get(window.baseConfig.baseUrl + '/sharding/merge/fragment ', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } }).then(res => {
+            if (res.data.data) {
+              _this.uoloadList.push(res.data.data)
+            }
+          })
+        })
+    },
     //压缩后上传
     async uploadImg(dataURL) {
       await this.wordOcr(this.wjmc, this.ywbh, dataURL)
@@ -874,7 +989,7 @@ export default {
           zjxh: this.wjxh,
           ywbh: this.ywbh,
           zjmc: this.wjmc,
-          imgdata:dataURL,
+          imgdata: dataURL,
           sjly: '现场拍摄',
         })
         .then((res) => {
@@ -910,21 +1025,21 @@ export default {
       if (item.zjlj && id == 0) {
         let a = item.zjlj
         //如果存在内网 需要替换为内网地址 20220916 王富强提 缪代旭改
-				//20221009 isapp为true 根据返回的url 否则根据baseUrl
-        if(!window.baseConfig.isapp){
+        //20221009 isapp为true 根据返回的url 否则根据baseUrl
+        if (!window.baseConfig.isapp) {
           //根据文件夹名 images截取
-          a=window.baseConfig.baseUrl.split('ii-ui')[0]+'images'+a.split('/images')[1];
+          a = window.baseConfig.baseUrl.split('ii-ui')[0] + 'images' + a.split('/images')[1];
         }
-        if (a.indexOf('jpg')!=-1) {
+        if (a.indexOf('jpg') != -1) {
           a = a.split('.jpg')[0]
           return a + '_slt.jpg'
-        } else if (a.indexOf('png')!=-1) {
+        } else if (a.indexOf('png') != -1) {
           a = a.split('.png')[0]
           return a + '_slt.png'
-        }else if(a.indexOf('gif')!=-1){
+        } else if (a.indexOf('gif') != -1) {
           a = a.split('.gif')[0]
           return a + '_slt.gif'
-        }else if(a.indexOf('jpeg')!=-1){
+        } else if (a.indexOf('jpeg') != -1) {
           a = a.split('.jpeg')[0]
           return a + '_slt.jpeg'
         }

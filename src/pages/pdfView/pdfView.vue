@@ -171,7 +171,7 @@ export default {
 						  }
 						  this.$message.success('刷新成功！');
 						}).catch(async error => {
-							this.$message.error('刷新成功！'+error);
+							this.$message.error('刷新失败！'+error);
 						    await this.$loading.hide();
 						});
 					 }

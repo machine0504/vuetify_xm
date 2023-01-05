@@ -83,8 +83,8 @@
                         </div>
                         <v-row class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm' :rules="formRules.NOEmpty" auto-grow label="身份证号码" ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' :rules="formRules.NOEmpty" auto-grow label="电话号码"></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm' :rules="formRules.IDRules" auto-grow label="身份证号码" ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input></v-col>
                         </v-row>
                     </div>
                 </v-card-text>

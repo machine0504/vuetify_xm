@@ -867,6 +867,7 @@ export default {
       //20221224 宝鸡支付加上payUrl
       if(window.baseConfig.versionType.indexOf('宝鸡') != -1){
         data.payUrl='http://debug.epayservice.cn/thirdpay/charge/cashier.do'
+        data.deviceType=this.$bit.deviceType=='PC'?'pc':'phone'
       }
       await this.$http.post('/pay/createOrder', data).then(res => {
         // console.log('发起下单');

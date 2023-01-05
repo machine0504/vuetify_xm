@@ -931,6 +931,12 @@ export default {
                     }
                 }
                 else{
+                    let str1 = '生成监管子账号'
+                    let str2 = '监管子账号生成后，将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
+                    if(this.versionType.indexOf('重庆')>=0){
+                        str1 = '开始电子签名签字'
+                        str2 = '开始电子签名后，将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
+                    }
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
                         backFn:'否',
@@ -958,14 +964,14 @@ export default {
                                 }
                             },
                             {tip: `请确认以上信息,如实无误!`,
-                                str: `生成监管子账号`,
+                                str: str1,
                                 color: '#FF9652',
                                 fn: async () =>{
                                 if(!this.$refs.zjjg_clf.validate()&&this.status==3){
                                     this.$message.error('资金监管信息填写完整')
                                     return false
                                 }
-                                this.$confirm('监管子账号生成后，将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[ 
+                                this.$confirm(str2,[ 
                                     {
                                         text:'取消',
                                         onPress:()=>{
@@ -983,7 +989,7 @@ export default {
                                             await this.$api.saveData(this.data)
                                             this.$loading.show()
                                             this.$api.getXnzzh({ywbh: this.ywbh}).then(res=>{
-                                                this.$message.success('生成监管子账号成功')
+                                                this.$message.success('操作成功')
                                                 this.$loading.show()
                                                 //生成监管子账号之后再发起签章签名任务
                                                 if(this.needQianZi){
@@ -1406,7 +1412,7 @@ export default {
                     color: '#FF9652',
                     fn: async () =>{
                         if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
-                            this.$confirm('下载签章文件将生成监管子账号,生成子账号之后将不能继续修改信息,请确认信息是否无误!',[
+                            this.$confirm('下载签章文件将生成电子印章,生成电子印章之后将不能继续修改信息,请确认信息是否无误!',[
                                 {text:'取消',onPress:()=>{}},
                                 {text:'确定',onPress:async ()=>{
                                     this.$loading.show()
@@ -1415,7 +1421,7 @@ export default {
                                     this.getdata(async ()=>{
                                         if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
                                                 this.$loading.hide()
-                                                this.$confirm('未能生成监管子账号!',[
+                                                this.$confirm('业务数据异常!',[
                                                     {text:'取消',onPress:()=>{
                                                         this.btnTypeFn()
                                                     }},
@@ -1474,7 +1480,7 @@ export default {
                         this.getdata(()=>{
                            if(this.data.zjjg.jgzzh==''||this.data.zjjg.jgzzh==null||this.data.zjjg.jgzzh==undefined){
                                 this.$loading.hide()
-                                this.$confirm('未能生成监管子账号!',[
+                                this.$confirm('业务数据异常!',[
                                     {text:'取消',onPress:()=>{
                                         this.btnTypeFn()
                                     }},
