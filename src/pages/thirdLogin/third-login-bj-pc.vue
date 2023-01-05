@@ -52,7 +52,11 @@ export default {
       let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
       let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
       if(isAndroid){
-        this.Android=isAndroid
+        // this.Android=isAndroid
+        let herfStr = window.location.href;
+				let bjzwLoginUrl; 
+				bjzwLoginUrl =  'http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
+        this.$bit.router.push('/goThreePage', { payUrl: bjzwLoginUrl })
       }else{
 				let herfStr = window.location.href;
 				let bjzwLoginUrl; 
@@ -64,7 +68,6 @@ export default {
 					// bjzwLoginUrl =  'http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
      //    }
 				window.location.replace(bjzwLoginUrl);
-				
       }
     },
     async thirdLogin() {
