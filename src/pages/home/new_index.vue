@@ -281,11 +281,11 @@ export default {
     //打开console
     openConsole(){
       if(this.consoleNum==2){
-        if(sessionStorage.getItem('openConsole')){
-          sessionStorage.removeItem('openConsole')
-        }
-        window.location.reload()
-        sessionStorage.setItem('openConsole','open')
+        // if(sessionStorage.getItem('openConsole')){
+        //   sessionStorage.removeItem('openConsole')
+        // }
+        // window.location.reload()
+        // sessionStorage.setItem('openConsole','open')
       }else{
         this.consoleNum++
       }

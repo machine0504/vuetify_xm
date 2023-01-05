@@ -68,7 +68,7 @@
 				}
 			} )
 			const deviceType = flag ? "PC" : "Mobile";
-			if(sessionStorage.getItem('openConsole')=='open'){
+			if(sessionStorage.getItem('openConsole')=='open'||(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1)){
 				var vConsole = new window.VConsole();
 			}
 		</script>
