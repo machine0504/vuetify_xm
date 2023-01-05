@@ -14,7 +14,7 @@
           <v-card-text class="pa-1 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
-                <bit-input auto-grow label="自来水用户号" :disabled="!canEdit()" v-model="water.accountNo" @change="changeFn(water)" append-icon="mdi-magnify" @click:append="blurFn(water)" :rules="canEdit()?formRules.nullableAndMaxLength(50):[]"></bit-input>
+                <bit-input auto-grow label="自来水用户号" :disabled="!canEdit()" v-model="water.accountNo" @change="changeFn(water)" append-icon="mdi-magnify" @click:append="blurFn(water)" :rules="canEdit()?formRules:[]"></bit-input>
                 <span class="ye" v-if="water.showYe">余额：{{water.ye||water.ye==0?water.ye:'查询失败'}}</span>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
@@ -43,7 +43,7 @@
           <v-card-text class="pa-1 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
-                <bit-input auto-grow label="供电用户号" :disabled="!canEdit()" v-model="electricity.accountNo" @change="changeFn(electricity)" append-icon="mdi-magnify" @click:append="blurFn(electricity)" :rules="canEdit()?formRules.nullableAndMaxLength(50):[]"></bit-input>
+                <bit-input auto-grow label="供电用户号" :disabled="!canEdit()" v-model="electricity.accountNo" @change="changeFn(electricity)" append-icon="mdi-magnify" @click:append="blurFn(electricity)" :rules="canEdit()?formRules:[]"></bit-input>
                 <span class="ye" v-if="electricity.showYe">余额：{{electricity.ye||electricity.ye==0?electricity.ye:'查询失败'}}</span>
               </v-col>
 
@@ -67,7 +67,7 @@
           <v-card-text class="pa-1 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
-                <bit-input auto-grow label="燃气用户号" :disabled="!canEdit()" v-model="gas.accountNo" @change="changeFn(gas)" append-icon="mdi-magnify" @click:append="blurFn(gas)" :rules="canEdit()?formRules.nullableAndMaxLength(50):[]"></bit-input>
+                <bit-input auto-grow label="燃气用户号" :disabled="!canEdit()" v-model="gas.accountNo" @change="changeFn(gas)" append-icon="mdi-magnify" @click:append="blurFn(gas)" :rules="canEdit()?formRules:[]"></bit-input>
                 <span class="ye" v-if="gas.showYe">余额：{{gas.ye||gas.ye==0?gas.ye:'查询失败'}}</span>
               </v-col>
 
@@ -91,7 +91,7 @@
           <v-card-text class="pa-1 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
-                <bit-input auto-grow label="供暖用户号" :disabled="!canEdit()" v-model="heating.accountNo" @change="changeFn(heating)" append-icon="mdi-magnify" @click:append="blurFn(heating)" :rules="canEdit()?formRules.nullableAndMaxLength(50):[]"></bit-input>
+                <bit-input auto-grow label="供暖用户号" :disabled="!canEdit()" v-model="heating.accountNo" @change="changeFn(heating)" append-icon="mdi-magnify" @click:append="blurFn(heating)" :rules="canEdit()?formRules:[]"></bit-input>
                 <span class="ye" v-if="heating.showYe">余额：{{heating.ye||heating.ye==0?heating.ye:'查询失败'}}</span>
               </v-col>
 
@@ -115,7 +115,7 @@
           <v-card-text class="pa-1 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2 re" cols="12" sm="12" md="6" lg="6">
-                <bit-input auto-grow label="有线电视用户号" :disabled="!canEdit()" v-model="tv.accountNo" @change="changeFn(tv)" append-icon="mdi-magnify" @click:append="blurFn(tv)" :rules="canEdit()?formRules.nullableAndMaxLength(50):[]"></bit-input>
+                <bit-input auto-grow label="有线电视用户号" :disabled="!canEdit()" v-model="tv.accountNo" @change="changeFn(tv)" append-icon="mdi-magnify" @click:append="blurFn(tv)" :rules="canEdit()?formRules:[]"></bit-input>
                 <span class="ye" v-if="tv.showYe">余额：{{tv.ye||tv.ye==0?tv.ye:'查询失败'}}</span>
               </v-col>
 
@@ -241,7 +241,7 @@
   </div>
 </template>
 <script>
-import { formRules } from "@/common/validate-rules.js";
+// import { formRules } from "@/common/validate-rules.js";
 export default {
   name: "hd2",
   props: {
@@ -297,7 +297,11 @@ export default {
   components: {},
   data() {
     return {
-      formRules,
+      formRules: [
+        v => {
+          return !v || (v && v.length && v.length <= 50) || `长度最大为${50}位`
+        },
+      ],
       versionType: window.baseConfig.versionType,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
