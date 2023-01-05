@@ -282,13 +282,13 @@
 									</v-col>
 									<!-- 20220816新增 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.sfkfkydsz1.ycsjz" hint="贷款方式付款条件维护" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.sfkfkydsz1.ycsjz"  clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订后几日内" v-model="htnr.sfkfkydsz2.ycsjz" hint="贷款方式付款条件维护" clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订后几日内" v-model="htnr.sfkfkydsz2.ycsjz"  clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='其他'">
-									   <bit-input required auto-grow label="其他" v-model="htnr.sfkfkydsz3.ycsjz" hint="贷款方式付款条件维护" clearable></bit-input>
+									   <bit-input required auto-grow label="其他" v-model="htnr.sfkfkydsz3.ycsjz"  clearable></bit-input>
 									</v-col>
 									<!-- <v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date v-if="htnr.sfkfksjtj.ycsjz=='付款时间'" required auto-grow date :today="true" label="付款时间" :allowed-dates="datetestobj.alloweddate" v-model="htnr.sfksjtj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" hint="贷款方式付款时间或付款条件"
