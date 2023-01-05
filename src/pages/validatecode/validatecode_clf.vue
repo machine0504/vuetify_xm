@@ -338,7 +338,8 @@ export default {
 			signType:null,
 			//自愿放弃资金托管确认书
 			giveupzjtg:false,
-			cancel:""
+			cancel:"",
+			showNoAccept:false,
 		};
 	},
 	async created() {
@@ -506,6 +507,13 @@ export default {
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
+					    if(this.versionType.indexOf('北海')>=0){
+							res.items.forEach(item=>{
+								if(item.qllb=='所有权'&&item.sfyd=='将登'&&item.qlrsfty=='同意'){
+									this.showNoAccept = true
+								}
+							})
+						}
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
 						this.confirmData.isValidatecode = true;
 						if(callback){
@@ -665,7 +673,7 @@ export default {
 			// 存量房
 			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 				//判断当前业务是否可扫码
-				if(this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'){
+				if((this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动')||(this.$route.query.zhuxiao&&this.$route.query.zhuxiao==='zhuxiao')){
 					if (this.autofill && this.autofill.indexOf('_') != -1){
 						let fillGR = this.autofill.split('_')[0];
 						let fillQL = this.autofill.split('_')[1];
@@ -912,8 +920,7 @@ export default {
 					]);
 				}
 			}
-			if(this.versionType.indexOf('北海')>=0){
-              
+			if(this.versionType.indexOf('北海')>=0&&this.showNoAccept){
 				try{
 					this.btnType.btns = this.btnType.btns.filter(item=>{
 						return item.str!='不同意'
@@ -995,7 +1002,24 @@ export default {
 					this.btnType.btns = []
 				}
 			}
-			
+			if(this.versionType.indexOf('北海')>=0&&(this.$route.query.zhuxiao&&this.$route.query.zhuxiao==='zhuxiao')){
+                this.btnType = {
+					tip:'确认授权存量房注销业务!',
+					btns:[
+						{
+							str: `同意授权`,
+							color: '#FF9652',
+							fn: async () => {
+								this.$loading.show()
+								this.$http.post('/v2/business/saveZxywMmsfTyzt',{sqinfo:[{zjhm:this.grInfo.zjhm,grqch:this.grInfo.grqch}]}).then(res=>{
+									this.$message.success('授权成功')
+									this.$bit.router.replace('/index')
+								})
+							}
+						},
+					]
+				}
+			}
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{

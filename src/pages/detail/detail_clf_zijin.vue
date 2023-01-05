@@ -1020,7 +1020,7 @@ export default {
                     }
                 }
             } 
-            if(false&&this.ywdy.hddy.hdmc == "发起结算"&&!this.beihai){
+            if(this.ywdy.hddy.hdmc == "发起结算"&&!this.beihai){
                 if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
