@@ -67,7 +67,8 @@ export default {
      //    } else {
 					// bjzwLoginUrl =  'http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
      //    }
-				window.location.replace(bjzwLoginUrl);
+				// window.location.replace(bjzwLoginUrl);
+        this.$bit.router.push('/goThreePage', { payUrl: bjzwLoginUrl })
       }
     },
     async thirdLogin() {
