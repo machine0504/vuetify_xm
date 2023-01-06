@@ -218,7 +218,6 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-        this.status = 1
         // if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
         //     this.stepCount = 4
         // }
