@@ -122,7 +122,12 @@ export default {
 			}
 		},
 		backDetail(){
-			this.$router.back()
+			if(this. shareConfig.config2=='房源委托申请'){
+                this.$router.replace(`/fwwt_xq？ywbh=${this.shareConfig.config22}&ywxh=${80020}`)
+			}else{
+                this.$router.back()
+			}
+			
 		},
 		newsse(){
 			let that = this
