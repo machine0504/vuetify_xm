@@ -53,6 +53,9 @@
             <button  @click="cancelFn(yw)" v-if="((yw.clfzjjgddfq&&yw.clfzjjgddfq=='true')||yw.sjywmc.indexOf('存量房资金监管')<0||yw.sjywmc.indexOf('存量房资金监管变更')>=0)&&yw.isFQR=='是'&&yw.hdmc == '申请'&&yw.ywbh.length==13"  class="btn" :style="{'color':'#F23F52'}">删除</button>
             <button  @click="goProcessFn(yw)"  class="btn" >进度</button>
             <button  @click="goDetailFn(yw)"  class="btn" >详情</button>
+            <!-- <button    v-if="tab=='委托'"  class="btn2" >委托协议</button> -->
+            <button  @click="goYSFAPdfViewFn(yw)"  v-if="tab=='网签'"  class="btn2" >买卖合同</button>
+            <button  @click="goYSFAPdfViewFn(yw)"  v-if="tab=='监管'"  class="btn2" >监管协议</button>
           </div>
         </div>
       </v-col>
@@ -372,6 +375,29 @@ export default {
       }
       return isFQR?'是':'否';
     },
+    goYSFAPdfViewFn(item){
+      let url =''
+      let str= ''
+      if(item.sjywmc.indexOf('存量房资金监管')>=0){
+          str='交易服务协议'
+      }else{
+          str='买卖合同'
+      }
+      this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh }).then(async res => {
+          let processHtData = res;
+          if(processHtData.length>0){
+              for(let i = 0; processHtData.length > i; i++) {
+                  for (let j = 0; processHtData[i].wj.length > j; j++) {
+                      if(processHtData[i].wj[j].mc.indexOf(str)!=-1){
+                          url=processHtData[i].wj[j].lj;
+                      }
+                  }
+              }
+              console.log(url)
+              this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+          }
+      });
+  },
   },
 }
 </script>
@@ -461,6 +487,14 @@ export default {
         justify-content: flex-end;
         .btn{
             width: 60px;
+            height: 30px;
+            border-radius: 15px;
+            background: #fff;
+            border: 1px solid #CFCFCF;
+            margin-left: 16px;
+        }
+        .btn2{
+            width: 90px;
             height: 30px;
             border-radius: 15px;
             background: #fff;

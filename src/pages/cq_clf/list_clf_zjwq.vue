@@ -565,14 +565,49 @@
                     this.$message.error(`该买卖业务已发起了变更业务:${bgyw.mesg}`)
                     return false
                 }
-                //判断北海是否过户
+                //判断北海是否过户 经纪企业需要判断是否授权完毕
                 if(this.versionType.indexOf('北海')>=0){
                     let dengbu = await this.$http.get(`/validate/validate/is/complete?ywbh=${item.ywbh}`)
                     if(dengbu&&!dengbu.isPass){
                         this.$message.error(dengbu.mesg)
                         return false
                     }
+                    if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                        let shouquan = await this.$http.post('/v2/business/queryZxywMmsfsqData',{ywbh:'',mmywbh:item.ywbh})
+                        if(JSON.stringify(shouquan)=='{}'){
+                            await this.$http.post('/v2/business/saveZxywMmsfsqData',{ywxh:'15796',mmywbh:item.ywbh})
+                            this.$confirm(`需要买卖双方授权同意,是否分享二维码？`,[
+                                {text:'取消',onPress:async ()=>{}},
+                                {text:'确定',onPress:async ()=>{
+                                    let shareConfig1={
+                                        config1: '业务类型:',
+                                        config2: '买卖注销业务授权',
+                                        config11: '业务编号:',
+                                        config22: item.ywbh,
+                                        config3: `请买卖双方使用APP应用扫描此二维码`,
+                                    }
+                                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&zhuxiao=zhuxiao`)
+                                }},
+                            ])
+                        }else{
+                            this.$confirm(`需要买卖双方授权同意,是否分享二维码？`,[
+                                {text:'取消',onPress:async ()=>{}},
+                                {text:'确定',onPress:async ()=>{
+                                    let shareConfig1={
+                                        config1: '业务类型:',
+                                        config2: '买卖注销业务授权',
+                                        config11: '业务编号:',
+                                        config22: item.ywbh,
+                                        config3: `请买卖双方使用APP应用扫描此二维码`,
+                                    }
+                                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&zhuxiao=zhuxiao`)
+                                }},
+                            ])
+                        }
+                        return false
+                    }
                 }
+                
                 
                 //第一个校验是否有抵押业务
                 //第二个校验是否有 过户

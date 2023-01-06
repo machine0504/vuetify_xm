@@ -84,7 +84,7 @@
                       <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
                     </template>
                   </v-col>
-                  <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+                  <template>
 										<template v-if="versionType.indexOf('北海')!=-1">
 											<template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
