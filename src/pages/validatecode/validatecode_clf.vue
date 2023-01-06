@@ -1011,7 +1011,7 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 								this.$loading.show()
-								this.$http.post('/v2/business/saveZxywMmsfTyzt',{sqinfo:[{zjhm:this.grInfo.zjhm,grqch:this.grInfo.grqch}]}).then(res=>{
+								this.$http.post('/v2/business/saveZxywMmsfTyzt',{ywbh:'',mmywbh:this.ywbh,sqinfo:[{zjhm:this.grInfo.zjhm,grqch:this.grInfo.grqch}]}).then(res=>{
 									this.$message.success('授权成功')
 									this.$bit.router.replace('/index')
 								})

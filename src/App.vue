@@ -904,7 +904,7 @@ export default {
         current = this.$route.matched[0].instances.default;
       }
       console.log(current)
-      if (this.versionType.indexOf('重庆')<0&&current && current.ywdy && current.ywdy.hddy && current.ywdy.hddy.hdwzh == '首活动') {
+      if (this.dqCity.indexOf('重庆') < 0&&current && current.ywdy && current.ywdy.hddy && current.ywdy.hddy.hdwzh == '首活动') {
         if (current.btnType && current.btnType.btns && current.btnType.btns.length > 0 && current.btnType.backFn != '否' && JSON.stringify(current.btnType) != '{}') {
           if (current.confirmData && ((current.confirmData.isYDXgr === '是' && current.confirmData.yd_hasty != '是') || (current.confirmData.isJDXgr === '是' && current.confirmData.jd_hasty != '是'))) {
             await this.$confirm('您可能未保存的信息,是否保存?', [
