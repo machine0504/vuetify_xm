@@ -565,45 +565,11 @@
                     this.$message.error(`该买卖业务已发起了变更业务:${bgyw.mesg}`)
                     return false
                 }
-                //判断北海是否过户 经纪企业需要判断是否授权完毕
+                //判断北海是否过户
                 if(this.versionType.indexOf('北海')>=0){
                     let dengbu = await this.$http.get(`/validate/validate/is/complete?ywbh=${item.ywbh}`)
                     if(dengbu&&!dengbu.isPass){
                         this.$message.error(dengbu.mesg)
-                        return false
-                    }
-                    if(this.grInfo.dwinfo.dwlb=='经纪企业'){
-                        let shouquan = await this.$http.post('/v2/business/queryZxywMmsfsqData',{ywbh:'',mmywbh:item.ywbh})
-                        if(JSON.stringify(shouquan)=='{}'){
-                            await this.$http.post('/v2/business/saveZxywMmsfsqData',{ywxh:'15796',mmywbh:item.ywbh})
-                            this.$confirm(`需要买卖双方授权同意,是否分享二维码？`,[
-                                {text:'取消',onPress:async ()=>{}},
-                                {text:'确定',onPress:async ()=>{
-                                    let shareConfig1={
-                                        config1: '业务类型:',
-                                        config2: '买卖注销业务授权',
-                                        config11: '业务编号:',
-                                        config22: item.ywbh,
-                                        config3: `请买卖双方使用APP应用扫描此二维码`,
-                                    }
-                                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&zhuxiao=zhuxiao`)
-                                }},
-                            ])
-                        }else{
-                            this.$confirm(`需要买卖双方授权同意,是否分享二维码？`,[
-                                {text:'取消',onPress:async ()=>{}},
-                                {text:'确定',onPress:async ()=>{
-                                    let shareConfig1={
-                                        config1: '业务类型:',
-                                        config2: '买卖注销业务授权',
-                                        config11: '业务编号:',
-                                        config22: item.ywbh,
-                                        config3: `请买卖双方使用APP应用扫描此二维码`,
-                                    }
-                                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&zhuxiao=zhuxiao`)
-                                }},
-                            ])
-                        }
                         return false
                     }
                 }
@@ -627,6 +593,68 @@
                     data.ywxh ='16316'
                     let maimai =  await this.$api.queryDetailData({ywbh:item.ywbh})
 
+                    //判断北海经纪企业是否完成
+                    //判断北海是否过户 经纪企业需要判断是否授权完毕
+                    if(this.versionType.indexOf('北海')>=0&&this.grInfo.dwinfo.dwlb=='经纪企业'){
+                        let shouquan = await this.$http.post('/v2/business/queryZxywMmsfsqData',{ywbh:'',mmywbh:item.ywbh})
+                        if(JSON.stringify(shouquan)=='{}'){
+                            await this.$http.post('/v2/business/saveZxywMmsfsqData',{ywxh:'15796',mmywbh:item.ywbh})
+                            this.$confirm(`需要买卖双方授权同意,是否分享二维码？`,[
+                                {text:'取消',onPress:async ()=>{}},
+                                {text:'确定',onPress:async ()=>{
+                                    let shareConfig1={
+                                        config1: '业务类型:',
+                                        config2: '买卖注销业务授权',
+                                        config11: '业务编号:',
+                                        config22: item.ywbh,
+                                        config3: `请买卖双方使用APP应用扫描此二维码`,
+                                    }
+                                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&zhuxiao=zhuxiao`)
+                                }},
+                            ])
+                            return false
+                        }else{
+                            let grArr = []
+                            let shouquangr = JSON.parse(shouquan.sqinfo.ycsjz) 
+                            let shouquanzjhm = []
+                            let sfsqwc = true
+                            shouquangr.forEach(item=>{
+                                if(shouquanzjhm.indexOf(item.zjhm)<0){shouquanzjhm.push(item.zjhm)}
+                            })
+                            maimai.jd_gr.forEach(item=>{
+                                if(item.qllb=='所有权'){
+                                    grArr.push(item.zjhm)
+                                }
+                            })
+                            maimai.yd_gr.forEach(item=>{
+                                if(item.qllb=='所有权'){
+                                    grArr.push(item.zjhm)
+                                }
+                            })
+                            grArr.forEach(item=>{
+                                if(shouquanzjhm.indexOf(item)<0){
+                                    sfsqwc = false
+                                }
+                            })
+                            if(!sfsqwc){
+                                this.$confirm(`需要买卖双方授权同意,是否分享二维码？`,[
+                                    {text:'取消',onPress:async ()=>{}},
+                                    {text:'确定',onPress:async ()=>{
+                                        let shareConfig1={
+                                            config1: '业务类型:',
+                                            config2: '买卖注销业务授权',
+                                            config11: '业务编号:',
+                                            config22: item.ywbh,
+                                            config3: `请买卖双方使用APP应用扫描此二维码`,
+                                        }
+                                        this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&zhuxiao=zhuxiao`)
+                                    }},
+                                ])
+                                return false
+                            }
+                            
+                        }
+                    }
                     //需要由同一个人或者单位管理员来发起
                     if(this.isChongQing&&!peopleInfo(maimai,this.grInfo)){
                         this.$message.error('需要由买卖业务经纪人来发起，或该单位的管理员发起!')
