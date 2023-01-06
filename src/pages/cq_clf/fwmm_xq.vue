@@ -975,7 +975,7 @@ export default {
                         if(this.grInfo.dwinfo.dwlb=='有房家庭'){
                             this.btnType.btns.push({str: `前往电子签名`,color: '#1976d2',fn:()=>{
                                 this.$confirm('甲乙双方同意乙方按揭贷款银行,甲方借款银行可使用上述房屋买卖合同信息',[
-                                    {text:'取消',onPress:async ()=>{}},
+                                    {text:'返回',onPress:async ()=>{}},
                                     {text:'我已知悉',onPress:async ()=>{
                                         this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
                                     }}
