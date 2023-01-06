@@ -346,7 +346,7 @@ export default {
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
-
+        
         this.$loading.show()
 
         await this.getYwdy()

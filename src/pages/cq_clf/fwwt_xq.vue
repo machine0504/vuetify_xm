@@ -485,18 +485,22 @@ export default {
                         this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#808080',fn:async()=>{}})
                     }
                     if(this.grInfo.dqdwlb=='经纪企业'){
-                        
-                        if(!this.$refs.submitform.validate()){
-                            this.$message.error('请将信息填写完整或正确')
-                            return false
-                        }
+                       
                         this.canEdit = true
                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){this.canEdit = false}
                         this.btnType.btns.push({
                             str:  this.needscan&&!this.sfdlr?'修改信息,并邀请卖方签名':"修改信息",
 							color: '#1976d2',
                             fn:async()=>{
-                               if(this.yjnr=='其他'){
+                                if(this.ycDataInfo.wt_ywcf=='是'){
+                                    this.$message.error('房屋为查封状态无法继续操作!')
+                                    return false
+                                }
+                                if(!this.$refs.submitform.validate()){
+                                    this.$message.error('请将信息填写完整或正确')
+                                    return false
+                                }
+                                if(this.yjnr=='其他'){
                                     if(this.bcyjnr==''||this.bcyjnr==null||this.bcyjnr==undefined){
 										this.$message.error('请将争议解决方式补充填写完成')
 										return false

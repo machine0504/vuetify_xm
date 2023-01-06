@@ -270,7 +270,12 @@ export default {
 							str: `分享二维码给卖方`,
 							color: '#1976d2',
 							fn: async () => {
+                                
                                 if(this.$refs.submitform.validate()){
+                                    if(this.sfcf == '是'){
+                                        this.$message.error('房屋为查封状态无法继续操作!')
+                                        return false
+                                    }
                                     if(this.yjnr == '其他'){
                                         this.saveObj.jd_ql.syq[0].sm = this.bcyjnr
                                     }else{
@@ -304,7 +309,7 @@ export default {
                                     await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
                                     let shareConfig={
                                         config1: `经办人${ this.grInfo.grqch}邀请您签字:`,
-                                        config2: '房源委托',
+                                        config2: '房源委托申请',
                                         config11: '业务编号:',
                                         config22: res,
                                         config3: `请权利人使用APP应用扫描此二维码`,

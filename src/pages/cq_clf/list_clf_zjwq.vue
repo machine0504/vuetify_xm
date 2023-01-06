@@ -72,12 +72,19 @@
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="zt==1" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
+						</v-col>
+                        <v-col v-if="zt==0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="委托售价" v-model="item.cjjg" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务名称" v-model="item.sjywmc" disabled></bit-input>
 						</v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
+                        
                       
                     </v-row>
                 </v-card-text>

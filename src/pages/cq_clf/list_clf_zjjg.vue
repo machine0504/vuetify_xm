@@ -98,9 +98,9 @@
                          <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="监管金额" v-model="item.jgzjzje" disabled></bit-input>
 						</v-col>
-                         <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
+                         <!-- <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="入金金额" v-model="item.zzhye" disabled></bit-input>
-						</v-col>
+						</v-col> -->
 
                         <v-col v-if='zt==1||zt==2' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
