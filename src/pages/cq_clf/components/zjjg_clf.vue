@@ -290,7 +290,7 @@
 										</bit-input>
 									</v-col>
 								</template>	
-								<v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<!-- <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select
 										:disabled="!canEdit()"
 										:required="required"
@@ -304,7 +304,7 @@
 										item-value="dicvalue"
 										:noDefault='true'
 									></bit-select>
-								</v-col>
+								</v-col> -->
 								<v-col v-if="datainfo.hd.zjjgcqddyjy==1&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input
 										:disabled="!canEdit()"

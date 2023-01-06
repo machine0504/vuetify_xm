@@ -3673,12 +3673,12 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													hdxh: ywxh,
 													ywbh: ywbh,
 													yijian: str
-												} ).then( res4 => {
+												} ).then(async  res4 => {
 													throttleMark = 0;
 													//连云港调用下载接口
-													if ( window.baseConfig.versionType.indexOf( '连云港' ) >=0&&(hddy.sjywmc=='存量房买卖抵(买卖)'||hddy.sjywmc=='存量房转移（买卖）')){
-														Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:ywbh,flowId:'defaultFlowId'})
-														Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: ywbh}, {bitload: false} )
+													if ( window.baseConfig.versionType.indexOf( '连云港' ) >=0&&(hddy.sjywmc=='现房买卖'||hddy.sjywmc=='现房买卖抵(买卖)'||hddy.sjywmc=='存量房买卖抵(买卖)'||hddy.sjywmc=='存量房转移（买卖）')){
+														await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:ywbh,flowId:'defaultFlowId'})
+														await Vue.prototype.$http.post( '/jgdzqz/tldzqzxz', {ywbh: ywbh}, {bitload: false} )
 													}
 													resolve( res4 );
 												} ).catch( err => {
