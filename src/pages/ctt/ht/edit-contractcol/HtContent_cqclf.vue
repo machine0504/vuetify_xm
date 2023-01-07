@@ -574,7 +574,7 @@
 										次日起至实际办理申请日止，甲方按日向乙方支付已付房价款万分之
 										<input type="number" :disabled="!wyzr1" v-model="htnr.jfzffkbl.ycsjz" />的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起
 										<input type="number" :disabled="!wyzr1" v-model="htnr.jftftzsrq.ycsjz" />日内退还乙方全部已付房价款，
-										乙方应当向甲方支付已付房价款<input type="number" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之
+										乙方应当向甲方支付已付房价款<input type="number" :disabled="!wyzr1" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之
 										<input type="number" :disabled="!wyzr1" v-model="htnr.jfzffkbl.ycsjz" />的违约金。</div>
 										<div>2、其它:<input :disabled="!wyzrqt2" class="smallInput" type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
 									</v-col>
