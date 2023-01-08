@@ -60,7 +60,13 @@
 				<bit-select label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
 			</v-col>
 			<v-col cols="12" class="py-2">
-				<bit-input label="户坐落" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+				<bit-input label="户坐落" v-model="zl" placeholder="支持模糊查询" clearable ></bit-input>
+			</v-col>
+			<v-col cols="12" class="py-2">
+				<bit-input label="户不动产单元号" v-model="hdjdydm"  clearable ></bit-input>
+			</v-col>
+			<v-col class="py-0 d-flex justify-space-around" cols="12">
+				<v-btn style="margin-left: 1%;" color="mr-4 green darken-3" dark @click="ziyuanFresh">查询</v-btn>
 			</v-col>
 			<div class="bit-title">
 				<bit-title title="户列表"></bit-title>
@@ -139,6 +145,7 @@
 	export default {
 		data: () => ({
 			zl: null,
+			hdjdydm:null,
 			zxh: null,
 			zxhold: null,
 			ywxh: null,
@@ -227,7 +234,8 @@
 				if(this.ywdy.substring(this.ywdy.length-2) == 'tx'){
 					let postData = {
 						zxh: this.zxh,
-						zl: this.zl
+						zl: this.zl,
+						hdjdydm:this.hdjdydm 
 					}
 					if(this.zxhItems.length>0 && this.zxhchange == false){
 						postData.zxh = this.zxhItems[0].zxh
