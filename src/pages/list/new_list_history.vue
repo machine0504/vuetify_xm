@@ -54,8 +54,8 @@
             <button  @click="goProcessFn(yw)"  class="btn" >进度</button>
             <button  @click="goDetailFn(yw)"  class="btn" >详情</button>
             <!-- <button    v-if="tab=='委托'"  class="btn2" >委托协议</button> -->
-            <button  @click="goYSFAPdfViewFn(yw)"  v-if="tab=='网签'"  class="btn2" >买卖合同</button>
-            <button  @click="goYSFAPdfViewFn(yw)"  v-if="tab=='监管'"  class="btn2" >监管协议</button>
+            <button  @click="goYSFAPdfViewFn(yw)"  v-if="tab=='网签'||(tab=='全部'&&(yw.sjywmc=='存量房买卖抵(买卖)'||yw.sjywmc=='存量房转移（买卖）'))"  class="btn2" >买卖合同</button>
+            <button  @click="goYSFAPdfViewFn(yw)"  v-if="tab=='监管'||(tab=='全部'&&yw.sjywmc=='存量房资金监管')"  class="btn2" >监管协议</button>
           </div>
         </div>
       </v-col>
@@ -397,7 +397,37 @@ export default {
               this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
           }
       });
-  },
+    },
+     //判断签字是否完成
+		async newQianZi(item){
+      this.$loading.show()
+      let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh}),
+                                  this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:item.ywbh})])
+      if(resArr[0].isExist&&resArr[1].type=='fail'){
+          if(resArr[0].signData.isFinish){ 
+              await Promise.all([
+                  this.$http.post('/jgdzqz/tldzqzxz',{ywbh:item.ywbh},{bitload:false}),
+                  this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:item.ywbh})
+              ])
+          }
+      }
+      let  QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:item.ywbh})
+      if(QianZiZhuangTai.status==1){
+        if(item.sjywmc=='存量房买卖抵(买卖)'||item.sjywmc=='存量房转移（买卖）'){
+          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
+        }else if(item.sjywmc=='房源委托注销'){
+          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
+        }else if(item.sjywmc.indexOf('存量房资金监管')>=0){
+          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请资金监管'}})
+        }else if(item.sjywmc.indexOf('存量房买卖更内容')>=0){
+          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请变更'}})
+        }else{
+          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+        }
+        
+      }
+     
+      },
   },
 }
 </script>

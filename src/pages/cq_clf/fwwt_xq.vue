@@ -493,7 +493,7 @@ export default {
 							color: '#1976d2',
                             fn:async()=>{
                                 if(this.ycDataInfo.wt_ywcf=='是'){
-                                    this.$message.error('房屋为查封状态无法继续操作!')
+                                    this.$message.error('房屋有查封，不允许交易!')
                                     return false
                                 }
                                 if(!this.$refs.submitform.validate()){
