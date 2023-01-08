@@ -56,6 +56,7 @@
             <!-- <button    v-if="tab=='委托'"  class="btn2" >委托协议</button> -->
             <button  @click="goYSFAPdfViewFn(yw)"  v-if="tab=='网签'||(tab=='全部'&&(yw.sjywmc=='存量房买卖抵(买卖)'||yw.sjywmc=='存量房转移（买卖）'))"  class="btn2" >买卖合同</button>
             <button  @click="goYSFAPdfViewFn(yw)"  v-if="tab=='监管'||(tab=='全部'&&yw.sjywmc=='存量房资金监管')"  class="btn2" >监管协议</button>
+            <button  @click="newQianZi(yw)"  v-if="yw.dzzzzt=='1'&&grInfo.dwinfo.dwlb=='有房家庭'&&yw.hdmc=='申请'"  class="btn2" >签名</button>
           </div>
         </div>
       </v-col>
@@ -424,7 +425,9 @@ export default {
         }else{
           this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
         }
-        
+      }else{
+        this.$message.error('暂无需要签署的文件数据!')
+        this.$loading.hide()
       }
      
       },

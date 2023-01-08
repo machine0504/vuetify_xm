@@ -6,12 +6,13 @@
             <v-btn v-if='showpdf' dark  @click='showpdf = !showpdf' depressed color="success">返回</v-btn>
         </div>
         <div class='page-content' v-show='!showpdf'>
+            <v-form ref="submitform" lazy-validation>
             <div class="bit-title">
                 <bit-title title="委托协议"></bit-title>
             </div>
             <v-card outlined>
                 <v-card-text class="pa-1 pb-3 pt-1">
-                    <v-form ref="submitform" lazy-validation>
+                   
                         <v-row class="pa-0 ma-0">
                             <!-- <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input
@@ -83,7 +84,7 @@
                             </v-col>
                             
                         </v-row>
-                    </v-form>
+                   
                 </v-card-text>
             </v-card>
 
@@ -207,7 +208,7 @@
                     </v-card-text>
                 </v-card>
             </div>
-
+        </v-form>
             <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1&&ywdy.hddy.sjywmc.indexOf('注销')<0">
                 
                 <div class="bit-title">
