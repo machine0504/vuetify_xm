@@ -415,15 +415,15 @@ export default {
       let  QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:item.ywbh})
       if(QianZiZhuangTai.status==1){
         if(item.sjywmc=='存量房买卖抵(买卖)'||item.sjywmc=='存量房转移（买卖）'){
-          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
+          this.$router.push({path:"/qianziiframe",query:{ywbh:item.ywbh,yjnr:'申请买卖'}})
         }else if(item.sjywmc=='房源委托注销'){
-          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
+          this.$router.push({path:"/qianziiframe",query:{ywbh:item.ywbh,yjnr:'房源委托注销'}})
         }else if(item.sjywmc.indexOf('存量房资金监管')>=0){
-          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请资金监管'}})
+          this.$router.push({path:"/qianziiframe",query:{ywbh:item.ywbh,yjnr:'申请资金监管'}})
         }else if(item.sjywmc.indexOf('存量房买卖更内容')>=0){
-          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请变更'}})
+          this.$router.push({path:"/qianziiframe",query:{ywbh:item.ywbh,yjnr:'申请变更'}})
         }else{
-          this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh}})
+          this.$router.push({path:"/qianziiframe",query:{ywbh:item.ywbh}})
         }
       }else{
         this.$message.error('暂无需要签署的文件数据!')
