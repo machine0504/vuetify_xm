@@ -56,12 +56,12 @@
 						</v-col>
                     </v-row>
                 </v-card-text>
-                <v-card-actions class="d-flex justify-space-around">
-                    <v-btn  @click='detail(item)'      color="primary" >详情</v-btn>
-                    <v-btn  @click="biangeng(item)"   :disabled="item.hdmc=='申请'"  color="primary" >房源委托变更</v-btn>
-                    <v-btn  @click="zhuxiaoshenqing(item)"   :disabled="item.hdmc=='申请'" color="primary" >房源委托解除</v-btn>
-                    <v-btn  @click="fabu(item)" :disabled="item.hdmc=='申请'||item.fyfb2=='是'"   color="primary" >房源发布</v-btn>
-                    <v-btn  @click="applyjjht(item)" :disabled="item.hdmc=='申请'"  color="primary" >经纪合同新建</v-btn>
+                <v-card-actions :class="{'justify-space-around':isPC}" class="d-flex  huanhang">
+                    <v-btn  @click='detail(item)'    style='margin-top:10px;margin-left:10px'  color="primary" >详情</v-btn>
+                    <v-btn  @click="biangeng(item)" style='margin-top:10px'  :disabled="item.hdmc=='申请'"  color="primary" >房源委托变更</v-btn>
+                    <v-btn  @click="zhuxiaoshenqing(item)"  style='margin-top:10px' :disabled="item.hdmc=='申请'" color="primary" >房源委托解除</v-btn>
+                    <v-btn  @click="fabu(item)" :disabled="item.hdmc=='申请'||item.fyfb2=='是'" style='margin-top:10px'  color="primary" >房源发布</v-btn>
+                    <v-btn  @click="applyjjht(item)" :disabled="item.hdmc=='申请'" style='margin-top:10px;'  color="primary" >经纪合同新建</v-btn>
                     
 				</v-card-actions>
             </v-card>
@@ -87,6 +87,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
 			ywbh: "",
 			zt: 0,
 			listData: [],
+            isPC :this.$bit.deviceType=='PC',
 	       
 			headers:[
                 { text: '业务编号 ', align: 'center', value: 'ywbh' },
@@ -575,5 +576,8 @@ import { peopleInfo,addzjr } from './commonFn.js';
       text-align: right;
     }
   }
+}
+.huanhang{
+    flex-wrap: wrap;
 }
 </style>

@@ -390,9 +390,12 @@ export default {
 	top: 60px;
 	left: 0;
     padding: 10px;
+    height: 100%;
+    padding-bottom: 70px;
 }
 .page-content{
     height: calc(100% - 60px);
+    overflow-y: scroll;
 }
 </style>>
 
