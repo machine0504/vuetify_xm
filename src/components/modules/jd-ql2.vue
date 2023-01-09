@@ -4,8 +4,9 @@
 		<v-form ref="form_jd_ql2" lazy-validation>
 			<div class="bit-title" v-if="!notitle||(isStaff=='是'||isAgent=='是'||zjrModel)">
 				<bit-title :title="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1?'抵押权':title">
-					<!-- <template v-if="versionType.indexOf('延安')!=-1&&ywdy.hddy.hdczqllb=='抵押权'"></template> -->
-					<template slot="btn" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)&&ywdy.hddy.hdczqllb!='限制权'">
+					<template slot="btn" v-if="ywdy.hddy.hdczqllb=='抵押权'&&versionType.indexOf( '铜陵' ) != -1">
+					</template>
+					<template slot="btn" v-else-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)&&ywdy.hddy.hdczqllb!='限制权'">
 						<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addQlFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template>
 				</bit-title>
@@ -209,67 +210,69 @@
 					<!-- <div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index"> -->
 					<div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.dyq,['grqch','zjhm','dklb','zl'])" :key="'index_jd_ql_dyq' + index">
 						<v-card outlined>
-							<div class="del-btn-div"  v-if="canEdit()&&(isStaff=='是'||isAgent=='是')">
+							<div class="del-btn-div"  v-if="canEdit()&&(isStaff=='是'||isAgent=='是')&&versionType.indexOf( '铜陵' ) == -1">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							</div>
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
-									<template v-if="isStaff=='是'">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
-											<bit-select
+									<template v-if="versionType.indexOf( '铜陵' ) == -1">
+										<template v-if="isStaff=='是'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+												<bit-select
+													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+													:required="canEdit(ql)"
+													noDefault
+													auto-grow
+													label="贷款类别"
+													v-model="ql.dklb"
+													:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+													:rules="canEdit(ql)?formRules.NOEmpty:[]"
+												></bit-select>
+											</v-col>
+										</template>
+										<template v-else>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
+												<bit-select
+													disabled
+													auto-grow
+													noDefault
+													label="贷款类别"
+													v-model="ql.dklb"
+													:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+												></bit-select>
+											</v-col>
+										</template>
+										<!-- 纯抵押 8.20 mdx -->
+										<template v-if="ywdy.hddy.sjywmc=='存量房抵押'||ywdy.hddy.sjywmc=='存量房最高额抵押'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+													:required="canEdit(ql)"
+													auto-grow
+													noDefault
+													label="贷款类别"
+													v-model="ql.dklb"
+													:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' },{text:'组合贷款',value:'组合贷款'},{text:'其它',value:'其它'}]"
+													:rules="canEdit(ql)?formRules.NOEmpty:[]"
+												></bit-select>
+											</v-col>
+										</template>
+										<!-- 权利必须关联到人 不显示2020-11-29 -->
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" :style="{'display':isStaff=='是'?'initial':'none'}">
+											<bit-select 
 												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-												:required="canEdit(ql)"
-												noDefault
-												auto-grow
-												label="贷款类别"
-												v-model="ql.dklb"
-												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
+												:required="canEdit(ql)" 
+												auto-grow 
+												label="全称" 
+												v-model="ql.zjhm" 
+												@change="qlrChange($event, 'dyq', ql)"
+												:items="dyqrOpts" 
+												itemValue="zjhm" 
+												itemText="grqch" 
 												:rules="canEdit(ql)?formRules.NOEmpty:[]"
 											></bit-select>
 										</v-col>
 									</template>
-									<template v-else>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1">
-											<bit-select
-												disabled
-												auto-grow
-												noDefault
-												label="贷款类别"
-												v-model="ql.dklb"
-												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' }]"
-											></bit-select>
-										</v-col>
-									</template>
-									<!-- 纯抵押 8.20 mdx -->
-									<template v-if="ywdy.hddy.sjywmc=='存量房抵押'||ywdy.hddy.sjywmc=='存量房最高额抵押'">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select
-												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-												:required="canEdit(ql)"
-												auto-grow
-												noDefault
-												label="贷款类别"
-												v-model="ql.dklb"
-												:items="[{ text: '商业贷款', value: '商业贷款' }, { text: '公积金贷款', value: '公积金贷款' },{text:'组合贷款',value:'组合贷款'},{text:'其它',value:'其它'}]"
-												:rules="canEdit(ql)?formRules.NOEmpty:[]"
-											></bit-select>
-										</v-col>
-									</template>
-									<!-- 权利必须关联到人 不显示2020-11-29 -->
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" :style="{'display':isStaff=='是'?'initial':'none'}">
-										<bit-select 
-											:disabled="!canEdit(ql)&&+ql.sfyx!=1"
-											:required="canEdit(ql)" 
-											auto-grow 
-											label="全称" 
-											v-model="ql.zjhm" 
-											@change="qlrChange($event, 'dyq', ql)"
-											:items="dyqrOpts" 
-											itemValue="zjhm" 
-											itemText="grqch" 
-											:rules="canEdit(ql)?formRules.NOEmpty:[]"
-										></bit-select>
-									</v-col>
 									<template v-if="versionType.indexOf('延安')!=-1">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date 
@@ -438,7 +441,7 @@
 											v-model="ql.wqqk" 
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1&&versionType.indexOf( '铜陵' ) == -1">
 										<bit-input
 											disabled 
 											auto-grow 
