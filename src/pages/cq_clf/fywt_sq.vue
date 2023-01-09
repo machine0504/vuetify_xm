@@ -1,12 +1,13 @@
 <template>
     <div class="page" v-if='!isLoad'>
         <div class='page-content'>
+            <v-form ref="submitform" lazy-validation>
             <div class="bit-title">
                 <bit-title title="委托协议"></bit-title>
             </div>
             <v-card outlined>
 			<v-card-text class="pa-1 pb-3 pt-1">
-            <v-form ref="submitform" lazy-validation>
+          
             <v-row class="pa-0 ma-0">
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input
@@ -64,7 +65,6 @@
                     ></bit-input>
                 </v-col>
             </v-row>
-            </v-form>
             </v-card-text>
             </v-card>
             <v-card outlined >
@@ -124,6 +124,7 @@
                     </v-row>
                 </v-card-text>
             </v-card>
+            </v-form>
         </div>
         <btn ref="btn" :btnType="btnType"></btn>
     </div>
@@ -273,7 +274,7 @@ export default {
                                 
                                 if(this.$refs.submitform.validate()){
                                     if(this.sfcf == '是'){
-                                        this.$message.error('房屋为查封状态无法继续操作!')
+                                        this.$message.error('房屋有查封，不允许交易!')
                                         return false
                                     }
                                     if(this.yjnr == '其他'){
@@ -389,9 +390,12 @@ export default {
 	top: 60px;
 	left: 0;
     padding: 10px;
+    height: 100%;
+    padding-bottom: 70px;
 }
 .page-content{
     height: calc(100% - 60px);
+    overflow-y: scroll;
 }
 </style>>
 
