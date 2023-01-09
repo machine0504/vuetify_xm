@@ -740,53 +740,50 @@ export default {
           type == 'bmp' ||
           type == 'pdf'
         ) {
-          if (type != 'pdf') {
-            let reader = new FileReader()
-            reader.readAsDataURL(v)
-            const that = this
-            reader.onload = function () {
-              that.valueUrl = this.result
-              that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
-                if (v.size > 1024 * 1024 * 100) {
-                  if (that.versionType.indexOf('重庆') != -1) {
-                    that.segmentedUpload(v)
-                  } else {
-                    that.uploadImg(dataurl)
-                  }
-                } else {
-                  that.uploadImg(dataurl)
-                }
-              })
-              // let img = new Image();
-              // img.src = that.valueUrl;
-              // img.onload = function () {
-              //   // that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
-              //   //   that.uploadImg(dataurl);
-              //   // });
-              //   console.log(148,that.valueUrl)
-              //   that.uploadImg(that.valueUrl.split(',')[1]);
-              // };
-            }
+          if (v.size > 1024 * 1024 * 100 && this.versionType.indexOf('重庆') != -1) {
+            //大文件分片上传
+            this.segmentedUpload(v)
           } else {
-            let reader = new FileReader()
-            reader.readAsDataURL(v)
-            const that = this
-            reader.onload = async function () {
-              that.valueUrl = this.result
-              await that.$http
-                .post('/file/upload', {
-                  zjxh: that.wjxh,
-                  ywbh: that.ywbh,
-                  zjmc: that.wjmc,
-                  imgdata: that.valueUrl.split(',')[1],
-                  suffix: 'pdf',
-                  sjly: '现场拍摄',
+            if (type != 'pdf') {
+              let reader = new FileReader()
+              reader.readAsDataURL(v)
+              const that = this
+              reader.onload = function () {
+                that.valueUrl = this.result
+                that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
+                  that.uploadImg(dataurl)
                 })
-                .then((res) => {
-                  that.uoloadList.push(res)
-                  that.$refs.inputer.value = ''
-                  that.$previewRefresh()
-                })
+                // let img = new Image();
+                // img.src = that.valueUrl;
+                // img.onload = function () {
+                //   // that.$bit.dealImage(that.valueUrl, 1400, (dataurl) => {
+                //   //   that.uploadImg(dataurl);
+                //   // });
+                //   console.log(148,that.valueUrl)
+                //   that.uploadImg(that.valueUrl.split(',')[1]);
+                // };
+              }
+            } else {
+              let reader = new FileReader()
+              reader.readAsDataURL(v)
+              const that = this
+              reader.onload = async function () {
+                that.valueUrl = this.result
+                await that.$http
+                  .post('/file/upload', {
+                    zjxh: that.wjxh,
+                    ywbh: that.ywbh,
+                    zjmc: that.wjmc,
+                    imgdata: that.valueUrl.split(',')[1],
+                    suffix: 'pdf',
+                    sjly: '现场拍摄',
+                  })
+                  .then((res) => {
+                    that.uoloadList.push(res)
+                    that.$refs.inputer.value = ''
+                    that.$previewRefresh()
+                  })
+              }
             }
           }
         } else {
@@ -954,6 +951,7 @@ export default {
           ywbh: _this.ywbh,
           zjmc: _this.wjmc,
           imgdata: "",
+          suffix: v.type.split('/')[1] == 'pdf' ? 'pdf' : '',
           sjly: '现场拍摄',
         },
         "fileMd5": hash,
@@ -977,6 +975,10 @@ export default {
           await axios.get(window.baseConfig.baseUrl + '/sharding/merge/fragment ', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } }).then(res => {
             if (res.data.data) {
               _this.uoloadList.push(res.data.data)
+              if (_this.$refs.inputer) {
+                _this.$refs.inputer.value = ''
+              }
+              _this.$previewRefresh()
             }
           })
         })
