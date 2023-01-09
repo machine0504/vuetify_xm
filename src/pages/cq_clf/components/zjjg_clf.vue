@@ -750,6 +750,7 @@ export default {
 				khyh:this.datainfo.zjjg.ydzhxx.khyh,
 				yhkh:this.datainfo.zjjg.ydzhxx.yhzh,
 				zjlx:"",
+				yhlhh :this.data.hd.clfzjjgYhkhYdLianHangHao
 			}
 			this.yd_gr_data.forEach(item=>{
 				if(item.grqch==this.datainfo.zjjg.ydzhxx.grqch){
@@ -797,6 +798,7 @@ export default {
 				khyh:this.datainfo.zjjg.jdzhxx.khyh,
 				yhkh:this.datainfo.zjjg.jdzhxx.yhzh,
 				zjlx:"",
+				yhlhh :this.data.hd.clfzjjgYhkhJdLianHangHao
 			}
 			this.jd_gr_data.forEach(item=>{
 				if(item.grqch==this.datainfo.zjjg.jdzhxx.grqch){
