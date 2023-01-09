@@ -43,7 +43,13 @@
 				<bit-title title="幢筛选"></bit-title>
 			</div>
 			<v-col cols="12" class="py-2">
-				<bit-input label="幢坐落" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+				<bit-input label="幢坐落" v-model="zl" placeholder="支持模糊查询" clearable ></bit-input>
+			</v-col>
+			<v-col cols="12" class="py-2">
+				<bit-input label="幢不动产单元号" v-model="zhdjdydm"  clearable ></bit-input>
+			</v-col>
+			<v-col class="py-0 d-flex justify-space-around" cols="12">
+				<v-btn style="margin-left: 1%;" color="mr-4 green darken-3" dark @click="ziyuanFresh">查询</v-btn>
 			</v-col>
 			<div class="bit-title">
 				<bit-title title="幢列表"></bit-title>
@@ -123,7 +129,8 @@
 			dialog:{
 				flag:false
 			},
-			zl:''
+			zl:'',
+			zhdjdydm:null,
 		}),
 		created() {
 			this.$getTop()
@@ -190,6 +197,7 @@
 					zl: this.zl,
 					xmmc: this.xmmc,
 					zxh: this.zxh,
+					zhdjdydm : this.zhdjdydm
 				}
 				zy_querybycjrdwmc_all('zh1', postData).then(resp => {
 					this.ziyuanItems = resp.rows

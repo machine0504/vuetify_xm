@@ -6,12 +6,13 @@
             <v-btn v-if='showpdf' dark  @click='showpdf = !showpdf' depressed color="success">返回</v-btn>
         </div>
         <div class='page-content' v-show='!showpdf'>
+            <v-form ref="submitform" lazy-validation>
             <div class="bit-title">
                 <bit-title title="委托协议"></bit-title>
             </div>
             <v-card outlined>
                 <v-card-text class="pa-1 pb-3 pt-1">
-                    <v-form ref="submitform" lazy-validation>
+                   
                         <v-row class="pa-0 ma-0">
                             <!-- <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input
@@ -83,7 +84,7 @@
                             </v-col>
                             
                         </v-row>
-                    </v-form>
+                   
                 </v-card-text>
             </v-card>
 
@@ -207,7 +208,7 @@
                     </v-card-text>
                 </v-card>
             </div>
-
+        </v-form>
             <div v-if="saveObj.hd.hdwzh=='尾活动'&&saveObj.hd.zt==1&&ywdy.hddy.sjywmc.indexOf('注销')<0">
                 
                 <div class="bit-title">
@@ -485,18 +486,22 @@ export default {
                         this.btnType.btns.push({str: `请等待经纪企业修改信息`,color: '#808080',fn:async()=>{}})
                     }
                     if(this.grInfo.dqdwlb=='经纪企业'){
-                        
-                        if(!this.$refs.submitform.validate()){
-                            this.$message.error('请将信息填写完整或正确')
-                            return false
-                        }
+                       
                         this.canEdit = true
                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){this.canEdit = false}
                         this.btnType.btns.push({
                             str:  this.needscan&&!this.sfdlr?'修改信息,并邀请卖方签名':"修改信息",
 							color: '#1976d2',
                             fn:async()=>{
-                               if(this.yjnr=='其他'){
+                                if(this.ycDataInfo.wt_ywcf=='是'){
+                                    this.$message.error('房屋有查封，不允许交易!')
+                                    return false
+                                }
+                                if(!this.$refs.submitform.validate()){
+                                    this.$message.error('请将信息填写完整或正确')
+                                    return false
+                                }
+                                if(this.yjnr=='其他'){
                                     if(this.bcyjnr==''||this.bcyjnr==null||this.bcyjnr==undefined){
 										this.$message.error('请将争议解决方式补充填写完成')
 										return false

@@ -4419,21 +4419,26 @@ const mergeImgs = ( list, cwith = 500, cheight = 500 ) => {
 const objArrayUniqueFn = ( objArr, keyArr ) => {
 	let returnArr = objArr ? objArr : [ ];
 	if ( keyArr.length > 0 ) {
-		let arrids = [ ];
-		returnArr.forEach( ( item, i ) => {
-			let keyStr1 = '';
-			keyArr.forEach( key => {
-				keyStr1 += item[ key ];
+		//铜陵 抵押 只返回第一条 20230107
+		if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+			returnArr = objArr ? [objArr[0]] : [ ];
+		}else{
+			let arrids = [ ];
+			returnArr.forEach( ( item, i ) => {
+				let keyStr1 = '';
+				keyArr.forEach( key => {
+					keyStr1 += item[ key ];
+				} )
+				arrids.push( keyStr1 )
 			} )
-			arrids.push( keyStr1 )
-		} )
-		returnArr = returnArr.filter( ( val, index ) => {
-			let keyStr2 = '';
-			keyArr.forEach( key => {
-				keyStr2 += val[ key ];
+			returnArr = returnArr.filter( ( val, index ) => {
+				let keyStr2 = '';
+				keyArr.forEach( key => {
+					keyStr2 += val[ key ];
+				} )
+				return arrids.indexOf( keyStr2 ) === index;
 			} )
-			return arrids.indexOf( keyStr2 ) === index;
-		} )
+		}	
 	}
 	return returnArr;
 }

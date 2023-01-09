@@ -591,11 +591,13 @@ export default {
 				khyh:this.data.zjjg.jgxx.dwqch,
 				yhkh:this.data.zjjg.ydzhxx.yhzh,
 				zjlx:"",
+				yhlhh :this.data.hd.clfzjjgYhkhYdLianHangHao
 			}
 			this.yd_gr_data.forEach(item=>{
 				if(item.grqch==this.data.zjjg.ydzhxx.grqch){
                     obj.ckrsfzhm=item.zjhm
 					obj.zjlx = item.zjlb
+					
 				}
 			})
 			try{
@@ -642,6 +644,7 @@ export default {
 				khyh:this.data.zjjg.jgxx.dwqch,
 				yhkh:this.data.zjjg.jdzhxx.yhzh,
 				zjlx:"",
+				yhlhh :this.data.hd.clfzjjgYhkhJdLianHangHao
 			}
 			this.jd_gr_data.forEach(item=>{
 				if(item.grqch==this.data.zjjg.jdzhxx.grqch){

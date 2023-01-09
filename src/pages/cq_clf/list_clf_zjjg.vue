@@ -98,9 +98,9 @@
                          <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="监管金额" v-model="item.jgzjzje" disabled></bit-input>
 						</v-col>
-                         <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
+                         <!-- <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="入金金额" v-model="item.zzhye" disabled></bit-input>
-						</v-col>
+						</v-col> -->
 
                         <v-col v-if='zt==1||zt==2' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
@@ -120,10 +120,10 @@
                 <v-card-actions :class="{'justify-space-around':isPC}" class="d-flex huanhang ">
                     <v-btn @click='xiangqing(item)' v-if='zt==0'  style='margin-top:10px;margin-left:10px'  color="primary" >详情</v-btn>
                     <v-btn   style='margin-top:10px' v-if='zt==0'   @click="goYSFAPdfViewFn(item)"   color="primary" >协议预览</v-btn>
-                    <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'  @click='jiesuanshenqing(item)' :disabled="item.hdmc!='发起结算'"   color="primary" >我要结算</v-btn>
+                    <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'  @click='jiesuanshenqing(item)' :disabled="item.hdmc!='签字完成'"   color="primary" >我要结算</v-btn>
                     <v-btn v-if="zt==0"    :disabled="item.hdmc!='发起结算'"  style='margin-top:10px'  @click="biangeng(item)"      color="primary" >监管变更</v-btn>
-                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"   style='margin-top:10px'   @click="liushui(item)"    color="primary" >银行流水</v-btn>
-                    <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  :disabled="item.hdmc!='发起结算'" style='margin-top:10px'   @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
+                    <!-- <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"   style='margin-top:10px'   @click="liushui(item)"    color="primary" >银行流水</v-btn>
+                    <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  :disabled="item.hdmc!='发起结算'" style='margin-top:10px'   @click="tuikuan(item)"     color="primary" >我要退款</v-btn> -->
                     
                     <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'  style='margin-top:10px'    color="primary" >详情</v-btn>
                     <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'  style='margin-top:10px'      color="primary" >合同预览</v-btn>
@@ -625,10 +625,10 @@
             },
             //发起结算
             async jiesuanshenqing(item){
-                if(item.jgzjzje != item.zzhye){
-                    this.$message.error('入账金额需等于监管金额')
-                    return false
-                }
+                // if(item.jgzjzje != item.zzhye){
+                //     this.$message.error('入账金额需等于监管金额')
+                //     return false
+                // }
                 this.jiaoyaoywbh = {}
                 if(this.isChongQing){
                     this.jiesuan = true

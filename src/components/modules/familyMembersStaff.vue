@@ -256,7 +256,7 @@ export default {
 				this.data.jtcy.forEach(val=>{
 					if(val.grlb=='未成年子女'||this.$bit.analyzeIDCard(val.zjhm).age<18){
 						this.childrenData.push(val)
-					}else if(val.grlb=='配偶'||val.grlb=='用户'){
+					}else if(val.grlb=='配偶'||val.grlb=='用户'||(this.$bit.analyzeIDCard(val.zjhm).sex=='女'&&this.$bit.analyzeIDCard(val.zjhm).age>=20)||(this.$bit.analyzeIDCard(val.zjhm).sex=='男'&&this.$bit.analyzeIDCard(val.zjhm).age>=22)){
 						this.spouseData.push(val)
 					}
 				})

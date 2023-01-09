@@ -346,7 +346,7 @@ export default {
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
-
+        
         this.$loading.show()
 
         await this.getYwdy()
@@ -1020,8 +1020,8 @@ export default {
                     }
                 }
             } 
-            if(this.ywdy.hddy.hdmc == "发起结算"&&!this.beihai){
-                if(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye==''){
+            if(this.ywdy.hddy.hdmc == "签字完成"&&!this.beihai){
+                if(false&&(this.data.zjjg.zzhye==0||this.data.zjjg.zzhye==null||this.data.zjjg.zzhye==undefined||this.data.zjjg.zzhye=='')){
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
                         backFn:'否',
@@ -1041,7 +1041,7 @@ export default {
                             },
                         ]
                     }
-                }else if(this.data.zjjg.zzhye!=this.data.zjjg.jgxx.cjjg){
+                }else if(false&&this.data.zjjg.zzhye!=this.data.zjjg.jgxx.cjjg){
                     if(this.data.zjjg.zzhye>this.data.zjjg.jgxx.cjjg&&this.grInfo.dwinfo.dwlb=='有房家庭'){
                         this.btnType = {
                         tip: `请确认以上信息,如实无误!`,

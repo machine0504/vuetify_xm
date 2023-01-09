@@ -62,13 +62,13 @@
 									
 									<!--20220805新增抵押权注销登记 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dydjzxyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订后几日内" v-model="htnr.dydjydsz1.ycsjz" hint="抵押登记注销约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.dydjydsz1.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dydjzxyd.ycsjz=='乙方按揭贷款审批通过之日起几日内'">
 									   <bit-input required auto-grow label="乙方按揭贷款审批通过时限" v-model="htnr.dydjydsz2.ycsjz" hint="乙方按揭贷款审批通过之日起几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dydjzxyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.dydjydsz3.ycsjz" hint="抵押登记注销约定维护" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="抵押登记注销时限"  v-model="htnr.dydjydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dydjzxyd.ycsjz=='其他'">
 									   <bit-input required auto-grow label="其他" v-model="htnr.dydjydsz4.ycsjz" hint="抵押登记注销约定维护" clearable></bit-input>
@@ -108,7 +108,7 @@
 									   <bit-input required auto-grow label="权属转移登记办理时限" v-model="htnr.hjqyydsz2.ycsjz" hint="房屋办理权属转移登记后几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqyyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.hjqyydsz3.ycsjz" hint="户籍迁移约定维护" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="户籍迁移时限"  v-model="htnr.hjqyydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqyyd.ycsjz=='其他'">
 									   <bit-input required auto-grow label="其他" v-model="htnr.hjqyydsz4.ycsjz" hint="户籍迁移约定维护" clearable></bit-input>
@@ -164,10 +164,10 @@
 									   <bit-select required label="余款付款约定" v-model="htnr.ycxfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="ycxfkChange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.ycxfktjsz1.ycsjz" hint="一次性付款约定条件维护" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="付款时限"  v-model="htnr.ycxfktjsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订后几日内" v-model="htnr.ycxfktjsz2.ycsjz" hint="一次性付款约定条件维护" clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.ycxfktjsz2.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='其他'">
 									   <bit-input required auto-grow label="其他" v-model="htnr.ycxfktjsz3.ycsjz" hint="一次性付款约定条件维护" clearable></bit-input>
@@ -282,10 +282,10 @@
 									</v-col>
 									<!-- 20220816新增 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.sfkfkydsz1.ycsjz"  clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="首付款约定时限" hint="某年某月某日前" v-model="htnr.sfkfkydsz1.ycsjz"  clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订后几日内" v-model="htnr.sfkfkydsz2.ycsjz"  clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.sfkfkydsz2.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='其他'">
 									   <bit-input required auto-grow label="其他" v-model="htnr.sfkfkydsz3.ycsjz"  clearable></bit-input>
@@ -330,10 +330,10 @@
 									   <bit-select required label="贷款付款约定" v-model="htnr.ykfkyd.ycsjz" :items="ykfktj" :rules="formRules.NOEmpty" @change="ykfkChange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ykfkyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.ykfkydsz1.ycsjz" hint="余款付款约定维护" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款付款约定时限"  v-model="htnr.ykfkydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ykfkyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订后几日内" v-model="htnr.ykfkydsz2.ycsjz" hint="余款付款约定维护" clearable :rules="formRules.NOEmpty"></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.ykfkydsz2.ycsjz" hint="本合同签订后几日内" clearable :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ykfkyd.ycsjz=='其他'">
 									   <bit-input required auto-grow label="其他" v-model="htnr.ykfkydsz3.ycsjz" hint="余款付款约定维护" clearable :rules="formRules.NOEmpty"></bit-input>
@@ -360,7 +360,7 @@
 										   <bit-select required :disabled="!dkwp1_Edit" label="贷款未批约定" v-model="htnr.dkwpyd.ycsjz" :items="dkwptj" :rules="htnr.wsdkclfs.ycsjz == '(1)' ? formRules.NOEmpty  : formRules.ok" @change="dkwpChange"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12"  v-if="htnr.dkwpyd.ycsjz=='某年某月某日前'">
-										   <bit-date  required :disabled="!dkwp1_Edit" :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.dkwpydsz1.ycsjz" hint="贷款未批条件约定维护" clearable ></bit-date>
+										   <bit-date  required :disabled="!dkwp1_Edit" :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款未批约定时限"  v-model="htnr.dkwpydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12"  v-if="htnr.dkwpyd.ycsjz=='其他'">
 										   <bit-input required :disabled="!dkwp1_Edit" auto-grow label="其他" v-model="htnr.dkwpydsz2.ycsjz" hint="贷款未批条件约定维护" clearable></bit-input>
@@ -415,19 +415,19 @@
 									   <bit-select required label="转移登记办理约定" v-model="htnr.zydjblyd.ycsjz" :items="qszydjtj" :rules="formRules.NOEmpty" @change="zydjtjchange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='乙方贷款审批通过后几日内'">
-									   <bit-input required auto-grow label="乙方贷款审批通过后几日内" v-model="htnr.zydjblydsz1.ycsjz" hint="转移登记办理约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="乙方贷款审批通过时限" v-model="htnr.zydjblydsz1.ycsjz" hint="乙方贷款审批通过后几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='甲方抵押登记注销后几日内'">
-									   <bit-input required auto-grow label="甲方抵押登记注销后几日内" v-model="htnr.zydjblydsz2.ycsjz" hint="转移登记办理约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="甲方抵押登记注销时限" v-model="htnr.zydjblydsz2.ycsjz" hint="甲方抵押登记注销后几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='乙方贷款审批通过且甲方抵押登记注销后几日内'">
 									   <bit-input required auto-grow label="注销时限" v-model="htnr.zydjblydsz3.ycsjz" hint="乙方贷款审批通过且甲方抵押登记注销后几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订后几日内" v-model="htnr.zydjblydsz4.ycsjz" hint="转移登记办理约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.zydjblydsz4.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.zydjblydsz5.ycsjz" hint="转移登记办理约定维护" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="转移登记办理时限"  v-model="htnr.zydjblydsz5.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='其他'">
 									   <bit-input required auto-grow label="其他" v-model="htnr.zydjblydsz6.ycsjz" hint="转移登记办理约定维护" clearable></bit-input>
@@ -485,13 +485,13 @@
 									</v-col>
 								
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.fwjfyd.ycsjz=='甲方收齐房款后几天内'">
-									   <bit-input required auto-grow label="甲方收齐房款后几天内" v-model="htnr.fwjfydsz1.ycsjz" hint="房屋交付约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="甲方收齐房款时限" v-model="htnr.fwjfydsz1.ycsjz" hint="甲方收齐房款后几天内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.fwjfyd.ycsjz=='甲乙双方办理权属转移登记手续后几天内'">
 									   <bit-input required auto-grow label="权属转移登记办理时限" v-model="htnr.fwjfydsz2.ycsjz" hint="甲乙双方办理权属转移登记手续后几天内" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.fwjfyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="某年某月某日前"  v-model="htnr.fwjfydsz3.ycsjz" hint="房屋交付约定维护" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="房屋交付办理时限"  v-model="htnr.fwjfydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.fwjfyd.ycsjz=='其他'">
 									   <bit-input required auto-grow label="其他" v-model="htnr.fwjfydsz4.ycsjz" hint="房屋交付约定维护" clearable></bit-input>
@@ -574,7 +574,7 @@
 										次日起至实际办理申请日止，甲方按日向乙方支付已付房价款万分之
 										<input type="number" :disabled="!wyzr1" v-model="htnr.jfzffkbl.ycsjz" />的违约金。因乙方责任导致的，甲方有权解除本合同；甲方解除合同的，甲方应当自解除合同书面通知送达之日起
 										<input type="number" :disabled="!wyzr1" v-model="htnr.jftftzsrq.ycsjz" />日内退还乙方全部已付房价款，
-										乙方应当向甲方支付已付房价款<input type="number" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之
+										乙方应当向甲方支付已付房价款<input type="number" :disabled="!wyzr1" v-model="htnr.jfzffkwyj.ycsjz" />%的违约金；甲方不解除合同的，自本合同第七条约定的期限届满次日起至实际办理申请日止，乙方按日向甲方支付已付房价款万分之
 										<input type="number" :disabled="!wyzr1" v-model="htnr.jfzffkbl.ycsjz" />的违约金。</div>
 										<div>2、其它:<input :disabled="!wyzrqt2" class="smallInput" type="text" v-model="htnr.zydjwyqkqt.ycsjz"/></div>
 									</v-col>
@@ -701,9 +701,9 @@
 				/* hjqk:['有','无'], */
 				dydjzxyd:['本合同签订后几日内','乙方按揭贷款审批通过之日起几日内','某年某月某日前','其他'],
 				hjqyyd:['房屋交付前','房屋办理权属转移登记后几日内','某年某月某日前','其他'],
-				ykfktj:['某年某月某日前','本合同签订后几日内','甲乙双方办理权属转移登记手续前','甲乙双方办理权属转移登记且抵押登记完成后','其他'],
-				ycxfktj:['某年某月某日前','本合同签订后几日内','甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）','甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）','其他'],
-				dkwptj:['某年某月某日前','甲乙双方办理权属转移登记前','甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）','甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）','其他'],
+				ykfktj:['甲乙双方办理权属转移登记手续前','甲乙双方办理权属转移登记且抵押登记完成后','本合同签订后几日内','某年某月某日前','其他'],
+				ycxfktj:['本合同签订后几日内','甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）','甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）','某年某月某日前','其他'],
+				dkwptj:['甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）','甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）','甲乙双方办理权属转移登记前','某年某月某日前','其他'],
 				qszydjtj:['乙方贷款审批通过后几日内','甲方抵押登记注销后几日内','乙方贷款审批通过且甲方抵押登记注销后几日内','本合同签订后几日内','某年某月某日前','其他'],
 				fwjfydtj:['甲方收齐房款后几天内','甲乙双方办理权属转移登记手续后几天内','某年某月某日前','其他'],
 				hjqk:['该房屋未附着户籍','该房屋已附着户籍'],
