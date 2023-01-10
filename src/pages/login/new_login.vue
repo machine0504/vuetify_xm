@@ -38,6 +38,7 @@
                             color="#3B94FF"
                             background-color="#fff"
                             :rules="usernameRules"
+                            @click:prepend-inner="consoleFn"
                         ></v-text-field>
                         <v-text-field
                             v-model="password"
@@ -148,6 +149,7 @@ export default {
             codeText:'',
             //点击次数
             clickNum: 0,
+            consoleNum:0,
             //下载地址
             downUrl: '',
             cordova:false,
@@ -399,11 +401,18 @@ export default {
                 this.$router.replace('/websocket');
             }
         },
-				//安徽政务网登录
-				ahzwwlogin(){
-					let tlLoginUrl = 'http://yth.tlsbdc.cn/ii-ui/ahtl/tyrz?callback=' + encodeURIComponent(window.location.origin+'/ii/#/third-login-tls-pc-zww');
-					window.location.replace(tlLoginUrl);
-				}
+        consoleFn(){
+            this.consoleNum++;
+            if (this.consoleNum < 3) {
+                return;
+            }
+            var vConsole = new window.VConsole();
+        },
+        //安徽政务网登录
+        ahzwwlogin(){
+            let tlLoginUrl = 'http://yth.tlsbdc.cn/ii-ui/ahtl/tyrz?callback=' + encodeURIComponent(window.location.origin+'/ii/#/third-login-tls-pc-zww');
+            window.location.replace(tlLoginUrl);
+        }
     }
 }
 </script>
