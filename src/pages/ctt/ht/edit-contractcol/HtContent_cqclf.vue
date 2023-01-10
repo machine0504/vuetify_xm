@@ -164,7 +164,7 @@
 									   <bit-select required label="余款付款约定" v-model="htnr.ycxfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="ycxfkChange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="true" label="付款时限"  v-model="htnr.ycxfktjsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="付款时限"  v-model="htnr.ycxfktjsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='本合同签订后几日内'">
 									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.ycxfktjsz2.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
@@ -360,7 +360,7 @@
 										   <bit-select required :disabled="!dkwp1_Edit" label="贷款未批约定" v-model="htnr.dkwpyd.ycsjz" :items="dkwptj" :rules="htnr.wsdkclfs.ycsjz == '(1)' ? formRules.NOEmpty  : formRules.ok" @change="dkwpChange"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12"  v-if="htnr.dkwpyd.ycsjz=='某年某月某日前'">
-										   <bit-date  required :disabled="!dkwp1_Edit" :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款未批约定时限"  v-model="htnr.dkwpydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+										   <bit-date  required :disabled="!dkwp1_Edit" :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款未批时限"  v-model="htnr.dkwpydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12"  v-if="htnr.dkwpyd.ycsjz=='其他'">
 										   <bit-input required :disabled="!dkwp1_Edit" auto-grow label="其他" v-model="htnr.dkwpydsz2.ycsjz" hint="贷款未批条件约定维护" clearable></bit-input>
