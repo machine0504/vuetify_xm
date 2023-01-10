@@ -23,14 +23,14 @@
               <template v-for="(spouse,index) in spouseData">
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_spouse'+index">
                   <bit-title title="配偶">
+                    <span style="font-size:14px;color:rgba(0,0,0,0.6)">
+                      (从民政获取<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
+                        <v-icon size="28">mdi-download-outline</v-icon>
+                      </v-btn>)
+                    </span>
                     <template slot="btn">
                       <div class="tool-btn-div" v-if="canEdit">
                       </div>
-                    </template>
-                    <template slot="btn">
-                      <v-btn title="更新配偶信息" class="add-btn px-0" depressed text color="primary" @click="updateSpouse">
-                        <v-icon size="36">mdi-refresh</v-icon>
-                      </v-btn>
                     </template>
                   </bit-title>
                   <v-row class="pa-0 ma-0 mb-2">
@@ -182,10 +182,23 @@ export default {
     },
     //更新配偶信息
     async updateSpouse() {
-      this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
-        await this.getFamily();
-        this.$message.warning('已更新，如信息不准确，前往个人中心进行修改！')
-      })
+      this.$confirm(`若结果不准确，请前往个人中心-我的单位进行修改`, [
+        {
+          text: '取消',
+          onPress: () => {
+
+          }
+        },
+        {
+          text: '确定',
+          onPress: () => {
+            this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
+              await this.getFamily();
+            })
+          }
+        }
+      ])
+
     },
     //添加子女
     addChildrenFn() {
