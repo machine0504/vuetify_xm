@@ -1036,4 +1036,10 @@ export default [
 		name: 'blockchain_search',
 		component: () => import('@/pages/blockchain/search')
 	},
+	//延安添加2021110公示公告
+	{
+		path: '/gongshigonggao',
+		name: 'gongshigonggao',
+		component: () => import('@/pages/service_platform/notice/gongshigonggao')
+	},
 ]
