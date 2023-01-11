@@ -273,7 +273,7 @@ export default {
         {
           text: '确定',
           onPress: () => {
-            this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res => {
+            this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
               if (res.familyMenbers) {
                 res.familyMenbers.forEach(item => {
                   if (item.cyxz == '配偶') {
