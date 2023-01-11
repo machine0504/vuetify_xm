@@ -83,7 +83,7 @@
 					newHu1.hxh = null;
 					newHu1.hdjdydm = null;
 					newHu1.fbm = null;
-					newHu1.zl = null;
+					// newHu1.zl = null;
 					newHu1.fcfht = null;
 					this.newItems.push(newHu1);
 					let newHu2 = JSON.parse(JSON.stringify(newHu1));
@@ -142,7 +142,7 @@
 					newHu1.hxh = null;
 					newHu1.hdjdydm = null;
 					newHu1.fbm = null;
-					newHu1.zl = null;
+					// newHu1.zl = null;
 					newHu1.fcfht = null;
 					this.newItems.push(newHu1);
 				}
@@ -194,6 +194,9 @@
 						// 	this.$message.error('序号'+(i+1)+'的户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
 						// 	return false
 						// }
+						if(obj.zl == this.obj.zl && obj.fh != this.obj.fh){
+							obj.zl = this.obj.zl.replace(this.obj.fh,this.newItems[i].fh)
+						}
 					}
 					let postData = {
 						ywxh: this.ywdl,

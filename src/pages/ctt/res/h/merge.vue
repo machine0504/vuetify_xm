@@ -69,7 +69,7 @@
 				this.obj.hxh = null;
 				this.obj.hdjdydm = null;
 				this.obj.fbm = null;
-				this.obj.zl = null;
+				/* this.obj.zl = null; */
 				this.obj.fcfht = null;
 				this.checkIfEdit()
 			}else{
@@ -157,6 +157,8 @@
 					// 	this.$message.error('户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
 					// 	return false
 					// }
+					
+					this.obj.zl = this.oldItems[0].zl.replace(this.oldItems[0].fh,this.obj.fh)
 					
 					let postData = {
 						ywxh: this.ywdl,
