@@ -4416,11 +4416,14 @@ const mergeImgs = ( list, cwith = 500, cheight = 500 ) => {
 }
 
 //对象数组去重 去重字段
-const objArrayUniqueFn = ( objArr, keyArr ) => {
+const objArrayUniqueFn = ( objArr, keyArr,tlql ) => {
 	let returnArr = objArr ? objArr : [ ];
+	if(tlql == void 0){
+		tlql = false;
+	}
 	if ( keyArr.length > 0 ) {
 		//铜陵 抵押 只返回第一条 20230107
-		if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+		if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&tlql){
 			returnArr = objArr ? [objArr[0]] : [ ];
 		}else{
 			let arrids = [ ];
