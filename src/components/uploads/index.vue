@@ -740,7 +740,7 @@ export default {
           type == 'bmp' ||
           type == 'pdf'
         ) {
-          if (v.size > 1024 * 1024 * 100 && this.versionType.indexOf('重庆') != -1) {
+          if (v.size > 1024 * 1024 * 100 && window.baseConfig.versionType.indexOf('重庆') != -1) {
             //大文件分片上传
             this.segmentedUpload(v)
           } else {
@@ -856,25 +856,46 @@ export default {
       // 上传分片
       const uploadChunks = function uploadChunks(chunks) {
         return new Promise((resolve, reject) => {
+          let overUploadFourTime = false
           chunks.forEach(item => {
             if (item.uploadTime > 4) {
-              _this.$message.error("上传发送错误，请重试！")
-              return
+              overUploadFourTime = true
             }
           })
-          //上传分片
-          axios.all(chunks.map((item) => {
-            return axios.post(window.baseConfig.baseUrl + '/sharding/save/fragment', {
-              "data": item.data,
-              "fileMd5": item.fileMd5,
-              "fragmentMd5": item.fragmentMd5,
-              "order": item.order,
-              "path": item.path,
-              "success": item.success
-            }, { headers: { AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
-          }))
-            .then(
-              axios.spread(async (...a) => {
+          console.log('overUploadFourTime:', overUploadFourTime)
+          if (overUploadFourTime) {
+            _this.$message.error("上传发送错误，请重试！")
+            resolve({
+              flag: false,
+              uploadFalseArr: []
+            })
+          } else {
+            //上传分片
+            axios.all(chunks.map((item) => {
+              return axios.post(window.baseConfig.baseUrl + '/sharding/save/fragment', {
+                "data": item.data,
+                "fileMd5": item.fileMd5,
+                "fragmentMd5": item.fragmentMd5,
+                "order": item.order,
+                "path": item.path,
+                "success": item.success
+              }, { headers: { AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
+            }))
+              .then(
+                axios.spread(async (...a) => {
+                  await axios.get(window.baseConfig.baseUrl + '/sharding/get/info', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
+                    .then(async (res) => {
+                      let { flag, uploadFalseArr } = await uploadComplete(res.data.data.fragmentInfos)
+                      console.log('flag:', flag)
+                      console.log('uploadFalseArr:', uploadFalseArr)
+                      resolve({
+                        flag, uploadFalseArr
+                      })
+                    })
+                })
+              )
+              .catch(async err => {
+                console.log('error:', err)
                 await axios.get(window.baseConfig.baseUrl + '/sharding/get/info', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
                   .then(async (res) => {
                     let { flag, uploadFalseArr } = await uploadComplete(res.data.data.fragmentInfos)
@@ -885,18 +906,7 @@ export default {
                     })
                   })
               })
-            )
-            .catch(async err => {
-              await axios.get(window.baseConfig.baseUrl + '/sharding/get/info', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } })
-                .then(async (res) => {
-                  let { flag, uploadFalseArr } = await uploadComplete(res.data.data.fragmentInfos)
-                  console.log('flag:', flag)
-                  console.log('uploadFalseArr:', uploadFalseArr)
-                  resolve({
-                    flag, uploadFalseArr
-                  })
-                })
-            })
+          }
         });
       }
       // 判断切片是否上传完毕
@@ -921,7 +931,7 @@ export default {
           } else {
             resolve({
               flag: true,
-              uploadFalseArr
+              uploadFalseArr: []
             })
           }
         });
@@ -951,7 +961,7 @@ export default {
           ywbh: _this.ywbh,
           zjmc: _this.wjmc,
           imgdata: "",
-          suffix: v.type.split('/')[1] == 'pdf' ? 'pdf' : '',
+          suffix: file.type.split('/')[1] == 'pdf' ? 'pdf' : '',
           sjly: '现场拍摄',
         },
         "fileMd5": hash,
@@ -967,20 +977,24 @@ export default {
           let uploadFalseArr1 = uploadFalseArr
           console.log("flag1:", flag1)
           console.log('uploadFalseArr1:', uploadFalseArr1)
-          while (!flag1) {
+          while (!flag1 && uploadFalseArr1.length > 0) {
             let { flag, uploadFalseArr } = await uploadChunks(uploadFalseArr1)
             flag1 = flag
             uploadFalseArr1 = uploadFalseArr
+            console.log("flagother:", flag1)
+            console.log('uploadFalseArrother:', uploadFalseArr1)
           }
-          await axios.get(window.baseConfig.baseUrl + '/sharding/merge/fragment ', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } }).then(res => {
-            if (res.data.data) {
-              _this.uoloadList.push(res.data.data)
-              if (_this.$refs.inputer) {
-                _this.$refs.inputer.value = ''
+          if (flag1 && uploadFalseArr1.length == 0) {
+            await axios.get(window.baseConfig.baseUrl + '/sharding/merge/fragment ', { headers: { "fileMd5": hash, AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' } }).then(res => {
+              if (res.data.data) {
+                _this.uoloadList.push(res.data.data)
+                if (_this.$refs.inputer) {
+                  _this.$refs.inputer.value = ''
+                }
+                _this.$previewRefresh()
               }
-              _this.$previewRefresh()
-            }
-          })
+            })
+          }
         })
     },
     //压缩后上传
