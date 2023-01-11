@@ -64,15 +64,11 @@ export default {
 		if(_this.$bit.deviceType==='PC'){
 			try{
 				_this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `calc(100% + 17px)`;
-			}catch(e){
-				//TODO handle the exception
-			}
+			}catch(e){}
 		}else{
 			try{
 				_this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `100%`;
-			}catch(e){
-				//TODO handle the exception
-			}
+			}catch(e){}
 		}
 	},
 	//列表头部

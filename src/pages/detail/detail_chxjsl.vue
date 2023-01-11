@@ -585,10 +585,10 @@ export default {
         this.kaifaqiye = res.jd_gr[0];
         if (res.jd_f && res.jd_f.zhlist) {
           this.zhlist = res.jd_f.zhlist;
-          this.submitInfo = res.jd_f.zhlist[0].zhdjdydm.substring(0, 19);
+          this.submitInfo = res.jd_f.zddjdydm;
         } else {
           this.zhlist = res.yd_f.zhlist;
-          this.submitInfo = res.yd_f.zhlist[0].zhdjdydm.substring(0, 19);
+          this.submitInfo = res.yd_f.zddjdydm;
         }
         this.zhlist.forEach((item) => {
           item.zhzcs = item.dscs + item.dxcs;

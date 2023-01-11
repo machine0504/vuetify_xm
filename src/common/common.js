@@ -3759,7 +3759,9 @@ const jyFaceList=(ywbh,modulesData)=>{
 	return new Promise((resolve,reject)=>{
 		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/listRzbd',{
 			ywbh:ywbh
-		}).then(res=>{
+		},{ bitload: false }).then(res=>{
+			//20230111 返回的认证比对列表 排序去重
+			//res = objArrayUniqueFn(res.sort((a,b)=>{return b.wjxh - a.wjxh;}),['czzt','czztdm']);
 			if(res.length>0){
 				//人脸识别统计结果
 				let faceList=[]
@@ -3832,7 +3834,8 @@ const jyFaceList=(ywbh,modulesData)=>{
 						}
 					})
 				}else{
-					resolve()
+					alert(1);
+					///resolve()
 				}
 			}else{
 				//所有人都未进行人脸识别
