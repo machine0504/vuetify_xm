@@ -273,6 +273,7 @@ export default {
         //获取ywdy
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
+        
 		this.ywdy = await this.getYwdy()
         if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
             this.fangshi=[

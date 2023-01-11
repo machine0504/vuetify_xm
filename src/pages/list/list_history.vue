@@ -511,7 +511,43 @@ export default {
             ywdl: 6518,
             ywxh: item.hddyxh,
           }, true)
-        } else {
+        } else if (item.llywmc.indexOf('户变更') != -1) {
+          this.$bit.router.push('/ctt/res/h/change', { 
+            ywbh: item.ywbh,
+            ywdl: 6718,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('户拆分') != -1) {
+          this.$bit.router.push('/ctt/res/h/split', {
+            ywbh: item.ywbh,
+            ywdl: 6728,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('户合并') != -1) {
+          this.$bit.router.push('/ctt/res/h/merge', {
+            ywbh: item.ywbh,
+            ywdl: 6723,
+            ywxh: item.hddyxh,
+          }, true)
+        }else if (item.llywmc.indexOf('幢变更') != -1) {
+          this.$bit.router.push('/ctt/res/zh1/change', { 
+            ywbh: item.ywbh,
+            ywdl: 6668,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('幢拆分') != -1) {
+          this.$bit.router.push('/ctt/res/zh1/split', {
+            ywbh: item.ywbh,
+            ywdl: 6678,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('幢合并') != -1) {
+          this.$bit.router.push('/ctt/res/zh1/merge', {
+            ywbh: item.ywbh,
+            ywdl: 6673,
+            ywxh: item.hddyxh,
+          }, true)
+        }else {
           if (this.$bit.isStaffFn(item, item) === '是') {
             this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh })
           } else if (((item.xgrdwjs && item.xgrdwjs.indexOf('经纪企业') != -1) || (item.xgr && item.xgr.yd_xgr && item.xgr.yd_xgr.dwlb.indexOf('经纪企业') != -1)) && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {
