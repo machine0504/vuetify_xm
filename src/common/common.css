@@ -607,6 +607,10 @@ select:-ms-input-placeholder {
 	padding: 16px 32px;
 }
 
+.mdi-checkbox-marked::before{
+	color: #1976d2 !important
+}
+
 /* bit-snackbar */
 .bit-snackbar.v-snack--top {
 	top: 20%;

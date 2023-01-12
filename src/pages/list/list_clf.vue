@@ -50,8 +50,25 @@
     </template>
     <!-- 查询结果 -->
     <template>
-      <div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
-        <v-data-table class="bit-table" :headers="headers" :items="listData" item-key="uuid" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort :show-select="showSelect" :single-select="false" v-model="selected">
+      <div ref="resultRef" class="result-div mt-1 mt-md-4 mt-lg-6">
+				<v-data-table
+					class="bit-table-2" 
+					ref="bitTable2Ref" 
+					:headers="headers" 
+					:items="listData" 
+					:height="resultRefH-1" 
+					item-key="uuid" 
+					:mobile-breakpoint="959" 
+					hide-default-footer 
+					fixed-header 
+					disable-pagination 
+					disable-filtering 
+					disable-sort 
+					:show-select="showSelect" 
+					:single-select="false" 
+					v-model="selected" 
+					v-tablePullLoading:[listLoad]="pullLoadingFn"
+				>
           <template v-slot:header.data-table-select></template>
           <!-- 按钮 -->
           <template v-slot:item.btns="{ item }">
@@ -151,6 +168,7 @@ export default {
       versionType: window.baseConfig.versionType,
       isLoad: true,
       listLoad: true,
+			resultRefH:0,
       pageData: {
         currPageNo: 1, //当前页
         pageSize: 20, //每页显示多少
@@ -806,7 +824,8 @@ export default {
         let searchDivHeight = (this.$refs.searchDiv && this.$refs.searchDiv.offsetHeight) ? this.$refs.searchDiv.offsetHeight : 0;
         let selectDivHeight = (this.$refs.selectDiv && this.$refs.selectDiv.offsetHeight) ? this.$refs.selectDiv.offsetHeight : 0;
         console.log(tipDivHeight, searchDivHeight, selectDivHeight, btnHeight);
-        this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight + tipDivHeight + searchDivHeight + selectDivHeight + 12}px)`;
+        this.$refs.resultRef.style.height = `calc(100% - ${btnHeight + tipDivHeight + searchDivHeight + selectDivHeight + 12}px)`;
+        this.resultRefH = this.$refs.resultRef.offsetHeight;
       }, 0)
       this.$loading.hide();
     },
@@ -1048,7 +1067,6 @@ export default {
 .result-div {
   width: 100%;
   overflow: hidden;
-  overflow-y: scroll;
 }
 .create-btn-div {
   position: fixed;

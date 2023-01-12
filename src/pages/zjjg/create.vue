@@ -771,8 +771,10 @@ export default {
 								if (val.js === '监管银行') {
 									this.confirmData.hasJGYH = '是';
 									if (val.grxx && val.grxx.length > 0) {
+										let hasDLR = false;
 										val.grxx.forEach(gr => {
 											if (gr.grlb == '代理人') {
+												hasDLR = true;
 												if (val.dwqch == this.grInfo.dwinfo.dwqch && gr.grqch == this.grInfo.grqch && gr.zjhm == this.grInfo.zjhm) {
 													this.confirmData.isJGYH = '是';
 												}
@@ -784,6 +786,23 @@ export default {
 												});
 											}
 										});
+										if(!hasDLR){
+											if(val.dwqch == this.grInfo.dwinfo.dwqch){
+												this.confirmData.isJGYH = '是';
+												val.grxx.push(
+													{
+														grlb: '代理人',
+														dwlb: this.grInfo.dwinfo.dwlb,
+														dwqch: this.grInfo.dwinfo.dwqch,
+														grqch: this.grInfo.grqch,
+														zjhm: this.grInfo.zjhm,
+														zjlb: this.grInfo.zjlb,
+														lxdh: this.grInfo.lxdh,
+														wxno: this.grInfo.wxno,
+													}
+												)
+											}
+										}
 									}
 								}
 							});
@@ -1278,7 +1297,7 @@ export default {
 			if((this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('汉中')!=-1)){
 				return this.canEditFn();
 			}else if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-				if (this.confirmData.isJGYH === '是' && this.type === 'validatecode_jgyh') {
+				if (this.confirmData.isJGYH === '是' && this.type === 'validatecode_jgyh'&&this.ywdy.hddy.llywmc.indexOf('注销')==-1) {
 					return true;
 				} else {
 					return false;

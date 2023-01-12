@@ -53,10 +53,15 @@ export default{
 		async BeginnewQianZi(callback){
                this.$loading.show()
                 await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                this.$loading.show()
                 await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                this.$loading.show()
                 this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                this.$loading.show()
                 await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                this.$loading.show()
                 await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
+                this.$loading.show()
                 this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
                 if(callback){
                     callback()
