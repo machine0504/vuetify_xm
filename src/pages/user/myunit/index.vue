@@ -2,16 +2,16 @@
   <!-- <v-touch  class="wrapper" style="touch-action: pan-y !important;" :swipeleft="swiperleft" :swiperight="swiperright"> -->
   <v-container class="wrap">
     <v-card elevation="12" style="margin-bottom: 16px" v-if="nousershow">
-      <v-card-title><span class="headline">单位信息展示</span></v-card-title>
+      <v-card-title><span class="headline">{{grInfo.dqdwlb == '有房家庭'?'个人信息展示':'单位信息展示'}}</span></v-card-title>
       <div style="margin-left: 16px; color: #f0ad4e; font-size: 16px" v-if="grInfo.dqdwlb == '有房家庭' && !wxno && !dz">信息不全,不完整,请先完善</div>
       <v-card-text>
         <v-container>
           <v-form ref="form" lazy-validation v-model="valid">
             <v-row>
-              <v-col cols="12" sm="6" v-if="memberShow || adminshow">
+              <v-col cols="12" sm="6" v-if="(memberShow || adminshow)&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">
                 <v-text-field label="单位类别" dense prepend-icon="mdi-podium" v-model="dwlb" disabled></v-text-field>
               </v-col>
-              <v-col cols="12" sm="6">
+              <v-col cols="12" sm="6" v-if="versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭'">
                 <v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain" v-model="dwqch"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="fjdwqch">
@@ -23,7 +23,7 @@
               <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
                 <v-text-field v-if="grInfo.dwinfo" label="联系电话" disabled dense prepend-icon="mdi-tablet-android" v-model="grInfo.lxdh"></v-text-field>
               </v-col>
-              <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
+              <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'&&versionType.indexOf('重庆')==-1">
                 <v-text-field v-if="grInfo.dwinfo" label="微信号" dense prepend-icon="mdi-wechat" v-model="wxno" color="#9575cd" :rules="Wxnorules"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
@@ -63,7 +63,7 @@
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1">邀请成员</v-btn>
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
       </v-card-actions>
-      <v-card-title><span class="headline">单位成员列表</span></v-card-title>
+      <v-card-title><span class="headline">{{grInfo.dqdwlb == '有房家庭'?'家庭成员列表':'单位成员列表'}}</span></v-card-title>
       <v-card-text>
         <v-expansion-panels popout focusable>
           <v-expansion-panel v-for="(item, i) in memberData" :key="i" @click="sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)">
