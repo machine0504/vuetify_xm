@@ -508,7 +508,7 @@ export default {
                     this.fileList = res.total
                 }else{
                     this.fileList = res.total.filter(file=>{
-                        return file.wjmc!='现场照' && file.wjmc!='签字页' && file.wjmc!='身份证'
+                        return file.wjmc!='现场签约照' && file.wjmc!='签字页' && file.wjmc!='身份证'
                     })
                 }
                 let jjht = false
@@ -1677,7 +1677,7 @@ export default {
                 }else{
                     let  fujianvalidate = true
                     this.fileList.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='现场照'&&item.wjmc!='居民身份证'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='现场签约照'&&item.wjmc!='居民身份证'){
                             fujianvalidate = false
                         }
                     })

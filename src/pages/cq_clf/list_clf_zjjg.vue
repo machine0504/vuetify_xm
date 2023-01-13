@@ -144,7 +144,7 @@
 					<span>未资金监管</span>
 					<v-icon>mdi-home-lock-open</v-icon>
 				</v-btn>
-                <v-btn>
+                <v-btn v-if="grInfo.dwinfo.dwlb!='经纪企业'">
 					<span>退款业务</span>
 					<v-icon>mdi-cash-multiple</v-icon>
 				</v-btn>
