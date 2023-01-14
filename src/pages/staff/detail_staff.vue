@@ -1024,18 +1024,22 @@ export default {
                                 this.yananSave()
                               }
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-                                /* //更新输出
-                                await this.reloadHtFn(true);
-                                //更新合同
-                                this.tabArr.forEach(val => {
-                                  if (val.indexOf('tab_htwh') != -1) {
-                                    if (this.$refs[val][0].init) {
-                                      this.$refs[val][0].init();
-                                    }
-                                  }
-                                }); */
-								console.log('提交先更新合同',222222);
-								await updateWdTb(this.ywbh); //更新輸出
+                                if (this.versionType.indexOf('盐城') >= 0) {
+                                	//更新输出
+                                	await this.reloadHtFn(true)
+                                	//更新合同
+                                	this.tabArr.forEach(val => {
+                                	  if (val.indexOf('tab_htwh') != -1) {
+                                	    if (this.$refs[val][0].init) {
+                                	      this.$refs[val][0].init()
+                                	    }
+                                	  }
+                                	});
+                                }
+                                console.log('提交先更新合同',222222);
+                                if (this.versionType.indexOf('盐城') < 0) {
+                                	await updateWdTb(this.ywbh); //更新輸出
+                                }
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
                                   await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
@@ -1170,18 +1174,22 @@ export default {
                                 this.qlinfoSave()
                               }
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-							    /* //更新输出
-                                await this.reloadHtFn(true);
-                                //更新合同
-                                this.tabArr.forEach(val => {
-                                  if (val.indexOf('tab_htwh') != -1) {
-                                    if (this.$refs[val][0].init) {
-                                      this.$refs[val][0].init();
-                                    }
-                                  }
-                                }); */
-								console.log('提交先更新合同',222222);
-								await updateWdTb(this.ywbh); //更新輸出
+							    if (this.versionType.indexOf('盐城') >= 0) {
+							    	//更新输出
+							    	await this.reloadHtFn(true)
+							    	//更新合同
+							    	this.tabArr.forEach(val => {
+							    	  if (val.indexOf('tab_htwh') != -1) {
+							    	    if (this.$refs[val][0].init) {
+							    	      this.$refs[val][0].init()
+							    	    }
+							    	  }
+							    	});
+							    }
+							    console.log('提交先更新合同',222222);
+							    if (this.versionType.indexOf('盐城') < 0) {
+							    	await updateWdTb(this.ywbh); //更新輸出
+							    }
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
 																	await this.$loading.show();
@@ -1208,22 +1216,26 @@ export default {
                         await this.$loading.show();
                         await this.saveDataFn();
                         await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-                          /* //更新输出
-                          await this.reloadHtFn(true);
-                           //更新合同
-                          this.tabArr.forEach(val => {
-                            if (val.indexOf('tab_htwh') != -1) {
-                              if (this.$refs[val][0].init) {
-                                this.$refs[val][0].init();
-                              }
-                            }
-                          }); */
+                          if (this.versionType.indexOf('盐城') >= 0) {
+                          	//更新输出
+                          	await this.reloadHtFn(true)
+                          	//更新合同
+                          	this.tabArr.forEach(val => {
+                          	  if (val.indexOf('tab_htwh') != -1) {
+                          	    if (this.$refs[val][0].init) {
+                          	      this.$refs[val][0].init()
+                          	    }
+                          	  }
+                          	});
+                          }
                           //延安需要添加权力合并保存
                           if (this.qlhb) {
                             this.qlinfoSave()
                           }
 						  console.log('提交先更新合同',222222);
-						  await updateWdTb(this.ywbh); //更新輸出
+						  if (this.versionType.indexOf('盐城') < 0) {
+						  	await updateWdTb(this.ywbh); //更新輸出
+						  }
                           //签名判断
                           await this.verifySignatureFn(async () => {
                             await this.$loading.hide();
