@@ -745,9 +745,11 @@ export default {
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{this.noValidateSave()}})
                             let str = ''
                             if( this.needscan){if(this.sfdlr||!this.faceStatus){str ='线下签'}else{str ='开始电子签名'}}else{str ='邀请买卖双方扫码确认'}
+                            console.log('ssaat')
                             this.btnType.btns.push({str: str,color: '#1976d2',
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
+                                console.log(fujianBoolean)
                                     if(!fujianBoolean){
                                         if(window.baseConfig.versionType.indexOf('连云港')>=0){
                                             this.$message.error('请上传不动产权证、户口簿、婚姻证明、房产分户图、宗地图等附件资料')
@@ -1677,7 +1679,7 @@ export default {
                 }else{
                     let  fujianvalidate = true
                     this.fileList.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='现场照'&&item.wjmc!='居民身份证'){
+                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='现场照'&&item.wjmc.indexOf('身份证')==-1){
                             fujianvalidate = false
                         }
                     })
