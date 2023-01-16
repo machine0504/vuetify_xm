@@ -67,7 +67,7 @@
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
 							<span>{{ht.mc}}</span>
 						</v-tab>
-						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+						<v-tab-item :eager='true' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
 							<template v-if="ht.lj.indexOf('editContractCol') != -1">
 								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
 							</template>
@@ -87,7 +87,7 @@
                         <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
                             <span>{{ht.mc}}</span>
                         </v-tab>
-                        <v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+                        <v-tab-item :eager='false' :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
                             <template v-if="ht.lj.indexOf('editContractCol') != -1">
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
                             </template>
@@ -462,24 +462,36 @@ export default {
                                this.$loading.hide()
                             }})
                             this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',fn:async ()=>{
-                                if(this.$refs['tab_htwh_0'][0]&&this.$refs['tab_htwh_0'][0].validate&&!this.$refs['tab_htwh_0'][0].validate()){
+                                try{
+                                    if(this.$refs['tab_htwh_0']&&this.$refs['tab_htwh_0'][0]&&this.$refs['tab_htwh_0'][0].validate&&!this.$refs['tab_htwh_0'][0].validate()){
+                                        this.$message.error('请将合同填写完整')
+                                        return false
+                                    }
+                                }catch(e){
                                     this.$message.error('请将合同填写完整')
                                     return false
                                 }
+                               
                                 //增加合同价格检验
                                 if(this.versionType.indexOf('重庆')!=-1){
-									if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkYcxHtallje()){
-									    this.$message.error('请核对您填写的定金、余款付款金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
-									    return false
-									}
-                                	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
-                                	    this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
-                                	    return false
-                                	}
-                                	if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkGJJhtje()){
-                                	    this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
-                                	    return false
-                                	}
+                                    try{
+                                        if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkYcxHtallje()){
+                                            this.$message.error('请核对您填写的定金、余款付款金额，填写总金额应该等于成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+                                            return false
+                                        }
+                                        if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkHtallje()){
+                                            this.$message.error('请核对您填写的定金、首付款，贷款等金额，填写总金额不能超过成交总价'+this.modulesData.yd_ql.syq[0].cjjg+'元')
+                                            return false
+                                        }
+                                        if(this.$refs['tab_htwh_0'][0]&&!this.$refs['tab_htwh_0'][0].checkGJJhtje()){
+                                            this.$message.error('请核对您填写的公积金、商业贷款金额，公积金和商业贷款金额不能超过贷款金额')
+                                            return false
+                                        }
+                                    }catch(e){
+                                        this.$message.error('请将合同填写完整')
+                                        return false
+                                    }
+									
                                 }
                                 //添加校验 是否在卖方名下 2022 07 29
                                 let obj = { ywbh:this.ywbh,

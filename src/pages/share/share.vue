@@ -44,6 +44,9 @@
 			<!-- <v-row class="ma-0" justify="center">
 				<v-card-actions><bit-tip tip="温馨提示:请保存此二维码图片,以便后续使用" center></bit-tip></v-card-actions>
 			</v-row> -->
+			<v-row v-if="versionType.indexOf('重庆')!=-1&&shareConfig.config2&&shareConfig.config2=='房源委托申请'" class="ma-0" justify="center">
+				<v-card-actions><bit-tip tip="渝快办:进入愉悦生活专区,“住”购房服务板块,点击“更多”,二手房交易,点击扫一扫" center></bit-tip></v-card-actions>
+			</v-row>
 			<div class="mt-2" style="display: flex;justify-content:center;align-items: center; width: 100%;margin-bottom:10px;">
 				<v-btn v-if="versionType.indexOf('重庆')!=-1&&shareConfig.buttonControl&&shareConfig.buttonControl!='房源委托申请'" style="margin-right:5px" class="px-3" large dark color="#1976d2" @click="backDetail">返回详情</v-btn>
 				<v-btn v-if="versionType.indexOf('重庆')<0&&shareConfig.buttonControl&&!shareConfig.buttonControl" class="px-3" large dark color="#FF9652" @click="returnIndex">返回首页</v-btn>
