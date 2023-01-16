@@ -6,22 +6,28 @@
                     <bit-input auto-grow label="监管协议号" v-model="query" ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwxh" v-model="searchInfo.sjywmc" ></bit-select>
+                    <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwxh" v-model="searchInfo.jgyh" ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select auto-grow label="区域" :noDefault='true' :items="xzqharr" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input auto-grow label="买方信息" v-model="searchInfo.buyGrInfo  " ></bit-input>
+                    <bit-input auto-grow label="买方信息" v-model="searchInfo.buyGrInfo" ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input auto-grow label="卖方信息" v-model="searchInfo.cellGrInfo" ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input auto-grow label="小区" v-model="searchInfo.zxqyh" ></bit-input>
+                    <bit-input auto-grow label="中介机构名称" v-model="searchInfo.zjjg" ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input auto-grow label="监管金额" v-model="searchInfo. jgzjzje" ></bit-input>
+                    <bit-date auto-grow label="签订日期" v-model="searchInfo.qdrq" date  :today="false"></bit-date>
+                </v-col>
+                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="小区" v-model="searchInfo.zxqyh" ></bit-input>
+                </v-col> -->
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="监管金额" v-model="searchInfo.jgzjzje" ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                    <v-btn @click='searchFn'  color="primary">搜索</v-btn>
