@@ -307,13 +307,17 @@ export default {
                                         data.ywbh = res
                                         data.sm = '房源委托'
                                     })
+                                    let str = '请权利人使用APP应用扫描此二维码' 
+                                    if(this.versionType.indexOf('重庆')>=0){
+                                        str = '请权利人使用渝快办扫描此二维码'
+                                    }
                                     await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
                                     let shareConfig={
                                         config1: `经办人${ this.grInfo.grqch}邀请您签字:`,
                                         config2: '房源委托申请',
                                         config11: '业务编号:',
                                         config22: res,
-                                        config3: `请权利人使用APP应用扫描此二维码`,
+                                        config3: str,
                                         buttonControl:'房源委托申请'
                                     }   
                                     this.$bit.shareCodeFn(shareConfig, '/fwwt_xq', `ywxh=${80020}&ywbh=${res}`,false)

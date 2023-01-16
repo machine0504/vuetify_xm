@@ -90,8 +90,8 @@
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
                 <!-- <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn> -->
-                <v-btn @click="clfmmShenQing(item)" v-if="zt==0&&ywxh=='15991'"  :disabled="item.hdmc=='申请'"   color="primary" >全款买房</v-btn>
-                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"  :disabled="item.hdmc=='申请'"  color="primary" >贷款买房</v-btn>
+                <v-btn @click="clfmmShenQing(item)" v-if="zt==0&&ywxh=='15991'"  :disabled="item.hdmc=='申请'"   color="primary" >合同网签</v-btn>
+                <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"  :disabled="item.hdmc=='申请'"  color="primary" >合同网签</v-btn>
                 
                 <v-btn @click='detail2(item)' v-if="zt==1"    color="primary" >详情</v-btn>
                 <v-btn @click='goYSFAPdfViewFn(item)' v-if="zt==1"    color="primary" >合同预览</v-btn>
@@ -732,7 +732,7 @@
                                 dz: this.grInfo.dz ? this.grInfo.dz : '',
                                 grxh:this.grInfo.grxh,
                                 js:'代理人',
-                                zjrlb:'代理人',
+                                zjrlb:'经纪企业',
                                 sfyd:'将登',
                                 dwxx:{
                                     dwqch: dw.dwqch,
@@ -761,7 +761,12 @@
                         if(this.versionType.indexOf('重庆')>=0||this.versionType.indexOf('延安')>=0||this.versionType.indexOf('连云港')>=0){
                             this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                         }else{
-                            this.$router.push({path:'/detail_clf',query:{ywbh:res,ywxh:16316}})
+                            if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                                this.$router.push({path:'/detail_zjr',query:{ywbh:res,ywxh:16316}})
+                            }else{
+                                this.$router.push({path:'/detail_clf',query:{ywbh:res,ywxh:16316}})
+                            }
+                           
                         }
                        
                     })

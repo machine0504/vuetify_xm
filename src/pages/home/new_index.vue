@@ -71,7 +71,7 @@
                             ></v-img>
                           </div>
                           <span class="icon-text" style="display: block" v-if="item1.sjywmc">{{item.fzmc=='综合事项查询'?item1.hdzsmc?item1.hdzsmc:item1.sjywmc:
-                            (item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.xtmc == '一体化'&&item1.hdmc=='申请'?'':'-'+item1.hdmc)
+                            (item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)
                           }}</span>
                         </v-card>
                       </v-col>
