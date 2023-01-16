@@ -1098,27 +1098,30 @@ export default {
                     
                 }
                 else{
-                    this.btnType = {
-                        tip: `请确认以上信息,如实无误!`,
-                        backFn:'否',
-                        btns:[
-                            {
-                                str: `发起结算`,
-                                color: '#FF9652',
-                                fn: async () =>{
-                                    if(this.isChongQing){
-                                        this.jiesuan = true
-                                    }else{
-                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(rest=>{
-                                            this.$loading.hide()
-                                            this.$message.success("发起结算成功!");
-                                            this.$bit.router.replace("/index");
-                                        })
+                    if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                        this.btnType = {
+                            tip: `请确认以上信息,如实无误!`,
+                            backFn:'否',
+                            btns:[
+                                {
+                                    str: `发起结算`,
+                                    color: '#FF9652',
+                                    fn: async () =>{
+                                        if(this.isChongQing){
+                                            this.jiesuan = true
+                                        }else{
+                                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(rest=>{
+                                                this.$loading.hide()
+                                                this.$message.success("发起结算成功!");
+                                                this.$bit.router.replace("/index");
+                                            })
+                                        }
                                     }
-                                }
-                            },
-                        ]
+                                },
+                            ]
+                        }
                     }
+                    
                 }
             } 
             if(this.ywdy.hddy.hdmc == "结算一审"||this.ywdy.hddy.hdmc == "结算二审"||this.grInfo.dwinfo.dwlb=='保证企业'||this.grInfo.dwinfo.dwlb=='银行'){

@@ -732,7 +732,7 @@
                                 dz: this.grInfo.dz ? this.grInfo.dz : '',
                                 grxh:this.grInfo.grxh,
                                 js:'代理人',
-                                zjrlb:'代理人',
+                                zjrlb:'经纪企业',
                                 sfyd:'将登',
                                 dwxx:{
                                     dwqch: dw.dwqch,
@@ -761,7 +761,12 @@
                         if(this.versionType.indexOf('重庆')>=0||this.versionType.indexOf('延安')>=0||this.versionType.indexOf('连云港')>=0){
                             this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                         }else{
-                            this.$router.push({path:'/detail_clf',query:{ywbh:res,ywxh:16316}})
+                            if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                                this.$router.push({path:'/detail_zjr',query:{ywbh:res,ywxh:16316}})
+                            }else{
+                                this.$router.push({path:'/detail_clf',query:{ywbh:res,ywxh:16316}})
+                            }
+                           
                         }
                        
                     })
