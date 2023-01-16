@@ -1175,8 +1175,19 @@ export default {
               })
             }
           })
-
         }
+		
+		//20230116把“申请表,受理单”给去掉
+		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
+		  if (this.ywdy.hddy.sjywmc.indexOf('存量房') != -1) {
+		    let fileFilterArr = ['申请表','受理单']
+		    this.processHtData.forEach(item => {
+		      item.wj = item.wj.filter(wjmc => {
+		        return fileFilterArr.indexOf(wjmc.mc) < 0
+		      })
+		    })
+		  }
+		}
       });
     },
     //获取流程 申请 受理 交款 审批 出证
