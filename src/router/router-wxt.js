@@ -1042,4 +1042,28 @@ export default [
 		name: 'gongshigonggao',
 		component: () => import('@/pages/service_platform/notice/gongshigonggao')
 	},
+	//给盐城添加 企业资质备案 
+    {
+		path: '/qyzzba',
+		name: 'qyzzba',
+		component: () => import('@/pages/service_platform/notice/qyzzba')
+	},
+	//给盐城添加  企业信用信息  
+	{
+		path: '/qyxyxx',
+		name: 'qyxyxx',
+		component: () => import('@/pages/service_platform/notice/qyxyxx')
+	},
+	//给盐城添加  房源买卖 
+	{
+		path: '/fymm',
+		name: 'fymm',
+		component: () => import('@/pages/service_platform/notice/fymm')
+	},
+	//给盐城添加   房源租赁
+	{
+		path: '/fyzl',
+		name: 'fyzl',
+		component: () => import('@/pages/service_platform/notice/fyzl')
+	},
 ]

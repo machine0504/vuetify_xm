@@ -461,7 +461,7 @@ export default {
                     this.fileList = res.total
                 }else{
                     this.fileList = res.total.filter(file=>{
-                        return file.wjmc!='现场照' && file.wjmc!='签字页' && file.wjmc!='身份证'
+                        return file.wjmc!='现场签约照' && file.wjmc!='签字页' && file.wjmc!='身份证'
                     })
                 }
             })
