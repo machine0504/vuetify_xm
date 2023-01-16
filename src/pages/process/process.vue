@@ -114,18 +114,25 @@
                           <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                           <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
                         </span>
-                        <v-btn :disabled="lc.zt != '0'" v-if="
-														lc.hdmc == '交款' &&
-															(versionType.indexOf('铜陵') != -1 || versionType.indexOf('盐城') != -1) &&
-															(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)
-													" small outlined color="primary" @click="goPosPay">
-                          POS支付
-                        </v-btn>
-                        <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-                        <v-btn :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
-                          去支付
-                        </v-btn>
-                        <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
+												<div>
+													<v-btn :disabled="lc.zt != '0'" v-if="
+																lc.hdmc == '交款' &&
+																	(versionType.indexOf('铜陵') != -1 || versionType.indexOf('盐城') != -1) &&
+																	(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)
+															" small outlined color="primary" @click="goPosPay">
+													    POS支付
+													  </v-btn>
+													  <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
+													  <v-btn  style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+													    去支付1
+													  </v-btn>
+													  <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
+													<template v-if="(isTongLing&&grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(versionType.indexOf('体验区')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('住建')!=-1))">
+														<v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="lc.hdmc == '交款'" small color="primary" @click="jkbzsubmitFn(lc)">
+														  提 交
+														</v-btn>
+													</template>
+												</div>
                       </v-stepper-step>
                       <v-stepper-content step="" class="py-0">
                         <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
@@ -298,18 +305,25 @@
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                               <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
                             </span>
-                            <v-btn :disabled="lc.zt != '0'" v-if="
-														lc.hdmc == '交款' &&
-															(versionType.indexOf('铜陵') != -1 || versionType.indexOf('盐城') != -1) &&
-															(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)
-													" small outlined color="primary" @click="goPosPay">
-                              POS支付
-                            </v-btn>
-                            <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-                            <v-btn :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
-                              去支付
-                            </v-btn>
-                            <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
+														<div>
+															<v-btn :disabled="lc.zt != '0'" v-if="
+																lc.hdmc == '交款' &&
+																	(versionType.indexOf('铜陵') != -1 || versionType.indexOf('盐城') != -1) &&
+																	(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)
+															" small outlined color="primary" @click="goPosPay">
+															    POS支付
+															  </v-btn>
+															  <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
+															  <v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+															    去支付
+															  </v-btn>
+															  <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
+															<template v-if="(isTongLing&&grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(versionType.indexOf('体验区')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('住建')!=-1))">
+																<v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="lc.hdmc == '交款'" small color="primary" @click="jkbzsubmitFn(lc)">
+																  提 交
+																</v-btn>
+															</template>
+														</div>
                           </v-stepper-step>
                           <v-stepper-content step="" class="py-0">
                             <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
@@ -1571,7 +1585,21 @@ export default {
       }).then(res => {
         this.transferResult = res
       })
-    }
+    },
+		//20230112 铜陵 工作人员资规 交款时可手动提交到下一步
+		//20230112 体验区 工作人员资规或则住建 交款时可手动提交到下一步
+		async jkbzsubmitFn(lc){
+			if((this.isTongLing&&this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(this.versionType.indexOf('体验区')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1))){
+				await this.$http.post('/workflow/jkbzsubmit', {
+					hdxh: this.paramData.ywxh,
+				  ywbh: this.paramData.ywbh,
+					yijian:'同意,已线下交款!'
+				}).then(async res => {
+				  await this.$message.success('提交成功!');
+					await this.$bit.router.back();
+				})
+			}
+		}
   }
 };
 </script>

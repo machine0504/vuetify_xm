@@ -99,7 +99,7 @@
 									  	</v-col>
 									  </template>
 									</template>
-                  <template  v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+                  <template  v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1">
 										<template v-if="versionType.indexOf('北海')!=-1">
 											<template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

@@ -212,7 +212,8 @@
 													</div>
 												</div>
 											</div>
-											<div class="f-div-r">
+											
+											<div class="f-div-c">
 												<bit-title title="现房:"></bit-title>
 												<div class="modules-div">
 													<div class="modules-content" v-for="(f,index) in item.xf" :key="'xf_index'+index">
@@ -394,7 +395,9 @@ export default {
 					if(!a.uuid){
 						a.uuid = this.$bit.uuid();
 					}
-					return a.qf.fh - b.qf.fh;
+					let szA = +( ( a.qf.fh + '' ).replace(/[^0-9]/ig,'') );
+					let szB = +( ( b.qf.fh + '' ).replace(/[^0-9]/ig,'') );
+					return szA - szB;
 				})
 				if (callback) {
 					callback();
@@ -573,6 +576,23 @@ export default {
 	top: 60px;
 	left: 0;
 }
+.f_div{
+	width: 100%;
+	height: 100%;
+	position: relative;
+	overflow: hidden;
+	.f_tool_div{
+		width: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+	.f_list_div{
+		width: 100%;
+		height: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+}
 .f-div{
 	width: 100%;
 	height: 100%;
@@ -587,6 +607,11 @@ export default {
 		box-sizing: border-box;
 		flex: 1;
 		margin-right: 5px;
+	}
+	.f-div-c{
+		position: relative;
+		box-sizing: border-box;
+		flex: 1;
 	}
 	.f-div-r{
 		position: relative;

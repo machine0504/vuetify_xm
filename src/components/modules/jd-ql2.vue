@@ -1115,11 +1115,7 @@ export default {
 		hthEdit(ql){
 			if(this.ywdy.hddy.hdwzh=='首活动'&&this.data.hd.hdwzh=='首活动'&&this.$bit.isFQRFn(this.data,this.ywdy.hddy)=='是'){
 				if(this.ywdy.hddy.hdczqllb=='抵押权'){
-					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
-						return true;
-					}else{
-						return false;
-					}
+					return this.$bit.canEditJDFn(this.data,this.confirm);
 				}else{
 					return false;
 				}
