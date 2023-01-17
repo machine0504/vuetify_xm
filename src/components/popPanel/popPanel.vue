@@ -110,6 +110,7 @@ export default {
       }
     },
     carmerFold(imgArr) {
+			alert(1223)
       let cordova = window.cordova;
       const that = this;
       if (cordova) {
