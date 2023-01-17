@@ -490,7 +490,7 @@ export default {
         })
     },
     test3() {
-       this.$popPanel( '人脸识别未通过,补录现场照后可继续！123', ( res ) => {
+       this.$popPanel( '人脸识别未通过,补录现场照后可继续！1234', ( res ) => {
       	alert(JSON.stringify(res))
       } )
     },

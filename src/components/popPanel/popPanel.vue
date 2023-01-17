@@ -110,7 +110,6 @@ export default {
       }
     },
     carmerFold(imgArr) {
-			alert(1223)
       let cordova = window.cordova;
       const that = this;
       if (cordova) {
@@ -120,7 +119,6 @@ export default {
         });
         //成功回调
         async function takeSuccess(imageData) {
-					alert(JSON.stringify(imageData))
 					await that.$loading.show();
           await that.$bit.dealImage(
             "data:image/jpeg;base64," + imageData,
