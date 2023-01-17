@@ -120,16 +120,16 @@ export default {
         //成功回调
         async function takeSuccess(imageData) {
 					alert(JSON.stringify(imageData))
-					await this.$loading.show();
+					await that.$loading.show();
           await that.$bit.dealImage(
             "data:image/jpeg;base64," + imageData,
             1400,
             async (dataurl) => {
               imgArr.push(dataurl);
 							//返回图片数组
-							this.callBack(imgArr);
-							await this.$loading.hide();
-							this.isShow = false;
+							that.callBack(imgArr);
+							await that.$loading.hide();
+							that.isShow = false;
             }
           );
 					
