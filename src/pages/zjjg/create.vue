@@ -662,25 +662,24 @@ export default {
 		},
 		//获取单位列表
 		async queryDwListInfoByDwlb(callback) {
-			await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' }).then(async res => {
-				res.forEach(async val => {
-					await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res1 => {
-						this.jldwList.push({ ...val, ...res1 });
+			await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' }).then(async res1 => {
+				res1.forEach(async val => {
+					await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res2 => {
+						this.jldwList.push({ ...val, ...res2 });
 					});
 				});
-				await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' }).then(async res => {
-					res.forEach(async val => {
-						await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res1 => {
-							this.sgdwList.push({ ...val, ...res1 });
+				await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' }).then(async res3 => {
+					res3.forEach(async val => {
+						await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res4 => {
+							this.sgdwList.push({ ...val, ...res4 });
 						});
 					});
-					await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' }).then(async res => {
-						// res.forEach(async val => {
-						// 	await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res1 => {
-						// 		this.yhList.push({ ...val, ...res1 });
-						// 	});
-						// });
-						this.yhList = res;
+					await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' }).then(async res5 => {
+						res5.forEach(async val => {
+							await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res6 => {
+								this.yhList.push({ ...val, ...res6 });
+							});
+						});
 						if (callback) {
 							callback();
 						}

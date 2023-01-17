@@ -119,6 +119,7 @@ export default {
         });
         //成功回调
         async function takeSuccess(imageData) {
+					alert(JSON.stringify(imageData))
 					await this.$loading.show();
           await that.$bit.dealImage(
             "data:image/jpeg;base64," + imageData,
