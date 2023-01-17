@@ -30,7 +30,8 @@
                     <bit-input auto-grow label="监管金额" v-model="searchInfo.jgzjzje" ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
-                   <v-btn @click='searchFn'  color="primary">搜索</v-btn>
+                    <v-btn color="primary" @click='exportExcel'>导出</v-btn>
+                   <v-btn @click='searchFn' style="margin-left:5px"  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
                 </v-col>
             </v-row>
@@ -123,6 +124,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-col class="pt-0 d-flex justify-space-around" cols="12">
+                   
                     <v-btn x-large color="primary" @click='searchFndata'>重置</v-btn>
                     <v-btn x-large color="primary" @click="searchFn">确认</v-btn>
                 </v-col>
@@ -145,15 +147,15 @@
 			zt: 0,
 			listData: [],
 			headers:[
-                { text: '监管协议号 ', align: 'center', value: 'ywbh' },
-                { text: '监管银行', align: 'center', value: 'jgyhqc' },
-                { text: '区域', align: 'center', value: 'ssxzqhmc' },
-                { text: '小区名称', align: 'center', value: 'xmmc' },
+                { text: '协议编号 ', align: 'center', value: 'ywbh' },
                 { text: '买方', align: 'center', value: '将登' },
                 { text: '卖方', align: 'center', value: '已登' },
+                { text: '监管银行', align: 'center', value: 'jgyhqc' },
                 { text: '监管金额', align: 'center', value: 'jgzjzje' },
                 { text: '账号余额', align: 'center', value: 'zzhye' },
-                { text: '当前步骤', align: 'center', value: 'hdmc' },
+                { text: '监管区域', align: 'center', value: 'ssxzqhmc' },
+                { text: '小区名称', align: 'center', value: 'xmmc' },
+                { text: '中介机构', align: 'center', value: 'cjrdwmc' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
           
@@ -257,6 +259,18 @@
         
 		    detail(item){
                 this.$router.push({path:'detail_clf_zijin',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+            },
+            exportExcel(){
+                this.$http.post('/bms/search/exportCQzjjgList',{data:[...this.listData]}).then(res=>{
+                    let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
+                    let objectUrl = URL.createObjectURL(blob);
+                    let aLink =  document.createElement('a');//新添加的  尝试
+                    let evt = document.createEvent("HTMLEvents");
+                    evt.initEvent("click",true,true);
+                    aLink.download = '监管数据导出'+'.'+'xlsx';//新添加的  尝试
+                    aLink.href= objectUrl;
+                    aLink.click() 
+                })
             },
 		  
 		

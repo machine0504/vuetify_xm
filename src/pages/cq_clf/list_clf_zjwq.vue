@@ -759,7 +759,7 @@
                             this.$api.queryhtpage({ ywbh:zjjgzxywbh})
                             await this.$http.post('/v2/business/save/pre/store',[{ywbh:res,type:'存量房网签注销',name:'clfzjjgzxywbh',data:zjjgzxywbh,sm:'存量房网签注销',}])
                         }
-                        if(this.versionType.indexOf('重庆')>=0||this.versionType.indexOf('延安')>=0||this.versionType.indexOf('连云港')>=0){
+                        if(this.versionType.indexOf('重庆')>=0||this.versionType.indexOf('延安')>=0||this.versionType.indexOf('体验区')>=0||this.versionType.indexOf('连云港')>=0){
                             this.$router.push({path:'/fwmm_xq',query:{ywbh:res,ywxh:16316}})
                         }else{
                             if(this.grInfo.dwinfo.dwlb=='经纪企业'){
