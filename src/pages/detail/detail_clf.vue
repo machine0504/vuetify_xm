@@ -2379,14 +2379,26 @@ export default {
 			this.$loading.hide();
 		},
 		btnShowPass(){
-			
 			return new Promise(resolove=>{
 				if(this.versionType.indexOf('邢台')<0){
 					resolove()
 					return false
 				}
-				let hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
-				let fbm = this.modulesData.yd_f.zhlist[0].hlist[0].fbm
+				let hdjdydm = []
+				let fbm = []
+				this.modulesData.yd_f.zhlist[0].hlist.forEach(item=>{
+					if(item.hdjdydm!=''&&item.hdjdydm!=null&&item.hdjdydm!=undefined){
+                        hdjdydm.push(item.hdjdydm+'')
+					}
+				})
+				this.modulesData.yd_f.zhlist[0].hlist.forEach(item=>{
+					if(item.fbm!=''&&item.fbm!=null&&item.fbm!=undefined){
+                        fbm.push(item.fbm+'')
+					}
+					
+				})
+				hdjdydm = hdjdydm.toString()
+				fbm = fbm.toString()
 			    this.$http.get(`/validate/validate/is/pub?hoseId=${hdjdydm}&fbm=${fbm}`).then(res=>{
 					this.isHouseInfo = res.isPass
 					resolove()
