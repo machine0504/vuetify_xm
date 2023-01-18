@@ -1667,28 +1667,49 @@ export default {
 		},
         //附件验证
         async validatefile(){
-            return new Promise((resolve,reject)=>{
-                if(window.baseConfig.versionType.indexOf('连云港')>=0){
-                    let  fujianvalidate = true
+            if(this.versionType.indexOf('重庆')>=0||window.baseConfig.versionType.indexOf('连云港')>=0){
+                return new Promise((resolve,reject)=>{
+                    if(window.baseConfig.versionType.indexOf('连云港')>=0){
+                        let  fujianvalidate = true
+                        this.fileList.forEach(item=>{
+                            if(item.uploadList.length<1&&(item.wjmc=='不动产权证'||item.wjmc=='户口簿'||item.wjmc=='房产分户图、宗地图')){
+                                fujianvalidate = false
+                            }
+                        })
+                        resolve(fujianvalidate)
+                    }else{
+                        let  fujianvalidate = true
+                        this.fileList.forEach(item=>{
+                            if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='现场照'&&item.wjmc.indexOf('身份证')==-1){
+                                fujianvalidate = false
+                            }
+                        })
+                        resolve(fujianvalidate)
+                    }
+                })
+            }else{
+                return new Promise((resolve)=>{
+                    let fileCheck = {
+                        isPass:true,
+                        fileName:[]
+                    }
                     this.fileList.forEach(item=>{
-                        if(item.uploadList.length<1&&(item.wjmc=='不动产权证'||item.wjmc=='户口簿'||item.wjmc=='房产分户图、宗地图')){
-                            fujianvalidate = false
+                        if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
+                            fileCheck.isPass = false
+                            fileCheck.fileName.push(item.wjmc)
                         }
                     })
-                    resolve(fujianvalidate)
-                }else if(window.baseConfig.versionType.indexOf('延安')>=0||window.baseConfig.versionType.indexOf('邢台')>=0){ 
-                    resolve(true)
-                }else{
-                    let  fujianvalidate = true
-                    this.fileList.forEach(item=>{
-                        if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其它'&&item.wjmc!='现场照'&&item.wjmc.indexOf('身份证')==-1){
-                            fujianvalidate = false
-                        }
-                    })
-                    resolve(fujianvalidate)
-                }
-                
-            })
+                    if(fileCheck.isPass){
+                        resolve(true)
+                    }else{
+                        this.$loading.hide( );
+                        this.$confirm( `附件未上传完成，请先上传${fileCheck.fileName.toString()}`, [ {
+                            text: '知道了'
+                        } ] );
+                    }
+                })
+            }
+           
         },
         //买卖业务的上下步控制
         statusChange(str){
