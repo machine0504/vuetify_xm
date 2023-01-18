@@ -1601,14 +1601,16 @@ export default {
 		//20230112 体验区 工作人员资规或则住建 交款时可手动提交到下一步
 		async jkbzsubmitFn(lc){
 			if((this.isTongLing&&this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(this.versionType.indexOf('体验区')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1))){
-				await this.$http.post('/workflow/jkbzsubmit', {
-					hdxh: this.paramData.ywxh,
-				  ywbh: this.paramData.ywbh,
-					yijian:'同意,已线下交款!'
-				}).then(async res => {
-				  await this.$message.success('提交成功!');
-					await this.$bit.router.back();
-				})
+				await this.$confirm('是否确定已完成线下交款,并提交到下一步骤?',[{text:'取消'},{text:'确定',onPress:async ()=>{
+					await this.$http.post('/workflow/jkbzsubmit', {
+						hdxh: this.paramData.ywxh,
+					  ywbh: this.paramData.ywbh,
+						yijian:'同意,已线下交款!'
+					}).then(async res => {
+					  await this.$message.success('提交成功!');
+						await this.$bit.router.back();
+					})
+				}}])
 			}
 		}
   }

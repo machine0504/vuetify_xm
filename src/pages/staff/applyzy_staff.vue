@@ -521,7 +521,7 @@ export default {
     async getYwdyFn(callback) {
       await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
         this.ywdy = res;
-        if (this.ywdy.ywxl.length == 0) {
+        if (this.ywdy.ywxl.length < 1) {
           this.ywdy.ywxl.push(this.ywdy.hddy);
         }
         if (this.ywdy.hddy.hdczqllb == '限制权' && this.versionType.indexOf('邢台') == -1) {
@@ -549,9 +549,12 @@ export default {
     },
     //根据ywxh获取pageConfig
     async getPageConfigFn(callback, ywxlxh) {
-      if (!ywxlxh) {
+      if (!ywxlxh&&this.ywdy.ywxl[0]) {
         ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-      }
+      }else{
+				this.ywdy.ywxl[0] = this.ywdy.hddy;
+				 ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+			}
       await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
         if (res.sort.length > 0) {
           this.pageConfig = res;

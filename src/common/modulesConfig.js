@@ -270,6 +270,42 @@ const modulesConfig = [
 		],
 		"needShare": "否"
 	}, {
+		"ywxh": "16316",
+		"llywmc": "存量房转移：网签资管备案|收款|登记注销",
+		"sjywmc": "存量房买卖注销",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "买方物权",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "卖方物权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "否"
+	}, {
 		"ywxh": "15761",
 		"llywmc": "测绘成果备案新建",
 		"sjywmc": "测绘成果备案新建",
