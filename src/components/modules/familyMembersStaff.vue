@@ -24,9 +24,10 @@
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_spouse'+index">
                   <bit-title title="配偶">
                     <span style="font-size:14px;color:rgba(0,0,0,0.6)">
-                      (从民政获取<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
-                        <v-icon size="28">mdi-download-outline</v-icon>
-                      </v-btn>)
+                      (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
+                        从民政获取
+                      </v-btn>
+                      )
                     </span>
                     <template slot="btn">
                       <div class="tool-btn-div">
@@ -263,7 +264,7 @@ export default {
     },
     //更新配偶信息
     async updateSpouse() {
-      this.$confirm(`若结果不准确，请前往个人中心-我的单位进行修改`, [
+      this.$confirm(`若结果不准确，请手动删除后重新添加！`, [
         {
           text: '取消',
           onPress: () => {
@@ -277,29 +278,15 @@ export default {
               if (res.familyMenbers) {
                 res.familyMenbers.forEach(item => {
                   if (item.cyxz == '配偶') {
-                    if (this.spouseData.length == 0) {
-                      this.spouseData.unshift({
-                        grlb: '配偶',
-                        grqch: item.grqch,
-                        grxh: item.grxh,
-                        zjlb: '居民身份证',
-                        zjhm: item.zjhm,
-                        lxdh: item.lxdh,
-                        sfyx: '1'
-                      })
-                    } else {
-                      if (this.spouseData[0].zjhm != item.zjhm) {
-                        this.spouseData.unshift({
-                          grlb: '配偶',
-                          grqch: item.grqch,
-                          grxh: item.grxh,
-                          zjlb: '居民身份证',
-                          zjhm: item.zjhm,
-                          lxdh: item.lxdh,
-                          sfyx: '1'
-                        })
-                      }
-                    }
+                    this.spouseData = [{
+                      grlb: '配偶',
+                      grqch: item.grqch,
+                      grxh: item.grxh,
+                      zjlb: '居民身份证',
+                      zjhm: item.zjhm,
+                      lxdh: item.lxdh,
+                      sfyx: '1'
+                    }]
                   }
                 })
               }

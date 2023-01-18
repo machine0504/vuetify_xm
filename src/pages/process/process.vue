@@ -235,7 +235,7 @@
                           <v-stepper-step complete step="">
                             <span class="bz">
                               {{ index + 1 }}.{{ lc.hdmc }}
-                              <template v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">
+                              <template v-if="paymentCode&&paymentCode!='{}' && ( lc.hdmc == '交款')&&(isTongLing)">
                                 <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
                                 <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
                                   <span>复制</span>
@@ -296,7 +296,7 @@
                           <v-stepper-step complete complete-icon="" step="">
                             <span class="bz">
                               {{ index + 1 }}.{{ lc.hdmc }}
-                              <template v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">
+                              <template v-if="paymentCode&&paymentCode!='{}' && ( lc.hdmc == '交款')&&(isTongLing)">
                                 <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
                                 <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
                                   <span>复制</span>

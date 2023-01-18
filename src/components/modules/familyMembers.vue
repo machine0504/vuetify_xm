@@ -24,9 +24,10 @@
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_spouse'+index">
                   <bit-title title="配偶">
                     <span style="font-size:14px;color:rgba(0,0,0,0.6)">
-                      (从民政获取<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
-                        <v-icon size="28">mdi-download-outline</v-icon>
-                      </v-btn>)
+                      (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
+                        从民政获取
+                      </v-btn>
+                      )
                     </span>
                     <template slot="btn">
                       <div class="tool-btn-div" v-if="canEdit">
@@ -182,7 +183,7 @@ export default {
     },
     //更新配偶信息
     async updateSpouse() {
-      this.$confirm(`若结果不准确，请前往个人中心-我的单位进行修改`, [
+      this.$confirm(`若结果不准确，请联系工作人员！`, [
         {
           text: '取消',
           onPress: () => {
@@ -198,7 +199,6 @@ export default {
           }
         }
       ])
-
     },
     //添加子女
     addChildrenFn() {
@@ -222,7 +222,7 @@ export default {
         zjhm: this.data.zjhm,
         grqch: this.data.grqch,
       }).then(async (res) => {
-        this.spouseData = res.spouse ? [res.spouse] : [];
+        this.spouseData = res.spouse ? [res.spouse] : [{}];
         console.log(120, this.spouseData.length, this.canEdit)
         this.childrenData = res.children ? res.children : [];
         this.dwid = res.dwxh;
