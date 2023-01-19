@@ -267,7 +267,7 @@
                     let aLink =  document.createElement('a');//新添加的  尝试
                     let evt = document.createEvent("HTMLEvents");
                     evt.initEvent("click",true,true);
-                    aLink.download = '监管数据导出'+'.'+'xlxs';//新添加的  尝试
+                    aLink.download = '监管数据导出'+'.'+'xlsx';//新添加的  尝试
                     aLink.href= objectUrl;
                     aLink.click() 
                 })
