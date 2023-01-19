@@ -23,13 +23,13 @@
           <v-tab :value="5">6.销售方式</v-tab>
           <v-tab :value="6">7.抵押情况</v-tab>
           <v-tab :value="7">8.价格备案情况</v-tab>
-          <v-tab :value="8">9.预售资金监管</v-tab>
-          <v-tab :value="9">10.物业服务</v-tab>
-          <v-tab :value="10">11.白蚁防治和质量责任承担</v-tab>
-          <v-tab :value="11">12.预售节能环保</v-tab>
-          <v-tab :value="12">13.信息公开</v-tab>
-          <v-tab :value="13">14.预售行为承诺</v-tab>
-          <v-tab :value="14" v-if="this.ywbh != ''">15.附件上传</v-tab>
+         <!-- <v-tab :value="8">9.预售资金监管</v-tab> -->
+          <v-tab :value="8">9.物业服务</v-tab>
+          <v-tab :value="9">10.白蚁防治和质量责任承担</v-tab>
+          <v-tab :value="10">11.节能环保</v-tab>
+          <v-tab :value="11">12.信息公开</v-tab>
+          <!-- <v-tab @click='Step=13' :value="13">14.预售行为承诺</v-tab> -->
+          <v-tab @click='Step=12' :value="12" v-if="this.ywbh != ''">13.附件上传</v-tab>
         </v-tabs>
         <v-tabs v-if="versionType.indexOf('北海')>=0"  center-active left>
           <v-tabs-slider color="#F6844A"></v-tabs-slider>
@@ -38,11 +38,11 @@
           <v-tab @click='Step=3' :value="3">3.商品房</v-tab>
           <v-tab @click='Step=6' :value="6">4.抵押情况</v-tab>
           <v-tab @click='Step=7' :value="7">5.价格备案情况</v-tab>
-          <v-tab @click='Step=8' :value="8">6.预售资金监管</v-tab>
-          <v-tab @click='Step=9' :value="9">7.物业服务</v-tab>
-          <v-tab @click='Step=12' :value="12">8.信息公开</v-tab>
-          <v-tab @click='Step=13' :value="13">9.预售行为承诺</v-tab>
-          <v-tab @click='Step=14' :value="14" v-if="this.ywbh != ''">10.附件上传</v-tab>
+         <!-- <v-tab @click='Step=8' :value="8">6.预售资金监管</v-tab> -->
+          <v-tab @click='Step=8' :value="8">7.物业服务</v-tab>
+          <v-tab @click='Step=11' :value="11">8.信息公开</v-tab>
+          <!-- <v-tab @click='Step=13' :value="13">9.预售行为承诺</v-tab> -->
+          <v-tab @click='Step=12' :value="12" v-if="this.ywbh != ''">10.附件上传</v-tab>
         </v-tabs>
       </div>
     </div>
@@ -750,11 +750,11 @@
       </div>
 
       <!-- 13.资金监管情况 -->
-      <div class="pa-2" v-show="Step == 8">
+      <!-- <div class="pa-2" v-show="Step == 8">
         <zjjg ref="zjjg" :ywbh="ywbh" :ywdy="ywdy" :ywZT="ywZT" :data="ywData" :dwinfoData="dwinfoData"></zjjg>
-      </div>
+      </div> -->
       <!-- 11.预售物业管理 -->
-      <div class="pa-2" v-if="Step == 9">
+      <div class="pa-2" v-if="Step == 8">
         <v-form ref="form" lazy-validation>
           <div class="modules-div">
             <v-card flat>
@@ -866,7 +866,7 @@
       </div>
 
       <!-- 14.预售质量担保 -->
-      <div class="pa-2" v-if="Step == 10">
+      <div class="pa-2" v-if="Step == 9">
         <v-form ref="form" lazy-validation>
           <div class="modules-div">
             <v-card flat>
@@ -943,7 +943,7 @@
         </v-form>
       </div>
       <!-- 15.预售节能 -->
-      <div class="pa-2" v-if="Step == 11">
+      <div class="pa-2" v-if="Step == 10">
         <v-form ref="form" lazy-validation>
           <div class="modules-div">
             <v-card flat>
@@ -1019,7 +1019,7 @@
           <div class="modules-content"></div>
         </v-form>
       </div>
-      <div class="pa-2" v-if="Step == 12">
+      <div class="pa-2" v-if="Step == 11">
         <v-form ref="form" lazy-validation>
           <div class="modules-div">
             <v-card flat>
@@ -1047,45 +1047,8 @@
         </v-form>
       </div>
 
-      <!-- 16.预售环保 -->
-      <div class="pa-2" v-if="Step == 13">
-        <v-form ref="form" lazy-validation>
-          <div class="modules-div">
-            <v-card flat>
-              <div class="bit-title">
-                <bit-title title="预售行为承诺"></bit-title>
-              </div>
-              <div class="modules-content">
-                <v-card outlined>
-                  <v-card-text class="pa-2 pb-3 pt-1">
-                    <span style="color: forestgreen;">
-                      <p>1.承诺严格按照本方案预售商品房。预售方案中主要内容发生变更时，及时报主管部门备案并公示。</p>
-                      <p>2.承诺商品房销售手续合法。不通过任何方式销售或变相销售未取得预售许可证或现售备案证明的商品房，未取得预售许可证或现售备案证明前不收取任何形式或名目的款项。</p>
-                      <p>3.承诺销售场所公示合规。按照规定在销售场所醒目位置公示各种证件、预售方案、合同文本、房源信息等相关信息。</p>
-                      <p>4.承诺销售信息真实透明。取得预售许可证或经现售备案后10日内，一次性公开销预售全部准售房源，不捂盘惜售。</p>
-                      <p>5.承诺合同条款公平合法。采用统一标准的示范文本签订商品房买卖合同，与消费者平等、自愿协商合同条款，不拖延备案。</p>
-                      <p>6.承诺按约定履行义务。不损害购房者的合法权益，确保交付的商品房符合工程质量标准和合同约定，并已依法竣工验收备案；出现质量问题，在保修期内及时修复，造成损失的依法赔偿。</p>
-                      <p>7.承诺允许购房人可以选择使用住房公积金贷款或公积金加商业组合贷款。</p>
-                      <p>如违反以上承诺，本公司负全部责任。</p>
-                      <v-row justify="center" align="center">
-                        <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意预售承诺相关协议']" required color="green" :disabled="!canEdit">
-                          <template v-slot:label>
-                            <div @click.stop>
-                              是否同意该预售行为承诺?
-                            </div>
-                          </template>
-                        </v-checkbox>
-                      </v-row>
-                    </span>
-                  </v-card-text>
-                </v-card>
-              </div>
-            </v-card>
-          </div>
-        </v-form>
-      </div>
       <!-- 17.pdf预览 -->
-      <div class="pa-2" v-if="Step == 14&&this.ywbh != '' && htyl && htyl.length > 0">
+      <div class="pa-2" v-if="Step == 12 &&this.ywbh != '' && htyl && htyl.length > 0">
         <v-form ref="form" lazy-validation>
           <!-- 上传资料 拉取-->
           <div class="modules-div">
@@ -1147,7 +1110,6 @@ import lpb from '@/components/modules/lpb.vue';
 import addRess from '@/components/address/index.vue';
 import xsfa from '@/components/yushou/xsfa.vue';
 import dyqk from '@/components/yushou/dyqk.vue';
-import zjjg from '@/components/yushou/zjjg.vue';
 import ysxklpb from '@/components/yushou/ysxklpb.vue'
 import scanSubmit from '../qzsign/scanSubmit'
 // import ysjn from '@/components/yushou/ysjn.vue';
@@ -1160,12 +1122,11 @@ export default {
       console.log(this.Step)
     },
   },
-  components: { lpb, addRess, upLoad, xsfa, dyqk, zjjg ,ysxklpb},
+  components: { lpb, addRess, upLoad, xsfa, dyqk, ysxklpb},
   data() {
     return {
       nameExit,
       dialogm1: '',
-      checkbox: false,
       dialogFWXX: false,
       itemsFWXX: {
         ywxl: "",
@@ -1511,7 +1472,6 @@ export default {
           this.canEdit = true;
           this.ButtonIsHide = true;
         } else {
-          this.checkbox = true;
           this.canEdit = false;
         }
         if (window.baseConfig.versionType.indexOf('邢台') != -1) {
@@ -2045,14 +2005,9 @@ export default {
 			if (this.$refs.form.validate()) {
 				let xmxxBoolean = await this.validateXmxx();
 				if(xmxxBoolean){
-					if (this.checkbox) {
 					await this.$loading.show();
 					//保存提交
 					this.savesubmitFn();
-					} else {
-						this.Step = 13;
-						this.$message.error("请阅读预售行为承诺并勾选同意!");
-					}
 				}else{
 					this.Step = 2;
 					this.$message.error("请先维护项目名称及项目相关信息!"); 
@@ -2536,9 +2491,6 @@ export default {
   margin-left: 10px;
   /*  */
   height: 50px;
-}
-.checkBox {
-  display: inline;
 }
 .lpb-show-span{
 	cursor: pointer;

@@ -327,7 +327,7 @@
           <div class="modules-div">
             <v-card flat>
               <div class="modules-content">
-                <div>
+                <div v-if="versionType.indexOf('北海')<0">
                   <div class="bit-title">
                     <bit-title title="业务"></bit-title>
                   </div>
@@ -592,7 +592,7 @@
       <div class="pa-2" v-if="Step == 7">
         <v-form ref="form" lazy-validation>
           <template v-if="zhlist && zhlist.length > 0">
-            <div class="modules-div">
+            <div class="modules-div" v-if="versionType.indexOf('北海')<0">
               <v-card flat>
                 <div class="bit-title">
                   <bit-title title="业务"></bit-title>
@@ -611,7 +611,7 @@
                 </v-card>
               </v-card>
             </div>
-            <div class="modules-div">
+            <div class="modules-div" v-if="versionType.indexOf('北海')<0">
               <v-card flat>
                 <div class="bit-title">
                   <bit-title title="项目"></bit-title>
@@ -2058,13 +2058,19 @@ export default {
 			if (this.$refs.form.validate()) {
 				let xmxxBoolean = await this.validateXmxx();
 				if(xmxxBoolean){
-					if (this.checkbox) {
-					await this.$loading.show();
-					//保存提交
-					this.savesubmitFn();
-					} else {
-						this.Step = 13;
-						this.$message.error("请阅读预售行为承诺并勾选同意!");
+					if(this.versionType.indexOf('北海')!=-1){
+						await this.$loading.show();
+						//保存提交
+						this.savesubmitFn();
+					}else{
+						if (this.checkbox) {
+							await this.$loading.show();
+							//保存提交
+							this.savesubmitFn();
+						} else {
+							this.Step = 13;
+							this.$message.error("请阅读预售行为承诺并勾选同意!");
+						}
 					}
 				}else{
 					this.Step = 2;

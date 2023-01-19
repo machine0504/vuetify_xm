@@ -1,7 +1,7 @@
 <template>
 	<v-form ref="form_dyqk" lazy-validation v-if="show">
 		<!-- 业务 -->
-		<div class="modules-div">
+		<div class="modules-div" v-if="versionType.indexOf('北海')<0">
 			<v-card flat>
 				<div class="bit-title"><bit-title title="业务"></bit-title></div>
 				<v-card outlined>
