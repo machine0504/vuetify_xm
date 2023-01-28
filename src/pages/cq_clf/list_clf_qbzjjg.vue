@@ -29,10 +29,13 @@
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input auto-grow label="监管金额" v-model="searchInfo.jgzjzje" ></bit-input>
                 </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select  label="监管类型" :items="jglxarr"  v-model="searchInfo.jglx" item-text="text" item-value="value"></bit-select>
+                </v-col>
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
-                    <v-btn color="primary" @click='exportExcel'>导出</v-btn>
+                   <v-btn color="primary" @click='exportExcel'>导出</v-btn>
                    <v-btn @click='searchFn' style="margin-left:5px"  color="primary">搜索</v-btn>
-                    <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
+                   <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
                 </v-col>
             </v-row>
         </div>
@@ -176,7 +179,9 @@
             page: 1,
             pageCount: 0,
             showdio:false,
-            query:''
+            query:'',
+            jglxarr:[{text:'一次性付款',value:'全款'},{text:"贷款付款",value:'贷款'}]
+          
             }
 		},
 		async created() {
@@ -261,13 +266,19 @@
                 this.$router.push({path:'detail_clf_zijin',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
             exportExcel(){
-                this.$http.post('/bms/search/exportCQzjjgList',{data:[...this.listData]}).then(res=>{
-                    let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
+                this.$http.post('/bms/search/exportCQzjjgList',{query:this.query,... this.pageInfo,...this.searchInfo}).then(res=>{
+                    let byteString = atob(res.file); //base64 解码
+                    let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
+                    let intArray = new Uint8Array(arrayBuffer); //创建视图
+                        for (let i = 0; i < byteString.length; i++) {
+                            intArray[i] = byteString.charCodeAt(i);
+                        }
+                    let blob =  new Blob([intArray],{type: "application/vnd.ms-excel;charset=utf-8;"})
                     let objectUrl = URL.createObjectURL(blob);
                     let aLink =  document.createElement('a');//新添加的  尝试
                     let evt = document.createEvent("HTMLEvents");
                     evt.initEvent("click",true,true);
-                    aLink.download = '监管数据导出'+'.'+'xlsx';//新添加的  尝试
+                    aLink.download ='监管数据导出'+'.'+'xlsx';//新添加的  尝试
                     aLink.href= objectUrl;
                     aLink.click() 
                 })
