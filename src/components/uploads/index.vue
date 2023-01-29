@@ -871,7 +871,7 @@ export default {
             })
           } else {
             //上传分片
-            axios.all(chunks.map((item) => {
+            axios.all(chunks.filter(chunk => chunk.success == false).map((item) => {
               return axios.post(window.baseConfig.baseUrl + '/sharding/save/fragment', {
                 "data": item.data,
                 "fileMd5": item.fileMd5,
