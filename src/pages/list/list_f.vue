@@ -541,14 +541,14 @@ export default {
 						},
 						zh:{
 							qzh:postZH,
-							xzh:postZH,
+							xzh:null,
 							f:[]
 						},
 					}
 					res.lpb.forEach(val=>{
 						postData.zh.f.push({
 							qf:val,
-							xf:[val]
+							xf:[]
 						})
 					})
 					//生成业务

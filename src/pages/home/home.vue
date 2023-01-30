@@ -768,7 +768,7 @@ export default {
 				let url = encodeURIComponent(`https://www.tlsbdc.cn/tlweb/app/tlcx.html?token=${wstToken}`);
 				this.$bit.router.push('/iframe_page',{iframeUrl: url,marginTop:60});
 			}else{
-				let url = `https://www.tlsbdc.cn/tlweb/bdc_search.html?token=${wstToken}`;
+				let url = `https://www.tlsbdc.cn/tlweb/bdcsearch.html?token=${wstToken}`;
 				window.open(url,"_blank");
 			}
 		}
