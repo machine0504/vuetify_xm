@@ -413,12 +413,16 @@ export default {
                                 }})
                             this.btnType.btns.push({str: `分享签名二维码`,color: '#1976d2',
                                 fn:()=>{
+                                    let str = '请您确认签名信息是否无误' 
+                                    if(this.versionType.indexOf('重庆')>=0){
+                                        str = '请权利人使用渝快办扫描此二维码'
+                                    }
                                     let shareConfig={
                                         config1: `扫码确认买卖业务信息:`,
                                         config2: '有待签署的文件',
                                         config11: '业务编号:',
                                         config22: this.ywbh,
-                                        config3: `请您确认签名信息是否无误`
+                                        config3: str
                                     }
                                     this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                 }
@@ -759,23 +763,31 @@ export default {
 		} ,
         //同意二维码
         showAcceptFn(){
+            let str = '请您确认签名信息是否无误' 
+            if(this.versionType.indexOf('重庆')>=0){
+                str = '请权利人使用渝快办扫描此二维码'
+            }
             let shareConfig={
                 config1: `扫码确认买卖业务信息:`,
                 config2: '有待确认的信息',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请您确认买卖业务信息是否无误`
+                config3:str
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
         //签名二维码
         showScanFn(){
+            let str = '请您确认签名信息是否无误' 
+            if(this.versionType.indexOf('重庆')>=0){
+                str = '请权利人使用渝快办扫描此二维码'
+            }
             let shareConfig={
                 config1: `扫码确认买卖业务信息:`,
                 config2: '有待签署的文件',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请您确认签名信息是否无误`
+                config3: str
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_clf_bg', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
