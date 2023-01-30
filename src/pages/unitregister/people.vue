@@ -870,13 +870,14 @@ export default {
                   ${rgsdata.dwqch}`,
         config3: `请分享此二维码给法定代表人审核`,
       };
-      let sessionId = "shareConfig_" + this.$bit.uuid();
-      this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-      this.$loading.hide();
-      this.$bit.router.replace("/share", {
-        share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,
-        shareType: sessionId,
-      });
+      this.$bit.shareCodeFn(shareConfig, 'bitscan/unitfr', `ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,false)
+      // let sessionId = "shareConfig_" + this.$bit.uuid();
+      // this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+      // this.$loading.hide();
+      // this.$bit.router.replace("/share", {
+      //   share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,
+      //   shareType: sessionId,
+      // });
     },
   },
 };
