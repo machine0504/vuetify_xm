@@ -266,7 +266,7 @@
                 this.$router.push({path:'detail_clf_zijin',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
             },
             exportExcel(){
-                this.$http.post('/bms/search/exportCQzjjgList',{query:this.query,... this.pageInfo,...this.searchInfo}).then(res=>{
+                this.$http.post('/bms/search/exportCQzjjgList',{query:this.query,...this.searchInfo}).then(res=>{
                     let byteString = atob(res.file); //base64 解码
                     let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
                     let intArray = new Uint8Array(arrayBuffer); //创建视图

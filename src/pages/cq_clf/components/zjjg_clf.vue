@@ -635,7 +635,7 @@ export default {
 				this.zjjgxz=false
 				this.firstval='自愿放弃资金监管'
 				this.zjtg_jd_agree=true
-				if(this.data.hd.sjywmc.indexOf('注销')<0){
+				if(this.datainfo.hd.sjywmc.indexOf('注销')<0){
 					this.dialog=true
 				}
 			}
@@ -750,7 +750,7 @@ export default {
 				khyh:this.datainfo.zjjg.ydzhxx.khyh,
 				yhkh:this.datainfo.zjjg.ydzhxx.yhzh,
 				zjlx:"",
-				yhlhh :this.data.hd.clfzjjgYhkhYdLianHangHao
+				yhlhh :this.datainfo.hd.clfzjjgYhkhYdLianHangHao
 			}
 			this.yd_gr_data.forEach(item=>{
 				if(item.grqch==this.datainfo.zjjg.ydzhxx.grqch){
@@ -798,7 +798,7 @@ export default {
 				khyh:this.datainfo.zjjg.jdzhxx.khyh,
 				yhkh:this.datainfo.zjjg.jdzhxx.yhzh,
 				zjlx:"",
-				yhlhh :this.data.hd.clfzjjgYhkhJdLianHangHao
+				yhlhh :this.datainfo.hd.clfzjjgYhkhJdLianHangHao
 			}
 			this.jd_gr_data.forEach(item=>{
 				if(item.grqch==this.datainfo.zjjg.jdzhxx.grqch){
