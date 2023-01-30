@@ -70,9 +70,9 @@
                               style="margin-left:15px"
                             ></v-img>
                           </div>
-                          <span class="icon-text" style="display: block" v-if="item1.sjywmc">{{item.fzmc=='综合事项查询'?item1.hdzsmc?item1.hdzsmc:item1.sjywmc:
-                            (item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)
-                          }}</span>
+                          <span class="icon-text" style="display: block" v-if="item1.sjywmc">
+                            {{item.fzmc=='综合事项查询'?item1.hdzsmc?item1.hdzsmc:item1.sjywmc:(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)}}
+                          </span>
                         </v-card>
                       </v-col>
                     </template>
@@ -317,7 +317,7 @@ export default {
           this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
             //添加住房建筑审核菜单 红点数字
           if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管') !== -1){
-            if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('重庆')!=-1){
+            if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('体验区')!=-1){
               let ywxharr = []
               this.menusGroup.forEach(fz=>{
                 fz.children.forEach(caidan=>{

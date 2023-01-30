@@ -63,7 +63,12 @@
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1">邀请成员</v-btn>
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
       </v-card-actions>
-      <v-card-title><span class="headline">{{grInfo.dqdwlb == '有房家庭'?'家庭成员列表':'单位成员列表'}}</span></v-card-title>
+      <v-card-title><span class="headline">{{grInfo.dqdwlb == '有房家庭'?'家庭成员列表':'单位成员列表'}}</span> <span v-if="grInfo.dqdwlb == '有房家庭'" style="font-size:14px;color:rgba(0,0,0,0.6);margin-left:5px;">
+          (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
+            从民政获取
+          </v-btn>
+          )
+        </span></v-card-title>
       <v-card-text>
         <v-expansion-panels popout focusable>
           <v-expansion-panel v-for="(item, i) in memberData" :key="i" @click="sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)">
@@ -152,26 +157,10 @@
           <v-form ref="form_gz" lazy-validation v-model="valid_gz">
             <v-row>
               <v-col cols="12">
-                <v-autocomplete
-                  v-model="gz_zjhm"
-                  itemText="dwqch"
-                  itemValue="zjhm"
-                  :items="states"
-                  label="上级单位名称"
-                  placeholder="请输入关键字查找,支持模糊搜索"
-                  hide-no-data
-                  :loading="isLoading"
-                  :search-input.sync="gz_dwqch"
-                >
+                <v-autocomplete v-model="gz_zjhm" itemText="dwqch" itemValue="zjhm" :items="states" label="上级单位名称" placeholder="请输入关键字查找,支持模糊搜索" hide-no-data :loading="isLoading" :search-input.sync="gz_dwqch">
                   <template v-slot:append-outer>
-                    <v-slide-x-reverse-transition
-                      mode="out-in"
-                    >
-                      <v-icon
-                        color="info"
-                        @click="searchDw"
-                        v-text="'mdi-database-search'"
-                      ></v-icon>
+                    <v-slide-x-reverse-transition mode="out-in">
+                      <v-icon color="info" @click="searchDw" v-text="'mdi-database-search'"></v-icon>
                     </v-slide-x-reverse-transition>
                   </template>
                 </v-autocomplete>
@@ -263,7 +252,7 @@ export default {
       Idrules: [v => !!v || "不能为空"],
       gz_dwqch: '',
       gz_zjhm: '',
-      states:[],
+      states: [],
       isLoading: false,
       //如果fjdwxh有值 表示是子单位 不展示权限管理按钮
       fjdwxh: null,
@@ -280,7 +269,7 @@ export default {
       await this.$http.post('/organization/getChildDw', {
         fjdwxh: this.dwxh
       }).then(res => {
-        if (res&& JSON.stringify(res) != "{}") {
+        if (res && JSON.stringify(res) != "{}") {
           this.isHaveChildUnit = true
         }
       })
@@ -288,14 +277,14 @@ export default {
   },
   methods: {
     //查找单位
-    searchDw(){
-      this.isLoading=true
-      this.$http.post('/organization/getExaminedDwList',{
-        dwqch:this.gz_dwqch,
-      }).then(res=>{
+    searchDw() {
+      this.isLoading = true
+      this.$http.post('/organization/getExaminedDwList', {
+        dwqch: this.gz_dwqch,
+      }).then(res => {
         console.log(res)
-        this.isLoading=false
-        this.states=res
+        this.isLoading = false
+        this.states = res
       })
     },
     //挂载弹窗
@@ -319,6 +308,25 @@ export default {
       } else {
         this.$router.push({ path: '/unitregister' });
       }
+    },
+    //更新配偶信息
+    async updateSpouse() {
+      this.$confirm(`若结果不准确，请联系工作人员！`, [
+        {
+          text: '取消',
+          onPress: () => {
+
+          }
+        },
+        {
+          text: '确定',
+          onPress: () => {
+            this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res => {
+              await this.init();
+            })
+          }
+        }
+      ])
     },
     //挂载分享
     async gzShare() {
@@ -352,7 +360,7 @@ export default {
           }
         });
         await this.$http.get('/v1/user/getSsdwlbByGrxh').then(res => {
-          console.log(123,res);
+          console.log(123, res);
           this.items = res;
         });
         await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res => {
@@ -563,10 +571,10 @@ export default {
           }
         })
         //汉中不展示有房家庭
-        if(this.versionType.indexOf('汉中')!=-1){
+        if (this.versionType.indexOf('汉中') != -1) {
           this.items.forEach((v, i) => {
             //汉中不展示有房家庭
-            if(v.dwlb.indexOf('有房家庭')!=-1){
+            if (v.dwlb.indexOf('有房家庭') != -1) {
               this.items.splice(i, 1)
             }
           })
@@ -786,29 +794,29 @@ export default {
     //移除成员
     async detach() {
       // if (this.dqdwlb.indexOf('有房家庭') !== -1 || this.dqdwlb.indexOf('研发人员') !== -1 || this.dqdwlb.indexOf('体验用户') !== -1 || this.dqdwlb.indexOf('公积金') !== -1) {
-        console.log(this.index);
-        this.$confirm('确认移除成员.014MDX', [
-          { text: '取消' },
-          {
-            text: '确认',
-            onPress: () => {
-              this.$http
-                .post('/organization/management/removeUser', {
-                  grxh: this.grxh,
-                  dwxh: this.dwxh
-                })
-                .then(res => {
-                  this.disabled = true;
-                  let newarr = [];
-                  newarr.push(this.memberData[this.index]);
-                  this.memberData = this.memberData.filter(item => {
-                    let list = newarr.map(v => v.grxh);
-                    return !list.includes(item.grxh);
-                  });
+      console.log(this.index);
+      this.$confirm('确认移除成员.014MDX', [
+        { text: '取消' },
+        {
+          text: '确认',
+          onPress: () => {
+            this.$http
+              .post('/organization/management/removeUser', {
+                grxh: this.grxh,
+                dwxh: this.dwxh
+              })
+              .then(res => {
+                this.disabled = true;
+                let newarr = [];
+                newarr.push(this.memberData[this.index]);
+                this.memberData = this.memberData.filter(item => {
+                  let list = newarr.map(v => v.grxh);
+                  return !list.includes(item.grxh);
                 });
-            }
+              });
           }
-        ]);
+        }
+      ]);
       // } else {
       //   let dqgrqch = this.grInfo.grqch;
       //   let shareConfig = {
