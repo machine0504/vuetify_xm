@@ -415,11 +415,7 @@ export default {
 		async getDetailDataFn(callback) {
 			await this.$http.post('/v2/business/queryQzxData', { ywbh: this.ywbh }, { bitload: false }).then(async res => {
 				this.ywData = res;
-				if (
-					this.ywData.hd &&
-					this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch &&
-					(this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm))
-				) {
+				if (this.ywData.hd && this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch && (this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm)) ) {
 					this.isFQR = '是';
 				}
 				this.ywData.zh.f.sort((a, b) => {
@@ -468,7 +464,7 @@ export default {
 		},
 		//按钮判断
 		async btnTypeFn() {
-			if(!this.ywData.zh.xzh&&this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是'){
+			if(!this.ywData.zh.xzh&&this.ywdy.hddy.hdwzh === '首活动'&&this.ywData.hd.hdwzh === '首活动'&& this.isFQR == '是'){
 				this.btnType = {
 					tip: `请先上传excel!`,
 					btns:[
@@ -482,7 +478,7 @@ export default {
 						}
 					],
 				}
-			}else if (this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是') {
+			}else if (this.ywdy.hddy.hdwzh === '首活动'&&this.ywData.hd.hdwzh === '首活动'&& this.isFQR == '是') {
 				this.btnType = {
 					tip: `请确认以上信息,如实无误!`,
 					btns: [
