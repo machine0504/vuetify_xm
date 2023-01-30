@@ -408,8 +408,8 @@ export default [
 	},
 	{
 		//重庆 保证企业帮助提交资金监管的菜单
-		path: '/list_cqzh_cx',
-		name: 'list_cqzh_cx',
+		path: '/cqzh_cx',
+		name: 'cqzh_cx',
 		component: () => import('@/pages/cq_clf/list_cqzh_cx'),
 		meta: {
 			auth: true

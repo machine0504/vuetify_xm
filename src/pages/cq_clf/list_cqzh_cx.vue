@@ -1,11 +1,12 @@
 <template>
     <div style='height:100%;width:100%'>
+        <v-form ref="form_jd_xx" lazy-validation>
         <div class='yewu-box'>
             <div class="search-div" ref="searchDiv">
             <div class="r">
-                <bit-input class="search-input"   required v-model="search.qlrmc" auto-grow label="权利人名称" placeholder="请输入权利人名称"></bit-input>
-                <bit-input class="search-input" required v-model="search.zjh" auto-grow label="权利人证件号" placeholder="请输入权利人证件号"></bit-input>
-                <bit-input class="search-input" required v-model="search.bdcdyh" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+                <bit-input class="search-input" :rules="formRules.NOEmpty" required v-model="search.qlrmc" auto-grow label="权利人名称" placeholder="请输入权利人名称"></bit-input>
+                <bit-input class="search-input" :rules="formRules.NOEmpty" required v-model="search.zjh" auto-grow label="权利人证件号" placeholder="请输入权利人证件号"></bit-input>
+                <bit-input class="search-input" :rules="formRules.hbdcdyhRules" required v-model="search.bdcdyh" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
                 <!-- <bit-input class="search-input"   required v-model="searchData.jyywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input> -->
                 <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFnClick">
                     <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
@@ -40,6 +41,7 @@
                 </v-data-table>
             </div>
         </div>
+    </v-form>
 	</div >
 </template>
 
@@ -47,7 +49,7 @@
     import { formRules } from '@/common/validate-rules.js';
 	export default {
 		
-        name:'list_cqzh_cx',
+        name:'cqzh_cx',
 		data(){
             return {
 			versionType:window.baseConfig.versionType,
@@ -81,17 +83,24 @@
 		methods: {
             headerFn(){
                     this.headers = [
-                        { text: '权利人证件号', align: 'center', sortable: false, class: 'bit-table-header', value: 'ywbh' },
-                        { text: '证件号', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
-                        { text: '不动产单元号', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
-                        { text: '不动产权证号', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-                        { text: '登记时间', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-                        { text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
-                        { text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+                        { text: '权利人名称', align: 'center', sortable: false, class: 'bit-table-header', value: 'QLRMC' },
+                        { text: '证件号', align: 'center', sortable: false, class: 'bit-table-header', value: 'ZJH' },
+                        { text: '不动产单元号', align: 'center', sortable: false, class: 'bit-table-header', value: 'BDCDYH' },
+                        { text: '不动产权证号', align: 'center', sortable: false, class: 'bit-table-header', value: 'BDCQZH' },
+                        { text: '登记时间', align: 'center', sortable: false, class: 'bit-table-header', value: 'DJSJ' },
+                        { text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'BZ' },
+                        { text: '角色', align: 'center', sortable: false, class: 'bit-table-header', value: 'JS' },
                     ]
             },
 			searchFnClick(){
-                this.$http.post('/adiAllPost/yth-get-hbk',{...this.search})
+                if(!this.$refs.form_jd_xx.validate()){
+                    this.$message.error('请将搜索信息填写完整!')
+                    return false
+                }
+                this.$http.post('/adiAllPost/yth-get-hbk',{...this.search}).then(res=>{
+                    console.log(res)
+                    this.listData = res.ZTT_GY_QLR
+                })
             },
         }
 }
