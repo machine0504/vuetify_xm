@@ -44,7 +44,7 @@
 			<!-- <v-row class="ma-0" justify="center">
 				<v-card-actions><bit-tip tip="温馨提示:请保存此二维码图片,以便后续使用" center></bit-tip></v-card-actions>
 			</v-row> -->
-			<v-row v-if="versionType.indexOf('重庆')!=-1&&shareConfig.config2&&shareConfig.config2=='房源委托申请'" class="ma-0" justify="center">
+			<v-row v-if="versionType.indexOf('重庆')!=-1" class="ma-0" justify="center">
 				<v-card-actions><bit-tip tip="渝快办:进入愉悦生活专区,“住”购房服务板块,点击“更多”,二手房交易,点击扫一扫" center></bit-tip></v-card-actions>
 			</v-row>
 			<div class="mt-2" style="display: flex;justify-content:center;align-items: center; width: 100%;margin-bottom:10px;">
@@ -121,12 +121,12 @@ export default {
 			if(this.shareConfig.buttonControl=='房源委托'){
 				this.$router.replace('/list_clf_zjwt')
 			}else if(this.shareConfig.buttonControl=='房源发布'){
-				this.$router.replace('/list_clf_zjfb？ywxh=80033')
+				this.$router.replace('/list_clf_zjfb?ywxh=80033')
 			}
 		},
 		backDetail(){
 			if(this. shareConfig.config2=='房源委托申请'){
-                this.$router.replace(`/fwwt_xq？ywbh=${this.shareConfig.config22}&ywxh=${80020}`)
+                this.$router.replace(`/fwwt_xq?ywbh=${this.shareConfig.config22}&ywxh=${80020}`)
 			}else{
                 this.$router.back()
 			}
