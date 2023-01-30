@@ -1,7 +1,7 @@
 export default [{
     path: '/index',
     name: 'index',
-    component: () =>window.baseConfig.versionType.indexOf( '连云港' ) != -1?import('../pages/home/home_lyg'):window.baseConfig.versionType.indexOf( '盐城' ) != -1||window.baseConfig.versionType.indexOf( '延安' ) != -1||window.baseConfig.versionType.indexOf( '邢台' ) != -1||window.baseConfig.versionType.indexOf( '北海' ) != -1||window.baseConfig.versionType.indexOf( '宝鸡' ) != -1||window.baseConfig.versionType.indexOf( '济源' ) != -1||window.baseConfig.versionType.indexOf( '体验' ) != -1||window.baseConfig.versionType.indexOf( '息县' ) != -1||window.baseConfig.versionType.indexOf( '府谷' ) != -1||window.baseConfig.versionType.indexOf( '重庆' ) != -1||((window.baseConfig.versionType.indexOf( '铜陵' ) != -1||window.baseConfig.versionType.indexOf( '汉中' ) != -1)&&window.baseConfig.lb.indexOf( '测试' ) != -1)?import('../pages/home/new_index'):import('../pages/home/home')
+    component: () =>window.baseConfig.versionType.indexOf( '连云港' ) != -1?import('../pages/home/home_lyg'):window.baseConfig.versionType.indexOf( '盐城' ) != -1||window.baseConfig.versionType.indexOf( '延安' ) != -1||window.baseConfig.versionType.indexOf( '邢台' ) != -1||window.baseConfig.versionType.indexOf( '北海' ) != -1||window.baseConfig.versionType.indexOf( '宝鸡' ) != -1||window.baseConfig.versionType.indexOf( '济源' ) != -1||window.baseConfig.versionType.indexOf( '体验' ) != -1||window.baseConfig.versionType.indexOf( '息县' ) != -1||window.baseConfig.versionType.indexOf( '府谷' ) != -1||window.baseConfig.versionType.indexOf( '重庆' ) != -1||window.baseConfig.versionType.indexOf( '铜陵' ) != -1||(window.baseConfig.versionType.indexOf( '汉中' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) != -1)?import('../pages/home/new_index'):import('../pages/home/home')
 },
 //最新版首页
 {
