@@ -75,7 +75,7 @@
 											style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;opacity: 0;z-index: 2;width: 100%;height: 100%;cursor: pointer; "
 											accept=".xlsx,.xls"
 										/>
-										<span style="color:#1976d2;">重新上传匹配</span>
+										<span style="color:#1976d2;">重新匹配</span>
 										<v-icon style="width: 36px;font-size: 30px;color:#1976d2;">mdi-cloud-upload</v-icon>
 									</div>
 								</template>
