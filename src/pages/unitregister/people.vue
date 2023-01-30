@@ -348,15 +348,15 @@ export default {
       this.btnAble=data
     },
     //选择审核方式
-    xzshfs(){
+    async xzshfs(){
       this.dialog=false
       //法人审核
       if(this.radioGroup=='1'){
-         this.$http
+         await this.$http
             .post("/organization/register", this.objData)
-            .then(res=>{
+            .then(async res=>{
                if (res.newUserID) {
-                this.func(res.newUserID);
+                await this.func(res.newUserID);
                 let unitdata = {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
@@ -368,7 +368,7 @@ export default {
                   dwqch: this.$refs.company.name,
                 }
                
-                this.share1(unitdata,rgsdata);
+                await this.share1(unitdata,rgsdata);
             
               } else {
                 this.$confirm("注册失败.014MDX", [
@@ -419,9 +419,9 @@ export default {
           // }else{
            await this.$http
             .post("/organization/register", this.objData)
-            .then((res) => {
+            .then(async (res) => {
               if (res.newUserID) {
-                this.func(res.newUserID);
+                await this.func(res.newUserID);
                 let unitdata = {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
@@ -433,7 +433,7 @@ export default {
                   dwqch: this.$refs.company.name,
                 }
                 
-                this.share1(unitdata,rgsdata);
+                await this.share1(unitdata,rgsdata);
             
               } else {
                 this.$confirm("注册失败.014MDX", [
@@ -469,9 +469,9 @@ export default {
               fzrlxdh: this.$refs.money.wtdlrlxdh,
               dwlxdh:this.$refs.money.dwlxdh
             })
-            .then((res) => {
+            .then(async (res) => {
               if (res.newUserID) {
-                this.func(res.newUserID);
+                await this.func(res.newUserID);
                 let unitdata = {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
@@ -483,7 +483,7 @@ export default {
                   dwlb: this.dwlb,
                   dwqch: this.$refs.money.name,
                 }
-                this.share(unitdata,rgsdata);
+                await this.share(unitdata,rgsdata);
               } else {
                 this.$confirm("注册失败.014MDX", [
                   {
@@ -513,9 +513,9 @@ export default {
               dwlxdh:this.$refs.government.dwlxdh,
               xzqhxh:this.$refs.government.xzqhxh
             })
-            .then((res) => {
+            .then(async (res) => {
               if (res.newUserID) {
-                this.func(res.newUserID);
+                await this.func(res.newUserID);
                 if (!this.dqstate) {
                 let unitdata = {
                   ywbh: res.ywbh,
@@ -527,7 +527,7 @@ export default {
                   dwlb: this.dwlb,
                   dwqch: this.$refs.government.name,
                 }
-                this.share1(unitdata,rgsdata);
+                await this.share1(unitdata,rgsdata);
                 }
               } else {
                 this.$confirm("注册失败.014MDX", [
@@ -564,9 +564,9 @@ export default {
               fzrlxdh: this.$refs.resouce.wtdlrlxdh,
               dwlxdh:this.$refs.resouce.dwlxdh
             })
-            .then((res) => {
+            .then(async (res) => {
               if (res.newUserID) {
-                this.func(res.newUserID);
+                await this.func(res.newUserID);
                 let unitdata = {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
@@ -578,7 +578,7 @@ export default {
                   dwqch: this.$refs.resouce.name,
                   
                 }
-                this.share1(unitdata,rgsdata);
+                await this.share1(unitdata,rgsdata);
               } else {
                 this.$confirm("注册失败.014MDX", [
                   {
@@ -608,9 +608,9 @@ export default {
               fzrlxdh: this.$refs.other.wtdlrlxdh,
               dwlxdh:this.$refs.other.dwlxdh
             })
-            .then((res) => {
+            .then(async (res) => {
               if (res.newUserID) {
-                this.func(res.newUserID);
+                await this.func(res.newUserID);
                 let unitdata = {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
@@ -621,7 +621,7 @@ export default {
                   dwlb: this.dwlb,
                   dwqch: this.$refs.other.name,
                 }
-                this.share1(unitdata,rgsdata);
+                await this.share1(unitdata,rgsdata);
               } else {
                 this.$confirm("注册失败.014MDX", [
                   {
@@ -655,9 +655,9 @@ export default {
               fzrlxdh: this.$refs.bz.wtdlrlxdh,
               dwlxdh:this.$refs.bz.dwlxdh
             })
-            .then((res) => {
+            .then(async (res) => {
               if (res.newUserID) {
-                this.func(res.newUserID);
+                await this.func(res.newUserID);
                 let unitdata = {
                   ywbh: res.ywbh,
                   hdxh: res.hdxh,
@@ -668,7 +668,7 @@ export default {
                   dwlb: this.dwlb,
                   dwqch: this.$refs.bz.name,
                 }
-                this.share1(unitdata,rgsdata);
+                await this.share1(unitdata,rgsdata);
               } else {
                 this.$confirm("注册失败.014MDX", [
                   {
@@ -864,15 +864,16 @@ export default {
     },
     //非银行
     share1(unitdata,rgsdata) {
+      console.log(101,unitdata,rgsdata)
       let shareConfig = {
         config4: `${rgsdata.fzrqch}(${"单位管理员"}),申请注册${rgsdata.dwlb}
                   -
                   ${rgsdata.dwqch}`,
         config3: `请分享此二维码给法定代表人审核`,
       };
-      this.$bit.shareCodeFn(shareConfig, 'bitscan/unitfr', `ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,false)
+      this.$bit.shareCodeFn(shareConfig, '/unitfr', `ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,false)
       // let sessionId = "shareConfig_" + this.$bit.uuid();
-      // this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+      // sessionStorage.setItem(sessionId, JSON.stringify(shareConfig));
       // this.$loading.hide();
       // this.$bit.router.replace("/share", {
       //   share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,

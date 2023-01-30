@@ -214,6 +214,11 @@ export default [{
         path:'/go_page_html',
         name:'go_page_html',
         component:()=>import('@/pages/pay/go_page_html')
+    },
+    {
+        path:'/tlbdccx',
+        name:'tlbdccx',
+        component:()=>import('@/pages/bdcselect/tlbdccx')
     }
 
 ]
