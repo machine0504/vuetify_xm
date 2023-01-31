@@ -151,7 +151,23 @@
 				</v-tab>
 				<v-tab-item :eager="false" :value="`tab_f_0`" :key="`tab_f_0`" style="width: 100%;height: 100%;">
 					<div class="f_div">
-						<div class="f_tool_div"></div>
+						<div class="f_tool_div" style="width: 75%;margin: 0 auto;">
+							<div class="search_div" style="flex: 1;">
+								<bit-input class="search-input bit-search-input" v-model="keyword" auto-grow label="关键词" placeholder="请输入关键词">
+								  <template v-slot:bitappend>
+								    <template>
+								      <v-btn class="mb-1 ml-2 mt-1" color="primary">
+								        <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+								        搜索
+								      </v-btn>
+								    </template>
+								  </template>
+								</bit-input>
+							</div>
+							<div class="choose_div" style="margin-left: 5%;padding-bottom: 4px;">
+								<bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="fShowModel" radio :nullAble="false" :items="[{ text: '全部', value: '全部' },{ text: '已匹配', value: '是',color:'#4caf50' },{ text: '未匹配', value: '否',color:'#fb8c00' }]"></bit-checkbox>
+							</div>
+						</div>
 						<div class="f_list_div" ref="resultRef">
 							<v-data-table
 								class="bit-table-2"
@@ -165,10 +181,15 @@
 								fixed-header
 								:single-expand="singleExpand"
 								:expanded.sync="expanded"
+								:search="keyword"
 								disable-pagination
-								disable-filtering
 								disable-sort
 							>
+								<!-- 是否匹配 -->
+								<template v-slot:item.isMatched="{ item }">
+									<template v-if="item.isMatched==='是'"><span style="color:#4caf50;font-weight: 600;">是</span></template>
+									<template v-if="item.isMatched==='否'"><span style="color:#fb8c00;font-weight: 600;">否</span></template>
+								</template>
 								<!-- 操作 -->
 								<template v-slot:item.btns="{ item }">
 									<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
@@ -309,6 +330,7 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
+			keyword:'',
 			ywbh: '',
 			ywxh: '',
 			ywdy: null,
@@ -316,12 +338,14 @@ export default {
 			btnType: {},
 			zjlbData: [],
 			listLoad: false,
+			fShowModel:'全部',
 			isFQR: '',
 			headers: [
-				{ text: '房号', align: 'center', value: 'qf.fh' },
-				{ text: '规划用途', align: 'center', value: 'qf.ghyt' },
-				{ text: '建筑面积(㎡)', align: 'center', value: 'qf.jzmj' },
+				{ text: '房号', align: 'center', value: 'qf.fh',width: '80px' },
+				{ text: '规划用途', align: 'center', value: 'qf.ghyt',filterable:false },
+				{ text: '建筑面积(㎡)', align: 'center', value: 'qf.jzmj',filterable:false },
 				{ text: '坐落', align: 'center', value: 'qf.zl' },
+				{ text: '是否匹配', align: 'center', value: 'isMatched',filter:this.matchedFn},
 				{ text: '操作', align: 'center nowrap', value: 'btns', width: '80px' }
 			],
 			resultRefH: 740,
@@ -391,16 +415,43 @@ export default {
 		async getDetailDataFn(callback) {
 			await this.$http.post('/v2/business/queryQzxData', { ywbh: this.ywbh }, { bitload: false }).then(async res => {
 				this.ywData = res;
-				if (
-					this.ywData.hd &&
-					this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch &&
-					(this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm))
-				) {
+				if (this.ywData.hd && this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch && (this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm)) ) {
 					this.isFQR = '是';
 				}
 				this.ywData.zh.f.sort((a, b) => {
 					if (!a.uuid) {
 						a.uuid = this.$bit.uuid();
+					}
+					if (!b.uuid) {
+						b.uuid = this.$bit.uuid();
+					}
+					if(!a.isMatched){
+						let isMatched = '是';
+						if(a.xf&&a.xf.length>0){
+							for (let af of a.xf) {
+								if(!af.hdjdydm){
+									isMatched = '否';
+									break;
+								}
+							}
+							a.isMatched = isMatched;
+						}else{
+							a.isMatched = '否';
+						}
+					}
+					if(!b.isMatched){
+						let isMatched = '是';
+						if(b.xf&&b.xf.length>0){
+							for (let bf of b.xf) {
+								if(!bf.hdjdydm){
+									isMatched = '否';
+									break;
+								}
+							}
+							b.isMatched = isMatched;
+						}else{
+							b.isMatched = '否';
+						}
 					}
 					let szA = +(a.qf.fh + '').replace(/[^0-9]/gi, '');
 					let szB = +(b.qf.fh + '').replace(/[^0-9]/gi, '');
@@ -413,7 +464,7 @@ export default {
 		},
 		//按钮判断
 		async btnTypeFn() {
-			if(!this.ywData.zh.xzh&&this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是'){
+			if(!this.ywData.zh.xzh&&this.ywdy.hddy.hdwzh === '首活动'&&this.ywData.hd.hdwzh === '首活动'&& this.isFQR == '是'){
 				this.btnType = {
 					tip: `请先上传excel!`,
 					btns:[
@@ -427,7 +478,7 @@ export default {
 						}
 					],
 				}
-			}else if (this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是') {
+			}else if (this.ywdy.hddy.hdwzh === '首活动'&&this.ywData.hd.hdwzh === '首活动'&& this.isFQR == '是') {
 				this.btnType = {
 					tip: `请确认以上信息,如实无误!`,
 					btns: [
@@ -527,7 +578,6 @@ export default {
 			let that = this;
 			let file = e.target.files[0];
 			e.target.value = '';
-			console.log(file)
 			if (file.name.toUpperCase().indexOf('.XLS') !=-1 || file.type.indexOf('excel') != -1) {
 				this.$loading.show();
 				let fileType = '';
@@ -565,6 +615,37 @@ export default {
 				this.ywData.zh.f.sort((a, b) => {
 					if (!a.uuid) {
 						a.uuid = this.$bit.uuid();
+					}
+					if (!b.uuid) {
+						b.uuid = this.$bit.uuid();
+					}
+					if(!a.isMatched){
+						let isMatched = '是';
+						if(a.xf&&a.xf.length>0){
+							for (let af of a.xf) {
+								if(!af.hdjdydm){
+									isMatched = '否';
+									break;
+								}
+							}
+							a.isMatched = isMatched;
+						}else{
+							a.isMatched = '否';
+						}
+					}
+					if(!b.isMatched){
+						let isMatched = '是';
+						if(b.xf&&b.xf.length>0){
+							for (let bf of b.xf) {
+								if(!bf.hdjdydm){
+									isMatched = '否';
+									break;
+								}
+							}
+							b.isMatched = isMatched;
+						}else{
+							b.isMatched = '否';
+						}
 					}
 					let szA = +(a.qf.fh + '').replace(/[^0-9]/gi, '');
 					let szB = +(b.qf.fh + '').replace(/[^0-9]/gi, '');
@@ -651,6 +732,14 @@ export default {
 				await this.$loading.hide();
 			}
 		},
+		//matchedFn
+		matchedFn(value,search,item){
+			if(this.fShowModel=='全部'){
+				return item;
+			}else if(value ==this.fShowModel){
+				return item;
+			}
+		},
 		//验证
 		formValidateFn(validate) {
 			if (validate == void 0) {
@@ -711,6 +800,10 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.cs{
+	color: red;
+	background-color: red;
+}
 .page-detail {
 	box-sizing: border-box;
 	width: 100%;
@@ -728,6 +821,9 @@ export default {
 		width: 100%;
 		position: relative;
 		overflow: hidden;
+		display: flex;
+		justify-content: center;
+		align-items: flex-end;
 	}
 	.f_list_div {
 		width: 100%;

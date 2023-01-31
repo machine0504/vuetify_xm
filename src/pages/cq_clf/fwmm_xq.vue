@@ -1518,10 +1518,6 @@ export default {
                 if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.needscan){
                     let str1 = '开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
                     let str2 = '下一步将生成监管子账号,生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
-                    if(this.versionType.indexOf('重庆')>=0){
-                        str1 = '开始电子签名将生成签署文件，确认继续操作吗？'
-                        str2 = '下一步将邀请买卖双方确认，确认继续操作吗？'
-                    }
                     this.$confirm(this.needscan?str1:str2,[ 
                         {text:'取消',onPress:()=>{}},
                         {
