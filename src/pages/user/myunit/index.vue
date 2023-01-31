@@ -42,7 +42,7 @@
       </v-card-actions>
       <!-- <v-divider light inset></v-divider> -->
       <div style="width: 100%; height: 1px; border-top: solid #acc0d8 1px"></div>
-      <v-card-actions v-if="versionType.indexOf('汉中')==-1">
+      <v-card-actions v-if="versionType.indexOf('汉中')==-1&&versionType.indexOf('重庆')==-1">
         <v-spacer></v-spacer>
         <v-btn color="blue darken-1" dark @click="editfr">更改法定代表人</v-btn>
       </v-card-actions>
