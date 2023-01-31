@@ -30,9 +30,16 @@
 		<script type="text/javascript" src="./sm2/crypto-js.js"></script>
 		<script type="text/javascript" src="./sm2/sm2.js"></script>
 		<!-- 盐城电子签章 key -->
-		<script type="text/javascript" src="./jquery.min.js"></script>
+		<script>
+			if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+				document.write("<script type='text/javascript' src='./jquery.min.js'><\/script>");
+				document.write("<script type='text/javascript' src='./json2.js'><\/script>");
+				document.write("<script type='text/javascript' src='./jsgxca-client-kits-A1-1.1.0.js'><\/script>");
+			}
+		</script>
+		<!-- <script type="text/javascript" src="./jquery.min.js"></script>
 		<script type="text/javascript" src="./json2.js"></script>
-		<script type="text/javascript" src="./jsgxca-client-kits-A1-1.1.0.js"></script>
+		<script type="text/javascript" src="./jsgxca-client-kits-A1-1.1.0.js"></script> -->
 		<!-- 必特思维 -->
 		 <script type="text/javascript" src="bitplus://bitservice-plug/cordova.js"></script> 
 		<!-- 皖事通 -->
