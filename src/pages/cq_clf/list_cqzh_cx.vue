@@ -12,6 +12,9 @@
                     <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
                     搜索
                 </v-btn>
+				<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="seacchNot">
+                    重置
+                </v-btn>
             </div>
             </div>
             <div class="result-area" ref="resultRef">
@@ -81,6 +84,10 @@
 		computed: {                                   
 		},
 		methods: {
+			seacchNot(){
+				this.search = {}
+				this.listData = []
+			},
             headerFn(){
                     this.headers = [
                         { text: '权利人名称', align: 'center', sortable: false, class: 'bit-table-header', value: 'QLRMC' },
@@ -99,6 +106,9 @@
                 }
                 this.$http.post('/adiAllPost/yth-get-hbk',{...this.search}).then(res=>{
                     console.log(res)
+					if(!( res.ZTT_GY_QLR&&res.ZTT_GY_QLR.length>0)){
+						this.$message.error('未查询到相关数据')
+					}
                     this.listData = res.ZTT_GY_QLR
                 })
             },
