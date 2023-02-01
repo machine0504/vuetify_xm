@@ -933,10 +933,6 @@ export default {
                 else{
                     let str1 = '生成监管子账号'
                     let str2 = '监管子账号生成后，将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
-                    if(this.versionType.indexOf('重庆')>=0){
-                        str1 = '开始电子签名签字'
-                        str2 = '开始电子签名后，将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
-                    }
                     this.btnType = {
                         tip: `请确认以上信息,如实无误!`,
                         backFn:'否',

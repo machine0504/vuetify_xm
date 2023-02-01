@@ -929,6 +929,10 @@ export default {
                                 //         this.statusChange('reduce')
                                 //     }
                                 // })
+                                let str = '请权利人使用APP应用扫描此二维码' 
+                                if(this.versionType.indexOf('重庆')>=0){
+                                    str = '请权利人使用渝快办扫描此二维码'
+                                }
                                 this.btnType.btns.push({str: `邀请买卖双方扫码同意`,color: '#1976d2',
                                     fn:()=>{
                                         let shareConfig={
@@ -936,7 +940,7 @@ export default {
                                             config2: '有待确认的信息',
                                             config11: '业务编号:',
                                             config22: this.ywbh,
-                                            config3: `请买卖双方使用app扫描此二维码`
+                                            config3:str
                                         }
                                         this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
                                     }
@@ -1514,10 +1518,6 @@ export default {
                 if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.needscan){
                     let str1 = '开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
                     let str2 = '下一步将生成监管子账号,生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
-                    if(this.versionType.indexOf('重庆')>=0){
-                        str1 = '开始电子签名将生成签署文件，确认继续操作吗？'
-                        str2 = '下一步将邀请买卖双方确认，确认继续操作吗？'
-                    }
                     this.$confirm(this.needscan?str1:str2,[ 
                         {text:'取消',onPress:()=>{}},
                         {
@@ -1780,23 +1780,31 @@ export default {
         },
         //签名二维码
         showScanFn(){
+            let str = '请权利人使用APP应用扫描此二维码' 
+            if(this.versionType.indexOf('重庆')>=0){
+                str = '请权利人使用渝快办扫描此二维码'
+            }
             let shareConfig={
                 config1: `扫码确认买卖业务信息:`,
                 config2: '有待签署的文件',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请买卖双方使用app扫描此二维码`
+                config3:str
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },
         //同意二维码
         showAcceptFn(){
+            let str = '请权利人使用APP应用扫描此二维码' 
+            if(this.versionType.indexOf('重庆')>=0){
+                str = '请权利人使用渝快办扫描此二维码'
+            }
             let shareConfig={
                 config1: `扫码确认买卖业务信息:`,
                 config2: '有待确认的信息',
                 config11: '业务编号:',
                 config22: this.ywbh,
-                config3: `请买卖双方使用app扫描此二维码`
+                config3: str
             }
             this.$bit.shareCodeFn(shareConfig, '/fwmm_xq', `ywbh=${this.ywbh}&ywxh=${this.ywxh}`,false)
         },

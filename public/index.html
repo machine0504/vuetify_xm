@@ -25,25 +25,51 @@
 			}
 			document.write("<script type='text/javascript' src='./config.js?random=" + randomFn() + "'><\/script>");
 		</script>
-		<script type="text/javascript" src="./llqrcode.js"></script>
+		<script type="text/javascript" src="./llqrcode.js"></script> 
 		<script type="text/javascript" src="./baseConfig.js"></script>
-		<script type="text/javascript" src="./sm2/crypto-js.js"></script>
-		<script type="text/javascript" src="./sm2/sm2.js"></script>
+		<script type="text/javascript" src="./sm2/crypto-js.js" defer></script>
+		<script type="text/javascript" src="./sm2/sm2.js" defer></script>
 		<!-- 盐城电子签章 key -->
-		<script type="text/javascript" src="./jquery.min.js"></script>
+		<script>
+			if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+				document.write("<script type='text/javascript' src='./jquery.min.js'><\/script>");
+				document.write("<script type='text/javascript' src='./json2.js'><\/script>");
+				document.write("<script type='text/javascript' src='./jsgxca-client-kits-A1-1.1.0.js'><\/script>");
+			}
+		</script>
+		<!-- <script type="text/javascript" src="./jquery.min.js"></script>
 		<script type="text/javascript" src="./json2.js"></script>
-		<script type="text/javascript" src="./jsgxca-client-kits-A1-1.1.0.js"></script>
-		<!-- 必特思维 -->
+		<script type="text/javascript" src="./jsgxca-client-kits-A1-1.1.0.js"></script> -->
+		<!-- 必特思维 -->          
 		 <script type="text/javascript" src="bitplus://bitservice-plug/cordova.js"></script> 
 		<!-- 皖事通 -->
-		<script type="text/javascript" src="./jsSDK/croods.js"></script>
-		<script type="text/javascript" src="./jsSDK/webcam.js"></script>
+		<script >
+			if(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('马鞍山')!=-1){
+                document.write("<script type='text/javascript' src='./jsSDK/croods.js'><\/script>");
+				document.write("<script type='text/javascript' src='./jsSDK/webcam.js'><\/script>");
+			}
+		</script>
+		<!-- <script type="text/javascript" src="./jsSDK/croods.js"></script>
+		<script type="text/javascript" src="./jsSDK/webcam.js"></script> -->
 		<!-- 皖事通人脸识别 安卓调用 -->
-		<script type="text/javascript" src="./jsSDK/wst_hydra_1.0.1.js" charset="utf-8"></script>
+		<script >
+			if(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('马鞍山')!=-1){
+                document.write("<script type='text/javascript' src='./jsSDK/wst_hydra_1.0.1.js'><\/script>");
+			}
+		</script>
+		<!-- <script type="text/javascript" src="./jsSDK/wst_hydra_1.0.1.js" charset="utf-8"></script> -->
 		<!-- 我的连云港 -->
-		<script type="text/javascript" src="./jsSDK/dsbridge.js"></script>
+		<script >
+			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+                document.write("<script type='text/javascript' src='./jsSDK/dsbridge.js'><\/script>");
+			}
+		</script>
 		<!-- 我的盐城 -->
-		<script src="./jsSDK/jpasc-0.4.0.js"></script>
+		<script >
+			if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+                document.write("<script type='text/javascript' src='./jsSDK/jpasc-0.4.0.js'><\/script>");
+			}
+		</script>
 		<!-- 苏服办 -->
 		<!-- <script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script> -->
 		<script>
@@ -74,7 +100,12 @@
 		</script> -->
 		<!-- 重庆 -->
 		<!-- <script src="https://yth.bit-service.com:30762/download/js/face.min.js"></script> -->
-		<script src="./jsSDK/face.min.js"></script>
+		
+		<script >
+			if(window.baseConfig.versionType.indexOf('重庆')!=-1){
+                document.write("<script type='text/javascript' src='./jsSDK/face.min.js'><\/script>");
+			}
+		</script>
 		<!-- <script src="https://openstandard.isigning.cn/authentication/sdk/face.min.js"></script> -->
 		<!-- <script>
 			if(window.baseConfig.versionType.indexOf('重庆')!=-1){

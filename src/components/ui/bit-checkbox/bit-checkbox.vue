@@ -59,6 +59,10 @@ export default {
 			type:Boolean,
 			default:false
 		},
+		nullAble:{
+			type:Boolean,
+			default:true
+		},
 		disabled:{
 			type:Boolean,
 			default:false
@@ -95,9 +99,11 @@ export default {
 						this.$emit('input',this.selectVal);
 						this.$emit('change',this.selectVal);
 					}else{
-						this.selectVal = [];
-						this.$emit('input',this.selectVal);
-						this.$emit('change',this.selectVal);
+						if(this.nullAble){
+							this.selectVal = [];
+							this.$emit('input',this.selectVal);
+							this.$emit('change',this.selectVal);
+						}
 					}
 				}else{
 					if(this.selectVal.indexOf(item[this.itemValue])==-1){

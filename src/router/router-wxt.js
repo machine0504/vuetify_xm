@@ -408,6 +408,15 @@ export default [
 	},
 	{
 		//重庆 保证企业帮助提交资金监管的菜单
+		path: '/cqzh_cx',
+		name: 'cqzh_cx',
+		component: () => import('@/pages/cq_clf/list_cqzh_cx'),
+		meta: {
+			auth: true
+		}
+	},
+	{
+		//重庆 保证企业帮助提交资金监管的菜单
 		path: '/staff_clf_zxzjjg',
 		name: 'staff_clf_zxzjjg',
 		component: () => import('@/pages/cq_clf/staff_clf_zxzjjg'),

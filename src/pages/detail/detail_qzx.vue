@@ -1,8 +1,13 @@
 <template>
-	<div class="page-detail" ref="pageDetail" v-if="!isLoad" :style="{width:versionType.indexOf('汉中')!=-1?'calc(100% - 256px)':'100%',left:versionType.indexOf('汉中')!=-1?'256px':'0'}">
+	<div
+		class="page-detail"
+		ref="pageDetail"
+		v-if="!isLoad"
+		:style="{ width: versionType.indexOf('汉中') != -1 ? 'calc(100% - 256px)' : '100%', left: versionType.indexOf('汉中') != -1 ? '256px' : '0' }"
+	>
 		<v-tabs v-model="tab" class="bit-tabs" dark center-active :centered="false" :prev-icon="undefined" :next-icon="undefined" ref="bitTabsRef">
 			<!-- 业务 -->
-			<template >
+			<template>
 				<v-tab href="#tab_hd_0">
 					<span>业务</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_hd_0`) }}</span>
@@ -18,7 +23,7 @@
 												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="llywmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh" :hint="ywbh?'':'保存后回显业务编号'"></bit-input>
+												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh" :hint="ywbh ? '' : '保存后回显业务编号'"></bit-input>
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -29,7 +34,7 @@
 				</v-tab-item>
 			</template>
 			<!-- 楼栋 -->
-			<template >
+			<template>
 				<v-tab href="#tab_zh_0">
 					<span>楼栋</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_zh_0`) }}</span>
@@ -43,44 +48,38 @@
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="楼号" v-model="ywData.zh.qzh.lh"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="小区院号" v-model="ywData.zh.qzh.xqyh"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="总层数" v-model="ywData.zh.qzh.zcs"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="建筑面积" v-model="ywData.zh.qzh.jzmj"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="地上层数" v-model="ywData.zh.qzh.dscs"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="地下层数" v-model="ywData.zh.qzh.dxcs"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="地上面积" v-model="ywData.zh.qzh.dsmj"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="地下面积" v-model="ywData.zh.qzh.dxmj"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="路街巷" v-model="ywData.zh.qzh.ljx"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-													<bit-input disabled auto-grow label="坐落" v-model="ywData.zh.qzh.zl"></bit-input>
-												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="楼号" v-model="ywData.zh.qzh.lh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="小区院号" v-model="ywData.zh.qzh.xqyh"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="总层数" v-model="ywData.zh.qzh.zcs"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="建筑面积" v-model="ywData.zh.qzh.jzmj"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="地上层数" v-model="ywData.zh.qzh.dscs"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="地下层数" v-model="ywData.zh.qzh.dxcs"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="地上面积" v-model="ywData.zh.qzh.dsmj"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="地下面积" v-model="ywData.zh.qzh.dxmj"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="路街巷" v-model="ywData.zh.qzh.ljx"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="坐落" v-model="ywData.zh.qzh.zl"></bit-input></v-col>
 											</v-row>
 										</v-card-text>
 									</v-card>
 								</div>
 							</div>
 						</div>
-						<div class="r" style="flex: 1;margin-left: 5px;">
-							<bit-title title="现幢"></bit-title>
+						<div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xzh">
+							<bit-title title="现幢">
+								<template slot="btn">
+									<div style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;height: 36px;">
+										<input
+											title=""
+											type="file"
+											@change="uploadFileExcel($event)"
+											style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;opacity: 0;z-index: 2;width: 100%;height: 100%;cursor: pointer; "
+											accept=".xlsx,.xls"
+										/>
+										<span style="color:#1976d2;">重新匹配</span>
+										<v-icon style="width: 36px;font-size: 30px;color:#1976d2;">mdi-cloud-upload</v-icon>
+									</div>
+								</template>
+							</bit-title>
 							<div class="modules-div">
 								<v-form ref="form_zh_0" lazy-validation>
 									<div class="modules-content">
@@ -124,19 +123,50 @@
 								</v-form>
 							</div>
 						</div>
+						<!-- 未上传excel -->
+						<div class="r" style="flex: 1;margin-left: 5px;" v-if="!ywData.zh.xzh">
+							<bit-title title="现幢"></bit-title>
+							<div class="modules-div" style="display: flex;justify-content: center;align-items: center;">
+								<div class="upload-file" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;flex-direction: column;width: 125px;height: 150px;margin-top: 80px;">
+									<input
+										title=""
+										type="file"
+										@change="uploadFileExcel($event)"
+										style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;opacity: 0;z-index: 2;width: 100%;height: 100%;cursor: pointer; "
+										accept=".xlsx,.xls"
+									/>
+									<v-icon style="width: 10px; margin-top: 1.5px;font-size: 120px;color:#1976d2;">mdi-cloud-upload</v-icon>
+									<span style="color:#1976d2;">点击上传excel</span>
+								</div>
+							</div>
+						</div>
 					</div>
 				</v-tab-item>
 			</template>
 			<!-- 房屋 -->
-			<template >
+			<template>
 				<v-tab href="#tab_f_0">
 					<span>房屋</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_f_0`) }}</span>
 				</v-tab>
 				<v-tab-item :eager="false" :value="`tab_f_0`" :key="`tab_f_0`" style="width: 100%;height: 100%;">
 					<div class="f_div">
-						<div class="f_tool_div">
-							
+						<div class="f_tool_div" style="width: 75%;margin: 0 auto;">
+							<div class="search_div" style="flex: 1;">
+								<bit-input class="search-input bit-search-input" v-model="keyword" auto-grow label="关键词" placeholder="请输入关键词">
+								  <template v-slot:bitappend>
+								    <template>
+								      <v-btn class="mb-1 ml-2 mt-1" color="primary">
+								        <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+								        搜索
+								      </v-btn>
+								    </template>
+								  </template>
+								</bit-input>
+							</div>
+							<div class="choose_div" style="margin-left: 5%;padding-bottom: 4px;">
+								<bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="fShowModel" radio :nullAble="false" :items="[{ text: '全部', value: '全部' },{ text: '已匹配', value: '是',color:'#4caf50' },{ text: '未匹配', value: '否',color:'#fb8c00' }]"></bit-checkbox>
+							</div>
 						</div>
 						<div class="f_list_div" ref="resultRef">
 							<v-data-table
@@ -144,17 +174,22 @@
 								ref="bitTable2Ref"
 								:headers="headers"
 								:items="ywData.zh.f"
-								:height="resultRefH-1"
+								:height="resultRefH - 1"
 								:mobile-breakpoint="959"
 								item-key="uuid"
 								hide-default-footer
 								fixed-header
-								:single-expand = "singleExpand"
+								:single-expand="singleExpand"
 								:expanded.sync="expanded"
+								:search="keyword"
 								disable-pagination
-								disable-filtering
 								disable-sort
-								>
+							>
+								<!-- 是否匹配 -->
+								<template v-slot:item.isMatched="{ item }">
+									<template v-if="item.isMatched==='是'"><span style="color:#4caf50;font-weight: 600;">是</span></template>
+									<template v-if="item.isMatched==='否'"><span style="color:#fb8c00;font-weight: 600;">否</span></template>
+								</template>
 								<!-- 操作 -->
 								<template v-slot:item.btns="{ item }">
 									<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
@@ -163,7 +198,7 @@
 									</v-btn>
 								</template>
 								<!-- 楼盘表 -->
-								<template v-slot:expanded-item="{ headers,item }">
+								<template v-slot:expanded-item="{ headers, item }">
 									<td :colspan="headers.length" class="py-3 px-3 pt-2">
 										<div class="f-div">
 											<div class="f-div-l">
@@ -173,24 +208,14 @@
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																		<bit-input disabled auto-grow label="房号" v-model="item.qf.fh"></bit-input>
-																	</v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="房号" v-model="item.qf.fh"></bit-input></v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																		<bit-input disabled auto-grow label="不动产单元号" v-model="item.qf.hdjdydm"></bit-input>
 																	</v-col>
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																		<bit-input disabled auto-grow label="户型" v-model="item.qf.hx"></bit-input>
-																	</v-col>																
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																		<bit-input disabled auto-grow label="名义层" v-model="item.qf.mylc"></bit-input>
-																	</v-col>
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																		<bit-input disabled auto-grow label="起始层" v-model="item.qf.qsc"></bit-input>
-																	</v-col>
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																		<bit-input disabled auto-grow label="终止层" v-model="item.qf.zhzhc"></bit-input>
-																	</v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="户型" v-model="item.qf.hx"></bit-input></v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="名义层" v-model="item.qf.mylc"></bit-input></v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="起始层" v-model="item.qf.qsc"></bit-input></v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled auto-grow label="终止层" v-model="item.qf.zhzhc"></bit-input></v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																		<bit-input disabled auto-grow label="建筑面积" v-model="item.qf.jzmj"></bit-input>
 																	</v-col>
@@ -203,20 +228,18 @@
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																		<bit-input disabled auto-grow label="建筑结构" v-model="item.qf.jzjg"></bit-input>
 																	</v-col>
-																	<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-																		<bit-input disabled auto-grow label="坐落" v-model="item.qf.zl"></bit-input>
-																	</v-col>
+																	<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12"><bit-input disabled auto-grow label="坐落" v-model="item.qf.zl"></bit-input></v-col>
 																</v-row>
 															</v-card-text>
 														</v-card>
 													</div>
 												</div>
 											</div>
-											
+
 											<div class="f-div-c">
 												<bit-title title="现房:"></bit-title>
 												<div class="modules-div">
-													<div class="modules-content" v-for="(f,index) in item.xf" :key="'xf_index'+index">
+													<div class="modules-content" v-for="(f, index) in item.xf" :key="'xf_index' + index">
 														<v-card outlined>
 															<v-card-text class="pa-1 pb-3 pt-1">
 																<v-row class="pa-0 ma-0">
@@ -228,7 +251,7 @@
 																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																		<bit-input :disabled="!canEditFn()" auto-grow label="户型" v-model="f.hx"></bit-input>
-																	</v-col>																	
+																	</v-col>
 																	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																		<bit-input :disabled="!canEditFn()" auto-grow label="名义层" v-model="f.mylc"></bit-input>
 																	</v-col>
@@ -262,33 +285,32 @@
 										</div>
 									</td>
 								</template>
-							  <!-- 未获取到或匹配到数据 -->
-							  <template v-slot:no-data>
-							    <bit-empty tip=""></bit-empty>
-							  </template>
-							  <template v-slot:no-results>
-							    <bit-empty tip=""></bit-empty>
-							  </template>
+								<!-- 未获取到或匹配到数据 -->
+								<template v-slot:no-data>
+									<bit-empty tip=""></bit-empty>
+								</template>
+								<template v-slot:no-results>
+									<bit-empty tip=""></bit-empty>
+								</template>
 							</v-data-table>
 						</div>
 					</div>
 				</v-tab-item>
 			</template>
 			<!-- 附件 -->
-			<template >
+			<template>
 				<v-tab href="#tab_fj_0">
 					<span>附件</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_fj_0`) }}</span>
 				</v-tab>
 				<v-tab-item :eager="false" :value="`tab_fj_0`" :key="`tab_fj_0`">
-						<up-load notitle :ywbh="ywbh" :needGetwszm="false" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+					<up-load notitle :ywbh="ywbh" :needGetwszm="false" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
 				</v-tab-item>
 			</template>
 		</v-tabs>
-		
+
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType" style="background-color: #fff;"></btn>
-		
 	</div>
 </template>
 <script>
@@ -297,45 +319,48 @@ import btn from '@/components/modules/btn';
 import upLoad from '@/components/uploads/zjdata';
 
 export default {
-	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { btn,upLoad },
-	name:'detail_qzx',
+	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
+	components: { btn, upLoad },
+	name: 'detail_qzx',
 	data() {
 		return {
 			formRules,
-			tab:'tab_hd_0',
+			tab: 'tab_hd_0',
 			tabArr: [],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad: true,
+			keyword:'',
 			ywbh: '',
 			ywxh: '',
 			ywdy: null,
-			ywData:{},
-			btnType:{},
+			ywData: {},
+			btnType: {},
 			zjlbData: [],
-			listLoad:false,
-			isFQR:'',
-			headers:[
-				{ text: '房号', align: 'center', value: 'qf.fh' },
-				{ text: '规划用途', align: 'center', value: 'qf.ghyt' },
-				{ text: '建筑面积(㎡)', align: 'center', value: 'qf.jzmj' },
+			listLoad: false,
+			fShowModel:'全部',
+			isFQR: '',
+			headers: [
+				{ text: '房号', align: 'center', value: 'qf.fh',width: '80px' },
+				{ text: '规划用途', align: 'center', value: 'qf.ghyt',filterable:false },
+				{ text: '建筑面积(㎡)', align: 'center', value: 'qf.jzmj',filterable:false },
 				{ text: '坐落', align: 'center', value: 'qf.zl' },
-				{ text: '操作', align: 'center nowrap', value: 'btns',width:'80px' }
+				{ text: '是否匹配', align: 'center', value: 'isMatched',filter:this.matchedFn},
+				{ text: '操作', align: 'center nowrap', value: 'btns', width: '80px' }
 			],
-			resultRefH:740,
-			expanded:[],
-			singleExpand:true,
+			resultRefH: 740,
+			expanded: [],
+			singleExpand: true
 		};
 	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
-		if(this.$route.query.ywxh&&this.$route.query.ywbh){
+		if (this.$route.query.ywxh && this.$route.query.ywbh) {
 			this.ywxh = this.$route.query.ywxh;
-			this.ywbh = this.$route.query.ywbh;	
+			this.ywbh = this.$route.query.ywbh;
 			await this.init();
-		}else{
+		} else {
 			await this.$loading.hide();
 			await this.$confirm('参数错误,缺少ywxh或ywbh!', [
 				{
@@ -343,7 +368,6 @@ export default {
 				}
 			]);
 		}
-		
 	},
 	async beforeRouteLeave(to, from, next) {
 		this.hiddenLoadFn(false);
@@ -363,16 +387,18 @@ export default {
 			this.hiddenLoadFn(true);
 			this.isLoad = true;
 			await this.getYwdyFn(async () => {
-				await this.getDetailDataFn(async ()=>{
+				await this.getDetailDataFn(async () => {
 					await this.getZjlbFn(async () => {
 						this.btnTypeFn();
-					})
-				})
+					});
+				});
 			});
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
-			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+			await this.$api
+				.getYwdy({ ywmcxh: this.ywxh })
+				.then(async res => {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
@@ -380,60 +406,106 @@ export default {
 					if (callback) {
 						callback();
 					}
-				}).catch(async err => {
+				})
+				.catch(async err => {
 					await this.$loading.hide();
 				});
 		},
 		//获取业务详情
-		async getDetailDataFn(callback){
-			await this.$http.post('/v2/business/queryQzxData',{ ywbh: this.ywbh },{ bitload: false }).then(async res=>{
+		async getDetailDataFn(callback) {
+			await this.$http.post('/v2/business/queryQzxData', { ywbh: this.ywbh }, { bitload: false }).then(async res => {
 				this.ywData = res;
-				if(this.ywData.hd&&this.ywData.hd.cjrdwmc==this.grInfo.dwinfo.dwqch&&(this.ywData.hd.cjrxh==this.grInfo.grxh||(this.ywData.hd.cjrmc==this.grInfo.grqch&&this.ywData.hd.cjrzjhm==this.grInfo.zjhm))){
+				if (this.ywData.hd && this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch && (this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm)) ) {
 					this.isFQR = '是';
 				}
-				this.ywData.zh.f.sort((a,b)=>{
-					if(!a.uuid){
+				this.ywData.zh.f.sort((a, b) => {
+					if (!a.uuid) {
 						a.uuid = this.$bit.uuid();
 					}
-					let szA = +( ( a.qf.fh + '' ).replace(/[^0-9]/ig,'') );
-					let szB = +( ( b.qf.fh + '' ).replace(/[^0-9]/ig,'') );
+					if (!b.uuid) {
+						b.uuid = this.$bit.uuid();
+					}
+					if(!a.isMatched){
+						let isMatched = '是';
+						if(a.xf&&a.xf.length>0){
+							for (let af of a.xf) {
+								if(!af.hdjdydm){
+									isMatched = '否';
+									break;
+								}
+							}
+							a.isMatched = isMatched;
+						}else{
+							a.isMatched = '否';
+						}
+					}
+					if(!b.isMatched){
+						let isMatched = '是';
+						if(b.xf&&b.xf.length>0){
+							for (let bf of b.xf) {
+								if(!bf.hdjdydm){
+									isMatched = '否';
+									break;
+								}
+							}
+							b.isMatched = isMatched;
+						}else{
+							b.isMatched = '否';
+						}
+					}
+					let szA = +(a.qf.fh + '').replace(/[^0-9]/gi, '');
+					let szB = +(b.qf.fh + '').replace(/[^0-9]/gi, '');
 					return szA - szB;
-				})
+				});
 				if (callback) {
 					callback();
-				}	
-			})
+				}
+			});
 		},
 		//按钮判断
-		async btnTypeFn(){
-			if(this.ywdy.hddy.hdwzh==='首活动'&&this.isFQR=='是'){
+		async btnTypeFn() {
+			if(!this.ywData.zh.xzh&&this.ywdy.hddy.hdwzh === '首活动'&&this.ywData.hd.hdwzh === '首活动'&& this.isFQR == '是'){
 				this.btnType = {
-				  tip: `请确认以上信息,如实无误!`,
-				  btns: [
-				    {
-				      str: `保存`,
-				      color: '#FF9652',
-				      fn: async () => {
-								if(this.formValidateFn()){
+					tip: `请先上传excel!`,
+					btns:[
+						{
+							str: `去上传`,
+							fn:async ()=>{
+								if(this.tab != 'tab_zh_0'){
+									this.tab = 'tab_zh_0';
+								}
+							}
+						}
+					],
+				}
+			}else if (this.ywdy.hddy.hdwzh === '首活动'&&this.ywData.hd.hdwzh === '首活动'&& this.isFQR == '是') {
+				this.btnType = {
+					tip: `请确认以上信息,如实无误!`,
+					btns: [
+						{
+							str: `保存`,
+							color: '#FF9652',
+							fn: async () => {
+								if (this.formValidateFn()) {
 									//保存
 									await this.$loading.show();
-									await this.saveFn(this.ywData,async(res)=>{
+									await this.saveFn(this.ywData, async res => {
 										await this.$loading.hide();
 										await this.$message.success('保存成功!');
-									})
+									});
 								}
-				      }
-				    },
+							}
+						},
 						{
-						  str: `提交管理部门审核`,
-						  color: '#FF9652',
-						  fn: async () => {
-								if(this.formValidateFn()){
+							str: `提交管理部门审核`,
+							color: '#FF9652',
+							fn: async () => {
+								if (this.formValidateFn()) {
 									//保存
 									await this.$loading.show();
-									await this.saveFn(this.ywData,async(res)=>{
+									await this.saveFn(this.ywData, async res => {
 										//提交流程
-										await this.$api.submitData({hdxh: this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(async res => {
+										await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
 											await this.$loading.hide();
 											await this.$confirm('提交成功!', [
 												{
@@ -444,100 +516,260 @@ export default {
 												}
 											]);
 										});
-									})
+									});
 								}
-						  }
+							}
 						}
-				  ]
+					]
 				};
 			}
-			
+
 			this.isLoad = false;
 			//动态设置高度
-			let timer = setTimeout(()=>{
+			let timer = setTimeout(() => {
 				clearTimeout(timer);
-				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
-				this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight+60}px)`;
+				let btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
+				this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight + 60}px)`;
 				this.loadOnceFn();
-			},0);
-			this.hiddenLoadFn(false)
+			}, 0);
+			this.hiddenLoadFn(false);
 			await this.$loading.hide();
 		},
 		//保存saveData
-		async saveFn(ywData,callback){
-			await this.$http.post('/v2/business/saveQzxData',ywData,{ bitload: false }).then(async res=>{
-				if(callback){
-					callback(res);
-				}
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})
+		async saveFn(ywData, callback) {
+			await this.$http
+				.post('/v2/business/saveQzxData', ywData, { bitload: false })
+				.then(async res => {
+					if (callback) {
+						callback(res);
+					}
+				})
+				.catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//是否可编辑
 		canEditFn(zd) {
-			if(this.ywdy.hddy.hdwzh=='首活动'&&this.isFQR=='是'){
+			if (this.ywdy.hddy.hdwzh == '首活动' && this.isFQR == '是') {
 				return true;
-			}else{
+			} else {
 				return false;
 			}
 		},
 		//获取资料上传列表
 		async getZjlbFn(callback) {
 			this.zjlbData = [];
-			await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-				this.zjlbData = res.total;
-				if (callback) {
-					callback();
-				} else {
+			await this.$api
+				.getZjList({ ywbh: `${this.ywbh}` })
+				.then(async res => {
+					this.zjlbData = res.total;
+					if (callback) {
+						callback();
+					} else {
+						await this.$loading.hide();
+					}
+				})
+				.catch(async err => {
 					await this.$loading.hide();
+				});
+		},
+		//上传excel
+		uploadFileExcel(e) {
+			let that = this;
+			let file = e.target.files[0];
+			e.target.value = '';
+			if (file.name.toUpperCase().indexOf('.XLS') !=-1 || file.type.indexOf('excel') != -1) {
+				this.$loading.show();
+				let fileType = '';
+				let fileFirstName = file.name;
+				this.fileFirstName = fileFirstName;
+				if (file.type == 'application/vnd.ms-excel') {
+					fileType = 'xls';
+				} else {
+					fileType = 'xlsx';
 				}
-			}).catch(async err => {
+				let reader = new FileReader();
+				reader.readAsDataURL(file); // 解析成base64格式
+				reader.onload = async function() {
+					await that.$http.post('/file/excelUpload', {
+							excelDate: this.result.split('base64,')[1],
+							fileName: fileFirstName,
+							suffix: fileType
+						}).then(async res => {
+							await that.analysisQzxExcelData(res.wjxh);
+						});
+				};
+			} else {
+				this.$message.error('上传格式不正确.004WXT');
+			}
+		},
+		//匹配
+		async analysisQzxExcelData(wjxh){
+			await this.$message.success('上传成功!正在匹配...请等待!');
+			await this.$http.post('/v2/business/analysisQzxExcelData',{wjxh,ywbh:this.ywbh}).then(async res=>{
+				this.ywData = res;
+				//数据处理
+				if (this.ywData.hd && this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch && (this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm)) ) {
+					this.isFQR = '是';
+				}
+				this.ywData.zh.f.sort((a, b) => {
+					if (!a.uuid) {
+						a.uuid = this.$bit.uuid();
+					}
+					if (!b.uuid) {
+						b.uuid = this.$bit.uuid();
+					}
+					if(!a.isMatched){
+						let isMatched = '是';
+						if(a.xf&&a.xf.length>0){
+							for (let af of a.xf) {
+								if(!af.hdjdydm){
+									isMatched = '否';
+									break;
+								}
+							}
+							a.isMatched = isMatched;
+						}else{
+							a.isMatched = '否';
+						}
+					}
+					if(!b.isMatched){
+						let isMatched = '是';
+						if(b.xf&&b.xf.length>0){
+							for (let bf of b.xf) {
+								if(!bf.hdjdydm){
+									isMatched = '否';
+									break;
+								}
+							}
+							b.isMatched = isMatched;
+						}else{
+							b.isMatched = '否';
+						}
+					}
+					let szA = +(a.qf.fh + '').replace(/[^0-9]/gi, '');
+					let szB = +(b.qf.fh + '').replace(/[^0-9]/gi, '');
+					return szA - szB;
+				});
+				//按钮更新
+				if(!this.ywData.zh.xzh&&this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是'){
+					this.btnType = {
+						tip: `请先上传excel!`,
+						btns:[
+							{
+								str: `去上传`,
+								fn:async ()=>{
+									if(this.tab != 'tab_zh_0'){
+										this.tab = 'tab_zh_0';
+									}
+								}
+							}
+						],
+					}
+				}else if (this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是') {
+					this.btnType = {
+						tip: `请确认以上信息,如实无误!`,
+						btns: [
+							{
+								str: `保存`,
+								color: '#FF9652',
+								fn: async () => {
+									if (this.formValidateFn()) {
+										//保存
+										await this.$loading.show();
+										await this.saveFn(this.ywData, async res => {
+											await this.$loading.hide();
+											await this.$message.success('保存成功!');
+										});
+									}
+								}
+							},
+							{
+								str: `提交管理部门审核`,
+								color: '#FF9652',
+								fn: async () => {
+									if (this.formValidateFn()) {
+										//保存
+										await this.$loading.show();
+										await this.saveFn(this.ywData, async res => {
+											//提交流程
+											await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
+												await this.$loading.hide();
+												await this.$confirm('提交成功!', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.$bit.router.replace('/list_history');
+														}
+													}
+												]);
+											});
+										});
+									}
+								}
+							}
+						]
+					};
+				}
+				await this.$message.success('匹配完成,请仔细核对数据!');
 				await this.$loading.hide();
-			});
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
 		//switchExpandFn
-		async switchExpandFn(item){
+		async switchExpandFn(item) {
 			await this.$loading.show();
-			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
-			if(index!=-1){
-				this.expanded.splice(index,index>-1?1:0);
+			let index = this.expanded.findIndex(val => val.uuid === item.uuid);
+			if (index != -1) {
+				this.expanded.splice(index, index > -1 ? 1 : 0);
 				await this.$loading.hide();
-			}else{
-				if(this.singleExpand){
-					this.expanded = [];		
+			} else {
+				if (this.singleExpand) {
+					this.expanded = [];
 				}
 				this.expanded.push(item);
 				await this.$loading.hide();
 			}
 		},
+		//matchedFn
+		matchedFn(value,search,item){
+			if(this.fShowModel=='全部'){
+				return item;
+			}else if(value ==this.fShowModel){
+				return item;
+			}
+		},
 		//验证
-		formValidateFn(validate){
-			if(validate == void 0){validate = false}
-			if(validate){
+		formValidateFn(validate) {
+			if (validate == void 0) {
+				validate = false;
+			}
+			if (validate) {
 				return validate;
-			}else{
+			} else {
 				let returnValidate = true;
 				let falseTab = null;
-				if(this.tabArr.length>0){
-					this.tabArr.forEach(val=>{
-						if(this.$refs[val]&&this.$refs[val].validate){
-							if(!this.$refs[val].validate()){
-								falseTab = falseTab?falseTab:val;
+				if (this.tabArr.length > 0) {
+					this.tabArr.forEach(val => {
+						if (this.$refs[val] && this.$refs[val].validate) {
+							if (!this.$refs[val].validate()) {
+								falseTab = falseTab ? falseTab : val;
 								returnValidate = false;
 							}
 						}
-						if(this.$refs[val]&&this.$refs[val][0]&&this.$refs[val][0].validate){
-							if(!this.$refs[val][0].validate()){
-								falseTab = falseTab?falseTab:val;
+						if (this.$refs[val] && this.$refs[val][0] && this.$refs[val][0].validate) {
+							if (!this.$refs[val][0].validate()) {
+								falseTab = falseTab ? falseTab : val;
 								returnValidate = false;
 							}
 						}
-					})
+					});
 				}
-				if(falseTab&&!returnValidate&&!validate){
+				if (falseTab && !returnValidate && !validate) {
 					this.tab = falseTab;
 				}
-				console.log('表单验证：',returnValidate)
+				console.log('表单验证：', returnValidate);
 				return returnValidate;
 			}
 		},
@@ -563,12 +795,16 @@ export default {
 			} else {
 				this.hiddenLoadFn(false);
 			}
-		},
+		}
 	}
 };
 </script>
 <style lang="scss" scoped>
-.page-detail{
+.cs{
+	color: red;
+	background-color: red;
+}
+.page-detail {
 	box-sizing: border-box;
 	width: 100%;
 	position: fixed;
@@ -576,24 +812,27 @@ export default {
 	top: 60px;
 	left: 0;
 }
-.f_div{
+.f_div {
 	width: 100%;
 	height: 100%;
 	position: relative;
 	overflow: hidden;
-	.f_tool_div{
+	.f_tool_div {
 		width: 100%;
 		position: relative;
 		overflow: hidden;
+		display: flex;
+		justify-content: center;
+		align-items: flex-end;
 	}
-	.f_list_div{
+	.f_list_div {
 		width: 100%;
 		height: 100%;
 		position: relative;
 		overflow: hidden;
 	}
 }
-.f-div{
+.f-div {
 	width: 100%;
 	height: 100%;
 	position: relative;
@@ -602,18 +841,18 @@ export default {
 	justify-content: space-between;
 	align-items: flex-start;
 	flex-wrap: nowrap;
-	.f-div-l{
+	.f-div-l {
 		position: relative;
 		box-sizing: border-box;
 		flex: 1;
 		margin-right: 5px;
 	}
-	.f-div-c{
+	.f-div-c {
 		position: relative;
 		box-sizing: border-box;
 		flex: 1;
 	}
-	.f-div-r{
+	.f-div-r {
 		position: relative;
 		box-sizing: border-box;
 		flex: 1;
@@ -625,13 +864,13 @@ export default {
 	padding: 0 !important;
 	margin-right: 4px;
 }
-.tool-btn-div{
+.tool-btn-div {
 	width: 100%;
 	display: flex;
 	justify-content: flex-end;
 	align-items: center;
 	margin-bottom: -4px;
-	padding:2px 9px 0 ;
+	padding: 2px 9px 0;
 }
 .del-btn {
 	position: relative;
@@ -639,7 +878,7 @@ export default {
 	padding: 0 !important;
 	margin-left: 5px;
 }
-.tool-btn{
+.tool-btn {
 	min-width: 50px;
 	height: 34px !important;
 	margin-left: 5px;
