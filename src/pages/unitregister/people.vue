@@ -148,7 +148,7 @@
     <v-row justify="center">
       <v-btn
         class="ma-2"
-        color="#64b5f6"
+        :color="btnAble?'#64b5f6':'grey'"
         dark
         ripple
         large
@@ -389,9 +389,6 @@ export default {
       }
     },
     async goPage() {
-      // if(this.government){
-      //   this.btnAble=true
-      // }
       if(this.btnAble){
         if (this.$refs.form.validate()) {
         //开发企业
@@ -702,7 +699,7 @@ export default {
         }
       }
       else{
-        this.$confirm('请先搜索,完善单位信息.014MDX',[
+        this.$confirm('请先点击右边栏搜索按钮,完善单位注册信息.014MDX',[
           {
             text:'知道了'
           }
