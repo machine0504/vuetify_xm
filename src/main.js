@@ -93,6 +93,11 @@ Vue.use(argument)
 import inputDialog from './components/inputDialog/index'
 Vue.use(inputDialog)
 
+//引入popNotice组件
+import popNotice from './components/popNotice/index'
+Vue.use(popNotice)
+
+
 //引入popPanel组件
 import popPanel from './components/popPanel/index'
 Vue.use(popPanel)

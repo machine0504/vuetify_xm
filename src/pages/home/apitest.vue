@@ -83,6 +83,12 @@
 		  @click="test12"
 		  >测试12</v-btn
 		>
+		<v-btn
+		  color="success"
+		  style="margin-right: 16px; margin-bottom: 12px"
+		  @click="test13"
+		  >测试13</v-btn
+		>
 		<bit-pagenation :currentPage="2" :pageSize="20" :total="333" @sizeChange="sizeChange" @currentPageChange="currentPageChange"></bit-pagenation>
   </v-container>
 </template>
@@ -580,6 +586,9 @@ export default {
     },
 		async test12(){
 			console.log(this.testInput.replaceAll(' ',''))
+		},
+		async test13(){
+			this.$popNotice({title:'提示',type:'xtqfmm'})
 		}
   },
 }

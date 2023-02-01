@@ -90,14 +90,23 @@
                         <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
                         <div class="sj">完成时间: {{ lc.wcsj }}</div>
                         <!-- 重庆要求不展示正向流程 马玉洁 -->
-                        <div class="sj" v-if="lc.yjnr">
-                          <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                        <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
+                          <span  class="yjnr-span">
                             <span class="yjnr-span-l">意见内容: </span>
                             <span class="yjnr-span-r">
-                              <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                              <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
                             </span>
                           </span>
                         </div>
+												<!-- 完成情况 -->
+												<div class="sj" v-if="lc.wcqk&&lc.wcqk.length>0">
+												  <span class="yjnr-span">
+												    <span class="yjnr-span-l">完成情况: </span>
+												    <span class="yjnr-span-r">
+												      <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}:{{qk.sfwc}}</span>
+												    </span>
+												  </span>
+												</div>
                         <!-- 审批意见 -->
                         <!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 													<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
@@ -160,14 +169,23 @@
                         </div>
                         <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
                         <div class="sj" v-if="!lc.tips">业务进行中</div>
-                        <div class="sj" v-if="lc.yjnr">
-                          <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                        <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
+                          <span class="yjnr-span">
                             <span class="yjnr-span-l">意见内容: </span>
                             <span class="yjnr-span-r">
-                              <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                              <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
                             </span>
                           </span>
                         </div>
+												<!-- 完成情况 -->
+												<div class="sj" v-if="lc.wcqk&&lc.wcqk.length>0">
+												  <span class="yjnr-span">
+												    <span class="yjnr-span-l">完成情况: </span>
+												    <span class="yjnr-span-r">
+												      <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}:{{qk.sfwc}}</span>
+												    </span>
+												  </span>
+												</div>
                         <bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
                       </v-stepper-content>
                     </template>
@@ -181,11 +199,11 @@
                       </v-stepper-step>
                       <v-stepper-content step="" class="py-0">
                         <div class="zw">
-                          <div class="sj" v-if="lc.yjnr">
-                            <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                          <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0" >
+                            <span class="yjnr-span">
                               <span class="yjnr-span-l">意见内容: </span>
                               <span class="yjnr-span-r">
-                                <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                                <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
                               </span>
                             </span>
                           </div>
@@ -275,14 +293,23 @@
                             <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
                             <div class="sj">完成时间: {{ lc.wcsj }}</div>
                             <!-- 重庆要求不展示正向流程 马玉洁 -->
-                            <div class="sj" v-if="lc.yjnr">
-                              <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                            <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
+                              <span class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
                                 <span class="yjnr-span-r">
-                                  <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                                  <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
                                 </span>
                               </span>
                             </div>
+														<!-- 完成情况 -->
+														<div class="sj" v-if="lc.wcqk&&lc.wcqk.length>0">
+														  <span class="yjnr-span">
+														    <span class="yjnr-span-l">完成情况: </span>
+														    <span class="yjnr-span-r">
+														      <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}: {{qk.sfwc}}</span>
+														    </span>
+														  </span>
+														</div>
                             <!-- 审批意见 -->
                             <!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 													<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
@@ -351,15 +378,23 @@
                             </div>
                             <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
                             <div class="sj" v-if="!lc.tips">业务进行中</div>
-                            <div class="sj" v-if="lc.yjnr">
-                              <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                            <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
+                              <span class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
                                 <span class="yjnr-span-r">
-                                  <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                                  <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
                                 </span>
                               </span>
                             </div>
-
+														<!-- 完成情况 -->
+														<div class="sj" v-if="lc.wcqk&&lc.wcqk.length>0">
+														  <span class="yjnr-span">
+														    <span class="yjnr-span-l">完成情况: </span>
+														    <span class="yjnr-span-r">
+														      <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}: {{qk.sfwc}}</span>
+														    </span>
+														  </span>
+														</div>
                             <bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
                           </v-stepper-content>
                         </template>
@@ -374,11 +409,11 @@
                           </v-stepper-step>
                           <v-stepper-content step="" class="py-0">
                             <div class="zw">
-                              <div class="sj" v-if="lc.yjnr">
-                                <span v-if="lc.yjnr&&lc.yjnr.length>0" class="yjnr-span">
+                              <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
+                                <span class="yjnr-span">
                                   <span class="yjnr-span-l">意见内容: </span>
                                   <span class="yjnr-span-r">
-                                    <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{yj}}</span>
+                                    <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
                                   </span>
                                 </span>
                               </div>
@@ -412,16 +447,30 @@
                     <template v-for="(rz, index) in rzData">
                       <div :key="index">
                         <template>
-                          <v-stepper-step v-if="rz.tjfx==-1" step="" complete complete-icon="" color="red">
-                            <span class="bz">
-                              {{ index + 1 }}.{{ rz.hdmc }}(回退)
-                            </span>
-                          </v-stepper-step>
-                          <v-stepper-step v-else step="" complete complete-icon="">
-                            <span class="bz">
-                              {{ index + 1 }}.{{ rz.hdmc }}
-                            </span>
-                          </v-stepper-step>
+													<template v-if="rz.zt+''=='1'">
+														<v-stepper-step v-if="rz.tjfx==-1" step="" complete color="red">
+														  <span class="bz">
+														    {{ index + 1 }}.{{ rz.hdmc }}(回退)
+														  </span>
+														</v-stepper-step>
+														<v-stepper-step v-else step="" complete>
+														  <span class="bz">
+														    {{ index + 1 }}.{{ rz.hdmc }}
+														  </span>
+														</v-stepper-step>
+													</template>
+                          <template v-if="rz.zt+''=='0'">
+                          	<v-stepper-step v-if="rz.tjfx==-1" step="" complete complete-icon="" color="red">
+                          	  <span class="bz">
+                          	    {{ index + 1 }}.{{ rz.hdmc }}(回退)
+                          	  </span>
+                          	</v-stepper-step>
+                          	<v-stepper-step v-else step="" complete complete-icon="">
+                          	  <span class="bz">
+                          	    {{ index + 1 }}.{{ rz.hdmc }}
+                          	  </span>
+                          	</v-stepper-step>
+                          </template>
                           <v-stepper-content step="" class="py-0">
                             <div class="sj">开始时间: {{ rz.cjsj||'' }}</div>
                             <div class="sj">完成时间: {{ rz.wcsj||'' }}</div>

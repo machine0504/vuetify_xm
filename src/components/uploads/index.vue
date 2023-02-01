@@ -728,7 +728,7 @@ export default {
     uploadFile1(e) {
       this.dialog = false
       //let file = e.target.files[0];
-      let file = e.target.files
+      let file = Array.from(e.target.files)
       console.log(file)
       file.forEach((v) => {
         let type = v.type.split('/')[1]
