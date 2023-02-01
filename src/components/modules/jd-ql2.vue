@@ -681,7 +681,7 @@
 											></bit-date>
 										</v-col>
 									</template>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1">
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1">
 										<bit-input
 											disabled 
 											auto-grow 
@@ -689,7 +689,7 @@
 											label="坐落" 
 											v-model="ql.zl"
 										></bit-input>
-									</v-col>
+									</v-col> -->
 								</v-row>
 							</v-card-text>
 						</v-card>

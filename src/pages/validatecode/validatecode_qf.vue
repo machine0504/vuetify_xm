@@ -792,30 +792,31 @@ export default {
 												fn: async () => {
 													await this.saveDataFn();
 													if(this.formValidateFn()){
-														//pc下签字
-														if(this.$bit.deviceType=='PC'&&!this.isXingTai){
-															await this.$loading.show();
-															this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$loading.hide();
-																this.qianZiScan=true
-																this.signType=0
-																this.grType={sfyd,qllb,grlb}
-															})
-														}
-														else{
-															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																	await this.$loading.show();
-																	await updateContractContentTb(this.ywbh);
-																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																		await this.$loading.hide();
-																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																			await this.$bit.router.replace('/list_history');
-																		}}])
+														this.popNoticeFn(async()=>{
+															//pc下签字
+															if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+																await this.$loading.show();
+																this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$loading.hide();
+																	this.qianZiScan=true
+																	this.signType=0
+																	this.grType={sfyd,qllb,grlb}
+																})
+															}else{
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$loading.show();
+																		await updateContractContentTb(this.ywbh);
+																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																			await this.$loading.hide();
+																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																				await this.$bit.router.replace('/list_history');
+																			}}])
+																		})
 																	})
 																})
-															})
-														}
+															}
+														})
 													}		
 												}
 											}
@@ -859,7 +860,20 @@ export default {
 			},0)
 			this.$loading.hide();
 		},
-		
+		//20230201 邢台期房买卖 需要弹出提示
+		popNoticeFn(callbac){
+			if(this.versionType.indexOf('邢台')!=-1){
+				if(this.ywdy.hddy.sjywmc.indexOf('注销')==-1&&this.ywdy.hddy.sjywmc.indexOf('期房')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'){
+					this.$popNotice({title:'重 要 提 示',type:'xtqfmm'},async()=>{
+						if(callbac){callbac()}
+					})
+				}else{
+					if(callbac){callbac()}
+				}
+			}else{
+				if(callbac){callbac()}
+			}
+		},
 		//表单验证
 		formValidateFn(validate){
 			if(validate == void 0){validate = false}
