@@ -77,13 +77,13 @@
             <v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="item.sjywmc.indexOf('房源信息')>=0||item.sjywmc.indexOf('房源委托')>=0||item.sjywmc.indexOf('房源发布')>=0||item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
             </v-col>
             <v-col v-if="item.llywmc.indexOf('存量房')<0&&((item.llywmc.indexOf('限制') > -1&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.llywmc.indexOf('存量房')<0&&((item.sjywmc.indexOf('期房') < 0&&item.llywmc.indexOf('存量房资金监管') < 0&&item.llywmc.indexOf('限制') > -11&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="item.sjywmc.indexOf('房源信息')<0&&item.sjywmc.indexOf('房源委托')<0&&item.sjywmc.indexOf('房源发布')<0&&item.llywmc.indexOf('存量房')<0&&((item.sjywmc.indexOf('期房') < 0&&item.llywmc.indexOf('存量房资金监管') < 0&&item.llywmc.indexOf('限制') > -11&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="幢坐落" v-model="item.zzl" disabled></bit-input>
             </v-col>
 

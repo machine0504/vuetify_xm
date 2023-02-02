@@ -113,7 +113,16 @@
 										></bit-input>
 									</v-col>
 									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<!-- 重庆要求展示监管主账户 由后台维护数据 -->
 										<bit-input
+										    v-if="versionType.indexOf('重庆')>=0"
+											:disabled="true"
+											label="监管账号" 
+											v-model="jgzzh"
+											auto-grow
+										></bit-input>
+										<bit-input
+										    v-else
 											:disabled="true"
 											label="监管账号" 
 											v-model="datainfo.zjjg.jgzzh"
@@ -598,21 +607,22 @@ export default {
 			sellerCheckJszh:true,
 
 			dateRuler:{
-				    allowedDate :date=>{
-				        let nowvalDa = new Date()
-				        let valDa = new Date(date)
-				        let riqicha = nowvalDa - valDa
-				        if(riqicha<86400000){
-				            return true
-				        }
-				        if(valDa>=nowvalDa){
-				            return true}
-				        else{
-				            return false
-				        }
-				        
-				    }
+				allowedDate :date=>{
+					let nowvalDa = new Date()
+					let valDa = new Date(date)
+					let riqicha = nowvalDa - valDa
+					if(riqicha<86400000){
+						return true
+					}
+					if(valDa>=nowvalDa){
+						return true}
+					else{
+						return false
+					}
+					
 				}
+			},
+			jgzzh:''
 		};
 	},
 	async created() {
@@ -623,7 +633,7 @@ export default {
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
 		await this.getDwListByDwlb();
-	    
+	   
 		//深拷贝
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
@@ -1020,6 +1030,11 @@ export default {
 				}else{
 					this.jgyhData = res
 				}
+				this.jgyhData.forEach(item=>{
+					if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
+                        this.jgzzh = item.yhzh
+					}
+				})
 				this.show = true;
 				await this.$loading.hide();
 			})
@@ -1097,6 +1112,9 @@ export default {
 						this.required = true;
 						this.datainfo.zjjg.jgxx.dwxh=val.dwxh;
 						this.datainfo.zjjg.jgxx.dwqch=val.dwqch;
+						if(this.versionType.indexOf('重庆')>=0){
+							this.jgzzh = val.yhzh
+						}
 					}
 				})
 			}else{
