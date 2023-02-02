@@ -10,7 +10,7 @@ module.exports = {
   // 项目输出文件名 'dist'
   outputDir: 'ii',
   //资源路径
-  assetsDir: '',
+  asstesDir: '',
   //index.html(相对于输出文件) 'index.html'
   indexPath: 'index.html',
   // devServer: {
