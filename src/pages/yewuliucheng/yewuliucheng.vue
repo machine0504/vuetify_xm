@@ -123,7 +123,7 @@
           <!-- 20221128 sg zyj先去掉18629业务序号的判断 -->
           <v-btn v-if="zt == 0" color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
           <!-- 显示进出账流水 -->
-          <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)&&!isChongQing" color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
+          <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)" color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
           <v-btn v-if="ywxh==800350&&zt==1" color="primary" @click="js_dialog(item)">解除限制</v-btn>
           <v-btn color="primary" @click="goDetailFn(item)">详细</v-btn>
           <!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
@@ -138,7 +138,7 @@
           <v-btn v-if="selected.length<=1" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
           <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">批量划款</v-btn>
           <!-- 显示进出账流水 -->
-          <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)&&!isChongQing" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
+          <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
           <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goDetailFn(item)">详细</v-btn>
           <!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
           <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goYwrz(item)">进度</v-btn>
