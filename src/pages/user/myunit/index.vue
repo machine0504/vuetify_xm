@@ -64,10 +64,12 @@
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
       </v-card-actions>
       <v-card-title><span class="headline">{{grInfo.dqdwlb == '有房家庭'?'家庭成员列表':'单位成员列表'}}</span> <span v-if="grInfo.dqdwlb == '有房家庭'" style="font-size:14px;color:rgba(0,0,0,0.6);margin-left:5px;">
-          (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
-            从民政获取
-          </v-btn>
-          )
+          <template v-if="versionType.indexOf('铜陵')!=-1">
+            (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
+              从民政获取
+            </v-btn>
+            )
+          </template>
         </span></v-card-title>
       <v-card-text>
         <v-expansion-panels popout focusable>

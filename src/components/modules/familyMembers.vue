@@ -23,7 +23,7 @@
               <template v-for="(spouse,index) in spouseData">
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_spouse'+index">
                   <bit-title title="配偶">
-                    <span style="font-size:14px;color:rgba(0,0,0,0.6)" v-if="canEdit">
+                    <span style="font-size:14px;color:rgba(0,0,0,0.6)" v-if="canEdit&&versionType.indexOf('铜陵')!=-1">
                       (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
                         从民政获取
                       </v-btn>
