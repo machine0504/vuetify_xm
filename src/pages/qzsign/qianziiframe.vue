@@ -350,6 +350,11 @@ export default {
 								this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywData.zjjg.zjjgywbh})
 							}
 						}
+						this.$confirm(`业务数据存在异常,签字数据已被删除,请联系技术人员进行处理!`,[
+							{text:'确定',onPress: async () =>{
+								this.$router.replace(`/index`)
+							}}
+						])
 					})
 				}
 			}

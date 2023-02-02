@@ -337,6 +337,13 @@ export default {
             item.sbjg = parseInt(item.sbjg)
           }
 
+		  //房屋坐落多套增加等XX套
+		  if(item.zl && item.hcount && item.hcount>1){
+			  if(item.zl !="" || item.zl != null){
+				  item.zl=item.zl+'等'+item.hcount+'套'  
+			  }
+		  }
+		  
           if (item.qlqsrq) {
             item.qlqsrq2 = this.$bit.bitDateFormat(item.qlqsrq)
             item.qlqsrq2 = item.qlqsrq2.substring(0, 10)

@@ -1502,7 +1502,7 @@ export default {
             tmpYwInfo.htlx = this.templateId
             this.ywInfo = {...this.ywInfo,...tmpYwInfo}
 
-           if(window.baseConfig.versionType.indexOf('盐城') !== -1){
+            if(window.baseConfig.versionType.indexOf('盐城') !== -1){
 			    //成品住房合同装修价格和毛坯价格判断
 			    if(this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-QFFW-ZX') !== -1 && this.wdmc.indexOf("成品住房")!==-1 && this.wdmc.indexOf("非")==-1){
 				//if(tmpYwInfo.htlx=='HTMB-MMHT-QFFW-ZX-1630575601555'){//成品住房合同
@@ -1535,9 +1535,22 @@ export default {
 					this.baocunHTData(tmpYwInfo,isMsg);
 				}
 			}else{
-				this.baocunHTData(tmpYwInfo,isMsg);
+				if(window.baseConfig.versionType.indexOf('邢台') !== -1 && this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-QFFW-ZX') !== -1 ){
+					if(tmpYwInfo.inputCfg['ht-input-354'].value=== '' || tmpYwInfo.inputCfg['ht-input-355'].value=== '' || tmpYwInfo.inputCfg['ht-input-356'].value=== '' || tmpYwInfo.inputCfg['ht-input-357'].value=== ''){
+						this.$confirm(`请填写合同签章页销售人员及实名登记证号等信息`+" 008ZYX", [{text: '知道了',onPress: async () => {
+									return
+								}
+							}
+						]);
+						/* this.$message.error(`请填写合同签章页销售人员及实名登记证号等信息`+" 008ZYX")
+						return */
+					}else{
+						this.baocunHTData(tmpYwInfo,isMsg);	
+					}
+				}else{
+					this.baocunHTData(tmpYwInfo,isMsg);
+				}
 			}
-
         },
 		
 		//校验合同信息
