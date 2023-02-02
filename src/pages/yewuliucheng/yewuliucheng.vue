@@ -138,7 +138,7 @@
           <v-btn v-if="selected.length<=1" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
           <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">批量划款</v-btn>
           <!-- 显示进出账流水 -->
-          <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
+          <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)" style='margin-left:5px;margin-top:5px;' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
           <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goDetailFn(item)">详细</v-btn>
           <!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
           <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goYwrz(item)">进度</v-btn>
@@ -359,6 +359,7 @@ export default {
   },
   watch: {
     selected: function () {
+      console.log('1')
       this.ywbhlist = []
       this.selected.forEach(item => {
         this.ywbhlist.push(item.ywbh)
