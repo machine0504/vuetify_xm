@@ -300,7 +300,7 @@ import Vue from 'vue';
       uploadbtn[index].click();
     },
     async changeimg(e) {
-        let file = e.target.files[0];
+        let file = Array.from(e.target.files)[0];
         this.imgBase64 = "aaaa";
         //声明js的文件流
         var reader = new FileReader();

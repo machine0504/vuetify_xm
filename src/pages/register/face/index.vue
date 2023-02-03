@@ -98,9 +98,9 @@ export default {
     async changeimg(e) {
       Vue.prototype.$loading.show();
       let formData = new FormData();
-      formData.append("file", e.target.files[0]);
+      formData.append("file", Array.from(e.target.files)[0]);
       formData.append("uuid", this.randomNum.uuid);
-      let file = e.target.files[0];
+      let file = Array.from(e.target.files)[0];
       this.$http
         .post("/certification/validate_video", formData, { timeout: 60000 })
         .then(res => {

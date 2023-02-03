@@ -171,7 +171,7 @@
 			//上传文件
 			uploadFile1(e) {
 				const that = this;
-				let file = e.target.files[0];
+				let file = Array.from(e.target.files)[0];
 				let type = file.type.split("/")[0];
 				let suffix = file.name.substring(file.name.lastIndexOf('.')+1)
 				this.getBase64(file).then(resBase64 => {

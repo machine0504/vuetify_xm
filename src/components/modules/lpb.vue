@@ -606,7 +606,7 @@ export default {
 		//上传户型图PDF
 		uploadFilePdf(e) {
 			let pdfBase64=''
-			let file = e.target.files[0];
+			let file = Array.from(e.target.files)[0];
 			let type = file.type.split('/')[1]
 			if (type == 'pdf') {
 				let reader = new FileReader()

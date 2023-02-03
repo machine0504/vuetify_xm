@@ -576,7 +576,7 @@ export default {
 		//上传excel
 		uploadFileExcel(e) {
 			let that = this;
-			let file = e.target.files[0];
+			let file = Array.from(e.target.files)[0];
 			e.target.value = '';
 			if (file.name.toUpperCase().indexOf('.XLS') !=-1 || file.type.indexOf('excel') != -1) {
 				this.$loading.show();

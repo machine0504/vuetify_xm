@@ -401,7 +401,7 @@ export default {
     //新增一个excel文件上传功能
     uploadFileExcel(e){
       let that = this
-      let file = e.target.files[0]
+      let file = Array.from(e.target.files)[0]
       if(file.name.toUpperCase().indexOf(".FCY")>0 || file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
         this.$loading.show()
         let fileType =''

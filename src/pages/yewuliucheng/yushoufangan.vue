@@ -192,7 +192,7 @@ export default {
                 xh = this.gxwjxh
             }
 
-            let file = e.target.files;
+            let file = Array.from(e.target.files);
             file.forEach((v) => {
                 let type = v.type.split("/")[1];
                 if (

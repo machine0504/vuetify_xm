@@ -509,7 +509,7 @@ export default {
     },
     uploadFile1(e) {
       this.dialog = false;
-      let file = e.target.files[0];
+      let file = Array.from(e.target.files)[0];
       let type = file.type.split("/")[0];
       if (type === "image") {
         if (Math.floor(file.size / 1024) > 1024 * 10) {
