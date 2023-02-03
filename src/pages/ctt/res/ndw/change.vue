@@ -10,12 +10,12 @@
 				<v-card-text>
 					<bit-res-dw :dw="dwItem" class_in="pa-0 px-2"></bit-res-dw>
 				</v-card-text>
-				<div >
+				<!-- <div >
 					<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
 					<template v-if="zjlbData && zjlbData.length>0" >
 						<up-load :ywbh="dwItem.ywbh" :uploadAble='false' :zjlbData="zjlbData" :refreshOrupload='false'></up-load>
 					</template>
-				</div>
+				</div> -->
 			</v-card>
 		</template>
 		<template>
