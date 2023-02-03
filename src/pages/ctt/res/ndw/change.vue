@@ -126,7 +126,6 @@
 				if(this.ywxh == 7663){
 					this.is_show_btn = true
 					this.uploadEdit=true
-					alert(222)
 				}
 			},
 			async getZjlbFn(ywbh) {
@@ -245,6 +244,7 @@
 							console.log('变更成功返回数据：',resp)
 							this.yw_obj = resp
 							//this.$router.back();
+							this.getZjlbFn(this.yw_obj.ywbh)
 							this.$message.success("操作成功");
 						}).catch((err) => {
 							//this.$message.error(err);
