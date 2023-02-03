@@ -760,8 +760,14 @@ export default {
 				khyh:this.datainfo.zjjg.ydzhxx.khyh,
 				yhkh:this.datainfo.zjjg.ydzhxx.yhzh,
 				zjlx:"",
-				yhlhh :this.datainfo.hd.clfzjjgYhkhYdLianHangHao
+				yhlhh :this.datainfo.hd.clfzjjgYhkhYdLianHangHao,
+				yhmc:''
 			}
+			this.jgyhData.forEach(item=>{
+				if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
+					obj.yhmc = item.dwqch
+				}
+			})
 			this.yd_gr_data.forEach(item=>{
 				if(item.grqch==this.datainfo.zjjg.ydzhxx.grqch){
                     obj.ckrsfzhm=item.zjhm
@@ -808,12 +814,18 @@ export default {
 				khyh:this.datainfo.zjjg.jdzhxx.khyh,
 				yhkh:this.datainfo.zjjg.jdzhxx.yhzh,
 				zjlx:"",
-				yhlhh :this.datainfo.hd.clfzjjgYhkhJdLianHangHao
+				yhlhh :this.datainfo.hd.clfzjjgYhkhJdLianHangHao,
+				yhmc:''
 			}
 			this.jd_gr_data.forEach(item=>{
 				if(item.grqch==this.datainfo.zjjg.jdzhxx.grqch){
                     obj.ckrsfzhm=item.zjhm
 					obj.zjlx = item.zjlb
+				}
+			})
+			this.jgyhData.forEach(item=>{
+				if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
+					obj.yhmc = item.dwqch
 				}
 			})
 			try{
