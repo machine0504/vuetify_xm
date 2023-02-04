@@ -271,7 +271,13 @@
 												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled uppercase auto-grow label="项目监管资金" suffix="元" v-model="ywData.yd_f.jgzjzje"></bit-input>
+												<template v-if="versionType.indexOf('北海')!=-1">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" uppercase auto-grow label="项目监管资金" suffix="元" v-model="ywData.yd_f.jgzjzje" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												</template>
+												<template v-if="versionType.indexOf('北海')==-1">
+													<bit-input disabled uppercase auto-grow label="项目监管资金" suffix="元" v-model="ywData.yd_f.jgzjzje"></bit-input>
+												</template>
+												
 											</v-col>
 										</v-row>
 									</v-card-text>
@@ -397,37 +403,44 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!canEditFn()" auto-grow label="幢号" v-model="zh.lh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
+													<template v-if="versionType.indexOf('北海')!=-1">
+														<bit-input :disabled="!canEditFn()" :required="canEditFn()" uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+													</template>
+													<template v-if="versionType.indexOf('北海')==-1">
+														<bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
+													</template>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-														:disabled="!canEditFn()"
-														:required="canEditFn()"
-														uppercase
-														auto-grow
-														label="地上监管资金"
-														suffix="元/平米"
-														v-model="zh.dsjgzj"
-														@change="jgzjzjeChangeFn"
-														:rules="canEditFn()?formRules.NOEmpty:[]"
-													></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-														:disabled="!canEditFn()"
-														:required="canEditFn()"
-														uppercase
-														auto-grow
-														label="地下监管资金"
-														suffix="元/平米"
-														v-model="zh.dxjgzj"
-														@change="jgzjzjeChangeFn"
-														:rules="canEditFn()?formRules.NOEmpty:[]"
-													></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :disabled="!canEditFn()" uppercase auto-grow label="监管资金总金额" suffix="元" v-model="zh.jgzjzje2"></bit-input>
-												</v-col>
+												<template v-if="versionType.indexOf('北海')==-1">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input
+															:disabled="!canEditFn()"
+															:required="canEditFn()"
+															uppercase
+															auto-grow
+															label="地上监管资金"
+															suffix="元/平米"
+															v-model="zh.dsjgzj"
+															@change="jgzjzjeChangeFn"
+															:rules="canEditFn()?formRules.NOEmpty:[]"
+														></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input
+															:disabled="!canEditFn()"
+															:required="canEditFn()"
+															uppercase
+															auto-grow
+															label="地下监管资金"
+															suffix="元/平米"
+															v-model="zh.dxjgzj"
+															@change="jgzjzjeChangeFn"
+															:rules="canEditFn()?formRules.NOEmpty:[]"
+														></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input :disabled="!canEditFn()" uppercase auto-grow label="监管资金总金额" suffix="元" v-model="zh.jgzjzje2"></bit-input>
+													</v-col>
+												</template>
 												<!-- 户数据 楼盘表 -->
 												<template>
 													<div class="modules-content ma-1">
