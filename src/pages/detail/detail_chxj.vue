@@ -236,7 +236,7 @@ export default {
         uploadFileExcel(e){
 			
             let that = this
-            let file = e.target.files[0]
+            let file = Array.from(e.target.files)[0]
 		
             if(file.name.toUpperCase().indexOf(".FCY")>0 || file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
                    this.$loading.show()
@@ -280,10 +280,10 @@ export default {
             }
         },
         uploadFile1(e){
-            let file =e.target.files[0]
+            let file =Array.from(e.target.files)[0]
             this.fileFirstName =  file.name
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
-                   this.fileBI = e.target.files[0]
+                   this.fileBI = Array.from(e.target.files)[0]
                    this.fileFirstName =  this.fileBI.name
                    this.dialog =false
             }else{
@@ -292,7 +292,7 @@ export default {
             
         },
         uploadFile2(e){
-            let file = e.target.files[0]
+            let file = Array.from(e.target.files)[0]
             
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
                 this.fileSecondName =  file.name
@@ -301,7 +301,7 @@ export default {
             }
         },
         uploadFile3(e){
-            let file = e.target.files[0]
+            let file = Array.from(e.target.files)[0]
             
             if(file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
                 this.fileThirdName =  file.name

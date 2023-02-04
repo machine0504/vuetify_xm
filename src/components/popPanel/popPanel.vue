@@ -145,7 +145,7 @@ export default {
     uploadFile1(e) {
       this.dialog = false;
 			let imgArr = [];
-      let file = e.target.files;
+      let file = Array.from(e.target.files);
       file.forEach((v) => {
         let reader = new FileReader();
         reader.readAsDataURL(v);

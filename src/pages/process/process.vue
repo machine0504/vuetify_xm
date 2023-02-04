@@ -99,7 +99,7 @@
                           </span>
                         </div>
 												<!-- 完成情况 -->
-												<div class="sj" v-if="lc.wcqk&&lc.wcqk.length>0">
+												<div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
 												  <span class="yjnr-span">
 												    <span class="yjnr-span-l">完成情况: </span>
 												    <span class="yjnr-span-r">
@@ -178,7 +178,7 @@
                           </span>
                         </div>
 												<!-- 完成情况 -->
-												<div class="sj" v-if="lc.wcqk&&lc.wcqk.length>0">
+												<div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
 												  <span class="yjnr-span">
 												    <span class="yjnr-span-l">完成情况: </span>
 												    <span class="yjnr-span-r">
@@ -302,7 +302,7 @@
                               </span>
                             </div>
 														<!-- 完成情况 -->
-														<div class="sj" v-if="lc.wcqk&&lc.wcqk.length>0">
+														<div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
 														  <span class="yjnr-span">
 														    <span class="yjnr-span-l">完成情况: </span>
 														    <span class="yjnr-span-r">
@@ -387,7 +387,7 @@
                               </span>
                             </div>
 														<!-- 完成情况 -->
-														<div class="sj" v-if="lc.wcqk&&lc.wcqk.length>0">
+														<div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
 														  <span class="yjnr-span">
 														    <span class="yjnr-span-l">完成情况: </span>
 														    <span class="yjnr-span-r">

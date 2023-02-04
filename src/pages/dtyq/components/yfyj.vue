@@ -743,7 +743,7 @@ export default {
     },
 
     async uploadFile1(e) {
-      let file = e.target.files;
+      let file = Array.from(e.target.files);
       file.forEach((v) => {
         if (
           v.type.split("/")[1].indexOf("sheet") != -1 ||

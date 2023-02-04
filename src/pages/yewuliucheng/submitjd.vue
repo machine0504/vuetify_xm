@@ -190,7 +190,7 @@ export default {
 
         //上传现场照片
         uploadFile1(e){
-            let file = e.target.files;
+            let file = Array.from(e.target.files);
             file.forEach(file=>{
                 let reader = new FileReader();
                 reader.readAsDataURL(file);

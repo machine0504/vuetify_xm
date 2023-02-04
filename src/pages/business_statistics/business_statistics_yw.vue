@@ -1,6 +1,48 @@
 <template>
   <v-container>
     <v-row>
+      <v-col cols="12" sm="12" md="12" lg="12">
+        <div class="head">今日已办业务量：{{headerObj.ywCount||'0'}} 用户注册量：{{headerObj.yhzcCount||'0'}} 成交金额：{{headerObj.cjjgSum||'0'}} 新建项目：{{headerObj.xjxmCount||'0'}} 监管资金入账：{{headerObj.jgzjrz||'0'}}</div>
+      </v-col>
+      <v-col cols="12" sm="12" md="12" lg="12">
+        业务查询量查询：
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4">
+        <v-select item-text="key" item-value="value" v-model="selectedYwList" :items="llywmcArr" :multiple='true' no-data-text='搜索不到相关数据' label="请选择业务类别"></v-select>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4">
+        <v-select item-text="key" item-value="value" v-model="zt" :items="ztArr" label="请选择状态"></v-select>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4">
+        <v-select item-text="qxmc" item-value="qxdm" v-model="qx" :items="qxList" label="请选择区县"></v-select>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4">
+        <bit-date label="开始时间" v-model="beginTimeStr" :today="false"></bit-date>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4">
+        <bit-date label="结束时间" v-model="endTimeStr" :today="false"></bit-date>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4">
+        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="getTime('week')">
+          本周
+        </v-btn>
+        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="getTime('mounth')">
+          本月
+        </v-btn>
+        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="getYwData">
+          查询
+        </v-btn>
+        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="exportRes">
+          导出结果
+        </v-btn>
+      </v-col>
+      <v-col cols="12" sm="12" md="12" lg="12" v-if="ywData.length!=0">
+        <div class="content">
+          <p v-for="(item,index) in ywData" :key="'p_'+index">{{item[0]}}:{{item[1]}}</p>
+        </div>
+      </v-col>
+    </v-row>
+    <v-row style="margin-top:100px;">
       <v-col cols="12" sm="12" md="6" lg="4">
         <bit-date label="开始时间" v-model="startTime" :today="false"></bit-date>
       </v-col>
@@ -56,6 +98,25 @@ export default {
   name: '',
   data() {
     return {
+      headerObj: {},
+      llywmcArr: [],
+      ztArr: [{
+        key: '请选择',
+        value: null
+      }, {
+        key: '进行中',
+        value: '0'
+      }, {
+        key: '已完成',
+        value: '1'
+      }],
+      qxList: [],
+      selectedYwList: '',
+      zt: '',
+      qx: '',
+      beginTimeStr: '',
+      endTimeStr: '',
+      ywData: [],
       charts: '',
       startTime: '',
       endTime: '',
@@ -90,8 +151,99 @@ export default {
   },
   mounted() {
     document.documentElement.scrollTop = document.body.scrollTop = 0
+    this.getHeaderInfo()
+    this.getYwlbMap()
+    this.getQxList()
   },
   methods: {
+    getHeaderInfo() {
+      this.$http.post('/bms/tjreport/queryYwtjHeader', {}).then(async res => {
+        this.headerObj = res
+      })
+    },
+    getYwlbMap() {
+      //使用业务名称查询
+      this.$http.get('/bms/search/getLlywmcMap').then(res => {
+        let keyobj = JSON.parse(res)
+        for (let i in keyobj) {
+          let obj = {
+            key: i,
+            value: keyobj[i]
+          }
+          this.llywmcArr.push(obj)
+        }
+      })
+    },
+    getQxList() {
+      this.$http.post('/bms/search/queryUserVisuableXzqh', {}).then(async res => {
+        this.qxList = res
+      })
+    },
+    getTime(str) {
+      this.$http.post('/bms/search/getTimeStrRange', {
+        "rqType": str
+      }).then(async res => {
+        this.beginTimeStr = res.startTimeStr
+        this.endTimeStr = res.endTimeStr
+      })
+    },
+    getYwData() {
+      let arr = []
+      this.selectedYwList.forEach(item => {
+        this.llywmcArr.forEach(item1 => {
+          if (item1.value == item) {
+            arr.push({
+              [item1.key]: item
+            })
+          }
+        })
+      })
+      this.$http.post('/bms/tjreport/queryYwCountReport', {
+        "ywmap": arr,
+        "beginTimeStr": this.beginTimeStr,
+        "endTimeStr": this.endTimeStr,
+        "ssxzqhdm": this.qx,
+        "zt": this.zt
+      }).then(async res => {
+        this.ywData = res
+      })
+    },
+    exportRes() {
+      if (this.ywData.length == 0) {
+        this.$message.error('没有数据可以导出！')
+        return
+      }
+      this.$http.post('/bms/tjreport/exportYwCountReport', {
+        "data": this.ywData,
+        "beginTimeStr": this.beginTimeStr,
+        "endTimeStr": this.endTimeStr,
+      }).then(async res => {
+        let blob = this.dataURLtoBlob(res.file, 'xlsx')
+        let downloadElement = document.createElement('a');
+        let href = blob;
+        if (typeof blob == 'string') {
+          downloadElement.target = '_blank';
+        } else {
+          href = window.URL.createObjectURL(blob); //创建下载的链接
+        }
+        downloadElement.href = href;
+        downloadElement.download = res.fileuuid; //下载后文件名
+        document.body.appendChild(downloadElement);
+        downloadElement.click(); //触发点击下载
+        document.body.removeChild(downloadElement); //下载完成移除元素
+        if (typeof blob != 'string') {
+          window.URL.revokeObjectURL(href); //释放掉blob对象
+        }
+      })
+    },
+    dataURLtoBlob(dataurl, name) {
+      var mime = name.substring(name.lastIndexOf('.') + 1)
+      var bstr = atob(dataurl), n = bstr.length, u8arr = new Uint8Array(n);
+      while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+      }
+      return new Blob([u8arr], { type: mime });
+    },
     getData() {
       if (!this.startTime) {
         this.$message.error("请选择开始时间!")
@@ -585,5 +737,16 @@ export default {
   position: absolute;
   right: 20%;
   top: 0;
+}
+.head {
+  text-align: center;
+  height: 50px;
+  line-height: 50px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+}
+.content {
+  width: 400px;
+  padding: 10px 20px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
 }
 </style>

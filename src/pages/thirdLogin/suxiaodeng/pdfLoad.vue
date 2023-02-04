@@ -89,7 +89,7 @@ export default {
     methods:{
       uploadFile1(e) {
           console.log('aaaa')
-      let v = e.target.files[0];
+      let v = Array.from(e.target.files)[0];
       let type = v.type.split("/")[1];
       let that = this
         if( type != "pdf"){
