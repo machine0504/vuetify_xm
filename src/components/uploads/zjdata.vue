@@ -67,9 +67,9 @@
           <!-- 2022-8-26 邢台房屋权属证明查询显示文件上传说明 -->
           <template v-if="ywxlxh=='ownershipSearch'&&up.wjmc !== '电子签名'">
             <div class="zj-title" style="display: flex; align-items: center">
-              <span v-if="up.wjmc=='身份证'"><span style="color:red;">*</span>{{ up.wjmc }}(监护人的身份证):</span>
-              <span v-else-if="up.wjmc=='户口簿图片'"><span style="color:red;">*</span>{{ up.wjmc }}(户口本首页、监护人页、未成年人页):</span>
-              <span v-else>{{ up.wjmc }}:</span>
+              <span v-if="up.wjmc=='身份证'"><span v-if="up.sfbc==1" style="color:red;">*</span>{{ up.wjmc }}(监护人的身份证):</span>
+              <span v-else-if="up.wjmc=='户口簿图片'"><span v-if="up.sfbc==1" style="color:red;">*</span>{{ up.wjmc }}(户口本首页、监护人页、未成年人页):</span>
+              <span v-else><span v-if="up.sfbc==1" style="color:red;">*</span>{{ up.wjmc }}:</span>
             </div>
             <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
           </template>
@@ -682,14 +682,14 @@ export default {
       })
     },
     //查看登记申请书-盐城
-    async seeDjSqs(){
+    async seeDjSqs() {
       await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
-        let exportFileUrl=''
-          if (res.hddy.llywmc.indexOf('商品现房转移') != -1) {
-            exportFileUrl = `/export/file/download?isup=1&wjxh=90&id=2720&ywbh=${this.ywbh}`
-          } else if (res.hddy.llywmc.indexOf('商品现房抵押') != -1) {
-            exportFileUrl = `/export/file/download?isup=1&wjxh=95&id=52188&ywbh=${this.ywbh}`
-          }
+        let exportFileUrl = ''
+        if (res.hddy.llywmc.indexOf('商品现房转移') != -1) {
+          exportFileUrl = `/export/file/download?isup=1&wjxh=90&id=2720&ywbh=${this.ywbh}`
+        } else if (res.hddy.llywmc.indexOf('商品现房抵押') != -1) {
+          exportFileUrl = `/export/file/download?isup=1&wjxh=95&id=52188&ywbh=${this.ywbh}`
+        }
         await this.$bit.saveFn(this.data, res.hddy, this.modulesData.ywxh, this.ywbh).then(async res1 => {
           var pdfUrl = `${window.baseConfig.baseUrl}${exportFileUrl}`
           var allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)

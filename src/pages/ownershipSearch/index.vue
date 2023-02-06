@@ -78,7 +78,7 @@
           <span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
         </v-tab>
         <v-tab-item :value="`tab_zjlb_0`">
-          <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :uploadAble="!disabled" :ywxlxh="'ownershipSearch'" :sfzupload="false"></up-load>
+          <up-load ref="uploads" class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :uploadAble="!disabled" :ywxlxh="'ownershipSearch'" :sfzupload="false"></up-load>
         </v-tab-item>
       </template>
     </v-tabs>
@@ -309,20 +309,11 @@ export default {
       await this.$loading.hide();
     },
     shenhe() {
-      let isUploaded = true
       if (!this.formValidateFn()) {
         this.$message.warning('请完善查询人信息!')
         return
       }
-      this.zjlbData.forEach((item, index) => {
-        if (index != 0 && (item.wjmc == '身份证' || item.wjmc == '户口簿图片')) {
-          if (item.uploadList.length < 1) {
-            this.$message.error(`请上传${item.wjmc}!`)
-            isUploaded = false
-          }
-        }
-      })
-      if (!isUploaded) {
+      if (!this.$refs.uploads.validate()) {
         return
       }
       this.$confirm("提交后不可修改，是否继续?", [{
@@ -335,7 +326,7 @@ export default {
         onPress: () => {
           this.$loading.show();
           this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
-			this.ywPdfPushTrigger();
+            this.ywPdfPushTrigger();
             this.$message.success('提交成功')
             this.$loading.hide()
             this.$router.push('/list_history')
@@ -344,28 +335,28 @@ export default {
       }
       ]);
     },
-	//202211.01增加房屋权属证明预览
-	async printHt(){
-		let url = '';
-		await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: `${this.ywbh}` }).then(async res => {
-			let processHtData = res;
-			if(processHtData.length>0){
-				for(let i = 0; processHtData.length > i; i++) {
-					for (let j = 0; processHtData[i].wj.length > j; j++) {
-						if(processHtData[i].wj[j].mc=='房屋权属查询证明'){
-							url=processHtData[i].wj[j].lj;
-						}
-					}
-				}
-			}
-		});
-		this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
-	},
-	//生成房屋权属证明
-	ywPdfPushTrigger() {
-	    let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1640&ywbh=${this.ywbh}&isup=1&wjxh=80&mustupload=true`
-	    http_no_response.post(pdfUrl)
-	},
+    //202211.01增加房屋权属证明预览
+    async printHt() {
+      let url = '';
+      await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: `${this.ywbh}` }).then(async res => {
+        let processHtData = res;
+        if (processHtData.length > 0) {
+          for (let i = 0; processHtData.length > i; i++) {
+            for (let j = 0; processHtData[i].wj.length > j; j++) {
+              if (processHtData[i].wj[j].mc == '房屋权属查询证明') {
+                url = processHtData[i].wj[j].lj;
+              }
+            }
+          }
+        }
+      });
+      this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+    },
+    //生成房屋权属证明
+    ywPdfPushTrigger() {
+      let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1640&ywbh=${this.ywbh}&isup=1&wjxh=80&mustupload=true`
+      http_no_response.post(pdfUrl)
+    },
     //获取资料上传列表
     async getZjlbFn() {
       this.zjlbData = [];
@@ -416,20 +407,11 @@ export default {
       })
     },
     async submit() {
-      let isUploaded = true
       if (!this.formValidateFn()) {
         this.$message.warning('请完善查询人信息!')
         return
       }
-      this.zjlbData.forEach((item, index) => {
-        if (index != 0 && (item.wjmc == '身份证' || item.wjmc == '户口簿图片')) {
-          if (item.uploadList.length < 1) {
-            this.$message.error(`请上传${item.wjmc}!`)
-            isUploaded = false
-          }
-        }
-      })
-      if (!isUploaded) {
+      if (!this.$refs.uploads.validate()) {
         return
       }
       this.$loading.show()
@@ -460,9 +442,9 @@ export default {
         // if (this.versionType.indexOf('铜陵') != -1) {
         //   await this.isSpouse()
         // } else {
-          this.$loading.hide()
-          this.$message.success('保存成功')
-          await this.$router.push('/list_history')
+        this.$loading.hide()
+        this.$message.success('保存成功')
+        await this.$router.push('/list_history')
         // }
       })
     },
@@ -494,37 +476,37 @@ export default {
         this.$router.push('/list_history')
       })
     },
-    	//表单验证
-		formValidateFn(validate){
-			if(validate == void 0){validate = false}
-			if(validate){
-				return validate;
-			}else{
-				let returnValidate = true;
-				let falseTab = null;
-				if(this.tabArr.length>0){
-					this.tabArr.forEach(val=>{
-						if(this.$refs[val]&&this.$refs[val].validate){
-							if(!this.$refs[val].validate()){
-								falseTab = falseTab?falseTab:val;
-								returnValidate = false;
-							}
-						}
-						if(this.$refs[val]&&this.$refs[val][0]&&this.$refs[val][0].validate){
-							if(!this.$refs[val][0].validate()){
-								falseTab = falseTab?falseTab:val;
-								returnValidate = false;
-							}
-						}
-					})
-				}
-				if(falseTab&&!returnValidate&&!validate){
-					this.tab = falseTab;
-				}
-				console.log('表单验证：',returnValidate)
-				return returnValidate;
-			}
-		},
+    //表单验证
+    formValidateFn(validate) {
+      if (validate == void 0) { validate = false }
+      if (validate) {
+        return validate;
+      } else {
+        let returnValidate = true;
+        let falseTab = null;
+        if (this.tabArr.length > 0) {
+          this.tabArr.forEach(val => {
+            if (this.$refs[val] && this.$refs[val].validate) {
+              if (!this.$refs[val].validate()) {
+                falseTab = falseTab ? falseTab : val;
+                returnValidate = false;
+              }
+            }
+            if (this.$refs[val] && this.$refs[val][0] && this.$refs[val][0].validate) {
+              if (!this.$refs[val][0].validate()) {
+                falseTab = falseTab ? falseTab : val;
+                returnValidate = false;
+              }
+            }
+          })
+        }
+        if (falseTab && !returnValidate && !validate) {
+          this.tab = falseTab;
+        }
+        console.log('表单验证：', returnValidate)
+        return returnValidate;
+      }
+    },
     /*eslint-disable*/
     //关闭窗口
     closeYW() {
