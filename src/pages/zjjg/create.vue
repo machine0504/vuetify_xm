@@ -1110,6 +1110,40 @@ export default {
 											if(this.formValidateFn()){
 												await this.$loading.show();
 												await this.$api.saveData(this.ywData).then(async res1 => {
+													if(this.versionType.indexOf('北海')>=0){
+                                                        //北海添加校验接口
+														let checkJgzh = {
+															hjVersion:'北海',
+															ywbh:this.ywbh,
+															jgxyh:this.ywData.yd_f.jgxybh,
+															jgyh:'',
+															jgzh:this.ywData.yd_f.jgzjzh,
+															kfqymc: '',
+															kfqyzjlx:  "统一社会信用代码",
+															jgyhbm:'',
+															kfqyzjhm: '',
+															xmxq: this.ywData.yd_f.xmmc,
+															sm: '',
+															bzzhh: "",
+															bzzhmc: "",
+															jgzjze:this.ywData.yd_f.jgzjzje ,
+															zdjgzjze: "",
+															yhmc: '',
+														}
+														this.ywData.jd_gr.forEach(item=>{
+															if(item.js === '开发企业'){
+																checkJgzh.kfqymc = item.dwqch
+																checkJgzh.kfqyzjhm = item.zjhm
+															}
+															if(item.js === '监管银行'){
+																checkJgzh.yhmc = item.dwqch
+																checkJgzh.jgyh = item.dwqch
+															}
+														})
+														await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
+														await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
+													}
+													
 													await this.$api
 														.submitData({
 															hdxh: this.ywxh,
@@ -1193,6 +1227,39 @@ export default {
 										fn: async () => {
 											await this.$loading.show();
 											await this.$api.saveData(this.ywData).then(async res1 => {
+												if(this.versionType.indexOf('北海')>=0){
+                                                        //北海添加校验接口
+														let checkJgzh = {
+															hjVersion:'北海',
+															ywbh:this.ywbh,
+															jgxyh:this.ywData.yd_f.jgxybh,
+															jgyh:'',
+															jgzh:this.ywData.yd_f.jgzjzh,
+															kfqymc: '',
+															kfqyzjlx:  "统一社会信用代码",
+															jgyhbm:'',
+															kfqyzjhm: '',
+															xmxq: this.ywData.yd_f.xmmc,
+															sm: '',
+															bzzhh: "",
+															bzzhmc: "",
+															jgzjze:this.ywData.yd_f.jgzjzje ,
+															zdjgzjze: "",
+															yhmc: '',
+														}
+														this.ywData.jd_gr.forEach(item=>{
+															if(item.js === '开发企业'){
+																checkJgzh.kfqymc = item.dwqch
+																checkJgzh.kfqyzjhm = item.zjhm
+															}
+															if(item.js === '监管银行'){
+																checkJgzh.yhmc = item.dwqch
+																checkJgzh.jgyh = item.dwqch
+															}
+														})
+														await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
+														await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
+												}
 												await this.$api
 													.submitData({
 														hdxh: this.ywxh,
