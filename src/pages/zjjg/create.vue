@@ -116,7 +116,19 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
+														<bit-input v-if="versionType.indexOf('北海')<0&&versionType.indexOf('盐城')<0" :disabled="!canEditYHFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
+														<bit-autocomplete
+														    v-else
+															:disabled="!canEditFn()"
+															label="监管银行名称"
+															v-model="gr.dwqch"
+															auto-grow
+															@change="changeFn(arguments, gr)"
+															:items="yhList"
+															itemText="dwqch"
+															itemValue="dwqch"
+															returnItem
+														></bit-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行信用代码" v-model="gr.zjhm"></bit-input>
@@ -675,30 +687,36 @@ export default {
 		},
 		//获取单位列表
 		async queryDwListInfoByDwlb(callback) {
-			await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' }).then(async res1 => {
-				res1.forEach(async val => {
-					await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res2 => {
-						this.jldwList.push({ ...val, ...res2 });
-					});
-				});
-				await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' }).then(async res3 => {
-					res3.forEach(async val => {
-						await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res4 => {
-							this.sgdwList.push({ ...val, ...res4 });
-						});
-					});
-					await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' }).then(async res5 => {
-						res5.forEach(async val => {
-							await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res6 => {
-								this.yhList.push({ ...val, ...res6 });
-							});
-						});
-						if (callback) {
-							callback();
-						}
-					});
-				});
-			});
+			//  await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' }).then(async res1 => {
+			// 	res1.forEach(async val => {
+			// 		await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res2 => {
+			// 			this.jldwList.push({ ...val, ...res2 });
+			// 		});
+			// 	});
+			// 	await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' }).then(async res3 => {
+			// 		res3.forEach(async val => {
+			// 			await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res4 => {
+			// 				this.sgdwList.push({ ...val, ...res4 });
+			// 			});
+			// 		});
+			// 		await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' }).then(async res5 => {
+			// 			res5.forEach(async val => {
+			// 				await this.$api.getDwInfo({ dwqch: val.dwqch, zjhm: val.zjhm ? val.zjhm : '' }, { errorHandle: false }).then(res6 => {
+			// 					this.yhList.push({ ...val, ...res6 });
+			// 				});
+			// 			});
+			// 			if (callback) {
+			// 				callback();
+			// 			}
+			// 		});
+			// 	});
+			// });
+			this.jldwList =  await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' })
+			this.sgdwList = await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' })
+			this.yhList = await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' })
+			if (callback) {
+				callback();
+			}
 		},
 		//不动产单元号查询省/市/区县
 		async xzqhByBdcdyh(callback) {
@@ -1416,13 +1434,16 @@ export default {
 		},
 		//监理企业 施工企业changeFn
 		changeFn(arg, gr) {
-			gr.dwqch = arg[1].dwqch;
-			gr.dwxh = arg[1].dwxh;
-			gr.zjlb = arg[1].zjlb;
-			gr.zjhm = arg[1].zjhm;
-			gr.lxdh = arg[1].lxdh;
-			gr.dz = arg[1].dz;
-			gr.grxx = [];
+			this.$api.getDwInfo({ dwqch: arg[1].dwqch, zjhm: arg[1].zjhm ? arg.zjhm : '' }, { errorHandle: false }).then(res=>{
+				gr.dwqch = res.dwqch;
+				gr.dwxh = res.dwxh;
+				gr.zjlb = res.zjlb;
+				gr.zjhm = res.zjhm;
+				gr.lxdh = res.lxdh;
+				gr.dz = res.dz;
+				gr.grxx = [];
+			})
+			
 		},
 		//开发贷款银行
 		kfdkyhChangeFn(arg,dkyh) {
