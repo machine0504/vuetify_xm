@@ -542,15 +542,17 @@ export default {
 						zh:{
 							qzh:postZH,
 							xzh:null,
-							f:[]
+							f:[],
+							qf:res.lpb
 						},
 					}
 					res.lpb.forEach(val=>{
 						postData.zh.f.push({
-							qf:val,
-							xf:[]
+							qf:[val],
+							xf:null
 						})
 					})
+
 					//生成业务
 					await this.$http.post("/v2/business/saveQzxData", postData,{bitload:false}).then(async res1=>{
 						await this.$loading.hide();

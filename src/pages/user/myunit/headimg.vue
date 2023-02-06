@@ -112,7 +112,7 @@ export default {
     //上传JPG图片
     uploadFile1(e) {
       this.dialog = false
-      let file = e.target.files
+      let file = Array.from(e.target.files)
       console.log(file)
       file.forEach((v) => {
         let type = v.type.split('/')[1]

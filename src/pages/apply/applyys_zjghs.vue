@@ -1131,7 +1131,7 @@ export default {
 			}
 		},
 		async uploadFile1(e,zhlist,zh1Index){
-			let file = e.target.files;
+			let file = Array.from(e.target.files);
 			file.forEach( (v) => {
 				if (v.type.split("/")[1].indexOf('sheet')!=-1||v.type.split("/")[1].indexOf('excel')!=-1) {
 			      let reader = new FileReader();

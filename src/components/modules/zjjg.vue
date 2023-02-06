@@ -591,13 +591,19 @@ export default {
 				khyh:this.data.zjjg.jgxx.dwqch,
 				yhkh:this.data.zjjg.ydzhxx.yhzh,
 				zjlx:"",
-				yhlhh :this.data.hd.clfzjjgYhkhYdLianHangHao
+				yhlhh :this.data.hd.clfzjjgYhkhYdLianHangHao,
+				yhmc:''
 			}
 			this.yd_gr_data.forEach(item=>{
 				if(item.grqch==this.data.zjjg.ydzhxx.grqch){
                     obj.ckrsfzhm=item.zjhm
 					obj.zjlx = item.zjlb
 					
+				}
+			})
+			this.jgyhData.forEach(item=>{
+				if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
+					obj.yhmc = item.dwqch
 				}
 			})
 			try{
@@ -644,12 +650,18 @@ export default {
 				khyh:this.data.zjjg.jgxx.dwqch,
 				yhkh:this.data.zjjg.jdzhxx.yhzh,
 				zjlx:"",
-				yhlhh :this.data.hd.clfzjjgYhkhJdLianHangHao
+				yhlhh :this.data.hd.clfzjjgYhkhJdLianHangHao,
+				yhmc:''
 			}
 			this.jd_gr_data.forEach(item=>{
 				if(item.grqch==this.data.zjjg.jdzhxx.grqch){
                     obj.ckrsfzhm=item.zjhm
 					obj.zjlx = item.zjlb
+				}
+			})
+			this.jgyhData.forEach(item=>{
+				if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
+					obj.yhmc = item.dwqch
 				}
 			})
 			try{

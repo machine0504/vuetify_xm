@@ -219,7 +219,7 @@ export default {
         })
     },
     uploadFile(e) {
-      let v = e.target.files[0];
+      let v = Array.from(e.target.files)[0];
       let type = v.type
       this.showfilename = v.name
       type = type + ''

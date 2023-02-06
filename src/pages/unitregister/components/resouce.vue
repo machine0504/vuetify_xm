@@ -219,7 +219,7 @@ export default {
       })
     },
     uploadYyzz(e) {
-        let file = e.target.files[0];
+        let file = Array.from(e.target.files)[0];
         let reader = new FileReader();
         reader.readAsDataURL(file);
         const that = this

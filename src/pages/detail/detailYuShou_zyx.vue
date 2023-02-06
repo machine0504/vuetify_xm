@@ -1633,7 +1633,7 @@ export default {
 		},
 		async uploadFile1(e,listData){
 			
-			let file = e.target.files;
+			let file = Array.from(e.target.files);
 			file.forEach( (v) => {
 				if (v.type.split("/")[1].indexOf('sheet')!=-1||v.type.split("/")[1].indexOf('excel')!=-1) {
 			      let reader = new FileReader();
@@ -2135,4 +2135,4 @@ export default {
 		  display: inline;
 		}
 		//楼盘表的-----
-</style>
+</style>

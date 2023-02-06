@@ -1518,6 +1518,9 @@ export default {
                 if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.needscan){
                     let str1 = '开始电子签名将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
                     let str2 = '下一步将生成监管子账号,生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
+                    if(this.versionType.indexOf('重庆')>=0){
+                        str1 = '开始电子签名将生成监管记账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？'
+                    }
                     this.$confirm(this.needscan?str1:str2,[ 
                         {text:'取消',onPress:()=>{}},
                         {
@@ -1866,7 +1869,7 @@ export default {
                 return false
             }
             if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg&&this.needscan){
-                this.$confirm('开始线下签将生成监管子账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[
+                this.$confirm('开始线下签将生成监管记账号，生成后将不能随意更改买卖双方银行账号信息，确认继续操作吗？',[
                     {text:'取消',onPress:()=>{}},
                     {
                             text:'确定',

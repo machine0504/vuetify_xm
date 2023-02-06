@@ -186,6 +186,36 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="其中共摊面积(实测)" v-model="fwxx.scgtjzmj" suffix="㎡"></bit-input>
 															</v-col>
+															<!-- 北海添加显示字段20230205 -->
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="单元" v-model="fwxx.dy" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="朝向" v-model="fwxx.chx" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="层高" v-model="fwxx.cg" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋分层分户图" v-model="fwxx.fcfht" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="户型" v-model="fwxx.hx" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="装修水平" v-model="fwxx.zxsp" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="未封闭阳台数" v-model="fwxx.wfbyts" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="封闭阳台数" v-model="fwxx.fbyts" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋类别" v-model="fwxx.fwlb" suffix="㎡"></bit-input>
+															</v-col>
+															
+															
 														</v-row>
 													</v-card-text>
 												</v-card>
@@ -500,7 +530,7 @@ export default {
 			rowStyleOption:{
 			  hoverHighlight: false,
 			},
-			allzd:[{ zdmc: '规划用途', zd: 'ghyt' },{ zdmc: '套内面积', zd: 'tnjzmj',dw:'㎡' },{ zdmc: '建筑面积', zd: 'jzmj',dw:'㎡' }],
+			allzd:[{ zdmc: '规划用途', zd: 'ghyt' },{ zdmc: '套内面积', zd: 'tnjzmj',dw:'㎡' },{ zdmc: '建筑面积', zd: 'jzmj',dw:'㎡' },{ zdmc: '建筑结构', zd: 'jzjg'},{ zdmc: '装修水平', zd: 'zxsp'},{ zdmc: '拟售单价', zd: 'nsdj',dw:'元/㎡'}],
 			showZD:[],
 			showZDArr:['ghyt'],
 			lpbHeaders:[],
@@ -606,7 +636,7 @@ export default {
 		//上传户型图PDF
 		uploadFilePdf(e) {
 			let pdfBase64=''
-			let file = e.target.files[0];
+			let file = Array.from(e.target.files)[0];
 			let type = file.type.split('/')[1]
 			if (type == 'pdf') {
 				let reader = new FileReader()
