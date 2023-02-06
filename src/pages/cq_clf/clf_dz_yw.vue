@@ -114,7 +114,7 @@
                 }
             },
             listInfo(){
-                this.$http.post('/v2/business/query/contract/info/list').then(res=>{
+                this.$http.post('/v2/business/query/contract/info/list',{...this.pageinfo}).then(res=>{
                     this.listData = res
                     this.$loading.hide()
                 })
