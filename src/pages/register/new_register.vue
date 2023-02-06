@@ -32,12 +32,17 @@
                             v-model="grqch"
                             placeholder="请输入姓名"
                             prepend-inner-icon="mdi-account-outline"
+                            :append-icon="$bit.deviceType == 'PC'?'':'mdi-camera'"
+                            @click:append="sfzOcrFn"
                             filled
                             rounded
                             dense
                             color="#3B94FF"
                             background-color="#fff"
                             :rules="grqchRules"
+                            persistent-hint
+                            :hint="$bit.deviceType == 'PC'?'':'点击右边按钮,可拍照识别身份证信息'"
+                            :class="$bit.deviceType == 'PC'?'':'bit-input-com'"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0">
@@ -91,6 +96,22 @@
                     </v-col>
                     </template>
                     <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0">
+                        <v-textarea
+                            v-model="dz"
+                            placeholder="请输入联系地址"
+                            prepend-inner-icon="mdi-google-maps"
+                            filled
+                            rounded
+                            dense
+                            color="#3B94FF"
+                            clearable
+                            auto-grow
+                            rows="1"
+                            background-color="#fff"
+                            :rules="dzRules"
+                        ></v-textarea>
+                    </v-col>
+                    <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0">
                         <v-text-field
                             v-model="password"
                             placeholder="请输入密码"
@@ -121,20 +142,17 @@
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0">
-                        <v-textarea
-                            v-model="dz"
-                            placeholder="请输入联系地址"
-                            prepend-inner-icon="mdi-google-maps"
+                        <v-text-field
+                            dense
+                            prepend-inner-icon="mdi-tablet-android"
+                            placeholder="请输入手机号"
+                            color="#9575cd"
+                            :rules="mobileRules"
+                            background-color="#fff"
+                            v-model="lxdh"
                             filled
                             rounded
-                            dense
-                            color="#3B94FF"
-                            clearable
-                            auto-grow
-                            rows="1"
-                            background-color="#fff"
-                            :rules="dzRules"
-                        ></v-textarea>
+                        ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0" v-if="wx_show">
                         <v-text-field
@@ -147,19 +165,11 @@
                             v-model="wxno"
                             filled
                             rounded
-                        ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0">
-                        <v-text-field
-                            dense
-                            prepend-inner-icon="mdi-tablet-android"
-                            placeholder="请输入手机号"
-                            color="#9575cd"
-                            :rules="mobileRules"
-                            background-color="#fff"
-                            v-model="lxdh"
-                            filled
-                            rounded
+                            persistent-hint
+                            hint="点击右边按钮,复制手机号"
+                            append-icon="mdi-content-copy"
+                            class="bit-input-com"
+                            @click:append="copyMobileNumber"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0" v-if="sfsmrz!=0">
@@ -212,6 +222,7 @@
     </div>
 </template>
 <script>
+/*eslint-disable*/
 import { loginApi } from "../../apis/login-login";
 import {checkCard} from '@/common/idcardcheck';
 import { formRules } from '@/common/validate-rules.js';
@@ -266,6 +277,52 @@ export default {
         }
     },
     methods:{
+        //身份证OCR
+        sfzOcrFn(){
+            //一体化app
+            let cordova = window.cordova;
+            const that = this;
+            if (cordova) {
+                navigator.camera.getPicture(takeSuccess, onFail, {
+                quality: 50, //像素质量[0,100]
+                destinationType: Camera.DestinationType.DATA_URL,
+                });
+                //成功回调
+                async function takeSuccess(imageData) {
+                    await that.$bit.dealImage(
+                        "data:image/jpeg;base64," + imageData,
+                        1400,
+                        (dataurl) => {
+                            that.cardOcr(dataurl)
+                        }
+                    );
+                }
+                //失败回调
+                function onFail(message) {
+                    that.$message.error("拍照失败.014MDX");
+                }
+            } else {
+                that.$message.error("请在app中进行操作.014MDX");
+            }
+        },
+        //调用OCR-身份证接口
+		async cardOcr(dataurl){
+			await this.$http.post("/idcardorc/idcardOrc", {
+				idcardstr: dataurl,
+			},{ errorHandle: false }).then(res=>{
+                  this.grqch=res.name.result//姓名
+                  this.zjhm=res.idcard_number.result.toLocaleUpperCase()//身份证号
+                  this.dz=res.address.result//地址
+			}).catch(err=>{
+                this.$confirm('未识别出身份证信息,请手动录入!',[{
+                    text:'知道了'
+                }])
+            })
+		},
+        //复制手机号
+        copyMobileNumber(){
+            this.wxno=this.lxdh
+        },
         //登录
         login(){
             this.$router.push('/login')
