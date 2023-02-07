@@ -62,20 +62,20 @@
 									
 									<!--20220805新增抵押权注销登记 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dydjzxyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.dydjydsz1.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.dydjydsz1.ycsjz" hint="本合同签订后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dydjzxyd.ycsjz=='乙方按揭贷款审批通过之日起几日内'">
-									   <bit-input required auto-grow label="乙方按揭贷款审批通过时限" v-model="htnr.dydjydsz2.ycsjz" hint="乙方按揭贷款审批通过之日起几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="乙方按揭贷款审批通过时限" v-model="htnr.dydjydsz2.ycsjz" hint="乙方按揭贷款审批通过之日起几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dydjzxyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="抵押登记注销时限"  v-model="htnr.dydjydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="抵押登记注销时限" :rules="formRules.NOEmpty"  v-model="htnr.dydjydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.dydjzxyd.ycsjz=='其他'">
-									   <bit-input required auto-grow label="其他" v-model="htnr.dydjydsz4.ycsjz" hint="抵押登记注销约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="其他" v-model="htnr.dydjydsz4.ycsjz" hint="抵押登记注销约定维护" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sddyclfs.ycsjz=='其它'">
-									   <bit-input required auto-grow label="设定抵押权其他说明" v-model="htnr.sddyqt.ycsjz" hint="已设定抵押权其他说明"></bit-input>
+									   <bit-input required auto-grow label="设定抵押权其他说明" v-model="htnr.sddyqt.ycsjz" hint="已设定抵押权其他说明" :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
 									
 									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -105,13 +105,13 @@
 									</v-col>
 									<!--20220805新增户籍迁移约定 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqyyd.ycsjz=='房屋办理权属转移登记后几日内'">
-									   <bit-input required auto-grow label="权属转移登记办理时限" v-model="htnr.hjqyydsz2.ycsjz" hint="房屋办理权属转移登记后几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="权属转移登记办理时限" v-model="htnr.hjqyydsz2.ycsjz" hint="房屋办理权属转移登记后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqyyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="户籍迁移时限"  v-model="htnr.hjqyydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="户籍迁移时限"  :rules="formRules.NOEmpty" v-model="htnr.hjqyydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.hjqyyd.ycsjz=='其他'">
-									   <bit-input required auto-grow label="其他" v-model="htnr.hjqyydsz4.ycsjz" hint="户籍迁移约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="其他" v-model="htnr.hjqyydsz4.ycsjz" hint="户籍迁移约定维护" clearable :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
 									
 									
@@ -164,13 +164,13 @@
 									   <bit-select required label="余款付款约定" v-model="htnr.ycxfkyd.ycsjz" :items="ycxfktj" :rules="formRules.NOEmpty" @change="ycxfkChange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="付款时限"  v-model="htnr.ycxfktjsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="付款时限" :rules="formRules.NOEmpty"  v-model="htnr.ycxfktjsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.ycxfktjsz2.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.ycxfktjsz2.ycsjz" hint="本合同签订后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="htnr.ycxfkyd.ycsjz=='其他'">
-									   <bit-input required auto-grow label="其他" v-model="htnr.ycxfktjsz3.ycsjz" hint="一次性付款约定条件维护" clearable></bit-input>
+									   <bit-input required auto-grow label="其他" v-model="htnr.ycxfktjsz3.ycsjz" hint="一次性付款约定条件维护" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<!-- <v-col v-if="htnr.fkfs.ycsjz=='一次性付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
 									   <bit-select required label="付款时间或付款条件" v-model="htnr.ycxfksjtj.ycsjz" :items="fksjtj" :rules="formRules.NOEmpty" ></bit-select>
@@ -282,13 +282,13 @@
 									</v-col>
 									<!-- 20220816新增 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="首付款约定时限" hint="某年某月某日前" v-model="htnr.sfkfkydsz1.ycsjz"  clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="首付款约定时限" hint="某年某月某日前" :rules="formRules.NOEmpty" v-model="htnr.sfkfkydsz1.ycsjz"  clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.sfkfkydsz2.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.sfkfkydsz2.ycsjz" hint="本合同签订后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.sfkfkyd.ycsjz=='其他'">
-									   <bit-input required auto-grow label="其他" v-model="htnr.sfkfkydsz3.ycsjz"  clearable></bit-input>
+									   <bit-input required auto-grow label="其他" v-model="htnr.sfkfkydsz3.ycsjz" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<!-- <v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date v-if="htnr.sfkfksjtj.ycsjz=='付款时间'" required auto-grow date :today="true" label="付款时间" :allowed-dates="datetestobj.alloweddate" v-model="htnr.sfksjtj.ycsjz" :disabled="htnr.fkfs.ycsjz !== '贷款方式付款'" hint="贷款方式付款时间或付款条件"
@@ -330,13 +330,13 @@
 									   <bit-select required label="贷款付款约定" v-model="htnr.ykfkyd.ycsjz" :items="ykfktj" :rules="formRules.NOEmpty" @change="ykfkChange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ykfkyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款付款约定时限"  v-model="htnr.ykfkydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款付款约定时限" :rules="formRules.NOEmpty"  v-model="htnr.ykfkydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ykfkyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.ykfkydsz2.ycsjz" hint="本合同签订后几日内" clearable :rules="formRules.NOEmpty"></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.ykfkydsz2.ycsjz" hint="本合同签订后几日内" clearable  :rules="formRules.NOEmpty"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.ykfkyd.ycsjz=='其他'">
-									   <bit-input required auto-grow label="其他" v-model="htnr.ykfkydsz3.ycsjz" hint="余款付款约定维护" clearable :rules="formRules.NOEmpty"></bit-input>
+									   <bit-input required auto-grow label="其他" v-model="htnr.ykfkydsz3.ycsjz" hint="余款付款约定维护" :rules="formRules.NOEmpty" clearable ></bit-input>
 									</v-col>
 									
 									
@@ -360,10 +360,10 @@
 										   <bit-select required :disabled="!dkwp1_Edit" label="贷款未批约定" v-model="htnr.dkwpyd.ycsjz" :items="dkwptj" :rules="htnr.wsdkclfs.ycsjz == '(1)' ? formRules.NOEmpty  : formRules.ok" @change="dkwpChange"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12"  v-if="htnr.dkwpyd.ycsjz=='某年某月某日前'">
-										   <bit-date  required :disabled="!dkwp1_Edit" :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款未批时限"  v-model="htnr.dkwpydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+										   <bit-date  required :disabled="!dkwp1_Edit" :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款未批时限" :rules="formRules.NOEmpty"  v-model="htnr.dkwpydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12"  v-if="htnr.dkwpyd.ycsjz=='其他'">
-										   <bit-input required :disabled="!dkwp1_Edit" auto-grow label="其他" v-model="htnr.dkwpydsz2.ycsjz" hint="贷款未批条件约定维护" clearable></bit-input>
+										   <bit-input required :disabled="!dkwp1_Edit" auto-grow label="其他" v-model="htnr.dkwpydsz2.ycsjz" hint="贷款未批条件约定维护" :rules="formRules.NOEmpty" clearable></bit-input>
 										</v-col>
 										
 										
@@ -415,22 +415,22 @@
 									   <bit-select required label="转移登记办理约定" v-model="htnr.zydjblyd.ycsjz" :items="qszydjtj" :rules="formRules.NOEmpty" @change="zydjtjchange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='乙方贷款审批通过后几日内'">
-									   <bit-input required auto-grow label="乙方贷款审批通过时限" v-model="htnr.zydjblydsz1.ycsjz" hint="乙方贷款审批通过后几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="乙方贷款审批通过时限" v-model="htnr.zydjblydsz1.ycsjz" hint="乙方贷款审批通过后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='甲方抵押登记注销后几日内'">
-									   <bit-input required auto-grow label="甲方抵押登记注销时限" v-model="htnr.zydjblydsz2.ycsjz" hint="甲方抵押登记注销后几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="甲方抵押登记注销时限" v-model="htnr.zydjblydsz2.ycsjz" hint="甲方抵押登记注销后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='乙方贷款审批通过且甲方抵押登记注销后几日内'">
-									   <bit-input required auto-grow label="注销时限" v-model="htnr.zydjblydsz3.ycsjz" hint="乙方贷款审批通过且甲方抵押登记注销后几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="注销时限" v-model="htnr.zydjblydsz3.ycsjz" hint="乙方贷款审批通过且甲方抵押登记注销后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='本合同签订后几日内'">
-									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.zydjblydsz4.ycsjz" hint="本合同签订后几日内" clearable></bit-input>
+									   <bit-input required auto-grow label="本合同签订时限" v-model="htnr.zydjblydsz4.ycsjz" hint="本合同签订后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="转移登记办理时限"  v-model="htnr.zydjblydsz5.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="转移登记办理时限" :rules="formRules.NOEmpty" v-model="htnr.zydjblydsz5.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='其他'">
-									   <bit-input required auto-grow label="其他" v-model="htnr.zydjblydsz6.ycsjz" hint="转移登记办理约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="其他" v-model="htnr.zydjblydsz6.ycsjz" hint="转移登记办理约定维护" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -485,16 +485,16 @@
 									</v-col>
 								
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.fwjfyd.ycsjz=='甲方收齐房款后几天内'">
-									   <bit-input required auto-grow label="甲方收齐房款时限" v-model="htnr.fwjfydsz1.ycsjz" hint="甲方收齐房款后几天内" clearable></bit-input>
+									   <bit-input required auto-grow label="甲方收齐房款时限" v-model="htnr.fwjfydsz1.ycsjz" hint="甲方收齐房款后几天内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.fwjfyd.ycsjz=='甲乙双方办理权属转移登记手续后几天内'">
-									   <bit-input required auto-grow label="权属转移登记办理时限" v-model="htnr.fwjfydsz2.ycsjz" hint="甲乙双方办理权属转移登记手续后几天内" clearable></bit-input>
+									   <bit-input required auto-grow label="权属转移登记办理时限" v-model="htnr.fwjfydsz2.ycsjz" hint="甲乙双方办理权属转移登记手续后几天内" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.fwjfyd.ycsjz=='某年某月某日前'">
-									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="房屋交付办理时限"  v-model="htnr.fwjfydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
+									   <bit-date  required :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="房屋交付办理时限" :rules="formRules.NOEmpty" v-model="htnr.fwjfydsz3.ycsjz" hint="某年某月某日前" clearable ></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.fwjfyd.ycsjz=='其他'">
-									   <bit-input required auto-grow label="其他" v-model="htnr.fwjfydsz4.ycsjz" hint="房屋交付约定维护" clearable></bit-input>
+									   <bit-input required auto-grow label="其他" v-model="htnr.fwjfydsz4.ycsjz" hint="房屋交付约定维护" :rules="formRules.NOEmpty" clearable></bit-input>
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

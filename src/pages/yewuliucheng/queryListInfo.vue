@@ -26,6 +26,7 @@
             <v-col v-if='!isChongQing&&!isBeiHai' cols="12" sm="12" md="6" lg="3">
               <bit-select auto-grow :noDefault='true' :items='ywztsz' :clearable="true" item-text="text" item-value="value" label="业务状态" v-model="searchData.ywzt"></bit-select>
             </v-col>
+           
             <!-- <v-col v-if="!isChongQing&&searchData.llywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="3">
               <bit-input auto-grow label="预售套数" v-model="searchData.ysts"></bit-input>
             </v-col>
@@ -86,6 +87,12 @@
             <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="坐落" disabled v-model='item.zl'></bit-input>
             </v-col>
+            <v-col v-if='isBeiHai' cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="业务状态" disabled v-model='item.status'></bit-input>
+            </v-col>
+            <v-col v-if='isBeiHai' cols="12" sm="12" md="6" lg="3">
+              <bit-input auto-grow label="业务是否有效" disabled v-model="item.sfyx"></bit-input>
+            </v-col>
             <!-- <v-col v-if="(item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
 						</v-col> -->
@@ -141,6 +148,7 @@ export default {
     isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
     isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
     chongqingqx: [],
+    booleanYW: [{dickey:"是",dicvalue:false},{dickey:'否',dicvalue:true}],
     yewuleibie: [
       { key: '21216', text: '单位管理一审' },
       { key: '21216', text: '单位管理办结' },
@@ -419,6 +427,13 @@ export default {
       }
       this.$http.post('/v2/business/query/all/param',{llywmc:this.searchData.llywmc,start:this.searchData.beginDateStr,end:this.searchData.endDateStr}).then(res=>{
         this.yewuItems = res
+        this.yewuItems.forEach(item=>{
+          if(item.deleted==false){
+            item.sfyx = '是'
+          }else{
+            item.sfyx = '否'
+          }
+        })
         this.pageotel = res.length
       })
     },

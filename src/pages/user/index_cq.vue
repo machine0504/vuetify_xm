@@ -150,7 +150,7 @@ export default {
       //移除意见反馈
       if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('汉中')!=-1){
         this.items = this.items.filter(item=>{
-          return item.text!='意见反馈'
+          return item.text!='意见反馈'||item.text!='我的收藏'
         })
       }
   },
