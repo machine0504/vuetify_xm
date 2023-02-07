@@ -81,6 +81,17 @@
               注销
             </v-btn>
           </template>
+          <template slot="btn" v-if="'bg_tx' == ywdy">
+            <v-btn color="primary" v-if="!plzxChoose" @click="plzxChoose=true">
+              批量变更
+            </v-btn>
+            <v-btn color="primary" style="margin-right:20px;" v-if="plzxChoose" @click="plzxChoose=false">
+              取消
+            </v-btn>
+            <v-btn color="primary" v-if="plzxChoose" @click="multipleChange">
+              变更
+            </v-btn>
+          </template>
         </bit-title>
       </div>
       <div v-if="ziyuanLoadSt != 'success'">
@@ -152,8 +163,10 @@ import {
   zy_querySfql,
   zy_querybycjrdwmc,
   zyyw_querylistBydwmc,
-  zy_querybycjrdwmc_all
+  zy_querybycjrdwmc_all,
+  zyChange
 } from '@/apis/ctt-yw/zy.js'
+import axios from 'axios'
 
 export default {
   data: () => ({
@@ -369,6 +382,7 @@ export default {
         }, true)
       });
     },
+    //批量注销
     multipleCancel() {
       const data = this.ziyuanItems.filter(item => item.checked)
       console.log('打印待注销数据:', data)
@@ -392,6 +406,31 @@ export default {
           item: _item,
         }, true)
       });
+    },
+    // 批量变更
+    multipleChange() {
+      const data = this.ziyuanItems.filter(item => item.checked)
+      console.log('打印待变更数据:', data)
+      axios.all(data.map((item) => {
+        return this.$zy_querySfql("h", item).then(resp => {
+          let newItem = JSON.parse(JSON.stringify(item))
+          newItem.hxh = null
+          newItem.fcfht = null
+          zyChange("h", {
+            ywxh: this.ywdl,
+            // ywbh: this.yw_obj.ywbh,
+            "hs": [{
+              "oldh": [item],
+              "h": [newItem],
+            }]
+          })
+        })
+      }))
+        .then(
+          axios.spread(async (...a) => {
+            window.location.reload()
+          })
+        )
     },
     //拆分
     goSplit(_item) {
