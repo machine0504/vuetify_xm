@@ -269,29 +269,27 @@
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input label="发证日期" auto-grow disabled v-model='saveInfo.jd_f.fzrq' ></bit-input>
               </v-col>
+              <!-- 为上方用地面积 -->
+              <!-- <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input label="土地使用权面积" auto-grow disabled  ></bit-input>
+              </v-col> -->
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="使用权面积" auto-grow disabled  ></bit-input>
+                <bit-input label="权证类型" auto-grow disabled v-model='saveInfo.jd_f.qllx' ></bit-input>
               </v-col>
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="权证类型" auto-grow disabled  ></bit-input>
+                <bit-input label="建设用地规划许可证用地面积" auto-grow disabled  ></bit-input>
               </v-col>
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="建设用地规划许可证号用地面积" auto-grow disabled  ></bit-input>
+                <bit-input label="建设工程规划许可证号规划编号"  auto-grow disabled  ></bit-input>
               </v-col>
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="建设工程规划许可证号规划编号" auto-grow disabled  ></bit-input>
+                <bit-input label="建筑规模" v-model='saveInfo.jd_f.xmztz' auto-grow disabled  ></bit-input>
               </v-col>
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="建设用地规划许可证号用地面积" auto-grow disabled  ></bit-input>
-              </v-col>
+                <bit-input label="总套数" v-model='zh.zts' auto-grow disabled  ></bit-input>
+              </v-col> 
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="建筑规模" auto-grow disabled  ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="总套数" auto-grow disabled  ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="建筑物状态" auto-grow disabled  ></bit-input>
+                <bit-select  label="建筑物状态" v-model="zh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue" item-value="dickey" disabled></bit-select>
               </v-col>
               
             </v-row>

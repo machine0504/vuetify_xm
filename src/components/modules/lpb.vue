@@ -177,45 +177,56 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="建筑结构" v-model="fwxx.jzjg"></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<!-- 北海添加显示字段20230205 -->
+															<!-- <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="实测建筑面积" v-model="fwxx.scjzmj" suffix="㎡"></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="其中套内面积(实测)" v-model="fwxx.sctnjzmj" suffix="㎡"></bit-input>
 															</v-col>
-															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="其中共摊面积(实测)" v-model="fwxx.scgtjzmj" suffix="㎡"></bit-input>
-															</v-col>
-															<!-- 北海添加显示字段20230205 -->
+															</v-col> -->
+															
 															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="单元" v-model="fwxx.dy" suffix="㎡"></bit-input>
+																<bit-input disabled auto-grow label="单元" v-model="fwxx.dy" ></bit-input>
 															</v-col>
 															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="朝向" v-model="fwxx.chx" suffix="㎡"></bit-input>
+																<bit-input disabled auto-grow label="装修水平" v-model="fwxx.zxsp" ></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="土地用途" v-model="fwxx.tdyt" ></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="土地面积" v-model="fwxx.zdmj" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="土地使用起始日期" v-model="fwxx.qsrq" ></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="土地使用终止日期" v-model="fwxx.zzrq" ></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="朝向" v-model="fwxx.chx"></bit-input>
 															</v-col>
 															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="层高" v-model="fwxx.cg" suffix="㎡"></bit-input>
 															</v-col>
 															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋类别" v-model="fwxx.fwlx" suffix="㎡"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="房屋分层分户图" v-model="fwxx.fcfht" suffix="㎡"></bit-input>
 															</v-col>
-															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="户型" v-model="fwxx.hx" suffix="㎡"></bit-input>
+														    <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="户型" v-model="fwxx.fcfht" suffix="㎡"></bit-input>
 															</v-col>
-															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="装修水平" v-model="fwxx.zxsp" suffix="㎡"></bit-input>
-															</v-col>
-															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+															<!-- <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="未封闭阳台数" v-model="fwxx.wfbyts" suffix="㎡"></bit-input>
 															</v-col>
 															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="封闭阳台数" v-model="fwxx.fbyts" suffix="㎡"></bit-input>
-															</v-col>
-															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="房屋类别" v-model="fwxx.fwlb" suffix="㎡"></bit-input>
-															</v-col>
-															
-															
+															</v-col> -->
 														</v-row>
 													</v-card-text>
 												</v-card>
