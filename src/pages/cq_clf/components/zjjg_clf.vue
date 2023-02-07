@@ -108,6 +108,14 @@
 										<bit-input
 											:disabled="true"
 											label="监管账号户名" 
+											v-model="jgzhmc"
+											v-if="versionType.indexOf('重庆')>=0"
+											auto-grow
+										></bit-input>
+										<bit-input
+										    v-else
+											:disabled="true"
+											label="监管账号户名" 
 											v-model="datainfo.zjjg.jgzhmc"
 											auto-grow
 										></bit-input>
@@ -622,7 +630,8 @@ export default {
 					
 				}
 			},
-			jgzzh:''
+			jgzzh:'',
+			jgzhmc:'',
 		};
 	},
 	async created() {
@@ -1045,6 +1054,7 @@ export default {
 				this.jgyhData.forEach(item=>{
 					if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
                         this.jgzzh = item.yhzh
+						this.jgzhmc  = item.zzzjqc
 					}
 				})
 				this.show = true;
@@ -1126,6 +1136,7 @@ export default {
 						this.datainfo.zjjg.jgxx.dwqch=val.dwqch;
 						if(this.versionType.indexOf('重庆')>=0){
 							this.jgzzh = val.yhzh
+							this.jgzhmc = item.zzzjqc
 						}
 					}
 				})
