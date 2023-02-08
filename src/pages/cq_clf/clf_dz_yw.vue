@@ -114,13 +114,13 @@
                 }
             },
             listInfo(){
-                this.$http.post('/v2/business/query/contract/info/list',{...this.pageinfo}).then(res=>{
+                this.$http.post('/zjjgBack/queryTzlist',{...this.pageinfo,tzFlag:0}).then(res=>{
                     this.listData = res
                     this.$loading.hide()
                 })
             },
             wtlistinfo(){
-                this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo}).then(res=>{
+                this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo,tzFlag:0}).then(res=>{
                     this.listData = res
                     this.$loading.hide()
                 })
