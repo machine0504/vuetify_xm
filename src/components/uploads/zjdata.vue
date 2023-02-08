@@ -344,7 +344,6 @@ export default {
   },
   data() {
     return {
-      ttttt:true,
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
       isgetList: true,
       zjlistData: [],
