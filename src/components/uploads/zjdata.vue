@@ -2,6 +2,9 @@
 <template>
   <div>
     <v-form ref="form_upload" lazy-validation>
+      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('邢台')>=0&&(data.hd .llywmc.indexOf('存量房转移') != -1)">
+        获取签署文件
+      </v-btn>
       <div v-if="!uploadState || !uploadEdit">
         <div class="bit-title" v-if="!notitle">
           <bit-title title="附件资料">
