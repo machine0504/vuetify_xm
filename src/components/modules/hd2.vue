@@ -198,7 +198,7 @@
                 </template>
               </template>
               <v-col v-if="versionType.indexOf('铜陵')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!canEdit()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
+                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
 							</v-col>
             </v-row>
           </v-card-text>
@@ -505,7 +505,14 @@ export default {
 						
 				
       }
-    }
+    },
+    DZQMQZ(){
+      if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.confirm.isFQR == '是') {
+        return true
+      }else{
+        return false
+      }
+    },
   }
 };
 </script>

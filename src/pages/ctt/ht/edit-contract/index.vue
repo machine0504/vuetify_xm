@@ -1535,19 +1535,6 @@ export default {
 					this.baocunHTData(tmpYwInfo,isMsg);
 				}
 			}else{
-				/* if(window.baseConfig.versionType.indexOf('邢台') !== -1 && this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-QFFW-ZX') !== -1 ){
-					if(tmpYwInfo.inputCfg['ht-input-354'].value=== '' || tmpYwInfo.inputCfg['ht-input-355'].value=== '' || tmpYwInfo.inputCfg['ht-input-356'].value=== '' || tmpYwInfo.inputCfg['ht-input-357'].value=== ''){
-						this.$confirm(`请填写合同签章页销售人员及实名登记证号等信息`+" 008ZYX", [{text: '知道了',onPress: async () => {
-									return
-								}
-							}
-						]);
-					}else{
-						this.baocunHTData(tmpYwInfo,isMsg);	
-					}
-				}else{
-					this.baocunHTData(tmpYwInfo,isMsg);
-				} */
 				this.baocunHTData(tmpYwInfo,isMsg);
 			}
         },

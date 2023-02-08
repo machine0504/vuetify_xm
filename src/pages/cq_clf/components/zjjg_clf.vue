@@ -1136,7 +1136,8 @@ export default {
 						this.datainfo.zjjg.jgxx.dwqch=val.dwqch;
 						if(this.versionType.indexOf('重庆')>=0){
 							this.jgzzh = val.yhzh
-							this.jgzhmc = item.zzzjqc
+							this.jgzhmc = val.zzzjqc
+							this.$forceUpdate()
 						}
 					}
 				})
