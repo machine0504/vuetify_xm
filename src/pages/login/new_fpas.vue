@@ -1,30 +1,16 @@
 <template>
-    <div class="wrap">
-        <v-container :fluid="$bit.deviceType == 'Mobile'?true:false" style="position:relative">
-            <div class="top_content">
-                <div><span class="dl_text">忘记密码</span></div>
-                <div style="position:absolute;right:12px"><span class="zc_text" @click="login">登录账号</span></div>
-            </div>
-            <template v-if="isHanzhong">
-                <div class="aside_content_hz" style="margin-bottom:16px">
-                    <div style="display:flex;align-items: center;justify-content: center;">
-                        <img src="../../assets/cq/new_login/hzzjjg.svg" alt="" style="display:block" width="120" height="120">
-                    </div>
-                    <div style="display:flex;align-items: center;justify-content: center;">
-                        <img src="../../assets/cq/new_login/hzzjjgpt.png" alt="" style="display:block" width="60%">
-                    </div>
-                </div>
-            </template>
-            <template v-else>
-                <div class="aside_content">
-                    <div class="img_logo">
-                        <img src="../../assets/cq/new_login/logo.svg" alt="">
-                    </div>
-                    <div class="text_logo">
-                        一体化
-                    </div>
-                </div>
-            </template>
+<div class="final_wrap">
+    <div class="final_topimg">
+      <img :src="topBannerImg" alt="" class="topimg" @load="resize_img">
+    </div>
+    <div class="final_select">
+      <v-tabs v-model="tab" fixed-tabs centered color="#2699FF" height="48px" @change="login">
+        <v-tab :value="0">忘记密码</v-tab>
+        <v-tab :value="1">密码登录</v-tab>
+      </v-tabs>
+    </div>
+    <div class="final_form">
+        <v-container style="padding:0 24px">
             <v-form ref="form" lazy-validation v-model="valid" class="nocq_main_content">
                 <v-row>
                     <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0">
@@ -36,7 +22,7 @@
                             rounded
                             dense
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="usernameRules"
                         ></v-text-field>
                     </v-col>
@@ -49,7 +35,7 @@
                             rounded
                             dense
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="passwordRules"
                             :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShow ? 'text' : 'password'" 
                             @click:append="pasShow = !pasShow"
@@ -64,7 +50,7 @@
                             rounded
                             dense
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="passwordRules"
                             :append-icon="pasShowSet ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShowSet ? 'text' : 'password'" 
                             @click:append="pasShowSet = !pasShowSet"
@@ -81,7 +67,7 @@
                                 rounded
                                 dense
                                 color="#3B94FF"
-                                background-color="#fff"
+                                background-color="#F6F7F9"
                                 :suffix="codeText"
                             ></v-text-field>
                             <v-text-field
@@ -93,7 +79,7 @@
                                 rounded
                                 dense
                                 color="#3B94FF"
-                                background-color="#fff"
+                                background-color="#F6F7F9"
                                 :rules="codeRules"
                                 append-icon="mdi-email-send-outline"
                                 @click:append="sendCode"
@@ -102,21 +88,23 @@
                     </v-col>
                 </v-row>
                 <v-row justify="center">
-                    <vue-simple-verify ref="verify" @success="success" />
+                    <vue-simple-verify ref="verify" @success="success" movedColor="#33BDF9"/>
                 </v-row>
             </v-form>
             <div class="footer_content">
                 <div class="btn_wrap">
-                    <button class="btn" @click="resetPs">确定</button>
+                    <button class="btn" @click="resetPs" type="button">确定</button>
                 </div>
             </div>
         </v-container>
     </div>
+    <div class="final_footerimg">
+        <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
+    </div>
+  </div>
 </template>
 <script>
 import {
-  getNoteCode,
-  checkNoteCode,
   changePassworldApi,
   loginApi,
 } from "../../apis/login-login";
@@ -124,6 +112,10 @@ import { formRules } from '@/common/validate-rules.js';
 export default {
     data(){
         return{
+            tab: 0,
+            topBannerImg:require('../../assets/cq/new_login/final_mobile_login.png'),
+            bottomBannerImg:require('../../assets/cq/new_login/final_mobile_login_footer.svg'),
+            //
             valid:true,
             mobile:'',
             usernameRules: [...[v => !!v || "手机号不能为空"],...formRules.mobileRules],
@@ -145,75 +137,103 @@ export default {
             isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
         }
     },
-    created(){},
+    created(){
+        if(this.$bit.deviceType == 'Mobile'){
+            this.topBannerImg=require('../../assets/cq/new_login/final_mobile_login.png')
+            this.bottomBannerImg=require('../../assets/cq/new_login/final_mobile_login_footer.svg')
+        }else{
+            this.topBannerImg=require('../../assets/cq/new_login/final_pc_login.png')
+            this.bottomBannerImg=require('../../assets/cq/new_login/final_pc_login_footer.svg')
+        }
+    },
     methods:{
+        //获取图片加载完成事件
+        resize_img(){
+            let img=document.querySelector('.topimg')
+            let realWidth = img.width; //储存图片实际宽度
+            let realHeight = img.height; //储存图片实际高度
+            let w=img.parentNode.offsetWidth
+            let h=img.parentNode.offsetHeight
+            this.$bit.resizeImg(realWidth,realHeight,w,h).then(res=>{
+                //重新定位图片
+                img.style.cssText="position:absolute;top:"+-res.o.off_t+"px;left:"+-res.o.off_l+"px;width:"+res.n.w+"px;height:"+res.n.h+"px;";
+            })
+        },
         //滑动验证
         success(){
             this.hdyz=true
         },
         //密码登录
         login(){
-            this.$router.push('/login')
+            if(this.tab==1){
+                this.$router.push('/login')
+            }
         },
         //重置密码
         async resetPs(){
             if (this.$refs.form.validate()) {
-                if (this.password == this.passwordSet) {
-                    if(this.hdyz){
-                        await changePassworldApi({
-                            lxdh: this.mobile,
-                            password: this.password,
-                            checkData:{
-                                phoneNumByToken:this.mobile,
-                                userCode:this.code,
-                                type:'forget'
-                            }
-                        }).then(async (res1) => {
-                            this.$message.success("修改成功");
-                            await loginApi({
-                                account: this.mobile,
+                if(this.hayz){
+                    if (this.password == this.passwordSet) {
+                        if(this.hdyz){
+                            await changePassworldApi({
+                                lxdh: this.mobile,
                                 password: this.password,
-                            }).then(async (res2) => {
-                                await this.$bit.storage.clear();
-                                await this.$bit.session.clear();
-                                await this.$bit.storage.setItem("isLogin", true);
-                                await this.$bit.storage.setItem(
-                                "isToken",
-                                JSON.parse(res2).token
-                                );
-                                let isLogin = Boolean(localStorage["isLogin"]);
-                                await this.$store.commit("isLogin", isLogin);
-                                await this.$store.commit("isToken", JSON.parse(res2).token);
-                                //获取用户信息
-                                this.$api.getGrInfo().then(async (res3) => {
-                                //存到vuex
-                                res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
-                                await this.$store.commit("userInfo/set", res3);
-                                //判断是否是苏小登忘记密码
-                                if(this.$route.query.sxd){
-                                    let isdfq = localStorage.getItem('panduandfq')
-                                    if(isdfq=='true'){
-                                        this.$router.push('/govlogin?dfq=true');
-                                    }else{
-                                        this.$router.push('/govlogin');
-                                    }
-                                }else{
-                                    await this.$router.replace("/index");
+                                checkData:{
+                                    phoneNumByToken:this.mobile,
+                                    userCode:this.code,
+                                    type:'forget'
                                 }
+                            }).then(async (res1) => {
+                                this.$message.success("修改成功");
+                                await loginApi({
+                                    account: this.mobile,
+                                    password: this.password,
+                                }).then(async (res2) => {
+                                    await this.$bit.storage.clear();
+                                    await this.$bit.session.clear();
+                                    await this.$bit.storage.setItem("isLogin", true);
+                                    await this.$bit.storage.setItem(
+                                    "isToken",
+                                    JSON.parse(res2).token
+                                    );
+                                    let isLogin = Boolean(localStorage["isLogin"]);
+                                    await this.$store.commit("isLogin", isLogin);
+                                    await this.$store.commit("isToken", JSON.parse(res2).token);
+                                    //获取用户信息
+                                    this.$api.getGrInfo().then(async (res3) => {
+                                    //存到vuex
+                                    res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
+                                    await this.$store.commit("userInfo/set", res3);
+                                    //判断是否是苏小登忘记密码
+                                    if(this.$route.query.sxd){
+                                        let isdfq = localStorage.getItem('panduandfq')
+                                        if(isdfq=='true'){
+                                            this.$router.push('/govlogin?dfq=true');
+                                        }else{
+                                            this.$router.push('/govlogin');
+                                        }
+                                    }else{
+                                        await this.$router.replace("/index");
+                                    }
+                                    });
                                 });
                             });
-                        });
-                    }else{
-                        this.$confirm('请拖到滑块!',[{
-                            text:'知道了'
-                        }])
-                    }
-                } else {
-                    this.$confirm("密码不一致,请检查!", [
-                        {
-                        text: "知道了",
-                        },
-                    ]);
+                        }else{
+                            this.$confirm('请拖到滑块!',[{
+                                text:'知道了'
+                            }])
+                        }
+                    } else {
+                        this.$confirm("密码不一致,请检查!", [
+                            {
+                            text: "知道了",
+                            },
+                        ]);
+                }
+                }else{
+                    this.$confirm('请滑动滑块,完成验证!',[{
+                        text:'知道了'
+                    }])
                 }
             }
         },
@@ -246,51 +266,26 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.wrap{
-    width:100%;
-    height:100vh;
-    overflow: hidden;
-    background: linear-gradient(180deg, #AECEF9 0%, #FFFFFF 100%);
-    .top_content{
-        width: 100%;
-        height: 5vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        .dl_text{
-            width: 80px;
-            font-size: 20px;
-            font-family: PingFang SC-Regular, PingFang SC;
-            font-weight: 400;
-            color: #333333;
-            letter-spacing: 3px;
-        }
-        .zc_text{
-            width: 48px;
-            font-family: PingFang SC-Regular, PingFang SC;
-            font-weight: 400;
-            color: #3B94FF;
-            letter-spacing: 2px;
-            font-size: 14px;
-            cursor: pointer;
-        }
+.final_wrap {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  .final_topimg {
+    width: 100%;
+    height: 27vh;
+    position: relative;
+  }
+  .final_select{
+    width: 100%;
+    height: 8vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .v-tab{
+        font-size: 16px !important;
     }
-    .aside_content{
-        width: 100%;
-        height:20vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        .img_logo{
-            margin-right: 14px;
-        }
-        .text_logo{
-            font-size: 50px;
-            font-family: PangMenZhengDao-Regular, PangMenZhengDao;
-            font-weight: 400;
-            color: #3B94FF;
-        }
-    }
+  }
+  .final_form{
     .nocq_main_content{
         width: 100%;
         height: auto;
@@ -308,10 +303,10 @@ export default {
                 width: 100%;
                 max-width: 400px;
                 height: 50px;
-                background: #3B94FF;
+                background: linear-gradient(90deg, #00C6FB 0%, #005BEA 100%);
                 box-shadow: 0px 3px 10px 1px rgba(59,148,255,0.5000);
-                border-radius: 25px 25px 25px 25px;
-                opacity: 1;
+                border-radius: 12px;
+                opacity:0.8;
                 color: #FFFFFF;
                 font-size: 20px;
                 font-weight: 400;
@@ -320,5 +315,12 @@ export default {
             }
         }
     }
+  }
+  .final_footerimg{
+        width: 100%;
+        height: 7vh;
+        position: fixed;
+        bottom: 0;
+  }
 }
 </style>

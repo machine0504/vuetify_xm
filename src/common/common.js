@@ -5448,6 +5448,52 @@ const bitRulesValidateFn= (validateArr)=>{
 	}
 }
 
+//js控制图片自动缩放,实现铺满盒子,不变形,完全局中
+
+const resizeImg = (realWidth,realHeight,w,h)=>{
+	return new Promise((resolve,reject)=>{
+		var re_new_size=function(r){
+			//根据比率重新计算宽度
+			return {w:realWidth/r,h:realHeight/r};
+		};
+		var re_offset=function(n){
+			//根据新的宽高度返回偏移量
+			return {off_l:(n.w-w)*0.5,off_t:(n.h-h)*0.5};
+		};
+		var re_position=function(o,n){
+			//重新定位图片
+			let data={o:o,n:n}
+			resolve(data)
+		};
+		var execute=function(rate){//总执行函数
+			var new_size=re_new_size(rate),offset_new=re_offset(new_size);
+			re_position(offset_new,new_size);
+		};
+		//判断变量
+		var rate_of_w=realWidth/w,rate_of_h=realHeight/h,rate;
+		if(rate_of_w>=1){
+		//图片宽度大于显示区域宽度
+			if(rate_of_h>=1){
+				//且图片高度大于显示区域高度
+				rate=Math.min(rate_of_w,rate_of_h);
+			}else{
+				//图片高度小于显示区域
+				rate=realHeight/h;
+			}
+		}else{
+		//图片宽度小于显示区域宽度
+			if(rate_of_h>=1){
+				//且图片高度大于显示区域高度
+				rate=realWidth/w;
+			}else{
+				//图片高度小于显示区域高度
+				rate=Math.min(rate_of_w,rate_of_h);
+			}
+		}
+		execute(rate);
+	})
+}
+
 export default {
 	sm2EncryptionFn,
 	session,
@@ -5534,5 +5580,6 @@ export default {
 	qzqzzt,
 	returnQXArrFn,
 	bhqzts,
-	bitRulesValidateFn
+	bitRulesValidateFn,
+	resizeImg
 }

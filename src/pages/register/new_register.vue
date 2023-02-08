@@ -1,30 +1,16 @@
 <template>
-    <div class="wrap">
-        <v-container :fluid="$bit.deviceType == 'Mobile'?true:false" style="position:relative">
-            <div class="top_content">
-                <div><span class="dl_text">注册账号</span></div>
-                <div style="position:absolute;right:12px"><span class="zc_text" @click="login">登录账号</span></div>
-            </div>
-            <template v-if="isHanzhong">
-                <div class="aside_content_hz" style="margin-bottom:16px">
-                    <div style="display:flex;align-items: center;justify-content: center;">
-                        <img src="../../assets/cq/new_login/hzzjjg.svg" alt="" style="display:block" width="120" height="120">
-                    </div>
-                    <div style="display:flex;align-items: center;justify-content: center;">
-                        <img src="../../assets/cq/new_login/hzzjjgpt.png" alt="" style="display:block" width="60%">
-                    </div>
-                </div>
-            </template>
-            <template v-else>
-                <div class="aside_content">
-                    <div class="img_logo">
-                        <img src="../../assets/cq/new_login/logo.svg" alt="">
-                    </div>
-                    <div class="text_logo">
-                        一体化
-                    </div>
-                </div>
-            </template>
+  <div class="final_wrap">
+    <div class="final_topimg">
+      <img :src="topBannerImg" alt="" class="topimg" @load="resize_img">
+    </div>
+    <div class="final_select">
+      <v-tabs v-model="tab" fixed-tabs centered color="#2699FF" height="48px" @change="login">
+        <v-tab :value="0">登录</v-tab>
+        <v-tab :value="1">注册</v-tab>
+      </v-tabs>
+    </div>
+    <div class="final_form">
+        <v-container style="padding:0 24px">
             <v-form ref="form" lazy-validation v-model="valid" class="nocq_main_content">
                 <v-row>
                     <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0">
@@ -38,7 +24,7 @@
                             rounded
                             dense
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="grqchRules"
                             persistent-hint
                             :hint="$bit.deviceType == 'PC'?'':'点击右边按钮,可拍照识别身份证信息'"
@@ -53,7 +39,7 @@
                             itemText="dickey"
                             itemValue="dicvalue"
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             dense
                             filled
                             rounded
@@ -73,7 +59,7 @@
                             maxlength="18"
                             :counter="18"
                             clearable
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="zjhmRules"
                             @change="zjhmTest"
                         ></v-text-field>
@@ -90,7 +76,7 @@
                             dense
                             color="#3B94FF"
                             clearable
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="qtzjhmRules"
                         ></v-text-field>
                     </v-col>
@@ -107,7 +93,7 @@
                             clearable
                             auto-grow
                             rows="1"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="dzRules"
                         ></v-textarea>
                     </v-col>
@@ -120,7 +106,7 @@
                             rounded
                             dense
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="passwordRules"
                             :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShow ? 'text' : 'password'" 
                             @click:append="pasShow = !pasShow"
@@ -135,7 +121,7 @@
                             rounded
                             dense
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="passwordRules"
                             :append-icon="pasShowSet ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShowSet ? 'text' : 'password'" 
                             @click:append="pasShowSet = !pasShowSet"
@@ -146,9 +132,9 @@
                             dense
                             prepend-inner-icon="mdi-tablet-android"
                             placeholder="请输入手机号"
-                            color="#9575cd"
+                            color="#3B94FF"
                             :rules="mobileRules"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             v-model="lxdh"
                             filled
                             rounded
@@ -159,9 +145,9 @@
                             dense
                             prepend-inner-icon="mdi-wechat"
                             placeholder="请输入微信号"
-                            color="#9575cd"
+                            color="#3B94FF"
                             :rules="wxnoRules"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             v-model="wxno"
                             filled
                             rounded
@@ -182,7 +168,7 @@
                             rounded
                             dense
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :suffix="codeText"
                         ></v-text-field>
                         <v-text-field
@@ -194,7 +180,7 @@
                             rounded
                             dense
                             color="#3B94FF"
-                            background-color="#fff"
+                            background-color="#F6F7F9"
                             :rules="codeRules"
                             append-icon="mdi-email-send-outline"
                             @click:append="sendCode"
@@ -206,7 +192,7 @@
                     <template v-slot:label>
                         <div @click.stop>
                         是否同意?
-                        <a href="javascript:;" @click.stop="seeAgreement">一体化平台协议</a>
+                        <a href="javascript:;" @click.stop="seeAgreement" style="color:#3B94FF">一体化平台协议</a>
                         </div>
                     </template>
                     </v-checkbox>
@@ -220,6 +206,10 @@
             </div>
         </v-container>
     </div>
+    <div class="final_footerimg">
+        <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
+    </div>
+  </div>
 </template>
 <script>
 /*eslint-disable*/
@@ -229,6 +219,10 @@ import { formRules } from '@/common/validate-rules.js';
 export default {
     data(){
         return{
+            tab: 1,
+            topBannerImg:require('../../assets/cq/new_login/final_mobile_login.png'),
+            bottomBannerImg:require('../../assets/cq/new_login/final_mobile_login_footer.svg'),
+            //
             sfsmrz:0,//是否实名认证，0不需要，1需要
             valid: true,
             grqch: "",
@@ -267,7 +261,17 @@ export default {
             wjbm:''
         }
     },
+    activated(){
+        this.tab=1
+    },
     async created(){
+        if(this.$bit.deviceType == 'Mobile'){
+            this.topBannerImg=require('../../assets/cq/new_login/final_mobile_login.png')
+            this.bottomBannerImg=require('../../assets/cq/new_login/final_mobile_login_footer.svg')
+        }else{
+            this.topBannerImg=require('../../assets/cq/new_login/final_pc_login.png')
+            this.bottomBannerImg=require('../../assets/cq/new_login/final_pc_login_footer.svg')
+        }
         this.zjlb=this.zjitems[0].dickey
 			await this.$api.getYwdy({ywmcxh: 16217}).then(async res => {
                 this.sfsmrz = res.hddy.sfsmrz;
@@ -277,6 +281,18 @@ export default {
         }
     },
     methods:{
+        //获取图片加载完成事件
+        resize_img(){
+            let img=document.querySelector('.topimg')
+            let realWidth = img.width; //储存图片实际宽度
+            let realHeight = img.height; //储存图片实际高度
+            let w=img.parentNode.offsetWidth
+            let h=img.parentNode.offsetHeight
+            this.$bit.resizeImg(realWidth,realHeight,w,h).then(res=>{
+                //重新定位图片
+                img.style.cssText="position:absolute;top:"+-res.o.off_t+"px;left:"+-res.o.off_l+"px;width:"+res.n.w+"px;height:"+res.n.h+"px;";
+            })
+        },
         //身份证OCR
         sfzOcrFn(){
             //一体化app
@@ -325,7 +341,9 @@ export default {
         },
         //登录
         login(){
-            this.$router.push('/login')
+            if(this.tab==0){
+                this.$router.push('/login')
+            }
         },
         //普通注册
         async ptRegister(){
@@ -622,52 +640,29 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.wrap{
+.final_wrap {
     width:100%;
     min-height: 100vh;
     max-height: 150vh;
-    background: linear-gradient(180deg, #AECEF9 0%, #FFFFFF 100%);
-    .top_content{
-        width: 100%;
-        height: 5vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        .dl_text{
-            width: 80px;
-            font-size: 20px;
-            font-family: PingFang SC-Regular, PingFang SC;
-            font-weight: 400;
-            color: #333333;
-            letter-spacing: 3px;
-        }
-        .zc_text{
-            width: 48px;
-            font-family: PingFang SC-Regular, PingFang SC;
-            font-weight: 400;
-            color: #3B94FF;
-            letter-spacing: 2px;
-            font-size: 14px;
-            cursor: pointer;
-        }
+  .final_topimg {
+    width: 100%;
+    height: 27vh;
+    position: relative;
+  }
+  .final_select{
+    width: 100%;
+    height: 8vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .v-tab{
+        font-size: 16px !important;
     }
-    .aside_content{
-        width: 100%;
-        height:20vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        .img_logo{
-            margin-right: 14px;
-        }
-        .text_logo{
-            font-size: 50px;
-            font-family: PangMenZhengDao-Regular, PangMenZhengDao;
-            font-weight: 400;
-            color: #3B94FF;
-        }
-    }
-    .nocq_main_content{
+  }
+  .final_form{
+    z-index: 99;
+    padding-bottom: 10vh;
+    .nocq_main_content {
         width: 100%;
         height: auto;
     }
@@ -683,10 +678,10 @@ export default {
                 width: 100%;
                 max-width: 400px;
                 height: 50px;
-                background: #3B94FF;
+                background: linear-gradient(90deg, #00C6FB 0%, #005BEA 100%);
                 box-shadow: 0px 3px 10px 1px rgba(59,148,255,0.5000);
-                border-radius: 25px 25px 25px 25px;
-                opacity: 1;
+                border-radius: 12px;
+                opacity: 0.8;
                 color: #FFFFFF;
                 font-size: 20px;
                 font-weight: 400;
@@ -695,5 +690,12 @@ export default {
             }
         }
     }
+  }
+  .final_footerimg{
+        width: 100%;
+        height: 7vh;
+        position: fixed;
+        bottom: 0;
+  }
 }
 </style>

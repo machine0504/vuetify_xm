@@ -311,6 +311,7 @@
             </v-form>
           </v-card-text>
           <v-card-actions>
+            <v-btn color="primary" text @click="seeWszmSl">查看参考示例</v-btn>
             <v-spacer></v-spacer>
             <v-btn color="error" text @click="canceldzsphmDialogFn">
               取消
@@ -340,6 +341,7 @@ export default {
   },
   data() {
     return {
+      ttttt:true,
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
       isgetList: true,
       zjlistData: [],
@@ -593,6 +595,13 @@ export default {
     },
   },
   methods: {
+    //查看完税证明参考示例
+    seeWszmSl(){
+      this.$hevueImgPreview({
+          url: require('../../assets/完税证明示例.png'),
+          mainBackground: 'rgba(0, 0, 0, .5)', // 整体背景颜色
+      })
+    },
     //铜陵演示拉取土地信息
     tlGetTdXx(wjmc, wjxh, index) {
       this.$http.post("/adiAllPost/dsj-dzzz-zzxz", {

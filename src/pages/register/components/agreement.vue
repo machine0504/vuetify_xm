@@ -13,7 +13,7 @@
           <v-card-title class="headline dwtitle" style="justify-content: flex-end;">邢台市房屋交易与产权管理中心</v-card-title>
           <v-card-actions>
             <v-row justify="center">
-              <v-btn color="#66BB6A" @click="returnpage" width="40%" max-width="300" dark>我已知晓</v-btn>
+              <v-btn color="#3B94FF" @click="returnpage" width="40%" max-width="300" dark>我已知晓</v-btn>
             </v-row>
           </v-card-actions>
         </v-card>
@@ -38,7 +38,7 @@
           <v-card-subtitle>审核通过后请您仔细核对缴款明细项，确认并缴费将正式进入登簿、制证环节，无法撤销本次网办业务。</v-card-subtitle>
           <v-card-actions>
             <v-row justify="center">
-              <v-btn color="#66BB6A" @click="returnpage" width="40%" max-width="300" dark>我已知晓</v-btn>
+              <v-btn color="#3B94FF" @click="returnpage" width="40%" max-width="300" dark>我已知晓</v-btn>
             </v-row>
           </v-card-actions>
         </v-card>
