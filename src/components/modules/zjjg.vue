@@ -602,7 +602,7 @@ export default {
 				}
 			})
 			this.jgyhData.forEach(item=>{
-				if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
+				if(this.data.zjjg.jgxx&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.dwxh&&item.dwxh==this.data.zjjg.jgxx.dwxh){
 					obj.yhmc = item.dwqch
 				}
 			})
@@ -660,7 +660,7 @@ export default {
 				}
 			})
 			this.jgyhData.forEach(item=>{
-				if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
+				if(this.data.zjjg.jgxx&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.dwxh&&item.dwxh==this.data.zjjg.jgxx.dwxh){
 					obj.yhmc = item.dwqch
 				}
 			})
