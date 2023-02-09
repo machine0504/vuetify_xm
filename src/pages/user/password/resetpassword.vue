@@ -6,9 +6,12 @@
           <v-col cols="12" sm="6">
             <v-text-field
               dense
-              prepend-icon="mdi-lock"
-              label="旧密码"
-              color="#9575cd"
+              prepend-inner-icon="mdi-lock"
+              placeholder="请输入旧密码"
+              color="#3B94FF"
+              background-color="#F6F7F9"
+              filled
+              rounded
               :rules="oldpasrules"
               v-model="oldpas"
             ></v-text-field>
@@ -16,9 +19,12 @@
           <v-col cols="12" sm="6">
             <v-text-field
               dense
-              prepend-icon="mdi-lock-check"
-              label="新密码"
-              color="#9575cd"
+              prepend-inner-icon="mdi-lock-check"
+              placeholder="请输入新密码"
+              color="#3B94FF"
+              background-color="#F6F7F9"
+              filled
+              rounded
               :rules="newpasrules"
               v-model="newpas"
               :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
@@ -26,32 +32,56 @@
               @click:append="pasShow = !pasShow"
             ></v-text-field>
           </v-col>
-          <v-col cols="12" sm="6" style="display: flex">
-            <v-text-field
-              dense
-              prepend-icon="mdi-whatsapp"
-              label="验证码"
-              color="#9575cd"
-              style="width: 60%"
-              v-model="code"
-              :rules="Cardrules"
-            ></v-text-field>
-            <v-btn
-              depressed
-              style="color: #fff"
-              color="#64B5F6"
-              ripple
-              @click="sendCode"
-              >{{ noteCodeText }}</v-btn
-            >
+          <v-col cols="12" sm="6">
+            <template>
+              <v-text-field
+                v-if="suffix"
+                v-model="code"
+                placeholder="请输入验证码"
+                prepend-inner-icon="mdi-android-messages"
+                filled
+                rounded
+                dense
+                color="#3B94FF"
+                background-color="#F6F7F9"
+                :suffix="codeText"
+              ></v-text-field>
+              <v-text-field
+                v-else
+                v-model="code"
+                placeholder="请输入验证码"
+                prepend-inner-icon="mdi-android-messages"
+                filled
+                rounded
+                dense
+                color="#3B94FF"
+                background-color="#F6F7F9"
+                :rules="Cardrules"
+                append-icon="mdi-email-send-outline"
+                @click:append="sendCode"
+              ></v-text-field>
+            </template>
           </v-col>
         </v-row>
       </v-form>
-      <v-row justify="center">
-        <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="reset" elevation="12">
+      <!-- <v-row justify="center">
+        <v-btn
+          class="ma-2"
+          color="#3B94FF"
+          dark
+          ripple
+          large
+          min-width="300"
+          @click="reset"
+        >
           修改
         </v-btn>
-      </v-row>
+      </v-row> -->
+      <div class="footer_content">
+        <div class="btn_wrap">
+          <button class="btn" @click="reset">修改</button>
+        </div>
+      </div>
     </v-container>
   </v-container>
 </template>
@@ -60,75 +90,94 @@ export default {
   data() {
     return {
       valid: true,
-      oldpas: "",
-      newpas: "",
+      oldpas: '',
+      newpas: '',
       pasShow: false, //显示/隐藏密码
-      oldpasrules: [
-        v => !!v || "旧密码不能为空"
-      ],
+      oldpasrules: [(v) => !!v || '旧密码不能为空'],
       newpasrules: [
-        v => !!v || "新密码不能为空",
-        v => (v  && v.length >= 8 &&/^(?![A-Za-z0-9]+$)(?![a-z0-9\W]+$)(?![A-Za-z\W]+$)(?![A-Z0-9\W]+$)[a-zA-Z0-9\W]{8,}$/.test(v)&&v.length<=15) || "密码由8位以上15位以下数字、大小写字母、特殊字符组成"
+        (v) => !!v || '新密码不能为空',
+        (v) =>
+          (v &&
+            v.length >= 8 &&
+            /^(?![A-Za-z0-9]+$)(?![a-z0-9\W]+$)(?![A-Za-z\W]+$)(?![A-Z0-9\W]+$)[a-zA-Z0-9\W]{8,}$/.test(
+              v
+            ) &&
+            v.length <= 15) ||
+          '密码由8位以上15位以下数字、大小写字母、特殊字符组成',
       ],
-      Cardrules: [(v) => !!v || "验证码不能为空"],
-      code:'',
-      noteCodeText: "点击获取", //获取验证码按钮的文字,
-    };
+      Cardrules: [(v) => !!v || '验证码不能为空'],
+      code: '',
+      noteCodeText: '点击获取', //获取验证码按钮的文字,
+      suffix: false,
+      codeText: '',
+      timer: null,
+    }
   },
   methods: {
     //修改密码
     reset() {
-      this.$refs.form.validate();
+      this.$refs.form.validate()
       if (this.$refs.form.validate()) {
-          this.$http.post('/v1/user/account/changePassword',{   
-            "passwordold":this.oldpas,
-            "passwordnew":this.newpas,
-            checkData:{
-              userCode:this.code,
-              type:'update'
-            }
-          }).then(res1=>{
+        this.$http
+          .post('/v1/user/account/changePassword', {
+            passwordold: this.oldpas,
+            passwordnew: this.newpas,
+            checkData: {
+              userCode: this.code,
+              type: 'update',
+            },
+          })
+          .then((res1) => {
             this.$router.push('/login')
           })
       }
     },
+    //发送验证码
     sendCode() {
-      if (this.noteCodeText == "重新获取" || this.noteCodeText == "点击获取") {
-        //倒计时
-        let num = 120;
-        this.noteCodeText = num + "秒";
-        this.timer = setInterval(() => {
-          --num;
-          if (num > 0) {
-            let numStr = num > 9 ? num + "" : "0" + num;
-            this.noteCodeText = numStr + "秒";
-          } else {
-            clearInterval(this.timer);
-            this.noteCodeText = "重新获取";
-          }
-        }, 1000);
-        // this.$http
-        //   .post("/v1/user/updatePhone/sendCode", {
-        //     type: "phone", //验证方式：idcard
-        //     lxdh: this.olxdh, //旧手机号
-        //     target: this.nlxdh, //用于接收短信的手机号码（需要绑定的手机号），
-        //     token: localStorage["isToken"],
-        //   })
-        //   .then((res) => {
-        //     this.uuid = res;
-        //   });
-        this.$http.get('/v1/user/account/update/send').then(res=>{
-          console.log(res)
-        })
-      }
+      //倒计时
+      let num = 120
+      this.codeText = num + '秒'
+      this.suffix = true
+      this.timer = setInterval(() => {
+        --num
+        if (num > 0) {
+          let numStr = num > 9 ? num + '' : '0' + num
+          this.codeText = numStr + '秒'
+        } else {
+          clearInterval(this.timer)
+          this.codeText = ''
+          this.suffix = false
+        }
+      }, 1000)
+      this.$http.post('/v1/user/account/update/send').then((res) => {
+        console.log(res)
+      })
     },
-  }
-};
+  },
+}
 </script>
-<style scoped>
-.applogo1 {
-  width: 55%;
-  max-width: 250px;
-  margin: 0 auto;
+<style lang="scss" scoped>
+.footer_content {
+  width: 100%;
+  height: 40vh;
+  .btn_wrap {
+    display: flex;
+    justify-content: center;
+    height: 8vh;
+    .btn {
+      width: 100%;
+      max-width: 400px;
+      height: 50px;
+      background: linear-gradient(90deg, #00c6fb 0%, #005bea 100%);
+      box-shadow: 0px 3px 10px 1px rgba(59, 148, 255, 0.5);
+      border-radius: 12px;
+      opacity: 0.8;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 400;
+      font-family: PingFang SC-Regular, PingFang SC;
+      letter-spacing: 3px;
+    }
+  }
 }
 </style>

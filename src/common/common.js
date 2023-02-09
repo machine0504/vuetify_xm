@@ -3834,8 +3834,7 @@ const jyFaceList=(ywbh,modulesData)=>{
 						}
 					})
 				}else{
-					alert(1);
-					///resolve()
+					resolve()
 				}
 			}else{
 				//所有人都未进行人脸识别

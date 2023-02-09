@@ -251,7 +251,7 @@ export default {
         })
         .catch((err) => {
           if (err == '密码已失效请修改您的密码') {
-            this.$router.push('/forgetPassworld')
+            this.$router.push('/forgetPassworld?text=mmgq')
           }
         })
     },

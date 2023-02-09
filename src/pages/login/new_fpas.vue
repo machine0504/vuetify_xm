@@ -5,7 +5,7 @@
     </div>
     <div class="final_select">
       <v-tabs v-model="tab" fixed-tabs centered color="#2699FF" height="48px" @change="login">
-        <v-tab :value="0">忘记密码</v-tab>
+        <v-tab :value="0">{{dqtext}}</v-tab>
         <v-tab :value="1">密码登录</v-tab>
       </v-tabs>
     </div>
@@ -113,6 +113,7 @@ export default {
     data(){
         return{
             tab: 0,
+            dqtext:'忘记密码',
             topBannerImg:require('../../assets/cq/new_login/final_mobile_login.png'),
             bottomBannerImg:require('../../assets/cq/new_login/final_mobile_login_footer.svg'),
             //
@@ -138,6 +139,9 @@ export default {
         }
     },
     created(){
+        if(this.$route.query.text){
+            this.dqtext='修改密码'
+        }
         if(this.$bit.deviceType == 'Mobile'){
             this.topBannerImg=require('../../assets/cq/new_login/final_mobile_login.png')
             this.bottomBannerImg=require('../../assets/cq/new_login/final_mobile_login_footer.svg')
@@ -172,7 +176,7 @@ export default {
         //重置密码
         async resetPs(){
             if (this.$refs.form.validate()) {
-                if(this.hayz){
+                if(this.hdyz){
                     if (this.password == this.passwordSet) {
                         if(this.hdyz){
                             await changePassworldApi({
