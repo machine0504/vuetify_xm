@@ -114,7 +114,7 @@
                 }
             },
             listInfo(){
-                this.$http.post('/zjjgBack/queryTzlist',{...this.pageinfo,tzFlag:1}).then(res=>{
+                this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo,tzFlag:1}).then(res=>{
                     this.listData = res
                     this.$loading.hide()
                 })

@@ -123,7 +123,7 @@
                     <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  style='margin-top:10px'  @click='jiesuanshenqing(item)' :disabled="item.hdmc!='签字完成'"   color="primary" >我要结算</v-btn>
                     <v-btn v-if="zt==0"    :disabled="item.hdmc=='申请'"  style='margin-top:10px'  @click="biangeng(item)"      color="primary" >监管变更</v-btn>
                     <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"   style='margin-top:10px'   @click="liushui(item)"    color="primary" >银行流水</v-btn>
-                    <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  :disabled="item.hdmc!='签字完成'" style='margin-top:10px'   @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
+                    <v-btn v-if="isChongQing&&grInfo.dwinfo.dwlb=='有房家庭'&&zt==0"  :disabled="item.tuikuan2<=0" style='margin-top:10px;'   @click="tuikuan(item)"     color="primary" >我要退款</v-btn>
                     
                     <v-btn @click="maimaixiangqing(item)"  v-if='zt==1'  style='margin-top:10px'    color="primary" >详情</v-btn>
                     <v-btn  @click="goYSFAPdfViewFn(item)" v-if='zt==1'  style='margin-top:10px'      color="primary" >合同预览</v-btn>
@@ -335,8 +335,11 @@
 			    this.listData.forEach(item=>{
                     let sj  = this.$bit.bitDateFormat(item.cjsj)
                     item.cjsj2 = (sj+'').substring(0,10)
-                    item.tuikuan2 = item.zzhye-item.jgzjzje
                     item.zzhye = Number(item.zzhye)
+                    item.jgzjzje = Number(item.jgzjzje)
+                    item.tuikuan2 = item.zzhye-item.jgzjzje
+                    console.log(item.tuikuan2)
+                   
                 })
 			}
 		},

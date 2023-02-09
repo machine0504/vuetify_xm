@@ -452,10 +452,10 @@ export const htdjjgJYbn = (cjjg,alljg) => {
 	alljg = alljg?parseFloat(alljg):0;
 	return [
 		v => {
-			return alljg < cjjg || `定金、首付款、贷款金额之和${alljg}必须等于成交价格${cjjg}`
+			return alljg < cjjg || `定金+首付款+贷款金额=成交价格`
 		},
 		v => {
-			return alljg > cjjg || `定金、首付款、贷款金额之和${alljg}必须等于成交价格${cjjg}`
+			return alljg > cjjg || `定金+首付款+贷款金额=成交价格`
 		},
 	]
 }
