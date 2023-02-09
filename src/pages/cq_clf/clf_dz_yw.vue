@@ -90,10 +90,14 @@
             showLIstMore:false,
             listLoadt:false,
             listLoad:false,
+            grFlag:'0',
+            grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             }
 		},
 		async created() {
-          
+            if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                this.grFlag = '1'
+            }
             this.searchFndata()
 		},
         mounted(){
@@ -114,13 +118,13 @@
                 }
             },
             listInfo(){
-                this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo,tzFlag:1}).then(res=>{
+                this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo,tzFlag:'1',grFlag:this.grFlag}).then(res=>{
                     this.listData = res
                     this.$loading.hide()
                 })
             },
             wtlistinfo(){
-                this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo,tzFlag:0}).then(res=>{
+                this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo,tzFlag:'0',grFlag:this.grFlag}).then(res=>{
                     this.listData = res
                     this.$loading.hide()
                 })
