@@ -117,18 +117,19 @@
                         dzje:res.xzhbqfs,
                         lzkh:res.fkfyhkh,
                         jylsh:res.jylsh,
-                        dzsj:res.jyfqsj,
+                        dzsj:res.jyfqsj.substring(0,10),
                         jzh:"",
-                        zl:''
+                        fwzl:''
                     }
+                    this.data.dzsj = res.jyfqsj.substring(0,10) +' '+res.jyfqsj.substring(11,19)
                 })
 			},
             apply(item){
                 this.$loading.show()
-                this.data.zl = item.zl
+                this.data.fwzl = item.zl
                 this.data.jzh = item.xnzzh
                 this.$http.post('/v2/business/create/transfer',{...this.data}).then(res=>{
-
+                    this.$router.replace({path:"/clf_dz_yw"})
                 })
            },
         

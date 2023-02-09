@@ -18,22 +18,7 @@
         <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
             <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
                 <v-card-text class="py-0">
-                    <v-row v-if="zt==1">
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
-						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="经纪机构全称" v-model="item.dwqch" disabled></bit-input>
-						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
-						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="权证号" v-model="item.tdsyzh" disabled></bit-input>
-						</v-col>
-                    </v-row>  
-
-                    <v-row v-if="zt==0">
+                    <v-row  >
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="监管主账户" v-model="item.xdzh" disabled></bit-input>
 						</v-col>
@@ -56,7 +41,7 @@
                        
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
-                    <v-btn  v-if="zt==0" @click="applydz(item)" :disabled="item.hdmc=='申请'"  color="primary" >调账</v-btn>
+                    <v-btn  v-if="zt==0&&grInfo.dwinfo.dwlb=='有房家庭'" @click="applydz(item)" :disabled="item.hdmc=='申请'"  color="primary" >调账</v-btn>
 				</v-card-actions>
             </v-card>
         </div>
@@ -154,6 +139,7 @@
     height :0px;
     padding-left: 10px;
     padding-right: 10px;
+    padding-top: 10px;
 }
 .table-div::-webkit-scrollbar {
   display: none;
