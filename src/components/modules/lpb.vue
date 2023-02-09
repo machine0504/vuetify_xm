@@ -153,6 +153,12 @@
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="房号" v-model="fwxx.fh"></bit-input>
 															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="起始层" v-model="fwxx.qsc"></bit-input>
+															</v-col>
+															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="终止层" v-model="fwxx.zhzhc"></bit-input>
+															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="房屋所在层" v-model="fwxx.mylc"></bit-input>
 															</v-col>
