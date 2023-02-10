@@ -336,7 +336,7 @@ export default {
             ywxh: this.ywxh,
           }, true)
         } else if ('bg_tx' == this.ywdy || 'bg_sh' == this.ywdy) {//变更
-          this.$bit.router.push('/ctt/res/h/change', {
+          this.$bit.router.push('/ctt/res/h/changeMultiple', {
             ywdy: this.ywdy,
             ywbh: _item.ywbh,
             ywdl: this.ywdl,
@@ -411,26 +411,22 @@ export default {
     multipleChange() {
       const data = this.ziyuanItems.filter(item => item.checked)
       console.log('打印待变更数据:', data)
-      axios.all(data.map((item) => {
-        return this.$zy_querySfql("h", item).then(resp => {
-          let newItem = JSON.parse(JSON.stringify(item))
-          newItem.hxh = null
-          newItem.fcfht = null
-          zyChange("h", {
-            ywxh: this.ywdl,
-            // ywbh: this.yw_obj.ywbh,
-            "hs": [{
-              "oldh": [item],
-              "h": [newItem],
-            }]
-          })
+      let hs = []
+      data.map(item => {
+        let newItem = JSON.parse(JSON.stringify(item))
+        newItem.hxh = null
+        newItem.fcfht = null
+        hs.push({
+          oldh: [item],
+          h: [newItem]
         })
-      }))
-        .then(
-          axios.spread(async (...a) => {
-            window.location.reload()
-          })
-        )
+      })
+      this.$bit.router.push('/ctt/res/h/changeMultiple', {
+        ywdy: this.ywdy,
+        ywxh: this.ywxh,
+        ywdl: this.ywdl,
+        item: hs,
+      }, true)
     },
     //拆分
     goSplit(_item) {
