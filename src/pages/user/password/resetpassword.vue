@@ -64,19 +64,6 @@
           </v-col>
         </v-row>
       </v-form>
-      <!-- <v-row justify="center">
-        <v-btn
-          class="ma-2"
-          color="#3B94FF"
-          dark
-          ripple
-          large
-          min-width="300"
-          @click="reset"
-        >
-          修改
-        </v-btn>
-      </v-row> -->
       <div class="footer_content">
         <div class="btn_wrap">
           <button class="btn" @click="reset">修改</button>

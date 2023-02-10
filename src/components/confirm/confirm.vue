@@ -6,7 +6,6 @@
 				<template v-if="btns.length==1">
 					<div
 					  class="btn"
-					  :data-cy="'close0'"
 						:style="{'backgroundColor':'#4caf50'}"
 					  @click="handleBtn(0)"
 					>{{btns[0].text}}</div>
@@ -14,7 +13,6 @@
 				<template v-else>
 					<div
 					  class="btn"
-					  :data-cy="'close'+index"
 					  v-for="(item,index) in btns"
 						:style="{'backgroundColor':item.backgroundColor?item.backgroundColor:(index<colorArr.length?colorArr[index]:'#1976d2')}"
 					  :key="index"
