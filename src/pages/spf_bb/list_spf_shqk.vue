@@ -5,11 +5,40 @@
                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select auto-grow label="监管区域" :noDefault='true' :items="xzqharr" itemText="dickey" itemValue="dicvalue" v-model="searchInfo.ssqx" ></bit-select>
                 </v-col> -->
-                <v-col v-if="lb!='kc'&&lb!='kcbh'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date label="开始时间" auto-grow v-model="searchInfo.beginDateStr" :today="false"></bit-date>
+                <v-col v-if="lb!='kc'&&lb!='kcbh'&&lb!='kcmx'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <v-menu
+                        ref="menu"
+                        v-model="menu"
+                        :close-on-content-click="false"
+                        transition="scale-transition"
+                        offset-y
+                        max-width="290px"
+                        min-width="auto"
+                    >
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-text-field v-model="searchInfo.beginDateStr" @click:append="menu = true" label="开始时间" readonly v-bind="attrs" v-on="on"  ></v-text-field>
+                        </template>
+                        <v-date-picker @change="menu = false" v-model="searchInfo.beginDateStr"  type="month" no-title scrollable locale="ch">
+                        </v-date-picker>
+                    </v-menu>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date label="结束时间" auto-grow v-model="searchInfo.endDateStr" :today="false"></bit-date>
+                    <v-menu
+                        ref="menu"
+                        v-model="menu2"
+                        :close-on-content-click="false"
+                        transition="scale-transition"
+                        offset-y
+                        max-width="290px"
+                        min-width="auto"
+                    >
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-text-field v-model="searchInfo.endDateStr" @click:append="menu2 = true" label="结束时间" readonly v-bind="attrs" v-on="on"  ></v-text-field>
+                        </template>
+                        <v-date-picker @change="menu2 = false" v-model="searchInfo.endDateStr"  type="month" no-title scrollable locale="ch">
+                       
+                        </v-date-picker>
+                    </v-menu>
                 </v-col>
                 <v-col v-if="lb!='kc'&&lb!='kcmx'&&lb!='kcbh'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select  label="是否查看项目名称" :noDefault='true'  v-model="searchInfo.xmmcGroup" :items="BooleanItem" item-text="text" item-value="value"></bit-select>
@@ -102,6 +131,8 @@
             BooleanItem:[{text:'是',value:'xmmc'},{text:'否',value:'1111'}],
             lb:'',
             qx:[],
+            menu:false,
+            menu2:false,
             }
 		},
 		async created() {
@@ -122,7 +153,7 @@
             //this.$refs.resultRef.style.height = `calc(100% - ${250}px)`
             //this.resultRefH = this.$refs.resultRef.offsetHeight
             this.lb = this.$route.query.lb
-            this.searchFndata()
+            // this.searchFndata()
         },
        
 		
@@ -143,10 +174,10 @@
                     url = '/bms/bigData/querySpfkcXq'
                     info = {fwType:"商品房",rqType:"mounth",beginDateStr:"2021-05-01",endDateStr:end,qxmc:"",xmmcGroup:""}
                 }else if(this.lb=='kcbh'){
-                    url = '/bms/bigData/querySpfkcBh  '
+                    url = '/bms/bigData/querySpfkcBhExcel  '
                     info = {fwType:"商品房",mounthDateStr:end,}
                 }else{
-                    url = '/bms/bigData/querySpfkc' 
+                    url = '/bms/bigData/querySpfkcExcel' 
                     info = {endDateStr:end,qxmc:""}
                 }
                 this.$loading.show()
@@ -187,10 +218,10 @@
                     url = '/bms/bigData/querySpfkcXq'
                     info = {fwType:'商品房',rqType:"mounth",beginDateStr:seaechinfo.beginDateStr,endDateStr:seaechinfo.endDateStr,qxmc:seaechinfo.qxmc}
                 }else if(this.lb=='kcbh'){
-                    url = '/bms/bigData/querySpfkcBh  '
+                    url = '/bms/bigData/querySpfkcBhExcel  '
                     info = {fwType:"商品房",mounthDateStr:seaechinfo.beginDateStr,qxmc:seaechinfo.qxmc}
                 }else{
-                   url = '/bms/bigData/querySpfkc' 
+                   url = '/bms/bigData/querySpfkcExcel' 
                    info = {fwType:'商品房',endDateStr:seaechinfo.endDateStr,qxmc:seaechinfo.qxmc}
                 }
                 this.$loading.show()

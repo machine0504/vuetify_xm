@@ -22,7 +22,7 @@ export const Currency = {
         },
         {
             bg: require('./baoji/images/m4.png'),
-            text: '表格下载',
+            text: '资料下载',
             icon: require('./baoji/images/i4.png'),
             width: 33,
             height: 34,
@@ -118,4 +118,10 @@ export const Yanan = {
     ...Currency,
     codeGzh: require('./baoji/images/code-gzh-yanan.jpg'),
     title: '延安市自然资源局',
+}
+
+export const YanCheng = {
+    ...Currency,
+    logo: '',
+    title: '盐城一体化数字平台',
 }

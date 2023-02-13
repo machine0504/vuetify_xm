@@ -164,7 +164,7 @@
 															</v-col>
 															<!-- //差起始层 终止层 名义层 -->
                                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																<bit-input disabled auto-grow label="房屋用途" v-model="fwxx.fwyt"></bit-input>
+																<bit-input disabled auto-grow label="规划用途" v-model="fwxx.fwyt"></bit-input>
 															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="预测建筑面积" v-model="fwxx.ycjzmj" suffix="㎡"></bit-input>
