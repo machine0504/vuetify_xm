@@ -5,7 +5,6 @@
     </div>
     <div
       class="content_name_dwlb"
-      @click="openConsole"
       style="position: absolute; top: 40px; left: 10%"
       :style="versionType.indexOf('宝鸡')!=-1?{'background':'#CFD8DC'}:''"
       v-if="grInfo"
@@ -278,18 +277,6 @@ export default {
   },
   
   methods: {
-    //打开console
-    openConsole(){
-      if(this.consoleNum==2){
-        // if(sessionStorage.getItem('openConsole')){
-        //   sessionStorage.removeItem('openConsole')
-        // }
-        // window.location.reload()
-        // sessionStorage.setItem('openConsole','open')
-      }else{
-        this.consoleNum++
-      }
-    },
     //更多选项
     clickMoreFn(){
       if(this.versionType.indexOf('宝鸡')!=-1&&this.$bit.deviceType == 'PC'){

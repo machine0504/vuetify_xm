@@ -639,7 +639,9 @@ export default {
             window.baseConfig.versionType.indexOf('盐城') != -1 &&
             this.$bit.deviceType == 'PC' &&
             this.grInfo.dqdwlb.indexOf('资规') != -1
+            &&(window.location.href.indexOf('file_search_apply')==-1||window.baseConfig.lb.indexOf('测试')==-1)
           ) {
+            //李木 查档证明 测试环境 调用本地的上传
             if (this.$root.$children[0].$refs.externalDevices) {
               this.externalDevices =
                 this.$root.$children[0].$refs.externalDevices
