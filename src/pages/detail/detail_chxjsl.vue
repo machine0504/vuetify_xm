@@ -117,8 +117,9 @@
         <v-card outlined v-for="(zh, i) in zhlist" :key="i + 'zhuang'">
           <v-card-text class="pa-1 pb-3 pt-1">
             <v-row class="pa-0 ma-0">
-              <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select
+                  v-if="isBeiHai"
                   :items="xzqh"
                   item-text="dickey"
                   item-value="dicvalue"
@@ -127,7 +128,7 @@
                   label="区县"
                   v-model="zh.zh_qh"
                 ></bit-select>
-              </v-col> -->
+              </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input disabled auto-grow label="路/街/巷" v-model="zh.ljx"></bit-input>
               </v-col>
@@ -136,7 +137,7 @@
               </v-col>
               
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="自然幢号" v-model="zh.lh"></bit-input>
+                <bit-input disabled auto-grow label="幢名称" v-model="zh.lh"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input disabled auto-grow label="宗地代码" v-model="submitInfo"></bit-input>
@@ -220,6 +221,9 @@
                 <bit-input label="建设工程规划许可证号" auto-grow disabled v-model='saveInfo.jd_f.jsgcghxkzh' ></bit-input>
               </v-col>
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input label="建筑面积" auto-grow disabled v-model='saveInfo.jd_f.jzmj' ></bit-input>
+              </v-col>
+              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input label="建设工程规划许可证号规划编号"  auto-grow disabled  ></bit-input>
               </v-col>
 
@@ -235,6 +239,9 @@
               </v-col> -->
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input disabled auto-grow label="测绘单位全称"   v-model="zh.chdwmc"></bit-input>
+              </v-col>
+              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-date label="竣工日期" disabled v-model='zh.jgrq' :today="false"></bit-date>
               </v-col>
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select  label="建筑物状态" v-model="zh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue" item-value="dickey" disabled></bit-select>
