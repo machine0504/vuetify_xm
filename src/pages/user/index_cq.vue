@@ -157,7 +157,7 @@ export default {
   methods: {
     //退出登录
     logout() {
-      this.$confirm('确定要退出登录.014MDX', [
+      this.$confirm('确定要退出登录?', [
         {
           text: '取消',
           onPress: () => {},
@@ -178,7 +178,7 @@ export default {
               this.$router.push('/login')
             })
           },
-        },
+        }
       ])
     },
   },
