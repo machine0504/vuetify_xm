@@ -119,3 +119,27 @@ export const Yanan = {
     codeGzh: require('./baoji/images/code-gzh-yanan.jpg'),
     title: '延安市自然资源局',
 }
+
+export const YanCheng = {
+    ...Currency,
+    logo: '',
+    itemArr: [
+        {
+            bg: require('./baoji/images/m3.png'),
+            text: '信息公示',
+            icon: require('./baoji/images/i3.png'),
+            width: 28,
+            height: 36,
+            url: '/noticeList'
+        },
+        {
+            bg: require('./baoji/images/m4.png'),
+            text: '资料下载',
+            icon: require('./baoji/images/i4.png'),
+            width: 33,
+            height: 34,
+            url: '/tableList'
+        },
+    ],
+    title: '盐城一体化数字平台',
+}
