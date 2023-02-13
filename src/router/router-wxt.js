@@ -1075,4 +1075,10 @@ export default [
 		name: 'fyzl',
 		component: () => import('@/pages/service_platform/notice/fyzl')
 	},
+	//20230209   北海资金流向名录
+	{
+		path: '/fund_flow_directory',
+		name: 'fund_flow_directory',
+		component: () => import('@/pages/fund_flow_directory/index')
+	},
 ]
