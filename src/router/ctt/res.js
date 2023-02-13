@@ -150,6 +150,12 @@ export default [
 		meta:{ title: '户变更详情',cttBar: true}
 	},
 	{
+		path: 'res/h/changeMultiple',
+		name: 'ctt-res-h-changeMultiple',
+		component: () => import('@/pages/ctt/res/h/changeMultiple'),
+		meta:{ title: '户变更详情多选',cttBar: true}
+	},
+	{
 		path: 'res/h/yw/detail',
 		name: 'ctt-res-h-yw-detail',
 		component: () => import('@/pages/ctt/res/h/detail'),

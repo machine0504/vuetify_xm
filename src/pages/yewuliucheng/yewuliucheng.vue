@@ -110,7 +110,7 @@
             </v-col>
 
             <!-- 添加北海预售许可新建的展示 -->
-            <v-col v-if="(item.sjywmc=='预售许可新建')&&(versionType.indexOf('北海')>=0||versionType.indexOf('邢台')>=0)&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="预售许可证号" v-model="item.jyywzmzshm" disabled></bit-input>
             </v-col>
             <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
@@ -741,7 +741,7 @@ export default {
         return false
       }
       //这里加一个预售许可受理步骤的特殊提交
-      if (this.ywxh == 15782) {
+      if (this.ywxh == 15782 || this.ywxh == '15782') {
         if (this.versionType.indexOf('邢台') != -1) {
           if (this.checkbox) {
             this.submitYsxk(item);
@@ -964,6 +964,7 @@ export default {
       }
 
       this.yjnr = null;
+	  this.ysxkzh = null;
       this.click_item = item;
       this.dialog = true;
     },
