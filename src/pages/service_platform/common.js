@@ -22,7 +22,7 @@ export const Currency = {
         },
         {
             bg: require('./baoji/images/m4.png'),
-            text: '表格下载',
+            text: '资料下载',
             icon: require('./baoji/images/i4.png'),
             width: 33,
             height: 34,
@@ -123,23 +123,5 @@ export const Yanan = {
 export const YanCheng = {
     ...Currency,
     logo: '',
-    itemArr: [
-        {
-            bg: require('./baoji/images/m3.png'),
-            text: '信息公示',
-            icon: require('./baoji/images/i3.png'),
-            width: 28,
-            height: 36,
-            url: '/noticeList'
-        },
-        {
-            bg: require('./baoji/images/m4.png'),
-            text: '资料下载',
-            icon: require('./baoji/images/i4.png'),
-            width: 33,
-            height: 34,
-            url: '/tableList'
-        },
-    ],
     title: '盐城一体化数字平台',
 }
