@@ -127,6 +127,11 @@ import { peopleInfo,addzjr } from './commonFn.js';
             
 		},
         mounted(){
+            this.$confirm('生成监管信息失败',[
+                                                    {text:'确定',onPress:async ()=>{
+                                                      
+                                                    }},
+                                                ])
             let height = this.$refs.content.offsetHeight
             let searchheight = this.$refs.searchRef?this.$refs.searchRef.offsetHeight:0
             this.$refs.scroll.style.height = `${height - 60 - searchheight}px`
