@@ -68,7 +68,7 @@ export default {
       listData: [],
       headers: [
         {
-          text: "公示公告", align: 'left', value: "ycsjmc"
+          text: "信息公示", align: 'left', value: "ycsjmc"
         },
         {
           text: "公布时间", align: 'right', value: "cjsj"

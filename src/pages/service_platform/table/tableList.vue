@@ -72,7 +72,7 @@ export default {
       listData: [],
       headers: [
         {
-          text: "表格下载", align: 'left', value: "fileName"
+          text: "资料下载", align: 'left', value: "fileName"
         },
         {
           text: "更新时间", align: 'right', value: "dateString"

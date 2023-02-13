@@ -14,7 +14,7 @@ export const Currency = {
     itemArr: [
         {
             bg: require('./baoji/images/m3.png'),
-            text: '公示公告',
+            text: '信息公示',
             icon: require('./baoji/images/i3.png'),
             width: 28,
             height: 36,
