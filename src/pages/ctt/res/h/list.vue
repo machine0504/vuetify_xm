@@ -70,28 +70,6 @@
       </v-col>
       <div class="bit-title">
         <bit-title title="户列表">
-          <template slot="btn" v-if="'zx_tx' == ywdy">
-            <v-btn color="primary" v-if="!plzxChoose" @click="plzxChoose=true">
-              批量注销
-            </v-btn>
-            <v-btn color="primary" style="margin-right:20px;" v-if="plzxChoose" @click="plzxChoose=false">
-              取消
-            </v-btn>
-            <v-btn color="primary" v-if="plzxChoose" @click="multipleCancel">
-              注销
-            </v-btn>
-          </template>
-          <template slot="btn" v-if="'bg_tx' == ywdy">
-            <v-btn color="primary" v-if="!plzxChoose" @click="plzxChoose=true">
-              批量变更
-            </v-btn>
-            <v-btn color="primary" style="margin-right:20px;" v-if="plzxChoose" @click="plzxChoose=false">
-              取消
-            </v-btn>
-            <v-btn color="primary" v-if="plzxChoose" @click="multipleChange">
-              变更
-            </v-btn>
-          </template>
         </bit-title>
       </div>
       <div v-if="ziyuanLoadSt != 'success'">
@@ -190,7 +168,6 @@ export default {
       flag: false
     },
     versionType: window.baseConfig.versionType,
-    plzxChoose: false
   }),
   created() {
     this.$getTop()
@@ -382,19 +359,6 @@ export default {
         }, true)
       });
     },
-    //批量注销
-    multipleCancel() {
-      const data = this.ziyuanItems.filter(item => item.checked)
-      console.log('打印待注销数据:', data)
-      this.$zy_querySfql("h", data).then(resp => {
-        this.$bit.router.push('/ctt/res/h/yw/detail', {
-          ywdy: this.ywdy,
-          ywdl: this.ywdl,
-          ywxh: this.ywxh,
-          hxh: data.map(item => item.hxh)
-        }, true)
-      });
-    },
     //变更
     goChange(_item) {
       console.log('打印待变更数据:', _item)
@@ -406,27 +370,6 @@ export default {
           item: _item,
         }, true)
       });
-    },
-    // 批量变更
-    multipleChange() {
-      const data = this.ziyuanItems.filter(item => item.checked)
-      console.log('打印待变更数据:', data)
-      let hs = []
-      data.map(item => {
-        let newItem = JSON.parse(JSON.stringify(item))
-        newItem.hxh = null
-        newItem.fcfht = null
-        hs.push({
-          oldh: [item],
-          h: [newItem]
-        })
-      })
-      this.$bit.router.push('/ctt/res/h/changeMultiple', {
-        ywdy: this.ywdy,
-        ywxh: this.ywxh,
-        ywdl: this.ywdl,
-        item: hs,
-      }, true)
     },
     //拆分
     goSplit(_item) {
