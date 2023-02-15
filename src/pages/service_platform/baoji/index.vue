@@ -2,7 +2,7 @@
   <v-container fluid style="padding:0">
     <header class="head">
       <div class="head-box">
-        <img :src="data.logo" v-if="data.logo" />
+        <img :src="data.logo" v-if="data.logo" style="border-radius:50%" />
         <div class="title-box">
           <p class="title-en">SERVICE PLATFORM</p>
           <p class="title-cn">{{data.title? data.title:city+'不动产公共服务平台'}}</p>
