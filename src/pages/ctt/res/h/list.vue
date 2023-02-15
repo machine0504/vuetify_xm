@@ -313,7 +313,7 @@ export default {
             ywxh: this.ywxh,
           }, true)
         } else if ('bg_tx' == this.ywdy || 'bg_sh' == this.ywdy) {//变更
-          this.$bit.router.push('/ctt/res/h/changeMultiple', {
+          this.$bit.router.push('/ctt/res/h/change', {
             ywdy: this.ywdy,
             ywbh: _item.ywbh,
             ywdl: this.ywdl,
