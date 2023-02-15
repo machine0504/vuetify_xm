@@ -32,7 +32,14 @@
 					</v-card-text>
 				</v-card>
 			</v-form>
+			<div v-if="versionType.indexOf('邢台')!=-1">
+				<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
+				<template v-if="zjlbData && zjlbData.length>0" >
+					<up-load :ywbh="yw_obj.ywbh" :uploadAble="uploadEdit" :zjlbData="zjlbData" :refreshOrupload='false'></up-load>
+				</template>
+			</div>
 		</template>
+		<xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
 		<!-- 按钮区 -->
 		<v-col class="d-flex justify-space-around" cols="12">
 			<v-btn v-if="is_show_btn" color="primary" @click="splitSave()">保存</v-btn>
@@ -42,10 +49,13 @@
 </template>
 
 <script>
+	import Vue from 'vue';
+	import upLoad from '@/components/uploads/zjdata';
+	import xuanfukuang from '@/components/XuanFuKuang/index.vue';
 	import {zy_queryywdetail,zySplit,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	
 	export default {
-
+		components: {upLoad,xuanfukuang},
 		data: () => ({
 			paramObj:{},
 			is_show_btn:false,
@@ -54,7 +64,13 @@
 			newItems: [], //拆分后单位集合
 			valid: true, //form表单校验结果
 			yw_obj:{},
-			ywdy:''
+			ywdy:'',
+			//上传图片是否可编辑
+			uploadEdit:true,
+			fujianshowbox:false,
+			versionType: window.baseConfig.versionType,
+			zjlbData: [],
+			filelist:[]
 		}),
 		computed: {
 		},
@@ -122,13 +138,44 @@
 						}
 					}
 					this.checkIfEdit()
+					this.getZjlbFn(this.paramObj.ywbh)
 				})
+			},
+			async getZjlbFn(ywbh) {
+				await this.$loading.show();
+				await this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
+						this.zjlbData = res.total.filter(item=>{
+							return item.wjmc!='电子签名'
+						})
+						this.$loading.hide();
+						this.$forceUpdate();
+					}).catch(async err => {
+						this.$loading.hide();
+					});
 			},
 			//校验是否编辑
 			checkIfEdit(){
 				if('cf_tx' == this.ywdy){
 					this.is_show_btn = true
+					this.uploadEdit=true
 				}
+			},
+			async validatefile(){
+				return new Promise((resolve,reject)=>{
+					let  fujianvalidate = true
+						 this.zjlbData.forEach(item=>{
+							if(this.versionType.indexOf('北海') !== -1){
+								if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'&&item.wjmc!='资质证书'&&item.wjmc!='其他'){
+									fujianvalidate = false
+								}
+							}else{
+								if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'){
+									fujianvalidate = false
+								}
+							}
+						})
+					resolve(fujianvalidate)
+				})
 			},
 			/**
 			 * 添加
@@ -210,6 +257,7 @@
 						this.yw_obj = resp
 						this.newItems = resp.hs[0].h
 						// this.$router.back();
+						this.getZjlbFn(this.yw_obj.ywbh);
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						// this.$message.error(err);
