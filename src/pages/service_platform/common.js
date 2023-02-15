@@ -122,6 +122,6 @@ export const Yanan = {
 
 export const YanCheng = {
     ...Currency,
-    logo: '',
+    logo: require('./baoji/images/logo-bit.png'),
     title: '盐城一体化数字平台',
 }

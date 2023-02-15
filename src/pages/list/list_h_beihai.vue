@@ -106,6 +106,9 @@ export default {
   data() {
     return {
       nameExit,
+      ywxh: null,
+      ywdl: null,
+      ywdy1: '',
       paramId: null,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
@@ -119,6 +122,7 @@ export default {
         pageTotal: 0, //总页数
         total: 0 //总数
       },
+      ywdy: {},
       resultRefH: 0,
       resultRefW: 0,
       multipleMode: false,
@@ -126,8 +130,6 @@ export default {
       headers: [],
       listData: [],
       listSelectArr: [],
-      ywdy: {},
-      ywxh: '',
       expanded: [],
       singleExpand: true,
       xmmc: '',
@@ -139,7 +141,9 @@ export default {
   },
   async mounted() {
     if (this.$route.query.ywxh) {
+      this.ywdl = this.$route.query.ywdl;
       this.ywxh = this.$route.query.ywxh;
+      this.ywdy1 = this.$route.query.ywdy;
       await this.init();
     } else {
       this.$confirm('业务序号不能为空!', [{ text: '知道了' }]);
@@ -216,7 +220,7 @@ export default {
           tip: '',
           btns: [
             {
-              text: this.ywxh == 8043 ? '变更' : '注销',
+              text: this.ywdy1 == 'bg_tx' ? '变更' : this.ywdy1 == 'zx_tx' ? '注销' : '',
               fn: async () => {
                 await this.applyFn();
               }
@@ -404,17 +408,17 @@ export default {
             })
           })
           this.$bit.router.push('/ctt/res/h/changeMultiple', {
-            ywdy: 'bg_tx',
+            ywdy: this.ywdy1,
             ywxh: this.ywxh,
-            ywdl: this.ywdy.ywdyxh,
+            ywdl: this.ywdl,
             item: hs,
           }, true)
           await this.$loading.hide();
         } else if (this.ywxh == '8033') {
           this.$bit.router.push('/ctt/res/h/yw/detail', {
-            ywdy: 'zx_tx',
-            ywdl: this.ywdy.ywdyxh,
+            ywdy: this.ywdy1,
             ywxh: this.ywxh,
+            ywdl: this.ywdl,
             hxh: selectHArr.map(item => item.hxh)
           }, true)
           await this.$loading.hide();
