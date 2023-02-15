@@ -135,7 +135,7 @@ const pluginsFn = (versionType) => {
 						if (url.result === "cancel") {
 							return;
 						} else {
-							alert('sm:'+error)
+							alert('sm:' + error)
 							reject('扫描调取失败,请重试!')
 						}
 					}
@@ -369,45 +369,45 @@ const pluginsFn = (versionType) => {
 
 	}
 	//连云港市 我的连云港
-	if (versionType.indexOf('连云港') != -1){
+	if (versionType.indexOf('连云港') != -1) {
 		//苏服办
 		let ua = navigator.userAgent
-		if(ua.indexOf('hanweb')!=-1){
+		if (ua.indexOf('hanweb') != -1) {
 			//人脸识别
 			plugins.bitKyc = async (kycObj) => {
 				console.log('jszw_face')
-				return new Promise((resolve,reject)=>{
+				return new Promise((resolve, reject) => {
 					lightAppJssdk.face.face({
-						success: function(data) {
-							console.log('face',data,data.result)
-							console.log('face_result',data.result)
-							let faceResult=JSON.parse(data)
-							if(faceResult.result=='true'){
+						success: function (data) {
+							console.log('face', data, data.result)
+							console.log('face_result', data.result)
+							let faceResult = JSON.parse(data)
+							if (faceResult.result == 'true') {
 								faceResult.msg = '活体核验成功';//无人脸截图提供
 								faceResult.cameraImage = data.photoString
 								resolve(faceResult)
-							}else{
+							} else {
 								reject('活体检测失败!')
 							}
 						},
-						fail: function(data) {
+						fail: function (data) {
 							reject('活体核验失败!')
 						}
 					});
 				})
 			}
 			//扫描
-			plugins.bitScan = async () =>{
+			plugins.bitScan = async () => {
 				console.log('jszw_scan')
-				return new Promise((resolve,reject)=>{
-					lightAppJssdk.device.scan ({
-						success:function(data){
-							console.log('scan',data)
-					   	//成功回调
-							resolve({result:data})
+				return new Promise((resolve, reject) => {
+					lightAppJssdk.device.scan({
+						success: function (data) {
+							console.log('scan', data)
+							//成功回调
+							resolve({ result: data })
 						},
-						fail:function(data){
-						//错误返回
+						fail: function (data) {
+							//错误返回
 							reject('扫码失败!')
 						}
 					});
@@ -419,54 +419,54 @@ const pluginsFn = (versionType) => {
 				var contentStr = "请登录 盐城不动产服务系统 扫描此二维码!";//内容，如果没有赋空值
 				var shareUrlStr = "";//分享的链接，如果没有赋空值
 				var imageStr = shareObj.imageUrl;//图片的url地址,如果没有赋空值
-				var dic = {"titleStr":titleStr,"contentStr":contentStr,"shareUrlStr":shareUrlStr,"imageStr":imageStr};
-				return new Promise((resolve,reject)=>{
+				var dic = { "titleStr": titleStr, "contentStr": contentStr, "shareUrlStr": shareUrlStr, "imageStr": imageStr };
+				return new Promise((resolve, reject) => {
 					lightAppJssdk.util.share({
-						arg:dic,
-						success:function(data){
+						arg: dic,
+						success: function (data) {
 							resolve('分享成功!')
 						},
-						fail:function(data){
+						fail: function (data) {
 							reject('分享失败!')
 						}
 					});
 				})
 			}
 			//上传图片
-			plugins.uploadFile = async () =>{
-				return new Promise((resolve,reject)=>{
-					lightAppJssdk.media.chooseVideoAndPic ({
-						arg:'200kb',
-						success:function(data){
-					   	//成功回调
-							if(data.result){
+			plugins.uploadFile = async () => {
+				return new Promise((resolve, reject) => {
+					lightAppJssdk.media.chooseVideoAndPic({
+						arg: '200kb',
+						success: function (data) {
+							//成功回调
+							if (data.result) {
 								//picPath 图片的路径，,数组类型 ***此处需要对图片数组进行转换base64 方便后续使用
 								// resolve(data.picPath)
-								let imgBase64Arr=[]//base64文件 去掉头部
+								let imgBase64Arr = []//base64文件 去掉头部
 								var reader = new FileReader();
-								if(data.picPath.length>0){
-									data.picPath.forEach(v=>{
+								if (data.picPath.length > 0) {
+									data.picPath.forEach(v => {
 										reader.onloadend = function (evt) {
 											imgBase64Arr.push(evt.target.result.split(',')[1])// this is your Base64 string
 										};
 										reader.readAsDataURL(v);
 									})
 									resolve(imgBase64Arr)
-								}else{
+								} else {
 									reject('未选中/拍摄图片!')
 								}
-							}else{
+							} else {
 								reject('文件选择失败!')
 							}
 						},
-						fail:function(data){
-						//错误返回
+						fail: function (data) {
+							//错误返回
 							reject('相机/相册唤起失败!')
 						}
 					});
 				})
 			}
-		}else{
+		} else {
 			let js_sdk_lyg_config = { app_key: 'WDLYG_BDCDJJYSSYTHPT', version: 'V2.0.1' };
 			//获取登录信息
 			plugins.getUserInfo = async () => {
@@ -658,42 +658,42 @@ const pluginsFn = (versionType) => {
 	if (versionType.indexOf('盐城') != -1) {
 		//苏服办
 		let ua = navigator.userAgent
-		if(ua.indexOf('hanweb')!=-1){
+		if (ua.indexOf('hanweb') != -1) {
 			//人脸识别
 			plugins.bitKyc = async (kycObj) => {
 				console.log('jszw_face')
-				return new Promise((resolve,reject)=>{
+				return new Promise((resolve, reject) => {
 					lightAppJssdk.face.face({
-						success: function(data) {
-							console.log('face',data,data.result)
-							console.log('face_result',data.result)
-							let faceResult=JSON.parse(data)
-							if(faceResult.result=='true'){
+						success: function (data) {
+							console.log('face', data, data.result)
+							console.log('face_result', data.result)
+							let faceResult = JSON.parse(data)
+							if (faceResult.result == 'true') {
 								faceResult.msg = '活体核验成功';//无人脸截图提供
 								faceResult.cameraImage = data.photoString
 								resolve(faceResult)
-							}else{
+							} else {
 								reject('活体检测失败!')
 							}
 						},
-						fail: function(data) {
+						fail: function (data) {
 							reject('活体核验失败!')
 						}
 					});
 				})
 			}
 			//扫描
-			plugins.bitScan = async () =>{
+			plugins.bitScan = async () => {
 				console.log('jszw_scan')
-				return new Promise((resolve,reject)=>{
-					lightAppJssdk.device.scan ({
-						success:function(data){
-							console.log('scan',data)
-					   	//成功回调
-							resolve({result:data})
+				return new Promise((resolve, reject) => {
+					lightAppJssdk.device.scan({
+						success: function (data) {
+							console.log('scan', data)
+							//成功回调
+							resolve({ result: data })
 						},
-						fail:function(data){
-						//错误返回
+						fail: function (data) {
+							//错误返回
 							reject('扫码失败!')
 						}
 					});
@@ -705,35 +705,35 @@ const pluginsFn = (versionType) => {
 				var contentStr = "请登录 盐城不动产服务系统 扫描此二维码!";//内容，如果没有赋空值
 				var shareUrlStr = "";//分享的链接，如果没有赋空值
 				var imageStr = shareObj.imageUrl;//图片的url地址,如果没有赋空值
-				var dic = {"titleStr":titleStr,"contentStr":contentStr,"shareUrlStr":shareUrlStr,"imageStr":imageStr};
-				return new Promise((resolve,reject)=>{
+				var dic = { "titleStr": titleStr, "contentStr": contentStr, "shareUrlStr": shareUrlStr, "imageStr": imageStr };
+				return new Promise((resolve, reject) => {
 					lightAppJssdk.util.share({
-						arg:dic,
-						success:function(data){
+						arg: dic,
+						success: function (data) {
 							resolve('分享成功!')
 						},
-						fail:function(data){
+						fail: function (data) {
 							reject('分享失败!')
 						}
 					});
 				})
 			}
 			//上传图片
-			plugins.uploadFile = async () =>{
-				return new Promise((resolve,reject)=>{
-					lightAppJssdk.media.chooseImage ({
-						arg:'arg0',
-						type:'1',
-						success:function(data){
-							console.log('chooseImage',data)
-					   	//成功回调
-							if(data.result=='true'){
+			plugins.uploadFile = async () => {
+				return new Promise((resolve, reject) => {
+					lightAppJssdk.media.chooseImage({
+						arg: 'arg0',
+						type: '1',
+						success: function (data) {
+							console.log('chooseImage', data)
+							//成功回调
+							if (data.result == 'true') {
 								//picPath 图片的路径，,数组类型 ***此处需要对图片数组进行转换base64 方便后续使用
 								// resolve(data.picPath)
 								// let imgBase64Arr=[]//base64文件 去掉头部
 								// var reader = new FileReader();
-								if(data.picPath.length>0){
-									try{
+								if (data.picPath.length > 0) {
+									try {
 										// data.picPath.forEach(v=>{
 										// 	reader.onloadend = function (evt) {
 										// 		imgBase64Arr.push(evt.target.result.split(',')[1])// this is your Base64 string
@@ -741,24 +741,24 @@ const pluginsFn = (versionType) => {
 										// 	reader.readAsDataURL(v);
 										// })
 										resolve(data.picPath)
-									}catch(err){
-										console.log(123,err)
+									} catch (err) {
+										console.log(123, err)
 									}
-								}else{
+								} else {
 									reject('未选中/拍摄图片!')
 								}
-							}else{
+							} else {
 								reject('文件选择失败!')
 							}
 						},
-						fail:function(data){
-						//错误返回
+						fail: function (data) {
+							//错误返回
 							reject('相机/相册唤起失败!')
 						}
 					});
 				})
 			}
-		}else{
+		} else {
 			//我的盐城	
 			let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
 			//人脸识别
@@ -1177,6 +1177,49 @@ const pluginsFn = (versionType) => {
 						}
 					});
 				};
+			} else {
+				plugins.bitKyc = async (kycObj) => {
+					return new Promise((resolve, reject) => {
+						Vue.prototype.$http.get('/v2/business/paas/getToken').then(res => {
+							if (window.axLib.AosFace) {
+								new window.axLib.AosFace({
+									token: res.access_token, // 获取paas token
+									realName: kycObj.grqch, // 用户真实姓名
+									idCardNo: kycObj.zjhm, // 身份证号码
+									extra: {}, // [V1.1.0+]额外参数，可选参数，参与后端回调，
+									callback: ({
+										description,
+										rncResult,
+										rncCategory,
+										rncType,
+										rncTime,
+										serialNo,
+										extra,
+									}) => {
+										if (rncResult == 2) {
+											let resobj = {
+												msg: '活体核验成功'
+											}
+											resolve(resobj)
+
+										} else {
+											let resobj = {
+												msg: description
+											}
+											reject(resobj)
+										}
+									},
+								})
+							} else {
+								Vue.prototype.$confirm('AosFace不存在!', [{
+									text: '知道了'
+								}])
+							}
+						}).catch(err => {
+							alert(err)
+						})
+					})
+				}
 			}
 		}
 	}

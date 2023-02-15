@@ -1052,7 +1052,7 @@ export default [
 		component: () => import('@/pages/service_platform/notice/gongshigonggao')
 	},
 	//给盐城添加 企业资质备案 
-    {
+	{
 		path: '/qyzzba',
 		name: 'qyzzba',
 		component: () => import('@/pages/service_platform/notice/qyzzba')
@@ -1080,5 +1080,11 @@ export default [
 		path: '/fund_flow_directory',
 		name: 'fund_flow_directory',
 		component: () => import('@/pages/fund_flow_directory/index')
+	},
+	//20230214   北海户批量变更注销
+	{
+		path: '/list_h_beihai',
+		name: 'list_h_beihai',
+		component: () => import('@/pages/list/list_h_beihai')
 	},
 ]

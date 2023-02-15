@@ -668,6 +668,60 @@
 										</v-col>
 						
 									</template>
+									<template v-if="versionType.indexOf('北海')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												auto-grow 
+												label="查封来文字号" 
+												v-model="ql.jyywzmzshm" 
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												:today="false"
+												auto-grow 
+												date 
+												label="限制起始日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qlqsrq"
+												:max="ql.qljsrq"
+												:rules="canEdit(ql)?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												:today="false"
+												auto-grow 
+												date 
+												label="限制终止日期" 
+												placeholder="请选择日期" 
+												v-model="ql.qljsrq" 
+												:min="ql.qlqsrq"
+												:rules="(canEdit(ql))?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-date 
+												:disabled="!canEdit(ql)&&+ql.sfyx!=1"
+												:required="canEdit(ql)"
+												:today="false"
+												auto-grow 
+												date 
+												label="发文日期" 
+												placeholder="请选择日期" 
+												v-model="data.hd.xzxjfwrq" 
+												:min="ql.qlqsrq"
+												:rules="(canEdit(ql))?formRules.NOEmpty:[]"
+											></bit-date>
+										</v-col>
+									</template>
 									<template v-else>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date 

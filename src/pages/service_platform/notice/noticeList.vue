@@ -2,7 +2,7 @@
   <v-container fluid style="padding:0">
     <header class="head">
       <div class="head-box">
-        <img :src="data.logo" />
+        <img :src="data.logo"  v-if="data.logo"  />
         <div class="title-box">
           <p class="title-en">SERVICE PLATFORM</p>
           <p class="title-cn">{{data.title? data.title:city+'不动产公共服务平台'}}</p>
@@ -56,7 +56,7 @@
   </v-container>
 </template>
 <script>
-import { BaoJi, Currency, Beihai } from '../common.js'
+import { BaoJi, Currency, Beihai, Yanan, YanCheng } from '../common.js'
 export default {
   name: "Editor",
   data() {
@@ -68,7 +68,7 @@ export default {
       listData: [],
       headers: [
         {
-          text: "公示公告", align: 'left', value: "ycsjmc"
+          text: "信息公示", align: 'left', value: "ycsjmc"
         },
         {
           text: "公布时间", align: 'right', value: "cjsj"
@@ -85,6 +85,10 @@ export default {
       this.data = BaoJi
     } else if (this.city.indexOf('北海') != -1) {
       this.data = Beihai
+    } else if (this.city.indexOf('延安') != -1) {
+      this.data = Yanan
+    } else if (this.city.indexOf('盐城') != -1) {
+      this.data = YanCheng
     } else {
       this.data = Currency
     }
