@@ -401,9 +401,12 @@ export default {
     }
   },
   async created() {
-    if(window.cordova&&ua.indexOf('hanweb')==-1){
-      // 保证安卓第一次进入状态栏能覆盖webview
-      document.addEventListener("deviceready", this.onDeviceReady, false)
+    if(window.cordova){
+      let ua = navigator.userAgent
+      if(ua.indexOf('hanweb')==-1){
+        // 保证安卓第一次进入状态栏能覆盖webview
+        document.addEventListener("deviceready", this.onDeviceReady, false)
+      }
     }
   },
   watch: {
@@ -436,13 +439,17 @@ export default {
       } else {
         this.isShowSuxiaodeng = false
       }
-      if(window.cordova&&ua.indexOf('hanweb')==-1){
-        // cordova插件会定义一个StatusBar对象，当它只能在deviceready后才能使用
-        if (window.cordova.platformId == 'android') { // 安卓需要特殊处理，参见 cordova 官方文档
-          console.log('123-android')
-          StatusBar.overlaysWebView(true)
+      if(window.cordova){
+        let ua = navigator.userAgent
+        //苏服办也存在Cordova
+        if(ua.indexOf('hanweb')==-1){
+          // cordova插件会定义一个StatusBar对象，当它只能在deviceready后才能使用
+          if (/(Android)/i.test(navigator.userAgent)) { // 安卓需要特殊处理，参见 cordova 官方文档
+            console.log('123-android')
+            StatusBar.overlaysWebView(true)
+          }
+          document.addEventListener("deviceready", this.onDeviceReady, false)
         }
-        document.addEventListener("deviceready", this.onDeviceReady, false)
       }
     },
     searchCityText: function () {
