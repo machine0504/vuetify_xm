@@ -401,7 +401,10 @@ export default {
     }
   },
   async created() {
-    // await this.load();
+    if(window.cordova&&ua.indexOf('hanweb')==-1){
+      // 保证安卓第一次进入状态栏能覆盖webview
+      document.addEventListener("deviceready", this.onDeviceReady, false)
+    }
   },
   watch: {
     dqCity(nval) {
@@ -432,6 +435,14 @@ export default {
         this.isShowSuxiaodeng = true
       } else {
         this.isShowSuxiaodeng = false
+      }
+      if(window.cordova&&ua.indexOf('hanweb')==-1){
+        // cordova插件会定义一个StatusBar对象，当它只能在deviceready后才能使用
+        if (window.cordova.platformId == 'android') { // 安卓需要特殊处理，参见 cordova 官方文档
+          console.log('123-android')
+          StatusBar.overlaysWebView(true)
+        }
+        document.addEventListener("deviceready", this.onDeviceReady, false)
       }
     },
     searchCityText: function () {
@@ -476,6 +487,12 @@ export default {
     }
   },
   methods: {
+    //侦听设备路由变化
+    onDeviceReady () {
+        // 根据路由动态改变状态栏样式
+        // 我给状态栏字体色为白色的路由都设置了一个路由元meta,属性statusBgc为1
+        this.$route.meta.statusBgc ? StatusBar.styleLightContent() : StatusBar.styleDefault()
+    },
     selectInput(){
       this.$refs.inputSelect.click()
     },
