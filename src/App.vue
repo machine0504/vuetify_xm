@@ -401,13 +401,13 @@ export default {
     }
   },
   async created() {
-    if(window.cordova){
-      let ua = navigator.userAgent
-      if(ua.indexOf('hanweb')==-1){
-        // 保证安卓第一次进入状态栏能覆盖webview
-        document.addEventListener("deviceready", this.onDeviceReady, false)
-      }
-    }
+    // if(window.cordova){
+    //   let ua = navigator.userAgent
+    //   if(ua.indexOf('hanweb')==-1){
+    //     // 保证安卓第一次进入状态栏能覆盖webview
+    //     document.addEventListener("deviceready", this.onDeviceReady, false)
+    //   }
+    // }
   },
   watch: {
     dqCity(nval) {
@@ -439,18 +439,18 @@ export default {
       } else {
         this.isShowSuxiaodeng = false
       }
-      if(window.cordova){
-        let ua = navigator.userAgent
-        //苏服办也存在Cordova
-        if(ua.indexOf('hanweb')==-1){
-          // cordova插件会定义一个StatusBar对象，当它只能在deviceready后才能使用
-          if (/(Android)/i.test(navigator.userAgent)) { // 安卓需要特殊处理，参见 cordova 官方文档
-            console.log('123-android')
-            StatusBar.overlaysWebView(true)
-          }
-          document.addEventListener("deviceready", this.onDeviceReady, false)
-        }
-      }
+      // if(window.cordova){
+      //   let ua = navigator.userAgent
+      //   //苏服办也存在Cordova
+      //   if(ua.indexOf('hanweb')==-1){
+      //     // cordova插件会定义一个StatusBar对象，当它只能在deviceready后才能使用
+      //     if (/(Android)/i.test(navigator.userAgent)) { // 安卓需要特殊处理，参见 cordova 官方文档
+      //       console.log('123-android')
+      //       StatusBar.overlaysWebView(true)
+      //     }
+      //     document.addEventListener("deviceready", this.onDeviceReady, false)
+      //   }
+      // }
     },
     searchCityText: function () {
       if (this.searchCityText == '' || this.searchCityText == undefined) {
@@ -495,11 +495,11 @@ export default {
   },
   methods: {
     //侦听设备路由变化
-    onDeviceReady () {
-        // 根据路由动态改变状态栏样式
-        // 我给状态栏字体色为白色的路由都设置了一个路由元meta,属性statusBgc为1
-        this.$route.meta.statusBgc ? StatusBar.styleLightContent() : StatusBar.styleDefault()
-    },
+    // onDeviceReady () {
+    //     // 根据路由动态改变状态栏样式
+    //     // 我给状态栏字体色为白色的路由都设置了一个路由元meta,属性statusBgc为1
+    //     this.$route.meta.statusBgc ? StatusBar.styleLightContent() : StatusBar.styleDefault()
+    // },
     selectInput(){
       this.$refs.inputSelect.click()
     },

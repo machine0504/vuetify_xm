@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
-		<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,viewport-fit=cover">
+		<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
 		<meta name="renderer" content="webkit">
 		<meta name="force-rendering" content="webkit">
 		<!-- <meta http-equiv="Content-Security-Policy" content="default-src *;script-src *;style-src *;img-src *;media-src *;font-src *;object-src *;child-src *;frame-ancestors *;connect-src *;worker-src *;manifest-src *;unsafe-eval *;"/>  -->
@@ -206,12 +206,12 @@
 			body::-webkit-scrollbar {
 				display:none
 			}
-			body{
-				padding-top: constant(safe-area-inset-top) !important;/*兼容 ios<11.2*/
-				padding-top: env(safe-area-inset-top) !important;/*兼容ISO>=11.2*/
-				padding-bottom: constant(safe-area-inset-bottom) !important;/*兼容 ios<11.2*/
-				padding-bottom: env(safe-area-inset-bottom) !important;/*兼容ISO>=11.2*/
-			}
+			/* body{
+				padding-top: constant(safe-area-inset-top) !important;
+				padding-top: env(safe-area-inset-top) !important;
+				padding-bottom: constant(safe-area-inset-bottom) !important;
+				padding-bottom: env(safe-area-inset-bottom) !important;
+			} */
 		</style>
 	</head>
 	<body style="width: 100%;overflow-x: hidden;">
