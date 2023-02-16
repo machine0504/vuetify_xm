@@ -1,6 +1,6 @@
 <template>
 	<v-row class="pa-0 ma-0">
-		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-show="!isChongQing">
+		<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-show="isgoShow">
 			<bit-select
 				noDefault
 				label="省"
@@ -32,6 +32,7 @@ export default {
 		return {
 			formRules,
 			show: false,
+			isgoShow:true,
 			provinceData: JSON.parse(this.$bit.storage.getItem('allXZQH')),
 			amapLocation: this.$bit.storage.getItem('amapLocation'),
 			cityData: [],
@@ -39,7 +40,8 @@ export default {
 			sheng: '',
 			shi: '',
 			qx: '',
-			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1
+			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+			isBeihai: window.baseConfig.versionType.indexOf('北海') != -1
 		};
 	},
 	props: {
@@ -78,6 +80,9 @@ export default {
 		}
 	},
 	created() {
+		if(this.isChongQing || this.isBeihai){
+			this.isgoShow = false
+		}
 		if (this.isChongQing) {
 			this.sheng = '500000';
 			this.shi = '500000';
