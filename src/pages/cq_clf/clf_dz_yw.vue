@@ -18,7 +18,7 @@
         <div ref='scroll'  class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
             <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
                 <v-card-text class="py-0">
-                    <v-row  >
+                    <v-row  v-if="zt==0">
                         <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="监管主账户" v-model="item.xdzh" disabled></bit-input>
 						</v-col>
@@ -38,9 +38,39 @@
 							<bit-input auto-grow label="到账时间" v-model="item.jyfqsj" disabled></bit-input>
 						</v-col>
                     </v-row>
+                    <v-row  v-if="zt==1||zt==2">
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+                        <v-col v-if='zt==1' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="合同编号" v-model="item.glywbh" disabled></bit-input>
+						</v-col>
+                        <v-col v-if='zt==1' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="监管银行" v-model="item.jgyhqc" disabled></bit-input>
+						</v-col>
+                         <v-col v-if='zt==1' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="监管金额" v-model="item.jgzjzje" disabled></bit-input>
+						</v-col>
+                         <v-col v-if='zt==1' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="入金金额" v-model="item.zzhye" disabled></bit-input>
+						</v-col>
+
+                        <v-col v-if='zt==1||zt==2' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+                         <v-col v-if='zt==2' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="退款金额" v-model="item.tkje" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
+						</v-col>
+                    </v-row>
                        
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
+                    <v-btn @click='xiangqing(item)' v-if='zt==1||zt==2'  style='margin-top:10px;margin-left:10px;'  color="primary" >详情</v-btn>
+                    <v-btn v-if="zt==1"   style='margin-top:10px;'   @click="liushui(item)"    color="primary" >银行流水</v-btn>
+                    <v-btn v-if="grInfo.dwinfo.dwlb=='有房家庭'&&zt==1"  style='margin-top:10px'  @click='jiesuanshenqing(item)' :disabled="item.hdmc!='签字完成'"  color="primary" >我要结算</v-btn>
                     <v-btn  v-if="zt==0&&grInfo.dwinfo.dwlb=='有房家庭'" @click="applydz(item)" :disabled="item.hdmc=='申请'"  color="primary" >调账</v-btn>
 				</v-card-actions>
             </v-card>
@@ -59,15 +89,77 @@
                 <v-icon>mdi-cash-multiple</v-icon>
             </v-btn>
 		</v-bottom-navigation>
+
+
+
+        <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+            <v-card>
+            <v-card-title></v-card-title>
+            <v-card-text style="padding: 0 10px;">
+                <div v-for="(ls,index) in jyzjls" :key="index" style="background-color: #e5f3fe !important;color: #2196f3 !important;font-size: 16px;padding: 10px;margin-bottom: 16px;border-radius: 4px;">
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易金额：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jyje}}元</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易时间：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jysj}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易类型：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.jylx}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">银行流水号：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.yhlsh}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">实际交易金额：</v-col>
+                    <v-col cols="7" class="text-right">{{ls.sjjyje}}</v-col>
+                </v-row>
+                </div>
+            </v-card-text>
+            <v-divider></v-divider>
+            <v-card-actions style="display: flex;justify-content: center;">
+                <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+            </v-card-actions>
+            </v-card>
+        </v-dialog>
+
+        <v-dialog v-model="jiesuan" max-width="99%">
+			<v-card v-if="jiesuan">
+				<v-card-title class="headline">
+					权证号校验
+				</v-card-title>
+				<v-card-text >
+					<div>
+                       <qzhSearch ref='qzhSearch' :showNew='false'  @qzhSearchClicj='searchClick' :date="'2022'" :showbtn='false'  :anniu="'发起结算'"  ></qzhSearch>
+                    </div>
+				</v-card-text>
+				<v-card-actions>
+					<!-- v-if="ywxh!=21418&&ywxh!=80039" -->
+					<v-spacer></v-spacer>
+					<v-btn  class='huituianniu'  color="#f54743" rounded
+					@click="jiesuan=false;qzh=''">
+						取消
+					</v-btn>
+                    <v-btn  class='tijiaoanniu'  color="#f54743" rounded
+					@click="jiesuanclick">
+						确定
+					</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
 	</div>
 </template>
 
 <script>
-
+     import qzhSearch from '@/components/qzhSearch/qzhSearch'
+     import {http_no_response} from '@/common/http'
 	export default {
         name:'clf_dz_yw',
 		components: {
-		    
+		    qzhSearch
 		},
 		data(){
             return {
@@ -81,6 +173,13 @@
             listLoad:false,
             grFlag:'0',
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+            jyzjls:[],
+            lsShow:false,
+
+            jiaoyaoywbh:'',
+            jiesuan:false,
+            qzh:'',
+            isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             }
 		},
 		async created() {
@@ -102,15 +201,25 @@
                     this.pageinfo = {currPageNo : 1,pageSize : 20,}
                     this.wtlistinfo()
                 }else{
-                    this.pageinfo = {pageNum:0,size:20}
+                    this.pageInfo={
+                        currPageNo : 1,
+                        pageSize : 20,
+                    }
                     this.listInfo()
                 }
             },
             listInfo(){
-                this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo,tzFlag:'1',grFlag:this.grFlag}).then(res=>{
-                    this.listData = res
-                    this.$loading.hide()
-                })
+                if(this.zt==1){
+                    this.$http.post('/bms/search/pageQueryCQzjjgList',{... this.pageInfo,query:this.query}).then(res=>{
+                        this.listData = res.rows
+                        this.$loading.hide()
+                    })
+                }else if(this.zt==2){
+                    this.$http.post('/bms/search/pageQueryCQzjjgTKList',{... this.pageInfo,query:this.query}).then(res=>{
+                        this.listData = res.rows
+                        this.$loading.hide()
+                    })
+                }
             },
             wtlistinfo(){
                 this.$http.post('/clfzjjg/queryDtzList',{...this.pageinfo,tzFlag:'0',grFlag:this.grFlag}).then(res=>{
@@ -124,6 +233,103 @@
       
             //滚动时列表查询
             pullLoadingFn(){
+                if(this.zt==0){
+                    return false
+                }
+                if(this.showLIstMore){
+                    this.$message.error('已无更多数据')
+					return false
+				}
+               
+                this.$loading.show()
+                if(!this.listLoad){
+                    this.listLoad= true
+                    this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
+					let url = ''
+                    if(this.zt==1){
+                        url='/bms/search/pageQueryCQzjjgList'
+                    }else{
+                        url='/bms/search/pageQueryCQzjjgTKList'
+                    }
+					this.$http.post(url,{...this.pageInfo}).then(res=>{
+						this.$loading.hide()
+						this.listLoad= false
+						if(res.rows.length<20){
+							this.$message.error('已无更多数据')
+							this.listData = [...this.listData,...res.rows]
+							this.showLIstMore = true
+						}
+						if(this.pageInfo.currPageNo==1){
+							this.listData = res.rows
+						}else{
+							this.listData = [...this.listData,...res.rows]
+						}
+					})
+                }
+            },
+            //查看详情
+            xiangqing(item){
+                this.$router.push({path:'detail_clf_zijin',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
+            },
+            //查看流水
+            async liushui(item){
+                this.$loading.show();
+                this.$http.post('/clfzjjg/queryZjjyJymx', { ywbh:item.ywbh}).then(async res => {
+                    if (res && res.jymx && res.jymx.length > 0) {
+                        this.jyzjls = res.jymx;
+                        this.$loading.hide();
+                        this.lsShow = true;
+                    } else {
+                            this.$loading.hide();
+                            this.$message.warning('未查到进出账流水信息!')
+                    }
+                })
+            },
+
+            //发起结算
+            async jiesuanshenqing(item){
+                if(item.jgzjzje != item.zzhye){
+                    this.$message.error('入账金额需等于监管金额')
+                    return false
+                }
+                this.jiaoyaoywbh = {}
+                if(this.isChongQing){
+                    this.jiesuan = true
+                    this.jiaoyaoywbh = item
+                }else{
+                    this.$api.submitData({ hdxh: item.hddyxh, ywbh: item.ywbh, yijian: "同意" }).then(rest=>{
+                        this.$loading.hide()
+                        this.$message.success("发起结算成功!");
+                        this.$bit.router.replace("/index");
+                    })
+                }
+            },
+            jiesuanclick(){
+                this.$refs.qzhSearch.serach()
+            },
+            searchClick(string){
+                this.qzh = string
+                this.jiesuanpost()
+            },
+             //确认结算
+             jiesuanpost(){
+                this.$loading.show()
+                //校验是否完成过户
+                http_no_response.get(`/validate/${this.jiaoyaoywbh.ywbh}/${this.qzh}`).then(res=>{
+                    if(res.data.data){
+                        this.$api.submitData({ hdxh: this.jiaoyaoywbh.hddyxh, ywbh: this.jiaoyaoywbh.ywbh, yijian: "同意" }).then(rest=>{
+                            this.$loading.hide()
+                            this.$message.success("发起结算成功!");
+                            this.$bit.router.replace("/index");
+                        })
+                    }else{  
+                        this.$loading.hide()
+                        this.jiesuan = false
+                        this.$confirm(res.data.msg,[{text:'确定',onPress:()=>{}}])
+                        this.qzh = ''
+                        
+                    }
+                })
             },
         }
 }
