@@ -155,7 +155,7 @@ export default {
                 return false
             }
             if((this.search.zhmc==''||this.search.zhmc==undefined)&&(this.search.fhmc==''||this.search.fhmc==undefined)){
-                this.$message.error('请您输入支行名称或总行名称至少一个不能为空!')
+                this.$message.error('支行名称或总行名称至少一个不能为空!')
                 return false
             }
             try{
@@ -208,6 +208,9 @@ export default {
         },
         init(){
             this.search = {}
+            if(this.versionType.indexOf('重庆')>=0){
+                    this.search.csmc = '重庆市'
+                }
             this.zt =0
         },
     },
