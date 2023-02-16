@@ -7,7 +7,10 @@
         </div>
         <v-card-text class="pb-0">
             <v-row>
-                <v-col cols="12" sm="6" class="py-0">
+                <v-col v-if="zt==0" cols="12" sm="6" class="py-0">
+                    <bit-input label="分行名称" auto-grow  v-model='search.fhmc' ></bit-input>
+                </v-col>
+                <v-col v-if="zt==0" cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
                         label='总行名称'
@@ -16,13 +19,12 @@
                         dense
                         chips
                         :value ='zhmctext'
-                        @change="searchFn"
                         :readonly="search.zhmc!=''&&search.zhmc!=null&&search.zhmc!=undefined"
                         clearable
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="6" class="py-0">
+                <v-col v-if="zt==0"  cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
                         label='开户行所在地:'
@@ -31,12 +33,11 @@
                         dense
                         chips
                         :readonly="search.csmc!=''&&search.csmc!=null&&search.csmc!=undefined"
-                        @change="searchFn"
                         clearable
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="6" class="py-0">
+                <v-col v-if="zt==1" cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
                         label='开户行网点:'
@@ -53,8 +54,10 @@
         </v-card-text>
         <v-card-actions>
             <v-col class="pt-0 d-flex justify-space-around" cols="12">
-                <v-btn x-large color="primary" @click="cancel">关闭</v-btn>
-                <v-btn x-large color="primary" @click="SearchEmit">确认</v-btn>
+                <v-btn v-if="zt==0"  x-large color="primary" @click="cancel">关闭</v-btn>
+                <v-btn v-if="zt==0" x-large color="primary" @click="searchFn">搜索</v-btn>
+                <v-btn v-if="zt==1"  x-large color="primary" @click="init">重新搜索</v-btn>
+                <v-btn v-if="zt==1"  x-large color="primary" @click="SearchEmit">确认</v-btn>
             </v-col>
         </v-card-actions>
         </v-card>
@@ -81,6 +84,7 @@ export default {
             isshow:false,
             zhmctext:'',
             versionType: window.baseConfig.versionType,
+            zt:0,
         }
     },
     props:{
@@ -147,7 +151,11 @@ export default {
         },
         searchFn(){
             this.bankArr = []
-            if(this.search.csmc==''||this.search.csmc==undefined||this.search.zhmc==''||this.search.zhmc==undefined){
+            if(this.search.csmc==''||this.search.csmc==undefined){
+                return false
+            }
+            if((this.search.zhmc==''||this.search.zhmc==undefined)&&(this.search.fhmc==''||this.search.fhmc==undefined)){
+                this.$message.error('请您输入支行名称或总行名称至少一个不能为空!')
                 return false
             }
             try{
@@ -156,15 +164,19 @@ export default {
                         this.search.hbdm = item.dicvalue
                     }
                 })
-                this.search.zhmc
                 this.$loading.show()
                 //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
                 this.$http.post('/pay/getLhhInfo',{...this.search}).then(res=>{
+                    if(res.length<1){
+                        this.$message.error('未搜索到支行数据!')
+                        return false 
+                    }
                     this.bankArrObj = res
                     res.forEach(item=>{
                         this.bankArr.push(item.yhmc)
                     })
                     this.bankArr.push('必特思维银行')
+                    this.zt=1
                     
                 })
             }catch(e){
@@ -175,7 +187,7 @@ export default {
         },
         SearchEmit(){
             if(this.bankId==''||this.bankId==null||this.bankId==undefined){
-                this.$message.error('')
+                this.$message.error('请先选择开户行网点')
                 return false
             }else{
                 if(this.bankId=='必特思维银行'){
@@ -193,6 +205,10 @@ export default {
                 
                 
             }
+        },
+        init(){
+            this.search = {}
+            this.zt =0
         },
     },
 }

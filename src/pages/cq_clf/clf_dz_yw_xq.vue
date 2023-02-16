@@ -64,7 +64,8 @@
 	        resultRefH:0,
 			headers:[
                 { text: '业务编号 ', align: 'center', value: 'ywbh' },
-                { text: '记账号', align: 'center', value: 'xnzzh' },
+                { text: '监管银行', align: 'center', value: 'jgyh' },
+                { text: '到账金额', align: 'center', value: 'dzje' },
                 { text: '房屋坐落', align: 'center', value: 'zl' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
