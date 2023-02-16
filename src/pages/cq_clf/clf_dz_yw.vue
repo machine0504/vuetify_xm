@@ -51,8 +51,12 @@
                 <v-icon>mdi-clipboard-arrow-right</v-icon>
             </v-btn>
             <v-btn>
-                <span>已调账</span>
-                <v-icon>mdi-clipboard-check</v-icon>
+                <span>资金监管</span>
+                <v-icon>mdi-home-lock</v-icon>
+            </v-btn>
+            <v-btn >
+                <span>退款业务</span>
+                <v-icon>mdi-cash-multiple</v-icon>
             </v-btn>
 		</v-bottom-navigation>
 	</div>

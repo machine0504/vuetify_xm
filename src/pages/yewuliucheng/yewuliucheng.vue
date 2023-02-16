@@ -665,7 +665,7 @@ export default {
         this.headers = [
           { text: '业务名称 ', align: 'center', value: 'sjywmc' },
           { text: '业务编号', align: 'center', value: 'ywbh' },
-          { text: '建筑物状态', align: 'center', value: 'jzwzt' },
+          { text: '建筑物状态', align: 'center', value: 'jzhwzht' },
           { text: '房屋坐落', align: 'center', value: 'zl' },
           { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
         ]
