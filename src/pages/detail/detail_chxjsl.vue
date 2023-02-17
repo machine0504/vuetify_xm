@@ -222,9 +222,6 @@
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-date label="使用权终止日期" disabled v-model='saveInfo.jd_f.qsrq' :today="false"></bit-date>
               </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="容积率" auto-grow disabled v-model='saveInfo.jd_f.rjl' ></bit-input>
-              </v-col>
             </v-row>
             <div  v-if="isBeiHai" class="bit-title">
               <bit-title title="建设用地规划许可证"></bit-title>
@@ -250,9 +247,12 @@
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input label="规划编号"  auto-grow disabled  ></bit-input>
               </v-col>
+              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input label="容积率" auto-grow disabled v-model='saveInfo.jd_f.rjl' suffix="%" ></bit-input>
+              </v-col>
             </v-row>
             <div  v-if="isBeiHai" class="bit-title">
-              <bit-title title="建设工程施工许可证"></bit-title>
+              <bit-title title="建筑工程施工许可证"></bit-title>
             </div>
             <v-row  v-if="isBeiHai" class="pa-0 ma-0">
               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
