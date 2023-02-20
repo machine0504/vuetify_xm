@@ -541,6 +541,13 @@ export default {
 			handler(nVal, oVal){
 				this.jdDataFn()
 			}
+		},
+		'data.zjr':{
+			deep: true,
+			handler(nVal, oVal){
+				this.jdDataFn()
+				this.ydDataFn()
+			}
 		}
 	},
 	mounted() {},
@@ -995,19 +1002,30 @@ export default {
 			}
 		},
 		async ydDataFn(){
+			this.yd_gr_data = []
 			this.yd_gr_data =  this.data.yd_gr.filter(val=>{
 				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='出让方')||(val.qllb=='抵押权'&&val.grlb=='抵押人'))){
 					return val;
 				}
 			})
+			this.data.zjr.forEach(item=>{
+				if(item.grlb=='出让方法定代理'){
+                    this.yd_gr_data.push(item)
+				}
+			})
 		},
 		async jdDataFn(){
+			this.jd_gr_data = []
 			this.jd_gr_data =  this.data.jd_gr.filter(val=>{
 				if(val.qllb==this.ywdy.hddy.hdczqllb&&((val.qllb=='所有权'&&val.grlb=='受让方')||(val.qllb=='抵押权'&&val.grlb=='抵押权人'))){
 					return val;
 				}
 			})
-			console.log(this.jd_gr_data)
+			this.data.zjr.forEach(item=>{
+				if(item.grlb=='受让方法定代理'){
+                    this.jd_gr_data.push(item)
+				}
+			})
 		},
 		yhChange(e){
 			console.log(e)

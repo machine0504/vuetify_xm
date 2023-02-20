@@ -116,6 +116,13 @@
             <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="发证日期" v-model="item.qlqsrq2" disabled></bit-input>
             </v-col>
+
+            <v-col v-if="(item.sjywmc=='期房按揭')&&versionType.indexOf('邢台')>=0" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="抵押人" v-model="item.dyr" disabled></bit-input>
+            </v-col>
+            <v-col v-if="(item.sjywmc=='期房按揭')&&versionType.indexOf('邢台')>=0" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="抵押权人" v-model="item.dyqr" disabled></bit-input>
+            </v-col>
           </v-row>
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
@@ -609,7 +616,11 @@ export default {
 
       }
       this.$setSearch('yewuliucheng', this.searchData)
-      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
+      let search = {...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易",}
+      if(this.versionType.indexOf('邢台')){
+        search.dyqr = true
+      }
+      this.$http.post('/bms/search/pageSearch', { ... search}).then(res => {
         this.$loading.hide()
         this.yewuItems = []
         this.selected = []
@@ -632,7 +643,11 @@ export default {
       if (!this.listLoad) {
         this.listLoad = true
         this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1
-        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
+        let search = {...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易",}
+        if(this.versionType.indexOf('邢台')){
+          search.dyqr = true
+        }
+        this.$http.post('/bms/search/pageSearch', {  ...search}).then(res => {
           this.$loading.hide()
           this.listLoad = false
           this.pagetotel = res.total
@@ -684,6 +699,9 @@ export default {
         zt: this.zt,
         xtmc: "交易",
         query: ''
+      }
+      if(this.versionType.indexOf('邢台')>=0){
+        esobj.dyqr = true
       }
       this.$http.post('/bms/search/pageSearch', esobj).then(res => {
         this.$loading.hide()
