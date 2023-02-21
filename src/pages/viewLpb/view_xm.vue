@@ -501,8 +501,14 @@ export default {
           this.searchData.grqch = this.grInfo.grqch;
           this.searchData.zjhm = this.grInfo.zjhm;
           this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-        } else {
+        } else if(this.grInfo.dwinfo.dwlb.indexOf('住建') != -1||this.grInfo.dwinfo.dwlb.indexOf('资规') != -1){
+					this.searchData.grqch = '';
+					this.searchData.dwqch ='';
+					this.searchData.zjhm = '';
+					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+				} else {
           this.searchData.grqch = this.grInfo.dwinfo.dwqch;
+          this.searchData.dwqch = this.grInfo.dwinfo.dwqch;
           this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
           this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
         }
@@ -637,7 +643,7 @@ export default {
       let url = '';
       let getListData = {};
       url = '/businesslpb/getXmlbFromAdi';
-      getListData = { ...this.tablePageData, ...this.urlObj, ...this.searchData, ...{ dwqch: '', zjhm: '' } }
+      getListData = { ...this.tablePageData, ...this.urlObj, ...this.searchData}
       await this.$http.post(url, getListData, { bitload: false }).then(async res => {
         if (this.tablePageData.currPageNo == 1) {
           this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });

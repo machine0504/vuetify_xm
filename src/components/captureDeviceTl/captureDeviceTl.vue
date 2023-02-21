@@ -169,6 +169,7 @@ export default {
 				+this.index--;
 				this.indexData.wjmc = this.data[this.index].wjmc;
 				this.indexData.wjxh = this.data[this.index].wjxh;
+				this.$forceUpdate();
 				console.log('当前附件:',JSON.stringify(this.indexData))
 			}
 		},
@@ -178,6 +179,7 @@ export default {
 				+this.index++;
 				this.indexData.wjmc = this.data[this.index].wjmc;
 				this.indexData.wjxh = this.data[this.index].wjxh;
+				this.$forceUpdate();
 				console.log('当前附件:',JSON.stringify(this.indexData))
 			}
 		},

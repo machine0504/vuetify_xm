@@ -324,15 +324,15 @@ export default {
           return false
         }
       }
-      await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
+      this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
         { text: '暂不取消' },
         {
           text: '确认取消',
           onPress: async () => {
-            await this.$loading.show();
-            await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
-             
-            
+            this.$loading.show();
+            this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+              this.$loading.hide()
+              this.init()
             });
           }
         }

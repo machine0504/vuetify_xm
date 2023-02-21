@@ -189,6 +189,7 @@ import upLoad from '@/components/uploads/zjdata';
 import gh2 from '@/components/modules/gh2.vue';
 import cq_qianzimixin from './cq_qianzimixin.js'
 import { analyzeIDCard } from './commonFn.js';
+import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
     name:'fwmm_xq',
     components:{
@@ -339,7 +340,7 @@ export default {
             ywdy:{},
             btnType:{},
             isLoad:true,
-           
+            updateWdTb,
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             status:1,
             infoCanEdit:false,
@@ -902,6 +903,10 @@ export default {
                                 this.btnType.btns.push({str: infoStr,color: '#1976d2',
                                     fn:async ()=>{
                                         this.$loading.show()
+										//更新輸出
+										if (this.versionType.indexOf('延安') >=0 || this.versionType.indexOf('连云港') >=0) {
+											await updateWdTb(this.ywbh); 
+										}
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             await this.$loading.hide();
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
@@ -1001,6 +1006,10 @@ export default {
                                 this.$loading.show()
                                 await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
                                 this.$loading.show()
+								//更新輸出
+								if (this.versionType.indexOf('延安') >=0 || this.versionType.indexOf('连云港') >=0) {
+									await updateWdTb(this.ywbh); 
+								}
                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                     await this.$loading.hide();
                                     await this.$message.success("提交成功!");

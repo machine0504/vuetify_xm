@@ -117,8 +117,9 @@
                         <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                       </v-col>
                     </template>
-                    <template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
-											<template v-if="versionType.indexOf('北海')!=-1">
+										
+                    <template v-if="data.yd_ql.syq[0].fkfs&&(data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1||(versionType.indexOf('北海')!=-1&&data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1))">
+											<template v-if="versionType.indexOf('北海')!=-1&&data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')==-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												  <bit-select :required="canEdit()" label="贷款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].dklb" :items="dklbData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
 												</v-col>
@@ -288,6 +289,9 @@ export default {
 			}
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
+			if(this.versionType.indexOf('北海')!=-1){
+				this.data.yd_ql.syq[0].fkfs = '按揭贷款';
+			}
     }
 		this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
     if(this.versionType.indexOf('铜陵')>=0){

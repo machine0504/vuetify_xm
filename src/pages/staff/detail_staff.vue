@@ -566,7 +566,16 @@ export default {
       await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
         if (res.sort.length > 0) {
           this.pageConfig = res;
+          if(this.versionType.indexOf('北海')>=0){
+            this.pageConfig.sort.forEach(item=>{
+              if(item.showName=='被限制人'){ item.showName = '被执行人' }
+              if(item.showName=='限制人'){item.showName = '执行人'}
+              if(item.showName=='将登限制权'){item.showName = '执行内容'}
+            })
+          }
           this.configName = this.$bit.returnConfigNameFn(this.pageConfig, this.ywdy.hddy);
+          //添加北海展示修改
+          
           if (callback) {
             callback();
           }

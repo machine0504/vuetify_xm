@@ -29,7 +29,7 @@
       </template>
     </bit-title>
     <!-- 单选处理模式 -->
-    <div v-if="ywxh!=80050||zt==1" ref='scroll' id='scrollbox' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+    <div v-if="(ywxh!=80050&&ywxh!=15762&&ywxh!=15763&&ywxh!=15764)||zt==1" ref='scroll' id='scrollbox' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
       <v-card :class='{isactive:index+1==pageInfoIndex}' class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
         <v-card-text class="py-0">
           <v-row>
@@ -116,6 +116,13 @@
             <v-col v-if="(item.sjywmc=='预售许可新建')&&versionType.indexOf('北海')>=0&&ywxh!=15782" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="发证日期" v-model="item.qlqsrq2" disabled></bit-input>
             </v-col>
+
+            <v-col v-if="(item.sjywmc=='期房按揭')&&versionType.indexOf('邢台')>=0" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="抵押人" v-model="item.dyr" disabled></bit-input>
+            </v-col>
+            <v-col v-if="(item.sjywmc=='期房按揭')&&versionType.indexOf('邢台')>=0" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="抵押权人" v-model="item.dyqr" disabled></bit-input>
+            </v-col>
           </v-row>
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
@@ -136,7 +143,7 @@
       <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listcomputed" hide-default-footer fixed-header disable-pagination show-select item-key="ywbh" :height="resultRefH-1" v-tablePullLoading:[listLoad]="pullLoadingFn" disable-filtering disable-sort v-model="selected">
         <template v-slot:item.btns="{ item}">
           <v-btn v-if="selected.length<=1" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
-          <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)">批量划款</v-btn>
+          <v-btn v-if="selected.length>1&&ywbhlist.indexOf(item.ywbh)>=0" style='margin-left:5px;margin-top:5px' color="primary" @click.stop="shenpi(item)"><span v-if="ywxh==80050">批量划款</span><span v-else>批量{{item.hdmc}}</span></v-btn>
           <!-- 显示进出账流水 -->
           <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658)" style='margin-left:5px;margin-top:5px;' color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
           <v-btn color="primary" style='margin-left:5px;margin-top:5px' @click="goDetailFn(item)">详细</v-btn>
@@ -609,7 +616,11 @@ export default {
 
       }
       this.$setSearch('yewuliucheng', this.searchData)
-      this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
+      let search = {...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易",}
+      if(this.versionType.indexOf('邢台')){
+        search.dyqr = true
+      }
+      this.$http.post('/bms/search/pageSearch', { ... search}).then(res => {
         this.$loading.hide()
         this.yewuItems = []
         this.selected = []
@@ -632,7 +643,11 @@ export default {
       if (!this.listLoad) {
         this.listLoad = true
         this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1
-        this.$http.post('/bms/search/pageSearch', { ...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易", }).then(res => {
+        let search = {...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易",}
+        if(this.versionType.indexOf('邢台')){
+          search.dyqr = true
+        }
+        this.$http.post('/bms/search/pageSearch', {  ...search}).then(res => {
           this.$loading.hide()
           this.listLoad = false
           this.pagetotel = res.total
@@ -661,7 +676,14 @@ export default {
           { text: '房屋坐落', align: 'center', value: 'zl' },
           { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
         ]
-
+      }else{
+        this.headers = [
+          { text: '业务名称 ', align: 'center', value: 'sjywmc' },
+          { text: '业务编号', align: 'center', value: 'ywbh' },
+          { text: '建筑物状态', align: 'center', value: 'jzhwzht' },
+          { text: '房屋坐落', align: 'center', value: 'zl' },
+          { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
+        ]
       }
       this.$loading.show()
       this.showLIstMore = false
@@ -677,6 +699,9 @@ export default {
         zt: this.zt,
         xtmc: "交易",
         query: ''
+      }
+      if(this.versionType.indexOf('邢台')>=0){
+        esobj.dyqr = true
       }
       this.$http.post('/bms/search/pageSearch', esobj).then(res => {
         this.$loading.hide()
@@ -717,7 +742,7 @@ export default {
     //提交  
     async tijiao(item) {
       //添加特殊提交步骤
-      if (this.ywxh == '80050' && this.selected.length > 1) {
+      if ((this.ywxh == '80050'||this.ywxh == '15762'||this.ywxh == '15763'||this.ywxh == '15764') && this.selected.length > 1) {
         if (this.yjnr == '' || this.yjnr == null) {
           this.$message.error('意见内容不能为空')
           return false
