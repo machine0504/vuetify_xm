@@ -207,7 +207,7 @@ export default [{
     {
         path:'/third_page/bdckshcx',
         name:'bdckshcx',
-        component:()=>import('@/pages/thirdPage/bdckshcx')
+        component:()=>import('@/pages/thirdPage/tl/bdckshcx')
     },
     //新版办件查询
     {
