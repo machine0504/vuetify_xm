@@ -19,7 +19,7 @@
     <v-row v-if="!isXingtai">
       <v-col cols="12" sm="12" md="12" lg="12" style="position:relative">
         <div id="tsmjjjchart" class="mychart"></div>
-               <v-btn icon class="btn" v-if="isShowAllData" @click="dialog=true">
+        <v-btn icon class="btn" v-if="isShowAllData" @click="dialog=true">
           <v-icon>mdi-eye</v-icon>查看所有数据
         </v-btn>
       </v-col>
@@ -107,16 +107,10 @@
         <div id="spfwqthbchart" class="mychart"></div>
       </v-col>
     </v-row>
-      <v-dialog v-model="dialog" max-width="90%" min-height="65%">
+    <v-dialog v-model="dialog" max-width="90%" min-height="65%">
       <v-card>
         <v-container>
-                         <v-data-table
-                    :headers="headers"
-                    :items="allData"
-                 hide-default-footer 
-					fixed-header 
-					disable-pagination 
-                ></v-data-table>
+          <v-data-table :headers="headers" :items="allData" hide-default-footer fixed-header disable-pagination></v-data-table>
         </v-container>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -172,16 +166,16 @@ export default {
       yearArr: [],
       date: '',
       menu: false,
-           headers : [
-          { text: '日期', align: 'center', sortable: false, class: 'bit-table-header', value: 'wcsj' },
-          { text: '套数', align: 'center', sortable: false, class: 'bit-table-header', value: 'ts' },
-          { text: '面积', align: 'center', sortable: false, class: 'bit-table-header', value: 'zmj' },
-          { text: '均价', align: 'center', sortable: false, class: 'bit-table-header', value: 'pjdj' },
-        ],
-      isShowAllData:false,
-      allData:[],
-      dialog:false
-      
+      headers: [
+        { text: '日期', align: 'center', sortable: false, class: 'bit-table-header', value: 'wcsj' },
+        { text: '套数', align: 'center', sortable: false, class: 'bit-table-header', value: 'ts' },
+        { text: '面积', align: 'center', sortable: false, class: 'bit-table-header', value: 'zmj' },
+        { text: '均价', align: 'center', sortable: false, class: 'bit-table-header', value: 'pjdj' },
+      ],
+      isShowAllData: false,
+      allData: [],
+      dialog: false
+
     }
   },
   watch: {
@@ -394,7 +388,7 @@ export default {
             {
               name: '面积',
               type: 'bar',
-              barWidth:50,
+              barWidth: 50,
               data: res.map(item => item.zmj),
               yAxisIndex: 1,
               color: 'rgb(25,118,210)'
