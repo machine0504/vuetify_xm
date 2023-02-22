@@ -1,13 +1,16 @@
 <template>
   <v-container>
     <v-row>
-      <v-col cols="12" sm="12" md="6" lg="4" v-if="isXingtai">
+      <v-col cols="12" sm="12" md="6" lg="4">
         <bit-date label="开始时间" v-model="startTime" :today="false"></bit-date>
       </v-col>
-      <v-col cols="12" sm="12" md="6" lg="4" v-if="isXingtai">
+      <v-col cols="12" sm="12" md="6" lg="4" >
         <bit-date label="结束时间" v-model="endTime" :today="false"></bit-date>
       </v-col>
-      <v-col cols="12" sm="12" md="6" lg="4">
+      <v-col cols="12" sm="12" md="6" lg="4" v-if="!isXingtai">
+        <bit-select label="类别" v-model="classification" :items="classificationArr" item-text="name" item-value="value"></bit-select>
+      </v-col>
+      <v-col cols="12" sm="12" md="6" lg="4" v-if="isXingtai">
         <bit-select label="统计方式" v-model="type" :items="typeArr" item-text="name" item-value="value"></bit-select>
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="4">
@@ -51,6 +54,14 @@ export default {
       isXingtai: window.baseConfig.versionType.indexOf('邢台') != -1,
       startTime: '',
       endTime: '',
+          classification: '',
+      classificationArr: [{
+        name: '商品房',
+        value: '预售许可新建'
+      },{
+        name: '存量房',
+        value: ''
+      } ],
       charts: '',
       yearDate: '',
       monthDate: '',
@@ -182,14 +193,15 @@ export default {
       this.monthDate = month_time
     },
     drawChart() {
+      if(!this.classification){
+        return
+      }
       this.$loading.show()
       var chart = echarts.init(document.getElementById('chart'))
       this.$http.post('/bms/bigData/querySpfss', {
-        "fwType": '商品房',
-        "rqType": this.type,
-        "beginDateStr": this.type == 'month' ? this.monthDate : this.yearDate,
-        "endDateStr": this.currentDate,
-        "qxmc":"0"
+           "llywmc": this.classification,
+        "beginTime": this.startTime,
+        "endTime": this.endTime
       }).then(async res => {
         this.$loading.hide()
         chart.setOption({
@@ -210,7 +222,6 @@ export default {
               type: 'value',
               name: '套数',
               position: 'left',
-              offset: 80, // y轴位置的偏移量
             },
             {
               type: 'value',

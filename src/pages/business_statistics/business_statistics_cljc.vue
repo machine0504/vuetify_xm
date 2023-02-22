@@ -149,7 +149,6 @@ export default {
                 type: 'value',
                 name: '套数',
                 position: 'left',
-                offset: 80, // y轴位置的偏移量
               },
               {
                 type: 'value',
@@ -193,7 +192,6 @@ export default {
                 type: 'value',
                 name: '套数',
                 position: 'left',
-                offset: 80, // y轴位置的偏移量
               },
               {
                 type: 'value',

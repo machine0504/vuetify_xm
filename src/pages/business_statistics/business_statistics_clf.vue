@@ -17,13 +17,16 @@
       </v-col>
     </v-row>
     <v-row v-if="!isXingtai">
-      <v-col cols="12" sm="12" md="12" lg="12">
+      <v-col cols="12" sm="12" md="12" lg="12" style="position:relative">
         <div id="tsmjjjchart" class="mychart"></div>
+               <v-btn icon class="btn" v-if="isShowAllData" @click="dialog=true">
+          <v-icon>mdi-eye</v-icon>查看所有数据
+        </v-btn>
       </v-col>
-      <v-col cols="12" sm="12" md="6" lg="6">
+      <v-col cols="12" sm="12" md="12" lg="12">
         <div id="zongjiachart" class="mychart"></div>
       </v-col>
-      <v-col cols="12" sm="12" md="6" lg="6">
+      <v-col cols="12" sm="12" md="12" lg="12">
         <div id="mianjijunjiachart" class="mychart"></div>
       </v-col>
     </v-row>
@@ -104,6 +107,25 @@
         <div id="spfwqthbchart" class="mychart"></div>
       </v-col>
     </v-row>
+      <v-dialog v-model="dialog" max-width="90%" min-height="65%">
+      <v-card>
+        <v-container>
+                         <v-data-table
+                    :headers="headers"
+                    :items="allData"
+                 hide-default-footer 
+					fixed-header 
+					disable-pagination 
+                ></v-data-table>
+        </v-container>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red darken-1" text @click="()=>{dialog = false}" style="font-size: 20px">
+            关闭
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 
 </template>
@@ -150,6 +172,16 @@ export default {
       yearArr: [],
       date: '',
       menu: false,
+           headers : [
+          { text: '日期', align: 'center', sortable: false, class: 'bit-table-header', value: 'wcsj' },
+          { text: '套数', align: 'center', sortable: false, class: 'bit-table-header', value: 'ts' },
+          { text: '面积', align: 'center', sortable: false, class: 'bit-table-header', value: 'zmj' },
+          { text: '均价', align: 'center', sortable: false, class: 'bit-table-header', value: 'pjdj' },
+        ],
+      isShowAllData:false,
+      allData:[],
+      dialog:false
+      
     }
   },
   watch: {
@@ -210,6 +242,8 @@ export default {
         "beginTime": this.startTime,
         "endTime": this.endTime
       }).then(async res => {
+        this.allData = res
+        this.isShowAllData = true
         tsmjjjchart.setOption({
           title: {
             text: this.classification.indexOf('期房') != -1 ? '商品房套数面积均价走势图' : '存量房套数面积均价走势图'
@@ -228,17 +262,17 @@ export default {
               type: 'value',
               name: '面积',
               position: 'left',
+              offset: 50
             },
             {
               type: 'value',
               name: '套数',
-              position: 'right',
+              position: 'left',
             },
             {
               type: 'value',
               name: '均价',
-              position: 'left',
-              offset: 80
+              position: 'right',
             },
           ],
           series: [
@@ -1912,5 +1946,10 @@ export default {
 .mychart {
   width: 100%;
   height: 400px;
+}
+.btn {
+  position: absolute;
+  right: 20%;
+  top: 0;
 }
 </style>
