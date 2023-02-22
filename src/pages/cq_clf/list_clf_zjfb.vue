@@ -282,36 +282,36 @@ import { peopleInfo,addzjr } from './commonFn.js';
 			},
             async fbshenqing(item){
                 //判断房源委托是否注销
-                // let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
-                // if(sfzx&&!sfzx.isPass){
-                //     this.$message.error(`${sfzx.mesg}`)
-                //     return false
-                // }
+                let sfzx = await this.$http.get('/validate/validate/business/caceled?ywbh='+item.ywbh)
+                if(sfzx&&!sfzx.isPass){
+                    this.$message.error(`${sfzx.mesg}`)
+                    return false
+                }
                 //判断同一个人是否发起过多个房源发布业务
                 let string = `ywbh=${item.ywbh}&name=${this.grInfo.grqch}&idCard=${this.grInfo.zjhm}&dwlb=${this.grInfo.dwinfo.dwlb}`
-                // let sfcffb = await this.$http.get('/validate/validate/repeat/publish?'+string)
-                // if(sfcffb&&!sfcffb.isPass){
-                //     this.$message.error(`存在已经发起的房源发布业务:${sfcffb.mesg}`)
-                //     return false
-                // }
+                let sfcffb = await this.$http.get('/validate/validate/repeat/publish?'+string)
+                if(sfcffb&&!sfcffb.isPass){
+                    this.$message.error(`存在已经发起的房源发布业务:${sfcffb.mesg}`)
+                    return false
+                }
 
 				this.$loading.show()
                 let weituo =  await this.$api.queryDetailData({ywbh:item.ywbh})
                 let weituoyc = await this.$http.get(`/v2/business/get/pre/store?ywbh=${item.ywbh}&sm=房源委托`)
                  //添加校验 同单位下只能发起一笔业务
                 let delegation = {djdydm:weituo.jd_f.zhlist[0].hlist[0].hdjdydm, dwqch:this.grInfo.dwinfo.dwqch,type:'发布'}
-                // let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
-                // if(ywjy&&!ywjy.isPass){
-                //     this.$message.error(`${ywjy.mesg}`)
-                //     return false
-                // }
+                let ywjy = await this.$http.post('/validate/validate/delegation/publish',delegation)
+                if(ywjy&&!ywjy.isPass){
+                    this.$message.error(`${ywjy.mesg}`)
+                    return false
+                }
                  //先判断是否有房源发布业务
-                // let fwxx = await this.$http.get('/validate/validate/publish/is/only?bdcqzh='+weituo.jd_ql.syq[0].djywzmzshm)
-                //     if(!fwxx.isPass){
-                //     this.$loading.hide()
-                //     this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
-                //     return false
-                // }
+                let fwxx = await this.$http.get(`/validate/validate/publish/is/only?bdcqzh=${weituo.jd_ql.syq[0].djywzmzshm}&bdcdyh=${weituo.jd_f.zhlist[0].hlist[0].hdjdydm}&fbm=${''}`)
+                if(!fwxx.isPass){
+                    this.$loading.hide()
+                    this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
+                    return false
+                }
 				let data = {hd:{}}
                 if(weituo.hd.agentInfo){data.hd.agentInfo = weituo.hd.agentInfo}
 				data.ywxh = '80033';
