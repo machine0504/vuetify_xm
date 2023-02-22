@@ -42,7 +42,7 @@
                 v-for="(item, i) in modulesData.yd_f.zhlist"
                 :key="i + 'loupan'"
               >
-                <lpb  :multipleChoice="false" :hddy="ywdy.hddy" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+                <lpb  :multipleChoice="true" :hddy="ywdy.hddy" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
               </v-row>
               </div>
               
@@ -672,7 +672,11 @@ export default {
                 }
               } else if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
                 if (this.ywdy.hddy.hdczqllb == '限制权') {
-                  this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
+                  if(this.versionType.indexOf('北海')<0){
+                    this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
+                  }else{
+                    this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy,{});
+                  }
                 } else {
                   this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
                 }
