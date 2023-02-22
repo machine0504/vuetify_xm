@@ -244,7 +244,7 @@ export default {
 				  if (this.grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
 				    this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '司法限制');
 				  } else if (this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
-				    this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '行政限制');
+				    this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '行政限制'||val.hdmc === '限制冻结');
 				  }
 				}
 		    await this.getlpb();
@@ -644,8 +644,8 @@ export default {
 					} else {
 						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 					}
-					indexModulesData = this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
-					indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy, this.grInfo);
+					// indexModulesData = this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
+					// indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy, this.grInfo);
 					//加入多个房子
 					indexModulesData.yd_f.zhlist[0].hlist = this.checkedArr;
 					//初始化快递信息

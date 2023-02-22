@@ -124,6 +124,7 @@
 					disable-pagination 
 					disable-filtering 
 					disable-sort 
+          :expanded.sync="expanded"
 					:show-select="showSelect" 
 					:single-select="false" 
 					v-model="selected" 
@@ -140,13 +141,21 @@
               </v-btn>
             </template>
             <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
-              <v-btn class="ml-1 l0" color="primary" @click="goLPBFn(item)">
+              <v-btn v-if="ywdy.hddy.sjywmc=='期房限制备案新建'&&versionType.indexOf('北海')>=0" class="ml-1 l0" color="primary" @click="switchExpandFn(item)">
+                楼盘表
+                <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
+              </v-btn>
+              <v-btn v-else class="ml-1 l0" color="primary" @click="goLPBFn(item)">
                 楼盘表
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
             </template>
           </template>
-
+          <template v-slot:expanded-item="{ headers, item }">
+            <td :colspan="headers.length" class="py-3 px-3 pt-2">
+              <lpb :hddy="ywdy.hddy" :zl="item.zl" :data="item.lpb" :height="+resultRefH-150"  ref="lpb"></lpb>
+            </td>
+          </template>
           <!-- 是否已查封 -->
           <template v-slot:item.sfcf="{ item }">
             <!-- 业务办理 房 -->
@@ -207,7 +216,10 @@
       </div>
     </template>
     <!-- 申请按钮 -->
-    <div class="create-btn-div" v-if="showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span></div>
+    <div class="create-btn-div" v-if="showSelect">
+      <span v-if="ywdy.hddy.sjywmc=='期房限制备案新建'" class="create-btn" title="申请" @click.prevent="xzbasq">申请</span>
+      <span v-else class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span>
+    </div>
     <!-- 单位列表 -->
     <template>
       <v-dialog v-model="dwlistDialog" scrollable width="700px">
@@ -236,9 +248,10 @@
 
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import lpb from '@/components/modules/lpb.vue';
 export default {
   name: 'list_staff',
-  components: {},
+  components: {lpb},
   data() {
     return {
 			formRules,
@@ -274,6 +287,7 @@ export default {
       //读卡时带入yd地址
       ydgr_dz: '',
 			multipleModel:false,
+      expanded:[],
     };
   },
   created() { },
@@ -431,7 +445,9 @@ export default {
 			// 	this.selectDivShow = true;
 			// 	this.headers = this.headers.filter(val=>{return val.value!='btns'})
 			// }
-			
+			if(this.ywdy.hddy.sjywmc=='期房限制备案新建'&&this.versionType.indexOf('北海')>=0){
+          this.showSelect = true
+      }
     },
     //根据ywxh获取业务定义
     async getYwdyFn(callback) {
@@ -1311,6 +1327,116 @@ export default {
 		async dyCreateYWBBHFn(){
 			console.log(this.selected)
 		},
+
+    async switchExpandFn(item){
+			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
+			if(item.lpb){
+				await this.$loading.show();
+				if(index!=-1){
+					this.expanded.splice(index,index>-1?1:0);
+				}else{
+					if(this.singleExpand){
+						this.expanded = [];
+						setTimeout(()=>{
+							this.expanded.push(item)
+						},0)
+					}else{
+						setTimeout(()=>{
+							this.expanded.push(item)
+						},0)
+					}	
+				}
+				await this.$loading.hide();
+			}else{
+				await this.$loading.show();
+				await this.$http.post("/businesslpb/getlpb", {ywxh:this.ywxh,...item,xmmc:item.xmmc,grqch:item.dwqch?item.dwqch:this.grInfo.dwinfo.dwqch,zjhm:item.dwzjhm?item.dwzjhm:this.grInfo.dwinfo.zjhm,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc},{bitload:false}).then(async res=>{
+					if(res.lpb){
+						item.lpb = this.$bit.housesGroupFn(res.lpb,{},this.resultRefW-24);
+						if(index!=-1){
+							this.expanded.splice(index,index>-1?1:0);
+						}else{
+							if(this.singleExpand){
+								this.expanded = [];
+								setTimeout(()=>{
+									this.expanded.push(item)
+								},0)
+							}else{
+								setTimeout(()=>{
+									this.expanded.push(item)
+								},0)
+							}	
+						}
+						await this.$loading.hide();
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('未查询到该幢下户信息!',[{text:'知道了'}])
+					}	
+				}).catch(async err=>{
+					await this.$loading.hide();
+					await this.$confirm('该幢下还未建户信息,请先建户!',[{text:'知道了'}])
+				})
+			}
+		},
+    //处理选择的房屋信息
+		dealSelectHFn(){
+			let returnData = [];
+			this.listData.forEach(zh=>{
+				let lszh = Object.assign({},zh);
+				delete lszh.hList;
+				delete lszh.hlist;
+				delete lszh.lpb;
+				lszh.hlist = [];
+				if(zh.lpb){
+					zh.lpb.dy.forEach(dy=>{
+						dy.c.forEach(c=>{
+							c.h.forEach(h=>{
+								if(h.sfyx=='1'){
+									let hObj = {...h};
+									lszh.hlist.push(hObj);
+								}
+							})
+						})
+					})
+					if(lszh.hlist&&lszh.hlist.length>0){
+						returnData.push(lszh);
+					}
+				}
+			})
+			return returnData;
+		},
+
+    async xzbasq(){
+      let zhlist = this.dealSelectHFn()
+      if(zhlist.length<1){
+				 this.$loading.hide();
+				 this.$message.warning('请先选择不动产!');
+         return false
+			}
+      let data = {
+          ywxh: this.ywxh,
+					...zhlist[0].hlist[0],
+					...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc, sjywmc: this.ywdy.hddy.sjywmc,...this.searchData }
+      }
+      this.$http.post('/businesslpb/getHouseDetail', data, { bitload: false }).then(async res=>{
+        let indexModulesData = await this.$bit.modulesDataFn(res);
+					indexModulesData.ywxh = this.ywxh;
+					indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ? zhlist[0].hlist[0].ywxl : '';
+					indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+					// indexModulesData = this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
+					// indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy, this.grInfo);
+					//加入多个房子
+					indexModulesData.yd_f.zhlist = zhlist;
+					//初始化快递信息
+					indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+					//生成业务
+					await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res => {
+						await this.$loading.hide();
+						await this.$message.success('业务创建成功!');
+						await this.$bit.router.replace('/detail_staff', { ywbh: res, ywxh: this.ywxh });
+					});
+      })
+      
+    },
 
   }
 }
