@@ -1420,7 +1420,12 @@ export default {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
         } else if (this.versionType.indexOf('北海') >= 0) {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
-        } else {
+        } else if(this.versionType.indexOf('铜陵') >= 0 && (htmc == '不动产登记证明' || htmc == '不动产权证')){
+			let tzly='/third_page/tldzqzh?ywbh='+this.ywbh;
+			let tzly2='&certificateType='+htmc;
+			let tzUrl=tzly+tzly2;
+			this.$bit.router.push(tzUrl);
+		}else {
           if (url.indexOf("downloadofd") != -1) {
             this.cqzOfdUrl = window.baseConfig.baseUrl + url;
             this.downloadOFD();
