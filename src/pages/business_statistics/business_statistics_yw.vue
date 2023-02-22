@@ -1,6 +1,7 @@
 <template>
   <v-container>
-    <v-row>
+    <v-switch class="bit-list-switch" :label="searchMode? '业务量查询':'业务统计'" v-model="searchMode"></v-switch>
+    <v-row v-show="searchMode">
       <v-col cols="12" sm="12" md="12" lg="12">
         <div class="head">今日已办业务量：{{headerObj.ywCount||'0'}} 用户注册量：{{headerObj.yhzcCount||'0'}} 成交金额：{{headerObj.cjjgSum||'0'}} 新建项目：{{headerObj.xjxmCount||'0'}} 监管资金入账：{{headerObj.jgzjrz||'0'}}</div>
       </v-col>
@@ -42,7 +43,7 @@
         </div>
       </v-col>
     </v-row>
-    <v-row style="margin-top:100px;">
+    <v-row  v-show="!searchMode">
       <v-col cols="12" sm="12" md="6" lg="4">
         <bit-date label="开始时间" v-model="startTime" :today="false"></bit-date>
       </v-col>
@@ -55,7 +56,7 @@
         </v-btn>
       </v-col>
     </v-row>
-    <v-row>
+    <v-row v-show="!searchMode">
       <v-col cols="12">
         <div class="text" v-if="isShow">总套数：{{sumData.sumTs}}&nbsp;&nbsp;&nbsp;总面积：{{sumData.sumMj}}&nbsp;&nbsp;&nbsp;总价格：{{sumData.sumJg}}&nbsp;&nbsp;&nbsp;总办件量：{{sumData.sumBjl}}</div>
         <div id="datechart" class="mychart"></div>
@@ -98,6 +99,7 @@ export default {
   name: '',
   data() {
     return {
+      searchMode:true,
       headerObj: {},
       llywmcArr: [],
       ztArr: [{
