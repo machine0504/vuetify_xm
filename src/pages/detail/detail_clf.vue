@@ -1071,7 +1071,7 @@ export default {
             }
           } else if (this.confirmData.isFQR == '是') {
             //判决
-            if (this.modulesData.hd.ywxlxh == '17819' || this.modulesData.hd.ywxlxh == '18283') {
+            if (this.modulesData.hd.ywxlxh == '17819' || this.modulesData.hd.ywxlxh == '18283'||this.modulesData.hd.ywxlxh=='18200') {
               if (isCA) {
                 //目前串案 就只有买卖抵 买方分享二维码给银行
                 console.log('3-111')

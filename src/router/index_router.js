@@ -203,6 +203,18 @@ export default [{
         name:'znkf',
         component:()=>import('@/pages/thirdPage/znkf')
     },
+    //铜陵-不动产登记可视化查询
+    {
+        path:'/third_page/bdckshcx',
+        name:'bdckshcx',
+        component:()=>import('@/pages/thirdPage/tl/bdckshcx')
+    },
+    //铜陵-出证步骤不动产电子证照查询
+    {
+        path:'/third_page/tldzqzh',
+        name:'tldzqzh',
+        component:()=>import('@/pages/thirdPage/tl/tldzqzh')
+    },
     //新版办件查询
     {
         path:'/new_list_history',
