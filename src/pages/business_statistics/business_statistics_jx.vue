@@ -14,9 +14,9 @@
       </v-col>
     </v-row>
     <v-row>
-      <v-col cols="12" style="position:relative">
+      <!-- <v-col cols="12" style="position:relative">
         <div id="bmchart" class="mychart"></div>
-        <v-btn icon class="btn" v-if="isShowAllSjData" @click="showAllData('bm')">
+        <v-btn icon class="btn" v-if="isShowAllBmData" @click="showAllData('bm')">
           <v-icon>mdi-eye</v-icon>查看所有数据
         </v-btn>
       </v-col>
@@ -25,10 +25,10 @@
         <v-btn icon class="btn" v-if="isShowAllRyData" @click="showAllData('ry')">
           <v-icon>mdi-eye</v-icon>查看所有数据
         </v-btn>
-      </v-col>
+      </v-col> -->
       <v-col cols="12" style="position:relative">
         <div id="datechart" class="mychart"></div>
-        <v-btn icon class="btn" v-if="isShowAllBmData" @click="showAllData('sj')">
+        <v-btn icon class="btn" v-if="isShowAllSjData" @click="showAllData('sj')">
           <v-icon>mdi-eye</v-icon>查看所有数据
         </v-btn>
       </v-col>
@@ -36,7 +36,13 @@
     <v-dialog v-model="dialog" max-width="90%" min-height="65%">
       <v-card>
         <v-container>
-          <p v-for="(item,index) in allData" :key="index">{{item.x}}：办件量：{{item.count?item.count:item.bjl}}&nbsp;&nbsp;退件量：{{item.tjl}}&nbsp;&nbsp;超期件数：{{item.cqjs? item.cqjs:0}}&nbsp;&nbsp;平均办件时间：{{item.pjsj}}</p>
+                         <v-data-table
+                    :headers="headers"
+                    :items="allData"
+                 hide-default-footer 
+					fixed-header 
+					disable-pagination 
+                ></v-data-table>
         </v-container>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -55,6 +61,12 @@ export default {
   name: '',
   data() {
     return {
+      headers : [
+          { text: '日期', align: 'center', sortable: false, class: 'bit-table-header', value: 'wcsj' },
+          { text: '办件量', align: 'center', sortable: false, class: 'bit-table-header', value: 'bjl' },
+          { text: '退件量', align: 'center', sortable: false, class: 'bit-table-header', value: 'tjl' },
+          { text: '平均办件时间', align: 'center', sortable: false, class: 'bit-table-header', value: 'sj' },
+        ],
       charts: '',
       startTime: '',
       endTime: '',
@@ -104,13 +116,42 @@ export default {
         return
       }
       this.drawDate()
-      this.drawBm()
-      this.drawRy()
+      // this.drawBm()
+      // this.drawRy()
     },
     showAllData(type) {
       this.allData = type == 'bm' ? this.allBmData : type == 'sj' ? this.allSjData : this.allRyData
       this.dialog = true
     },
+    //秒数转化为时分秒
+    formatSeconds(value) {
+        var secondTime = parseInt(value);// 秒
+        var minuteTime = 0;// 分
+        var hourTime = 0;// 小时
+        if(secondTime > 60) {//如果秒数大于60，将秒数转换成整数
+            //获取分钟，除以60取整数，得到整数分钟
+            minuteTime = parseInt(secondTime / 60);
+            //获取秒数，秒数取余，得到整数秒数
+            secondTime = parseInt(secondTime % 60);
+            //如果分钟大于60，将分钟转换成小时
+            if(minuteTime > 60) {
+                //获取小时，获取分钟除以60，得到整数小时
+                hourTime = parseInt(minuteTime / 60);
+                //获取小时后取余的分，获取分钟除以60取余的分
+                minuteTime = parseInt(minuteTime % 60);
+            }
+        }
+        var result = "" + parseInt(secondTime) + "秒";
+
+        if(minuteTime > 0) {
+          result = "" + parseInt(minuteTime) + "分" + result;
+        }
+        if(hourTime > 0) {
+          result = "" + parseInt(hourTime) + "小时" + result;
+        }
+        return result;
+    },
+
     drawDate() {
       var datechart = echarts.init(document.getElementById('datechart'))
       this.$http.post('/bms/bigData/queryJxCountByType', {
@@ -121,16 +162,28 @@ export default {
         let arr = res
         res = JSON.parse(JSON.stringify(arr)).slice(0, 10)
         this.allSjData = JSON.parse(JSON.stringify(arr)).map(item=>{
-          item.x = item.wcsj
+          item.sj = this.formatSeconds(item.pjsj)
           return item
         })
         this.isShowAllSjData = true
+        let that = this
         datechart.setOption({
           title: {
             text: '绩效统计(时间)'
           },
           tooltip: {
-            trigger: 'axis'
+            trigger:'axis',
+            formatter: (params)=> {
+              let formatterStr = '';
+              params.forEach(item=>{
+                if(item.seriesName=='平均办件时间'){
+                  formatterStr += `${item.seriesName}：${that.formatSeconds(item.value)}<br/>`
+                }else{
+                       formatterStr += `${item.seriesName}：${item.value}<br/>`
+                }
+              })
+              return formatterStr
+          }
           },
           legend: {
             data: ['平均办件时间', '退件量', '办件量', '超期件数']
@@ -143,11 +196,11 @@ export default {
               type: 'value',
               name: '件数',
               position: 'left',
-              offset: 80, // y轴位置的偏移量
+
             },
             {
               type: 'value',
-              name: '时间/h',
+              name: '时间/s',
               position: 'right',
             },
           ],
@@ -164,7 +217,8 @@ export default {
               type: 'bar',
               data: res.map(item => item.tjl),
               yAxisIndex: 0,
-              color: 'rgb(63,218,213)'
+              color: 'rgb(63,218,213)',
+                    barGap:'0%',
             },
             // {
             //   name: '超期件数',
@@ -178,7 +232,8 @@ export default {
               type: 'bar',
               data: res.map(item => item.bjl),
               yAxisIndex: 0,
-              color: '#299E58'
+              color: '#299E58',
+                    barGap:'0%',
             },
           ]
         })
@@ -198,7 +253,7 @@ export default {
         let arr = res
         res = JSON.parse(JSON.stringify(arr)).slice(0, 10)
         this.allBmData = JSON.parse(JSON.stringify(arr)).map(item=>{
-          item.x = item.wcrdwmc
+           item.sj = this.formatSeconds(item.pjsj)
           return item
         })
         this.isShowAllBmData = true
@@ -223,11 +278,11 @@ export default {
               type: 'value',
               name: '件数',
               position: 'left',
-              offset: 80, // y轴位置的偏移量
+
             },
             {
               type: 'value',
-              name: '时间/h',
+              name: '时间/s',
               position: 'right',
             },
           ],
@@ -237,28 +292,31 @@ export default {
               type: 'line',
               data: res.map(item => item.pjsj),
               yAxisIndex: 1,
-              color: 'red'
+              color: 'red',
             },
             {
               name: '退件量',
               type: 'bar',
               data: res.map(item => item.tjl),
               yAxisIndex: 0,
-              color: 'rgb(63,218,213)'
+              color: 'rgb(63,218,213)',
+               barGap:'0%',
             },
             {
               name: '超期件数',
               type: 'bar',
               data: res.map(item => item.cqjs),
               yAxisIndex: 0,
-              color: 'rgb(25,118,210)'
+              color: 'rgb(25,118,210)',
+               barGap:'0%',
             },
             {
               name: '办件量',
               type: 'bar',
               data: res.map(item => item.count),
               yAxisIndex: 0,
-              color: '#299E58'
+              color: '#299E58',
+               barGap:'0%',
             },
           ]
         })
@@ -278,7 +336,7 @@ export default {
         let arr = res
         res = JSON.parse(JSON.stringify(arr)).slice(0, 10)
         this.allRyData = JSON.parse(JSON.stringify(arr)).map(item=>{
-          item.x = item.wcrmc
+        item.sj = this.formatSeconds(item.pjsj)
           return item
         })
         this.isShowAllRyData = true
@@ -300,11 +358,11 @@ export default {
               type: 'value',
               name: '件数',
               position: 'left',
-              offset: 80, // y轴位置的偏移量
+
             },
             {
               type: 'value',
-              name: '时间/h',
+              name: '时间/s',
               position: 'right',
             },
           ],
@@ -321,21 +379,24 @@ export default {
               type: 'bar',
               data: res.map(item => item.tjl),
               yAxisIndex: 0,
-              color: 'rgb(63,218,213)'
+              color: 'rgb(63,218,213)',
+                    barGap:'0%',
             },
             {
               name: '超期件数',
               type: 'bar',
               data: res.map(item => item.cqjs),
               yAxisIndex: 0,
-              color: 'rgb(25,118,210)'
+              color: 'rgb(25,118,210)',
+                    barGap:'0%',
             },
             {
               name: '办件量',
               type: 'bar',
               data: res.map(item => item.count),
               yAxisIndex: 0,
-              color: '#299E58'
+              color: '#299E58',
+                    barGap:'0%',
             },
           ]
         })

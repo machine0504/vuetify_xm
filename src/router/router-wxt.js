@@ -1087,4 +1087,22 @@ export default [
 		name: 'list_h_beihai',
 		component: () => import('@/pages/list/list_h_beihai')
 	},
+	//20230214   北海资金名录关联
+	{
+		path: '/list_fund_supervison',
+		name: 'list_fund_supervison',
+		component: () => import('@/pages/list/list_fund_supervison')
+	},
+	//20230221   北海资金名录关联
+	{
+		path: '/zjjg_directory_relation',
+		name: 'zjjg_directory_relation',
+		component: () => import('@/pages/zjjg/directory_relation')
+	},
+	//20230222   盐城预售分析
+	{
+		path: '/business_statistics_ysfx',
+		name: 'business_statistics_ysfx',
+		component: () => import('@/pages/business_statistics/business_statistics_ysfx')
+	},
 ]

@@ -59,9 +59,12 @@
                 <template v-slot:expanded-item="{ headers,item }">
                     <td :colspan="headers.length">
                         <div class='zhuang-box'>
-                            <v-btn v-for="(i,index) in item.zh1" :key="index+'ceshi'" class="mb-1 ml-2 mt-1 bit-table-2-btn" @click='checkitem(item,index)' color="primary">
-                                {{i.lh}}<v-icon v-if='i.check==2' style="width: 10px; margin-left:5px">mdi-check</v-icon>
-                        </v-btn>
+                            <div v-for="(zh,index2) in item.zh1" :key="index2+'ceshi'">
+                                <v-btn v-for="(key,index) in zh.jzwjbytarr" :key="index+'ceshi'" class="mb-1 ml-2 mt-1 bit-table-2-btn" @click='checkitem(item,index2,key)' color="primary">
+                                    {{zh.lh}}({{key}})<v-icon v-if='zh.xuanzhe&&zh.xuanzhe.indexOf(key)>=0' style="width: 10px; margin-left:5px">mdi-check</v-icon>
+                                </v-btn>
+                            </div>
+                           
                         </div>
                     </td>
                 </template>
@@ -126,12 +129,64 @@ export default {
             jghsjsxm:['hmcsghtj','sfszhjzsd','zhxqdj','zpsjzbl','sjly','xmsflsstxq'],
 
             jsxm:['kgrq','mqzjqs','jgrq'],
+            cqfwlx:[]
            
         }
     },
     async mounted(){
+        let cqfwghyt = JSON.parse(localStorage.getItem('tempSelectList')).cqfwghyt
+        this.cqfwlx = cqfwghyt.map(item=>{
+            return item.dickey
+        })
         await this.getYwdy()
         this.getListDataFn()
+    },
+    watch:{
+        listData: function () {
+            this.listData.forEach(item=>{
+                item.zd.forEach(zd=>{
+                    zd.zh1.forEach(zh=>{
+                        let biaozhun = true
+                        if(zh.jzwjbyt.indexOf(',')<0){
+                            biaozhun = false
+                        }else{
+                            let cqfwyt = zh.jzwjbyt
+                            cqfwyt = cqfwyt.split(',')
+                            cqfwyt.forEach(item=>{
+                                if(this.cqfwlx.indexOf(item)<0){
+                                    biaozhun = false
+                                }
+                            })
+                        }
+                        if(!biaozhun){
+                            zh.jzwjbytarr = []
+						}else{
+                            zh.jzwjbytarr = []
+                            if(zh.jzwjbyt.indexOf('住宅')>=0){
+                                zh.jzwjbytarr.push('住宅')
+                            }
+                            if(zh.jzwjbyt.indexOf('商业服务用房')>=0){
+                                zh.jzwjbytarr.push('商业')
+                            }
+                            if(zh.jzwjbyt.indexOf('办公用房')>=0){
+                                zh.jzwjbytarr.push('办公')
+                            }
+                            if(zh.jzwjbyt.indexOf('停车用房')>=0){
+                                zh.jzwjbytarr.push('停车')
+                            }
+                            if(zh.jzwjbyt.indexOf('仓储用房')>=0||zh.jzwjbyt.indexOf('工业')>=0||zh.jzwjbyt.indexOf('其它')>=0||zh.jzwjbyt.indexOf('附属')>=0||zh.jzwjbyt.indexOf('交通')>=0||zh.jzwjbyt.indexOf('特殊')>=0
+                            ||zh.jzwjbyt.indexOf('公共')>=0||zh.jzwjbyt.indexOf('医疗')>=0||zh.jzwjbyt.indexOf('科研')>=0||zh.jzwjbyt.indexOf('教育')>=0||zh.jzwjbyt.indexOf('文体')>=0||zh.jzwjbyt.indexOf('工业')>=0){
+                                if(zh.jzwjbytarr.indexOf('其他')<0){
+                                    zh.jzwjbytarr.push('其他')
+                                }
+                                
+                            }
+                        }
+                    })
+                })
+                
+            })
+        }
     },
     methods:{
         getYwdy(){
@@ -159,90 +214,99 @@ export default {
            
         },
         async addnewJghs(){
-           
             let data = {}
+            let zxharr = []
+            let zxh = []
+
             data.hd={}
             data.ywbh = '';
             data.ywxh = this.$route.query.ywxh;
             data.hd.ywxlxh =  41141;
-
-         
-            let zxharr = []
-            let zxh = []
+          
 
             //用来关联其他业务的对象
             let jsonpostobj = [{type:"市场监督管理局买卖合同附件",pendingList:[],allZh1List:[],ywbh:''},
-				                               {type:"前期物业服务合同附件",ywbh:'',zdxh:""}]
-            if(this.expanded.length>0){
-                jsonpostobj[1].zdxh =  this.expanded[0].zdxh+''
-                this.expanded[0].zh1.forEach(item=>{
-                    jsonpostobj[0].allZh1List.push(item.zxh+'')
-                        if(item.check==2){
-                            zxh.push(item.zxh+'')
-                            jsonpostobj[0].pendingList.push(item.zxh+'')
-                            zxharr.push(item)
-                        }
-                })
-                if(zxharr.length>0){
-                    let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'预售方案'})
-                    if(zxhjiaoyan&&!zxhjiaoyan.isPass){
-                        this.$loading.hide()
-                        this.$confirm(zxhjiaoyan.mesg, [{ text: '知道了' ,onPress:()=>{}},]);
-                        return false
-                    }
-                    this.$loading.show()
-                    //拿项目管理的宗地的ywbh
-                    let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
-                    data.jd_gr  =  zongdiobj.jd_gr
-                    data.jd_f  =  zongdiobj.jd_f
-                    //添加宗地代码验证
-                    let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
-                    if(!msg.test(data.jd_f.zddjdydm)){
-                        this.$loading.hide()
-                        this.$confirm('您的宗地登记单元代码格式需核实', [{ text: '知道了' ,onPress:()=>{}},]);
-                        return false
-                    }
-                    data.jd_ql  =  zongdiobj.jd_ql
-                    data.jd_f.zhlist = []
-                    for(let i=0;i<zxharr.length;i++){
-                        let zhuangdata =  await this.$api.queryDetailData({ywbh:zxharr[i].ywbh})
-                        //let zhuangobj = {}
-                        zhuangdata.jd_f.zhlist.forEach(item=>{
-                            if(item.zhdjdydm == zxharr[i].zhdjdydm){
-                               data.jd_f.zhlist.push(item)
-                            }
-                        })
-                    }
-                     this.$loading.show()
-                     try{
-                        data.jd_ql.syq.forEach(syq=>{
-                            syq.djdydm = null
-                            syq.hdjdydm = null
-                        })
-                    }catch{
-
-                    }
-                    this.$api.saveData(data).then(async res => {
-                            this.ywbh = res;
-                         
-                            jsonpostobj[0].ywbh = res
-                            jsonpostobj[1].ywbh = res
-                            //先关联其他业务的文件
-                            this.$loading.show();
-                            this.$http.post('/file/hand/type',jsonpostobj).then(file=>{
-                                this.$bit.router.push('/detailXiaoShou',{ ywbh:  this.ywbh, ywxh: this.$route.query.ywxh });
-                            })
-                            
-                        }).catch(async err => {
-                            this.$loading.hide();
-                        });
-                }else{
-                    console.log(this.expanded)
-                    this.$message.error('请先选择对应宗地和幢')
-                }
-            }else{
+				               {type:"前期物业服务合同附件",ywbh:'',zdxh:""}]
+            if(this.expanded.length<=0){
                 this.$message.error('请先选择对应宗地和幢')
+                return false
             }
+      
+            jsonpostobj[1].zdxh = this.expanded[0].zdxh+''
+            this.expanded[0].zh1.forEach(item=>{
+                jsonpostobj[0].allZh1List.push(item.zxh+'')
+                    if(item.xuanzhe&&item.xuanzhe.length>0){
+                        zxh.push(item.zxh+'')
+                        jsonpostobj[0].pendingList.push(item.zxh+'')
+                        zxharr.push(item)
+                    }
+            })
+
+            if(zxharr.length<=0){
+                this.$message.error('请先选择对应宗地和幢')
+                return false
+            }
+             
+                let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'预售方案'})
+                if(zxhjiaoyan&&!zxhjiaoyan.isPass){
+                    this.$loading.hide()
+                    this.$confirm(zxhjiaoyan.mesg, [{ text: '知道了' ,onPress:()=>{}},]);
+                    return false
+                }
+
+                this.$loading.show()
+                //拿项目管理的宗地的ywbh
+                let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
+                data.jd_gr  =  zongdiobj.jd_gr
+                data.jd_f  =  zongdiobj.jd_f
+                //添加宗地代码验证
+                let msg =  /^[0-9]{12}[A-Z]{2}[0-9]{5}[F]{1}[0]{8}$/
+                if(!msg.test(data.jd_f.zddjdydm)){
+                    this.$loading.hide()
+                    this.$confirm('您的宗地登记单元代码格式需核实', [{ text: '知道了' ,onPress:()=>{}},]);
+                    return false
+                }
+
+                data.jd_ql  =  zongdiobj.jd_ql
+                data.jd_f.zhlist = []
+                for(let i=0;i<zxharr.length;i++){
+                    let zhuangdata =  await this.$api.queryDetailData({ywbh:zxharr[i].ywbh})
+                    //let zhuangobj = {}
+                    zhuangdata.jd_f.zhlist.forEach(item=>{
+                        if(item.zhdjdydm == zxharr[i].zhdjdydm){
+                            data.jd_f.zhlist.push(item)
+                        }
+                    })
+                }
+                this.$loading.show()
+                try{
+                    data.jd_ql.syq.forEach(syq=>{
+                        syq.djdydm = null
+                        syq.hdjdydm = null
+                    })
+                }catch{}
+
+                this.$api.saveData(data).then(async res => {
+                    this.ywbh = res;
+                    jsonpostobj[0].ywbh = res
+                    jsonpostobj[1].ywbh = res
+                    let obj = await this.$api.queryDetailData({ywbh:res})
+                    obj.jd_f.zhlist.forEach(item=>{
+                        if(!item.zh1bhjl){
+                            item.zh1bhjl = {ywbh:res,item:item.zxh,}
+                        }
+                    })
+                    
+                    //先关联其他业务的文件
+                    this.$loading.show();
+                    this.$http.post('/file/hand/type',jsonpostobj).then(file=>{
+                        this.$bit.router.push('/detailXiaoShou',{ ywbh:  this.ywbh, ywxh: this.$route.query.ywxh });
+                    })
+                }).catch(async err => {
+                    this.$loading.hide();
+                });
+               
+            
         },
         showzhuang(item){
             let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
@@ -266,16 +330,24 @@ export default {
                 }	
             }
         },
-        checkitem(item,index){
-            console.log(index)
+        checkitem(item,index,key){
             let i = this.listDatatwo.indexOf(item)
-            if(this.listDatatwo[i].zh1[index].check==2){
-                Vue.set(this.listDatatwo[i].zh1[index],"check",1);
+            if(this.listDatatwo[i].zh1[index].xuanzhe){
+                if(this.listDatatwo[i].zh1[index].xuanzhe.indexOf(key)>=0){
+                    let index2 = this.listDatatwo[i].zh1[index].xuanzhe.indexOf(key)
+                    this.listDatatwo[i].zh1[index].xuanzhe.splice(index2,1)
+                }else{
+                    this.listDatatwo[i].zh1[index].xuanzhe.push(key)
+                }
             }else{
-                Vue.set(this.listDatatwo[i].zh1[index],"check",2);
+                this.listDatatwo[i].zh1[index].xuanzhe = [key]
+                
             }
+            let item1 = item
+            this.showzhuang(item1)
+            this.showzhuang(item1)
         },
-         getListDataFn(){
+        getListDataFn(){
                 this.$http.post('/adiAllPost/jghs-ldxx-get',{dwqch:this.grInfo.dwinfo.dwqch}).then(res=>{
                     if(this.tablePageData.currPageNo==1){
                         this.listData = res.jsxm.filter(val=>{val.uuid = this.$bit.uuid();val.select=false; return val});
@@ -286,7 +358,7 @@ export default {
                     this.isLoad = false
                     this.$loading.hide()
                 })
-		    },
+		},
     }
 }
 </script>

@@ -1420,19 +1420,17 @@ export default {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
         } else if (this.versionType.indexOf('北海') >= 0) {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
-        } else {
+        } else if(this.versionType.indexOf('铜陵') >= 0 && (htmc == '不动产登记证明' || htmc == '不动产权证')){
+			let tzly='/third_page/tldzqzh?ywbh='+this.ywbh;
+			let tzly2='&certificateType='+htmc;
+			let tzUrl=tzly+tzly2;
+			this.$bit.router.push(tzUrl);
+		}else {
           if (url.indexOf("downloadofd") != -1) {
-            this.cqzOfdUrl = window.baseConfig.baseUrl + url;
-            this.downloadOFD();
+             this.cqzOfdUrl = window.baseConfig.baseUrl + url;
+             this.downloadOFD();
           } else {
-            //铜陵正式 查看 电子产权证
-            if (this.versionType.indexOf('铜陵') != -1 && window.baseConfig.lb.indexOf('测试') == -1 && htmc == '产权证') {
-              this.$confirm('请买方登录皖事通一体化平台,在我的不动产中查看!', [{
-                text: '知道了'
-              }])
-            } else {
-              this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
-            }
+             this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
           }
         }
       }

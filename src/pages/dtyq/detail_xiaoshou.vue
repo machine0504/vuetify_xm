@@ -438,7 +438,12 @@ export default {
 									}
 								})
 							}
-							
+							if(!zh.zh1bhjl){
+								zh.zh1bhjl = {
+									ywbh:this.ywbh,
+									zxh:zh.zxh,
+								}
+							}
 						})
 					}catch(e){
 						console.log(e)

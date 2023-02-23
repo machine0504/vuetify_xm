@@ -3957,6 +3957,7 @@ const zftcValidateFn = async(modulesData, hddy, callback)=>{
 //规则:一个人 必须是 “是”  多个人  要么都是  “是” 要么有且仅有一个是 "是"
 
 const sfczValidateFn = async ( modulesData, hddy, callback ) => {
+	console.log(hddy)
 	let returnValidate = false;
 	let ls_jd_gr = [ ];
 	let sCount = 0;
@@ -3980,6 +3981,9 @@ const sfczValidateFn = async ( modulesData, hddy, callback ) => {
 			returnValidate = false;
 		}
 	} else {
+		returnValidate = true;
+	}
+	if(hddy.sjywmc.indexOf('补证换证')!=-1){
 		returnValidate = true;
 	}
 	if ( returnValidate ) {
