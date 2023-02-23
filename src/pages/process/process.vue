@@ -58,7 +58,7 @@
                       <!-- 已完成的业务 -->
                       <v-stepper-step complete step="">
                         <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
+                          {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                           <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                         </span>
                         <v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
@@ -119,7 +119,7 @@
                       <!-- 进行中的业务 -->
                       <v-stepper-step complete complete-icon="" step="">
                         <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
+                          {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                           <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                           <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
                         </span>
@@ -193,7 +193,7 @@
                     <template v-if="lc.zt + '' == 'null'">
                       <v-stepper-step step="">
                         <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
+                          {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                           <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                         </span>
                       </v-stepper-step>
@@ -252,7 +252,7 @@
                           <!-- 已完成的业务 -->
                           <v-stepper-step complete step="">
                             <span class="bz">
-                              {{ index + 1 }}.{{ lc.hdmc }}
+                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <template v-if="paymentCode&&paymentCode!='{}' && ( lc.hdmc == '交款')&&(isTongLing)">
                                 <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
                                 <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
@@ -322,7 +322,7 @@
                           <!-- 进行中的业务 -->
                           <v-stepper-step complete complete-icon="" step="">
                             <span class="bz">
-                              {{ index + 1 }}.{{ lc.hdmc }}
+                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <template v-if="paymentCode&&paymentCode!='{}' && ( lc.hdmc == '交款')&&(isTongLing)">
                                 <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
                                 <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
@@ -402,7 +402,7 @@
                         <template v-if="lc.zt + '' == 'null'">
                           <v-stepper-step step="">
                             <span class="bz">
-                              {{ index + 1 }}.{{ lc.hdmc }}
+                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <!-- <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a> -->
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
