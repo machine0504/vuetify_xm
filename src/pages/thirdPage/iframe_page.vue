@@ -12,7 +12,6 @@ export default {
   },
   created() {
 	if(this.$route.query.iframeUrl){
-    if(this.$route.query.iframeUrl)
 		this.iframeUrl= decodeURIComponent(this.$route.query.iframeUrl);
 	}else{
 		this.$message.error('跳转失败,请稍后重试!');
