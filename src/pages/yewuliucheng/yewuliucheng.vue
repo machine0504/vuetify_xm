@@ -1059,6 +1059,9 @@ export default {
           else {
             this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
           }
+        } else if (item.llywmc.indexOf('预售方案新建') != -1) {
+          await this.$loading.hide();
+          this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('预售方案') != -1) {
           await this.$loading.hide();
           this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.hddyxh });

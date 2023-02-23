@@ -474,7 +474,10 @@ export default {
         } else if (item.llywmc.indexOf('宗地更正') != -1 || item.llywmc.indexOf('幢更正') != -1 || item.llywmc.indexOf('项目更正') != -1) {
           await this.$loading.hide()
           this.$bit.router.push('/detail_gengzheng', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('预售许可') != -1) {
+        } else if (item.llywmc.indexOf('预售方案新建') != -1) {
+          await this.$loading.hide();
+          this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }  else if (item.llywmc.indexOf('预售许可') != -1) {
           if (item.sjywmc.indexOf('单位管理') != -1) {
             await this.$loading.hide()
             this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -498,7 +501,7 @@ export default {
           else {
             this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
           }
-        } else if (item.llywmc.indexOf('预售方案') != -1) {
+        }else if (item.llywmc.indexOf('预售方案') != -1) {
           await this.$loading.hide();
           this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('建设进度查勘') != -1) {
