@@ -150,7 +150,7 @@
                     <v-card-text class="pa-1 pb-3 pt-1">
                       <v-row class="pa-0 ma-0">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select :disabled="!canEditFn()" label="收款企业全称" :items="fundDirectory" itemText="dwqch" itemValue="dwqch" returnItem noDefault @change='selectchangeFund($event)' :rules="formRules.NOEmpty" v-model='skdw.dwqch'></bit-select>
+                          <bit-select :disabled="!canEditFn()" label="收款企业全称" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='selectchangeFund($event)' :rules="formRules.NOEmpty" v-model='skdw.zjhm'></bit-select>
                         </v-col>
                       </v-row>
                     </v-card-text>
@@ -162,7 +162,7 @@
         </v-tab-item>
       </template>
       <!-- 项目 -->
-
+   
       <!-- 附件 -->
       <template>
         <v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">
@@ -340,12 +340,14 @@ export default {
       })
     },
     selectchangeFund(e) {
+      console.log(e)
       this.fundDirectory.forEach(item => {
-        if (item.dwqch == e) {
+        if (item.zjhm == e) {
           this.skdw = {
             khh: item.khyh,
             yhzh: item.yhzh,
             dwqch: item.dwqch,
+            zjhm: item.zjhm
           }
         }
       })
@@ -495,20 +497,21 @@ export default {
               let ismoney = '幢上付款金额全未空'
               this.ywData.yd_f.zhlist.forEach((item, index) => {
                 this.jianguanzi.push({ zijin: item.jgzjzje / 10000 })
-                //item.jgzjzje = item.jgzjzje/10000
-                if (item.skdw && item.skdw.length > 1) {
-
+                if (item.skdw && item.skdw.length > 0) {
+                  this.skdw = item.skdw[0]
                 } else {
                   item.skdw = [{
                     khh: null,
                     yhzh: '',
                     dwqch: '',
+										zjhm:''
                   }]
-                }
-                this.skdw = {
-                  khh: item.skdwkhh,
-                  yhzh: item.skdwyhzh,
-                  dwqch: item.skdwqch,
+                  this.skdw = {
+                    khh: null,
+                    yhzh: '',
+                    dwqch: '',
+										zjhm:''
+                  }
                 }
                 if (item.zdBqzcfs != null & item.zdBqzcfs != 0) {
                   item.fkyt = item.zdFkyt
@@ -591,9 +594,7 @@ export default {
     zhuanginfo(callback) {
       if (this.$refs.form_hd_1.validate()) {
         this.ywData.yd_f.zhlist.forEach(item => {
-          item.skdwkhh = this.skdw.khh
-          item.skdwyhzh = this.skdw.yhzh
-          item.skdwqch = this.skdw.dwqch
+          item.skdw = [this.skdw]
         })
         this.$api.saveData(this.ywData).then(async res => {
           this.ywbh = res;

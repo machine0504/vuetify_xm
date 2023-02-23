@@ -273,6 +273,7 @@ export default {
 						res.hd = {
 							ywxlxh:802405
 						}
+						res.glywbh = item.ywbh
 						res.ywxh = this.ywxh
 						res.ywbh = ''
             await this.$api.saveData(res).then(async res => {
