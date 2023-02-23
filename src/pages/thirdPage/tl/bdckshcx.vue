@@ -7,7 +7,6 @@ export default {
     return {}
   },
   created() {
-    this.$loading.show()
     if (this.$bit.deviceType == 'Mobile') {
       if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
         let url = encodeURIComponent(`http://60.173.22.133:8080/cadastralmap/`)

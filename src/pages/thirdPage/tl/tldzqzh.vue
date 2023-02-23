@@ -2,7 +2,8 @@
   <div class="wrap">
     <template v-if="dataList.length > 0">
       <div v-for="(item, index) in dataList" :key="index" class="content">
-        <span>{{ item.certificateNumber }}</span>
+        <span class="bdcqzh">{{ item.certificateNumber }}</span>
+        <span class="open">点击图片可放大</span>
         <img
           :src="'data:image/png;base64,' + item.fileBase64"
           alt="点击放大"
@@ -28,7 +29,16 @@ export default {
           certificateType: this.$route.query.certificateType,
         })
         .then((res) => {
-          this.dataList = res.dataList
+          if(res.dataList){
+            this.dataList = res.dataList
+          }else{
+            this.$confirm('未找到匹配的证照信息',[{
+                text:'知道了',
+                onPress: () => {
+                    this.$router.back()
+                },
+            }])
+          }
         })
     } else {
       this.$confirm('参数不全!', [
@@ -60,21 +70,30 @@ export default {
   justify-content: center;
   align-items: center;
   .content {
-    padding: 16px;
-    width: 80%;
+    width: 90%;
     height: auto;
-    border: 1px dashed #000;
-    border-radius: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    span {
+    .bdcqzh {
       display: block;
       width: 100%;
       height: 36px;
       line-height: 36px;
+      font-size: 18px;
+      font-weight: 400;
       text-align: center;
+      word-break: break-all;
+    }
+    .open{
+        font-size: 14px;
+        color: orange;
+        display: block;
+        text-align: center;
+        width: 100%;
+        height: 24px;
+        line-height: 24px;
     }
     img {
       display: block;
