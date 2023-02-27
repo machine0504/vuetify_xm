@@ -708,6 +708,8 @@ export default {
                 if (this.formValidateFn()) {
                   await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
                     await this.$loading.show();
+					//更新輸出
+					await updateWdTb(this.ywbh);
                     await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
                       await this.$loading.hide();
                       await this.$confirm(`提交成功!`, [{
