@@ -93,6 +93,7 @@
   </v-container>
 </template>
 <script>
+/*eslint-disable*/
 import axios from 'axios'
 export default {
   data() {
@@ -588,7 +589,7 @@ export default {
 			console.log(this.testInput.replaceAll(' ',''))
 		},
 		async test13(){
-			this.$popNotice({title:'提示',type:'xtqfmm'})
+			
 		}
   },
 }
