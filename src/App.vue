@@ -990,10 +990,15 @@ export default {
         }
       } else {
         if (this.$route.Path !== '/index') {
-          if (window.history.length > 1) {
-            this.$router.back();
-          } else {
-            window.close();
+          //跳到iframe_page界面的 点击返回直接返回首页
+          if(window.location.hash.indexOf('iframe_page')!=-1){
+            this.$router.replace('/index')
+          }else{
+            if (window.history.length > 1) {
+              this.$router.back();
+            } else {
+              window.close();
+            }
           }
         }
       }

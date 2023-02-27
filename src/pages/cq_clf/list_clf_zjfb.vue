@@ -306,8 +306,8 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     return false
                 }
                  //先判断是否有房源发布业务
-                let fwxx = await this.$http.get('/validate/validate/publish/is/only?bdcqzh='+weituo.jd_ql.syq[0].djywzmzshm)
-                    if(!fwxx.isPass){
+                let fwxx = await this.$http.get(`/validate/validate/publish/is/only?bdcqzh=${weituo.jd_ql.syq[0].djywzmzshm}&bdcdyh=${weituo.jd_f.zhlist[0].hlist[0].hdjdydm}&fbm=${''}`)
+                if(!fwxx.isPass){
                     this.$loading.hide()
                     this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
                     return false

@@ -83,8 +83,8 @@
             </v-row>
           </v-card-text>
         </v-card>
-        <!-- 宝鸡供暖 -->
-        <v-card outlined class="mb-2" v-if="versionType.indexOf('宝鸡')!=-1">
+        <!-- 供暖 -->
+        <v-card outlined class="mb-2" v-if="versionType.indexOf('宝鸡')!=-1||versionType.indexOf('邢台')!=-1">
           <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
             线上过户时需填写,如不需要线上过户请勿填写
           </span>
@@ -108,7 +108,7 @@
           </v-card-text>
         </v-card>
         <!-- 有线电视 -->
-        <v-card outlined class="mb-2" v-if="versionType.indexOf('宝鸡')==-1">
+        <v-card outlined class="mb-2" v-if="versionType.indexOf('宝鸡')==-1&&versionType.indexOf('邢台')==-1">
           <span class="pt-2" style="margin-left: 16px; color: #aaa; display: inline-block">
             线上过户时需填写,如不需要线上过户请勿填写
           </span>
@@ -160,7 +160,7 @@
               </span>
             </v-radio-group>
           </template>
-          <template v-if="heating.dialogCompany&&versionType.indexOf('宝鸡')!=-1">
+          <template v-if="heating.dialogCompany&&(versionType.indexOf('宝鸡')!=-1||versionType.indexOf('邢台')!=-1)">
             <v-radio-group v-model="heating.companyIndex">
               <span class="my-1" v-for="(company,index) in heating.companyList" :key="index">
                 <v-radio :value="index+1" :label="'公司全称：' + company.systemName + ' 证件号码：' + company.systemCode"></v-radio>
@@ -180,10 +180,10 @@
           <v-btn color="green darken-1" text @click="cancelCompany">
             返回
           </v-btn>
-          <v-btn v-if="versionType.indexOf('宝鸡')==-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':'tv')">
+          <v-btn v-if="versionType.indexOf('宝鸡')==-1&&versionType.indexOf('邢台')==-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':'tv')">
             确认
           </v-btn>
-          <v-btn v-if="versionType.indexOf('宝鸡')!=-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':heating.dialogCompany? 'heating':'tv')">
+          <v-btn v-if="versionType.indexOf('宝鸡')!=-1||versionType.indexOf('邢台')!=-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':heating.dialogCompany? 'heating':'tv')">
             确认
           </v-btn>
         </v-card-actions>

@@ -416,6 +416,30 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'ysxkfk'
     }
+    //邢台法院执行
+    let xtfyzx={
+        hdzsmc:'全款买卖(法院执行)',
+        sjywmc:'全款买卖(法院执行)',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_clf?ywxh=15991&ywxlxh=17819')
+        },
+        hdtb:'法院判决.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'xtfyzx'
+    }
+    //预售许可反馈
+    let xtjc={
+        hdzsmc:'全款买卖(继承)',
+        sjywmc:'全款买卖(继承)',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_clf?ywxh=15991&ywxlxh=18200')
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'xtjc'
+    }
     let objArr=menu
     //如果没有以下这三个分组 创建分组 为了放自定义菜单
 
@@ -479,6 +503,10 @@ function customMenuAddGroup(menu){
             else if(v.fzmc=='存量房业务办理'){
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
                     menu[i].children.push(tlfypj)
+                }
+                if(window.baseConfig.versionType.indexOf('邢台') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
+                    menu[i].children.push(xtfyzx)
+                    menu[i].children.push(xtjc)
                 }
             }
             else if(v.fzmc=='预售许可业务办理'){

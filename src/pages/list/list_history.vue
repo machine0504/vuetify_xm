@@ -429,7 +429,11 @@ export default {
     async goDetailFn(item) {
       console.log(item)
       await this.$loading.show();
-			if(item.llywmc.indexOf('期转现') != -1){
+      if(item.llywmc.indexOf('补证换证') != -1){
+				this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh })
+			}else if(item.llywmc.indexOf('资金名录关联') != -1){
+				this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh })
+			}else if(item.llywmc.indexOf('期转现') != -1){
 				this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
 			}else if(this.versionType.indexOf('汉中') != -1&&item.llywmc.indexOf('账户管理') != -1){
 				this.$bit.router.push('/zhglDetail', { ywbh: item.ywbh, ywxh: item.hddyxh })
@@ -470,7 +474,10 @@ export default {
         } else if (item.llywmc.indexOf('宗地更正') != -1 || item.llywmc.indexOf('幢更正') != -1 || item.llywmc.indexOf('项目更正') != -1) {
           await this.$loading.hide()
           this.$bit.router.push('/detail_gengzheng', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('预售许可') != -1) {
+        } else if (item.llywmc.indexOf('预售方案新建') != -1) {
+          await this.$loading.hide();
+          this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }  else if (item.llywmc.indexOf('预售许可') != -1) {
           if (item.sjywmc.indexOf('单位管理') != -1) {
             await this.$loading.hide()
             this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -494,7 +501,7 @@ export default {
           else {
             this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
           }
-        } else if (item.llywmc.indexOf('预售方案') != -1) {
+        }else if (item.llywmc.indexOf('预售方案') != -1) {
           await this.$loading.hide();
           this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('建设进度查勘') != -1) {

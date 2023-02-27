@@ -160,6 +160,9 @@
               <v-btn class="add-btn" depressed text color="primary" @click="getDataList(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1">
                 <span style="font-size: 16px">拉取资料</span>
               </v-btn>
+              <v-btn class="add-btn" depressed text color="primary" @click="openDHYDialog(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1&&$bit.deviceType == 'PC'">
+                <span style="font-size: 16px">多合一查询</span>
+              </v-btn>
             </div>
             <up-load v-if="up.wjmc!='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
             <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') == -1" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
@@ -245,6 +248,71 @@
               下载
             </v-btn>
           </v-card-actions>
+        </v-card>
+      </v-dialog>
+      <!-- 铜陵多合一查询 -->
+      <v-dialog v-model="TLDialogDHY" hide-overlay fullscreen>
+        <v-card>
+          <v-toolbar dark color="primary">
+            <v-spacer></v-spacer>
+            <v-btn icon dark @click="TLDialogDHY=false">
+              <v-icon large>mdi-close</v-icon>
+            </v-btn>
+          </v-toolbar>
+          <v-card-text class="pa-2 pb-3 pt-1">
+            <v-row style="padding:0;margin:0;">
+              <v-col cols="12" sm="12" md="6" lg="4">
+                <bit-input class="search-input" v-model="DHYbdcdydm" auto-grow label="不动产单元号"></bit-input>
+              </v-col>
+              <v-col cols="12" sm="12" md="6" lg="4">
+                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="getDHYdata">
+                  <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                  搜索
+                </v-btn>
+              </v-col>
+            </v-row>
+            <v-row style="padding:0;margin:0;">
+              <v-col cols="12" style="padding:0;margin:0;">
+                <v-tabs v-model="DHYtab" @change="DHYtabChange">
+                  <template v-for="(item,index) in DHYitems">
+                    <v-tab :value="index" :key="'DHYtab_' + index">{{item.name}}(点击查询)</v-tab>
+                    <v-tab-item :value="index" :key="'DHYtabitem_' + index" v-if="item.data.inFaceName">
+                      <p class='DHYtitle'>{{item.data.inFaceName}}</p>
+                      <v-row style="padding:0;margin:0;">
+                        <v-col cols="12" sm="12" md="6" lg="3" v-for="(item1,index) in item.data.dataInfo" :key="'item_' + index" style="display:flex;padding:0;margin:0;">
+                          <div class="DHYitem bgc">{{item1.key}}</div>
+                          <div class="DHYitem ">{{item1.value}}</div>
+                        </v-col>
+                      </v-row>
+                      <p class='DHYtitle divider'>----------------------------以下为附件材料----------------------------</p>
+                      <v-row style="padding:0;margin:0;" v-for="(item2,index) in item.data.dataFileList" :key="'item_fiel_' + index">
+                        <v-col class="DHYitemfile bgc" style="display:flex;padding:0;margin:0;">
+                          {{item2.fname}}
+                        </v-col>
+                        <v-col class="DHYitemfile" cols="9" style="display:flex;padding:0;margin:0;">
+                          {{item2.name}}
+                        </v-col>
+                        <v-col class="DHYitemfile bgc" style="display:flex;padding:0;margin:0;">
+                          <span style="cursor:pointer;margin-right:20px;" @click="openFile(item2)">预览</span>
+                          <span style="cursor:pointer;" @click="link(item2)">关联</span>
+                        </v-col>
+                      </v-row>
+                      <p class='DHYtitle divider'>---------------------------------------------------------------------</p>
+                      <v-row style="padding:0;margin:0;">
+                        <v-col class="DHYitemfile bgc" style="display:flex;padding:0;margin:0;">
+                          查询时间
+                        </v-col>
+                        <v-col class="DHYitemfile" cols="9" style="display:flex;padding:0;margin:0;border-right:0">
+                          {{item.data.queryTime}}
+                        </v-col>
+                        <v-col class="DHYitemfile" style="display:flex;padding:0;margin:0;border-left:0"></v-col>
+                      </v-row>
+                    </v-tab-item>
+                  </template>
+                </v-tabs>
+              </v-col>
+            </v-row>
+          </v-card-text>
         </v-card>
       </v-dialog>
       <!-- 铜陵拉取资料 -->
@@ -398,7 +466,12 @@ export default {
       dzsphmRules: [v => !!v || '电子税票号码不能为空'],
       valid_gz: true,
       //电子税票号码
-      dzsphm: ''
+      dzsphm: '',
+      // 铜陵多合一查询
+      TLDialogDHY: false,
+      DHYbdcdydm: '',
+      DHYitems: [],
+      DHYtab: 0
     };
   },
   props: {
@@ -457,6 +530,10 @@ export default {
     }
   },
   async created() {
+    //铜陵多合一查询条目
+    if (this.versionType.indexOf('铜陵') >= 0 && this.$bit.deviceType == 'PC') {
+      this.getDHYitems()
+    }
     //铜陵添加监听事件
     this.$eventBus.$on("dzqzqz", this.dzqsxg)
     if (this.versionType.indexOf('铜陵') >= 0) {
@@ -598,10 +675,10 @@ export default {
   },
   methods: {
     //查看完税证明参考示例
-    seeWszmSl(){
+    seeWszmSl() {
       this.$hevueImgPreview({
-          url: require('../../assets/完税证明示例.png'),
-          mainBackground: 'rgba(0, 0, 0, .5)', // 整体背景颜色
+        url: require('../../assets/完税证明示例.png'),
+        mainBackground: 'rgba(0, 0, 0, .5)', // 整体背景颜色
       })
     },
     //铜陵演示拉取土地信息
@@ -1240,6 +1317,92 @@ export default {
         }
       })
     },
+    //铜陵多合一查询
+    openDHYDialog(wjmc, wjxh, index) {
+      this.currentDataItem = {
+        wjmc,
+        wjxh,
+        index
+      }
+      this.TLDialogDHY = true
+    },
+    getDHYdata() {
+      if (this.DHYbdcdydm) {
+        this.$http.post("/adiAllPost/dsj-dchy-dchyInfo", {
+          bdcdyh: this.DHYbdcdydm,
+          code: this.DHYitems[this.DHYtab].code
+        }).then(res => {
+          let arr = []
+          for (let i in res.dataInfo) {
+            arr.push({
+              key: i,
+              value: res.dataInfo[i]
+            })
+          }
+          res.dataInfo = arr
+          this.DHYitems[this.DHYtab].data = res
+          this.DHYitems[this.DHYtab].hasGotData = true
+        })
+      } else {
+        this.$message.error('请输入不动产单元号！')
+      }
+    },
+    DHYtabChange() {
+      if (!this.DHYitems[this.DHYtab].hasGotData && this.DHYbdcdydm) {
+        this.getDHYdata()
+      }
+    },
+    getDHYitems() {
+      this.$http.post("/adiAllPost/dsj-dchy-paramsName", {}).then(res => {
+        this.DHYitems = res.InfaceInfos.map(item => {
+          item.data = {}
+          item.hasGotData = false
+          return item
+        })
+      })
+    },
+    openFile(item) {
+      window.open(item.path)
+    },
+    link(item) {
+      this.$http.post("/adiAllPost/dsj-dchy-downDchyFile", {
+        path: item.path
+      }).then(res => {
+        console.log(res)
+        if (res.format == 'pdf') {
+          this.$http
+            .post("/file/upload", {
+              zjxh: this.currentDataItem.wjxh,
+              ywbh: this.ywbh,
+              zjmc: this.currentDataItem.wjmc,
+              imgdata: res.fileBase64,
+              sjly: "大数据中心",
+              suffix: "pdf"
+            })
+            .then((res) => {
+              this.zjlistData[this.currentDataItem.index].uploadList.push(res);
+              this.currentDataItem = {}
+              this.$forceUpdate()
+              this.$message.success('关联成功')
+            });
+        } else {
+          this.$http
+            .post("/file/upload", {
+              zjxh: this.currentDataItem.wjxh,
+              ywbh: this.ywbh,
+              zjmc: this.currentDataItem.wjmc,
+              imgdata: res.fileBase64,
+              sjly: "大数据中心"
+            })
+            .then((res) => {
+              this.zjlistData[this.currentDataItem.index].uploadList.push(res);
+              this.currentDataItem = {}
+              this.$forceUpdate()
+              this.$message.success('关联成功')
+            });
+        }
+      })
+    },
     // 铜陵获取资料列表
     getDataList(wjmc, wjxh, index) {
       this.currentDataItem = {
@@ -1453,5 +1616,47 @@ export default {
 .zj-title {
   padding: 0 10px;
   color: #999;
+}
+.DHYtitle {
+  padding: 10px 0;
+  text-align: center;
+  width: 100%;
+  font-size: 16px;
+  background-color: red;
+  font-weight: bold;
+  margin-bottom: 0;
+  margin-top: 20px;
+  color: #000;
+}
+.divider {
+  font-weight: normal;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  margin-top: 0px;
+}
+.DHYitem {
+  height: 100px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ccc;
+  font-size: 17px;
+  color: #000;
+}
+.border-left-none {
+  border-left: 0;
+}
+.bgc {
+  background-color: #f5f5db;
+}
+.DHYitemfile {
+  padding: 10px 0 !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  color: #000;
 }
 </style>

@@ -17,21 +17,21 @@
               </v-col>
               <!-- 业务细类 -->
               <template>
-								<template v-if="ywdy.hddy.llywmc.indexOf('标注')!=-1">
-								  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								    <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-								  </v-col>
-									<template v-if="ywdy.hddy.llywmc.indexOf('房屋性质')!=-1">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select noDefault :disabled="!bzCanEdit()" required auto-grow label="房屋性质" v-model="data.hd.fwxz" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue" :rules="formRules.NOEmpty"></bit-select>
-										</v-col>
-									</template>
-									<template v-if="ywdy.hddy.llywmc.indexOf('资金监管')!=-1">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input :disabled="!bzCanEdit()" required auto-grow label="取消资金监管原因" v-model="data.hd.yy" :rules="formRules.NOEmpty"></bit-input>
-										</v-col>
-									</template>	
-								</template>
+                <template v-if="ywdy.hddy.llywmc.indexOf('标注')!=-1">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                  </v-col>
+                  <template v-if="ywdy.hddy.llywmc.indexOf('房屋性质')!=-1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select noDefault :disabled="!bzCanEdit()" required auto-grow label="房屋性质" v-model="data.hd.fwxz" :items="tempSelectList.fwxz" itemText="dickey" itemValue="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                    </v-col>
+                  </template>
+                  <template v-if="ywdy.hddy.llywmc.indexOf('资金监管')!=-1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input :disabled="!bzCanEdit()" required auto-grow label="取消资金监管原因" v-model="data.hd.yy" :rules="formRules.NOEmpty"></bit-input>
+                    </v-col>
+                  </template>
+                </template>
                 <template v-else-if="data.hd.ywxlxhAbled==false">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
@@ -39,28 +39,28 @@
                 </template>
                 <template v-else-if="versionType.indexOf('重庆')!=-1&&ywdy.hddy.llywmc.indexOf('更内容')<0">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                     <bit-input disabled auto-grow label="业务细类名称" :value="chhongqingmc"></bit-input>
+                    <bit-input disabled auto-grow label="业务细类名称" :value="chhongqingmc"></bit-input>
                   </v-col>
                 </template>
                 <template v-else-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
-									<template v-if="ywdy.hddy.hdczqllb=='抵押权'">
-									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									    <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-									  </v-col>
-									</template>
-									<template v-if="ywdy.hddy.hdczqllb=='限制权'&&versionType.indexOf('邢台')!=-1">
-									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									    <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-									  </v-col>
-									</template>
+                  <template v-if="ywdy.hddy.hdczqllb=='抵押权'">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                    </v-col>
+                  </template>
+                  <template v-if="ywdy.hddy.hdczqllb=='限制权'&&versionType.indexOf('邢台')!=-1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                    </v-col>
+                  </template>
                 </template>
-								<template v-else>
-									<template>
-									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									    <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-									  </v-col>
-									</template>
-								</template>
+                <template v-else>
+                  <template>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                    </v-col>
+                  </template>
+                </template>
               </template>
               <!-- 拆迁安置 -->
               <template v-if="+data.hd.ywxlxh == 18297">
@@ -76,81 +76,86 @@
               <template v-else>
                 <!-- 所有权 -->
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount<2">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount<2&&ywdy.hddy.llywmc.indexOf('补证换证') == -1">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()&&versionType.indexOf('宝鸡')==-1">
                       <bit-input-2 :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="万元" :rules="canEdit()?nsdjRules():[]"></bit-input-2>
-										</template>
+                    </template>
                     <template v-else>
                       <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
                     </template>
                   </v-col>
-									<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&data.hCount>=2&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
-									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									    <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
-									  </v-col>
-									  <template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
-									  	<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									  	  <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-									  	    <bit-input-2 :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元" ></bit-input-2>
-									  	  </template>
-									  	  <template v-else>
-									  	    <bit-input :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="元"></bit-input>
-									  	  </template>
-									  	</v-col>
-									  </template>
-									</template>
-                  <template  v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1">
-										<template v-if="versionType.indexOf('北海')!=-1">
-											<template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												  <bit-select :required="canEdit()" label="贷款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].dklb" :items="dklbData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
-												</v-col>
-											</template>
-											<template v-else>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												  <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
-												</v-col>
-											</template>
-										</template>
+                  <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&data.hCount>=2&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                    </v-col>
+                    <template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <template v-if="isStaff==='是'&&$bitconfig.showWY()">
+                          <bit-input-2 :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元"></bit-input-2>
+                        </template>
+                        <template v-else>
+                          <bit-input :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="元"></bit-input>
+                        </template>
+                      </v-col>
+                    </template>
+                  </template>
+                  <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1">
+                    <template v-if="versionType.indexOf('北海')!=-1">
+                      <template v-if="ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select :required="canEdit()" label="贷款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].dklb" :items="dklbData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                        </v-col>
+                      </template>
+                      <template v-else>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                        </v-col>
+                      </template>
+                    </template>
                     <template v-if="versionType.indexOf('北海')==-1">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                       </v-col>
                     </template>
-										
+
                     <template v-if="data.yd_ql.syq[0].fkfs&&(data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1||(versionType.indexOf('北海')!=-1&&data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1))">
-											<template v-if="versionType.indexOf('北海')!=-1&&data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')==-1">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												  <bit-select :required="canEdit()" label="贷款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].dklb" :items="dklbData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
-												</v-col>
-											</template>
-											<template v-if="data.hCount<2">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												  <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-												    <bit-input-2 :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元"  :rules="canEdit()?sfkRules('万元'):[]"></bit-input-2>
-												  </template>
-												  <template v-else>
-												    <bit-input :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="元" :rules="canEdit()?sfkRules('元'):[]"></bit-input>
-												  </template>
-												</v-col>
-											</template>
-											<template v-else>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												  <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-												    <bit-input-2 :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元" ></bit-input-2>
-												  </template>
-												  <template v-else>
-												    <bit-input :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="元"></bit-input>
-												  </template>
-												</v-col>
-											</template>
-                      
+                      <template v-if="versionType.indexOf('北海')!=-1&&data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')==-1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select :required="canEdit()" label="贷款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].dklb" :items="dklbData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                        </v-col>
+                      </template>
+                      <template v-if="data.hCount<2">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <template v-if="isStaff==='是'&&$bitconfig.showWY()">
+                            <bit-input-2 :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元" :rules="canEdit()?sfkRules('万元'):[]"></bit-input-2>
+                          </template>
+                          <template v-else>
+                            <bit-input :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="元" :rules="canEdit()?sfkRules('元'):[]"></bit-input>
+                          </template>
+                        </v-col>
+                      </template>
+                      <template v-else>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <template v-if="isStaff==='是'&&$bitconfig.showWY()">
+                            <bit-input-2 :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元"></bit-input-2>
+                          </template>
+                          <template v-else>
+                            <bit-input :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="元"></bit-input>
+                          </template>
+                        </v-col>
+                      </template>
+
                     </template>
-										
+
                   </template>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                    </v-col>
+                  </template>
+                  <template v-if="ywdy.hddy.sjywmc.indexOf('补证换证')!=-1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input required auto-grow label="原因" v-model="data.yd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
                   </template>
                 </template>
@@ -159,11 +164,11 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input disabled auto-grow date label="申请日期" v-model="data.hd.cjsj"></bit-input>
                   </v-col>
-									<template v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1&&ywdy.hddy.llywmc.indexOf('存量房')!=-1&&versionType.indexOf('盐城')!=-1">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										  <bit-select :disabled="!canEdit()" :required="canEdit()" noDefault label="是否为购房贷款" v-model="data.hd.sfgfdk" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemText="dickey" itemValue="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
-										</v-col>
-									</template>
+                  <template v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1&&ywdy.hddy.llywmc.indexOf('存量房')!=-1&&versionType.indexOf('盐城')!=-1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select :disabled="!canEdit()" :required="canEdit()" noDefault label="是否为购房贷款" v-model="data.hd.sfgfdk" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemText="dickey" itemValue="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                    </v-col>
+                  </template>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.dyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
@@ -183,24 +188,24 @@
                 </template>
                 <!-- 限制权 -->
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
-									<template v-if="versionType.indexOf('邢台')!=-1">
-										<v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										  <bit-input :disabled="!canEdit()" auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm"></bit-input>
-										</v-col>
-									</template>
-									<template v-else>
-										<v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										  <bit-input :disabled="!canEdit()" required auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
-										</v-col>
-									</template>
+                  <template v-if="versionType.indexOf('邢台')!=-1">
+                    <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input :disabled="!canEdit()" auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm"></bit-input>
+                    </v-col>
+                  </template>
+                  <template v-else>
+                    <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input :disabled="!canEdit()" required auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                    </v-col>
+                  </template>
                   <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="限制注销原因" v-model="data.yd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                 </template>
               </template>
-              <v-col v-if="versionType.indexOf('铜陵')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('铜陵')>=0&&ywdy.hddy.llywmc.indexOf('补证换证') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
-							</v-col>
+              </v-col>
             </v-row>
           </v-card-text>
         </v-card>
@@ -254,10 +259,10 @@ export default {
       type: Boolean,
       default: false
     },
-    forceNoChange:{
-			type: Boolean,
-			default: false
-		}
+    forceNoChange: {
+      type: Boolean,
+      default: false
+    }
   },
   components: {},
   data() {
@@ -266,37 +271,37 @@ export default {
       fkfsData: [],
       dklbData: [],
       nameExit,
-			editZdArr:['cjjg',''],
-			versionType:window.baseConfig.versionType,
-			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
+      editZdArr: ['cjjg', ''],
+      versionType: window.baseConfig.versionType,
+      tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
 
       //20200316重庆用户要求写死
-      chhongqingmc:'存量房买卖',
+      chhongqingmc: '存量房买卖',
 
-      sfqzqzvalue:'',
-      sfqzqzxz:[{text:'是',value:"是"},{text:'否',value:"否"}],
+      sfqzqzvalue: '',
+      sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
     };
   },
   async created() {
     if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
       this.fkfsData = [{ dickey: '分期付款' }];
-			if(this.versionType.indexOf('北海')!=-1){
-				this.data.yd_ql.syq[0].fkfs = '分期付款';
-			}
+      if (this.versionType.indexOf('北海') != -1) {
+        this.data.yd_ql.syq[0].fkfs = '分期付款';
+      }
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
-			if(this.versionType.indexOf('北海')!=-1){
-				this.data.yd_ql.syq[0].fkfs = '按揭贷款';
-			}
+      if (this.versionType.indexOf('北海') != -1) {
+        this.data.yd_ql.syq[0].fkfs = '按揭贷款';
+      }
     }
-		this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
-    if(this.versionType.indexOf('铜陵')>=0){
-      this.$http.post('/jgdzqz/hqywqzzt',{ywbh: this.ywbh} ).then(res=>{
-        if(res&&res.ywsfxyqz=='是'){
+    this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
+    if (this.versionType.indexOf('铜陵') >= 0) {
+      this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh }).then(res => {
+        if (res && res.ywsfxyqz == '是') {
           this.sfqzqzvalue = '是'
         }
       })
@@ -312,43 +317,46 @@ export default {
       return this.$refs.form_hd2.validate();
     },
     canEdit(zd) {
-      //添加北海是否能编辑判断 产生资金监管子账号后不可编辑数据
-      if(this.versionType.indexOf('北海')>=0&&this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc&&this.data.hd.sjywmc=='存量房转移（买卖）'){
+      if (this.ywdy.hddy.sjywmc.indexOf('补证换证') != -1) {
         return false
       }
-      if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
-				return false;
-			}else if(this.forceNoChange){
-				//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
-				return false
-			}else if (this.data.hd.type == 'revoke') {
+      //添加北海是否能编辑判断 产生资金监管子账号后不可编辑数据
+      if (this.versionType.indexOf('北海') >= 0 && this.data && this.data.zjjg && this.data.zjjg.jgzhmc && this.data.hd.sjywmc == '存量房转移（买卖）') {
+        return false
+      }
+      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+        return false;
+      } else if (this.forceNoChange) {
+        //这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
+        return false
+      } else if (this.data.hd.type == 'revoke') {
         return false;
       } else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
         return false;
-      } else if(this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('更内容') != -1){
-				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&& this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
-				  return true
-				} else {
-				  return false;
-				}
-			} else if (this.ywdy.hddy.hdczqllb === '限制权') {
+      } else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('更内容') != -1) {
+        if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
+          return true
+        } else {
+          return false;
+        }
+      } else if (this.ywdy.hddy.hdczqllb === '限制权') {
         if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
           return true;
         } else {
           return false;
         }
       } else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1 && this.data.hd.jfjfz && this.data.hd.jfjfz == '是') {
-        if(this.versionType.indexOf('延安')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&&zd=='cjjg'){
-					return true;
-				}else if (this.confirm.dlr == '是') {
+        if (this.versionType.indexOf('延安') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && zd == 'cjjg') {
+          return true;
+        } else if (this.confirm.dlr == '是') {
           return false;
         } else {
           return false;
         }
       } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签') {
-        if(this.versionType.indexOf('府谷')!=-1&&this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是'&&(zd=='cjjg'||zd=='sfkje')){
-        	return true;
-        }else if (this.isStaff == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+        if (this.versionType.indexOf('府谷') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && (zd == 'cjjg' || zd == 'sfkje')) {
+          return true;
+        } else if (this.isStaff == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
           return true;
         } else {
           return false;
@@ -374,39 +382,39 @@ export default {
     },
     //注销原因是否可编辑
     zxyyCanEdit() {
-      if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
-      	return false;
-      }else if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
+      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+        return false;
+      } else if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
         return true;
       } else {
         return false;
       }
     },
-		//标注 房屋性质 监管原因 是否可编辑
-		bzCanEdit(){
-			if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
-				return false;
-			}else if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
-			  return true;
-			} else {
-			  return false;
-			}
-		},
+    //标注 房屋性质 监管原因 是否可编辑
+    bzCanEdit() {
+      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+        return false;
+      } else if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+        return true;
+      } else {
+        return false;
+      }
+    },
     //首付款校验
     sfkRules(dw) {
-			if(this.versionType.indexOf('北海')!=-1){
-				return [];
-			}else if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
-      	return [];
-      }else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
+      if (this.versionType.indexOf('北海') != -1) {
+        return [];
+      } else if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+        return [];
+      } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
-        if(dw=='元'){
+        if (dw == '元') {
           return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.2, '成交价格')];
-        }else if(dw=='万元'){
-           return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg/10000, 0.2, '成交价格')];
+        } else if (dw == '万元') {
+          return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.2, '成交价格')];
         }
-       
+
       }
     },
     //拟售单价校验
@@ -414,7 +422,7 @@ export default {
       if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
-		if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
+    if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
           return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
             this.data.yd_f.zhlist[0].hlist[0].nsdj,
             this.data.yd_f.zhlist[0].hlist[0].jzmj)];
@@ -423,51 +431,51 @@ export default {
         }
       }
     }, */
-	//拟售单价和最低限价校验
-	nsdjRules() {
-	  if(this.data.hd.cxjysfyba&&this.data.hd.cxjysfyba===true){
-	  	return [];
-	  }else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
-	    return [];
-	  } else {
-		if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
-			//北海曾彦宁20220921-003  需求清单
-			if(this.versionType.indexOf('北海')!=-1 ){
-				return [...this.formRules.moneyRules, ...this.formRules.nsdjBHJYbn(this.data.yd_ql.syq[0].cjjg,
-				this.data.yd_f.zhlist[0].hlist[0].nsdj,
-				this.data.yd_f.zhlist[0].hlist[0].jzmj)];
-			}else{
-				//吴同20220517-004,规划用途”为“车库等”不需要进行85折的校验。
-				if(this.data.yd_f.zhlist[0].hlist[0].zdxj && this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
-					if(this.versionType.indexOf('盐城')!=-1 ){
-						return [...this.formRules.moneyRules, ...this.formRules.zdxjJYbn(this.data.yd_ql.syq[0].cjjg,
-						this.data.yd_f.zhlist[0].hlist[0].nsdj,
-						this.data.yd_f.zhlist[0].hlist[0].zdxj,
-						this.data.yd_f.zhlist[0].hlist[0].jzmj)];
-					}
-				}else{
-					if(this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅'){
-						if(this.versionType.indexOf('盐城')!=-1 ){
-							return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
-							this.data.yd_f.zhlist[0].hlist[0].nsdj,
-							this.data.yd_f.zhlist[0].hlist[0].jzmj)];
-						}else{
-							return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
-							this.data.yd_f.zhlist[0].hlist[0].nsdj,
-							this.data.yd_f.zhlist[0].hlist[0].jzmj)];
-						}
-					}else{
-						return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
-						this.data.yd_f.zhlist[0].hlist[0].nsdj,
-						this.data.yd_f.zhlist[0].hlist[0].jzmj)];
-					}
-				}
-			}
-	    } else {
-	      return [...this.formRules.moneyRules];
-	    }
-	  }
-	},
+    //拟售单价和最低限价校验
+    nsdjRules() {
+      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+        return [];
+      } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
+        return [];
+      } else {
+        if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
+          //北海曾彦宁20220921-003  需求清单
+          if (this.versionType.indexOf('北海') != -1) {
+            return [...this.formRules.moneyRules, ...this.formRules.nsdjBHJYbn(this.data.yd_ql.syq[0].cjjg,
+              this.data.yd_f.zhlist[0].hlist[0].nsdj,
+              this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+          } else {
+            //吴同20220517-004,规划用途”为“车库等”不需要进行85折的校验。
+            if (this.data.yd_f.zhlist[0].hlist[0].zdxj && this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅') {
+              if (this.versionType.indexOf('盐城') != -1) {
+                return [...this.formRules.moneyRules, ...this.formRules.zdxjJYbn(this.data.yd_ql.syq[0].cjjg,
+                  this.data.yd_f.zhlist[0].hlist[0].nsdj,
+                  this.data.yd_f.zhlist[0].hlist[0].zdxj,
+                  this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+              }
+            } else {
+              if (this.data.yd_f.zhlist[0].hlist[0].ghyt == '住宅') {
+                if (this.versionType.indexOf('盐城') != -1) {
+                  return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
+                    this.data.yd_f.zhlist[0].hlist[0].nsdj,
+                    this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+                } else {
+                  return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
+                    this.data.yd_f.zhlist[0].hlist[0].nsdj,
+                    this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+                }
+              } else {
+                return [...this.formRules.moneyRules, ...this.formRules.qtjgJYbn(this.data.yd_ql.syq[0].cjjg,
+                  this.data.yd_f.zhlist[0].hlist[0].nsdj,
+                  this.data.yd_f.zhlist[0].hlist[0].jzmj)];
+              }
+            }
+          }
+        } else {
+          return [...this.formRules.moneyRules];
+        }
+      }
+    },
     //限制权 法院只能发起司法限制 住建资规发起行政限制
     ywxlOptsFn() {
       if (this.ywdy.hddy.hdczqllb == '限制权') {
@@ -480,40 +488,48 @@ export default {
         return this.ywdy.ywxl;
       }
     },
-    selectchange(e){
-      if(e=='否'){
-        this.$confirm( '确认取消电子签名或签章,如果取消将删除所有的电子签名签章数据!', [
-          {text: '取消',onPress:async()=>{
-            this.sfqzqzvalue = '是'
-          }},
-          {text: '确定',onPress:async()=>{
-            this.$loading.show()
-            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-            await this.$http.post('/jgdzqz/bcywsfxyqz', {ywbh:this.ywbh,ywsfxyqz:'否'} )
-            this.$eventBus.$emit("dzqzqz", '否')
-            this.$loading.hide()
-          }},
-        ] )
-      }else{
-        this.$confirm( '确认需要开启电子签名签章？', [
-          {text: '取消',onPress:async()=>{
-            this.sfqzqzvalue = '否'
-          }},
-          {text: '确定',onPress:async()=>{
-            this.$loading.show()
-            await this.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
-            this.$eventBus.$emit("dzqzqz", '是')
-            this.$loading.hide()
-          }},
-				] )
-						
-				
+    selectchange(e) {
+      if (e == '否') {
+        this.$confirm('确认取消电子签名或签章,如果取消将删除所有的电子签名签章数据!', [
+          {
+            text: '取消', onPress: async () => {
+              this.sfqzqzvalue = '是'
+            }
+          },
+          {
+            text: '确定', onPress: async () => {
+              this.$loading.show()
+              await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
+              await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '否' })
+              this.$eventBus.$emit("dzqzqz", '否')
+              this.$loading.hide()
+            }
+          },
+        ])
+      } else {
+        this.$confirm('确认需要开启电子签名签章？', [
+          {
+            text: '取消', onPress: async () => {
+              this.sfqzqzvalue = '否'
+            }
+          },
+          {
+            text: '确定', onPress: async () => {
+              this.$loading.show()
+              await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
+              this.$eventBus.$emit("dzqzqz", '是')
+              this.$loading.hide()
+            }
+          },
+        ])
+
+
       }
     },
-    DZQMQZ(){
+    DZQMQZ() {
       if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.confirm.isFQR == '是') {
         return true
-      }else{
+      } else {
         return false
       }
     },
@@ -547,9 +563,8 @@ export default {
   padding: 0 !important;
 }
 .select-container {
-	position: relative;
-	padding: 0;
-	margin-bottom: 2px;
+  position: relative;
+  padding: 0;
+  margin-bottom: 2px;
 }
-
 </style>

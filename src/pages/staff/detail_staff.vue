@@ -36,6 +36,16 @@
             </v-tab>
             <v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
               <ydF2 :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+              <div v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案新建'">
+                <v-row
+                class="pa-0 ma-0"
+                v-for="(item, i) in modulesData.yd_f.zhlist"
+                :key="i + 'loupan'"
+              >
+                <lpb  :multipleChoice="true" :hddy="ywdy.hddy" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+              </v-row>
+              </div>
+              
             </v-tab-item>
           </template>
         </template>
@@ -353,11 +363,12 @@ import zjjg from '@/components/modules/zjjg.vue';
 import crj from '@/components/modules/crj.vue';
 
 import { updateExportYb, updateContractContentTb,updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import lpb from "@/components/modules/lpb.vue";
 import { formRules } from '@/common/validate-rules.js';
 import notice from '@/components/notice/notice.vue';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-  components: { hd2, jdGr2, jcxzf, jdQl2, jcxzq, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg, crj },
+  components: { hd2, jdGr2, jcxzf, jdQl2, jcxzq, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg, crj ,lpb},
   data() {
     return {
       tabTimer: null,
@@ -661,7 +672,11 @@ export default {
                 }
               } else if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
                 if (this.ywdy.hddy.hdczqllb == '限制权') {
-                  this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
+                  if(this.versionType.indexOf('北海')<0){
+                    this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
+                  }else{
+                    this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy,{});
+                  }
                 } else {
                   this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
                 }

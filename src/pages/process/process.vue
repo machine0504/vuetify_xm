@@ -58,7 +58,7 @@
                       <!-- 已完成的业务 -->
                       <v-stepper-step complete step="">
                         <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
+                          {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                           <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                         </span>
                         <v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
@@ -119,7 +119,7 @@
                       <!-- 进行中的业务 -->
                       <v-stepper-step complete complete-icon="" step="">
                         <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
+                          {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                           <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                           <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
                         </span>
@@ -193,7 +193,7 @@
                     <template v-if="lc.zt + '' == 'null'">
                       <v-stepper-step step="">
                         <span class="bz">
-                          {{ index + 1 }}.{{ lc.hdmc }}
+                          {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                           <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                         </span>
                       </v-stepper-step>
@@ -252,7 +252,7 @@
                           <!-- 已完成的业务 -->
                           <v-stepper-step complete step="">
                             <span class="bz">
-                              {{ index + 1 }}.{{ lc.hdmc }}
+                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <template v-if="paymentCode&&paymentCode!='{}' && ( lc.hdmc == '交款')&&(isTongLing)">
                                 <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
                                 <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
@@ -322,7 +322,7 @@
                           <!-- 进行中的业务 -->
                           <v-stepper-step complete complete-icon="" step="">
                             <span class="bz">
-                              {{ index + 1 }}.{{ lc.hdmc }}
+                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <template v-if="paymentCode&&paymentCode!='{}' && ( lc.hdmc == '交款')&&(isTongLing)">
                                 <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
                                 <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
@@ -402,7 +402,7 @@
                         <template v-if="lc.zt + '' == 'null'">
                           <v-stepper-step step="">
                             <span class="bz">
-                              {{ index + 1 }}.{{ lc.hdmc }}
+                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <!-- <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a> -->
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
@@ -1420,19 +1420,17 @@ export default {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
         } else if (this.versionType.indexOf('北海') >= 0) {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
-        } else {
+        } else if(this.versionType.indexOf('铜陵') >= 0 && (htmc == '不动产登记证明' || htmc == '不动产权证')){
+			let tzly='/third_page/tldzqzh?ywbh='+this.ywbh;
+			let tzly2='&certificateType='+htmc;
+			let tzUrl=tzly+tzly2;
+			this.$bit.router.push(tzUrl);
+		}else {
           if (url.indexOf("downloadofd") != -1) {
-            this.cqzOfdUrl = window.baseConfig.baseUrl + url;
-            this.downloadOFD();
+             this.cqzOfdUrl = window.baseConfig.baseUrl + url;
+             this.downloadOFD();
           } else {
-            //铜陵正式 查看 电子产权证
-            if (this.versionType.indexOf('铜陵') != -1 && window.baseConfig.lb.indexOf('测试') == -1 && htmc == '产权证') {
-              this.$confirm('请买方登录皖事通一体化平台,在我的不动产中查看!', [{
-                text: '知道了'
-              }])
-            } else {
-              this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
-            }
+             this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
           }
         }
       }
