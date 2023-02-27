@@ -180,10 +180,10 @@
           <v-btn color="green darken-1" text @click="cancelCompany">
             返回
           </v-btn>
-          <v-btn v-if="versionType.indexOf('宝鸡')==-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':'tv')">
+          <v-btn v-if="versionType.indexOf('宝鸡')==-1&&versionType.indexOf('邢台')==-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':'tv')">
             确认
           </v-btn>
-          <v-btn v-if="versionType.indexOf('宝鸡')!=-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':heating.dialogCompany? 'heating':'tv')">
+          <v-btn v-if="versionType.indexOf('宝鸡')!=-1||versionType.indexOf('邢台')!=-1" color="green darken-1" text @click="confirmCompany(water.dialogCompany? 'water':electricity.dialogCompany? 'electricity':gas.dialogCompany? 'gas':heating.dialogCompany? 'heating':'tv')">
             确认
           </v-btn>
         </v-card-actions>
