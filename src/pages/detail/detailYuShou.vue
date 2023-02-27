@@ -428,57 +428,111 @@
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<bit-input label="建筑物状态" disabled v-model="zmx.jzhwzht" auto-grow clearable></bit-input>
 							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="国有土地使用权证号" disabled v-model="ywData.jd_f.tdsyzh" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="土地批准用途" disabled v-model="ywData.jd_f.tdyt" clearable auto-grow></bit-input>
-                            </v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="土地使用权面积" disabled v-model="ywData.jd_f.zdmj" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="权证类型" disabled v-model="ywData.jd_f.qllx" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="使用权起始日期" disabled v-model="ywData.jd_f.qsrq" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="使用权起始日期" disabled v-model="ywData.jd_f.zzrq" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="土地使用权取得方式" disabled v-model="ywData.jd_f.qdfs" clearable auto-grow></bit-input>
-							</v-col>
-							 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="发证日期" disabled v-model="ywData.jd_f.fzrq" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建设用地规划许可证" disabled v-model="ywData.jd_f.jsydghxkzh" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="用地面积" disabled v-model="ywData.jd_f.zdmj" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建设工程规划许可证" disabled v-model="ywData.jd_f.ghxkzh" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建筑面积" disabled v-model="zmx.jzmj" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="规划编号" disabled v-model="zmx.ysdm" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建筑工程施工许可证" disabled v-model="ywData.jd_f.sgxkzh" clearable auto-grow></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建筑规模" disabled v-model="ywData.jd_f.xmztz" clearable auto-grow></bit-input>
-							</v-col>
                       </v-row>
                     </v-card-text>
                   </v-card>
                 </div>
 				
+				<div v-if="versionType.indexOf('北海')>=0">
+					<div class="bit-title" >
+					  <bit-title title="国有土地使用权证"></bit-title>
+					</div>
+					<v-card outlined >
+					  <v-card-text class="pa-2 pb-3 pt-1">
+						<v-row class="pa-0 ma-0" >
+						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="国有土地使用权证号" disabled v-model="ywData.jd_f.tdsyzh" clearable auto-grow></bit-input>
+						  </v-col>
+						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="土地批准用途" disabled v-model="ywData.jd_f.tdyt" clearable auto-grow></bit-input>
+						  </v-col>
+						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="土地使用权面积" disabled v-model="ywData.jd_f.zdmj" clearable auto-grow></bit-input>
+						  </v-col>
+						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="权证类型" disabled v-model="ywData.jd_f.qllx" clearable auto-grow></bit-input>
+						  </v-col>
+						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="使用权起始日期" disabled v-model="ywData.jd_f.qsrq" clearable auto-grow></bit-input>
+						  </v-col>
+						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="使用权终止日期" disabled v-model="ywData.jd_f.zzrq" clearable auto-grow></bit-input>
+						  </v-col>
+						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="土地使用权取得方式" disabled v-model="ywData.jd_f.qdfs" clearable auto-grow></bit-input>
+						  </v-col>
+						   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="发证日期" disabled v-model="ywData.jd_f.fzrq" clearable auto-grow></bit-input>
+						  </v-col>
+						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="容积率" auto-grow disabled v-model="ywData.jd_f.rjl" clearable ></bit-input>
+						  </v-col>
+						</v-row>
+					  </v-card-text>
+					</v-card>
+					
+					<div class="bit-title" >
+					  <bit-title title="建设用地规划许可证"></bit-title>
+					</div>
+					<div style="margin-top: 10px;" v-for="(zmx, index) in zhlist" :key="'indexjsyd_' + index" >
+					  <v-card outlined>
+						<v-card-text class="pa-2 pb-3 pt-1">
+						  <v-row class="pa-0 ma-0" >
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="建设用地规划许可证" disabled v-model="ywData.jd_f.jsydghxkzh" clearable auto-grow></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="用地面积" disabled v-model="ywData.jd_f.zdmj" clearable auto-grow></bit-input>
+								</v-col>
+						  </v-row>
+						</v-card-text>
+					  </v-card>
+					</div>
+					
+					<div class="bit-title" >
+					  <bit-title title="建设工程规划许可证"></bit-title>
+					</div>
+					<div style="margin-top: 10px;" v-for="(zmx, index) in zhlist" :key="'indexGcgh_' + index" >
+					  <v-card outlined>
+						<v-card-text class="pa-2 pb-3 pt-1">
+						  <v-row class="pa-0 ma-0" >
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="建设工程规划许可证" disabled v-model="zmx.ghxkzh" clearable auto-grow></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="建筑面积" disabled v-model="zmx.jzmj" clearable auto-grow></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="规划编号" disabled v-model="zmx.ysdm" clearable auto-grow></bit-input>
+								</v-col>
+						  </v-row>
+						</v-card-text>
+					  </v-card>
+					</div>
+					
+					<div class="bit-title" >
+					  <bit-title title="建设工程施工许可证"></bit-title>
+					</div>
+					<div style="margin-top: 10px;" v-for="(zmx, index) in zhlist" :key="'indexSgxk_' + index" >
+					  <v-card outlined>
+						<v-card-text class="pa-2 pb-3 pt-1">
+						  <v-row class="pa-0 ma-0" >
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="建筑工程施工许可证" disabled v-model="zmx.sgxkzh" clearable auto-grow></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="建筑规模" disabled v-model="zmx.xmztz" clearable auto-grow></bit-input>
+								</v-col>
+						  </v-row>
+						</v-card-text>
+					  </v-card>
+					</div>
+				</div>
 				<div class="pa-2" v-if="versionType.indexOf('邢台') !== -1 && ywdy.hddy.hdmc.indexOf('申请') ==-1 && ywdy.hddy.hdwzh.indexOf('首活动') ==-1 && grInfo.dwinfo.dwlb == '住建/房管'">
+					<ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist" ></ysxklpb>
+				</div>
+				
+				<div class="pa-2" v-if="versionType.indexOf('北海') !== -1 ">
 					<ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist" ></ysxklpb>
 				</div>
 				
@@ -724,7 +778,7 @@
 			                  <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 			                    <v-row align="center" justify="center" cols="4">
 			                      <div class='a-upload'>
-			                        <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel(item.zxh)"><span>
+			                        <v-btn style="height:0px;color:#888;" @click.stop="exportExcel(item.zxh)"><span>
 			                            导出拟售单价表</span></v-btn>
 			                      </div>
 			                    </v-row>
