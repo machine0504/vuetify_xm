@@ -117,18 +117,21 @@
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input v-if="versionType.indexOf('北海')<0&&versionType.indexOf('盐城')<0" :disabled="!canEditYHFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
-														<bit-autocomplete
+														<v-autocomplete
+														    class="autocomplete"
 														    v-else
 															:disabled="!canEditFn()"
 															label="监管银行名称"
 															v-model="gr.dwqch"
 															auto-grow
+															dense
+											                chips
 															@change="changeFn(arguments, gr)"
 															:items="yhList"
 															itemText="dwqch"
 															itemValue="dwqch"
-															returnItem
-														></bit-autocomplete>
+															no-data-text='搜索不到相关数据'
+														></v-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行信用代码" v-model="gr.zjhm"></bit-input>
@@ -1581,4 +1584,25 @@ export default {
 	justify-content: center;
 	align-items: center;
 }
+.autocomplete::v-deep .v-list-item__action {
+	display: none !important;
+}
+.autocomplete::v-deep .v-label{
+    transform: none !important;
+    margin-top: 3px;
+    color: #777778 !important;
+	font-size: 16px;
+	margin-left: 4px;
+
+}
+.autocomplete::v-deep .v-select__selections{
+    margin-left: 105px;
+}
+.autocomplete::v-deep .v-messages__message{
+    text-align: left !important;
+    font-size: 12px;
+}
+.autocomplete::v-deep .v-chip{
+    background: none !important;
+} 
 </style>
