@@ -235,11 +235,14 @@ export default {
             jsonpostobj[1].zdxh = this.expanded[0].zdxh+''
             this.expanded[0].zh1.forEach(item=>{
                 jsonpostobj[0].allZh1List.push(item.zxh+'')
-                    if(item.xuanzhe&&item.xuanzhe.length>0){
-                        zxh.push(item.zxh+'')
-                        jsonpostobj[0].pendingList.push(item.zxh+'')
-                        zxharr.push(item)
-                    }
+                if(item.xuanzhe&&item.xuanzhe.length>0){
+                    zxh.push({
+                        zxh:item.zxh+'',
+                        type:item.xuanzhe
+                    })
+                    jsonpostobj[0].pendingList.push(item.zxh+'')
+                    zxharr.push(item)
+                }
             })
 
             if(zxharr.length<=0){
@@ -247,7 +250,13 @@ export default {
                 return false
             }
              
-                let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'预售方案'})
+                // let zxhjiaoyan =  await this.$http.post('/validate/validate/repeat/business',{zhs:[...zxh],businessName:'预售方案'})
+                // if(zxhjiaoyan&&!zxhjiaoyan.isPass){
+                //     this.$loading.hide()
+                //     this.$confirm(zxhjiaoyan.mesg, [{ text: '知道了' ,onPress:()=>{}},]);
+                //     return false
+                // }
+                let zxhjiaoyan =  await this.$http.post('/validate/validate/house/repeat',zxh)
                 if(zxhjiaoyan&&!zxhjiaoyan.isPass){
                     this.$loading.hide()
                     this.$confirm(zxhjiaoyan.mesg, [{ text: '知道了' ,onPress:()=>{}},]);
@@ -271,7 +280,6 @@ export default {
                 data.jd_f.zhlist = []
                 for(let i=0;i<zxharr.length;i++){
                     let zhuangdata =  await this.$api.queryDetailData({ywbh:zxharr[i].ywbh})
-                    //let zhuangobj = {}
                     zhuangdata.jd_f.zhlist.forEach(item=>{
                         if(item.zhdjdydm == zxharr[i].zhdjdydm){
                             data.jd_f.zhlist.push(item)
@@ -287,15 +295,27 @@ export default {
                 }catch{}
 
                 this.$api.saveData(data).then(async res => {
+                    this.$loading.show()
                     this.ywbh = res;
                     jsonpostobj[0].ywbh = res
                     jsonpostobj[1].ywbh = res
                     let obj = await this.$api.queryDetailData({ywbh:res})
                     obj.jd_f.zhlist.forEach(item=>{
                         if(!item.zh1bhjl){
-                            item.zh1bhjl = {ywbh:res,item:item.zxh,}
+                            item.zh1bhjl = {ywbh:res,zxh:item.zxh,}
                         }
                     })
+
+                    //保存当前幢选择的用途
+                    for(let i=0;i<zxharr.length;i++){
+                        obj.jd_f.zhlist.forEach(item=>{
+                            if(item.zhdjdydm == zxharr[i].zhdjdydm){
+                                item.zh1bhjl.sm = {bcywwylx: zxharr[i].xuanzhe}
+                            }
+                        })
+                    }
+                    this.$loading.show()
+                    await this.$api.saveData(obj)
                     
                     //先关联其他业务的文件
                     this.$loading.show();

@@ -1406,6 +1406,7 @@ export default {
 		},
 
     async xzbasq(){
+      this.$loading.show()
       let zhlist = this.dealSelectHFn()
       if(zhlist.length<1){
 				 this.$loading.hide();

@@ -1159,7 +1159,7 @@ export default {
 															}
 														})
 														await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
-														await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
+														// await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
 													}
 													
 													await this.$api
@@ -1276,7 +1276,7 @@ export default {
 															}
 														})
 														await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
-														await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
+														// await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
 												}
 												await this.$api
 													.submitData({
