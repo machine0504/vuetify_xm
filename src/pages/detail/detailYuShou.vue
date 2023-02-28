@@ -1699,6 +1699,7 @@ export default {
 			  for (let l = 0; this.zhlist[i].hlist.length > l; l++) {
 				  this.bcysts++;
 				  this.bcysmj += this.zhlist[i].hlist[l].jzmj;
+				  this.zhlist[i].hlist[l].sfyx = '1';
 			  }
         }
 		console.log('this.zhlist', this.zhlist)
