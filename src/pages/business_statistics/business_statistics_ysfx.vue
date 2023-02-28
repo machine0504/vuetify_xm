@@ -53,11 +53,6 @@ export default {
       charts: '',
       startTime: '',
       endTime: '',
-      isShow: false,
-      sumData: '',
-      allData: '',
-      isShowAllData: false,
-      dialog: false
     }
   },
   watch: {
@@ -87,6 +82,7 @@ export default {
   },
   methods: {
     getData() {
+      this.isShow = false
       if (!this.startTime) {
         this.$message.error("请选择开始时间!")
         return
@@ -101,15 +97,16 @@ export default {
       this.drawYt()
     },
     drawDate() {
+      echarts.init(document.getElementById('datechart')).dispose(); // 销毁实例 
       var datechart = echarts.init(document.getElementById('datechart'))
       this.$http.post('/bms/bigData/queryYwJyTjXxByType', {
         "type": "rq",
         "beginTime": this.startTime,
         "endTime": this.endTime,
-        "llywmc": this.classification
+        "llywmc": this.classification,
+        "sjywmc": this.classificationArr.filter(item => item.value == this.classification)[0].name
       }).then(async res => {
-        this.sumData = res.sumData
-        this.isShow = true
+        console.log(res)
         datechart.setOption({
           title: {
             text: `${this.classification}统计（日期）`
@@ -121,18 +118,17 @@ export default {
             data: this.classification == '预售许可新建' ? ['面积', '套数'] : ['总金额', '面积', '均价', '套数']
           },
           xAxis: {
-            data: res.listData.map(item => item.wcsj)
+            data: res.data.map(item => item.wcsj)
           },
           yAxis: this.classification == '预售许可新建' ? [
             {
               type: 'value',
               name: '面积',
-              position: 'right',
-              offset: 80, // y轴位置的偏移量
+              position: 'left',
             },
             {
               type: 'value',
-              name: '办件量/套数',
+              name: '套数',
               position: 'right',
             },
           ] : [{
@@ -159,51 +155,51 @@ export default {
           },
           {
             type: 'value',
-            name: '办件量/套数',
+            name: '套数',
             position: 'right',
           },],
 
           series: this.classification == '预售许可新建' ? [
             {
               name: '面积',
-              type: 'line',
-              data: res.listData.map(item => item.zmj),
-              yAxisIndex: 1,
+              type: 'bar',
+              data: res.data.map(item => item.zmj),
+              yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
-              type: 'line',
-              data: res.listData.map(item => item.ts),
-              yAxisIndex: 2,
+              type: 'bar',
+              data: res.data.map(item => item.ts),
+              yAxisIndex: 1,
               color: 'rgb(25,118,210)'
             },
           ] : [{
             name: '总金额',
             type: 'line',
-            data: res.listData.map(item => item.zjg),
+            data: res.data.map(item => item.zjg),
             yAxisIndex: 0,
             color: 'red'
           },
           {
             name: '面积',
-            type: 'line',
-            data: res.listData.map(item => item.zmj),
+            type: 'bar',
+            data: res.data.map(item => item.zmj),
             yAxisIndex: 1,
             color: 'rgb(63,218,213)'
           },
           {
             name: '套数',
-            type: 'line',
-            data: res.listData.map(item => item.ts),
+            type: 'bar',
+            data: res.data.map(item => item.ts),
             yAxisIndex: 2,
             color: 'rgb(25,118,210)'
           },
           {
             name: '均价',
             type: 'line',
-            data: res.listData.map(item => item.bjl),
-            yAxisIndex: 2,
+            data: res.data.map(item => item.jjg),
+            yAxisIndex: 0,
             color: '#299E58'
           },]
         })
@@ -213,15 +209,15 @@ export default {
       })
     },
     drawQh() {
+      echarts.init(document.getElementById('qhchart')).dispose(); // 销毁实例 
       var qhchart = echarts.init(document.getElementById('qhchart'))
       this.$http.post('/bms/bigData/queryYwJyTjXxByType', {
         "type": "ssxzqhmc",
         "beginTime": this.startTime,
         "endTime": this.endTime,
-        "llywmc": this.classification
+        "llywmc": this.classification,
+        "sjywmc": this.classificationArr.filter(item => item.value == this.classification)[0].name
       }).then(async res => {
-        this.sumData = res.sumData
-        this.isShow = true
         qhchart.setOption({
           title: {
             text: `${this.classification}统计（区划）`
@@ -233,18 +229,17 @@ export default {
             data: this.classification == '预售许可新建' ? ['面积', '套数'] : ['总金额', '面积', '均价', '套数']
           },
           xAxis: {
-            data: res.listData.map(item => item.wcsj)
+            data: res.data.map(item => item.qxmc)
           },
           yAxis: this.classification == '预售许可新建' ? [
             {
               type: 'value',
               name: '面积',
-              position: 'right',
-              offset: 80, // y轴位置的偏移量
+              position: 'left',
             },
             {
               type: 'value',
-              name: '办件量/套数',
+              name: '套数',
               position: 'right',
             },
           ] : [{
@@ -271,50 +266,50 @@ export default {
           },
           {
             type: 'value',
-            name: '办件量/套数',
+            name: '套数',
             position: 'right',
           },],
 
           series: this.classification == '预售许可新建' ? [
             {
               name: '面积',
-              type: 'line',
-              data: res.listData.map(item => item.zmj),
-              yAxisIndex: 1,
+              type: 'bar',
+              data: res.data.map(item => item.zmj),
+              yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
-              type: 'line',
-              data: res.listData.map(item => item.ts),
-              yAxisIndex: 2,
+              type: 'bar',
+              data: res.data.map(item => item.ts),
+              yAxisIndex: 1,
               color: 'rgb(25,118,210)'
             },
           ] : [{
             name: '总金额',
             type: 'line',
-            data: res.listData.map(item => item.zjg),
+            data: res.data.map(item => item.zjg),
             yAxisIndex: 0,
             color: 'red'
           },
           {
             name: '面积',
-            type: 'line',
-            data: res.listData.map(item => item.zmj),
+            type: 'bar',
+            data: res.data.map(item => item.zmj),
             yAxisIndex: 1,
             color: 'rgb(63,218,213)'
           },
           {
             name: '套数',
-            type: 'line',
-            data: res.listData.map(item => item.ts),
+            type: 'bar',
+            data: res.data.map(item => item.ts),
             yAxisIndex: 2,
             color: 'rgb(25,118,210)'
           },
           {
             name: '均价',
             type: 'line',
-            data: res.listData.map(item => item.bjl),
+            data: res.data.map(item => item.bjl),
             yAxisIndex: 2,
             color: '#299E58'
           },]
@@ -325,15 +320,15 @@ export default {
       })
     },
     drawXmmc() {
+      echarts.init(document.getElementById('xmmcchart')).dispose(); // 销毁实例 
       var xmmcchart = echarts.init(document.getElementById('xmmcchart'))
       this.$http.post('/bms/bigData/queryYwJyTjXxByType', {
-        "type": "ssxzqhmc",
+        "type": "xmmc",
         "beginTime": this.startTime,
         "endTime": this.endTime,
-        "llywmc": this.classification
+        "llywmc": this.classification,
+        "sjywmc": this.classificationArr.filter(item => item.value == this.classification)[0].name
       }).then(async res => {
-        this.sumData = res.sumData
-        this.isShow = true
         xmmcchart.setOption({
           title: {
             text: `${this.classification}统计（项目）`
@@ -345,18 +340,17 @@ export default {
             data: this.classification == '预售许可新建' ? ['面积', '套数'] : ['总金额', '面积', '均价', '套数']
           },
           xAxis: {
-            data: res.listData.map(item => item.wcsj)
+            data: res.data.map(item => item.xmmc)
           },
           yAxis: this.classification == '预售许可新建' ? [
             {
               type: 'value',
               name: '面积',
-              position: 'right',
-              offset: 80, // y轴位置的偏移量
+              position: 'left',
             },
             {
               type: 'value',
-              name: '办件量/套数',
+              name: '套数',
               position: 'right',
             },
           ] : [{
@@ -383,50 +377,50 @@ export default {
           },
           {
             type: 'value',
-            name: '办件量/套数',
+            name: '套数',
             position: 'right',
           },],
 
           series: this.classification == '预售许可新建' ? [
             {
               name: '面积',
-              type: 'line',
-              data: res.listData.map(item => item.zmj),
-              yAxisIndex: 1,
+              type: 'bar',
+              data: res.data.map(item => item.zmj),
+              yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
-              type: 'line',
-              data: res.listData.map(item => item.ts),
-              yAxisIndex: 2,
+              type: 'bar',
+              data: res.data.map(item => item.ts),
+              yAxisIndex: 1,
               color: 'rgb(25,118,210)'
             },
           ] : [{
             name: '总金额',
             type: 'line',
-            data: res.listData.map(item => item.zjg),
+            data: res.data.map(item => item.zjg),
             yAxisIndex: 0,
             color: 'red'
           },
           {
             name: '面积',
-            type: 'line',
-            data: res.listData.map(item => item.zmj),
+            type: 'bar',
+            data: res.data.map(item => item.zmj),
             yAxisIndex: 1,
             color: 'rgb(63,218,213)'
           },
           {
             name: '套数',
-            type: 'line',
-            data: res.listData.map(item => item.ts),
+            type: 'bar',
+            data: res.data.map(item => item.ts),
             yAxisIndex: 2,
             color: 'rgb(25,118,210)'
           },
           {
             name: '均价',
             type: 'line',
-            data: res.listData.map(item => item.bjl),
+            data: res.data.map(item => item.bjl),
             yAxisIndex: 2,
             color: '#299E58'
           },]
@@ -437,15 +431,15 @@ export default {
       })
     },
     drawYt() {
+      echarts.init(document.getElementById('ytchart')).dispose(); // 销毁实例 
       var ytchart = echarts.init(document.getElementById('ytchart'))
       this.$http.post('/bms/bigData/queryYwJyTjXxByType', {
-        "type": "ssxzqhmc",
+        "type": "yt",
         "beginTime": this.startTime,
         "endTime": this.endTime,
-        "llywmc": this.classification
+        "llywmc": this.classification,
+        "sjywmc": this.classificationArr.filter(item => item.value == this.classification)[0].name
       }).then(async res => {
-        this.sumData = res.sumData
-        this.isShow = true
         ytchart.setOption({
           title: {
             text: `${this.classification}统计（房屋用途）`
@@ -457,18 +451,17 @@ export default {
             data: this.classification == '预售许可新建' ? ['面积', '套数'] : ['总金额', '面积', '均价', '套数']
           },
           xAxis: {
-            data: res.listData.map(item => item.wcsj)
+            data: res.data.map(item => item.yt)
           },
           yAxis: this.classification == '预售许可新建' ? [
             {
               type: 'value',
               name: '面积',
-              position: 'right',
-              offset: 80, // y轴位置的偏移量
+              position: 'left',
             },
             {
               type: 'value',
-              name: '办件量/套数',
+              name: '套数',
               position: 'right',
             },
           ] : [{
@@ -495,50 +488,50 @@ export default {
           },
           {
             type: 'value',
-            name: '办件量/套数',
+            name: '套数',
             position: 'right',
           },],
 
           series: this.classification == '预售许可新建' ? [
             {
               name: '面积',
-              type: 'line',
-              data: res.listData.map(item => item.zmj),
-              yAxisIndex: 1,
+              type: 'bar',
+              data: res.data.map(item => item.zmj),
+              yAxisIndex: 0,
               color: 'rgb(63,218,213)'
             },
             {
               name: '套数',
-              type: 'line',
-              data: res.listData.map(item => item.ts),
-              yAxisIndex: 2,
+              type: 'bar',
+              data: res.data.map(item => item.ts),
+              yAxisIndex: 1,
               color: 'rgb(25,118,210)'
             },
           ] : [{
             name: '总金额',
             type: 'line',
-            data: res.listData.map(item => item.zjg),
+            data: res.data.map(item => item.zjg),
             yAxisIndex: 0,
             color: 'red'
           },
           {
             name: '面积',
-            type: 'line',
-            data: res.listData.map(item => item.zmj),
+            type: 'bar',
+            data: res.data.map(item => item.zmj),
             yAxisIndex: 1,
             color: 'rgb(63,218,213)'
           },
           {
             name: '套数',
-            type: 'line',
-            data: res.listData.map(item => item.ts),
+            type: 'bar',
+            data: res.data.map(item => item.ts),
             yAxisIndex: 2,
             color: 'rgb(25,118,210)'
           },
           {
             name: '均价',
             type: 'line',
-            data: res.listData.map(item => item.bjl),
+            data: res.data.map(item => item.bjl),
             yAxisIndex: 2,
             color: '#299E58'
           },]
@@ -548,8 +541,6 @@ export default {
         })
       })
     },
-
-
   }
 
 }

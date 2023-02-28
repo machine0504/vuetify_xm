@@ -1225,6 +1225,7 @@ export default {
           CertificateType: this.zjName(wjmc),
           accessToken: res.accessToken,
           fvtoken: res.fvtoken,
+          ywbh: this.ywbh,
         }).then(res => {
           if (res.dataList) {
             if (res.dataList[0].format == 'pdf') {
