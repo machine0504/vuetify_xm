@@ -236,7 +236,7 @@ export default {
 				kpddwd :'',
 				xffs:'',
 			},
-				youhui:[{text:'无',value:'0'},
+				youhui:[{text:'无',value:'无'},
 					{text:'九折',value:'0.90'},
 			        {text:'九一折',value:'0.91'},
 					{text:'九二折',value:'0.92'},
@@ -268,7 +268,7 @@ export default {
 			console.log(obj)
 			this.youhui.unshift(obj)
 		}
-		this.youhui.unshift({text:'无',value:'0'})
+		this.youhui.unshift({text:'无',value:'无'})
 	    for(let i in this.zhuang){
 			this.zhuang[i] = this.data.jd_f.zhlist[0][i]
 		}
