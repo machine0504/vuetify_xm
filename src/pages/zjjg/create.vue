@@ -127,7 +127,7 @@
 															dense
 											                chips
 															@change="changeFnjgyh(gr)"
-															:items="yhList"
+															:items="jgyhlist"
 															itemText="dwqch"
 															itemValue="dwqch"
 															no-data-text='搜索不到相关数据'
@@ -593,7 +593,8 @@ export default {
 			dwinfoData: {},
 			jldwList: [],
 			sgdwList: [],
-			yhList: []
+			yhList: [],
+			jgyhlist:[]
 		};
 	},
 	async mounted() {
@@ -717,6 +718,7 @@ export default {
 			this.jldwList =  await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' })
 			this.sgdwList = await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' })
 			this.yhList = await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' })
+			this.jgyhlist = await this.$api.queryDwListInfoByDwlb({ dwlb: '预售房监管银行' })
 			if (callback) {
 				callback();
 			}
@@ -1450,7 +1452,7 @@ export default {
 		},
 		changeFnjgyh(gr) {
 			let dw = {}
-			this.yhList.forEach(item=>{
+			this.jgyhlist.forEach(item=>{
 				if(item.dwqch == gr.dwqch){
                     dw = item
 				}

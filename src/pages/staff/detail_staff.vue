@@ -42,7 +42,7 @@
                 v-for="(item, i) in xzhlist"
                 :key="i + 'loupan'"
               >
-                <lpb  :multipleChoice="true" :hddy="ywdy.hddy" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+                <lpb  :multipleChoice="true" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
               </v-row>
               </div>
               
@@ -851,7 +851,7 @@ export default {
             this.modulesData.yd_f.zhlist[index].hlist.forEach(item=>{
               zh.hlist.forEach(f=>{
                 if(f.fbm==item.fbm){
-                  f.sfyx = true
+                  f.sfyx = '1'
                 }
               })
             })
@@ -1199,7 +1199,7 @@ export default {
                     this.hinfochange()
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
-                      await this.reloadHtFn();
+                      //await this.reloadHtFn();
                       //更新合同
                       this.tabArr.forEach(val => {
                         if (val.indexOf('tab_htwh') != -1) {
@@ -1735,23 +1735,40 @@ export default {
       this.init()
     },
     hinfochange(){
-      // if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
-      //   let zlist = []
-      //   this.xzhlist.forEach(item=>{
-      //     let obj = {zl:item.zl}
-      //     obj.hlist = item.hlist.filter(h=>h.sfyx==true)
-      //     zlist.push(obj)
-      //   })
-      //   this.modulesData.yd_f.zhlist.forEach(zh=>{
-      //     zlist.forEach(xgz=>{
-      //       if(zh.zl==xgz.zl){
-      //         zh.hlist = xgz.hlist
-      //       }
-      //     })
-      //   })
-      // }
+      if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
+        this.isLoad = true
+        let zlist = []
+        this.xzhlist.forEach(item=>{
+          let obj = {zl:item.zl}
+          obj.hlist = []
+          item.hlist.forEach(h=>{
+            if(h.sfyx=='1'){
+              obj.hlist.push({...h})
+            }
+          })
+          zlist.push(obj)
+
+        })
+        this.modulesData.yd_f.zhlist.forEach(zh=>{
+          zlist.forEach(xgz=>{
+            if(zh.zl==xgz.zl){
+              zh.hlist = xgz.hlist
+            }
+          })
+        })
+        this.isLoad  = false
+      }
      
     },
+    changehouse(e){
+      this.xzhlist.forEach(item=>{
+        item.hlist.forEach(h=>{
+          if(h.fbm==e.fbm){
+            h.sfyx = e.sfyx
+          }
+        })
+      })
+    }
   }
 };
 </script>
