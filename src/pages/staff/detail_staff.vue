@@ -826,7 +826,7 @@ export default {
           }
         }
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
-        if(this.versionType.indexOf('北海')>=0){
+        if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
           let searcharr = []
           this.xzhlist = []
           this.modulesData.yd_f.zhlist.forEach(zh=>{
