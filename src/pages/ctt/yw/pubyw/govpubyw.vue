@@ -1,11 +1,11 @@
 <template>
-	<v-container fluid class="pt-0">
+	<div ref='content' class='yewu-box'>
 		<template >
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" >
 						<template>
-							<bit-input class="search-input" v-model="searchData" auto-grow  placeholder="请输入..." clearable></bit-input>
+							<bit-input class="search-input" v-model="searchData.query" auto-grow  placeholder="请输入..." clearable></bit-input>
 						</template>
 			                <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
 			                    <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -100,7 +100,7 @@
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
-	</v-container>
+	</div>
 </template>
 
 <script>
@@ -112,8 +112,17 @@
 
 
 	export default {
+		name: 'govpubyw',
 		components: {
 			TextAreaAutoComplete
+		},
+		activated() {
+		  if (this.zt == 0) {
+		    this.searchFn()
+		  } else {
+		    let el = document.getElementById('scrollbox')
+		    el.scrollTo(0, this.scrollTop)
+		  }
 		},
 		data: () => ({
 			versionType:window.baseConfig.versionType,
@@ -123,7 +132,7 @@
 			zt: 0,
 			llywmc: "",
 			yewuItems: [],
-			searchData:"",
+			searchData: {},
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
@@ -136,6 +145,14 @@
 			pageInfoIndex:0,
 			dataHeight:[],
 			listLoad:false,
+
+			
+			showLIstMore: false,
+			scrollTop: 0,
+			pageInfo: {
+			  currPageNo: 1,
+			  pageSize: 20,
+			},
 			
 			grInfo: {},
 			isShowHtbh:false,
@@ -153,9 +170,15 @@
 			if( this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1 && this.llywmc.indexOf('监管付款')  && this.llywmc.indexOf('监管节点核定') ){
 				this.isXmmcShow = false
 			}
-			this.$ctt_dbdhl_init(this, "zt", "zt");
+			//this.$ctt_dbdhl_init(this, "zt", "zt");
 			//console.log("this.grInfo",this.grInfo)
-			this.searchFn()
+			/* this.searchData = this.$getSearch('govpubyw')
+			this.searchFn() */
+		},
+		mounted() {
+		  this.searchData = this.$getSearch('govpubyw')
+		  this.searchFn()
+		
 		},
 		computed: {
 			
@@ -206,7 +229,8 @@
 				    pageSize : 20,
 			       
 			    }
-			    this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh, zt:this.zt,xtmc:"交易",}).then(res=>{
+				this.$setSearch('govpubyw', this.searchData)
+			    this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData.query,  hddyxh:this.ywxh, zt:this.zt,xtmc:"交易",}).then(res=>{
 			        this.$loading.hide()
 					this.yewuItems = []
 			        this.yewuItems = res.rows
@@ -228,7 +252,7 @@
 			    if(!this.listLoad){
 			        this.listLoad= true
 			        this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-			        this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData, hddyxh:this.ywxh,zt:this.zt,xtmc:"交易",}).then(res=>{
+			        this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData.query, hddyxh:this.ywxh,zt:this.zt,xtmc:"交易",}).then(res=>{
 			            this.$loading.hide()
 			            this.listLoad= false
 						this.pagetotel  = res.total
@@ -247,32 +271,39 @@
 			},
 			//初始化
 			async searchFn(){
-			    this.$loading.show()
+				this.pageInfoIndex = 0
+				let content = this.$refs.content.offsetHeight
+				this.$refs.scroll.style.height = `${content - 125}px`
+				this.resultRefH = this.$refs.scroll.offsetHeight
+				this.$loading.show()
 				this.showLIstMore = false
 				this.pageInfo = {
-					currPageNo : 1,
-				    pageSize : 20,
+				  currPageNo: 1,
+				  pageSize: 20,
 				}
-				this.searchData = ''
-			    let esobj = {
-			        currPageNo : 1,
-				    pageSize : 20,
-			        hddyxh:this.ywxh,
-			        zt:this.zt,
-			        xtmc:"交易",
-			        query:''
-			    }
+				// this.searchData = ''
+				let esobj = {
+				  currPageNo: 1,
+				  pageSize: 20,
+				  hddyxh: this.ywxh,
+				  zt: this.zt,
+				  xtmc: "交易",
+				  query: '' 
+				}
+				if(this.versionType.indexOf('邢台')>=0){
+				  esobj.dyqr = true
+				}
 				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
-			        this.$loading.hide()
+				    this.$loading.hide()
 					this.yewuItems = []
-			        this.yewuItems = res.rows
+				    this.yewuItems = res.rows
 					this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
 					if(res.rows.length>0){
-			            this.pageInfoIndex = 1
+				        this.pageInfoIndex = 1
 					}
 					
-			    })
+				})
 			},
 
 			//提交
@@ -329,6 +360,7 @@
 			  },
 			// 详情
 			detail(item) {
+				try { this.scrollTop = document.getElementById('scrollbox').scrollTop } catch (e) { }
 				this.$ctt_dbdhl_forBack(this, "zt", "zt");
 				if (this.llywmc.indexOf("预售许可") > -1) {
 					this.$bit.router.push('/detailYuShou', {
@@ -402,12 +434,12 @@
 </script>
 
 <style lang="scss" scoped>
-.yewu-box{
-    display: flex;
-    padding: 10px 10px;
-    flex-direction:column;
-    height: 100%;
-    box-sizing: border-box;
+.yewu-box {
+  height: calc(100% - 60px);
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
 }
 .table-div{
     width: 100%;
