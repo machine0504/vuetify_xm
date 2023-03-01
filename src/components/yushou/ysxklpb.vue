@@ -150,6 +150,7 @@ export default {
 								if(this.spfzhlist[i].zxh==this.data.jd_f.zhlist[c].zxh){
 									for(let e = 0; this.data.jd_f.zhlist[c].hlist.length > e; e++){
 										if(this.spfzhlist[i].hList[l].hxh==this.data.jd_f.zhlist[c].hlist[e].hxh){
+											this.spfzhlist[i].hList[l].sfyx = '1';
 											this.bcysts++;
 											this.bcysmj += this.spfzhlist[i].hList[l].jzmj;
 										}	

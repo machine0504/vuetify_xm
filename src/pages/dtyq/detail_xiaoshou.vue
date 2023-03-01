@@ -438,12 +438,7 @@ export default {
 									}
 								})
 							}
-							if(!zh.zh1bhjl){
-								zh.zh1bhjl = {
-									ywbh:this.ywbh,
-									zxh:zh.zxh,
-								}
-							}
+							zh.zh1bhjl.sm = JSON.parse(zh.zh1bhjl.sm)
 						})
 					}catch(e){
 						console.log(e)
@@ -877,7 +872,6 @@ export default {
             }
 
 			let  ids = []
-			let zhxARR = []
 			this.ywData.jd_f.zhlist.forEach(item=>{
 				ids.push(item.zxh+'')
 			})
@@ -895,12 +889,8 @@ export default {
 				this.ywData.jd_f.zhlist.forEach(item=>{
 					numberinfo.forEach(shuju=>{
 						if(shuju.zxh == item.zxh){
-							item.zh1bhjl = {
-								ywbh:this.ywbh,
-								zhx:item.zxh,
-								dscs:shuju.records[0].dscs,
-								dxcs:shuju.records[0].dxcs,
-							}
+							item.zh1bhjl.dscs = shuju.records[0].dscs  
+							item.zh1bhjl.dxcs = shuju.records[0].dxcs  
 						}
 					})
 					
@@ -1100,7 +1090,7 @@ export default {
 		},
     
         //价格会商附件判断
-        async getjghsfujian(){
+        getjghsfujian(){
             let zhxarr = []
 			this.isPassZxh = {}
 			this.ywData.jd_f.zhlist.forEach(item=>{
@@ -1109,6 +1099,15 @@ export default {
             this.$http.post('/validate/validate/is/complete/pass',[...zhxarr]).then(res=>{
 				console.log(res)
 				this.isPassZxh = res
+				if(this.isPassZxh){
+					this.ywData.jd_f.zhlist.forEach(zh=>{
+						try{
+							zh.zh1bhjl.bcxszzmj = zh.bcxszzmj
+						    zh.zh1bhjl.pzzzjj = zh.pzzzjj
+						}catch(e){}
+						
+					})
+				}
 			})
 			
 		},

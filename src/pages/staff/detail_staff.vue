@@ -35,11 +35,11 @@
               <span class="bit-hidden">{{ initTabFn(`tab_yd_f_${index}`) }}</span>
             </v-tab>
             <v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
-              <ydF2 :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+              <ydF2 v-if="versionType.indexOf('北海')<0||ywdy.hddy.sjywmc!='期房限制备案新建'" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
               <div v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案新建'">
                 <v-row
                 class="pa-0 ma-0"
-                v-for="(item, i) in modulesData.yd_f.zhlist"
+                v-for="(item, i) in xzhlist"
                 :key="i + 'loupan'"
               >
                 <lpb  :multipleChoice="true" :hddy="ywdy.hddy" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
@@ -406,6 +406,8 @@ export default {
       //北海附件需要保存一个原始值
       fileInfo:[],
       sfzx:true,
+
+      xzhlist:[]
      
     };
   },
@@ -824,6 +826,43 @@ export default {
           }
         }
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
+        if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
+          let searcharr = []
+          this.xzhlist = []
+          this.modulesData.yd_f.zhlist.forEach(zh=>{
+            let obh = {
+              xmmc:this.modulesData.yd_f.zhlist[0].xmmc,
+              xq:this.modulesData.yd_f.zhlist[0].xq,
+              xqyh:this.modulesData.yd_f.zhlist[0].xqyh,
+              lh:zh.lh,
+              ywxh:this.ywxh,
+              grqch:this.modulesData.yd_gr[0].grqch,
+              zhdjdydm:zh.zhdjdydm
+            }
+            let obj = {zl:zh.zl}
+            this.xzhlist.push(obj)
+            searcharr.push(this.$http.post("/businesslpb/getlpb",{...obh}))
+          })
+          let fwxx = await Promise.all([...searcharr])
+          this.xzhlist.forEach((item,index)=>{
+            item.hlist = fwxx[index].lpb
+          })
+          this.xzhlist.forEach((zh,index)=>{
+            this.modulesData.yd_f.zhlist[index].hlist.forEach(item=>{
+              zh.hlist.forEach(f=>{
+                if(f.fbm==item.fbm){
+                  f.sfyx = true
+                }
+              })
+            })
+          })
+         
+         
+          
+        }
+        
+       
+        //这里请求一下楼盘表的数据
         //延安存量房数据格式转换
         if (!this.showql) {
           this.modulesData.jd_gr.forEach(jd => {
@@ -1156,6 +1195,8 @@ export default {
                     if (this.qlhb) {
                       this.qlinfoSave()
                     }
+                    //处理限制新建业务详情房子修改
+                    this.hinfochange()
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
                       await this.reloadHtFn();
@@ -1692,6 +1733,24 @@ export default {
     },
     dzqmqz(){
       this.init()
+    },
+    hinfochange(){
+      // if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
+      //   let zlist = []
+      //   this.xzhlist.forEach(item=>{
+      //     let obj = {zl:item.zl}
+      //     obj.hlist = item.hlist.filter(h=>h.sfyx==true)
+      //     zlist.push(obj)
+      //   })
+      //   this.modulesData.yd_f.zhlist.forEach(zh=>{
+      //     zlist.forEach(xgz=>{
+      //       if(zh.zl==xgz.zl){
+      //         zh.hlist = xgz.hlist
+      //       }
+      //     })
+      //   })
+      // }
+     
     },
   }
 };

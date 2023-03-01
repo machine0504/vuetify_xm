@@ -213,9 +213,8 @@ export default {
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
         if(!(this.statusObj&&this.statusObj.yjnr)){
-            await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:1})
-            this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
-            this.status = this.statusObj.yjnr
+            this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:1})
+            this.status = '1'
         }else{
             this.status = this.statusObj.yjnr
         }
