@@ -126,7 +126,7 @@
 															auto-grow
 															dense
 											                chips
-															@change="changeFn(arguments, gr)"
+															@change="changeFnjgyh(gr)"
 															:items="yhList"
 															itemText="dwqch"
 															itemValue="dwqch"
@@ -1448,6 +1448,25 @@ export default {
 			})
 			
 		},
+		changeFnjgyh(gr) {
+			let dw = {}
+			this.yhList.forEach(item=>{
+				if(item.dwqch == gr.dwqch){
+                    dw = item
+				}
+			})
+			this.$api.getDwInfo({ dwqch: dw.dwqch, zjhm: dw.zjhm ? dw.zjhm : '' }, { errorHandle: false }).then(res=>{
+				gr.dwqch = res.dwqch;
+				gr.dwxh = res.dwxh;
+				gr.zjlb = res.zjlb;
+				gr.zjhm = res.zjhm;
+				gr.lxdh = res.lxdh;
+				gr.dz = res.dz;
+				gr.grxx = [];
+			})
+			
+		},
+		//监管银行选择
 		//开发贷款银行
 		kfdkyhChangeFn(arg,dkyh) {
 			console.log(arg,dkyh)
