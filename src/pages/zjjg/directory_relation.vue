@@ -700,10 +700,15 @@ export default {
         res.yd_f.zhlist.forEach(zh => {
           zh.lpbShow = false;
         })
-        this.skdw = {
-          khh: res.yd_f.zhlist[0].skdwkhh,
-          yhzh: res.yd_f.zhlist[0].skdwyhzh,
-          dwqch: res.yd_f.zhlist[0].skdwqch,
+        if (res.yd_f.zhlist[0].skdw && res.yd_f.zhlist[0].skdw.length > 0) {
+          this.skdw = res.yd_f.zhlist[0].skdw[0]
+        } else {
+          this.skdw = {
+            khh: '',
+            yhzh: '',
+            dwqch: '',
+            zjhm:''
+          }
         }
         this.ywData = res;
         this.qypx()
@@ -818,11 +823,10 @@ export default {
             khh: item.khyh,
             yhzh: item.yhzh,
             dwqch: item.dwqch,
+            zjhm: item.zjhm,
           }
           this.ywData.yd_f.zhlist.forEach(item1 => {
-            item1.skdwkhh = item.khyh
-            item1.skdwyhzh = item.yhzh
-            item1.skdwqch = item.dwqch
+            item1.skdw = [this.skdw]
           })
         }
       })

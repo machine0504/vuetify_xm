@@ -335,7 +335,7 @@ export default {
         if (this.tablePageData.currPageNo == 1) {
           this.listData = res.zhList.filter(val => { val.uuid = this.$bit.uuid(); return val });
         } else {
-          this.listData = [...this.listData, ...res.rows.filter(val => { val.uuid = this.$bit.uuid(); return val })];
+          this.listData = [...this.listData, ...res.zhList.filter(val => { val.uuid = this.$bit.uuid(); return val })];
         }
         this.listLoad = false;
         this.isLoad = false;
