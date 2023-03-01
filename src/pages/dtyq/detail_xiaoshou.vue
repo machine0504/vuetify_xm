@@ -439,6 +439,9 @@ export default {
 								})
 							}
 							zh.zh1bhjl.sm = JSON.parse(zh.zh1bhjl.sm)
+							if(!zh.zh1bhjl.sm.bcywwylx){
+								this.cafwlxshow = true
+							}
 						})
 					}catch(e){
 						console.log(e)

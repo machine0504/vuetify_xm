@@ -69,8 +69,8 @@
 								<v-col class="pa-0 px-2" v-if="zhuangfwlxObj||zh.zh1bhjl.sm.bcywwylx.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="本次销售住宅套数"   :rules="formRules.NOEmpty" v-model='zh.zh1bhjl.bcxszzts'    :disabled="!canEdit" clearable  ></bit-input></v-col>
 								<v-col class="pa-0 px-2" v-if="zhuangfwlxObj||zh.zh1bhjl.sm.bcywwylx.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-select label="本次销售住宅价格折扣"  :rules="formRules.NOEmpty" v-model='zh.zh1bhjl.bcxszzjgzkyhqk'  :items="youhui" item-text="text" item-value="value" :disabled="!canEdit"  clearable></bit-select></v-col>
 								<!-- 判断是否通过价格会商 -->
-								<v-col v-if="isPassZxh[zh.zxh]&&(zh.zh1bhjl.sm.bcywwylx.indexOf('住宅')>=0||zhuangfwlxObj)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" :rules="formRules.NOEmpty" v-model='zh.pzzzjj' suffix ="元/㎡"  disabled  ></bit-input></v-col>
-								<v-col v-if="!isPassZxh[zh.zxh]&&(zh.zh1bhjl.sm.bcywwylx.indexOf('住宅')>=0||zhuangfwlxObj)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.zh1bhjl.pzzzjj' suffix ="元/㎡"  :disabled="!canEdit"  ></bit-input></v-col>
+								<v-col v-if="isPassZxh[zh.zxh]&&(zhuangfwlxObj||zh.zh1bhjl.sm.bcywwylx.indexOf('住宅')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" :rules="formRules.NOEmpty" v-model='zh.pzzzjj' suffix ="元/㎡"  disabled  ></bit-input></v-col>
+								<v-col v-if="!isPassZxh[zh.zxh]&&(zhuangfwlxObj||zh.zh1bhjl.sm.bcywwylx.indexOf('住宅')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅建面均价" @input="watchmoney(index,'zhuzhai')" :rules="formRules.NOEmpty" v-model='zh.zh1bhjl.pzzzjj' suffix ="元/㎡"  :disabled="!canEdit"  ></bit-input></v-col>
 								
 								<v-col class="pa-0 px-2" v-if="zhuangfwlxObj||zh.zh1bhjl.sm.bcywwylx.indexOf('住宅')>=0" cols="12" sm="12" md="6" lg="4"><bit-input label="住宅套内均价" v-model='zh.zhuzhaitaonei' :rules="formRules.NOEmpty"  disabled suffix ="元/㎡"  ></bit-input></v-col>
 
