@@ -270,14 +270,14 @@ export default {
         this.$http
           .get('/v2/business/queryDetailData?ywbh=' + item.ywbh)
           .then(async res => {
-						res.hd = {
-							ywxlxh:802405
-						}
-						res.glywbh = item.ywbh
-						res.ywxh = this.ywxh
-						res.ywbh = ''
+            res.hd = {
+              ywxlxh: 802405
+            }
+            res.glywbh = item.ywbh
+            res.ywxh = this.ywxh
+            res.ywbh = ''
             await this.$api.saveData(res).then(async res => {
-              this.$bit.router.push('/zjjg_directory_relation', { ywbh: res, });
+              this.$bit.router.push('/zjjg_directory_relation', { ywbh: res, ywxh: this.ywxh });
             })
           })
       }
