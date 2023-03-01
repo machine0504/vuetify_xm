@@ -25,6 +25,10 @@
                 <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                 搜索
               </v-btn>
+              <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goList">
+                查看已生成业务
+                <v-icon size="20" style="width: 10px; margin-top: 4px; margin-left: 6px">mdi-arrow-right</v-icon>
+              </v-btn>
             </template>
           </div>
         </div>
@@ -160,6 +164,9 @@ export default {
         this.tablePageData.currPageNo++;
         await this.getListDataFn();
       }
+    },
+    goList() {
+      this.$router.push(`ctt/res/h/list?ywdl=${this.ywdl}&ywxh=${this.ywxh}&ywdy=${this.ywdy1}&from=1`)
     },
     //初始化
     async init() {

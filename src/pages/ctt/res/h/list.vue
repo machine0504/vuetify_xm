@@ -52,7 +52,7 @@
       </v-card>
     </div>
     <!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
-    <template v-if="ywdy.substring(ywdy.length-2) == 'tx'">
+    <template v-if="ywdy.substring(ywdy.length-2) == 'tx'&&from!=1">
       <div class="bit-title">
         <bit-title title="户筛选"></bit-title>
       </div>
@@ -175,6 +175,7 @@ export default {
     this.ywdl = this.$route.query.ywdl;
     this.ywxh = this.$route.query.ywxh;
     this.ywdy = this.$route.query.ywdy;
+    this.from = this.$route.query.from;
     this.setTitle()
     if ('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true && this.$CT.ADD_GO_DETAIL) {//没有进入过详情界面
       this.$bit.router.push('/ctt/res/h/yw/detail', {
