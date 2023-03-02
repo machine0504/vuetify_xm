@@ -254,7 +254,7 @@
 							</div> -->
               <v-card-text class="pa-1 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
-                  <v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event, 'xzq', ql)" :items="xzqrOpts" itemValue="zjhm" itemText="grqch" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-select>
                   </v-col>
                   <template v-if="versionType.indexOf('邢台')!=-1">

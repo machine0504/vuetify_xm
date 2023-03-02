@@ -158,7 +158,11 @@ export default {
                                 }
                             })
                         }
-                        if(!biaozhun){
+                        if(this.cqfwlx.indexOf(zh.jzwjbyt)>=0){
+                            zh.jzwjbytarr = []
+                            zh.jzwjbytarr.push(zh.jzwjbyt)
+                        }
+                        else if(!biaozhun){
                             zh.jzwjbytarr = []
 						}else{
                             zh.jzwjbytarr = []
