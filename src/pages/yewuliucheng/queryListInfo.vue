@@ -493,6 +493,48 @@ export default {
           } else {
             this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh });
           }
+        }else if (item.llywmc.indexOf('单位新建') != -1) {
+          this.$bit.router.push('/ctt/res/ndw/yw/detail', {
+            ywbh: item.ywbh,
+            ywdl: 6518,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('户变更') != -1) {
+          this.$bit.router.push('/ctt/res/h/change', { 
+            ywbh: item.ywbh,
+            ywdl: 6718,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('户拆分') != -1) {
+          this.$bit.router.push('/ctt/res/h/split', {
+            ywbh: item.ywbh,
+            ywdl: 6728,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('户合并') != -1) {
+          this.$bit.router.push('/ctt/res/h/merge', {
+            ywbh: item.ywbh,
+            ywdl: 6723,
+            ywxh: item.hddyxh,
+          }, true)
+        }else if (item.llywmc.indexOf('幢变更') != -1) {
+          this.$bit.router.push('/ctt/res/zh1/change', { 
+            ywbh: item.ywbh,
+            ywdl: 6668,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('幢拆分') != -1) {
+          this.$bit.router.push('/ctt/res/zh1/split', {
+            ywbh: item.ywbh,
+            ywdl: 6678,
+            ywxh: item.hddyxh,
+          }, true)
+        } else if (item.llywmc.indexOf('幢合并') != -1) {
+          this.$bit.router.push('/ctt/res/zh1/merge', {
+            ywbh: item.ywbh,
+            ywdl: 6673,
+            ywxh: item.hddyxh,
+          }, true)
         } else {
           if (this.$bit.isStaffFn(item, item) === '是') {
             this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
