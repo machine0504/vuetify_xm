@@ -1424,8 +1424,12 @@ export default {
 					indexModulesData.ywxh = this.ywxh;
 					indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ? zhlist[0].hlist[0].ywxl : '';
 					indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-					indexModulesData = this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
-					indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy, this.grInfo);
+          if(this.versionType.indexOf('北海')>=0){
+            indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy, this.grInfo);
+          }else{
+            indexModulesData = this.$bit.addJDGRFn(indexModulesData, this.ywdy.hddy);
+					  indexModulesData = this.$bit.addJDQLFn(indexModulesData, this.ywdy.hddy, this.grInfo);
+          }
 					//加入多个房子
 					indexModulesData.yd_f.zhlist = zhlist;
 					//初始化快递信息

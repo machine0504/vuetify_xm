@@ -1685,6 +1685,9 @@ export default {
         console.log('kk', this.zhlist)
         let hxx = {};
         hxx.hdjdydm = res1.jd_f.zhlist[0].hlist[0].hdjdydm;
+		if(!hxx.hdjdydm){
+			hxx.hdjdydm = res1.jd_f.zhlist[0].hlist[0].fbm;
+		}
         console.log("查询方法登记单元代码=========", hxx.hdjdydm);
         var a;
         for (let i = 0; this.zhlist.length > i; i++) {
