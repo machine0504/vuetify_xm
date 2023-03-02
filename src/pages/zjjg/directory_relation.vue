@@ -50,7 +50,7 @@
                     <v-card-text class="pa-1 pb-3 pt-1">
                       <v-row class="pa-0 ma-0">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select :disabled="!canEditFn()" label="收款企业全称" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='selectchangeFund($event)' :rules="formRules.NOEmpty" v-model='skdw.zjhm'></bit-select>
+                          <bit-select label="收款企业全称" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='selectchangeFund($event)' :rules="formRules.NOEmpty" v-model='skdw.zjhm'></bit-select>
                         </v-col>
                       </v-row>
                     </v-card-text>
@@ -283,90 +283,6 @@
                     </v-row>
                   </v-card-text>
                 </v-card>
-
-                <div class="bit-title">
-                  <bit-title title="开发贷款银行">
-                    <template slot="btn" v-if="canEditFn()">
-                      <v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="kfdkyhAddFn">
-                        <v-icon size="36">mdi-plus-circle</v-icon>
-                      </v-btn>
-                    </template>
-                  </bit-title>
-                </div>
-                <template v-for="(dkyh,index) in ywData.yd_f.kfdkyh">
-                  <v-card outlined :key="'kfdkyhindex_'+index">
-                    <div class="del-btn-div" v-if="canEditFn()">
-                      <v-btn title="移除" class="del-btn" depressed text color="error" @click="kfdkyhDelFn(dkyh)">
-                        <v-icon size="36">mdi-minus-circle</v-icon>
-                      </v-btn>
-                    </div>
-                    <v-card-text class="pa-1 pb-3 pt-1">
-                      <v-row class="pa-0 ma-0">
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <!-- <bit-select
-														:disabled="!canEditFn()"
-														label="开发贷款银行全称"
-														v-model="dkyh.dwqch"
-														@change="kfdkyhChangeFn(arguments,dkyh)"
-														:items="yhList"
-														itemText="dwqch"
-														itemValue="dwqch"
-														returnItem
-														noDefault
-													></bit-select> -->
-                          <bit-autocomplete :disabled="!canEditFn()" label="开发贷款银行全称" auto-grow v-model="dkyh.dwqch" @change="kfdkyhChangeFn(arguments,dkyh)" :items="yhList" itemText="dwqch" itemValue="dwqch"></bit-autocomplete>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="元" v-model="dkyh.cjjg"></bit-input>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款起始日期" placeholder="请选择日期" v-model="dkyh.qlqsrq"></bit-date>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-date :disabled="!canEditFn()" date :today="false" auto-grow label="开发贷款结束日期" placeholder="请选择日期" v-model="dkyh.qljsrq"></bit-date>
-                        </v-col>
-                      </v-row>
-                    </v-card-text>
-                  </v-card>
-                </template>
-
-                <div class="bit-title">
-                  <bit-title title="按揭贷款银行">
-                    <template slot="btn" v-if="canEditFn()">
-                      <v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="ajdkyhAddFn">
-                        <v-icon size="36">mdi-plus-circle</v-icon>
-                      </v-btn>
-                    </template>
-                  </bit-title>
-                </div>
-                <template v-for="(dkyh,index) in ywData.yd_f.ajdkyh">
-                  <v-card outlined :key="'ajdkyhindex_'+index">
-                    <div class="del-btn-div" v-if="canEditFn()">
-                      <v-btn title="移除" class="del-btn" depressed text color="error" @click="ajdkyhDelFn(dkyh)">
-                        <v-icon size="36">mdi-minus-circle</v-icon>
-                      </v-btn>
-                    </div>
-                    <v-card-text class="pa-1 pb-3 pt-1">
-                      <v-row class="pa-0 ma-0">
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <!-- <bit-select
-														:disabled="!canEditFn()"
-														label="按揭贷款银行全称"
-														v-model="dkyh.dwqch"
-														@change="ajdkyhChangeFn(arguments,dkyh)"
-														:items="yhList"
-														itemText="dwqch"
-														itemValue="dwqch"
-														returnItem
-														noDefault
-													></bit-select> -->
-                          <bit-autocomplete :disabled="!canEditFn()" label="按揭贷款银行全称" auto-grow v-model="dkyh.dwqch" @change="ajdkyhChangeFn(arguments,dkyh)" :items="yhList" itemText="dwqch" itemValue="dwqch"></bit-autocomplete>
-                        </v-col>
-
-                      </v-row>
-                    </v-card-text>
-                  </v-card>
-                </template>
               </div>
               <!-- 幢数据 -->
               <div class="bit-title">
@@ -707,7 +623,7 @@ export default {
             khh: '',
             yhzh: '',
             dwqch: '',
-            zjhm:''
+            zjhm: ''
           }
         }
         this.ywData = res;
@@ -964,93 +880,95 @@ export default {
     btnTypeFn() {
       console.log('业务数据:', this.ywData);
       console.log('确认:', this.confirmData);
-      this.btnType = {
-        tip: '请确认以上信息,如实无误!',
-        btns: [
-          {
-            str: `保存`,
-            color: '#FF9652',
-            fn: async () => {
-              if (this.formValidateFn()) {
-                this.saveHtcol();//保存合同字段
-                await this.saveDataFn(async () => {
-                  await this.$loading.hide();
-                  await this.$confirm('保存成功', [
-                    {
-                      text: '知道了',
-                      onPress: async () => {
-                        await this.init();
-                        this.refreshCurrentPageFn();
-                      }
-                    }
-                  ]);
-                });
-              }
-            }
-          },
-          {
-            str: `提交管理部门`,
-            color: '#FF9652',
-            fn: async () => {
-              if (this.formValidateFn()) {
-                await this.$loading.show();
-                await this.$api.saveData(this.ywData).then(async res1 => {
-                  if (this.versionType.indexOf('北海') >= 0) {
-                    //北海添加校验接口
-                    let checkJgzh = {
-                      hjVersion: '北海',
-                      ywbh: this.ywbh,
-                      jgxyh: this.ywData.yd_f.jgxybh,
-                      jgyh: '',
-                      jgzh: this.ywData.yd_f.jgzjzh,
-                      kfqymc: '',
-                      kfqyzjlx: "统一社会信用代码",
-                      jgyhbm: '',
-                      kfqyzjhm: '',
-                      xmxq: this.ywData.yd_f.xmmc,
-                      sm: '',
-                      bzzhh: "",
-                      bzzhmc: "",
-                      jgzjze: this.ywData.yd_f.jgzjzje,
-                      zdjgzjze: "",
-                      yhmc: '',
-                    }
-                    this.ywData.jd_gr.forEach(item => {
-                      if (item.js === '开发企业') {
-                        checkJgzh.kfqymc = item.dwqch
-                        checkJgzh.kfqyzjhm = item.zjhm
-                      }
-                      if (item.js === '监管银行') {
-                        checkJgzh.yhmc = item.dwqch
-                        checkJgzh.jgyh = item.dwqch
-                      }
-                    })
-                    await this.$http.post('/spfzjjg/checkJgzh', { ...checkJgzh })
-                    await this.$http.post('/spfzjjg/getXnzzhBatch', { hjVersion: '北海', ywbh: this.ywbh, jgyh: checkJgzh.jgyh })
-                  }
-
-                  await this.$api
-                    .submitData({
-                      hdxh: this.ywxh,
-                      ywbh: this.ywbh,
-                      yijian: '同意'
-                    })
-                    .then(async res => {
-                      await this.$loading.hide();
-                      await this.$confirm('提交成功!', [
-                        {
-                          text: '知道了',
-                          onPress: async () => {
-                            await this.$bit.router.replace('/list_history');
-                          }
+      if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
+        this.btnType = {
+          tip: '请确认以上信息,如实无误!',
+          btns: [
+            {
+              str: `保存`,
+              color: '#FF9652',
+              fn: async () => {
+                if (this.formValidateFn()) {
+                  this.saveHtcol();//保存合同字段
+                  await this.saveDataFn(async () => {
+                    await this.$loading.hide();
+                    await this.$confirm('保存成功', [
+                      {
+                        text: '知道了',
+                        onPress: async () => {
+                          await this.init();
+                          this.refreshCurrentPageFn();
                         }
-                      ]);
-                    });
-                });
+                      }
+                    ]);
+                  });
+                }
+              }
+            },
+            {
+              str: `提交管理部门`,
+              color: '#FF9652',
+              fn: async () => {
+                if (this.formValidateFn()) {
+                  await this.$loading.show();
+                  await this.$api.saveData(this.ywData).then(async res1 => {
+                    if (this.versionType.indexOf('北海') >= 0) {
+                      //北海添加校验接口
+                      let checkJgzh = {
+                        hjVersion: '北海',
+                        ywbh: this.ywbh,
+                        jgxyh: this.ywData.yd_f.jgxybh,
+                        jgyh: '',
+                        jgzh: this.ywData.yd_f.jgzjzh,
+                        kfqymc: '',
+                        kfqyzjlx: "统一社会信用代码",
+                        jgyhbm: '',
+                        kfqyzjhm: '',
+                        xmxq: this.ywData.yd_f.xmmc,
+                        sm: '',
+                        bzzhh: "",
+                        bzzhmc: "",
+                        jgzjze: this.ywData.yd_f.jgzjzje,
+                        zdjgzjze: "",
+                        yhmc: '',
+                      }
+                      this.ywData.jd_gr.forEach(item => {
+                        if (item.js === '开发企业') {
+                          checkJgzh.kfqymc = item.dwqch
+                          checkJgzh.kfqyzjhm = item.zjhm
+                        }
+                        if (item.js === '监管银行') {
+                          checkJgzh.yhmc = item.dwqch
+                          checkJgzh.jgyh = item.dwqch
+                        }
+                      })
+                      await this.$http.post('/spfzjjg/checkJgzh', { ...checkJgzh })
+                      await this.$http.post('/spfzjjg/getXnzzhBatch', { hjVersion: '北海', ywbh: this.ywbh, jgyh: checkJgzh.jgyh })
+                    }
+
+                    await this.$api
+                      .submitData({
+                        hdxh: this.ywxh,
+                        ywbh: this.ywbh,
+                        yijian: '同意'
+                      })
+                      .then(async res => {
+                        await this.$loading.hide();
+                        await this.$confirm('提交成功!', [
+                          {
+                            text: '知道了',
+                            onPress: async () => {
+                              await this.$bit.router.replace('/list_history');
+                            }
+                          }
+                        ]);
+                      });
+                  });
+                }
               }
             }
-          }
-        ]
+          ]
+        }
       }
       this.isLoad = false;
       //动态设置高度
@@ -1118,6 +1036,9 @@ export default {
     },
     //是否可编辑
     canEditFn(zd) {
+      if (this.ywdy.hddy.llywmc.indexOf('资金名录关联') != -1) {
+        return false
+      }
       if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
         if (zd && zd == 'zxyy') {
           if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
