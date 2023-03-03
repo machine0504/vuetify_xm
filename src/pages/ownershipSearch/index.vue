@@ -134,8 +134,11 @@ export default {
   },
   data() {
     return {
-      tab: '',
-      tabArr: [],
+      tab: 'tab_zjlb_0',
+      tabArr: ["tab_hd_1",
+        "tab_yd_gr_1",
+        "tab_zjlb_0"
+      ],
       btnType: {},
       formRules,
       tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
@@ -372,6 +375,7 @@ export default {
         }
         this.zjlbData = res.total
         await this.$loading.hide();
+        this.tab = 'tab_hd_1'
       }).catch(async err => {
         await this.$loading.hide();
       });
@@ -643,20 +647,46 @@ export default {
                 })
                 .then((res) => {
                   if (res) {
-                    that.jd_gr.unshift({
-                      grqch: res.name.result,
-                      grxh: '',
-                      zjlb: '居民身份证',
-                      zjhm: res.idcard_number.result,
-                      sfyx: '1',
-                      grlb: ''
-                    });
-                    that.$message.success('添加成功!');
-                    that.imgsrcfm = null
-                    that.imgsrcfok = false
-                    that.imgsrczm = null
-                    that.imgsrczok = false
-                    that.isShow = false
+                    let isAdded = false
+                    that.jd_gr.forEach(item => {
+                      if (item.zjhm == res.idcard_number.result) {
+                        isAdded = true
+                      }
+                    })
+                    if (isAdded) {
+                      that.$message.error('查询人已存在！')
+                      that.imgsrcfm = null
+                      that.imgsrcfok = false
+                      that.imgsrczm = null
+                      that.imgsrczok = false
+                      that.isShow = false
+                    } else {
+                      if (res.idcard_number.result == that.grInfo.zjhm) {
+                        that.jd_gr.unshift({
+                          grqch: res.name.result,
+                          grxh: '',
+                          zjlb: '居民身份证',
+                          zjhm: res.idcard_number.result,
+                          sfyx: '1',
+                          grlb: '本人'
+                        });
+                      } else {
+                        that.jd_gr.unshift({
+                          grqch: res.name.result,
+                          grxh: '',
+                          zjlb: '居民身份证',
+                          zjhm: res.idcard_number.result,
+                          sfyx: '1',
+                          grlb: ''
+                        });
+                      }
+                      that.$message.success('添加成功!');
+                      that.imgsrcfm = null
+                      that.imgsrcfok = false
+                      that.imgsrczm = null
+                      that.imgsrczok = false
+                      that.isShow = false
+                    }
                   }
                   else {
                     that.$message.error(res.msg);
