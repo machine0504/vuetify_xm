@@ -131,8 +131,8 @@ export default {
         this.listData = res.data ? res.data.filter(item => {
           return item.businessStatus[0].ywmcxh == this.hdxh
         }).map(item => {
-          item.hth = item.sm.hth
-          item.htjk = item.sm.htjk
+          item.hth = item.sm? item.sm.hth:''
+          item.htjk = item.sm? item.sm.htjk:''
           return item
         }) : []
         await this.$loading.hide();
