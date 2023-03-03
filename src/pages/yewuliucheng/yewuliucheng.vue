@@ -1002,6 +1002,8 @@ export default {
         this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }  else if (item.llywmc.indexOf('资金名录关联') != -1) {
+        this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {

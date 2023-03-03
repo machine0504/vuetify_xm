@@ -626,9 +626,7 @@ export default {
             console.log('初次保存的数据:', indexModulesData)
 
             await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
-              if (this.ywxh == 83210) {
-                this.$bit.router.push('/detail_clf', { ywbh: res1, ywxh: this.ywxh })
-              }
+
               if (index == 0) {
                 this.ywbh = res1;
                 //将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
@@ -654,7 +652,11 @@ export default {
                           ]);
                           return false;
                         }
-                        this.btnTypeFn();
+                        if (this.ywxh == 83210) {
+                          this.$bit.router.push('/detail_clf', { ywbh: res1, ywxh: this.ywxh })
+                        } else {
+                          this.btnTypeFn();
+                        }
                       });
                     });
                   })

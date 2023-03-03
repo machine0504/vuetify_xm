@@ -439,6 +439,9 @@ export default {
 								})
 							}
 							zh.zh1bhjl.sm = JSON.parse(zh.zh1bhjl.sm)
+							if(!zh.zh1bhjl.sm.bcywwylx){
+								this.cafwlxshow = true
+							}
 						})
 					}catch(e){
 						console.log(e)
@@ -613,7 +616,7 @@ export default {
 								
 								this.$loading.show()
 								let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
-								if(!jinDuKanChaJiaoYan){
+								if(jinDuKanChaJiaoYan&&!jinDuKanChaJiaoYan.data){
 									this.$loading.hide()
 									this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
 									return false
@@ -721,7 +724,7 @@ export default {
 								})
 								this.$loading.show()
 								let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
-								if(!jinDuKanChaJiaoYan){
+								if(jinDuKanChaJiaoYan&&!jinDuKanChaJiaoYan.data){
 									this.$loading.hide()
 									this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
 									return false
@@ -878,7 +881,7 @@ export default {
 			
 			this.$loading.show()
 			let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
-			if(!jinDuKanChaJiaoYan){
+			if(jinDuKanChaJiaoYan&&!jinDuKanChaJiaoYan.data){
 				this.$loading.hide()
 				 this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
 				return false
@@ -918,7 +921,7 @@ export default {
 			})
 			this.$loading.show()
 			let jinDuKanChaJiaoYan = await this.$http.post('/v2/business/validate/houses',{data:ids})
-			if(!jinDuKanChaJiaoYan){
+			if(jinDuKanChaJiaoYan&&!jinDuKanChaJiaoYan.data){
 				this.$loading.hide()
 				 this.$confirm(`请等待业务中的幢进度勘察完成`,[{ text: '知道了' ,onPress:()=>{}},])
 				return false
