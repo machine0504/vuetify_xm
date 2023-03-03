@@ -120,11 +120,17 @@ export default {
     },
     async getList() {
       await this.$loading.show();
-      this.$http.get(`/v2/business/query/fundSupervision/directory/${this.grInfo.dwinfo.dwqch}`).then(async res => {
+      let str = ''
+      if (this.hdxh == 802020) {
+        str = `/v2/business/query/fundSupervision/directory/${this.grInfo.dwinfo.dwqch}`
+      } else {
+        str = `/v2/business/query/fundSupervision/directory`
+      }
+      this.$http.get(str).then(async res => {
         console.log(res)
         this.listData = res.data ? res.data.filter(item => {
           return item.businessStatus[0].ywmcxh == this.hdxh
-        }).map(item=>{
+        }).map(item => {
           item.hth = item.sm.hth
           item.htjk = item.sm.htjk
           return item
