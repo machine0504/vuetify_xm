@@ -63,6 +63,7 @@
                                 <v-btn v-for="(key,index) in zh.jzwjbytarr" :key="index+'ceshi'" class="mb-1 ml-2 mt-1 bit-table-2-btn" @click='checkitem(item,index2,key)' color="primary">
                                     {{zh.lh}}({{key}})<v-icon v-if='zh.xuanzhe&&zh.xuanzhe.indexOf(key)>=0' style="width: 10px; margin-left:5px">mdi-check</v-icon>
                                 </v-btn>
+                                <div v-if="!zh.jzwjbytarr||zh.jzwjbytarr.length<=0"><span style=" margin-left:5px">{{zh.lh}}幢规划用途数据不规范</span><span>{{zh.zxh}}:{{zh.jzwjbyt}}</span></div>
                             </div>
                            
                         </div>
