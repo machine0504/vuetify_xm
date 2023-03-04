@@ -374,7 +374,7 @@ export default {
 				console.log("choosedArr2",choosedArr2)
 				this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
 					this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
-					if(this.ywxh=='15781' || this.ywxh=='41213' || this.ywxh=='15931'){//预售许可新建和预售方案新建和现售方案
+					if(this.ywxh=='15781' || this.ywxh=='41213' || this.ywxh=='15931' || this.ywxh=='820425'){//预售许可新建和预售方案新建和现售方案
 						this.saveCreatYwFn();
 					}else if(this.ywxh=='18511'){//建设进度查勘新建
 						this.$bit.router.push('/applyys_jsjd', { ywxh: this.ywxh, zh1Arr: zhlist ,jsxmxx: this.jsxmxh}, true);
@@ -567,6 +567,8 @@ export default {
 								this.$bit.router.push('/detailYuShou', { ywbh: res, ywxh: this.ywxh });
 							}else if(this.ywxh=='15931'){
 								this.$bit.router.push('/detailXian_Shou', { ywbh: res, ywxh: this.ywxh });
+							}else if(this.ywxh=='820425'){
+								this.$bit.router.push('/detail_ysjgba', { ywbh: res, ywxh: this.ywxh });
 							}
 						}).catch(async err => {
 							 this.$loading.hide();

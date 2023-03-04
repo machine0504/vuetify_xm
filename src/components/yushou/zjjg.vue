@@ -19,20 +19,20 @@
 			<div class="modules-div">
 				<div class="bit-title">
 					<bit-title title="资金监管">
-						<template slot="btn">
+						<template slot="btn" v-if="versionType.indexOf('北海')<0">
 							<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="zjjgAddFn()"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 						</template>
 					</bit-title>
 				</div>
 				<div v-for="(jg, index) in zjjgxxData" :key="'indexzjjg_' + index">
 					<v-card outlined>
-						<div class="del-btn-div">
+						<div class="del-btn-div" v-if="versionType.indexOf('北海')<0">
 							<v-btn title="移除" class="del-btn" depressed text color="error" @click="zjjgDelFn(jg)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						</div>
 						<v-card-text class="pa-2 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="监管协议编号" returnItem :items="zjjgxxList" item-text="jgxybh" item-value="jgxybh" v-model="jg.jgxybh" @change="jgxybhChangeFn(arguments,jg)"></bit-select>
+									<bit-select  label="监管协议编号" :disabled="!isEdit()" returnItem :items="zjjgxxList" item-text="jgxybh" item-value="jgxybh" v-model="jg.jgxybh" @change="jgxybhChangeFn(arguments,jg)"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
@@ -113,6 +113,10 @@ export default {
 			type: [String, Number],
 			default: ''
 		},
+		jgxybh: {
+			type: String,
+			default: ''
+		},
 		ywZT: {
 			type: String,
 			default: ''
@@ -175,6 +179,17 @@ export default {
 		canEdit() {
 			return true;
 		},
+		isEdit(){
+			if(this.versionType.indexOf('北海')>=0){
+				return false;
+			}else{
+				if(this.data.hd.hdmc=='申请' && this.grInfo.dwinfo.dwlb== "开发企业"){
+					return true;
+				}else{
+					return false;
+				}
+			}
+		},
 		//获取当前单位资金监管业务下拉列表
 		async getZjjgxxListByDwqchFn(callback){
 			if(this.data.hd.hdmc=='申请'){
@@ -197,6 +212,15 @@ export default {
 		async getYsxkdyxxFn(callback){
 			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
 				this.zjjgxxData = res.ysxkzjjgxx;
+				if(this.versionType.indexOf('北海')>=0){
+					console.log('北海资金监管资金监管信息获取值',this.zjjgxxList);
+					for(let l = 0; this.zjjgxxList.length > l; l++){
+						if(this.jgxybh && this.jgxybh==this.zjjgxxList[l].jgxybh){
+							console.log('循环中的协议下拉列表',this.zjjgxxList);
+							this.zjjgxxData[0] = this.zjjgxxList[l];
+						}
+					}
+				}
 				if(callback){
 					callback();
 				}
