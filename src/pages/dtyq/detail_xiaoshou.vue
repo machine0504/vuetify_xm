@@ -439,6 +439,7 @@ export default {
 								})
 							}
 							zh.zh1bhjl.sm = JSON.parse(zh.zh1bhjl.sm)
+							zh.zh1bhjl.ywbh = this.ywbh
 							if(!zh.zh1bhjl.sm.bcywwylx){
 								this.cafwlxshow = true
 							}
