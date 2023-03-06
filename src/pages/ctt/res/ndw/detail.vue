@@ -221,7 +221,7 @@
 				await this.$http.get(`/get/legalRepresentative/info?ywbh=${ywbh}`).then(res=>{
 					if(res){
 						for(let i = 0; res.length > i; i++){
-							if(res[i].type=='法定代表人'){
+							if(res[i].type == '法定代表人'){
 								this.bussinfoItems[0].grzjhm = res[i].id;
 								this.bussinfoItems[0].grqch = res[i].name;
 								this.bussinfoItems[0].grlxdh = res[i].telephone;

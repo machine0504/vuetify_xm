@@ -313,7 +313,6 @@
 			console.log('dwlb=====',this.dwlb);
 			console.log('单位类型=====',this.grInfo);
 			if(this.grInfo && window.baseConfig.versionType.indexOf('北海') <0){
-				console.log('单位类型3333333=====',this.grInfo);
 				this.dw.dlrzjhm =this.grInfo.zjhm;
 				this.dw.dlrqch = this.grInfo.grqch;
 				this.dw.dlrlxdh = this.grInfo.lxdh;
