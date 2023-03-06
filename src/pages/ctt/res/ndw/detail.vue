@@ -227,7 +227,7 @@
 								this.bussinfoItems[0].grlxdh = res[i].telephone;
 								
 							}
-							if(res[i].type=='委托代理人'){
+							if(res[i].type=='委托代理人' || res[i].type=='单位管理员'){
 								this.bussinfoItems[0].dlrzjhm = res[i].id;
 								this.bussinfoItems[0].dlrqch = res[i].name;
 								this.bussinfoItems[0].dlrlxdh = res[i].telephone;
@@ -385,12 +385,16 @@
 					ywbh: this.yw_obj.ywbh,
 					type: "法定代表人"
 				}
+				let wtdlOrdwgl="委托代理人";
+				if(this.versionType.indexOf('北海') !== -1){
+					wtdlOrdwgl="单位管理员";
+				}
 				let postData_dl = {
 				    id: this.bussinfoItems[0].dlrzjhm,
 				    name: this.bussinfoItems[0].dlrqch,
 				    telephone: this.bussinfoItems[0].dlrlxdh,
 					ywbh: this.yw_obj.ywbh,
-					type: "委托代理人"
+					type: wtdlOrdwgl
 				}
 				let postData = [];
 				postData.push(postData_fr);

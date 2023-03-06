@@ -139,15 +139,15 @@
 						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required label="委托代理人姓名" v-model="dw.dlrqch" :rules="validateRules.nameRules"
+						<bit-input required :label="dlrorglyxm" v-model="dw.dlrqch" :rules="validateRules.nameRules"
 						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required label="委托代理人证件号码" v-model="dw.dlrzjhm" :rules="validateRules.IDRules" 
+						<bit-input required :label="dlrorglyzjhm" v-model="dw.dlrzjhm" :rules="validateRules.IDRules" 
 						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required label="委托代理人联系电话" v-model="dw.dlrlxdh" :rules="validateRules.NOEmpty"
+						<bit-input required :label="dlrorglylxdh" v-model="dw.dlrlxdh" :rules="validateRules.NOEmpty"
 						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -188,16 +188,16 @@
 					<!-- <v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 					</v-col> -->
-					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dwlb_zjqy">
+					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="!isbeiHai && dwlb_zjqy ">
 						<bit-input required v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="街道办" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 					</v-col>
-					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dwlb_zjqy">
+					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="!isbeiHai && dwlb_zjqy">
 						<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="社区（街坊）" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="详细地址" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 					</v-col>
-					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if='!isChongQing'>
+					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="isAppear">
 						<bit-input required auto-grow v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
 					</v-col>
 				</v-row>
@@ -255,6 +255,7 @@
 				zjlbHasVlue:false,
 				isXyGetAdi:false,
 				showMore:false,
+				isAppear:true,
 				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心']
 			}
 		},
@@ -296,9 +297,23 @@
 			}else{
 				this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
 			}
+			if(this.isChongQing || this.isbeiHai){
+				this.isAppear= false;
+			}
+			if(this.isbeiHai){
+				this.dlrorglyxm= "单位管理员姓名";
+				this.dlrorglyzjhm= "单位管理员证件号码";
+				this.dlrorglylxdh= "单位管理员联系电话";
+			}else{
+				this.dlrorglyxm= "委托代理人姓名";
+				this.dlrorglyzjhm= "委托代理人证件号码";
+				this.dlrorglylxdh= "委托代理人姓名";
+			}
+			
 			console.log('dwlb=====',this.dwlb);
 			console.log('单位类型=====',this.grInfo);
-			if(this.grInfo&&!this.isHanZhong){
+			if(this.grInfo && window.baseConfig.versionType.indexOf('北海') <0){
+				console.log('单位类型3333333=====',this.grInfo);
 				this.dw.dlrzjhm =this.grInfo.zjhm;
 				this.dw.dlrqch = this.grInfo.grqch;
 				this.dw.dlrlxdh = this.grInfo.lxdh;
