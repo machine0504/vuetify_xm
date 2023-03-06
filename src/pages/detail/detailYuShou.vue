@@ -2255,6 +2255,7 @@ export default {
                     }
                   }
                   that.$message.success('导入成功!');
+				  e.target.value = "";
                 }
               });
           };

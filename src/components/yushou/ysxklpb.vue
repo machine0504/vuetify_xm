@@ -17,7 +17,7 @@
 								<v-expansion-panel-header style="margin-left: -24px;" >
 									<template v-slot:default="{ open }">
 									    <v-row no-gutters>
-											<div class="bit-title"><bit-title :title="'楼盘表(一房一价)'+item.zl"></bit-title></div>
+											<div class="bit-title"><bit-title :title="'楼盘表(一房一价):'+item.zl"></bit-title></div>
 											<v-col v-if="open" dense float class="float-right">
 											</v-col>
 									    </v-row>
@@ -28,14 +28,14 @@
 									    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
 									      <v-row align="center" justify="center" cols="4">
 									        <div class='a-upload'>
-									          <v-btn style="height:0px;color:#888;" @click.stop="exportExcel(item.zxh)"><span>
+									          <v-btn style="height:0px;color:#888;" @click.stop="exportExcel(item.zxh)"><span style="font-size: medium;margin-left: -15px;">
 									              导出拟售单价表</span></v-btn>
 									        </div>
 									      </v-row>
 									      <v-row align="center" justify="center" cols="4">
 									        <div class='a-upload'>
 									          <label for='shuju'></label>
-									          <input type="file" id="shuju" @change="uploadFile1($event,listData)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
+									          <input type="file" id="shuju" @change="uploadFile1($event,data)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
 									        </div>
 									      </v-row>
 									    </v-row>
@@ -43,7 +43,7 @@
 									<v-card outlined style="margin-top: 10px;">
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-												<lpb :multipleChoice="false" :zl="item.zl" :data="$bit.housesGroupFn(item.hList)" :hddy="ywdy.hddy" ref="lpb"></lpb>
+												<lpb :multipleChoice="false" :zl="item.zl" :data="$bit.housesGroupFn(item.hList)" :hddy="ywdy.hddy" ref="lpb" ></lpb>
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -195,8 +195,7 @@ export default {
 		  console.log('allurl', this.allurl)
 		  this.systemJudge();
 		},
-		async uploadFile1(e, listData) {
-		
+		uploadFile1(e, listData) {
 		  let file = Array.from(e.target.files);
 		  file.forEach((v) => {
 		    if (v.type.split("/")[1].indexOf('sheet') != -1 || v.type.split("/")[1].indexOf('excel') != -1) {
@@ -244,6 +243,8 @@ export default {
 		                }
 		              }
 		              that.$message.success('导入成功!');
+					  e.target.value = "";
+					  location.reload();
 		            }
 		          });
 		      };
@@ -256,14 +257,56 @@ export default {
 		canAppearImportBtn(value) {
 			///拟售单价
 			if(value==1){
-				if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+				if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.llywmc === '价格备案新建'  && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 				  return true;
-				} else if (window.baseConfig.versionType.indexOf("北海") != -1  && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+				} else if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.llywmc === '价格备案新建'  && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 				  return true;
 				} else {
 				  return false;
 				}
 			}
+		},
+		systemJudge() {
+		  function checkMobile() {
+		    var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+		      "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+		      "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+		      "Opera Mini", "Opera Mobi",
+		      "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+		      "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+		      "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+		    var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+		    var user_agent = navigator.userAgent.toString();
+		    for (let i = 0; i < pda_user_agent_list.length; i++) {
+		      if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+		        return true;
+		      }
+		    }
+		    var appName = navigator.appName.toString();
+		    for (let i = 0; i < pda_app_name_list.length; i++) {
+		      if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+		        return true;
+		      }
+		    }
+		    return false;
+		  }
+		  if (checkMobile()) {
+		    //移动端------
+		    let u = navigator.userAgent;
+		    let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+		    let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+		    if (isAndroid) {
+		      //这个是安卓操作系统
+		      window.location.href = this.allurl;
+		    }
+		    if (isIOS) {
+		      //这个是ios操作系统
+		      this.dialog_xiazai = true;//使用复制链接的方法
+		    }
+		  } else {
+		    //pc端------------
+		    window.open(this.allurl);
+		  }
 		},
 	}
 }
@@ -271,6 +314,40 @@ export default {
 
 <style lang="scss" scoped>
 //楼盘表的-----
+.a-upload {
+    width: 150px;
+    padding: 4px 10px;
+    height: 30px;
+    line-height: 20px;
+    position: relative;
+    cursor: pointer;
+    color: #888;
+    background: rgb(241, 242, 243);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    display: inline-block;
+    text-align: center;
+    *display: inline;
+    *zoom: 1;
+  }
+
+  .a-upload input {
+    position: absolute;
+    font-size: 100px;
+    right: 0;
+    top: 0;
+    opacity: 0;
+    filter: alpha(opacity=0);
+    cursor: pointer;
+  }
+
+  .a-upload:hover {
+    color: #444;
+    background: #eee;
+    border-color: #ccc;
+    text-decoration: none;
+  }
 		.stepper1{
 			.error--text{
 				color: rgb(85, 85, 85)!important;
