@@ -308,6 +308,8 @@ export default {
                     obj.jd_f.zhlist.forEach(item=>{
                         if(!item.zh1bhjl){
                             item.zh1bhjl = {ywbh:res,zxh:item.zxh,}
+                        }else{
+                            item.zh1bhjl.ywbh = res
                         }
                     })
 

@@ -376,7 +376,7 @@
 							label="原还款银行名称" 
 							:rules="formRules.NOEmpty"
 							maxlength="200"
-							v-model="diyaren.mc"
+							v-model="datainfo.hd.mortgageInfo.grqch"
 						></bit-input>
 					</v-col>
 					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -387,7 +387,7 @@
 							label="原还款银行证件号码" 
 							:rules="formRules.NOEmpty"
 							maxlength="200"
-							v-model="diyaren.zjhm"
+							v-model="datainfo.hd.mortgageInfo.zjhm"
 						></bit-input>
 					</v-col>
 					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -398,7 +398,7 @@
 							label="原还款银行贷款账号" 
 							:rules="formRules.NOEmpty"
 							maxlength="200"
-							v-model="diyaren.zh"
+							v-model="datainfo.hd.mortgageInfo.fkfyhkh"
 						></bit-input>
 					</v-col>
 				</v-row>
@@ -694,7 +694,7 @@ export default {
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
 		await this.getDwListByDwlb();
-	   
+	    
 		//深拷贝
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
@@ -710,6 +710,12 @@ export default {
 					this.dialog=true
 				}
 			}
+		}
+        if(!this.datainfo.hd.mortgageInfo){
+			this.datainfo.hd.mortgageInfo = {}
+		}
+		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.fkfyhkh){
+			this.sfddygh = true
 		}
 		
 		//接收父组件合同信息传参赋值
@@ -1309,32 +1315,7 @@ export default {
 			})
 		},
 
-		changeYd(){
-			if(this.sfddygh){
-				this.datainfo.yd_gr.forEach(item=>{
-					if(item.qllb == '抵押权'){
-                        item = {
-							zjlb: '营业执照',
-							zjhm: this.diyaren.zjhm,
-							grqch:this.diyaren.mc,
-							grlb: "抵押人",
-							js: "抵押人",
-							qllb: "抵押权"
-						}
-						
-					}
-				})
-				this.datainfo.yd_ql.dyq.forEach(item=>{
-					if(item.qllb == '抵押权'){
-                        item = {
-							
-						}
-						
-					}
-				})
-			}
-			
-		},
+		
 	
 	}
 };
