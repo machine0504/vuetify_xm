@@ -10,12 +10,12 @@
 				<v-card-text>
 					<bit-res-dw :dw="dwItem" class_in="pa-0 px-2"></bit-res-dw>
 				</v-card-text>
-				<!-- <div >
-					<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-					<template v-if="zjlbData && zjlbData.length>0" >
-						<up-load :ywbh="dwItem.ywbh" :uploadAble='false' :zjlbData="zjlbData" :refreshOrupload='false'></up-load>
+				<div >
+					<!-- <div v-if='oldZjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div> -->
+					<template >
+						<up-load :ywbh="dwItem.ywbh" :uploadAble = 'false'  :zjlbData="oldZjlbData" :refreshOrupload='false'></up-load>
 					</template>
-				</div> -->
+				</div>
 			</v-card>
 		</template>
 		<template>
@@ -28,15 +28,15 @@
 						<bit-res-dw :dw="dwItem" class_in="pa-0 px-2" :ifEdit="is_show_btn"></bit-res-dw>	
 					</v-card-text>
 					<div >
-						<div v-if='zjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
-						<template v-if="zjlbData && zjlbData.length>0" >
-							<up-load :ywbh="yw_obj.ywbh" :uploadAble="uploadEdit" :zjlbData="zjlbData" :refreshOrupload='false'></up-load>
+						<div v-if='newZjlbData.length>0' style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div>
+						<template v-if="newZjlbData && newZjlbData.length>0" >
+							<up-load :ywbh="yw_obj.ywbh" :uploadAble="uploadEdit" :zjlbData="newZjlbData" :refreshOrupload='false'></up-load>
 						</template>
 					</div>
 				</v-card>
 			</v-form>
 		</template>
-		<xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='zjlbData'></xuanfukuang>
+		<xuanfukuang :showbox='fujianshowbox' @cancelShowfujian='fujianshowbox=false'  :imgArr='newZjlbData'></xuanfukuang>
 		<!-- 按钮区 -->
 		<v-col class="d-flex justify-space-around" cols="12">
 			<v-btn v-if="is_show_btn"  color="primary" @click="change()">
@@ -67,7 +67,8 @@
 			uploadEdit:true,
 			fujianshowbox:false,
 			versionType: window.baseConfig.versionType,
-			zjlbData: [],
+			oldZjlbData: [],
+			newZjlbData: [],
 			filelist:[]
 		}),
 		created() {
@@ -86,6 +87,11 @@
 					let newObj  = JSON.parse(JSON.stringify(this.paramObj.item))
 					newObj.dwxh = null
 					this.newItems.push(newObj)
+					//调用证件资料和法人、代理人等
+					if(this.paramObj.item.ywbh){
+						this.getZjlbFn(this.paramObj.item.ywbh,0)
+						this.getDwfrInfo(this.paramObj.item.ywbh,2);
+					}
 				}else{
 					this.$message.error("列表界面至变更详情界面数据为空,请核实")
 				}
@@ -112,13 +118,18 @@
 						let dws = resp.dws[0]
 						if(dws.olddw){
 							this.oldItems=dws.olddw
+							if(this.oldItems.ywbh){
+								this.getZjlbFn(this.oldItems.ywbh,0)
+								this.getDwfrInfo(this.paramObj.item.ywbh,0);
+							}
 						}
 						if(dws.dw){
 							this.newItems=dws.dw
 						}
 					}
 					this.checkIfEdit()
-					this.getZjlbFn(this.paramObj.ywbh)
+					this.getZjlbFn(this.paramObj.ywbh,1)
+					this.getDwfrInfo(this.paramObj.item.ywbh,1);
 				})
 			},
 			//校验是否编辑
@@ -128,16 +139,95 @@
 					this.uploadEdit=true
 				}
 			},
-			async getZjlbFn(ywbh) {
+			//获取单位法人信息
+			async getDwfrInfo(ywbh,oldOrnew) {
+				await this.$http.get(`/get/legalRepresentative/info?ywbh=${ywbh}`).then(res=>{
+					if(res){
+						for(let i = 0; res.length > i; i++){
+							if(oldOrnew==0){
+								if(res[i].type=='法定代表人'){
+									if(oldOrnew==0){
+										this.oldItems[0].grzjhm = res[i].id;
+										this.oldItems[0].grqch = res[i].name;
+										this.oldItems[0].grlxdh = res[i].telephone;
+									}else if(oldOrnew==1){
+										this.newItems[0].grzjhm = res[i].id;
+										this.newItems[0].grqch = res[i].name;
+										this.newItems[0].grlxdh = res[i].telephone;
+									}else{
+										this.oldItems[0].grzjhm = res[i].id;
+										this.oldItems[0].grqch = res[i].name;
+										this.oldItems[0].grlxdh = res[i].telephone;
+										this.newItems[0].grzjhm = res[i].id;
+										this.newItems[0].grqch = res[i].name;
+										this.newItems[0].grlxdh = res[i].telephone;
+									}
+								}
+								if(res[i].type=='委托代理人' || res[i].type=='单位管理员'){
+									if(oldOrnew==0){
+										this.oldItems[0].dlrzjhm = res[i].id;
+										this.oldItems[0].dlrqch = res[i].name;
+										this.oldItems[0].dlrlxdh = res[i].telephone;
+									}else if(oldOrnew==1){
+										this.newItems[0].dlrzjhm = res[i].id;
+										this.newItems[0].dlrqch = res[i].name;
+										this.newItems[0].dlrlxdh = res[i].telephone;
+									}else{
+										this.oldItems[0].dlrzjhm = res[i].id;
+										this.oldItems[0].dlrqch = res[i].name;
+										this.oldItems[0].dlrlxdh = res[i].telephone;
+										this.newItems[0].dlrzjhm = res[i].id;
+										this.newItems[0].dlrqch = res[i].name;
+										this.newItems[0].dlrlxdh = res[i].telephone;
+									}
+								}
+							}
+						}
+					}
+				})
+			},
+			//保存单位法人代表
+			async saveDwfrInfo() {
+				let postData_fr = {
+				    id: this.newItems[0].grzjhm,
+				    name: this.newItems[0].grqch,
+				    telephone: this.newItems[0].grlxdh,
+					ywbh: this.yw_obj.ywbh,
+					type: "法定代表人"
+				}
+				let wtdlOrdwgl="委托代理人";
+				if(this.versionType.indexOf('北海') !== -1){
+					wtdlOrdwgl="单位管理员";
+				}
+				let postData_dl = {
+				    id: this.newItems[0].dlrzjhm,
+				    name: this.newItems[0].dlrqch,
+				    telephone: this.newItems[0].dlrlxdh,
+					ywbh: this.yw_obj.ywbh,
+					type: wtdlOrdwgl
+				}
+				let postData = [];
+				postData.push(postData_fr);
+				postData.push(postData_dl);
+				await this.$http.post("/save/legalRepresentative/info", postData).then(async res => {
+					if(res){
+						console.log("保存单位法人代表res",res);
+					}
+					this.$loading.hide();
+					}).catch(async err => {
+						console.log("err");
+						await this.$loading.hide();
+					});
+			},
+			async getZjlbFn(ywbh,oldOrnew) {
 				await this.$loading.show();
 				await this.$api.getZjList({ 'ywbh': ywbh }).then(async res => {
-						if(this.versionType.indexOf('重庆') != -1){
-							this.zjlbData = res.total;
-							this.filelist = JSON.parse(JSON.stringify(res.total))
-							this.fileSort()
-							this.dwChangeFile( this.bussinfoItems[0].dwlb)
+					    if(oldOrnew==0){
+							this.oldZjlbData = res.total.filter(item=>{
+								return item.wjmc!='电子签名'
+							})
 						}else{
-							this.zjlbData = res.total.filter(item=>{
+							this.newZjlbData = res.total.filter(item=>{
 								return item.wjmc!='电子签名'
 							})
 						}
@@ -147,84 +237,10 @@
 						this.$loading.hide();
 					});
 			},
-			fileSort(){
-				let qitafile = {}
-				this.zjlbData.forEach(file=>{
-					if(file.wjmc=='其他资料（非必传资料）'){
-						qitafile = JSON.parse(JSON.stringify(file)) 
-					}
-				})
-				this.zjlbData =this.zjlbData.filter(file=>{
-					return file.wjmc!='其他资料（非必传资料）'
-				})
-				if(qitafile.wjmc=='其他资料（非必传资料）'){
-					this.zjlbData.push(qitafile)
-				}
-			},
-			//根据单位类别来改变附件数组
-			dwChangeFile(e){
-				if(this.filelist.length<=0&&this.zjlbData.length<=0){
-					return false
-				}
-				if(e=='开发企业'){
-					let obj = {}
-					let addfile = true
-			        this.zjlbData.forEach(item=>{
-						if(item.wjmc=='《房地产开发资质等级证书》'){
-			                addfile = false
-						}
-					})
-					if(addfile){
-						this.filelist.forEach(item=>{
-							if(item.wjmc=='《房地产开发资质等级证书》'){
-								obj = JSON.parse(JSON.stringify(item))
-							}
-						})
-						if(obj.wjmc){
-			                this.zjlbData.unshift(obj)
-						}
-						
-					}
-					this.zjlbData = this.zjlbData.filter(item=>{
-						return item.wjmc!='经纪机构备案证明'
-					})
-					this.$forceUpdate();
-				}
-			    else if(e=='经纪企业'){
-					let obj = {}
-					let addfile = true
-			        this.zjlbData.forEach(item=>{
-						if(item.wjmc=='经纪机构备案证明'){
-			                addfile = false
-						}
-					})
-					if(addfile){
-						this.filelist.forEach(item=>{
-							if(item.wjmc=='经纪机构备案证明'){
-								obj = JSON.parse(JSON.stringify(item))
-							}
-						})
-						if(obj.wjmc){
-			                this.zjlbData.unshift(obj)
-						}
-					}
-					this.zjlbData = this.zjlbData.filter(item=>{
-						return item.wjmc!='《房地产开发资质等级证书》'
-					})
-					this.$forceUpdate();
-				}
-			    else{
-					this.zjlbData = this.zjlbData.filter(item=>{
-						return item.wjmc!='《房地产开发资质等级证书》'&& item.wjmc!='经纪机构备案证明'
-					})
-					console.log(this.zjlbData)
-					this.$forceUpdate();
-				}
-			},
 			async validatefile(){
 				return new Promise((resolve,reject)=>{
 					let  fujianvalidate = true
-						 this.zjlbData.forEach(item=>{
+						 this.newZjlbData.forEach(item=>{
 							if(this.versionType.indexOf('北海') !== -1){
 								if(item.uploadList.length<1&&item.wjmc!='电子签名'&&item.wjmc!='其他资料（非必传资料）'&&item.wjmc!='资质证书'&&item.wjmc!='其他'){
 									fujianvalidate = false
@@ -261,7 +277,8 @@
 							console.log('变更成功返回数据：',resp)
 							this.yw_obj = resp
 							//this.$router.back();
-							this.getZjlbFn(this.yw_obj.ywbh)
+							this.getZjlbFn(this.yw_obj.ywbh,1)
+							this.saveDwfrInfo();
 							this.$message.success("操作成功");
 						}).catch((err) => {
 							//this.$message.error(err);
