@@ -46,7 +46,7 @@
                   <template slot="btn" v-if="!disabled">
                     <div class="tool-btn-div">
                       <template>
-                        <v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delFn(gr)" v-if="gr.zjhm!=grInfo.zjhm">
+                        <v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delFn(gr)">
                           <v-icon size="36">mdi-minus-circle</v-icon>
                         </v-btn>
                       </template>
