@@ -201,7 +201,7 @@
                       </template>
                       <template v-if="versionType.indexOf('盐城')!=-1">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select label="街道办(乡镇)" :disabled="!canEdit" noDefault v-model="jsxmData.xzjdb" :items="jdbData" item-text="dickey" item-value="dicvalue"></bit-select>
+                          <bit-select label="街道办(乡镇)" :disabled="!canEdit" v-model="jsxmData.xzjdb" :items="jdbData" item-text="dickey" item-value="dicvalue"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-select label="片区" :disabled="!canEdit" v-model="jsxmData.pq" :items="pqData" item-text="dickey" item-value="dicvalue"></bit-select>
@@ -1474,13 +1474,14 @@ export default {
     //区域联动
     areaChangeFn(data) {
       console.log(data)
+      const odlQx = this.jsxmData.qx
       this.jsxmData.sheng = data.sheng;
       this.jsxmData.shi = data.shi;
       this.jsxmData.qx = data.qx;
       if (this.versionType.indexOf('盐城') != -1) {
         this.jdbData = []
         this.pqData = []
-        if (this.jsxmData.qx != data.qx) {
+        if (odlQx != data.qx) {
           this.jsxmData.xzjdb = ''
           this.jsxmData.pq = ''
         }
