@@ -827,7 +827,7 @@
 
       <!-- 13.资金监管情况 -->
       <div class="pa-2" v-show="Step == 8">
-        <zjjg ref="zjjg" :ywbh="ywbh" :ywdy="ywdy" :ywZT="ywZT" :data="ywData" :dwinfoData="dwinfoData"></zjjg>
+        <zjjg ref="zjjg" :ywbh="ywbh" :ywdy="ywdy" :ywZT="ywZT" :data="ywData" :dwinfoData="dwinfoData" :jgxybh="jsxmData.jgxybh"></zjjg>
       </div>
       <!-- 11.预售物业管理 -->
       <div class="pa-2" v-if="Step == 9">

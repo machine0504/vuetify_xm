@@ -17,13 +17,29 @@
 								<v-expansion-panel-header style="margin-left: -24px;" >
 									<template v-slot:default="{ open }">
 									    <v-row no-gutters>
-											<div class="bit-title"><bit-title :title="item.zl"></bit-title></div>
+											<div class="bit-title"><bit-title :title="'楼盘表(一房一价)'+item.zl"></bit-title></div>
 											<v-col v-if="open" dense float class="float-right">
 											</v-col>
 									    </v-row>
 									</template>
 								</v-expansion-panel-header>
 								<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
+									<div class="color-div" ref="colorDiv" v-if="canAppearImportBtn(1)">
+									    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+									      <v-row align="center" justify="center" cols="4">
+									        <div class='a-upload'>
+									          <v-btn style="height:0px;color:#888;" @click.stop="exportExcel(item.zxh)"><span>
+									              导出拟售单价表</span></v-btn>
+									        </div>
+									      </v-row>
+									      <v-row align="center" justify="center" cols="4">
+									        <div class='a-upload'>
+									          <label for='shuju'></label>
+									          <input type="file" id="shuju" @change="uploadFile1($event,listData)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
+									        </div>
+									      </v-row>
+									    </v-row>
+									</div>
 									<v-card outlined style="margin-top: 10px;">
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
@@ -103,6 +119,7 @@ export default {
 				total: 0 //总数
 			},
 			allzhlistData:[],
+			isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1
 		};
 	}, 
 	async created() {
@@ -170,6 +187,82 @@ export default {
 				return true;
 			}else{
 				return false;
+			}
+		},
+		exportExcel(zxh) {
+		  console.log('zxh', zxh)
+		  this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1203_ywbh:${this.ywbh}_zxh:${zxh}`
+		  console.log('allurl', this.allurl)
+		  this.systemJudge();
+		},
+		async uploadFile1(e, listData) {
+		
+		  let file = Array.from(e.target.files);
+		  file.forEach((v) => {
+		    if (v.type.split("/")[1].indexOf('sheet') != -1 || v.type.split("/")[1].indexOf('excel') != -1) {
+		      let reader = new FileReader();
+		      reader.readAsDataURL(v);
+		      const that = this;
+		      reader.onload = async function () {
+		        that.valueUrl = this.result;
+				let uploadUrl="/saveHuNsdjByBatchImport";
+				if(window.baseConfig.versionType.indexOf('北海') != -1){
+					uploadUrl="/saveBHHuNsdjByBatchImport";
+				}
+		        await that.$http
+		          .post(uploadUrl, {
+		            ywbh: that.ywbh,
+		            fileName: v.name,
+		            fileData: that.valueUrl.split(",")[1]
+		          }).then((res) => {
+		            console.log("res", res);
+		            console.log("this.listData", listData);
+		            let zlist = listData.jd_f.zhlist
+					console.log('zlist',zlist);
+		            if (res.hList) {
+		              for (let i = 0; zlist.length > i; i++) {
+		                for (let j = 0; zlist[i].hlist.length > j; j++) {
+		                    for (let f = 0; res.hList.length > f; f++) {
+								if(window.baseConfig.versionType.indexOf('北海') != -1){
+									if (zlist[i].hlist[j].fbm == res.hList[f].fbm) {
+										  console.log("===4=====", 4);
+										  zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
+										  zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
+										  zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
+										  zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
+									}
+								}else{
+									if (zlist[i].hlist[j].hdjdydm == res.hList[f].hdjdydm) {
+										  console.log("===5=====", 5);
+										  zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
+										  zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
+										  zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
+										  zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
+									}
+								} 
+		                    }
+		                }
+		              }
+		              that.$message.success('导入成功!');
+		            }
+		          });
+		      };
+		    } else {
+		      this.$message.error("上传格式不正确.014MDX");
+		    }
+		  });
+		},
+		//是否显示导入导出按钮
+		canAppearImportBtn(value) {
+			///拟售单价
+			if(value==1){
+				if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+				  return true;
+				} else if (window.baseConfig.versionType.indexOf("北海") != -1  && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+				  return true;
+				} else {
+				  return false;
+				}
 			}
 		},
 	}
