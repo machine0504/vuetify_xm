@@ -439,6 +439,7 @@ export default {
 								})
 							}
 							zh.zh1bhjl.sm = JSON.parse(zh.zh1bhjl.sm)
+							zh.zh1bhjl.ywbh = this.ywbh
 							if(!zh.zh1bhjl.sm.bcywwylx){
 								this.cafwlxshow = true
 							}
@@ -1100,14 +1101,16 @@ export default {
 				zhxarr.push(item.zxh+'')
 			})
             this.$http.post('/validate/validate/is/complete/pass',[...zhxarr]).then(res=>{
-				console.log(res)
 				this.isPassZxh = res
 				if(this.isPassZxh){
 					this.ywData.jd_f.zhlist.forEach(zh=>{
-						try{
-							zh.zh1bhjl.bcxszzmj = zh.bcxszzmj
-						    zh.zh1bhjl.pzzzjj = zh.pzzzjj
-						}catch(e){}
+						if(this.isPassZxh[zh]){
+							try{
+								zh.zh1bhjl.bcxszzmj = zh.bcxszzmj
+								zh.zh1bhjl.pzzzjj = zh.pzzzjj
+							}catch(e){}
+						}
+						
 						
 					})
 				}

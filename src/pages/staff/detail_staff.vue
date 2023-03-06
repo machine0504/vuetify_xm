@@ -989,6 +989,10 @@ export default {
     //业务细类change
     async ywxlChangeFn(e) {
       if (!this.isLoad && this.ywbh) {
+        //北海限制新建需要校验 限制人是否完整
+        if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
+          return false
+        }
         console.log('业务细类change');
         await this.$loading.show();
         this.hiddenLoadFn(true);
@@ -1196,7 +1200,7 @@ export default {
                       this.qlinfoSave()
                     }
                     //处理限制新建业务详情房子修改
-                    this.hinfochange()
+                    await this.hinfochange()
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
                       //await this.reloadHtFn();
@@ -1237,6 +1241,8 @@ export default {
                               if (this.qlhb) {
                                 this.qlinfoSave()
                               }
+                              //处理限制新建业务详情房子修改
+                              await this.hinfochange()
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
 							    if (this.versionType.indexOf('盐城') >= 0) {
 							    	//更新输出
@@ -1735,29 +1741,44 @@ export default {
       this.init()
     },
     hinfochange(){
-      if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
-        this.isLoad = true
-        let zlist = []
-        this.xzhlist.forEach(item=>{
-          let obj = {zl:item.zl}
-          obj.hlist = []
-          item.hlist.forEach(h=>{
-            if(h.sfyx=='1'){
-              obj.hlist.push({...h})
+      return new Promise((reslove)=>{
+        if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
+          let index = 0
+          this.tabArr.forEach((item,i)=>{
+            if(item.indexOf('tab_jd_gr_')>=0){
+              index = i
             }
           })
-          zlist.push(obj)
+          if(!this.$refs[this.tabArr[index]][0].validate()){
+            this.$message.error('请先填写限制人信息！')
+            this.$loading.hide()
+            return false
+          }
+          this.isLoad = true
+          let zlist = []
+          this.xzhlist.forEach(item=>{
+            let obj = {zl:item.zl}
+            obj.hlist = []
+            item.hlist.forEach(h=>{
+              if(h.sfyx=='1'){
+                obj.hlist.push({...h})
+              }
+            })
+            zlist.push(obj)
 
-        })
-        this.modulesData.yd_f.zhlist.forEach(zh=>{
-          zlist.forEach(xgz=>{
-            if(zh.zl==xgz.zl){
-              zh.hlist = xgz.hlist
-            }
           })
-        })
-        this.isLoad  = false
-      }
+          this.modulesData.yd_f.zhlist.forEach(zh=>{
+            zlist.forEach(xgz=>{
+              if(zh.zl==xgz.zl){
+                zh.hlist = xgz.hlist
+              }
+            })
+          })
+          this.isLoad  = false
+          reslove()
+        }
+      })
+     
      
     },
     changehouse(e){

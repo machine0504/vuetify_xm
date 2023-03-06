@@ -353,6 +353,55 @@
 					</v-card>
 				</div>
 			</template>
+			<v-row v-if="versionType.indexOf('重庆')>=0">
+					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-select
+							:disabled="!canEdit()" 
+							noDefault
+							:required="canEdit()" 
+							auto-grow 
+							label="是否带抵押过户" 
+							v-model="sfddygh" 
+							:items="$selectList.boolean" 
+							itemValue="dicvalue"  
+							itemText="dickey" 
+							:rules="canEdit()?formRules.NOEmpty:[]"
+						></bit-select>
+					</v-col>
+					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-input
+							:disabled="!canEdit()" 
+							auto-grow 
+							:required="(canEdit())"
+							label="原还款银行名称" 
+							:rules="formRules.NOEmpty"
+							maxlength="200"
+							v-model="datainfo.hd.mortgageInfo.grqch"
+						></bit-input>
+					</v-col>
+					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-input
+							:disabled="!canEdit()" 
+							auto-grow 
+							:required="(canEdit())"
+							label="原还款银行证件号码" 
+							:rules="formRules.NOEmpty"
+							maxlength="200"
+							v-model="datainfo.hd.mortgageInfo.zjhm"
+						></bit-input>
+					</v-col>
+					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-input
+							:disabled="!canEdit()" 
+							auto-grow 
+							:required="(canEdit())"
+							label="原还款银行贷款账号" 
+							:rules="formRules.NOEmpty"
+							maxlength="200"
+							v-model="datainfo.hd.mortgageInfo.fkfyhkh"
+						></bit-input>
+					</v-col>
+				</v-row>
 			<template v-if="!zjjgxz && (versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1 )">
 				<div class="modules-content">
 					<template v-if="htlj.indexOf('editContractCol') != -1">
@@ -632,6 +681,9 @@ export default {
 			},
 			jgzzh:'',
 			jgzhmc:'',
+
+			sfddygh:false,
+			diyaren:{}
 		};
 	},
 	async created() {
@@ -642,7 +694,7 @@ export default {
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
 		await this.getDwListByDwlb();
-	   
+	    
 		//深拷贝
 		this.origin_data_zjjg=JSON.parse(JSON.stringify(this.datainfo.zjjg))
 		this.firstval=this.zyzjjg[0].value
@@ -658,6 +710,12 @@ export default {
 					this.dialog=true
 				}
 			}
+		}
+        if(!this.datainfo.hd.mortgageInfo){
+			this.datainfo.hd.mortgageInfo = {}
+		}
+		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.fkfyhkh){
+			this.sfddygh = true
 		}
 		
 		//接收父组件合同信息传参赋值
@@ -1256,6 +1314,8 @@ export default {
 				}
 			})
 		},
+
+		
 	
 	}
 };

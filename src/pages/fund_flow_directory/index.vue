@@ -49,12 +49,12 @@
               <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="银行账户" :rules="validateRules.NOEmpty" v-model="currentItem.yhzh"></bit-input>
               </v-col>
-              <v-col cols="12" sm="12" md="12" lg="12">
+              <!-- <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="合同号" :rules="validateRules.nameRules" v-model="currentItem.hth"></bit-input>
               </v-col>
               <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="合同价款" :rules="validateRules.nameRules" v-model="currentItem.htjk" :autoGrow="true"></bit-input>
-              </v-col>
+              </v-col> -->
             </v-row>
           </v-form>
         </v-container>
@@ -113,8 +113,8 @@ export default {
         { text: '证件全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zzzjqc', },
         { text: '开户银行', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'khyh' },
         { text: '银行账户', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'yhzh' },
-        { text: '合同号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hth' },
-        { text: '合同价款', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'htjk' },
+        // { text: '合同号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hth' },
+        // { text: '合同价款', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'htjk' },
         { text: '操作', value: 'btns', align: 'center', class: 'bit-table-header', sortable: false }
       ]
     },
@@ -130,10 +130,6 @@ export default {
         console.log(res)
         this.listData = res.data ? res.data.filter(item => {
           return item.businessStatus[0].ywmcxh == this.hdxh
-        }).map(item => {
-          item.hth = item.sm? item.sm.hth:''
-          item.htjk = item.sm? item.sm.htjk:''
-          return item
         }) : []
         await this.$loading.hide();
       })
@@ -161,10 +157,6 @@ export default {
           "zzzjqc": this.currentItem.zzzjqc,
           "khyh": this.currentItem.khyh,
           "yhzh": this.currentItem.yhzh,
-          "sm": {
-            hth: this.currentItem.hth,
-            htjk: this.currentItem.htjk,
-          }
         } : {
             "dwqch": this.currentItem.dwqch,
             "zjhm": this.currentItem.zjhm,
@@ -173,10 +165,6 @@ export default {
             "yhzh": this.currentItem.yhzh,
             "ywbh": this.currentItem.ywbh,
             "dwxh": this.currentItem.dwxh,
-            "sm": {
-              hth: this.currentItem.hth,
-              htjk: this.currentItem.htjk,
-            }
           }
         this.$http.post(url, postData).then(async res => {
           this.$message.success(`保存成功`);

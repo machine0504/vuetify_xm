@@ -727,6 +727,9 @@ export default {
                                            this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                            return false
                                     }
+                                    if(this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.fkfyhkh){
+                                        await this.changeYd_gr()
+                                    }
                                     if(this.fkhzfs=='存量房交易资金监管账户划转'&&this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
                                         this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                         return false
@@ -1946,7 +1949,22 @@ export default {
             })
             this.$http.get('/send/mesg/onOffline?phones='+phone.toString())
         },
-       
+        changeYd_gr(){
+            return new Promise(ressolve=>{
+                this.$http.post('/clfzjjg/getYdyjkxx',{YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
+                                                       yhmc:this.modulesData.hd.mortgageInfo.grqch,
+                                                       DYRXM:this.modulesData.jd_gr[0].grqch,
+                                                       DYRZJHM:this.modulesData.jd_gr[0].zjhm}).then(res=>{
+                    this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH
+                    this.modulesData.hd.mortgageInfo.qssj = res.QSSJ
+                    this.modulesData.hd.mortgageInfo.zzsj = res.ZZSJ
+                    this.modulesData.hd.mortgageInfo.dyzmbh = res.DYZMBH
+                    this.modulesData.hd.mortgageInfo.lzhye = res.JKBJ
+                    this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
+                    ressolve()
+                })
+            })
+        },
     }
 }
 </script>

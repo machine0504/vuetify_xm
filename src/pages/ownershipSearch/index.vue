@@ -1,126 +1,143 @@
 <template>
-  <v-row class="pa-0 ma-0">
-    <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="ywbh">
-      <template>
-        <v-tab :href="`#tab_hd_1`">
-          <span>业务</span>
-          <span class="bit-hidden">{{initTabFn(`tab_hd_1`)}}</span>
-        </v-tab>
-        <v-tab-item :value="`tab_hd_1`">
-          <div class="modules-content">
-            <v-card outlined>
-              <v-card-text class="pa-1 pb-3 pt-1">
-                <v-row class="pa-0 ma-0">
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input disabled auto-grow label="业务大类名称" value="房屋权属证明查询"></bit-input>
-                  </v-col>
-                </v-row>
-              </v-card-text>
-            </v-card>
-          </div>
-        </v-tab-item>
-      </template>
-      <template>
-        <v-tab :href="`#tab_yd_gr_1`">
-          <span>查询人</span>
-          <span class="bit-hidden">{{initTabFn(`tab_yd_gr_1`)}}</span>
-        </v-tab>
-        <v-tab-item :value="`tab_yd_gr_1`">
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" style="margin-top:20px;">
-            <div style="float:right;">
-              <v-btn class="add-btn px-0 " depressed text color="primary" @click="()=>{isShow = true}" style="margin-right:5px;" v-if="!disabled">
-                上传身份证添加
-              </v-btn>
-              <v-btn title="添加查询人" class="add-btn px-0 " depressed text color="primary" @click="addFn" style="margin-right:5px;" v-if="!disabled">
-                <v-icon size="36">mdi-plus-circle</v-icon>
-              </v-btn>
+  <div>
+    <v-row class="pa-0 ma-0" v-if="showSearch==1">
+      <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="ywbh">
+        <template>
+          <v-tab :href="`#tab_hd_1`">
+            <span>业务</span>
+            <span class="bit-hidden">{{initTabFn(`tab_hd_1`)}}</span>
+          </v-tab>
+          <v-tab-item :value="`tab_hd_1`">
+            <div class="modules-content">
+              <v-card outlined>
+                <v-card-text class="pa-1 pb-3 pt-1">
+                  <v-row class="pa-0 ma-0">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="业务大类名称" value="房屋权属证明查询"></bit-input>
+                    </v-col>
+                  </v-row>
+                </v-card-text>
+              </v-card>
             </div>
-          </v-col>
-          <v-form ref="tab_yd_gr_1" style="width:100%;">
-            <template v-for="(gr,index) in jd_gr">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_gr'+index">
-                <bit-title :title="`查询人`+(+index+1)">
-                  <template slot="btn" v-if="!disabled">
-                    <div class="tool-btn-div">
-                      <template>
-                        <v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delFn(gr)">
-                          <v-icon size="36">mdi-minus-circle</v-icon>
-                        </v-btn>
-                      </template>
-                    </div>
-                  </template>
-                </bit-title>
-                <v-row class="pa-0 ma-0 mb-2">
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input required auto-grow label="姓名" v-model="gr.grqch" :rules="formRules.NOEmpty" :disabled="disabled||gr.zjhm==grInfo.zjhm"></bit-input>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" :disabled="disabled||gr.zjhm==grInfo.zjhm" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :disabled="disabled||gr.zjhm==grInfo.zjhm" :rules="formRules.NOEmpty"></bit-input>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select required auto-grow label="关系" v-model="gr.grlb" :items="relationshipArr" :disabled="disabled||gr.zjhm==grInfo.zjhm" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
-                  </v-col>
-                </v-row>
+          </v-tab-item>
+        </template>
+        <template>
+          <v-tab :href="`#tab_yd_gr_1`">
+            <span>被查询人</span>
+            <span class="bit-hidden">{{initTabFn(`tab_yd_gr_1`)}}</span>
+          </v-tab>
+          <v-tab-item :value="`tab_yd_gr_1`">
+            <v-row>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-if="!isSelf">
+                <div style="float:right;">
+                  <v-btn class="add-btn px-0 " depressed text color="primary" @click="()=>{isShow = true}" style="margin-right:5px;" v-if="!disabled">
+                    上传身份证添加
+                  </v-btn>
+                  <v-btn title="添加被查询人" class="add-btn px-0 " depressed text color="primary" @click="addFn" style="margin-right:5px;" v-if="!disabled">
+                    <v-icon size="36">mdi-plus-circle</v-icon>
+                  </v-btn>
+                </div>
               </v-col>
-            </template>
-          </v-form>
-        </v-tab-item>
-      </template>
-      <template>
-        <v-tab :href="`#tab_zjlb_0`">
-          <span>上传资料</span>
-          <span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
-        </v-tab>
-        <v-tab-item :value="`tab_zjlb_0`">
-          <up-load ref="uploads" class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :uploadAble="!disabled" :ywxlxh="'ownershipSearch'" :sfzupload="false"></up-load>
-        </v-tab-item>
-      </template>
-    </v-tabs>
-    <div class="mask" v-if="isShow">
-      <div class="idcard-wrap">
-        <div class="message" style="position:relative">
-          <span class="title">身份证:</span>
-          <img src="../../assets/close.png" alt="" width="30" height="30" style="position:absolute;top:16px;right:16px" @click="closeYW">
-        </div>
-        <div>
-          <div class="upload" @click="takePhoto(1)" v-if="!imgsrczok" data-cy="upload_z">
-            <img :src="imgsrcz" alt width="200" height="150" />
+            </v-row>
+            <v-form ref="tab_yd_gr_1" style="width:100%;">
+              <template v-for="(gr,index) in jd_gr">
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_gr'+index">
+                  <bit-title :title="isSelf? '被查询人':`被查询人`+(+index+1)">
+                    <template slot="btn" v-if="!disabled">
+                      <div class="tool-btn-div">
+                        <template>
+                          <v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delFn(gr)" v-if="!isSelf">
+                            <v-icon size="36">mdi-minus-circle</v-icon>
+                          </v-btn>
+                        </template>
+                      </div>
+                    </template>
+                  </bit-title>
+                  <v-row class="pa-0 ma-0 mb-2">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input required auto-grow label="姓名" v-model="gr.grqch" :rules="formRules.NOEmpty" :disabled="disabled||gr.zjhm==grInfo.zjhm"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" :disabled="disabled||gr.zjhm==grInfo.zjhm" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :disabled="disabled||gr.zjhm==grInfo.zjhm" :rules="formRules.NOEmpty"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select required auto-grow label="关系" v-model="gr.grlb" :items="relationshipArr" :disabled="disabled||gr.zjhm==grInfo.zjhm" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                    </v-col>
+                  </v-row>
+                </v-col>
+              </template>
+            </v-form>
+          </v-tab-item>
+        </template>
+        <template>
+          <v-tab :href="`#tab_zjlb_0`">
+            <span>上传资料</span>
+            <span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
+          </v-tab>
+          <v-tab-item :value="`tab_zjlb_0`">
+            <up-load ref="uploads" class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :uploadAble="!disabled" :ywxlxh="'ownershipSearch'" :sfzupload="false"></up-load>
+          </v-tab-item>
+        </template>
+      </v-tabs>
+      <div class="mask" v-if="isShow">
+        <div class="idcard-wrap">
+          <div class="message" style="position:relative">
+            <span class="title">身份证:</span>
+            <img src="../../assets/close.png" alt="" width="30" height="30" style="position:absolute;top:16px;right:16px" @click="closeYW">
           </div>
-          <div class="upload" v-else style="position: relative">
-            <img v-lazy="imgsrczm" width="200" height="150" class="content" />
-            <img src="../../assets/delete.png" class="delete" width="30" height="30" @click="deleteImgz" />
-          </div>
-          <hr />
-          <template>
-            <div class="upload" @click="takePhoto(2)" v-if="!imgsrcfok" data-cy="upload_f">
-              <img :src="imgsrcf" alt width="200" height="150" />
+          <div>
+            <div class="upload" @click="takePhoto(1)" v-if="!imgsrczok" data-cy="upload_z">
+              <img :src="imgsrcz" alt width="200" height="150" />
             </div>
             <div class="upload" v-else style="position: relative">
-              <img v-lazy="imgsrcfm" width="200" height="150" class="content" />
-              <img class="delete" src="../../assets/delete.png" width="30" height="30" @click="deleteImgf" />
+              <img v-lazy="imgsrczm" width="200" height="150" class="content" />
+              <img src="../../assets/delete.png" class="delete" width="30" height="30" @click="deleteImgz" />
             </div>
-          </template>
+            <hr />
+            <template>
+              <div class="upload" @click="takePhoto(2)" v-if="!imgsrcfok" data-cy="upload_f">
+                <img :src="imgsrcf" alt width="200" height="150" />
+              </div>
+              <div class="upload" v-else style="position: relative">
+                <img v-lazy="imgsrcfm" width="200" height="150" class="content" />
+                <img class="delete" src="../../assets/delete.png" width="30" height="30" @click="deleteImgf" />
+              </div>
+            </template>
+          </div>
         </div>
+        <div class="file-wrap" v-if="dialog">
+          <div class="file">
+            <span>相册上传</span>
+            <input type="file" @change="uploadFile1($event)" title class="upload-file" ref="inputer" :capture="platform ? ios : android" accept="image/*" />
+          </div>
+          <div class="file" v-if="cordovash" @click="carmerFold">
+            <span>拍照上传</span>
+          </div>
+        </div>
+        <!-- <externalDevices ref="externalDevices" v-show="false"></externalDevices> -->
       </div>
-      <div class="file-wrap" v-if="dialog">
-        <div class="file">
-          <span>相册上传</span>
-          <input type="file" @change="uploadFile1($event)" title class="upload-file" ref="inputer" :capture="platform ? ios : android" accept="image/*" />
-        </div>
-        <div class="file" v-if="cordovash" @click="carmerFold">
-          <span>拍照上传</span>
-        </div>
+      <btn ref="btn" :btnType="btnType"></btn>
+    </v-row>
+    <div v-show='showSearch==0' class='tabBox'>
+      <div @click='showSearch=1,isSelf=true,init()' class='cqr box-size'>
+        <div class='first-title'>本人查询</div>
+        <div class='secnod-title'>默认使用本人信息进行查询</div>
+        <div style="background:#017DFA" class='button-content'>下一步</div>
       </div>
-      <!-- <externalDevices ref="externalDevices" v-show="false"></externalDevices> -->
+
+      <div @click='showSearch=1,isSelf=false,init()' class='dlr box-size'>
+        <div class='first-title'>非本人查询</div>
+        <div class='secnod-title'>需录入产权人姓名、身份证号、关系进行查询</div>
+        <div class='button-content'>下一步</div>
+      </div>
     </div>
-    <btn ref="btn" :btnType="btnType"></btn>
-  </v-row>
+  </div>
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
@@ -134,6 +151,8 @@ export default {
   },
   data() {
     return {
+      showSearch: 0,
+      isSelf: true,
       tab: 'tab_zjlb_0',
       tabArr: ["tab_hd_1",
         "tab_yd_gr_1",
@@ -180,55 +199,13 @@ export default {
       this.platform = false;
     }
   },
-  async mounted() {
+  mounted() {
     if (this.$route.query.ywbh) {
-      this.ywbh = this.$route.query.ywbh
-      this.hdxh = this.$route.query.ywxh
-      this.$api.queryDetailData({ ywbh: this.ywbh }).then(res => {
-        if (res.hd.hdmc == '申请') {
-          this.canShenhe = true
-          this.disabled = false
-        } else if (res.hd.hdmc == '审核') {
-          this.canShenhe = false
-          this.disabled = true
-        } else if (res.hd.hdmc == '办结') {
-          this.disabled = true
-        }
-        res.jd_gr.forEach(item => {
-          this.jd_gr.push({
-            grqch: item.grqch,
-            grxh: item.grxh,
-            zjlb: item.zjlb,
-            zjhm: item.zjhm,
-            grlb: item.js,
-            sfyx: '1'
-          })
-        })
-        this.getZjlbFn()
-        this.btnTypeFn()
-      });
-    } else {
-      await this.getYwbh()
-      if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
-        this.jd_gr.push({
-          grqch: this.grInfo.grqch,
-          grxh: this.grInfo.grxh,
-          zjlb: '居民身份证',
-          zjhm: this.grInfo.zjhm,
-          sfyx: '1',
-          grlb: '本人'
-        })
-      } else {
-        this.jd_gr.push({
-          grqch: '',
-          grxh: '',
-          zjlb: '居民身份证',
-          zjhm: '',
-          sfyx: '1',
-          grlb: ''
-        })
-      }
-      this.btnTypeFn()
+      this.init()
+    } else if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+      this.showSearch = 1
+      this.isSelf = false
+      this.init()
     }
   },
   methods: {
@@ -238,6 +215,76 @@ export default {
         this.tabArr.push(refTab);
       }
       return '';
+    },
+    async init() {
+      if (this.$route.query.ywbh) {
+        this.ywbh = this.$route.query.ywbh
+        this.hdxh = this.$route.query.ywxh
+        this.$api.queryDetailData({ ywbh: this.ywbh }).then(res => {
+          if (res.hd.hdmc == '申请') {
+            this.canShenhe = true
+            this.disabled = false
+          } else if (res.hd.hdmc == '审核') {
+            this.canShenhe = false
+            this.disabled = true
+          } else if (res.hd.hdmc == '办结') {
+            this.disabled = true
+          }
+          res.jd_gr.forEach(item => {
+            this.jd_gr.push({
+              grqch: item.grqch,
+              grxh: item.grxh,
+              zjlb: item.zjlb,
+              zjhm: item.zjhm,
+              grlb: item.js,
+              sfyx: '1'
+            })
+          })
+          this.showSearch = 1
+          if(this.jd_gr.length==1&&this.jd_gr[0].zjhm==this.grInfo.zjhm){
+            this.isSelf = true
+          }else{
+            this.isSelf = false
+          }
+          this.getZjlbFn()
+          this.btnTypeFn()
+        });
+      } else {
+        if (!this.ywbh) {
+          await this.getYwbh()
+        }
+        if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
+          if (this.isSelf) {
+            this.jd_gr.push({
+              grqch: this.grInfo.grqch,
+              grxh: this.grInfo.grxh,
+              zjlb: '居民身份证',
+              zjhm: this.grInfo.zjhm,
+              sfyx: '1',
+              grlb: '本人'
+            })
+          } else {
+            this.jd_gr.push({
+              grqch: '',
+              grxh: '',
+              zjlb: '居民身份证',
+              zjhm: '',
+              sfyx: '1',
+              grlb: ''
+            })
+          }
+        } else {
+          this.jd_gr.push({
+            grqch: '',
+            grxh: '',
+            zjlb: '居民身份证',
+            zjhm: '',
+            sfyx: '1',
+            grlb: ''
+          })
+        }
+        this.btnTypeFn()
+      }
     },
     async btnTypeFn() {
       this.btnType = {};
@@ -264,7 +311,15 @@ export default {
       } else if (!this.canShenhe && !this.disabled) {
         this.btnType = {
           tip: `请确认以上信息,如实无误!`,
-          btns: [
+          btns: this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 ? [
+            {
+              str: `返回模式选择`,
+              color: '#FF9652',
+              fn: async () => {
+                this.jd_gr = []
+                this.showSearch = 0
+              }
+            },
             {
               str: `保存`,
               color: '#FF9652',
@@ -272,7 +327,16 @@ export default {
                 this.submit()
               }
             },
-          ]
+          ] :
+            [
+              {
+                str: `保存`,
+                color: '#FF9652',
+                fn: async () => {
+                  this.submit()
+                }
+              },
+            ]
         }
       } else if (this.disabled) {
         this.btnType = {
@@ -303,7 +367,7 @@ export default {
     async delFn(gr) {
       await this.$loading.show();
       if (this.jd_gr.length == 1) {
-        this.$message.warning('至少要有一位查询人!')
+        this.$message.warning('至少要有一位被查询人!')
         await this.$loading.hide();
         return
       }
@@ -313,7 +377,7 @@ export default {
     },
     shenhe() {
       if (!this.formValidateFn()) {
-        this.$message.warning('请完善查询人信息!')
+        this.$message.warning('请完善被查询人信息!')
         return
       }
       if (!this.$refs.uploads.validate()) {
@@ -412,7 +476,7 @@ export default {
     },
     async submit() {
       if (!this.formValidateFn()) {
-        this.$message.warning('请完善查询人信息!')
+        this.$message.warning('请完善被查询人信息!')
         return
       }
       if (!this.$refs.uploads.validate()) {
@@ -654,7 +718,7 @@ export default {
                       }
                     })
                     if (isAdded) {
-                      that.$message.error('查询人已存在！')
+                      that.$message.error('被查询人已存在！')
                       that.imgsrcfm = null
                       that.imgsrcfok = false
                       that.imgsrczm = null
@@ -895,5 +959,310 @@ export default {
   line-height: 30px;
   outline: none;
   border-radius: 5px;
+}
+.yewu-box {
+  display: flex;
+  padding: 10px 10px;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+.info-box {
+  overflow: hidden;
+  overflow-y: scroll;
+}
+.table-div {
+  width: 100%;
+  overflow: hidden;
+  overflow-y: scroll;
+  padding-bottom: 40px;
+}
+.table-div::-webkit-scrollbar {
+  display: none;
+}
+
+@media screen and (min-width: 960px) {
+  .search-div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    .r {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      padding: 0 8px;
+      margin-bottom: 10px;
+      .search-input {
+        flex: 2;
+        margin-right: 20px;
+      }
+    }
+  }
+}
+@media screen and (max-width: 959px) {
+  .search-div {
+    .r {
+      text-align: right;
+    }
+  }
+}
+.tabBox {
+  height: 100%;
+  width: 100%;
+  display: flex;
+
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+}
+.cqr {
+  background: url("../../assets/cq/list/wtcnr.png");
+  background-size: 100% 100%;
+}
+.dlr {
+  background: url("../../assets/cq/list/wt_wcn.png");
+  background-size: 100% 100%;
+}
+
+.box-size {
+  cursor: pointer;
+}
+@media screen and (max-width: 819px) {
+  .box-size {
+    width: 330px;
+    height: 120px;
+    margin: auto;
+    position: relative;
+  }
+  .tabBox {
+    height: 100%;
+    width: 100%;
+    display: inline-block;
+    margin: auto;
+  }
+  .first-title {
+    position: absolute;
+    top: 12px;
+    left: 22px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+  }
+  .secnod-title {
+    position: absolute;
+    top: 42px;
+    left: 22px;
+    font-size: 12px;
+    width: 144px;
+    height: 26px;
+    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+    font-weight: 400;
+    color: #999999;
+    line-height: 14px;
+  }
+  .button-content {
+    width: 54px;
+    height: 22px;
+    background: #ff5c5c;
+    border-radius: 20px;
+    opacity: 1;
+    position: absolute;
+    top: 80px;
+    left: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 12px;
+  }
+}
+@media screen and (min-width: 820px) {
+  .box-size {
+    width: 358px;
+    height: 131px;
+    position: relative;
+  }
+  .first-title {
+    position: absolute;
+    top: 25px;
+    left: 27px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+  }
+  .secnod-title {
+    position: absolute;
+    top: 55px;
+    left: 27px;
+    font-size: 6px;
+    width: 170px;
+    height: 20px;
+    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+    font-weight: 200;
+    color: #999999;
+    line-height: 12px;
+  }
+  .button-content {
+    width: 46px;
+    height: 16px;
+    background: #ff5c5c;
+    border-radius: 8.5px 8.5px 8.5px 8.5px;
+    opacity: 1;
+    position: absolute;
+    top: 96px;
+    left: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 6px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .box-size {
+    width: 525px;
+    height: 192px;
+  }
+  .first-title {
+    position: absolute;
+    top: 36px;
+    left: 40px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+  }
+  .secnod-title {
+    position: absolute;
+    top: 80px;
+    left: 40px;
+    font-size: 10px;
+    width: 250px;
+    height: 30px;
+    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+    font-weight: 250;
+    color: #999999;
+    line-height: 17.5px;
+  }
+  .button-content {
+    width: 50px;
+    height: 20px;
+    background: #ff5c5c;
+    border-radius: 12.5px 12.5px 12.5px 12.5px;
+    opacity: 1;
+    position: absolute;
+    top: 131px;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 10px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .box-size {
+    width: 630px;
+    height: 231px;
+  }
+  .first-title {
+    position: absolute;
+    top: 44px;
+    left: 47px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+  }
+  .secnod-title {
+    position: absolute;
+    top: 96px;
+    left: 47px;
+    font-size: 14px;
+    width: 300px;
+    height: 48px;
+    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+    font-weight: 400;
+    color: #999999;
+    line-height: 21px;
+  }
+  .button-content {
+    width: 60px;
+    height: 24px;
+    background: #ff5c5c;
+    border-radius: 15px 15px 15px 15px;
+    opacity: 1;
+    position: absolute;
+    top: 157px;
+    left: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 12px;
+  }
+}
+@media screen and (min-width: 1700px) {
+  .box-size {
+    width: 840px;
+    height: 308px;
+    position: relative;
+  }
+  .first-title {
+    position: absolute;
+    top: 59px;
+    left: 64px;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
+  }
+  .secnod-title {
+    position: absolute;
+    top: 129px;
+    left: 64px;
+    font-size: 16px;
+    width: 400px;
+    height: 48px;
+    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
+    font-weight: 400;
+    color: #999999;
+    line-height: 28px;
+  }
+  .button-content {
+    width: 80px;
+    height: 32px;
+    background: #ff5c5c;
+    border-radius: 20px 20px 20px 20px;
+    opacity: 1;
+    position: absolute;
+    top: 210px;
+    left: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+  }
+}
+.bottom-button {
+  height: 60px;
+  width: 100%;
+  display: flex;
+  position: fixed;
+  bottom: 0px;
+  left: 0px;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+}
+::v-deep .v-data-table {
+  padding-bottom: 80px;
 }
 </style>
