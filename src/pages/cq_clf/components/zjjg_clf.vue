@@ -353,6 +353,55 @@
 					</v-card>
 				</div>
 			</template>
+			<v-row v-if="versionType.indexOf('重庆')>=0">
+					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-select
+							:disabled="!canEdit()" 
+							noDefault
+							:required="canEdit()" 
+							auto-grow 
+							label="是否带抵押过户" 
+							v-model="sfddygh" 
+							:items="$selectList.boolean" 
+							itemValue="dicvalue"  
+							itemText="dickey" 
+							:rules="canEdit()?formRules.NOEmpty:[]"
+						></bit-select>
+					</v-col>
+					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-input
+							:disabled="!canEdit()" 
+							auto-grow 
+							:required="(canEdit())"
+							label="原还款银行名称" 
+							:rules="formRules.NOEmpty"
+							maxlength="200"
+							v-model="diyaren.mc"
+						></bit-input>
+					</v-col>
+					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-input
+							:disabled="!canEdit()" 
+							auto-grow 
+							:required="(canEdit())"
+							label="原还款银行证件号码" 
+							:rules="formRules.NOEmpty"
+							maxlength="200"
+							v-model="diyaren.zjhm"
+						></bit-input>
+					</v-col>
+					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-input
+							:disabled="!canEdit()" 
+							auto-grow 
+							:required="(canEdit())"
+							label="原还款银行贷款账号" 
+							:rules="formRules.NOEmpty"
+							maxlength="200"
+							v-model="diyaren.zh"
+						></bit-input>
+					</v-col>
+				</v-row>
 			<template v-if="!zjjgxz && (versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1 )">
 				<div class="modules-content">
 					<template v-if="htlj.indexOf('editContractCol') != -1">
@@ -632,6 +681,9 @@ export default {
 			},
 			jgzzh:'',
 			jgzhmc:'',
+
+			sfddygh:false,
+			diyaren:{}
 		};
 	},
 	async created() {
@@ -1255,6 +1307,33 @@ export default {
 					this.datainfo.zjjg.jdzhxx.yhzh=res.number
 				}
 			})
+		},
+
+		changeYd(){
+			if(this.sfddygh){
+				this.datainfo.yd_gr.forEach(item=>{
+					if(item.qllb == '抵押权'){
+                        item = {
+							zjlb: '营业执照',
+							zjhm: this.diyaren.zjhm,
+							grqch:this.diyaren.mc,
+							grlb: "抵押人",
+							js: "抵押人",
+							qllb: "抵押权"
+						}
+						
+					}
+				})
+				this.datainfo.yd_ql.dyq.forEach(item=>{
+					if(item.qllb == '抵押权'){
+                        item = {
+							
+						}
+						
+					}
+				})
+			}
+			
 		},
 	
 	}
