@@ -341,7 +341,7 @@ export default {
             
 		}
         await Promise.all([this.getYwdy(),this.getDanwei()])
-
+       
 		if(this.ywdy.hddy.hdwzh == '首活动'){
 			//this.$http.post('/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
             this.newQianZi(async ()=>{
