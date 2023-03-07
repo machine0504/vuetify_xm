@@ -120,18 +120,24 @@
 						let dws = resp.dws[0]
 						if(dws.olddw){
 							this.oldItems=dws.olddw
-							if(this.oldItems.ywbh){
-								this.getZjlbFn(this.oldItems.ywbh,0)
-								this.getDwfrInfo(this.oldItems.ywbh,0);
+							console.log("老单位信息",this.oldItems)
+							if(this.oldItems[0].ywbh){
+								this.getZjlbFn(this.oldItems[0].ywbh,0)
+								if(this.oldItems[0].grqch==null && this.oldItems[0].grzjhm==null){
+									this.getDwfrInfo(this.oldItems[0].ywbh,0);
+								}
 							}
 						}
 						if(dws.dw){
 							this.newItems=dws.dw
+							console.log("新单位信息",this.newItems)
+							if(this.newItems[0].grqch==null && this.newItems[0].grzjhm==null){
+								this.getDwfrInfo(this.paramObj.ywbh,1);
+							}
 						}
 					}
 					this.checkIfEdit()
 					this.getZjlbFn(this.paramObj.ywbh,1)
-					this.getDwfrInfo(this.paramObj.ywbh,1);
 				})
 			},
 			//校验是否编辑
@@ -143,6 +149,7 @@
 			},
 			//获取单位法人信息
 			async getDwfrInfo(ywbh,oldOrnew) {
+				console.log('获取单位法人信息',ywbh);
 				await this.$http.get(`/get/legalRepresentative/info?ywbh=${ywbh}`).then(res=>{
 					if(res){
 						for(let i = 0; res.length > i; i++){
@@ -186,14 +193,7 @@
 							}
 						}
 					}
-				}).catch(async err => {
-				  console.log("err");
-				  await this.$confirm('未查询到法定代表人或代理人信息！', [{text: '知道了',onPress: async () => {
-				  			//this.inintPdf();
-				  		}
-				  	}
-				  ]);
-				});
+				})
 			},
 			//保存单位法人代表
 			async saveDwfrInfo() {
