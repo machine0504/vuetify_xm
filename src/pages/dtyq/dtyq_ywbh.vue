@@ -529,9 +529,7 @@ export default {
                                     zd.sm.disabled = true;
                                 }
                             }
-                            if(this.$router.query.ischange == true){
-                                zd.sm.disabled = true;
-                            }
+                           
                         }catch(e){
                             console.log(zd)
                         }
