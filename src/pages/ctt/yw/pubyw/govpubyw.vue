@@ -195,7 +195,7 @@
 						this.dataHeight.push(showheight )
 					})
 				}
-				for(let i=0;i<this.dataHeight.length;i++ ){
+				for(let i=0;i<this.dataHeight.length;i++){
 					if(this.$refs.scroll.scrollTop+100<this.dataHeight[i]){
 						this.pageInfoIndex = i+1
 						break
