@@ -80,6 +80,7 @@
 
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.item){
+				console.log('列表至详细的参数无业务编号',this.paramObj)
 				//获取待变更资源信息
 				if(this.paramObj.item.dwxh){
 					this.oldItems.push(this.paramObj.item)
@@ -97,6 +98,7 @@
 				}
 				this.checkIfEdit()
 			}else{
+				console.log('列表至详细的参数有业务编号')
 				this.getZdAndYw()
 			}
 		},
@@ -120,7 +122,7 @@
 							this.oldItems=dws.olddw
 							if(this.oldItems.ywbh){
 								this.getZjlbFn(this.oldItems.ywbh,0)
-								this.getDwfrInfo(this.paramObj.item.ywbh,0);
+								this.getDwfrInfo(this.oldItems.ywbh,0);
 							}
 						}
 						if(dws.dw){
@@ -129,7 +131,7 @@
 					}
 					this.checkIfEdit()
 					this.getZjlbFn(this.paramObj.ywbh,1)
-					this.getDwfrInfo(this.paramObj.item.ywbh,1);
+					this.getDwfrInfo(this.paramObj.ywbh,1);
 				})
 			},
 			//校验是否编辑
@@ -184,7 +186,14 @@
 							}
 						}
 					}
-				})
+				}).catch(async err => {
+				  console.log("err");
+				  await this.$confirm('未查询到法定代表人或代理人信息！', [{text: '知道了',onPress: async () => {
+				  			//this.inintPdf();
+				  		}
+				  	}
+				  ]);
+				});
 			},
 			//保存单位法人代表
 			async saveDwfrInfo() {
