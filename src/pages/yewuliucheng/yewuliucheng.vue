@@ -829,7 +829,7 @@ export default {
     //根据ywbh调用输出
     async getHtFn(item) {
       if (this.versionType.indexOf('邢台') != -1) {
-        if (item.llywmc == '房屋权属查询证明' && item.hdmc == '审核') {
+        if (item.llywmc == '房屋权属查询证明' && item.hdmc == '办结') {
           await this.$api.queryhtpage({ ywbh: item.ywbh }).then(async res => {
             console.log("调用输出");
           }).catch(async err => {
