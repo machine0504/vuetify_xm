@@ -85,6 +85,7 @@ let versionType = window.baseConfig.versionType;
 
 //请求之前
 service.interceptors.request.use(async config => {
+	console.log(config.headers)
 	config = Object.assign({
 		bitload: true,
 		baseURL: window.baseConfig.baseUrl,

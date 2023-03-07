@@ -57,6 +57,9 @@ export default {
     methods:{
         file(){
             this.$loading.show()
+            this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
+                this.$router.push({path:'detail_dtyq_ywbh',query:{ywbh:res.ywbh,ywxh:res.ywxh,change:true}})
+            })
             
         },
     },

@@ -804,7 +804,18 @@ export default {
                             if(zongdi=='错误'){
                                 return false
                             }
-                            this.saveFnTwo()
+                            this.$loading.show()
+                            saveInfo(this.data, this.tabArr);
+                            //添加修改
+                            await this.$http.post('/v2/business/saveData', this.data, { headers:{change_data:this.ywbh}})
+                            this.$loading.show()
+                            this.ifShow = true
+                            this.data = {}
+                            this.tabArr  = JSON.parse(JSON.stringify(this.tabArrCopy ))
+                            await this.getYwData()
+                            queryInfo(this.data,this.tabArr);
+                            this.$loading.hide()
+                            this.btnTypeFn()
                         },
                     },
                 ]
