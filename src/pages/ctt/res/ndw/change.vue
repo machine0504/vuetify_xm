@@ -278,7 +278,7 @@
 							this.yw_obj = resp
 							//this.$router.back();
 							this.getZjlbFn(this.yw_obj.ywbh,1)
-							this.saveDwfrInfo();
+							//this.saveDwfrInfo();
 							this.$message.success("操作成功");
 						}).catch((err) => {
 							//this.$message.error(err);
