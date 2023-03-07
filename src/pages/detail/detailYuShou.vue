@@ -219,6 +219,9 @@
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input label="项目宣传推广名" :disabled="!canEdit" v-model="jsxmData.xmtgm" clearable auto-grow></bit-input>
                       </v-col>
+					  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('盐城')!=-1">
+					    <bit-input label="项目序号" disabled v-model="jsxmData.xh"  auto-grow></bit-input>
+					  </v-col>
                     </v-row>
                   </v-card-text>
                 </v-card>
@@ -381,6 +384,9 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="幢坐落" disabled v-model="zmx.zl" auto-grow clearable></bit-input>
                         </v-col>
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('盐城')!=-1">
+						  <bit-input label="幢编码" disabled v-model="zmx.zhbm" auto-grow clearable></bit-input>
+						</v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="建设工程规划许可证号" v-model="zmx.ghxkzh" :disabled="!canEdit" clearable auto-grow></bit-input>
                         </v-col>
