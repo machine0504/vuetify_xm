@@ -71,7 +71,7 @@
 					<span>价格备案情况</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_jiage" key="tab_jiage">
-                    <jiagebeian ref="jiagebeian"  :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jiagebeian>
+                    <jiagebeian ref="jiagebeian" :isPassZxh='isPassZxh'  :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :canEdit='canEdit'></jiagebeian>
                 </v-tab-item>
 
                  <v-tab href="#tab_fangyuan"  key="tab_fangyuan" title="自留房源">

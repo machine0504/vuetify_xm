@@ -676,11 +676,20 @@ export default [
 			auth: true
 		}
 	},
-	//带业务编号的动态表单
+	//修改附件的业务
 	{
 		path: '/change_file',
 		name: 'changeFile',
 		component: () => import('@/pages/dtyq/changeFile'),
+		meta: {
+			auth: true
+		}
+	},
+	//修改预售方案的页面
+	{
+		path: '/change_ys',
+		name: 'change_ys',
+		component: () => import('@/pages/dtyq/change_ys'),
 		meta: {
 			auth: true
 		}

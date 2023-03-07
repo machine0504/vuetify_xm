@@ -49,7 +49,7 @@
 						</template>
 						<template v-else>
 							<bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
-							<bit-input class="search-input" required v-model="searchData.pjsbh" auto-grow label="判决书编号" placeholder="请输入判决书编号"></bit-input>
+							<bit-input class="search-input"  v-model="searchData.pjsbh" auto-grow label="判决书编号" placeholder="请输入判决书编号"></bit-input>
 						</template>
 					  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
 					    <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
@@ -468,10 +468,10 @@ export default {
 					}
 				}
         
-        if (!this.searchData.pjsbh) {
-          await this.$message.warning('请输入判决书编号');
-          return false;
-        }
+        // if (!this.searchData.pjsbh) {
+        //   await this.$message.warning('请输入判决书编号');
+        //   return false;
+        // }
       }
       if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
         if (!this.searchData.grqch) {

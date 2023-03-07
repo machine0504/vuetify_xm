@@ -205,7 +205,7 @@
 		</v-tabs>
 
 		<!-- 按钮 -->
-        <div v-if="ywdy.hddy.hdwzh == '首活动'||((ywxh==21417||ywxh==80038)&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会'))">
+        <div v-if="ywdy.hddy.hdwzh == '首活动'||((ywxh==21417||ywxh==80038)&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会'))||change">
             <bit-tip :tip="btnType.tip" center></bit-tip>
             <div class='btn-box'>
                 <v-btn v-for="(btn, index) in btnType.btns"  
@@ -295,6 +295,8 @@ export default {
             ershenyijian:'',
 
             pricHistory:[],
+
+            change:false,
         };
 	},
 	async mounted() {
@@ -319,6 +321,8 @@ export default {
        this.$loading.show()
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
+
+       this.change = this.$route.query.change
        console.log('2022-01-11')
        //第一个请求时片区数据 第二个为街道办数据 第三个为业务数据 第四五个为签章签字数字
        let httpinfo = await Promise.all([this.$http.get('/v2/business/redis/getAreaInfo'), 
@@ -513,6 +517,7 @@ export default {
                                 zd.sm.disabled = true;
                             }
                             }
+
                             if(this.ywdy.hddy.sjywmc=='项目管理|宗地新建'){
                                 if(yq.yqbt=='开发企业'||yq.yqbt=='项目'){
                                     zd.sm.disabled = true;
@@ -529,7 +534,6 @@ export default {
                                     zd.sm.disabled = true;
                                 }
                             }
-                           
                         }catch(e){
                             console.log(zd)
                         }
@@ -559,6 +563,15 @@ export default {
                                 } else {
                                     zd.modelVal = this[zd.zdywmc];
                                 }
+                                }
+                            });
+                        });
+                    }
+                    if(yq.yqbt != "开发企业"&&yq.yqbt != "业务"){
+                        yq.fzxxList.forEach((fenzu) => {
+                            fenzu.ziduanList.forEach((zd) => {
+                                if(this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change=='true'){
+                                    zd.sm.disabled = false
                                 }
                             });
                         });
@@ -777,6 +790,26 @@ export default {
                 }
             }
             
+
+            if(this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change=='true'){
+                this.btnType = {
+                tip: "请确认以上信息,如实无误!",
+                backFn:'否',
+                btns:[
+                    {
+                        str: `保存`,
+                        color: "#FF9652",
+                        fn: async () => {
+                            let zongdi = this.testNumberZongdi()
+                            if(zongdi=='错误'){
+                                return false
+                            }
+                            this.saveFnTwo()
+                        },
+                    },
+                ]
+                }
+            }
             
             this.ifShow = false;
             this.$loading.hide()
