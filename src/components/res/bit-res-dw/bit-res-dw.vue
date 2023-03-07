@@ -312,7 +312,7 @@
 			
 			console.log('dwlb=====',this.dwlb);
 			console.log('单位类型=====',this.grInfo);
-			if(this.grInfo && window.baseConfig.versionType.indexOf('北海') <0){
+			if(this.grInfo&&!this.isHanZhong){
 				this.dw.dlrzjhm =this.grInfo.zjhm;
 				this.dw.dlrqch = this.grInfo.grqch;
 				this.dw.dlrlxdh = this.grInfo.lxdh;
