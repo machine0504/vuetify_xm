@@ -1976,7 +1976,7 @@ export default {
                     for(let i=0;i<this.modulesData.yd_gr.length;i++){
                         if(this.modulesData.yd_gr[i].qllb=='抵押权'){
                             let dyq = {}
-                            dyq.grqch = this.modulesData.hd.mortgageInfo.grqch
+                            dyq.grqch = this.modulesData.hd.mortgageInfo.grqc
                             dyq.zjhm = this.modulesData.hd.mortgageInfo.zjhm
                             dyq.qllb = "抵押权"
                             dyq.js = "抵押人"
@@ -1987,7 +1987,7 @@ export default {
 
                     for(let i=0;i< this.modulesData.yd_ql.dyq.length;i++){
                         let item = {}
-                        item.grqch =  this.modulesData.hd.mortgageInfo.grqch
+                        item.grqch =  this.modulesData.hd.mortgageInfo.grqc
                         item.zjhm =  this.modulesData.hd.mortgageInfo.zjhm
                         item.cjjg =  res.JKBJ
                         item.qlqsrq =  res.QSSJ
