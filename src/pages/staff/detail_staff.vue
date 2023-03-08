@@ -1776,6 +1776,8 @@ export default {
           })
           this.isLoad  = false
           reslove()
+        }else{
+          reslove()
         }
       })
      
