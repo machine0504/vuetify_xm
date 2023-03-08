@@ -82,7 +82,6 @@
 </template>
 <script>
 /*eslint-disable*/
-import { unitConfig } from "./config.js";
 import validateRules from "@/common/validate-rules";
 import TextAreaAutoComplete from "@/components/history/TextAreaAutoComplete";
 export default {
@@ -158,11 +157,6 @@ export default {
     }
   },
   methods: {
-    loadData(k) {
-      k = unitConfig(k);
-      console.log(k);
-      return k;
-    },
     //不同意
     refuse() {
       this.dialog.flag = true;

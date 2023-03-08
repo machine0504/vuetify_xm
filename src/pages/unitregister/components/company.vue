@@ -42,7 +42,7 @@
       </v-btn>
     </v-col>
     <template v-if="listShow">
-      <v-col cols="12" sm="6">
+      <!-- <v-col cols="12" sm="6">
         <input ref="inputYyzz" type="file" accept="image/*" @change="uploadYyzz($event)" title style="display:none"/>
         <v-text-field
           dense
@@ -66,7 +66,7 @@
           :rules="[...rules,...formRules.maxLength(10)]"
           data-cy="zzjgdm"
         ></v-text-field>
-      </v-col>
+      </v-col> -->
       <v-col cols="12" sm="6">
         <v-text-field
           dense

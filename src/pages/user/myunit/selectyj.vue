@@ -44,7 +44,7 @@
             :rules="validateRules.NOEmpty"
           ></bit-input>
         </v-col>
-        <v-col cols="12" sm="6" lg="4" v-if="item.yyzz !== null">
+        <!-- <v-col cols="12" sm="6" lg="4" v-if="item.yyzz !== null">
           <bit-input
             label="营业执照"
             v-model="item.yyzz"
@@ -57,7 +57,7 @@
             v-model="item.zzjgdm"
             :rules="validateRules.NOEmpty"
           ></bit-input>
-        </v-col>
+        </v-col> -->
         <v-col cols="12" sm="6" lg="4" v-if="item.khyh !== null">
           <bit-input
             label="开户银行"
@@ -147,7 +147,6 @@
 </template>
 <script>
 /*eslint-disable*/
-import { unitConfig } from "./config.js";
 import validateRules from "@/common/validate-rules";
 export default {
   data() {
