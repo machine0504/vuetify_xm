@@ -1965,12 +1965,13 @@ export default {
             return new Promise(ressolve=>{
                 this.$http.post('/clfzjjg/getYdyjkxx',{...obj}).then(res=>{
                     this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH
-                    this.modulesData.hd.mortgageInfo.qssj = res.QSSJ
-                    this.modulesData.hd.mortgageInfo.zzsj = res.ZZSJ
-                    this.modulesData.hd.mortgageInfo.dyzmbh = res.DYZMBH
                     this.modulesData.hd.mortgageInfo.lzhye = res.JKBJ
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
-
+                    this.modulesData.hd.mortgageInfo.extensionInfo = {
+                        dyzmbh:res.DYZMBH,
+                        qssj:res.QSSJ,
+                        zzsj:res.ZZSJ
+                    }
                     //抵押权修改
                     for(let i=0;i<this.modulesData.yd_gr.length;i++){
                         if(this.modulesData.yd_gr[i].qllb=='抵押权'){
