@@ -376,7 +376,7 @@
 							label="原还款银行名称" 
 							:rules="formRules.NOEmpty"
 							maxlength="200"
-							v-model="datainfo.hd.mortgageInfo.grqch"
+							v-model="datainfo.hd.mortgageInfo.grqc"
 						></bit-input>
 					</v-col>
 					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

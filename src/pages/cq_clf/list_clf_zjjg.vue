@@ -652,8 +652,16 @@
                 this.jiesuanpost()
             },
              //确认结算
-            jiesuanpost(){
+            async jiesuanpost(){
                 this.$loading.show()
+                if(this.versionType.indexOf('重庆')>=0){
+                    let pass =  this.$http.post('/validate/validate/original/complete?ywbh='+this.ywbh)
+                    if(pass&&!pass.isPass){
+                        this.$message.error('抵押信息未注销！')
+                        this.$loading.hide()
+                        return false
+                    }
+                }
                 //校验是否完成过户
                 http_no_response.get(`/validate/${this.jiaoyaoywbh.ywbh}/${this.qzh}`).then(res=>{
                     if(res.data.data){
