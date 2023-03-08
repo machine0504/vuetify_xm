@@ -1950,17 +1950,34 @@ export default {
             this.$http.get('/send/mesg/onOffline?phones='+phone.toString())
         },
         changeYd_gr(){
+            // let obj = {
+            //     YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
+            //     yhmc:this.modulesData.hd.mortgageInfo.grqch,
+            //     DYRXM:this.modulesData.jd_gr[0].grqch,
+            //     DYRZJHM:this.modulesData.jd_gr[0].zjhm
+            // }
+            let obj = {
+                YDYYHDKZH: "621344",
+                DYRXM: "刘绪磊",
+                DYRZJHM: "32132419970547895",
+                yhmc: "必特思维银行"
+            }
             return new Promise(ressolve=>{
-                this.$http.post('/clfzjjg/getYdyjkxx',{YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
-                                                       yhmc:this.modulesData.hd.mortgageInfo.grqch,
-                                                       DYRXM:this.modulesData.jd_gr[0].grqch,
-                                                       DYRZJHM:this.modulesData.jd_gr[0].zjhm}).then(res=>{
+                this.$http.post('/clfzjjg/getYdyjkxx',{...obj}).then(res=>{
                     this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH
                     this.modulesData.hd.mortgageInfo.qssj = res.QSSJ
                     this.modulesData.hd.mortgageInfo.zzsj = res.ZZSJ
                     this.modulesData.hd.mortgageInfo.dyzmbh = res.DYZMBH
                     this.modulesData.hd.mortgageInfo.lzhye = res.JKBJ
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
+
+                    //抵押权修改
+                    this.modulesData_yd_gr.forEach(item=>{
+
+                    })
+                    this.modulesData_yd_ql.dyq.forEach(item=>{
+                        
+                    })
                     ressolve()
                 })
             })
