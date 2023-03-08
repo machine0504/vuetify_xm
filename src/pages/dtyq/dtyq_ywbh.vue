@@ -205,7 +205,7 @@
 		</v-tabs>
 
 		<!-- 按钮 -->
-        <div v-if="ywdy.hddy.hdwzh == '首活动'||((ywxh==21417||ywxh==80038)&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会'))||change">
+        <div v-if="ywdy.hddy.hdwzh == '首活动'||((ywxh==21417||ywxh==80038)&&(grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='房地产协会'))||change_ys">
             <bit-tip :tip="btnType.tip" center></bit-tip>
             <div class='btn-box'>
                 <v-btn v-for="(btn, index) in btnType.btns"  
@@ -296,7 +296,7 @@ export default {
 
             pricHistory:[],
 
-            change:false,
+            change_ys:false,
         };
 	},
 	async mounted() {
@@ -322,7 +322,7 @@ export default {
 	   this.ywbh = this.$route.query.ywbh
 	   this.ywxh = this.$route.query.ywxh
 
-       this.change = this.$route.query.change
+       this.change_ys = this.$route.query.change_ys
        console.log('2022-01-11')
        //第一个请求时片区数据 第二个为街道办数据 第三个为业务数据 第四五个为签章签字数字
        let httpinfo = await Promise.all([this.$http.get('/v2/business/redis/getAreaInfo'), 
@@ -570,7 +570,7 @@ export default {
                     if(yq.yqbt != "开发企业"&&yq.yqbt != "业务"){
                         yq.fzxxList.forEach((fenzu) => {
                             fenzu.ziduanList.forEach((zd) => {
-                                if(this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change=='true'){
+                                if(this.grInfo.dwinfo.dwlb=='住建/房管'&&this.change_ys){
                                     zd.sm.disabled = false
                                 }
                             });
@@ -791,7 +791,7 @@ export default {
             }
             
 
-            if(this.grInfo.dwinfo.dwlb=='住建/房管'&&this.$route.query.change=='true'){
+            if(this.grInfo.dwinfo.dwlb=='住建/房管'&&this.change_ys){
                 this.btnType = {
                 tip: "请确认以上信息,如实无误!",
                 backFn:'否',
