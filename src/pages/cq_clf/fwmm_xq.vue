@@ -1972,12 +1972,27 @@ export default {
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
 
                     //抵押权修改
-                    this.modulesData_yd_gr.forEach(item=>{
+                    for(let i=0;i<this.modulesData.yd_gr.length;i++){
+                        if(this.modulesData.yd_gr[i].qllb=='抵押权'){
+                            let dyq = {}
+                            dyq.grqch = this.modulesData.hd.mortgageInfo.grqch
+                            dyq.zjhm = this.modulesData.hd.mortgageInfo.zjhm
+                            dyq.qllb = "抵押权"
+                            dyq.js = "抵押人"
+                            dyq.grlb = "抵押人"
+                            this.modulesData.yd_gr[i] = dyq
+                        }
+                    }
 
-                    })
-                    this.modulesData_yd_ql.dyq.forEach(item=>{
-                        
-                    })
+                    for(let i=0;i< this.modulesData.yd_ql.dyq.length;i++){
+                        let item = {}
+                        item.grqch =  this.modulesData.hd.mortgageInfo.grqch
+                        item.zjhm =  this.modulesData.hd.mortgageInfo.zjhm
+                        item.cjjg =  res.JKBJ
+                        item.qlqsrq =  res.QSSJ
+                        item.qljsrq =  res.ZZSJ
+                        this.modulesData.yd_ql.dyq[i] = item
+                    }
                     ressolve()
                 })
             })
