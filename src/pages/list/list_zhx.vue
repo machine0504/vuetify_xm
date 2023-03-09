@@ -239,7 +239,7 @@ export default {
 					tip:'',
 					btns:[
 						{
-							text:(this.ywxh==19211||this.ywxh==16921)?'变更':'注销',
+							text:(this.ywxh==19211||this.ywxh==16921||this.ywxh==820445)?'变更':'注销',
 							fn:async ()=>{
 								await this.applyFn();
 							}
@@ -540,6 +540,9 @@ export default {
 				}else if (item.llywmc.indexOf('预售方案') != -1) {
 					 await this.$loading.hide();
 					this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: this.ywxh });
+				}else if (item.llywmc.indexOf('价格备案变更') != -1) {
+					 await this.$loading.hide();
+					this.$bit.router.push('/detail_ysjgba', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: this.ywxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
