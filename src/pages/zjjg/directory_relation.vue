@@ -31,213 +31,6 @@
           </div>
         </v-tab-item>
       </template>
-      <!-- 单位和个人 -->
-      <template>
-        <v-tab href="#tab_gr_1" key="tab_gr_1" title="单位/个人">
-          <span>单位/个人</span>
-          <span class="bit-hidden">{{ initTabFn(`tab_gr_1`) }}</span>
-        </v-tab>
-        <v-tab-item value="tab_gr_1" key="tab_gr_1">
-          <div class="modules-div">
-            <v-form ref="form_gr_1" lazy-validation>
-              <!-- 收款企业 -->
-              <div>
-                <div class="bit-title">
-                  <bit-title title="收款企业"></bit-title>
-                </div>
-                <div class="modules-content">
-                  <v-card outlined>
-                    <v-card-text class="pa-1 pb-3 pt-1">
-                      <v-row class="pa-0 ma-0">
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='selectchangeFund($event)' :rules="formRules.NOEmpty" v-model='skdw.zjhm'></bit-select>
-                        </v-col>
-                      </v-row>
-                    </v-card-text>
-                  </v-card>
-                </div>
-              </div>
-            </v-form>
-            <v-form ref="tab_gr_1" lazy-validation>
-              <template v-for="(gr, index) in ywData.jd_gr">
-                <!-- 开发企业 -->
-                <div v-if="gr.js === '开发企业'" :key="index">
-                  <div class="bit-title">
-                    <bit-title title="开发企业"></bit-title>
-                  </div>
-                  <div class="modules-content">
-                    <v-card outlined>
-                      <v-card-text class="pa-1 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="开发企业名称" v-model="gr.dwqch"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="开发企业信用代码" v-model="gr.zjhm"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="开发企业地址" v-model="gr.dz"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="开发企业电话" v-model="gr.lxdh"></bit-input>
-                          </v-col>
-                          <!-- 法定代表人 -->
-                          <template v-for="(fd, index2) in gr.grxx">
-                            <template v-if="fd.grlb === '法定代表人'">
-                              <v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled="!canEditFn()" auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
-                              </v-col>
-                              <v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled="!canEditFn()" auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
-                              </v-col>
-                              <v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled="!canEditFn()" auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
-                              </v-col>
-                            </template>
-                          </template>
-                        </v-row>
-                      </v-card-text>
-                    </v-card>
-                  </div>
-                  <!-- 代理人 -->
-                  <template v-for="(dl, index1) in gr.grxx">
-                    <div class="modules-content mt-2" :key="index1" v-if="dl.grlb === '代理人'">
-                      <v-card outlined>
-                        <v-card-text class="pa-1 pb-3 pt-1">
-                          <v-row class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
-                            </v-col>
-                          </v-row>
-                        </v-card-text>
-                      </v-card>
-                    </div>
-                  </template>
-                </div>
-                <!-- 监管银行 -->
-                <div v-if="gr.js === '监管银行'" :key="index">
-                  <div class="bit-title">
-                    <bit-title title="监管银行"></bit-title>
-                  </div>
-                  <div class="modules-content">
-                    <v-card outlined>
-                      <v-card-text class="pa-1 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input v-if="versionType.indexOf('北海')<0&&versionType.indexOf('盐城')<0" :disabled="!canEditYHFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
-                            <bit-autocomplete v-else :disabled="!canEditFn()" label="监管银行名称" v-model="gr.dwqch" auto-grow @change="changeFn(arguments, gr)" :items="yhList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行信用代码" v-model="gr.zjhm"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行地址" v-model="gr.dz"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditYHFn()" auto-grow label="监管银行电话" v-model="gr.lxdh"></bit-input>
-                          </v-col>
-                          <!-- 法定代表人 -->
-                          <template v-for="(fd, index2) in gr.grxx">
-                            <template v-if="fd.grlb === '法定代表人'">
-                              <v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled="!canEditYHFn()" auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
-                              </v-col>
-                              <v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled="!canEditYHFn()" auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
-                              </v-col>
-                              <v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled="!canEditYHFn()" auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
-                              </v-col>
-                            </template>
-                          </template>
-                        </v-row>
-                      </v-card-text>
-                    </v-card>
-                  </div>
-                  <!-- 代理人 -->
-                  <template v-for="(dl, index1) in gr.grxx">
-                    <div class="modules-content mt-2" :key="index1" v-if="dl.grlb === '代理人'">
-                      <v-card outlined>
-                        <v-card-text class="pa-1 pb-3 pt-1">
-                          <v-row class="pa-0 ma-0">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input :disabled="!canEditYHFn()" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input :disabled="!canEditYHFn()" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input :disabled="!canEditYHFn()" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
-                            </v-col>
-                          </v-row>
-                        </v-card-text>
-                      </v-card>
-                    </div>
-                  </template>
-                </div>
-                <!-- 监理企业 -->
-                <div v-if="gr.js === '监理企业'" :key="index">
-                  <div class="bit-title">
-                    <bit-title title="监理企业"></bit-title>
-                  </div>
-                  <div class="modules-content">
-                    <v-card outlined>
-                      <v-card-text class="pa-1 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-autocomplete :disabled="!canEditFn()" label="监理企业全称" v-model="gr.dwqch" auto-grow @change="changeFn(arguments, gr)" :items="jldwList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="监理企业信用代码" v-model="gr.zjhm"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="监理企业地址" v-model="gr.dz"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="监理企业电话" v-model="gr.lxdh"></bit-input>
-                          </v-col>
-                        </v-row>
-                      </v-card-text>
-                    </v-card>
-                  </div>
-                </div>
-                <!-- 施工企业 -->
-                <div v-if="gr.js === '施工企业'" :key="index">
-                  <div class="bit-title">
-                    <bit-title title="施工企业"></bit-title>
-                  </div>
-                  <div class="modules-content">
-                    <v-card outlined>
-                      <v-card-text class="pa-1 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0">
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-autocomplete :disabled="!canEditFn()" label="施工企业全称" v-model="gr.dwqch" auto-grow @change="changeFn(arguments, gr)" :items="sgdwList" itemText="dwqch" itemValue="dwqch" returnItem></bit-autocomplete>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="施工企业信用代码" v-model="gr.zjhm"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="施工企业地址" v-model="gr.dz"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" auto-grow label="施工企业电话" v-model="gr.lxdh"></bit-input>
-                          </v-col>
-                        </v-row>
-                      </v-card-text>
-                    </v-card>
-                  </div>
-                </div>
-              </template>
-            </v-form>
-          </div>
-        </v-tab-item>
-      </template>
       <!-- 项目 -->
       <template>
         <v-tab href="#tab_xm_1" key="tab_xm_1" title="项目">
@@ -254,7 +47,7 @@
                 </div>
                 <v-card outlined>
                   <v-card-text class="pa-1 pb-3 pt-1">
-                    <add-ress default :edit="canEditFn()" :area="{ sheng: ywData.yd_f.sheng, shi: ywData.yd_f.shi, qx: ywData.yd_f.qx }" @areaChange="areaChangeFn"></add-ress>
+                    <!-- <add-ress default :edit="canEditFn()" :area="{ sheng: ywData.yd_f.sheng, shi: ywData.yd_f.shi, qx: ywData.yd_f.qx }" @areaChange="areaChangeFn"></add-ress> -->
                     <v-row class="pa-0 ma-0">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目名称" v-model="ywData.yd_f.xmmc" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
@@ -264,21 +57,6 @@
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账户名称" v-model="ywData.yd_f.jgzhmc" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <template v-if="versionType.indexOf('北海')!=-1">
-                          <bit-input :disabled="!canEditFn()" :required="canEditFn()" uppercase auto-grow label="项目监管资金" suffix="元" v-model="ywData.yd_f.jgzjzje" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-                        </template>
-                        <template v-if="versionType.indexOf('北海')==-1">
-                          <bit-input disabled uppercase auto-grow label="项目监管资金" suffix="元" v-model="ywData.yd_f.jgzjzje"></bit-input>
-                        </template>
-
                       </v-col>
                     </v-row>
                   </v-card-text>
@@ -293,53 +71,42 @@
                   <v-card outlined>
                     <v-card-text class="pa-1 pb-3 pt-1">
                       <v-row class="pa-0 ma-0">
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input :disabled="!canEditFn()" auto-grow label="幢号" v-model="zh.lh"></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <template v-if="versionType.indexOf('北海')!=-1">
-                            <bit-input :disabled="!canEditFn()" :required="canEditFn()" uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-                          </template>
-                          <template v-if="versionType.indexOf('北海')==-1">
-                            <bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
-                          </template>
-                        </v-col>
-                        <template v-if="versionType.indexOf('北海')==-1">
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" :required="canEditFn()" uppercase auto-grow label="地上监管资金" suffix="元/平米" v-model="zh.dsjgzj" @change="jgzjzjeChangeFn" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" :required="canEditFn()" uppercase auto-grow label="地下监管资金" suffix="元/平米" v-model="zh.dxjgzj" @change="jgzjzjeChangeFn" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEditFn()" uppercase auto-grow label="监管资金总金额" suffix="元" v-model="zh.jgzjzje2"></bit-input>
-                          </v-col>
-                        </template>
-                        <!-- 户数据 楼盘表 -->
-                        <template>
-                          <div class="modules-content ma-1">
-                            <div class="bit-title">
-                              <bit-title title="楼盘表:">
-                                <template slot="btn">
-                                  <span v-if="!zh.lpbShow" class="lpb-show-span" title="点击展开" @click="zh.lpbShow = true">点击展开<v-icon color="#f0ad4e">mdi-chevron-down</v-icon></span>
-                                  <span v-else class="lpb-show-span" title="点击收起" @click="zh.lpbShow = false">点击收起<v-icon color="#f0ad4e">mdi-chevron-up</v-icon></span>
-                                </template>
-                              </bit-title>
-                            </div>
-                            <div :style="{height:zh.lpbShow?'':'0 !important',overflow:zh.lpbShow?'':'hidden',opacity:zh.lpbShow?'1':'0'}">
-                              <v-card outlined>
-                                <v-card-text class="pa-1 pb-3 pt-1">
-                                  <v-row class="pa-0 ma-0">
-                                    <lpb :multipleChoice="false" :zl="zh.zl" :data="$bit.housesGroupFn(zh.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>
-                                  </v-row>
-                                </v-card-text>
-                              </v-card>
-                            </div>
+                        <div v-for="(skqy,skqyInx) in zh.skdw" :key="'zh_' + index + '_skqy_' + skqyInx" style="width:100%;">
+                          <!-- 收款企业 -->
+                          <div class="bit-title">
+                            <bit-title :title="'收款企业' + (skqyInx+1)">
+                              <template slot="btn">
+                                <div class="tool-btn-div">
+                                  <template>
+                                    <v-btn title="添加" class="del-btn px-0" depressed text color="primary" style="margin-right:5px;" v-if="skqyInx==zh.skdw.length-1" @click="addSkqyFn(index)">
+                                      <v-icon size="36">mdi-plus-circle</v-icon>
+                                    </v-btn>
+                                    <v-btn title="移除" class="del-btn px-0" depressed text color="error" @click="delFn(index,skqyInx)">
+                                      <v-icon size="36">mdi-minus-circle</v-icon>
+                                    </v-btn>
+                                  </template>
+                                </div>
+                              </template>
+                            </bit-title>
                           </div>
-                        </template>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.zjhm'></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.hth'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
+                            </v-col>
+                          </v-row>
+                        </div>
                       </v-row>
                     </v-card-text>
                   </v-card>
@@ -424,7 +191,7 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-  components: { btn, lpb, addRess, htcol, htwh, htyl, upLoad },
+  components: { btn, htcol, htwh, htyl, upLoad },
   data() {
     return {
       nameExit,
@@ -615,17 +382,19 @@ export default {
 
         res.yd_f.zhlist.forEach(zh => {
           zh.lpbShow = false;
-        })
-        if (res.yd_f.zhlist[0].skdw && res.yd_f.zhlist[0].skdw.length > 0) {
-          this.skdw = res.yd_f.zhlist[0].skdw[0]
-        } else {
-          this.skdw = {
+          zh.skdw = zh.skdw ? zh.skdw.map(item => {
+            item.hth = item.sm? item.sm.hth:''
+            item.htje = item.sm? item.sm.htje:''
+            return item
+          }) : [{
             khh: '',
             yhzh: '',
             dwqch: '',
-            zjhm: ''
-          }
-        }
+            zjhm: '',
+            hth: '',
+            htje: ''
+          }]
+        })
         this.ywData = res;
         this.qypx()
       });
@@ -731,20 +500,32 @@ export default {
         this.fundDirectory = listData
       })
     },
-    selectchangeFund(e) {
-      console.log(e)
+    //添加收款企业
+    addSkqyFn(index) {
+      this.ywData.yd_f.zhlist[index].skdw.push({
+        khh: '',
+        yhzh: '',
+        dwqch: '',
+        zjhm: '',
+        hth: '',
+        htje: ''
+      });
+    },
+    //删除
+    async delFn(index,skqyInx) {
+      await this.$loading.show();
+      this.ywData.yd_f.zhlist[index].skdw.splice(skqyInx, 1);
+      await this.$loading.hide();
+    },
+    selectchangeFund(index,skqyInx,e) {
+      console.log(index,skqyInx,e)
       this.fundDirectory.forEach(item => {
         if (item.zjhm == e) {
-          this.skdw = {
-            khh: item.khyh,
-            yhzh: item.yhzh,
-            dwqch: item.dwqch,
-            zjhm: item.zjhm,
+          this.ywData.yd_f.zhlist[index].skdw[skqyInx].khh = item.khyh
+          this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh = item.yhzh
+          this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwqch = item.dwqch
+          this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm = item.zjhm
           }
-          this.ywData.yd_f.zhlist.forEach(item1 => {
-            item1.skdw = [this.skdw]
-          })
-        }
       })
     },
     //添加开发企业 监管银行 监理企业 施工企业 开发贷款银行  按揭贷款银行
@@ -1005,6 +786,21 @@ export default {
           }
         }
       }
+      saveDataObj.yd_f.zhlist.forEach(zh=>{
+        zh.skdw = zh.skdw.map(skdw=>{
+          let newSkdw = {
+            khh : skdw.khh,
+            yhzh : skdw.yhzh,
+            dwqch : skdw.dwqch,
+            zjhm : skdw.zjhm,
+            sm : {
+              hth:skdw.hth,
+              htje:skdw.htje
+            }
+          }
+          return newSkdw
+        })
+      })
       console.log(saveDataObj);
       await this.$api.saveData(saveDataObj).then(async res => {
         if (callback) {
@@ -1029,10 +825,7 @@ export default {
       if (!this.$refs.form_xm_1.validate()) {
         this.tab = 'tab_xm_1';
       }
-      if (!this.$refs.form_gr_1.validate()) {
-        this.tab = 'tab_gr_1';
-      }
-      return this.$refs.form_hd_1.validate() && this.$refs.form_xm_1.validate() && this.$refs.form_gr_1.validate();
+      return this.$refs.form_hd_1.validate() && this.$refs.form_xm_1.validate()
     },
     //是否可编辑
     canEditFn(zd) {

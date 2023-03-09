@@ -1950,17 +1950,50 @@ export default {
             this.$http.get('/send/mesg/onOffline?phones='+phone.toString())
         },
         changeYd_gr(){
+            // let obj = {
+            //     YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
+            //     yhmc:this.modulesData.hd.mortgageInfo.grqch,
+            //     DYRXM:this.modulesData.jd_gr[0].grqch,
+            //     DYRZJHM:this.modulesData.jd_gr[0].zjhm
+            // }
+            let obj = {
+                YDYYHDKZH: "621344",
+                DYRXM: "刘绪磊",
+                DYRZJHM: "32132419970547895",
+                yhmc: "必特思维银行"
+            }
             return new Promise(ressolve=>{
-                this.$http.post('/clfzjjg/getYdyjkxx',{YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
-                                                       yhmc:this.modulesData.hd.mortgageInfo.grqch,
-                                                       DYRXM:this.modulesData.jd_gr[0].grqch,
-                                                       DYRZJHM:this.modulesData.jd_gr[0].zjhm}).then(res=>{
+                this.$http.post('/clfzjjg/getYdyjkxx',{...obj}).then(res=>{
                     this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH
-                    this.modulesData.hd.mortgageInfo.qssj = res.QSSJ
-                    this.modulesData.hd.mortgageInfo.zzsj = res.ZZSJ
-                    this.modulesData.hd.mortgageInfo.dyzmbh = res.DYZMBH
                     this.modulesData.hd.mortgageInfo.lzhye = res.JKBJ
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
+                    this.modulesData.hd.mortgageInfo.extensionInfo = {
+                        dyzmbh:res.DYZMBH,
+                        qssj:res.QSSJ,
+                        zzsj:res.ZZSJ
+                    }
+                    //抵押权修改
+                    for(let i=0;i<this.modulesData.yd_gr.length;i++){
+                        if(this.modulesData.yd_gr[i].qllb=='抵押权'){
+                            let dyq = {}
+                            dyq.grqch = this.modulesData.hd.mortgageInfo.grqc
+                            dyq.zjhm = this.modulesData.hd.mortgageInfo.zjhm
+                            dyq.qllb = "抵押权"
+                            dyq.js = "抵押人"
+                            dyq.grlb = "抵押人"
+                            this.modulesData.yd_gr[i] = dyq
+                        }
+                    }
+
+                    for(let i=0;i< this.modulesData.yd_ql.dyq.length;i++){
+                        let item = {}
+                        item.grqch =  this.modulesData.hd.mortgageInfo.grqc
+                        item.zjhm =  this.modulesData.hd.mortgageInfo.zjhm
+                        item.cjjg =  res.JKBJ
+                        item.qlqsrq =  res.QSSJ
+                        item.qljsrq =  res.ZZSJ
+                        this.modulesData.yd_ql.dyq[i] = item
+                    }
                     ressolve()
                 })
             })

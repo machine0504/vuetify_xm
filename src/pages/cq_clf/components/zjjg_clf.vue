@@ -376,7 +376,7 @@
 							label="原还款银行名称" 
 							:rules="formRules.NOEmpty"
 							maxlength="200"
-							v-model="datainfo.hd.mortgageInfo.grqch"
+							v-model="datainfo.hd.mortgageInfo.grqc"
 						></bit-input>
 					</v-col>
 					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -940,14 +940,14 @@ export default {
 		//04.19增加资金监管协议预览
 		async printHt(){
 			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52171&ywbh=${this.datainfo.zjjg.zjjgywbh}`
-			if(this.versionType.indexOf('北海')>=0){
+			if(this.versionType.indexOf('北海')>=0 || (this.versionType.indexOf('重庆')>=0 && this.ywdy.hddy.sjywmc.indexOf('资金监管变更')!=-1)){
 				if(this.datainfo.zjjg.zjjgywbh !='' && this.datainfo.zjjg.zjjgywbh !=null){
 					await this.$http.post('v1/business/queryPdfForWorkflow', { ywbh: this.datainfo.zjjg.zjjgywbh }).then(async res => {
 						let processHtData = res;
 						if(processHtData.length>0){
 							for(let i = 0; processHtData.length > i; i++) {
 								for (let j = 0; processHtData[i].wj.length > j; j++) {
-									if(processHtData[i].wj[j].mc=='资金委托协议'){
+									if(processHtData[i].wj[j].mc=='资金委托协议' || processHtData[i].wj[j].mc.indexOf('服务协议(试行)')!=-1){
 										pdfUrl=processHtData[i].wj[j].lj;
 									}
 								}

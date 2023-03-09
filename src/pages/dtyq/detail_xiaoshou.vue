@@ -1104,7 +1104,7 @@ export default {
 				this.isPassZxh = res
 				if(this.isPassZxh){
 					this.ywData.jd_f.zhlist.forEach(zh=>{
-						if(this.isPassZxh[zh]){
+						if(this.isPassZxh[zh.zxh]){
 							try{
 								zh.zh1bhjl.bcxszzmj = zh.bcxszzmj
 								zh.zh1bhjl.pzzzjj = zh.pzzzjj
