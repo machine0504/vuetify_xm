@@ -452,9 +452,9 @@
 															:rules="canEditFn()?formRules.NOEmpty:[]"
 														></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input :disabled="!canEditFn()" uppercase auto-grow label="监管资金总金额" suffix="元" v-model="zh.jgzjzje2"></bit-input>
-													</v-col>
+													</v-col> -->
 												</template>
 												<!-- 户数据 楼盘表 -->
 												<template>
