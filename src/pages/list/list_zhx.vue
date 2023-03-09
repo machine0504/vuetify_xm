@@ -192,7 +192,7 @@ export default {
 				this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 			}else{
 				this.searchData.grqch = '';
-				this.searchData.zjhm = '';
+				this.searchData.zjhm = ''; 
 			}
 			let size = Math.ceil(window.innerHeight / 50) + 2;
 			console.log('pagesize', size);
