@@ -39,6 +39,7 @@
                 </v-col>
                 <v-col v-if="ywdy.hddy.sjywmc.indexOf('变更') >= 0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <bit-input
+				    required
                     :disabled="ywdy.hddy.hdwzh != '首活动'"
                     auto-grow
                     label="变更原因"
