@@ -401,6 +401,18 @@
 							v-model="datainfo.hd.mortgageInfo.fkfyhkh"
 						></bit-input>
 					</v-col>
+					<v-col  v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-select
+							label="原还款银行证件类别"
+							v-model="datainfo.hd.mortgageInfo.zjlb"
+							:items="$selectList.zjzl_ty"
+							itemText="dickey"
+							itemValue="dicvalue"
+							:disabled="!canEdit()" 
+							required
+							>
+						</bit-select>
+					</v-col>
 				</v-row>
 			<template v-if="!zjjgxz && (versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1 )">
 				<div class="modules-content">
@@ -715,7 +727,7 @@ export default {
 			this.datainfo.hd.mortgageInfo = {}
 		}
 		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.fkfyhkh){
-			this.sfddygh = true
+			this.sfddygh = 1
 		}
 		
 		//接收父组件合同信息传参赋值

@@ -655,7 +655,7 @@
             async jiesuanpost(){
                 this.$loading.show()
                 if(this.versionType.indexOf('重庆')>=0){
-                    let pass =  this.$http.post('/validate/validate/original/complete?ywbh='+this.ywbh)
+                    let pass =  this.$http.get('/validate/validate/original/complete?ywbh='+this.ywbh)
                     if(pass&&!pass.isPass){
                         this.$message.error('抵押信息未注销！')
                         this.$loading.hide()

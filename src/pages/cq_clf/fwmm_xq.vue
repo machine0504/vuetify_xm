@@ -1981,6 +1981,7 @@ export default {
                             dyq.qllb = "抵押权"
                             dyq.js = "抵押人"
                             dyq.grlb = "抵押人"
+                            dyq.zjlb = this.modulesData.hd.mortgageInfo.zjlb
                             this.modulesData.yd_gr[i] = dyq
                         }
                     }
@@ -1992,6 +1993,7 @@ export default {
                         item.cjjg =  res.JKBJ
                         item.qlqsrq =  res.QSSJ
                         item.qljsrq =  res.ZZSJ
+                        item.zjlb =  this.modulesData.hd.mortgageInfo.zjlb
                         this.modulesData.yd_ql.dyq[i] = item
                     }
                     ressolve()
