@@ -77,7 +77,7 @@
                           <bit-input v-else :disabled="!canEdit(gr)" auto-grow label="户籍" v-model="gr.hj"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'lxdh')" :required="canEdit(gr,'lxdh')" auto-grow label="电话号码" v-model="gr.lxdh" :rules="(canEdit(gr,'lxdh'))?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'lxdh')" :required="canEdit(gr,'lxdh')&&(versionType.indexOf('北海')<0||ywdy.hddy.sjywmc.indexOf('限制')<0)" auto-grow label="电话号码" v-model="gr.lxdh" :rules="(canEdit(gr,'lxdh')&&(versionType.indexOf('北海')<0||ywdy.hddy.sjywmc.indexOf('限制')<0))?formRules.NOEmpty:[]"></bit-input>
                           <bit-input v-else disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
@@ -88,7 +88,7 @@
                           <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'dz')" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                           <bit-input v-else disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showJYZXZ()">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showJYZXZ()&&(versionType.indexOf('北海')<0||ywdy.hddy.sjywmc.indexOf('限制')<0)">
                           <bit-select :disabled="!canEdit(gr)&&+gr.sfyx!=1" :required="canEdit(gr)" auto-grow label="交易者性质" v-model="gr.jyzxz" :items="tempSelectList.grxz" itemValue="dickey" itemText="dickey" noDefault :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
                         </v-col>
                         <!-- 20221101 住建 审批局 非首活动隐藏是否持证  PS：应保持数据的一致性-->

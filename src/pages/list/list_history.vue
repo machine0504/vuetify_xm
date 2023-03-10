@@ -186,6 +186,10 @@
             <template v-else-if="item.sjywmc.indexOf('资金监管')!=-1">
               <span>{{item.xmzl}}</span>
             </template>
+            <template v-else-if="item.sjywmc.indexOf('期房限制')!=-1">
+              <span v-for="lh in item.ldhTmp" :key="lh">{{item.zljx}}{{lh}}</span>
+              <span >共{{item.hcount}}套</span>
+            </template>
             <template v-else>
               <span>{{item.zl}}</span>
             </template>
