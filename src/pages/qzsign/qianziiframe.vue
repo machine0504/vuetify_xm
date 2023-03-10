@@ -284,7 +284,7 @@ export default {
 						this.$loading.hide()
 						if(mesinfo['msg']){
 							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与人员签字')>=0){
-								this.$confirm('请等待其他参与业务人员签属完成', [{
+								this.$confirm('请等待其他参与业务人员签署完成', [{
 									text: '知道了',
 									onPress: async () => {
 										this.$bit.router.replace('/index');
@@ -317,6 +317,7 @@ export default {
 							await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 						}
 					}
+					this.$loading.show()
 					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
 						this.$loading.hide();
 						if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){

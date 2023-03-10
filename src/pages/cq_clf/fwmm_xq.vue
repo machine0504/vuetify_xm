@@ -1950,18 +1950,13 @@ export default {
             this.$http.get('/send/mesg/onOffline?phones='+phone.toString())
         },
         changeYd_gr(){
-            // let obj = {
-            //     YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
-            //     yhmc:this.modulesData.hd.mortgageInfo.grqch,
-            //     DYRXM:this.modulesData.jd_gr[0].grqch,
-            //     DYRZJHM:this.modulesData.jd_gr[0].zjhm
-            // }
             let obj = {
-                YDYYHDKZH: "621344",
-                DYRXM: "刘绪磊",
-                DYRZJHM: "32132419970547895",
-                yhmc: "必特思维银行"
+                YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
+                yhmc:this.modulesData.hd.mortgageInfo.grqc,
+                DYRXM:this.modulesData.jd_gr[0].grqch,
+                DYRZJHM:this.modulesData.jd_gr[0].zjhm
             }
+            
             return new Promise(ressolve=>{
                 this.$http.post('/clfzjjg/getYdyjkxx',{...obj}).then(res=>{
                     this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH

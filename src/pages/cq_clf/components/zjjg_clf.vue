@@ -723,7 +723,7 @@ export default {
 				}
 			}
 		}
-        if(!this.datainfo.hd.mortgageInfo){
+        if(this.datainfo.hd.mortgageInfo==null||this.datainfo.hd.mortgageInfo==undefined){
 			this.datainfo.hd.mortgageInfo = {}
 		}
 		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.fkfyhkh){
