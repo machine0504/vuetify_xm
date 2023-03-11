@@ -310,32 +310,6 @@ export default {
         await this.$loading.hide();
       });
     },
-    //不动产单元号查询省/市/区县
-    async xzqhByBdcdyh(callback) {
-      if (this.ywData.yd_f.qx && this.ywData.yd_f.qx.length == 6) {
-        this.ywData.yd_f.sheng = this.ywData.yd_f.qx.substring(0, 2) + '0000';
-        this.ywData.yd_f.shi = this.ywData.yd_f.qx.substring(0, 4) + '00';
-        this.ywData.yd_f.qx = this.ywData.yd_f.qx.substring(0, 6) + '';
-      }
-      await this.$api.xzqhByBdcdyh({ bdcdyh: this.ywData.yd_f.zhlist[0].hlist[0].hdjdydm }).then(res => {
-        if (this.ywData.yd_f.qx && this.ywData.yd_f.qx.length == 6) {
-          this.ywData.yd_f.sheng = this.ywData.yd_f.qx.substring(0, 2) + '0000';
-          this.ywData.yd_f.shi = this.ywData.yd_f.qx.substring(0, 4) + '00';
-          this.ywData.yd_f.qx = this.ywData.yd_f.qx.substring(0, 6) + '';
-        } else {
-          this.ywData.yd_f.sheng = res.sh1dm ? res.sh1dm : '';
-          this.ywData.yd_f.shi = res.sh2dm ? res.sh2dm : '';
-          this.ywData.yd_f.qx = res.qxdm ? res.qxdm : '';
-        }
-        if (callback) {
-          callback();
-        }
-      }).catch(err => {
-        if (callback) {
-          callback();
-        }
-      });
-    },
     //根据ywxh获取ywdy
     async getYwdyFn(callback) {
       await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -444,7 +418,7 @@ export default {
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh = item.yhzh
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwqch = item.dwqch
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm = item.zjhm
-          this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwxh = item.dwxh
+          //this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwxh = item.dwxh
         }
       })
     },
@@ -583,7 +557,7 @@ export default {
             khh: skdw.khh,
             yhzh: skdw.yhzh,
             dwqch: skdw.dwqch,
-            dwxh: skdw.dwxh,
+            //dwxh: skdw.dwxh,
             zjhm: skdw.zjhm,
             sm: {
               hth: skdw.hth,
@@ -688,89 +662,7 @@ export default {
       this.ywData.yd_f.shi = data.shi;
       this.ywData.yd_f.qx = data.qx;
     },
-    //监理企业 施工企业changeFn
-    changeFn(arg, gr) {
-      this.$api.getDwInfo({ dwqch: arg[1].dwqch, zjhm: arg[1].zjhm ? arg.zjhm : '' }, { errorHandle: false }).then(res => {
-        gr.dwqch = res.dwqch;
-        gr.dwxh = res.dwxh;
-        gr.zjlb = res.zjlb;
-        gr.zjhm = res.zjhm;
-        gr.lxdh = res.lxdh;
-        gr.dz = res.dz;
-        gr.grxx = [];
-      })
 
-    },
-    //开发贷款银行
-    kfdkyhChangeFn(arg, dkyh) {
-      console.log(arg, dkyh)
-      // dkyh.dwxh = arg[1].dwxh;
-      // dkyh.zjlb = arg[1].zjlb;
-      // dkyh.zjhm = arg[1].zjhm;
-    },
-    kfdkyhAddFn() {
-      this.ywData.yd_f.kfdkyh.push({
-        dwqch: '',
-        dwxh: '',
-        zjlb: '',
-        zjhm: '',
-        cjjg: '',
-        qlqsrq: '',
-        qljsrq: ''
-      })
-    },
-    kfdkyhDelFn(dkyh) {
-      dkyh.sfyx = '0';
-      let delIndex = this.ywData.yd_f.kfdkyh.findIndex(val => val.sfyx && val.sfyx == '0');
-      this.ywData.yd_f.kfdkyh.splice(delIndex, delIndex > -1 ? 1 : 0);
-    },
-    //按揭贷款银行
-    ajdkyhChangeFn(arg, dkyh) {
-      // dkyh.dwxh = arg[1].dwxh;
-      // dkyh.zjlb = arg[1].zjlb;
-      // dkyh.zjhm = arg[1].zjhm;
-    },
-    ajdkyhAddFn() {
-      this.ywData.yd_f.ajdkyh.push({
-        dwqch: '',
-        dwxh: '',
-        zjlb: '',
-        zjhm: ''
-      })
-    },
-    ajdkyhDelFn(dkyh) {
-      dkyh.sfyx = '0';
-      let delIndex = this.ywData.yd_f.ajdkyh.findIndex(val => val.sfyx && val.sfyx == '0');
-      this.ywData.yd_f.ajdkyh.splice(delIndex, delIndex > -1 ? 1 : 0);
-    },
-    //幢 资金监管金额jgzjzjeChangeFn
-    //执行-研发-采集到设计-所有用户-商品房资金监管v20210708-1
-    //1.幢的监管资金金额 录入
-    //2.项目监管资金额  自动汇总：幢的监管资金金额之和
-    //3.幢监管资金账号 自动生成：项目账号-幢号（后台返回）
-    //4.户监管资金额  幢按面积分摊到户
-    //20210712 幢上资金汇总，不分摊到户
-    //1请在幢表里增加二个字段：地上监管资金；地下监管资金。
-    //2监管资金总金额=地上监管资金（界面录）*地上面积（后台测绘成果）+地下监管资金（界面录）*地下面积（后台测绘成果）。
-    //3请把界面改成：31地上监管资金（录入）；32地下监管资金（录入）；33监管资金总金额（合计）。
-    //地上监管资金、地下监管资金是录入的，录入什么就存什么。幢监管资金、项目监管资金四舍五入到个位数 单位：万元 。
-    //20210722 地上监管资金、地下监管资金单位改为元 。
-    //20210723 地上监管资金、地下监管资金 项目 幢  监管金额 单位都改为元 。
-    jgzjzjeChangeFn() {
-      let xmjgzjzje = 0;
-      this.ywData.yd_f.zhlist.forEach(zh => {
-        let zhdsjgzjzje = 0;
-        let zhdxjgzjzje = 0;
-        zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.dsmj ? +zh.dsmj : 0) : 0;
-        zhdsjgzjzje = (Math.ceil(zhdsjgzjzje * 100)) / 100;
-        zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.dxmj ? +zh.dxmj : 0) : 0;
-        zhdxjgzjzje = (Math.ceil(zhdxjgzjzje * 100)) / 100;
-        zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
-        xmjgzjzje += zh.jgzjzje;
-        console.log(zhdsjgzjzje, zhdxjgzjzje, zh.jgzjzje, xmjgzjzje)
-      });
-      this.ywData.yd_f.jgzjzje = xmjgzjzje;
-    },
     //开发企业放到第一位
     qypx() {
       let qy = {}
