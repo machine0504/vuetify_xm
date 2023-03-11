@@ -64,7 +64,7 @@
               </div>
               <!-- 幢数据 -->
               <div class="bit-title">
-                <bit-title title="楼盘信息"></bit-title>
+                <bit-title title="资金名录关联"></bit-title>
               </div>
               <template v-for="(zh, index) in ywData.yd_f.zhlist">
                 <div class="modules-content mt-2" :key="index">
