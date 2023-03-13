@@ -293,7 +293,7 @@
                           {{item2.name}}
                         </v-col>
                         <v-col class="DHYitemfile bgc" style="display:flex;padding:0;margin:0;">
-                          <span style="cursor:pointer;margin-right:20px;" @click="openFile(item2)">预览</span>
+                          <span style="cursor:pointer;margin-right:20px;" @click="openFile(item2.path)">预览</span>
                           <span style="cursor:pointer;" @click="link(item2)">关联</span>
                         </v-col>
                       </v-row>
@@ -336,8 +336,13 @@
             </template>
             <template v-if="isShowList==3">
               <template v-for="(item,index) in dataInfoList">
-                <bit-input v-for="(value,key,index1) in item" :key="'input_' + index1 + 'aa' + index" :value="value" :label="key" disabled></bit-input>
-                <br :key="'br_' + index">
+                <template v-for="(value,key,index1) in item">
+                  <bit-input v-if="key != '项目详情链接'" :key="'input_' + index1 + 'aa' + index" :value="value" :label="key" disabled></bit-input>
+                  <div @click="openFile(value)" v-if="key == '项目详情链接'" title="点击打开链接" :key="'input_' + index1 + 'aa' + index" style="cursor:pointer;">
+                    <bit-input :value="value" :label="key" disabled></bit-input>
+                  </div>
+                  <br :key="'br_' + index1">
+                </template>
               </template>
             </template>
           </v-card-text>
@@ -1362,8 +1367,8 @@ export default {
         })
       })
     },
-    openFile(item) {
-      window.open(item.path)
+    openFile(path) {
+      window.open(path)
     },
     link(item) {
       this.$http.post("/adiAllPost/dsj-dchy-downDchyFile", {

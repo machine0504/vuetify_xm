@@ -64,7 +64,7 @@
               </div>
               <!-- 幢数据 -->
               <div class="bit-title">
-                <bit-title title="楼盘信息"></bit-title>
+                <bit-title title="资金名录关联"></bit-title>
               </div>
               <template v-for="(zh, index) in ywData.yd_f.zhlist">
                 <div class="modules-content mt-2" :key="index">
@@ -257,19 +257,9 @@ export default {
       this.hiddenLoadFn(true);
       await this.getFundDirectory()
       await this.getYwdyFn(async () => {
-        await this.getDwInfo(async () => {
-          await this.queryDwListInfoByDwlb(async () => {
-            await this.getDetailDataFn(async () => {
-              await this.xzqhByBdcdyh(async () => {
-                await this.getRightHolderConfirmData(async () => {
-                  await this.getHtFn(async () => {
-                    await this.getZjlbFn(async () => {
-                      this.btnTypeFn();
-                    });
-                  });
-                });
-              });
-            });
+        await this.getDetailDataFn(async () => {
+          await this.getZjlbFn(async () => {
+            this.btnTypeFn();
           });
         });
       });
@@ -320,41 +310,6 @@ export default {
         await this.$loading.hide();
       });
     },
-    //获取单位列表
-    async queryDwListInfoByDwlb(callback) {
-      this.jldwList = await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' })
-      this.sgdwList = await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' })
-      this.yhList = await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' })
-      if (callback) {
-        callback();
-      }
-    },
-    //不动产单元号查询省/市/区县
-    async xzqhByBdcdyh(callback) {
-      if (this.ywData.yd_f.qx && this.ywData.yd_f.qx.length == 6) {
-        this.ywData.yd_f.sheng = this.ywData.yd_f.qx.substring(0, 2) + '0000';
-        this.ywData.yd_f.shi = this.ywData.yd_f.qx.substring(0, 4) + '00';
-        this.ywData.yd_f.qx = this.ywData.yd_f.qx.substring(0, 6) + '';
-      }
-      await this.$api.xzqhByBdcdyh({ bdcdyh: this.ywData.yd_f.zhlist[0].hlist[0].hdjdydm }).then(res => {
-        if (this.ywData.yd_f.qx && this.ywData.yd_f.qx.length == 6) {
-          this.ywData.yd_f.sheng = this.ywData.yd_f.qx.substring(0, 2) + '0000';
-          this.ywData.yd_f.shi = this.ywData.yd_f.qx.substring(0, 4) + '00';
-          this.ywData.yd_f.qx = this.ywData.yd_f.qx.substring(0, 6) + '';
-        } else {
-          this.ywData.yd_f.sheng = res.sh1dm ? res.sh1dm : '';
-          this.ywData.yd_f.shi = res.sh2dm ? res.sh2dm : '';
-          this.ywData.yd_f.qx = res.qxdm ? res.qxdm : '';
-        }
-        if (callback) {
-          callback();
-        }
-      }).catch(err => {
-        if (callback) {
-          callback();
-        }
-      });
-    },
     //根据ywxh获取ywdy
     async getYwdyFn(callback) {
       await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -382,97 +337,29 @@ export default {
 
         res.yd_f.zhlist.forEach(zh => {
           zh.lpbShow = false;
-          zh.skdw = zh.skdw ? zh.skdw.map(item => {
-            item.hth = item.sm? item.sm.hth:''
-            item.htje = item.sm? item.sm.htje:''
-            return item
-          }) : [{
-            khh: '',
-            yhzh: '',
-            dwqch: '',
-            zjhm: '',
-            hth: '',
-            htje: ''
-          }]
+          if (zh.skdw && zh.skdw.length > 0) {
+            zh.skdw = zh.skdw.map(item => {
+              item.hth = item.sm ? item.sm.hth : ''
+              item.htje = item.sm ? item.sm.htje : ''
+              return item
+            })
+          } else {
+            zh.skdw = [{
+              khh: '',
+              yhzh: '',
+              dwqch: '',
+              dwxh: '',
+              zjhm: '',
+              hth: '',
+              htje: ''
+            }]
+          }
         })
         this.ywData = res;
         this.qypx()
       });
       if (callback) {
         callback();
-      }
-    },
-    //获取同意状态
-    async getRightHolderConfirmData(callback) {
-      if (this.ywbh) {
-        await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
-          this.confirmDataResItems = res.items ? res.items : [];
-          if (this.ywData.xgr && this.ywData.xgr.jd_xgr) {
-            if (
-              this.grInfo.grqch == this.ywData.xgr.jd_xgr.grqch &&
-              this.grInfo.zjhm == this.ywData.xgr.jd_xgr.zjhm &&
-              this.grInfo.dwinfo.dwqch == this.ywData.xgr.jd_xgr.dwqch
-            ) {
-              this.confirmData.isFQR = '是';
-            }
-          }
-
-          this.ywData = this.addDwJdFn(this.ywData);
-
-          if (this.ywData.jd_gr && this.ywData.jd_gr.length > 0) {
-            this.ywData.jd_gr.forEach(val => {
-              if (val.js === '监管银行') {
-                this.confirmData.hasJGYH = '是';
-                if (val.grxx && val.grxx.length > 0) {
-                  let hasDLR = false;
-                  val.grxx.forEach(gr => {
-                    if (gr.grlb == '代理人') {
-                      hasDLR = true;
-                      if (val.dwqch == this.grInfo.dwinfo.dwqch && gr.grqch == this.grInfo.grqch && gr.zjhm == this.grInfo.zjhm) {
-                        this.confirmData.isJGYH = '是';
-                      }
-                      this.confirmDataResItems.forEach(item => {
-                        console.log(1);
-                        if (gr.grqch == item.grqch && gr.zjhm == item.zjhm) {
-                          this.confirmData.sfty_JGYH = item.qlrsfty;
-                        }
-                      });
-                    }
-                  });
-                  if (!hasDLR) {
-                    if (val.dwqch == this.grInfo.dwinfo.dwqch) {
-                      this.confirmData.isJGYH = '是';
-                      val.grxx.push(
-                        {
-                          grlb: '代理人',
-                          dwlb: this.grInfo.dwinfo.dwlb,
-                          dwqch: this.grInfo.dwinfo.dwqch,
-                          grqch: this.grInfo.grqch,
-                          zjhm: this.grInfo.zjhm,
-                          zjlb: this.grInfo.zjlb,
-                          lxdh: this.grInfo.lxdh,
-                          wxno: this.grInfo.wxno,
-                        }
-                      )
-                    }
-                  }
-                }
-              }
-            });
-          }
-          if (callback) {
-            callback();
-          }
-        })
-          .catch(async err => {
-            await this.$loading.hide();
-          });
-      } else {
-        await this.$confirm('缺少业务编号', [
-          {
-            text: '知道了'
-          }
-        ]);
       }
     },
     //获取资料上传列表
@@ -507,155 +394,33 @@ export default {
         yhzh: '',
         dwqch: '',
         zjhm: '',
+        dwxh: '',
         hth: '',
         htje: ''
       });
     },
     //删除
-    async delFn(index,skqyInx) {
+    async delFn(index, skqyInx) {
       await this.$loading.show();
+      if (this.ywData.yd_f.zhlist[index].skdw.length == 1) {
+        await this.$loading.hide();
+        await this.$message.error('至少添加一个收款企业！')
+        return
+      }
       this.ywData.yd_f.zhlist[index].skdw.splice(skqyInx, 1);
       await this.$loading.hide();
     },
-    selectchangeFund(index,skqyInx,e) {
-      console.log(index,skqyInx,e)
+    selectchangeFund(index, skqyInx, e) {
+      console.log(index, skqyInx, e)
       this.fundDirectory.forEach(item => {
         if (item.zjhm == e) {
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].khh = item.khyh
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh = item.yhzh
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwqch = item.dwqch
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm = item.zjhm
-          }
+          //this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwxh = item.dwxh
+        }
       })
-    },
-    //添加开发企业 监管银行 监理企业 施工企业 开发贷款银行  按揭贷款银行
-    addDwJdFn(data) {
-      let returnData = data;
-      //添加开发企业 监管银行 监理企业 施工企业
-      let existJgyh = false,
-        existJlqy = false,
-        existSgqy = false;
-      data.jd_gr.forEach(val => {
-        if (val.js === '监管银行') {
-          existJgyh = true;
-        }
-        if (val.js === '监理企业') {
-          existJlqy = true;
-        }
-        if (val.js === '施工企业') {
-          existSgqy = true;
-        }
-      });
-      if (this.type === 'validatecode_jgyh' || (this.confirmData.isFQR === '是' && (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('汉中') != -1))) {
-        //添加监管银行
-        if (!existJgyh) {
-          data.jd_gr.push({
-            dwlb: '监管银行',
-            js: '监管银行',
-            dwqch: this.type === 'validatecode_jgyh' ? this.dwinfoData.dwqch : '',
-            zjlb: this.type === 'validatecode_jgyh' ? this.dwinfoData.zjlb : '',
-            zjhm: this.type === 'validatecode_jgyh' ? this.dwinfoData.zjhm : '',
-            lxdh: this.type === 'validatecode_jgyh' ? this.dwinfoData.lxdh : '',
-            dz: this.type === 'validatecode_jgyh' ? this.dwinfoData.dz : '',
-            grxx: [
-              {
-                grlb: '法定代表人',
-                grqch: this.type === 'validatecode_jgyh' ? (this.dwinfoData.fddbr ? this.dwinfoData.fddbr.grqch : '') : '',
-                zjhm: this.type === 'validatecode_jgyh' ? (this.dwinfoData.fddbr ? this.dwinfoData.fddbr.zjhm : '') : '',
-                zjlb: this.type === 'validatecode_jgyh' ? (this.dwinfoData.fddbr ? this.dwinfoData.fddbr.zjlb : '') : '',
-                lxdh: this.type === 'validatecode_jgyh' ? (this.dwinfoData.fddbr ? this.dwinfoData.fddbr.lxdh : '') : '',
-                wxno: this.type === 'validatecode_jgyh' ? (this.dwinfoData.fddbr ? this.dwinfoData.fddbr.wxno : '') : '',
-              },
-              {
-                grlb: '代理人',
-                dwlb: this.type === 'validatecode_jgyh' ? this.grInfo.dwinfo.dwlb : '',
-                dwqch: this.type === 'validatecode_jgyh' ? this.grInfo.dwinfo.dwqch : '',
-                grqch: this.type === 'validatecode_jgyh' ? this.grInfo.grqch : '',
-                zjhm: this.type === 'validatecode_jgyh' ? this.grInfo.zjhm : '',
-                zjlb: this.type === 'validatecode_jgyh' ? this.grInfo.zjlb : '',
-                lxdh: this.type === 'validatecode_jgyh' ? this.grInfo.lxdh : '',
-                wxno: this.type === 'validatecode_jgyh' ? this.grInfo.wxno : '',
-              }
-            ]
-          });
-        }
-      }
-
-      if (this.confirmData.isFQR === '是') {
-        //添加监理企业
-        if (!existJlqy) {
-          data.jd_gr.push({
-            dwlb: '监理企业',
-            js: '监理企业',
-            dwqch: '',
-            zjlb: '',
-            zjhm: '',
-            grxx: []
-          });
-        }
-        //添加施工企业
-        if (!existSgqy) {
-          data.jd_gr.push({
-            dwlb: '施工企业',
-            js: '施工企业',
-            dwqch: '',
-            zjlb: '',
-            zjhm: '',
-            grxx: []
-          });
-        }
-      }
-      //添加法定代表人
-      data.jd_gr.forEach(val => {
-        if (val.js === '开发企业' || val.js === '监管银行') {
-          let existFddbr = false;
-          if (val.grxx && val.grxx.length > 0) {
-            val.grxx.forEach(val1 => {
-              if (val1.grlb === '法定代表人') {
-                existFddbr = true;
-              }
-            });
-          }
-          if (!existFddbr) {
-            if (!val.grxx) {
-              val.grxx = [];
-            }
-            val.grxx.push({
-              grlb: '法定代表人',
-              grqch: '',
-              zjhm: '',
-              zjlb: '居民身份证',
-              lxdh: '',
-              wxno: ''
-            });
-          }
-        }
-      });
-      console.log(111222, data)
-      //开发贷款银行
-      if (data.yd_f.kfdkyh.length == 0) {
-        data.yd_f.kfdkyh.push({
-          dwqch: '',
-          dwxh: '',
-          zjlb: '',
-          zjhm: '',
-          cjjg: '',
-          qlqsrq: '',
-          qljsrq: ''
-        })
-      }
-
-      //按揭贷款银行
-      if (data.yd_f.ajdkyh.length == 0) {
-        data.yd_f.ajdkyh.push({
-          dwqch: '',
-          dwxh: '',
-          zjlb: '',
-          zjhm: ''
-        })
-      }
-
-      return returnData;
     },
     //按钮判断
     btnTypeFn() {
@@ -786,16 +551,17 @@ export default {
           }
         }
       }
-      saveDataObj.yd_f.zhlist.forEach(zh=>{
-        zh.skdw = zh.skdw.map(skdw=>{
+      saveDataObj.yd_f.zhlist.forEach(zh => {
+        zh.skdw = zh.skdw.map(skdw => {
           let newSkdw = {
-            khh : skdw.khh,
-            yhzh : skdw.yhzh,
-            dwqch : skdw.dwqch,
-            zjhm : skdw.zjhm,
-            sm : {
-              hth:skdw.hth,
-              htje:skdw.htje
+            khh: skdw.khh,
+            yhzh: skdw.yhzh,
+            dwqch: skdw.dwqch,
+            //dwxh: skdw.dwxh,
+            zjhm: skdw.zjhm,
+            sm: {
+              hth: skdw.hth,
+              htje: skdw.htje
             }
           }
           return newSkdw
@@ -896,89 +662,7 @@ export default {
       this.ywData.yd_f.shi = data.shi;
       this.ywData.yd_f.qx = data.qx;
     },
-    //监理企业 施工企业changeFn
-    changeFn(arg, gr) {
-      this.$api.getDwInfo({ dwqch: arg[1].dwqch, zjhm: arg[1].zjhm ? arg.zjhm : '' }, { errorHandle: false }).then(res => {
-        gr.dwqch = res.dwqch;
-        gr.dwxh = res.dwxh;
-        gr.zjlb = res.zjlb;
-        gr.zjhm = res.zjhm;
-        gr.lxdh = res.lxdh;
-        gr.dz = res.dz;
-        gr.grxx = [];
-      })
 
-    },
-    //开发贷款银行
-    kfdkyhChangeFn(arg, dkyh) {
-      console.log(arg, dkyh)
-      // dkyh.dwxh = arg[1].dwxh;
-      // dkyh.zjlb = arg[1].zjlb;
-      // dkyh.zjhm = arg[1].zjhm;
-    },
-    kfdkyhAddFn() {
-      this.ywData.yd_f.kfdkyh.push({
-        dwqch: '',
-        dwxh: '',
-        zjlb: '',
-        zjhm: '',
-        cjjg: '',
-        qlqsrq: '',
-        qljsrq: ''
-      })
-    },
-    kfdkyhDelFn(dkyh) {
-      dkyh.sfyx = '0';
-      let delIndex = this.ywData.yd_f.kfdkyh.findIndex(val => val.sfyx && val.sfyx == '0');
-      this.ywData.yd_f.kfdkyh.splice(delIndex, delIndex > -1 ? 1 : 0);
-    },
-    //按揭贷款银行
-    ajdkyhChangeFn(arg, dkyh) {
-      // dkyh.dwxh = arg[1].dwxh;
-      // dkyh.zjlb = arg[1].zjlb;
-      // dkyh.zjhm = arg[1].zjhm;
-    },
-    ajdkyhAddFn() {
-      this.ywData.yd_f.ajdkyh.push({
-        dwqch: '',
-        dwxh: '',
-        zjlb: '',
-        zjhm: ''
-      })
-    },
-    ajdkyhDelFn(dkyh) {
-      dkyh.sfyx = '0';
-      let delIndex = this.ywData.yd_f.ajdkyh.findIndex(val => val.sfyx && val.sfyx == '0');
-      this.ywData.yd_f.ajdkyh.splice(delIndex, delIndex > -1 ? 1 : 0);
-    },
-    //幢 资金监管金额jgzjzjeChangeFn
-    //执行-研发-采集到设计-所有用户-商品房资金监管v20210708-1
-    //1.幢的监管资金金额 录入
-    //2.项目监管资金额  自动汇总：幢的监管资金金额之和
-    //3.幢监管资金账号 自动生成：项目账号-幢号（后台返回）
-    //4.户监管资金额  幢按面积分摊到户
-    //20210712 幢上资金汇总，不分摊到户
-    //1请在幢表里增加二个字段：地上监管资金；地下监管资金。
-    //2监管资金总金额=地上监管资金（界面录）*地上面积（后台测绘成果）+地下监管资金（界面录）*地下面积（后台测绘成果）。
-    //3请把界面改成：31地上监管资金（录入）；32地下监管资金（录入）；33监管资金总金额（合计）。
-    //地上监管资金、地下监管资金是录入的，录入什么就存什么。幢监管资金、项目监管资金四舍五入到个位数 单位：万元 。
-    //20210722 地上监管资金、地下监管资金单位改为元 。
-    //20210723 地上监管资金、地下监管资金 项目 幢  监管金额 单位都改为元 。
-    jgzjzjeChangeFn() {
-      let xmjgzjzje = 0;
-      this.ywData.yd_f.zhlist.forEach(zh => {
-        let zhdsjgzjzje = 0;
-        let zhdxjgzjzje = 0;
-        zhdsjgzjzje += zh.dsjgzj ? +zh.dsjgzj * (zh.dsmj ? +zh.dsmj : 0) : 0;
-        zhdsjgzjzje = (Math.ceil(zhdsjgzjzje * 100)) / 100;
-        zhdxjgzjzje += zh.dxjgzj ? +zh.dxjgzj * (zh.dxmj ? +zh.dxmj : 0) : 0;
-        zhdxjgzjzje = (Math.ceil(zhdxjgzjzje * 100)) / 100;
-        zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
-        xmjgzjzje += zh.jgzjzje;
-        console.log(zhdsjgzjzje, zhdxjgzjzje, zh.jgzjzje, xmjgzjzje)
-      });
-      this.ywData.yd_f.jgzjzje = xmjgzjzje;
-    },
     //开发企业放到第一位
     qypx() {
       let qy = {}

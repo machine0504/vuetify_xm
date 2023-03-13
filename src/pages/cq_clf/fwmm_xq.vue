@@ -210,6 +210,9 @@ export default {
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
+        if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined){
+			this.modulesData.hd.mortgageInfo = {}
+		}
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
         if(!(this.statusObj&&this.statusObj.yjnr)){
@@ -727,7 +730,7 @@ export default {
                                            this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                            return false
                                     }
-                                    if(this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.fkfyhkh){
+                                    if(this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.ydkhtbh){
                                         await this.changeYd_gr()
                                     }
                                     if(this.fkhzfs=='存量房交易资金监管账户划转'&&this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
@@ -1950,23 +1953,19 @@ export default {
             this.$http.get('/send/mesg/onOffline?phones='+phone.toString())
         },
         changeYd_gr(){
-            // let obj = {
-            //     YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
-            //     yhmc:this.modulesData.hd.mortgageInfo.grqch,
-            //     DYRXM:this.modulesData.jd_gr[0].grqch,
-            //     DYRZJHM:this.modulesData.jd_gr[0].zjhm
-            // }
             let obj = {
-                YDYYHDKZH: "621344",
-                DYRXM: "刘绪磊",
-                DYRZJHM: "32132419970547895",
-                yhmc: "必特思维银行"
+                YDKHTBH:this.modulesData.hd.mortgageInfo.ydkhtbh,
+                DYRXM:this.modulesData.jd_gr[0].grqch,
+                DYRZJHM:this.modulesData.jd_gr[0].zjhm,
+                YDYQRMC:this.modulesData.hd.mortgageInfo.grqc
             }
+            
             return new Promise(ressolve=>{
                 this.$http.post('/clfzjjg/getYdyjkxx',{...obj}).then(res=>{
                     this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH
                     this.modulesData.hd.mortgageInfo.lzhye = res.JKBJ
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
+                    this.modulesData.hd.mortgageInfo.fkfyhkh = res.YDYYHDKZH
                     this.modulesData.hd.mortgageInfo.extensionInfo = {
                         dyzmbh:res.DYZMBH,
                         qssj:res.QSSJ,
@@ -1981,6 +1980,7 @@ export default {
                             dyq.qllb = "抵押权"
                             dyq.js = "抵押人"
                             dyq.grlb = "抵押人"
+                            dyq.zjlb = this.modulesData.hd.mortgageInfo.zjlb
                             this.modulesData.yd_gr[i] = dyq
                         }
                     }
@@ -1992,6 +1992,7 @@ export default {
                         item.cjjg =  res.JKBJ
                         item.qlqsrq =  res.QSSJ
                         item.qljsrq =  res.ZZSJ
+                        item.zjlb =  this.modulesData.hd.mortgageInfo.zjlb
                         this.modulesData.yd_ql.dyq[i] = item
                     }
                     ressolve()

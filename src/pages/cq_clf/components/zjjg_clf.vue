@@ -366,10 +366,11 @@
 							itemValue="dicvalue"  
 							itemText="dickey" 
 							:rules="canEdit()?formRules.NOEmpty:[]"
+							@change="changedy"
 						></bit-select>
 					</v-col>
-					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-input
+					<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<!-- <bit-input
 							:disabled="!canEdit()" 
 							auto-grow 
 							:required="(canEdit())"
@@ -377,28 +378,29 @@
 							:rules="formRules.NOEmpty"
 							maxlength="200"
 							v-model="datainfo.hd.mortgageInfo.grqc"
-						></bit-input>
+						></bit-input> -->
+						<bit-select
+							:disabled="!canEdit()"
+							:required="required"
+							label="原还款银行名称" 
+							v-model="datainfo.hd.mortgageInfo.grqc"
+							:items="jgyhData"
+							itemText="dwqch"
+							itemValue="dwqch"
+							:rules="formRules.NOEmpty"
+							:noDefault='true'
+							@change="changedk"
+						></bit-select>
 					</v-col>
-					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 						<bit-input
 							:disabled="!canEdit()" 
 							auto-grow 
 							:required="(canEdit())"
-							label="原还款银行证件号码" 
+							label="原贷款合同编号" 
 							:rules="formRules.NOEmpty"
 							maxlength="200"
-							v-model="datainfo.hd.mortgageInfo.zjhm"
-						></bit-input>
-					</v-col>
-					<v-col v-if="sfddygh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-input
-							:disabled="!canEdit()" 
-							auto-grow 
-							:required="(canEdit())"
-							label="原还款银行贷款账号" 
-							:rules="formRules.NOEmpty"
-							maxlength="200"
-							v-model="datainfo.hd.mortgageInfo.fkfyhkh"
+							v-model="datainfo.hd.mortgageInfo.ydkhtbh"
 						></bit-input>
 					</v-col>
 				</v-row>
@@ -682,7 +684,7 @@ export default {
 			jgzzh:'',
 			jgzhmc:'',
 
-			sfddygh:false,
+			sfddygh:0,
 			diyaren:{}
 		};
 	},
@@ -711,11 +713,9 @@ export default {
 				}
 			}
 		}
-        if(!this.datainfo.hd.mortgageInfo){
-			this.datainfo.hd.mortgageInfo = {}
-		}
+       
 		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.fkfyhkh){
-			this.sfddygh = true
+			this.sfddygh = 1
 		}
 		
 		//接收父组件合同信息传参赋值
@@ -1314,7 +1314,31 @@ export default {
 				}
 			})
 		},
-
+        changedk(e){
+			console.log(e)
+			if(e){
+				this.jgyhData.forEach(val=>{
+					if(val.dwqch==e){
+						this.datainfo.hd.mortgageInfo.zjhm=val.zjhm;
+						this.datainfo.hd.mortgageInfo.zjlb=val.zjlb;
+					}
+				})
+			}else{
+				
+			}
+		},
+		changedy(e){
+			if(this.firstval=='自愿放弃资金监管'&&e ==1){
+				this.$message.error('带抵押过户必须选择资金监管!')
+				this.$nextTick(()=>{
+                    this.sfddygh = 0
+				})
+				
+			}
+			if(e==0){
+				this.datainfo.hd.mortgageInfo = {}
+			}
+		},
 		
 	
 	}
