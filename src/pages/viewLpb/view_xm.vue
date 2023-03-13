@@ -501,7 +501,7 @@ export default {
           this.searchData.grqch = this.grInfo.grqch;
           this.searchData.zjhm = this.grInfo.zjhm;
           this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-        } else if(this.grInfo.dwinfo.dwlb.indexOf('住建') != -1||this.grInfo.dwinfo.dwlb.indexOf('资规') != -1){
+        } else if(this.grInfo.dwinfo.dwlb.indexOf('住建') != -1||this.grInfo.dwinfo.dwlb.indexOf('资规') != -1||this.grInfo.dwinfo.dwlb.indexOf('行政审批') != -1){
 					this.searchData.grqch = '';
 					this.searchData.dwqch ='';
 					this.searchData.zjhm = '';
