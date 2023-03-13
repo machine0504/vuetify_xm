@@ -5454,7 +5454,6 @@ const bitRulesValidateFn= (validateArr)=>{
 //js控制图片自动缩放,实现铺满盒子,不变形,完全局中
 
 const resizeImg = (realWidth,realHeight,w,h)=>{
-	console.log(realWidth,realHeight,w,h)
 	return new Promise((resolve,reject)=>{
 		var re_new_size=function(r){
 			//根据比率重新计算宽度
