@@ -35,8 +35,8 @@
               <span class="bit-hidden">{{ initTabFn(`tab_yd_f_${index}`) }}</span>
             </v-tab>
             <v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
-              <ydF2 v-if="versionType.indexOf('北海')<0||ywdy.hddy.sjywmc!='期房限制备案新建'" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
-              <div v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案新建'">
+              <ydF2 v-if="versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc!='期房限制备案新建')" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+              <div v-else>
                 <v-row
                 class="pa-0 ma-0"
                 v-for="(item, i) in xzhlist"
@@ -856,12 +856,28 @@ export default {
               })
             })
           })
-         
-         
-          
         }
-        
-       
+        //北海期房限制备案注销
+        // if(this.ywdy.hddy.sjywmc=='期房限制备案注销'){
+        //   //循环 限制新建的幢户信息
+        //   this.$api.queryDetailData({ ywbh: this.modulesData.ssywbh }).then(res=>{
+        //     this.xzhlist = res.yd_f.zhlist
+        //     this.xzhlist.forEach(item=>{
+        //       this.modulesData.yd_f.zhlist.forEach(zh=>{
+        //         if(zh.zl == item.zl){
+        //           zh.hlist.forEach(h1=>{
+        //             item.hlist.forEach(h2=>{
+        //               if(h1.fbm==h2.fbm){
+        //                 h2.sfyx = '1'
+        //               }
+        //             })
+        //           })
+        //         }
+        //       })
+        //     })
+        //     console.log(this.xzhlist)
+        //   })
+        // }
         //这里请求一下楼盘表的数据
         //延安存量房数据格式转换
         if (!this.showql) {
@@ -1741,8 +1757,9 @@ export default {
       this.init()
     },
     hinfochange(){
+      //||this.ywdy.hddy.sjywmc=='期房限制备案注销'
       return new Promise((reslove)=>{
-        if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
+        if(this.versionType.indexOf('北海')>=0&&(this.ywdy.hddy.sjywmc=='期房限制备案新建')){
           let index = 0
           this.tabArr.forEach((item,i)=>{
             if(item.indexOf('tab_jd_gr_')>=0){

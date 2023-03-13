@@ -316,10 +316,6 @@ export default {
 						item.js = '受让方'
 					}
 				})
-				data.jd_ql.syq.forEach(item=>{
-					item.djywzmzshm = res.yd_ql.syq[0].djywzmzshm
-				})
-
 				//默认改变业务系类
 				await this.$http.get(`/v2/business/change/ywbh/item?ywbh='${this.$route.query.ywbh}&item=${savedata.hd.ywxlxh}`)
 				this.$loading.show()

@@ -352,9 +352,7 @@ export default {
 						item.js = '受让方'
 					}
 				})
-				data.jd_ql.syq.forEach(item=>{
-					item.djywzmzshm = res.yd_ql.syq[0].djywzmzshm
-				})
+			
                
                 this.$api.saveData(data).then(async res=>{
 					let hunacundata = this.huancun(item)
