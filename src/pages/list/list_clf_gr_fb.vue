@@ -42,7 +42,7 @@
 					<template v-slot:item.btns="{ item }">
 						<!-- 业务办理 房 -->
 						<template>
-							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
+							<v-btn v-if="!showSelect" class="ml-1 l0" color="primary" @click="goApplyFn(item)">
 								申请发布房源
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
@@ -84,6 +84,8 @@
 		
 		<!-- 按钮 -->
 		<btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
+
+		<div class="create-btn-div" v-if="showSelect"><span class="create-btn" title="申请" @click.prevent="goApplyFn1(null)">申请</span></div>
 	</div>
 </template>
 
@@ -391,26 +393,25 @@ export default {
 					
 					indexModulesData.jd_gr =  JSON.parse(JSON.stringify( indexModulesData.yd_gr))
 					indexModulesData.jd_ql =  JSON.parse(JSON.stringify( indexModulesData.yd_ql))
-					indexModulesData.jd_f  = JSON.parse(JSON.stringify( res.yd_f))
-					//获取联系信息
+					indexModulesData.jd_f  = JSON.parse(JSON.stringify( indexModulesData.yd_f))
+					
 					indexModulesData.yd_gr = {}
 					indexModulesData.yd_ql = {}
 					indexModulesData.yd_f = {}
 					indexModulesData.jd_gr.forEach(item=>{
-					if(item.qllb=='所有权'){
+					    if(item.qllb=='所有权'){
 							item.grlb = '受让方'
 							item.js = '受让方'
 						}
 					})
 					console.log('初次保存的数据:', indexModulesData)
-					this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+					this.$api.saveData(indexModulesData).then(async res1 => {
 						let hunacundata = this.huancun(this.selected[0])
 						hunacundata.forEach(data=>{data.ywbh = res})
 						this.$loading.show()
 						await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
 						this.$loading.show()
 						this.$router.push({path:'/fwfb_xq',query:{ywbh:res1,ywxh:this.$route.query.ywxh}})
-						
 					})
 				})
 			} else {
@@ -425,7 +426,7 @@ export default {
     	let postArr = [];
     	validateArr.forEach(h=>{
     		let url = '/businesslpb/getHouseDetail';
-    		let data = {ywxh: this.$route.query.ywxh,...h,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}};
+    		let data = {ywxh:'15991',...h,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}};
     		postArr.push(this.$http.post(url,data,{bitload:false}));	
     	})
     	return postArr;
@@ -565,5 +566,16 @@ export default {
 			text-align: right;
 		}
 	}
+}
+
+.create-btn-div {
+  position: fixed;
+  right: 60px;
+  bottom: 100px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 </style>
