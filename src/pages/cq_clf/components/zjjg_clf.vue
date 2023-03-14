@@ -844,6 +844,12 @@ export default {
 		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.fkfyhkh){
 			this.sfddygh = 1
 		}
+		 //初始化带抵押过户信息
+		 if(this.datainfo.hd.mortgageInfo==null||this.datainfo.hd.mortgageInfo==undefined||this.datainfo.hd.mortgageInfo==''){
+			this.datainfo.hd.mortgageInfo = {
+                extensionInfo:{}
+            }
+		}
 
 		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.fkfyhkh){
 			this.sfddygh = 1

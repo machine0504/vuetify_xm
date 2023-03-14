@@ -210,8 +210,9 @@ export default {
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
+        
         //初始化带抵押过户信息
-        if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined){
+        if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined||this.modulesData.hd.mortgageInfo==''){
 			this.modulesData.hd.mortgageInfo = {
                 extensionInfo:{}
             }
@@ -289,6 +290,7 @@ export default {
         }
     },
     async mounted(){
+        
         if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
             this.needscan =  true
         }
