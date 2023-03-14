@@ -353,57 +353,184 @@
 					</v-card>
 				</div>
 			</template>
-			<v-row v-if="versionType.indexOf('重庆')>=0">
-					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-select
-							:disabled="!canEdit()" 
-							noDefault
-							:required="canEdit()" 
-							auto-grow 
-							label="是否带抵押过户" 
-							v-model="sfddygh" 
-							:items="$selectList.boolean" 
-							itemValue="dicvalue"  
-							itemText="dickey" 
-							:rules="canEdit()?formRules.NOEmpty:[]"
-							@change="changedy"
-						></bit-select>
-					</v-col>
-					<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<!-- <bit-input
-							:disabled="!canEdit()" 
-							auto-grow 
-							:required="(canEdit())"
-							label="原还款银行名称" 
-							:rules="formRules.NOEmpty"
-							maxlength="200"
-							v-model="datainfo.hd.mortgageInfo.grqc"
-						></bit-input> -->
-						<bit-select
-							:disabled="!canEdit()"
-							:required="required"
-							label="原还款银行名称" 
-							v-model="datainfo.hd.mortgageInfo.grqc"
-							:items="jgyhData"
-							itemText="dwqch"
-							itemValue="dwqch"
-							:rules="formRules.NOEmpty"
-							:noDefault='true'
-							@change="changedk"
-						></bit-select>
-					</v-col>
-					<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-input
-							:disabled="!canEdit()" 
-							auto-grow 
-							:required="(canEdit())"
-							label="原贷款合同编号" 
-							:rules="formRules.NOEmpty"
-							maxlength="200"
-							v-model="datainfo.hd.mortgageInfo.ydkhtbh"
-						></bit-input>
-					</v-col>
+			<v-card outlined v-if="versionType.indexOf('重庆')>=0&&datainfo.hd.sjywmc!='存量房资金监管'">
+               <v-card-text>
+				<v-row >
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-select
+								:disabled="!canEdit()" 
+								noDefault
+								:required="canEdit()" 
+								auto-grow 
+								label="是否带抵押过户" 
+								v-model="sfddygh" 
+								:items="$selectList.boolean" 
+								itemValue="dicvalue"  
+								itemText="dickey" 
+								:rules="canEdit()?formRules.NOEmpty:[]"
+								@change="changedy"
+							></bit-select>
+						</v-col>
+						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<!-- <bit-input
+								:disabled="!canEdit()" 
+								auto-grow 
+								:required="(canEdit())"
+								label="原还款银行名称" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="datainfo.hd.mortgageInfo.grqc"
+							></bit-input> -->
+							<bit-select
+								:disabled="!canEdit()"
+								:required="required"
+								label="原还款银行名称" 
+								v-model="datainfo.hd.mortgageInfo.grqc"
+								:items="jgyhData"
+								itemText="dwqch"
+								itemValue="dwqch"
+								:rules="formRules.NOEmpty"
+								:noDefault='true'
+								@change="changedk"
+							></bit-select>
+						</v-col>
+						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input
+								:disabled="!canEdit()" 
+								auto-grow 
+								:required="(canEdit())"
+								label="原贷款合同编号" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="datainfo.hd.mortgageInfo.ydkhtbh"
+							></bit-input>
+						</v-col>
+
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input
+								:disabled="!canEdit()" 
+								auto-grow 
+								:required="(canEdit())"
+								label="原贷款合同总金额" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="datainfo.hd.mortgageInfo.lzhye"
+							></bit-input>
+						</v-col>
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input
+								:disabled="!canEdit()" 
+								auto-grow 
+								:required="(canEdit())"
+								label="贷款起始日期" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="datainfo.hd.mortgageInfo.extensionInfo.qssj"
+							></bit-input>
+						</v-col>
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input
+								:disabled="!canEdit()" 
+								auto-grow 
+								:required="(canEdit())"
+								label="贷款结束日期" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="datainfo.hd.mortgageInfo.extensionInfo.zzsj"
+							></bit-input>
+						</v-col>
 				</v-row>
+			    </v-card-text>
+		    </v-card>
+			<v-card outlined v-if="versionType.indexOf('重庆')>=0&&datainfo.hd.sjywmc=='存量房资金监管'">
+				<v-card-text>
+				<v-row>
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-select
+								:disabled="!canEdit()" 
+								noDefault
+								:required="canEdit()" 
+								auto-grow 
+								label="是否带抵押过户" 
+								v-model="sfddygh" 
+								:items="$selectList.boolean" 
+								itemValue="dicvalue"  
+								itemText="dickey" 
+								:rules="canEdit()?formRules.NOEmpty:[]"
+								@change="changedy"
+							></bit-select>
+						</v-col>
+						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<!-- <bit-input
+								:disabled="!canEdit()" 
+								auto-grow 
+								:required="(canEdit())"
+								label="原还款银行名称" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="datainfo.hd.mortgageInfo.grqc"
+							></bit-input> -->
+							<bit-select
+								:disabled="!canEdit()"
+								:required="required"
+								label="原还款银行名称" 
+								v-model="maimaidata.hd.mortgageInfo.grqc"
+								:items="jgyhData"
+								itemText="dwqch"
+								itemValue="dwqch"
+								:rules="formRules.NOEmpty"
+								:noDefault='true'
+								@change="changedk"
+							></bit-select>
+						</v-col>
+						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input
+								:disabled="!canEdit()" 
+								auto-grow 
+								:required="(canEdit())"
+								label="原贷款合同编号" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="maimaidata.hd.mortgageInfo.ydkhtbh"
+							></bit-input>
+						</v-col>
+
+						<v-col v-if="sfddygh==1&&maimaidata.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input
+								disabled
+								auto-grow 
+								:required="(canEdit())"
+								label="原贷款合同总金额" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="maimaidata.hd.mortgageInfo.lzhye"
+							></bit-input>
+						</v-col>
+						<v-col v-if="sfddygh==1&&maimaidata.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input
+								disabled
+								auto-grow 
+								:required="(canEdit())"
+								label="贷款起始日期" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="maimaidata.hd.mortgageInfo.extensionInfo.qssj"
+							></bit-input>
+						</v-col>
+						<v-col v-if="sfddygh==1&&maimaidata.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-input
+								disabled 
+								auto-grow 
+								:required="(canEdit())"
+								label="贷款结束日期" 
+								:rules="formRules.NOEmpty"
+								maxlength="200"
+								v-model="maimaidata.hd.mortgageInfo.extensionInfo.zzsj"
+							></bit-input>
+						</v-col>
+				</v-row>
+			    </v-card-text>
+			</v-card>
 			<template v-if="!zjjgxz && (versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1 )">
 				<div class="modules-content">
 					<template v-if="htlj.indexOf('editContractCol') != -1">
@@ -715,6 +842,10 @@ export default {
 		}
        
 		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.fkfyhkh){
+			this.sfddygh = 1
+		}
+
+		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.fkfyhkh){
 			this.sfddygh = 1
 		}
 		

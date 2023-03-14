@@ -730,9 +730,12 @@ export default {
                                            this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                            return false
                                     }
-                                    if(this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.ydkhtbh){
+                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.ydkhtbh){
                                         await this.changeYd_gr()
                                     }
+                                    // if( this.status==3&&this.modulesData.hd.mortgageInfo&&!this.modulesData.hd.mortgageInfo.ydkhtbh){
+                                    //     await this.changeYd_gr_dy()
+                                    // }
                                     if(this.fkhzfs=='存量房交易资金监管账户划转'&&this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
                                         this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                         return false
@@ -1998,6 +2001,31 @@ export default {
                     ressolve()
                 })
             })
+        },
+        changeYd_gr_dy(){
+            let syq = []
+            this.modulesData.yd_gr.forEach(item=>{
+                if(item.qllb=='所有权'){
+                    syq.push(item)
+                }
+            })
+            this.modulesData.yd_gr = this.modulesData.yd_gr.filter(item=>{
+                return item.qllb !='抵押权'
+            })
+            this.modulesData.yd_ql.dyq = []
+            syq.forEach(item=>{
+                let dyq = {
+                    grqch : item.grqch,
+                    zjhm : item.zjhm,
+                    qllb : "抵押权",
+                    js : "抵押人",
+                    grlb : "抵押人",
+                    zjlb : item.zjlb,
+                }
+                this.modulesData.yd_gr.push(dyq)
+            })
+           
+          
         },
     }
 }
