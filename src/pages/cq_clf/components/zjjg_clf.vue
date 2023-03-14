@@ -399,10 +399,10 @@
 								:disabled="!canEdit()" 
 								auto-grow 
 								:required="(canEdit())"
-								label="原贷款合同编号" 
+								label="原贷款合同号" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="datainfo.hd.mortgageInfo.ydkhtbh"
+								v-model="datainfo.hd.mortgageInfo.lzh"
 							></bit-input>
 						</v-col>
 
@@ -488,10 +488,10 @@
 								:disabled="!canEdit()" 
 								auto-grow 
 								:required="(canEdit())"
-								label="原贷款合同编号" 
+								label="原贷款合同号" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="maimaidata.hd.mortgageInfo.ydkhtbh"
+								v-model="maimaidata.hd.mortgageInfo.lzh"
 							></bit-input>
 						</v-col>
 
@@ -1450,8 +1450,9 @@ export default {
 			if(e){
 				this.jgyhData.forEach(val=>{
 					if(val.dwqch==e){
-						this.datainfo.hd.mortgageInfo.zjhm=val.zjhm;
-						this.datainfo.hd.mortgageInfo.zjlb=val.zjlb;
+						console.log(val)
+						this.datainfo.hd.mortgageInfo.grzjhm=val.zjhm;
+						this.datainfo.hd.mortgageInfo.extensionInfo.zjlb=val.zjlb;
 					}
 				})
 			}else{
@@ -1467,7 +1468,9 @@ export default {
 				
 			}
 			if(e==0){
-				this.datainfo.hd.mortgageInfo = {}
+				this.datainfo.hd.mortgageInfo = {
+					extensionInfo:{}
+				}
 			}
 		},
 		
