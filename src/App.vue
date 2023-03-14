@@ -658,14 +658,16 @@ export default {
               }
             })
             this.cityOpts.push(configObj);
+          }
+        })
+        if(this.cityOpts.length>0){
             let testdata=this.cityOpts
             testdata.forEach((v,m)=>{
               this.cityOpts[m].szm=ChineseHelper.ConvertPinyin(v.versionType).substring(0,1)
             })
             this.cityOpts=this.cityOpts.sort((a,b)=>a.szm.localeCompare(b.szm))
             this.cityOpts=this.formatList(this.cityOpts,'szm')
-          }
-        })
+        }
 
         // if(this.cityOpts.length>0){
         //     this.changeBaseUrl(null,lastCity)
