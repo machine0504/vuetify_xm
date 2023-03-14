@@ -157,6 +157,7 @@ export default {
           "zzzjqc": this.currentItem.zzzjqc,
           "khyh": this.currentItem.khyh,
           "yhzh": this.currentItem.yhzh,
+          "sm":{}
         } : {
             "dwqch": this.currentItem.dwqch,
             "zjhm": this.currentItem.zjhm,
@@ -165,6 +166,7 @@ export default {
             "yhzh": this.currentItem.yhzh,
             "ywbh": this.currentItem.ywbh,
             "dwxh": this.currentItem.dwxh,
+            "sm":{}
           }
         this.$http.post(url, postData).then(async res => {
           this.$message.success(`保存成功`);

@@ -295,7 +295,7 @@ export default {
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
       if (this.versionType.indexOf('北海') != -1) {
-				this.fkfsData.push({ dickey: '按揭贷款' });
+        this.fkfsData.push({ dickey: '按揭贷款' });
         this.data.yd_ql.syq[0].fkfs = '按揭贷款';
       }
     }
@@ -326,8 +326,10 @@ export default {
         return false
       }
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+        alert(111)
         return false;
       } else if (this.forceNoChange) {
+        alert(222)
         //这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
         return false
       } else if (this.data.hd.type == 'revoke') {
@@ -348,6 +350,8 @@ export default {
         }
       } else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1 && this.data.hd.jfjfz && this.data.hd.jfjfz == '是') {
         if (this.versionType.indexOf('延安') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && zd == 'cjjg') {
+          return true;
+        }else  if (this.versionType.indexOf('宝鸡') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && zd == 'cjjg') {
           return true;
         } else if (this.confirm.dlr == '是') {
           return false;
