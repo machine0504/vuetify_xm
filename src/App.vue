@@ -845,6 +845,9 @@ export default {
       this.cityOpts.forEach(v=>{
         v.List.forEach(m=>{
           if(cityname.indexOf(m.versionType)!=-1){
+            this.searchCityText = '',
+            this.searchCiytList = [],
+            cityIsExist = true
             window.baseConfig = {...window.baseConfig,...m};
             this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
             this.dqCity = window.baseConfig.versionType;
