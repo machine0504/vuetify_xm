@@ -1070,7 +1070,9 @@ export default {
           return false;
         }
       } else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1 && this.data.hd.jfjfz && this.data.hd.jfjfz == '是') {
-        if (this.confirm.dlr == '是' && this.data.hd.hdwzh == '首活动' && this.ywdy.hddy.hdczqllb == '所有权') {
+        if (this.versionType.indexOf('宝鸡') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+          return true;
+        } else if (this.confirm.dlr == '是' && this.data.hd.hdwzh == '首活动' && this.ywdy.hddy.hdczqllb == '所有权') {
           if (this.grInfo.dwinfo.dwlb === '经纪企业') {
             return false;
           } else {
