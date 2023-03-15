@@ -7,58 +7,58 @@
                 </div>
                 <v-form ref="submitform" lazy-validation>
                 <v-card outlined >
-                    <v-card-text class="pa-1 pb-3 pt-1"  >
-                        <v-row class="pa-0 ma-0"  >
+                    <v-card-text v-for="zh in saveObj.jd_f.zhlist" :key="zh.zxh" class="pa-1 pb-3 pt-1"  >
+                        <v-row v-for="(h,index) in zh.hlist" :key="h.fbm"  class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-if='!changeMoney' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
-                                <bit-input v-else required :rules="formRules.NOEmpty" :disabled='!canEdit' auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[0].cjjg'></bit-input>
+                                <bit-input v-if='!changeMoney' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[index].cjjg'></bit-input>
+                                <bit-input v-else required :rules="formRules.NOEmpty" :disabled='!canEdit' auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[index].cjjg'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select auto-grow :noDefault='true' required label="房屋朝向" v-model="saveObj.jd_f.zhlist[0].hlist[0].chx" :disabled='!canEdit' :items="$selectList.fwcx" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
+                                <bit-select auto-grow :noDefault='true' required label="房屋朝向" v-model="h.chx" :disabled='!canEdit' :items="$selectList.fwcx" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select auto-grow :noDefault='true' required label="装修情况" v-model="saveObj.jd_f.zhlist[0].hlist[0].zxsp" :disabled='!canEdit' :items="$selectList.zxqk" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
+                                <bit-select auto-grow :noDefault='true' required label="装修情况" v-model="h.zxsp" :disabled='!canEdit' :items="$selectList.zxqk" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select auto-grow :noDefault='true' required label="房屋状态" v-model="saveObj.jd_f.zhlist[0].hlist[0].bkslb" :disabled='!canEdit' :items="$selectList.fwzt" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
+                                <bit-select auto-grow :noDefault='true' required label="房屋状态" v-model="h.bkslb" :disabled='!canEdit' :items="$selectList.fwzt" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if="index==0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select auto-grow :noDefault='true' required label="梯户比例" v-model="ycDataInfo.fb_thbi" :disabled='!canEdit' :items="$selectList.thbl" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                              <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input auto-grow :noDefault='true' required label="房屋居住状态" v-model="ycDataInfo.fb_fwjzzt" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
                             </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow :noDefault='true' required label="总层数" v-model="saveObj.jd_f.zhlist[0].zcs" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                                <bit-input auto-grow :noDefault='true' required label="总层数" v-model="zh.zcs" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow :noDefault='true' required label="所在楼层 " v-model="saveObj.jd_f.zhlist[0].hlist[0].qsc" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                                <bit-input auto-grow :noDefault='true' required label="所在楼层 " v-model="h.qsc" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow :noDefault='true' required label="户型结构 " v-model="saveObj.jd_f.zhlist[0].hlist[0].hxjg" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                                <bit-input auto-grow :noDefault='true' required label="户型结构 " v-model="h.hxjg" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select auto-grow :noDefault='true' required label="是否配备电梯" v-model="saveObj.jd_f.zhlist[0].sfydt" :disabled='!canEdit' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
+                                <bit-select auto-grow :noDefault='true' required label="是否配备电梯" v-model="zh.sfydt" :disabled='!canEdit' :items="$selectList.boolean" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input auto-grow   label="小区名称" required v-model="saveObj.jd_f.zhlist[0].xmmc"  :disabled='!canEdit' :rules="formRules.NOEmpty"  ></bit-input>
+                                <bit-input auto-grow   label="小区名称" required v-model="zh.xmmc"  :disabled='!canEdit' :rules="formRules.NOEmpty"  ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="坐落" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
+                                <bit-input disabled auto-grow label="坐落" v-model='h.zl'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="建筑面积" v-model='saveObj.jd_f.zhlist[0].hlist[0].jzmj'></bit-input>
+                                <bit-input disabled auto-grow label="建筑面积" v-model='h.jzmj'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="规划用途" v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt'></bit-input>
+                                <bit-input disabled auto-grow label="规划用途" v-model='h.ghyt'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input disabled auto-grow label="户型" v-model='saveObj.jd_f.zhlist[0].hlist[0].hx'></bit-input>
+                                <bit-input disabled auto-grow label="户型" v-model='h.hx'></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if="versionType.indexOf('邢台')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="有无查封" v-model='ycDataInfo.fb_ywcf'></bit-input>
                             </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <v-col v-if="versionType.indexOf('邢台')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="有无抵押" v-model='ycDataInfo.fb_ywdy'></bit-input>
                             </v-col>
                         </v-row>

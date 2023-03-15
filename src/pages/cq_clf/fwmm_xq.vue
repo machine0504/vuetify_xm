@@ -210,6 +210,13 @@ export default {
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
+        
+        //初始化带抵押过户信息
+        if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined||this.modulesData.hd.mortgageInfo==''){
+			this.modulesData.hd.mortgageInfo = {
+                extensionInfo:{}
+            }
+		}
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
         if(!(this.statusObj&&this.statusObj.yjnr)){
@@ -224,6 +231,7 @@ export default {
         if(this.versionType.indexOf('延安')>=0){
             this.stepCount = 4
         }
+
         if(this.versionType.indexOf('重庆')>=0){
             this.titleStr = `录入买方信息(当前步骤:1/总步骤:${this.stepCount}) ${this.ywbh}`
 		}else{
@@ -282,6 +290,7 @@ export default {
         }
     },
     async mounted(){
+        
         if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
             this.needscan =  true
         }
@@ -727,8 +736,11 @@ export default {
                                            this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                            return false
                                     }
-                                    if(this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.fkfyhkh){
+                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.lzh){
                                         await this.changeYd_gr()
+                                    }
+                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&!this.modulesData.hd.mortgageInfo.lzh){
+                                        await this.changeYd_gr_dy()
                                     }
                                     if(this.fkhzfs=='存量房交易资金监管账户划转'&&this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
                                         this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
@@ -1951,10 +1963,10 @@ export default {
         },
         changeYd_gr(){
             let obj = {
-                YDYYHDKZH:this.modulesData.hd.mortgageInfo.fkfyhkh,
-                yhmc:this.modulesData.hd.mortgageInfo.grqc,
+                YDKHTBH:this.modulesData.hd.mortgageInfo.lzh,
                 DYRXM:this.modulesData.jd_gr[0].grqch,
-                DYRZJHM:this.modulesData.jd_gr[0].zjhm
+                DYRZJHM:this.modulesData.jd_gr[0].zjhm,
+                YDYQRMC:this.modulesData.hd.mortgageInfo.grqc
             }
             
             return new Promise(ressolve=>{
@@ -1962,21 +1974,21 @@ export default {
                     this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH
                     this.modulesData.hd.mortgageInfo.lzhye = res.JKBJ
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
-                    this.modulesData.hd.mortgageInfo.extensionInfo = {
-                        dyzmbh:res.DYZMBH,
-                        qssj:res.QSSJ,
-                        zzsj:res.ZZSJ
-                    }
+                    this.modulesData.hd.mortgageInfo.fkfyhkh = res.YDYYHDKZH
+
+                    this.modulesData.hd.mortgageInfo.extensionInfo.dyzmbh = res.DYZMBH
+                    this.modulesData.hd.mortgageInfo.extensionInfo.qssj = res.QSSJ
+                    this.modulesData.hd.mortgageInfo.extensionInfo.zzsj = res.ZZSJ
                     //抵押权修改
                     for(let i=0;i<this.modulesData.yd_gr.length;i++){
                         if(this.modulesData.yd_gr[i].qllb=='抵押权'){
                             let dyq = {}
                             dyq.grqch = this.modulesData.hd.mortgageInfo.grqc
-                            dyq.zjhm = this.modulesData.hd.mortgageInfo.zjhm
+                            dyq.zjhm = this.modulesData.hd.mortgageInfo.grzjhm
                             dyq.qllb = "抵押权"
                             dyq.js = "抵押人"
                             dyq.grlb = "抵押人"
-                            dyq.zjlb = this.modulesData.hd.mortgageInfo.zjlb
+                            dyq.zjlb = this.modulesData.hd.mortgageInfo.extensionInfo.zjlb
                             this.modulesData.yd_gr[i] = dyq
                         }
                     }
@@ -1984,16 +1996,47 @@ export default {
                     for(let i=0;i< this.modulesData.yd_ql.dyq.length;i++){
                         let item = {}
                         item.grqch =  this.modulesData.hd.mortgageInfo.grqc
-                        item.zjhm =  this.modulesData.hd.mortgageInfo.zjhm
+                        item.zjhm =  this.modulesData.hd.mortgageInfo.grzjhm
                         item.cjjg =  res.JKBJ
                         item.qlqsrq =  res.QSSJ
                         item.qljsrq =  res.ZZSJ
-                        item.zjlb =  this.modulesData.hd.mortgageInfo.zjlb
+                        item.zjlb =  this.modulesData.hd.mortgageInfo.extensionInfo.zjlb
                         this.modulesData.yd_ql.dyq[i] = item
                     }
                     ressolve()
                 })
             })
+        },
+        changeYd_gr_dy(){
+            let syq = []
+            this.modulesData.yd_gr.forEach(item=>{
+                if(item.qllb=='所有权'){
+                    syq.push(item)
+                }
+            })
+            this.modulesData.yd_gr = this.modulesData.yd_gr.filter(item=>{
+                return item.qllb !='抵押权'
+            })
+            this.modulesData.yd_ql.dyq = []
+            syq.forEach(item=>{
+                let dyqr = {
+                    grqch : item.grqch,
+                    zjhm : item.zjhm,
+                    qllb : "抵押权",
+                    js : "抵押人",
+                    grlb : "抵押人",
+                    zjlb : item.zjlb,
+                }
+                this.modulesData.yd_gr.push(dyqr)
+                let dyq = {
+                    grqch : item.grqch,
+                    zjhm : item.zjhm,
+                    zjlb : item.zjlb,
+                }
+                this.modulesData.yd_ql.dyq.push(dyq)
+            })
+           
+          
         },
     }
 }

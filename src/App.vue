@@ -190,37 +190,72 @@
       </template>
       <!-- 环境选择 .filter(item=>{if(item.name!='aws'){return item}})-->
       <template v-if="cityOpts.length>0">
-        <v-dialog class='city-box-form' v-model="overlay_city" width="280">
-          <div>
-            <v-card light class="mx-auto pa-4 py-2" width="280">
-              <div class='city-search-box'>
-                <v-icon>mdi-magnify</v-icon>
-                <input v-model="searchCityText" placeholder='输入城市名查询' class='city-search' type="text" />
-              </div>
+        <v-dialog class='city-box-form' v-model="overlay_city" fullscreen hide-overlay transition="dialog-bottom-transition">
+          <v-card light class="mx-auto pa-4 py-2">
+            <v-toolbar dark color="#3B94FF">
+                <v-btn icon dark @click="overlay_city = false">
+                  <v-icon style="color: #fff;">mdi-close</v-icon>
+                </v-btn>
+            </v-toolbar>
+            <div class='city-search-box city-search-box-im'>
+              <v-text-field
+                  v-model="searchCityText"
+                  placeholder="请输入城市名查询"
+                  prepend-inner-icon="mdi-magnify"
+                  filled
+                  rounded
+                  dense
+                  color="#3B94FF"
+                  background-color="#F6F7F9"
+              ></v-text-field>
+                <!-- <v-icon>mdi-magnify</v-icon>
+                <input v-model="searchCityText" placeholder='输入城市名查询' class='city-search city-search-im' type="text" /> -->
+            </div>
               <div>
                 <div class='dqcity-box'>当前城市:<span>{{dqCity}}</span> </div>
                 <div class='search-list' v-if='searchCiytList.length>0'>
                   <div class='search-list-title'>搜索列表：</div>
                   <div class='search-list-info'>
-                    <div class='search-list-info-item' @click="changeBaseUrl($event,city.dickey,city)" v-for="city in searchCiytList" :key='city.dicvalue'>
+                    <div class='search-list-info-item' @click="changeBaseUrlByList(city.dickey)" v-for="city in searchCiytList" :key='city.dicvalue'>
                       {{city.dickey}}
                     </div>
                   </div>
                 </div>
-                <div class='dqcity-box-two' v-if='searchCiytList.length==0'>热门城市:</div>
-                <div class='search-list-info' v-if='searchCiytList.length==0'>
+                <div class='dqcity-box-two' v-if='searchCiytList.length==0'>城市选择:</div>
+                <div v-if='searchCiytList.length==0'>
+                  <div v-for="group in cityOpts" :key="group.Title" :id="group.Title">
+                    <div class="t-index-address__anchor">
+                      <span>{{group.Title}}</span>
+                    </div>
+                    <div class="t-index-address__list">
+                      <div v-for="(city,index) in group.List" :key="index" class="t-index-address__cell" @click="changeBaseUrlByTxl(city.versionType)">
+                        <span>{{city.versionType}}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="t-index-address__sidebar">
+                    <div class="t-index-address__index" v-for="group in cityOpts" :key="group.Title"
+                    @touchstart.prevent="onTouchMove(group.Title)" @touchend.prevent="onTouchStop"
+                    @touchcancel.prevent="onTouchStop">
+                      <span>{{group.Title}}</span>
+                    </div>
+                  </div>
+                  <div class="t-index-address__alert" v-if="touchmove">
+                      <span>{{ activeIndex }}</span>
+                  </div>
+                </div>
+                <!-- <div class='search-list-info' v-if='searchCiytList.length==0'>
                   <button @click="changeBaseUrl($event,city.versionType)" v-for="(city,index) in cityOpts" :key="index">
                     {{city.versionType}}
                   </button>
-                </div>
-                <v-radio-group v-if='false' v-model="dqCity">
+                </div> -->
+                <!-- <v-radio-group v-if='false' v-model="dqCity">
                   <span class="my-1" v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
                     <v-radio :label="city.versionType" :value="city.versionType"></v-radio>
                   </span>
-                </v-radio-group>
+                </v-radio-group> -->
               </div>
             </v-card>
-          </div>
         </v-dialog>
       </template>
     </v-app>
@@ -313,6 +348,7 @@ import externalDevices from '@/components/externalDevices/externalDevices.vue';
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
 import leftlist from '@/components/left_list/left_list.vue';
 import hzheader from '@/components/hanzhong/hzheader.vue';
+import ChineseHelper from '@/common/ChineseHelper.js'
 export default {
   name: 'App',
   components: {
@@ -379,7 +415,10 @@ export default {
         // {dickey:'延安',dicvalue:'610600'},
       ],
       allCityList: [],
-      hzdrawer:true
+      hzdrawer:true,
+      //				
+      activeIndex: "A",
+			touchmove: false,
     };
   },
   provide() {
@@ -456,12 +495,23 @@ export default {
       if (this.searchCityText == '' || this.searchCityText == undefined) {
         this.searchCiytList = []
       } else {
+        //console.log(this.allCityList)
         this.searchCiytList = this.allCityList.filter(city => {
           return city.dickey.indexOf(this.searchCityText) >= 0
+        })
+        this.searchCiytList=this.searchCiytList.filter(dq=>{
+          return dq.dickey.indexOf('省') ==-1
+        })
+        //对象数组去重
+        this.searchCiytList=this.searchCiytList.filter((item,index,self)=>{
+          return self.findIndex(el=>el.dickey==item.dickey)===index
         })
       }
 
     },
+    activeIndex(value) {
+			document.getElementById(value) .scrollIntoView({ behavior: 'smooth' })
+		},
 
   },
   async mounted() {
@@ -610,6 +660,21 @@ export default {
             this.cityOpts.push(configObj);
           }
         })
+        if(this.cityOpts.length>0){
+            let testdata=this.cityOpts
+            testdata.forEach((v,m)=>{
+              this.cityOpts[m].szm=ChineseHelper.ConvertPinyin(v.versionType).substring(0,1)
+            })
+            this.cityOpts=this.cityOpts.sort((a,b)=>a.szm.localeCompare(b.szm))
+            this.cityOpts=this.formatList(this.cityOpts,'szm')
+            //删除szm属性值
+            this.cityOpts.forEach(v=>{
+              v.List.forEach(m=>{
+                delete m.szm
+              })
+            })
+        }
+
         // if(this.cityOpts.length>0){
         //     this.changeBaseUrl(null,lastCity)
         // }
@@ -619,6 +684,41 @@ export default {
         await this.$loading.hide();
         if (callback) { callback() }
       })
+    },
+    onTouchMove(index) {
+				this.activeIndex = index;
+				this.touchmove = true;
+			},
+		onTouchStop() {
+				this.touchmove = false;
+			},
+    //数组按首字母排序
+    formatList(arr,keyword) {
+      let newArr1 = [];
+      let tempArr = [];
+      let reg = /\b(\w)|\s(\w)/g;
+      let k = 0;
+      let firstWord = arr[0][keyword].charAt(0).toUpperCase();//获取第一个分类字母
+      arr.map((v) => {
+        v[keyword] = v[keyword].replace(reg,m=>m.toUpperCase());//首字母大写
+        if(firstWord == v[keyword].charAt(0)){
+          tempArr.push(v);
+          newArr1[k] = {
+            Title:firstWord,
+            List:tempArr
+          }
+        }else{
+          //这里循环到这表示已经第二个字母了
+          firstWord = v[keyword].charAt(0);//设置第二字母
+          tempArr = [];//把之前的清除掉
+          tempArr.push(v);//添加第一个
+          newArr1[++k] = {//自增
+            Title: firstWord,
+            List : tempArr
+          }
+        }
+      });
+      return newArr1;
     },
     //获取定位
     async geolocationFn() {
@@ -705,6 +805,108 @@ export default {
         }
         this.$loading.hide();
         if (callback) { callback() }
+      }
+    },
+    //APP环境切换-通讯录版
+    async changeBaseUrlByTxl(cityname){
+      this.cityOpts.forEach(v=>{
+        v.List.forEach(m=>{
+          if(m.versionType==cityname){
+            window.baseConfig = {...window.baseConfig,...m};
+            this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
+            this.dqCity = window.baseConfig.versionType;
+            this.overlay_city = false;
+            this.routerShow = false;
+            this.$message.success(`切换到${this.dqCity}成功`);
+            this.isYancheng = window.baseConfig.versionType.indexOf('盐城') != -1;
+            this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡') != -1;
+            this.$bit.pluginsInit();
+            let timer = setTimeout(() => {
+              clearTimeout(timer);
+              this.routerShow = true;
+              if (this.changeCityToPath) {
+                let changeCityToPath = this.changeCityToPath;
+                this.changeCityToPath = null;
+                this.$bit.router.push(changeCityToPath)
+              } else {
+                this.$bit.storage.clear();
+                this.$bit.session.clear();
+                this.$router.push('/login');
+              }
+            }, 0);
+            return false;
+          }
+        })
+      })
+    },
+    //APP环境切换-搜索列表版
+    async changeBaseUrlByList(cityname){
+      let cityIsExist = false
+      this.cityOpts.forEach(v=>{
+        v.List.forEach(m=>{
+          if(cityname.indexOf(m.versionType)!=-1){
+            this.searchCityText = '',
+            this.searchCiytList = [],
+            cityIsExist = true
+            window.baseConfig = {...window.baseConfig,...m};
+            this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
+            this.dqCity = window.baseConfig.versionType;
+            this.overlay_city = false;
+            this.routerShow = false;
+            this.$message.success(`切换到${this.dqCity}成功`);
+            this.isYancheng = window.baseConfig.versionType.indexOf('盐城') != -1;
+            this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡') != -1;
+            this.$bit.pluginsInit();
+            let timer = setTimeout(() => {
+              clearTimeout(timer);
+              this.routerShow = true;
+              if (this.changeCityToPath) {
+                let changeCityToPath = this.changeCityToPath;
+                this.changeCityToPath = null;
+                this.$bit.router.push(changeCityToPath)
+              } else {
+                this.$bit.storage.clear();
+                this.$bit.session.clear();
+                this.$router.push('/login');
+              }
+            }, 0);
+            return false;
+          }
+        })
+      })
+      //搜索环境不存在 切换到体验区
+      if(!cityIsExist){
+        this.cityOpts.forEach(v=>{
+          v.List.forEach(m=>{
+            if(m.versionType.indexOf('体验')!=-1){
+              this.searchCityText = '',
+              this.searchCiytList = [],
+              window.baseConfig = {...window.baseConfig,...m};
+              this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
+              this.dqCity = window.baseConfig.versionType;
+              this.overlay_city = false;
+              this.routerShow = false;
+              this.$message.success(`切换到${this.dqCity}成功`);
+              this.isYancheng = window.baseConfig.versionType.indexOf('盐城') != -1;
+              this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡') != -1;
+              this.$bit.pluginsInit();
+              let timer = setTimeout(() => {
+                clearTimeout(timer);
+                this.routerShow = true;
+                if (this.changeCityToPath) {
+                  let changeCityToPath = this.changeCityToPath;
+                  this.changeCityToPath = null;
+                  this.$bit.router.push(changeCityToPath)
+                } else {
+                  this.$bit.storage.clear();
+                  this.$bit.session.clear();
+                  this.$router.push('/login');
+                }
+              }, 0);
+              return false;
+            }
+          })
+        })
       }
     },
     //APP环境切换
@@ -1408,7 +1610,7 @@ export default {
   }
 }
 .search-list-info {
-  max-height: 300px;
+  // max-height: 300px;
   width: 100%;
   overflow-y: scroll;
   transition: height 0.5s;
@@ -1517,5 +1719,59 @@ export default {
     background: #F0F0F0 ;
     border-radius: 10px 10px 0 0;
     box-sizing: border-box;
+}
+//城市列表通讯录
+.city-search-box-im{
+  .v-text-field--rounded > .v-input__control > .v-input__slot{
+    padding-left: 16px !important;
+  }
+}
+.t-index-address__anchor{
+  		padding: 8px 15px;
+			width: 100%;
+			font-size: 14px;
+			font-weight: 500;
+			color: #606266;
+			background-color: rgb(245, 245, 245);
+}
+.t-index-address__list{
+  padding: 0 35px 0 15px;
+}
+.t-index-address__cell{
+  		height: 50px;
+			line-height: 50px;
+			border-bottom: 1px solid #f2f2f2;
+}
+.t-index-address__cell:last-child{
+  border: none;
+}
+.t-index-address__sidebar{
+    position: fixed;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    z-index: 99;
+    .t-index-address__index{
+      padding: 5px 10px;
+			font-size: 14px;
+			font-weight: 500;
+			line-height: 1;
+    }
+}
+.t-index-address__alert{
+    position: fixed;
+    top: 50%;
+    right: 45px;
+    z-index: 99;
+    margin-top: -30px;
+    width: 60px;
+    height: 60px;
+    font-size: 25px;
+    color: #fff;
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 </style>
