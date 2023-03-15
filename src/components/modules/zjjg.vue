@@ -1011,6 +1011,7 @@ export default {
                     this.yd_gr_data.push(item)
 				}
 			})
+			console.log( this.yd_gr_data)
 		},
 		async jdDataFn(){
 			this.jd_gr_data = []

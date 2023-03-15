@@ -445,7 +445,7 @@
 			<v-card outlined v-if="versionType.indexOf('重庆')>=0&&datainfo.hd.sjywmc=='存量房资金监管'">
 				<v-card-text>
 				<v-row>
-						<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<bit-select
 								:disabled="!canEdit()" 
 								noDefault
@@ -459,7 +459,7 @@
 								:rules="canEdit()?formRules.NOEmpty:[]"
 								@change="changedy"
 							></bit-select>
-						</v-col> -->
+						</v-col>
 						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<!-- <bit-input
 								:disabled="!canEdit()" 
@@ -1289,6 +1289,14 @@ export default {
 					}
 				})
 			}
+			try{
+				this.datainfo.zjr.forEach(item=>{
+				if(item.grlb=='出让方法定代理'){
+                    this.yd_gr_data.push(item)
+				}
+			})
+			}catch(e){}
+			
 			
 		},
 		async jdDataFn(){
@@ -1318,6 +1326,14 @@ export default {
 					}
 				})
 			}
+            try{
+				this.datainfo.zjr.forEach(item=>{
+					if(item.grlb=='受让方法定代理'){
+						this.yd_gr_data.push(item)
+					}
+				})
+			}catch(e){}
+		
 			
 			
 			console.log('jd_gr_data=========',this.jd_gr_data)

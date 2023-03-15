@@ -662,6 +662,7 @@
                         return false
                     }
                 }
+                this.$loading.show()
                 //校验是否完成过户
                 http_no_response.get(`/validate/${this.jiaoyaoywbh.ywbh}/${this.qzh}`).then(res=>{
                     if(res.data.data){
