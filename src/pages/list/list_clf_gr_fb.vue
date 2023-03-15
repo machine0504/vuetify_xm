@@ -302,8 +302,9 @@ export default {
 			this.$loading.show()
 			//调用张凯的接口    但是不支持房源发布业务
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
+			let jiaoyan = [{bdcqzh:item.bdcqzh,bdcdyh:item.bdcdyh,fbm:item.fbm}]
 			//发起之前先校验是否存在房源发布业务
-			let fwxx = await this.$http.get(`/validate/validate/publish/is/only?bdcqzh=${item.bdcqzh}&bdcdyh=${item.bdcdyh}&fbm=${item.fbm}`)
+			let fwxx = await this.$http.post(`/validate/validate/publish/is/only`,jiaoyan)
 			if(!fwxx.isPass){
 				this.$loading.hide()
 				this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
@@ -374,7 +375,16 @@ export default {
 		 //申请多套
 		 async goApplyFn1() {
 			if (this.selected.length > 0) {
-			let fwxx = await this.$http.get(`/validate/validate/publish/is/only?bdcqzh=${ this.selected[0].bdcqzh}&bdcdyh=${ this.selected[0].bdcdyh}&fbm=${ this.selected[0].fbm}`)
+				let jiaoyan = []
+				this.selected.forEach(h=>{
+					let obj = {
+						bdcqzh:h.bdcqzh,
+						bdcdyh:h.bdcdyh,
+						fbm:h.fbm
+					}
+					jiaoyan.push(obj)
+				})
+			let fwxx = await this.$http.get(`/validate/validate/publish/is/only`,jiaoyan)
 			if(!fwxx.isPass){
 				this.$loading.hide()
 				this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
