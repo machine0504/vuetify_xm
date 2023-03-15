@@ -166,6 +166,7 @@ export default {
       ywbh: '',
       hdxh: '',
       disabled: false,
+	  isappear:false,
       canShenhe: false,
       versionType: window.baseConfig.versionType,
       isShow: false,
@@ -229,6 +230,9 @@ export default {
             this.disabled = true
           } else if (res.hd.hdmc == '办结') {
             this.disabled = true
+			if(res.hd.zt == 1){
+				this.isappear = true
+			}
           }
           res.jd_gr.forEach(item => {
             this.jd_gr.push({
@@ -338,7 +342,7 @@ export default {
               },
             ]
         }
-      } else if (this.disabled) {
+      } else if (this.isappear) {
         this.btnType = {
           btns: [
             {
