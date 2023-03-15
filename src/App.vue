@@ -216,7 +216,7 @@
                 <div class='search-list' v-if='searchCiytList.length>0'>
                   <div class='search-list-title'>搜索列表：</div>
                   <div class='search-list-info'>
-                    <div class='search-list-info-item' @click="changeBaseUrl($event,city.dickey,city)" v-for="city in searchCiytList" :key='city.dicvalue'>
+                    <div class='search-list-info-item' @click="changeBaseUrlByList(city.dickey)" v-for="city in searchCiytList" :key='city.dicvalue'>
                       {{city.dickey}}
                     </div>
                   </div>
@@ -228,7 +228,7 @@
                       <span>{{group.Title}}</span>
                     </div>
                     <div class="t-index-address__list">
-                      <div v-for="(city,index) in group.List" :key="index" class="t-index-address__cell" @click="changeBaseUrl($event,city.versionType)">
+                      <div v-for="(city,index) in group.List" :key="index" class="t-index-address__cell" @click="changeBaseUrlByTxl(city.versionType)">
                         <span>{{city.versionType}}</span>
                       </div>
                     </div>
@@ -667,6 +667,12 @@ export default {
             })
             this.cityOpts=this.cityOpts.sort((a,b)=>a.szm.localeCompare(b.szm))
             this.cityOpts=this.formatList(this.cityOpts,'szm')
+            //删除szm属性值
+            this.cityOpts.forEach(v=>{
+              v.List.forEach(m=>{
+                delete m.szm
+              })
+            })
         }
 
         // if(this.cityOpts.length>0){
@@ -799,6 +805,108 @@ export default {
         }
         this.$loading.hide();
         if (callback) { callback() }
+      }
+    },
+    //APP环境切换-通讯录版
+    async changeBaseUrlByTxl(cityname){
+      this.cityOpts.forEach(v=>{
+        v.List.forEach(m=>{
+          if(m.versionType==cityname){
+            window.baseConfig = {...window.baseConfig,...m};
+            this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
+            this.dqCity = window.baseConfig.versionType;
+            this.overlay_city = false;
+            this.routerShow = false;
+            this.$message.success(`切换到${this.dqCity}成功`);
+            this.isYancheng = window.baseConfig.versionType.indexOf('盐城') != -1;
+            this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡') != -1;
+            this.$bit.pluginsInit();
+            let timer = setTimeout(() => {
+              clearTimeout(timer);
+              this.routerShow = true;
+              if (this.changeCityToPath) {
+                let changeCityToPath = this.changeCityToPath;
+                this.changeCityToPath = null;
+                this.$bit.router.push(changeCityToPath)
+              } else {
+                this.$bit.storage.clear();
+                this.$bit.session.clear();
+                this.$router.push('/login');
+              }
+            }, 0);
+            return false;
+          }
+        })
+      })
+    },
+    //APP环境切换-搜索列表版
+    async changeBaseUrlByList(cityname){
+      let cityIsExist = false
+      this.cityOpts.forEach(v=>{
+        v.List.forEach(m=>{
+          if(cityname.indexOf(m.versionType)!=-1){
+            this.searchCityText = '',
+            this.searchCiytList = [],
+            cityIsExist = true
+            window.baseConfig = {...window.baseConfig,...m};
+            this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
+            this.dqCity = window.baseConfig.versionType;
+            this.overlay_city = false;
+            this.routerShow = false;
+            this.$message.success(`切换到${this.dqCity}成功`);
+            this.isYancheng = window.baseConfig.versionType.indexOf('盐城') != -1;
+            this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡') != -1;
+            this.$bit.pluginsInit();
+            let timer = setTimeout(() => {
+              clearTimeout(timer);
+              this.routerShow = true;
+              if (this.changeCityToPath) {
+                let changeCityToPath = this.changeCityToPath;
+                this.changeCityToPath = null;
+                this.$bit.router.push(changeCityToPath)
+              } else {
+                this.$bit.storage.clear();
+                this.$bit.session.clear();
+                this.$router.push('/login');
+              }
+            }, 0);
+            return false;
+          }
+        })
+      })
+      //搜索环境不存在 切换到体验区
+      if(!cityIsExist){
+        this.cityOpts.forEach(v=>{
+          v.List.forEach(m=>{
+            if(m.versionType.indexOf('体验')!=-1){
+              this.searchCityText = '',
+              this.searchCiytList = [],
+              window.baseConfig = {...window.baseConfig,...m};
+              this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
+              this.dqCity = window.baseConfig.versionType;
+              this.overlay_city = false;
+              this.routerShow = false;
+              this.$message.success(`切换到${this.dqCity}成功`);
+              this.isYancheng = window.baseConfig.versionType.indexOf('盐城') != -1;
+              this.isBaoJi = window.baseConfig.versionType.indexOf('宝鸡') != -1;
+              this.$bit.pluginsInit();
+              let timer = setTimeout(() => {
+                clearTimeout(timer);
+                this.routerShow = true;
+                if (this.changeCityToPath) {
+                  let changeCityToPath = this.changeCityToPath;
+                  this.changeCityToPath = null;
+                  this.$bit.router.push(changeCityToPath)
+                } else {
+                  this.$bit.storage.clear();
+                  this.$bit.session.clear();
+                  this.$router.push('/login');
+                }
+              }, 0);
+              return false;
+            }
+          })
+        })
       }
     },
     //APP环境切换
