@@ -356,7 +356,7 @@
 			<v-card outlined v-if="versionType.indexOf('重庆')>=0&&datainfo.hd.sjywmc!='存量房资金监管'">
                <v-card-text>
 				<v-row >
-						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="sfcs.indexOf('测试')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<bit-select
 								:disabled="!canEdit()" 
 								noDefault
@@ -371,7 +371,7 @@
 								@change="changedy"
 							></bit-select>
 						</v-col>
-						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="sfddygh==1&&datainfo.hd.mortgageInfo" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<!-- <bit-input
 								:disabled="!canEdit()" 
 								auto-grow 
@@ -394,7 +394,7 @@
 								@change="changedk"
 							></bit-select>
 						</v-col>
-						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="sfddygh==1&&datainfo.hd.mortgageInfo" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<bit-input
 								:disabled="!canEdit()" 
 								auto-grow 
@@ -445,7 +445,7 @@
 			<v-card outlined v-if="versionType.indexOf('重庆')>=0&&datainfo.hd.sjywmc=='存量房资金监管'">
 				<v-card-text>
 				<v-row>
-						<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col class="pa-0 px-2" v-if="sfcs.indexOf('测试')>=0" cols="12" sm="12" md="6" lg="4">
 							<bit-select
 								:disabled="!canEdit()" 
 								noDefault
@@ -459,7 +459,7 @@
 								:rules="canEdit()?formRules.NOEmpty:[]"
 								@change="changedy"
 							></bit-select>
-						</v-col> -->
+						</v-col>
 						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<!-- <bit-input
 								:disabled="!canEdit()" 
@@ -753,7 +753,7 @@ export default {
 			yd_gr_data:[],
 			jd_gr_data:[],
 			required:true,
-			
+			sfcs:window.baseConfig.lb,
 		
 			// 9.26
 			zyzjjg:[{ text: '自愿接受资金监管', value: '自愿接受资金监管' }, { text: '自愿放弃资金监管', value: '自愿放弃资金监管' }],
@@ -1485,7 +1485,13 @@ export default {
 			if(this.firstval=='自愿放弃资金监管'&&e ==1){
 				this.$message.error('带抵押过户必须选择资金监管!')
 				this.$nextTick(()=>{
+					if(!this.datainfo.hd.mortgageInfo){
+						this.datainfo.hd.mortgageInfo = {
+                            extensionInfo:{}
+						}
+					}
                     this.sfddygh = 0
+					this.$forceUpdate()
 				})
 				
 			}
