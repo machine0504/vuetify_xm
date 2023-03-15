@@ -16,9 +16,9 @@
 				<qzhSearch v-if="this.versionType.indexOf('重庆')>=0" @qzhSearchClicj='searchClick'></qzhSearch>
 			</div>
 		</template>
-		<div ref="selectDiv" class="select-div">
+		<!-- <div ref="selectDiv" class="select-div">
 			<v-switch v-if="versionType.indexOf('邢台')>=0" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="多选模式" ></v-switch>
-		</div>
+		</div> -->
 		<!-- 查询结果 -->
 		<template>
 			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
@@ -304,12 +304,12 @@ export default {
 			let data = {ywxh: 15991,houseArr: [item],...item,...{dqdwlb:this.grInfo.dqdwlb,llywmc:'存量房转移：网签资管备案|收款|登记新建'}}
 			let jiaoyan = [{bdcqzh:item.bdcqzh,bdcdyh:item.bdcdyh,fbm:item.fbm}]
 			//发起之前先校验是否存在房源发布业务
-			// let fwxx = await this.$http.post(`/validate/validate/publish/is/only`,jiaoyan)
-			// if(!fwxx.isPass){
-			// 	this.$loading.hide()
-			// 	this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
-			// 	return false
-			// }
+			let fwxx = await this.$http.post(`/validate/validate/publish/is/only`,jiaoyan)
+			if(!fwxx.isPass){
+				this.$loading.hide()
+				this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
+				return false
+			}
 			
 			//申请之前先校验是否 有存量房买卖业务
 			if(this.versionType.indexOf('重庆')>=0){
@@ -385,12 +385,12 @@ export default {
 					}
 					jiaoyan.push(obj)
 				})
-			// let fwxx = await this.$http.post(`/validate/validate/publish/is/only`,jiaoyan)
-			// if(!fwxx.isPass){
-			// 	this.$loading.hide()
-			// 	this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
-			// 	return false
-			// }
+			let fwxx = await this.$http.post(`/validate/validate/publish/is/only`,jiaoyan)
+			if(!fwxx.isPass){
+				this.$loading.hide()
+				this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
+				return false
+			}
 			this.$loading.show();
 			let yzData = {};
 			yzData.ywxh = this.ywxh;
