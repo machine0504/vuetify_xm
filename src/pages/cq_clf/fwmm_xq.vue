@@ -1964,8 +1964,8 @@ export default {
         changeYd_gr(){
             let obj = {
                 YDKHTBH:this.modulesData.hd.mortgageInfo.lzh,
-                DYRXM:this.modulesData.jd_gr[0].grqch,
-                DYRZJHM:this.modulesData.jd_gr[0].zjhm,
+                DYRXM:this.modulesData.yd_gr[0].grqch,
+                DYRZJHM:this.modulesData.yd_gr[0].zjhm,
                 YDYQRMC:this.modulesData.hd.mortgageInfo.grqc
             }
             

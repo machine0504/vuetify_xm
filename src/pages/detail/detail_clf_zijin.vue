@@ -716,9 +716,11 @@ export default {
                     return false
                 }
             }
+            this.$loading.show()
             //校验是否完成过户
             http_no_response.get(`/validate/${this.ywbh}/${this.qzh}`).then(res=>{
                 if(res.data.data){
+                    this.$loading.show()
                     this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(rest=>{
                         this.$loading.hide()
                         this.$message.success("发起结算成功!");

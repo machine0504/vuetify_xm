@@ -377,6 +377,7 @@ export default {
 			if (this.selected.length > 0) {
 				let jiaoyan = []
 				this.selected.forEach(h=>{
+					console.log(h)
 					let obj = {
 						bdcqzh:h.bdcqzh,
 						bdcdyh:h.bdcdyh,
@@ -384,7 +385,7 @@ export default {
 					}
 					jiaoyan.push(obj)
 				})
-			let fwxx = await this.$http.get(`/validate/validate/publish/is/only`,jiaoyan)
+			let fwxx = await this.$http.post(`/validate/validate/publish/is/only`,jiaoyan)
 			if(!fwxx.isPass){
 				this.$loading.hide()
 				this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)
@@ -395,6 +396,7 @@ export default {
 			yzData.ywxh = this.ywxh;
 			yzData.fwxx = [...this.selected];
 			let indexModulesData = {hd:{}};
+			
 				//获取每个房子的七大段 应校验权利人是否一致~
 				await this.$http.all(this.postArrFn(this.selected)).then(async res => {
 					indexModulesData = await this.$bit.mergeModulesDataFn(res);
