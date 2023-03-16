@@ -16,9 +16,9 @@
 				<qzhSearch v-if="this.versionType.indexOf('重庆')>=0" @qzhSearchClicj='searchClick'></qzhSearch>
 			</div>
 		</template>
-		<!-- <div ref="selectDiv" class="select-div">
+		<div ref="selectDiv" class="select-div">
 			<v-switch v-if="versionType.indexOf('邢台')>=0" :disabled="listData.length<2" class="bit-list-switch" v-model="showSelect" label="多选模式" ></v-switch>
-		</div> -->
+		</div>
 		<!-- 查询结果 -->
 		<template>
 			<div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
@@ -401,15 +401,16 @@ export default {
 				await this.$http.all(this.postArrFn(this.selected)).then(async res => {
 					indexModulesData = await this.$bit.mergeModulesDataFn(res);
 					indexModulesData.ywxh = this.$route.query.ywxh
+					indexModulesData.hd = {}
 					indexModulesData.hd.ywxlxh = '80032'
 					
 					indexModulesData.jd_gr =  JSON.parse(JSON.stringify( indexModulesData.yd_gr))
 					indexModulesData.jd_ql =  JSON.parse(JSON.stringify( indexModulesData.yd_ql))
 					indexModulesData.jd_f  = JSON.parse(JSON.stringify( indexModulesData.yd_f))
 					
-					indexModulesData.yd_gr = {}
-					indexModulesData.yd_ql = {}
-					indexModulesData.yd_f = {}
+					indexModulesData.yd_gr = null
+					indexModulesData.yd_ql = null
+					indexModulesData.yd_f = null
 					indexModulesData.jd_gr.forEach(item=>{
 					    if(item.qllb=='所有权'){
 							item.grlb = '受让方'
@@ -419,7 +420,7 @@ export default {
 					console.log('初次保存的数据:', indexModulesData)
 					this.$api.saveData(indexModulesData).then(async res1 => {
 						let hunacundata = this.huancun(this.selected[0])
-						hunacundata.forEach(data=>{data.ywbh = res})
+						hunacundata.forEach(data=>{data.ywbh = res1})
 						this.$loading.show()
 						await this.$http.post('/v2/business/save/pre/store',[...hunacundata])
 						this.$loading.show()

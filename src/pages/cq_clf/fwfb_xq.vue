@@ -8,7 +8,7 @@
                 <v-form ref="submitform" lazy-validation>
                 <v-card outlined >
                     <v-card-text v-for="zh in saveObj.jd_f.zhlist" :key="zh.zxh" class="pa-1 pb-3 pt-1"  >
-                        <v-row v-for="(h,index) in zh.hlist" :key="h.fbm"  class="pa-0 ma-0"  >
+                        <v-row v-for="(h,index) in zh.hlist" :key="h.fbm"  class="pa-0 ma-0" style="margin-top:30px"  >
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input v-if='!changeMoney' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[index].cjjg'></bit-input>
                                 <bit-input v-else required :rules="formRules.NOEmpty" :disabled='!canEdit' auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[index].cjjg'></bit-input>
