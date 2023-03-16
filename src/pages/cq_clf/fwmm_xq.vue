@@ -886,14 +886,8 @@ export default {
                                                 this.$loading.show()
                                                 await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
                                             }catch(e){
+                                                await this.initYw()
                                                 this.$loading.hide()
-                                                this.$confirm('生成监管信息失败',[
-                                                    {text:'确定',onPress:async ()=>{
-                                                        this.$loading.show()
-                                                        await this.initYw()
-                                                        this.$loading.hide()
-                                                    }},
-                                                ])
                                                 return false
                                             }
                                             
@@ -1581,13 +1575,7 @@ export default {
                                     await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
                                 }catch(e){
                                     this.$loading.hide()
-                                    this.$confirm('生成监管信息失败',[
-                                        {text:'确定',onPress:async ()=>{
-                                            this.$loading.show()
-                                            await this.initYw()
-                                            this.$loading.hide()
-                                        }},
-                                    ])
+                                    return false
                                 }
                                 
                                 //生成监管子账号之后再发起签章签名任务
@@ -1595,16 +1583,6 @@ export default {
                                 await this.initYw()
                                 if(!this.modulesData.zjjg.jgzzh||this.modulesData.zjjg.jgzzh==''){
                                     this.$loading.hide()
-                                    let str = '未能成功生成监管子账号'
-                                    if(this.versionType.indexOf('重庆')>=0){
-                                        str ='监管业务信息生成有误'
-                                    }
-                                    this.$confirm(str,[
-                                        {text:'确定',onPress:async ()=>{
-                                            this.$loading.hide()
-                                            this.$bit.router.replace("/index");
-                                        }},
-                                    ])
                                     return false
                                 }
                                 if(this.needscan){
@@ -1928,14 +1906,9 @@ export default {
                                     this.$loading.show()
                                     await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
                                 }catch(e){
+                                    await this.initYw()
                                     this.$loading.hide()
-                                    this.$confirm('生成监管信息失败',[
-                                        {text:'确定',onPress:async ()=>{
-                                            this.$loading.show()
-                                            await this.initYw()
-                                            this.$loading.hide()
-                                        }},
-                                    ])
+                                    return false
                                 }
                                 if(callback){
                                     callback()
