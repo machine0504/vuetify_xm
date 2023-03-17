@@ -348,7 +348,7 @@ import externalDevices from '@/components/externalDevices/externalDevices.vue';
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
 import leftlist from '@/components/left_list/left_list.vue';
 import hzheader from '@/components/hanzhong/hzheader.vue';
-import ChineseHelper from '@/common/ChineseHelper.js'
+// import ChineseHelper from '@/common/ChineseHelper.js'
 export default {
   name: 'App',
   components: {
@@ -641,11 +641,13 @@ export default {
             versionType: '',
             baseUrl: '',
             versionUrl: '',
-            lb: ''
+            lb: '',
+            bm:''
           }
           if (val.tyzybs && val.tyzybs.yfwq) {
             configObj.versionType = val.tyzybs.mc;
             configObj.lb = val.tyzybs.lb;
+            configObj.bm = val.tyzybs.bm;
             if (configObj.versionType == lastCity) {
               isLastCityExist = true;
             }
@@ -661,16 +663,16 @@ export default {
           }
         })
         if(this.cityOpts.length>0){
-            let testdata=this.cityOpts
-            testdata.forEach((v,m)=>{
-              this.cityOpts[m].szm=ChineseHelper.ConvertPinyin(v.versionType).substring(0,1)
-            })
-            this.cityOpts=this.cityOpts.sort((a,b)=>a.szm.localeCompare(b.szm))
-            this.cityOpts=this.formatList(this.cityOpts,'szm')
-            //删除szm属性值
+            // let testdata=this.cityOpts
+            // testdata.forEach((v,m)=>{
+            //   this.cityOpts[m].szm=ChineseHelper.ConvertPinyin(v.versionType).substring(0,1)
+            // })
+            this.cityOpts=this.cityOpts.sort((a,b)=>a.bm.localeCompare(b.bm))
+            this.cityOpts=this.formatList(this.cityOpts,'bm')
+            //删除bm属性值
             this.cityOpts.forEach(v=>{
               v.List.forEach(m=>{
-                delete m.szm
+                delete m.bm
               })
             })
         }

@@ -9,9 +9,9 @@
 	<v-btn v-if="isTongling && allurl.indexOf('downloadjtfc')!=-1" @click="freshJtfcmx" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
 	  <v-icon>mdi-cached</v-icon>
 	</v-btn>
-	<!-- <v-btn v-if="isBaoji && isAppear" @click="freshBqcqzs" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
+	<v-btn v-if="isTongling && isAppear" @click="freshFwqszmCx" class="freshJtfcmx" :style="{'top':isComponent?'110px':'65px'}" color="#929191" fab x-small dark>
 	  <v-icon>mdi-cached</v-icon>
-	</v-btn> -->
+	</v-btn>
 	<v-btn v-if="isBaoji && isAppear" @click="freshBqcqzs" class="freshBqcqzs" :style="{'top':isComponent?'110px':'68px'}" small >
 	  获取最新证照
 	</v-btn>
@@ -147,6 +147,28 @@ export default {
 		}
 		
 	},
+	async freshFwqszmCx() {
+		if(this.isRefresh){
+			this.$message.warning("正在查询，请稍后再试!");
+		}else{
+			await this.$confirm('是否确认要刷新房屋权属证明?', [
+				  {
+					text: '取消'
+				  },
+				  {
+					text: '确认',
+					onPress: async () => {
+					 if(this.pdf_ywbh){
+						let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1640&ywbh=${this.pdf_ywbh}&isup=1&wjxh=80&mustupload=true`
+						this.newUrl=decodeURIComponent(pdfUrl)
+						this.inintPdf();
+					 }
+					}
+				  }
+				])
+		}
+		
+	},
 	//宝鸡环境输出页面刷新产权证书信息
 	async freshBqcqzs() {
 		if(this.isRefresh){
@@ -230,6 +252,8 @@ export default {
 				this.wjmc = this.$route.query.wjmc;
 				this.pdf_ywbh = this.$route.query.ywbh;
 				if(this.isBaoji && (this.wjmc=='抵押证明'  || this.wjmc == '产权证')){
+					this.isAppear = true
+				}else if(this.isTongling && this.wjmc=='房屋权属查询证明'){
 					this.isAppear = true
 				}
 			}

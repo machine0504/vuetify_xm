@@ -37,15 +37,11 @@
             <v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
               <ydF2 v-if="versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc!='期房限制备案新建')" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
               <div v-else>
-                <v-row
-                class="pa-0 ma-0"
-                v-for="(item, i) in xzhlist"
-                :key="i + 'loupan'"
-              >
-                <lpb  :multipleChoice="true" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
-              </v-row>
+                <v-row class="pa-0 ma-0" v-for="(item, i) in xzhlist" :key="i + 'loupan'">
+                  <lpb :multipleChoice="true" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+                </v-row>
               </div>
-              
+
             </v-tab-item>
           </template>
         </template>
@@ -362,20 +358,20 @@ import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
 import crj from '@/components/modules/crj.vue';
 
-import { updateExportYb, updateContractContentTb,updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateExportYb, updateContractContentTb, updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import lpb from "@/components/modules/lpb.vue";
 import { formRules } from '@/common/validate-rules.js';
 import notice from '@/components/notice/notice.vue';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-  components: { hd2, jdGr2, jcxzf, jdQl2, jcxzq, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg, crj ,lpb},
+  components: { hd2, jdGr2, jcxzf, jdQl2, jcxzq, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg, crj, lpb },
   data() {
     return {
       tabTimer: null,
       firstLoad: true,
       tabArr: [],
       tab: '',
-	  updateWdTb,
+      updateWdTb,
       updateExportYb,
       updateContractContentTb,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -404,11 +400,11 @@ export default {
       formRules,
 
       //北海附件需要保存一个原始值
-      fileInfo:[],
-      sfzx:true,
+      fileInfo: [],
+      sfzx: true,
 
-      xzhlist:[]
-     
+      xzhlist: []
+
     };
   },
   async activated() {
@@ -437,42 +433,42 @@ export default {
       console.log(nVal, oVal);
       this.ywxlChangeFn(nVal);
     },
-    'modulesData.zjjg':{
-			deep: true,
-			handler(nVal, oVal){
+    'modulesData.zjjg': {
+      deep: true,
+      handler(nVal, oVal) {
         console.log(this.modulesData.zjjg)
-				if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg){
-          if(this.versionType.indexOf('北海')>=0){
+        if (this.modulesData.zjjg && this.modulesData.zjjg.jgxx && this.modulesData.zjjg.jgxx.cjjg) {
+          if (this.versionType.indexOf('北海') >= 0) {
             let zr = true
             let zc = true
-            this.zjlbData.forEach(item=>{
-              if(item.wjmc=='转出方银行卡'){
+            this.zjlbData.forEach(item => {
+              if (item.wjmc == '转出方银行卡') {
                 zc = false
               }
-              if(item.wjmc=='转入方银行卡'){
+              if (item.wjmc == '转入方银行卡') {
                 zr = false
               }
             })
-            this.fileInfo.forEach(item=>{
-              if(item.wjmc=='转出方银行卡'&&zc==true){
+            this.fileInfo.forEach(item => {
+              if (item.wjmc == '转出方银行卡' && zc == true) {
                 this.zjlbData.unshift(item)
               }
-              if(item.wjmc=='转入方银行卡'&&zr==true){
+              if (item.wjmc == '转入方银行卡' && zr == true) {
                 this.zjlbData.unshift(item)
               }
             })
           }
-        }else{
-          if(this.versionType.indexOf('北海')>=0){
-            this.zjlbData = this.zjlbData.filter(item=>{
-              return item.wjmc!='转出方银行卡'&&item.wjmc!='转入方银行卡'
+        } else {
+          if (this.versionType.indexOf('北海') >= 0) {
+            this.zjlbData = this.zjlbData.filter(item => {
+              return item.wjmc != '转出方银行卡' && item.wjmc != '转入方银行卡'
             })
           }
         }
         console.log(this.zjlbData)
-			}
-		},
- 
+      }
+    },
+
     tab(nVal, oVal) {
       //modulesData, hddy, ywxh, ywbh
       if (!this.firstLoad && this.ywdy.hddy.hdmc == '申请') {
@@ -512,10 +508,10 @@ export default {
         this.tabArr = [];
         await this.getYwdyFn(async () => {
           //北海添加存量房判断
-					if(((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'))&&this.versionType.indexOf('北海')>=0){
-						let zxjy = await this.$http.get('/validate/validate/is/delete?ywbh='+this.ywbh)
-						this.sfzx = zxjy.isPass
-					}
+          if (((this.ywdy.hddy.sjywmc == '存量房买卖抵(买卖)' || this.ywdy.hddy.sjywmc == '存量房转移（买卖）')) && this.versionType.indexOf('北海') >= 0) {
+            let zxjy = await this.$http.get('/validate/validate/is/delete?ywbh=' + this.ywbh)
+            this.sfzx = zxjy.isPass
+          }
           await this.getPageConfigFn(async () => {
             await this.getDetailDataFn(async () => {
               await this.getRightHolderConfirmData(async () => {
@@ -547,7 +543,7 @@ export default {
           if (this.ywdy.ywxl.length == 0) {
             this.ywdy.ywxl.push(this.ywdy.hddy);
           }
-          if (this.ywdy.hddy.hdczqllb == '限制权' && this.versionType.indexOf('邢台') == -1&& this.versionType.indexOf('北海') == -1) {
+          if (this.ywdy.hddy.hdczqllb == '限制权' && this.versionType.indexOf('邢台') == -1 && this.versionType.indexOf('北海') == -1) {
             if (this.grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
               this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '司法限制');
             } else if (this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
@@ -588,7 +584,7 @@ export default {
           // }
           this.configName = this.$bit.returnConfigNameFn(this.pageConfig, this.ywdy.hddy);
           //添加北海展示修改
-          
+
           if (callback) {
             callback();
           }
@@ -674,10 +670,10 @@ export default {
                 }
               } else if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
                 if (this.ywdy.hddy.hdczqllb == '限制权') {
-                  if(this.versionType.indexOf('北海')<0){
+                  if (this.versionType.indexOf('北海') < 0) {
                     this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
-                  }else{
-                    this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy,{});
+                  } else {
+                    this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
                   }
                 } else {
                   this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
@@ -744,23 +740,23 @@ export default {
                 let zjhm = (this.modulesData.yd_gr.filter(val => { return val.qllb === '所有权' }))[0].zjhm;
                 await this.$api.getDwInfo({ dwqch: dwqch, zjhm: zjhm }, { errorHandle: false }).then(res => {
                   if (!res.fddbr) { res.fddbr = {} }
-									this.modulesData.zjr.push({
-									  dwlb: res.dwlb,
-									  dwqch: res.dwqch,
-									  dwxh: res.dwxh,
-									  grqch: res.fddbr.grqch,
-									  grxh: res.fddbr.grxh,
-									  zjhm: res.fddbr.zjhm,
-									  zjlb: res.fddbr.zjlb,
-									  zjrlb: '已登代理人',
-									  qllb: '所有权',
-									  grlb: '出让方法定代理',
-									  lxdh: res.fddbr.lxdh,
-									  wxno: '',
-									  sfyx: '1'
-									})	
-									
-									
+                  this.modulesData.zjr.push({
+                    dwlb: res.dwlb,
+                    dwqch: res.dwqch,
+                    dwxh: res.dwxh,
+                    grqch: res.fddbr.grqch,
+                    grxh: res.fddbr.grxh,
+                    zjhm: res.fddbr.zjhm,
+                    zjlb: res.fddbr.zjlb,
+                    zjrlb: '已登代理人',
+                    qllb: '所有权',
+                    grlb: '出让方法定代理',
+                    lxdh: res.fddbr.lxdh,
+                    wxno: '',
+                    sfyx: '1'
+                  })
+
+
                 })
               }
               if (!hasYDSTDLR) {
@@ -798,8 +794,8 @@ export default {
                 })
               }
             }
-						this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
-						
+            this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
+
             if (callback) {
               callback();
             }
@@ -826,31 +822,31 @@ export default {
           }
         }
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
-        if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
+        if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建') {
           let searcharr = []
           this.xzhlist = []
-          this.modulesData.yd_f.zhlist.forEach(zh=>{
+          this.modulesData.yd_f.zhlist.forEach(zh => {
             let obh = {
-              xmmc:this.modulesData.yd_f.zhlist[0].xmmc,
-              xq:this.modulesData.yd_f.zhlist[0].xq,
-              xqyh:this.modulesData.yd_f.zhlist[0].xqyh,
-              lh:zh.lh,
-              ywxh:this.ywxh,
-              grqch:this.modulesData.yd_gr[0].grqch,
-              zhdjdydm:zh.zhdjdydm
+              xmmc: this.modulesData.yd_f.zhlist[0].xmmc,
+              xq: this.modulesData.yd_f.zhlist[0].xq,
+              xqyh: this.modulesData.yd_f.zhlist[0].xqyh,
+              lh: zh.lh,
+              ywxh: this.ywxh,
+              grqch: this.modulesData.yd_gr[0].grqch,
+              zhdjdydm: zh.zhdjdydm
             }
-            let obj = {zl:zh.zl}
+            let obj = { zl: zh.zl }
             this.xzhlist.push(obj)
-            searcharr.push(this.$http.post("/businesslpb/getlpb",{...obh}))
+            searcharr.push(this.$http.post("/businesslpb/getlpb", { ...obh }))
           })
           let fwxx = await Promise.all([...searcharr])
-          this.xzhlist.forEach((item,index)=>{
+          this.xzhlist.forEach((item, index) => {
             item.hlist = fwxx[index].lpb
           })
-          this.xzhlist.forEach((zh,index)=>{
-            this.modulesData.yd_f.zhlist[index].hlist.forEach(item=>{
-              zh.hlist.forEach(f=>{
-                if(f.fbm==item.fbm){
+          this.xzhlist.forEach((zh, index) => {
+            this.modulesData.yd_f.zhlist[index].hlist.forEach(item => {
+              zh.hlist.forEach(f => {
+                if (f.fbm == item.fbm) {
                   f.sfyx = '1'
                 }
               })
@@ -912,7 +908,7 @@ export default {
       if (this.versionType.indexOf('北海') != -1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh != "") {
         sfkbj = 0;
       }
-			await this.$loading.show();
+      await this.$loading.show();
       await this.$api
         .queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb, ydjd, sfkbj })
         .then(async res => {
@@ -984,13 +980,13 @@ export default {
         .then(async res => {
           this.zjlbData = res.total;
           //添加北海附件方法
-          if(this.versionType.indexOf('北海')>=0){
-              this.fileInfo = res.total
-              if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg)){
-                this.zjlbData = this.zjlbData.filter(item=>{
-                  return item.wjmc!='转出方银行卡'&&item.wjmc!='转入方银行卡'
-                })
-              }
+          if (this.versionType.indexOf('北海') >= 0) {
+            this.fileInfo = res.total
+            if (!(this.modulesData.zjjg && this.modulesData.zjjg.jgxx && this.modulesData.zjjg.jgxx.cjjg)) {
+              this.zjlbData = this.zjlbData.filter(item => {
+                return item.wjmc != '转出方银行卡' && item.wjmc != '转入方银行卡'
+              })
+            }
           }
           if (callback) {
             callback();
@@ -1006,7 +1002,7 @@ export default {
     async ywxlChangeFn(e) {
       if (!this.isLoad && this.ywbh) {
         //北海限制新建需要校验 限制人是否完整
-        if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案新建'){
+        if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建') {
           return false
         }
         console.log('业务细类change');
@@ -1107,20 +1103,20 @@ export default {
                               }
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                                 if (this.versionType.indexOf('盐城') >= 0) {
-                                	//更新输出
-                                	await this.reloadHtFn(true)
-                                	//更新合同
-                                	this.tabArr.forEach(val => {
-                                	  if (val.indexOf('tab_htwh') != -1) {
-                                	    if (this.$refs[val][0].init) {
-                                	      this.$refs[val][0].init()
-                                	    }
-                                	  }
-                                	});
+                                  //更新输出
+                                  await this.reloadHtFn(true)
+                                  //更新合同
+                                  this.tabArr.forEach(val => {
+                                    if (val.indexOf('tab_htwh') != -1) {
+                                      if (this.$refs[val][0].init) {
+                                        this.$refs[val][0].init()
+                                      }
+                                    }
+                                  });
                                 }
-                                console.log('提交先更新合同',222222);
+                                console.log('提交先更新合同', 222222);
                                 if (this.versionType.indexOf('盐城') < 0) {
-                                	await updateWdTb(this.ywbh); //更新輸出
+                                  await updateWdTb(this.ywbh); //更新輸出
                                 }
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
@@ -1260,25 +1256,25 @@ export default {
                               //处理限制新建业务详情房子修改
                               await this.hinfochange()
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-							    if (this.versionType.indexOf('盐城') >= 0) {
-							    	//更新输出
-							    	await this.reloadHtFn(true)
-							    	//更新合同
-							    	this.tabArr.forEach(val => {
-							    	  if (val.indexOf('tab_htwh') != -1) {
-							    	    if (this.$refs[val][0].init) {
-							    	      this.$refs[val][0].init()
-							    	    }
-							    	  }
-							    	});
-							    }
-							    console.log('提交先更新合同',222222);
-							    if (this.versionType.indexOf('盐城') < 0) {
-							    	await updateWdTb(this.ywbh); //更新輸出
-							    }
+                                if (this.versionType.indexOf('盐城') >= 0) {
+                                  //更新输出
+                                  await this.reloadHtFn(true)
+                                  //更新合同
+                                  this.tabArr.forEach(val => {
+                                    if (val.indexOf('tab_htwh') != -1) {
+                                      if (this.$refs[val][0].init) {
+                                        this.$refs[val][0].init()
+                                      }
+                                    }
+                                  });
+                                }
+                                console.log('提交先更新合同', 222222);
+                                if (this.versionType.indexOf('盐城') < 0) {
+                                  await updateWdTb(this.ywbh); //更新輸出
+                                }
                                 //签名判断
                                 await this.verifySignatureFn(async () => {
-																	await this.$loading.show();
+                                  await this.$loading.show();
                                   await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
                                     await this.$loading.hide();
                                     await this.$confirm('提交成功!', [
@@ -1303,25 +1299,25 @@ export default {
                         await this.saveDataFn();
                         await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                           if (this.versionType.indexOf('盐城') >= 0) {
-                          	//更新输出
-                          	await this.reloadHtFn(true)
-                          	//更新合同
-                          	this.tabArr.forEach(val => {
-                          	  if (val.indexOf('tab_htwh') != -1) {
-                          	    if (this.$refs[val][0].init) {
-                          	      this.$refs[val][0].init()
-                          	    }
-                          	  }
-                          	});
+                            //更新输出
+                            await this.reloadHtFn(true)
+                            //更新合同
+                            this.tabArr.forEach(val => {
+                              if (val.indexOf('tab_htwh') != -1) {
+                                if (this.$refs[val][0].init) {
+                                  this.$refs[val][0].init()
+                                }
+                              }
+                            });
                           }
                           //延安需要添加权力合并保存
                           if (this.qlhb) {
                             this.qlinfoSave()
                           }
-						  console.log('提交先更新合同',222222);
-						  if (this.versionType.indexOf('盐城') < 0) {
-						  	await updateWdTb(this.ywbh); //更新輸出
-						  }
+                          console.log('提交先更新合同', 222222);
+                          if (this.versionType.indexOf('盐城') < 0) {
+                            await updateWdTb(this.ywbh); //更新輸出
+                          }
                           //签名判断
                           await this.verifySignatureFn(async () => {
                             await this.$loading.hide();
@@ -1429,18 +1425,18 @@ export default {
       }
 
       //判断北海的网签业务是否存在有效的注销业务
-      if((this.ywdy.hddy.sjywmc=='存量房买卖抵(买卖)'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）')&&this.versionType.indexOf('北海')>=0&&!this.sfzx){
-        this.btnType.btns = 
-					[
-						{
-							str: `存在注销业务`,
-							color: '#FF9652',
-							fn: async () => {
-								this.$message.error('该业务已发起网签注销业务,无法继续办理网签!')
-							}
-						}
-					]
-			}
+      if ((this.ywdy.hddy.sjywmc == '存量房买卖抵(买卖)' || this.ywdy.hddy.sjywmc == '存量房转移（买卖）') && this.versionType.indexOf('北海') >= 0 && !this.sfzx) {
+        this.btnType.btns =
+          [
+            {
+              str: `存在注销业务`,
+              color: '#FF9652',
+              fn: async () => {
+                this.$message.error('该业务已发起网签注销业务,无法继续办理网签!')
+              }
+            }
+          ]
+      }
       this.isLoad = false;
       //动态设置高度
       let timer = setTimeout(() => {
@@ -1492,7 +1488,7 @@ export default {
       if (this.tabArr.length > 0) {
         await this.$loading.show();
         let count = 1;
-				this.hiddenLoadFn(true);
+        this.hiddenLoadFn(true);
         let timer = setInterval(async () => {
           await this.$loading.show();
           count++;
@@ -1696,7 +1692,11 @@ export default {
 
     yananSave() {
       this.modulesData.jd_gr = this.modulesData.jd_gr.filter(item => {
-        return item.zjhm != '' && /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(item.zjhm) && item.grqch != ''
+        if (item.zjlb == '统一社会信用代码') {
+          return item.zjhm != '' && item.grqch != ''
+        } else {
+          return item.zjhm != '' && /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(item.zjhm) && item.grqch != ''
+        }
       })
       //为添加的将登个人添加将登权利 为代理人模式添加法定代理人
       this.modulesData.jd_ql = { dyq: [], syq: [], xzq: [], yyq: [] }
@@ -1753,57 +1753,57 @@ export default {
         }
       })
     },
-    dzqmqz(){
+    dzqmqz() {
       this.init()
     },
-    hinfochange(){
+    hinfochange() {
       //||this.ywdy.hddy.sjywmc=='期房限制备案注销'
-      return new Promise((reslove)=>{
-        if(this.versionType.indexOf('北海')>=0&&(this.ywdy.hddy.sjywmc=='期房限制备案新建')){
+      return new Promise((reslove) => {
+        if (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建')) {
           let index = 0
-          this.tabArr.forEach((item,i)=>{
-            if(item.indexOf('tab_jd_gr_')>=0){
+          this.tabArr.forEach((item, i) => {
+            if (item.indexOf('tab_jd_gr_') >= 0) {
               index = i
             }
           })
-          if(!this.$refs[this.tabArr[index]][0].validate()){
+          if (!this.$refs[this.tabArr[index]][0].validate()) {
             this.$message.error('请先填写限制人信息！')
             this.$loading.hide()
             return false
           }
           this.isLoad = true
           let zlist = []
-          this.xzhlist.forEach(item=>{
-            let obj = {zl:item.zl}
+          this.xzhlist.forEach(item => {
+            let obj = { zl: item.zl }
             obj.hlist = []
-            item.hlist.forEach(h=>{
-              if(h.sfyx=='1'){
-                obj.hlist.push({...h})
+            item.hlist.forEach(h => {
+              if (h.sfyx == '1') {
+                obj.hlist.push({ ...h })
               }
             })
             zlist.push(obj)
 
           })
-          this.modulesData.yd_f.zhlist.forEach(zh=>{
-            zlist.forEach(xgz=>{
-              if(zh.zl==xgz.zl){
+          this.modulesData.yd_f.zhlist.forEach(zh => {
+            zlist.forEach(xgz => {
+              if (zh.zl == xgz.zl) {
                 zh.hlist = xgz.hlist
               }
             })
           })
-          this.isLoad  = false
+          this.isLoad = false
           reslove()
-        }else{
+        } else {
           reslove()
         }
       })
-     
-     
+
+
     },
-    changehouse(e){
-      this.xzhlist.forEach(item=>{
-        item.hlist.forEach(h=>{
-          if(h.fbm==e.fbm){
+    changehouse(e) {
+      this.xzhlist.forEach(item => {
+        item.hlist.forEach(h => {
+          if (h.fbm == e.fbm) {
             h.sfyx = e.sfyx
           }
         })

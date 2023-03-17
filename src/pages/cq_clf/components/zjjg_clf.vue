@@ -147,6 +147,16 @@
 											suffix="元"
 										></bit-input>
 									</v-col>
+									<v-col v-if="versionType.indexOf('连云港')<0&&datainfo.zjjg.ykje&&(datainfo.zjjg.ykje+'')!='0'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											:disabled="true"
+											label="已用监管金额" 
+											v-model="datainfo.zjjg.ykje"
+											auto-grow 
+											uppercase
+											suffix="元"
+										></bit-input>
+									</v-col>
 									<v-col class="pa-0 px-2" v-if="versionType.indexOf('重庆')<0" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
@@ -841,7 +851,7 @@ export default {
 			}
 		}
        
-		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.fkfyhkh){
+		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.lzh){
 			this.sfddygh = 1
 		}
 		 //初始化带抵押过户信息
@@ -851,7 +861,7 @@ export default {
             }
 		}
 
-		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.fkfyhkh){
+		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.lzh){
 			this.sfddygh = 1
 		}
 		
