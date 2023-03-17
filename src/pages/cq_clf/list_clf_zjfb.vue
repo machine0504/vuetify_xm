@@ -305,8 +305,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     this.$message.error(`${ywjy.mesg}`)
                     return false
                 }
+                let jiaoyan = [{bdcqzh:weituo.jd_ql.syq[0].djywzmzshm,bdcdyh:weituo.jd_f.zhlist[0].hlist[0].hdjdydm,fbm:''}]
                  //先判断是否有房源发布业务
-                let fwxx = await this.$http.get(`/validate/validate/publish/is/only?bdcqzh=${weituo.jd_ql.syq[0].djywzmzshm}&bdcdyh=${weituo.jd_f.zhlist[0].hlist[0].hdjdydm}&fbm=${''}`)
+                let fwxx = await this.$http.post(`/validate/validate/publish/is/only`,jiaoyan)
                 if(!fwxx.isPass){
                     this.$loading.hide()
                     this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)

@@ -172,7 +172,7 @@ const showZJJG = (hddy,modulesData)=>{
 					return false
 				}
 			}
-			if(hddy.sjywmc.indexOf('存量房')!=-1&&hddy.hdczqllb!='抵押权'){
+			if(hddy.sjywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'){
 				return true;
 			}else{
 				return false;

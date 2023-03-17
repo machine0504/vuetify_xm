@@ -83,7 +83,7 @@
                             <bit-title :title="'收款企业' + (skqyInx+1)">
                               <template slot="btn">
                                 <div class="tool-btn-div">
-                                  <template>
+                                  <template v-if="canEditFn()">
                                     <v-btn title="添加" class="del-btn px-0" depressed text color="primary" style="margin-right:5px;" v-if="skqyInx==zh.skdw.length-1" @click="addSkqyFn(index)">
                                       <v-icon size="36">mdi-plus-circle</v-icon>
                                     </v-btn>
@@ -97,13 +97,13 @@
                           </div>
                           <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.zjhm'></bit-select>
+                              <bit-select label="收款企业全称" :disabled="!canEditFn()" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.zjhm'></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.hth'></bit-input>
+                              <bit-input label="合同号" :disabled="!canEditFn()" :rules="formRules.NOEmpty" v-model='skqy.hth'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
+                              <bit-input label="合同金额" :disabled="!canEditFn()" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
                             </v-col>
                           </v-row>
                         </div>
@@ -223,7 +223,6 @@ export default {
       jldwList: [],
       sgdwList: [],
       yhList: [],
-      skdw: {},
       fundDirectory: []
     };
   },
@@ -255,10 +254,10 @@ export default {
     async init() {
       await this.$loading.show();
       this.hiddenLoadFn(true);
-      await this.getFundDirectory()
       await this.getYwdyFn(async () => {
         await this.getDetailDataFn(async () => {
           await this.getZjlbFn(async () => {
+            await this.getFundDirectory()
             this.btnTypeFn();
           });
         });
@@ -380,12 +379,21 @@ export default {
         });
     },
     async getFundDirectory() {
-      this.$http.get(`/v2/business/query/fundSupervision/directory/${this.grInfo.dwinfo.dwqch}`).then(async res => {
-        const listData = res.data ? res.data.filter(item => {
-          return item.businessStatus[0].ywmcxh == 802040 && item.businessStatus[0].zt == 1
-        }) : []
-        this.fundDirectory = listData
-      })
+      if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
+        this.$http.get(`/v2/business/query/fundSupervision/directory/${this.grInfo.dwinfo.dwqch}`).then(async res => {
+          const listData = res.data ? res.data.filter(item => {
+            return item.businessStatus[0].ywmcxh == 802040 && item.businessStatus[0].zt == 1
+          }) : []
+          this.fundDirectory = listData
+        })
+      } else {
+        this.$http.get(`/v2/business/query/fundSupervision/directory`).then(async res => {
+          const listData = res.data ? res.data.filter(item => {
+            return item.businessStatus[0].ywmcxh == 802040 && item.businessStatus[0].zt == 1
+          }) : []
+          this.fundDirectory = listData
+        })
+      }
     },
     //添加收款企业
     addSkqyFn(index) {
@@ -458,40 +466,6 @@ export default {
                 if (this.formValidateFn()) {
                   await this.$loading.show();
                   await this.$api.saveData(this.ywData).then(async res1 => {
-                    if (this.versionType.indexOf('北海') >= 0) {
-                      //北海添加校验接口
-                      let checkJgzh = {
-                        hjVersion: '北海',
-                        ywbh: this.ywbh,
-                        jgxyh: this.ywData.yd_f.jgxybh,
-                        jgyh: '',
-                        jgzh: this.ywData.yd_f.jgzjzh,
-                        kfqymc: '',
-                        kfqyzjlx: "统一社会信用代码",
-                        jgyhbm: '',
-                        kfqyzjhm: '',
-                        xmxq: this.ywData.yd_f.xmmc,
-                        sm: '',
-                        bzzhh: "",
-                        bzzhmc: "",
-                        jgzjze: this.ywData.yd_f.jgzjzje,
-                        zdjgzjze: "",
-                        yhmc: '',
-                      }
-                      this.ywData.jd_gr.forEach(item => {
-                        if (item.js === '开发企业') {
-                          checkJgzh.kfqymc = item.dwqch
-                          checkJgzh.kfqyzjhm = item.zjhm
-                        }
-                        if (item.js === '监管银行') {
-                          checkJgzh.yhmc = item.dwqch
-                          checkJgzh.jgyh = item.dwqch
-                        }
-                      })
-                      await this.$http.post('/spfzjjg/checkJgzh', { ...checkJgzh })
-                      await this.$http.post('/spfzjjg/getXnzzhBatch', { hjVersion: '北海', ywbh: this.ywbh, jgyh: checkJgzh.jgyh })
-                    }
-
                     await this.$api
                       .submitData({
                         hdxh: this.ywxh,

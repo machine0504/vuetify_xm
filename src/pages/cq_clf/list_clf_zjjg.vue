@@ -98,8 +98,15 @@
                          <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="监管金额" v-model="item.jgzjzje" disabled></bit-input>
 						</v-col>
-                         <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="入金金额" v-model="item.zzhye" disabled></bit-input>
+                        
+                        <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="到账金额" v-model="item.dzje" disabled></bit-input>
+						</v-col>
+                        <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="已用金额" v-model="item.ykje" disabled></bit-input>
+						</v-col>
+                        <v-col v-if='zt==0' cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="资金余额" v-model="item.zzhye" disabled></bit-input>
 						</v-col>
 
                         <v-col v-if='zt==1||zt==2' cols="12" sm="12" md="6" lg="4">
@@ -361,7 +368,9 @@
                         { text: '业务创建时间', align: 'center', value: 'cjsj' },
                         { text: '监管银行', align: 'center', value: 'jgyhqc' },
                         { text: '监管金额', align: 'center', value: 'jgzjzje' },
-                        { text: '入金金额', align: 'center', value: 'zzhye' },
+                        { text: '到账金额', align: 'center', value: 'dzje' },
+                        { text: '已用金额', align: 'center', value: 'ykje' },
+                        { text: '资金余额', align: 'center', value: 'zzhye' },
                         { text: '当前步骤', align: 'center', value: 'hdmc' },
                         { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
                     ]
@@ -628,8 +637,9 @@
             },
             //发起结算
             async jiesuanshenqing(item){
-                if(item.jgzjzje != item.zzhye){
-                    this.$message.error('入账金额需等于监管金额')
+                //parseFloat
+                if(item.jgzjzje != item.dzje){
+                    this.$message.error('到账金额需等于监管金额')
                     return false
                 }
                 this.jiaoyaoywbh = {}
@@ -662,9 +672,11 @@
                         return false
                     }
                 }
+                this.$loading.show()
                 //校验是否完成过户
                 http_no_response.get(`/validate/${this.jiaoyaoywbh.ywbh}/${this.qzh}`).then(res=>{
                     if(res.data.data){
+                        this.$loading.show()
                         this.$api.submitData({ hdxh: this.jiaoyaoywbh.hddyxh, ywbh: this.jiaoyaoywbh.ywbh, yijian: "同意" }).then(rest=>{
                             this.$loading.hide()
                             this.$message.success("发起结算成功!");

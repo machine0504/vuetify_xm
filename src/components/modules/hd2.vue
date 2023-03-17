@@ -326,10 +326,8 @@ export default {
         return false
       }
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
-        alert(111)
         return false;
       } else if (this.forceNoChange) {
-        alert(222)
         //这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
         return false
       } else if (this.data.hd.type == 'revoke') {

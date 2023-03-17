@@ -18,6 +18,9 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input disabled auto-grow label="业务大类名称" value="房屋权属证明查询"></bit-input>
                     </v-col>
+					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('铜陵')>=0">
+						<bit-select label="查询用途"  :items="items" :disabled="disabled" item-text="text" item-value="value" v-model="cxyt"></bit-select>
+					</v-col>
                   </v-row>
                 </v-card-text>
               </v-card>
@@ -166,6 +169,7 @@ export default {
       ywbh: '',
       hdxh: '',
       disabled: false,
+	  isappear:false,
       canShenhe: false,
       versionType: window.baseConfig.versionType,
       isShow: false,
@@ -184,8 +188,19 @@ export default {
       cordovash: true,
       valueUrl: "",
       carmerShow: false,
+	  cxyt:"",
       //是否调用图片合成方法
       mergeImg: true,
+	  items: [
+	    { text: "契税缴纳", value: "契税缴纳" },
+	    { text: "学生入学", value: "学生入学" },
+	    { text: "社会保障", value: "社会保障" },
+	    { text: "住房保障", value: "住房保障" },
+	    { text: "贷款", value: "贷款" },
+	    { text: "户口迁移", value: "户口迁移" },
+	    { text: "公积金", value: "公积金" },
+	    { text: "其他", value: "其他" },
+	  ],
 
       relationshipArr: ['配偶', '子女', '本人'],
       zjlbData: []
@@ -227,8 +242,20 @@ export default {
           } else if (res.hd.hdmc == '审核') {
             this.canShenhe = false
             this.disabled = true
+			if(this.grInfo.dwinfo.dwlb.indexOf('资规局') != -1){
+				this.isappear = true
+			}
           } else if (res.hd.hdmc == '办结') {
             this.disabled = true
+			if(res.hd.zt == 1){
+				this.isappear = true
+			}else if(res.hd.zt == 0){
+				if(this.grInfo.dwinfo.dwlb.indexOf('资规局') != -1){
+					this.isappear = true
+				}else{
+					this.isappear = false
+				}
+			}
           }
           res.jd_gr.forEach(item => {
             this.jd_gr.push({
@@ -246,6 +273,7 @@ export default {
           }else{
             this.isSelf = false
           }
+		  this.cxyt=res.hd.sjly;
           this.getZjlbFn()
           this.btnTypeFn()
         });
@@ -338,7 +366,7 @@ export default {
               },
             ]
         }
-      } else if (this.disabled) {
+      } else if (this.isappear) {
         this.btnType = {
           btns: [
             {
@@ -417,7 +445,7 @@ export default {
           }
         }
       });
-      this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+	  this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc:"房屋权属查询证明", ywbh: this.ywbh });
     },
     //生成房屋权属证明
     ywPdfPushTrigger() {
@@ -487,7 +515,9 @@ export default {
         jd_gr: this.jd_gr,
         businessinfo: {},
         glywbh: null,
-        hd: {},
+        hd: {
+		 sjly:this.cxyt,	
+		},
         jd_f: null,
         jd_jbr: null,
         jd_ql: {},
