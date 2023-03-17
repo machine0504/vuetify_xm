@@ -1947,7 +1947,6 @@ export default {
                     this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH
                     this.modulesData.hd.mortgageInfo.lzhye = res.JKBJ
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
-                    this.modulesData.hd.mortgageInfo.fkfyhkh = res.YDYYHDKZH
 
                     this.modulesData.hd.mortgageInfo.extensionInfo.dyzmbh = res.DYZMBH
                     this.modulesData.hd.mortgageInfo.extensionInfo.qssj = res.QSSJ

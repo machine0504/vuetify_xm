@@ -337,6 +337,16 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
 												</v-col>
+												<v-col v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn(indext)"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input 
+														auto-grow 
+														label="收款企业开户行"
+														v-model="zh.skdw[0].khh"
+														readonly
+														:rules="formRules.NOEmpty"
+													>
+													</bit-input>
+												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<!-- <bit-select :rules="formRules.NOEmpty" v-model="zh.skdw[0].khh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select> -->
 												    	<bit-autocomplete
@@ -378,7 +388,8 @@
 				</v-tab-item>
 			</template>
 		</v-tabs>
-
+        <!-- 添加联航号选择 -->
+		<bankselect :title='titleString' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect>
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
 	
@@ -392,10 +403,11 @@ import btn from '@/components/modules/btn';
 
 import upLoad from '@/components/uploads/zjdata';
 import {http_no_response} from '@/common/http';
+import bankselect from '@/pages/cq_clf/components/bankselect.vue'
 
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { btn, upLoad },
+	components: { btn, upLoad,bankselect },
 	data() {
 		return {
 			nameExit,
@@ -487,6 +499,9 @@ export default {
 			sfty_JGYH:'',
 
 			jianguanzi:[],
+			showbankdialog:false,
+			lhhindex:0,
+			titleString:'收款企业'
 	
 		};
 	},
@@ -1066,6 +1081,16 @@ export default {
 			} else {
 				this.hiddenLoadFn(false);
 			}
+		},
+
+		khyhFn(obj){
+			this.ywData.yd_f.zhlist.skdw[0].khh = obj.yhmc
+			this.ywData.yd_f.zhlist.skdw[0].zzzjhm = obj.lhh
+
+		},
+		showbankdialogFn(index){
+            this.lhhindex = index
+			this.showbankdialog = true
 		}
 	}
 };
