@@ -68,7 +68,7 @@ export default {
         this.ywxh = this.$route.query.ywxh
         this.$loading.show()
         await this.getYwdy()
-        this.dataInfo =  await this.$http.get(' /v2/business/query/justify?ywbh='+this.ywbh)
+        this.dataInfo =  await this.$http.get('/v2/business/query/justify?ywbh='+this.ywbh)
         this.btnTypefn()
 		
 		
