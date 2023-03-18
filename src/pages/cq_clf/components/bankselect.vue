@@ -165,6 +165,9 @@ export default {
                     }
                 })
                 this.$loading.show()
+                if(this.title == '收款企业'){
+                    this.search.type = '预售房'
+                }
                 //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
                 this.$http.post('/pay/getLhhInfo',{...this.search}).then(res=>{
                     if(res.length<1){
