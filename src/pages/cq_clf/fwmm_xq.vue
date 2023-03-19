@@ -210,7 +210,6 @@ export default {
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
-        
         //初始化带抵押过户信息
         if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined||this.modulesData.hd.mortgageInfo==''){
 			this.modulesData.hd.mortgageInfo = {}
@@ -737,10 +736,10 @@ export default {
                                            this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                            return false
                                     }
-                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.ydkhth){
+                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.ydkhtbh){
                                         await this.changeYd_gr()
                                     }
-                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&!this.modulesData.hd.mortgageInfo.ydkhth){
+                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&!this.modulesData.hd.mortgageInfo.ydkhtbh){
                                         await this.changeYd_gr_dy()
                                     }
                                     if(this.fkhzfs=='存量房交易资金监管账户划转'&&this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
@@ -1940,7 +1939,7 @@ export default {
         },
         changeYd_gr(){
             let obj = {
-                YDKHTBH:this.modulesData.hd.mortgageInfo.ydkhth,
+                YDKHTBH:this.modulesData.hd.mortgageInfo.ydkhtbh,
                 DYRXM:this.modulesData.yd_gr[0].grqch,
                 DYRZJHM:this.modulesData.yd_gr[0].zjhm,
                 YDYQRMC:this.modulesData.hd.mortgageInfo.ydyqrmc
@@ -1956,7 +1955,7 @@ export default {
             
             return new Promise(ressolve=>{
                 this.$http.post('/clfzjjg/getYdyjkxx',{...obj}).then(res=>{
-                    this.modulesData.hd.mortgageInfo.ydkhth = res.YDYHTH
+                    this.modulesData.hd.mortgageInfo.ydkhtbh = res.YDKHTBH
                     this.modulesData.hd.mortgageInfo.jkbj = res.JKBJ
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
 

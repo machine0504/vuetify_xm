@@ -411,7 +411,7 @@
 								label="原贷款合同号" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="datainfo.hd.mortgageInfo.ydkhth"
+								v-model="datainfo.hd.mortgageInfo.ydkhtbh"
 							></bit-input>
 						</v-col>
 
@@ -423,7 +423,8 @@
 								label="原贷款合同总金额" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="datainfo.hd.mortgageInfo.lzhye"
+								suffix="元"
+								v-model="datainfo.hd.mortgageInfo.jkbj"
 							></bit-input>
 						</v-col>
 						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -500,7 +501,7 @@
 								label="原贷款合同号" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="maimaidata.hd.mortgageInfo.ydkhth"
+								v-model="maimaidata.hd.mortgageInfo.ydkhtbh"
 							></bit-input>
 						</v-col>
 
@@ -512,7 +513,8 @@
 								label="原贷款合同总金额" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="maimaidata.hd.mortgageInfo.lzhye"
+								suffix="元"
+								v-model="maimaidata.hd.mortgageInfo.jkbj"
 							></bit-input>
 						</v-col>
 						<v-col v-if="sfddygh==1&&maimaidata.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -850,7 +852,7 @@ export default {
 			}
 		}
        
-		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.ydkhth){
+		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.ydkhtbh){
 			this.sfddygh = 1
 		}
 		 //初始化带抵押过户信息
@@ -859,7 +861,7 @@ export default {
             }
 		}
 
-		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.ydkhth){
+		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.ydkhtbh){
 			this.sfddygh = 1
 		}
 		
