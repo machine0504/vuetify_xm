@@ -1149,7 +1149,7 @@ export default {
 		fileZhuzhai(){
 			let xszhuzhai = false
             this.ywData.jd_f.zhlist.forEach(zh=>{
-				if(zh.bcxszzmj>0){
+				if(zh.zh1bhjl.bcxszzmj>0){
 					xszhuzhai = true
 				}
 			})

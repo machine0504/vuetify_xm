@@ -274,7 +274,7 @@
                  //是否发起过冲正业务
                 let lsh = await this.$http.get('/validate/validate/repeat/cz?lsh='+item.jylsh)
                 if(lsh&&!lsh.isPass){
-                    this.$message.error(`存在已经发起的房源发布注销业务:${lsh.mesg}`)
+                    this.$message.error(`${lsh.mesg}`)
                     return false
                 }
                 let data =  new Date()

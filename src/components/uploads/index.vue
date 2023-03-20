@@ -302,6 +302,10 @@ export default {
         return {}
       },
     },
+    zjchange:{
+      type: String,
+      default: '',
+    }
   },
   watch: {
     machineCode(val) {
@@ -807,6 +811,10 @@ export default {
                 // };
               }
             } else {
+              let herader = {}
+              if(this.zjchange == 'change'){
+                herader = {headers:{change_data:this.grInfo.zjhm}}
+              }
               let reader = new FileReader()
               reader.readAsDataURL(v)
               const that = this
@@ -820,7 +828,7 @@ export default {
                     imgdata: that.valueUrl.split(',')[1],
                     suffix: 'pdf',
                     sjly: '现场拍摄',
-                  })
+                  },herader)
                   .then((res) => {
                     that.uoloadList.push(res)
                     that.$refs.inputer.value = ''
@@ -1042,7 +1050,12 @@ export default {
     },
     //压缩后上传
     async uploadImg(dataURL) {
+      let herader = {}
+      if(this.zjchange=='change'){
+        herader = {headers:{change_data:this.grInfo.zjhm}}
+      }
       await this.wordOcr(this.wjmc, this.ywbh, dataURL)
+      //重庆修改附件需要添加 头部参数
       await this.$http
         .post('/file/upload', {
           zjxh: this.wjxh,
@@ -1050,7 +1063,7 @@ export default {
           zjmc: this.wjmc,
           imgdata: dataURL,
           sjly: '现场拍摄',
-        })
+        },herader)
         .then((res) => {
           this.uoloadList.push(res)
           if (this.$refs.inputer) {
@@ -1063,7 +1076,11 @@ export default {
     deleteImg(e, item) {
       //阻止冒泡
       e.stopPropagation()
-      this.$http.get(`/file/delete?id=${item}`).then((res) => {
+      let herader = {}
+      if(this.zjchange=='change'){
+        herader = {headers:{change_data:this.grInfo.zjhm}}
+      }
+      this.$http.get(`/file/delete?id=${item}`,herader).then((res) => {
         this.uoloadList.splice(
           this.uoloadList.findIndex((val) => val.wjxh && val.wjxh === item),
           1

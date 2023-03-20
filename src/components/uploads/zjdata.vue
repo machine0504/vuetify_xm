@@ -5,13 +5,14 @@
       <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('邢台')>=0&&(data.hd .llywmc.indexOf('存量房转移') != -1)">
         获取签署文件
       </v-btn>
+      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
+              获取签署文件
+            </v-btn>
       <div v-if="!uploadState || !uploadEdit">
         <div class="bit-title" v-if="!notitle">
           <bit-title title="附件资料">
             <slot name='title'></slot>
-            <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
-              获取签署文件
-            </v-btn>
+           
             <template slot="btn" v-if="uploadEdit">
               <v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList && $bit.deviceType == 'Mobile'">
                 <span style="font-size: 16px">获取电子证照</span>
@@ -164,7 +165,7 @@
                 <span style="font-size: 16px">多合一查询</span>
               </v-btn>
             </div>
-            <up-load v-if="up.wjmc!='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
+            <up-load v-if="up.wjmc!='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :zjchange="zjchange" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
             <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') == -1" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
             <bjvideoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') != -1" :imgdata="up.uploadList"></bjvideoupload>
           </template>
@@ -532,6 +533,10 @@ export default {
     needGetwszm: {
       type: Boolean,
       default: true
+    },
+    zjchange:{
+      type: String,
+      default: "",
     }
   },
   async created() {

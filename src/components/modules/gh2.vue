@@ -656,6 +656,10 @@ export default {
       this.dialog1 = false
     },
     confirmHz() {
+      if (!this.currentItem.lzhye) {
+        this.$message.error('请先查询余额！');
+        return
+      }
       if (!this.currentItem.hzIndex) {
         this.$message.error('请选择户主！');
         return

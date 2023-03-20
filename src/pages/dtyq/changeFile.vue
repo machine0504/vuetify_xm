@@ -28,7 +28,7 @@
                             </div>
                         </v-card-text>
                     </v-card>
-                    <up-load  :ywbh="ywbh"  :zjlbData="fileList"></up-load>
+                    <up-load  :ywbh="ywbh"  :zjchange="change" :zjlbData="fileList"></up-load>
                 </v-tab-item>
 
                
@@ -48,7 +48,8 @@ export default {
         return {
 			tab:'',
             fileList:[],
-            ywbh:''
+            ywbh:'',
+            change:'change'
         }
     },
     async mounted(){

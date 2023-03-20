@@ -265,7 +265,6 @@ export default {
                 text :str,
 				value:o +''
 			}
-			console.log(obj)
 			this.youhui.unshift(obj)
 		}
 		this.youhui.unshift({text:'无',value:'无'})
