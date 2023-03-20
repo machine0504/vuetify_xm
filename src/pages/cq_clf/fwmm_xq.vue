@@ -45,7 +45,7 @@
             <div v-show="status=='3'">
                 <title_new :title="`录入资金监管信息(当前步骤:${stepCount - 2}/总步骤:${stepCount}) ${this.ywbh}`">
                 </title_new>
-                 <zjjg_clf :sfdlr='sfdlr' :sfkje='sfkje'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
+                 <zjjg_clf @change_jgyh="change_jgyh" :sfdlr='sfdlr' :sfkje='sfkje'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
@@ -210,12 +210,9 @@ export default {
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
-        
         //初始化带抵押过户信息
         if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined||this.modulesData.hd.mortgageInfo==''){
-			this.modulesData.hd.mortgageInfo = {
-                extensionInfo:{}
-            }
+			this.modulesData.hd.mortgageInfo = {}
 		}
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
@@ -396,6 +393,9 @@ export default {
             sfkje:0,
             //查询付款划转方式
             fkhzfs:'',
+
+            //监管银行
+            jgyh:[],
         }
     },
     methods:{
@@ -736,10 +736,10 @@ export default {
                                            this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                            return false
                                     }
-                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.lzh){
+                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.ydkhtbh){
                                         await this.changeYd_gr()
                                     }
-                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&!this.modulesData.hd.mortgageInfo.lzh){
+                                    if( this.status==3&&this.modulesData.hd.mortgageInfo&&!this.modulesData.hd.mortgageInfo.ydkhtbh){
                                         await this.changeYd_gr_dy()
                                     }
                                     if(this.fkhzfs=='存量房交易资金监管账户划转'&&this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
@@ -1934,45 +1934,56 @@ export default {
             })
             this.$http.get('/send/mesg/onOffline?phones='+phone.toString())
         },
+        change_jgyh(e){
+            this.jgyh = e
+        },
         changeYd_gr(){
             let obj = {
-                YDKHTBH:this.modulesData.hd.mortgageInfo.lzh,
+                YDKHTBH:this.modulesData.hd.mortgageInfo.ydkhtbh,
                 DYRXM:this.modulesData.yd_gr[0].grqch,
                 DYRZJHM:this.modulesData.yd_gr[0].zjhm,
-                YDYQRMC:this.modulesData.hd.mortgageInfo.grqc
+                YDYQRMC:this.modulesData.hd.mortgageInfo.ydyqrmc
             }
+            let jgyhdx = {}
+            this.jgyh.forEach(val=>{
+                if(this.modulesData.hd.mortgageInfo.ydyqrmc==val.dwqch){
+                    console.log(val)
+                    jgyhdx.grzjhm=val.zjhm;
+                    jgyhdx.zjlb=val.zjlb;
+                }
+            })
             
             return new Promise(ressolve=>{
                 this.$http.post('/clfzjjg/getYdyjkxx',{...obj}).then(res=>{
-                    this.modulesData.hd.mortgageInfo.lzh = res.YDYHTH
-                    this.modulesData.hd.mortgageInfo.lzhye = res.JKBJ
+                    this.modulesData.hd.mortgageInfo.ydkhtbh = res.YDKHTBH
+                    this.modulesData.hd.mortgageInfo.jkbj = res.JKBJ
                     this.modulesData.hd.mortgageInfo.jkqx = res.JKQX
 
-                    this.modulesData.hd.mortgageInfo.extensionInfo.dyzmbh = res.DYZMBH
-                    this.modulesData.hd.mortgageInfo.extensionInfo.qssj = res.QSSJ
-                    this.modulesData.hd.mortgageInfo.extensionInfo.zzsj = res.ZZSJ
+                    this.modulesData.hd.mortgageInfo.dyzmbh = res.DYZMBH
+                    this.modulesData.hd.mortgageInfo.qssj = res.QSSJ
+                    this.modulesData.hd.mortgageInfo.zzsj = res.ZZSJ
                     //抵押权修改
                     for(let i=0;i<this.modulesData.yd_gr.length;i++){
                         if(this.modulesData.yd_gr[i].qllb=='抵押权'){
                             let dyq = {}
-                            dyq.grqch = this.modulesData.hd.mortgageInfo.grqc
-                            dyq.zjhm = this.modulesData.hd.mortgageInfo.grzjhm
+                            dyq.grqch = this.modulesData.hd.mortgageInfo.ydyqrmc
+                            dyq.zjhm = jgyhdx.grzjhm
                             dyq.qllb = "抵押权"
                             dyq.js = "抵押人"
                             dyq.grlb = "抵押人"
-                            dyq.zjlb = this.modulesData.hd.mortgageInfo.extensionInfo.zjlb
+                            dyq.zjlb = jgyhdx.zjlb
                             this.modulesData.yd_gr[i] = dyq
                         }
                     }
 
                     for(let i=0;i< this.modulesData.yd_ql.dyq.length;i++){
                         let item = {}
-                        item.grqch =  this.modulesData.hd.mortgageInfo.grqc
-                        item.zjhm =  this.modulesData.hd.mortgageInfo.grzjhm
+                        item.grqch =  this.modulesData.hd.mortgageInfo.ydyqrmc
+                        item.zjhm =  jgyhdx.grzjhm
                         item.cjjg =  res.JKBJ
                         item.qlqsrq =  res.QSSJ
                         item.qljsrq =  res.ZZSJ
-                        item.zjlb =  this.modulesData.hd.mortgageInfo.extensionInfo.zjlb
+                        item.zjlb =  jgyhdx.zjlb
                         this.modulesData.yd_ql.dyq[i] = item
                     }
                     ressolve()

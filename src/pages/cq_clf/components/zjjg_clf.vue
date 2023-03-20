@@ -395,13 +395,12 @@
 								:disabled="!canEdit()"
 								:required="required"
 								label="原还款银行名称" 
-								v-model="datainfo.hd.mortgageInfo.grqc"
+								v-model="datainfo.hd.mortgageInfo.ydyqrmc"
 								:items="jgyhData"
 								itemText="dwqch"
 								itemValue="dwqch"
 								:rules="formRules.NOEmpty"
 								:noDefault='true'
-								@change="changedk"
 							></bit-select>
 						</v-col>
 						<v-col v-if="sfddygh==1&&datainfo.hd.mortgageInfo" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -412,7 +411,7 @@
 								label="原贷款合同号" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="datainfo.hd.mortgageInfo.lzh"
+								v-model="datainfo.hd.mortgageInfo.ydkhtbh"
 							></bit-input>
 						</v-col>
 
@@ -424,7 +423,8 @@
 								label="原贷款合同总金额" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="datainfo.hd.mortgageInfo.lzhye"
+								suffix="元"
+								v-model="datainfo.hd.mortgageInfo.jkbj"
 							></bit-input>
 						</v-col>
 						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -435,7 +435,7 @@
 								label="贷款起始日期" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="datainfo.hd.mortgageInfo.extensionInfo.qssj"
+								v-model="datainfo.hd.mortgageInfo.qssj"
 							></bit-input>
 						</v-col>
 						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -446,7 +446,7 @@
 								label="贷款结束日期" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="datainfo.hd.mortgageInfo.extensionInfo.zzsj"
+								v-model="datainfo.hd.mortgageInfo.zzsj"
 							></bit-input>
 						</v-col>
 				</v-row>
@@ -484,13 +484,13 @@
 								:disabled="!canEdit()"
 								:required="required"
 								label="原还款银行名称" 
-								v-model="maimaidata.hd.mortgageInfo.grqc"
+								v-model="maimaidata.hd.mortgageInfo.ydyqrmc"
 								:items="jgyhData"
 								itemText="dwqch"
 								itemValue="dwqch"
 								:rules="formRules.NOEmpty"
 								:noDefault='true'
-								@change="changedk"
+						
 							></bit-select>
 						</v-col>
 						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -501,7 +501,7 @@
 								label="原贷款合同号" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="maimaidata.hd.mortgageInfo.lzh"
+								v-model="maimaidata.hd.mortgageInfo.ydkhtbh"
 							></bit-input>
 						</v-col>
 
@@ -513,7 +513,8 @@
 								label="原贷款合同总金额" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="maimaidata.hd.mortgageInfo.lzhye"
+								suffix="元"
+								v-model="maimaidata.hd.mortgageInfo.jkbj"
 							></bit-input>
 						</v-col>
 						<v-col v-if="sfddygh==1&&maimaidata.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -524,7 +525,7 @@
 								label="贷款起始日期" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="maimaidata.hd.mortgageInfo.extensionInfo.qssj"
+								v-model="maimaidata.hd.mortgageInfo.qssj"
 							></bit-input>
 						</v-col>
 						<v-col v-if="sfddygh==1&&maimaidata.hd.hdmc!='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -535,7 +536,7 @@
 								label="贷款结束日期" 
 								:rules="formRules.NOEmpty"
 								maxlength="200"
-								v-model="maimaidata.hd.mortgageInfo.extensionInfo.zzsj"
+								v-model="maimaidata.hd.mortgageInfo.zzsj"
 							></bit-input>
 						</v-col>
 				</v-row>
@@ -851,17 +852,16 @@ export default {
 			}
 		}
        
-		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.lzh){
+		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.ydkhtbh){
 			this.sfddygh = 1
 		}
 		 //初始化带抵押过户信息
 		 if(this.datainfo.hd.mortgageInfo==null||this.datainfo.hd.mortgageInfo==undefined||this.datainfo.hd.mortgageInfo==''){
 			this.datainfo.hd.mortgageInfo = {
-                extensionInfo:{}
             }
 		}
 
-		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.lzh){
+		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.ydkhtbh){
 			this.sfddygh = 1
 		}
 		
@@ -1256,6 +1256,7 @@ export default {
 				}else{
 					this.jgyhData = res
 				}
+				this.$emit('change_jgyh',res)
 				this.jgyhData.forEach(item=>{
 					if(this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx&&this.datainfo.zjjg.jgxx.dwxh&&item.dwxh==this.datainfo.zjjg.jgxx.dwxh){
                         this.jgzzh = item.yhzh
@@ -1477,28 +1478,12 @@ export default {
 				}
 			})
 		},
-        changedk(e){
-			console.log(e)
-			if(e){
-				this.jgyhData.forEach(val=>{
-					if(val.dwqch==e){
-						console.log(val)
-						this.datainfo.hd.mortgageInfo.grzjhm=val.zjhm;
-						this.datainfo.hd.mortgageInfo.extensionInfo.zjlb=val.zjlb;
-					}
-				})
-			}else{
-				
-			}
-		},
 		changedy(e){
 			if(this.firstval=='自愿放弃资金监管'&&e ==1){
 				this.$message.error('带抵押过户必须选择资金监管!')
 				this.$nextTick(()=>{
 					if(!this.datainfo.hd.mortgageInfo){
-						this.datainfo.hd.mortgageInfo = {
-                            extensionInfo:{}
-						}
+						this.datainfo.hd.mortgageInfo = {}
 					}
                     this.sfddygh = 0
 					this.$forceUpdate()
@@ -1507,7 +1492,7 @@ export default {
 			}
 			if(e==0){
 				this.datainfo.hd.mortgageInfo = {
-					extensionInfo:{}
+					
 				}
 			}
 		},
