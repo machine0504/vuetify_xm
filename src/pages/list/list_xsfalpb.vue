@@ -161,7 +161,24 @@ export default {
                         }
                         if(this.cqfwlx.indexOf(zh.jzwjbyt)>=0){
                             zh.jzwjbytarr = []
-                            zh.jzwjbytarr.push(zh.jzwjbyt)
+                            if(zh.jzwjbyt.indexOf('住宅')>=0){
+                                zh.jzwjbytarr.push('住宅')
+                            }
+                            if(zh.jzwjbyt.indexOf('商业服务用房')>=0){
+                                zh.jzwjbytarr.push('商业')
+                            }
+                            if(zh.jzwjbyt.indexOf('办公用房')>=0){
+                                zh.jzwjbytarr.push('办公')
+                            }
+                            if(zh.jzwjbyt.indexOf('停车用房')>=0){
+                                zh.jzwjbytarr.push('停车')
+                            }
+                            if(zh.jzwjbyt.indexOf('仓储用房')>=0||zh.jzwjbyt.indexOf('工业')>=0||zh.jzwjbyt.indexOf('其它')>=0||zh.jzwjbyt.indexOf('附属')>=0||zh.jzwjbyt.indexOf('交通')>=0||zh.jzwjbyt.indexOf('特殊')>=0
+                            ||zh.jzwjbyt.indexOf('公共')>=0||zh.jzwjbyt.indexOf('医疗')>=0||zh.jzwjbyt.indexOf('科研')>=0||zh.jzwjbyt.indexOf('教育')>=0||zh.jzwjbyt.indexOf('文体')>=0||zh.jzwjbyt.indexOf('工业')>=0){
+                                if(zh.jzwjbytarr.indexOf('其他')<0){
+                                    zh.jzwjbytarr.push('其他')
+                                }
+                            }
                         }
                         else if(!biaozhun){
                             zh.jzwjbytarr = []
