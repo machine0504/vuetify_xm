@@ -347,7 +347,7 @@
 													>
 													</bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<!-- <bit-select :rules="formRules.NOEmpty" v-model="zh.skdw[0].khh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select> -->
 												    	<bit-autocomplete
 														:disabled="!canEditFn()"
@@ -1084,8 +1084,8 @@ export default {
 		},
 
 		khyhFn(obj){
-			this.ywData.yd_f.zhlist.skdw[0].khh = obj.yhmc
-			this.ywData.yd_f.zhlist.skdw[0].zzzjhm = obj.lhh
+			this.ywData.yd_f.zhlist[this.lhhindex].skdw[0].khh = obj.yhmc
+			this.ywData.yd_f.zhlist[this.lhhindex].skdw[0].zzzjhm = obj.lhh
 
 		},
 		showbankdialogFn(index){

@@ -654,6 +654,7 @@ export default {
                             if(this.QianZiZhuangTai.status=='0'){
                                 this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
+                                    this.showpdf = true
                                     this.BeginnewQianZi(()=>{
                                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
