@@ -688,7 +688,7 @@ export default {
                 this.modulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy, {});
               } else if (this.ywdy.hddy.hdczqllb == '限制权' && this.modulesData.jd_ql.xzq.length == 0) {
                 if (this.ywdy.hddy.hdczqllb == '限制权') {
-                  // this.modulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy);
+                  this.modulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy);
                 } else {
                   this.modulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy, {});
                 }
