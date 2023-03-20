@@ -158,6 +158,42 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="dialogwszm" fullscreen hide-overlay transition="fab-transition">
+      <v-card>
+        <v-toolbar dark color="primary">
+          <v-btn icon dark @click="closeDialog">
+            <v-icon large>mdi-close</v-icon>
+          </v-btn>
+          <v-btn icon dark @click="downloadPDf">
+            <v-icon large>mdi-arrow-down-thick</v-icon>
+          </v-btn>
+          <v-spacer></v-spacer>
+        </v-toolbar>
+        <v-list style='position:relative' three-line subheader>
+          <div class='dingge'></div>
+          <v-row justify="start" class="wrap"><iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe></v-row>
+        </v-list>
+        <v-divider></v-divider>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialog_xiazai" max-width="290">
+      <v-card>
+        <v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开下载</v-card-title>
+        <v-card-text>
+          <v-textarea solo name="input-7-4" label="Solo textarea" :value="allUrlBazm" id="form_tone"></v-textarea>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="green darken-1" text @click="copy">
+            复制
+          </v-btn>
+
+          <v-btn color="green darken-1" text @click="dialog_xiazai = false">
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 <script>
@@ -214,6 +250,11 @@ export default {
       disWqbaht: false,//网签备案合同
 
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
+      //
+      dialogwszm:false,
+      dialog_xiazai:false,
+      wszmlj:'',
+      allUrlBazm:''
     }
   },
   props: {
@@ -1031,12 +1072,83 @@ export default {
     },
     //预览PDF
     seePDF(item, wjxh) {
-      this.$bit.router.push('/pdf-view', {
-        pdfUrl: encodeURIComponent(
-          window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
-        ),
-        downloadurl: encodeURIComponent(item.zjlj),
-      })
+      if (window.baseConfig.versionType.indexOf('盐城') >= 0 && item.wjmc == '税票') {
+            this.wszmlj = window.baseConfig.baseUrl +`/file/downloadpdf?id=${wjxh}`
+            this.getNumPages(`/file/downloadpdf?id=${wjxh}`);
+            this.dialogwszm = true
+          }else{
+            this.$bit.router.push('/pdf-view', {
+              pdfUrl: encodeURIComponent(
+                window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
+              ),
+              downloadurl: encodeURIComponent(item.zjlj),
+            })
+          }
+    },
+    //vue-pdf预览方法
+    getNumPages(url) {
+      let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+      let pdfUrlBazm = window.baseConfig.baseUrl + url
+      console.log("pdfUrlBazm", pdfUrlBazm)
+      this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+      this.dialogwszm = true;
+    },
+    closeDialog() {
+      this.dialogwszm = false;
+    },
+    //完税证明下载
+    downloadPDf() {//下载文件
+      function checkMobile() {
+        var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+          "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+          "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+          "Opera Mini", "Opera Mobi",
+          "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+          "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+          "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+        var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+        var user_agent = navigator.userAgent.toString();
+        for (let i = 0; i < pda_user_agent_list.length; i++) {
+          if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+            return true;
+          }
+        }
+        var appName = navigator.appName.toString();
+        for (let i = 0; i < pda_app_name_list.length; i++) {
+          if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+            return true;
+          }
+        }
+        return false;
+      }
+      if (checkMobile()) {
+        //移动端------
+        let u = navigator.userAgent;
+        let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+        let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+        if (isAndroid) {
+          //这个是安卓操作系统
+          if (window.baseConfig.versionType == '连云港') {//连云港市 我的连云港
+            window.bitPlugins.openInBrowseLyg(this.wszmlj).then(res3 => {//打开外部浏览器
+            })
+          } else {
+            window.location.href = this.wszmlj;
+          }
+        }
+        if (isIOS) {
+          //这个是ios操作系统
+          this.dialog_xiazai = true;//使用复制链接的方法
+        }
+      } else {
+        //pc端------------
+        window.open(this.wszmlj);
+      }
+    },
+    copy() {
+      var copycode = document.getElementById("form_tone");
+      copycode.select(); // 选择对象
+      document.execCommand("Copy"); // 执行浏览器复制命令
+      this.$message.success("链接复制成功!");
     },
     //处理图片-缩略图
     compressImg(item, id) {
@@ -1112,5 +1224,20 @@ export default {
   top: 50%;
   transform: translate(-50%, -50%);
   border-radius: 20px;
+}
+.dingge {
+  width: 100%;
+  height: 35px;
+  background: #f3f3f3;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}
+.pdf-iframe {
+  width: 100%;
+  height: calc(100vh - 60px);
+  padding: 0;
+  margin: 0;
+  background-color: black;
 }
 </style>
