@@ -805,7 +805,7 @@ export default {
 		//获取房屋的信息和历史
 		async getHInfoAndHistoryFn(h){
 			await this.$loading.show();
-			await this.$http.post('/businesslpb/getlpbfwxx',{fbm:h.fbm},{ bitload: false }).then(async res=>{
+			await this.$http.post('/businesslpb/getlpbfwxx',{fbm:h.fbm,hdjdydm:h.hdjdydm},{ bitload: false }).then(async res=>{
 				this.tab = 'tab_fwxx';
 				this.dialogInfoHistory.show = true;
 				this.dialogInfoHistory.info.fwxx = (res.fwxx&&res.fwxx.length>0)?res.fwxx:[{}];

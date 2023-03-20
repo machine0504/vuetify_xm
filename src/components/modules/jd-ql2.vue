@@ -247,7 +247,7 @@
           <div class="modules-content"></div>
         </template>
         <template v-if="data.jd_ql.xzq.length > 0">
-          <div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.xzq,['grqch','zjhm'])" :key="'index_jd_ql_xzq' + index">
+          <div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.xzq,['grqch','zjhm'],true)" :key="'index_jd_ql_xzq' + index">
             <v-card outlined v-if="ql.grlb!=='解除限制方'&&ql.js!=='解除限制方'">
               <!-- <div class="del-btn-div" v-if="canEdit()">
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
