@@ -342,7 +342,9 @@ export default {
                                     return false
                                    
                                 }
-                                await this.$loading.show();
+                                this.$loading.show();
+                                await this.$api.saveData(this.modulesData)
+                                this.$loading.show();
                                 await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
                                     await this.$loading.hide();
                                     await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
