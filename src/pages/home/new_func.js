@@ -418,8 +418,8 @@ function customMenuAddGroup(menu){
     }
     //邢台法院执行
     let xtfyzx={
-        hdzsmc:'全款转让(法院执行)',
-        sjywmc:'全款转让(法院执行)',
+        hdzsmc:'存量房转让(法院执行)',
+        sjywmc:'存量房转让(法院执行)',
         fn:()=>{
             Vue.prototype.$bit.router.push('/list_clf?ywxh=15991&ywxlxh=17819')
         },
@@ -428,10 +428,10 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'xtfyzx'
     }
-    //预售许可反馈
+    //邢台继承
     let xtjc={
-        hdzsmc:'全款转让(继承)',
-        sjywmc:'全款转让(继承)',
+        hdzsmc:'存量房转让(继承)',
+        sjywmc:'存量房转让(继承)',
         fn:()=>{
             Vue.prototype.$bit.router.push('/list_clf?ywxh=15991&ywxlxh=18200')
         },
