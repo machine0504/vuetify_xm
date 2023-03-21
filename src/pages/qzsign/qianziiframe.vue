@@ -407,23 +407,23 @@ export default {
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{
 						this.isLoad = false
 						if(this.ywData.hd.faceStatus){
-							// for(let key in this.ywData.hd.faceStatus){
-							// 	if(key==this.grInfo.zjhm){
-							// 		this.ywData.hd.faceStatus[key] = true
-							// 	}
-							// }
-							// this.$api.saveData(this.ywData)
+							for(let key in this.ywData.hd.faceStatus){
+								if(key==this.grInfo.zjhm){
+									this.ywData.hd.faceStatus[key] = true
+								}
+							}
+							this.$api.saveData(this.ywData)
 						}
 						//this.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {ywbh: this.ywbh,grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm,rzbd: 1,cwyy: ''})
 					}).catch(async e=>{
 						//this.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {ywbh: this.ywbh,grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm,rzbd: 0,cwyy: ''})
 						//重庆暂时不启用线下签署模式
-						// if(!this.ywData.hd.faceStatus){
-						// 	this.ywData.hd.faceStatus = {}
-						// 	this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
-						// }else{
-						// 	this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
-						// }
+						if(!this.ywData.hd.faceStatus){
+							this.ywData.hd.faceStatus = {}
+							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
+						}else{
+							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false
+						}
 						
 						if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
 							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
@@ -440,19 +440,17 @@ export default {
 						this.$confirm(`人脸识别失败,是否需要再次人脸识别认证`,[
 							{text: '取消',onPress: async () =>{
 								if(this.ywData.hd.sjywmc.indexOf('存量房买卖合同注销')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖更内容')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
-									// this.$confirm(`请联系中介或卖方,进行线下签署`,[
-									// 	{text:'确定',onPress: async () =>{
-									// 		this.$router.replace(`/index`)
-									// 	}}
-									// ])
-									this.$router.replace(`/index`)
+									this.$confirm(`请联系中介或卖方,进行线下签署`,[
+										{text:'确定',onPress: async () =>{
+											this.$router.replace(`/index`)
+										}}
+									])
 								}else if(this.ywData.hd.sjywmc.indexOf('资金监管')>=0){
-									// this.$confirm(`请前往住建投窗口进行线下办理!`,[
-									this.$router.replace(`/index`)
-									// 	{text:'确定',onPress: async () =>{
-									// 		this.$router.replace(`/detail_clf_zijin?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.ywxh}`)
-									// 	}}
-									// ])
+									this.$confirm(`请前往住建投窗口进行线下办理!`,[
+										{text:'确定',onPress: async () =>{
+											this.$router.replace(`/detail_clf_zijin?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.ywxh}`)
+										}}
+									])
 								}else if(this.ywData.hd.sjywmc.indexOf('房源委托')>=0){
 									this.$router.replace(`/fwwt_xq?ywbh=${this.ywData.ywbh}&ywxh=${this.ywData.ywxh}`)
 								}else if(this.ywData.hd.sjywmc.indexOf('房源发布')>=0){
