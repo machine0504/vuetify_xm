@@ -4428,8 +4428,8 @@ const objArrayUniqueFn = ( objArr, keyArr,tlql ) => {
 		tlql = false;
 	}
 	if ( keyArr.length > 0 ) {
-		//铜陵 抵押 只返回第一条 20230107
-		if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&tlql){
+		//只返回第一条 20230107
+		if(tlql){
 			returnArr = objArr ? [objArr[0]] : [ ];
 		}else{
 			let arrids = [ ];
