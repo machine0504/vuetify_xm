@@ -85,8 +85,8 @@
                                     </v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管子账号" v-model='modulesData.hd.cancelTheContract.xnzzh'  disabled></bit-input></v-col> 
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="子账号余额" v-model='modulesData.hd.cancelTheContract.zzhye'  disabled></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-if="versionType.indexOf('盐城')>=0" auto-grow label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-if="versionType.indexOf('盐城')>=0" auto-grow label="保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  disabled></bit-input></v-col>
+                                    <v-col v-if="versionType.indexOf('盐城')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  auto-grow label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></bit-input></v-col>
+                                    <v-col v-if="versionType.indexOf('盐城')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  auto-grow label="保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管主账号" v-model='modulesData.hd.cancelTheContract.jgzzh'   disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">

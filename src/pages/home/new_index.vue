@@ -326,13 +326,10 @@ export default {
                 request.push(http_no_response.post('/bms/search/queryYwCount',{hddyxh:arr}))
               }
               Promise.all([...request]).then(res=>{
-                console.log(res)
                 res.forEach(item=>{
                   this.count = {...this.count,...item.data.data}
                 })
               })
-             
-           
               // http_no_response.post('/bms/search/queryYwCount',{hddyxh:ywxharr}).then(res=>{
               //   this.count = res.data.data
               // })
