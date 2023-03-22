@@ -135,35 +135,35 @@ export default {
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageSearch',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
-            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
+            this.yw_items = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
         if(this.tab=='委托'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQWeituoList',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
-            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
+            this.yw_items = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
         if(this.tab=='发布'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQFyfbList',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
-            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
+            this.yw_items = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
         if(this.tab=='网签'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQNonZjjgList',{...this.search,query:this.query,nonZjjg:'false'}).then(res=>{
             this.listLoad = false
-            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
+            this.yw_items = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
         if(this.tab=='监管'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQzjjgTKList',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
-            this.listData = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
+            this.yw_items = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
         }
       }

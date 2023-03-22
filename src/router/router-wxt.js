@@ -1114,4 +1114,10 @@ export default [
 		name: 'business_statistics_ysfx',
 		component: () => import('@/pages/business_statistics/business_statistics_ysfx')
 	},
+	// 2022-4-27 宝鸡预约
+	{
+		path: '/appointment',
+		name: 'appointment',
+		component: () => import('@/pages/appointment/index')
+	},
 ]
