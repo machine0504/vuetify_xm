@@ -695,6 +695,7 @@ export default {
     tlGetTdXx(wjmc, wjxh, index) {
       this.$http.post("/adiAllPost/dsj-dzzz-zzxz", {
         CertificateType: wjmc,
+        ywbh: this.ywbh
       }).then((res) => {
         if (res.dataList) {
           //证件压缩
@@ -1003,6 +1004,7 @@ export default {
               CertificateHolderName: v.grqch,
               CertificateNumber: CertificateNumber, //证照编号
               CertificateType: this.zjName(wjmc),
+              ywbh: this.ywbh
             })
             .then((res) => {
               if (res.dataList) {
@@ -1044,6 +1046,7 @@ export default {
             CertificateHolderName: this.grInfo.grqch,
             CertificateNumber: CertificateNumber, //证照编号
             CertificateType: this.zjName(wjmc),
+            ywbh: this.ywbh
           }).then((res) => {
             if (res.dataList) {
               //证件压缩
@@ -1100,6 +1103,7 @@ export default {
               CertificateHolderName: v.grqch,
               CertificateNumber: CertificateNumber, //证照编号
               CertificateType: this.zjName(wjmc),
+              ywbh: this.ywbh
             })
             .then((res) => {
               if (res.dataList) {
@@ -1140,6 +1144,7 @@ export default {
             CertificateHolderName: this.grInfo.grqch,
             CertificateNumber: CertificateNumber, //证照编号
             CertificateType: this.zjName(wjmc),
+            ywbh: this.ywbh
           }).then((res) => {
             if (res.dataList) {
               //证件压缩
@@ -1201,7 +1206,8 @@ export default {
     TLdownload() {
       this.$http.post('/adiAllPost/dsj-dzzz-zzxz', {
         CertificateType: this.zjName(this.currentItem.wjmc),
-        authToken: this.WSTToken
+        authToken: this.WSTToken,
+        ywbh: this.ywbh
       }).then(res => {
         if (res.dataList) {
           //证件压缩
@@ -1292,7 +1298,8 @@ export default {
       this.$api.getAdi('dsj-dzzz-zzxz', {
         CertificateType: this.zjName(this.currentItem.wjmc),
         CertificateHolderName: this.grInfo.grqch,
-        authToken: token
+        authToken: token,
+        ywbh: this.ywbh
       }).then(async res => {
         if (res.dataList) {
           //证件压缩

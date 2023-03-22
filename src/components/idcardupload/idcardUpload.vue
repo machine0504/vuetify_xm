@@ -458,6 +458,7 @@ export default {
         .post("/adiAllPost/dsj-dzzz-zzxz", {
           CertificateHolderCode: this.grInfo.zjhm,
           CertificateHolderName: this.grInfo.grqch,
+          ywbh: this.ywbh,
           CertificateNumber: '', //证照编号
           CertificateType: "中华人民共和国居民身份证",
         })
