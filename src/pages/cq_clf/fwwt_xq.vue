@@ -102,7 +102,7 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="身份证号码" v-model='item.zjhm'></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select auto-grow label="证件名称" disabled  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" ></bit-select></v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select auto-grow label="证件名称" disabled  v-model="item.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" ></bit-select></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
                                 </v-col>
