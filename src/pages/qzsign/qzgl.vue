@@ -180,7 +180,7 @@ export default {
 		},
 		//删除所有的签名签章业务
 		deleteyw(item){
-			this.$confirm(`业务编号:${item.ywbh},退回后将删除所有的电子签名签章数据,是否删除?`, [
+			this.$confirm(`业务编号:${item.ywbh},退回后需要重新开始签名签章，请谨慎操作，确认退回吗？?`, [
 				{ text: '暂不退回' },
 				{
 				text: '确认退回',
@@ -247,7 +247,7 @@ export default {
 									}
 									
 								}else{
-									this.$message.success('该业务已被其他签章管理员受理')
+									this.sl(item)
 								}
 							})
 						}
@@ -270,7 +270,8 @@ export default {
 										this.routerPush(item)
 									}
 								}else{
-									this.$message.success('该业务已被其他签章管理员受理')
+									this.sl(item)
+							
 								}
 							})
 						}else{
@@ -292,7 +293,7 @@ export default {
 										this.routerPush(item)
 									}
 								}else{
-									this.$message.success('该业务已被其他签章管理员受理')
+									this.sl(item)
 								}
 							})
 						}
@@ -336,6 +337,23 @@ export default {
 				]
 			}
 			
+		},
+
+		sl(obj){
+			let c = obj 
+			this.$confirm(`该业务已被其他签章管理员受理,您要重新受理吗？`, [
+				{ text: '取消' },
+				{
+				text: '重新受理',
+				onPress: async () => {
+					this.$loading.show();
+					this.$http.post('/jgdzqz/deleteFlowId',{ywbh:c.ywbh}).then(res=>{
+						this.$loading.hide();
+						this.qianzi(c)
+					})
+				}
+				}
+			]);
 		},
 	}
 };

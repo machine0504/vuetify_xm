@@ -197,7 +197,7 @@
                     pageSize : 20,
                 }
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQWeituoList',{query:this.query,...this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{cxqxlb:'dwDown',query:this.query,...this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
@@ -263,6 +263,7 @@
                         url='/bms/search/pageQueryCQWeituoList'
                         pagesearch.nonWq = 'true'
                         pagesearch.nonShenQing = 'true'
+                        pagesearch.cxqxlb = 'dwDown'
                     }else if(this.zt==1){
                         url='/bms/search/pageQueryCQNonZjjgList'
                         pagesearch.nonZjjg =false
@@ -287,7 +288,7 @@
 			async searchFn(){
                 this.listData = []
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{cxqxlb:'dwDown',...this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
