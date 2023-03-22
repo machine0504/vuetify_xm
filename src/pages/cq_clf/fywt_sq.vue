@@ -26,10 +26,10 @@
                     ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-date :today="false" :allowed-dates="datetestobj.alloweddate" auto-grow date label="协议开始时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
+                        <bit-date :today="false" :allowed-dates="datetestobj.alloweddate" auto-grow date label="协议开始时间" required :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qlqsrq'></bit-date>
                 </v-col>
                 <v-col v-if="saveObj.hd.ywxlxh!='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-date :today="false" :allowed-dates="datetestobj.alloweddate" auto-grow date label="协议结束时间" :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
+                        <bit-date :today="false" :allowed-dates="datetestobj.alloweddate" auto-grow date label="协议结束时间" required :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
                 </v-col>
                 <v-col v-if="saveObj.hd.ywxlxh=='80012'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled :today="false" auto-grow  label="协议结束时间" :rules="formRules.NOEmpty" v-model="showstr"></bit-input>
@@ -82,9 +82,12 @@
                                 <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                         </div>
                         <v-row class="pa-0 ma-0"  >
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.zjhm' :rules="formRules.IDRules" auto-grow label="身份证号码" ></bit-input></v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select   noDefault auto-grow required  label="证件名称"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select></v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input v-model='gr.zjhm' required :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty" auto-grow label="证件号码" ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' required :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input></v-col>
                         </v-row>
                     </div>
                 </v-card-text>
@@ -95,31 +98,31 @@
                 </bit-title>
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.hbdcdyhRules" v-model="saveObj.jd_f.zhlist[0].hlist[0].hdjdydm"  auto-grow label="不动产单元号" ></bit-input></v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input></v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].zl" auto-grow label="房屋坐落" ></bit-input></v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].jzmj" auto-grow label="建筑面积"></bit-input></v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].tnjzmj" auto-grow label="套内面积"></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.hbdcdyhRules" v-model="saveObj.jd_f.zhlist[0].hlist[0].hdjdydm"  auto-grow label="不动产单元号" ></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].zl" auto-grow label="房屋坐落" ></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].jzmj" auto-grow label="建筑面积"></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].tnjzmj" auto-grow label="套内面积"></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select label="建筑结构"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].jzjg' :items="$selectList.jzjg" item-text="dickey" item-value="dickey"></bit-select>
+                            <bit-select label="建筑结构"  :rules="formRules.NOEmpty" required  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].jzjg' :items="$selectList.jzjg" item-text="dickey" item-value="dickey"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select label="房屋户型"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].hx' :items="$selectList.hxjg" item-text="dickey" item-value="dickey"></bit-select>
+                            <bit-select label="房屋户型"  :rules="formRules.NOEmpty" required  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].hx' :items="$selectList.hxjg" item-text="dickey" item-value="dickey"></bit-select>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].xmmc" auto-grow label="小区名称"></bit-input></v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].xmmc" auto-grow label="小区名称"></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select label="规划用途"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt' :items="$selectList.fwlx" item-text="dickey" item-value="dickey"></bit-select>
+                            <bit-select label="规划用途"  :rules="formRules.NOEmpty" required  :noDefault='true' v-model='saveObj.jd_f.zhlist[0].hlist[0].ghyt' :items="$selectList.fwlx" item-text="dickey" item-value="dickey"></bit-select>
                         </v-col>
                        
 
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select label="是否抵押"  :rules="formRules.NOEmpty"  :noDefault='true' v-model="sfdy" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+                            <bit-select label="是否抵押"  :rules="formRules.NOEmpty" required  :noDefault='true' v-model="sfdy" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select label="是否查封"  :rules="formRules.NOEmpty"   :noDefault='true' v-model="sfcf" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+                            <bit-select label="是否查封"  :rules="formRules.NOEmpty" required   :noDefault='true' v-model="sfcf" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select label="居住权有无" :rules="formRules.NOEmpty"  :noDefault='true' v-model="sfjz" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+                            <bit-select label="居住权有无" :rules="formRules.NOEmpty" required  :noDefault='true' v-model="sfjz" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
                         </v-col>
                     </v-row>
                 </v-card-text>

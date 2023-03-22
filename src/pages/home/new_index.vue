@@ -127,6 +127,7 @@
 <script>
 /* eslint-disable */
 import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func'
+import {http_no_response} from '@/common/http'
 export default {
   components: {},
   data() {
@@ -296,7 +297,7 @@ export default {
           this.shzt = res[0].zt
           this.ywmcxh = res[0].ywmcxh
         })
-      	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
+      	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(async res=>{
           console.log(5555,res)
           // try{
           let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb,this.ywmcxh)
@@ -306,6 +307,7 @@ export default {
           if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管') !== -1){
             if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('体验区')!=-1){
               let ywxharr = []
+              let request = []
               this.menusGroup.forEach(fz=>{
                 fz.children.forEach(caidan=>{
                   if(caidan.hdmc!='申请'){
@@ -313,9 +315,24 @@ export default {
                   }
                 })
               })
-              this.$http.post('/bms/search/queryYwCount',{hddyxh:ywxharr}).then(res=>{
-                this.count = res
+              for(let i =0;i<ywxharr.length;i=i+5){
+                let arr = []
+                arr.push(ywxharr[i])
+                arr.push(ywxharr[i+1])
+                arr.push(ywxharr[i+2])
+                arr.push(ywxharr[i+3])
+                arr.push(ywxharr[i+4])
+                arr = arr.filter(item=> item!=undefined)
+                request.push(http_no_response.post('/bms/search/queryYwCount',{hddyxh:arr}))
+              }
+              Promise.all([...request]).then(res=>{
+                res.forEach(item=>{
+                  this.count = {...this.count,...item.data.data}
+                })
               })
+              // http_no_response.post('/bms/search/queryYwCount',{hddyxh:ywxharr}).then(res=>{
+              //   this.count = res.data.data
+              // })
             }
           }
           this.$forceUpdate()
