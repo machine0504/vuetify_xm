@@ -1,18 +1,10 @@
 <template>
   <div class="content">
     <div>
-      <v-img
-        :src="topImg"
-        width="100%"
-        :height="$bit.deviceType == 'PC'?'200px':'180px'"
-      ></v-img>
+      <v-img :src="topImg" width="100%" :height="$bit.deviceType == 'PC'?'200px':'180px'"></v-img>
     </div>
     <div class="content_ren">
-      <v-img
-        src="../../assets/cq/user_page_ren.svg"
-        width="70px"
-        height="70px"
-      ></v-img>
+      <v-img src="../../assets/cq/user_page_ren.svg" width="70px" height="70px"></v-img>
     </div>
     <div class="content_grqch">
       <span>{{ grInfo.grqch }}</span>
@@ -59,100 +51,116 @@ export default {
       fwversion: '',
       cordova: '',
       versionType: window.baseConfig.versionType,
-      topImg:require('../../assets/cq/user_page_bg.svg')
+      topImg: require('../../assets/cq/user_page_bg.svg')
     }
   },
   created() {
-        this.$emit('dqbotval',2)
-        //给app.vue传递值表示是新版界面 
-        this.$emit('newpage',true)
-        if(this.versionType.indexOf('宝鸡')!=-1){
-          if(this.$bit.deviceType == 'PC'){
-            this.topImg=require('../../assets/cq/bj_user_page_bg_pc.svg')
-          }else{
-            this.topImg=require('../../assets/cq/bj_user_page_bg.svg')
-          }
-        }else{
-          if(this.$bit.deviceType == 'PC'){
-              this.topImg=require('../../assets/cq/user_page_bg_pc.svg')
-          }
-        }
-      this.dwlb =
-        this.grInfo.dqdwlb.indexOf('消费者') !== -1
-          ? '游客'
-          : this.grInfo.dqdwlb.indexOf('有房家庭') !== -1
+    this.$emit('dqbotval', 2)
+    //给app.vue传递值表示是新版界面 
+    this.$emit('newpage', true)
+    if (this.versionType.indexOf('宝鸡') != -1) {
+      if (this.$bit.deviceType == 'PC') {
+        this.topImg = require('../../assets/cq/bj_user_page_bg_pc.svg')
+      } else {
+        this.topImg = require('../../assets/cq/bj_user_page_bg.svg')
+      }
+    } else {
+      if (this.$bit.deviceType == 'PC') {
+        this.topImg = require('../../assets/cq/user_page_bg_pc.svg')
+      }
+    }
+    this.dwlb =
+      this.grInfo.dqdwlb.indexOf('消费者') !== -1
+        ? '游客'
+        : this.grInfo.dqdwlb.indexOf('有房家庭') !== -1
           ? '个人'
           : this.grInfo.dqdwlb.indexOf('有房单位') !== -1
-          ? '购房企业和有房企业'
-          : this.grInfo.dqdwlb.indexOf('住建/房管') !== -1
-          ? '住建/房管局'
-          : this.grInfo.dqdwlb.indexOf('权籍调查企业') !== -1
-          ? '权调企业'
-          : this.grInfo.dqdwlb
-          this.dqversion = this.$store.getters['appBar/get'].version.dqversion
-          this.fwversion = this.$store.getters['appBar/get'].version.fwversion
-          this.cordova = window.cordova
-      //配置菜单
-      if(this.grInfo.dqdwlb.indexOf('有房家庭') !== -1||this.grInfo.dqdwlb.indexOf('有房单位') !== -1){
-        if (this.cordova ||this.$bit.deviceType == 'PC'||window.baseConfig.lb.indexOf('测试')!=-1) {
-          this.items = [
-            { text: '返回首页', icon: 'mdi-home', to: '/index' },
-            { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
-            { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile',},
-            { text: this.versionType.indexOf('重庆')!=-1?'我的账号':'我的单位', icon: 'mdi-account', to: '/user/myunit' },
-            { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList',},
-            { text: '我的收藏', icon: 'mdi-android-messages', to: '/list_collect',},
-            { text: '退出登录', icon: 'mdi-handball', to: '' },
-          ]
-        } else {
-          this.items = [
-            { text: '返回首页', icon: 'mdi-home', to: '/index' },
-            { text: this.versionType.indexOf('重庆')!=-1?'我的账号':'我的单位', icon: 'mdi-account', to: '/user/myunit' },
-            { text: '意见反馈', icon: 'mdi-message-text',to: '/feedList',},
-            { text: '我的收藏', icon: 'mdi-android-messages', to: '/list_collect',},
-          ]
-        }
-      }else{
-        if (this.cordova ||this.$bit.deviceType == 'PC'||window.baseConfig.lb.indexOf('测试')!=-1) {
-          this.items = [
-            { text: '返回首页', icon: 'mdi-home', to: '/index' },
-            { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
-            { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile',},
-            { text: this.versionType.indexOf('重庆')!=-1?'我的账号':'我的单位', icon: 'mdi-account', to: '/user/myunit' },
-            { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList',},
-            { text: '退出登录', icon: 'mdi-handball', to: '' },
-          ]
-        } else {
-          this.items = [
-            { text: '返回首页', icon: 'mdi-home', to: '/index' },
-            { text: this.versionType.indexOf('重庆')!=-1?'我的账号':'我的单位', icon: 'mdi-account', to: '/user/myunit' },
-            { text: '意见反馈', icon: 'mdi-message-text',to: '/feedList',},
-          ]
-        }
+            ? '购房企业和有房企业'
+            : this.grInfo.dqdwlb.indexOf('住建/房管') !== -1
+              ? '住建/房管局'
+              : this.grInfo.dqdwlb.indexOf('权籍调查企业') !== -1
+                ? '权调企业'
+                : this.grInfo.dqdwlb
+    this.dqversion = this.$store.getters['appBar/get'].version.dqversion
+    this.fwversion = this.$store.getters['appBar/get'].version.fwversion
+    this.cordova = window.cordova
+    //配置菜单
+    if (this.grInfo.dqdwlb.indexOf('有房家庭') !== -1 || this.grInfo.dqdwlb.indexOf('有房单位') !== -1) {
+      if (this.cordova || this.$bit.deviceType == 'PC' || window.baseConfig.lb.indexOf('测试') != -1) {
+        this.items = [
+          { text: '返回首页', icon: 'mdi-home', to: '/index' },
+          { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
+          { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile', },
+          { text: this.versionType.indexOf('重庆') != -1 ? '我的账号' : '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList', },
+          { text: '我的收藏', icon: 'mdi-android-messages', to: '/list_collect', },
+          { text: '退出登录', icon: 'mdi-handball', to: '' },
+        ]
+      } else {
+        this.items = [
+          { text: '返回首页', icon: 'mdi-home', to: '/index' },
+          { text: this.versionType.indexOf('重庆') != -1 ? '我的账号' : '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedList', },
+          { text: '我的收藏', icon: 'mdi-android-messages', to: '/list_collect', },
+        ]
       }
-      //重庆移除返回首页按钮
-      if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1||(this.versionType.indexOf('宝鸡')!=-1&&this.$bit.deviceType != 'PC')||this.versionType.indexOf('济源')!=-1||this.versionType.indexOf( '延安' ) != -1||this.versionType.indexOf( '邢台' ) != -1||this.versionType.indexOf( '体验' ) != -1||this.versionType.indexOf( '息县' ) != -1||this.versionType.indexOf( '府谷' ) != -1){
-        this.items.shift()
-      }
-      //超级管理员
-      if (this.grInfo.grxh === 1) {
+      if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
         this.items.push({
-          text: '管理设置',
-          icon: 'mdi-youtube-studio',
-          to: '/user/setting',
-        })
-        this.items.push({
-          text: '菜单设置',
-          icon: 'mdi-folder',
-          to: '/user/menu',
+          text: "我的预约", icon: "mdi-message-text", to: "/appointment",
         })
       }
-      //移除意见反馈
-      if(this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('汉中')!=-1){
-        this.items = this.items.filter(item=>{
-          return item.text!='意见反馈'||item.text!='我的收藏'
-        })
+    } else {
+      if (this.cordova || this.$bit.deviceType == 'PC' || window.baseConfig.lb.indexOf('测试') != -1) {
+        this.items = [
+          { text: '返回首页', icon: 'mdi-home', to: '/index' },
+          { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
+          { text: '修改手机', icon: 'mdi-tablet-android', to: '/user/resetmobile/mobile', },
+          { text: this.versionType.indexOf('重庆') != -1 ? '我的账号' : '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList', },
+          { text: '退出登录', icon: 'mdi-handball', to: '' },
+        ]
+      } else {
+        this.items = [
+          { text: '返回首页', icon: 'mdi-home', to: '/index' },
+          { text: this.versionType.indexOf('重庆') != -1 ? '我的账号' : '我的单位', icon: 'mdi-account', to: '/user/myunit' },
+          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedList', },
+        ]
       }
+      if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
+        if (this.grInfo.dqdwlb.indexOf('住建') != -1||this.grInfo.dqdwlb.indexOf('资规') != -1) {
+          this.items.push({
+            text: "全部预约", icon: "mdi-message-text", to: "/appointment",
+          })
+        } else {
+          this.items.push({
+            text: "我的预约", icon: "mdi-message-text", to: "/appointment",
+          })
+        }
+      }
+    }
+    //重庆移除返回首页按钮
+    if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('盐城') != -1 || this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('铜陵') != -1 || (this.versionType.indexOf('宝鸡') != -1 && this.$bit.deviceType != 'PC') || this.versionType.indexOf('济源') != -1 || this.versionType.indexOf('延安') != -1 || this.versionType.indexOf('邢台') != -1 || this.versionType.indexOf('体验') != -1 || this.versionType.indexOf('息县') != -1 || this.versionType.indexOf('府谷') != -1) {
+      this.items.shift()
+    }
+    //超级管理员
+    if (this.grInfo.grxh === 1) {
+      this.items.push({
+        text: '管理设置',
+        icon: 'mdi-youtube-studio',
+        to: '/user/setting',
+      })
+      this.items.push({
+        text: '菜单设置',
+        icon: 'mdi-folder',
+        to: '/user/menu',
+      })
+    }
+    //移除意见反馈
+    if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('汉中') != -1) {
+      this.items = this.items.filter(item => {
+        return item.text != '意见反馈' || item.text != '我的收藏'
+      })
+    }
   },
   methods: {
     //退出登录
@@ -160,7 +168,7 @@ export default {
       this.$confirm('确定要退出登录?', [
         {
           text: '取消',
-          onPress: () => {},
+          onPress: () => { },
         },
         {
           text: '确定',
