@@ -500,10 +500,7 @@ export default {
           } else {
             this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh, ywxh: this.ywxh });
           }
-        } else if (item.llywmc.indexOf('房源发布') != -1) {
-          this.$bit.router.push('/detail_clf_fbyw', { ywbh: item.ywbh, ywxh: this.ywxh });
-        }
-        else {
+        }else {
           if (this.$bit.isStaffFn(item, item) === '是') {
             this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: this.ywxh });
           } else if (((item.xgrdwjs && item.xgrdwjs.indexOf('经纪企业') != -1) || (item.xgr && item.xgr.yd_xgr && item.xgr.yd_xgr.dwlb.indexOf('经纪企业') != -1)) && item.sjywmc.indexOf('抵(抵押)') == -1 && item.jfjfz != '是') {

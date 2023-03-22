@@ -50,7 +50,7 @@
 										</template>
 									</bit-title>
 								</div>
-								<div v-for="(ql, index) in dyxxData" :key="'indexdyq_' + index">
+								<div v-for="(ql, index) in data.businessinfo.dyxxData" :key="'indexdyq_' + index">
 									<v-card outlined v-if="ql.bdcdjdydm==zh.zhdjdydm">
 										<div class="del-btn-div">
 											<v-btn title="移除" v-if="canEdit()" class="del-btn" depressed text color="error" @click="dyqkDelFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -69,9 +69,9 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-select label="抵押物分类" :disabled="!canEdit()" :items="$selectList.dywfl" item-text="dickey" item-value="dicvalue" v-model="ql.dywfl"></bit-select>
 												</v-col>
-												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" :disabled="!canEdit()" auto-grow clearable v-model="ql.bdcdjzmh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="不动产登记单元代码" auto-grow clearable v-model="ql.bdcdjdydm"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积" :disabled="!canEdit()" auto-grow clearable v-model="ql.dymj" suffix="平米"></bit-input></v-col>
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="不动产登记证明号" :disabled="!canEdit()" auto-grow clearable v-model="ql.bdcdjzmh"></bit-input></v-col> -->
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-show="isgoShow"><bit-input disabled label="不动产登记单元代码" auto-grow clearable v-model="ql.bdcdjdydm"></bit-input></v-col>
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押面积" :disabled="!canEdit()" auto-grow clearable v-model="ql.dymj" suffix="平米"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押金额" :disabled="!canEdit()" auto-grow clearable v-model="ql.dyje" suffix="元"></bit-input></v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押人全称" :disabled="!canEdit()" auto-grow clearable v-model="ql.dyrqc"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="抵押权人全称" :disabled="!canEdit()" auto-grow clearable v-model="ql.dyqr"></bit-input></v-col>
@@ -128,6 +128,7 @@ export default {
 			formRules,
 			nameExit,
 			show:false,
+			isgoShow:false,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			dyxxData:[]
 		};
@@ -160,7 +161,7 @@ export default {
 		//获取预售许可的抵押情况
 		async getYsxkdyxxFn(callback){
 			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
-				this.dyxxData = res.ysxkdyxx;
+				this.data.businessinfo.dyxxData = res.ysxkdyxx;
 				if(callback){
 					callback();
 				}
@@ -168,23 +169,9 @@ export default {
 				await this.$loading.show();
 			})
 		},
-		//保存预售许可的抵押情况
-		async saveYsxkdyxxFn(){
-			return new Promise((resolve, reject)=>{
-				this.$http.post('/v2/business/ysxk/saveYsxkdyxx',{ywbh:this.ywbh,ysxkdyxx:this.dyxxData},{bitload:false}).then(async res=>{
-					resolve(res)
-				}).catch(async err=>{
-					await this.$loading.hide();
-					reject(err)
-				})
-			})
-		},
-		saveYsxkdyxxHttp(){
-			return this.$http.post('/v2/business/ysxk/saveYsxkdyxx',{ywbh:this.ywbh,ysxkdyxx:this.dyxxData},{bitload:false});
-		},
 		//抵押情况添加
 		dyqkAddFn(zh){
-			this.dyxxData.push({
+			this.data.businessinfo.dyxxData.push({
 				dywfl:'1',
 				dyrqc:this.grInfo.dwinfo.dwqch,
 				bdcdjdydm:zh.zhdjdydm
@@ -194,8 +181,8 @@ export default {
 		//抵押情况删除
 		dyqkDelFn(ql){
 			ql.sfyx = '0';
-			let delIndex = this.dyxxData.findIndex(val => val.sfyx && val.sfyx == '0');
-			this.dyxxData.splice(delIndex, delIndex>-1?1:0);
+			let delIndex = this.data.businessinfo.dyxxData.findIndex(val => val.sfyx && val.sfyx == '0');
+			this.data.businessinfo.dyxxData.splice(delIndex, delIndex>-1?1:0);
 			this.$forceUpdate()
 		}
 	}
