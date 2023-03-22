@@ -413,7 +413,7 @@ export default {
 			if(this.versionType.indexOf('重庆')<0&&this.versionType.indexOf('延安')<0&&this.versionType.indexOf('连云港')<0){
                 return false
 			}
-			if(gr.zjhm&&gr.zjhm.length<14){
+			if(gr.zjhm&&gr.zjhm.length<14&&gr.zjlb!='居民身份证'){
 				return false
 			}
 			//小于18岁
