@@ -302,41 +302,7 @@ function userRouter(res, grlb, typeArray, shzt) {
                                     sunItem.hddyymxh = sunItem.hddyymxh.replace('list', 'list_qf');
                                     Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                                 }
-                            } else if (sunItem.llywmc.indexOf('房源委托')!=-1){
-                                //由于房源发布点击按钮就要生成ywbh
-                                        let dw = await Vue.prototype.$api.getDwInfo({dwqch:grInfo.dwinfo.dwqch,zjhm:grInfo.dwinfo.zjhm?grInfo.dwinfo.zjhm:''},{errorHandle:false})
-                                        let data =  await Vue.prototype.$bit.modulesDataFn({})
-                                            let zjr = {
-                                                qllb: '',
-                                                grlb: '代理人',
-                                                grqch: grInfo.grqch,
-                                                zjlb: grInfo.zjlb,
-                                                zjhm: grInfo.zjhm,
-                                                lxdh: grInfo.lxdh ? grInfo.lxdh : '',
-                                                dz: grInfo.dz ? grInfo.dz : '',
-                                                grxh:grInfo.grxh,
-                                                js:'代理人',
-                                                zjrlb:'代理人',
-                                                dwxx:{
-                                                    dwqch: dw.dwqch,
-                                                    zjlb: dw.zjlb,
-                                                    zjhm: dw.zjhm,
-                                                    dz: dw.dz ? dw.dz : '',
-                                                    dwxh: dw.dwxh,
-                                                    js:'经纪企业',
-                                                    lxdh: dw.lxdh ? dw.lxdh : '',
-                                                }
-                                            }
-                                          
-                                            data.zjr.push(zjr)
-                                            data.ywxh = 80020
-                                            data.hd.ywxlxh = '80010'
-                                            let ywbh = await Vue.prototype.$http.post('/v2/business/getYwbh/direct',{ywxh:80020,ywxlxh:80010,optId:grInfo.grxh})
-                                            await Vue.prototype.$http.post('/v2/business/save/temp/data',{ywbh:ywbh,data:data})
-                                            Vue.prototype.$bit.router.push('/apply_clf_fb?ywbh',{ywbh:ywbh,ywxh:80020})
-                                         
-                                   
-                            } else if (sunItem.llywmc.indexOf('存量房') != -1) {
+                            }  else if (sunItem.llywmc.indexOf('存量房') != -1) {
                                 if (grInfo.dwinfo.dwlb == '经纪企业') {
                                     let shareConfig = {
                                         config3: `请分享二维码给卖方授权`

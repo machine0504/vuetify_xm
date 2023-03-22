@@ -38,6 +38,9 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
 						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4" v-if="ywxh==7648">
+							<bit-input auto-grow label="行政区划" v-model="item.ssxzqhmc" disabled></bit-input>
+						</v-col>
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="单位名称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>

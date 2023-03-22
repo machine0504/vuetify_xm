@@ -1034,11 +1034,11 @@ export default {
       }
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
         return false;
-      } else
-        //这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
-        if (this.forceNoChange) {
-          return false
-        }
+      } 
+			//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
+			if (this.forceNoChange) {
+				return false
+			}
       //重庆只要传入changeInfo 为true就能修改
       if (this.changeInfo) {
         return true
@@ -1070,7 +1070,7 @@ export default {
           return false;
         }
       } else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1 && this.data.hd.jfjfz && this.data.hd.jfjfz == '是') {
-        if (this.versionType.indexOf('宝鸡') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+        if ((this.versionType.indexOf('宝鸡') != -1||this.versionType.indexOf('延安') != -1) && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
           return true;
         } else if (this.confirm.dlr == '是' && this.data.hd.hdwzh == '首活动' && this.ywdy.hddy.hdczqllb == '所有权') {
           if (this.grInfo.dwinfo.dwlb === '经纪企业') {
