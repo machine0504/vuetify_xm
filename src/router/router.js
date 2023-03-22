@@ -96,11 +96,6 @@ router.beforeEach(async (to, from, next) => {
 			storageZdVersion = zdVersion;
 			//将数据字典挂载到vue上
 			Vue.prototype.$selectList = tempSelectList;
-			let arr = ''
-			Vue.prototype.$selectList.csdm.forEach(item=>{
-				arr = arr+','+item.dicvalue
-			})
-			console.log(arr)
 			console.log('字典获取')
 		})
 	}
