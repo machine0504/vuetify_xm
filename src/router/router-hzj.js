@@ -263,11 +263,7 @@ export default [
 		name: 'goPosPay',
 		component: ( ) => import( '@/pages/pay/goPosPay' ),
 	}
-	,{
-		path: '/apply_clf_fb',
-		name: 'apply_clf_fb',
-		component: ( ) => import( '@/pages/apply/apply_clf_fb.vue' ),
-	},
+	,
 	{
 		path: '/list_jghs',
 		name: 'list_jghs',

@@ -486,14 +486,7 @@ export default {
           this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('现售许可') != -1) {
           this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf("房源发布") != -1) {
-          if (item.zl == null) {
-            await this.$loading.hide();
-            this.$bit.router.push('/apply_clf_fb', { ywbh: item.ywbh });
-          } else {
-            this.$bit.router.push('/detail_clf_fb', { ywbh: item.ywbh, ywxh: item.hddyxh });
-          }
-        }else if (item.llywmc.indexOf('单位新建') != -1) {
+        } else if (item.llywmc.indexOf('单位新建') != -1) {
           this.$bit.router.push('/ctt/res/ndw/yw/detail', {
             ywbh: item.ywbh,
             ywdl: 6518,
