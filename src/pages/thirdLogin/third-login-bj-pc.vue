@@ -93,7 +93,6 @@ export default {
 						}
 					}
 					await this.$loading.hide();
-					console.log('/'+_topath)
 					await this.$bit.router.replace('/'+_topath);
 					
         });
