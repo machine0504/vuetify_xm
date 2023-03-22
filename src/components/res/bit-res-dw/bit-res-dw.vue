@@ -115,10 +115,10 @@
 						auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="!isbeiHai">
-						<bit-input v-model="dw.zzzjqc" required maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.nameRules" clearable auto-grow ></bit-input>
+						<bit-input v-model="dw.zzzjqc" required maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.nameRules" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+						<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.NOEmpty" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
@@ -128,27 +128,27 @@
 					</v-col>
 					<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="50" :counter="4" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="qtzjhmRules" 
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="50" :counter="18" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="validateRules.NOEmpty"
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="Mobilerules"
+						maxlength="50" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required :label="dlrorglyxm" v-model="dw.dlrqch" :rules="validateRules.nameRules"
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="50" :counter="4" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required :label="dlrorglyzjhm" v-model="dw.dlrzjhm" :rules="validateRules.IDRules" 
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						<bit-input required :label="dlrorglyzjhm" v-model="dw.dlrzjhm" :rules="qtzjhmRules" 
+						maxlength="50" :counter="18" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required :label="dlrorglylxdh" v-model="dw.dlrlxdh" :rules="validateRules.NOEmpty"
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						<bit-input required :label="dlrorglylxdh" v-model="dw.dlrlxdh" :rules="Mobilerules"
+						maxlength="50" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
@@ -237,7 +237,16 @@
 				validateRules: {
 					...validateRules
 				},
-				qtzjhmRules: [v => !!v || "证件号码不能为空"],
+				qtzjhmRules: [
+					v => !!v || "身份证不能为空",
+					v =>
+					/(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
+					"身份证格式不正确"
+				],
+				Mobilerules: [
+					v => !!v || "手机号不能为空",
+					v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
+				],
 				ywxh: null,
 				dia:{
 					text:false
@@ -307,7 +316,7 @@
 			}else{
 				this.dlrorglyxm= "委托代理人姓名";
 				this.dlrorglyzjhm= "委托代理人证件号码";
-				this.dlrorglylxdh= "委托代理人姓名";
+				this.dlrorglylxdh= "委托代理人联系电话";
 			}
 			
 			console.log('dwlb=====',this.dwlb);
