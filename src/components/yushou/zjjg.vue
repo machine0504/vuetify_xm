@@ -24,7 +24,7 @@
 						</template>
 					</bit-title>
 				</div>
-				<div v-for="(jg, index) in zjjgxxData" :key="'indexzjjg_' + index">
+				<div v-for="(jg, index) in data.businessinfo.zjjgxxData" :key="'indexzjjg_' + index">
 					<v-card outlined>
 						<div class="del-btn-div" v-if="versionType.indexOf('北海')<0">
 							<v-btn title="移除" class="del-btn" depressed text color="error" @click="zjjgDelFn(jg)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -50,7 +50,7 @@
 					<bit-title title="资金监管">
 					</bit-title>
 				</div>
-				<div v-for="(jg, index) in zjjgxxData" :key="'indexzjjg_' + index">
+				<div v-for="(jg, index) in data.businessinfo.zjjgxxData" :key="'indexzjjg_' + index">
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
@@ -65,6 +65,19 @@
 				</div>
 			</div>
 		</template>
+		<div class="modules-div" v-if="versionType.indexOf('盐城')>=0 && ywdy.hddy.sjywmc=='预售许可新建'">
+			<v-card flat>
+				<div class="bit-title"><bit-title title="资金监管文件"></bit-title></div>
+				<v-card outlined>
+					<v-card-text class="pa-2 pb-3 pt-1">
+						<div class="modules-content" style="margin-bottom: 0px;">
+							<v-btn class="px-0 pr-3" style="margin-left: 20px;" depressed text dark color="#FF9652" @click="go_ContractFn(3)"><span style="line-height: 20px;">{{zjjgxy}}</span></v-btn>
+						    <v-btn class="px-0 pr-3"  depressed text dark color="#FF9652" @click="go_ContractFn(4)"><span style="line-height: 20px;">{{jgbd}}</span></v-btn>
+						</div>
+					</v-card-text>
+				</v-card>
+			</v-card>
+		</div>
 		<div class="classbts" v-if="versionType.indexOf('邢台') != -1 && ywdy.hddy.hdmc !='申请'">
 			<div class="btn-div">
 				<v-row justify="center">
@@ -139,6 +152,8 @@ export default {
 			formRules,
 			nameExit,
 			show:false,
+			zjjgxy:"资金监管协议",
+			jgbd:"资金监管标的",
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			zjjgxxData:[],
 			zjjgxxList:[],
@@ -163,8 +178,8 @@ export default {
 			await this.getYsxkdyxxFn(async ()=>{
 				this.show = true;
 				if(this.versionType.indexOf('北海')>=0){
-					console.log('资金监管信息获取值',this.zjjgxxData);
-					if(this.zjjgxxData && this.zjjgxxData.length==0){
+					console.log('资金监管信息获取值',this.data.businessinfo.zjjgxxData);
+					if(this.data.businessinfo.zjjgxxData && this.data.businessinfo.zjjgxxData.length==0){
 						this.zjjgAddFn();
 					}
 				}
@@ -210,16 +225,49 @@ export default {
 				}
 			}		
 		},
+		//盐城预售预览合同
+		async go_ContractFn(ht) {
+			let pdfUrl="";
+			if(ht==3 || ht==4){//预售方案或者拟售单价表
+				for(let l = 0; this.data.businessinfo.zjjgxxData.length > l; l++){
+					let yw_bh= this.data.businessinfo.zjjgxxData[l].jgxybh;
+					if(yw_bh!=null || yw_bh!=""){
+						await this.$http.post('v1/business/queryPdfForWorkflow', { ywbh: yw_bh }).then(async res => {
+							let processHtData = res;
+							if(processHtData.length>0){
+								for(let i = 0; processHtData.length > i; i++) {
+									for (let j = 0; processHtData[i].wj.length > j; j++) {
+										if(ht==3){
+											if(processHtData[i].wj[j].mc=='资金监管协议'){
+												pdfUrl=processHtData[i].wj[j].lj;
+											}
+										}else{
+											if(processHtData[i].wj[j].mc.indexOf('监管标的')!=-1){
+												pdfUrl=processHtData[i].wj[j].lj;
+											}
+										}
+									}
+								}
+							}
+						});
+					}else{
+						this.$message.error("监管协议编号不能为空!");
+					}
+				}
+			}
+			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(window.baseConfig.baseUrl + pdfUrl)
+			this.$router.push(allUrl) 
+		},
 		//获取预售许可的资金监管
 		async getYsxkdyxxFn(callback){
 			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
-				this.zjjgxxData = res.ysxkzjjgxx;
+				this.data.businessinfo.zjjgxxData = res.ysxkzjjgxx;
 				if(this.versionType.indexOf('北海')>=0){
 					console.log('北海资金监管资金监管信息获取值',this.zjjgxxList);
 					for(let l = 0; this.zjjgxxList.length > l; l++){
 						if(this.jgxybh && this.jgxybh==this.zjjgxxList[l].jgxybh){
 							console.log('循环中的协议下拉列表',this.zjjgxxList);
-							this.zjjgxxData[0] = this.zjjgxxList[l];
+							this.data.businessinfo.zjjgxxData[0] = this.zjjgxxList[l];
 						}
 					}
 				}
@@ -230,23 +278,9 @@ export default {
 				await this.$loading.show();
 			})
 		},
-		//保存预售许可的资金监管
-		async saveYsxkzjjgFn(){
-			return new Promise((resolve, reject)=>{
-				this.$http.post('/v2/business/ysxk/saveYsxkdyxx',{ywbh:this.ywbh,ysxkzjjgxx:this.zjjgxxData},{bitload:false}).then(async res=>{
-					resolve(res)
-				}).catch(async err=>{
-					await this.$loading.hide();
-					reject(err)
-				})
-			})
-		},
-		saveYsxkzjjgHttp(){
-			return this.$http.post('/v2/business/ysxk/saveYsxkdyxx',{ywbh:this.ywbh,ysxkzjjgxx:this.zjjgxxData},{bitload:false});
-		},
 		//资金监管添加
 		zjjgAddFn(){
-			this.zjjgxxData.push({
+			this.data.businessinfo.zjjgxxData.push({
 				jgxybh: "",
 				jgyhdwqch: "",
 				jgyhzjhm: "",
@@ -262,8 +296,8 @@ export default {
 		//资金监管删除
 		zjjgDelFn(jg){
 			jg.sfyx = '0';
-			let delIndex = this.zjjgxxData.findIndex(val => val.sfyx && val.sfyx == '0');
-			this.zjjgxxData.splice(delIndex, delIndex>-1?1:0);
+			let delIndex = this.data.businessinfo.zjjgxxData.findIndex(val => val.sfyx && val.sfyx == '0');
+			this.data.businessinfo.zjjgxxData.splice(delIndex, delIndex>-1?1:0);
 			this.$forceUpdate()
 		},
 		//jgxybhChangeFn

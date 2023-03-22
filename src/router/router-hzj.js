@@ -168,9 +168,9 @@ export default [
 		}
 	},
 	{
-		path: '/detailYuShou_zyx',
-		name: 'detailYuShou_zyx',
-		component: () => import('@/pages/detail/detailYuShou_zyx'),
+		path: '/detailYuShou_ycysxk',
+		name: 'detailYuShou_ycysxk',
+		component: () => import('@/pages/detail/detailYuShou_ycysxk'),
 		meta: {
 			keepAlive: true,
 			auth: true
