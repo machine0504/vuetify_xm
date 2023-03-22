@@ -676,10 +676,6 @@ export default {
               })
             })
         }
-
-        // if(this.cityOpts.length>0){
-        //     this.changeBaseUrl(null,lastCity)
-        // }
         await this.$loading.hide();
         if (callback) { callback() }
       }).catch(async err => {
@@ -729,7 +725,7 @@ export default {
       try {
         let lastcitytesttab = this.$bit.storage.getItem('lastCity')
         if (lastcitytesttab) {
-          this.changeBaseUrl(null, lastcitytesttab)
+          this.changeBaseUrlByTxl(lastcitytesttab)
         }
       } catch (e) {
 
@@ -781,7 +777,7 @@ export default {
               {
                 text: `切换到${res.city}`,
                 onPress: () => {
-                  this.changeBaseUrl(null, res.city)
+                  this.changeBaseUrlByTxl(res.city)
                 }
               }
             ]);
@@ -800,7 +796,7 @@ export default {
         try {
           let lastcitytest = this.$bit.storage.getItem('lastCity')
           if (lastcitytest) {
-            this.changeBaseUrl(null, lastcitytest)
+            this.changeBaseUrlByTxl(lastcitytest)
           }
         } catch (e) {
 
@@ -813,7 +809,7 @@ export default {
     async changeBaseUrlByTxl(cityname){
       this.cityOpts.forEach(v=>{
         v.List.forEach(m=>{
-          if(m.versionType==cityname){
+          if(cityname.indexOf(m.versionType)!=-1){
             window.baseConfig = {...window.baseConfig,...m};
             this.$bit.storage.setItem('lastCity', window.baseConfig.versionType);
             this.dqCity = window.baseConfig.versionType;
