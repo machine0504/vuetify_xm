@@ -71,7 +71,7 @@
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 					<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 					 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-					<bit-select :noDefault='true' required label="行政区划"  readonly  v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.allxzqhItem"
+					<bit-select :noDefault='true' required label="行政区划"  readonly  v-model="dw.xzqhxh" :disabled="!ifEdit" :items="allXzqh"
 					item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 				</v-col>
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -203,7 +203,7 @@
 				</v-row>
 			</template>
 		</template>
-		<bit-res-xzqh :ifEdit="ifEdit" @getXzqh="getXzqhdw" :dialog="dia"></bit-res-xzqh>
+		<bit-res-xzqh :ifEdit="ifEdit" @getXzqh="getXzqhdw" :dialog="dia" v-if="ywxh=='7643'"></bit-res-xzqh>
 	</div>
 </template>
 <script>
@@ -265,7 +265,8 @@
 				isXyGetAdi:false,
 				showMore:false,
 				isAppear:true,
-				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心']
+				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心'],
+				allXzqh:[]
 			}
 		},
 		watch: {
@@ -283,6 +284,10 @@
 			}
 		},
 		async created() {
+			await this.$http.post("/queryBusinesszy/getAllXzqh", {}).then(res=>{
+				this.allXzqh=res
+			})
+			this.ywxh=JSON.parse(sessionStorage.getItem(this.$route.query.paramId)).ywxh
 			console.log("公共户组件", this.dw)
 			if(this.isHanZhong){
 				this.sbzz = JSON.parse(localStorage.getItem('tempSelectList')).sbzz;
