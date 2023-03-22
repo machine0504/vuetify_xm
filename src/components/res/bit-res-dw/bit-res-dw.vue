@@ -284,9 +284,7 @@
 			}
 		},
 		async created() {
-			await this.$http.post("/queryBusinesszy/getAllXzqh", {}).then(res=>{
-				this.allXzqh=res
-			})
+			this.allXzqh = await this.$http.post("/queryBusinesszy/getAllXzqh", {})
 			this.ywxh=JSON.parse(sessionStorage.getItem(this.$route.query.paramId)).ywxh
 			console.log("公共户组件", this.dw)
 			if(this.isHanZhong){
