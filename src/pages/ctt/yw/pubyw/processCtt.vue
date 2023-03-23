@@ -25,7 +25,7 @@
 		<!-- 业务流程进度 -->
 		<template>
 			<div class="bit-title">
-				<bit-title :title="'业务进度'+'(总用时:'+zongYongShi+')'">
+				<bit-title :title="'业务进度'">
 					<template slot="btn">
 						<v-btn depressed text color="primary" @click="refreshFn">
 							<v-icon size="18">mdi-refresh</v-icon>
@@ -43,7 +43,7 @@
 									<template v-if="lc.zt+''=='1'">
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
@@ -66,7 +66,7 @@
 									<template v-if="(lc.zt+''=='0'||lc.zt+''=='-1')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
@@ -97,7 +97,7 @@
 									<!-- 未进行的业务 -->
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div class="zw"></div>
