@@ -118,7 +118,8 @@
 						<bit-input v-model="dw.zzzjqc" required maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.NOEmpty" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+						<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.NOEmpty" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow 
+						:hint="zjjgzjhm?'请输入房地产经纪机构备案证明编号':''"></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
@@ -266,7 +267,8 @@
 				showMore:false,
 				isAppear:true,
 				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心'],
-				allXzqh:[]
+				allXzqh:[],
+				zjjgzjhm:false
 			}
 		},
 		watch: {
@@ -403,8 +405,12 @@
 				//马玉杰20220630-004
 				if(dwlb.indexOf('经纪企业')!=-1){
 					this.dwlb_zjqy=false
+					this.dw.zzzjqc = '房地产经纪机构备案证明';
+					this.zjjgzjhm=true
 				}else{
 					this.dwlb_zjqy=true
+					this.dw.zzzjqc = '';
+					this.zjjgzjhm=false
 				}
 
 				this.$emit('changedwt',dwlb)

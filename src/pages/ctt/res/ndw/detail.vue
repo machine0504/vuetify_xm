@@ -343,10 +343,9 @@
 			 */
 			save() {
                 this.$refs.form.resetValidation();
-								console.log(this.bussinfoItems)
+				console.log(this.bussinfoItems)
                 setTimeout(() => {
-                    this.$refs.form.validate()
-                    if (this.valid) {
+                    if (this.$refs.form.validate()) {
                         const postData = {
                             ywxh: this.ywxh,
                             ywbh: this.yw_obj.ywbh,
@@ -356,9 +355,9 @@
                         zy_add('dw', postData).then(resp => {
                             if(resp){
                                 this.yw_obj = resp;
-																if(!this.yw_obj.ywdl){
-																	this.yw_obj.ywdl = this.paramObj.ywdl;
-																}
+								if(!this.yw_obj.ywdl){
+									this.yw_obj.ywdl = this.paramObj.ywdl;
+								}
 								this.getZjlbFn(this.yw_obj.ywbh,()=>{
                                     this.dwChangeFile( this.bussinfoItems[0].dwlb)
 								})
