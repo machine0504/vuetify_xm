@@ -190,6 +190,7 @@ import gh2 from '@/components/modules/gh2.vue';
 import cq_qianzimixin from './cq_qianzimixin.js'
 import { analyzeIDCard } from './commonFn.js';
 import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import {checkCard} from '@/common/idcardcheck';
 export default {
     name:'fwmm_xq',
     components:{
@@ -613,6 +614,23 @@ export default {
                                         this.$message.error('请将信息填写完整')
                                         return false
                                     }
+                                }
+                                //添加身份证号校验
+                                let zjhmarr = []
+                                let zjhmjy = true
+                                this.modulesData.jd_gr.forEach(item=>{
+                                    item.zjhm = item.zjhm.toLocaleUpperCase()
+                                    if(item.zjlb=='居民身份证'&&zjhmarr.indexOf(item.zjhm)<0){
+                                        zjhmarr.push(item.zjhm)
+                                    }
+                                })
+                                for(let i =0;i<zjhmarr.length;i++){
+                                    if(!checkCard(zjhmarr[i])){
+                                        zjhmjy = false
+                                    }
+                                }
+                                if(!zjhmjy){
+                                    return false
                                 }
                                 if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
                                     this.$message.error('非单独所有时，买方至少应有两个人')

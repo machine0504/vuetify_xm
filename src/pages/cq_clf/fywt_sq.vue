@@ -69,6 +69,7 @@
             </v-card>
             <v-card outlined >
                 <bit-title :title="'录入卖方信息'">
+                    <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span>
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
                         <template >
@@ -148,6 +149,7 @@
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import { analyzeIDCard } from './commonFn.js';
+import {checkCard} from '@/common/idcardcheck';
 export default {
     name:'fywt_sq',
     components:{
@@ -312,8 +314,23 @@ export default {
 							str: `分享二维码给卖方`,
 							color: '#1976d2',
 							fn: async () => {
-                                
                                 if(this.$refs.submitform.validate()){
+                                    let zjhmarr = []
+                                    let zjhmjy = true
+                                    this.saveObj.jd_gr.forEach(item=>{
+                                        item.zjhm = item.zjhm.toLocaleUpperCase()
+                                        if(item.zjlb=='居民身份证'&&zjhmarr.indexOf(item.zjhm)<0){
+                                            zjhmarr.push(item.zjhm)
+                                        }
+                                    })
+                                    for(let i =0;i<zjhmarr.length;i++){
+                                        if(!checkCard(zjhmarr[i])){
+                                            zjhmjy = false
+                                        }
+                                    }
+                                    if(!zjhmjy){
+                                        return false
+                                    }
                                     if(this.sfcf == '是'){
                                         this.$message.error('房屋有查封，不允许交易!')
                                         return false
