@@ -101,7 +101,7 @@
         </template>
         <template v-if="data.jd_ql.dyq.length > 0">
           <!-- <div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index"> -->
-          <div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.dyq,['grqch','zjhm','dklb','zl'],true)" :key="'index_jd_ql_dyq' + index">
+          <div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.dyq,['grqch','zjhm','dklb','zl'],versionType.indexOf( '铜陵' ) != -1)" :key="'index_jd_ql_dyq' + index">
             <v-card outlined>
               <div class="del-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是')&&versionType.indexOf( '铜陵' ) == -1">
                 <v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)">
