@@ -196,6 +196,7 @@
                     currPageNo : 1,
                     pageSize : 20,
                 }
+                this.listData = []
                 if(this.zt==0){
                     this.$http.post('/bms/search/pageQueryCQWeituoList',{cxqxlb:'dwDown',query:this.query,...this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
                         this.listData = res.rows

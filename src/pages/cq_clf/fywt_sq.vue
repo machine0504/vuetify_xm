@@ -85,9 +85,20 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select   noDefault auto-grow required  label="证件名称"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zjhm' required :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty" auto-grow label="证件号码" ></bit-input>
+                                <bit-input v-model='gr.zjhm' required :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty" @input='changezjhm(gr,index)' auto-grow label="证件号码" ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' required :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input></v-col>
+                        </v-row>
+                        <v-row   class="pa-0 ma-0"  v-for='(item,index) in gr.clf_fddlr' :key="index+'jtcy'">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input  required auto-grow :label="'法定代理人姓名'"  v-model="item.grqch" :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input required auto-grow :label="'法定代理人证件号码'"  v-model="item.zjhm" :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input required auto-grow :label="'法定代理人电话号码'"  v-model="item.lxdh" :rules="formRules.NOEmpty"></bit-input>
+                            </v-col>
                         </v-row>
                     </div>
                 </v-card-text>
@@ -136,6 +147,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
+import { analyzeIDCard } from './commonFn.js';
 export default {
     name:'fywt_sq',
     components:{
@@ -215,7 +227,33 @@ export default {
 		getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
 		},
-
+        //监听输入的证件号码
+		changezjhm(gr){
+			if(this.versionType.indexOf('重庆')<0&&this.versionType.indexOf('延安')<0&&this.versionType.indexOf('连云港')<0){
+                return false
+			}
+			if(gr.zjhm&&gr.zjhm.length<14&&gr.zjlb!='居民身份证'){
+				return false
+			}
+			//小于18岁
+			if(!analyzeIDCard(gr.zjhm)){
+                if(!gr.clf_fddlr||gr.clf_fddlr.length<1){
+					this.$nextTick(()=>{
+						gr.clf_fddlr = []
+						gr.clf_fddlr.push({
+							grlb:'法定代理人',
+							grqch: '',
+							zjlb:  '居民身份证',
+							zjhm: '',
+							js:'法定代理人',
+							zjrlb:'将登代理人'
+						})
+					})
+				}
+			}else{
+				gr.clf_fddlr = []
+			}
+		},
         //获取业务信息
 		initYw(){
 			return new Promise((reslove,reject)=>{
@@ -299,6 +337,15 @@ export default {
                                             djywzmzshm:obj.djywzmzshm
                                         }
                                         this.saveObj.jd_ql.syq.push(qlobj)
+                                    })
+
+                                    //这里添加法定代理人
+                                    this.saveObj.jd_gr.forEach(item=>{
+                                        if(item.clf_fddlr&&item.clf_fddlr.length>0){
+                                            this.saveObj.hd.agentInfo ={}
+                                            this.saveObj.zjr.push(item.clf_fddlr[0])
+                                            this.saveObj.hd.agentInfo[item.zjhm] = item.clf_fddlr[0].zjhm
+                                        }
                                     })
 
                                     //默认改变业务系类

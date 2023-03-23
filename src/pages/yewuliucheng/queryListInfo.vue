@@ -173,7 +173,8 @@ export default {
       { key: '21132', text: '预售方案一审' },
       { key: '21133', text: '预售方案二审' },
       { key: '21134', text: '预售方案三审' },
-      { key: '21134', text: '预售方案办结' }
+      { key: '21134', text: '预售方案办结' },
+      { key: '15991', text: '买卖' }
     ],
     ywztsz: [{ text: '进行中', value: '0' }, { text: '已办结', value: '1' }],
     ywzt: '',
