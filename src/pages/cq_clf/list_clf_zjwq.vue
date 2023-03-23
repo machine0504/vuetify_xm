@@ -315,7 +315,8 @@
                 let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
                 if(!cf.isPass){
                     this.$loading.hide()
-                    this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${cf.mesg}`)
+                    let str = cf.mesg.split('-')
+                    this.$message.error(`该房屋已被${str[0]}发起网签业务:${str[1]}`)
                     return false
                 }
                
@@ -413,7 +414,8 @@
                 let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
                 if(!cf.isPass){
                     this.$loading.hide()
-                    this.$message.error(`存在在办或办结的全款买卖或贷款买卖业务:${cf.mesg}`)
+                    let str = cf.mesg.split('-')
+                    this.$message.error(`该房屋已被${str[0]}发起网签业务:${str[1]}`)
                     return false
                 }
 

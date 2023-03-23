@@ -270,6 +270,12 @@ export default {
 			if(e.data&&e.data.name=="onSubmitSuccess"){
 				if(this.ywData.hd.sjywmc=='房源委托'){
 					await this.infoSubmit()
+					if(this.$route.query.yjnr==''||this.$route.query.yjnr==null||this.$route.query.yjnr==undefined){
+						this.$loading.show()
+						await http_no_response.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh})
+						await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+						this.$loading.hide()
+					}
 				}
 				if(this.$route.query.yjnr!=''&&this.$route.query.yjnr!=null&&this.$route.query.yjnr!=undefined){
                     this.$loading.show()
