@@ -63,25 +63,31 @@
             <v-card   class="mb-6 orange lighten-5" v-for="(item,index) in listData" :key="index">
                 <v-card-text class="py-0">
                     <v-row>
-                        <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-col cols="12" sm="12" md="6" lg="3">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-col cols="12" sm="12" md="6" lg="3">
 							<bit-input auto-grow label="业务创建时间" v-model="item.cjsj2" disabled></bit-input>
 						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-col cols="12" sm="12" md="6" lg="3">
 							<bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
-                        <v-col v-if="zt==1" cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="zt==1" cols="12" sm="12" md="6" lg="3">
 							<bit-input auto-grow label="成交价格" v-model="item.cjjg" disabled></bit-input>
 						</v-col>
-                        <v-col v-if="zt==0" cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="zt==0" cols="12" sm="12" md="6" lg="3">
 							<bit-input auto-grow label="委托售价" v-model="item.cjjg" disabled></bit-input>
 						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="zt==0" cols="12" sm="12" md="6" lg="3">
+							<bit-input auto-grow label="小区名称" v-model="item.xmmc" disabled></bit-input>
+						</v-col>
+                        <v-col cols="12" sm="12" md="6" lg="3">
 							<bit-input auto-grow label="业务名称" v-model="item.sjywmc" disabled></bit-input>
 						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="zt==0" cols="12" sm="12" md="6" lg="3">
+							<bit-input auto-grow label="经纪人名称" v-model="item.cjrmc" disabled></bit-input>
+						</v-col>
+                        <v-col v-if="zt==1" cols="12" sm="12" md="6" lg="3">
 							<bit-input auto-grow label="当前步骤" v-model="item.hdmc" disabled></bit-input>
 						</v-col>
                         
@@ -90,6 +96,7 @@
                 </v-card-text>
                 <v-card-actions class="d-flex justify-space-around">
                 <!-- <v-btn @click='detail(item)' v-if="zt==0"   color="primary" >详情</v-btn> -->
+                
                 <v-btn @click="clfmmShenQing(item)" v-if="zt==0&&ywxh=='15991'"  :disabled="item.hdmc=='申请'"   color="primary" >合同网签</v-btn>
                 <v-btn @click="clfmmdyShenQing(item)" v-if="zt==0&&ywxh=='17869'"  :disabled="item.hdmc=='申请'"  color="primary" >合同网签</v-btn>
                 
