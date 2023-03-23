@@ -256,6 +256,8 @@ import cq_qianzimixin from './cq_qianzimixin.js'
 import upLoad from '@/components/uploads/zjdata';
 import QRCode from "qrcodejs2";
 import { saveInfoFn } from './commonFn.js';
+import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { async } from 'q';
 export default {
     name:'fywt_xq',
     mixins: [cq_qianzimixin],
@@ -528,8 +530,9 @@ export default {
                                 this.saveObj.jd_ql.syq.forEach(item=>{
                                     item.djywzmzshm = this.saveObj.jd_ql.syq[0].djywzmzshm
                                 })
-                                saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,async ()=>{
                                     if(this.needscan&&!this.sfdlr){
+                                        await updateWdTb(this.ywbh)
                                         this.BeginnewQianZi(()=>{
                                             let shareConfig={
                                                 config1: `邀请卖方扫码签名:`,
@@ -655,7 +658,7 @@ export default {
                             if(this.QianZiZhuangTai.status=='0'){
                                 this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
-                                    this.showpdf = true
+                                    await updateWdTb(this.ywbh)
                                     this.BeginnewQianZi(()=>{
                                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})
