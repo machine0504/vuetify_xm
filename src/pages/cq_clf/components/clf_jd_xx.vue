@@ -21,6 +21,9 @@
 								suffix="元"
 							></bit-input>
 							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-select required :disabled="!canEdit()" label="业务细类名称" v-model="datainfo.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+							</v-col>
 						</v-row>
 					</v-card-text>
 				</v-card>

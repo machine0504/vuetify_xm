@@ -152,14 +152,17 @@
             <v-card-text class="pa-1 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-                    <bit-input 
-                        disabled
-                        auto-grow 
-                        :label="'成交价格'"  
-                        v-model="datainfo.yd_ql.syq[0].cjjg"
-                        suffix="元"
-                    ></bit-input>
+                        <bit-input 
+                            disabled
+                            auto-grow 
+                            :label="'成交价格'"  
+                            v-model="datainfo.yd_ql.syq[0].cjjg"
+                            suffix="元"
+                        ></bit-input>
                     </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-select  disabled label="业务细类名称" v-model="datainfo.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+					</v-col>
                 </v-row>
             </v-card-text>
         </v-card>

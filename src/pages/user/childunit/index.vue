@@ -20,14 +20,13 @@
             @change="checkFn($event, i,item.dwxh)"
             :value="i != checkObj.num ? false : checkObj.data"
           ></v-checkbox
-          ><span class="headline">{{ item.dwqch }}</span></v-card-title
-        >
+          ><span class="headline">{{ item.dwqch }}</span></v-card-title>
         <v-card-text>
           <v-expansion-panels
             popout
             focusable
             :disabled="i != checkObj.num ? true : !checkObj.data"
-            v-if="zdwcyList && !(i != checkObj.num ? true : !checkObj.data)"
+            v-if="zdwcyList &&zdwcyList.length>0 && !(i != checkObj.num ? true : !checkObj.data)"
           >
             <v-expansion-panel
               v-for="(item1, k) in zdwcyList"
@@ -70,6 +69,7 @@
                 </v-row>
               </v-expansion-panel-content>
             </v-expansion-panel>
+            <v-pagination v-model="currPageNo" :length="pageTotal" @input="changePage(item.dwxh)" class="my-4" v-if="pageTotal > 1"></v-pagination>
           </v-expansion-panels>
         </v-card-text>
         <!-- <v-card-actions>
@@ -106,7 +106,8 @@ export default {
       //子单位成员列表
       zdwcyList:[],
       currPageNo:1,
-      pageSize:20
+      pageSize:20,
+      pageTotal:1
     }
   },
   async created() {
@@ -157,6 +158,7 @@ export default {
         pageSize:this.pageSize
       }).then(res=>{
         console.log(5455666,res)
+        this.pageTotal=res.pageTotal
         this.zdwcyList=res.rows
       })
       if (this.checkObj.num != i) {
@@ -171,6 +173,20 @@ export default {
       this.checkObj.data = e
       this.checkObj.num = i
       this.$forceUpdate()
+    },
+    //切换页数
+    changePage(dwxh) {
+      this.$http.post('/organization/getDwCy',{
+        query:{
+          dwxh:dwxh
+        },
+        currPageNo:this.currPageNo,
+        pageSize:this.pageSize
+      }).then(res=>{
+        this.pageTotal=res.pageTotal
+        this.zdwcyList=res.rows
+        this.$forceUpdate()
+      })
     },
     //删选单位
     searchDw() {

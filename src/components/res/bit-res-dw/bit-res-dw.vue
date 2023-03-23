@@ -71,7 +71,7 @@
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 					<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 					 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-					<bit-select :noDefault='true' required label="行政区划"  readonly  v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.allxzqhItem"
+					<bit-select :noDefault='true' required label="行政区划"  readonly  v-model="dw.xzqhxh" :disabled="!ifEdit" :items="allXzqh"
 					item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 				</v-col>
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -115,10 +115,12 @@
 						auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="!isbeiHai">
-						<bit-input v-model="dw.zzzjqc" required maxlength="50" :counter="50" label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.nameRules" clearable auto-grow ></bit-input>
+						<bit-input v-model="dw.zzzjqc" required maxlength="50" :counter="50" 
+						label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.nameRules" clearable auto-grow ></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.nameRules" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow ></bit-input>
+						<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.nameRules" :counter="50"
+						 label="资质证件号码" :disabled="!ifEdit" clearable auto-grow :hint="dw.dwlb=='经纪企业'?'请输入房地产经纪机构备案证明编号':''"></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
@@ -128,27 +130,27 @@
 					</v-col>
 					<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="50" :counter="4" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="qtzjhmRules" 
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="50" :counter="18" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="validateRules.NOEmpty"
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="Mobilerules"
+						maxlength="50" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required :label="dlrorglyxm" v-model="dw.dlrqch" :rules="validateRules.nameRules"
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="50" :counter="4" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required :label="dlrorglyzjhm" v-model="dw.dlrzjhm" :rules="validateRules.IDRules" 
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						<bit-input required :label="dlrorglyzjhm" v-model="dw.dlrzjhm" :rules="qtzjhmRules" 
+						maxlength="50" :counter="18" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required :label="dlrorglylxdh" v-model="dw.dlrlxdh" :rules="validateRules.NOEmpty"
-						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						<bit-input required :label="dlrorglylxdh" v-model="dw.dlrlxdh" :rules="Mobilerules"
+						maxlength="50" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
@@ -203,7 +205,7 @@
 				</v-row>
 			</template>
 		</template>
-		<bit-res-xzqh :ifEdit="ifEdit" @getXzqh="getXzqhdw" :dialog="dia"></bit-res-xzqh>
+		<bit-res-xzqh :ifEdit="ifEdit" @getXzqh="getXzqhdw" :dialog="dia" v-if="ywxh=='7643'"></bit-res-xzqh>
 	</div>
 </template>
 <script>
@@ -237,7 +239,16 @@
 				validateRules: {
 					...validateRules
 				},
-				qtzjhmRules: [v => !!v || "证件号码不能为空"],
+				qtzjhmRules: [
+					v => !!v || "身份证不能为空",
+					v =>
+					/(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
+					"身份证格式不正确"
+				],
+				Mobilerules: [
+					v => !!v || "手机号不能为空",
+					v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
+				],
 				ywxh: null,
 				dia:{
 					text:false
@@ -256,7 +267,8 @@
 				isXyGetAdi:false,
 				showMore:false,
 				isAppear:true,
-				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心']
+				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心'],
+				allXzqh:[]
 			}
 		},
 		watch: {
@@ -274,6 +286,10 @@
 			}
 		},
 		async created() {
+			await this.$http.post("/queryBusinesszy/getAllXzqh", {}).then(res=>{
+				this.allXzqh=res
+			})
+			this.ywxh=JSON.parse(sessionStorage.getItem(this.$route.query.paramId)).ywxh
 			console.log("公共户组件", this.dw)
 			if(this.isHanZhong){
 				this.sbzz = JSON.parse(localStorage.getItem('tempSelectList')).sbzz;
@@ -307,7 +323,7 @@
 			}else{
 				this.dlrorglyxm= "委托代理人姓名";
 				this.dlrorglyzjhm= "委托代理人证件号码";
-				this.dlrorglylxdh= "委托代理人姓名";
+				this.dlrorglylxdh= "委托代理人联系电话";
 			}
 			
 			console.log('dwlb=====',this.dwlb);
@@ -393,6 +409,11 @@
 					this.dwlb_zjqy=true
 				}
 
+				if(this.dw.dwlb.indexOf('经纪企业')!=-1){
+					this.dw.zzzjqc="房地产经纪机构备案证明";
+				}else{
+					this.dw.zzzjqc="";
+				}
 				this.$emit('changedwt',dwlb)
 			},
 			selectZjlb(){

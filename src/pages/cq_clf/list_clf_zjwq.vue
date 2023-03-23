@@ -197,7 +197,7 @@
                     pageSize : 20,
                 }
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQWeituoList',{query:this.query,...this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{cxqxlb:'dwDown',query:this.query,...this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
@@ -263,6 +263,7 @@
                         url='/bms/search/pageQueryCQWeituoList'
                         pagesearch.nonWq = 'true'
                         pagesearch.nonShenQing = 'true'
+                        pagesearch.cxqxlb = 'dwDown'
                     }else if(this.zt==1){
                         url='/bms/search/pageQueryCQNonZjjgList'
                         pagesearch.nonZjjg =false
@@ -287,7 +288,7 @@
 			async searchFn(){
                 this.listData = []
                 if(this.zt==0){
-                    this.$http.post('/bms/search/pageQueryCQWeituoList',{... this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
+                    this.$http.post('/bms/search/pageQueryCQWeituoList',{cxqxlb:'dwDown',...this.pageInfo,nonWq:'true',nonShenQing : 'true'}).then(res=>{
                         this.listData = res.rows
                     })
                 }else if(this.zt==1){
@@ -721,7 +722,6 @@
                         return item.js.indexOf('代理')<0&&item.grlb.indexOf('代理')<0
                     })
                     if(this.grInfo.dwinfo.dwlb=='经纪企业'){
-                        let dw = await this.$api.getDwInfo({dwqch:this.grInfo.dwinfo.dwqch,zjhm:this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:''},{errorHandle:false})
                         data.zjr.push(
                             {
                                 qllb: '',
@@ -736,14 +736,14 @@
                                 zjrlb:'经纪企业',
                                 sfyd:'将登',
                                 dwxx:{
-                                    dwqch: dw.dwqch,
-                                    zjlb: dw.zjlb,
-                                    zjhm: dw.zjhm,
-                                    dz: dw.dz ? dw.dz : '',
-                                    dwxh: dw.dwxh,
-                                    js:dw.dwlb,
-                                    lxdh: dw.lxdh ? dw.lxdh : '',
-                                    dwlb:dw.dwlb,
+                                    dwqch: this.grInfo.dwinfo.dwqch,
+                                    zjlb:this.grInfo.dwinfo.zjlb,
+                                    zjhm: this.grInfo.dwinfo.zjhm,
+                                    dz: this.grInfo.dwinfo.dz ? this.grInfo.dwinfo.dz : '',
+                                    dwxh: this.grInfo.dwinfo.dwxh,
+                                    dwlb:this.grInfo.dwinfo.dwlb,
+                                    js:this.grInfo.dwinfo.dwlb,
+                                    lxdh: this.grInfo.dwinfo.lxdh ?  this.grInfo.dwinfo.lxdh : '',
                                 }
                             }
 						)

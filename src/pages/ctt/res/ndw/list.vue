@@ -38,6 +38,9 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
 						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4" v-if="ywxh==7648">
+							<bit-input auto-grow label="行政区划" v-model="item.ssxzqhmc" disabled></bit-input>
+						</v-col>
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="单位名称" v-model="item.dwqch" disabled></bit-input>
 						</v-col>
@@ -141,40 +144,65 @@
 			handle:""
 		}),
 		created() {
-			this.$confirm('开发企业、中介机构、房地产管理部门等人员根据需要进行注册!',[
-				{
-					text:'返回',
-					onPress:()=>{
-						this.$router.push('/index')
-					}
-				},
-				{
-					text:'知悉',
-					onPress:()=>{
-						this.$getTop()
-						this.ywdl = this.$route.query.ywdl;
-						this.ywxh = this.$route.query.ywxh;
-						this.setTitle()
-						if(this.ywxh==7643&&Vue.prototype.if_entered_detail != true && this.$CT.ADD_GO_DETAIL){//没有进入过详情界面
-							this.$bit.router.push('/ctt/res/ndw/yw/detail',{
-								ywdl:this.ywdl,
-								ywxh:this.ywxh,
-							},true)
-						}else{
-							//进入过了，这里再次重置
-							Vue.prototype.if_entered_detail = false;
-							if(this.versionType.indexOf('重庆') != -1 && this.ywxh == 7648){
-								this.searchDataFn();
+			if(!sessionStorage.getItem('dwzcts')&&this.$route.query.ywxh==7643){
+				sessionStorage.setItem('dwzcts','true')
+				this.$confirm('开发企业、中介机构、房地产管理部门等人员根据需要进行注册!',[
+					{
+						text:'返回',
+						onPress:()=>{
+							this.$router.push('/index')
+						}
+					},
+					{
+						text:'知悉',
+						onPress:()=>{
+							this.$getTop()
+							this.ywdl = this.$route.query.ywdl;
+							this.ywxh = this.$route.query.ywxh;
+							this.setTitle()
+							if(this.ywxh==7643&&Vue.prototype.if_entered_detail != true && this.$CT.ADD_GO_DETAIL){//没有进入过详情界面
+								this.$bit.router.push('/ctt/res/ndw/yw/detail',{
+									ywdl:this.ywdl,
+									ywxh:this.ywxh,
+								},true)
 							}else{
-								this.yewuFresh();
-							}
-							if(this.ywxh == 7643 || this.ywxh == 7653 || this.ywxh == 7663 || this.ywxh == 7673 || this.ywxh == 7683){
-								this.ziyuanFresh();
+								//进入过了，这里再次重置
+								Vue.prototype.if_entered_detail = false;
+								if(this.versionType.indexOf('重庆') != -1 && this.ywxh == 7648){
+									this.searchDataFn();
+								}else{
+									this.yewuFresh();
+								}
+								if(this.ywxh == 7643 || this.ywxh == 7653 || this.ywxh == 7663 || this.ywxh == 7673 || this.ywxh == 7683){
+									this.ziyuanFresh();
+								}
 							}
 						}
 					}
+				])
+			}else{
+				this.$getTop()
+				this.ywdl = this.$route.query.ywdl;
+				this.ywxh = this.$route.query.ywxh;
+				this.setTitle()
+				if(this.ywxh==7643&&Vue.prototype.if_entered_detail != true && this.$CT.ADD_GO_DETAIL){//没有进入过详情界面
+					this.$bit.router.push('/ctt/res/ndw/yw/detail',{
+						ywdl:this.ywdl,
+						ywxh:this.ywxh,
+					},true)
+				}else{
+					//进入过了，这里再次重置
+					Vue.prototype.if_entered_detail = false;
+					if(this.versionType.indexOf('重庆') != -1 && this.ywxh == 7648){
+						this.searchDataFn();
+					}else{
+						this.yewuFresh();
+					}
+					if(this.ywxh == 7643 || this.ywxh == 7653 || this.ywxh == 7663 || this.ywxh == 7673 || this.ywxh == 7683){
+						this.ziyuanFresh();
+					}
 				}
-			])
+			}
 		},
 		computed: {},
 		methods: {

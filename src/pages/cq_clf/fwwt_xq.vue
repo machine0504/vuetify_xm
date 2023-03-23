@@ -102,6 +102,7 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="身份证号码" v-model='item.zjhm'></bit-input>
                                 </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select auto-grow label="证件名称" disabled  v-model="item.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" ></bit-select></v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow label="电话号码" v-model='item.lxdh'></bit-input>
                                 </v-col>
@@ -255,6 +256,8 @@ import cq_qianzimixin from './cq_qianzimixin.js'
 import upLoad from '@/components/uploads/zjdata';
 import QRCode from "qrcodejs2";
 import { saveInfoFn } from './commonFn.js';
+import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { async } from 'q';
 export default {
     name:'fywt_xq',
     mixins: [cq_qianzimixin],
@@ -527,8 +530,9 @@ export default {
                                 this.saveObj.jd_ql.syq.forEach(item=>{
                                     item.djywzmzshm = this.saveObj.jd_ql.syq[0].djywzmzshm
                                 })
-                                saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,()=>{
+                                saveInfoFn(this.saveObj,this.ycDataInfo,this.ycDataArr,async ()=>{
                                     if(this.needscan&&!this.sfdlr){
+                                        await updateWdTb(this.ywbh)
                                         this.BeginnewQianZi(()=>{
                                             let shareConfig={
                                                 config1: `邀请卖方扫码签名:`,
@@ -654,7 +658,7 @@ export default {
                             if(this.QianZiZhuangTai.status=='0'){
                                 this.btnType.btns.push({str: `开始电子签名`,color: '#1976d2',fn:async()=>{
                                     this.$loading.show()
-                                    this.showpdf = true
+                                    await updateWdTb(this.ywbh)
                                     this.BeginnewQianZi(()=>{
                                         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'房源委托注销'}})

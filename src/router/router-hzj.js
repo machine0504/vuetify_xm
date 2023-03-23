@@ -168,9 +168,9 @@ export default [
 		}
 	},
 	{
-		path: '/detailYuShou_zyx',
-		name: 'detailYuShou_zyx',
-		component: () => import('@/pages/detail/detailYuShou_zyx'),
+		path: '/detailYuShou_ycysxk',
+		name: 'detailYuShou_ycysxk',
+		component: () => import('@/pages/detail/detailYuShou_ycysxk'),
 		meta: {
 			keepAlive: true,
 			auth: true
@@ -204,14 +204,6 @@ export default [
 		}
 	},
 
-	{
-		path: '/detail_clf_fbyw',
-		name: 'detail_clf_fbyw',
-		component: ( ) => import( '@/pages/detail/detail_clf_fbyw.vue' ),
-		meta: {
-			auth: true
-		}
-	},
 	{
 		path: '/goThreePage',
 		name: 'goThreePage',
@@ -271,11 +263,7 @@ export default [
 		name: 'goPosPay',
 		component: ( ) => import( '@/pages/pay/goPosPay' ),
 	}
-	,{
-		path: '/apply_clf_fb',
-		name: 'apply_clf_fb',
-		component: ( ) => import( '@/pages/apply/apply_clf_fb.vue' ),
-	},
+	,
 	{
 		path: '/list_jghs',
 		name: 'list_jghs',
