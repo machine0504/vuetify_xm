@@ -596,7 +596,6 @@ export default {
                     }
                     else if(this.QianZiZhuangTai.status==0||!this.needscan){
                         if(this.status=='1'){
-                            
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
                                 //每一次保存先去除掉买方法定代理人的信息
