@@ -116,7 +116,7 @@
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="!isbeiHai">
 						<bit-input v-model="dw.zzzjqc" required maxlength="50" :counter="50" 
-						label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.nameRules" clearable auto-grow ></bit-input>
+						label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.NOEmpty" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow 
@@ -130,7 +130,7 @@
 					</v-col>
 					<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
-						maxlength="50" :counter="4" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="qtzjhmRules" 
@@ -412,12 +412,6 @@
 					this.dwlb_zjqy=true
 					this.dw.zzzjqc = '';
 					this.zjjgzjhm=false
-				}
-
-				if(this.dw.dwlb.indexOf('经纪企业')!=-1){
-					this.dw.zzzjqc="房地产经纪机构备案证明";
-				}else{
-					this.dw.zzzjqc="";
 				}
 				this.$emit('changedwt',dwlb)
 			},
