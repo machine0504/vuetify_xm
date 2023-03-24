@@ -46,7 +46,7 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" class="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn> -->
-					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
 					<v-btn v-if="item.zt == 0 && ywxh !=7643" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
 					<v-btn color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
 					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
@@ -54,7 +54,7 @@
 			</v-card>
 			
 		</div>
-		<v-bottom-navigation v-model="zt" @change="searchFn()" fixed color="blue lighten-1">
+		<v-bottom-navigation v-model="zt" @change="searchFn()" fixed color="blue lighten-1" v-if="!llywmc">
 			<v-btn>
 				<span>待处理业务</span>
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
@@ -129,13 +129,10 @@
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.ywdl = this.$route.query.ywdl;
-			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
-			if(this.llywmc.indexOf('测绘') == -1 && this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1   && this.llywmc.indexOf('监管付款') == -1 && this.llywmc.indexOf('监管节点核定') == -1  && this.llywmc.indexOf('限制') == -1 ){
-				this.isShowHtbh = true
-				this.isYSShowHtbh = true
-			}
-			if( this.llywmc.indexOf('许可') == -1 && this.llywmc.indexOf('监管协议') == -1 && this.llywmc.indexOf('监管付款')  && this.llywmc.indexOf('监管节点核定') ){
-				this.isXmmcShow = false
+			this.llywmc = this.$route.query.llywmc;
+			console.log('理论业务名称',this.llywmc);
+			if(this.llywmc){
+				this.zt=1
 			}
 			//this.$ctt_dbdhl_init(this, "zt", "zt");
 			//console.log("this.grInfo",this.grInfo)
@@ -197,7 +194,7 @@
 			       
 			    }
 				this.$setSearch('dwpubyw', this.searchData)
-			    this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData.query,  hddyxh:this.ywxh, zt:this.zt}).then(res=>{
+			    this.$http.post('/bms/search/pageSearchNew',{...this.pageInfo,query:this.searchData.query,  hddyxh:this.ywxh, zt:this.zt}).then(res=>{
 			        this.$loading.hide()
 					this.yewuItems = []
 			        this.yewuItems = res.rows
@@ -219,7 +216,7 @@
 			    if(!this.listLoad){
 			        this.listLoad= true
 			        this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-			        this.$http.post('/bms/search/pageSearch',{...this.pageInfo,query:this.searchData.query, hddyxh:this.ywxh,zt:this.zt}).then(res=>{
+			        this.$http.post('/bms/search/pageSearchNew',{...this.pageInfo,query:this.searchData.query, hddyxh:this.ywxh,zt:this.zt}).then(res=>{
 			            this.$loading.hide()
 			            this.listLoad= false
 						this.pagetotel  = res.total
@@ -259,7 +256,7 @@
 				if(this.versionType.indexOf('邢台')>=0){
 				  esobj.dyqr = true
 				}
-				this.$http.post('/bms/search/pageSearch',esobj).then(res=>{
+				this.$http.post('/bms/search/pageSearchNew',esobj).then(res=>{
 				    this.$loading.hide()
 					this.yewuItems = []
 				    this.yewuItems = res.rows
