@@ -199,6 +199,13 @@ export default {
 		//开始发起签章任务
 		async qianzi(item){
 			this.$loading.show();
+			if(item.sjywmc=='房源委托'){
+				let qzzt = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:item.ywbh})
+				if(qzzt.status!=2){
+					this.$message.error('请先等待卖方签字!')
+					return false
+				}
+			}
 			/* if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 && item.llywmc.indexOf("新建") != -1){
 				await updateContractContentTb(item.ywbh);
 			} */

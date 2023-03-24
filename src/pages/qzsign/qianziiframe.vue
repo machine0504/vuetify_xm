@@ -290,7 +290,7 @@ export default {
 						this.$loading.hide()
 						if(mesinfo['msg']){
 							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与人员签字')>=0){
-								this.$confirm('请等待其他参与业务人员签署完成', [{
+								this.$confirm('您已签署成功！', [{
 									text: '知道了',
 									onPress: async () => {
 										this.$bit.router.replace('/index');
@@ -413,11 +413,7 @@ export default {
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{
 						this.isLoad = false
 						if(this.ywData.hd.faceStatus){
-							for(let key in this.ywData.hd.faceStatus){
-								if(key==this.grInfo.zjhm){
-									this.ywData.hd.faceStatus[key] = true
-								}
-							}
+							this.ywData.hd.faceStatus[this.grInfo.zjhm] = true
 							this.$api.saveData(this.ywData)
 						}else{
 							this.ywData.hd.faceStatus = {}
