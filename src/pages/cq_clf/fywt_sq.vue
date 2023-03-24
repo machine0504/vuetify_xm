@@ -69,7 +69,6 @@
             </v-card>
             <v-card outlined >
                 <bit-title :title="'录入卖方信息'">
-                    
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
                         <template >

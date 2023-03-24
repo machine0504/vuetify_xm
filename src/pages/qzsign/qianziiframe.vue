@@ -419,6 +419,10 @@ export default {
 								}
 							}
 							this.$api.saveData(this.ywData)
+						}else{
+							this.ywData.hd.faceStatus = {}
+							this.ywData.hd.faceStatus[this.grInfo.zjhm] = true
+							this.$api.saveData(this.ywData)
 						}
 						//this.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {ywbh: this.ywbh,grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm,rzbd: 1,cwyy: ''})
 					}).catch(async e=>{
