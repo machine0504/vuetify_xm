@@ -125,6 +125,7 @@ export default {
 			showQianzhang:true,
 			dialog_xiazai:false,
 			query:'',
+			
 		};
 	},
 	created() {
@@ -357,7 +358,7 @@ export default {
 		},
 
 		sl(obj,grqch){
-			if(this.versionType.indexOf('重庆')>=0){
+			if(this.isChongQing){
 				let c = obj 
 				this.$confirm(`该业务已被其他签章管理员受理,您要重新受理吗？`, [
 					{ text: '取消' },
