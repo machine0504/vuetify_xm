@@ -225,7 +225,7 @@
 								this.bussinfoItems[0].grzjhm = res[i].id;
 								this.bussinfoItems[0].grqch = res[i].name;
 								this.bussinfoItems[0].grlxdh = res[i].telephone;
-								
+								this.bussinfoItems[0].grzjlb=res[i].zjlb;
 							}
 							if(res[i].type=='委托代理人' || res[i].type=='单位管理员'){
 								this.bussinfoItems[0].dlrzjhm = res[i].id;
@@ -380,9 +380,10 @@
 				let postData_fr = {
 				    id: this.bussinfoItems[0].grzjhm,
 				    name: this.bussinfoItems[0].grqch,
+					zjlb:this.bussinfoItems[0].grzjlb?this.bussinfoItems[0].grzjlb:'居民身份证',
 				    telephone: this.bussinfoItems[0].grlxdh,
 					ywbh: this.yw_obj.ywbh,
-					type: "法定代表人"
+					type: "法定代表人",
 				}
 				let wtdlOrdwgl="委托代理人";
 				if(this.versionType.indexOf('北海') !== -1){
@@ -392,6 +393,7 @@
 				    id: this.bussinfoItems[0].dlrzjhm,
 				    name: this.bussinfoItems[0].dlrqch,
 				    telephone: this.bussinfoItems[0].dlrlxdh,
+					zjlb:this.bussinfoItems[0].dlrzjlb?this.bussinfoItems[0].dlrzjlb:'居民身份证',
 					ywbh: this.yw_obj.ywbh,
 					type: wtdlOrdwgl
 				}

@@ -133,9 +133,32 @@
 						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="qtzjhmRules" 
-						maxlength="50" :counter="18" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						<bit-select
+							:noDefault='true'
+							:disabled="!ifEdit"
+                            label="法定代表人证件类别"
+							required
+                            v-model="dw.grzjlb"
+                            :items="zjitems"
+                            item-text="dickey" 
+							item-value="dicvalue"
+                            :rules="validateRules.NOEmpty"
+							@change="selectGrzjlb"
+							>
+                        </bit-select>
 					</v-col>
+					<template v-if="showsfz">
+						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+							<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="qtzjhmRules" 
+							maxlength="18" :counter="18" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						</v-col>
+					</template>
+					<template v-else>
+						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+							<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="validateRules.NOEmpty" 
+							maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						</v-col>
+					</template>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="Mobilerules"
 						maxlength="50" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
@@ -269,7 +292,10 @@
 				isAppear:true,
 				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心'],
 				allXzqh:[],
-				zjjgzjhm:false
+				zjjgzjhm:false,
+				//数据字典
+				zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).personzjlb,
+				showsfz:true
 			}
 		},
 		watch: {
@@ -278,6 +304,7 @@
 				async handler(nVal, oVal){
 					this.dw = nVal;
 					this.$set(this.dw,'grzjhm',this.dw.grzjhm);
+					this.$set(this.dw,'grzjlb',this.dw.grzjlb);
 					this.$set(this.dw,'grqch',this.dw.grqch);
 					this.$set(this.dw,'grlxdh',this.dw.grlxdh);
 					this.$set(this.dw,'dlrzjhm',this.dw.dlrzjhm);
@@ -287,6 +314,9 @@
 			}
 		},
 		async created() {
+			if(!this.dw.grzjlb){
+				this.dw.grzjlb=this.zjitems[0].dickey
+			}
 			await this.$http.post("/queryBusinesszy/getAllXzqh", {}).then(res=>{
 				this.allXzqh=res
 			})
@@ -414,6 +444,14 @@
 					this.zjjgzjhm=false
 				}
 				this.$emit('changedwt',dwlb)
+			},
+			selectGrzjlb(){
+				console.log(this.dw.grzjlb)
+				if(this.dw.grzjlb=='居民身份证'){
+					this.showsfz=true
+				}else{
+					this.showsfz=false
+				}
 			},
 			selectZjlb(){
 				if(this.ywbh){
