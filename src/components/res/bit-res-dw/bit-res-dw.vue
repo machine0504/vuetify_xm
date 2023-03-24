@@ -362,11 +362,13 @@
 			
 			console.log('dwlb=====',this.dwlb);
 			console.log('单位类型=====',this.grInfo);
-			if(this.grInfo&&!this.isHanZhong){
-				this.dw.dlrzjhm =this.grInfo.zjhm;
-				this.dw.dlrqch = this.grInfo.grqch;
-				this.dw.dlrlxdh = this.grInfo.lxdh;
-			}		
+			if(this.dw.dlrzjhm=='' || this.dw.dlrzjhm==null){
+				if(this.grInfo&&!this.isHanZhong){
+					this.dw.dlrzjhm =this.grInfo.zjhm;
+					this.dw.dlrqch = this.grInfo.grqch;
+					this.dw.dlrlxdh = this.grInfo.lxdh;
+				}
+			}	
 
 		},
 		methods: {
