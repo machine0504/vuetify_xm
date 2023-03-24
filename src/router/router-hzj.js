@@ -417,6 +417,12 @@ export default [
 	
 	},
 	{
+		path: '/list_search_house',
+		name: 'list_search_house',
+		component: ( ) => import( '@/pages/cq_clf/list_search_house.vue' ),
+	
+	},
+	{
 		path: '/list_zjjg_tj',
 		name: 'list_zjjg_tj',
 		component: ( ) => import( '@/pages/cq_clf/list_zjjg_tj.vue' ),

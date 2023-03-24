@@ -190,6 +190,7 @@ import gh2 from '@/components/modules/gh2.vue';
 import cq_qianzimixin from './cq_qianzimixin.js'
 import { analyzeIDCard } from './commonFn.js';
 import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import {checkCard} from '@/common/idcardcheck';
 export default {
     name:'fwmm_xq',
     components:{
@@ -595,7 +596,6 @@ export default {
                     }
                     else if(this.QianZiZhuangTai.status==0||!this.needscan){
                         if(this.status=='1'){
-                            
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
                                 //每一次保存先去除掉买方法定代理人的信息
@@ -613,6 +613,23 @@ export default {
                                         this.$message.error('请将信息填写完整')
                                         return false
                                     }
+                                }
+                                //添加身份证号校验
+                                let zjhmarr = []
+                                let zjhmjy = true
+                                this.modulesData.jd_gr.forEach(item=>{
+                                    item.zjhm = item.zjhm.toLocaleUpperCase()
+                                    if(item.zjlb=='居民身份证'&&zjhmarr.indexOf(item.zjhm)<0){
+                                        zjhmarr.push(item.zjhm)
+                                    }
+                                })
+                                for(let i =0;i<zjhmarr.length;i++){
+                                    if(!checkCard(zjhmarr[i])){
+                                        zjhmjy = false
+                                    }
+                                }
+                                if(!zjhmjy){
+                                    return false
                                 }
                                 if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
                                     this.$message.error('非单独所有时，买方至少应有两个人')
@@ -1034,6 +1051,7 @@ export default {
                     //人脸识别失败 的按钮判断
                     if(this.QianZiZhuangTai.status==1&&!this.sfdlr&&!this.faceStatus&&this.status=='5'){
                         this.btnType.btns = [
+                            
                             {
                                 str: `分享签名二维码`,color: '#1976d2',
                                 fn:async ()=>{
@@ -1066,6 +1084,35 @@ export default {
                                 }
                             },
                         ]
+                        this.btnType.btns.push({str: `上一步`,color: '#1976d2',
+                            fn:async ()=>{
+                                this.$confirm('返回上一步将删除电子签名数据,是否返回上一步',[
+                                    {text:'取消',onPress:()=>{}},
+                                    {text:'确定',onPress:async ()=>{
+                                        this.$loading.show()
+                                        await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgywbh})
+                                        }
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgZxYwbh){
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgZxYwbh})
+                                        }
+                                        this.QianZiZhuangTai  = {
+                                            status : 0
+                                        }
+                                        this.modulesData.hd.faceStatus = {}
+                                        this.sfdlr = true
+                                        this.$api.saveData(this.modulesData)
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')<0){
+                                            this.infoCanEdit = true
+                                            this.statusChange('reduce')
+                                        }else{
+                                            this.btnTypeFn()
+                                        }
+                                    }},
+                                ])
+                            }
+                        })
                     }
                     //人脸识别失败 买卖双方都同意完成
                     if(this.QianZiZhuangTai.status==0&&!this.sfdlr&&!this.faceStatus&&this.status=='5'){

@@ -433,6 +433,7 @@ export default {
                 this.$bit.addJDQLFn(this.data, this.ywdy.hddy, val, { dklb: '商业贷款', qlqsrq: todayStr, qljsrq: todayStr });
               }
             })
+            this.$forceUpdate()
             // this.data.jd_ql.dyq.forEach(ql=>{
             // 	let yx = false;
             // 	this.data.jd_gr.forEach(gr=>{
