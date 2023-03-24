@@ -357,23 +357,27 @@ export default {
 		},
 
 		sl(obj,grqch){
-			console.log(grqch)
-			this.$message.error(`该业务已被${grqch}受理`)
-			return false
-			let c = obj 
-			this.$confirm(`该业务已被其他签章管理员受理,您要重新受理吗？`, [
-				{ text: '取消' },
-				{
-				text: '重新受理',
-				onPress: async () => {
-					this.$loading.show();
-					this.$http.post('/jgdzqz/deleteFlowId',{ywbh:c.ywbh}).then(res=>{
-						this.$loading.hide();
-						this.qianzi(c)
-					})
-				}
-				}
-			]);
+			if(this.versionType.indexOf('重庆')>=0){
+				let c = obj 
+				this.$confirm(`该业务已被其他签章管理员受理,您要重新受理吗？`, [
+					{ text: '取消' },
+					{
+					text: '重新受理',
+					onPress: async () => {
+						this.$loading.show();
+						this.$http.post('/jgdzqz/deleteFlowId',{ywbh:c.ywbh}).then(res=>{
+							this.$loading.hide();
+							this.qianzi(c)
+						})
+					}
+					}
+				]);
+			}else{
+                this.$message.error(`该业务已被${grqch}受理`)
+			    return false
+			}
+			
+			
 		},
 	}
 };
