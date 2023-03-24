@@ -232,10 +232,13 @@ export default {
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
 								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
+								let grqch = ''
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
 										this.allurl = item.signUrl
+									}else{
+										grqch = item.userName
 									}
 								})
 								if(isshow){
@@ -247,7 +250,7 @@ export default {
 									}
 									
 								}else{
-									this.sl(item)
+									this.sl(item,grqch)
 								}
 							})
 						}
@@ -256,10 +259,13 @@ export default {
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
 								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
+								let grqch = ''
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
 										this.allurl = item.signUrl
+									}else{
+										grqch = item.userName
 									}
 								})
 								if(isshow){
@@ -270,7 +276,8 @@ export default {
 										this.routerPush(item)
 									}
 								}else{
-									this.sl(item)
+									console.log(grqch)
+									this.sl(item,grqch)
 							
 								}
 							})
@@ -279,10 +286,13 @@ export default {
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
 								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
+								let grqch = ''
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
 										this.allurl = item.signUrl
+									}else{
+										grqch = item.userName
 									}
 								})
 								if(isshow){
@@ -293,7 +303,7 @@ export default {
 										this.routerPush(item)
 									}
 								}else{
-									this.sl(item)
+									this.sl(item,grqch)
 								}
 							})
 						}
@@ -339,7 +349,10 @@ export default {
 			
 		},
 
-		sl(obj){
+		sl(obj,grqch){
+			console.log(grqch)
+			this.$message.error(`该业务已被${grqch}受理`)
+			return false
 			let c = obj 
 			this.$confirm(`该业务已被其他签章管理员受理,您要重新受理吗？`, [
 				{ text: '取消' },
