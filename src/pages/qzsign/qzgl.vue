@@ -222,7 +222,7 @@ export default {
 					this.$message.success('该业务已经签章完毕') 
 					return false
 				}
-				let SignTask = this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh})
+				let SignTask = await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh})
 				this.$http.post('/adiAllPost/dsj-dzyq-ckqyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm}).then(async qiyekey=>{
 					if(qiyekey.isExist=='true'){
 						if(qiyekey.sealKey.sfbz=='是'){

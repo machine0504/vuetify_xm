@@ -272,7 +272,7 @@ export default {
 					await this.infoSubmit()
 					if(this.$route.query.yjnr==''||this.$route.query.yjnr==null||this.$route.query.yjnr==undefined){
 						this.$loading.show()
-						await http_no_response.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh})
+						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh})
 						await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
 						this.$loading.hide()
 					}
@@ -445,8 +445,9 @@ export default {
 								await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 							}
 						}
+						this.$loading.show()
+						await this.$api.saveData(this.ywData)
 						this.$loading.hide()
-						this.$api.saveData(this.ywData)
 						this.$confirm(`人脸识别失败,是否需要再次人脸识别认证`,[
 							{text: '取消',onPress: async () =>{
 								if(this.ywData.hd.sjywmc.indexOf('存量房买卖合同注销')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖更内容')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
