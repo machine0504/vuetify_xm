@@ -223,7 +223,7 @@ export default {
       grxh: '',
       disabled: true,
       index: '',
-      grlb: '',
+      grlb: [],
       isadmin: 0,
       //判断是不是单位管理员
       memberShow: true,
@@ -451,7 +451,7 @@ export default {
                     grdwj: v.grdwj,
                     grxh: v.grxh
                   });
-                  this.grlb = v.grdwj;
+                  this.grlb.push(v.grdwj);
                   if (v.roleid == 50) {
                     this.memberShow = true;
                     this.adminshow = false;
@@ -495,7 +495,7 @@ export default {
                             grdwj: v.grdwj,
                             grxh: v.grxh
                           });
-                          this.grlb = v.grdwj;
+                          this.grlb.push(v.grdwj);
                           if (v.roleid == 50) {
                             this.memberShow = true;
                             this.adminshow = false;
@@ -642,38 +642,7 @@ export default {
           currPageNo: this.currPageNo
         })
         .then(res => {
-          //this.dqidArr = [];
           this.memberData = res.rows;
-          // let zjhm = this.grInfo.zjhm;
-          // this.memberData.forEach((v) => {
-          //   if (v.zjhm === zjhm) {
-          //     this.dqidArr.push({
-          //       roleid: v.roleid,
-          //       grdwj: v.grdwj,
-          //       grxh: v.grxh,
-          //     });
-          //     this.grlb = v.grdwj;
-          //     if (v.roleid == 50) {
-          //       this.memberShow = true;
-          //       this.adminshow = false;
-          //       this.usershow = false;
-          //     } else if (v.roleid == 51 || v.roleid == 52) {
-          //       this.adminshow = true;
-          //       this.memberShow = false;
-          //       this.usershow = false;
-          //     } else {
-          //       this.adminshow = false;
-          //       this.memberShow = false;
-          //       this.usershow = true;
-          //     }
-          //   }
-          //   if (v.roleid == 51) {
-          //     this.fddbrzjhm = v.zjhm;
-          //   }
-          //   if (v.roleid == 52) {
-          //     this.yhdwfzr = v.zjhm;
-          //   }
-          // });
         });
     },
     //查询意见
@@ -748,7 +717,7 @@ export default {
     sureMember(i, grxh, roleid, grdwj, grqch) {
       console.log(i, grxh, roleid, grdwj, grqch, this.grlb)
       this.grqch = grqch;
-      if (this.grlb === '法定代表人' || this.grlb === '单位负责人') {
+      if (this.grlb.indexOf('法定代表人') !=-1 || this.grlb.indexOf('单位负责人')!=-1 ) {
         if (this.index !== i && grdwj !== '法定代表人' && grdwj !== '单位负责人') {
           this.disabled = false;
           this.index = i;
@@ -757,8 +726,8 @@ export default {
           this.disabled = true;
           this.index = '';
         }
-      } else if (this.grlb === '单位管理员') {
-        if (this.index !== i && roleid == null) {
+      } else if (this.grlb .indexOf('单位管理员'!=-1) ) {
+        if (this.index !== i && !roleid) {
           this.disabled = false;
           this.index = i;
           this.grxh = grxh;
