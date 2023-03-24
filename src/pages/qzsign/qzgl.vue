@@ -200,7 +200,7 @@ export default {
 		//开始发起签章任务
 		async qianzi(item){
 			this.$loading.show();
-			if(item.sjywmc=='房源委托'){
+			if(item.sjywmc.indexOf('房源委托')>=0){
 				let qzzt = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:item.ywbh})
 				if(qzzt.status!=2){
 					this.$message.error('请先等待卖方签字!')
