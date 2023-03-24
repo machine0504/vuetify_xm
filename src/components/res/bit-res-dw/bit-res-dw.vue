@@ -152,7 +152,7 @@
 					<template v-if="showsfz">
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input required label="法定代表人证件号码" v-model="dw.grzjhm" :rules="qtzjhmRules" 
-							maxlength="18" :counter="18" :disabled="!ifEdit" clearable auto-grow></bit-input>
+							maxlength="18" :counter="18" :disabled="!ifEdit" clearable auto-grow @change="zjhmJc(dw.grzjhm,1)"></bit-input>
 						</v-col>
 					</template>
 					<template v-else>
@@ -163,19 +163,19 @@
 					</template>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人联系电话" v-model="dw.grlxdh" :rules="Mobilerules"
-						maxlength="50" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="11" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required :label="dlrorglyxm" v-model="dw.dlrqch" :rules="validateRules.nameRules"
-						maxlength="50" :counter="4" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required :label="dlrorglyzjhm" v-model="dw.dlrzjhm" :rules="qtzjhmRules" 
-						maxlength="50" :counter="18" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="18" :counter="18" :disabled="!ifEdit" clearable auto-grow @change="zjhmJc(dw.dlrzjhm,2)"></bit-input>
 					</v-col>
 					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required :label="dlrorglylxdh" v-model="dw.dlrlxdh" :rules="Mobilerules"
-						maxlength="50" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
+						maxlength="11" :counter="11" :disabled="!ifEdit" clearable auto-grow></bit-input>
 					</v-col>
 					<v-col v-if='!isChongQing' class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
@@ -235,6 +235,7 @@
 </template>
 <script>
 	import validateRules from '@/common/validate-rules'
+	import {checkCard} from '@/common/idcardcheck';
 	export default {
 		props: {
 			dw: {
@@ -369,6 +370,15 @@
 
 		},
 		methods: {
+			zjhmJc(zjhm,i){
+				if(!checkCard(zjhm.toLocaleUpperCase())){
+					if(i==1){
+						this.dw.grzjhm=''
+					}else{
+						this.dw.dlrzjhm=''
+					}
+				}
+			},
 			searchDwInfo(){
 				if(this.govermoment.indexOf(this.dw.dwlb)!=-1){
 					try {
