@@ -8,7 +8,7 @@
             filled
             rounded
             dense
-            
+            v-model="query"
             background-color="#fff"
             color="#ccc"
             prepend-inner-icon="mdi-cloud-search-outline"
