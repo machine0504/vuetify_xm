@@ -125,6 +125,7 @@
                 { text: '业务名称 ', align: 'center', value: 'sjywmc' },
                 { text: '成交金额', align: 'center', value: 'cjjg' },
                 { text: '小区名称', align: 'center', value: 'xmmc' },
+                { text: '业务进度', align: 'center', value: 'hdmc' },
                 { text: '是否办结', align: 'center', value: 'zt' },
                 { text: '经纪人名称', align: 'center', value: 'dlrgrqch' },
                 
