@@ -9,8 +9,8 @@ export default {
   data() {
     return {
       userInfo: {},
-      loginTime:0,
-      loginCode:''
+      loginTime: 0,
+      loginCode: ''
     };
   },
   async created() {
@@ -51,9 +51,9 @@ export default {
       })
     },
     getTempToken() {
-      if(this.loginTime == 2){
-        this.$message.error(`登录异常，请联系技术人员处理[${this.loginCode}]`)
-        return 
+      if (this.loginTime == 2) {
+        this.$confirm(`登录异常，请联系技术人员处理[${this.loginCode}]`, [{ text: '好的' }])
+        return
       }
       this.loginTime++
       var u = navigator.userAgent, APP = navigator.APPVersion;
