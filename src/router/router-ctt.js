@@ -56,6 +56,12 @@ export default [
 			    component: () => import('../pages/ctt/yw/pubyw/govpubyw'),
 			    meta:{ title: '业务列表',cttBar: true ,keepAlive: false}
 			},
+			{
+			    path: 'yw/dwpubyw',
+			    name: 'ctt-dwpubyw',
+			    component: () => import('../pages/ctt/yw/pubyw/dwpubyw'),
+			    meta:{ title: '业务列表',cttBar: true ,keepAlive: false}
+			},
             {
                 path: 'yw/pubyw',
                 name: 'ctt-pubyw',
