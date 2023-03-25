@@ -223,6 +223,7 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
+        
         // if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
         //     this.stepCount = 4
         // }
@@ -408,6 +409,7 @@ export default {
 		initYw(){
 			return new Promise((reslove,reject)=>{
                 this.$api.queryDetailData({ ywbh: this.ywbh }).then(res=>{
+                    
                     this.modulesData = res
                     this.modulesData.jd_gr = this.modulesData.jd_gr.filter(gr=>{
                         return gr.qllb == '所有权'
@@ -433,6 +435,7 @@ export default {
                     this.modulesData.yd_gr.forEach(yd=>{
                         if(yd.qllb=='所有权'){
                             if(yd.grqch==this.grInfo.grqch&&yd.zjhm==this.grInfo.zjhm){
+                                
                                 this.sfyd = '已登'
                                 this.grlb = yd.grlb
                                 this.showButtonFamily = true
@@ -533,13 +536,14 @@ export default {
                     })
                 }
                 this.fileSort()
-                if(this.faceStatus&&this.versionType.indexOf('重庆')>=0){
+                if(!this.sfdlr&&this.faceStatus&&this.versionType.indexOf('重庆')>=0){
                     this.fileList = []
                 }
             })
         },
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+            console.log(this.showButtonFamily)
             this.isFqr = (this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是')
 			this.btnType = {backFn:'否',btns:[]}
             //添加容错 如果没有开始电子签章 且不是代理人或者 线下签模式

@@ -100,7 +100,7 @@
                                                         label="共有份额"
                                                         v-model="gr.ql_gyfe"
                                                         suffix="%"
-                                                        :rules="formRules.gyfeRules">
+                                                       >
                                                      </bit-input>
                                                 </v-col>
                                 <v-col v-if="versionType.indexOf('连云港')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
