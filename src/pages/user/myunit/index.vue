@@ -43,7 +43,7 @@
       <!-- <v-divider light inset></v-divider> -->
       <div style="width: 100%; height: 1px; border-top: solid #acc0d8 1px"></div>
       <!-- 更改法定代表人 是由新法人去发起 按照正常业务逻辑 新法人注册进来就是有房家庭 所以菜单放在那里 -->
-      <v-card-actions v-if="versionType.indexOf('汉中')==-1&&grInfo.dqdwlb == '有房家庭'">
+      <v-card-actions v-if="versionType.indexOf('汉中')==-1&&versionType.indexOf('重庆')==-1&&grInfo.dqdwlb == '有房家庭'">
         <v-spacer></v-spacer>
         <v-btn color="blue darken-1" dark @click="editfr">更改法定代表人</v-btn>
       </v-card-actions>
@@ -60,18 +60,21 @@
         <v-spacer></v-spacer>
         <v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'&&versionType.indexOf('汉中')==-1">挂载到上级单位</v-btn>
         <v-btn color="blue darken-1" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
-        <v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'">录入未成年信息</v-btn>
-        <v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1">邀请成员</v-btn>
+        <v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'&&versionType.indexOf('重庆')==-1">录入未成年信息</v-btn>
+        <v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">邀请成员</v-btn>
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
       </v-card-actions>
-      <v-card-title><span class="headline">{{grInfo.dqdwlb == '有房家庭'?'家庭成员列表':'单位成员列表'}}</span> <span v-if="grInfo.dqdwlb == '有房家庭'" style="font-size:14px;color:rgba(0,0,0,0.6);margin-left:5px;">
+      <v-card-title v-if="(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">
+        <span class="headline">{{grInfo.dqdwlb == '有房家庭'?'家庭成员列表':'单位成员列表'}}</span>
+        <span v-if="grInfo.dqdwlb == '有房家庭'" style="font-size:14px;color:rgba(0,0,0,0.6);margin-left:5px;">
           <template v-if="versionType.indexOf('铜陵')!=-1">
             (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
               从民政获取
             </v-btn>
             )
           </template>
-        </span></v-card-title>
+        </span>
+      </v-card-title>
         <!-- <div class="selecttype" v-if="!disabled">
             <v-switch
               color="primary"
@@ -92,7 +95,7 @@
             @change="selectqbxz"
           ></v-switch>
         </div> -->
-      <v-card-text>
+      <v-card-text v-if="(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">
         <v-expansion-panels popout focusable>
           <v-expansion-panel v-for="(item, i) in memberData" :key="i" @click="sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)">
             <v-expansion-panel-header :style="grInfo.grxh === item.grxh ? 'color:#1E88E5' : ''">
@@ -118,8 +121,8 @@
       </v-card-text>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length === 1">
         <v-spacer></v-spacer>
-        <v-btn color="primary" :disabled="disabled" :dark="!disabled" v-if="memberShow && !adminshow && !usershow&& !fjdwxh" @click="authorRity">权限管理</v-btn>
-        <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled" v-if="memberShow && !adminshow && !usershow">移除成员</v-btn>
+        <v-btn color="primary" :disabled="disabled" :dark="!disabled" v-if="memberShow && !adminshow && !usershow&& !fjdwxh && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')" @click="authorRity">权限管理</v-btn>
+        <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled" v-if="memberShow && !adminshow && !usershow && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">移除成员</v-btn>
       </v-card-actions>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length > 1">
         <v-spacer></v-spacer>
@@ -839,7 +842,7 @@ export default {
             text:'知道了'
           }])
         }else if(item.hdwzh=='首活动'){
-          this.$confirm('该单位的注册信息尚在申请阶段,请先完善申请信息并提交给政府审核!',[{
+          this.$confirm('该单位注册业务被回退,请依次点击“个人-首页-我的业务”进行查看!',[{
             text:'知道了'
           }])
         }
