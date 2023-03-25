@@ -13,10 +13,7 @@ export default {
   },
   async created() {
     if (this.$route.query.accessLink) {
-      alert(1111)
-      setTimeout(() => {
-        this.loginYkb(this.$route.query.accessLink)
-      }, 660000)
+      this.loginYkb(this.$route.query.accessLink)
     }
   },
   methods: {
@@ -60,9 +57,8 @@ export default {
       } else {
         javascript: android.GetTempToken("")
       }
-      window.GetTempToken4JS = (token) => {
-        alert(token)
-        this.loginYkb(token)
+      window.GetTempToken4JS = (data) => {
+        this.loginYkb(data.data)
       }
     }
   }
