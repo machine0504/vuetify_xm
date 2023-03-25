@@ -3,7 +3,10 @@
         <div class="search-area" v-if='isPC' ref="searchRef">
             <v-row>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select no label="业务类型" :items="ywlx"  v-model="searchInfo.sjywmc" item-text="hdzsmc" item-value="sjywmc"></bit-select>
+                    <bit-input v-model='query' placeholder="请输入业务编号/坐落/卖方姓名/买方姓名查询"    auto-grow  ></bit-input>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select noDefault  label="业务类型" :items="ywlx"  v-model="searchInfo.sjywmc" item-text="hdzsmc" item-value="sjywmc"></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                    <!-- <v-btn color="primary" @click='exportExcel'>导出</v-btn> -->
@@ -59,11 +62,13 @@
                     @click='showdio=true'
                     ></v-text-field>
                 </template>
+               
                 <template v-slot:item.btns="{ item}">
                     <v-btn @click='detail(item)'   class="ml-1 l0"  color="primary" >
                         详情
                     </v-btn>
                 </template>
+                
                 <!-- 未获取到或匹配到数据 -->
                 <template v-slot:no-data>
                     <bit-empty tip=""></bit-empty>
@@ -120,6 +125,7 @@
                 { text: '业务名称 ', align: 'center', value: 'sjywmc' },
                 { text: '成交金额', align: 'center', value: 'cjjg' },
                 { text: '小区名称', align: 'center', value: 'xmmc' },
+                { text: '是否办结', align: 'center', value: 'zt' },
                 { text: '经纪人名称', align: 'center', value: 'dlrgrqch' },
                 
             ],
@@ -182,7 +188,11 @@
 			    this.listData.forEach(item=>{
                     let sj  = this.$bit.bitDateFormat(item.cjsj)
                     item.cjsj2 = (sj+'').substring(0,10)
-                  
+                    if(item.zt==1){
+                        item.zt= '是'
+                    }else{
+                        item.zt= '否'
+                    }
                    
                 })
 			}
@@ -208,11 +218,16 @@
                     this.$message.error('已无更多数据')
 					return false
 				}
+                this.ywlx.forEach(item=>{
+                    if(item.sjywmc==this.searchInfo.sjywmc){
+                        this.searchInfo.llywmc = item.llywmc
+                    }
+                })
                 this.$loading.show()
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-					this.$http.post('/bms/search/pageSearchNew',{cxqxlb:'dw',...this.pageInfo}).then(res=>{
+					this.$http.post('/bms/search/pageSearchNew',{cxqxlb:'dw',...this.pageInfo,...this.searchInfo}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
 						if(res.rows.length<20){
