@@ -452,7 +452,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 let weituoyc = await this.$http.get(`v2/business/get/pre/store?ywbh=${item.ywbh}&sm=房源委托`)
                  //先判断是否有房源发布业务
                 let jiaoyan = [{bdcqzh:weituo.jd_ql.syq[0].djywzmzshm,bdcdyh:'',fbm:''}]
-                let fwxx = await this.$http.get('/validate/validate/publish/is/only',jiaoyan)
+                let fwxx = await this.$http.post('/validate/validate/publish/is/only',jiaoyan)
                     if(!fwxx.isPass){
                     this.$loading.hide()
                     this.$message.error(`存在在办或办结的房源发布业务:${fwxx.mesg}`)

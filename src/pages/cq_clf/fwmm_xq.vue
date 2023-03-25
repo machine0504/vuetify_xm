@@ -223,6 +223,7 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
+        
         // if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
         //     this.stepCount = 4
         // }
@@ -533,7 +534,7 @@ export default {
                     })
                 }
                 this.fileSort()
-                if(this.faceStatus&&this.versionType.indexOf('重庆')>=0){
+                if(!this.sfdlr&&this.faceStatus&&this.versionType.indexOf('重庆')>=0){
                     this.fileList = []
                 }
             })

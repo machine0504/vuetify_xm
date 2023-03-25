@@ -225,7 +225,7 @@
 								this.bussinfoItems[0].grzjhm = res[i].id;
 								this.bussinfoItems[0].grqch = res[i].name;
 								this.bussinfoItems[0].grlxdh = res[i].telephone;
-								
+								this.bussinfoItems[0].grzjlb=res[i].zjlb;
 							}
 							if(res[i].type=='委托代理人' || res[i].type=='单位管理员'){
 								this.bussinfoItems[0].dlrzjhm = res[i].id;
@@ -380,9 +380,10 @@
 				let postData_fr = {
 				    id: this.bussinfoItems[0].grzjhm,
 				    name: this.bussinfoItems[0].grqch,
+					zjlb:this.bussinfoItems[0].grzjlb?this.bussinfoItems[0].grzjlb:'居民身份证',
 				    telephone: this.bussinfoItems[0].grlxdh,
 					ywbh: this.yw_obj.ywbh,
-					type: "法定代表人"
+					type: "法定代表人",
 				}
 				let wtdlOrdwgl="委托代理人";
 				if(this.versionType.indexOf('北海') !== -1){
@@ -392,6 +393,7 @@
 				    id: this.bussinfoItems[0].dlrzjhm,
 				    name: this.bussinfoItems[0].dlrqch,
 				    telephone: this.bussinfoItems[0].dlrlxdh,
+					zjlb:this.bussinfoItems[0].dlrzjlb?this.bussinfoItems[0].dlrzjlb:'居民身份证',
 					ywbh: this.yw_obj.ywbh,
 					type: wtdlOrdwgl
 				}
@@ -453,52 +455,56 @@
 					this.$message.error('请先上传附件')
 					return false;
 				}else{
-					if(this.versionType.indexOf('重庆') !== -1 && (this.bussinfoItems[0].dwlb=='租赁企业' || this.bussinfoItems[0].dwlb=='经纪企业')){
-						let zlbzBoolean = await this.validateZlxx();
-						if(!zlbzBoolean){
-							this.$message.error('请先到租赁平台核验备案信息')
-							return false;
-						}else{
-							this.click_item.ywxh = this.ywxh;
-							this.click_item.ywbh = this.yw_obj.ywbh;
-							this.click_item.handle = handle;
-							//重庆注册经纪企业，提交下一步，弹出填写意见框。应不需要注册人填写意见
-							if(this.versionType.indexOf('重庆') == -1){
-								this.dialog.flag = true;
+					if (this.$refs.form.validate()) {
+						if(this.versionType.indexOf('重庆') !== -1 && (this.bussinfoItems[0].dwlb=='租赁企业' || this.bussinfoItems[0].dwlb=='经纪企业')){
+							let zlbzBoolean = await this.validateZlxx();
+							if(!zlbzBoolean){
+								this.$message.error('请先到租赁平台核验备案信息')
+								return false;
 							}else{
-								this.$ctt_workflow_submit(this.ywxh, this.yw_obj.ywbh, '同意').then(resp => {
-									this.$message.success(this.$CT.OPER_SUCCESS);
-									this.$bit.router.replace('/index');
+								this.click_item.ywxh = this.ywxh;
+								this.click_item.ywbh = this.yw_obj.ywbh;
+								this.click_item.handle = handle;
+								//重庆注册经纪企业，提交下一步，弹出填写意见框。应不需要注册人填写意见
+								if(this.versionType.indexOf('重庆') == -1){
+									this.dialog.flag = true;
+								}else{
+									this.$ctt_workflow_submit(this.ywxh, this.yw_obj.ywbh, '同意').then(resp => {
+										this.$message.success(this.$CT.OPER_SUCCESS);
+										this.$bit.router.replace('/index');
+									});
+								}
+							}
+						}else{
+							//莫可衡20220624-003 先提交法人扫码 再由法人提交住建审核
+							if(this.versionType.indexOf('北海') !== -1){
+								let shareConfig = {
+									config4: `请分享此二维码给法定代表人审核`,
+								};
+								let sessionId = "shareConfig_" + this.$bit.uuid();
+								this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+								this.$loading.hide();
+								this.$bit.router.replace("/share", {
+									share: `bitscan/unitfr_ctt?ywbh=${this.yw_obj.ywbh}&hdxh=${this.ywxh}`,
+									shareType: sessionId,
 								});
+							}else{
+								this.click_item.ywxh = this.ywxh;
+								this.click_item.ywbh = this.yw_obj.ywbh;
+								this.click_item.handle = handle;
+								//重庆注册经纪企业，提交下一步，弹出填写意见框。应不需要注册人填写意见
+								if(this.versionType.indexOf('重庆') == -1){
+									this.dialog.flag = true;
+								}else{
+									this.$ctt_workflow_submit(this.ywxh, this.yw_obj.ywbh, '同意').then(resp => {
+										this.$message.success(this.$CT.OPER_SUCCESS);
+										this.$bit.router.replace('/index');
+									});
+								}
 							}
 						}
 					}else{
-						//莫可衡20220624-003 先提交法人扫码 再由法人提交住建审核
-						if(this.versionType.indexOf('北海') !== -1){
-							let shareConfig = {
-								config4: `请分享此二维码给法定代表人审核`,
-							};
-							let sessionId = "shareConfig_" + this.$bit.uuid();
-							this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-							this.$loading.hide();
-							this.$bit.router.replace("/share", {
-								share: `bitscan/unitfr_ctt?ywbh=${this.yw_obj.ywbh}&hdxh=${this.ywxh}`,
-								shareType: sessionId,
-							});
-						}else{
-							this.click_item.ywxh = this.ywxh;
-							this.click_item.ywbh = this.yw_obj.ywbh;
-							this.click_item.handle = handle;
-							//重庆注册经纪企业，提交下一步，弹出填写意见框。应不需要注册人填写意见
-							if(this.versionType.indexOf('重庆') == -1){
-								this.dialog.flag = true;
-							}else{
-								this.$ctt_workflow_submit(this.ywxh, this.yw_obj.ywbh, '同意').then(resp => {
-									this.$message.success(this.$CT.OPER_SUCCESS);
-									this.$bit.router.replace('/index');
-								});
-							}
-						}
+						this.$message.error("输入校验不合格!");
 					}
 				}
 			},

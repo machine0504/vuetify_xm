@@ -69,7 +69,6 @@
             </v-card>
             <v-card outlined >
                 <bit-title :title="'录入卖方信息'">
-                    <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span>
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
                         <template >
@@ -77,6 +76,7 @@
                         </template>
                     </template>
                 </bit-title>
+                <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span>
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <div  v-for='(gr,index) in saveObj.jd_gr' :key="index+'jiafang'">
                         <div class="tool-btn-div" v-if=" saveObj.jd_gr.length>1">

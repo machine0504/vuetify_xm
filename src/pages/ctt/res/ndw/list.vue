@@ -239,7 +239,8 @@
 			        currPageNo : 1,
 				    pageSize : 20,
 			    },
-			    this.$http.post('/bms/search/pageSearch',{query:this.searchData,"currPageNo": 1, "pageSize": 20, hddyxh:this.ywxh, zt:0}).then(res=>{
+			    //this.$http.post('/bms/search/pageSearch',{query:this.searchData,"currPageNo": 1, "pageSize": 20, hddyxh:this.ywxh, zt:0}).then(res=>{
+				this.$http.post('/bms/search/pageSearchNew',{query:this.searchData,"currPageNo": 1, "pageSize": 40, hddyxh:this.ywxh, zt:0}).then(res=>{
 			        this.$loading.hide()
 					this.yewuItems = []
 			        this.yewuItems = res.rows
