@@ -13,7 +13,9 @@ export default {
   },
   async created() {
     if (this.$route.query.accessLink) {
-      this.loginYkb(this.$route.query.accessLink)
+      setTimeout(() => {
+        this.loginYkb(this.$route.query.accessLink)
+      }, 660000)
     }
   },
   methods: {
