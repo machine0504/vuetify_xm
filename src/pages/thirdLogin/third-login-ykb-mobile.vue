@@ -8,7 +8,9 @@ export default {
   components: {},
   data() {
     return {
-      userInfo: {}
+      userInfo: {},
+      loginTime:0,
+      loginCode:''
     };
   },
   async created() {
@@ -49,6 +51,11 @@ export default {
       })
     },
     getTempToken() {
+      if(this.loginTime == 2){
+        this.$message.error(`登录异常，请联系技术人员处理[${this.loginCode}]`)
+        return 
+      }
+      this.loginTime++
       var u = navigator.userAgent, APP = navigator.APPVersion;
       var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1; //android终端或者uc浏览器器
       var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
@@ -58,6 +65,7 @@ export default {
         javascript: android.GetTempToken("")
       }
       window.GetTempToken4JS = (data) => {
+        this.loginCode = data.data
         this.loginYkb(data.data)
       }
     }
