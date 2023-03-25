@@ -19,7 +19,7 @@ export default {
   methods: {
     async loginYkb(accessLink) {
       //2022-6-16 愉快办单点登录一体化
-      await this.$http.get('v1/user/silent/login', { headers: { 'accessLink': this.$route.query.accessLink } }).then(async res => {
+      await this.$http.get('v1/user/silent/login', { headers: { 'accessLink': accessLink } }).then(async res => {
         if (!res.token) {
           this.getTempToken()
         } else {
