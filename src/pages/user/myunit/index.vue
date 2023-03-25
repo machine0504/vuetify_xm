@@ -72,6 +72,26 @@
             )
           </template>
         </span></v-card-title>
+        <!-- <div class="selecttype" v-if="!disabled">
+            <v-switch
+              color="primary"
+              label="批量选中授权"
+              value="批量选中授权"
+              hide-details
+              dense
+              class="swtich"
+              @change="selectplsq"
+          ></v-switch>
+            <v-switch
+            color="success"
+            label="全部选中授权"
+            value="全部选中授权"
+            hide-details
+            dense
+            class="swtich"
+            @change="selectqbxz"
+          ></v-switch>
+        </div> -->
       <v-card-text>
         <v-expansion-panels popout focusable>
           <v-expansion-panel v-for="(item, i) in memberData" :key="i" @click="sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)">
@@ -126,7 +146,7 @@
       <v-list shaped rounded>
         <v-list-item-group color="primary" v-model="item">
           <v-list-item v-for="(item, i) in items" :key="i">
-            <v-list-item-content @click="loginFn(item.grxh, item.dwlb)">
+            <v-list-item-content @click="loginFn(item.grxh, item.dwlb,item)">
               <v-list-item-title v-text="
 									item.dwlb === '消费者'
 										? '游客'
@@ -147,8 +167,8 @@
 												: item.dwqch)
 								"></v-list-item-title>
             </v-list-item-content>
-            <v-chip @click="item.zt === '审核中'&&item.ywmcxh==7648 ? selectYj($event, item.ywbh, item.hdwzh) : loginFn(item.grxh, item.dwlb)" v-if="item.dwlb !== '消费者'" small text-color="white" :color="item.zt === '已审核' ? 'green' : item.hdwzh === '首活动' ? 'red' : 'orange'">
-              {{ item.hdwzh === '首活动'&&item.ywmcxh==7648 ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : item.ywmcxh==7648?'发送二维码审核':'待审核' }}
+            <v-chip @click="item.zt === '审核中'&&item.ywmcxh==7648 ? selectYj($event, item.ywbh, item.hdwzh) : loginFn(item.grxh, item.dwlb,item)" v-if="item.dwlb !== '消费者'" small text-color="white" :color="item.zt === '已审核' ? 'green' : item.hdwzh === '首活动' ? 'red' : 'orange'">
+              {{ item.hdwzh === '首活动'&&item.ywmcxh==7648 ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : item.ywmcxh==7648?'发送二维码审核':item.hdwzh === '首活动'?'被退回':'待审核' }}
             </v-chip>
           </v-list-item>
         </v-list-item-group>
@@ -261,8 +281,7 @@ export default {
       fjdwxh: null,
       fjdwqch: null,
       //是否存在子单位
-      isHaveChildUnit: false
-
+      isHaveChildUnit: false,
     };
   },
   async mounted() {
@@ -279,6 +298,12 @@ export default {
     })
   },
   methods: {
+    selectplsq(){
+      //跳转新界面
+    },
+    selectqbxz(){
+      //跳转新界面
+    },
     //查找单位
     searchDw() {
       this.isLoading = true
@@ -806,57 +831,70 @@ export default {
       // }
     },
     //角色切换
-    async loginFn(logData, dwlb) {
-      if (dwlb === '消费者') {
-        this.nousershow = false;
-      } else {
-        this.nousershow = true;
-      }
-      await this.$loading.show();
-      await this.$http
-        .get(`/sys/login/changeRoleType?grxh=${logData}`, { bitload: false })
-        .then(async res1 => {
-          //2022-8-30 更换角色时不清除ykb的判断
-          if (localStorage.getItem('isYKB')) {
+    async loginFn(logData, dwlb,item='') {
+      console.log(item)
+      if(item&&item.ywmcxh=='7643'&&item.zt=='审核中'){
+        if(item.hdwzh=='尾活动'){
+          this.$confirm('该单位已提交审核,请耐心等待!',[{
+            text:'知道了'
+          }])
+        }else if(item.hdwzh=='首活动'){
+          this.$confirm('该单位的注册信息尚在申请阶段,请先完善申请信息并提交给政府审核!',[{
+            text:'知道了'
+          }])
+        }
+      } else{
+        if (dwlb === '消费者') {
+          this.nousershow = false;
+        } else {
+          this.nousershow = true;
+        }
+        await this.$loading.show();
+        await this.$http
+          .get(`/sys/login/changeRoleType?grxh=${logData}`, { bitload: false })
+          .then(async res1 => {
+            //2022-8-30 更换角色时不清除ykb的判断
+            if (localStorage.getItem('isYKB')) {
+              await this.$bit.storage.clear();
+              await this.$bit.session.clear();
+              await this.$bit.storage.setItem('isYKB', true);
+            } else {
+              await this.$bit.storage.clear();
+              await this.$bit.session.clear();
+            }
+            await this.$bit.storage.setItem('isLogin', true);
+            await this.$bit.storage.setItem('isToken', res1);
+            await this.$store.commit('isLogin', true);
+            await this.$store.commit('isToken', res1);
+            let timer = setTimeout(async () => {
+              clearTimeout(timer);
+              await this.$api.getGrInfo().then(async res => {
+                res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                //存到vuex
+                await this.$store.commit('userInfo/set', res);
+                await this.$loading.hide();
+                this.$eventBus.$emit("change", true)
+                await this.$message.success('账号切换成功!');
+                await this.$router.replace('/index');
+              });
+            }, 1000);
+          })
+          .catch(async err => {
+            await this.$loading.hide();
             await this.$bit.storage.clear();
             await this.$bit.session.clear();
-            await this.$bit.storage.setItem('isYKB', true);
-          } else {
-            await this.$bit.storage.clear();
-            await this.$bit.session.clear();
-          }
-          await this.$bit.storage.setItem('isLogin', true);
-          await this.$bit.storage.setItem('isToken', res1);
-          await this.$store.commit('isLogin', true);
-          await this.$store.commit('isToken', res1);
-          let timer = setTimeout(async () => {
-            clearTimeout(timer);
-            await this.$api.getGrInfo().then(async res => {
-              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-              //存到vuex
-              await this.$store.commit('userInfo/set', res);
-              await this.$loading.hide();
-              this.$eventBus.$emit("change", true)
-              await this.$message.success('账号切换成功!');
-              await this.$router.replace('/index');
-            });
-          }, 1000);
-        })
-        .catch(async err => {
-          await this.$loading.hide();
-          await this.$bit.storage.clear();
-          await this.$bit.session.clear();
-          await this.$confirm('角色切换失败,请重新登录.014MDX', [
-            {
-              text: '知道了',
-              onPress: async () => {
-                if (window.baseConfig.versionType.indexOf('体验区') !== -1) {
-                  await this.$router.replace('/login');
+            await this.$confirm('角色切换失败,请重新登录.014MDX', [
+              {
+                text: '知道了',
+                onPress: async () => {
+                  if (window.baseConfig.versionType.indexOf('体验区') !== -1) {
+                    await this.$router.replace('/login');
+                  }
                 }
               }
-            }
-          ]);
-        });
+            ]);
+          });
+      }     
     }
   }
 };
@@ -869,5 +907,15 @@ export default {
 }
 .dqjs {
   color: red;
+}
+.selecttype{
+  display: flex;
+  width: 100%;
+  height: 50px;
+  justify-content: space-around;
+  align-items: center;
+}
+.swtich{
+  display: inline-block;
 }
 </style>
