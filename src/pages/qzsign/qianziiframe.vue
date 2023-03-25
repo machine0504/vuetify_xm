@@ -236,7 +236,7 @@ export default {
         	})
 			if(!isshow){
 					this.$loading.hide()
-					this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
+					this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren+',业务编号为：'+this.$route.query.ywbh,[
 							{
 								text:'知道了',
 								onPress:async ()=>{
@@ -324,6 +324,8 @@ export default {
 						}
 					}
 					this.$loading.show()
+					this.ywData.hd.faceStatus = {} 
+					this.$api.saveData(this.ywData)
 					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
 						this.$loading.hide();
 						if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){
