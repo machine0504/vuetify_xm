@@ -74,6 +74,10 @@ export default {
 			type:String,
 			default:''
 		},
+		wd_mc:{
+			type:String,
+			default:''
+		},
 		ywbh:{
 			type:String,
 			default:''
@@ -234,6 +238,9 @@ export default {
 		    this.allurl = window.baseConfig.baseUrl+this.urlStr
 		    //this.allurl = `${this.allurl}&token=${token}` 
 			this.ht_ywbh=this.ywbh;
+			if(this.isChongQing && this.wd_mc && this.wd_mc=='买卖合同'){
+				config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '',pass:"1"}
+			}
 			console.log("传过来的业务编号isComponent",this.ywbh);
 			console.log('合同预览',this.allurl)
 			axios.get(this.allurl, config).then(res => {
@@ -255,6 +262,8 @@ export default {
 					this.isAppear = true
 				}else if(this.isTongling && this.wjmc=='房屋权属查询证明'){
 					this.isAppear = true
+				}else if(this.isChongQing && this.wjmc=='买卖合同'){
+					config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '',pass:"1"}
 				}
 			}
 			if(this.newUrl){

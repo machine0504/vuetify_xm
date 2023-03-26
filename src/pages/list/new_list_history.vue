@@ -395,7 +395,11 @@ export default {
                   }
               }
               console.log(url)
-              this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+			  if(str=='买卖合同'){
+				  this.$bit.router.push('/pdf-view',{ pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc:"买卖合同", ywbh: item.ywbh });
+			  }else{
+				  this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+			  }
           }
       });
     },

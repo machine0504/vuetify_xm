@@ -115,10 +115,10 @@
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
                             </template>
                             <template v-else-if="ht.lj.indexOf('editContract') != -1">
-                                <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+                                <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`" :wd_mc="ht.mc"></htwh>
                             </template>
                             <template v-else>
-                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                                <htyl :isComponent="true" :urlStr="ht.lj" :wd_mc="ht.mc"></htyl>
                             </template>
                         </v-tab-item>
                     </template>
@@ -134,10 +134,10 @@
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
                             </template>
                             <template v-else-if="ht.lj.indexOf('editContract') != -1">
-                                <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+                                <htwh :isComponent="true" :urlStr="ht.lj" ></htwh>
                             </template>
                             <template v-else>
-                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                                <htyl :isComponent="true" :urlStr="ht.lj" :wd_mc="ht.mc"></htyl>
                             </template>
                         </v-tab-item>
                     </template>
@@ -223,6 +223,7 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
+        
         
         // if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
         //     this.stepCount = 4
@@ -570,7 +571,7 @@ export default {
                                     return false
                                 }
                                 let fujianBoolean = await this.validatefile()
-                                if(!fujianBoolean){
+                                if(!fujianBoolean&&this.versionType.indexOf('重庆')<0){
                                     this.$message.error('附件资料未上传完成')
                                     return false
                                 }
@@ -718,6 +719,7 @@ export default {
                                 
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
+                                    this.initYw()
                                     this.$loading.show()
                                     await this.initYw()
                                     this.$loading.show()
@@ -781,12 +783,10 @@ export default {
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{this.noValidateSave()}})
                             let str = ''
                             if( this.needscan){if(this.sfdlr||!this.faceStatus){str ='线下签'}else{str ='开始电子签名'}}else{str ='邀请买卖双方扫码确认'}
-                            console.log('ssaat')
                             this.btnType.btns.push({str: str,color: '#1976d2',
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
-                                console.log(fujianBoolean)
-                                    if(!fujianBoolean){
+                                    if(!fujianBoolean&&this.versionType.indexOf('重庆')<0){
                                         if(window.baseConfig.versionType.indexOf('连云港')>=0){
                                             this.$message.error('请上传不动产权证、户口簿、婚姻证明、房产分户图、宗地图等附件资料')
                                         }else{
