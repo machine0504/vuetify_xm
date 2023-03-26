@@ -192,6 +192,10 @@ export default {
 			urlStr:{
 				type:String,
 				default:''
+			},
+			wd_mc:{
+				type:String,
+				default:''
 			}
 		},
     components: {ShowInput},

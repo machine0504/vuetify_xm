@@ -115,10 +115,10 @@
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
                             </template>
                             <template v-else-if="ht.lj.indexOf('editContract') != -1">
-                                <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+                                <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`" :wd_mc="ht.mc"></htwh>
                             </template>
                             <template v-else>
-                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                                <htyl :isComponent="true" :urlStr="ht.lj" :wd_mc="ht.mc"></htyl>
                             </template>
                         </v-tab-item>
                     </template>
@@ -134,10 +134,10 @@
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
                             </template>
                             <template v-else-if="ht.lj.indexOf('editContract') != -1">
-                                <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+                                <htwh :isComponent="true" :urlStr="ht.lj" ></htwh>
                             </template>
                             <template v-else>
-                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                                <htyl :isComponent="true" :urlStr="ht.lj" :wd_mc="ht.mc"></htyl>
                             </template>
                         </v-tab-item>
                     </template>
