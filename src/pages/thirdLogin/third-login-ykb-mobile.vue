@@ -64,7 +64,8 @@ export default {
       } else {
         javascript: android.GetTempToken("")
       }
-      window.GetTempToken4JS = (data) => {
+      window.GetTempToken4JS = (res) => {
+        let data = JSON.parse(res)
         this.loginCode = data.data
         this.loginYkb(data.data)
       }
