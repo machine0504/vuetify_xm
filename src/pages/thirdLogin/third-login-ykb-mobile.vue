@@ -27,7 +27,7 @@ export default {
           headers: { 'accessLink': accessLink }
         }).then(async res1 => {
           let res = res1.data.data
-          if (res1.data.code==401) {
+          if (res1.data.code == 401) {
             this.getTempToken()
           } else {
             let deviceNo = localStorage.getItem('deviceNo');
@@ -51,8 +51,6 @@ export default {
               this.$router.replace('/index');
             });
           }
-        }).catch(error => {
-          this.getTempToken()
         })
     },
     getTempToken() {
