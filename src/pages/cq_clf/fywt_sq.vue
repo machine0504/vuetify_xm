@@ -213,7 +213,8 @@ export default {
 
             sfdy:'',
             sfcf:'',
-            sfjz:''
+            sfjz:'',
+            sfcs:window.baseConfig.lb,
         }
     },
     methods:{
