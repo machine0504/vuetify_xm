@@ -328,7 +328,7 @@ export default {
                                             zjhmjy = false
                                         }
                                     }
-                                    if(!zjhmjy){
+                                    if(!zjhmjy&&this.sfcs.indexOf('测试') <0){
                                         return false
                                     }
                                     if(this.sfcf == '是'){

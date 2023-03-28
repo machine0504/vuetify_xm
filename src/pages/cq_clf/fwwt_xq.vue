@@ -365,7 +365,7 @@ export default {
             rlrz:true,
             fileList:[],
 
-            cqxg:"/"
+            cqxg:"/",
         }
     },
     methods:{
