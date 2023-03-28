@@ -113,7 +113,7 @@
                                         <bit-input disabled auto-grow label="法定代理人姓名" v-model='dlr.grqch'></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='dlr.bdlrzjhm'></bit-input>
+                                        <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='dlr.zjhm'></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input disabled auto-grow  :label="'法定代理人电话号码'"  v-model="dlr.lxdh"></bit-input>
