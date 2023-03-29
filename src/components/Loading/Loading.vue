@@ -48,9 +48,12 @@ export default {
 	},
 	methods:{
         progresslength(){
-            if(timeout){
-                clearInterval(timeout)
-            }
+			try{
+				if(timeout){
+					clearInterval(timeout)
+				}
+			}catch{}
+          
             this.percent = 0
             let timeout =  setInterval(()=>{
                 if( this.percent<98){
