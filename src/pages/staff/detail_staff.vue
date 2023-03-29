@@ -430,7 +430,19 @@ export default {
   },
   watch: {
     'modulesData.hd.ywxlxh'(nVal, oVal) {
-      console.log(nVal, oVal);
+      if(this.versionType.indexOf('北海') >= 0&&this.ywdy.hddy.sjywmc == '期房限制备案新建'){
+        if((this.modulesData.hd.ywxlxh!='802062'&&this.modulesData.hd.ywxlxh!='802068')){
+          this.fileInfo.forEach(item => {
+            if (item.wjmc != '来文材料') {
+              this.zjlbData.unshift(item)
+            }
+          })
+        }else{
+          this.zjlbData = this.zjlbData.filter(item => {
+            return item.wjmc == '来文材料'
+          })
+        }
+      }
       this.ywxlChangeFn(nVal);
     },
     'modulesData.zjjg': {
@@ -985,6 +997,11 @@ export default {
             if (!(this.modulesData.zjjg && this.modulesData.zjjg.jgxx && this.modulesData.zjjg.jgxx.cjjg)) {
               this.zjlbData = this.zjlbData.filter(item => {
                 return item.wjmc != '转出方银行卡' && item.wjmc != '转入方银行卡'
+              })
+            }
+            if(this.modulesData.hd.ywxlxh=='802062'||this.modulesData.hd.ywxlxh=='802068'){
+              this.zjlbData = this.zjlbData.filter(item => {
+                return item.wjmc == '来文材料'
               })
             }
           }
