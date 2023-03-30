@@ -25,10 +25,10 @@
 			}
 			document.write("<script type='text/javascript' src='./config.js?random=" + randomFn() + "'><\/script>");
 		</script>
-		<script type="text/javascript" src="./llqrcode.js"></script> 
+		<script type="text/javascript" src="./llqrcode.js" defer></script> 
 		<script type="text/javascript" src="./baseConfig.js"></script>
-		<script type="text/javascript" src="./sm2/crypto-js.js" defer></script>
-		<script type="text/javascript" src="./sm2/sm2.js" defer></script>
+		<script type="text/javascript" src="./sm2/crypto-js.js" ></script>
+		<script type="text/javascript" src="./sm2/sm2.js" ></script>
 		<!-- 盐城电子签章 key -->
 		<script>
 			if(window.baseConfig.versionType.indexOf('盐城')!=-1){
@@ -83,7 +83,7 @@
 			}
 		</script>
 		<!-- 手机端打印查看 -->
-		<script src="https://unpkg.com/vconsole/dist/vconsole.min.js"></script>
+		<script src="https://unpkg.com/vconsole/dist/vconsole.min.js" defer></script>
 		<!-- <script>
 			let userAgentInfo = navigator.userAgent;
 			let Agents = [ "Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone" ];
@@ -109,7 +109,7 @@
 		<!-- <script src="https://openstandard.isigning.cn/authentication/sdk/face.min.js"></script> -->
 		<script>
 			if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-				document.write("<script src='https://openstandard.isigning.cn/authentication/sdk/face.min.js'><\/script>")
+				document.write("<script defer src='https://openstandard.isigning.cn/authentication/sdk/face.min.js'><\/script>")
 			}
 		</script>
 		<style>

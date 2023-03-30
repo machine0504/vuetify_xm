@@ -482,6 +482,9 @@ export default {
     },
 
     tab(nVal, oVal) {
+      if(nVal == 'tab_jd_ql_2'){
+          console.log(this.modulesData.jd_ql.xzq)
+      }
       //modulesData, hddy, ywxh, ywbh
       if (!this.firstLoad && this.ywdy.hddy.hdmc == '申请') {
         this.tabTimer = setTimeout(async () => {
