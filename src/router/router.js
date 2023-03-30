@@ -82,27 +82,43 @@ router.beforeEach(async (to, from, next) => {
 	console.log('字典获取：', storageZdVersion != zdVersion);
 	if (storageZdVersion != zdVersion) {
 		let tempSelectList = {};
-		let res = {}
 		if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-			res =  await http_noLoadingAndErrorMsg.get('/dictionary/all', { errorHandle: false })
+			http_noLoadingAndErrorMsg.get('/dictionary/all', { errorHandle: false }).then(res=>{
+                for (let dicObj of res) {
+						if (tempSelectList[dicObj.dictype]) {
+							tempSelectList[dicObj.dictype].push(dicObj);
+						} else {
+							tempSelectList[dicObj.dictype] = [];
+							tempSelectList[dicObj.dictype].push(dicObj);
+						}
+					}
+					Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+					Vue.prototype.$bit.storage.setItem('zdVersion', zdVersion);
+					storageZdVersion = zdVersion;
+					//将数据字典挂载到vue上
+					Vue.prototype.$selectList = tempSelectList;
+					console.log('字典获取')
+				})
 		}else{
-            res =  await Vue.prototype.$http.get('/dictionary/all', { errorHandle: false })
+           await Vue.prototype.$http.get('/dictionary/all', { errorHandle: false }).then(res=>{
+				for (let dicObj of res) {
+					if (tempSelectList[dicObj.dictype]) {
+						tempSelectList[dicObj.dictype].push(dicObj);
+					} else {
+						tempSelectList[dicObj.dictype] = [];
+						tempSelectList[dicObj.dictype].push(dicObj);
+					}
+				}
+				Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+				Vue.prototype.$bit.storage.setItem('zdVersion', zdVersion);
+				storageZdVersion = zdVersion;
+				//将数据字典挂载到vue上
+				Vue.prototype.$selectList = tempSelectList;
+				console.log('字典获取')
+			})
 		}
 	
-		for (let dicObj of res) {
-			if (tempSelectList[dicObj.dictype]) {
-				tempSelectList[dicObj.dictype].push(dicObj);
-			} else {
-				tempSelectList[dicObj.dictype] = [];
-				tempSelectList[dicObj.dictype].push(dicObj);
-			}
-		}
-		Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
-		Vue.prototype.$bit.storage.setItem('zdVersion', zdVersion);
-		storageZdVersion = zdVersion;
-		//将数据字典挂载到vue上
-		Vue.prototype.$selectList = tempSelectList;
-		console.log('字典获取')
+		
 		
 	}
 	//标准字段值
@@ -123,60 +139,110 @@ router.beforeEach(async (to, from, next) => {
 	//行政区划
 	console.log('行政区划：', storageXzqhVersion != xzqhVersion);
 	if (storageXzqhVersion != xzqhVersion) {
-		let resxz = {}
 		if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-			resxz =  await http_noLoadingAndErrorMsg.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false })
-		}else{
-            resxz =  await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false })
-		}
-		//重庆特殊处理
-		let sheng = []
-		let shi = []
-		let qxList = []
-		resxz.forEach(val => {
-			if ((val.dicvalue + '').indexOf('0000') > 0) {
-				val.shiList = [];
-				sheng.push(val);
-			} else if ((val.dicvalue + '').substring(4, 6) != '00') {
-				qxList.push(val)
-			} else {
-				val.qxList = []
-				shi.push(val)
-			}
-			if ((val.dicvalue + '') == '500000') {
-				shi.push({
-					dickey: "重庆市",
-					dicvalue: 500000,
-					qxList: []
-				})
-			}
-		});
-
-		qxList.forEach(item => {
-			for (let i = 0; i < shi.length; i++) {
-				if ((item.dicvalue + '').substring(0, 4) == (shi[i].dicvalue + '').substring(0, 4)) {
-					shi[i].qxList.push(item)
-					break;
-				}
-				if ((item.dicvalue + '').substring(0, 2) == '50') {
-					if ((item.dicvalue + '').substring(0, 3) == (shi[i].dicvalue + '').substring(0, 3)) {
-						shi[i].qxList.push(item)
-						break;
+			http_noLoadingAndErrorMsg.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(resxz=>{
+            //重庆特殊处理
+				let sheng = []
+				let shi = []
+				let qxList = []
+				resxz.forEach(val => {
+					if ((val.dicvalue + '').indexOf('0000') > 0) {
+						val.shiList = [];
+						sheng.push(val);
+					} else if ((val.dicvalue + '').substring(4, 6) != '00') {
+						qxList.push(val)
+					} else {
+						val.qxList = []
+						shi.push(val)
 					}
-				}
-			}
-		})
-		shi.forEach(item => {
-			for (let i = 0; i < sheng.length; i++) {
-				if ((item.dicvalue + '').substring(0, 2) == (sheng[i].dicvalue + '').substring(0, 2)) {
-					sheng[i].shiList.push(item)
-					break;
-				}
-			}
-		})
+					if ((val.dicvalue + '') == '500000') {
+						shi.push({
+							dickey: "重庆市",
+							dicvalue: 500000,
+							qxList: []
+						})
+					}
+				});
 
-		Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(sheng));
-		Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
+				qxList.forEach(item => {
+					for (let i = 0; i < shi.length; i++) {
+						if ((item.dicvalue + '').substring(0, 4) == (shi[i].dicvalue + '').substring(0, 4)) {
+							shi[i].qxList.push(item)
+							break;
+						}
+						if ((item.dicvalue + '').substring(0, 2) == '50') {
+							if ((item.dicvalue + '').substring(0, 3) == (shi[i].dicvalue + '').substring(0, 3)) {
+								shi[i].qxList.push(item)
+								break;
+							}
+						}
+					}
+				})
+				shi.forEach(item => {
+					for (let i = 0; i < sheng.length; i++) {
+						if ((item.dicvalue + '').substring(0, 2) == (sheng[i].dicvalue + '').substring(0, 2)) {
+							sheng[i].shiList.push(item)
+							break;
+						}
+					}
+				})
+
+				Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(sheng));
+				Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
+			})
+		}else{
+           await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(resxz=>{
+			//重庆特殊处理
+				let sheng = []
+				let shi = []
+				let qxList = []
+				resxz.forEach(val => {
+					if ((val.dicvalue + '').indexOf('0000') > 0) {
+						val.shiList = [];
+						sheng.push(val);
+					} else if ((val.dicvalue + '').substring(4, 6) != '00') {
+						qxList.push(val)
+					} else {
+						val.qxList = []
+						shi.push(val)
+					}
+					if ((val.dicvalue + '') == '500000') {
+						shi.push({
+							dickey: "重庆市",
+							dicvalue: 500000,
+							qxList: []
+						})
+					}
+				});
+
+				qxList.forEach(item => {
+					for (let i = 0; i < shi.length; i++) {
+						if ((item.dicvalue + '').substring(0, 4) == (shi[i].dicvalue + '').substring(0, 4)) {
+							shi[i].qxList.push(item)
+							break;
+						}
+						if ((item.dicvalue + '').substring(0, 2) == '50') {
+							if ((item.dicvalue + '').substring(0, 3) == (shi[i].dicvalue + '').substring(0, 3)) {
+								shi[i].qxList.push(item)
+								break;
+							}
+						}
+					}
+				})
+				shi.forEach(item => {
+					for (let i = 0; i < sheng.length; i++) {
+						if ((item.dicvalue + '').substring(0, 2) == (sheng[i].dicvalue + '').substring(0, 2)) {
+							sheng[i].shiList.push(item)
+							break;
+						}
+					}
+				})
+
+				Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(sheng));
+				Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
+		   })
+		}
+		
 			
 		
 	}
