@@ -345,12 +345,13 @@
                                                         itemText="dwqch"
                                                         itemValue="dwqch"
                                                         returnItem
+														@change="changesk(indext)"
                                                         noDefault
 														:rules="formRules.NOEmpty"
 														v-model="zh.skdw[0].dwqch"
                                                     ></bit-select>
 												</v-col>
-												<v-col v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn(indext)"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col v-if="versionType.indexOf('北海')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
 														auto-grow 
 														label="收款企业开户行"
@@ -555,7 +556,9 @@ export default {
 						if(add){
 							this.skqyxx[item.zxh].push({
 								dwqch: item.zjmlList[0].dwqch,
-								dwxh: item.zjmlList[0].dwxh
+								dwxh: item.zjmlList[0].dwxh,
+								lhh:item.zjmlList[0].lhh,
+								khh:item.zjmlList[0].khh,
 							}) 
 						}
                       
@@ -563,7 +566,9 @@ export default {
                         this.skqyxx[item.zxh] = [
 							{
 								dwqch: item.zjmlList[0].dwqch,
-                                dwxh: item.zjmlList[0].dwxh
+                                dwxh: item.zjmlList[0].dwxh,
+								lhh:item.zjmlList[0].lhh,
+								khh:item.zjmlList[0].khh,
 							}
 						]
 					}
@@ -1139,7 +1144,16 @@ export default {
 		showbankdialogFn(index){
             this.lhhindex = index
 			this.showbankdialog = true
-		}
+		},
+		changesk(index){
+			this.skqyxx[this.ywData.yd_f.zhlist[index].zxh].forEach(item=>{
+				console.log(item)
+				if(item.dwqch==  this.ywData.yd_f.zhlist[index].skdw[0].dwqch){
+					this.ywData.yd_f.zhlist[index].skdw[0].khh = item.khh
+					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.lhh
+				}
+			})
+		},
 	}
 };
 </script>
