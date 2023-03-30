@@ -778,6 +778,10 @@ export default {
 					zh.lpbShow = false;
 				})
 				this.ywData = res;
+				//触发一次 计算监管总金额 北海不触发
+				if(this.versionType.indexOf('北海')==-1){
+					this.jgzjzjeChangeFn();
+				}
 				this.qypx()
 			});
 			if (callback) {
