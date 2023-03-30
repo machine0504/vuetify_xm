@@ -1,5 +1,6 @@
 <template>
 	<v-container fluid>
+		
 		<v-navigation-drawer v-model="drawer" width="80%" absolute temporary right>
 			<template>
 				<v-form ref="form">

@@ -115,10 +115,10 @@
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
                             </template>
                             <template v-else-if="ht.lj.indexOf('editContract') != -1">
-                                <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+                                <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`" :wd_mc="ht.mc"></htwh>
                             </template>
                             <template v-else>
-                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                                <htyl :isComponent="true" :urlStr="ht.lj" :wd_mc="ht.mc"></htyl>
                             </template>
                         </v-tab-item>
                     </template>
@@ -134,10 +134,10 @@
                                 <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
                             </template>
                             <template v-else-if="ht.lj.indexOf('editContract') != -1">
-                                <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+                                <htwh :isComponent="true" :urlStr="ht.lj" ></htwh>
                             </template>
                             <template v-else>
-                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                                <htyl :isComponent="true" :urlStr="ht.lj" :wd_mc="ht.mc"></htyl>
                             </template>
                         </v-tab-item>
                     </template>
@@ -190,6 +190,7 @@ import gh2 from '@/components/modules/gh2.vue';
 import cq_qianzimixin from './cq_qianzimixin.js'
 import { analyzeIDCard } from './commonFn.js';
 import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import {checkCard} from '@/common/idcardcheck';
 export default {
     name:'fwmm_xq',
     components:{
@@ -222,6 +223,8 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
+        
+        
         // if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
         //     this.stepCount = 4
         // }
@@ -407,6 +410,7 @@ export default {
 		initYw(){
 			return new Promise((reslove,reject)=>{
                 this.$api.queryDetailData({ ywbh: this.ywbh }).then(res=>{
+                    
                     this.modulesData = res
                     this.modulesData.jd_gr = this.modulesData.jd_gr.filter(gr=>{
                         return gr.qllb == '所有权'
@@ -432,6 +436,7 @@ export default {
                     this.modulesData.yd_gr.forEach(yd=>{
                         if(yd.qllb=='所有权'){
                             if(yd.grqch==this.grInfo.grqch&&yd.zjhm==this.grInfo.zjhm){
+                                
                                 this.sfyd = '已登'
                                 this.grlb = yd.grlb
                                 this.showButtonFamily = true
@@ -532,13 +537,14 @@ export default {
                     })
                 }
                 this.fileSort()
-                if(this.faceStatus&&this.versionType.indexOf('重庆')>=0){
+                if(!this.sfdlr&&this.faceStatus&&this.versionType.indexOf('重庆')>=0){
                     this.fileList = []
                 }
             })
         },
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+            console.log(this.showButtonFamily)
             this.isFqr = (this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是')
 			this.btnType = {backFn:'否',btns:[]}
             //添加容错 如果没有开始电子签章 且不是代理人或者 线下签模式
@@ -565,7 +571,7 @@ export default {
                                     return false
                                 }
                                 let fujianBoolean = await this.validatefile()
-                                if(!fujianBoolean){
+                                if(!fujianBoolean&&this.versionType.indexOf('重庆')<0){
                                     this.$message.error('附件资料未上传完成')
                                     return false
                                 }
@@ -595,7 +601,6 @@ export default {
                     }
                     else if(this.QianZiZhuangTai.status==0||!this.needscan){
                         if(this.status=='1'){
-                            
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
                                 //每一次保存先去除掉买方法定代理人的信息
@@ -613,6 +618,23 @@ export default {
                                         this.$message.error('请将信息填写完整')
                                         return false
                                     }
+                                }
+                                //添加身份证号校验
+                                let zjhmarr = []
+                                let zjhmjy = true
+                                this.modulesData.jd_gr.forEach(item=>{
+                                    item.zjhm = item.zjhm.toLocaleUpperCase()
+                                    if(item.zjlb=='居民身份证'&&zjhmarr.indexOf(item.zjhm)<0){
+                                        zjhmarr.push(item.zjhm)
+                                    }
+                                })
+                                for(let i =0;i<zjhmarr.length;i++){
+                                    if(!checkCard(zjhmarr[i])){
+                                        zjhmjy = false
+                                    }
+                                }
+                                if(!zjhmjy){
+                                    return false
                                 }
                                 if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
                                     this.$message.error('非单独所有时，买方至少应有两个人')
@@ -697,6 +719,7 @@ export default {
                                 
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
+                                    this.initYw()
                                     this.$loading.show()
                                     await this.initYw()
                                     this.$loading.show()
@@ -760,12 +783,10 @@ export default {
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{this.noValidateSave()}})
                             let str = ''
                             if( this.needscan){if(this.sfdlr||!this.faceStatus){str ='线下签'}else{str ='开始电子签名'}}else{str ='邀请买卖双方扫码确认'}
-                            console.log('ssaat')
                             this.btnType.btns.push({str: str,color: '#1976d2',
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
-                                console.log(fujianBoolean)
-                                    if(!fujianBoolean){
+                                    if(!fujianBoolean&&this.versionType.indexOf('重庆')<0){
                                         if(window.baseConfig.versionType.indexOf('连云港')>=0){
                                             this.$message.error('请上传不动产权证、户口簿、婚姻证明、房产分户图、宗地图等附件资料')
                                         }else{
@@ -1034,6 +1055,7 @@ export default {
                     //人脸识别失败 的按钮判断
                     if(this.QianZiZhuangTai.status==1&&!this.sfdlr&&!this.faceStatus&&this.status=='5'){
                         this.btnType.btns = [
+                            
                             {
                                 str: `分享签名二维码`,color: '#1976d2',
                                 fn:async ()=>{
@@ -1066,6 +1088,35 @@ export default {
                                 }
                             },
                         ]
+                        this.btnType.btns.push({str: `上一步`,color: '#1976d2',
+                            fn:async ()=>{
+                                this.$confirm('返回上一步将删除电子签名数据,是否返回上一步',[
+                                    {text:'取消',onPress:()=>{}},
+                                    {text:'确定',onPress:async ()=>{
+                                        this.$loading.show()
+                                        await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgywbh){
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgywbh})
+                                        }
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjjg&&this.modulesData.zjjg.zjjgZxYwbh){
+                                            await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.modulesData.zjjg.zjjgZxYwbh})
+                                        }
+                                        this.QianZiZhuangTai  = {
+                                            status : 0
+                                        }
+                                        this.modulesData.hd.faceStatus = {}
+                                        this.sfdlr = true
+                                        this.$api.saveData(this.modulesData)
+                                        if(this.ywdy.hddy.sjywmc.indexOf('注销')<0){
+                                            this.infoCanEdit = true
+                                            this.statusChange('reduce')
+                                        }else{
+                                            this.btnTypeFn()
+                                        }
+                                    }},
+                                ])
+                            }
+                        })
                     }
                     //人脸识别失败 买卖双方都同意完成
                     if(this.QianZiZhuangTai.status==0&&!this.sfdlr&&!this.faceStatus&&this.status=='5'){

@@ -19,7 +19,8 @@
           <v-tab :value="1">2.开发企业</v-tab>
           <v-tab :value="2">3.预售方案</v-tab>
           <v-tab :value="3">4.预售资金监管</v-tab>
-          <v-tab :value="4" v-if="this.ywbh != ''">5.附件上传</v-tab>
+		  <v-tab :value="4">5.价格备案情况</v-tab>
+          <v-tab :value="5" v-if="this.ywbh != ''">6.附件上传</v-tab>
         </v-tabs>
       </div>
     </div>
@@ -237,8 +238,131 @@
 	  </div>
     
 
+	  <!-- 8.价格 -->
+      <div class="pa-2" v-if="Step == 4">
+        <v-form ref="form" lazy-validation>
+          <template v-if="zhlist && zhlist.length > 0">
+            <div class="modules-div" v-for="(item,i) in zhlist" :key="i">
+              <v-card flat>
+                <div class="bit-title">
+                  <bit-title title="价格备案"></bit-title>
+                </div>
+                <v-card outlined>
+                  <v-card-text  class="pa-2 pb-3 pt-1">
+                    <v-row class="pa-0 ma-0">
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="幢号" disabled v-model="item.lh" auto-grow clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="幢坐落" disabled v-model="item.zl" auto-grow clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-select label="是否实行价格备案" :disabled="!canEdit" v-model="item.sfsxjgba" :items="$selectList.boolean" item-text="dickey" item-value="dickey"></bit-select>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="价格备案文件号" :disabled="!canEdit" v-model="item.jgbawh" @change="jgbawhChangeFn($event,i,item.jgbawh)" clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="价格备案批准部门" :disabled="!canEdit" v-model="item.jgpzbm" clearable auto-grow></bit-input>
+                      </v-col>
+                      <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="价格备案特别说明" :disabled="!canEdit" v-model="item.tbsm" clearable></bit-input></v-col> -->
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="批准的住宅毛坯均价" :disabled="!canEdit" v-model="item.pzzzmpjj" suffix="元/㎡" clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="批准的住宅装修均价" :disabled="!canEdit" v-model="item.pzzzzxjj" suffix="元/㎡" clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="批准的商业均价" :disabled="!canEdit" v-model="item.pzsyjj" suffix="元/㎡" clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="批准的办公均价" :disabled="!canEdit" v-model="item.pzbgjj" suffix="元/㎡" clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="批准的自行车车库（储藏室）均价" :disabled="!canEdit" suffix="元/㎡" v-model="item.zxckccsjj" clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="批准的汽车车位均价" :disabled="!canEdit" v-model="item.pzcwjj" suffix="元/㎡" clearable></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input label="批准的其他均价" :disabled="!canEdit" v-model="item.pzqtjj" suffix="元/㎡" clearable></bit-input>
+                      </v-col>
+                    </v-row>
+                  </v-card-text>
+                </v-card>
+              </v-card>
+              <v-card flat>
+                <!-- <div class="bit-title"><bit-title title="不动产"></bit-title></div> -->
+                <div class="modules-content" style="margin-top: 20px;">
+                  <v-row class="pa-0 ma-0">
+                    <v-expansion-panels popout>
+                      <v-expansion-panel style="max-width: calc(100% - 5px);margin-top: 10px;">
+                        <v-expansion-panel-header style="margin-left: -24px;">
+                          <template v-slot:default="{ open }">
+                            <v-row no-gutters>
+                              <div class="bit-title">
+                                <bit-title title="楼盘表(一房一价)"></bit-title>
+                              </div>
+                              <v-col v-if="open" dense float class="float-right"></v-col>
+                            </v-row>
+                          </template>
+                        </v-expansion-panel-header>
+                        <v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
+                          <!-- 颜色表 -->
+                          <div>
+                            <div class="color-div" ref="colorDiv" v-if="canAppearImportBtn(1)">
+                              <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+                                <v-row align="center" justify="center" cols="4">
+                                  <div class='a-upload'>
+                                    <v-btn style="height:0px;color:#888;" @click.stop="exportExcel(item.zxh)"><span>
+                                        导出拟售单价表</span></v-btn>
+                                  </div>
+                                </v-row>
+                                <v-row align="center" justify="center" cols="4">
+                                  <div class='a-upload'>
+                                    <label for='shuju'></label>
+                                    <input type="file" id="shuju" @change="uploadFile1($event,listData)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
+                                  </div>
+                                </v-row>
+                              </v-row>
+                            </div>
+                            <div class="color-div" ref="colorDiv" v-if="canAppearImportBtn(2)">
+                              <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+                                <v-row align="center" justify="center" cols="4">
+                                  <div class='a-upload' style="background: aliceblue;">
+                                    <v-btn style="height:0px;color:#888;margin-left: -5px;" @click.stop="exportExcel_zdxj(item.zxh)"><span style="margin-bottom: 3px;">
+                                        导出最低限价表</span></v-btn>
+                                  </div>
+                                </v-row>
+                                <v-row align="center" justify="center" cols="4">
+                                  <div class='a-upload' style="background: aliceblue;">
+                                    <label for='shuju'></label>
+                                    <input type="file" id="shuju" @change="uploadFile_zjxj($event,listData)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />最低限价表单上传
+                                  </div>
+                                </v-row>
+                              </v-row>
+                            </div>
+                          </div>
+                          <v-card outlined style="margin-top: 10px;">
+                            <v-card-text class="pa-1 pb-3 pt-1">
+                              <v-row class="pa-0 ma-0">
+                                <lpb :multipleChoice="false" :zl="item.zl" :data="$bit.housesGroupFn(item.hlist)" :hddy="ywdy.hddy" ref="lpb" :allzdProp="allzdProp" :showZDArrProp="showZDArrProp"></lpb>
+                              </v-row>
+                            </v-card-text>
+                          </v-card>
+                        </v-expansion-panel-content>
+                      </v-expansion-panel>
+                    </v-expansion-panels>
+                  </v-row>
+                </div>
+              </v-card>
+            </div>
+          </template>
+        </v-form>
+      </div>
+	  
       <!-- 17.pdf预览 -->
-      <div class="pa-2" v-if="Step == 4&&this.ywbh != '' ">
+      <div class="pa-2" v-if="Step == 5&&this.ywbh != '' ">
         <v-form ref="form" lazy-validation>
           <!-- 上传资料 拉取-->
           <div class="modules-div">
@@ -249,7 +373,7 @@
         </v-form>
       </div>
 
-      <template >
+      <template v-if="ButtonIsHide">
         <!-- 按钮 -->
         <div class="classbts" v-if="(zjlbLoadSt == 'success')&&!htwh">
           <div class="btn-div">
@@ -263,6 +387,29 @@
             </v-row>
           </div>
         </div>
+		<v-dialog v-model="dialog_xiazai" max-width="290">
+		  <v-card>
+		    <v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开下载</v-card-title>
+		
+		    <v-card-text>
+		      <!-- {{allurl}} -->
+		      <v-textarea solo name="input-7-4" label="Solo textarea" :value="allurl" id="form_tone"></v-textarea>
+		      <!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+		    </v-card-text>
+		
+		    <v-card-actions>
+		      <v-spacer></v-spacer>
+		
+		      <v-btn color="green darken-1" text @click="copy">
+		        复制
+		      </v-btn>
+		
+		      <v-btn color="green darken-1" text @click="dialog_xiazai = false">
+		        取消
+		      </v-btn>
+		    </v-card-actions>
+		  </v-card>
+		</v-dialog>
       </template>
     </div>
 
@@ -272,6 +419,7 @@
 import Vue from 'vue'
 import { formRules, NOEmpty, mjRulesCanNull } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
+import lpb from '@/components/modules/lpb.vue';
 import zjjg from '@/components/yushou/zjjg.vue';
 import ysxklpb from '@/components/yushou/ysxklpb.vue'
 import scanSubmit from '../qzsign/scanSubmit'
@@ -283,7 +431,7 @@ export default {
       console.log(this.Step)
     },
   },
-  components: { upLoad, zjjg, ysxklpb },
+  components: { lpb, upLoad, zjjg, ysxklpb },
   data() {
     return {
       nameExit,
@@ -495,6 +643,16 @@ export default {
         return false;
       }
     },
+	
+	//是否显示导入导出按钮
+	canAppearImportBtn(value) {
+	    //拟售单价
+	    if (this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' ) {
+	      return true;
+	    } else {
+	      return false;
+	    }
+	},
 
     //初始化参数
     async in_Param() {
@@ -541,6 +699,14 @@ export default {
           this.ywdy.ywxl.push(this.ywdy.ywdy);
         }
         this.selectYwxl = this.ywdy.ywdy.ywdyxh;
+
+		if (this.ywdy.hddy.hdwzh == '首活动' && this.ywdy.hddy.xtmc == '一体化') {
+		  this.canEdit = true;
+		  this.ButtonIsHide = true;
+		} else {
+		  this.canEdit = false;
+		}
+		
       }).catch(async err => {
         await this.$loading.hide();
       });
@@ -688,7 +854,120 @@ export default {
         .catch(async err => { });
     },
 
-
+	async uploadFile1(e, listData) {
+      let file = Array.from(e.target.files);
+      file.forEach((v) => {
+        if (v.type.split("/")[1].indexOf('sheet') != -1 || v.type.split("/")[1].indexOf('excel') != -1) {
+          let reader = new FileReader();
+          reader.readAsDataURL(v);
+          const that = this;
+          reader.onload = async function () {
+            that.valueUrl = this.result;
+            let uploadUrl = "/saveHuNsdjByBatchImport";
+            if (window.baseConfig.versionType.indexOf('北海') != -1) {
+              uploadUrl = "/saveBHHuNsdjByBatchImport";
+            }
+            await that.$http
+              .post(uploadUrl, {
+                ywbh: that.ywbh,
+                fileName: v.name,
+                fileData: that.valueUrl.split(",")[1]
+              }).then((res) => {
+                console.log("res", res);
+                console.log("this.listData", listData);
+                let zlist = listData.jd_f.zhlist
+                console.log('zlist', zlist);
+                if (res.hList) {
+                  for (let i = 0; zlist.length > i; i++) {
+                    for (let j = 0; zlist[i].hlist.length > j; j++) {
+                      for (let f = 0; res.hList.length > f; f++) {
+                        if (window.baseConfig.versionType.indexOf('北海') != -1) {
+                          if (zlist[i].hlist[j].fbm == res.hList[f].fbm) {
+                            console.log("===4=====", 4);
+                            zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
+                            zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
+                            zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
+                            zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
+                          }
+                        } else {
+                          if (zlist[i].hlist[j].hdjdydm == res.hList[f].hdjdydm) {
+                            console.log("===5=====", 5);
+                            zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
+                            zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
+                            zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
+                            zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
+                          }
+                        }
+                      }
+                    }
+                  }
+                  that.$message.success('导入成功!');
+				  e.target.value = "";
+                }
+              });
+          };
+        } else {
+          this.$message.error("上传格式不正确.014MDX");
+        }
+      });
+    },
+    //上传最低限价表单
+    async uploadFile_zjxj(e, listData) {
+      let file = Array.from(e.target.files);
+      file.forEach((v) => {
+        if (v.type.split("/")[1].indexOf('sheet') != -1 || v.type.split("/")[1].indexOf('excel') != -1) {
+          let reader = new FileReader();
+          reader.readAsDataURL(v);
+          const that = this;
+          reader.onload = async function () {
+            that.valueUrl = this.result;
+            await that.$http
+              .post("/saveHuZdxjByBatchImport", {
+                ywbh: that.ywbh,
+                fileName: v.name,
+                fileData: that.valueUrl.split(",")[1]
+              }).then((res) => {
+                console.log("res", res);
+                console.log("this.listData", listData);
+                let zlist = listData.jd_f.zhlist
+                if (res.hList) {
+                  for (let i = 0; zlist.length > i; i++) {
+                    for (let j = 0; zlist[i].hlist.length > j; j++) {
+                      for (let f = 0; res.hList.length > f; f++) {
+                        if (zlist[i].hlist[j].hdjdydm == res.hList[f].hdjdydm) {
+                          console.log("===4=====", 4);
+                          zlist[i].hlist[j].zdxj = res.hList[f].zdxj;
+                        }
+                      }
+                    }
+                  }
+                  that.$message.success('最低限价导入成功,可点击房号查看!');
+                }
+              });
+          };
+        } else {
+          this.$message.error("上传格式不正确.014MDX");
+        }
+      });
+    },
+	copy() {
+	  var copycode = document.getElementById("form_tone");
+	  copycode.select(); // 选择对象
+	  document.execCommand("Copy"); // 执行浏览器复制命令
+	  this.$message.success("链接复制成功!");
+	},
+    exportExcel(zxh) {
+      console.log('zxh', zxh)
+      this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1203_ywbh:${this.ywbh}_zxh:${zxh}`
+      console.log('allurl', this.allurl)
+      this.systemJudge();
+    },
+    //最低限价表单下载地址
+    exportExcel_zdxj(zxh) {
+      console.log('zxh', zxh)
+      this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1260_ywbh:${this.ywbh}_zxh:${zxh}`
+      this.systemJudge();
+    },
     //提交
     async submitFn() {
       await document.activeElement.blur();
@@ -699,6 +978,48 @@ export default {
         this.$bit.router.replace('/index');
       }).catch(err => { this.$loading.hide(); });
     },
+	systemJudge() {
+	  function checkMobile() {
+	    var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+	      "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+	      "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+	      "Opera Mini", "Opera Mobi",
+	      "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+	      "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+	      "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+	    var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+	    var user_agent = navigator.userAgent.toString();
+	    for (let i = 0; i < pda_user_agent_list.length; i++) {
+	      if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+	        return true;
+	      }
+	    }
+	    var appName = navigator.appName.toString();
+	    for (let i = 0; i < pda_app_name_list.length; i++) {
+	      if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+	        return true;
+	      }
+	    }
+	    return false;
+	  }
+	  if (checkMobile()) {
+	    //移动端------
+	    let u = navigator.userAgent;
+	    let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+	    let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+	    if (isAndroid) {
+	      //这个是安卓操作系统
+	      window.location.href = this.allurl;
+	    }
+	    if (isIOS) {
+	      //这个是ios操作系统
+	      this.dialog_xiazai = true;//使用复制链接的方法
+	    }
+	  } else {
+	    //pc端------------
+	    window.open(this.allurl);
+	  }
+	},
   }
 };
 </script>
@@ -874,7 +1195,40 @@ export default {
       }
     }
   }
+ .a-upload {
+   width: 150px;
+   padding: 4px 10px;
+   height: 30px;
+   line-height: 20px;
+   position: relative;
+   cursor: pointer;
+   color: #888;
+   background: rgb(241, 242, 243);
+   border: 1px solid #ddd;
+   border-radius: 4px;
+   overflow: hidden;
+   display: inline-block;
+   text-align: center;
+   *display: inline;
+   *zoom: 1;
+ }
  
+ .a-upload input {
+   position: absolute;
+   font-size: 100px;
+   right: 0;
+   top: 0;
+   opacity: 0;
+   filter: alpha(opacity=0);
+   cursor: pointer;
+ }
+ 
+ .a-upload:hover {
+   color: #444;
+   background: #eee;
+   border-color: #ccc;
+   text-decoration: none;
+ }
 
   .step {
     position: fixed;

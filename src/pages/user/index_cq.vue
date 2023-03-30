@@ -142,6 +142,19 @@ export default {
     if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('盐城') != -1 || this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('铜陵') != -1 || (this.versionType.indexOf('宝鸡') != -1 && this.$bit.deviceType != 'PC') || this.versionType.indexOf('济源') != -1 || this.versionType.indexOf('延安') != -1 || this.versionType.indexOf('邢台') != -1 || this.versionType.indexOf('体验') != -1 || this.versionType.indexOf('息县') != -1 || this.versionType.indexOf('府谷') != -1) {
       this.items.shift()
     }
+    //移除我的收藏
+    if(this.versionType.indexOf('重庆') != -1&&(this.grInfo.dqdwlb.indexOf('有房家庭') !== -1 || this.grInfo.dqdwlb.indexOf('有房单位') !== -1)){
+      let index=-1
+      this.items.map((v,m)=>{
+        if(v.text=='我的收藏'){
+          index=m
+        }
+      })
+      if(index>-1){
+        this.items.splice(index,1)
+        console.log(this.items)
+      }
+    }
     //超级管理员
     if (this.grInfo.grxh === 1) {
       this.items.push({

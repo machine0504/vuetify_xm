@@ -284,6 +284,19 @@ export default {
 				{ text: '操作人', align: 'center', value: 'cjrmc' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' },
 			];
+			if(this.ywxh == '15926'){
+				this.headers = [
+					{ text: '序号', align: 'center nowrap', value: 'xh' },
+					{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },
+					{ text: '业务', align: 'center', value: 'sjywmc' },
+					{ text: '坐落', align: 'center', value: this.ywxh==19211 || this.ywxh==15786?'zzl':'zl' },
+					{ text: '操作人', align: 'center', value: 'cjrmc' },
+					{ text: '查封/延期来文字号', align: 'center', value: 'jyywzmzshm' },
+					{ text: '执行人', align: 'center', value: 'dwqch' },
+					// { text: '被执行人', align: 'center', value: 'cjrmc' },
+					{ text: '操作', align: 'center nowrap', value: 'btns' },
+				];
+			}
 		},
 		//switchExpandFn
 		async switchExpandFn(item,callback){

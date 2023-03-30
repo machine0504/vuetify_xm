@@ -125,6 +125,7 @@ export default {
 			showQianzhang:true,
 			dialog_xiazai:false,
 			query:'',
+			
 		};
 	},
 	created() {
@@ -199,6 +200,13 @@ export default {
 		//开始发起签章任务
 		async qianzi(item){
 			this.$loading.show();
+			if(item.sjywmc.indexOf('房源委托')>=0){
+				let qzzt = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:item.ywbh})
+				if(qzzt.status!=2){
+					this.$message.error('请先等待卖方签字!')
+					return false
+				}
+			}
 			/* if(window.baseConfig.versionType.indexOf('邢台')!=-1 && item.llywmc.indexOf("期房转移") != -1 && item.llywmc.indexOf("新建") != -1){
 				await updateContractContentTb(item.ywbh);
 			} */
@@ -222,7 +230,7 @@ export default {
 					this.$message.success('该业务已经签章完毕') 
 					return false
 				}
-				let SignTask = this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh})
+				let SignTask = await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:item.ywbh})
 				this.$http.post('/adiAllPost/dsj-dzyq-ckqyKey',{ywbh:item.ywbh,tyshxydm:this.grInfo.dwinfo.zjhm}).then(async qiyekey=>{
 					if(qiyekey.isExist=='true'){
 						if(qiyekey.sealKey.sfbz=='是'){
@@ -232,10 +240,13 @@ export default {
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
 								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
+								let grqch = ''
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
 										this.allurl = item.signUrl
+									}else{
+										grqch = item.userName
 									}
 								})
 								if(isshow){
@@ -247,7 +258,7 @@ export default {
 									}
 									
 								}else{
-									this.sl(item)
+									this.sl(item,grqch)
 								}
 							})
 						}
@@ -256,10 +267,13 @@ export default {
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
 								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
+								let grqch = ''
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
 										this.allurl = item.signUrl
+									}else{
+										grqch = item.userName
 									}
 								})
 								if(isshow){
@@ -270,7 +284,8 @@ export default {
 										this.routerPush(item)
 									}
 								}else{
-									this.sl(item)
+									console.log(grqch)
+									this.sl(item,grqch)
 							
 								}
 							})
@@ -279,10 +294,13 @@ export default {
 							this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:item.ywbh,signusertype:2,zjhmList:this.grInfo.zjhm}).then(async people=>{
 								await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:item.ywbh,flowId:people.flowId})
 								let isshow = false
+								let grqch = ''
 								people.signUrlData.forEach(item=>{
 									if(item.userNumber == this.grInfo.zjhm){
 										isshow =true
 										this.allurl = item.signUrl
+									}else{
+										grqch = item.userName
 									}
 								})
 								if(isshow){
@@ -293,7 +311,7 @@ export default {
 										this.routerPush(item)
 									}
 								}else{
-									this.sl(item)
+									this.sl(item,grqch)
 								}
 							})
 						}
@@ -339,21 +357,28 @@ export default {
 			
 		},
 
-		sl(obj){
-			let c = obj 
-			this.$confirm(`该业务已被其他签章管理员受理,您要重新受理吗？`, [
-				{ text: '取消' },
-				{
-				text: '重新受理',
-				onPress: async () => {
-					this.$loading.show();
-					this.$http.post('/jgdzqz/deleteFlowId',{ywbh:c.ywbh}).then(res=>{
-						this.$loading.hide();
-						this.qianzi(c)
-					})
-				}
-				}
-			]);
+		sl(obj,grqch){
+			if(this.isChongQing){
+				let c = obj 
+				this.$confirm(`该业务已被其他签章管理员受理,您要重新受理吗？`, [
+					{ text: '取消' },
+					{
+					text: '重新受理',
+					onPress: async () => {
+						this.$loading.show();
+						this.$http.post('/jgdzqz/deleteFlowId',{ywbh:c.ywbh}).then(res=>{
+							this.$loading.hide();
+							this.qianzi(c)
+						})
+					}
+					}
+				]);
+			}else{
+                this.$message.error(`该业务已被${grqch}受理`)
+			    return false
+			}
+			
+			
 		},
 	}
 };

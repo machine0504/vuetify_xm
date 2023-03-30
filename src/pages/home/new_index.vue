@@ -16,7 +16,7 @@
     <div style="position: absolute; top: 40px; right: 15%;z-index:99;cursor: pointer" @click="selectAppScanFn" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'&&grInfo&&grInfo.zjhm=='610302196611131019'">
       <v-icon color="#fff" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'" size="36" class="home_scan">mdi-credit-card-scan-outline</v-icon>
     </div>
-    <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="clickMoreFn" v-if="!(versionType.indexOf('汉中')!=-1||versionType.indexOf('延安')!=-1||(versionType.indexOf('盐城')!=-1&&lb.indexOf('测试')==-1&&gr_dwlb))">
+    <div style="position: absolute; top: 40px; right: 5%;z-index:99;cursor: pointer" @click="clickMoreFn" v-if="!(versionType.indexOf('汉中')!=-1||versionType.indexOf('延安')!=-1||versionType.indexOf('重庆')!=-1||(versionType.indexOf('盐城')!=-1&&lb.indexOf('测试')==-1&&gr_dwlb))">
       <v-icon color="#fff" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'" size="36">mdi-account</v-icon>
       <img src="../../assets/cq/more_icon.svg" alt="" v-else>
     </div>

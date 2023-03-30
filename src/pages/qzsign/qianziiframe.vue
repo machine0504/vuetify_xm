@@ -236,7 +236,7 @@ export default {
         	})
 			if(!isshow){
 					this.$loading.hide()
-					this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren,[
+					this.$confirm('您没有相关业务信息,该业务的参与人为:'+ this.canyuren+',业务编号为：'+this.$route.query.ywbh,[
 							{
 								text:'知道了',
 								onPress:async ()=>{
@@ -270,6 +270,12 @@ export default {
 			if(e.data&&e.data.name=="onSubmitSuccess"){
 				if(this.ywData.hd.sjywmc=='房源委托'){
 					await this.infoSubmit()
+					if(this.$route.query.yjnr==''||this.$route.query.yjnr==null||this.$route.query.yjnr==undefined){
+						this.$loading.show()
+						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh})
+						await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+						this.$loading.hide()
+					}
 				}
 				if(this.$route.query.yjnr!=''&&this.$route.query.yjnr!=null&&this.$route.query.yjnr!=undefined){
                     this.$loading.show()
@@ -284,7 +290,7 @@ export default {
 						this.$loading.hide()
 						if(mesinfo['msg']){
 							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与人员签字')>=0){
-								this.$confirm('请等待其他参与业务人员签署完成', [{
+								this.$confirm('您已签署成功！', [{
 									text: '知道了',
 									onPress: async () => {
 										this.$bit.router.replace('/index');
@@ -318,6 +324,8 @@ export default {
 						}
 					}
 					this.$loading.show()
+					this.ywData.hd.faceStatus = {} 
+					this.$api.saveData(this.ywData)
 					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
 						this.$loading.hide();
 						if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){
@@ -407,11 +415,11 @@ export default {
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{
 						this.isLoad = false
 						if(this.ywData.hd.faceStatus){
-							for(let key in this.ywData.hd.faceStatus){
-								if(key==this.grInfo.zjhm){
-									this.ywData.hd.faceStatus[key] = true
-								}
-							}
+							this.ywData.hd.faceStatus[this.grInfo.zjhm] = true
+							this.$api.saveData(this.ywData)
+						}else{
+							this.ywData.hd.faceStatus = {}
+							this.ywData.hd.faceStatus[this.grInfo.zjhm] = true
 							this.$api.saveData(this.ywData)
 						}
 						//this.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {ywbh: this.ywbh,grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm,rzbd: 1,cwyy: ''})
@@ -435,8 +443,9 @@ export default {
 								await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 							}
 						}
+						this.$loading.show()
+						await this.$api.saveData(this.ywData)
 						this.$loading.hide()
-						this.$api.saveData(this.ywData)
 						this.$confirm(`人脸识别失败,是否需要再次人脸识别认证`,[
 							{text: '取消',onPress: async () =>{
 								if(this.ywData.hd.sjywmc.indexOf('存量房买卖合同注销')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖更内容')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){

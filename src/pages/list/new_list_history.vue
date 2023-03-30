@@ -8,7 +8,7 @@
             filled
             rounded
             dense
-            
+            v-model="query"
             background-color="#fff"
             color="#ccc"
             prepend-inner-icon="mdi-cloud-search-outline"
@@ -36,7 +36,7 @@
         <div class="yw-list" v-for="(yw,m) in yw_items" :key="m">
           <div class="yw-title">
             <div class="ywmc">{{yw.sjywmc}}</div>
-            <div class="ywzt">{{yw.hdmc}}</div>
+            <div class="ywzt" :class="{ 'ywzt2': yw.zt==1 }">{{yw.hdmc}}-{{yw.zt?'已办结':'进行中'}}</div>
           </div>
           <div class="yw-ywbh">
             <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-microsoft-xbox-controller-menu</v-icon>
@@ -395,7 +395,11 @@ export default {
                   }
               }
               console.log(url)
-              this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+			  if(str=='买卖合同'){
+				  this.$bit.router.push('/pdf-view',{ pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc:"买卖合同", ywbh: item.ywbh });
+			  }else{
+				  this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+			  }
           }
       });
     },
@@ -487,6 +491,10 @@ export default {
         }
         .ywzt {
           color: #ff4a1b;
+          font-size: 14px;
+        }
+        .ywzt2{
+          color: #52c41a;
           font-size: 14px;
         }
       }

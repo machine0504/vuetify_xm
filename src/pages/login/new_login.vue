@@ -99,11 +99,11 @@
                 <template v-if="dqCity">
                     <div class="city_wrap">
                         <div class="city">
-                            <span>当前城市:</span>
-                            <a @click="showOverlayCity" class="dqcity">{{ dqCity }}
+                            <span @click="showOverlayCity">当前城市:</span>
+                            <span @click="showOverlayCity" class="dqcity">{{ dqCity }}
                                 <v-icon size="24" style="color: #1976d2">mdi-chevron-down</v-icon>
-                            </a>
-                            <a  v-if="!isBaoJi&&!isChongQing" @click="goPlatformService" class="Platform">信息公示/资料下载</a>
+                            </span>
+                            <span  v-if="!isBaoJi&&!isChongQing" @click="goPlatformService" class="Platform">信息公示/资料下载</span>
                         </div>
                     </div>
                 </template>
