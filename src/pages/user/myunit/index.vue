@@ -1,3 +1,4 @@
+
 <template>
   <!-- <v-touch  class="wrapper" style="touch-action: pan-y !important;" :swipeleft="swiperleft" :swiperight="swiperright"> -->
   <v-container class="wrap">
@@ -45,39 +46,39 @@
       <!-- 更改法定代表人 是由新法人去发起 按照正常业务逻辑 新法人注册进来就是有房家庭 所以菜单放在那里 -->
       <v-card-actions v-if="versionType.indexOf('汉中')==-1&&versionType.indexOf('重庆')==-1&&grInfo.dqdwlb == '有房家庭'">
         <v-spacer></v-spacer>
-        <v-btn color="blue darken-1" dark @click="editfr">更改法定代表人</v-btn>
+        <v-btn color="#6595f4" dark @click="editfr">更改法定代表人</v-btn>
       </v-card-actions>
       <v-card-actions v-if="grInfo.dqdwlb == '经纪企业'&&versionType.indexOf('重庆')!=-1&& hdzt === '已审核'">
         <v-spacer></v-spacer>
-        <v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/headimg')}">个人头像上传</v-btn>
-        <v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/companylogo')}" v-if="(memberShow || adminshow)">企业logo上传</v-btn>
+        <v-btn color="#6595f4" dark @click="()=>{$router.push('/user/headimg')}">个人头像上传</v-btn>
+        <v-btn color="#6595f4" dark @click="()=>{$router.push('/user/companylogo')}" v-if="(memberShow || adminshow)">企业logo上传</v-btn>
       </v-card-actions>
-      <v-card-actions v-if="isHaveChildUnit&&(memberShow || adminshow)&&versionType.indexOf('汉中')==-1">
+      <v-card-actions v-if="isHaveChildUnit&&!fjdwxh&&(memberShow || adminshow)&&versionType.indexOf('汉中')==-1">
         <v-spacer></v-spacer>
-        <v-btn color="blue darken-1" dark @click="()=>{$router.push('/user/childunit')}">我的子单位</v-btn>
+        <v-btn color="#6595f4" dark @click="()=>{$router.push('/user/childunit')}">我的子单位</v-btn>
       </v-card-actions>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="blue darken-1" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'&&versionType.indexOf('汉中')==-1">挂载到上级单位</v-btn>
-        <v-btn color="blue darken-1" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
-        <v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'&&versionType.indexOf('重庆')==-1">录入未成年信息</v-btn>
-        <v-btn color="blue darken-1" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">邀请成员</v-btn>
-        <v-btn color="blue darken-1" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
+        <v-btn color="#6595f4" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'&&versionType.indexOf('汉中')==-1">挂载到上级单位</v-btn>
+        <v-btn color="#6595f4" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
+        <v-btn color="#6595f4" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'&&versionType.indexOf('重庆')==-1">录入未成年信息</v-btn>
+        <v-btn color="#6595f4" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">邀请成员</v-btn>
+        <v-btn color="#6595f4" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
       </v-card-actions>
       <v-card-title v-if="(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">
         <span class="headline">{{grInfo.dqdwlb == '有房家庭'?'家庭成员列表':'单位成员列表'}}</span>
         <span v-if="grInfo.dqdwlb == '有房家庭'" style="font-size:14px;color:rgba(0,0,0,0.6);margin-left:5px;">
           <template v-if="versionType.indexOf('铜陵')!=-1">
-            (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
+            (<v-btn class="del-btn px-0" depressed text color="#6595f4" @click="updateSpouse">
               从民政获取
             </v-btn>
             )
           </template>
         </span>
       </v-card-title>
-        <!-- <div class="selecttype" v-if="!disabled">
+        <div class="selecttype" v-if="(memberShow||adminshow)&&grInfo.dqdwlb != '有房家庭'">
             <v-switch
-              color="primary"
+              color="#6595f4"
               label="批量选中授权"
               value="批量选中授权"
               hide-details
@@ -86,7 +87,7 @@
               @change="selectplsq"
           ></v-switch>
             <v-switch
-            color="success"
+            color="#6595f4"
             label="全部选中授权"
             value="全部选中授权"
             hide-details
@@ -94,11 +95,11 @@
             class="swtich"
             @change="selectqbxz"
           ></v-switch>
-        </div> -->
+        </div>
       <v-card-text v-if="(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">
         <v-expansion-panels popout focusable>
           <v-expansion-panel v-for="(item, i) in memberData" :key="i" @click="sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)">
-            <v-expansion-panel-header :style="grInfo.grxh === item.grxh ? 'color:#1E88E5' : ''">
+            <v-expansion-panel-header :style="grInfo.grxh === item.grxh ? 'color:#6595f4' : ''">
               {{ item.grqch }}
               <span>({{ item.grdwj }})</span>
             </v-expansion-panel-header>
@@ -117,37 +118,53 @@
             </v-expansion-panel-content>
           </v-expansion-panel>
         </v-expansion-panels>
-        <v-pagination v-model="currPageNo" :length="pageTotal" @input="changePage" class="my-4" v-if="pageTotal > 1"></v-pagination>
+        <v-pagination v-model="currPageNo" :total-visible="7" :length="pageTotal" @input="changePage" class="my-4" v-if="pageTotal > 1"></v-pagination>
       </v-card-text>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length === 1">
         <v-spacer></v-spacer>
-        <v-btn color="primary" :disabled="disabled" :dark="!disabled" v-if="memberShow && !adminshow && !usershow&& !fjdwxh && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')" @click="authorRity">权限管理</v-btn>
+        <v-btn color="#6595f4" :disabled="disabled" :dark="!disabled" v-if="memberShow && !adminshow && !usershow&& !fjdwxh && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')" @click="authorRity">权限管理</v-btn>
         <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled" v-if="memberShow && !adminshow && !usershow && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">移除成员</v-btn>
       </v-card-actions>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length > 1">
         <v-spacer></v-spacer>
-        <v-btn color="primary" :disabled="disabled" :dark="!disabled" @click="authorRity" v-if="!fjdwxh">权限管理</v-btn>
+        <v-btn color="#6595f4" :disabled="disabled" :dark="!disabled" @click="authorRity" v-if="!fjdwxh">权限管理</v-btn>
         <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled">移除成员</v-btn>
       </v-card-actions>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length === 1">
         <v-spacer></v-spacer>
-        <v-btn color="primary" :disabled="disabled" :dark="!disabled" v-if="!memberShow && adminshow && !usershow" @click="setadmin">授予单位管理员</v-btn>
+        <v-btn color="#6595f4" :disabled="disabled" :dark="!disabled" v-if="!memberShow && adminshow && !usershow" @click="setadmin">授予单位管理员</v-btn>
         <v-btn color="red" :disabled="disabled" :dark="!disabled" v-if="!memberShow && adminshow && !usershow" @click="retadmin">取消单位管理员</v-btn>
-        <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow && !adminshow && usershow">解除绑定</v-btn>
+        <v-btn color="#6595f4" dark @click="unbind" v-if="!memberShow && !adminshow && usershow">解除绑定</v-btn>
       </v-card-actions>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length > 1">
         <v-spacer></v-spacer>
-        <v-btn color="primary" :disabled="disabled" :dark="!disabled" @click="setadmin">授予单位管理员</v-btn>
+        <v-btn color="#6595f4" :disabled="disabled" :dark="!disabled" @click="setadmin">授予单位管理员</v-btn>
         <v-btn color="red" :disabled="disabled" :dark="!disabled" @click="retadmin">取消单位管理员</v-btn>
       </v-card-actions>
     </v-card>
     <v-card elevation="12" v-if="versionType.indexOf('汉中')==-1">
-      <v-toolbar color="primary" dark flat>
+      <v-toolbar color="#6595f4" dark flat>
         <v-icon>mdi-silverware</v-icon>
         <v-toolbar-title>{{versionType.indexOf('重庆')!=-1?'账号切换':'单位切换'}}</v-toolbar-title>
       </v-toolbar>
       <v-list shaped rounded>
-        <v-list-item-group color="primary" v-model="item">
+        <v-list-item-group color="#6595f4" v-model="item">
+        <div class="search" v-if="dqDwListTotal > 1">
+          <v-text-field
+            placeholder="请输入关键词搜索"
+            filled
+            rounded
+            dense
+            v-model="queryDwqch"
+            background-color="#fff"
+            color="#ccc"
+            prepend-inner-icon="mdi-cloud-search-outline"
+            class="search-text"
+            @input="selectDwFn"
+          ></v-text-field>
+          <button class="search-btn" @click="searchDwByDwqch">搜索</button>
+        </div>
+        <!-- eslint-disable -->
           <v-list-item v-for="(item, i) in items" :key="i">
             <v-list-item-content @click="loginFn(item.grxh, item.dwlb,item)">
               <v-list-item-title v-text="
@@ -174,6 +191,7 @@
               {{ item.hdwzh === '首活动'&&item.ywmcxh==7648 ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : item.ywmcxh==7648?'发送二维码审核':item.hdwzh === '首活动'?'被退回':'待审核' }}
             </v-chip>
           </v-list-item>
+          <v-pagination v-model="dqDwcurrPageNo" :length="dqDwListTotal" :total-visible="7" @input="changePageDw" class="my-4" v-if="searchShow&&dqDwListTotal > 1" color="#6595f4"></v-pagination>
         </v-list-item-group>
       </v-list>
     </v-card>
@@ -199,7 +217,7 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="primary" @click="()=>$router.push('/user/jcgzunit')" small>
+          <v-btn color="#6595f4" @click="()=>$router.push('/user/jcgzunit')" small>
             解除挂载上级单位
           </v-btn>
         </v-card-actions>
@@ -255,7 +273,7 @@ export default {
       //判断是不是普通成员
       usershow: true,
       //角色切换
-      item: 0,
+      item: -1,
       items: [],
       //不是消费者
       nousershow: true,
@@ -285,6 +303,11 @@ export default {
       fjdwqch: null,
       //是否存在子单位
       isHaveChildUnit: false,
+      //单位列表进行分页
+      dqDwListTotal:1,//当前单位列表总长度,
+      dqDwcurrPageNo:1,//当前单位列表页
+      queryDwqch:'',
+      searchShow:true
     };
   },
   async mounted() {
@@ -303,9 +326,11 @@ export default {
   methods: {
     selectplsq(){
       //跳转新界面
+      this.$router.push('/user/myunit/plsq')
     },
     selectqbxz(){
       //跳转新界面
+      this.$router.push('/user/myunit/allplsq')
     },
     //查找单位
     searchDw() {
@@ -390,10 +415,18 @@ export default {
             this.dz = res.dz;
           }
         });
-        await this.$http.get('/v1/user/getSsdwlbByGrxh').then(res => {
+        await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
+          currPageNo: 1,
+          pageSize: 20,
+          dwqch: ""
+        }).then(res => {
           console.log(123, res);
-          this.items = res;
+          this.items = res.rows;
+          this.dqDwListTotal=res.pageTotal
+          this.dqDwcurrPageNo=res.currPageNo
         });
+        //this.items=JSON.parse(localStorage.getItem('_ssdwlb'))
+        
         await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res => {
           console.log(res);
           this.hdzt = res[0].zt;
@@ -610,11 +643,11 @@ export default {
             }
           })
         }
-        //角色切换
+        //当前单位对应
         this.items.map((v, i) => {
           if (v.dwxh === this.dwxh) {
             this.item = i;
-            return;
+            return
           }
         });
       } else {
@@ -664,14 +697,134 @@ export default {
       }
     },
     //切换页数
-    changePage() {
-      this.$http
+    async changePage() {
+      await this.$http
         .post('/organization/management/getAllPerson', {
           currPageNo: this.currPageNo
         })
         .then(res => {
           this.memberData = res.rows;
         });
+    },
+    //切换单位页
+    async changePageDw(){
+        await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
+          currPageNo: this.dqDwcurrPageNo,
+          pageSize: 20,
+          dwqch: ""
+        }).then(res => {
+          this.items = res.rows;
+          //单位列表去重
+          let hash = {};
+          this.items = this.items.reduce((preVal, curVal) => {
+            hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+            return preVal;
+          }, []);
+          //单位列表不展示游客角色
+          this.items.forEach((v, i) => {
+            if (v.dwlb == '消费者') {
+              this.items.splice(i, 1)
+            }
+          })
+          //当前单位对应
+          this.items.map((v, i) => {
+            if (v.dwxh === this.dwxh) {
+              this.item = i;
+              return
+            }
+          });
+        });
+    },
+    async selectDwFn(){
+      if(!this.queryDwqch){
+        await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
+            currPageNo: this.dqDwcurrPageNo,
+            pageSize: 20,
+            dwqch: this.queryDwqch
+          }).then(res => {
+            this.items = res.rows;
+            this.searchShow=true
+            //单位列表去重
+            let hash = {};
+            this.items = this.items.reduce((preVal, curVal) => {
+              hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+              return preVal;
+            }, []);
+            //单位列表不展示游客角色
+            this.items.forEach((v, i) => {
+              if (v.dwlb == '消费者') {
+                this.items.splice(i, 1)
+              }
+            })
+            //当前单位对应
+            this.items.map((v, i) => {
+              if (v.dwxh === this.dwxh) {
+                this.item = i;
+                return 
+              }
+            });
+          });
+      }
+    },
+    //查找单位
+    async searchDwByDwqch(){
+        if(this.queryDwqch){
+          await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
+            currPageNo: 1,
+            pageSize: 100,
+            dwqch: this.queryDwqch
+          }).then(res => {
+            this.items = res.rows;
+            this.searchShow=false
+            //单位列表去重
+            let hash = {};
+            this.items = this.items.reduce((preVal, curVal) => {
+              hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+              return preVal;
+            }, []);
+            //单位列表不展示游客角色
+            this.items.forEach((v, i) => {
+              if (v.dwlb == '消费者') {
+                this.items.splice(i, 1)
+              }
+            })
+            //当前单位对应
+            this.items.map((v, i) => {
+              if (v.dwxh === this.dwxh) {
+                this.item = i;
+                return
+              }
+            });
+          });
+        }else{
+          await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
+            currPageNo: this.dqDwcurrPageNo,
+            pageSize: 20,
+            dwqch: this.queryDwqch
+          }).then(res => {
+            this.items = res.rows;
+            this.searchShow=true
+            //单位列表去重
+            let hash = {};
+            this.items = this.items.reduce((preVal, curVal) => {
+              hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+              return preVal;
+            }, []);
+            //单位列表不展示游客角色
+            this.items.forEach((v, i) => {
+              if (v.dwlb == '消费者') {
+                this.items.splice(i, 1)
+              }
+            })
+            //当前单位对应
+            this.items.map((v, i) => {
+              if (v.dwxh === this.dwxh) {
+                this.item = i;
+                return
+              }
+            });
+          });
+        }
     },
     //查询意见
     selectYj(e, ywbh, hdwz) {
@@ -902,7 +1055,7 @@ export default {
   }
 };
 </script>
-<style scoped>
+<style scoped lang="scss">
 .wrap {
   overflow-x: hidden;
   overflow-y: auto;
@@ -920,5 +1073,21 @@ export default {
 }
 .swtich{
   display: inline-block;
+}
+.search {
+  display: flex;
+  width: 100%;
+  .search-text {
+    width: 90%;
+  }
+  .search-btn {
+    margin-left: 20px;
+    width: calc(10% - 20px);
+    min-width: 100px;
+    height: 40px;
+    background: #6595f4;
+    border-radius: 20px;
+    color: #fff;
+  }
 }
 </style>
