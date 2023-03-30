@@ -182,8 +182,8 @@ export default {
             zhengyi:[{text:'向仲裁委员会申请仲裁',value:'向仲裁委员会申请仲裁'},
                     {text:'向房屋所在地人民法院提起诉讼',value:'向房屋所在地人民法院提起诉讼'},
                     {text:'其他',value:'其他'}],
-            fangshi:[{text:'按时间委托',value:'80011'},
-                    {text:'按事件委托',value:'80012'}],
+            fangshi:[{text:'按事件委托',value:'80012'},
+                     {text:'按时间委托',value:'80011'}],
             formRules:formRules,
             
             ywbh:'',
@@ -213,7 +213,8 @@ export default {
 
             sfdy:'',
             sfcf:'',
-            sfjz:''
+            sfjz:'',
+            sfcs:window.baseConfig.lb,
         }
     },
     methods:{
@@ -328,7 +329,7 @@ export default {
                                             zjhmjy = false
                                         }
                                     }
-                                    if(!zjhmjy){
+                                    if(!zjhmjy&&this.sfcs.indexOf('测试') <0){
                                         return false
                                     }
                                     if(this.sfcf == '是'){

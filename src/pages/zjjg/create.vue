@@ -116,7 +116,7 @@
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input v-if="versionType.indexOf('北海')<0&&versionType.indexOf('盐城')<0" :disabled="!canEditYHFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
+														<bit-input v-if="versionType.indexOf('北海')<0" :disabled="!canEditYHFn()" auto-grow label="监管银行名称" v-model="gr.dwqch"></bit-input>
 														<v-autocomplete
 														    class="autocomplete"
 														    v-else
@@ -778,6 +778,10 @@ export default {
 					zh.lpbShow = false;
 				})
 				this.ywData = res;
+				//触发一次 计算监管总金额 北海不触发
+				if(this.versionType.indexOf('北海')==-1){
+					this.jgzjzjeChangeFn();
+				}
 				this.qypx()
 			});
 			if (callback) {

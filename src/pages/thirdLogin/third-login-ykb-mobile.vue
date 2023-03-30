@@ -2,6 +2,7 @@
   <span></span>
 </template>
 <script>
+import axios from "axios";
 // 忽略代码语法检查
 /*eslint-disable*/
 export default {
@@ -21,34 +22,36 @@ export default {
   methods: {
     async loginYkb(accessLink) {
       //2022-6-16 愉快办单点登录一体化
-      await this.$http.get('v1/user/silent/login', { headers: { 'accessLink': accessLink } }).then(async res => {
-        if (!res.token) {
-          this.getTempToken()
-        } else {
-          let deviceNo = localStorage.getItem('deviceNo');
-          let deviceType = localStorage.getItem('deviceType');
-          await this.$bit.storage.clear();
-          await this.$bit.session.clear();
-          await this.$bit.storage.setItem('deviceNo', deviceNo);
-          await this.$bit.storage.setItem('isYKB', true);
-          await this.$bit.storage.setItem('deviceType', deviceType);
-          await this.$bit.storage.setItem('isLogin', true);
-          await this.$bit.storage.setItem('isToken', res.token);
-          let isLogin = Boolean(localStorage['isLogin']);
-          this.$store.commit('isLogin', isLogin);
-          this.$store.commit('isToken', res.token);
-          //获取用户信息
-          this.$loading.show()
-          await this.$api.getGrInfo().then(async res => {
-            //存到vuex
-            res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-            await this.$store.commit('userInfo/set', res);
-            this.$router.replace('/index');
-          });
-        }
-      }).catch(error => {
-        this.getTempToken()
-      })
+      await axios
+        .get(window.baseConfig.baseUrl + '/v1/user/silent/login', {
+          headers: { 'accessLink': accessLink }
+        }).then(async res1 => {
+          let res = res1.data.data
+          if (res1.data.code == 401) {
+            this.getTempToken()
+          } else {
+            let deviceNo = localStorage.getItem('deviceNo');
+            let deviceType = localStorage.getItem('deviceType');
+            await this.$bit.storage.clear();
+            await this.$bit.session.clear();
+            await this.$bit.storage.setItem('deviceNo', deviceNo);
+            await this.$bit.storage.setItem('isYKB', true);
+            await this.$bit.storage.setItem('deviceType', deviceType);
+            await this.$bit.storage.setItem('isLogin', true);
+            await this.$bit.storage.setItem('isToken', res.token);
+            let isLogin = Boolean(localStorage['isLogin']);
+            this.$store.commit('isLogin', isLogin);
+            this.$store.commit('isToken', res.token);
+            //获取用户信息
+            this.$loading.show()
+            await this.$api.getGrInfo().then(async res => {
+              //存到vuex
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              await this.$store.commit('userInfo/set', res);
+              this.$router.replace('/index');
+            });
+          }
+        })
     },
     getTempToken() {
       if (this.loginTime == 2) {
@@ -64,7 +67,8 @@ export default {
       } else {
         javascript: android.GetTempToken("")
       }
-      window.GetTempToken4JS = (data) => {
+      window.GetTempToken4JS = (res) => {
+        let data = JSON.parse(res)
         this.loginCode = data.data
         this.loginYkb(data.data)
       }

@@ -100,7 +100,7 @@
                                                         label="共有份额"
                                                         v-model="gr.ql_gyfe"
                                                         suffix="%"
-                                                       >
+                                                        >
                                                      </bit-input>
                                                 </v-col>
                                 <v-col v-if="versionType.indexOf('连云港')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -113,7 +113,7 @@
                                         <bit-input disabled auto-grow label="法定代理人姓名" v-model='dlr.grqch'></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='dlr.bdlrzjhm'></bit-input>
+                                        <bit-input disabled auto-grow label="法定代理人身份证号码" v-model='dlr.zjhm'></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input disabled auto-grow  :label="'法定代理人电话号码'"  v-model="dlr.lxdh"></bit-input>
@@ -128,7 +128,7 @@
                 </div>
             </template>
         </template>
-        <bit-title v-if="datainfo.yd_gr[0].grqch=='聂影'" :title="'抵押信息'">
+        <!-- <bit-title v-if="datainfo.yd_gr[0].grqch=='聂影'" :title="'抵押信息'">
         </bit-title>
             <v-card  v-if="datainfo.yd_gr[0].grqch=='聂影'"  outlined >
                 <v-card-text class="pa-1 pb-3 pt-1"  >
@@ -144,7 +144,7 @@
                         </v-col>
                     </v-row>
                 </v-card-text>
-            </v-card>
+            </v-card> -->
         <div v-if="versionType.indexOf('重庆')<0" class="bit-title">
             <bit-title :title="'成交价格'"></bit-title>
         </div>

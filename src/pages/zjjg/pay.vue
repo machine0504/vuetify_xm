@@ -335,7 +335,20 @@
 													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+												
+													<bit-input v-if="versionType.indexOf('北海')<0" auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+													<bit-select
+													    v-else
+                                                        :disabled="!canEditFn()"
+                                                        label="收款企业全称"
+                                                        :items="skqyxx[zh.zxh]"
+                                                        itemText="dwqch"
+                                                        itemValue="dwqch"
+                                                        returnItem
+                                                        noDefault
+														:rules="formRules.NOEmpty"
+														v-model="zh.skdw[0].dwqch"
+                                                    ></bit-select>
 												</v-col>
 												<v-col v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn(indext)"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
@@ -501,7 +514,9 @@ export default {
 			jianguanzi:[],
 			showbankdialog:false,
 			lhhindex:0,
-			titleString:'收款企业'
+			titleString:'收款企业',
+
+			skqyxx:{}
 	
 		};
 	},
@@ -511,6 +526,10 @@ export default {
 			if (this.$route.query.type) {
 				this.type = this.$route.query.type;
 			}
+			if(this.versionType.indexOf('北海')>=0){
+                this.getzjjgml()
+			}
+			
 			await this.init();
 		} else {
 			await this.$confirm('参数错误!', [
@@ -522,6 +541,35 @@ export default {
 	},
 	watch: {},
 	methods: {
+		//获取资金监管名录
+		getzjjgml(){
+			this.$http.post('/getZjjgMlListByJgxyh',{ywbh:this.ywbh}).then(res=>{
+				res[0].skmlList.forEach(item=>{
+					if(this.skqyxx[item.zxh]){
+						let add = true
+						this.skqyxx[item.zxh].forEach(dw=>{
+							if(dw.dwqch== item.zjmlList[0].dwqch){
+								add = false
+							}
+						})
+						if(add){
+							this.skqyxx[item.zxh].push({
+								dwqch: item.zjmlList[0].dwqch,
+								dwxh: item.zjmlList[0].dwxh
+							}) 
+						}
+                      
+					}else{
+                        this.skqyxx[item.zxh] = [
+							{
+								dwqch: item.zjmlList[0].dwqch,
+                                dwxh: item.zjmlList[0].dwxh
+							}
+						]
+					}
+				})
+			})
+		},
 		enterJIndu(){
 			  this.$router.push(`/process?ywxh=${this.$route.query.ywxh}&ywbh=${this.$route.query.ywbh}`)
 		},

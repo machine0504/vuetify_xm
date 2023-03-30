@@ -381,7 +381,7 @@
 								@change="changedy"
 							></bit-select>
 						</v-col>
-						<v-col v-if="sfddygh==1&&datainfo.hd.mortgageInfo" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<!-- <bit-input
 								:disabled="!canEdit()" 
 								auto-grow 
@@ -403,7 +403,7 @@
 								:noDefault='true'
 							></bit-select>
 						</v-col>
-						<v-col v-if="sfddygh==1&&datainfo.hd.mortgageInfo" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="sfddygh==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<bit-input
 								:disabled="!canEdit()" 
 								auto-grow 
