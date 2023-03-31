@@ -136,7 +136,7 @@ export default {
           this.suffix = false
         }
       }, 1000)
-      this.$http.post('/v1/user/account/update/send').then((res) => {
+      this.$http.get('/v1/user/account/update/send').then((res) => {
         console.log(res)
       })
     },

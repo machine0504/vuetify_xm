@@ -258,7 +258,7 @@ export default {
             timer:null,
             codeText:"",
             isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
-            wjbm:''
+            wjbm:'',
         }
     },
     activated(){
