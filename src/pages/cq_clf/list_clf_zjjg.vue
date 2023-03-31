@@ -607,6 +607,7 @@
                 
                 tk.hd.clfzjjgtkcjjg = item.zzhye -  item.jgzjzje 
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
+                this.$loading.show()
                 tk.hd.zjjgydjkrq =  zjjg.hd.zjjgydjkrq
                 tk.jd_gr = zjjg.jd_gr
                 tk.jd_ql =zjjg.jd_ql
@@ -616,6 +617,7 @@
                 tk.zjjg = zjjg.zjjg
                 tk.yd_ql = zjjg.yd_ql
                 tk.ssywbh = item.ywbh
+                this.$loading.show()
                 this.$api.saveData(tk).then(async res=>{
                     this.$loading.show()
                     this.$router.push({path:'/detail_clf_zijin',query:{ywbh:res,ywxh:'800150'}})

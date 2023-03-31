@@ -116,9 +116,12 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
                                         <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款方名称" v-model='modulesData.hd.cancelTheContract.skdw'  :disabled='!canEditInfo'></bit-input>
                                     </v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
+                                    <v-col v-if="versionType.indexOf('北海')>=0&&modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'" @click="showbankdialogFn(indext)"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input :rules="formRules.NOEmpty" readonly required auto-grow label="收款方开户行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  :disabled='!canEditInfo'></bit-input></v-col>
+                                    <v-col v-if="versionType.indexOf('北海')<0&&modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款方开户行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  :disabled='!canEditInfo'></bit-input>
                                     </v-col>
+                                  
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
                                         <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款方银行账号" v-model='modulesData.hd.cancelTheContract.skdwyhzh'  :disabled='!canEditInfo'></bit-input>
                                     </v-col>
@@ -176,6 +179,7 @@
                 </v-tab-item>
             </v-tabs>
         </div>
+        <bankselect :title='titleString' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect>
         <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'" :btnType="btnType"></btn>
     </div>
 </template>
@@ -192,7 +196,7 @@ import hd2 from '@/components/modules/hd2.vue';
 
 import ydF2 from '@/components/modules/yd-f2.vue';
 import { formRules } from '@/common/validate-rules.js';
-
+import bankselect from '@/pages/cq_clf/components/bankselect.vue'
 
 
 
@@ -200,7 +204,7 @@ export default {
     name:'fwmm_clf_bg',
   
     components:{
-        btn,htwh,htyl,htcol,upLoad,hd2,ydF2,
+        btn,htwh,htyl,htcol,upLoad,hd2,ydF2,bankselect
     },
     data(){
         return {
@@ -234,6 +238,9 @@ export default {
 
             tkfs:[{text:'原路返回'},{text:'指定账户'}],
             versionType: window.baseConfig.versionType,
+
+            titleString:'收款企业',
+            showbankdialog:false,
          
         }
     },
@@ -283,6 +290,9 @@ export default {
                 this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
                     this.modulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
                     this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+                    if(this.versionType.indexOf('北海')>=0){
+                        this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
+                    }
                     this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
                     reslove()
                 })
@@ -363,6 +373,14 @@ export default {
             this.$loading.hide()
             return false
         },
+        showbankdialogFn(){
+			this.showbankdialog = true
+		},
+        khyhFn(obj){
+			this.modulesData.hd.cancelTheContract.skdwkhh = obj.yhmc
+			this.modulesData.hd.cancelTheContract.yhlhh = obj.lhh
+
+		},
 	
     },
 }

@@ -596,14 +596,14 @@ export default {
 							b.f = {...b.xf};
 						}
 						if(!a.isMatched){
-							if(a.xf&&a.xf.hdjdydm&&a.qf&&a.qf.length>0){
+							if(a.qf&&a.qf.length>0){
 								a.isMatched = '是';
 							}else{
 								a.isMatched = '否';
 							}
 						}
 						if(!b.isMatched){
-							if(b.xf&&b.xf.hdjdydm&&b.qf&&b.qf.length>0){
+							if(b.qf&&b.qf.length>0){
 								b.isMatched = '是';
 							}else{
 								b.isMatched = '否';
@@ -796,14 +796,14 @@ export default {
 							b.f = {...b.xf};
 						}
 						if(!a.isMatched){
-							if(a.xf&&a.xf.hdjdydm&&a.qf&&a.qf.length>0){
+							if(a.qf&&a.qf.length>0){
 								a.isMatched = '是';
 							}else{
 								a.isMatched = '否';
 							}
 						}
 						if(!b.isMatched){
-							if(b.xf&&b.xf.hdjdydm&&b.qf&&b.qf.length>0){
+							if(b.qf&&b.qf.length>0){
 								b.isMatched = '是';
 							}else{
 								b.isMatched = '否';

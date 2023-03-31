@@ -852,6 +852,7 @@ export default {
             searcharr.push(this.$http.post("/businesslpb/getlpb", { ...obh }))
           })
           let fwxx = await Promise.all([...searcharr])
+          this.qlchange('query')
           this.xzhlist.forEach((item, index) => {
             item.hlist = fwxx[index].lpb
           })
@@ -864,6 +865,8 @@ export default {
               })
             })
           })
+          //限制新建修改
+          
         }
         //北海期房限制备案注销
         // if(this.ywdy.hddy.sjywmc=='期房限制备案注销'){
@@ -1777,6 +1780,7 @@ export default {
       //||this.ywdy.hddy.sjywmc=='期房限制备案注销'
       return new Promise((reslove) => {
         if (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建')) {
+          this.qlchange('save')
           let index = 0
           this.tabArr.forEach((item, i) => {
             if (item.indexOf('tab_jd_gr_') >= 0) {
@@ -1825,7 +1829,41 @@ export default {
           }
         })
       })
-    }
+    },
+    //北海限制新建 人权转换方法
+    qlchange(str){
+      if(str == 'query'){
+        this.modulesData.jd_gr.forEach(gr=>{
+          if(gr.qllb == '限制权'){
+            this.modulesData.jd_ql.xzq.forEach(xzq=>{
+              if(gr.zjhm == xzq.zjhm){
+                gr.xzqql = xzq
+                if(!gr.xzqql){
+                  gr.xzqql = {}
+                }
+              }
+            })
+          }
+        })
+      }else{
+        this.modulesData.jd_ql.xzq = []
+        this.modulesData.jd_gr.forEach(gr=>{
+          if(gr.qllb == '限制权'){
+            gr.xzqql.zjhm = gr.zjhm
+            gr.xzqql.grqch = gr.grqch
+            gr.xzqql.zjlb = gr.zjlb
+            gr.xzqql.djdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
+            gr.xzqql.hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
+            gr.xzqql.fbm = this.modulesData.yd_f.zhlist[0].hlist[0].fbm
+            gr.xzqql.js = gr.js
+            gr.xzqql.qllb = '限制权'
+            this.modulesData.jd_ql.xzq.push(gr.xzqql)
+          }
+        })
+      }
+    
+      
+    },
   }
 };
 </script>
