@@ -1,5 +1,5 @@
 <template>
-  <span></span>
+  <span>正在请求登录，请稍候</span>
 </template>
 <script>
 import axios from "axios";

@@ -25,7 +25,7 @@ module.exports = {
           minSize: 50000,
           maxSize: 90000,
           minChunks: 1,
-          maxAsyncRequests: 10,
+          maxAsyncRequests: 30,
           maxInitialRequests: 4,
           automaticNameDelimiter: '~',
           cacheGroups: {
