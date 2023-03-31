@@ -477,6 +477,9 @@ export default {
           }
           if (this.ywdy.hddy.hdczqllb == '限制权') {
             this.xzqrOptsFn();
+            if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc == '期房限制备案新建'){
+              return false
+            }
             this.data.jd_ql.xzq.forEach(ql => {
               let yx = false;
               this.data.jd_gr.forEach(gr => {

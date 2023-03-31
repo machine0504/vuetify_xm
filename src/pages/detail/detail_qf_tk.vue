@@ -290,6 +290,9 @@ export default {
                 this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
                     this.modulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
                     this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+                    if(this.versionType.indexOf('北海')>=0){
+                        this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
+                    }
                     this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
                     reslove()
                 })
