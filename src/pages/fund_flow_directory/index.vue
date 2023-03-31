@@ -27,6 +27,7 @@
         </v-data-table>
       </div>
     </template>
+    <bankselect :title='undefined' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect>
     <v-dialog v-model="dialog" max-width="500" class="bit-app-update">
       <v-card>
         <v-card-title>
@@ -49,14 +50,8 @@
               <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="合同价款" :rules="validateRules.nameRules" v-model="currentItem.htjk" :autoGrow="true"></bit-input>
               </v-col> -->
-              <v-col cols="12" sm="12" class="py-0">
-                <v-autocomplete class='select_auto' label='总行名称' v-model="currentItem.zhmc" :items="zhmc" dense chips :value='zhmctext' :readonly="currentItem.zhmc!=''&&currentItem.zhmc!=null&&currentItem.zhmc!=undefined" clearable no-data-text='搜索不到相关数据'></v-autocomplete>
-              </v-col>
-              <v-col cols="12" sm="12" class="py-0">
-                <v-autocomplete class='select_auto' label='开户行所在地:' v-model="currentItem.csmc" :items="csmd" dense chips :readonly="currentItem.csmc!=''&&currentItem.csmc!=null&&currentItem.csmc!=undefined" clearable no-data-text='搜索不到相关数据'></v-autocomplete>
-              </v-col>
-              <v-col cols="12" sm="12" md="12" lg="12">
-                <v-autocomplete class='select_auto' label='开户银行:' :rules="validateRules.NOEmpty" v-model="currentItem.khyh" :items="bankArr" dense :readonly="currentItem.khyh!=''&&currentItem.khyh!=null&&currentItem.khyh!=undefined" clearable chips no-data-text='搜索不到相关数据'></v-autocomplete>
+              <v-col cols="12" sm="12" md="12" lg="12" @click="showbankdialog=true">
+                <bit-input label="开户银行" readonly v-model="currentItem.khyh" :rules="validateRules.NOEmpty"></bit-input>
               </v-col>
               <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="联行号" disabled v-model="currentItem.lhh"></bit-input>
@@ -83,6 +78,7 @@
 
 <script>
 import validateRules from '@/common/validate-rules'
+import bankselect from '../../pages/cq_clf/components/bankselect.vue'
 import jsPDF from 'jspdf';
 export default {
   name: 'list',
@@ -106,52 +102,21 @@ export default {
       dialog: false,
       valid: true,
       currentItem: {},
+      showbankdialog: false
     };
   },
-  watch: {
-    'currentItem.zhmc': {
-      deep: true,
-      handler() {
-        this.searchFn()
-      }
-    },
-    'currentItem.csmc': {
-      deep: true,
-      handler() {
-        this.searchFn()
-      }
-    },
-    'currentItem.khyh': {
-      deep: true,
-      handler() {
-        if (this.bankArr.length > 0) {
-          this.currentItem.lhh = ''
-          this.bankArr.forEach((item, index) => {
-            if (item == this.currentItem.khyh) {
-              this.currentItem.lhh = this.lhhArr[index]
-            }
-          })
-        }
-      }
-    }
-  },
+  components: { bankselect },
   async mounted() {
-    try {
-      let csdmArr = JSON.parse(localStorage.getItem('tempSelectList')).csdm;
-      this.zhmcArr = JSON.parse(localStorage.getItem('tempSelectList')).hbdm;
-      csdmArr.forEach(item => {
-        this.csmd.push(item.dicvalue)
-      })
-      this.zhmcArr.forEach(item => {
-        this.zhmc.push(item.dickey)
-      })
-    } catch (e) {
-
-    }
     this.hdxh = this.$route.query.ywxh
     await this.init();
   },
   methods: {
+    //接受开户银行的信息
+    khyhFn(obj) {
+      console.log(obj)
+      this.currentItem.khyh = obj.yhmc
+      this.currentItem.lhh = obj.lhh
+    },
     //初始化
     async init() {
       window.scrollTo(0, 0);
@@ -185,50 +150,12 @@ export default {
         console.log(res)
         this.listData = res.data ? res.data.filter(item => {
           if (item.sm) {
-            item.csmc = item.sm.csmc
             item.lhh = item.sm.lhh
-            item.zhmc = item.sm.zhmc
           }
           return item.businessStatus[0].ywmcxh == this.hdxh
         }) : []
         await this.$loading.hide();
       })
-    },
-    searchFn() {
-      this.bankArr = []
-      this.lhhArr = []
-      if (this.currentItem.csmc == '' || this.currentItem.csmc == undefined) {
-        return false
-      }
-      if ((this.currentItem.zhmc == '' || this.currentItem.zhmc == undefined)) {
-        this.$message.error('总行名称不能为空!')
-        return false
-      }
-      try {
-        this.zhmcArr.forEach(item => {
-          if (item.dickey == this.currentItem.zhmc) {
-            this.currentItem.hbdm = item.dicvalue
-          }
-        })
-        this.$loading.show()
-        //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
-        this.$http.post('/pay/getLhhInfo', {
-          zhmc: this.currentItem.zhmc,
-          csmc: this.currentItem.csmc,
-          hbdm: this.currentItem.hbdm,
-        }).then(res => {
-          if (res.length < 1) {
-            this.$message.error('未搜索到支行数据!')
-            return false
-          }
-          // this.bankArrObj = res
-          this.bankArr = res.map(item => item.yhmc)
-          this.bankArr.push('必特思维银行')
-          this.lhhArr = res.map(item => item.lhh)
-        })
-      } catch (e) {
-        this.bankArr.push('测试银行')
-      }
     },
     openDialog(item) {
       if (item) {
@@ -254,8 +181,6 @@ export default {
           "khyh": this.currentItem.khyh,
           "yhzh": this.currentItem.yhzh,
           "sm": {
-            zhmc: this.currentItem.zhmc,
-            csmc: this.currentItem.csmc,
             lhh: this.currentItem.lhh,
           }
         } : {
@@ -267,8 +192,6 @@ export default {
             "ywbh": this.currentItem.ywbh,
             "dwxh": this.currentItem.dwxh,
             "sm": {
-              zhmc: '',
-              csmc: '',
               lhh: '',
             }
           }
