@@ -1341,7 +1341,7 @@ export default {
             try{
 				this.datainfo.zjr.forEach(item=>{
 					if(item.grlb=='受让方法定代理'){
-						this.yd_gr_data.push(item)
+						this.jd_gr_data.push(item)
 					}
 				})
 			}catch(e){}

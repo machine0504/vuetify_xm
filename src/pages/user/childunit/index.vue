@@ -6,7 +6,7 @@
       append-icon="mdi-account-search"
       @click:append="searchDw"
     ></v-text-field>
-    <v-btn color="primary" :disabled="btnObj.dis" @click="getMenus" class="fabtn">权限管理</v-btn>
+    <v-btn dark color="#6595f4" :disabled="btnObj.dis" @click="getMenus" class="fabtn">权限管理</v-btn>
     <template v-if="zdwcy.length > 0">
       <v-card
         elevation="12"
@@ -22,6 +22,26 @@
           ></v-checkbox
           ><span class="headline">{{ item.dwqch }}</span></v-card-title>
         <v-card-text>
+          <div class="selecttype" v-if="zdwcyList &&zdwcyList.length>0 && !(i != checkObj.num ? true : !checkObj.data)">
+            <v-switch
+              color="#6595f4"
+              label="批量选中授权"
+              value="批量选中授权"
+              hide-details
+              dense
+              class="swtich"
+              @change="selectplsq(item.dwxh)"
+          ></v-switch>
+            <v-switch
+            color="#6595f4"
+            label="全部选中授权"
+            value="全部选中授权"
+            hide-details
+            dense
+            class="swtich"
+            @change="selectqbxz(item.dwxh)"
+          ></v-switch>
+        </div>
           <v-expansion-panels
             popout
             focusable
@@ -69,18 +89,9 @@
                 </v-row>
               </v-expansion-panel-content>
             </v-expansion-panel>
-            <v-pagination v-model="currPageNo" :length="pageTotal" @input="changePage(item.dwxh)" class="my-4" v-if="pageTotal > 1"></v-pagination>
+            <v-pagination v-model="currPageNo" :total-visible="7" :length="pageTotal" @input="changePage(item.dwxh)" class="my-4" v-if="pageTotal > 1"></v-pagination>
           </v-expansion-panels>
         </v-card-text>
-        <!-- <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn
-            color="primary"
-            @click="getMenus(item.dwxh)"
-            :disabled="i != btnObj.num ? true : btnObj.dis"
-            >权限管理</v-btn
-          >
-        </v-card-actions> -->
       </v-card>
     </template>
   </v-container>
@@ -131,10 +142,16 @@ export default {
 			});
   },
   methods: {
-    getMenus(dwxh) {
-      this.$router.push(
-        `/user/myunit/treeview?grxh=${this.zdwgrxh}&dwxh=${this.zdwdwxh}`
-      )
+    selectplsq(dwxh){
+      //跳转新界面
+      this.$router.push('/user/myunit/zdwplsq?dwxh='+dwxh)
+    },
+    selectqbxz(dwxh){
+      //跳转新界面
+      this.$router.push('/user/myunit/zdwallplsq?dwxh='+dwxh)
+    },
+    getMenus(){
+      this.$router.push(`/user/myunit/treeview?grxh=${this.zdwgrxh}&dwxh=${this.zdwdwxh}`)
     },
     //选中成员
     sureMember(i, k, grxh,dwxh) {
@@ -211,5 +228,15 @@ export default {
   top: 150px;
   right:12px;
   z-index: 99;
+}
+.selecttype{
+  display: flex;
+  width: 100%;
+  height: 50px;
+  justify-content: space-around;
+  align-items: center;
+}
+.swtich{
+  display: inline-block;
 }
 </style>

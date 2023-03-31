@@ -390,6 +390,7 @@ export default {
     };
   },
   created() {
+    console.log('触发生命周期')
   },
   watch: {
     data: {

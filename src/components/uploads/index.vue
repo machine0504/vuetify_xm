@@ -254,7 +254,8 @@ export default {
       dialogwszm:false,
       dialog_xiazai:false,
       wszmlj:'',
-      allUrlBazm:''
+      allUrlBazm:'',
+      govermentList:['住建/房管','资规局','行政审批局']
     }
   },
   props: {
@@ -324,7 +325,7 @@ export default {
   created() {
     console.log(9999555, this.modulesData)
     if (this.wjmc.indexOf('现场照') != -1) {
-      if (window.baseConfig.versionType.indexOf('邢台') != -1 && this.modulesData.hd.sjywmc.indexOf('期房买卖注销') != -1) {
+      if (window.baseConfig.versionType.indexOf('邢台') != -1 && (this.modulesData.hd.sjywmc.indexOf('期房买卖注销') != -1||this.govermentList.indexOf(this.grInfo.dqdwlb)!=-1)) {
         this.disXcz = false
       } else {
         this.disXcz = this.xczuploadxcz
@@ -368,6 +369,11 @@ export default {
         window.baseConfig.versionType.indexOf('铜陵') != -1 &&
         this.grInfo.dqdwlb.indexOf('资规') != -1
       ) {
+        this.disSfz = false
+      }else if(
+        window.baseConfig.versionType.indexOf('邢台') != -1 &&
+        this.govermentList.indexOf(this.grInfo.dqdwlb)!=-1
+      ){
         this.disSfz = false
       } else {
         if (this.sfzlist.indexOf(this.wjmc) != -1) {

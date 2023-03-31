@@ -61,7 +61,32 @@ export default [{
   path: '/user/myunit',
   name: 'myunit',
   component: () => import('../pages/user/myunit/index')
-},{
+},
+//批量授权
+{
+  path: '/user/myunit/plsq',
+  name: 'plsq',
+  component: () => import('../pages/user/myunit/plsq/index')
+},
+//全部授权
+{
+  path: '/user/myunit/allplsq',
+  name: 'allplsq',
+  component: () => import('../pages/user/myunit/allplsq/index')
+},
+//子单位批量授权
+{
+  path: '/user/myunit/zdwplsq',
+  name: 'zdwplsq',
+  component: () => import('../pages/user/myunit/zdwplsq/index')
+},
+//子单位全部授权
+{
+  path: '/user/myunit/zdwallplsq',
+  name: 'zdwallplsq',
+  component: () => import('../pages/user/myunit/zdwallplsq/index')
+},
+{
   path: '/user/childunit',
   name: 'childunit',
   component: () => import('../pages/user/childunit/index')
