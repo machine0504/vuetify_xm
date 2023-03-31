@@ -546,6 +546,7 @@ export default {
 		//获取资金监管名录
 		getzjjgml(){
 			this.$http.post('/getZjjgMlListByJgxyh',{ywbh:this.ywbh}).then(res=>{
+				console.log(res)
 				res[0].skmlList.forEach(item=>{
 					if(this.skqyxx[item.zxh]){
 						let add = true

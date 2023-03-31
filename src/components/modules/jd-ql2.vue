@@ -424,6 +424,7 @@ export default {
   },
   created() {
     console.log('触发生命周期')
+  
   },
   watch: {
     data: {
@@ -512,7 +513,7 @@ export default {
             this.xzqrOptsFn();
             if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc == '期房限制备案新建'){
               this.data.jd_gr.forEach(item=>{
-                if(!item.xzqql){
+                if(item.xzqql==undefined||item.xzqql==null){
                   item.xzqql = {}
                 }
               })
