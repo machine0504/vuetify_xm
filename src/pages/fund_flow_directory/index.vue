@@ -192,7 +192,7 @@ export default {
             "ywbh": this.currentItem.ywbh,
             "dwxh": this.currentItem.dwxh,
             "sm": {
-              lhh: '',
+              lhh: this.currentItem.lhh,
             }
           }
         this.$http.post(url, postData).then(async res => {
