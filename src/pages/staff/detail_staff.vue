@@ -482,15 +482,6 @@ export default {
     },
 
     tab(nVal, oVal) {
-      //北海限制新建添加修改 权利变化修改
-      if(this.versionType.indexOf('北海')>=0&& this.ywdy.hddy.hdmc == '申请'&&this.ywdy.hddy.sjywmc == '期房限制备案新建'&&nVal=='jd_ql2'){
-        let length = 0
-        this.data.jd_gr.forEach(gr => {
-          if ((gr.grlb == '解除限制方' || gr.grlb == '限制方' || gr.js == '解除限制方' || gr.js == '限制方') ){
-          
-          }
-        });
-      }
       //modulesData, hddy, ywxh, ywbh
       if (!this.firstLoad && this.ywdy.hddy.hdmc == '申请') {
         this.tabTimer = setTimeout(async () => {
