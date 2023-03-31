@@ -454,7 +454,7 @@
 					this.zjjgzjhm=true
 				}else{
 					this.dwlb_zjqy=true
-					this.dw.zzzjqc = '';
+					//this.dw.zzzjqc = '';
 					this.zjjgzjhm=false
 				}
 				this.$emit('changedwt',dwlb)
