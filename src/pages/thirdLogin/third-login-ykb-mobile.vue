@@ -22,7 +22,7 @@ export default {
   methods: {
     async loginYkb(accessLink) {
       //2022-6-16 愉快办单点登录一体化
-      // let a = new Date().getTime()
+      //let a = new Date().getTime()
       await axios
         .get(window.baseConfig.baseUrl + '/v1/user/silent/login', {
           headers: { 'accessLink': accessLink }
