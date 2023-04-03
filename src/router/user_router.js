@@ -103,10 +103,6 @@ export default [{
   name: 'editmenu',
   component: () => import('../pages/user/menu/editmenu')
 },{
-  path: '/user/changeunit',
-  name: 'changeunit',
-  component: () => import('../pages/user/changeunit/index')
-},{
   path: '/user/myunit/wcndata',
   name: 'wcn',
   component: () => import('../pages/user/myunit/wcndata')

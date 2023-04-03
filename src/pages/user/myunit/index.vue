@@ -540,51 +540,51 @@ export default {
               });
               console.log(5122, this.dqidArr);
               //判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
-              if (this.dqidArr.length == 0) {
-                for (let i = 2; i < this.pageTotal + 1; i++) {
-                  this.$http
-                    .post('/organization/management/getAllPerson', {
-                      currPageNo: i
-                    })
-                    .then(res => {
-                      let memberData = res.rows;
-                      let zjhm = this.grInfo.encryption;
-                      memberData.forEach(v => {
-                        if (v.zjhm === zjhm) {
-                          this.dqidArr.push({
-                            roleid: v.roleid,
-                            grdwj: v.grdwj,
-                            grxh: v.grxh
-                          });
-                          this.grlb.push(v.grdwj);
-                          if (v.roleid == 50) {
-                            this.memberShow = true;
-                            this.adminshow = false;
-                            this.usershow = false;
-                          } else if (v.roleid == 51 || v.roleid == 52) {
-                            this.adminshow = true;
-                            this.memberShow = false;
-                            this.usershow = false;
-                          } else {
-                            this.adminshow = false;
-                            this.memberShow = false;
-                            this.usershow = true;
-                          }
-                        }
-                        if (v.roleid == 51) {
-                          this.fddbrzjhm = v.grxh;
-                          //2021-12-05
-                          if (v.lxdh == JSON.parse(localStorage.getItem('_userinfo')).lxdh) {
-                            this.fddwtogether = JSON.parse(localStorage.getItem('_userinfo')).grxh
-                          }
-                        }
-                        if (v.roleid == 52) {
-                          this.yhdwfzr = v.grxh;
-                        }
-                      });
-                    });
-                }
-              }
+              // if (this.dqidArr.length == 0) {
+              //   for (let i = 2; i < this.pageTotal + 1; i++) {
+              //     this.$http
+              //       .post('/organization/management/getAllPerson', {
+              //         currPageNo: i
+              //       })
+              //       .then(res => {
+              //         let memberData = res.rows;
+              //         let zjhm = this.grInfo.encryption;
+              //         memberData.forEach(v => {
+              //           if (v.zjhm === zjhm) {
+              //             this.dqidArr.push({
+              //               roleid: v.roleid,
+              //               grdwj: v.grdwj,
+              //               grxh: v.grxh
+              //             });
+              //             this.grlb.push(v.grdwj);
+              //             if (v.roleid == 50) {
+              //               this.memberShow = true;
+              //               this.adminshow = false;
+              //               this.usershow = false;
+              //             } else if (v.roleid == 51 || v.roleid == 52) {
+              //               this.adminshow = true;
+              //               this.memberShow = false;
+              //               this.usershow = false;
+              //             } else {
+              //               this.adminshow = false;
+              //               this.memberShow = false;
+              //               this.usershow = true;
+              //             }
+              //           }
+              //           if (v.roleid == 51) {
+              //             this.fddbrzjhm = v.grxh;
+              //             //2021-12-05
+              //             if (v.lxdh == JSON.parse(localStorage.getItem('_userinfo')).lxdh) {
+              //               this.fddwtogether = JSON.parse(localStorage.getItem('_userinfo')).grxh
+              //             }
+              //           }
+              //           if (v.roleid == 52) {
+              //             this.yhdwfzr = v.grxh;
+              //           }
+              //         });
+              //       });
+              //   }
+              // }
             });
           } else {
             this.nousershow = false;
@@ -704,6 +704,42 @@ export default {
         })
         .then(res => {
           this.memberData = res.rows;
+          if(this.dqidArr.length == 0){
+            let zjhm = this.grInfo.encryption;
+            this.memberData.forEach(v => {
+              if (v.zjhm === zjhm) {
+                this.dqidArr.push({
+                  roleid: v.roleid,
+                  grdwj: v.grdwj,
+                  grxh: v.grxh
+                });
+                this.grlb.push(v.grdwj);
+                if (v.roleid == 50) {
+                  this.memberShow = true;
+                  this.adminshow = false;
+                  this.usershow = false;
+                } else if (v.roleid == 51 || v.roleid == 52) {
+                  this.adminshow = true;
+                  this.memberShow = false;
+                  this.usershow = false;
+                } else {
+                  this.adminshow = false;
+                  this.memberShow = false;
+                  this.usershow = true;
+                }
+              }
+              if (v.roleid == 51) {
+                this.fddbrzjhm = v.grxh;
+                //2021-12-05
+                if (v.lxdh == JSON.parse(localStorage.getItem('_userinfo')).lxdh) {
+                  this.fddwtogether = JSON.parse(localStorage.getItem('_userinfo')).grxh
+                }
+              }
+              if (v.roleid == 52) {
+                this.yhdwfzr = v.grxh;
+              }
+            });
+          }
         });
     },
     //切换单位页

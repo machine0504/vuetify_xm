@@ -1,8 +1,18 @@
+
 <template>
   <div class="content_bg" style="position: relative" ref="searchWrap">
     <div :style="$bit.deviceType == 'Mobile'?'height:240px':'height:300px'">
       <v-img width="100%" height="100%" :src="topBannerImg"></v-img>
     </div>
+    <template v-if="versionType.indexOf('盐城')!=-1&&$bit.deviceType == 'Mobile'&&grInfo&&grInfo.dqdwlb == '有房家庭'&&lb.indexOf('测试')!=-1">
+      <div class="notice item_box" >
+          <img src="@/assets/notice.png" alt="">
+          <div class="tit">通知:</div>
+          <div class="notice_con">
+            <Notice :sliderData="sliderData" @getTitle="getSliderTitle"></Notice>
+          </div>
+      </div>
+    </template>
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
@@ -128,8 +138,9 @@
 /* eslint-disable */
 import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func'
 import {http_no_response} from '@/common/http'
+import Notice from './components/slider.vue'
 export default {
-  components: {},
+  components: {Notice},
   data() {
     return {
       //用户ID
@@ -156,7 +167,12 @@ export default {
       count:[],
       jszw_show:false,
       offsetclass:false,
-      consoleNum:0
+      consoleNum:0,
+      sliderData:[
+        {
+          title:'已申请的业务可以通过个人办件进度查询去查看'
+        }
+      ]
     }
   },
   async created() {
@@ -278,6 +294,10 @@ export default {
   },
   
   methods: {
+    // 方法
+    getSliderTitle (title) { // 获取点击的标题
+      console.log('title:', title)
+    },
     //更多选项
     clickMoreFn(){
       if(this.versionType.indexOf('宝鸡')!=-1&&this.$bit.deviceType == 'PC'){
@@ -495,4 +515,26 @@ export default {
   font-size: 12px;
   font-family: PingFang SC-Semibold, PingFang SC;
 }
+.notice{
+       display: inline-flex;
+       align-items: center;
+       padding: 0 20px;
+       height: 40px;
+       overflow: hidden;
+       position: absolute; top: 0px;
+       img{
+           margin-right: 10px;
+       }
+       .tit{
+           width: 50px;
+           color:#fff
+       }
+       .notice_con{
+           width: 93%;
+           padding-right: 20px;
+           white-space: nowrap;
+           overflow: hidden;
+           color:#fff
+       }
+   }
 </style>

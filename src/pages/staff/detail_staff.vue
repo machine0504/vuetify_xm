@@ -448,7 +448,6 @@ export default {
     'modulesData.zjjg': {
       deep: true,
       handler(nVal, oVal) {
-        console.log(this.modulesData.zjjg)
         if (this.modulesData.zjjg && this.modulesData.zjjg.jgxx && this.modulesData.zjjg.jgxx.cjjg) {
           if (this.versionType.indexOf('北海') >= 0) {
             let zr = true
@@ -477,10 +476,8 @@ export default {
             })
           }
         }
-        console.log(this.zjlbData)
       }
     },
-
     tab(nVal, oVal) {
       //modulesData, hddy, ywxh, ywbh
       if (!this.firstLoad && this.ywdy.hddy.hdmc == '申请') {
@@ -686,6 +683,9 @@ export default {
                     this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
                   } else {
                     this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
+                    if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'){
+                      this.qlchange('query')
+                    }
                   }
                 } else {
                   this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
@@ -852,6 +852,8 @@ export default {
             searcharr.push(this.$http.post("/businesslpb/getlpb", { ...obh }))
           })
           let fwxx = await Promise.all([...searcharr])
+         
+          
           this.xzhlist.forEach((item, index) => {
             item.hlist = fwxx[index].lpb
           })
@@ -864,6 +866,8 @@ export default {
               })
             })
           })
+          //限制新建修改
+          
         }
         //北海期房限制备案注销
         // if(this.ywdy.hddy.sjywmc=='期房限制备案注销'){
@@ -1777,6 +1781,7 @@ export default {
       //||this.ywdy.hddy.sjywmc=='期房限制备案注销'
       return new Promise((reslove) => {
         if (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建')) {
+          this.qlchange('save')
           let index = 0
           this.tabArr.forEach((item, i) => {
             if (item.indexOf('tab_jd_gr_') >= 0) {
@@ -1825,7 +1830,50 @@ export default {
           }
         })
       })
-    }
+    },
+    //北海限制新建 人权转换方法
+    qlchange(str){
+      if(str == 'query'){
+        if(this.modulesData.jd_gr.length<0){
+          setTimeout(()=>{
+            this.modulesData.jd_gr.forEach(gr=>{
+              console.log(gr)
+            })
+          },0)
+        }
+        this.modulesData.jd_gr.forEach(item=>{
+          if(item.qllb == '限制权'){
+            if( this.modulesData.jd_ql.xzq.length==0){
+              item.xzqql = {}
+            }else{
+              this.modulesData.jd_ql.xzq.forEach(xzq=>{
+                if(item.zjhm == xzq.zjhm){
+                  item.xzqql = xzq
+                  if(!item.xzqql){
+                    item.xzqql = {}
+                  }
+                }
+              })
+            }
+          }
+        })
+      }else{
+        this.modulesData.jd_ql.xzq = []
+        this.modulesData.jd_gr.forEach(gr=>{
+          if(gr.qllb == '限制权'){
+            gr.xzqql.zjhm = gr.zjhm
+            gr.xzqql.grqch = gr.grqch
+            gr.xzqql.zjlb = gr.zjlb
+            gr.xzqql.djdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
+            gr.xzqql.hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
+            gr.xzqql.fbm = this.modulesData.yd_f.zhlist[0].hlist[0].fbm
+            gr.xzqql.js = gr.js
+            gr.xzqql.qllb = '限制权'
+            this.modulesData.jd_ql.xzq.push(gr.xzqql)
+          }
+        })
+      }
+    },
   }
 };
 </script>

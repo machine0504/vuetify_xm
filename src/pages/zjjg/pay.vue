@@ -376,7 +376,8 @@
 														></bit-autocomplete>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
+													<bit-input readonly v-if="versionType.indexOf('北海')>=0" :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
+												    <bit-input v-if="versionType.indexOf('北海')<0" :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
 												
 											</v-row>
@@ -545,6 +546,7 @@ export default {
 		//获取资金监管名录
 		getzjjgml(){
 			this.$http.post('/getZjjgMlListByJgxyh',{ywbh:this.ywbh}).then(res=>{
+				console.log(res)
 				res[0].skmlList.forEach(item=>{
 					if(this.skqyxx[item.zxh]){
 						let add = true
@@ -559,6 +561,7 @@ export default {
 								dwxh: item.zjmlList[0].dwxh,
 								lhh:item.zjmlList[0].lhh,
 								khh:item.zjmlList[0].khh,
+								yhzh:item.zjmlList[0].yhzh,
 							}) 
 						}
                       
@@ -569,6 +572,7 @@ export default {
                                 dwxh: item.zjmlList[0].dwxh,
 								lhh:item.zjmlList[0].lhh,
 								khh:item.zjmlList[0].khh,
+								yhzh:item.zjmlList[0].yhzh,
 							}
 						]
 					}
@@ -1151,6 +1155,7 @@ export default {
 				if(item.dwqch==  this.ywData.yd_f.zhlist[index].skdw[0].dwqch){
 					this.ywData.yd_f.zhlist[index].skdw[0].khh = item.khh
 					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.lhh
+					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.yhzh
 				}
 			})
 		},
