@@ -1065,9 +1065,6 @@ export default {
               clearTimeout(timer);
               await this.$api.getGrInfo().then(async res => {
                 res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-                //添加首页清除缓存事件 添加我的单位页面缓存清除
-                await this.$store.commit("appBar/setNokeepdata", 'home')
-                await this.$store.commit("appBar/setNokeepdata", 'myunit')
                 //存到vuex
                 await this.$store.commit('userInfo/set', res);
                 await this.$loading.hide();

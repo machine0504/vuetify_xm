@@ -191,7 +191,7 @@ export default {
    
     //重新加载以后清除掉  vuex中不需要加载的参数
     await this.$store.commit("appBar/clearNokeepdata", 'home')
-    
+
     if (document.body.clientWidth <= 320) {
       this.cols = 6
     } else {
@@ -298,6 +298,9 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  },
+  activated() {
+   console.log('测试')
   },
   
   methods: {
