@@ -59,11 +59,15 @@
       </v-card-actions>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="#6595f4" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'&&versionType.indexOf('汉中')==-1">挂载到上级单位</v-btn>
         <v-btn color="#6595f4" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
-        <v-btn color="#6595f4" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'&&versionType.indexOf('重庆')==-1">录入未成年信息</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">邀请成员</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
+      </v-card-actions>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="#6595f4" dark @click="writeData" v-if="memberShow && dqdwlb === '有房家庭'&&versionType.indexOf('重庆')==-1">录入未成年信息</v-btn>
+        <v-btn color="#6595f4" dark @click="mountUnit" v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'&&versionType.indexOf('汉中')==-1">挂载到上级单位</v-btn>
+        <v-btn color="#6595f4" @click="()=>$router.push('/user/jcgzunit')" dark v-if="(memberShow || adminshow) && dqdwlb !== '有房家庭'&&versionType.indexOf('汉中')==-1&&fjdwxh ">解除挂载上级单位</v-btn>
       </v-card-actions>
       <v-card-title v-if="(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">
         <span class="headline">{{grInfo.dqdwlb == '有房家庭'?'家庭成员列表':'单位成员列表'}}</span>
@@ -215,12 +219,12 @@
             </v-row>
           </v-form>
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="#6595f4" @click="()=>$router.push('/user/jcgzunit')" small>
+          <v-btn color="#6595f4" @click="()=>$router.push('/user/jcgzunit')" small dark>
             解除挂载上级单位
           </v-btn>
-        </v-card-actions>
+        </v-card-actions> -->
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="error" text @click="dialog = false">
