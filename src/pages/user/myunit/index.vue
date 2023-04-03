@@ -240,6 +240,7 @@
 // import VueTouch from 'vue-touch'
 // Vue.use(VueTouch, {name: 'v-touch'})
 export default {
+  name:'myunit',
   data: () => {
     return {
       versionType: window.baseConfig.versionType,
@@ -311,6 +312,8 @@ export default {
     };
   },
   async mounted() {
+    //重新加载以后清除掉  vuex中不需要加载的参数
+    await this.$store.commit("appBar/clearNokeepdata", 'myunit')
     await this.getGrInfoFn(async () => {
       await this.init();
       //获取子单位
@@ -1062,6 +1065,9 @@ export default {
               clearTimeout(timer);
               await this.$api.getGrInfo().then(async res => {
                 res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                //添加首页清除缓存事件 添加我的单位页面缓存清除
+                await this.$store.commit("appBar/setNokeepdata", 'home')
+                await this.$store.commit("appBar/setNokeepdata", 'myunit')
                 //存到vuex
                 await this.$store.commit('userInfo/set', res);
                 await this.$loading.hide();

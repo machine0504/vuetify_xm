@@ -140,6 +140,7 @@ import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './
 import {http_no_response} from '@/common/http'
 import Notice from './components/slider.vue'
 export default {
+  name:'home',
   components: {Notice},
   data() {
     return {
@@ -175,6 +176,7 @@ export default {
       ]
     }
   },
+
   async created() {
     // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
     //   console.log(512,res)
@@ -185,6 +187,11 @@ export default {
     //判断屏幕大小 向下兼容5s等小屏设备
     // var str = "今天是星期" + "日一二三四五六".charAt(new Date().getDay());
     // console.log(str)
+   
+   
+    //重新加载以后清除掉  vuex中不需要加载的参数
+    await this.$store.commit("appBar/clearNokeepdata", 'home')
+    
     if (document.body.clientWidth <= 320) {
       this.cols = 6
     } else {

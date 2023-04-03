@@ -332,6 +332,7 @@ import {
 } from './func';
 export default {
 	components: {},
+	name:'home',
 	data() {
 		return {
 			versionType: window.baseConfig.versionType,
@@ -375,6 +376,8 @@ export default {
 		//!!!created 不要添加任何代码!!!
 		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		//判断屏幕大小 向下兼容5s等小屏设备
+		//重新加载以后清除掉  vuex中不需要加载的参数
+        await this.$store.commit("appBar/clearNokeepdata", 'home')
 		if (document.body.clientWidth <= 320) {
 			this.cols = 4;
 		} else {
