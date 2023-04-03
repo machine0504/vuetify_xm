@@ -546,6 +546,7 @@ export default {
 		//获取资金监管名录
 		getzjjgml(){
 			this.$http.post('/getZjjgMlListByJgxyh',{ywbh:this.ywbh}).then(res=>{
+				console.log(res)
 				res[0].skmlList.forEach(item=>{
 					if(this.skqyxx[item.zxh]){
 						let add = true
@@ -1154,7 +1155,7 @@ export default {
 				if(item.dwqch==  this.ywData.yd_f.zhlist[index].skdw[0].dwqch){
 					this.ywData.yd_f.zhlist[index].skdw[0].khh = item.khh
 					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.lhh
-					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.yhzh
+					this.ywData.yd_f.zhlist[index].skdw[0].yhzh = item.yhzh
 				}
 			})
 		},

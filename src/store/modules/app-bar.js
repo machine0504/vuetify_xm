@@ -7,7 +7,8 @@ const state = {
 		dqversion:'',
 		fwversion:''
 	},
-	routechange:''
+	routechange:'',
+	nokeepdata:[]
 }
 
 const getters = {
@@ -30,7 +31,17 @@ const mutations = {
 	},
 	setRouteChange(state,data){
 		state.routechange = data;
-	}
+	},
+	setNokeepdata(state,data){
+		if(state.nokeepdata.indexOf(data)<0){
+			state.nokeepdata.push(data)
+		}
+	},
+	clearNokeepdata(state,data){
+		state.nokeepdata = state.nokeepdata.filter(item=>{
+			return item!=data
+		})
+	},
 }
 
 const actions = {

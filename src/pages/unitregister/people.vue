@@ -355,6 +355,9 @@ export default {
          await this.$http
             .post("/organization/register", this.objData)
             .then(async res=>{
+               //添加首页清除缓存事件 添加我的单位页面缓存清除
+               await this.$store.commit("appBar/setNokeepdata", 'home')
+               await this.$store.commit("appBar/setNokeepdata", 'myunit')
                if (res.newUserID) {
                 await this.func(res.newUserID);
                 let unitdata = {

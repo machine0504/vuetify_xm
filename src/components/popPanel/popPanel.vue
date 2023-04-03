@@ -3,6 +3,7 @@
     <div class="confirm-wrap">
       <div class="message">{{ msg }}</div>
       <div class="handle">
+        <div class="btn" @click="againBackFn">重新识别</div>
         <div class="btn" @click="takePhoto">补录现场照</div>
       </div>
     </div>
@@ -41,6 +42,7 @@ export default {
     return {
       cordovash: null,
       msg: "",
+      againBack: () => {},
       callBack: () => {},
       isShow: false,
       dialog: false,
@@ -52,7 +54,10 @@ export default {
   methods: {
     //拍照上传
     //暂不考虑线下
-
+		againBackFn(){
+			this.againBack();
+			this.isShow = false;
+		},
     async takePhoto() {
       if (this.$bit.deviceType == "Mobile") {
         let imgArr = [];
@@ -216,6 +221,7 @@ export default {
   border-radius: 5px;
   text-align: center;
   line-height: 45px;
+	margin: 0 10px;
 }
 .confirm-wrap .handle .active {
   background-color: #4caf50;

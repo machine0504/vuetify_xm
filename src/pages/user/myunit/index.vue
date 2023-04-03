@@ -244,6 +244,7 @@
 // import VueTouch from 'vue-touch'
 // Vue.use(VueTouch, {name: 'v-touch'})
 export default {
+  name:'myunit',
   data: () => {
     return {
       versionType: window.baseConfig.versionType,
@@ -315,6 +316,8 @@ export default {
     };
   },
   async mounted() {
+    //重新加载以后清除掉  vuex中不需要加载的参数
+    await this.$store.commit("appBar/clearNokeepdata", 'myunit')
     await this.getGrInfoFn(async () => {
       await this.init();
       //获取子单位

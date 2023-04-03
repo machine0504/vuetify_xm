@@ -129,8 +129,8 @@
         </v-app-bar>
         <!-- 路由 -->
         <v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
-          <keep-alive>
-            <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
+          <keep-alive :exclude="nokeep" >
+            <router-view  v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
           </keep-alive>
           <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
@@ -437,9 +437,13 @@ export default {
     },
     isLogin() {
       return Boolean(localStorage.getItem('isLogin'));
+    },
+    nokeep(){
+      return this.$store.getters["appBar/get"].nokeepdata.toString()
     }
   },
   async created() {
+    console.log(this.$store)
     // if(window.cordova){
     //   let ua = navigator.userAgent
     //   if(ua.indexOf('hanweb')==-1){
@@ -512,7 +516,13 @@ export default {
     activeIndex(value) {
 			document.getElementById(value) .scrollIntoView({ behavior: 'smooth' })
 		},
-
+    '$store.state.login.isToken':{
+      //判断token信息是否发生变化 发生变化则首页和我的单位页面重新加载
+      async handler(){
+        await this.$store.commit("appBar/setNokeepdata", 'home')
+        await this.$store.commit("appBar/setNokeepdata", 'myunit')
+      }
+    },
   },
   async mounted() {
     // var devicewidth=document.documentElement.clientWidth
