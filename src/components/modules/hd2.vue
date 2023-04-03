@@ -289,14 +289,11 @@ export default {
   async created() {
     if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
       this.fkfsData = [{ dickey: '分期付款' }];
-      if (this.versionType.indexOf('北海') != -1) {
-        this.data.yd_ql.syq[0].fkfs = '分期付款';
-      }
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
       if (this.versionType.indexOf('北海') != -1) {
         this.fkfsData=[{ dickey: '一次性付款' },{ dickey: '按揭贷款' }];
-        this.data.yd_ql.syq[0].fkfs = '按揭贷款';
+        this.data.yd_ql.syq[0].fkfs = '';
       }
     }
     this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;

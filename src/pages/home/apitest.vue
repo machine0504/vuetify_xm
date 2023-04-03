@@ -56,7 +56,7 @@
     <v-btn
       color="info"
       style="margin-right: 16px; margin-bottom: 12px"
-      @click="test9"
+      @click="test9('aaa')"
       >人脸测试3</v-btn
     >
     <v-btn
@@ -560,15 +560,12 @@ export default {
         .then((res) => {})
         .catch((err) => {})
     },
-    async test9() {
+    async test9(a) {
       await this.$bit.bitFaceSignUpload(
         '2021091300015',
         { sfsmrz: 1 },
         { grqch: '缪代旭', zjhm: '510311199505042334' }
       )
-      // await this.$popPanel( '人脸识别未通过,补录现场照后可继续！', (res) => {
-      // 	alert(15555+JSON.stringify(res))
-      // } )
     },
     async test10() {},
     async test11() {
