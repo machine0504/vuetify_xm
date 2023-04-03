@@ -22,7 +22,7 @@ export default {
   methods: {
     async loginYkb(accessLink) {
       //2022-6-16 愉快办单点登录一体化
-      let a = new Date().getTime()
+      // let a = new Date().getTime()
       await axios
         .get(window.baseConfig.baseUrl + '/v1/user/silent/login', {
           headers: { 'accessLink': accessLink }
@@ -46,8 +46,8 @@ export default {
             //获取用户信息
             this.$loading.show()
             await this.$api.getGrInfo().then(async res => {
-              let b = new Date().getTime()
-              this.$message.success(b-a)
+              // let b = new Date().getTime()
+              // this.$message.success(b-a)
               //存到vuex
               res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
               await this.$store.commit('userInfo/set', res);
