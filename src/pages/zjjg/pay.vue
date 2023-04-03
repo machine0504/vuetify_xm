@@ -1155,7 +1155,7 @@ export default {
 				if(item.dwqch==  this.ywData.yd_f.zhlist[index].skdw[0].dwqch){
 					this.ywData.yd_f.zhlist[index].skdw[0].khh = item.khh
 					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.lhh
-					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.yhzh
+					this.ywData.yd_f.zhlist[index].skdw[0].yhzh = item.yhzh
 				}
 			})
 		},
