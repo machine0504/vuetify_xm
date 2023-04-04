@@ -311,7 +311,7 @@ export default {
         }
     },
     async mounted(){
-        
+        console.log('20230404')
 		this.$loading.show();
 
         let itemstttt = JSON.parse(localStorage.getItem("tempSelectList")).zhgdxj
