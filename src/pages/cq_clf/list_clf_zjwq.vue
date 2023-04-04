@@ -319,13 +319,13 @@
                 // }
 
                 //校验业务是否进行过买卖业务
-                let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
-                if(!cf.isPass){
-                    this.$loading.hide()
-                    let str = cf.mesg.split('-')
-                    this.$message.error(`该房屋已被${str[0]}发起网签业务:${str[1]}`)
-                    return false
-                }
+                // let cf =  await this.$http.get('/validate/validate/repeat/contract?ywbh='+item.ywbh)
+                // if(!cf.isPass){
+                //     this.$loading.hide()
+                //     let str = cf.mesg.split('-')
+                //     this.$message.error(`该房屋已被${str[0]}发起网签业务:${str[1]}`)
+                //     return false
+                // }
                
                 this.$loading.show()
                 let infoObj = await this.$api.queryDetailData({ywbh:item.ywbh})
