@@ -301,7 +301,8 @@ export default {
   },
   activated() {
     //激活时重新请求一下显示数据
-    this.getInfoNum()
+    // this.$emit('newpage',true)
+    // this.getInfoNum()
   },
   
   methods: {
