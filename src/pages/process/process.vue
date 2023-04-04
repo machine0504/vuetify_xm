@@ -1422,6 +1422,8 @@ export default {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
         } else if (this.versionType.indexOf('重庆') >= 0 && htmc == '买卖合同') {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
+        } else if (this.versionType.indexOf('重庆') >= 0 && htmc == '存量房交易服务协议(试行)') {
+          this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: "交易服务协议", ywbh: this.ywbh });
         }else if(this.versionType.indexOf('铜陵') >= 0 && (htmc == '不动产登记证明' || htmc == '不动产权证')){
 			let tzly='/third_page/tldzqzh?ywbh='+this.ywbh;
 			let tzly2='&certificateType='+htmc;

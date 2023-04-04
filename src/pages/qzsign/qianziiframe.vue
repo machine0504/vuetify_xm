@@ -279,56 +279,92 @@ export default {
 				}
 				if(this.$route.query.yjnr!=''&&this.$route.query.yjnr!=null&&this.$route.query.yjnr!=undefined){
                     this.$loading.show()
-					//let yjnr = this.$route.query.yjnr
-					// if(this.$route.query.yjnr.indexOf('房源委托')>=0){
-                    //     yjnr = '同意'
-					// }
+					let yjnr = this.$route.query.yjnr
+					if(this.$route.query.yjnr.indexOf('房源委托')>=0){
+                        yjnr = '同意'
+					}
                   
-					// let xzxx = await http_no_response.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh})
-					// let mesinfo = xzxx.data 
-					// if (mesinfo.type != 'success'){
-					// 	this.$loading.hide()
-					// 	if(mesinfo['msg']){
-					// 		if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与人员签字')>=0){
-					// 			this.$confirm('您已签署成功！', [{
-					// 				text: '知道了',
-					// 				onPress: async () => {
-					// 					this.$bit.router.replace('/index');
-					// 				}
-					// 			}]);
-					// 		}else{
-					// 			this.$confirm(mesinfo.msg, [{
-					// 				text: '知道了'
-					// 			}]);
-					// 		}
-					// 	}
-					// 	return false
-					// }		
-					//await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
-					//await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
+					let xzxx = await http_no_response.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh})
+					let mesinfo = xzxx.data 
+					if (mesinfo.type != 'success'){
+						this.$loading.hide()
+						if(mesinfo['msg']){
+							if(mesinfo['msg']&&mesinfo['msg'].indexOf('请等待其他参与人员签字')>=0){
+								this.$confirm('您已签署成功！', [{
+									text: '知道了',
+									onPress: async () => {
+										this.$bit.router.replace('/index');
+									}
+								}]);
+							}else{
+								this.$confirm(mesinfo.msg, [{
+									text: '知道了'
+								}]);
+							}
+						}
+						return false
+					}		
+					await this.$http.post('/jgdzqz/update/updateAllStatus',{ywbh:this.$route.query.ywbh})
+
 
 					//添加一下最新的接口
-					this.$http.post('/adiAllPost/dsj-dzyq-qsSubmit',{ywbh:this.ywbh,hdxh:this.ywData.ywxh,}).then(async res=>{
-						//修改人脸识别状态为通过
-						this.$loading.show()
-						this.ywData.hd.faceStatus = {} 
-					    this.$api.saveData(this.ywData)
-						//资金监管自动盖章
-						this.$loading.show()
-						if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
-							await this.qianzhang(this.$route.query.ywbh)
+					// this.$http.post('/adiAllPost/dsj-dzyq-qsSubmit',{ywbh:this.ywbh,hdxh:this.ywData.ywxh}).then(async res=>{
+					// 	//修改人脸识别状态为通过
+					// 	this.$loading.show()
+					// 	this.ywData.hd.faceStatus = {} 
+					//     this.$api.saveData(this.ywData)
+					// 	//资金监管自动盖章
+					// 	this.$loading.show()
+					// 	if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
+					// 		await this.qianzhang(this.$route.query.ywbh)
+					// 	}
+					// 	if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
+					// 		if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
+					// 			await this.qianzhang(this.ywData.zjjg.zjjgywbh)
+					// 		}
+					// 	}
+					// 	if(this.ywData.hd.sjywmc.indexOf('注销')>=0){
+					// 		if(this.ywData.zjjg&&this.ywData.zjjg.zjjgZxYwbh){
+					// 			await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
+					// 		}
+					// 	}
+					// 	//房源委托自动再提交一步
+					// 	if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){
+					// 		this.$loading.show()
+					// 		let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
+                    //         this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:yw.ywxh}).then(async res=>{
+					// 			this.$message.success(`${this.$route.query.yjnr}办理完毕`)
+					// 			this.$loading.show()
+					// 			this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+								
+					// 		})
+					// 		return false
+					// 	} else{
+					// 		this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+					// 	}
+					// })
+					//新接口调用完毕
+					
+					this.$loading.show()
+					if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
+						await this.qianzhang(this.$route.query.ywbh)
+					}
+					if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
+						if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
+							await this.qianzhang(this.ywData.zjjg.zjjgywbh)
 						}
-						if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){
-							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
-								await this.qianzhang(this.ywData.zjjg.zjjgywbh)
-							}
+					}
+					if(this.ywData.hd.sjywmc.indexOf('注销')>=0){
+						if(this.ywData.zjjg&&this.ywData.zjjg.zjjgZxYwbh){
+							await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 						}
-						if(this.ywData.hd.sjywmc.indexOf('注销')>=0){
-							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgZxYwbh){
-								await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
-							}
-						}
-						//房源委托自动再提交一步
+					}
+				    
+					this.$loading.show()
+					this.ywData.hd.faceStatus = {} 
+					this.$api.saveData(this.ywData)
+					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
+						this.$loading.hide();
 						if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){
 							this.$loading.show()
 							let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
@@ -339,55 +375,27 @@ export default {
 								
 							})
 							return false
-						} else{
+						} 
+						if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0){
 							this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
+							return false
 						}
+						 this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
+							this.$router.replace('/yewuliucheng?ywxh='+this.ywData.ywxh)
+						}},]);
+					}).catch(e=>{
+						this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+						if(this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0){
+							if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
+								this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywData.zjjg.zjjgywbh})
+							}
+						}
+						this.$confirm(`业务数据存在异常,签字数据已被删除,请联系技术人员进行处理!`,[
+							{text:'确定',onPress: async () =>{
+								this.$router.replace(`/index`)
+							}}
+						])
 					})
-					//新接口调用完毕
-					
-				    
-					// this.$loading.show()
-					// this.ywData.hd.faceStatus = {} 
-					// this.$api.saveData(this.ywData)
-					// this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
-					// 	this.$loading.hide();
-					// 	if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){
-					// 		this.$loading.show()
-					// 		let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh})
-                    //         this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh:yw.ywxh}).then(async res=>{
-					// 			this.$message.success(`${this.$route.query.yjnr}办理完毕`)
-					// 			this.$loading.show()
-					// 			// let urltext = window.baseConfig.baseUrl
-                    //             // let urlsend = urltext.split('/ii-ui')[0] + '/message-push/message/sse/message/dispatcher/send'
-                    //             // axios.post(urlsend,
-					// 			// 	{type:'fywt',ywbh:this.ywbh,message:'fywtsubmit'},
-					// 			// 	{headers: {  'AITTUSERTOKEN':  window.localStorage.getItem('isToken') ?  window.localStorage.getItem('isToken') : ''}}
-					// 			// ) 
-					// 			this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
-								
-					// 		})
-					// 		return false
-					// 	} 
-					// 	if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('房源发布')>=0){
-					// 		this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
-					// 		return false
-					// 	}
-					// 	 this.$confirm('该业务流程已提交成功', [{ text: '知道了' ,onPress:()=>{
-					// 		this.$router.replace('/yewuliucheng?ywxh='+this.ywData.ywxh)
-					// 	}},]);
-					// }).catch(e=>{
-					// 	this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-					// 	if(this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0||this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0){
-					// 		if(this.ywData.zjjg&&this.ywData.zjjg.zjjgywbh){
-					// 			this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywData.zjjg.zjjgywbh})
-					// 		}
-					// 	}
-					// 	this.$confirm(`业务数据存在异常,签字数据已被删除,请联系技术人员进行处理!`,[
-					// 		{text:'确定',onPress: async () =>{
-					// 			this.$router.replace(`/index`)
-					// 		}}
-					// 	])
-					// })
 				}
 			}
 			
@@ -432,7 +440,7 @@ export default {
 				}
 		},
 		faceFn(){
-			if(this.ywdy&&this.ywdy.hddy.sfsmrz==1&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
+			if(false&&this.ywdy&&this.ywdy.hddy.sfsmrz==1&&this.signusertype!=2&&(this.ywData.hd.sjywmc.indexOf('存量房')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源发布')>=0||
 				this.ywData.hd.sjywmc.indexOf('房源委托')>=0)){
 					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm:this.grInfo.zjhm,options:{sycj:'mdm'}}).then(res=>{

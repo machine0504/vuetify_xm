@@ -397,6 +397,8 @@ export default {
               console.log(url)
 			  if(str=='买卖合同'){
 				  this.$bit.router.push('/pdf-view',{ pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc:"买卖合同", ywbh: item.ywbh });
+			  }else if(str=='交易服务协议'){
+				  this.$bit.router.push('/pdf-view',{ pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc:"交易服务协议", ywbh: item.ywbh });
 			  }else{
 				  this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
 			  }
