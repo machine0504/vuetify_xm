@@ -1025,10 +1025,11 @@
 			
 			htdjjgRules(htjg){
 				if(this.htnr.cjjg.ycsjz !=""){
-					let alljg=Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)+Number(this.htnr.sfkje.ycsjz=''?0:this.htnr.sfkje.ycsjz)+Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz);
+					//let alljg=Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)+Number(this.htnr.sfkje.ycsjz=''?0:this.htnr.sfkje.ycsjz)+Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz);
+					let alljg=(Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)*1000+Number(this.htnr.sfkje.ycsjz=''?0:this.htnr.sfkje.ycsjz)*1000+Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz)*1000)/1000;
 					if(Number(alljg) != Number(this.htnr.cjjg.ycsjz=''?0:this.htnr.cjjg.ycsjz)){
-						return [...this.formRules.moneyRules, ...this.formRules.htjgJYbn(htjg,this.htnr.cjjg.ycsjz),
-						...this.formRules.htdjjgJYbn(this.htnr.cjjg.ycsjz,alljg)];
+						return [...this.formRules.moneyRules, ...this.formRules.htjgJYbn(Number(htjg),Number(this.htnr.cjjg.ycsjz)),
+						...this.formRules.htdjjgJYbn(Number(this.htnr.cjjg.ycsjz),Number(alljg))];
 					}else{
 						return [...this.formRules.moneyRules];
 					}
@@ -1039,10 +1040,10 @@
 			//组合贷款金额校验
 			htggjjgRules(htjg){
 				if(this.htnr.dkje.ycsjz !=""){
-					let gjjjg=Number(this.htnr.gjjdkje.ycsjz=''?0:this.htnr.gjjdkje.ycsjz)+Number(this.htnr.sydkje.ycsjz=''?0:this.htnr.sydkje.ycsjz);
+					let gjjjg=(Number(this.htnr.gjjdkje.ycsjz=''?0:this.htnr.gjjdkje.ycsjz)*1000+Number(this.htnr.sydkje.ycsjz=''?0:this.htnr.sydkje.ycsjz)*1000)/1000;
 					if(Number(gjjjg) != Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz)){
-						return [...this.formRules.moneyRules, ...this.formRules.htjgJYbn(htjg,this.htnr.cjjg.ycsjz),
-						...this.formRules.htgjjjgJYbn(this.htnr.dkje.ycsjz,gjjjg)];
+						return [...this.formRules.moneyRules, ...this.formRules.htjgJYbn(Number(htjg),Number(this.htnr.cjjg.ycsjz)),
+						...this.formRules.htgjjjgJYbn(Number(this.htnr.dkje.ycsjz),Number(gjjjg))];
 					}else{
 						return [...this.formRules.moneyRules];
 					}
