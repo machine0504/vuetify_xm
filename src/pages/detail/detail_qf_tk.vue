@@ -327,7 +327,7 @@ export default {
 
         btnTypeFn(){
             this.canEditInfo = true
-            if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+            if(this.isFQR&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 this.canEditInfo = true
                 this.showTabItem = true
                 this.btnType = {backFn:'否',
