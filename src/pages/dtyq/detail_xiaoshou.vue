@@ -989,7 +989,6 @@ export default {
 							this.daixiaofujian = JSON.parse(JSON.stringify(item))
 						}
 						if(item.wjmc=='价格会商结果证明材料'){
-							console.log(item)
 							this.jiagehuishangcailiao = JSON.parse(JSON.stringify(item))
 						}
 					})
@@ -1042,6 +1041,7 @@ export default {
 					}
 					filearr.push('审核人员上传资料')
 					this.zjlbData = this.zjlbData.filter(file=>{return filearr.indexOf(file.wjmc)<0})
+					this.fileZhuzhai()
 				
 				});
 			}else{

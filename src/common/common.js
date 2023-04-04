@@ -40,7 +40,7 @@ const session = {
 }
 
 const storage = {
-	clear: ( ) => {
+	clear:  ( ) => {
 		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation', 'noSaveInfo', 'panduandfq' ,'_wstToken'];
 		let notClearKeyValues = [ ];
 		for ( let i = 0; notClearNames.length > i; i++ ) { //取出不清空的对象名和值
@@ -2299,13 +2299,15 @@ const bitFaceFn = async ( grInfo, opts, signType, grType, callBack ) => {
 		}
 	} ).catch( async err => {
 		if ( deviceType == 'Mobile' && window.baseConfig.versionType.indexOf( '盐城' ) == -1) {
-			await Vue.prototype.$popPanel( '人脸识别未通过,补录现场照后可继续！', ( res ) => {
+			await Vue.prototype.$popPanel( '人脸识别未通过,您可以重新识别或补录现场照后可继续！', ( res ) => {
 				if ( callBack ) {
 					callBack( {
 						msg: '',
 						cameraImage: res[ 0 ]
 					} );
 				}
+			},async()=>{
+				await bitFaceFn(grInfo, opts, signType, grType, callBack);
 			} )
 		} else {
 			//PC上无法补录 弹出报错提示
