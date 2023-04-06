@@ -359,10 +359,11 @@ export default {
 							await this.qianzhang(this.ywData.zjjg.zjjgZxYwbh)
 						}
 					}
-				    
-					this.$loading.show()
-					this.ywData.hd.faceStatus = {} 
-					this.$api.saveData(this.ywData)
+				    if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('发布')>=0||this.ywData.hd.sjywmc.indexOf('委托')>=0){
+                        this.$loading.show()
+						this.ywData.hd.faceStatus = {} 
+						this.$api.saveData(this.ywData)
+					}
 					this.$api.submitData({ hdxh:this.ywData.ywxh, ywbh: this.ywbh, yijian:yjnr }).then(async res=>{
 						this.$loading.hide();
 						if(this.$route.query.yjnr =='房源委托'||this.$route.query.yjnr =='房源委托注销'){
