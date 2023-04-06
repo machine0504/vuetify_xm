@@ -245,7 +245,7 @@ export default {
 			 ywbh:ywbh
 		 }).then(res=>{
 		     this.$loading.hide()
-			 this.fileid =res.wjxh
+			 this.initExcel(res.ywbh);
 		 })
 	},
     initExcel(ywbh) {
