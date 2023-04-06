@@ -1274,6 +1274,9 @@ export default {
 		validate() {
 			return this.$refs.form_zjjg.validate();
 		},
+		srcollInput(){
+				return this.$bit.validateScroll(this.$refs.form_zjjg)
+			},
 		async ydDataFn(){
 			if(this.ywdy.hddy.sjywmc=='存量房资金监管注销'||this.ywdy.hddy.sjywmc=='存量房资金监管'||this.ywdy.hddy.sjywmc=='存量房资金监管变更'||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
 				let gr = []
