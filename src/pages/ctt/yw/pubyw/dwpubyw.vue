@@ -6,6 +6,7 @@
 					<div class="r" >
 						<template>
 							<bit-input class="search-input" v-model="searchData.query" auto-grow  placeholder="请输入..." clearable></bit-input>
+							<bit-select :noDefault='true' label="单位类别" v-model="dwlb"  item-text="dickey" item-value="dickey"  :items="dwlbItem"></bit-select>
 						</template>
 			                <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
 			                    <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -14,7 +15,6 @@
 					</div>
 				</div>
 			</div>
-			
 		</template>
 		<!-- 业务处理 -->
 		<bit-title   :title="$CT.TITLE_YWCL+'('+ pageInfoIndex+'/'+pagetotel+')'">
@@ -102,6 +102,7 @@
 				flag:false
 			},
 			yjnr: "", //意见内容
+			dwlb: "", //单位类别
 			yjnrList: [],
 			valid: false,
 			validateRules: {
@@ -111,7 +112,7 @@
 			pageInfoIndex:0,
 			dataHeight:[],
 			listLoad:false,
-
+			dwlbItem:[],
 			
 			showLIstMore: false,
 			scrollTop: 0,
@@ -130,6 +131,7 @@
 			this.ywxh = this.$route.query.ywxh;
 			this.ywdl = this.$route.query.ywdl;
 			this.llywmc = this.$route.query.llywmc;
+			this.dwlbItem =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
 			console.log('理论业务名称',this.llywmc);
 			if(this.llywmc){
 				this.zt=1
@@ -194,7 +196,7 @@
 			       
 			    }
 				this.$setSearch('dwpubyw', this.searchData)
-			    this.$http.post('/bms/search/pageSearchNew',{...this.pageInfo,query:this.searchData.query,  hddyxh:this.ywxh, zt:this.zt}).then(res=>{
+			    this.$http.post('/bms/search/pageSearchNew',{...this.pageInfo,query:this.searchData.query,dwlb:this.dwlb,  hddyxh:this.ywxh, zt:this.zt}).then(res=>{
 			        this.$loading.hide()
 					this.yewuItems = []
 			        this.yewuItems = res.rows
@@ -216,7 +218,7 @@
 			    if(!this.listLoad){
 			        this.listLoad= true
 			        this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-			        this.$http.post('/bms/search/pageSearchNew',{...this.pageInfo,query:this.searchData.query, hddyxh:this.ywxh,zt:this.zt}).then(res=>{
+			        this.$http.post('/bms/search/pageSearchNew',{...this.pageInfo,query:this.searchData.query,dwlb:this.dwlb, hddyxh:this.ywxh,zt:this.zt}).then(res=>{
 			            this.$loading.hide()
 			            this.listLoad= false
 						this.pagetotel  = res.total
@@ -251,6 +253,7 @@
 				  pageSize: 20,
 				  hddyxh: this.ywxh,
 				  zt: this.zt,
+				  dwlb:this.dwlb,
 				  query: '' 
 				}
 				if(this.versionType.indexOf('邢台')>=0){

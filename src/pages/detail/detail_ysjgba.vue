@@ -51,6 +51,21 @@
               </v-row>
             </v-card-text>
           </v-card>
+		  <div v-if="ywxh == 820445 && ywdy.hddy.sjywmc.indexOf('新建') < 0" class='info-box-item'>
+		       <div class='info-title'><span></span>一房一价数据重传</div>
+		       <div class='info-file'>
+		            <div class='input' >
+		                <label for='shuju'></label>
+		                <input  type="file" id="shuju"
+		                   @change="uploadFile1($event)"
+		                   accept=".csv,.fcy, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
+		                    />
+		            </div>
+		            <div class='upload-file'  >
+		               <img src="../../assets/add.png" alt />
+		           </div>
+		       </div>
+		   </div>
         </v-form>
       </div>
 
@@ -95,7 +110,20 @@
       </div>
       
       <div class="content" v-if="tab == 3">
-        <up-load :ywbh="ywbht" :zjlbData="zjlbData" :sfzupload="false"></up-load>
+		  <div
+		    class="info-box-item"
+		    v-for="(scwj, index) in wjxh"
+		    :key="index + 'scwj'"
+		  >
+		  <div class="info-title"><span></span>一房一价数据</div>
+		    <div class="info-file">
+		      <div class="upload-file">
+		        <img src="../../assets/excel.jpg" alt @click="exportExclefILE(scwj.wjxh)" />
+		        <div class="file-title">{{ scwj.wjmc }}</div>
+		      </div>
+		    </div>
+		  </div>
+          <up-load :ywbh="ywbht" :zjlbData="zjlbData" :sfzupload="false"></up-load>
       </div>
     </div>
 	
@@ -170,63 +198,65 @@ export default {
     //获取业务定义
     this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh });
     await this.getDetailDataFn();
+	await this.initExcel(this.ywbht);
 	await this.getfujian();
   },
   methods: {
     //新增一个excel文件上传功能
-    uploadFileExcel(e){
-      let that = this
-      let file = Array.from(e.target.files)[0]
-      if(file.name.toUpperCase().indexOf(".FCY")>0 || file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
-        this.$loading.show()
-        let fileType =''
-        let fileFirstName =  file.name
-        this.fileFirstName = fileFirstName
-        this.fileBI = ''
-        if(file.type=='application/vnd.ms-excel'){
-            fileType='xls'
-        }else{
-            fileType='xlsx'
-        }
-        let inpos=fileFirstName.toUpperCase().indexOf(".FCY");
-        if (inpos>0){
-          fileType="mdb";			  
-          fileFirstName=fileFirstName.substring(0,inpos)+".mdb";
-        }
-          let reader = new FileReader();
-          reader.readAsDataURL(file);    // 解析成base64格式
-          reader.onload = function () { 
-            that.$http.post('/file/excelUpload',{
-                excelDate:this.result.split('base64,')[1],
-                fileName:fileFirstName,
-                suffix:fileType,
-                ywbh:this.ywbh
-            }).then(res=>{
-              that.$loading.hide()
-              that.fileid =res.wjxh
-              that.uploadNew()
-            })
-          }
-      }else{
-        this.$message.error("上传格式不正确.014MDX");
-      }
+	async uploadFile1(e) {
+	  let file = Array.from(e.target.files);
+	  file.forEach((v) => {
+	    if (v.type.split("/")[1].indexOf('sheet') != -1 || v.type.split("/")[1].indexOf('excel') != -1) {
+		  let fileType =''
+		  if(file.type=='application/vnd.ms-excel'){
+		      fileType='xls'
+		  }else{
+		      fileType='xlsx'
+		  }
+	      let reader = new FileReader();
+	      reader.readAsDataURL(v);
+	      const that = this;
+	      reader.onload = async function () {
+	        that.valueUrl = this.result;
+	        let uploadUrl = "/saveBHHuNsdjByBatchImport";
+	        await that.$http
+	          .post(uploadUrl, {
+	            ywbh: that.ywbht,
+	            fileName: v.name,
+	            fileData: that.valueUrl.split(",")[1]
+	          }).then((res) => {
+				  console.log("res", res);
+				  that.uploadFile2(that.valueUrl.split(",")[1],v.name,that.ywbht,fileType);
+				  that.$message.success('导入成功!');
+				  e.target.value = "";
+				  that.getDetailDataFn();
+	          });
+	      };
+	    } else {
+	      this.$message.error("上传格式不正确.014MDX");
+	    }
+	  });
+	},
+	uploadFile2(excelDate,fileName,ywbh,fileType) {
+		 this.$http.post('/file/excelUpload',{
+			 excelDate:excelDate,
+			 fileName:fileName,
+			 suffix:fileType,
+			 ywbh:ywbh
+		 }).then(res=>{
+		     this.$loading.hide()
+			 this.fileid =res.wjxh
+		 })
+	},
+    initExcel(ywbh) {
+      this.$http
+        .post("/chcgba/ywsjwjhx", {
+          ywbh: ywbh,
+        })
+        .then((res) => {
+          this.wjxh = res;
+        });
     },
-    //清用户确认是否上传
-    uploadNew(){
-      this.$confirm('上传新的测绘成果数据将覆盖掉已经上传的数据,请确认是否覆盖!', [
-        {text: '取消',onPress: () => {}},
-        {
-          text: '确定',
-          onPress: () => {
-            let form = {uploadFile:this.fileid,ywxh:15761,syqr:this.saveInfo.jd_gr[0].dwxh,ywbh:this.ywbht}
-            this.$http.post('/chcgba/chsjda',form).then(res=>{
-                this.getDetailDataFn()
-            })
-          }
-        }
-      ]);
-    },
-
     getfujian() {
       return new Promise((reslove, rej) => {
         this.$api

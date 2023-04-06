@@ -1460,9 +1460,9 @@ export default {
     canAppearImportBtn(value) {
       ///拟售单价
       if (value == 1) {
-        if ((window.baseConfig.versionType.indexOf("邢台") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+        if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           return true;
-        } else if ((window.baseConfig.versionType.indexOf("邢台") == -1) && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+        } else if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1) && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           return true;
         } else {
           return false;
