@@ -1022,7 +1022,9 @@
 			validate() {
 				return this.$refs.form_cqclf.validate();
 			},
-			
+			srcollInput(){
+				return this.$bit.validateScroll(this.$refs.form_cqclf)
+			},
 			htdjjgRules(htjg){
 				if(this.htnr.cjjg.ycsjz !=""){
 					//let alljg=Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)+Number(this.htnr.sfkje.ycsjz=''?0:this.htnr.sfkje.ycsjz)+Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz);

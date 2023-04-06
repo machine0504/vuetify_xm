@@ -118,6 +118,9 @@
 			validate() {
 				return this.$refs['childRules'].validate()
 			},
+			srcollInput(){
+				return this.$refs['childRules'].srcollInput()
+			},
 			//检验一次性付款合同金额
 			checkYcxHtallje(){
 				let data = {}
