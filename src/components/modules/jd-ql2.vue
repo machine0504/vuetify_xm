@@ -248,13 +248,10 @@
         </template>
         <template v-if="versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc == '期房限制备案新建'">
           <div class="modules-content" v-for="(ql, index) in data.jd_gr" :key="'index_jd_ql_xzq' + index">
-            <v-card outlined v-if="ql.qllb == '限制权'">
-              <!-- <div class="del-btn-div" v-if="canEdit()">
-								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn(ql)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							</div> -->
+            <!-- 限制权利信息只显示一个 将填写的权利信息 复制到所有信息上面去 -->
+            <v-card outlined v-if="ql.qllb == '限制权'&&index==0">
               <v-card-text class="pa-1 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
-                  <template v-if="versionType.indexOf('北海')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input disabled auto-grow label="全称" v-model="ql.grqch"></bit-input>
                     </v-col>
@@ -273,7 +270,6 @@
                       <bit-date v-if="data.hd.ywxlxh=='802062'||data.hd.ywxlxh=='802068'" :disabled="!canEdit(ql)&&+ql.sfyx!=1"  :today="false" auto-grow date label="发文日期" placeholder="请选择日期" v-model="data.hd.xzxjfwrq" ></bit-date>
                       <bit-date v-else :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="false" auto-grow date label="发文日期" placeholder="请选择日期" v-model="data.hd.xzxjfwrq" :rules="(canEdit(ql))?formRules.NOEmpty:[]"></bit-date>
                     </v-col>
-                  </template>
                 </v-row>
               </v-card-text>
             </v-card>
@@ -514,7 +510,15 @@ export default {
             if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc == '期房限制备案新建'){
               this.data.jd_gr.forEach(item=>{
                 if(item.xzqql==undefined||item.xzqql==null){
-                  item.xzqql = {}
+                  if( this.data.jd_ql.xzq.length==0){
+                    item.xzqql = {}
+                  }else{
+                    item.xzqql = {
+                      jyywzmzshm : this.data.jd_ql.xzq[0].jyywzmzshm,
+                      qlqsrq :this.data.jd_ql.xzq[0].qlqsrq,
+                      qljsrq :this.data.jd_ql.xzq[0].qljsrq
+                    }
+                  }
                 }
               })
               return false

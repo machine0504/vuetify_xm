@@ -1840,24 +1840,28 @@ export default {
     //北海限制新建 人权转换方法
     qlchange(str){
       if(str == 'query'){
+        let jdgr = []
+        this.modulesData.jd_gr.forEach(item=>{
+          if(item.qllb !='限制权'){
+            jdgr.push(item)
+          }else{
+            jdgr.unshift(item)
+          }
+        })
+        this.modulesData.jd_gr = JSON.parse(JSON.stringify(jdgr))
         this.modulesData.jd_gr.forEach(item=>{
           if(item.qllb == '限制权'){
             if( this.modulesData.jd_ql.xzq.length==0){
               item.xzqql = {}
             }else{
-              this.modulesData.jd_ql.xzq.forEach(xzq=>{
-                if(item.zjhm == xzq.zjhm){
-                  item.xzqql = xzq
-                }else{
-                  if(!item.xzqql){
-                    item.xzqql = {}
-                  }
-                }
-              })
+              item.xzqql = {
+                jyywzmzshm : this.modulesData.jd_ql.xzq[0].jyywzmzshm,
+                qlqsrq :this.modulesData.jd_ql.xzq[0].qlqsrq,
+                qljsrq :this.modulesData.jd_ql.xzq[0].qljsrq
+              }
             }
           }
         })
-        console.log(this.modulesData.jd_gr)
       }else{
         this.modulesData.jd_ql.xzq = []
         this.modulesData.jd_gr.forEach(gr=>{
@@ -1872,6 +1876,9 @@ export default {
                 gr.xzqql.fbm = h.fbm
                 gr.xzqql.js = gr.js
                 gr.xzqql.qllb = '限制权'
+                gr.xzqql.jyywzmzshm = this.modulesData.jd_gr[0].xzqql.jyywzmzshm
+                gr.xzqql.qlqsrq = this.modulesData.jd_gr[0].xzqql.qlqsrq
+                gr.xzqql.qljsrq = this.modulesData.jd_gr[0].xzqql.qljsrq
                 let obj = JSON.parse(JSON.stringify( gr.xzqql))
                 this.modulesData.jd_ql.xzq.push(obj)
               }
