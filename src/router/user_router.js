@@ -60,7 +60,10 @@ export default [{
 },{
   path: '/user/myunit',
   name: 'myunit',
-  component: () => import('../pages/user/myunit/index')
+  component: () => import('../pages/user/myunit/index'),
+  // meta: {
+  //   keepAlive: true
+  // }
 },
 //批量授权
 {

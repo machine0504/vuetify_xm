@@ -467,11 +467,21 @@ export default {
 					}
 					//生成业务
 					console.log('申请数据：',postData)	
-					await this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
-						await this.$loading.hide();
-						await this.$message.success('业务生成成功!');
-						await this.goDetailFn({...this.ywdy.hddy,...{ywbh:res1}})
-					})
+					if(this.ywxh==820445){//价格备案变更校验房屋是否有在办理
+						this.$http.post("/v2/business/validateCanDone", postData).then(res => {
+							this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+								await this.$loading.hide();
+								await this.$message.success('业务生成成功!');
+								await this.goDetailFn({...this.ywdy.hddy,...{ywbh:res1}})
+							})
+						});
+					}else{
+						await this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+							await this.$loading.hide();
+							await this.$message.success('业务生成成功!');
+							await this.goDetailFn({...this.ywdy.hddy,...{ywbh:res1}})
+						})
+					}
 					await this.$loading.hide();
 				})
 			}else{

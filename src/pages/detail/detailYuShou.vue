@@ -459,19 +459,19 @@
                           <bit-input label="权证类型" disabled v-model="ywData.jd_f.qllx" clearable auto-grow></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="使用权起始日期" disabled v-model="ywData.jd_f.qsrq" clearable auto-grow></bit-input>
+						  <bit-date label="使用权起始日期" disabled v-model="ywData.jd_f.qsrq" :today="false"></bit-date>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="使用权终止日期" disabled v-model="ywData.jd_f.zzrq" clearable auto-grow></bit-input>
+						  <bit-date label="使用权终止日期" disabled v-model="ywData.jd_f.zzrq" :today="false"></bit-date>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="土地使用权取得方式" disabled v-model="ywData.jd_f.qdfs" clearable auto-grow></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="发证日期" disabled v-model="ywData.jd_f.fzrq" clearable auto-grow></bit-input>
+						  <bit-date label="发证日期" disabled v-model="ywData.jd_f.fzrq" :today="false"></bit-date>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input label="容积率" auto-grow disabled v-model="ywData.jd_f.rjl" clearable></bit-input>
+                          <bit-input label="容积率" auto-grow disabled v-model="jsxmData.rjl" clearable></bit-input>
                         </v-col>
                       </v-row>
                     </v-card-text>
@@ -480,12 +480,12 @@
                   <div class="bit-title">
                     <bit-title title="建设用地规划许可证"></bit-title>
                   </div>
-                  <div style="margin-top: 10px;" v-for="(zmx, index) in zhlist" :key="'indexjsyd_' + index">
+                  <div style="margin-top: 10px;">
                     <v-card outlined>
                       <v-card-text class="pa-2 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input label="建设用地规划许可证" disabled v-model="ywData.jd_f.jsydghxkzh" clearable auto-grow></bit-input>
+                            <bit-input label="建设用地规划许可证" disabled v-model="jsxmData.jsydghxkzh" clearable auto-grow></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input label="用地面积" disabled v-model="ywData.jd_f.zdmj" clearable auto-grow></bit-input>
@@ -1460,9 +1460,9 @@ export default {
     canAppearImportBtn(value) {
       ///拟售单价
       if (value == 1) {
-        if ((window.baseConfig.versionType.indexOf("邢台") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+        if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           return true;
-        } else if ((window.baseConfig.versionType.indexOf("邢台") == -1) && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+        } else if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1) && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           return true;
         } else {
           return false;
@@ -1716,6 +1716,7 @@ export default {
             this.bcysts++;
             this.bcysmj += this.zhlist[i].hlist[l].jzmj;
             this.zhlist[i].hlist[l].sfyx = '1';
+			this.zhlist[i].jzhwzht = '期房';
           }
         }
         console.log('this.zhlist', this.zhlist)
@@ -1741,8 +1742,9 @@ export default {
         }).catch(err => {
 
         })
-        // this.xzqhByBdcdyh(hxx.hdjdydm);
-        // this.ywData  =  res1;
+		if(this.versionType.indexOf('北海') != -1){
+			this.getChcgbaYwInfo();
+		}
         this.$loading.hide();
         this.ifShow = true;
       }).catch(async err => {
@@ -1784,6 +1786,33 @@ export default {
         await this.$loading.hide();
       });
     },
+	//查询关联的测绘成果备案业务数据
+	async getChcgbaYwInfo() {
+	    await this.$http.post("/getZhListByYwbh", {ywbh:this.ywbh}).then(async res => {
+			console.log("读取关联的测绘成果备案业务数据=====res", res);
+			if(res.chJsxmList && res.chJsxmList.length>0){
+				res.chJsxmList.forEach((item) => {
+				  this.jsxmData.xmzl = item.xmzl;
+				  this.jsxmData.xmmc = item.xmmc;
+				  this.jsxmData.rjl = item.rjl;
+				  this.jsxmData.jsydghxkzh = item.jsydghxkzh;
+				});
+			}
+			if(res.chZdList && res.chZdList.length>0){
+				res.chZdList.forEach((item) => {
+				  this.ywData.jd_f.tdsyzh = item.tdsyzh;
+				  this.ywData.jd_f.tdyt = item.tdyt;
+				  this.ywData.jd_f.zdmj = item.zdmj;
+				  this.ywData.jd_f.qllx = item.qllx;
+				  this.ywData.jd_f.qsrq = item.qsrq;
+				  this.ywData.jd_f.zzrq = item.zzrq;
+				  this.ywData.jd_f.qdfs = item.qdfs;
+				  this.ywData.jd_f.fzrq = item.fzrq;
+				});
+			}
+			this.$loading.hide();
+		})
+	},
     async validateXmxx() {
       let xmvalidate = false;
       if (this.versionType.indexOf('北海') != -1) {

@@ -845,7 +845,8 @@ export default {
               lh: zh.lh,
               ywxh: this.ywxh,
               grqch: this.modulesData.yd_gr[0].grqch,
-              zhdjdydm: zh.zhdjdydm
+              zhdjdydm: zh.xqyh + zh.lh,
+              zjhm:this.modulesData.yd_gr[0].zjhm
             }
             let obj = { zl: zh.zl }
             this.xzhlist.push(obj)

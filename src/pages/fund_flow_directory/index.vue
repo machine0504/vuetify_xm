@@ -196,10 +196,14 @@ export default {
             }
           }
         this.$http.post(url, postData).then(async res => {
-          this.$message.success(`保存成功`);
-          this.currentItem = ''
-          this.dialog = false
-          this.getList()
+          if (res.code === 503) {
+            this.$message.error(res.msg);
+          } else if (res.code == 200) {
+            this.$message.success(`保存成功`);
+            this.currentItem = ''
+            this.dialog = false
+            this.getList()
+          }
         })
       }
     },

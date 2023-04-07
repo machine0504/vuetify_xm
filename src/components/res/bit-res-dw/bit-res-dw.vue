@@ -337,7 +337,7 @@
 			}else if(this.isChongQing){
                 try{
 					this.dwlb =  JSON.parse(localStorage.getItem('tempSelectList')).dwlx;
-					let text = ['开发企业','经纪企业','银行','住建/房管','公积金中心','担保企业','房地产协会','保证企业']
+					let text = ['开发企业','经纪企业','住建/房管','银行','公积金中心','担保企业','房地产协会','保证企业']
 					this.dwlb =  this.dwlb.filter(item=>{
 						return text.indexOf(item.dickey)>=0
 					})

@@ -246,6 +246,7 @@ import {
 } from './func_lyg'
 export default {
   components: {},
+  name:'home',
   data() {
     return {
       versionType: window.baseConfig.versionType,
@@ -288,6 +289,8 @@ export default {
   },
   async created() {
     console.log('5666466')
+    //重新加载以后清除掉  vuex中不需要加载的参数
+    await this.$store.commit("appBar/clearNokeepdata", 'home')
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
