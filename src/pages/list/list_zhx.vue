@@ -432,7 +432,7 @@ export default {
 			})
 			//console.log(this.expanded,selectHArr,zhlist,this.selectYWBH)
 			if(selectHArr.length>0){
-				await this.$api.queryDetailData({ ywbh: this.selectYWBH }).then(async res=>{
+				await this.$api.queryDetailData({ ywbh: this.selectYWBH}).then(async res=>{
 					let postData = {
 						hd:{
 							zxyy:'',

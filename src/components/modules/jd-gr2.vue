@@ -103,7 +103,13 @@
                         </v-col>
                         <!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-                          <bit-radio :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr)" auto-grow label="家庭住房套数" v-model="gr.jtzfts" :items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" itemValue="dicKey" itemText="dicValue" :rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr))?formRules.NOEmpty:[]" hint="不含本次交易房屋"></bit-radio>
+													<template v-if="versionType.indexOf('铜陵')!=-1">
+														<bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr)" auto-grow label="家庭住房套数" v-model="gr.jtzfts" :items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套'},{dicKey:'3',dicValue:'三套及以上'}]" itemValue="dicKey" itemText="dicValue" :rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr))?formRules.NOEmpty:[]" hint="不含本次交易房屋">
+														</bit-select>
+													</template>
+													<template v-else>
+														<bit-radio :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr)" auto-grow label="家庭住房套数" v-model="gr.jtzfts" :items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" itemValue="dicKey" itemText="dicValue" :rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr))?formRules.NOEmpty:[]" hint="不含本次交易房屋"></bit-radio>
+													</template>
                         </v-col>
                         <v-col v-if='!showqlinfo' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-select :disabled="!canEdit(gr)" required auto-grow label="共有情况" v-model="gr.ql_gyqk" :items="gyqk" @input="changefe" itemValue="dicvalue" itemText="dickey" noDefault>
