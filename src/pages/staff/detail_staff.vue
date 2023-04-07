@@ -683,9 +683,6 @@ export default {
                     this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
                   } else {
                     this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
-                    if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'){
-                      this.qlchange('query')
-                    }
                   }
                 } else {
                   this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
@@ -807,7 +804,10 @@ export default {
               }
             }
             this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
-
+            //北海添加权利和人的对应修改
+            if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'){
+              this.qlchange('query')
+            }
             if (callback) {
               callback();
             }
@@ -1857,6 +1857,7 @@ export default {
             }
           }
         })
+        console.log(this.modulesData.jd_gr)
       }else{
         this.modulesData.jd_ql.xzq = []
         this.modulesData.jd_gr.forEach(gr=>{
