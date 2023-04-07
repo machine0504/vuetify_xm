@@ -377,11 +377,19 @@ export default {
     },
     //渝快办PC登录
     ykbLogin() {
-      let gotoUrl = `${window.baseConfig.baseUrl.replace(
-        'ii-ui',
-        'ii/#/'
-      )}third-login-ykb-pc`
-      window.location.href = `https://113.207.121.50:18183/sso/login?utype=0&client_id=Z8LQYKLHD&goto=${gotoUrl}`
+      if(window.baseConfig.lb.indexOf('测试')!=-1){
+        let gotoUrl = `${window.baseConfig.baseUrl.replace(
+          'ii-ui',
+          'ii/#/'
+        )}third-login-ykb-pc`
+        window.location.href = `https://113.207.121.50:18183/sso/login?utype=0&client_id=Z8LQYKLHD&goto=${gotoUrl}`
+      }else{
+        let gotoUrl = `${window.baseConfig.baseUrl.replace(
+          'ii-ui',
+          'ii/#/'
+        )}third-login-ykb-pc`
+        window.location.href = `https://auth.cq.gov.cn:81/sso/login?utype=0&client_id=Z8LQYKLHD&goto=${gotoUrl}`
+      }
     },
     //延安第三方登录
     toYananThirdLogin() {

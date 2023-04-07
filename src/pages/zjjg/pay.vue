@@ -257,22 +257,26 @@
 													<bit-input  uppercase auto-grow label="已申请拨付总金额" v-model="zh.ybfzje" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="已申请拨付金额-重点" v-model="zh.zdybfje" suffix="万元" disabled></bit-input>
+													<bit-input v-if="versionType.indexOf('北海')<0" uppercase auto-grow label="已申请拨付金额-重点" v-model="zh.zdybfje" suffix="万元" disabled></bit-input>
+													<bit-input v-else uppercase auto-grow label="已申请拨付监管金额" v-model="zh.zdybfje" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="已申请拨付金额-非重点" v-model="zh.fzdybfje" suffix="万元" disabled></bit-input>
+													<bit-input v-if="versionType.indexOf('北海')<0" uppercase auto-grow label="已申请拨付金额-非重点" v-model="zh.fzdybfje" suffix="万元" disabled></bit-input>
+													<bit-input v-else uppercase auto-grow label="已申请拨付非监管金额" v-model="zh.fzdybfje" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  uppercase auto-grow label="预售资金余额" v-model="zh.yszjye" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="预售资金余额-重点" v-model="zh.zdyszjye" suffix="万元" disabled></bit-input>
+													<bit-input v-if="versionType.indexOf('北海')<0"  uppercase auto-grow label="预售资金余额-重点" v-model="zh.zdyszjye" suffix="万元" disabled></bit-input>
+													<bit-input v-else uppercase auto-grow label="预售监管资金余额" v-model="zh.zdyszjye" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="预售资金余额-非重点" v-model="zh.fzdyszjye" suffix="万元" disabled></bit-input>
+													<bit-input v-if="versionType.indexOf('北海')<0" uppercase auto-grow label="预售资金余额-非重点" v-model="zh.fzdyszjye" suffix="万元" disabled></bit-input>
+													<bit-input v-else  uppercase auto-grow label="预售非监管资金余额" v-model="zh.fzdyszjye" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required uppercase auto-grow label="本次可支付的重点监管资金额" v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
+													<bit-input required uppercase auto-grow :label="versionType.indexOf('北海')<0?'本次可支付的重点监管资金额':'本次可支付的监管资金额'"  v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
@@ -282,7 +286,7 @@
 														required
 														uppercase
 													    v-if='!canEditFn()'
-														label="本次支付的重点监管资金额"
+														:label="versionType.indexOf('北海')<0?'本次支付的重点监管资金额':'本次支付的监管资金额'"
 														disabled
 														suffix="万元"
 													></bit-input>
@@ -294,16 +298,16 @@
 														v-else
 														uppercase
 														@input="watchMoneyInput($event, indext)"
-														label="本次支付的重点监管资金额"
+														:label="versionType.indexOf('北海')<0?'本次支付的重点监管资金额':'本次支付的监管资金额'"
 														:disabled="zh.zjlb!='重点'"
 														suffix="万元"
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow label="本次剩余重点监管资金额" suffix="万元"></bit-input>
+													<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow :label="versionType.indexOf('北海')<0?'本次剩余重点监管资金额':'本次剩余监管资金额'"  suffix="万元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  required uppercase auto-grow label="本次可支付的非重点监管资金额" v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
+													<bit-input  required uppercase auto-grow :label="versionType.indexOf('北海')<0?'本次可支付的非重点监管资金额':'本次可支付的非监管资金额'" v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
@@ -315,7 +319,7 @@
 														v-if='!canEditFn()'
 														@input="watchfeiMoneyInput($event, indext)"
 														auto-grow
-														label="本次支付的非重点监管资金额"
+														:label="versionType.indexOf('北海')<0?'本次支付的非重点监管资金额':'本次支付的非监管资金额'"
 														suffix="万元"
 													></bit-input>
 													<bit-input
@@ -327,12 +331,12 @@
 														uppercase
 														@input="watchfeiMoneyInput($event, indext)"
 														auto-grow
-														label="本次支付的非重点监管资金额"
+														:label="versionType.indexOf('北海')<0?'本次支付的非重点监管资金额':'本次支付的非监管资金额'"
 														suffix="万元"
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" label="本次剩余非重点监管资金额"></bit-input>
+													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" :label="versionType.indexOf('北海')<0?'本次剩余非重点监管资金额':'本次剩余非监管资金额'" ></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												
@@ -523,6 +527,9 @@ export default {
 		};
 	},
 	async mounted() {
+		if(this.versionType.indexOf('北海')>=0){
+			this.zjlbARR = [{dickey: "监管",id: '重点'},{dickey: "非监管",id: '非重点'}]
+		}
 		if (this.$route.query.ywbh) {
 			this.ywbh = this.$route.query.ywbh;
 			if (this.$route.query.type) {

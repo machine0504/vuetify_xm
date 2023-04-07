@@ -118,6 +118,9 @@
 			validate() {
 				return this.$refs['childRules'].validate()
 			},
+			srcollInput(){
+				return this.$refs['childRules'].srcollInput()
+			},
 			//检验一次性付款合同金额
 			checkYcxHtallje(){
 				let data = {}
@@ -126,7 +129,7 @@
 				data.htnr = { ...this.htnr }
 				if(this.htnr.fkfs.ycsjz == "一次性付款"){
 					//定金金额+一次性付款金额
-					let alljg=Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)+Number(this.htnr.ycxfkje.ycsjz=''?0:this.htnr.ycxfkje.ycsjz);
+					let alljg=(Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)*1000+Number(this.htnr.ycxfkje.ycsjz=''?0:this.htnr.ycxfkje.ycsjz)*1000)/1000;
 					if(Number(alljg) != Number(this.htnr.cjjg.ycsjz=''?0:this.htnr.cjjg.ycsjz)){
 						return false;
 					}else{
@@ -145,7 +148,7 @@
 				if(this.htnr.fkfs.ycsjz == "贷款方式付款"){
 					if(this.htnr.dkfs.ycsjz=='商业贷款' || this.htnr.dkfs.ycsjz=='公积金贷款' || this.htnr.dkfs.ycsjz=='公积金组合贷款'){
 						//定金金额+首付款金额+贷款金额
-						let alljg=Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)+Number(this.htnr.sfkje.ycsjz=''?0:this.htnr.sfkje.ycsjz)+Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz);
+						let alljg=(Number(this.htnr.dj.ycsjz=''?0:this.htnr.dj.ycsjz)*1000+Number(this.htnr.sfkje.ycsjz=''?0:this.htnr.sfkje.ycsjz)*1000+Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz)*1000)/1000;
 						if(Number(alljg) != Number(this.htnr.cjjg.ycsjz=''?0:this.htnr.cjjg.ycsjz)){
 							return false;
 						}else{
@@ -165,7 +168,7 @@
 				if(this.htnr.fkfs.ycsjz == "贷款方式付款"){
 					if(this.htnr.dkfs.ycsjz=='公积金组合贷款'){
 						//定金金额+首付款金额+贷款金额
-						let gjjjg=Number(this.htnr.gjjdkje.ycsjz=''?0:this.htnr.gjjdkje.ycsjz)+Number(this.htnr.sydkje.ycsjz=''?0:this.htnr.sydkje.ycsjz);
+						let gjjjg=(Number(this.htnr.gjjdkje.ycsjz=''?0:this.htnr.gjjdkje.ycsjz)*1000+Number(this.htnr.sydkje.ycsjz=''?0:this.htnr.sydkje.ycsjz)*1000)/1000;
 						if(Number(gjjjg) != Number(this.htnr.dkje.ycsjz=''?0:this.htnr.dkje.ycsjz)){
 							return false;
 						}else{

@@ -1,7 +1,7 @@
 <template>
     <div class="page" v-if='!isLoad'>
         <!-- //经纪人编写的状态 -->
-        <div v-if='isEdit'  class='page-content'>
+        <div v-if='isEdit'  class='page-content' ref="pagescroll">
             <!-- //录入转入方 -->
             <div v-show="status=='1'">
                 <title_new :title="titleStr">
@@ -1389,7 +1389,7 @@ export default {
         //下一步调用方法
         async saveinfo(callback){
             if(this.$refs.htwh&&this.$refs.htwh.validate&&!this.$refs.htwh.validate()&&this.status==2){
-                this.$message.error('请将合同填写完整')
+                this.formScroll('htwh')
                 return false
             }
 			
@@ -1409,7 +1409,7 @@ export default {
 			}
 			
             if(!this.$refs.zjjg_clf.validate()&&this.status==3){
-                this.$message.error('请将资金监管信息填写完整')
+                this.formScroll('zjjg_clf')
                 return false
             }
             
@@ -2077,6 +2077,17 @@ export default {
             })
            
           
+        },
+
+        formScroll(form){
+            let obj =  this.$refs[form].srcollInput()
+            let srcollTop = this.$refs.pagescroll.scrollTop
+            if((srcollTop + top)>40){
+                this.$refs.pagescroll.scrollTop = srcollTop + obj.top -100
+            }else{
+                this.$refs.pagescroll.scrollTop = srcollTop + obj.top
+            }
+            this.$message.error(`请将${obj.text.toString()}填写正确`)
         },
     }
 }

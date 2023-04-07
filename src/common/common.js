@@ -5503,7 +5503,21 @@ const resizeImg = (realWidth,realHeight,w,h)=>{
 		execute(rate);
 	})
 }
-
+//传需要校验的表单对象
+const validateScroll = (form) =>{
+	try{
+        let top = 0
+		let text = []
+		let componentsArr = form.inputs.filter(function (input) {return !input.validate(true);})
+		if(componentsArr.length>0){
+			componentsArr.forEach(item=>{
+				text.push(item.$props.prefix)
+			})
+			top  = componentsArr[0].$el.getBoundingClientRect().top
+		}
+		return {top:top,text:text}
+	}catch(e){}
+}
 export default {
 	sm2EncryptionFn,
 	session,
@@ -5591,5 +5605,6 @@ export default {
 	returnQXArrFn,
 	bhqzts,
 	bitRulesValidateFn,
-	resizeImg
+	resizeImg,
+	validateScroll
 }

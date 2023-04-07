@@ -109,7 +109,11 @@
 		<!-- <script src="https://openstandard.isigning.cn/authentication/sdk/face.min.js"></script> -->
 		<script>
 			if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-				document.write("<script defer src='https://openstandard.isigning.cn/authentication/sdk/face.min.js'><\/script>")
+				if(window.baseConfig.lb.indexOf('测试')==-1){
+					document.write("<script defer src='https://open.isigning.cn/authentication/sdk/face.min.js'><\/script>")
+				}else{
+					document.write("<script defer src='https://openstandard.isigning.cn/authentication/sdk/face.min.js'><\/script>")
+				}
 			}
 		</script>
 		<style>

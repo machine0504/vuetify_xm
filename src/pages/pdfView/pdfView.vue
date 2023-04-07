@@ -294,7 +294,6 @@ export default {
 		}
 	},
     downloadPDf() {//下载文件
-      
         // setTimeout(()=>{
         //     alert("111");
         //     window.location.href = this.allurl;
@@ -336,14 +335,26 @@ export default {
               if(window.baseConfig.versionType == '连云港'){//连云港市 我的连云港
                 window.bitPlugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
                 })
-              }else{
-                
-                window.location.href = this.allurl;
+              }else if(this.isChongQing && (this.wjmc=='买卖合同' || this.wd_mc=='买卖合同' || this.wjmc=='交易服务协议')){
+				 /* let Androidurl = `${this.allurl}&wdlb=MMWJ`;
+				 console.log('重庆环境文件输出地址Android',Androidurl);
+				 window.location.href = Androidurl; */
+				 this.allurl = `${this.allurl}&wdlb=MMWJ`;
+				 console.log('重庆环境文件输出地址IOS',this.allurl);
+				 this.dialog = true;//使用复制链接的方法 
+			  }else{
+                 window.location.href = this.allurl;
               }
             }
             if(isIOS){
               //这个是ios操作系统
-              this.dialog = true;//使用复制链接的方法
+			  if(this.isChongQing && (this.wjmc=='买卖合同' || this.wd_mc=='买卖合同' || this.wjmc=='交易服务协议')){
+				  this.allurl = `${this.allurl}&wdlb=MMWJ`;
+				  console.log('重庆环境文件输出地址IOS',this.allurl);
+				  this.dialog = true;//使用复制链接的方法 
+			  }else{
+				  this.dialog = true;//使用复制链接的方法 
+			  }
             }
         }else {
             let pdfViewer = document.querySelector('.pdfViewer')

@@ -263,11 +263,11 @@
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-date v-if="data.hd.ywxlxh=='802062'||data.hd.ywxlxh=='802068'" :disabled="!canEdit(ql)&&+ql.sfyx!=1"  :today="false" auto-grow date label="限制起始日期" placeholder="请选择日期" v-model="ql.qlqsrq" ></bit-date>
-                      <bit-date v-else :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="false" auto-grow date label="限制起始日期" placeholder="请选择日期" v-model="ql.xzqql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+                      <bit-date v-else :disabled="!canEdit(ql)&&+ql.sfyx!=1"  :today="false" auto-grow date label="限制起始日期" placeholder="请选择日期" v-model="ql.xzqql.qlqsrq" ></bit-date>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-date v-if="data.hd.ywxlxh=='802062'||data.hd.ywxlxh=='802068'" :disabled="!canEdit(ql)&&+ql.sfyx!=1"  :today="false" auto-grow date label="限制终止日期" placeholder="请选择日期" v-model="ql.qljsrq" ></bit-date>
-                      <bit-date v-else :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="false" auto-grow date label="限制终止日期" placeholder="请选择日期" v-model="ql.xzqql.qljsrq"  :rules="formRules.NOEmpty"></bit-date>
+                      <bit-date v-else :disabled="!canEdit(ql)&&+ql.sfyx!=1" :today="false" auto-grow date label="限制终止日期" placeholder="请选择日期" v-model="ql.xzqql.qljsrq"  ></bit-date>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-date v-if="data.hd.ywxlxh=='802062'||data.hd.ywxlxh=='802068'" :disabled="!canEdit(ql)&&+ql.sfyx!=1"  :today="false" auto-grow date label="发文日期" placeholder="请选择日期" v-model="data.hd.xzxjfwrq" ></bit-date>

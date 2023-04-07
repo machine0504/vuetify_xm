@@ -1460,9 +1460,9 @@ export default {
     canAppearImportBtn(value) {
       ///拟售单价
       if (value == 1) {
-        if ((window.baseConfig.versionType.indexOf("邢台") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+        if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           return true;
-        } else if ((window.baseConfig.versionType.indexOf("邢台") == -1) && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+        } else if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1) && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           return true;
         } else {
           return false;
@@ -1741,8 +1741,9 @@ export default {
         }).catch(err => {
 
         })
-        // this.xzqhByBdcdyh(hxx.hdjdydm);
-        // this.ywData  =  res1;
+		if(this.versionType.indexOf('北海') != -1){
+			this.getChcgbaYwInfo();
+		}
         this.$loading.hide();
         this.ifShow = true;
       }).catch(async err => {
@@ -1784,6 +1785,15 @@ export default {
         await this.$loading.hide();
       });
     },
+	//查询关联的测绘成果备案业务数据
+	async getChcgbaYwInfo() {
+	  await this.$http.post("/getZhListByYwbh", {ywbh:this.ywbh}).then(async res => {
+	    if (res) {
+			console.log("读取关联的测绘成果备案业务数据=====res", res);
+	    }
+	    this.$loading.hide();
+	  })
+	},
     async validateXmxx() {
       let xmvalidate = false;
       if (this.versionType.indexOf('北海') != -1) {
