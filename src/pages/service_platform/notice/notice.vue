@@ -5,7 +5,7 @@
         <img :src="data.logo" v-if="data.logo" style="border-radius:50%" />
         <div class="title-box">
           <p class="title-en">SERVICE PLATFORM</p>
-          <p class="title-cn">{{data.title? data.title:city+'不动产公共服务平台'}}</p>
+          <p class="title-cn">{{data.title? data.title:city+'房屋交易监管和服务平台'}}</p>
         </div>
       </div>
     </header>
@@ -49,7 +49,7 @@
   </v-container>
 </template>
 <script>
-import { BaoJi, Currency, Beihai, Yanan, YanCheng } from '../common.js'
+import { BaoJi, Currency, Beihai, Yanan, YanCheng, TongLing } from '../common.js'
 export default {
   name: "Editor",
   data() {
@@ -70,6 +70,8 @@ export default {
       this.data = Yanan
     } else if (this.city.indexOf('盐城') != -1) {
       this.data = YanCheng
+    } else if (this.city.indexOf('铜陵') != -1) {
+      this.data = TongLing
     } else {
       this.data = Currency
     }
