@@ -1787,7 +1787,6 @@ export default {
     },
     hinfochange() {
       //||this.ywdy.hddy.sjywmc=='期房限制备案注销'
-      console.log('3333')
       return new Promise((reslove) => {
         if (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建')) {
           let index = 0
@@ -1889,7 +1888,6 @@ export default {
           })
          
         })
-        console.log(this.modulesData.jd_ql.xzq)
       }
     },
   }
