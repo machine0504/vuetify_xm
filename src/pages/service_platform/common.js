@@ -1,12 +1,13 @@
 /*平台服务页面配置*/
 export const Currency = {
+    title:'',
     app: require('./baoji/images/app.png'),
     appSelect: require('./baoji/images/app-select.png'),
     gzh: require('./baoji/images/gzh.png'),
     gzhSelect: require('./baoji/images/gzh-select.png'),
     codeGzh: require('./baoji/images/code-gzh.png'),
     codeApp: require('./baoji/images/code-app-currency.png'),
-    logo: require('./baoji/images/LOGO.png'),
+    logo: require('./baoji/images/logo-currency.jpg'),
     zhuguan: '',
     zhuban: '',
     beian: "",
@@ -124,4 +125,9 @@ export const YanCheng = {
     ...Currency,
     logo: require('./baoji/images/logo-bit.png'),
     title: '盐城一体化数字平台',
+}
+
+export const TongLing = {
+    ...Currency,
+    title: '铜陵不动产公共服务平台',
 }
