@@ -683,9 +683,6 @@ export default {
                     this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
                   } else {
                     this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
-                    if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'){
-                      this.qlchange('query')
-                    }
                   }
                 } else {
                   this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
@@ -807,7 +804,10 @@ export default {
               }
             }
             this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
-
+            //北海添加权利和人的对应修改
+            if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'){
+              this.qlchange('query')
+            }
             if (callback) {
               callback();
             }
@@ -1787,7 +1787,6 @@ export default {
       //||this.ywdy.hddy.sjywmc=='期房限制备案注销'
       return new Promise((reslove) => {
         if (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建')) {
-          this.qlchange('save')
           let index = 0
           this.tabArr.forEach((item, i) => {
             if (item.indexOf('tab_jd_gr_') >= 0) {
@@ -1819,6 +1818,7 @@ export default {
               }
             })
           })
+          this.qlchange('save')
           this.isLoad = false
           reslove()
         } else {
@@ -1840,43 +1840,51 @@ export default {
     //北海限制新建 人权转换方法
     qlchange(str){
       if(str == 'query'){
-        if(this.modulesData.jd_gr.length<0){
-          setTimeout(()=>{
-            this.modulesData.jd_gr.forEach(gr=>{
-              console.log(gr)
-            })
-          },0)
-        }
+        let jdgr = []
+        this.modulesData.jd_gr.forEach(item=>{
+          if(item.qllb !='限制权'){
+            jdgr.push(item)
+          }else{
+            jdgr.unshift(item)
+          }
+        })
+        this.modulesData.jd_gr = JSON.parse(JSON.stringify(jdgr))
         this.modulesData.jd_gr.forEach(item=>{
           if(item.qllb == '限制权'){
             if( this.modulesData.jd_ql.xzq.length==0){
               item.xzqql = {}
             }else{
-              this.modulesData.jd_ql.xzq.forEach(xzq=>{
-                if(item.zjhm == xzq.zjhm){
-                  item.xzqql = xzq
-                  if(!item.xzqql){
-                    item.xzqql = {}
-                  }
-                }
-              })
+              item.xzqql = {
+                jyywzmzshm : this.modulesData.jd_ql.xzq[0].jyywzmzshm,
+                qlqsrq :this.modulesData.jd_ql.xzq[0].qlqsrq,
+                qljsrq :this.modulesData.jd_ql.xzq[0].qljsrq
+              }
             }
           }
         })
       }else{
         this.modulesData.jd_ql.xzq = []
         this.modulesData.jd_gr.forEach(gr=>{
-          if(gr.qllb == '限制权'){
-            gr.xzqql.zjhm = gr.zjhm
-            gr.xzqql.grqch = gr.grqch
-            gr.xzqql.zjlb = gr.zjlb
-            gr.xzqql.djdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
-            gr.xzqql.hdjdydm = this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm
-            gr.xzqql.fbm = this.modulesData.yd_f.zhlist[0].hlist[0].fbm
-            gr.xzqql.js = gr.js
-            gr.xzqql.qllb = '限制权'
-            this.modulesData.jd_ql.xzq.push(gr.xzqql)
-          }
+          this.modulesData.yd_f.zhlist.forEach(zh=>{
+            zh.hlist.forEach(h=>{
+              if(gr.qllb == '限制权'){
+                gr.xzqql.zjhm = gr.zjhm
+                gr.xzqql.grqch = gr.grqch
+                gr.xzqql.zjlb = gr.zjlb
+                gr.xzqql.djdydm = h.hdjdydm
+                gr.xzqql.hdjdydm = h.hdjdydm
+                gr.xzqql.fbm = h.fbm
+                gr.xzqql.js = gr.js
+                gr.xzqql.qllb = '限制权'
+                gr.xzqql.jyywzmzshm = this.modulesData.jd_gr[0].xzqql.jyywzmzshm
+                gr.xzqql.qlqsrq = this.modulesData.jd_gr[0].xzqql.qlqsrq
+                gr.xzqql.qljsrq = this.modulesData.jd_gr[0].xzqql.qljsrq
+                let obj = JSON.parse(JSON.stringify( gr.xzqql))
+                this.modulesData.jd_ql.xzq.push(obj)
+              }
+            })
+          })
+         
         })
       }
     },

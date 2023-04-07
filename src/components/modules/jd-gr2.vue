@@ -712,23 +712,44 @@ export default {
             })
           }
         } else {
-          this.data.jd_gr.push({
-            qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
-            grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
-            grqch: gr.grqch ? gr.grqch : '',
-            zjlb: gr.zjlb ? gr.zjlb : '居民身份证',
-            zjhm: gr.zjhm ? gr.zjhm : '',
-            lxdh: gr.lxdh ? gr.lxdh : '',
-            hj: gr.hj ? gr.hj : '',
-            wxno: gr.wxno ? gr.wxno : '',
-            dz: gr.dz ? gr.dz : '',
-            mz: gr.mz ? gr.mz : '',
-            gj: gr.gj ? gr.gj : '',
-            sshy: gr.sshy ? gr.sshy : '',
-            fzjg: gr.fzjg ? gr.fzjg : '',
-            sfyx: '1',
-            ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
-          })
+          if(this.ywdy.hddy.sjywmc == '期房限制备案新建'){
+            this.data.jd_gr.unshift({
+              qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
+              grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
+              grqch: gr.grqch ? gr.grqch : '',
+              zjlb: gr.zjlb ? gr.zjlb : '居民身份证',
+              zjhm: gr.zjhm ? gr.zjhm : '',
+              lxdh: gr.lxdh ? gr.lxdh : '',
+              hj: gr.hj ? gr.hj : '',
+              wxno: gr.wxno ? gr.wxno : '',
+              dz: gr.dz ? gr.dz : '',
+              mz: gr.mz ? gr.mz : '',
+              gj: gr.gj ? gr.gj : '',
+              sshy: gr.sshy ? gr.sshy : '',
+              fzjg: gr.fzjg ? gr.fzjg : '',
+              sfyx: '1',
+              ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
+            })
+          }else{
+            this.data.jd_gr.push({
+              qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
+              grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
+              grqch: gr.grqch ? gr.grqch : '',
+              zjlb: gr.zjlb ? gr.zjlb : '居民身份证',
+              zjhm: gr.zjhm ? gr.zjhm : '',
+              lxdh: gr.lxdh ? gr.lxdh : '',
+              hj: gr.hj ? gr.hj : '',
+              wxno: gr.wxno ? gr.wxno : '',
+              dz: gr.dz ? gr.dz : '',
+              mz: gr.mz ? gr.mz : '',
+              gj: gr.gj ? gr.gj : '',
+              sshy: gr.sshy ? gr.sshy : '',
+              fzjg: gr.fzjg ? gr.fzjg : '',
+              sfyx: '1',
+              ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
+            })
+          }
+         
         }
 
       }
