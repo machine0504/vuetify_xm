@@ -91,22 +91,22 @@
                         <div class="sj">完成时间: {{ lc.wcsj }}</div>
                         <!-- 重庆要求不展示正向流程 马玉洁 -->
                         <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
-                          <span  class="yjnr-span">
+                          <span class="yjnr-span">
                             <span class="yjnr-span-l">意见内容: </span>
                             <span class="yjnr-span-r">
                               <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
                             </span>
                           </span>
                         </div>
-												<!-- 完成情况 -->
-												<div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
-												  <span class="yjnr-span">
-												    <span class="yjnr-span-l">完成情况: </span>
-												    <span class="yjnr-span-r">
-												      <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}:{{qk.sfwc}}</span>
-												    </span>
-												  </span>
-												</div>
+                        <!-- 完成情况 -->
+                        <div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
+                          <span class="yjnr-span">
+                            <span class="yjnr-span-l">完成情况: </span>
+                            <span class="yjnr-span-r">
+                              <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}:{{qk.sfwc}}</span>
+                            </span>
+                          </span>
+                        </div>
                         <!-- 审批意见 -->
                         <!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 													<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
@@ -122,26 +122,27 @@
                           {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                           <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                           <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
+                          <span v-if="lc.hdmc == '备案'&&isOffline">(等待完成过户)</span>
                         </span>
-												<div>
-													<v-btn :disabled="lc.zt != '0'" v-if="
+                        <div>
+                          <v-btn :disabled="lc.zt != '0'" v-if="
 																lc.hdmc == '交款' &&
 																	(versionType.indexOf('铜陵') != -1 || versionType.indexOf('盐城') != -1) &&
 																	(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)
 															" small outlined color="primary" @click="goPosPay">
-													    POS支付
-													  </v-btn>
-													  <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-													  <v-btn  style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
-													    去支付1
-													  </v-btn>
-													  <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
-													<template v-if="(isTongLing&&grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(versionType.indexOf('体验区')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('住建')!=-1))">
-														<v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="lc.hdmc == '交款'" small color="primary" @click="jkbzsubmitFn(lc)">
-														  提 交
-														</v-btn>
-													</template>
-												</div>
+                            POS支付
+                          </v-btn>
+                          <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
+                          <v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+                            去支付1
+                          </v-btn>
+                          <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
+                          <template v-if="(isTongLing&&grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(versionType.indexOf('体验区')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('住建')!=-1))">
+                            <v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="lc.hdmc == '交款'" small color="primary" @click="jkbzsubmitFn(lc)">
+                              提 交
+                            </v-btn>
+                          </template>
+                        </div>
                       </v-stepper-step>
                       <v-stepper-content step="" class="py-0">
                         <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
@@ -177,15 +178,15 @@
                             </span>
                           </span>
                         </div>
-												<!-- 完成情况 -->
-												<div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
-												  <span class="yjnr-span">
-												    <span class="yjnr-span-l">完成情况: </span>
-												    <span class="yjnr-span-r">
-												      <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}:{{qk.sfwc}}</span>
-												    </span>
-												  </span>
-												</div>
+                        <!-- 完成情况 -->
+                        <div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
+                          <span class="yjnr-span">
+                            <span class="yjnr-span-l">完成情况: </span>
+                            <span class="yjnr-span-r">
+                              <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}:{{qk.sfwc}}</span>
+                            </span>
+                          </span>
+                        </div>
                         <bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
                       </v-stepper-content>
                     </template>
@@ -199,7 +200,7 @@
                       </v-stepper-step>
                       <v-stepper-content step="" class="py-0">
                         <div class="zw">
-                          <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0" >
+                          <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
                             <span class="yjnr-span">
                               <span class="yjnr-span-l">意见内容: </span>
                               <span class="yjnr-span-r">
@@ -252,7 +253,7 @@
                           <!-- 已完成的业务 -->
                           <v-stepper-step complete step="">
                             <span class="bz">
-                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
+                              {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <template v-if="paymentCode&&paymentCode!='{}' && ( lc.hdmc == '交款')&&(isTongLing)">
                                 <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
                                 <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
@@ -301,15 +302,15 @@
                                 </span>
                               </span>
                             </div>
-														<!-- 完成情况 -->
-														<div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
-														  <span class="yjnr-span">
-														    <span class="yjnr-span-l">完成情况: </span>
-														    <span class="yjnr-span-r">
-														      <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}: {{qk.sfwc}}</span>
-														    </span>
-														  </span>
-														</div>
+                            <!-- 完成情况 -->
+                            <div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
+                              <span class="yjnr-span">
+                                <span class="yjnr-span-l">完成情况: </span>
+                                <span class="yjnr-span-r">
+                                  <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}: {{qk.sfwc}}</span>
+                                </span>
+                              </span>
+                            </div>
                             <!-- 审批意见 -->
                             <!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 													<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
@@ -322,7 +323,7 @@
                           <!-- 进行中的业务 -->
                           <v-stepper-step complete complete-icon="" step="">
                             <span class="bz">
-                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
+                              {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <template v-if="paymentCode&&paymentCode!='{}' && ( lc.hdmc == '交款')&&(isTongLing)">
                                 <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank">(缴款码：{{ paymentCode }})</a>
                                 <v-btn style="margin-left:5px;" dark small color="indigo" @click="copyPaymentCode">
@@ -332,25 +333,25 @@
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                               <span v-if="lc.hdmc == '交款'" @click="payReload" class="payReload">(支付结果状态查询)</span>
                             </span>
-														<div>
-															<v-btn :disabled="lc.zt != '0'" v-if="
+                            <div>
+                              <v-btn :disabled="lc.zt != '0'" v-if="
 																lc.hdmc == '交款' &&
 																	(versionType.indexOf('铜陵') != -1 || versionType.indexOf('盐城') != -1) &&
 																	(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)
 															" small outlined color="primary" @click="goPosPay">
-															    POS支付
-															  </v-btn>
-															  <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-															  <v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
-															    去支付
-															  </v-btn>
-															  <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
-															<template v-if="(isTongLing&&grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(versionType.indexOf('体验区')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('住建')!=-1))">
-																<v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="lc.hdmc == '交款'" small color="primary" @click="jkbzsubmitFn(lc)">
-																  提 交
-																</v-btn>
-															</template>
-														</div>
+                                POS支付
+                              </v-btn>
+                              <!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
+                              <v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
+                                去支付
+                              </v-btn>
+                              <!-- <v-btn :disabled="lc.zt!='0'" v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1) && lc.hdmc=='交款' && (ywdy.hddy.sjywmc!='期房买卖抵(抵押)' && isAppear== true && isoldAppear==true)"  small outlined color="primary" @click="goTianxie()">请输入房款金额</v-btn> -->
+                              <template v-if="(isTongLing&&grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(versionType.indexOf('体验区')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('住建')!=-1))">
+                                <v-btn style="margin-left: 10px;" :disabled="lc.zt != '0'" v-if="lc.hdmc == '交款'" small color="primary" @click="jkbzsubmitFn(lc)">
+                                  提 交
+                                </v-btn>
+                              </template>
+                            </div>
                           </v-stepper-step>
                           <v-stepper-content step="" class="py-0">
                             <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
@@ -386,15 +387,15 @@
                                 </span>
                               </span>
                             </div>
-														<!-- 完成情况 -->
-														<div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
-														  <span class="yjnr-span">
-														    <span class="yjnr-span-l">完成情况: </span>
-														    <span class="yjnr-span-r">
-														      <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}: {{qk.sfwc}}</span>
-														    </span>
-														  </span>
-														</div>
+                            <!-- 完成情况 -->
+                            <div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
+                              <span class="yjnr-span">
+                                <span class="yjnr-span-l">完成情况: </span>
+                                <span class="yjnr-span-r">
+                                  <span class="yjnr-span-item" v-for="(qk,index) in lc.wcqk" :key="'qk_'+index">{{qk.name}}: {{qk.sfwc}}</span>
+                                </span>
+                              </span>
+                            </div>
                             <bit-tip v-if="lc.tips" :tip="'温馨提示: ' + lc.tips"></bit-tip>
                           </v-stepper-content>
                         </template>
@@ -402,7 +403,7 @@
                         <template v-if="lc.zt + '' == 'null'">
                           <v-stepper-step step="">
                             <span class="bz">
-                             {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
+                              {{ index + 1 }}.{{ lc.hdmc }}{{lc.tjfx==-1? '(回退)':''}}
                               <!-- <a href="http://czpj.ahzwfw.gov.cn:8888/html/index.html#/payment_code" title="点击复制缴款码并跳转" @click="copyPaymentCode" target="_blank" v-if="paymentCode && ( lc.hdmc == '交款')&&(isTongLing)">(缴款码：{{ paymentCode }})</a> -->
                               <span v-if="lc.yongShi && !(ifLYG && lc.hdmc == '申请')&&(!isChongQing)">(用时{{ lc.yongShi }})</span>
                             </span>
@@ -447,29 +448,29 @@
                     <template v-for="(rz, index) in rzData">
                       <div :key="index">
                         <template>
-													<template v-if="rz.zt+''=='1'">
-														<v-stepper-step v-if="rz.tjfx==-1" step="" complete color="red">
-														  <span class="bz">
-														    {{ index + 1 }}.{{ rz.hdmc }}(回退)
-														  </span>
-														</v-stepper-step>
-														<v-stepper-step v-else step="" complete>
-														  <span class="bz">
-														    {{ index + 1 }}.{{ rz.hdmc }}
-														  </span>
-														</v-stepper-step>
-													</template>
+                          <template v-if="rz.zt+''=='1'">
+                            <v-stepper-step v-if="rz.tjfx==-1" step="" complete color="red">
+                              <span class="bz">
+                                {{ index + 1 }}.{{ rz.hdmc }}(回退)
+                              </span>
+                            </v-stepper-step>
+                            <v-stepper-step v-else step="" complete>
+                              <span class="bz">
+                                {{ index + 1 }}.{{ rz.hdmc }}
+                              </span>
+                            </v-stepper-step>
+                          </template>
                           <template v-if="rz.zt+''=='0'">
-                          	<v-stepper-step v-if="rz.tjfx==-1" step="" complete complete-icon="" color="red">
-                          	  <span class="bz">
-                          	    {{ index + 1 }}.{{ rz.hdmc }}(回退)
-                          	  </span>
-                          	</v-stepper-step>
-                          	<v-stepper-step v-else step="" complete complete-icon="">
-                          	  <span class="bz">
-                          	    {{ index + 1 }}.{{ rz.hdmc }}
-                          	  </span>
-                          	</v-stepper-step>
+                            <v-stepper-step v-if="rz.tjfx==-1" step="" complete complete-icon="" color="red">
+                              <span class="bz">
+                                {{ index + 1 }}.{{ rz.hdmc }}(回退)
+                              </span>
+                            </v-stepper-step>
+                            <v-stepper-step v-else step="" complete complete-icon="">
+                              <span class="bz">
+                                {{ index + 1 }}.{{ rz.hdmc }}
+                              </span>
+                            </v-stepper-step>
                           </template>
                           <v-stepper-content step="" class="py-0">
                             <div class="sj">开始时间: {{ rz.cjsj||'' }}</div>
@@ -804,7 +805,9 @@ export default {
       czr: '',
       paymentCode: '',
       transferResult: '',
-      transferResultDialog: false
+      transferResultDialog: false,
+      //重庆判断是否是线下签
+      isOffline: false
     };
   },
   async mounted() {
@@ -833,6 +836,9 @@ export default {
     }
     if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
       await this.getTransferResult()
+    }
+    if (window.baseConfig.versionType.indexOf('重庆') != -1) {
+      await this.getIsOffline()
     }
     await this.$loading.hide();
   },
@@ -920,7 +926,14 @@ export default {
           }
         });
     },
+    getIsOffline() {
+      if (this.ywdy.hddy.sjywmc.indexOf('存量房买卖') != -1 || this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵') != -1) {
+        axios.get(window.baseConfig.baseUrl + `/query/is/offline?ywbh=${this.ywbh}`, {headers: { AITTUSERTOKEN: window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '' }}).then(res => {
+          this.isOffline = res.data.data
+        })
+      }
 
+    },
     directionGet(index) {
       if (index == this.processData.length - 1) {
         //最后一个
@@ -1225,18 +1238,18 @@ export default {
             }
           })
         }
-		
-		//20230116把“申请表,受理单”给去掉
-		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
-		  if (this.ywdy.hddy.sjywmc.indexOf('存量房') != -1) {
-		    let fileFilterArr = ['申请表','受理单']
-		    this.processHtData.forEach(item => {
-		      item.wj = item.wj.filter(wjmc => {
-		        return fileFilterArr.indexOf(wjmc.mc) < 0
-		      })
-		    })
-		  }
-		}
+
+        //20230116把“申请表,受理单”给去掉
+        if (window.baseConfig.versionType.indexOf('重庆') != -1) {
+          if (this.ywdy.hddy.sjywmc.indexOf('存量房') != -1) {
+            let fileFilterArr = ['申请表', '受理单']
+            this.processHtData.forEach(item => {
+              item.wj = item.wj.filter(wjmc => {
+                return fileFilterArr.indexOf(wjmc.mc) < 0
+              })
+            })
+          }
+        }
       });
     },
     //获取流程 申请 受理 交款 审批 出证
@@ -1422,17 +1435,17 @@ export default {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
         } else if (this.versionType.indexOf('重庆') >= 0 && htmc == '买卖合同') {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
-        }else if(this.versionType.indexOf('铜陵') >= 0 && (htmc == '不动产登记证明' || htmc == '不动产权证')){
-			let tzly='/third_page/tldzqzh?ywbh='+this.ywbh;
-			let tzly2='&certificateType='+htmc;
-			let tzUrl=tzly+tzly2;
-			this.$bit.router.push(tzUrl);
-		}else {
+        } else if (this.versionType.indexOf('铜陵') >= 0 && (htmc == '不动产登记证明' || htmc == '不动产权证')) {
+          let tzly = '/third_page/tldzqzh?ywbh=' + this.ywbh;
+          let tzly2 = '&certificateType=' + htmc;
+          let tzUrl = tzly + tzly2;
+          this.$bit.router.push(tzUrl);
+        } else {
           if (url.indexOf("downloadofd") != -1) {
-             this.cqzOfdUrl = window.baseConfig.baseUrl + url;
-             this.downloadOFD();
+            this.cqzOfdUrl = window.baseConfig.baseUrl + url;
+            this.downloadOFD();
           } else {
-             this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+            this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
           }
         }
       }
@@ -1646,22 +1659,24 @@ export default {
         this.transferResult = res
       })
     },
-		//20230112 铜陵 工作人员资规 交款时可手动提交到下一步
-		//20230112 体验区 工作人员资规或则住建 交款时可手动提交到下一步
-		async jkbzsubmitFn(lc){
-			if((this.isTongLing&&this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1)||(this.versionType.indexOf('体验区')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1))){
-				await this.$confirm('是否确定已完成线下交款,并提交到下一步骤?',[{text:'取消'},{text:'确定',onPress:async ()=>{
-					await this.$http.post('/workflow/jkbzsubmit', {
-						hdxh: this.paramData.ywxh,
-					  ywbh: this.paramData.ywbh,
-						yijian:'同意,已线下交款!'
-					}).then(async res => {
-					  await this.$message.success('提交成功!');
-						await this.$bit.router.back();
-					})
-				}}])
-			}
-		}
+    //20230112 铜陵 工作人员资规 交款时可手动提交到下一步
+    //20230112 体验区 工作人员资规或则住建 交款时可手动提交到下一步
+    async jkbzsubmitFn(lc) {
+      if ((this.isTongLing && this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) || (this.versionType.indexOf('体验区') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1))) {
+        await this.$confirm('是否确定已完成线下交款,并提交到下一步骤?', [{ text: '取消' }, {
+          text: '确定', onPress: async () => {
+            await this.$http.post('/workflow/jkbzsubmit', {
+              hdxh: this.paramData.ywxh,
+              ywbh: this.paramData.ywbh,
+              yijian: '同意,已线下交款!'
+            }).then(async res => {
+              await this.$message.success('提交成功!');
+              await this.$bit.router.back();
+            })
+          }
+        }])
+      }
+    }
   }
 };
 </script>
