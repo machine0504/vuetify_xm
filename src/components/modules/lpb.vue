@@ -678,14 +678,14 @@ export default {
     },
     //户点击
     async hClickFn(h) {
-      console.log('h Click')
+      console.log('h Click',h)
       this.h_fbm = h.fbm
       if (this.canClick && this.isCheckMore && h.canSelect === true) {
         h.sfyx = h.sfyx == '1' ? '0' : '1';
         //北海期房限制新建添加状态响应
         this.$emit("changehouse", h)
         await this.ztJudgeFn();
-      } else {
+      } else if(!this.isCheckMore){
         if (this.bitemit) {
           this.$emit('hClick', h);
         } else {
