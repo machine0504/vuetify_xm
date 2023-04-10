@@ -60,7 +60,7 @@
 		</div>
 		
 		<!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
-		<template v-if="ywxh==7643 || ywxh==7653 || ywxh==7663 || ywxh==7673 || ywxh==7683">
+		<template v-if="ywxh==7653 || ywxh==7663 || ywxh==7673 || ywxh==7683">
 			<div class="bit-title">
 				<bit-title title="单位筛选"></bit-title>
 			</div>
