@@ -357,7 +357,7 @@
 												</v-col>
 												<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
-													   v-if="versionType.indexOf('北海')>=0&&zh.zjlb!='重点'"
+													   v-if="versionType.indexOf('北海')>=0&&zh.zjlb=='重点'"
 														auto-grow 
 														label="收款企业开户行"
 														v-model="zh.skdw[0].khh"
@@ -380,7 +380,7 @@
 												</v-col>
 										
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input readonly v-if="versionType.indexOf('北海')>=0||zh.zjlb=='重点'" :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
+													<bit-input readonly v-if="versionType.indexOf('北海')>=0&&zh.zjlb=='重点'" :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
 												    <bit-input v-else :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
 												
