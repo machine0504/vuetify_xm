@@ -340,7 +340,7 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												
-													<bit-input v-if="versionType.indexOf('北海')<0" auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+													<bit-input v-if="versionType.indexOf('北海')<0||zh.zjlb!='重点'" auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
 													<bit-select
 													    v-else
                                                         :disabled="!canEditFn()"
@@ -355,8 +355,9 @@
 														v-model="zh.skdw[0].dwqch"
                                                     ></bit-select>
 												</v-col>
-												<v-col v-if="versionType.indexOf('北海')>=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input 
+													   v-if="versionType.indexOf('北海')>=0&&zh.zjlb=='重点'"
 														auto-grow 
 														label="收款企业开户行"
 														v-model="zh.skdw[0].khh"
@@ -364,10 +365,8 @@
 														:rules="formRules.NOEmpty"
 													>
 													</bit-input>
-												</v-col>
-												<v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<!-- <bit-select :rules="formRules.NOEmpty" v-model="zh.skdw[0].khh" :items="yinhang" :disabled="!canEditFn()" itemText="dwqch" itemValue="dwxh" label="收款企业开户行"></bit-select> -->
-												    	<bit-autocomplete
+													<bit-autocomplete
+													    v-else
 														:disabled="!canEditFn()"
 														label="收款企业开户行"
 														placeholder='请输入收款企业开户行'
@@ -379,9 +378,10 @@
 														:listheight='150'
 														></bit-autocomplete>
 												</v-col>
+										
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input readonly v-if="versionType.indexOf('北海')>=0" :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
-												    <bit-input v-if="versionType.indexOf('北海')<0" :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
+													<bit-input readonly v-if="versionType.indexOf('北海')>=0&&zh.zjlb=='重点'" :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
+												    <bit-input v-else :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
 												
 											</v-row>
