@@ -32,7 +32,7 @@
 									              导出拟售单价表</span></v-btn>
 									        </div>
 									      </v-row>
-									      <v-row align="center" justify="center" cols="4">
+									      <v-row align="center" justify="center" cols="4" v-if="beihaiIsappear">
 									        <div class='a-upload'>
 									          <label for='shuju'></label>
 									          <input type="file" id="shuju" @change="uploadFile1($event,data)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
@@ -106,6 +106,7 @@ export default {
 			danYuanHao:0,
 			allChoose:[],
 			hasChoose:true, 
+			beihaiIsappear:true,
 			choosedArr:[
 				{
 					hlist:[]
@@ -199,6 +200,12 @@ export default {
 		  let file = Array.from(e.target.files);
 		  file.forEach((v) => {
 		    if (v.type.split("/")[1].indexOf('sheet') != -1 || v.type.split("/")[1].indexOf('excel') != -1) {
+				let fileType =''
+				if(file.type=='application/vnd.ms-excel'){
+				    fileType='xls'
+				}else{
+				    fileType='xlsx'
+				}
 		      let reader = new FileReader();
 		      reader.readAsDataURL(v);
 		      const that = this;
@@ -216,36 +223,30 @@ export default {
 		          }).then((res) => {
 		            console.log("res", res);
 		            console.log("this.listData", listData);
-		            let zlist = listData.jd_f.zhlist
+					let zlist = listData.jd_f.zhlist
 					console.log('zlist',zlist);
-		            if (res.hList) {
-		              for (let i = 0; zlist.length > i; i++) {
-		                for (let j = 0; zlist[i].hlist.length > j; j++) {
-		                    for (let f = 0; res.hList.length > f; f++) {
-								if(window.baseConfig.versionType.indexOf('北海') != -1){
-									if (zlist[i].hlist[j].fbm == res.hList[f].fbm) {
-										  console.log("===4=====", 4);
-										  zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
-										  zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
-										  zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
-										  zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
-									}
-								}else{
+					if(window.baseConfig.versionType.indexOf('北海') != -1){
+						that.uploadFile2(that.valueUrl.split(",")[1],v.name,that.ywbh,fileType);
+					}else{
+						if (res.hList) {
+						  for (let i = 0; zlist.length > i; i++) {
+						    for (let j = 0; zlist[i].hlist.length > j; j++) {
+						        for (let f = 0; res.hList.length > f; f++) {
 									if (zlist[i].hlist[j].hdjdydm == res.hList[f].hdjdydm) {
 										  console.log("===5=====", 5);
 										  zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
 										  zlist[i].hlist[j].zxsp = res.hList[f].zxsp;
 										  zlist[i].hlist[j].zxdj = res.hList[f].zxdj;
 										  zlist[i].hlist[j].mpjj = res.hList[f].mpbfnsdj;
-									}
-								} 
-		                    }
-		                }
-		              }
-		              that.$message.success('导入成功!');
-					  e.target.value = "";
-					  location.reload();
-		            }
+									} 
+						        }
+						    }
+						  }
+						}
+					}
+					that.$message.success('导入成功!');
+					e.target.value = "";
+					//location.reload();
 		          });
 		      };
 		    } else {
@@ -253,15 +254,38 @@ export default {
 		    }
 		  });
 		},
+		uploadFile2(excelDate,fileName,ywbh,fileType) {
+			 this.$http.post('/file/excelUpload',{
+				 excelDate:excelDate,
+				 fileName:fileName,
+				 suffix:fileType,
+				 ywbh:ywbh
+			 }).then(res=>{
+			     this.$loading.hide()
+				 this.initExcel(res.ywbh);
+			 })
+		},
+		initExcel(ywbh) {
+		  this.$http
+		    .post("/chcgba/ywsjwjhx", {
+		      ywbh: ywbh,
+		    })
+		    .then((res) => {
+			  this.$emit('wjxhList',res)
+		    });
+		},
 		//是否显示导入导出按钮
 		canAppearImportBtn(value) {
 			///拟售单价
 			if(value==1){
-				if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.llywmc === '价格备案新建' && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+				if (window.baseConfig.versionType.indexOf("北海") != -1 && (this.ywdy.hddy.llywmc === '价格备案新建' || this.ywdy.hddy.llywmc === '价格备案变更') && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 				  return true;
+				  this.beihaiIsappear = false;
 				} else if (window.baseConfig.versionType.indexOf("北海") != -1 && (this.ywdy.hddy.llywmc === '价格备案新建' || this.ywdy.hddy.llywmc === '价格备案变更')  && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 				  return true;
+				  this.beihaiIsappear = true;
 				} else {
+				  this.beihaiIsappear = false;
 				  return false;
 				}
 			}

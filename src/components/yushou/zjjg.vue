@@ -58,7 +58,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="versionType.indexOf('盐城')>=0"><bit-input disabled label="监管协议项目" auto-grow :value="jg.xmmca"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="versionType.indexOf('盐城')<0"><bit-input disabled label="监管协议项目" auto-grow :value="jg.xmmc + jg.xmzl + jg.lhStr"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="versionType.indexOf('盐城')<0"><bit-input disabled label="监管协议项目" auto-grow :value="jg.qxmc + jg.ljx + jg.xqyh + jg.lhStr"></bit-input></v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -289,7 +289,10 @@ export default {
 				lhStr: "",
 				xmmc: "",
 				xmzl: "",
-				xmmca:""
+				xmmca:"",
+				qxmc:"",
+				ljx:"",
+				xqyh:""
 			})
 			this.$forceUpdate()
 		},
@@ -308,11 +311,14 @@ export default {
 			jg.jgyhzjlb = arg[1].jgyhzjlb;
 			jg.jgzjzh = arg[1].jgzjzh;
 			jg.lhStr = arg[1].lhStr;
-			jg.lhStr = arg[1].lhStr;
 			jg.xmmc = arg[1].xmmc;
 			jg.xmmca = arg[1].xmmca;
 			jg.xmzl = arg[1].xmzl;
-			jg.xyxm = arg[1].xmmc + arg[1].xmzl + arg[1].lhStr;
+			jg.qxmc = arg[1].qxmc;
+			jg.ljx = arg[1].ljx;
+			jg.xqyh = arg[1].xqyh;
+			//jg.xyxm = arg[1].xmmc + arg[1].xmzl + arg[1].lhStr;
+			jg.xyxm = arg[1].qxmc + arg[1].ljx +  arg[1].xqyh + arg[1].lhStr;
 			this.$forceUpdate();
 		}
 	}
