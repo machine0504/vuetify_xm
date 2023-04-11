@@ -93,8 +93,8 @@
                     <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
                       <span class="zd-zd">
                         <span class="zd-zd-l">
-													<span class="zd-zd-l-zd">{{zd.zdmc}}</span><span class="zd-zd-l-fh">:</span>
-												</span>
+                          <span class="zd-zd-l-zd">{{zd.zdmc}}</span><span class="zd-zd-l-fh">:</span>
+                        </span>
                         <span class="zd-zd-r">{{h[zd.zd]}}</span>
                       </span>
                       <span class="dw" v-if="zd.dw"> {{zd.dw}}</span>
@@ -232,6 +232,9 @@
                 </v-tab>
                 <v-tab-item :value="`tab_fwyw`" style="padding: 0;">
                   <v-data-table :height="(containerRefOffsetHeight-107)+'px'" class="bit-table" :headers="fwywHeaders" :items="dialogInfoHistory.info.fwyw" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                    <template v-slot:item.zt="{ item }">
+                      <span>{{item.zt==1?'是':'否'}}</span>
+                    </template>
                     <!-- 未获取到或匹配到数据 -->
                     <template v-slot:no-data>
                       <bit-empty tip="未获取到数据"></bit-empty>
@@ -511,7 +514,7 @@ export default {
       rowStyleOption: {
         hoverHighlight: false,
       },
-      allzd: [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '装修水平', zd: 'zxsp' }, { zdmc: '拟售单价', zd: 'nsdj', dw: '元/㎡' }, { zdmc: '拟售总价', zd: 'nszj', dw: '元/㎡' },{ zdmc: '户型', zd: 'hx' }],
+      allzd: [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '装修水平', zd: 'zxsp' }, { zdmc: '拟售单价', zd: 'nsdj', dw: '元/㎡' }, { zdmc: '拟售总价', zd: 'nszj', dw: '元/㎡' }, { zdmc: '户型', zd: 'hx' }],
       showZD: [],
       showZDArr: ['ghyt'],
       lpbHeaders: [],
@@ -578,15 +581,15 @@ export default {
         { text: '业务编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
         { text: '业务大类', align: 'center', class: 'bit-table-header font', value: 'ywdl' },
         { text: '业务细类', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
-        { text: '已登权利人', align: 'center', class: 'bit-table-header font', value: 'ydqlr' },
-        { text: '将登权利人', align: 'center', class: 'bit-table-header font', value: 'jdqlr' },
-        { text: '已登坐落', align: 'center', class: 'bit-table-header font', value: 'ydzl' },
-        { text: '将登坐落', align: 'center', class: 'bit-table-header font', value: 'jdzl' },
+        { text: '已登权利人', align: 'center', class: 'bit-table-header font', value: 'owner' },
+        { text: '将登权利人', align: 'center', class: 'bit-table-header font', value: 'futureOwner' },
+        { text: '已登坐落', align: 'center', class: 'bit-table-header font', value: 'houseLocation' },
+        { text: '将登坐落', align: 'center', class: 'bit-table-header font', value: 'houseLocation' },
         { text: '当前步骤', align: 'center', class: 'bit-table-header font', value: 'hdmc' },
-        { text: '是否办结', align: 'center', class: 'bit-table-header font', value: 'sfbj' },
-        { text: '申请时间', align: 'center', class: 'bit-table-header font', value: 'sqsj' },
+        { text: '是否办结', align: 'center', class: 'bit-table-header font', value: 'zt' },
+        { text: '申请时间', align: 'center', class: 'bit-table-header font', value: 'cjsj' },
         { text: '办结时间', align: 'center', class: 'bit-table-header font', value: 'bjsj' },
-        { text: '发起人', align: 'center', class: 'bit-table-header font', value: 'fqr' },
+        { text: '发起人', align: 'center', class: 'bit-table-header font', value: 'cjrmc' },
       ],
       fwdcHeaders: [
         { text: '房屋坐落', align: 'center', class: 'bit-table-header font', value: 'zl' },
@@ -787,7 +790,7 @@ export default {
     async selectHouseHxt() {
       await this.$http.post('/v2/business/bdc/house/queryFwHxt', {
         fbm: this.h_fbm ? this.h_fbm : '',
-        bdcdhh: (this.dialogInfoHistory.info.fwxx&&this.dialogInfoHistory.info.fwxx[0].djdydm) ? this.dialogInfoHistory.info.fwxx[0].djdydm : ''
+        bdcdhh: (this.dialogInfoHistory.info.fwxx && this.dialogInfoHistory.info.fwxx[0].djdydm) ? this.dialogInfoHistory.info.fwxx[0].djdydm : ''
       }).then(res => {
         console.log(res)
         if (res.length > 0) {
