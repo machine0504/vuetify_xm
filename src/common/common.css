@@ -1402,9 +1402,27 @@ select:-ms-input-placeholder {
 .bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd .zd-zd {
 	display: flex;
 }
+.bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd .dw{
+	white-space: nowrap;
+}
+.bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd .zd-zd .zd-zd-l{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: nowrap;
+}
+.bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd .zd-zd .zd-zd-l .zd-zd-l-zd {
+	min-width: 55px;
+	text-align: justify;
+	text-align-last: justify;
+}
 
-.bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd .zd-zd .zd-zd-l {
-	min-width: 60px;
+.bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span .zd .zd-zd .zd-zd-l .zd-zd-l-fh {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-width: 2px;
+	margin-right: 2px;
 }
 
 .bit-lpb2-data-table.v-data-table table tbody tr.bit-lpb2-data-table-tr td .fh-span.wql {

@@ -92,7 +92,9 @@
                     <span class="fh">{{h.fh}}</span>
                     <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
                       <span class="zd-zd">
-                        <span class="zd-zd-l">{{zd.zdmc}}:</span>
+                        <span class="zd-zd-l">
+													<span class="zd-zd-l-zd">{{zd.zdmc}}</span><span class="zd-zd-l-fh">:</span>
+												</span>
                         <span class="zd-zd-r">{{h[zd.zd]}}</span>
                       </span>
                       <span class="dw" v-if="zd.dw"> {{zd.dw}}</span>
@@ -509,7 +511,7 @@ export default {
       rowStyleOption: {
         hoverHighlight: false,
       },
-      allzd: [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '装修水平', zd: 'zxsp' }, { zdmc: '拟售单价', zd: 'nsdj', dw: '元/㎡' }],
+      allzd: [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '装修水平', zd: 'zxsp' }, { zdmc: '拟售单价', zd: 'nsdj', dw: '元/㎡' }, { zdmc: '拟售总价', zd: 'nszj', dw: '元/㎡' },{ zdmc: '户型', zd: 'hx' }],
       showZD: [],
       showZDArr: ['ghyt'],
       lpbHeaders: [],
@@ -785,7 +787,7 @@ export default {
     async selectHouseHxt() {
       await this.$http.post('/v2/business/bdc/house/queryFwHxt', {
         fbm: this.h_fbm ? this.h_fbm : '',
-        bdcdhh: this.dialogInfoHistory.info.fwxx[0].djdydm ? this.dialogInfoHistory.info.fwxx[0].djdydm : ''
+        bdcdhh: (this.dialogInfoHistory.info.fwxx&&this.dialogInfoHistory.info.fwxx[0].djdydm) ? this.dialogInfoHistory.info.fwxx[0].djdydm : ''
       }).then(res => {
         console.log(res)
         if (res.length > 0) {
