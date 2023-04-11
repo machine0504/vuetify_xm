@@ -317,6 +317,9 @@ export default {
 		},
 		btApply() {
 			if (this.ywdy.hddy.hdczqllb == '所有权' || this.ywdy.hddy.hdczqllb == '抵押权' || this.ywdy.hddy.hdczqllb == '用益权') {
+				if (this.ywdy.hddy.hdczqllb == '抵押权'&&this.itemsFWXX.syq === 'true') {
+					return true;
+				}
 				if (this.fwqyxxData.ywxl.indexOf('限制') != -1) {
 					return false;
 				}

@@ -1259,7 +1259,7 @@ export default {
                   }
                 },
                 {
-                  str: `提交管理部门审核`,
+                  str: `提交管理部门审核1`,
                   color: '#FF9652',
                   fn: async () => {
                     //判断有误合同、询问笔录信息等 没有则不提示
@@ -1324,6 +1324,8 @@ export default {
                       if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
                         await this.$loading.show();
                         await this.saveDataFn();
+                        //处理限制新建业务详情房子修改
+                        await this.hinfochange()
                         await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                           if (this.versionType.indexOf('盐城') >= 0) {
                             //更新输出

@@ -33,7 +33,9 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
                   </v-col>
-
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input disabled auto-grow label="取得方式" v-model="ql.qdfs"></bit-input>
+                  </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input disabled auto-grow date label="土地使用起始日期" v-model="ql.qlqsrq"></bit-input>
                   </v-col>

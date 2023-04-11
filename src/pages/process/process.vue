@@ -448,7 +448,19 @@
                     <template v-for="(rz, index) in rzData">
                       <div :key="index">
                         <template>
-                          <template v-if="rz.zt+''=='1'">
+                          <template v-if="isBeihai">
+                            <v-stepper-step v-if="rz.tjfx==-1" step="" complete complete-icon="" color="red">
+                              <span class="bz">
+                                {{ index + 1 }}.{{ rz.hdmc }}(回退)
+                              </span>
+                            </v-stepper-step>
+                            <v-stepper-step v-else step="" complete complete-icon="">
+                              <span class="bz">
+                                {{ index + 1 }}.{{ rz.hdmc }}
+                              </span>
+                            </v-stepper-step>
+                          </template>
+                          <template v-if="rz.zt+''=='1'&&!isBeihai">
                             <v-stepper-step v-if="rz.tjfx==-1" step="" complete color="red">
                               <span class="bz">
                                 {{ index + 1 }}.{{ rz.hdmc }}(回退)
@@ -460,7 +472,7 @@
                               </span>
                             </v-stepper-step>
                           </template>
-                          <template v-if="rz.zt+''=='0'">
+                          <template v-if="rz.zt+''=='0'&&!isBeihai">
                             <v-stepper-step v-if="rz.tjfx==-1" step="" complete complete-icon="" color="red">
                               <span class="bz">
                                 {{ index + 1 }}.{{ rz.hdmc }}(回退)

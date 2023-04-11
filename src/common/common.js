@@ -758,6 +758,9 @@ const returnCanSelectFn = (h,hddy)=>{
 	};
 	if(hddy&&hddy.hdbgdnr&&hddy.hdbgdnr.indexOf('转移')!=-1){
 		if (hddy.hdczqllb == '所有权' || hddy.hdczqllb == '抵押权' || hddy.hdczqllb == '用益权') {
+			if (hddy.hdczqllb == '抵押权'&&h.syq === 'true') {
+				return true;
+			}
 			if (h.ywxl.indexOf('限制') != -1) {
 			  return false;
 			}

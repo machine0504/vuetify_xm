@@ -6,13 +6,13 @@
         获取签署文件
       </v-btn>
       <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
-              获取签署文件
-            </v-btn>
+        获取签署文件
+      </v-btn>
       <div v-if="!uploadState || !uploadEdit">
         <div class="bit-title" v-if="!notitle">
           <bit-title title="附件资料">
             <slot name='title'></slot>
-           
+
             <template slot="btn" v-if="uploadEdit">
               <v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList && $bit.deviceType == 'Mobile'">
                 <span style="font-size: 16px">获取电子证照</span>
@@ -534,7 +534,7 @@ export default {
       type: Boolean,
       default: true
     },
-    zjchange:{
+    zjchange: {
       type: String,
       default: "",
     }
@@ -1210,27 +1210,45 @@ export default {
         ywbh: this.ywbh
       }).then(res => {
         if (res.dataList) {
-          //证件压缩
-          this.$bit.dealImage(
-            "data:image/jpeg;base64," + res.dataList[0].imgBase64,
-            1400,
-            (dataurl) => {
-              this.$http
-                .post("/file/upload", {
-                  zjxh: this.currentItem.wjxh,
-                  ywbh: this.ywbh,
-                  zjmc: this.currentItem.wjmc,
-                  imgdata: dataurl,
-                  sjly: "大数据中心"
-                })
-                .then((res) => {
-                  this.zjlistData[this.currentItem.index].uploadList.push(res);
-                  this.currentItem = {}
-                  this.WSTToken = ''
-                  this.TLWSTSMDialog = false
-                });
-            }
-          );
+          if (res.dataList[0].format == 'pdf') {
+            this.$http
+              .post("/file/upload", {
+                zjxh: this.currentItem.wjxh,
+                ywbh: this.ywbh,
+                zjmc: this.currentItem.wjmc,
+                imgdata: res.dataList[0].imgBase64,
+                sjly: "大数据中心",
+                suffix: "pdf"
+              })
+              .then((res) => {
+                this.zjlistData[this.currentItem.index].uploadList.push(res);
+                this.currentItem = {}
+                this.WSTToken = ''
+                this.TLWSTSMDialog = false
+              });
+          } else {
+            //证件压缩
+            this.$bit.dealImage(
+              "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+              1400,
+              (dataurl) => {
+                this.$http
+                  .post("/file/upload", {
+                    zjxh: this.currentItem.wjxh,
+                    ywbh: this.ywbh,
+                    zjmc: this.currentItem.wjmc,
+                    imgdata: dataurl,
+                    sjly: "大数据中心"
+                  })
+                  .then((res) => {
+                    this.zjlistData[this.currentItem.index].uploadList.push(res);
+                    this.currentItem = {}
+                    this.WSTToken = ''
+                    this.TLWSTSMDialog = false
+                  });
+              }
+            )
+          }
         }
       })
     },
