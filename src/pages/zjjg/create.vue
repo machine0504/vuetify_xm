@@ -121,16 +121,18 @@
 														    class="autocomplete"
 														    v-else
 															:disabled="!canEditFn()"
+															:required="canEditFn()"
 															label="监管银行名称"
 															v-model="gr.dwqch"
 															auto-grow
 															dense
-											                chips
+											        chips
 															@change="changeFnjgyh(gr)"
 															:items="jgyhlist"
 															itemText="dwqch"
 															itemValue="dwqch"
 															no-data-text='搜索不到相关数据'
+															:rules="canEditFn()?formRules.NOEmpty:[]"
 														></v-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1373,7 +1375,10 @@ export default {
 			if(!this.$refs.form_xm_1.validate()){
 				this.tab = 'tab_xm_1';
 			}
-			return this.$refs.form_hd_1.validate()&&this.$refs.form_xm_1.validate();
+			if(!this.$refs.tab_gr_1.validate()){
+				this.tab = 'tab_gr_1';
+			}
+			return this.$refs.form_hd_1.validate()&&this.$refs.form_xm_1.validate()&&this.$refs.tab_gr_1.validate();
 		},
 		//是否可编辑
 		canEditFn(zd) {
