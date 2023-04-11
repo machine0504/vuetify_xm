@@ -162,7 +162,7 @@
       </div>
       
       <div class="content" v-if="tab == 3">
-		  <div v-if="ywxh == 820445 && ywdy.hddy.sjywmc.indexOf('新建') < 0">
+		  <div v-if="ywdy.hddy.sjywmc.indexOf('新建') < 0">
 			  <div class="info-box-item"  v-for="(scwj, index) in wjxh" :key="index + 'scwj'" >
 					<div class="info-title"><span></span>一房一价数据({{ scwj.sfbz }})</div>
 					<div class="info-file">
@@ -213,7 +213,7 @@ export default {
       formRules,
       tab: "开发企业",
       ywbh: "",
-
+	  grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       yjnr: "",
       listData: [],
 
