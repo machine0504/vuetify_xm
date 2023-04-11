@@ -1914,6 +1914,9 @@ export default {
           }
           zlist[i].hlist = hlist
         }
+		for (let i = 0; this.zhlist.length > i; i++) {
+			this.zhlist[i].jzhwzht = 2;
+		}
         this.ywData.jd_f.zhlist = this.zhlist
 
         console.log('保存业务数据==============', this.ywData)
@@ -2040,6 +2043,9 @@ export default {
         }
         zlist[i].hlist = hlist
       }
+	  for (let i = 0; this.zhlist.length > i; i++) {
+	  	this.zhlist[i].jzhwzht = 2;
+	  }
       this.ywData.jd_f.zhlist = this.zhlist
 
       // this.ywData.jd_gr.shift()
