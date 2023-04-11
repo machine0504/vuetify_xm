@@ -105,14 +105,22 @@ export default {
         },
         //保存用户数据
         saveData() {
-            this.$http.post('/qx/management/grant/grantMenusForZdwcyMany', {
-                grxhs: this.grxhList,
-                ywdyxhs: this.newarr,
-                xtmc: '',
-            }).then((res) => {
-                this.$message.success('授权成功')
-                this.$router.replace('/user/myunit')
-            })
+            this.$confirm('您选中的人员将只保留已经勾选的菜单权限,请谨慎操作,确认继续?',[{
+                text:'取消',
+            },
+            {
+                text:'确认',
+                onPress:()=>{
+                    this.$http.post('/qx/management/grant/grantMenusForZdwcyMany', {
+                        grxhs: this.grxhList,
+                        ywdyxhs: this.newarr,
+                        xtmc: '',
+                    }).then((res) => {
+                        this.$message.success('授权成功')
+                        this.$router.replace('/user/myunit')
+                    })
+                }
+            }])
         },
         //全选
         allSelect() {

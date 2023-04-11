@@ -852,6 +852,7 @@ export default {
             this.xzhlist.push(obj)
             searcharr.push(this.$http.post("/businesslpb/getlpb", { ...obh }))
           })
+          this.$loading.show()
           let fwxx = await Promise.all([...searcharr])
           
           try{
@@ -1865,6 +1866,7 @@ export default {
           }
         })
       }else{
+        let sm = this.modulesData.jd_ql.xzq[0].sm
         this.modulesData.jd_ql.xzq = []
         this.modulesData.jd_gr.forEach(gr=>{
           this.modulesData.yd_f.zhlist.forEach(zh=>{
@@ -1881,6 +1883,7 @@ export default {
                 gr.xzqql.jyywzmzshm = this.modulesData.jd_gr[0].xzqql.jyywzmzshm
                 gr.xzqql.qlqsrq = this.modulesData.jd_gr[0].xzqql.qlqsrq
                 gr.xzqql.qljsrq = this.modulesData.jd_gr[0].xzqql.qljsrq
+                gr.xzqql.sm = sm
                 let obj = JSON.parse(JSON.stringify( gr.xzqql))
                 this.modulesData.jd_ql.xzq.push(obj)
               }

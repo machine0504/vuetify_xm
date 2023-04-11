@@ -102,6 +102,71 @@
         <div class="bit_dialog_info_tabs">
           <v-tabs v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined">
 
+            <!-- 幢信息 -->
+            <template v-if="versionType.indexOf('北海')!=-1">
+              <v-tab :href="`#tab_ldxx`">
+                <span>幢信息</span>
+              </v-tab>
+              <v-tab-item :value="`tab_ldxx`" style="padding: 0;">
+                <template>
+                  <v-card outlined style="border: none;" class="px-3">
+                    <template v-for="(ldxx,index) in dialogData.ldxx">
+                      <v-card outlined class="mt-2 mb-3" :key="'ldxx_'+index">
+                        <v-card-text class="pa-1 pb-3 pt-0">
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="区县" v-model="ldxx.qx"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="路街巷" v-model="ldxx.ljx"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="小区/院号" v-model="ldxx.xqyh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="幢名称" v-model="ldxx.lh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="宗地代码" v-model="ldxx.zddm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="建筑物基本用途" v-model="ldxx.jzwjbyt"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="总层数" v-model="ldxx.zcs"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="地上层数" v-model="ldxx.dscs"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="地下层数" v-model="ldxx.dxcs"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="建筑面积" v-model="ldxx.jzmj" suffix="平方米"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="地上面积" v-model="ldxx.dsmj" suffix="平方米"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="地下面积" v-model="ldxx.dxmj" suffix="平方米"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="总套数" v-model="ldxx.zts"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="建筑结构" v-model="ldxx.jzjg1"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="是否有电梯" :value="ldxx.sfydt==0?'否':'是'"></bit-input>
+                            </v-col>
+                          </v-row>
+                        </v-card-text>
+                      </v-card>
+                    </template>
+                  </v-card>
+                </template>
+              </v-tab-item>
+            </template>
             <!-- 规划信息 -->
             <template>
               <v-tab :href="`#tab_ghxx`">
@@ -588,7 +653,7 @@ export default {
     async getListDataFn(btnFn) {
       let url = '';
       let getListData = {};
-      getListData = { ...this.tablePageData, ywxh: this.urlObj.ywxh, xmmc: this.urlObj.xmmc, grqch: this.urlObj.kfqy, cxsj: 'zh', dqdwlb: this.grInfo? this.grInfo.dwinfo.dwlb:'住建/房管' }
+      getListData = { ...this.tablePageData, ywxh: this.urlObj.ywxh, xmmc: this.urlObj.xmmc, grqch: this.urlObj.kfqy, cxsj: 'zh', dqdwlb: this.grInfo ? this.grInfo.dwinfo.dwlb : '住建/房管' }
       url = '/businesslpb/getLpbZh1';
       await this.$http.post(url, getListData, { bitload: false }).then(async res => {
         if (this.tablePageData.currPageNo == 1) {
@@ -606,8 +671,9 @@ export default {
     async detailFn(item) {
       await this.$loading.show();
       await this.$http.post('/businesslpb/getlpbzh1xx', { zhdjdydm: item.zhdjdydm }, { bitload: false }).then(async res => {
-        this.tab = 'tab_ghxx';
+        this.tab = this.versionType.indexOf('北海') != -1 ? 'tab_ldxx' : 'tab_ghxx';
         this.dialogShow = true;
+        this.dialogData.ldxx = (res.ldxx && res.ldxx.length > 0) ? res.ldxx : [{}];
         this.dialogData.ghxx = (res.ghxx && res.ghxx.length > 0) ? res.ghxx : [{}];
         this.dialogData.jsxx = (res.jsxx && res.jsxx.length > 0) ? res.jsxx : [{}];
         this.dialogData.mjychxx = (res.mjychxx && res.mjychxx.length > 0) ? res.mjychxx : [{}];

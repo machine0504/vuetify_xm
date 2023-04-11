@@ -367,7 +367,7 @@ export default {
 		},
 		//初始化
 		async init() {
-			await this.$loading.show();
+			this.$loading.show();
 			this.hiddenLoadFn(true);
 			try{
                 this.fkjdArr = JSON.parse(localStorage.getItem('tempSelectList')).fkjd;
@@ -378,7 +378,10 @@ export default {
 			}catch(e){
 				
 			}
-			
+			if(this.versionType.indexOf('北海')>=0){
+				let data = await this.$http.get('/v2/business/getMaxFkjd?ywbh='+this.ywbh)
+			}
+			this.$loading.show()
 			//获取付款相关信息
 			await this.getDetailDataFn().then(async res1=>{
 				//获取ywdy信息
