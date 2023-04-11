@@ -112,7 +112,9 @@
                 }
                 http_no_response.post('/clfzjjg/getClfzjjgData',{...pagesearch}).then(res=>{
                     this.html = res.data.htmlStr
-                    this.fileInfo = res.data.htmlid
+                    this.fileInfo  ={ 
+                        fileuuid : res.data.fileuuid
+                    }
                     
                 })
             },
