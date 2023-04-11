@@ -118,7 +118,7 @@
                   <v-card outlined style="border: none;" class="px-3">
                     <template v-for="(xmxx,index) in dialogData.xmxx">
                       <v-card outlined class="mt-2 mb-3" :key="'xmxx_index_'+index">
-                        <v-card-text class="pa-1 pb-3 pt-0">
+                        <v-card-text class="pa-1 pb-3 pt-0" v-if="versionType.indexOf('北海')==-1">
                           <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="项目名称" v-model="xmxx.xmmc"></bit-input>
@@ -149,6 +149,16 @@
                             </v-col>
                           </v-row>
                         </v-card-text>
+                        <v-card-text class="pa-1 pb-3 pt-0" v-else>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="项目名称" v-model="xmxx.xmmc"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="项目座落" v-model="xmxx.xmzl"></bit-input>
+                            </v-col>
+                          </v-row>
+                        </v-card-text>
                       </v-card>
                     </template>
                   </v-card>
@@ -166,7 +176,7 @@
                   <v-card outlined style="border: none;" class="px-3">
                     <template v-for="(kfqyxx,index) in dialogData.kfqyxx">
                       <v-card outlined class="mt-2 mb-3" :key="'kfqyxx_index_'+index">
-                        <v-card-text class="pa-1 pb-3 pt-0">
+                        <v-card-text class="pa-1 pb-3 pt-0" v-if="versionType.indexOf('北海')==-1">
                           <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="开发企业名称" v-model="kfqyxx.kfqymc"></bit-input>
@@ -191,6 +201,79 @@
                             </v-col>
                           </v-row>
                         </v-card-text>
+                        <v-card-text class="pa-1 pb-3 pt-0" v-else>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="行政区划" v-model="kfqyxx.xzqh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="单位类别" v-model="kfqyxx.dwlb"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="单位全称" v-model="kfqyxx.kfqymc"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="证件类别" v-model="kfqyxx.zjlb"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="证件号码" v-model="kfqyxx.tyshxydm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="所属行业" v-model="kfqyxx.sshy"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="发证机关" v-model="kfqyxx.fzjg"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="资质证件全称" v-model="kfqyxx.zzzjqc"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="资质证件号码" v-model="kfqyxx.zzzjhm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="资质生效日期" v-model="kfqyxx.zzsx1rq"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="资质失效日期" v-model="kfqyxx.zzsx2rq"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="法定代表人姓名" v-model="kfqyxx.fddbr_grqch"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="法定代表人证件号码" v-model="kfqyxx.fddbr_zjhm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="法定代表人联系电话" v-model="kfqyxx.fddbr_lxdh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="委托代理人姓名" v-model="kfqyxx.wtdlr_grqch"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="委托代理人证件号码" v-model="kfqyxx.wtdlr_zjhm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="委托代理人联系电话" v-model="kfqyxx.wtdlr_lxdh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="说明" v-model="kfqyxx.shm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="固定电话" v-model="kfqyxx.gddhhm"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="街道办" v-model="kfqyxx.lxjdb"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="社区（街坊）" v-model="kfqyxx.sq"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="详细地址" v-model="kfqyxx.lxxxdz"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="邮政编码" v-model="kfqyxx.yzbm"></bit-input>
+                            </v-col>
+                          </v-row>
+                        </v-card-text>
                       </v-card>
                     </template>
                   </v-card>
@@ -199,7 +282,7 @@
             </template>
 
             <!-- 立项信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_lxxx`">
                 <span>立项信息</span>
               </v-tab>
@@ -235,7 +318,7 @@
             </template>
 
             <!-- 土地信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_tdxx`">
                 <span>土地信息</span>
               </v-tab>
@@ -280,7 +363,7 @@
             </template>
 
             <!-- 用地规划信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_ydghxx`">
                 <span>用地规划信息</span>
               </v-tab>
@@ -310,7 +393,7 @@
             </template>
 
             <!-- 地块经济技术指标 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_dkjjjszb`">
                 <span>地块经济技术指标</span>
               </v-tab>
@@ -468,7 +551,7 @@ export default {
       this.urlObj.ywxh = 18125
     }
     if (this.grInfo) {
-      if (this.grInfo.dwinfo.dwlb.indexOf('住建/房管') != -1||this.grInfo.dwinfo.dwlb.indexOf('审批') != -1) {
+      if (this.grInfo.dwinfo.dwlb.indexOf('住建/房管') != -1 || this.grInfo.dwinfo.dwlb.indexOf('审批') != -1) {
         this.xzqhList.forEach(item => {
           if (this.grInfo.dwinfo.dwqch.indexOf(item.dickey) != -1) {
             this.searchData.xzqhmc = item.dickey
@@ -501,12 +584,12 @@ export default {
           this.searchData.grqch = this.grInfo.grqch;
           this.searchData.zjhm = this.grInfo.zjhm;
           this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-        } else if(this.grInfo.dwinfo.dwlb.indexOf('住建') != -1||this.grInfo.dwinfo.dwlb.indexOf('资规') != -1||this.grInfo.dwinfo.dwlb.indexOf('行政审批') != -1){
-					this.searchData.grqch = '';
-					this.searchData.dwqch ='';
-					this.searchData.zjhm = '';
-					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				} else {
+        } else if (this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('行政审批') != -1) {
+          this.searchData.grqch = '';
+          this.searchData.dwqch = '';
+          this.searchData.zjhm = '';
+          this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+        } else {
           this.searchData.grqch = this.grInfo.dwinfo.dwqch;
           this.searchData.dwqch = this.grInfo.dwinfo.dwqch;
           this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
@@ -643,7 +726,7 @@ export default {
       let url = '';
       let getListData = {};
       url = '/businesslpb/getXmlbFromAdi';
-      getListData = { ...this.tablePageData, ...this.urlObj, ...this.searchData}
+      getListData = { ...this.tablePageData, ...this.urlObj, ...this.searchData }
       await this.$http.post(url, getListData, { bitload: false }).then(async res => {
         if (this.tablePageData.currPageNo == 1) {
           this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });
