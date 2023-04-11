@@ -56,11 +56,11 @@
 		},
 		async created() {
             
-		   // this.searchFndata()
+		   this.searchFndata()
 		},
         async mounted(){
             this.jgyhData = await this.$api.getDwListByDwlb({dwlb:'监管银行'})
-            
+            // this.searchFn()
         },
        
 		
@@ -82,7 +82,7 @@
                         this.html = ''
                         this.showhtml = true
                         this.html = res.data.htmlStr
-                        this.fileInfo = res.data
+                        this.fileInfo ={fileuuid:res.data.fileuuid} 
                         this.$loading.hide()
                     })
                 }
