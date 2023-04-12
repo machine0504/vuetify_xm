@@ -11,17 +11,23 @@
               v-model="itemKey"
           ></v-treeview>
     </v-card>
-    <v-btn color="warning" fab class="return_btn" @click="returnPage" small>
+    <v-btn color="error" fab class="return_btn" @click="returnPage" small>
       返回
     </v-btn>
-    <v-btn color="success" fab class="fab_btn" @click="saveData" small>
-      授权
-    </v-btn>
-    <v-btn color="error" fab class="fab_btn_all" @click="allSelect" small>
+    <v-btn color="warning" fab class="fab_btn_all" @click="allSelect" small>
       全选
     </v-btn>
-        <v-btn color="primary" fab class="fab_btn_noall" @click="noallSelect" small>
+    <v-btn color="primary" fab class="fab_btn_noall" @click="noallSelect" small>
       反选
+    </v-btn>
+    <v-btn color="warning" class="circle_btn_add" @click="saveData_add" small>
+      批量追加权限
+    </v-btn>
+    <v-btn color="error" class="circle_btn_delete" @click="saveData_delete" small>
+      批量删除权限
+    </v-btn>
+    <v-btn color="primary" class="circle_btn" @click="saveData" small>
+      批量覆盖权限
     </v-btn>
   </v-container>
 </template>
@@ -111,6 +117,44 @@ export default {
           }
       }])
     },
+    //批量追增权限
+    saveData_add(){
+      this.$confirm('您选中的人员将增加勾选的菜单权限,请谨慎操作,确认继续?',[{
+        text:'取消',
+      },
+      {
+        text:'确认',
+        onPress:()=>{
+          this.$http.post('/qx/management/grant/grantAdd2User', {
+              targetUserIds: this.grxhList,
+              ywdyxhs: this.newarr,
+              xtmc: '',
+            }).then((res) => {
+              this.$message.success('操作成功')
+              this.$router.replace('/user/myunit')
+            })
+          }
+      }])
+    },
+    //批量删除权限
+    saveData_delete(){
+      this.$confirm('您选中的人员将删除勾选的菜单权限,请谨慎操作,确认继续?',[{
+        text:'取消',
+      },
+      {
+        text:'确认',
+        onPress:()=>{
+          this.$http.post('/qx/management/grant/deleteUserAuthority', {
+              targetUserIds: this.grxhList,
+              ywdyxhs: this.newarr,
+              xtmc: '',
+            }).then((res) => {
+              this.$message.success('操作成功')
+              this.$router.replace('/user/myunit')
+            })
+          }
+      }])
+    },
     //全选
     allSelect() {
       let allArr = []
@@ -135,11 +179,6 @@ export default {
 .return_btn{
   position: fixed;
   top: 160px;
-  right: 200px;
-}
-.fab_btn {
-  position: fixed;
-  top: 160px;
   right: 150px;
 }
 .fab_btn_all {
@@ -150,6 +189,21 @@ export default {
 .fab_btn_noall {
   position: fixed;
   top: 160px;
+  right: 50px;
+}
+.circle_btn_delete {
+  position: fixed;
+  top: 210px;
+  right: 50px;
+}
+.circle_btn_add {
+  position: fixed;
+  top: 260px;
+  right: 50px;
+}
+.circle_btn {
+  position: fixed;
+  top: 310px;
   right: 50px;
 }
 </style>
