@@ -32,10 +32,25 @@
                     <bit-select :disabled="!canEdit(ql)&&+ql.sfyx!=1" noDefault required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event, 'syq', ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch" :rules="formRules.NOEmpty"></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select :disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit(ql)" noDefault :required="canEdit(ql)||gyqkCanEdit(ql)" auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dicvalue" itemText="dickey" :rules="(canEdit(ql)||gyqkCanEdit(ql))?formRules.NOEmpty:[]" data-cy="qf_gyqk"></bit-select>
+                    <div class="select-container" v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc == '期房买卖'" >
+                      <v-select 
+                        class="bit-select-com bit-required "
+                        :menu-props="{contentClass:'bit-multiple-select-com-menu',offsetY:true}"
+                        hide-details="auto" 
+                        @input="changegyqk(index)"
+                        :disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit(ql)"
+                        noDefault  
+                        prefix="共有情况"
+                        v-model="ql.gyqk"
+                        :items="tempSelectList.gyqk"
+                        itemValue="dicvalue"
+                        itemText="dickey" 
+                        :rules="(canEdit(ql)||gyqkCanEdit(ql))?formRules.NOEmpty:[]" ></v-select>
+                    </div>
+                    <bit-select v-else :disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit(ql)" noDefault :required="canEdit(ql)||gyqkCanEdit(ql)" auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dicvalue" itemText="dickey" :rules="(canEdit(ql)||gyqkCanEdit(ql))?formRules.NOEmpty:[]" data-cy="qf_gyqk"></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk == '按份共有'">
-                    <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit(ql)" :required="canEdit(ql)||gyqkCanEdit(ql)" auto-grow label="共有份额" v-model="ql.gyfe" suffix="%" :rules="(canEdit(ql)||gyqkCanEdit(ql))?formRules.NOEmpty:[]"></bit-input>
+                    <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1&&!gyqkCanEdit(ql)" :required="canEdit(ql)||gyqkCanEdit(ql)" auto-grow label="共有份额" v-model="ql.gyfe" suffix="%" :rules="(canEdit(ql)||gyqkCanEdit(ql))?formRules.gyfeRules:[]"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input disabled auto-grow label="将登所有权证号" v-model="ql.djywzmzshm"></bit-input>
@@ -852,6 +867,24 @@ export default {
       } else {
         return false;
       }
+    },
+    changegyqk(index){
+      console.log(this.data.jd_ql.syq)
+      if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc == '期房买卖'){
+        let gyqk = []
+        this.data.jd_ql.syq.forEach(item=>{
+          if(gyqk.indexOf(item.gyqk)<0){
+            gyqk.push(item.gyqk)
+          }
+        })
+        if(gyqk.length>1){
+          this.$nextTick(()=>{
+            this.data.jd_ql.syq[index].gyqk = null
+            this.$message.error('买方共有情况需保持一致!')
+            this.$forceUpdate()
+          })
+        }
+      }
     }
   }
 };
@@ -881,5 +914,10 @@ export default {
   z-index: 1;
   min-width: initial !important;
   padding: 0 !important;
+}
+.select-container {
+	position: relative;
+	padding: 0;
+	margin-bottom: 2px;
 }
 </style>

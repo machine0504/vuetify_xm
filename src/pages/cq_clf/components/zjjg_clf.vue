@@ -643,7 +643,7 @@ import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import { http_no_response } from '../../../common/http';
 import bankselect from './bankselect.vue'
-
+import Vue from 'vue';
 export default {
 	name: 'zjjg_clf',
 	components:{
@@ -823,7 +823,7 @@ export default {
 			jgzzh:'',
 			jgzhmc:'',
 
-			sfddygh:0,
+			sfddygh:'0',
 			diyaren:{}
 		};
 	},
@@ -858,8 +858,7 @@ export default {
 		}
 		 //初始化带抵押过户信息
 		 if(this.datainfo.hd.mortgageInfo==null||this.datainfo.hd.mortgageInfo==undefined||this.datainfo.hd.mortgageInfo==''){
-			this.datainfo.hd.mortgageInfo = {
-            }
+			Vue.set(this.datainfo.hd,'mortgageInfo',{ydyqrmc:null,ydkhtbh:null})
 		}
 
 		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.ydkhtbh){
