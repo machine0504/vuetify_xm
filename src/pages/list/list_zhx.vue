@@ -430,6 +430,9 @@ export default {
 					
 				}	
 			})
+			if(this.ywdy.hddy.sjywmc == '期房限制备案注销'&&this.versionType.indexOf('北海')>=0){
+                zhlist = zhlist.filter(zh=>{return zh.hlist.length>0})
+			}
 			//console.log(this.expanded,selectHArr,zhlist,this.selectYWBH)
 			if(selectHArr.length>0){
 				await this.$api.queryDetailData({ ywbh: this.selectYWBH}).then(async res=>{

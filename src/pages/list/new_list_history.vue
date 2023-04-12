@@ -36,7 +36,7 @@
         <div class="yw-list" v-for="(yw,m) in yw_items" :key="m">
           <div class="yw-title">
             <div class="ywmc">{{yw.sjywmc}}</div>
-            <div class="ywzt" :class="{ 'ywzt2': yw.zt==1 }">{{yw.hdmc}}-{{yw.zt?'已办结':'进行中'}}</div>
+            <div class="ywzt" :class="{ 'ywzt2': yw.zt==1 }">{{yw.hdmc=='审核'? yw.zt? '':yw.hdmc + '-':yw.hdmc + '-'}}{{yw.zt?'已办结':'进行中'}}</div>
           </div>
           <div class="yw-ywbh">
             <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-microsoft-xbox-controller-menu</v-icon>
