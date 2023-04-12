@@ -60,7 +60,7 @@
                           width="160px"
                           height="60px"
                           class="cont_col"
-                          :class="item1.ywdyxh+'cd'"
+                          :class="item1.spanShow?'animate_cont':''"
                           style="
                             display: flex;
                             align-items: center;
@@ -79,7 +79,7 @@
                               style="margin-left:15px"
                             ></v-img>
                           </div>
-                          <span class="icon-text" style="display: block" v-if="item1.sjywmc">
+                          <span class="icon-text" style="display: block" v-if="item1.sjywmc" ref="textheight" :class="item1.spanShow?'animate_text':''">
                             {{item.fzmc=='综合事项查询'?item1.hdzsmc?item1.hdzsmc:item1.sjywmc:(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)}}
                           </span>
                         </v-card>
@@ -173,7 +173,8 @@ export default {
         {
           title:'友情提醒,您可点击个人办件进度查询随时查看申请业务进度和退件原因,如遇退件,可根据退件原因补充完善材料,并重新提交即可继续办理'
         }
-      ]
+      ],
+      textArray:[]
     }
   },
 
@@ -304,7 +305,6 @@ export default {
     // this.$emit('newpage',true)
     // this.getInfoNum()
   },
-  
   methods: {
     // 方法
     getSliderTitle (title) { // 获取点击的标题
@@ -334,6 +334,29 @@ export default {
           // try{
           let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb,this.ywmcxh)
           this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
+          //跑马灯效果
+          this.$nextTick(()=>{
+            let textArray=[]
+            this.$refs.textheight.forEach(v=>{
+              if(v.clientHeight>60){
+                textArray.push(true)
+              }else{
+                textArray.push(false)
+              }
+            })
+            let spanArray=[]
+            this.menusGroup.forEach((v,m)=>{
+              spanArray.push({
+                spanxh:m,
+                spanArr:[]
+              })
+              spanArray[m].spanArr=textArray.slice(0,v.children.length)
+              v.children.forEach((t,k)=>{
+                t.spanShow=spanArray[m].spanArr[k]
+              })
+            })
+            this.$forceUpdate()
+          })
           this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
           //添加住房建筑审核菜单 红点数字
           this.getInfoNum()
@@ -433,6 +456,17 @@ export default {
     width: 65%;
   }
 }
+@keyframes marquee {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(0, -80%);
+  }
+}
+.animate_text{
+  animation: marquee 8s linear infinite;
+}
 .icon-text {
   font-size: 14px;
   font-family: PingFang SC-Medium, PingFang SC;
@@ -489,6 +523,11 @@ export default {
 }
 .cont_col{
   cursor: pointer;
+}
+.animate_cont{
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .countbox{
   width: 20px;
