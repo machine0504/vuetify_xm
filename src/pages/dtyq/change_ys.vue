@@ -58,7 +58,15 @@ export default {
         file(){
             this.$loading.show()
             this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
-                this.$router.push({path:'detail_dtyq_ywbh',query:{ywbh:res.ywbh,ywxh:res.ywxh,change_ys:true}})
+                if(res.hd.sjywmc=='预售方案'){
+                    this.$loading.hide()
+                    this.$message.error('预售方案数据不允许修改!')
+                    return false
+                    this.$router.push({path:'detailXiaoShou',query:{ywbh:res.ywbh,ywxh:res.ywxh,change_ys:true}})
+                }else{
+                    this.$router.push({path:'detail_dtyq_ywbh',query:{ywbh:res.ywbh,ywxh:res.ywxh,change_ys:true}})
+                }
+               
             })
             
         },
