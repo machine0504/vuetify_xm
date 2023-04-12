@@ -350,7 +350,7 @@ export default {
                 spanxh:m,
                 spanArr:[]
               })
-              spanArray[m].spanArr=textArray.slice(0,v.children.length)
+              spanArray[m].spanArr=textArray.splice(0,v.children.length)
               v.children.forEach((t,k)=>{
                 t.spanShow=spanArray[m].spanArr[k]
               })
