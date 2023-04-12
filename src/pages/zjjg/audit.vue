@@ -190,9 +190,10 @@
 													    v-else
                                                         :disabled="!canEditFn()"
                                                         label="付款节点"
-                                                        :items="fkjdArr"
+                                                        :items="zh.fkjdlist"
                                                         itemText="dickey"
                                                         itemValue="dicvalue"
+														clearable
 														@change="selectfkjd(indext)"
                                                         returnItem
                                                         noDefault
@@ -312,6 +313,7 @@ export default {
 			confirmDataResItems: [],
 			confirmData:{},
 			type: null,
+			jiedian:[]
 		};
 	},
 	async mounted() {
@@ -367,7 +369,7 @@ export default {
 		},
 		//初始化
 		async init() {
-			await this.$loading.show();
+			this.$loading.show();
 			this.hiddenLoadFn(true);
 			try{
                 this.fkjdArr = JSON.parse(localStorage.getItem('tempSelectList')).fkjd;
@@ -378,7 +380,10 @@ export default {
 			}catch(e){
 				
 			}
-			
+			if(this.versionType.indexOf('北海')>=0){
+				this.jiedian = await this.$http.get('/v2/business/getMaxFkjd?ywbh='+this.ywbh)
+			}
+			this.$loading.show()
 			//获取付款相关信息
 			await this.getDetailDataFn().then(async res1=>{
 				//获取ywdy信息
@@ -452,6 +457,21 @@ export default {
 						this.ywxh = res.ywxh;
 						this.zhuang = [];
                         this.qypx()
+						if(this.jiedian.length>0){
+							this.ywData.yd_f.zhlist.forEach(zh=>{
+								this.jiedian.forEach(jd=>{
+									if(jd.zxh==zh.zxh){
+										zh.fkjdlist = this.fkjdArr.filter(item=>{
+											return item.dicvalue > jd.fkjd
+										})
+									}
+								})
+							})
+						}else{
+							this.ywData.yd_f.zhlist.forEach(zh=>{
+								zh.fkjdlist = this.fkjdArr
+							})
+						}
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {
 							

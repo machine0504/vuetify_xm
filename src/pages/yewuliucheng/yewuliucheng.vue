@@ -34,10 +34,10 @@
         <v-card-text class="py-0">
           <v-row>
             <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="业务名称" v-model="item.sjywmc" disabled></bit-input>
+              <bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+              <bit-input auto-grow label="业务名称" v-model="item.sjywmc" disabled></bit-input>
             </v-col>
             <v-col v-if="item.sjywmc=='进度勘察'||item.sjywmc=='价格再会商'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>

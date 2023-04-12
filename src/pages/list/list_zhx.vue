@@ -247,6 +247,33 @@ export default {
 					]
 				}
 			}
+			if(this.ywxh == '15926'){
+				this.pageSetData.searchArea = {
+					show:true,
+					keywordArr:[
+					    {
+							label:'业务编号',
+							value:'query',
+							type:'input'
+						},
+						{
+							label:'查封/延期来文字号',
+							value:'jyywzmzshm',
+							type:'input'
+						},
+						{
+							label:'执行人/被执行人',
+							value:'grqch',
+							type:'input'
+						},
+						{
+							label:'坐落',
+							value:'zl',
+							type:'input'
+						},
+					]
+				}
+			}
 		},
 		//页面区域高度设置
 		pageSetAreaHeightFn(){
@@ -285,15 +312,16 @@ export default {
 				{ text: '操作', align: 'center nowrap', value: 'btns' },
 			];
 			if(this.ywxh == '15926'){
+				
 				this.headers = [
 					{ text: '序号', align: 'center nowrap', value: 'xh' },
 					{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },
 					{ text: '业务', align: 'center', value: 'sjywmc' },
 					{ text: '坐落', align: 'center', value: this.ywxh==19211 || this.ywxh==15786?'zzl':'zl' },
-					{ text: '操作人', align: 'center', value: 'cjrmc' },
 					{ text: '查封/延期来文字号', align: 'center', value: 'jyywzmzshm' },
 					{ text: '执行人', align: 'center', value: 'dwqch' },
-					// { text: '被执行人', align: 'center', value: 'cjrmc' },
+					{ text: '操作人', align: 'center', value: 'cjrmc' },
+					{ text: '被执行人', align: 'center', value: 'bzxrdwqch' },
 					{ text: '操作', align: 'center nowrap', value: 'btns' },
 				];
 			}
@@ -430,6 +458,9 @@ export default {
 					
 				}	
 			})
+			if(this.ywdy.hddy.sjywmc == '期房限制备案注销'&&this.versionType.indexOf('北海')>=0){
+                zhlist = zhlist.filter(zh=>{return zh.hlist.length>0})
+			}
 			//console.log(this.expanded,selectHArr,zhlist,this.selectYWBH)
 			if(selectHArr.length>0){
 				await this.$api.queryDetailData({ ywbh: this.selectYWBH}).then(async res=>{
