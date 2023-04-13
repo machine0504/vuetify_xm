@@ -3422,6 +3422,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){
         await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 	}
+	if( window.baseConfig.versionType.indexOf( '北海' ) >=0){
+		if(hddy.sjywmc == '期房买卖'){
+			await gyfejy(modulesData)
+		}
+	}
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
 		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
 			ywbh: ywbh
@@ -5520,6 +5525,24 @@ const validateScroll = (form) =>{
 		}
 		return {top:top,text:text}
 	}catch(e){}
+}
+//校验共有份额
+const  gyfejy = (data)=>{
+	return new Promise(ressolve=>{
+		if(data.jd_ql.syq[0].gyqk!='按份共有'){
+			ressolve()
+			return false
+		}
+		let gyfe = 0
+		data.jd_ql.syq.forEach(item=>{
+			gyfe = Number(gyfe) + Number(item.gyfe)
+		})
+		if(Number(gyfe)!=100){
+			Vue.prototype.$loading.hide()
+			Vue.prototype.$message.error('买方共有份额之和不等于100')
+		}else{ressolve()}
+	
+	})
 }
 export default {
 	sm2EncryptionFn,
