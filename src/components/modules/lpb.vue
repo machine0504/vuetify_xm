@@ -335,7 +335,7 @@
               </template>
 
               <!-- 行政限制信息 -->
-              <template v-if="versionType.indexOf('北海')==-1">
+              <template>
                 <v-tab :href="`#tab_xzxzxx`">
                   <span>限制信息</span>
                 </v-tab>
@@ -487,6 +487,37 @@ export default {
     if (this.versionType.indexOf('北海') != -1 && this.hddy && this.hddy.llywmc && this.hddy.llywmc.indexOf('商品房资金监管协议备案') != -1) {
       this.canClick = false;
     }
+    if (this.versionType.indexOf('北海') != -1) {
+      this.djxxHeaders = [
+        { text: '收件编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
+        { text: '业务编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
+        { text: '业务大类', align: 'center', class: 'bit-table-header font', value: 'ywdl' },
+        { text: '业务细类', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
+        { text: '已登权利人', align: 'center', class: 'bit-table-header font', value: 'type' },
+        { text: '将登权利人', align: 'center', class: 'bit-table-header font', value: 'type' },
+        { text: '已登坐落', align: 'center', class: 'bit-table-header font', value: 'type' },
+        { text: '将登坐落', align: 'center', class: 'bit-table-header font', value: 'type' },
+        { text: '已登权证号', align: 'center', class: 'bit-table-header font', value: 'type' },
+        { text: '将登权证号', align: 'center', class: 'bit-table-header font', value: 'type' },
+        { text: '受理日期', align: 'center', class: 'bit-table-header font', value: 'type' },
+        { text: '登簿/审核日期', align: 'center', class: 'bit-table-header font', value: 'type' },
+      ]
+      this.xzxzxxHeaders = [
+        { text: '业务大类名称', align: 'center', class: 'bit-table-header font', value: 'ywdl' },
+        { text: '业务细类名称', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
+        { text: '业务编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
+        { text: '限制标的', align: 'center', class: 'bit-table-header font', value: 'xzbd' },
+        { text: '限制文号', align: 'center', class: 'bit-table-header font', value: 'xzwh' },
+        { text: '被限制人', align: 'center', class: 'bit-table-header font', value: 'xzjg' },
+        { text: '限制方', align: 'center', class: 'bit-table-header font', value: 'xzjg' },
+        { text: '申请执行人', align: 'center', class: 'bit-table-header font', value: 'sqzxr' },
+        { text: '业务步骤', align: 'center', class: 'bit-table-header font', value: 'hdmc' },
+        { text: '申请时间', align: 'center', class: 'bit-table-header font ', value: 'czsj', width: '117' },
+        { text: '办结时间', align: 'center', class: 'bit-table-header font ', value: 'czsj', width: '117' },
+        { text: '限制原因', align: 'center', class: 'bit-table-header font', value: 'xzyy' },
+        { text: '业务发起者', align: 'center', class: 'bit-table-header font', value: 'czr' },
+      ]
+    }
     await this.initFn();
   },
   data() {
@@ -603,22 +634,6 @@ export default {
     };
   },
   created() {
-    if (this.versionType.indexOf('北海') != -1) {
-      this.djxxHeaders = [
-        { text: '收件编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
-        { text: '业务编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
-        { text: '业务大类', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '业务细类', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '已登权利人', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '将登权利人', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '已登坐落', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '将登坐落', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '已登权证号', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '将登权证号', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '受理日期', align: 'center', class: 'bit-table-header font', value: 'type' },
-        { text: '登簿/审核日期', align: 'center', class: 'bit-table-header font', value: 'type' },
-      ]
-    }
     this.allzd = [...this.allzdProp, ...this.allzd];
     this.showZDArr = [...this.showZDArrProp, ...this.showZDArr];
   },

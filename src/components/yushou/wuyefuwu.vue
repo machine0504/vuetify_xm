@@ -184,7 +184,7 @@ export default {
             this.cqfwytArr = this.cqfwytArr + zh.jzwjbyt
             console.log( this.cqfwytArr)
          })
-       
+          console.log(this.wylxArr)
         
 
     },
