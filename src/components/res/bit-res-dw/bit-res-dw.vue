@@ -84,7 +84,8 @@
 				</v-col>
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 					<bit-select required label="证件类别" :noDefault='true' :disabled="!ifEdit" v-model="dw.zjlb"   item-text="dickey"
-					 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" @change="selectZjlb"></bit-select>
+					 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" @change="selectZjlb"
+					 :hint="dw.zjlb=='营业执照'?'证件号码请输入营业执照上的统一社会信用代码':''"></bit-select>
 				</v-col>
 				<template v-if="zjlbHasVlue">
 					<template v-if="isXyGetAdi">
