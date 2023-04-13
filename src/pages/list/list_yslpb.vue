@@ -375,7 +375,7 @@ export default {
 						data.fwxx.push(aaa);
 						if(this.versionType.indexOf('北海') >= 0 && (this.ywxh=='15781' || this.ywxh=='820425')){
 							if(choosedArr2[i].hlist[j].fwlx=='公共部分'){
-								await this.$confirm('您所选房屋'+choosedArr2[i].hlist[j].fh+'为公共部分，不能申请此业务!',[{text:'知道了'}]);
+								await this.$confirm('您所选房屋'+choosedArr2[i].hlist[j].zl+'为公共部分，不能申请此业务!',[{text:'知道了'}]);
 								return false;
 							}
 						}

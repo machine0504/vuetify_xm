@@ -177,6 +177,7 @@
 
 <script>
 import clf_jd_xx from './components/clf_jd_xx.vue'
+
 import people_info from './components/people_info.vue'
 import house_info from './components/house_info.vue'
 import zjjg_clf from './components/zjjg_clf.vue'
@@ -203,6 +204,7 @@ export default {
         }
     },
     async created(){
+        console.log('ppp')
         //重庆如果人脸识别不通过 无法自动备案 需要回备库推送备案信息 来让后台提交流程
         this.$loading.show()
         //获取ywdy
@@ -211,10 +213,7 @@ export default {
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
-        //初始化带抵押过户信息
-        if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined||this.modulesData.hd.mortgageInfo==''){
-			this.modulesData.hd.mortgageInfo = {}
-		}
+       
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
         if(!(this.statusObj&&this.statusObj.yjnr)){
@@ -223,8 +222,6 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-        
-        
         // if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
         //     this.stepCount = 4
         // }
@@ -417,6 +414,10 @@ export default {
                     })
                     if(!this.modulesData.hd.agentInfo){
                         this.modulesData.hd.agentInfo = {}
+                    }
+                    //初始化抵押信息
+                    if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined||this.modulesData.hd.mortgageInfo==''){
+                        this.modulesData.hd.mortgageInfo = {}
                     }
                     this.modulesData.jd_gr.forEach(jd=>{
                         if(jd.qllb=='所有权'){
@@ -719,7 +720,6 @@ export default {
                                 
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
-                                    this.initYw()
                                     this.$loading.show()
                                     await this.initYw()
                                     this.$loading.show()

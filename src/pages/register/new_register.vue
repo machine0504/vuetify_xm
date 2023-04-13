@@ -462,19 +462,19 @@ export default {
         smRegister(){
             if (this.$refs.form.validate()) {
                 if(this.password==this.passwordSet){
-                    this.$http.post("/v1/user/account/forget/register/check", {
-                            phoneNumByToken: this.lxdh,
-                            type: 'register',
-                            userCode:this.code
-                        }).then(res => {
-                            //cordova -----
-                        if(this.zjlb=='居民身份证'){
-                            if(window.cordova){
+                    //cordova -----
+                    if(this.zjlb=='居民身份证'){
+                        if(window.cordova){
+                            this.faceConfirm();//人脸识别
+                        }else{
+                            if(window.baseConfig.versionType.indexOf('重庆')!=-1){
                                 this.faceConfirm();//人脸识别
                             }else{
-                                if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-                                    this.faceConfirm();//人脸识别
-                                }else{
+                                this.$http.post("/v1/user/account/forget/register/check", {
+                                    phoneNumByToken: this.lxdh,
+                                    type: 'register',
+                                    userCode:this.code
+                                }).then(res => {
                                     this.$router.push({//face++
                                         path: "/registerFace",
                                         query: {
@@ -486,12 +486,12 @@ export default {
                                             dlmm: this.password
                                         }
                                     });
-                                }
+                                });
                             }
-                        }else{
-                            this.faceConfirmOk()
                         }
-                    });
+                    }else{
+                        this.faceConfirmOk()
+                    }
                 }else{
                     this.$confirm("密码不一致,请检查!", [
                         {
@@ -534,11 +534,11 @@ export default {
             }).then(res=>{
                 if(res.msg == "活体核验成功"){
                     if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-                    this.smrz_uuid='smrz_uuid'
-                    this.smrz_auth='smrz_auth'
+                        this.smrz_uuid='smrz_uuid'
+                        this.smrz_auth='smrz_auth'
                     }else{
-                    this.smrz_uuid=res.data.smrz_uuid
-                    this.smrz_auth=res.data.smrz_auth
+                        this.smrz_uuid=res.data.smrz_uuid
+                        this.smrz_auth=res.data.smrz_auth
                     }
                     this.faceConfirmOk();
                 }else{
@@ -550,33 +550,39 @@ export default {
         },
         //人脸识别成功
         async faceConfirmOk(){
-            await this.$http.post("/v1/user/register", {
-                grqch: this.grqch,
-                zjlb: this.zjlb,
-                zjhm: this.zjhm.toLocaleUpperCase(),
-                lxdh: this.lxdh,
-                wxno: this.wxno,
-                dz:this.dz,
-                dlzh: this.lxdh,
-                dlmm: this.password,
-                smrz: 1,
-                smrz_uuid: this.smrz_uuid,
-                smrz_auth: this.smrz_auth
-            }).then( res => {
-                this.$message.success("注册成功!");
-                loginApi({ account: this.lxdh, password: this.password }).then(res => {
-                    localStorage["isLogin"] = true;
-                    localStorage["isToken"] = JSON.parse(res).token;
-                    let isLogin = Boolean(localStorage["isLogin"]);
-                    this.$store.commit("isLogin", isLogin);
-                    this.$store.commit("isToken", JSON.parse(res).token);
-                    this.$router.push({
-                        name:'index',
-                        params:{
-                        account: this.lxdh,
-                        password: this.password,
-                        firstlogin: 1
-                        }
+            await this.$http.post("/v1/user/account/forget/register/check", {
+                phoneNumByToken: this.lxdh,
+                type: 'register',
+                userCode:this.code
+            }).then(async res0 => {
+                await this.$http.post("/v1/user/register", {
+                    grqch: this.grqch,
+                    zjlb: this.zjlb,
+                    zjhm: this.zjhm.toLocaleUpperCase(),
+                    lxdh: this.lxdh,
+                    wxno: this.wxno,
+                    dz:this.dz,
+                    dlzh: this.lxdh,
+                    dlmm: this.password,
+                    smrz: 1,
+                    smrz_uuid: this.smrz_uuid,
+                    smrz_auth: this.smrz_auth
+                }).then( res => {
+                    this.$message.success("注册成功!");
+                    loginApi({ account: this.lxdh, password: this.password }).then(res => {
+                        localStorage["isLogin"] = true;
+                        localStorage["isToken"] = JSON.parse(res).token;
+                        let isLogin = Boolean(localStorage["isLogin"]);
+                        this.$store.commit("isLogin", isLogin);
+                        this.$store.commit("isToken", JSON.parse(res).token);
+                        this.$router.push({
+                            name:'index',
+                            params:{
+                            account: this.lxdh,
+                            password: this.password,
+                            firstlogin: 1
+                            }
+                        })
                     })
                 })
             })

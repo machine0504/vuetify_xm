@@ -643,7 +643,7 @@ import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import { http_no_response } from '../../../common/http';
 import bankselect from './bankselect.vue'
-
+import Vue from 'vue';
 export default {
 	name: 'zjjg_clf',
 	components:{
@@ -823,14 +823,20 @@ export default {
 			jgzzh:'',
 			jgzhmc:'',
 
-			sfddygh:0,
+			sfddygh:'0',
 			diyaren:{}
 		};
 	},
 	async created() {
-		
+			if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.ydkhtbh){
+				this.sfddygh = 1
+			}
+			if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.ydkhtbh){
+				this.sfddygh = 1
+			}
 	},
 	async mounted() {
+		console.log('3333333')
 		if(this.$root.$children[0].$refs.externalDevices){
 			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
 		}
@@ -848,24 +854,14 @@ export default {
 				this.firstval='自愿放弃资金监管'
 				this.zjtg_jd_agree=true
 				if(this.datainfo.hd.sjywmc.indexOf('注销')<0){
-					this.dialog=true
+					if(this.versionType.indexOf('重庆')<0){
+                        this.dialog=true
+					}
+					
 				}
 			}
 		}
        
-		if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.ydkhtbh){
-			this.sfddygh = 1
-		}
-		 //初始化带抵押过户信息
-		 if(this.datainfo.hd.mortgageInfo==null||this.datainfo.hd.mortgageInfo==undefined||this.datainfo.hd.mortgageInfo==''){
-			this.datainfo.hd.mortgageInfo = {
-            }
-		}
-
-		if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.ydkhtbh){
-			this.sfddygh = 1
-		}
-		
 		//接收父组件合同信息传参赋值
 		if(this.htwh){
 			for(let i = 0; this.htwh.length > i; i++){
@@ -1495,9 +1491,7 @@ export default {
 				
 			}
 			if(e==0){
-				this.datainfo.hd.mortgageInfo = {
-					
-				}
+				this.datainfo.hd.mortgageInfo = {} 
 			}
 		},
 		
