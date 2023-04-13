@@ -605,7 +605,7 @@
                 }
                 
                 
-                tk.hd.clfzjjgtkcjjg = item.zzhye -  item.jgzjzje 
+                tk.hd.clfzjjgtkcjjg = (item.zzhye*10000 -  item.jgzjzje*10000)/10000
                 let zjjg = await this.$api.queryDetailData({ ywbh: item.ywbh })
                 this.$loading.show()
                 tk.hd.zjjgydjkrq =  zjjg.hd.zjjgydjkrq

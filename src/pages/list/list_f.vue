@@ -437,6 +437,7 @@ export default {
 				let canNext = true;
 				for(let val of validateArr) {
 					if(val.ywxl!=validateArr[0].ywxl){
+						console.log(val)
 						canNext = false;
 						break;
 					}
@@ -445,7 +446,8 @@ export default {
 					//校验是否可申请
 					await this.$http.post("/v2/business/validateCanDone",{ywxh:this.ywxh,fwxx:validateArr},{bitload:false}).then(async response=>{
 						//获取每个房子的七大段 应校验权利人是否一致~
-						await this.$http.all(this.postArrFn(validateArr)).then(async res=>{
+						//目前只取了第一套
+						await this.$http.all(this.postArrFn([validateArr[0]])).then(async res=>{
 							let jdqlsyqArr =[];
 							let jdgrArr =[];
 							res.forEach(modulesData=>{

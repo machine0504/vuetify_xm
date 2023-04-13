@@ -3183,7 +3183,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 
 //限售
 const xszcFn = async ( data, hddy, callback ) => {
-	if ( hddy.hdczqllb == '所有权' &&data.yd_f&&data.yd_f.zhlist.length>0&&data.yd_f.zhlist[ 0 ].hlist&&data.yd_f.zhlist[ 0 ].hlist[ 0 ].hdjdydm) {
+	if ( hddy.hdczqllb == '所有权'&&hddy.sjywmc.indexOf('注销')==-1 &&data.yd_f&&data.yd_f.zhlist.length>0&&data.yd_f.zhlist[ 0 ].hlist&&data.yd_f.zhlist[ 0 ].hlist[ 0 ].hdjdydm) {
 		let qlrArr = data.yd_gr.filter( ( val ) => {
 			return val.grlb == '出让方'
 		} )
@@ -3236,7 +3236,7 @@ const getXnzzh = async ( ywbh, hddy, callback ) => {
 
 //限购
 const xgzcFn = async ( ywbh, hddy, callback ) => {
-	if ( hddy.hdczqllb == '所有权' ) {
+	if ( hddy.hdczqllb == '所有权'&&hddy.sjywmc.indexOf('注销')==-1) {
 		Vue.prototype.$api.checkxgzc( {
 			ywbh: ywbh
 		} ).then( res => {
@@ -3421,6 +3421,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	await fileCheck(ywbh,modulesData)
 	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){
         await zjjgComFn( modulesData, ywxh, ywbh, hddy );
+	}
+	if( window.baseConfig.versionType.indexOf( '北海' ) >=0){
+		if(hddy.sjywmc == '期房买卖'){
+			await gyfejy(modulesData)
+		}
 	}
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
 		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
@@ -5520,6 +5525,24 @@ const validateScroll = (form) =>{
 		}
 		return {top:top,text:text}
 	}catch(e){}
+}
+//校验共有份额
+const  gyfejy = (data)=>{
+	return new Promise(ressolve=>{
+		if(data.jd_ql.syq[0].gyqk!='按份共有'){
+			ressolve()
+			return false
+		}
+		let gyfe = 0
+		data.jd_ql.syq.forEach(item=>{
+			gyfe = Number(gyfe) + Number(item.gyfe)
+		})
+		if(Number(gyfe)!=100){
+			Vue.prototype.$loading.hide()
+			Vue.prototype.$message.error('买方共有份额之和不等于100')
+		}else{ressolve()}
+	
+	})
 }
 export default {
 	sm2EncryptionFn,

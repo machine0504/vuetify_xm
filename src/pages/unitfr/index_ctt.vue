@@ -120,7 +120,7 @@ export default {
                     this.fddbr.zjhm=v.id
                     this.fddbr.grqch=v.name
                     this.fddbr.lxdh=v.telephone
-                }else if(v.type=='委托代理人'){
+                }else if(v.type=='单位管理员'){
                     this.wtdlr.grqch=v.name
                     this.wtdlr.zjhm=v.id
                     this.wtdlr.lxdh=v.telephone

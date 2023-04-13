@@ -320,6 +320,18 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'ljxqbz'
     }
+    //延安住建现房
+    let jysyzb={
+        hdzsmc:'(交易所)预转本',
+        sjywmc:'(交易所)预转本',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_xf_lpb?ywxh=15951&ywxlxh=18298');
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'jysyzb'
+    }
     //延安涉企不动产登记
     let sqbdcdj={
         hdzsmc:'涉企不动产登记',
@@ -488,6 +500,9 @@ function customMenuAddGroup(menu){
                 }
                 if(window.baseConfig.versionType.indexOf('延安') != -1&&grInfo.dqdwlb=='资规局'){
                     menu[i].children.push(ljxqbz)
+                }
+                if(window.baseConfig.versionType.indexOf('延安') != -1&&grInfo.dqdwlb.indexOf('住建')!=-1){
+                    menu[i].children.push(jysyzb)
                 }
             }
             else if(v.fzmc.indexOf('一件事')!=-1){
