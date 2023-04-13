@@ -7,10 +7,10 @@
         </div>
         <v-card-text class="pb-0">
             <v-row>
-                <v-col v-if="zt==0" cols="12" sm="6" class="py-0">
+                <v-col v-if="!zt"  cols="12" sm="6" class="py-0">
                     <bit-input label="分行名称" auto-grow  v-model='search.fhmc' ></bit-input>
                 </v-col>
-                <v-col v-if="zt==0" cols="12" sm="6" class="py-0">
+                <v-col v-if="zt"  cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
                         label='总行名称'
@@ -18,13 +18,14 @@
                         :items="zhmc" 
                         dense
                         chips
+                        messages="若总行名称未查询到您的开户行信息,可点击切换按钮输入分行名称查询"
                         :value ='zhmctext'
                         :readonly="search.zhmc!=''&&search.zhmc!=null&&search.zhmc!=undefined"
                         clearable
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
-                <v-col v-if="zt==0"  cols="12" sm="6" class="py-0">
+                <v-col  cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
                         label='开户行所在地:'
@@ -37,13 +38,14 @@
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
-                <v-col v-if="zt==1" cols="12" sm="6" class="py-0">
+                <v-col  cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
                         label='开户行网点:'
                         v-model="bankId"
                         :items="bankArr"
                         dense
+                        @focus="searchFocus"
                         :readonly="bankId!=''&&bankId!=null&&bankId!=undefined"
                         clearable
                         chips
@@ -53,11 +55,10 @@
             </v-row>
         </v-card-text>
         <v-card-actions>
-            <v-col class="pt-0 d-flex justify-space-around" cols="12">
-                <v-btn v-if="zt==0"  x-large color="primary" @click="cancel">关闭</v-btn>
-                <v-btn v-if="zt==0" x-large color="primary" @click="searchFn">搜索</v-btn>
-                <v-btn v-if="zt==1"  x-large color="primary" @click="init">重新搜索</v-btn>
-                <v-btn v-if="zt==1"  x-large color="primary" @click="SearchEmit">确认</v-btn>
+            <v-col class="pt-0 d-flex " style="justify-content: flex-end;" cols="12">
+                <v-btn   style="margin-right: 5px" @click="changezt" large color="primary" >切换</v-btn>
+                <v-btn   style="margin-right: 5px" large color="primary" @click="cancel">关闭</v-btn>
+                <v-btn   large color="primary" @click="SearchEmit">确认</v-btn>
             </v-col>
         </v-card-actions>
         </v-card>
@@ -84,7 +85,12 @@ export default {
             isshow:false,
             zhmctext:'',
             versionType: window.baseConfig.versionType,
-            zt:0,
+            zt:true,
+
+            search_zhmc:'',
+            search_csmc:'',
+            search_fhmc:''
+
         }
     },
     props:{
@@ -105,7 +111,7 @@ export default {
     watch:{
         showbank:function(){
             if(this.showbank==true){
-                
+                this.zt = true
                 this.isshow = this.showbank
                 this.bankArr = []
                 this.search = {
@@ -117,6 +123,9 @@ export default {
                     this.search.csmc = '重庆市'
                 }
                 this.bankId = ''
+                this.search_zhmc = ''
+                this.search_csmc = ''
+                this.search_fhmc = ''
             }
         },
         isshow:function(){
@@ -146,6 +155,53 @@ export default {
         
     },
     methods:{
+        //当聚焦时搜索联行名称
+        searchFocus(){
+            if(this.search_zhmc==this.search.zhmc&&this.search.csmc == this.search_csmc  &&this.search_fhmc == this.search.fhmc ){
+                return false
+            }
+            this.bankArr = []
+            if(this.search.csmc==''||this.search.csmc==undefined){
+                this.$message.error('开户行所在地不能为空!')
+                return false
+            }
+            if(this.zt&&(this.search.zhmc==''||this.search.zhmc==undefined)){
+                this.$message.error('总行名称不能为空!')
+                return false
+            }
+            if(!this.zt&&(this.search.fhmc==''||this.search.fhmc==undefined)){
+                this.$message.error('支行名称不能为空!')
+                return false
+            }
+            try{
+                this.zhmcArr.forEach(item=>{
+                    if(item.dickey==this.search.zhmc){
+                        this.search.hbdm = item.dicvalue
+                    }
+                })
+                this.$loading.show()
+                if(this.title == '收款企业'){
+                    this.search.type = '预售房'
+                }
+                //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
+                this.$http.post('/pay/getLhhInfo',{...this.search}).then(res=>{
+                    if(res.length<1){
+                        this.$message.error('未搜索到支行数据!')
+                        return false 
+                    }
+                    this.bankArrObj = res
+                    res.forEach(item=>{
+                        this.bankArr.push(item.yhmc)
+                    })
+                    this.bankArr.push('必特思维银行')
+                    this.search_zhmc = this.search.zhmc
+                    this.search_csmc = this.search.csmc 
+                    this.search_fhmc = this.search.fhmc
+                })
+            }catch(e){
+                this.bankArr.push('测试银行')
+            }
+        },
         cancel(){
             this.isshow = false
         },
@@ -179,7 +235,7 @@ export default {
                         this.bankArr.push(item.yhmc)
                     })
                     this.bankArr.push('必特思维银行')
-                    this.zt=1
+                   
                     
                 })
             }catch(e){
@@ -209,13 +265,12 @@ export default {
                 
             }
         },
-        init(){
-            this.search = {}
-            if(this.versionType.indexOf('重庆')>=0){
-                    this.search.csmc = '重庆市'
-                }
-            this.zt =0
+        changezt(){
+            this.zt = !this.zt
+            this.search.zhmc = ''
+            this.search.fhmc = ''
         },
+
     },
 }
     

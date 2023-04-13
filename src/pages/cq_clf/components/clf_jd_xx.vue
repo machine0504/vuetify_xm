@@ -275,7 +275,7 @@
 					</template>
 					
 				</template>
-				<div v-if="versionType.indexOf('延安')>=0">
+				<div v-if="versionType.indexOf('延安')>=0||versionType.indexOf('重庆')>=0">
 					<bit-title :title="'卖方信息'">
 					</bit-title>
 					<template v-for="(gr, index) in datainfo.yd_gr">
@@ -317,6 +317,7 @@
 					</template>
 				</div>
 			</v-form>
+			
 		</div>
 	
 	</div>

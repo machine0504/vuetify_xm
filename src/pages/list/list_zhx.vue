@@ -263,7 +263,7 @@ export default {
 						},
 						{
 							label:'执行人/被执行人',
-							value:'grqch',
+							value:'dwqch',
 							type:'input'
 						},
 						{
@@ -314,7 +314,6 @@ export default {
 			if(this.ywxh == '15926'){
 				
 				this.headers = [
-					{ text: '序号', align: 'center nowrap', value: 'xh' },
 					{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },
 					{ text: '业务', align: 'center', value: 'sjywmc' },
 					{ text: '坐落', align: 'center', value: this.ywxh==19211 || this.ywxh==15786?'zzl':'zl' },

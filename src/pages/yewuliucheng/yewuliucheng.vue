@@ -123,6 +123,10 @@
             <v-col v-if="(item.sjywmc=='期房按揭')&&versionType.indexOf('邢台')>=0" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="抵押权人" v-model="item.dyqr" disabled></bit-input>
             </v-col>
+
+            <v-col v-if="item.llywmc.indexOf('资金监管节点核定') != -1" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="项目监管账户余额" v-model="item.sumje" disabled></bit-input>
+            </v-col>
           </v-row>
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
