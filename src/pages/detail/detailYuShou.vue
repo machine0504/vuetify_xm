@@ -1173,7 +1173,7 @@
           <!-- 上传资料 拉取-->
           <div class="modules-div">
             <template v-if="zjlbData && zjlbData.length>0">
-              <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+              <up-load :ywbh="ywbh" :zjlbData="zjlbData" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
             </template>
           </div>
         </v-form>
