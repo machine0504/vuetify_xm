@@ -168,17 +168,19 @@
           </template>
           <!-- 坐落 -->
           <template v-slot:item.zl="{ item }">
-
-            <template v-if="item.sjywmc.indexOf('预售许可')!=-1||item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1">
+            <template v-if="item.sjywmc == '预售方案'||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
+              <span style="margin-right:5px">{{item.zdzl}}</span>
+              <span v-if='item.ldhTmp&&item.ldhTmp.length>0' style="margin-right:5px">{{item.ldhTmp.toString()}}</span>
+            </template>
+            
+            <template v-else-if="item.sjywmc.indexOf('预售许可')!=-1||item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
               <span>{{item.zzl}}</span>
+              <span v-if="item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
             </template>
             <template v-else-if="item.sjywmc.indexOf('存量房资金监管')!=-1">
               <span>{{item.zl}}</span>
             </template>
-            <template v-else-if="item.sjywmc.indexOf('预售方案')!=-1||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
-              <span style="margin-right:5px">{{item.zdzl}}</span>
-              <span v-if='item.ldhTmp&&item.ldhTmp.length>0' style="margin-right:5px">{{item.ldhTmp.toString()}}</span>
-            </template>
+          
             <template v-else-if="item.sjywmc.indexOf('资金监管协议备案')!=-1">
               <span>{{item.xmmc}}{{item.xmzl}}{{item.lh}}</span>
 
@@ -187,8 +189,8 @@
               <span>{{item.xmzl}}</span>
             </template>
             <template v-else-if="item.sjywmc.indexOf('期房限制')!=-1">
-              <span v-for="lh in item.ldhTmp" :key="lh">{{item.zljx}}{{lh}}</span>
-              <span >共{{item.hcount}}套</span>
+              <span >{{item.zl}}</span>
+              <span v-if="item.hcount>1">共{{item.hcount}}套</span>
             </template>
             <template v-else>
               <span>{{item.zl}}</span>
