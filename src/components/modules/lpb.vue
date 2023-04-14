@@ -395,23 +395,7 @@
                 </v-tab-item>
               </template>
 
-              <!-- 房屋导出excel表 -->
-              <template v-if="versionType.indexOf('北海')!=-1">
-                <v-tab :href="`#tab_fwdc`">
-                  <span>房屋导出excel表</span>
-                </v-tab>
-                <v-tab-item :value="`tab_fwdc`" style="padding: 0;">
-                  <v-data-table :height="(containerRefOffsetHeight-107)+'px'" class="bit-table" :headers="fwdcHeaders" :items="dialogInfoHistory.info.fwdc" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
-                    <!-- 未获取到或匹配到数据 -->
-                    <template v-slot:no-data>
-                      <bit-empty tip="未获取到数据"></bit-empty>
-                    </template>
-                    <template v-slot:no-results>
-                      <bit-empty tip="未获取到数据"></bit-empty>
-                    </template>
-                  </v-data-table>
-                </v-tab-item>
-              </template>
+      
             </v-tabs>
           </div>
           <div class="bit_dialog_info_btn">
@@ -503,9 +487,9 @@ export default {
         { text: '登簿/审核日期', align: 'center', class: 'bit-table-header font', value: 'type' },
       ]
       this.xzxzxxHeaders = [
+        { text: '业务编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
         { text: '业务大类名称', align: 'center', class: 'bit-table-header font', value: 'ywdl' },
         { text: '业务细类名称', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
-        { text: '业务编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
         { text: '限制标的', align: 'center', class: 'bit-table-header font', value: 'xzbd' },
         { text: '限制文号', align: 'center', class: 'bit-table-header font', value: 'xzwh' },
         { text: '被限制人', align: 'center', class: 'bit-table-header font', value: 'xzjg' },
@@ -622,15 +606,6 @@ export default {
         { text: '办结时间', align: 'center', class: 'bit-table-header font', value: 'bjsj' },
         { text: '发起人', align: 'center', class: 'bit-table-header font', value: 'cjrmc' },
       ],
-      fwdcHeaders: [
-        { text: '房屋坐落', align: 'center', class: 'bit-table-header font', value: 'zl' },
-        { text: '建筑面积', align: 'center', class: 'bit-table-header font', value: 'jzmj' },
-        { text: '套内面积', align: 'center', class: 'bit-table-header font', value: 'tnmj' },
-        { text: '分摊面积', align: 'center', class: 'bit-table-header font', value: 'ftmj' },
-        { text: '规划用途', align: 'center', class: 'bit-table-header font', value: 'ghyt' },
-        { text: '拟售单价', align: 'center', class: 'bit-table-header font', value: 'nsdj' },
-        { text: '拟售总价', align: 'center', class: 'bit-table-header font', value: 'nszj' },
-      ]
     };
   },
   created() {
