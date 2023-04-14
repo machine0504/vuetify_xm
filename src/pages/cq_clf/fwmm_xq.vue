@@ -221,8 +221,6 @@ export default {
         }else{
             this.status = this.statusObj.yjnr
         }
-        
-        
         // if(this.versionType.indexOf('延安')>=0||this.versionType.indexOf('重庆')>=0){
         //     this.stepCount = 4
         // }
@@ -415,6 +413,10 @@ export default {
                     })
                     if(!this.modulesData.hd.agentInfo){
                         this.modulesData.hd.agentInfo = {}
+                    }
+                    //初始化抵押信息
+                    if(this.modulesData.hd.mortgageInfo==null||this.modulesData.hd.mortgageInfo==undefined||this.modulesData.hd.mortgageInfo==''){
+                        this.modulesData.hd.mortgageInfo = {}
                     }
                     this.modulesData.jd_gr.forEach(jd=>{
                         if(jd.qllb=='所有权'){
@@ -717,7 +719,6 @@ export default {
                                 
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(async res=>{
-                                    this.initYw()
                                     this.$loading.show()
                                     await this.initYw()
                                     this.$loading.show()

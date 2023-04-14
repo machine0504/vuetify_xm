@@ -36,9 +36,8 @@
           <v-tab @click='Step=0' :value="0">1.业务</v-tab>
           <v-tab @click='Step=1' :value="1">2.开发企业</v-tab>
           <v-tab @click='Step=3' :value="3">3.商品房</v-tab>
-          <v-tab @click='Step=7' :value="7">4.价格备案情况</v-tab>
-          <v-tab @click='Step=8' :value="8">5.预售资金监管</v-tab>
-          <v-tab @click='Step=14' :value="14" v-if="this.ywbh != ''">6.附件上传</v-tab>
+          <v-tab @click='Step=8' :value="8">4.预售资金监管</v-tab>
+          <v-tab @click='Step=14' :value="14" v-if="this.ywbh != ''">5.附件上传</v-tab>
         </v-tabs>
       </div>
     </div>

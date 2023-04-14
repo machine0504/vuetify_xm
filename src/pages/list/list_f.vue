@@ -435,11 +435,16 @@ export default {
 				})
 				//校验 选择房屋 状态ywxl一致
 				let canNext = true;
-				for(let val of validateArr) {
-					if(val.ywxl!=validateArr[0].ywxl){
-						console.log(val)
-						canNext = false;
-						break;
+				//20230413 在建工程抵押不校验
+				if(this.ywdy.hddy.hdczqllb==='抵押权'&&this.ywdy.hddy.sjywmc==='在建工程最高额抵押'){
+					canNext = true;
+				}else{
+					for(let val of validateArr) {
+						if(val.ywxl!=validateArr[0].ywxl){
+							console.log(val,validateArr[0])
+							canNext = false;
+							break;
+						}
 					}
 				}
 				if(canNext){
