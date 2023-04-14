@@ -167,28 +167,6 @@
 					this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
 						indexModulesData = resModulesData;
 						indexModulesData = this.$bit.initKDXXFn(indexModulesData);
-						if(this.zt==0){
-							indexModulesData.zjr = []
-							indexModulesData.hd.agentInfo = {}
-							indexModulesData.zjr.push(
-								{
-									grlb:'法定代理人',
-									grqch: this.grInfo.grqch,
-									zjlb:  this.grInfo.zjlb,
-									zjhm: this.grInfo.zjhm,
-									js:'法定代理人',
-									dwxh:this.grInfo.dwinfo.dwxh,
-									zjrlb:'已登代理人'
-								}
-							)
-							//被代理人与代理人的关系对应在预存数据表 
-							indexModulesData.yd_gr.forEach(yd=>{
-								if(yd.qllb=='所有权'){
-									indexModulesData.hd.agentInfo[yd.zjhm] = this.grInfo.zjhm
-								}
-							})
-							
-						}
 						let ywbh = await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '')
 						this.$router.replace(`fwmm_xq?ywbh=${ywbh}&ywxh=${this.ywxh}`)
 					})
