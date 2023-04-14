@@ -33,7 +33,7 @@
 										<bit-input 
 										disabled 
 										auto-grow 
-										label="开发企业证件类别" 
+										label="开发企业全称" 
 										v-model="grInfo.dwinfo.dwqch"
 									></bit-input>
 						</v-col>
