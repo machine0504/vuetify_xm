@@ -8,11 +8,13 @@
       <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
         获取签署文件
       </v-btn>
+      <v-btn styl="margin-left:10px" @click="TLMultipleDzzzDialog = true" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0">
+        批量获取电子证照
+      </v-btn>
       <div v-if="!uploadState || !uploadEdit">
         <div class="bit-title" v-if="!notitle">
           <bit-title title="附件资料">
             <slot name='title'></slot>
-
             <template slot="btn" v-if="uploadEdit">
               <v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList && $bit.deviceType == 'Mobile'">
                 <span style="font-size: 16px">获取电子证照</span>
@@ -188,6 +190,26 @@
         </template>
       </div>
       <zjupload :ywbh="ywbh" v-if="uploadState && uploadEdit" @ZJdetail="editZj"></zjupload>
+      <!-- 铜陵批量获取电子证照 -->
+      <v-dialog v-model="TLMultipleDzzzDialog" max-width="290">
+        <v-card>
+          <v-card-text>
+            <bit-checkbox v-model="TLDzzzlistSelectArr" :items="[{text:item.wjmc,value:zjName(item.wjmc)}]" v-for="(item,index) in TLDzzzListData" :key="'TLCheckbox_'+index" style="padding-top:10px;"></bit-checkbox>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.TLMultipleDzzzDialog = false;this.TLDzzzlistSelectArr = []}">
+              取消
+            </v-btn>
+            <v-btn color="green darken-1" text @click="getMultipleTLDzzzByToken">
+              扫码枪获取
+            </v-btn>
+            <v-btn color="green darken-1" text @click="getMultipleTLDzzzByFace" v-if="$bit.deviceType == 'Mobile'">
+              人脸获取
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
       <!-- 铜陵电子证照选择 -->
       <v-dialog v-model="TLSelectDialog" max-width="290">
         <v-list>
@@ -217,12 +239,21 @@
           <v-card-text>
             <bit-input v-model="authToken" placeholder="请使用扫码枪扫描获取token"></bit-input>
           </v-card-text>
-          <v-card-actions>
+          <v-card-actions v-if="!isMultipleModel">
             <v-spacer></v-spacer>
             <v-btn color="green darken-1" text @click="()=>{this.TLDialog = false;this.authToken = ''}">
               取消
             </v-btn>
             <v-btn color="green darken-1" text @click="getTLmarry">
+              确认
+            </v-btn>
+          </v-card-actions>
+          <v-card-actions v-if="isMultipleModel">
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.TLDialog = false;this.authToken = '',isMultipleModel = false,this.TLMultipleDzzzDialog = true}">
+              取消
+            </v-btn>
+            <v-btn color="green darken-1" text @click="getMultipleTLDzzz(authToken)">
               确认
             </v-btn>
           </v-card-actions>
@@ -477,7 +508,11 @@ export default {
       TLDialogDHY: false,
       DHYbdcdydm: '',
       DHYitems: [],
-      DHYtab: 0
+      DHYtab: 0,
+      TLMultipleDzzzDialog: false,
+      TLDzzzListData: [],
+      TLDzzzlistSelectArr: [],
+      isMultipleModel: false
     };
   },
   props: {
@@ -639,6 +674,7 @@ export default {
           this.zjlistData = nVal;
         }
       }
+      this.TLDzzzListData = this.zjlistData.filter(item => this.zjSet(item.wjmc))
     },
   },
   directives: {
@@ -1251,6 +1287,92 @@ export default {
           }
         }
       })
+    },
+    //铜陵批量获取电子证照
+    getMultipleTLDzzz(token) {
+      if (!token) {
+        this.$message.error('请输入token!')
+        return
+      }
+      this.$http.post('/adiAllPost/dsj-dzzz-zzxzList', {
+        CertificateType: this.TLDzzzlistSelectArr.join(','),
+        authToken: token,
+        ywbh: this.ywbh,
+      }).then(res => {
+        if (res.dataList) {
+          res.dataList.forEach(getedFile => {
+            this.zjlistData.forEach((zj, zjIndex) => {
+              if (this.zjName(zj.wjmc) == getedFile.certificateType) {
+                if (getedFile.format == 'pdf') {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: zj.wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: zj.wjmc,
+                      imgdata: getedFile.fileBase64,
+                      sjly: "大数据中心",
+                      suffix: "pdf"
+                    })
+                    .then((res) => {
+                      this.zjlistData[zjIndex].uploadList.push(res);
+                      this.TLMultipleDzzzDialog = false
+                      this.TLDzzzlistSelectArr = []
+                      this.TLDialog = false
+                    });
+                } else {
+                  //证件压缩
+                  this.$bit.dealImage(
+                    "data:image/jpeg;base64," + getedFile.fileBase64,
+                    1400,
+                    (dataurl) => {
+                      this.$http
+                        .post("/file/upload", {
+                          zjxh: zj.wjxh,
+                          ywbh: this.ywbh,
+                          zjmc: zj.wjmc,
+                          imgdata: dataurl,
+                          sjly: "大数据中心"
+                        })
+                        .then((res) => {
+                          this.zjlistData[zjIndex].uploadList.push(res);
+                          this.TLMultipleDzzzDialog = false
+                          this.TLDzzzlistSelectArr = []
+                          this.TLDialog = false
+                        });
+                    }
+                  )
+                }
+              }
+            })
+          })
+        } else {
+          this.$confirm("未找到,请手动上传.014MDX", [
+            {
+              text: "知道啦",
+            },
+          ]);
+        }
+      })
+    },
+    //铜陵人脸识别批量获取电子证照
+    getMultipleTLDzzzByFace() {
+      if (this.TLDzzzlistSelectArr.length == 0) {
+        this.$message.error('请选择要获取的证件名称！')
+        return
+      }
+      window.bitPlugins.dzzz(this.TLDzzzlistSelectArr[0]).then(res => {
+        this.getMultipleTLDzzz(res.fvtoken)
+      })
+    },
+    //铜陵人扫码枪批量获取电子证照
+    getMultipleTLDzzzByToken() {
+      if (this.TLDzzzlistSelectArr.length == 0) {
+        this.$message.error('请选择要获取的证件名称！')
+        return
+      }
+      this.TLDialog = true
+      this.TLMultipleDzzzDialog = false
+      this.isMultipleModel = true
     },
     // 铜陵人脸识别获取电子证照
     renlian(wjmc, wjxh, index) {
