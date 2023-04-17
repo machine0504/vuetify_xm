@@ -188,6 +188,9 @@
             if(this.grInfo.dwinfo.dwlb=='经纪企业'&&(this.ywxh==16316||this.ywxh==80290)){
                this.zt = 1 
             }
+            if(this.grInfo.dwinfo.dwlb=='住建/房管'&&(this.ywxh==16316||this.ywxh==80290)){
+               this.zt = 1 
+            }
 		    this.searchFndata()
 		},
         async mounted(){
