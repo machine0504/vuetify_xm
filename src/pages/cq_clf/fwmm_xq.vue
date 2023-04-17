@@ -204,7 +204,6 @@ export default {
         }
     },
     async created(){
-        console.log('ppp')
         //重庆如果人脸识别不通过 无法自动备案 需要回备库推送备案信息 来让后台提交流程
         this.$loading.show()
         //获取ywdy

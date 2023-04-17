@@ -160,6 +160,85 @@
                               <bit-input disabled auto-grow label="是否有电梯" :value="ldxx.sfydt==0?'否':'是'"></bit-input>
                             </v-col>
                           </v-row>
+                          <div class="bit-title">
+                            <bit-title title="国有土地使用权证"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="证号" disabled v-model="ldxx.tdsyzh" clearable auto-grow></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="土地批准用途" disabled :items="$selectList.tdyt" itemText="dickey" itemValue="dicvalue" v-model="ldxx.tdyt" clearable></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="土地使用权批准面积" auto-grow disabled v-model='ldxx.zdmj'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="权证类型" auto-grow disabled v-model='ldxx.qllx'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="土地使用权取得方式" auto-grow disabled v-model='ldxx.qdfs'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="发证日期" auto-grow disabled v-model='ldxx.fzrq'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-date label="使用权起始日期" disabled v-model='ldxx.qsrq' :today="false"></bit-date>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-date label="使用权终止日期" disabled v-model='ldxx.zzrq' :today="false"></bit-date>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="建设用地规划许可证"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="证号" auto-grow disabled v-model='ldxx.jsydghxkzh'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="用地面积" v-model='ldxx.zdmj' auto-grow disabled></bit-input>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="建设工程规划许可证"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="证号" auto-grow disabled v-model='ldxx.jsgcghxkzh'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="建筑面积" auto-grow disabled v-model='ldxx.jzmj'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="规划编号" auto-grow disabled></bit-input>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="建筑工程施工许可证"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="证号" auto-grow disabled v-model='ldxx.jzgcsgxkzh'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="建筑规模" v-model='ldxx.xmztz' auto-grow disabled></bit-input>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="测绘单位"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="单位全称" auto-grow disabled v-model='ldxx.jzgcsgxkzh'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="竣工日期" v-model='ldxx.xmztz' auto-grow disabled></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="建筑物状态" v-model='ldxx.xmztz' auto-grow disabled></bit-input>
+                            </v-col>
+                          </v-row>
                         </v-card-text>
                       </v-card>
                     </template>
@@ -167,8 +246,9 @@
                 </template>
               </v-tab-item>
             </template>
+
             <!-- 规划信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_ghxx`">
                 <span>规划信息</span>
               </v-tab>
@@ -225,7 +305,7 @@
             </template>
 
             <!-- 建设信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_jsxx`">
                 <span>建设信息</span>
               </v-tab>
@@ -279,7 +359,7 @@
             </template>
 
             <!-- 面积预测绘信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_mjychxx`">
                 <span>面积预测绘信息</span>
               </v-tab>
@@ -318,7 +398,7 @@
             </template>
 
             <!-- 价格备案信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_jgbaxx`">
                 <span>价格备案信息</span>
               </v-tab>
@@ -380,7 +460,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="发证时间" v-model="ysxx.fzrq"></bit-input>
                             </v-col>
-                            <v-row class="pa-0 ma-0">
+                            <v-row class="pa-0 ma-0" v-if="versionType.indexOf('北海')==-1">
                               <v-col cols="5" class="text-left" style="font-size: 1.025rem;margin-top: 5px;white-space: nowrap;">
                                 预售许可方案及变更信息：
                               </v-col>
@@ -400,6 +480,23 @@
               </v-tab-item>
             </template>
 
+            <!-- 房屋导出excel表 -->
+            <template v-if="versionType.indexOf('北海')!=-1">
+              <v-tab :href="`#tab_fwdc`">
+                <span>房屋导出excel表</span>
+              </v-tab>
+              <v-tab-item :value="`tab_fwdc`" style="padding: 0;">
+                <v-data-table class="bit-table" :headers="fwdcHeaders" :items="dialogData.fwdc" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                  <!-- 未获取到或匹配到数据 -->
+                  <template v-slot:no-data>
+                    <bit-empty tip="未获取到数据"></bit-empty>
+                  </template>
+                  <template v-slot:no-results>
+                    <bit-empty tip="未获取到数据"></bit-empty>
+                  </template>
+                </v-data-table>
+              </v-tab-item>
+            </template>
           </v-tabs>
         </div>
         <div class="bit_dialog_info_btn">
@@ -456,6 +553,7 @@ export default {
         mjychxx: [{}],
         jgbaxx: [{}],
         ysxx: [{}],
+        fwdc:[{}]
       },
       tipzd: [
         { text: '房号', zd: 'fh' },
@@ -464,7 +562,19 @@ export default {
         { text: '规划用途', zd: 'ghyt' },
         { text: '房屋性质', zd: 'fwxz' },
         { text: '坐落', zd: 'zl' },
-      ]
+      ],
+      fwdcHeaders: [
+        { text: '房屋坐落', align: 'center', class: 'bit-table-header font', value: 'zl' },
+        { text: '建筑面积', align: 'center', class: 'bit-table-header font', value: 'jzmj' },
+        { text: '套内面积', align: 'center', class: 'bit-table-header font', value: 'tnmj' },
+        { text: '分摊面积', align: 'center', class: 'bit-table-header font', value: 'ftmj' },
+        { text: '规划用途', align: 'center', class: 'bit-table-header font', value: 'ghyt' },
+        { text: '拟售单价', align: 'center', class: 'bit-table-header font', value: 'nsdj' },
+        { text: '拟售总价', align: 'center', class: 'bit-table-header font', value: 'nszj' },
+      ],
+      saveInfo: {
+        jd_f: {}
+      }
     };
   },
   async mounted() {

@@ -56,6 +56,8 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
                                     if(m.hdmc=='申请'&&m.sjywmc=='存量房买卖合同注销'){
                                         m.hddyymxh = m.hddyymxh.replace('list_zjwq', 'list_staff');
+                                    }else if(m.hdmc=='申请'&&window.baseConfig.versionType.indexOf('重庆')>=0&&(m.sjywmc == '存量房买卖抵(买卖)'||m.sjywmc == '存量房转移（买卖）')){
+                                        m.hddyymxh = m.hddyymxh.replace('list_fb', 'staff_clf');
                                     }
                                     else if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
