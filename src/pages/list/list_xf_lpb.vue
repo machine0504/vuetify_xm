@@ -490,7 +490,7 @@ export default {
 								indexModulesData.ywxh = this.ywxh;
 								indexModulesData.businessinfo.wqxtywzt = validateArr[0].ywxl?validateArr[0].ywxl:'';
 								if(this.$route.query.ywxlxh){
-									indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+									indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
 									indexModulesData.hd.ywxlxhAbled = false;
 								}else{
 									indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
