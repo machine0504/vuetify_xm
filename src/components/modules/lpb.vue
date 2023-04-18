@@ -210,12 +210,12 @@
                               <!-- <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="房屋分层分户图" v-model="fwxx.fcfht" suffix="㎡"></bit-input>
 															</v-col> -->
-                              <!-- <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="未封闭阳台数" v-model="fwxx.wfbyts" suffix="㎡"></bit-input>
 															</v-col>
 															<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
 																<bit-input disabled auto-grow label="封闭阳台数" v-model="fwxx.fbyts" suffix="㎡"></bit-input>
-															</v-col> -->
+															</v-col>
                             </v-row>
                           </v-card-text>
                         </v-card>

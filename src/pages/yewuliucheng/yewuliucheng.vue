@@ -364,6 +364,13 @@ export default {
             item.qlqsrq2 = this.$bit.bitDateFormat(item.qlqsrq)
             item.qlqsrq2 = item.qlqsrq2.substring(0, 10)
           }
+          if(item.jzhwzht){
+            this.jzwzt.forEach(ob=>{
+              if(ob.dickey==item.jzhwzht){
+                item.jzhwzhtt = ob.dicvalue
+              }
+            })
+          }
 
         } catch (e) {
 
@@ -532,7 +539,8 @@ export default {
       msf: '',
       ywbh: ''
     },
-    dialog2: false
+    dialog2: false,
+    jzwzt:[]
   }),
   created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -542,7 +550,7 @@ export default {
   mounted() {
     this.searchData = this.$getSearch('yewuliucheng')
     this.searchFn()
-
+    this.jzwzt = JSON.parse(localStorage.getItem("tempSelectList")).jzwzt
   },
 
   methods: {
@@ -689,7 +697,7 @@ export default {
         this.headers = [
           { text: '业务名称 ', align: 'center', value: 'sjywmc' },
           { text: '业务编号', align: 'center', value: 'ywbh' },
-          { text: '建筑物状态', align: 'center', value: 'jzhwzht' },
+          { text: '建筑物状态', align: 'center', value: 'jzhwzhtt' },
           { text: '房屋坐落', align: 'center', value: 'zl' },
           { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
         ]
