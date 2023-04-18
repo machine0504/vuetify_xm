@@ -294,7 +294,8 @@ export default {
 	            ywbh: that.ywbht,
 	            fileName: v.name,
 	            fileData: that.valueUrl.split(",")[1],
-				zxh:zxh
+				zxh:zxh,
+				istemplate:"template"
 	          }).then((res) => {
 				  console.log("res", res);
 				  that.uploadFile2(that.valueUrl.split(",")[1],v.name,that.ywbht,fileType,res.zxh,res.lh);
