@@ -279,6 +279,10 @@ export default {
 				}
 				if(this.$route.query.yjnr!=''&&this.$route.query.yjnr!=null&&this.$route.query.yjnr!=undefined){
                     this.$loading.show()
+					if(this.ywData.hd.sjywmc.indexOf('存量房')>=0||this.ywData.hd.sjywmc.indexOf('发布')>=0||this.ywData.hd.sjywmc.indexOf('委托')>=0){
+						this.DownSubmit()
+						return false
+					}
 					let yjnr = this.$route.query.yjnr
 					if(this.$route.query.yjnr.indexOf('房源委托')>=0){
                         yjnr = '同意'
@@ -414,10 +418,8 @@ export default {
 							this.ywData.hd.faceStatus[this.grInfo.zjhm] = true
 							this.$api.saveData(this.ywData)
 						}
-						//this.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {ywbh: this.ywbh,grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm,rzbd: 1,cwyy: ''})
+						
 					}).catch(async e=>{
-						//this.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {ywbh: this.ywbh,grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm,rzbd: 0,cwyy: ''})
-						//重庆暂时不启用线下签署模式
 						if(!this.ywData.hd.faceStatus){
 							this.ywData.hd.faceStatus = {}
 							this.ywData.hd.faceStatus[this.grInfo.zjhm] = false

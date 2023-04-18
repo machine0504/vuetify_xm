@@ -297,6 +297,7 @@
 				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心'],
 				allXzqh:[],
 				zjjgzjhm:false,
+				jgsfba:false,
 				//数据字典
 				zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).personzjlb,
 				showsfz:true
@@ -433,6 +434,10 @@
 								this.dw.lx[0].lxxxdz=res.data.YWXX.ZS
 								this.$forceUpdate()
 							}
+							//重庆调用租赁接口返回经纪机构备案证明编号
+							if(this.isChongQing && (this.dw.dwlb.indexOf("经纪")!=-1 || this.dw.dwlb.indexOf("租赁")!=-1)){
+								this.jjjgbazmbhcx();
+							}
 						}).catch((e) => {
 							this.showMore=true
 						});
@@ -449,7 +454,7 @@
 					}
 				})
 				//马玉杰20220630-004
-				if(dwlb.indexOf('经纪企业')!=-1){
+				if(this.dw.dwlb.indexOf('经纪企业')!=-1){
 					this.dwlb_zjqy=false
 					this.dw.zzzjqc = '房地产经纪机构备案证明';
 					this.zjjgzjhm=true
@@ -493,6 +498,22 @@
 					}
 				}
 			},
+			canZzzzhmEdit(){
+				if(!this.ifEdit){
+					//不能编辑
+					return false;
+				}else{
+					if(this.isChongQing && (this.dw.dwlb.indexOf("经纪")!=-1 || this.dw.dwlb.indexOf("租赁")!=-1)){
+						if(this.jgsfba){
+							return false;
+						}else{
+							return true;
+						}
+					}else{
+						return this.ifEdit;
+					}
+				}
+			},
 			autocompleteQuery(v){
 			    return this.$http.post("/organization/query", {
 			            dwqch: v
@@ -505,16 +526,55 @@
 			},
 			zzquery(){
 				this.$loading.show()
-				this.$http.post('/adiAllPost/dsj-zj-qyzzdjzs',{zsbh:this.dw.zzzjhm}).then(res=>{
+				if(this.isChongQing && (this.dw.dwlb.indexOf("经纪")!=-1 || this.dw.dwlb.indexOf("租赁")!=-1)){
+					this.jjjgbazmbhcx();
+				}else{
+					this.$http.post('/adiAllPost/dsj-zj-qyzzdjzs',{zsbh:this.dw.zzzjhm}).then(res=>{
+						this.$loading.hide()
+						if(res.JCXX){
+							this.dw.zzsx1rq = res.JCXX.FZRQ
+							this.dw.zzsx2rq = res.JCXX.YXJZRQ
+							this.$forceUpdate();
+						}else{
+							this.$message.error('该资质登记证书编号未查询到数据')
+						}
+						
+					})
+				}
+			},
+			//经纪机构备案证明编号
+			jjjgbazmbhcx(){
+				this.$loading.show()
+				let dwlb;
+				if(this.dw.dwlb.indexOf("经纪")!=-1){
+					dwlb='02';
+				}else if(this.dw.dwlb.indexOf("租赁")!=-1){
+					dwlb='01';
+				}else{
+					dwlb='99';
+				}
+				let sendzl_Post={
+					"DWQCH":this.dw.dwqch,
+					"ZJHM":this.dw.zjhm,
+					"DWLB":dwlb
+				}
+				this.$http.post('/adiAllPost/rent-check-jjjgzzba',sendzl_Post).then(res=>{
 					this.$loading.hide()
-					if(res.JCXX){
-						this.dw.zzsx1rq = res.JCXX.FZRQ
-						this.dw.zzsx2rq = res.JCXX.YXJZRQ
-						this.$forceUpdate();
+					if(res.ZZBAXX && res.ZZBAXX.length>0){
+						res.ZZBAXX.forEach( val => {
+							console.log('租赁接口返回信息',val);
+							if (val.ZT =='已备案') {
+								console.log('已备案');
+								this.dw.zzzjhm = val.ZZBAH;
+								this.jgsfba = true;
+								this.$forceUpdate();
+							}else{
+								this.$message.error('该经纪机构未完成备案')
+							}
+						});
 					}else{
-						this.$message.error('该资质登记证书编号未查询到数据')
+						this.$message.error('该经纪机构备案未查询到数据')
 					}
-					
 				})
 			}
 		}

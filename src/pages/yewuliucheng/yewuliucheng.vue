@@ -39,9 +39,8 @@
             <v-col cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="业务名称" v-model="item.sjywmc" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.sjywmc=='进度勘察'||item.sjywmc=='价格再会商'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>
-            </v-col>
+
+         
 
             <v-col v-if="zt == 1&&(!isChongQing)" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
@@ -50,26 +49,32 @@
             <v-col cols="12" v-if="item.sjywmc=='单位管理'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='进度勘察'||item.sjywmc=='价格再会商'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" sm="12" md="6" lg="4">
               <bit-input auto-grow label="企业名称" v-model="item.dwqch" disabled></bit-input>
             </v-col>
+            <v-col v-if="item.sjywmc=='进度勘察'||item.sjywmc=='价格再会商'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="所属区域" v-model="item.ssxzqhmc" disabled></bit-input>
+            </v-col>
             <v-col v-if="item.sjywmc=='进度勘察'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='价格再会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="项目名称" v-model="item.xmtgm" disabled></bit-input>
             </v-col>
             <v-col v-if="item.sjywmc=='进度勘察'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='价格会商'||item.sjywmc=='价格再会商'||item.sjywmc=='预售方案'" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="规划楼栋号" v-model="item.zhuanghao" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
-            </v-col>
-
             <v-col v-if="item.sjywmc=='进度勘察'" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="申请勘察时间" v-model="item.kcsj" disabled></bit-input>
             </v-col>
-
             <v-col v-if="item.sjywmc=='价格会商'||item.sjywmc=='价格再会商'" cols="12" sm="12" md="6" lg="4">
               <bit-input v-model='item.wylx' auto-grow label="物业类型" disabled></bit-input>
             </v-col>
             <v-col v-if="item.sjywmc=='价格会商'||item.sjywmc=='价格再会商'" cols="12" sm="12" md="6" lg="4">
               <bit-input v-model='item.sbjg' auto-grow label="开盘均价" disabled></bit-input>
             </v-col>
+
+            
+
+            <v-col v-if="item.sjywmc!='单位管理'&&((item.llywmc.indexOf('预售许可') > -1)|| (item.llywmc.indexOf('监管协议') > -1) || (item.llywmc.indexOf('监管付款') > -1) || (item.llywmc.indexOf('监管节点核定') > -1)|| (item.llywmc.indexOf('预售方案') > -1))" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="项目坐落" v-model="item.xmzl" disabled></bit-input>
+            </v-col>
+
+      
 
             <!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
@@ -359,6 +364,13 @@ export default {
             item.qlqsrq2 = this.$bit.bitDateFormat(item.qlqsrq)
             item.qlqsrq2 = item.qlqsrq2.substring(0, 10)
           }
+          if(item.jzhwzht){
+            this.jzwzt.forEach(ob=>{
+              if(ob.dickey==item.jzhwzht){
+                item.jzhwzhtt = ob.dicvalue
+              }
+            })
+          }
 
         } catch (e) {
 
@@ -527,7 +539,8 @@ export default {
       msf: '',
       ywbh: ''
     },
-    dialog2: false
+    dialog2: false,
+    jzwzt:[]
   }),
   created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -537,7 +550,7 @@ export default {
   mounted() {
     this.searchData = this.$getSearch('yewuliucheng')
     this.searchFn()
-
+    this.jzwzt = JSON.parse(localStorage.getItem("tempSelectList")).jzwzt
   },
 
   methods: {
@@ -684,7 +697,7 @@ export default {
         this.headers = [
           { text: '业务名称 ', align: 'center', value: 'sjywmc' },
           { text: '业务编号', align: 'center', value: 'ywbh' },
-          { text: '建筑物状态', align: 'center', value: 'jzhwzht' },
+          { text: '建筑物状态', align: 'center', value: 'jzhwzhtt' },
           { text: '房屋坐落', align: 'center', value: 'zl' },
           { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
         ]

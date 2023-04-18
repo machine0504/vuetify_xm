@@ -319,8 +319,8 @@ export default {
 					{ text: '坐落', align: 'center', value: this.ywxh==19211 || this.ywxh==15786?'zzl':'zl' },
 					{ text: '查封/延期来文字号', align: 'center', value: 'jyywzmzshm' },
 					{ text: '执行人', align: 'center', value: 'dwqch' },
-					{ text: '操作人', align: 'center', value: 'cjrmc' },
 					{ text: '被执行人', align: 'center', value: 'bzxrdwqch' },
+					{ text: '操作人', align: 'center', value: 'cjrmc' },
 					{ text: '操作', align: 'center nowrap', value: 'btns' },
 				];
 			}
@@ -393,7 +393,14 @@ export default {
 			let getListData = {};
 			getListData = {...this.tablePageData,ywdyxh:this.ywxh,...this.searchData,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}
 			url = '/business/unite/handlerList';
+			if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案注销'){
+                url ='/bms/search/handlerListWithAggs'
+			}
+			
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
+				if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案注销'){
+					res = res.data
+				}
 				if(this.tablePageData.currPageNo==1){
 					this.listData = res.rows.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 				}else{

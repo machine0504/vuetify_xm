@@ -110,54 +110,133 @@
               <v-tab-item :value="`tab_ldxx`" style="padding: 0;">
                 <template>
                   <v-card outlined style="border: none;" class="px-3">
-                    <template v-for="(ldxx,index) in dialogData.ldxx">
-                      <v-card outlined class="mt-2 mb-3" :key="'ldxx_'+index">
+                    <template>
+                      <v-card outlined class="mt-2 mb-3">
                         <v-card-text class="pa-1 pb-3 pt-0">
                           <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="区县" v-model="ldxx.qx"></bit-input>
+                              <bit-input disabled auto-grow label="区县" v-model="dialogData.ldxx[0].qx"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="路街巷" v-model="ldxx.ljx"></bit-input>
+                              <bit-input disabled auto-grow label="路街巷" v-model="dialogData.ldxx[0].ljx"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="小区/院号" v-model="ldxx.xqyh"></bit-input>
+                              <bit-input disabled auto-grow label="小区/院号" v-model="dialogData.ldxx[0].xqyh"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="幢名称" v-model="ldxx.lh"></bit-input>
+                              <bit-input disabled auto-grow label="幢名称" v-model="dialogData.ldxx[0].lh"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="宗地代码" v-model="ldxx.zddm"></bit-input>
+                              <bit-input disabled auto-grow label="宗地代码" v-model="dialogData.ldxx[0].zddm"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="建筑物基本用途" v-model="ldxx.jzwjbyt"></bit-input>
+                              <bit-input disabled auto-grow label="建筑物基本用途" v-model="dialogData.ldxx[0].jzwjbyt"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="总层数" v-model="ldxx.zcs"></bit-input>
+                              <bit-input disabled auto-grow label="总层数" v-model="dialogData.ldxx[0].zcs"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="地上层数" v-model="ldxx.dscs"></bit-input>
+                              <bit-input disabled auto-grow label="地上层数" v-model="dialogData.ldxx[0].dscs"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="地下层数" v-model="ldxx.dxcs"></bit-input>
+                              <bit-input disabled auto-grow label="地下层数" v-model="dialogData.ldxx[0].dxcs"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="建筑面积" v-model="ldxx.jzmj" suffix="平方米"></bit-input>
+                              <bit-input disabled auto-grow label="建筑面积" v-model="dialogData.ldxx[0].jzmj" suffix="平方米"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="地上面积" v-model="ldxx.dsmj" suffix="平方米"></bit-input>
+                              <bit-input disabled auto-grow label="地上面积" v-model="dialogData.ldxx[0].dsmj" suffix="平方米"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="地下面积" v-model="ldxx.dxmj" suffix="平方米"></bit-input>
+                              <bit-input disabled auto-grow label="地下面积" v-model="dialogData.ldxx[0].dxmj" suffix="平方米"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="总套数" v-model="ldxx.zts"></bit-input>
+                              <bit-input disabled auto-grow label="总套数" v-model="dialogData.ldxx[0].zts"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="建筑结构" v-model="ldxx.jzjg1"></bit-input>
+                              <bit-input disabled auto-grow label="建筑结构" v-model="dialogData.ldxx[0].jzjg1"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="是否有电梯" :value="ldxx.sfydt==0?'否':'是'"></bit-input>
+                              <bit-input disabled auto-grow label="是否有电梯" :value="dialogData.ldxx[0].sfydt==0?'否':'是'"></bit-input>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="国有土地使用权证"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="证号" disabled v-model="dialogData.zdxx[0].tdsyzh" clearable auto-grow></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="土地批准用途" disabled :items="$selectList.tdyt" itemText="dickey" itemValue="dicvalue" v-model="dialogData.zdxx[0].tdyt" clearable></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="土地使用权批准面积" auto-grow disabled v-model='dialogData.zdxx[0].zdmj'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="权证类型" auto-grow disabled v-model='dialogData.zdxx[0].qllx'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="土地使用权取得方式" auto-grow disabled v-model='dialogData.zdxx[0].qdfs'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="发证日期" auto-grow disabled v-model='dialogData.zdxx[0].fzrq'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-date label="使用权起始日期" disabled v-model='dialogData.zdxx[0].qsrq' :today="false"></bit-date>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-date label="使用权终止日期" disabled v-model='dialogData.zdxx[0].zzrq' :today="false"></bit-date>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="建设用地规划许可证"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="证号" auto-grow disabled v-model='dialogData.jsydghxkz[0].jsydghxkzh'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="用地面积" v-model='dialogData.jsydghxkz[0].zdmj' auto-grow disabled></bit-input>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="建设工程规划许可证"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="证号" auto-grow disabled v-model='dialogData.ghxx[0].jsgcghxkzbh'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="建筑面积" auto-grow disabled v-model='dialogData.ghxx[0].ghjzmj'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="规划编号" auto-grow disabled></bit-input>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="建筑工程施工许可证"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="证号" auto-grow disabled v-model='dialogData.jsxx[0].jsgcsgxkzh'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="建筑规模" v-model='dialogData.jsxx[0].jzgm' auto-grow disabled></bit-input>
+                            </v-col>
+                          </v-row>
+                          <div class="bit-title">
+                            <bit-title title="测绘单位"></bit-title>
+                          </div>
+                          <v-row class="pa-0 ma-0">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="单位全称" auto-grow disabled v-model='dialogData.mjychxx[0].chdw'></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-input label="竣工日期" v-model='dialogData.ldxx[0].jgrq' auto-grow disabled></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-select label="建筑物状态" v-model="dialogData.ldxx[0].jzhwzht" item-text="dicvalue" item-value="dickey" :items="$selectList.jzwzt" disabled></bit-select>
                             </v-col>
                           </v-row>
                         </v-card-text>
@@ -167,8 +246,9 @@
                 </template>
               </v-tab-item>
             </template>
+
             <!-- 规划信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_ghxx`">
                 <span>规划信息</span>
               </v-tab>
@@ -225,7 +305,7 @@
             </template>
 
             <!-- 建设信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_jsxx`">
                 <span>建设信息</span>
               </v-tab>
@@ -279,7 +359,7 @@
             </template>
 
             <!-- 面积预测绘信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_mjychxx`">
                 <span>面积预测绘信息</span>
               </v-tab>
@@ -318,7 +398,7 @@
             </template>
 
             <!-- 价格备案信息 -->
-            <template>
+            <template v-if="versionType.indexOf('北海')==-1">
               <v-tab :href="`#tab_jgbaxx`">
                 <span>价格备案信息</span>
               </v-tab>
@@ -380,7 +460,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="发证时间" v-model="ysxx.fzrq"></bit-input>
                             </v-col>
-                            <v-row class="pa-0 ma-0">
+                            <v-row class="pa-0 ma-0" v-if="versionType.indexOf('北海')==-1">
                               <v-col cols="5" class="text-left" style="font-size: 1.025rem;margin-top: 5px;white-space: nowrap;">
                                 预售许可方案及变更信息：
                               </v-col>
@@ -400,6 +480,23 @@
               </v-tab-item>
             </template>
 
+            <!-- 房屋导出excel表 -->
+            <template v-if="versionType.indexOf('北海')!=-1">
+              <v-tab :href="`#tab_fwdc`">
+                <span>房屋导出excel表</span>
+              </v-tab>
+              <v-tab-item :value="`tab_fwdc`" style="padding: 0;">
+                <v-data-table class="bit-table" :headers="fwdcHeaders" :items="dialogData.fwdc" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                  <!-- 未获取到或匹配到数据 -->
+                  <template v-slot:no-data>
+                    <bit-empty tip="未获取到数据"></bit-empty>
+                  </template>
+                  <template v-slot:no-results>
+                    <bit-empty tip="未获取到数据"></bit-empty>
+                  </template>
+                </v-data-table>
+              </v-tab-item>
+            </template>
           </v-tabs>
         </div>
         <div class="bit_dialog_info_btn">
@@ -451,11 +548,15 @@ export default {
       tab: 'tab_ghxx',
       dialogShow: false,
       dialogData: {
+        ldxx:[{}],
+        zdxx:[{}],
+        jsydghxkz:[{}],
         ghxx: [{}],
         jsxx: [{}],
         mjychxx: [{}],
         jgbaxx: [{}],
         ysxx: [{}],
+        fwdc:[{}]
       },
       tipzd: [
         { text: '房号', zd: 'fh' },
@@ -464,7 +565,19 @@ export default {
         { text: '规划用途', zd: 'ghyt' },
         { text: '房屋性质', zd: 'fwxz' },
         { text: '坐落', zd: 'zl' },
-      ]
+      ],
+      fwdcHeaders: [
+        { text: '房屋坐落', align: 'center', class: 'bit-table-header font', value: 'zl' },
+        { text: '建筑面积', align: 'center', class: 'bit-table-header font', value: 'jzmj' },
+        { text: '套内面积', align: 'center', class: 'bit-table-header font', value: 'tnmj' },
+        { text: '分摊面积', align: 'center', class: 'bit-table-header font', value: 'ftmj' },
+        { text: '规划用途', align: 'center', class: 'bit-table-header font', value: 'ghyt' },
+        { text: '拟售单价', align: 'center', class: 'bit-table-header font', value: 'nsdj' },
+        { text: '拟售总价', align: 'center', class: 'bit-table-header font', value: 'nszj' },
+      ],
+      saveInfo: {
+        jd_f: {}
+      }
     };
   },
   async mounted() {
@@ -674,6 +787,8 @@ export default {
         this.tab = this.versionType.indexOf('北海') != -1 ? 'tab_ldxx' : 'tab_ghxx';
         this.dialogShow = true;
         this.dialogData.ldxx = (res.ldxx && res.ldxx.length > 0) ? res.ldxx : [{}];
+        this.dialogData.zdxx = (res.zdxx && res.zdxx.length > 0) ? res.zdxx : [{}];
+        this.dialogData.jsydghxkz = (res.jsydghxkz && res.jsydghxkz.length > 0) ? res.jsydghxkz : [{}];
         this.dialogData.ghxx = (res.ghxx && res.ghxx.length > 0) ? res.ghxx : [{}];
         this.dialogData.jsxx = (res.jsxx && res.jsxx.length > 0) ? res.jsxx : [{}];
         this.dialogData.mjychxx = (res.mjychxx && res.mjychxx.length > 0) ? res.mjychxx : [{}];

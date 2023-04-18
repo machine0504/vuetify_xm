@@ -173,7 +173,7 @@
 					</div>
 			  </div>
 		  </div>
-          <up-load :ywbh="ywbht" :zjlbData="zjlbData" :sfzupload="false"></up-load>
+          <up-load :ywbh="ywbht" :zjlbData="zjlbData" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
       </div>
     </div>
 	

@@ -56,6 +56,8 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
                                     if(m.hdmc=='申请'&&m.sjywmc=='存量房买卖合同注销'){
                                         m.hddyymxh = m.hddyymxh.replace('list_zjwq', 'list_staff');
+                                    }else if(m.hdmc=='申请'&&window.baseConfig.versionType.indexOf('重庆')>=0&&(m.sjywmc == '存量房买卖抵(买卖)'||m.sjywmc == '存量房转移（买卖）')){
+                                        m.hddyymxh = m.hddyymxh.replace('list_fb', 'staff_clf');
                                     }
                                     else if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
@@ -501,8 +503,16 @@ function customMenuAddGroup(menu){
                 if(window.baseConfig.versionType.indexOf('延安') != -1&&grInfo.dqdwlb=='资规局'){
                     menu[i].children.push(ljxqbz)
                 }
-                if(window.baseConfig.versionType.indexOf('延安') != -1&&grInfo.dqdwlb.indexOf('住建')!=-1){
-                    menu[i].children.push(jysyzb)
+                if(window.baseConfig.versionType.indexOf('延安') != -1&&(grInfo.dqdwlb.indexOf('住建')!=-1||grInfo.dqdwlb=='资规局')){
+                    if(window.baseConfig.lb.indexOf('测试') != -1){
+                        if(grInfo.dqdwlb.indexOf('住建')!=-1||grInfo.dqdwlb=='资规局'){
+                            menu[i].children.push(jysyzb)
+                        }
+                    }else{
+                        if(grInfo.dqdwlb=='资规局'){
+                            menu[i].children.push(jysyzb)
+                        }
+                    }
                 }
             }
             else if(v.fzmc.indexOf('一件事')!=-1){

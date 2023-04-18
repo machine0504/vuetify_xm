@@ -432,9 +432,12 @@ export default {
     'modulesData.hd.ywxlxh'(nVal, oVal) {
       if(this.versionType.indexOf('北海') >= 0&&this.ywdy.hddy.sjywmc == '期房限制备案新建'){
         if((this.modulesData.hd.ywxlxh!='802062'&&this.modulesData.hd.ywxlxh!='802068')){
+          if(this.zjlbData.length!=1){
+            return false
+          }
           this.fileInfo.forEach(item => {
             if (item.wjmc != '来文材料') {
-              this.zjlbData.unshift(item)
+              this.zjlbData.push(item)
             }
           })
         }else{

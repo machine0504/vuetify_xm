@@ -21,6 +21,7 @@
                             filled
                             rounded
                             dense
+                            name="phone"
                             color="#3B94FF"
                             background-color="#F6F7F9"
                             :rules="usernameRules"
@@ -31,6 +32,7 @@
                             placeholder="请输入密码"
                             prepend-inner-icon="mdi-lock"
                             filled
+                            name="password"
                             rounded
                             dense
                             color="#3B94FF"
@@ -81,7 +83,7 @@
             </div>
             <div class="footer_content">
                 <div class="btn_wrap">
-                    <button class="btn" @click="login">登录</button>
+                    <button name="loginClick" class="btn" @click="login">登录</button>
                 </div>
                 <div class="qt"> 
                     <div class="slide"></div>

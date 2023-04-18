@@ -15,6 +15,12 @@ export default [
         name:'ad_login',
         component: () => import('../pages/login/ad_login'), 
     },
+    //AITT账号登录 解决重庆需要验证码问题
+    {
+        path:'/aitt_login',
+        name:'aitt_login',
+        component: () => import('../pages/login/aitt_login'), 
+    },
     //铜陵正式验证码登录
     {
         path: '/tl_yzm_login',
