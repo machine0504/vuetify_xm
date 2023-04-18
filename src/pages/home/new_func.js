@@ -503,8 +503,16 @@ function customMenuAddGroup(menu){
                 if(window.baseConfig.versionType.indexOf('延安') != -1&&grInfo.dqdwlb=='资规局'){
                     menu[i].children.push(ljxqbz)
                 }
-                if(window.baseConfig.versionType.indexOf('延安') != -1&&(grInfo.dqdwlb.indexOf('住建')!=-1||grInfo.dqdwlb=='资规局')){
-                    menu[i].children.push(jysyzb)
+                if(window.baseConfig.versionType.indexOf('延安') != -1){
+                    if(window.baseConfig.lb.indexOf('测试') != -1){
+                        if(grInfo.dqdwlb.indexOf('住建')!=-1||grInfo.dqdwlb=='资规局'){
+                            menu[i].children.push(jysyzb)
+                        }
+                    }else{
+                        if(grInfo.dqdwlb=='资规局'){{
+                            menu[i].children.push(jysyzb)
+                        }
+                    }
                 }
             }
             else if(v.fzmc.indexOf('一件事')!=-1){
