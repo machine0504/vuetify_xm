@@ -436,7 +436,7 @@ export default {
 				//校验 选择房屋 状态ywxl一致
 				let canNext = true;
 				//20230413 在建工程抵押不校验
-				if(this.ywdy.hddy.hdczqllb==='抵押权'&&this.ywdy.hddy.sjywmc==='在建工程最高额抵押'){
+				if(this.ywdy.hddy.hdczqllb==='抵押权'&&this.ywdy.hddy.sjywmc==='在建工程'){
 					canNext = true;
 				}else{
 					for(let val of validateArr) {
