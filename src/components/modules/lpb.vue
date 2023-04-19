@@ -603,7 +603,7 @@ export default {
         { text: '当前步骤', align: 'center', class: 'bit-table-header font', value: 'hdmc' },
         { text: '是否办结', align: 'center', class: 'bit-table-header font', value: 'zt' },
         { text: '申请时间', align: 'center', class: 'bit-table-header font', value: 'cjsj' },
-        { text: '办结时间', align: 'center', class: 'bit-table-header font', value: 'bjsj' },
+        { text: '办结时间', align: 'center', class: 'bit-table-header font', value: 'wcsj' },
         { text: '发起人', align: 'center', class: 'bit-table-header font', value: 'cjrmc' },
       ],
     };

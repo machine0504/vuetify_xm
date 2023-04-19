@@ -226,12 +226,10 @@ export default {
       hdxh: "",
       wjxh: [],
 
-      submitInfo: {},
       //保存信息
       saveInfo: {},
       isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
       ywxh: "",
-      zhlist: [],
       zjlbData: [],
       zxqh: [],
 
@@ -294,13 +292,15 @@ export default {
 	            ywbh: that.ywbht,
 	            fileName: v.name,
 	            fileData: that.valueUrl.split(",")[1],
-				zxh:zxh
+				zxh:zxh,
+				istemplate:"template"
 	          }).then((res) => {
 				  console.log("res", res);
 				  that.uploadFile2(that.valueUrl.split(",")[1],v.name,that.ywbht,fileType,res.zxh,res.lh);
 				  that.$message.success('导入成功!');
 				  e.target.value = "";
 				  that.getDetailDataFn();
+				  that.tab = 2;
 	          });
 	      };
 	    } else {
@@ -387,6 +387,16 @@ export default {
 										this.spfzhlist[i].hList[l].sfyx = '1';
 										this.bcysts++;
 										this.bcysmj += this.spfzhlist[i].hList[l].jzmj;
+										//拟售单价以及总价等显示处理
+										if(this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='审核' && this.saveInfo.hd.zt==0 )){
+											this.saveInfo.jd_ql.syq.forEach((syq) => {
+												if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
+													this.spfzhlist[i].hList[l].nsdj=syq.cjjg;
+													this.spfzhlist[i].hList[l].zxsp=syq.sm;
+													this.spfzhlist[i].hList[l].nszj=this.roundFun(syq.cjjg*this.saveInfo.jd_f.zhlist[c].hlist[e].jzmj,2);
+												}
+											});
+										}
 									}	
 								}
 							}	
@@ -451,46 +461,12 @@ export default {
     getDetailDataFn() {
       this.listData = [];
       this.$api.queryDetailData({ ywbh: this.ywbht }).then((res) => {
-        
         this.saveInfo = res;
         this.kaifaqiye = res.jd_gr[0];
-        if (res.jd_f && res.jd_f.zhlist) {
-          this.zhlist = res.jd_f.zhlist;
-          this.submitInfo = res.jd_f.zddjdydm;
-        } else {
-          this.zhlist = res.yd_f.zhlist;
-          this.submitInfo = res.yd_f.zddjdydm;
-        }
-        this.zhlist.forEach((item) => {
-          item.zhzcs = item.dscs + item.dxcs;
-          item.zh_qh = (item.zhdjdydm + "").substring(0, 6);
-          if (item.zh_qh + "" == "130521") {
-            item.zh_qh = 130500;
-          }
-        });
-        let xaqhArr = JSON.parse(localStorage.getItem("allXZQH"));
-        this.xzqh = [];
-        xaqhArr.forEach((item) => {
-          this.xzqh.push({
-            dicvalue: item.dicvalue,
-            dickey: item.dickey,
-          });
-          item.shiList.forEach((shi) => {
-            this.xzqh.push({
-              dicvalue: shi.dicvalue,
-              dickey: shi.dickey,
-            });
-            shi.qxList.forEach((qx) => {
-              this.xzqh.push(qx);
-            });
-          });
-        });
-
         this.hdxh = res.ywxh;
 		this.initLpbDataFn();
         this.isLoad = false
         this.$loading.hide();
-
       });
     },
 	systemJudge() {
