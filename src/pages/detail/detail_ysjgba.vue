@@ -275,6 +275,7 @@ export default {
 	  let file = Array.from(e.target.files);
 	  file.forEach((v) => {
 	    if (v.type.split("/")[1].indexOf('sheet') != -1 || v.type.split("/")[1].indexOf('excel') != -1) {
+		  this.$loading.show()
 		  let fileType =''
 		  if(file.type=='application/vnd.ms-excel'){
 		      fileType='xls'
@@ -299,6 +300,7 @@ export default {
 				  that.uploadFile2(that.valueUrl.split(",")[1],v.name,that.ywbht,fileType,res.zxh,res.lh);
 				  that.$message.success('导入成功!');
 				  e.target.value = "";
+				  that.$loading.hide();
 				  that.getDetailDataFn();
 				  that.tab = 2;
 	          });
