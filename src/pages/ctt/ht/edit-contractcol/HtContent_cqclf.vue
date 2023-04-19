@@ -357,7 +357,7 @@
 										
 										<!-- 20220816新增贷款未批选项 -->
 										<v-col v-if="htnr.fkfs.ycsjz=='贷款方式付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-										   <bit-select required :disabled="!dkwp1_Edit" label="贷款未批约定" v-model="htnr.dkwpyd.ycsjz" :items="dkwptj" :rules="htnr.wsdkclfs.ycsjz == '(1)' ? formRules.NOEmpty  : formRules.ok" @change="dkwpChange"></bit-select>
+										   <bit-select required :disabled="!dkwp1_Edit" label="支付期限" v-model="htnr.dkwpyd.ycsjz" :items="dkwptj" :rules="htnr.wsdkclfs.ycsjz == '(1)' ? formRules.NOEmpty  : formRules.ok" @change="dkwpChange"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12"  v-if="htnr.dkwpyd.ycsjz=='某年某月某日前'">
 										   <bit-date  required :disabled="!dkwp1_Edit" :allowed-dates="datetestobj.alloweddate" auto-grow date :today="false" label="贷款未批时限" :rules="formRules.NOEmpty"  v-model="htnr.dkwpydsz1.ycsjz" hint="某年某月某日前" clearable ></bit-date>
