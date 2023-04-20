@@ -317,9 +317,17 @@ export default {
                     this.modulesData.zjr.forEach(item=>{
                         if(item.grlb=='法定代理人'){
                             this.sfdlr = true
-                            for(let key in this.modulesData.hd.agentInfo){
-                                if(this.modulesData.hd.agentInfo[key]==item.zjhm){
-                                    item.bdlrzjhm  = key
+                            if(this.modulesData.hd&&this.modulesData.hd.agentInfo){
+                                for(let key in this.modulesData.hd.agentInfo){
+                                    if(this.modulesData.hd.agentInfo[key].indexOf(item.zjhm)>=0){
+                                        if(item.bdlrzjhm==null||item.bdlrzjhm ==undefined){
+                                            item.bdlrzjhm = [key]
+                                        }else{
+                                            if(item.bdlrzjhm.indexOf(key)<0){
+                                                item.bdlrzjhm.push(key)
+                                            }
+                                        } 
+                                    }
                                 }
                             }
                         }

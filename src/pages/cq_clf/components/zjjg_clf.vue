@@ -1290,7 +1290,7 @@ export default {
 				grxx.forEach(gr=>{
 					let isdlr = false
 					this.datainfo.zjr.forEach(zjr=>{
-						if(this.datainfo.hd.agentInfo&&zjr.zjhm==this.datainfo.hd.agentInfo[gr.zjhm]){
+						if(this.datainfo.hd.agentInfo&&this.datainfo.hd.agentInfo[gr.zjhm]&&this.datainfo.hd.agentInfo[gr.zjhm].indexOf(zjr.zjhm)>=0){
 							this.yd_gr_data.push(zjr)
 							isdlr = true
 						}
@@ -1327,7 +1327,7 @@ export default {
 				grxx.forEach(gr=>{
 					let isdlr = false
 					this.datainfo.zjr.forEach(zjr=>{
-						if(this.datainfo.hd.agentInfo&&zjr.zjhm==this.datainfo.hd.agentInfo[gr.zjhm]){
+						if(this.datainfo.hd.agentInfo&&this.datainfo.hd.agentInfo[gr.zjhm]&&this.datainfo.hd.agentInfo[gr.zjhm].indexOf(zjr.zjhm)>=0){
 							this.jd_gr_data.push(zjr)
 							isdlr = true
 						}

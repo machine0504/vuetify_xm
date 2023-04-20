@@ -472,9 +472,17 @@ export default {
                         }
                         if(item.grlb=='法定代理人'){
                             this.sfdlr = true
-                            for(let key in this.modulesData.hd.agentInfo){
-                                if(this.modulesData.hd.agentInfo[key]==item.zjhm){
-                                    item.bdlrzjhm  = key
+                            if(this.modulesData.hd&&this.modulesData.hd.agentInfo){
+                                for(let key in this.modulesData.hd.agentInfo){
+                                    if(this.modulesData.hd.agentInfo[key].indexOf(item.zjhm)>=0){
+                                        if(item.bdlrzjhm==null||item.bdlrzjhm ==undefined){
+                                            item.bdlrzjhm = [key]
+                                        }else{
+                                            if(item.bdlrzjhm.indexOf(key)<0){
+                                                item.bdlrzjhm.push(key)
+                                            }
+                                        } 
+                                    }
                                 }
                             }
                         }
@@ -487,8 +495,13 @@ export default {
                                  gr.clf_fddlr = [{grlb:'法定代理人',grqch: '',zjlb:  '',zjhm: '',js:'法定代理人'}]
                             }else{
                                 this.modulesData.zjr.forEach(dlr=>{
-                                    if(dlr.zjhm==this.modulesData.hd.agentInfo[gr.zjhm]){
-                                        gr.clf_fddlr = [{...dlr}]
+                                    if(this.modulesData.hd.agentInfo[gr.zjhm]&&this.modulesData.hd.agentInfo[gr.zjhm].indexOf(dlr.zjhm)>=0){
+                                        if(gr.clf_fddlr&&gr.clf_fddlr.length){
+                                            gr.clf_fddlr.push(dlr)
+                                        }else{
+                                            gr.clf_fddlr = [{...dlr}]
+                                        }
+                                        
                                     }
                                 })
                             }
@@ -628,14 +641,14 @@ export default {
                                         zjhmarr.push(item.zjhm)
                                     }
                                 })
-                                for(let i =0;i<zjhmarr.length;i++){
-                                    if(!checkCard(zjhmarr[i])){
-                                        zjhmjy = false
-                                    }
-                                }
-                                if(!zjhmjy){
-                                    return false
-                                }
+                                // for(let i =0;i<zjhmarr.length;i++){
+                                //     if(!checkCard(zjhmarr[i])){
+                                //         zjhmjy = false
+                                //     }
+                                // }
+                                // if(!zjhmjy){
+                                //     return false
+                                // }
                                 if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
                                     this.$message.error('非单独所有时，买方至少应有两个人')
                                     return false
@@ -683,8 +696,21 @@ export default {
                                             this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,item);
                                         }
                                         if(item.clf_fddlr&&item.clf_fddlr.length>0){
-                                            this.modulesData.zjr.push(item.clf_fddlr[0])
-                                            this.modulesData.hd.agentInfo[item.zjhm] = item.clf_fddlr[0].zjhm
+                                            item.clf_fddlr.forEach(dlr=>{
+                                                if(this.modulesData.hd.agentInfo[item.zjhm]==null||this.modulesData.hd.agentInfo[item.zjhm]==undefined){
+                                                    this.modulesData.hd.agentInfo[item.zjhm] = [dlr.zjhm]
+                                                }else{
+                                                    if(this.modulesData.hd.agentInfo[item.zjhm].indexOf(dlr.zjhm)<0){
+                                                        this.modulesData.hd.agentInfo[item.zjhm].push(dlr.zjhm)
+                                                    }
+                                                }
+                                                let zjhmList = this.modulesData.zjr.map(zjr=>{
+                                                    return zjr.zjhm
+                                                })
+                                                if(zjhmList.indexOf(dlr.zjhm)<0){
+                                                    this.modulesData.zjr.push(dlr)
+                                                }
+                                            })
                                         }
                                     }
                                 })

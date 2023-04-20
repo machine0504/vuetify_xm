@@ -303,7 +303,7 @@
 					if(item.qllb=='所有权'){
 						item.grlb = '受让方'
 						item.js = '受让方'
-						savedata.hd.agentInfo[item.zjhm] = this.grInfo.zjhm
+						savedata.hd.agentInfo[item.zjhm] = [this.grInfo.zjhm]
 					}
 				})
 				savedata.jd_ql.syq.forEach(item=>{
@@ -473,7 +473,7 @@
 							//被代理人与代理人的关系对应在预存数据表 
 							indexModulesData.yd_gr.forEach(yd=>{
 								if(yd.qllb=='所有权'){
-									indexModulesData.hd.agentInfo[yd.zjhm] = this.grInfo.zjhm
+									indexModulesData.hd.agentInfo[yd.zjhm] = [this.grInfo.zjhm]
 								}
 							})
 							
