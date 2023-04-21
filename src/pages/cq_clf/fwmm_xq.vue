@@ -210,7 +210,6 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
-        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
         //获取回显信息
 	    await this.initYw()
        
@@ -964,6 +963,7 @@ export default {
 											await updateWdTb(this.ywbh); 
 										}
                                         if (this.versionType.indexOf('延安') >=0 ){
+                                            await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh: this.ywbh,flowId: 'defaultFlowId'}, {bitload: false} )
                                             await this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh,}, {bitload: false})
                                         }
                                         this.$loading.show()
