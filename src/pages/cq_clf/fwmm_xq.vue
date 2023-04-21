@@ -210,6 +210,7 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
+        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
         //获取回显信息
 	    await this.initYw()
        
@@ -472,9 +473,17 @@ export default {
                         }
                         if(item.grlb=='法定代理人'){
                             this.sfdlr = true
-                            for(let key in this.modulesData.hd.agentInfo){
-                                if(this.modulesData.hd.agentInfo[key]==item.zjhm){
-                                    item.bdlrzjhm  = key
+                            if(this.modulesData.hd&&this.modulesData.hd.agentInfo){
+                                for(let key in this.modulesData.hd.agentInfo){
+                                    if(this.modulesData.hd.agentInfo[key].indexOf(item.zjhm)>=0){
+                                        if(item.bdlrzjhm==null||item.bdlrzjhm ==undefined){
+                                            item.bdlrzjhm = [key]
+                                        }else{
+                                            if(item.bdlrzjhm.indexOf(key)<0){
+                                                item.bdlrzjhm.push(key)
+                                            }
+                                        } 
+                                    }
                                 }
                             }
                         }
@@ -487,8 +496,13 @@ export default {
                                  gr.clf_fddlr = [{grlb:'法定代理人',grqch: '',zjlb:  '',zjhm: '',js:'法定代理人'}]
                             }else{
                                 this.modulesData.zjr.forEach(dlr=>{
-                                    if(dlr.zjhm==this.modulesData.hd.agentInfo[gr.zjhm]){
-                                        gr.clf_fddlr = [{...dlr}]
+                                    if(this.modulesData.hd.agentInfo[gr.zjhm]&&this.modulesData.hd.agentInfo[gr.zjhm].indexOf(dlr.zjhm)>=0){
+                                        if(gr.clf_fddlr&&gr.clf_fddlr.length){
+                                            gr.clf_fddlr.push(dlr)
+                                        }else{
+                                            gr.clf_fddlr = [{...dlr}]
+                                        }
+                                        
                                     }
                                 })
                             }
@@ -683,8 +697,22 @@ export default {
                                             this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,item);
                                         }
                                         if(item.clf_fddlr&&item.clf_fddlr.length>0){
-                                            this.modulesData.zjr.push(item.clf_fddlr[0])
-                                            this.modulesData.hd.agentInfo[item.zjhm] = item.clf_fddlr[0].zjhm
+                                            this.modulesData.hd.agentInfo[item.zjhm]= null
+                                            item.clf_fddlr.forEach(dlr=>{
+                                                if(this.modulesData.hd.agentInfo[item.zjhm]==null||this.modulesData.hd.agentInfo[item.zjhm]==undefined){
+                                                    this.modulesData.hd.agentInfo[item.zjhm] = [dlr.zjhm]
+                                                }else{
+                                                    if(this.modulesData.hd.agentInfo[item.zjhm].indexOf(dlr.zjhm)<0){
+                                                        this.modulesData.hd.agentInfo[item.zjhm].push(dlr.zjhm)
+                                                    }
+                                                }
+                                                let zjhmList = this.modulesData.zjr.map(zjr=>{
+                                                    return zjr.zjhm
+                                                })
+                                                if(zjhmList.indexOf(dlr.zjhm)<0){
+                                                    this.modulesData.zjr.push(dlr)
+                                                }
+                                            })
                                         }
                                     }
                                 })
@@ -935,6 +963,11 @@ export default {
 										if (this.versionType.indexOf('延安') >=0 || this.versionType.indexOf('连云港') >=0) {
 											await updateWdTb(this.ywbh); 
 										}
+                                        if (this.versionType.indexOf('延安') >=0 ){
+                                            await this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh,}, {bitload: false})
+                                        }
+                                        this.$loading.show()
+                                        //延安调用一下下载的接口
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             await this.$loading.hide();
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){

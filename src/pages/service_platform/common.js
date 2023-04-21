@@ -131,3 +131,8 @@ export const TongLing = {
     ...Currency,
     title: '铜陵不动产公共服务平台',
 }
+
+export const JiYuan = {
+    ...Currency,
+    logo: require('./baoji/images/logo-jiyuan.jpg'),
+}

@@ -2,7 +2,7 @@
 <template>
   <div>
     <v-form ref="form_upload" lazy-validation>
-      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('邢台')>=0&&(data.hd .llywmc.indexOf('存量房转移') != -1)">
+      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('邢台')>=0&&(data.hd .llywmc.indexOf('抵押') != -1)">
         获取签署文件
       </v-btn>
       <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">

@@ -436,7 +436,7 @@ export default {
 				//校验 选择房屋 状态ywxl一致
 				let canNext = true;
 				//20230413 在建工程抵押不校验
-				if(this.ywdy.hddy.hdczqllb==='抵押权'&&this.ywdy.hddy.sjywmc==='在建工程最高额抵押'){
+				if(this.ywdy.hddy.hdczqllb==='抵押权'&&this.ywdy.hddy.sjywmc.indexOf('在建工程')!=-1){
 					canNext = true;
 				}else{
 					for(let val of validateArr) {
@@ -487,7 +487,12 @@ export default {
 							indexModulesData.jd_gr = jdgrArr;
 							indexModulesData.ywxh = this.ywxh;
 							indexModulesData.businessinfo.wqxtywzt = validateArr[0].ywxl?validateArr[0].ywxl:'';
-							indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+							if(this.$route.query.ywxlxh){
+								indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
+								indexModulesData.hd.ywxlxhAbled = false;
+							}else{
+								indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
+							}	
 							indexModulesData = await this.$bit.modulesDataFn(indexModulesData);
 							if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
 								indexModulesData.sfcjdyyw = '是';

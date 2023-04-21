@@ -177,14 +177,14 @@ export default {
             }
 		},
         addql(){
-					let hList = [];
-					this.data.yd_f.zhlist.forEach(zh=>{
-						if(zh.hlist){
-							zh.hlist.forEach(h=>{
-								hList.push(h)
-							})
-						}
-					})
+            let hList = [];
+            this.data.yd_f.zhlist.forEach(zh=>{
+                if(zh.hlist){
+                    zh.hlist.forEach(h=>{
+                        hList.push(h)
+                    })
+                }
+            })
             let obj = {
                 fwdm: this.data.yd_ql.dyq[ 0 ].fwdm ? this.data.yd_ql.dyq[ 0 ].fwdm : '',
                 djdydm: this.data.yd_ql.dyq[ 0 ].djdydm ? this.data.yd_ql.dyq[ 0 ].djdydm : '',
@@ -196,17 +196,17 @@ export default {
                 sm: this.data.yd_ql.dyq[ 0 ].sm ? this.data.yd_ql.dyq[ 0 ].sm : '',
                 sfyx: '1'
             }
-						hList.forEach(h=>{
-							this.qlarr.push( {
-								...obj,
-								...{
-									fwdm:h.fwdm,
-									djdydm:h.djdydm,
-									hdjdydm:h.hdjdydm,
-									zl:h.zl,
-								}
-							} );
-						})
+            hList.forEach(h=>{
+                this.qlarr.push( {
+                    ...obj,
+                    ...{
+                        fwdm:h.fwdm,
+                        djdydm:h.djdydm,
+                        hdjdydm:h.hdjdydm,
+                        zl:h.zl,
+                    }
+                } );
+            })
             this.$forceUpdate();
         },
         delql(index){
