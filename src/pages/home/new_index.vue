@@ -4,7 +4,7 @@
     <div :style="$bit.deviceType == 'Mobile'?'height:240px':'height:300px'">
       <v-img width="100%" height="100%" :src="topBannerImg"></v-img>
     </div>
-    <template v-if="versionType.indexOf('盐城')!=-1&&$bit.deviceType == 'Mobile'&&grInfo&&grInfo.dqdwlb == '有房家庭'&&lb.indexOf('测试')!=-1">
+    <template v-if="versionType.indexOf('盐城')!=-1&&$bit.deviceType == 'Mobile'&&grInfo&&grInfo.dqdwlb == '有房家庭'">
       <div class="notice item_box" >
           <img src="@/assets/notice.png" alt="">
           <div class="tit">通知:</div>
