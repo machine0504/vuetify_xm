@@ -65,7 +65,7 @@
 				</div>
 			</div>
 		</template>
-		<div class="modules-div" v-if="versionType.indexOf('盐城')>=0 && ywdy.hddy.sjywmc=='预售许可新建'">
+		<!-- <div class="modules-div" v-if="versionType.indexOf('盐城')>=0 && ywdy.hddy.sjywmc=='预售许可新建'">
 			<v-card flat>
 				<div class="bit-title"><bit-title title="资金监管文件"></bit-title></div>
 				<v-card outlined>
@@ -77,7 +77,7 @@
 					</v-card-text>
 				</v-card>
 			</v-card>
-		</div>
+		</div> -->
 		<div class="classbts" v-if="versionType.indexOf('邢台') != -1 && ywdy.hddy.hdmc !='申请'">
 			<div class="btn-div">
 				<v-row justify="center">
@@ -199,6 +199,8 @@ export default {
 		isEdit(){
 			if(this.versionType.indexOf('北海')>=0){
 				return false;
+			}else if(this.versionType.indexOf('盐城')>=0 &&this.ywdy.ywdy.llywmc.indexOf("预售许可新建") != -1&& this.data.ssywbh !=null){
+				return false;
 			}else{
 				if(this.data.hd.hdmc=='申请' && this.grInfo.dwinfo.dwlb== "开发企业"){
 					return true;
@@ -260,7 +262,11 @@ export default {
 		},
 		//获取预售许可的资金监管
 		async getYsxkdyxxFn(callback){
-			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
+			let zjywbh = this.ywbh;
+			if(this.versionType.indexOf('盐城')>=0 &&this.ywdy.ywdy.llywmc.indexOf("预售许可新建") != -1&& this.data.ssywbh !=null){
+				zjywbh = this.data.ssywbh;
+			}
+			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:zjywbh},{bitload:false}).then(async res=>{
 				this.data.businessinfo.zjjgxxData = res.ysxkzjjgxx;
 				if(this.versionType.indexOf('北海')>=0){
 					console.log('北海资金监管资金监管信息获取值',this.zjjgxxList);

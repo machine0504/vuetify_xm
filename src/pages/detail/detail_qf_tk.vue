@@ -326,7 +326,7 @@ export default {
 		},
 
         btnTypeFn(){
-            this.canEditInfo = true
+            this.canEditInfo = false
             if(this.isFQR&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 this.canEditInfo = true
                 this.showTabItem = true
