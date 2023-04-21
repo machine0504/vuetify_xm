@@ -1617,7 +1617,11 @@ export default {
       });
       await this.getDwInfo();
       await this.query_detail(this.ywbh);
-      await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
+	  let zjywbh = this.ywbh;
+	  if (window.baseConfig.versionType.indexOf('盐城') != -1 &&this.ywdy.ywdy.llywmc.indexOf("预售许可新建") != -1&& this.ywData.ssywbh !=null) {
+		  zjywbh = this.ywData.ssywbh;
+	  }
+      await this.$api.getZjList({ ywbh: zjywbh }).then(async res => {
         this.zjlbData = res.total;
         this.zjlbLoadSt = 'success';
         await this.$loading.hide();
@@ -1715,7 +1719,9 @@ export default {
             this.bcysts++;
             this.bcysmj += this.zhlist[i].hlist[l].jzmj;
             this.zhlist[i].hlist[l].sfyx = '1';
-			this.zhlist[i].jzhwzht = '期房';
+			if(this.versionType.indexOf('北海') != -1){
+				this.zhlist[i].jzhwzht = '期房';
+			}
           }
         }
         console.log('this.zhlist', this.zhlist)
@@ -2156,19 +2162,6 @@ export default {
         await this.$loading.hide();
       })
     },
-    //获取资料上传列表
-    async getZjlbFn() {
-      await this.$loading.show();
-      await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
-        console.log(78999, res)
-        this.zjlbData = res.total;
-        this.zjlbLoadSt = 'success';
-        await this.$loading.hide();
-      })
-        .catch(async err => { });
-    },
-
-
     //提交
     async submitFn() {
       await document.activeElement.blur();
