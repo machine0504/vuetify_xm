@@ -282,7 +282,7 @@ export default {
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
       if (this.versionType.indexOf('北海') != -1) {
-        this.fkfsData=[{ dickey: '一次性付款' },{ dickey: '分期付款' },{ dickey: '按揭贷款' }];
+        //this.fkfsData=[{ dickey: '一次性付款' },{ dickey: '分期付款' },{ dickey: '按揭贷款' }];
         this.data.yd_ql.syq[0].fkfs = '';
       }
     }
