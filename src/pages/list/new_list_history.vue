@@ -42,9 +42,13 @@
             <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-microsoft-xbox-controller-menu</v-icon>
             <span style="display:block" class="span">业务编号:{{yw.ywbh}}</span>
           </div>
-          <div class="yw-zl">
+          <div class="yw-ywbh">
             <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-map-marker</v-icon>
             <span style="display:block" class="span">坐落:{{yw.zl}}</span>
+          </div>
+          <div v-if="yw.sjywmc.indexOf('房源委托')>=0" class="yw-zl">
+            <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-account</v-icon>
+            <span style="display:block" class="span">产权人姓名:{{yw.grqch}}</span>
           </div>
           <div class="yw-cjsj">
             <span style="display:block" class="span">创建时间:{{yw.cjsjstr}}</span>
@@ -511,7 +515,7 @@ export default {
       .yw-zl{
         display: flex;
         align-items: center;
-        margin-bottom: 16px;
+        
         .span{
             color: #333333;
             margin-left: 12px;
@@ -520,6 +524,7 @@ export default {
       .yw-cjsj{
         display: flex;
         justify-content: flex-end;
+        margin-top: 16px;
         margin-bottom: 16px;
         .span{
             color: #cccccc;
