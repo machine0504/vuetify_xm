@@ -210,6 +210,7 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
+        this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" })
         //获取回显信息
 	    await this.initYw()
        
@@ -641,14 +642,14 @@ export default {
                                         zjhmarr.push(item.zjhm)
                                     }
                                 })
-                                // for(let i =0;i<zjhmarr.length;i++){
-                                //     if(!checkCard(zjhmarr[i])){
-                                //         zjhmjy = false
-                                //     }
-                                // }
-                                // if(!zjhmjy){
-                                //     return false
-                                // }
+                                for(let i =0;i<zjhmarr.length;i++){
+                                    if(!checkCard(zjhmarr[i])){
+                                        zjhmjy = false
+                                    }
+                                }
+                                if(!zjhmjy){
+                                    return false
+                                }
                                 if(this.modulesData.jd_gr.length<=1&&this.modulesData.jd_gr[0].ql_gyqk!='单独所有'){
                                     this.$message.error('非单独所有时，买方至少应有两个人')
                                     return false
@@ -696,6 +697,7 @@ export default {
                                             this.$bit.addJDQLFn(this.modulesData,this.ywdy.hddy,item);
                                         }
                                         if(item.clf_fddlr&&item.clf_fddlr.length>0){
+                                            this.modulesData.hd.agentInfo[item.zjhm]= null
                                             item.clf_fddlr.forEach(dlr=>{
                                                 if(this.modulesData.hd.agentInfo[item.zjhm]==null||this.modulesData.hd.agentInfo[item.zjhm]==undefined){
                                                     this.modulesData.hd.agentInfo[item.zjhm] = [dlr.zjhm]
@@ -961,6 +963,11 @@ export default {
 										if (this.versionType.indexOf('延安') >=0 || this.versionType.indexOf('连云港') >=0) {
 											await updateWdTb(this.ywbh); 
 										}
+                                        if (this.versionType.indexOf('延安') >=0 ){
+                                            await this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh,}, {bitload: false})
+                                        }
+                                        this.$loading.show()
+                                        //延安调用一下下载的接口
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async (res4) => {
                                             await this.$loading.hide();
                                             if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
