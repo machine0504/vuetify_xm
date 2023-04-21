@@ -83,7 +83,7 @@
               <bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
             </v-col>
             <v-col v-if="item.sjywmc.indexOf('房源信息')>=0||item.sjywmc.indexOf('房源委托')>=0||item.sjywmc.indexOf('房源发布')>=0||item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+              <bit-input auto-grow label="房屋坐落" v-model="item.zlcount" disabled></bit-input>
             </v-col>
             <v-col v-if="item.llywmc.indexOf('存量房')<0&&((item.llywmc.indexOf('限制') > -1&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
@@ -94,7 +94,7 @@
 
             <!-- //这里添加存量房资金监管展示 -->
             <v-col v-if="isChongQing&&(item.sjywmc=='存量房资金监管')" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="房屋坐落" v-model="item.zl" disabled></bit-input>
+              <bit-input auto-grow label="房屋坐落" v-model="item.zlcount" disabled></bit-input>
             </v-col>
             <v-col v-if="item.sjywmc.indexOf('不明款冲正')>=0" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="冲正金额" v-model="item.xzhbqfs" disabled></bit-input>
@@ -356,9 +356,11 @@ export default {
 		  //房屋坐落多套增加等XX套
 		  if(item.zl && item.hcount && item.hcount>1){
 			  if(item.zl !="" || item.zl != null){
-				  item.zl=item.zl+'等'+item.hcount+'套'  
+          item.zlcount = item.zl+'等'+item.hcount+'套' 
 			  }
-		  }
+		  }else{
+        item.zlcount = item.zl
+      }
 		  
           if (item.qlqsrq) {
             item.qlqsrq2 = this.$bit.bitDateFormat(item.qlqsrq)
@@ -690,7 +692,7 @@ export default {
         this.headers = [
           { text: '业务名称 ', align: 'center', value: 'sjywmc' },
           { text: '业务编号', align: 'center', value: 'ywbh' },
-          { text: '房屋坐落', align: 'center', value: 'zl' },
+          { text: '房屋坐落', align: 'center', value: 'zlcount' },
           { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
         ]
       }else{
@@ -698,7 +700,7 @@ export default {
           { text: '业务名称 ', align: 'center', value: 'sjywmc' },
           { text: '业务编号', align: 'center', value: 'ywbh' },
           { text: '建筑物状态', align: 'center', value: 'jzhwzhtt' },
-          { text: '房屋坐落', align: 'center', value: 'zl' },
+          { text: '房屋坐落', align: 'center', value: 'zlcount' },
           { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
         ]
       }

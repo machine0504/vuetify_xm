@@ -1791,8 +1791,12 @@ export default {
 			console.log("读取关联的测绘成果备案业务数据=====res", res);
 			if(res.chJsxmList && res.chJsxmList.length>0){
 				res.chJsxmList.forEach((item) => {
-				  this.jsxmData.xmzl = item.xmzl;
-				  this.jsxmData.xmmc = item.xmmc;
+				  if(this.ywData.jd_f.xmmc==null){
+					  this.jsxmData.xmmc = item.xmmc;
+				  }
+				  if(this.ywData.jd_f.xmzl==null){
+					  this.jsxmData.xmzl = item.xmzl;
+				  }
 				  this.jsxmData.rjl = item.rjl;
 				  this.jsxmData.jsydghxkzh = item.jsydghxkzh;
 				});

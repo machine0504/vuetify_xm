@@ -90,17 +90,32 @@
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' required :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input></v-col>
                         </v-row>
-                        <v-row   class="pa-0 ma-0"  v-for='(item,index) in gr.clf_fddlr' :key="index+'jtcy'">
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input  required auto-grow :label="'法定代理人姓名'"  v-model="item.grqch" :rules="formRules.NOEmpty"></bit-input>
-                            </v-col>
-                            <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input required auto-grow :label="'法定代理人证件号码'"  v-model="item.zjhm" :rules="formRules.NOEmpty"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input required auto-grow :label="'法定代理人电话号码'"  v-model="item.lxdh" :rules="formRules.NOEmpty"></bit-input>
-                            </v-col>
-                        </v-row>
+                        <v-card-text  v-if=" gr.clf_fddlr&& gr.clf_fddlr.length>0" >
+                            <bit-title :title="'录入法定代理人信息'">
+                                <template slot="btn">
+                                    <!-- 代理人模式 所有权-->
+                                    <template >
+                                        <v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="addfddlr(gr)"><v-icon size="36">mdi-plus-circle</v-icon>添加代理人</v-btn>
+                                    </template>
+                                </template>
+                            </bit-title>
+                            <div   v-for='(item,index) in gr.clf_fddlr' :key="index+'jtcy'">
+                                <v-btn v-if="gr.clf_fddlr.length>1" title="移除" class="del-btn" depressed text color="error" @click="delfddlr(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon>删除代理人</v-btn>
+                                <v-row   >
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input  required auto-grow :label="'法定代理人姓名'"  v-model="item.grqch" :rules="formRules.NOEmpty"></bit-input>
+                                    </v-col>
+                                    <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input required auto-grow :label="'法定代理人证件号码'"  v-model="item.zjhm" :rules="formRules.NOEmpty"></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input required auto-grow :label="'法定代理人电话号码'"  v-model="item.lxdh" :rules="formRules.NOEmpty"></bit-input>
+                                    </v-col>
+                                </v-row>
+                            </div>
+                            
+                        </v-card-text>
+                        
                     </div>
                 </v-card-text>
             </v-card>
@@ -242,15 +257,20 @@ export default {
 			if(!analyzeIDCard(gr.zjhm)){
                 if(!gr.clf_fddlr||gr.clf_fddlr.length<1){
 					this.$nextTick(()=>{
-						gr.clf_fddlr = []
-						gr.clf_fddlr.push({
-							grlb:'法定代理人',
-							grqch: '',
-							zjlb:  '居民身份证',
-							zjhm: '',
-							js:'法定代理人',
-							zjrlb:'将登代理人'
-						})
+                        if(gr.clf_fddlr&&gr.clf_fddlr.length>0){
+                            return false
+                        }else{
+                            gr.clf_fddlr = []
+                            gr.clf_fddlr.push({
+                                grlb:'法定代理人',
+                                grqch: '',
+                                zjlb:  '居民身份证',
+                                zjhm: '',
+                                js:'法定代理人',
+                                zjrlb:'将登代理人'
+                            })
+                        }
+						
 					})
 				}
 			}else{
@@ -356,13 +376,27 @@ export default {
                                         }
                                         this.saveObj.jd_ql.syq.push(qlobj)
                                     })
+                                 
 
+                                    this.saveObj.hd.agentInfo ={}
                                     //这里添加法定代理人
                                     this.saveObj.jd_gr.forEach(item=>{
                                         if(item.clf_fddlr&&item.clf_fddlr.length>0){
-                                            this.saveObj.hd.agentInfo ={}
-                                            this.saveObj.zjr.push(item.clf_fddlr[0])
-                                            this.saveObj.hd.agentInfo[item.zjhm] = item.clf_fddlr[0].zjhm
+                                            item.clf_fddlr.forEach(dlr=>{
+                                                if(this.saveObj.hd.agentInfo[item.zjhm]==null||this.saveObj.hd.agentInfo[item.zjhm]==undefined){
+                                                    this.saveObj.hd.agentInfo[item.zjhm] = [dlr.zjhm]
+                                                }else{
+                                                    if(this.saveObj.hd.agentInfo[item.zjhm].indexOf(dlr.zjhm)<0){
+                                                        this.saveObj.hd.agentInfo[item.zjhm].push(dlr.zjhm)
+                                                    }
+                                                }
+                                                let zjhmList = this.saveObj.zjr.map(zjr=>{
+                                                    return zjr.zjhm
+                                                })
+                                                if(zjhmList.indexOf(dlr.zjhm)<0){
+                                                    this.saveObj.zjr.push(dlr)
+                                                }
+                                            })
                                         }
                                     })
 
@@ -416,6 +450,27 @@ export default {
         },
         delGrFn(gr,index){
             this.saveObj.jd_gr.splice(index,1);
+        },
+        delfddlr(gr,index){
+            this.$nextTick(()=>{
+                gr.clf_fddlr.splice(index,1);
+                this.$forceUpdate()
+            })
+        },
+        addfddlr(gr){
+            this.$nextTick(()=>{
+                gr.clf_fddlr.push({
+                    grlb:'法定代理人',
+                    grqch: '',
+                    zjlb:  '居民身份证',
+                    zjhm: '',
+                    js:'法定代理人',
+                    zjrlb:'将登代理人'
+                })
+                this.$forceUpdate()
+            })
+            
+           
         },
         huancun(item){
             console.log(item)

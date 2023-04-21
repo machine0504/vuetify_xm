@@ -465,7 +465,7 @@ export default {
               fn: async () => {
                 if (this.formValidateFn()) {
                   await this.$loading.show();
-                  await this.$api.saveData(this.ywData).then(async res1 => {
+                  await this.saveDataFn(async res1 => {
                     await this.$api
                       .submitData({
                         hdxh: this.ywxh,

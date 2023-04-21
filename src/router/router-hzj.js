@@ -375,6 +375,12 @@ export default [
 	
 	},
 	{
+		path: '/fywt_list_deleted',
+		name: 'fywt_list_deleted',
+		component: ( ) => import( '@/pages/cq_clf/fywt_list_deleted.vue' ),
+	
+	},
+	{
 		path: '/zx_yw_lb',
 		name: 'zx_yw_lb',
 		component: ( ) => import( '@/pages/cq_clf/zx_yw_lb.vue' ),
