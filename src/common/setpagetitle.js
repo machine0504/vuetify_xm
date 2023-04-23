@@ -10,6 +10,8 @@ export default function setPageTitle(pageTitle) {
         return `${title}`;
     }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){
         return '不动产登记交易纳税'
+    }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+        return '不动产服务一体化平台'
     }
     else{
         return ''
