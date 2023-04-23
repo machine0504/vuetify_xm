@@ -283,6 +283,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 if(weituo.hd.agentInfo){
                     data.hd.agentInfo = weituo.hd.agentInfo
                 }
+                if(weituo.hd.fzjgqxdm){
+                    data.hd.fzjgqxdm = weituo.hd.fzjgqxdm
+                }
 				data.ywxh = '80048';
                 if(weituo.hd.ywxlxh==80011){
                  //按时间
@@ -343,6 +346,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 //存储了代理人与被代理人的关系需要继承
                 if(weituo.hd.agentInfo){
                     data.hd.agentInfo = weituo.hd.agentInfo
+                }
+                if(weituo.hd.fzjgqxdm){
+                    data.hd.fzjgqxdm = weituo.hd.fzjgqxdm
                 }
 				data.ywxh = 80090;
                 if(weituo.hd.ywxlxh==80011){
@@ -468,6 +474,7 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 
 				let data = {hd:{}}
                 if(weituo.hd.agentInfo){data.hd.agentInfo = weituo.hd.agentInfo}
+                if(weituo.hd.fzjgqxdm){data.hd.fzjgqxdm = weituo.hd.fzjgqxdm}
 				data.ywxh = '80033';
                 data.hd.ywxlxh =  '80032';
 				data.ssywbh = item.ywbh

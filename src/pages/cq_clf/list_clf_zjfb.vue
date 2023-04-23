@@ -314,7 +314,12 @@ import { peopleInfo,addzjr } from './commonFn.js';
                     return false
                 }
 				let data = {hd:{}}
-                if(weituo.hd.agentInfo){data.hd.agentInfo = weituo.hd.agentInfo}
+                if(weituo.hd.agentInfo){
+                    data.hd.agentInfo = weituo.hd.agentInfo
+                }
+                if(weituo.hd.fzjgqxdm){
+                    data.hd.fzjgqxdm = weituo.hd.fzjgqxdm
+                }
 				data.ywxh = '80033';
                 data.hd.ywxlxh =  '80032';
 				data.ssywbh = item.ywbh
@@ -386,6 +391,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
                 if(weituo.hd.agentInfo){
                     data.hd.agentInfo = weituo.hd.agentInfo
                 }
+                if(weituo.hd.fzjgqxdm){
+                    data.hd.fzjgqxdm = weituo.hd.fzjgqxdm
+                }
 				data.ywxh = '80044';
                 data.hd.ywxlxh =  '80043';
               
@@ -438,6 +446,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
 				data.hd = {}
                 if(weituo.hd.agentInfo){
                     data.hd.agentInfo = weituo.hd.agentInfo
+                }
+                if(weituo.hd.fzjgqxdm){
+                    data.hd.fzjgqxdm = weituo.hd.fzjgqxdm
                 }
                 data.hd.ywxlxh =  '80120'
 				data.ywxh = '80130'
