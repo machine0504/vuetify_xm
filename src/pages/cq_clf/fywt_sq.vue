@@ -126,6 +126,9 @@
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.hbdcdyhRules" v-model="saveObj.jd_f.zhlist[0].hlist[0].hdjdydm"  auto-grow label="不动产单元号" ></bit-input></v-col>
+                        <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select label="发证机关所在区县"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.hd.fzjgqxdm' :items="qx" item-text="dickey" item-value="dickey"></bit-select>
+                        </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].zl" auto-grow label="房屋坐落" ></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].jzmj" auto-grow label="建筑面积"></bit-input></v-col>
@@ -176,6 +179,12 @@ export default {
 					text:'向重庆仲裁委员会申请仲裁',
 					value:'向重庆仲裁委员会申请仲裁'
 				}
+            let xqqh =  JSON.parse(this.$bit.storage.getItem('allXZQH'))
+            xqqh.forEach(sheng=>{
+                if(sheng.dickey=='重庆市'){
+                    this.qx = sheng.shiList[0].qxList
+                }
+            })
 		}
         this.$loading.show()
         let reg = new RegExp('测试','g')
@@ -230,6 +239,7 @@ export default {
             sfcf:'',
             sfjz:'',
             sfcs:window.baseConfig.lb,
+            qx:[]
         }
     },
     methods:{

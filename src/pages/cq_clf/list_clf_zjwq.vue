@@ -364,7 +364,12 @@
                 this.$loading.show()
                 let data = {}
                 data.hd = {ywxlxh:'18233'}
-                if(infoObj.hd.agentInfo){data.hd.agentInfo = infoObj.hd.agentInfo}
+                if(infoObj.hd.agentInfo){
+                    data.hd.agentInfo = infoObj.hd.agentInfo
+                }
+                if(infoObj.hd.fzjgqxdm){
+                    data.hd.fzjgqxdm = infoObj.hd.fzjgqxdm
+                }
                 data.ywxh = '15991'
                 data.yd_gr  =  infoObj.jd_gr
                 data.yd_f  =  infoObj.jd_f
@@ -466,6 +471,10 @@
                 }
                 if(infoObj.hd.agentInfo){
                     data.hd.agentInfo = infoObj.hd.agentInfo
+                 
+                }
+                if(infoObj.hd.fzjgqxdm){
+                    data.hd.fzjgqxdm = infoObj.hd.fzjgqxdm
                 }
                 data.ywxh = '17869'
                 data.yd_gr  = infoObj.jd_gr
@@ -563,6 +572,10 @@
                     data.zjr = maimai.zjr
                     if(maimai.hd.agentInfo){
                         data.hd.agentInfo = maimai.hd.agentInfo
+                       
+                    }
+                    if(maimai.hd.fzjgqxdm){
+                        data.hd.fzjgqxdm = maimai.hd.fzjgqxdm
                     }
                     this.$api.saveData(data).then(async res=>{
                         await this.$http.get(`/v2/business/copy/ywbh?ywbh=${item.ywbh}&newYwbh=${res}`)
@@ -763,6 +776,10 @@
                     }
                     if(maimai.hd.agentInfo){
                         data.hd.agentInfo = maimai.hd.agentInfo
+                      
+                    }
+                    if(maimai.hd.fzjgqxdm){
+                        data.hd.fzjgqxdm = maimai.hd.fzjgqxdm
                     }
                     this.$loading.show()
                     this.$api.saveData(data).then(async res=>{
@@ -840,7 +857,10 @@
                             datat.hd.zjjgcqyhkyhzh = zjjg.hd.zjjgcqyhkyhzh ? zjjg.hd.zjjgcqyhkyhzh:''
 
                             if(zjjg.hd.agentInfo ){
-                                 datat.hd.agentInfo = zjjg.hd.agentInfo 
+                                datat.hd.agentInfo = zjjg.hd.agentInfo 
+                            }
+                            if(zjjg.hd.fzjgqxdm ){
+                                datat.hd.fzjgqxdm = zjjg.hd.fzjgqxdm 
                             }
                         }catch{
 
