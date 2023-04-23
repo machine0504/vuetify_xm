@@ -45,9 +45,9 @@ let router = new Router({
 const storage = window.localStorage || localStorage;
 
 //字典版本 格式 '日期-版本';
-const zdVersion = '20211214-001';
+const zdVersion = '20230122-001';
 //行政区划版本 格式 '日期-版本';
-const xzqhVersion = '20211214-001';
+const xzqhVersion = '20230122-001';
 
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next) => {

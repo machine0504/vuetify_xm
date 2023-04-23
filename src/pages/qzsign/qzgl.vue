@@ -31,6 +31,9 @@
 				disable-sort
 				v-tablePullLoading:[listLoad]="pullLoadingFn"
 				>
+				<template v-slot:item.cqrxm="{ item }">
+				    <span>{{item.jd_qlr?item.jd_qlr.toString():''}}</span>
+				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<span style="width: 0 !important;"></span>
@@ -111,6 +114,7 @@ export default {
                 { text: '登记单元代码', align: 'center', value: 'djdydm' },
                 { text: '业务编号', align: 'center', value: 'ywbh' },
 				{ text: '业务类别', align: 'center', value: 'sjywmc' },
+				
                 { text: '坐落', align: 'center', value: 'zl' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
@@ -342,8 +346,14 @@ export default {
 					{ text: '业务编号', align: 'center', value: 'ywbh' },
 					{ text: '业务类别', align: 'center', value: 'sjywmc' },
 					{ text: '坐落', align: 'center', value: 'zl' },
+					{ text: '产权人姓名', align: 'center', value: 'cqrxm' },
 					{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 				]
+				if(this.grInfo.dwinfo.dwlb=='开发企业'){
+                    this.headers = this.headers.filter(item=>{
+						return item.text!='产权人姓名'
+					})
+				}
 			}else{
 				this.headers = [
 					{ text: '单位全称', align: 'center', value: 'dwqch' },

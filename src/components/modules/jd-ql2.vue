@@ -168,13 +168,23 @@
                   </template>
 
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-                      <bit-input-2 :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="万元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
-                    </template>
-                    <template v-else>
-                      <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input>
-                    </template>
-
+										<!-- 20230421 盐城抵押物价值改为非必填 -->
+										<template v-if="versionType.indexOf('盐城')!=-1">
+											<template v-if="isStaff==='是'&&$bitconfig.showWY()">
+												<bit-input-2 :disabled="!canEdit(ql)&&+ql.sfyx!=1" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="万元"></bit-input-2>
+											</template>
+											<template v-else>
+												<bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元"></bit-input>
+											</template>
+										</template>
+										<template v-else>
+											<template v-if="isStaff==='是'&&$bitconfig.showWY()">
+												<bit-input-2 :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="万元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
+											</template>
+											<template v-else>
+												<bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input>
+											</template>
+										</template>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()">
