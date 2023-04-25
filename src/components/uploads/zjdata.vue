@@ -675,6 +675,17 @@ export default {
         }
       }
       this.TLDzzzListData = this.zjlistData.filter(item => this.zjSet(item.wjmc))
+      this.TLDzzzListData.forEach(item => {
+        if (item.wjmc == '不动产权证') {
+          this.TLDzzzListData.push({
+            ...item,
+            wjmc: '不动产登记证明'
+          })
+        }
+      })
+      this.TLDzzzListData.push(
+        { "uploadList": [], "sfbc": null, "wjzssxh": 1, "wjxh": 1316, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "出生医学证明", "wjlb": null }
+      )
     },
   },
   directives: {
@@ -1301,49 +1312,94 @@ export default {
       }).then(res => {
         if (res.dataList) {
           res.dataList.forEach(getedFile => {
-            this.zjlistData.forEach((zj, zjIndex) => {
-              if (this.zjName(zj.wjmc) == getedFile.certificateType) {
-                if (getedFile.format == 'pdf') {
-                  this.$http
-                    .post("/file/upload", {
-                      zjxh: zj.wjxh,
-                      ywbh: this.ywbh,
-                      zjmc: zj.wjmc,
-                      imgdata: getedFile.fileBase64,
-                      sjly: "大数据中心",
-                      suffix: "pdf"
-                    })
-                    .then((res) => {
-                      this.zjlistData[zjIndex].uploadList.push(res);
-                      this.TLMultipleDzzzDialog = false
-                      this.TLDzzzlistSelectArr = []
-                      this.TLDialog = false
-                    });
-                } else {
-                  //证件压缩
-                  this.$bit.dealImage(
-                    "data:image/jpeg;base64," + getedFile.fileBase64,
-                    1400,
-                    (dataurl) => {
-                      this.$http
-                        .post("/file/upload", {
-                          zjxh: zj.wjxh,
-                          ywbh: this.ywbh,
-                          zjmc: zj.wjmc,
-                          imgdata: dataurl,
-                          sjly: "大数据中心"
-                        })
-                        .then((res) => {
-                          this.zjlistData[zjIndex].uploadList.push(res);
-                          this.TLMultipleDzzzDialog = false
-                          this.TLDzzzlistSelectArr = []
-                          this.TLDialog = false
-                        });
-                    }
-                  )
-                }
+            if (getedFile.certificateType == '不动产登记证明' || getedFile.certificateType == '出生医学证明') {
+              let str = getedFile.certificateType == '不动产登记证明' ? '不动产权证' : "其他涉税资料"
+              let zj = this.zjlistData.filter(item => item.wjmc == str)
+              let index = this.zjlistData.findIndex(item => item.wjmc == str)
+              if (getedFile.format == 'pdf') {
+                this.$http
+                  .post("/file/upload", {
+                    zjxh: zj.wjxh,
+                    ywbh: this.ywbh,
+                    zjmc: zj.wjmc,
+                    imgdata: getedFile.fileBase64,
+                    sjly: "大数据中心",
+                    suffix: "pdf"
+                  })
+                  .then((res) => {
+                    this.zjlistData[index].uploadList.push(res);
+                    this.TLMultipleDzzzDialog = false
+                    this.TLDzzzlistSelectArr = []
+                    this.TLDialog = false
+                  });
+              } else {
+                //证件压缩
+                this.$bit.dealImage(
+                  "data:image/jpeg;base64," + getedFile.fileBase64,
+                  1400,
+                  (dataurl) => {
+                    this.$http
+                      .post("/file/upload", {
+                        zjxh: zj.wjxh,
+                        ywbh: this.ywbh,
+                        zjmc: zj.wjmc,
+                        imgdata: dataurl,
+                        sjly: "大数据中心"
+                      })
+                      .then((res) => {
+                        this.zjlistData[index].uploadList.push(res);
+                        this.TLMultipleDzzzDialog = false
+                        this.TLDzzzlistSelectArr = []
+                        this.TLDialog = false
+                      });
+                  }
+                )
               }
-            })
+            } else {
+              this.zjlistData.forEach((zj, zjIndex) => {
+                if (this.zjName(zj.wjmc) == getedFile.certificateType) {
+                  if (getedFile.format == 'pdf') {
+                    this.$http
+                      .post("/file/upload", {
+                        zjxh: zj.wjxh,
+                        ywbh: this.ywbh,
+                        zjmc: zj.wjmc,
+                        imgdata: getedFile.fileBase64,
+                        sjly: "大数据中心",
+                        suffix: "pdf"
+                      })
+                      .then((res) => {
+                        this.zjlistData[zjIndex].uploadList.push(res);
+                        this.TLMultipleDzzzDialog = false
+                        this.TLDzzzlistSelectArr = []
+                        this.TLDialog = false
+                      });
+                  } else {
+                    //证件压缩
+                    this.$bit.dealImage(
+                      "data:image/jpeg;base64," + getedFile.fileBase64,
+                      1400,
+                      (dataurl) => {
+                        this.$http
+                          .post("/file/upload", {
+                            zjxh: zj.wjxh,
+                            ywbh: this.ywbh,
+                            zjmc: zj.wjmc,
+                            imgdata: dataurl,
+                            sjly: "大数据中心"
+                          })
+                          .then((res) => {
+                            this.zjlistData[zjIndex].uploadList.push(res);
+                            this.TLMultipleDzzzDialog = false
+                            this.TLDzzzlistSelectArr = []
+                            this.TLDialog = false
+                          });
+                      }
+                    )
+                  }
+                }
+              })
+            }
           })
         } else {
           this.$confirm("未找到,请手动上传.014MDX", [
@@ -1691,25 +1747,52 @@ export default {
     },
     //传递参数名称
     zjName(wjmc) {
-      switch (wjmc) {
-        case "婚姻证明":
-          return "婚姻登记电子证照";
-        case "营业执照":
-          return "营业执照";
-        case "建设工程规划许可证":
-          return "建设工程规划许可证";
-        case "开发企业资质证书":
-          return "中华人民共和国房地产开发企业资质证书";
-        case "建设工程施工许可证":
-          return "中华人民共和国建筑工程施工许可证";
-        case "土地使用权证书":
-          return "不动产权证书";
-        case "不动产权证":
-          return "不动产权证书";
-        case "身份证":
-          return "中华人民共和国居民身份证";
-        case "户口簿":
-          return "居民户口簿"
+      if (this.versionType.indexOf('铜陵') != -1) {
+        switch (wjmc) {
+          case "婚姻证明":
+            return "婚姻登记电子证照";
+          case "营业执照":
+            return "营业执照";
+          case "建设工程规划许可证":
+            return "建设工程规划许可证";
+          case "开发企业资质证书":
+            return "中华人民共和国房地产开发企业资质证书";
+          case "建设工程施工许可证":
+            return "中华人民共和国建筑工程施工许可证";
+          case "土地使用权证书":
+            return "不动产权证书";
+          case "不动产权证":
+            return "不动产权证书";
+          case "身份证":
+            return "中华人民共和国居民身份证";
+          case "户口簿":
+            return "居民户口簿"
+          case "不动产登记证明":
+            return "不动产登记证明"
+          case "出生医学证明":
+            return "出生医学证明"
+        }
+      } else {
+        switch (wjmc) {
+          case "婚姻证明":
+            return "婚姻登记电子证照";
+          case "营业执照":
+            return "营业执照";
+          case "建设工程规划许可证":
+            return "建设工程规划许可证";
+          case "开发企业资质证书":
+            return "中华人民共和国房地产开发企业资质证书";
+          case "建设工程施工许可证":
+            return "中华人民共和国建筑工程施工许可证";
+          case "土地使用权证书":
+            return "不动产权证书";
+          case "不动产权证":
+            return "不动产权证书";
+          case "身份证":
+            return "中华人民共和国居民身份证";
+          case "户口簿":
+            return "居民户口簿"
+        }
       }
     },
     //非代理业务 身份证不在上传资料中上传
