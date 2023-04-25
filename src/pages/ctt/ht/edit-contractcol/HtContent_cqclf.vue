@@ -306,7 +306,7 @@
 									 
 									<!-- 20220921贷款 -->
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input  required uppercase auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  
+										<bit-input  required uppercase :disabled="canedit()" @input="changedkje" auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htdjjgRules(htnr.dkje.ycsjz)  : formRules.ok"></bit-input>
 									</v-col>
 									
@@ -830,6 +830,18 @@
 		    },
 		},
 		methods: {
+			//拥有子账号不允许改贷款金额
+			canedit(){
+				if(this.clfthis.zjjg&&this.clfthis.zjjg.jgzzh){
+					return false
+				}else{
+					return true
+				}
+			},
+			//监听贷款金额
+			changedkje(e){
+                this.clfthis.clfdkje = e
+			},
 			//监听付款方式
 			changefkhzfs(){
 				try{
