@@ -92,7 +92,9 @@ export default {
     this.init()
   },
   mounted(){
-
+    if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+        this.tab_items.push('注册')
+    }
   },
   methods: {
     //选择tab
@@ -101,6 +103,7 @@ export default {
       this.init()
     },
     init(){
+      this.yw_items  = []
       if(this.tab=='全部'){
         this.search = {currPageNo :1,pageSize :20,...this.$route.query}
         this.$http.post('/bms/search/pageSearch',{...this.search,query:this.query}).then(res=>{
@@ -128,6 +131,12 @@ export default {
       if(this.tab=='监管'){
         this.search = {currPageNo :1,pageSize :20,...this.$route.query}
         this.$http.post('/bms/search/pageQueryCQzjjgTKList',{...this.search,query:this.query}).then(res=>{
+          this.yw_items = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})
+        })
+      }
+      if(this.tab=='注册'){
+        this.search = {currPageNo :1,pageSize :20,...this.$route.query}
+        this.$http.post('/bms/search/pageSearch',{hddyxh:[7643,7648],...this.search,query:this.query}).then(res=>{
           this.yw_items = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})
         })
       }
@@ -166,6 +175,13 @@ export default {
         if(this.tab=='监管'){
           this.search.currPageNo =  this.search.currPageNo + 1
           this.$http.post('/bms/search/pageQueryCQzjjgTKList',{...this.search,query:this.query}).then(res=>{
+            this.listLoad = false
+            this.yw_items = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
+          })
+        }
+        if(this.tab=='注册'){
+          this.search.currPageNo =  this.search.currPageNo + 1
+          this.$http.post('/bms/search/pageSearch',{hddyxh:[7643,7648],...this.search,query:this.query}).then(res=>{
             this.listLoad = false
             this.yw_items = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
