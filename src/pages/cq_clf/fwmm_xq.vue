@@ -950,9 +950,9 @@ export default {
 										if (this.versionType.indexOf('延安') >=0 || this.versionType.indexOf('连云港') >=0) {
 											await updateWdTb(this.ywbh); 
 										}
-                                        if (this.versionType.indexOf('延安') >=0 ){
+                                        if (this.versionType.indexOf('延安') >=0&&window.baseConfig.lb.indexOf('测试') >=0 ){
                                             await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh: this.ywbh,flowId: 'defaultFlowId'}, {bitload: false} )
-                                            await this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh,}, {bitload: false})
+                                            await this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh}, {bitload: false})
                                         }
                                         this.$loading.show()
                                         //延安调用一下下载的接口
