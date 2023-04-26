@@ -3659,7 +3659,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													}
 												}
 											} )
-										}else if(window.baseConfig.versionType.indexOf( '延安' ) !=-1){
+										}else if(window.baseConfig.versionType.indexOf( '延安' ) !=-1&&window.baseConfig.lb.indexOf( '测试' ) != -1){
 											await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
 												ywbh:ywbh,
 												flowId: 'defaultFlowId'
