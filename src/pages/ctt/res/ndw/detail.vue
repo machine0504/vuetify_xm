@@ -448,7 +448,7 @@
 			/**
 			 * 20220214重庆需求,保存后提交并增加附件校验
 			 */
-			async shenpi(handle) {
+			async shenpi(handle) { 
 				//验证附件是否上传完毕
 				let fujianBoolean =await this.validatefile();
 				if(!fujianBoolean){

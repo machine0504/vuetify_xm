@@ -153,7 +153,7 @@ service.interceptors.response.use(async response => {
 					}
 				}
 			}
-			return Promise.resolve(res.data?res.data:{});
+			return Promise.resolve(res.data?res.data:res.data==0?0:{});
 		} else if (res.type == 'nologin' || res.type == 'expire') {
 			//console.log(2)
 			await Vue.prototype.$loading.hide();

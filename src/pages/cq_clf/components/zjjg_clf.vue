@@ -63,14 +63,14 @@
                                         ></bit-input>
 									</v-col>
 									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input
+                                        <bit-input 
                                             :disabled="!canEdit()"
                                             :required="required"
                                             auto-grow 
                                             uppercase
                                             label="首付款监管金额" 
                                             suffix="元"
-                                            v-model="datainfo.zjjg.jgxx.cjjg"
+                                            v-model="clfskfje"
                                             :rules="required?formRules.moneyRules:[]"
                                             @blur="jgpd"
                                         ></bit-input>
@@ -104,6 +104,7 @@
 										>
 										</bit-date>
 									</v-col>
+
 									<v-col v-if="versionType.indexOf('连云港')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="true"
@@ -167,6 +168,7 @@
 											suffix="元"
 										></bit-input>
 									</v-col>
+
 								</template>
 								<template v-if="yd_gr_data.length>0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -708,7 +710,12 @@ export default {
 				return 0;
 			}
 		},
-		
+		clfdkje:{
+			type: [String, Number],
+			default: () => {
+				return 0;
+			}
+		},
 		bg_mmcjjg:{
 			type: [String, Number],
 			default: () => {
@@ -775,7 +782,7 @@ export default {
 			time:5,
 			zjtg_jd_agree:false,//买方查看资金监管提示
 			origin_data_zjjg:null,
-			externalDevices:null,
+		
 			cordova:true,
 			versionType: window.baseConfig.versionType,  
 			
@@ -824,7 +831,8 @@ export default {
 			jgzhmc:'',
 
 			sfddygh:'0',
-			diyaren:{}
+			diyaren:{},
+			clfskfje:'',
 		};
 	},
 	async created() {
@@ -836,10 +844,6 @@ export default {
 			}
 	},
 	async mounted() {
-		console.log('3333333')
-		if(this.$root.$children[0].$refs.externalDevices){
-			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
-		}
 		await this.getDwListByDwlb();
 	    
 		//深拷贝
@@ -861,7 +865,21 @@ export default {
 				}
 			}
 		}
-       
+
+		//判断首付款金额 如果未监管贷款金额 则首付款金额等于总金额 否则等于总金额减去贷款金额
+		if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1){
+			if(this.datainfo.hd.clfzjjgSfjgajk=='1'){
+				try{
+                    this.clfskfje =  parseFloat( this.datainfo.zjjg.jgxx.cjjg) -  parseFloat(this.clfdkje)
+				}catch(e){
+					this.clfskfje = ''
+				}
+				
+				
+			}else{
+				this.clfskfje = this.datainfo.zjjg.jgxx.cjjg
+			}
+		}
 		//接收父组件合同信息传参赋值
 		if(this.htwh){
 			for(let i = 0; this.htwh.length > i; i++){
@@ -882,6 +900,14 @@ export default {
 
 	},
 	methods: {
+		//改变监管总金额
+		changeData(){
+			if(this.datainfo.hd.clfzjjgSfjgajk == '1'){
+				this.datainfo.zjjg.jgxx.cjjg = parseFloat( this.clfdkje) + parseFloat( this.clfskfje)
+			}else{
+				this.datainfo.zjjg.jgxx.cjjg = this.clfskfje
+			}
+		},
 		changekahao(str){
 			if(str=='jd'){
 				let kahao = this.datainfo.zjjg.jdzhxx.yhzh.replace(/\D/g,'')
@@ -1168,13 +1194,13 @@ export default {
 						}
 					}
 					else if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
-						console.log(this.sfkje)
-						if(Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.sfkje)){
+						if(Number(this.clfskfje)>Number(this.sfkje)){
 							this.$confirm('监管金额不能大于首付款金额!',[
 								{
 									text:'知道了',
 									onPress:()=>{
 										this.datainfo.zjjg.jgxx.cjjg=''
+										this.clfskfje = ''
 									}
 								}
 							])
