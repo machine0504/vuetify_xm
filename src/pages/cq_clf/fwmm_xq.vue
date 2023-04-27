@@ -1041,10 +1041,10 @@ export default {
                                     this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
                                 }else{
                                     this.$confirm('甲乙双方同意乙方按揭贷款银行,甲方借款银行可使用上述房屋买卖合同信息',[
-                                        {text:'我已知悉',backgroundColor:'#4caf50',onPress:async ()=>{
+                                        {text:'我已知悉',onPress:async ()=>{
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
                                         }},
-                                        {text:'返回',backgroundColor:'#ff5252',onPress:async ()=>{}},
+                                        {text:'返回',onPress:async ()=>{}},
                                     ])
                                 }
                                 
