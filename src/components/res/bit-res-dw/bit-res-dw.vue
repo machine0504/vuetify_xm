@@ -115,22 +115,24 @@
 						<bit-input label="发证机关" :disabled="!ifEdit" v-model="dw.fzjg" maxlength="50" :counter="50"
 						auto-grow></bit-input>
 					</v-col>
-					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="!isbeiHai">
-						<bit-input v-if="dw.dwlb=='经纪企业'" v-model="dw.zzzjqc" required maxlength="50" :counter="50" 
-						label="资质证件全称" disabled :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
-						<bit-input v-if="dw.dwlb!='经纪企业'" v-model="dw.zzzjqc" required maxlength="50" :counter="50"
-						label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
-					</v-col>
-					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-						<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.NOEmpty" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow 
-						:hint="zjjgzjhm?'请输入房地产经纪机构备案证明编号':''"></bit-input>
-					</v-col>
-					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dw.dwlb!='经纪企业'">
-						<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
-					</v-col>
-					<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dw.dwlb!='经纪企业'">
-						<bit-date  :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
-					</v-col>
+					<template v-if="isShowZzxx">
+						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="!isbeiHai">
+							<bit-input v-if="dw.dwlb=='经纪企业'" v-model="dw.zzzjqc" required maxlength="50" :counter="50" 
+							label="资质证件全称" disabled :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
+							<bit-input v-if="dw.dwlb!='经纪企业'" v-model="dw.zzzjqc" required maxlength="50" :counter="50"
+							label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
+						</v-col>
+						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+							<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.NOEmpty" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow 
+							:hint="zjjgzjhm?'请输入房地产经纪机构备案证明编号':''"></bit-input>
+						</v-col>
+						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dw.dwlb!='经纪企业'">
+							<bit-date  :today="false" label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="!ifEdit"></bit-date>
+						</v-col>
+						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dw.dwlb!='经纪企业'">
+							<bit-date  :today="false" label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
+						</v-col>
+					</template>
 					<v-col   class="pa-0 px-2" cols="12" sm="6" lg="4">
 						<bit-input required label="法定代表人姓名" v-model="dw.grqch" :rules="validateRules.nameRules"
 						maxlength="50" :counter="50" :disabled="!ifEdit" clearable auto-grow></bit-input>
@@ -294,6 +296,7 @@
 				isXyGetAdi:false,
 				showMore:false,
 				isAppear:true,
+				isShowZzxx:true,
 				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心'],
 				allXzqh:[],
 				zjjgzjhm:false,
@@ -352,6 +355,11 @@
 			if(this.isChongQing || this.isbeiHai){
 				this.isAppear= false;
 			}
+			//是否显示资质信息
+			if(this.isChongQing && this.dw.dwlb == '住建/房管'){
+				this.isShowZzxx = false;
+			}
+			
 			if(this.isbeiHai){
 				this.dlrorglyxm= "单位管理员姓名";
 				this.dlrorglyzjhm= "单位管理员证件号码";
@@ -462,6 +470,12 @@
 					this.dwlb_zjqy=true
 					//this.dw.zzzjqc = '';
 					this.zjjgzjhm=false
+				}
+				//是否显示资质信息
+				if(this.isChongQing && this.dw.dwlb.indexOf('住建/房管')!=-1){
+					this.isShowZzxx = false;
+				}else{
+					this.isShowZzxx = true;
 				}
 				this.$emit('changedwt',dwlb)
 			},

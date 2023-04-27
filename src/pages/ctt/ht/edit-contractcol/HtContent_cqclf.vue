@@ -832,7 +832,7 @@
 		methods: {
 			//拥有子账号不允许改贷款金额
 			canedit(){
-				if(this.clfthis.zjjg&&this.clfthis.zjjg.jgzzh){
+				if(this.clfthis.modulesData.zjjg&&this.clfthis.modulesData.zjjg){
 					return false
 				}else{
 					return true
