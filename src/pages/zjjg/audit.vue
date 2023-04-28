@@ -462,7 +462,12 @@ export default {
 								this.jiedian.forEach(jd=>{
 									if(jd.zxh==zh.zxh){
 										zh.fkjdlist = this.fkjdArr.filter(item=>{
-											return item.dicvalue > jd.fkjd
+											if( jd.fkjd == null|| jd.fkjd==undefined){
+												return item
+											}else{
+                                                return item.dicvalue > jd.fkjd
+											}
+											
 										})
 									}
 								})
