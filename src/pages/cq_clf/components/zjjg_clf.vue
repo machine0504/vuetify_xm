@@ -902,11 +902,14 @@ export default {
 	methods: {
 		//改变监管总金额
 		changeData(){
-			if(this.datainfo.hd.clfzjjgSfjgajk == '1'){
-				this.datainfo.zjjg.jgxx.cjjg = parseFloat( this.clfdkje) + parseFloat( this.clfskfje)
-			}else{
-				this.datainfo.zjjg.jgxx.cjjg = this.clfskfje
+			if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+            	if(this.datainfo.hd.clfzjjgSfjgajk == '1'){
+					this.datainfo.zjjg.jgxx.cjjg = parseFloat( this.clfdkje) + parseFloat( this.clfskfje)
+				}else{
+					this.datainfo.zjjg.jgxx.cjjg = this.clfskfje
+				}
 			}
+		
 		},
 		changekahao(str){
 			if(str=='jd'){

@@ -572,6 +572,7 @@ export default {
                             fenzu.ziduanList.forEach((zd) => {
                                 if(this.grInfo.dwinfo.dwlb=='住建/房管'&&this.change_ys){
                                     zd.sm.disabled = false
+                                    this.ssqcanEdit = true
                                 }
                             });
                         });
