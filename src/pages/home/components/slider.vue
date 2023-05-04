@@ -49,7 +49,7 @@ export default {
       }, 5) // 1s移动200次
     },
     moveLeft () {
-      if (this.left >= 320) {
+      if (this.left >= 640) {
         this.sliderData.push(this.sliderData.shift()) // 将第一条数据放到最后
         this.left = 0
       } else {
