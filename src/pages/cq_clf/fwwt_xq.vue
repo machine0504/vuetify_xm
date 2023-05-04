@@ -155,7 +155,7 @@
                     <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col v-if="versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select :disabled='!canEdit' label="发证机关所在区县"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.hd.fzjgqxdm' :items="qx" item-text="dickey" item-value="dickey"></bit-select>
+                                <bit-select :disabled='!canEdit' label="发证机关所在区县"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.hd.fzjgqxdm' :items="qx" item-text="dickey" item-value="dicvalue"></bit-select>
                             </v-col>
                             <v-col v-if="versionType.indexOf('重庆')<0" @click='showHouse=true' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input disabled auto-grow label="坐落" append-icon="mdi-magnify" v-model='saveObj.jd_f.zhlist[0].hlist[0].zl'></bit-input>
