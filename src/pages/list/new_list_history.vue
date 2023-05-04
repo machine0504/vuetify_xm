@@ -136,7 +136,7 @@ export default {
       }
       if(this.tab=='注册'){
         this.search = {currPageNo :1,pageSize :20,...this.$route.query}
-        this.$http.post('/bms/search/pageSearch',{hddyxh:[7643,7648],...this.search,query:this.query}).then(res=>{
+        this.$http.post('/bms/search/pageQueryGrDwxj',{...this.search,query:this.query}).then(res=>{
           this.yw_items = res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})
         })
       }
@@ -181,7 +181,7 @@ export default {
         }
         if(this.tab=='注册'){
           this.search.currPageNo =  this.search.currPageNo + 1
-          this.$http.post('/bms/search/pageSearch',{hddyxh:[7643,7648],...this.search,query:this.query}).then(res=>{
+          this.$http.post('/bms/search/pageQueryGrDwxj',{...this.search,query:this.query}).then(res=>{
             this.listLoad = false
             this.yw_items = [...this.yw_items,...res.rows.filter(val=>{val.uuid = this.$bit.uuid();val.isFQR = this.isFQRFn1(val); return val})]
           })
