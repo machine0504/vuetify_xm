@@ -11,19 +11,19 @@
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)" v-if="item.businessStatus[0].hdmc=='申请'&&isXinjian">
               提交
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="shenhe(item)" v-if="item.businessStatus[0].hdmc=='受理'&&!isXinjian">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="shenhe(item)" v-if="item.businessStatus[0].ywmcxh=='802030'&&!isXinjian">
               审核
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="banjie(item)" v-if="item.businessStatus[0].hdmc=='办结'&&!isXinjian&&item.businessStatus[0].zt==0">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="banjie(item)" v-if="item.businessStatus[0].ywmcxh=='802040'&&!isXinjian&&item.businessStatus[0].zt==0">
               办结
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].hdmc=='受理'&&isXinjian">
+            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].ywmcxh=='802030'&&isXinjian">
               审核中
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].hdmc=='办结'&&isXinjian&&item.businessStatus[0].zt==0">
+            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].ywmcxh=='802040'&&isXinjian&&item.businessStatus[0].zt==0">
               办结中
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].hdmc=='办结'&&item.businessStatus[0].zt==1">
+            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].ywmcxh=='802040'&&item.businessStatus[0].zt==1">
               已办结
             </v-btn>
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="openDialog(item)" v-if="item.businessStatus[0].hdmc=='申请'&&isXinjian">
