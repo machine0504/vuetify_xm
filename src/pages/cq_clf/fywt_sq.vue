@@ -127,7 +127,7 @@
                     <v-row class="pa-0 ma-0"  >
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.hbdcdyhRules" v-model="saveObj.jd_f.zhlist[0].hlist[0].hdjdydm"  auto-grow label="不动产单元号" ></bit-input></v-col>
                         <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select label="发证机关所在区县"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.hd.fzjgqxdm' :items="qx" item-text="dickey" item-value="dickey"></bit-select>
+                            <bit-select label="发证机关所在区县"  :rules="formRules.NOEmpty"  :noDefault='true' v-model='saveObj.hd.fzjgqxdm' :items="qx" item-text="dickey" item-value="dicvalue"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model='saveObj.jd_ql.syq[0].djywzmzshm' auto-grow label="产权证号"></bit-input></v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input required :rules="formRules.NOEmpty" v-model="saveObj.jd_f.zhlist[0].hlist[0].zl" auto-grow label="房屋坐落" ></bit-input></v-col>
