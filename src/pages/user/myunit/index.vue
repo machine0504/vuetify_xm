@@ -80,7 +80,7 @@
           </template>
         </span>
       </v-card-title>
-        <div class="selecttype" v-if="(memberShow||adminshow)&&grInfo.dqdwlb != '有房家庭'">
+        <div class="selecttype" v-if="(memberShow||adminshow)&&grInfo.dqdwlb != '有房家庭'&&!fjdwxh">
             <v-switch
               color="#6595f4"
               label="批量选中授权"
@@ -272,9 +272,9 @@ export default {
       grlb: [],
       isadmin: 0,
       //判断是不是单位管理员
-      memberShow: true,
+      memberShow: false,
       //判断是不是法定代表人
-      adminshow: true,
+      adminshow: false,
       //判断是不是普通成员
       usershow: true,
       //角色切换

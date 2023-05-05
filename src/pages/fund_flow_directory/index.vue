@@ -8,19 +8,25 @@
       <div class="result-div mt-4 mt-md-8 mt-lg-10">
         <v-data-table class="bit-table" :headers="headers" :items="listData" :mobile-breakpoint="959" no-data-text="未查询到任何数据" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
           <template v-slot:item.btns="{ item }">
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)" v-if="item.businessStatus[0].hdmc=='申请'">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)" v-if="item.businessStatus[0].hdmc=='申请'&&isXinjian">
               提交
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="shenhe(item)" v-if="item.businessStatus[0].hdmc=='受理'">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="shenhe(item)" v-if="item.businessStatus[0].ywmcxh=='802030'&&!isXinjian">
               审核
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="banjie(item)" v-if="item.businessStatus[0].hdmc=='审核'&&item.businessStatus[0].zt==0">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="banjie(item)" v-if="item.businessStatus[0].ywmcxh=='802040'&&!isXinjian&&item.businessStatus[0].zt==0">
               办结
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].hdmc=='审核'&&item.businessStatus[0].zt==1">
+            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].ywmcxh=='802030'&&isXinjian">
+              审核中
+            </v-btn>
+            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].ywmcxh=='802040'&&isXinjian&&item.businessStatus[0].zt==0">
+              办结中
+            </v-btn>
+            <v-btn class="mb-1 ml-2 mt-1" disabled color="primary" v-if="item.businessStatus[0].ywmcxh=='802040'&&item.businessStatus[0].zt==1">
               已办结
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="openDialog(item)" v-if="item.businessStatus[0].hdmc=='申请'">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="openDialog(item)" v-if="item.businessStatus[0].hdmc=='申请'&&isXinjian">
               修改
             </v-btn>
           </template>
@@ -102,12 +108,14 @@ export default {
       dialog: false,
       valid: true,
       currentItem: {},
-      showbankdialog: false
+      showbankdialog: false,
+      isXinjian: false
     };
   },
   components: { bankselect },
   async mounted() {
     this.hdxh = this.$route.query.ywxh
+    this.isXinjian = this.hdxh == 802020
     await this.init();
   },
   methods: {
@@ -141,19 +149,23 @@ export default {
     async getList() {
       await this.$loading.show();
       let str = ''
-      if (this.hdxh == 802020) {
+      if (this.isXinjian) {
         str = `/v2/business/query/fundSupervision/directory/${this.grInfo.dwinfo.dwqch}`
       } else {
         str = `/v2/business/query/fundSupervision/directory`
       }
       this.$http.get(str).then(async res => {
         console.log(res)
-        this.listData = res.data ? res.data.filter(item => {
-          if (item.sm) {
-            item.lhh = item.sm.lhh
-          }
-          return item.businessStatus[0].ywmcxh == this.hdxh
-        }) : []
+        if (!this.isXinjian) {
+          this.listData = res.data ? res.data.filter(item => {
+            if (item.sm) {
+              item.lhh = item.sm.lhh
+            }
+            return item.businessStatus[0].ywmcxh == this.hdxh
+          }) : []
+        } else {
+          this.listData = res.data || []
+        }
         await this.$loading.hide();
       })
     },

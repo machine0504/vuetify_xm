@@ -568,6 +568,9 @@
                     if(data.hd.agentInfo ){
                         ywdata.hd.agentInfo = data.hd.agentInfo 
                     }
+                    if(data.hd.fzjgqxdm ){
+                        ywdata.hd.fzjgqxdm = data.hd.fzjgqxdm 
+                    }
                 }catch{
 
                 }
@@ -744,8 +747,12 @@
                 this.datainfo.zjjg = {
                     jgxx:{}
                 }
-                 if(data.hd.agentInfo ){
+                if(data.hd.agentInfo ){
                     this.datainfo.hd.agentInfo = data.hd.agentInfo 
+                }
+                if(data.hd.fzjgqxdm ){
+                    this.datainfo.hd.fzjgqxdm = data.hd.fzjgqxdm 
+                    
                 }
                 this.$loading.hide()
                 this.jianguan = true

@@ -448,7 +448,7 @@
 			/**
 			 * 20220214重庆需求,保存后提交并增加附件校验
 			 */
-			async shenpi(handle) {
+			async shenpi(handle) { 
 				//验证附件是否上传完毕
 				let fujianBoolean =await this.validatefile();
 				if(!fujianBoolean){
@@ -459,7 +459,7 @@
 						if(this.versionType.indexOf('重庆') !== -1 && (this.bussinfoItems[0].dwlb=='租赁企业' || this.bussinfoItems[0].dwlb=='经纪企业')){
 							let zlbzBoolean = await this.validateZlxx();
 							if(!zlbzBoolean){
-								await this.$confirm('请登录【重庆市住房租赁服务平台(fwgl.zfcxjw.cqgov.cn:8989)】，办理房地产经纪机构备案！', [{text: '知道了',onPress: async () => {
+								await this.$confirm('请登录【重庆市住房租赁服务平台(http://fwgl.zfcxjw.cq.gov.cn:8989/hlscs-web/toCq_b?city=cq)】，办理房地产经纪机构备案！', [{text: '知道了',onPress: async () => {
 											return false;
 										}
 									}

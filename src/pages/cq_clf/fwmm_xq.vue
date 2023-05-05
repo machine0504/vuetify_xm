@@ -45,7 +45,7 @@
             <div v-show="status=='3'">
                 <title_new :title="`录入资金监管信息(当前步骤:${stepCount - 2}/总步骤:${stepCount}) ${this.ywbh}`">
                 </title_new>
-                 <zjjg_clf @change_jgyh="change_jgyh" :sfdlr='sfdlr' :sfkje='sfkje'  ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
+                 <zjjg_clf @change_jgyh="change_jgyh" :sfdlr='sfdlr' :sfkje='sfkje' :clfdkje="clfdkje"   ref='zjjg_clf'  :datainfo="modulesData" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh="ywbh"  :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
             </div>
             <!-- 上传附件信息 -->
             <div v-show="status=='4'">
@@ -147,7 +147,7 @@
                     <span>资金监管</span>
                 </v-tab>
                 <v-tab-item :eager='zjjgShow' value="tab_zjjg" key="tab_zjjg">
-                    <zjjg_clf :sfdlr='sfdlr' :fkhzfs='fkhzfs'  ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
+                    <zjjg_clf :sfdlr='sfdlr' :fkhzfs='fkhzfs'  :clfdkje="clfdkje" ref='zjjg_clf' :datainfo="modulesData" :caneditinfo ='false' :ywdy="ywdy" :ywbh="ywbh" :htwh="htwh" :htyl="htyl"  @changge_jd='changeJD'></zjjg_clf>
                 </v-tab-item>
                 
                 <v-tab v-if="versionType.indexOf('重庆')<0&&versionType.indexOf('延安')<0" href="#tab_gh" key="tab_gh">
@@ -212,7 +212,11 @@ export default {
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	    await this.initYw()
-       
+        //查询贷款金额
+        if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0&&this.versionType.indexOf('重庆')>=0){
+            this.clfdkje = await this.$http.get('/v2/business/get/dkje?ywbh='+this.ywbh)
+        }
+        
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
         if(!(this.statusObj&&this.statusObj.yjnr)){
@@ -227,7 +231,7 @@ export default {
         if(this.versionType.indexOf('延安')>=0){
             this.stepCount = 4
         }
-
+        
         if(this.versionType.indexOf('重庆')>=0){
             this.titleStr = `录入买方信息(当前步骤:1/总步骤:${this.stepCount}) ${this.ywbh}`
 		}else{
@@ -286,8 +290,7 @@ export default {
         }
     },
     async mounted(){
-        
-        if ( window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
+        if (window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
             this.needscan =  true
         }
     },
@@ -395,6 +398,8 @@ export default {
 
             //监管银行
             jgyh:[],
+            //贷款金额
+            clfdkje:0,
         }
     },
     methods:{
@@ -557,7 +562,6 @@ export default {
         },
         //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
-            console.log(this.showButtonFamily)
             this.isFqr = (this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是')
 			this.btnType = {backFn:'否',btns:[]}
             //添加容错 如果没有开始电子签章 且不是代理人或者 线下签模式
@@ -766,6 +770,7 @@ export default {
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                                 fn:async ()=>{
 									if(this.status==3&&this.versionType.indexOf('重庆')>=0){
+                                        this.$refs.zjjg_clf.changeData()
 										this.ylHtReturn();//返回
 									}
                                     if(this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
@@ -785,12 +790,16 @@ export default {
                                            this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                            return false
                                     }
+                                    if(this.status == 3&&this.versionType.indexOf('重庆')>=0){
+                                        this.$refs.zjjg_clf.changeData()
+                                    }
                                     if( this.status==3&&this.modulesData.hd.mortgageInfo&&this.modulesData.hd.mortgageInfo.ydkhtbh){
                                         await this.changeYd_gr()
                                     }
                                     if( this.status==3&&this.modulesData.hd.mortgageInfo&&!this.modulesData.hd.mortgageInfo.ydkhtbh){
                                         await this.changeYd_gr_dy()
                                     }
+                                    
                                     if(this.fkhzfs=='存量房交易资金监管账户划转'&&this.status==3&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx==undefined){
                                         this.$message.error('您选择的是否自愿接受资金监管与买卖合同中付款划转方式不一致，请修改')
                                         return false
@@ -905,29 +914,8 @@ export default {
                                                 return false
                                         }
                                         if(this.ywdy.hddy.sjywmc.indexOf('注销')<0&&this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg){
-                                            let hd  = {
-                                                clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
-                                                clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
-                                                clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
-                                                clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
-
-                                                clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
-                                                clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
-                                                clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
-
-                                                clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
-                                                clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
-                                                clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
-
-                                                zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
-
-                                                zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
-                                                zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
-                                                zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
-                                            }
-                                            if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
-                                                hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
-                                            }
+                                            //生成一下资金监管相关信息
+                                            let hd  = this.zjjgsc()
                                             hd.agentInfo = this.modulesData.hd.agentInfo
                                             try{
                                                 this.$loading.show()
@@ -962,9 +950,9 @@ export default {
 										if (this.versionType.indexOf('延安') >=0 || this.versionType.indexOf('连云港') >=0) {
 											await updateWdTb(this.ywbh); 
 										}
-                                        if (this.versionType.indexOf('延安') >=0 ){
+                                        if (this.versionType.indexOf('延安') >=0&&window.baseConfig.lb.indexOf('测试') >=0 ){
                                             await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh: this.ywbh,flowId: 'defaultFlowId'}, {bitload: false} )
-                                            await this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh,}, {bitload: false})
+                                            await this.$http.post('/jgdzqz/tldzqzxz', {ywbh: this.ywbh}, {bitload: false})
                                         }
                                         this.$loading.show()
                                         //延安调用一下下载的接口
@@ -1053,10 +1041,10 @@ export default {
                                     this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
                                 }else{
                                     this.$confirm('甲乙双方同意乙方按揭贷款银行,甲方借款银行可使用上述房屋买卖合同信息',[
-                                        {text:'我已知悉',backgroundColor:'#4caf50',onPress:async ()=>{
+                                        {text:'我已知悉',onPress:async ()=>{
                                             this.$router.push({path:"/qianziiframe",query:{ywbh:this.ywbh,yjnr:'申请买卖'}})
                                         }},
-                                        {text:'返回',backgroundColor:'#ff5252',onPress:async ()=>{}},
+                                        {text:'返回',onPress:async ()=>{}},
                                     ])
                                 }
                                 
@@ -1633,40 +1621,15 @@ export default {
                             text:'确定',
                             onPress: async ()=>{
                                 this.$loading.show()
-                                
                                 //生成资金监管业务编号
                                 //20220523 该接口经确认可重复调用
-                                let hd  = {
-                                    clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
-                                    clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
-                                    clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
-                                    clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
-
-                                    clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
-                                    clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
-                                    clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
-
-                                    clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
-                                    clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
-                                    clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
-
-                                    zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
-
-                                    zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
-                                    zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
-                                    zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
-                                }
-                                if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
-                                    hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
-                                }
+                                let hd  = this.zjjgsc()
                                 try{
-                                    this.$loading.show()
                                     await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
                                 }catch(e){
                                     this.$loading.hide()
                                     return false
                                 }
-                                
                                 //生成监管子账号之后再发起签章签名任务
                                 this.$loading.show()
                                 await this.initYw()
@@ -1967,30 +1930,7 @@ export default {
                                 this.$loading.show()
                                 //生成资金监管业务编号
                                 //20220523 该接口经确认可重复调用
-                                let hd  = {
-                                    clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
-                                    clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
-                                    clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
-                                    clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
-
-                                    clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
-                                    clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
-                                    clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
-
-                                    clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
-                                    clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
-                                    clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
-
-                                    zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
-
-                                    zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
-                                    zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
-                                    zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
-                                }
-                               
-                                if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
-                                    hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
-                                }
+                                let hd  = this.zjjgsc()
                                 try{
                                     this.$loading.show()
                                     await this.$http.post('/clfzjjg/createZjjgByMmywbh',{ywbh:this.ywbh,hd:{...hd}})
@@ -2079,6 +2019,7 @@ export default {
                 })
             })
         },
+        //带抵押过户
         changeYd_gr_dy(){
             let syq = []
             this.modulesData.yd_gr.forEach(item=>{
@@ -2110,7 +2051,7 @@ export default {
            
           
         },
-
+        //表单监听错误
         formScroll(form){
             let obj =  this.$refs[form].srcollInput()
             let srcollTop = this.$refs.pagescroll.scrollTop
@@ -2120,6 +2061,33 @@ export default {
                 this.$refs.pagescroll.scrollTop = srcollTop + obj.top
             }
             this.$message.error(`请将${obj.text.toString()}填写正确`)
+        },
+        //生成资金监管需要的参数
+        zjjgsc(){
+            let hd  = {
+                clfzjjgYhkhJdLianHangHao: this.modulesData.hd.clfzjjgYhkhJdLianHangHao ,
+                clfzjjgYhkhYdLianHangHao: this.modulesData.hd.clfzjjgYhkhYdLianHangHao ,
+                clfzjjgYhkhJdZjhm: this.modulesData.hd.clfzjjgYhkhJdZjhm ,
+                clfzjjgYhkhYdZjhm: this.modulesData.hd.clfzjjgYhkhYdZjhm ,
+
+                clfzjjgYhkhYdHm:this.modulesData.hd.clfzjjgYhkhYdHm ,
+                clfzjjgYhkhYdYhmc:this.modulesData.hd.clfzjjgYhkhYdYhmc ,
+                clfzjjgYhkhYdYhkh:this.modulesData.hd.clfzjjgYhkhYdYhkh ,
+
+                clfzjjgYhkhJdHm:this.modulesData.hd.clfzjjgYhkhJdHm ,
+                clfzjjgYhkhJdYhmc:this.modulesData.hd.clfzjjgYhkhJdYhmc ,
+                clfzjjgYhkhJdYhkh:this.modulesData.hd.clfzjjgYhkhJdYhkh ,
+
+                zjjgydjkrq:this.modulesData.hd.zjjgydjkrq ,
+
+                zjjgcqddyjy:this.modulesData.hd.zjjgcqddyjy,
+                zjjgcqyhkyh:this.modulesData.hd.zjjgcqyhkyh?this.modulesData.hd.zjjgcqyhkyh:'',
+                zjjgcqyhkyhzh:this.modulesData.hd.zjjgcqyhkyhzh?this.modulesData.hd.zjjgcqyhkyhzh:'',
+            }
+            if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+                hd.clfzjjgSfjgajk = this.modulesData.hd.clfzjjgSfjgajk
+            }
+            return hd
         },
     }
 }

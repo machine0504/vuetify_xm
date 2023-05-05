@@ -306,7 +306,7 @@
 									 
 									<!-- 20220921贷款 -->
 									<v-col  v-if="htnr.fkfs.ycsjz=='贷款方式付款'"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input  required uppercase auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  
+										<bit-input  required uppercase :disabled="canedit()" @input="changedkje" auto-grow label="贷款金额" v-model="htnr.dkje.ycsjz" suffix="元" hint=""  
 											:rules="htnr.fkfs.ycsjz == '贷款方式付款' ? htdjjgRules(htnr.dkje.ycsjz)  : formRules.ok"></bit-input>
 									</v-col>
 									
@@ -412,7 +412,7 @@
 									
 									<!--20220816新增转移登记办理约定 -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									   <bit-select required label="转移登记办理约定" v-model="htnr.zydjblyd.ycsjz" :items="qszydjtj" :rules="formRules.NOEmpty" @change="zydjtjchange"></bit-select>
+									   <bit-select required label="转移登记办理约定" v-model="htnr.zydjblyd.ycsjz" :items="clfthis&&(clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0||isdk) ?qszydjtj:ycxqszydjtj" :rules="formRules.NOEmpty" @change="zydjtjchange"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="htnr.zydjblyd.ycsjz=='乙方贷款审批通过后几日内'">
 									   <bit-input required auto-grow label="乙方贷款审批通过时限" v-model="htnr.zydjblydsz1.ycsjz" hint="乙方贷款审批通过后几日内" :rules="formRules.NOEmpty" clearable></bit-input>
@@ -705,6 +705,7 @@
 				ycxfktj:['本合同签订后几日内','甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）','甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）','某年某月某日前','其他'],
 				dkwptj:['甲乙双方办理权属转移登记手续当日内（且取得权属转移登记受理通知单后）','甲乙双方办理权属转移登记手续当日内（且乙方取得不动产权证后）','甲乙双方办理权属转移登记前','某年某月某日前','其他'],
 				qszydjtj:['乙方贷款审批通过后几日内','甲方抵押登记注销后几日内','乙方贷款审批通过且甲方抵押登记注销后几日内','本合同签订后几日内','某年某月某日前','其他'],
+				ycxqszydjtj:['甲方抵押登记注销后几日内','本合同签订后几日内','某年某月某日前','其他'],
 				fwjfydtj:['甲方收齐房款后几天内','甲乙双方办理权属转移登记手续后几天内','某年某月某日前','其他'],
 				hjqk:['该房屋未附着户籍','该房屋已附着户籍'],
 				fkfs: ['一次性付款', '贷款方式付款'],
@@ -829,6 +830,18 @@
 		    },
 		},
 		methods: {
+			//拥有子账号不允许改贷款金额
+			canedit(){
+				if(this.clfthis.modulesData.zjjg&&this.clfthis.modulesData.zjjg){
+					return false
+				}else{
+					return true
+				}
+			},
+			//监听贷款金额
+			changedkje(e){
+                this.clfthis.clfdkje = e
+			},
 			//监听付款方式
 			changefkhzfs(){
 				try{

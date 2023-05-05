@@ -308,7 +308,9 @@ export default {
   methods: {
     // 方法
     getSliderTitle (title) { // 获取点击的标题
-      console.log('title:', title)
+      this.$confirm(title,[{
+        text:'知道了'
+      }])
     },
     //更多选项
     clickMoreFn(){

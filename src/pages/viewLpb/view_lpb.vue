@@ -159,6 +159,12 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="是否有电梯" :value="dialogData.ldxx[0].sfydt==0?'否':'是'"></bit-input>
                             </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-date label="竣工日期" disabled v-model='dialogData.ldxx[0].jgrq' :today="false"></bit-date>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                              <bit-select label="建筑物状态" v-model="dialogData.ldxx[0].jzhwzht" item-text="dicvalue" item-value="dickey" :items="$selectList.jzwzt" disabled></bit-select>
+                            </v-col>
                           </v-row>
                           <div class="bit-title">
                             <bit-title title="国有土地使用权证"></bit-title>
@@ -180,7 +186,7 @@
                               <bit-input label="土地使用权取得方式" auto-grow disabled v-model='dialogData.zdxx[0].qdfs'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="发证日期" auto-grow disabled v-model='dialogData.zdxx[0].fzrq'></bit-input>
+                              <bit-date label="发证日期" disabled v-model='dialogData.zdxx[0].fzrq' :today="false"></bit-date>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                               <bit-date label="使用权起始日期" disabled v-model='dialogData.zdxx[0].qsrq' :today="false"></bit-date>
@@ -231,12 +237,6 @@
                           <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                               <bit-input label="单位全称" auto-grow disabled v-model='dialogData.mjychxx[0].chdw'></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="竣工日期" v-model='dialogData.ldxx[0].jgrq' auto-grow disabled></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-select label="建筑物状态" v-model="dialogData.ldxx[0].jzhwzht" item-text="dicvalue" item-value="dickey" :items="$selectList.jzwzt" disabled></bit-select>
                             </v-col>
                           </v-row>
                         </v-card-text>
@@ -548,15 +548,15 @@ export default {
       tab: 'tab_ghxx',
       dialogShow: false,
       dialogData: {
-        ldxx:[{}],
-        zdxx:[{}],
-        jsydghxkz:[{}],
+        ldxx: [{}],
+        zdxx: [{}],
+        jsydghxkz: [{}],
         ghxx: [{}],
         jsxx: [{}],
         mjychxx: [{}],
         jgbaxx: [{}],
         ysxx: [{}],
-        fwdc:[{}]
+        fwdc: [{}]
       },
       tipzd: [
         { text: '房号', zd: 'fh' },
