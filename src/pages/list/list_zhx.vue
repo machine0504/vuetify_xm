@@ -25,6 +25,10 @@
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
+							<v-btn v-if="ywxh == '15926'" class="mb-1 ml-2 mt-1" color="primary" @click="initsearchFn">
+								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+								重置
+							</v-btn>
 						</template>
 					</div>
 				</div>
@@ -371,6 +375,12 @@ export default {
 			await this.$loading.show()
 			this.tablePageData.currPageNo = 1;
 			await this.getListDataFn();
+		},
+		initsearchFn(){
+			this.tablePageData.currPageNo = 1;
+			this.listData = []
+			this.searchData = {}
+			this.searchFn()
 		},
 		//根据ywxh获取业务定义
 		async getYwdyFn(callback) {
