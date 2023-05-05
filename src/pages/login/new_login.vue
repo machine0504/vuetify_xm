@@ -390,7 +390,7 @@ export default {
           'ii-ui',
           'ii/#/'
         )}third-login-ykb-pc`
-        window.location.href = `https://auth.cq.gov.cn:81/sso/login?utype=0&client_id=Z8LQYKLHD&goto=${gotoUrl}`
+        window.location.href = `https://auth.cq.gov.cn:81/sso/login?utype=0&client_id=AJE9TZ5MQ&goto=${gotoUrl}`
       }
     },
     //延安第三方登录
