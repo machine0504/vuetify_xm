@@ -390,7 +390,7 @@ export default {
 										this.bcysts++;
 										this.bcysmj += this.spfzhlist[i].hList[l].jzmj;
 										//拟售单价以及总价等显示处理
-										if(this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='审核' && this.saveInfo.hd.zt==0 )){
+										if(this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 )){
 											this.saveInfo.jd_ql.syq.forEach((syq) => {
 												if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
 													this.spfzhlist[i].hList[l].nsdj=syq.cjjg;
