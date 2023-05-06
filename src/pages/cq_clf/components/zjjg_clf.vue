@@ -902,7 +902,7 @@ export default {
 	methods: {
 		//改变监管总金额
 		changeData(){
-			if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0){
+			if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0&&	this.firstval=='自愿接受资金监管'){
             	if(this.datainfo.hd.clfzjjgSfjgajk == '1'){
 					this.datainfo.zjjg.jgxx.cjjg = parseFloat( this.clfdkje) + parseFloat( this.clfskfje)
 				}else{
