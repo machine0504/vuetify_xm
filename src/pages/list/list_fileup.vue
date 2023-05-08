@@ -69,6 +69,7 @@
                                 <img v-if="suffix=='xls'||suffix=='xlsx'" class='show-img-item' src='../../assets/excel.jpg' />
                                 <img v-if="suffix=='pdf'" class='show-img-item' src='../../assets/Pdf.png' />
                                 <img v-if="suffix=='doc'||suffix=='docx'" class='show-img-item' src='../../assets/word.jpg' />
+                                <img v-if="suffix=='ppt'||suffix=='pptx'" class='show-img-item' src='../../assets/ppt.png' />
                             </div>
                             <div class='input' v-else>
                                 <label for='shuju'></label>
@@ -185,6 +186,7 @@
                         for (let i = 0; i < byteString.length; i++) {
                             intArray[i] = byteString.charCodeAt(i);
                         }
+                      
                     let blob =  new Blob([intArray],{type: "application/vnd.ms-excel;charset=utf-8;"})
                     let objectUrl = URL.createObjectURL(blob);
                     let aLink =  document.createElement('a');//新添加的  尝试
@@ -207,6 +209,22 @@
                     let evt = document.createEvent("HTMLEvents");
                     evt.initEvent("click",true,true);
                     aLink.download = filename;//新添加的  尝试
+                    aLink.href=objectUrl;
+                    aLink.click() 
+                   
+                }else if(filetype=='ppt'||filetype=='pptx'){
+                    let byteString = atob(data.data);
+                    let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
+                    let intArray = new Uint8Array(arrayBuffer); //创建视图
+                        for (let i = 0; i < byteString.length; i++) {
+                            intArray[i] = byteString.charCodeAt(i);
+                        }
+                    let blob = new Blob([intArray],{type: 'application/vnd.sealed.ppt;charset=utf-8'})
+                    let objectUrl = URL.createObjectURL(blob);
+                    let aLink =  document.createElement('a');//新添加的  尝试
+                    let evt = document.createEvent("HTMLEvents");
+                    evt.initEvent("click",true,true);
+                    aLink.download = filename+'.'+filetype;//新添加的  尝试
                     aLink.href=objectUrl;
                     aLink.click() 
                    
@@ -273,7 +291,12 @@
                         this.suffix='xlsx'
                     }
                 }
-
+                if(type == 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
+                    this.suffix='pptx'
+                }
+                if(type == 'application/vnd.ms-powerpoint'){
+                    this.suffix='ppt'
+                }
                 if( this.suffix ==''){
                     this.$message.error('上传文件格式仅支持pdf,docx,doc,xlsx,xls')
                 }
