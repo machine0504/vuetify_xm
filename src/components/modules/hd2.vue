@@ -185,7 +185,7 @@
                   </template>
                   <template v-else>
                     <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')==-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!canEdit()" required auto-grow label="限制原因" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                      <bit-input :disabled="!canEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
                   </template>
                   <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

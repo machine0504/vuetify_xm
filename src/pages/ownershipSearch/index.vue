@@ -421,7 +421,9 @@ export default {
         onPress: () => {
           this.$loading.show();
           this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
-            this.ywPdfPushTrigger();
+			if(this.versionType.indexOf('铜陵')>=0){
+				this.ywPdfPushTrigger(); 
+			}
             this.$message.success('提交成功')
             this.$loading.hide()
             this.$router.push('/list_history')

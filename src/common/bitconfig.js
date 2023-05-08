@@ -36,7 +36,7 @@ const WX_LIST_NO = ['盐城'];
 const ZJJG_LIST = ['体验区','全部'];
 const ZJJG_LIST_NO = [];
 //存量房多选模式
-const CLFMULTIPLE_LIST = ['体验区','邢台','延安','铜陵'];
+const CLFMULTIPLE_LIST = ['体验区','全部'];
 const CLFMULTIPLE_LIST_NO = [];
 //水电气过户
 const GH_LIST = ['体验区','全部'];

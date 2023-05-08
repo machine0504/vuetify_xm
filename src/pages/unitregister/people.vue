@@ -391,6 +391,39 @@ export default {
         this.$router.push({path:'list_dwgl',query:{params:this.objData}})
       }
     },
+	/**
+	 * 20220507重庆需求,对经纪机构和租赁企业的备案通过市租赁平台进行核验
+	 */
+	async validateZlxx(dwqch,zjhm,dwlb) {
+		let  Zlvalidate = false;
+		if(dwlb.indexOf("经纪")!=-1){
+			dwlb='02';
+		}else if(dwlb.indexOf("租赁")!=-1){
+			dwlb='01';
+		}else{
+			dwlb='99';
+		}
+		let sendzl_Post={
+			"DWQCH":dwqch,
+			"ZJHM":zjhm,
+			"DWLB":dwlb
+		}
+		await this.$http.post("/adiAllPost/rent-check-jjjgzzba", sendzl_Post).then(async res => {
+			if(res.ZZBAXX && res.ZZBAXX.length>0){
+					res.ZZBAXX.forEach( val => {
+						console.log('租赁接口返回信息',val);
+						if (val.ZT =='已备案') {
+							console.log('已备案');
+							Zlvalidate = true;
+						}
+					});
+				}
+			}).catch(async err => {
+				console.log("err");
+				await this.$loading.hide();
+			});
+		return  Zlvalidate;
+	},
     async goPage() {
       if(this.btnAble){
         if (this.$refs.form.validate()) {
@@ -545,48 +578,102 @@ export default {
         }
         //中介机构
         else if (this.resouce) {
-          await this.$http
-            .post("/organization/register", {
-              dwlb: this.dwlb,
-              dwqch: this.$refs.resouce.name,
-              zjlb: this.$refs.resouce.zjlb,
-              zjhm: this.$refs.resouce.card,
-              yyzz:this.$refs.resouce.yyzz,
-              zzjgdm:this.$refs.resouce.zzjgdm,
-              sshy: this.$refs.resouce.sshy,
-              fddbrqc: this.$refs.resouce.person,
-              fddbrzjlb: this.$refs.resouce.frdbzjmc,
-              fddbrzjhm: this.$refs.resouce.frdbzjhm,
-              txdz: this.$refs.resouce.txdz,
-              qyzzzsh: this.$refs.resouce.jjjgbazm,
-              fzrqch: this.$refs.resouce.wtdlrqc,
-              fzrzjhm: this.$refs.resouce.wtdlrzjhm,
-              fzrlxdh: this.$refs.resouce.wtdlrlxdh,
-              dwlxdh:this.$refs.resouce.dwlxdh
-            })
-            .then(async (res) => {
-              if (res.newUserID) {
-                await this.func(res.newUserID);
-                let unitdata = {
-                  ywbh: res.ywbh,
-                  hdxh: res.hdxh,
-                  fddbrqc: this.$refs.resouce.person,
-                };
-                let rgsdata={
-                  fzrqch: this.$refs.resouce.wtdlrqc,
-                  dwlb: this.dwlb,
-                  dwqch: this.$refs.resouce.name,
-                  
-                }
-                await this.share1(unitdata,rgsdata);
-              } else {
-                this.$confirm("注册失败.014MDX", [
-                  {
-                    text: "知道了",
-                  },
-                ]);
-              }
-            });
+		  if(window.baseConfig.versionType.indexOf('重庆')!==-1 && this.dwlb=='经纪企业'){
+			  let zlbzBoolean = await this.validateZlxx(this.$refs.resouce.name,this.$refs.resouce.card,this.dwlb);
+			  if(!zlbzBoolean){
+			  	await this.$confirm('请登录【重庆市住房租赁服务平台(http://fwgl.zfcxjw.cq.gov.cn:8989/hlscs-web/toCq_b?city=cq)】，办理房地产经纪机构备案！', [{text: '知道了',onPress: async () => {
+			  				return false;
+			  			}
+			  		}
+			  	]);								
+			  }else{
+				 await this.$http
+				   .post("/organization/register", {
+				     dwlb: this.dwlb,
+				     dwqch: this.$refs.resouce.name,
+				     zjlb: this.$refs.resouce.zjlb,
+				     zjhm: this.$refs.resouce.card,
+				     yyzz:this.$refs.resouce.yyzz,
+				     zzjgdm:this.$refs.resouce.zzjgdm,
+				     sshy: this.$refs.resouce.sshy,
+				     fddbrqc: this.$refs.resouce.person,
+				     fddbrzjlb: this.$refs.resouce.frdbzjmc,
+				     fddbrzjhm: this.$refs.resouce.frdbzjhm,
+				     txdz: this.$refs.resouce.txdz,
+				     qyzzzsh: this.$refs.resouce.jjjgbazm,
+				     fzrqch: this.$refs.resouce.wtdlrqc,
+				     fzrzjhm: this.$refs.resouce.wtdlrzjhm,
+				     fzrlxdh: this.$refs.resouce.wtdlrlxdh,
+				     dwlxdh:this.$refs.resouce.dwlxdh
+				   })
+				   .then(async (res) => {
+				     if (res.newUserID) {
+				       await this.func(res.newUserID);
+				       let unitdata = {
+				         ywbh: res.ywbh,
+				         hdxh: res.hdxh,
+				         fddbrqc: this.$refs.resouce.person,
+				       };
+				       let rgsdata={
+				         fzrqch: this.$refs.resouce.wtdlrqc,
+				         dwlb: this.dwlb,
+				         dwqch: this.$refs.resouce.name,
+				         
+				       }
+				 				await this.share1(unitdata,rgsdata);
+				     } else {
+				       this.$confirm("注册失败.014MDX", [
+				         {
+				           text: "知道了",
+				         },
+				       ]);
+				     }
+				   });  
+			  }
+		  }else{
+			 await this.$http
+			   .post("/organization/register", {
+			     dwlb: this.dwlb,
+			     dwqch: this.$refs.resouce.name,
+			     zjlb: this.$refs.resouce.zjlb,
+			     zjhm: this.$refs.resouce.card,
+			     yyzz:this.$refs.resouce.yyzz,
+			     zzjgdm:this.$refs.resouce.zzjgdm,
+			     sshy: this.$refs.resouce.sshy,
+			     fddbrqc: this.$refs.resouce.person,
+			     fddbrzjlb: this.$refs.resouce.frdbzjmc,
+			     fddbrzjhm: this.$refs.resouce.frdbzjhm,
+			     txdz: this.$refs.resouce.txdz,
+			     qyzzzsh: this.$refs.resouce.jjjgbazm,
+			     fzrqch: this.$refs.resouce.wtdlrqc,
+			     fzrzjhm: this.$refs.resouce.wtdlrzjhm,
+			     fzrlxdh: this.$refs.resouce.wtdlrlxdh,
+			     dwlxdh:this.$refs.resouce.dwlxdh
+			   })
+			   .then(async (res) => {
+			     if (res.newUserID) {
+			       await this.func(res.newUserID);
+			       let unitdata = {
+			         ywbh: res.ywbh,
+			         hdxh: res.hdxh,
+			         fddbrqc: this.$refs.resouce.person,
+			       };
+			       let rgsdata={
+			         fzrqch: this.$refs.resouce.wtdlrqc,
+			         dwlb: this.dwlb,
+			         dwqch: this.$refs.resouce.name,
+			         
+			       }
+			 				await this.share1(unitdata,rgsdata);
+			     } else {
+			       this.$confirm("注册失败.014MDX", [
+			         {
+			           text: "知道了",
+			         },
+			       ]);
+			     }
+			   }); 
+		  }
         }
         //非开发企业
         else if (this.other) {
