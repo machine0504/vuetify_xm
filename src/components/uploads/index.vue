@@ -705,13 +705,14 @@ export default {
                   res.forEach(async (v) => {
                     //文件上传
                     await this.wordOcr(this.wjmc, this.ywbh, v)
-                    await this.$bit.dealImage(
-                      'data:image/jpeg;base64,' + v,
-                      1400,
-                      (dataurl) => {
-                        this.uploadImg(dataurl)
-                      }
-                    )
+                    //盐城线下上传附件 不压缩20230508
+                    // await this.$bit.dealImage(
+                    //   'data:image/jpeg;base64,' + v,
+                    //   1400,
+                    //   (dataurl) => {
+                    await this.uploadImg(v)
+                    //   }
+                    // )
                   })
                 })
                 .catch((err) => {
