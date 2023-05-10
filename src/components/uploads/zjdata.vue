@@ -1905,4 +1905,7 @@ export default {
   border: 1px solid #ccc;
   color: #000;
 }
+.checkbox-container {
+  justify-content: flex-start !important;
+}
 </style>
