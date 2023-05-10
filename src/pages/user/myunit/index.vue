@@ -333,7 +333,14 @@ export default {
   },
   methods: {
     weixinFn(){
-      window.location.href='http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html'
+        let u = navigator.userAgent;
+        let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+        let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+        if(isIOS){
+          window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
+        }else{
+          window.location.href='http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html'
+        }
     },
     selectplsq(){
       //跳转新界面
