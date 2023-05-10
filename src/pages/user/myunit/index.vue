@@ -337,7 +337,11 @@ export default {
         let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
         let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
         if(isIOS){
-          window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
+          if(window.cordova){
+            alert(123456)
+            window.cordova.InAppBrowser.open('weixin://dl/business/?t=GpFzOMxuzua', '_system');
+          }
+          // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
         }else{
           window.location.href='http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html'
         }
