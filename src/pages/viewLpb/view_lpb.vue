@@ -486,7 +486,10 @@
                 <span>房屋导出excel表</span>
               </v-tab>
               <v-tab-item :value="`tab_fwdc`" style="padding: 0;">
-                <v-data-table class="bit-table" :headers="fwdcHeaders" :items="dialogData.fwdc" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                <v-btn class="mb-1 mx-1 mt-1 font-size-16" large color="primary" @click="exportExecl">
+                  导出
+                </v-btn>
+                <v-data-table class="bit-table" :headers="fwxxHeaders" :items="dialogData.fwxx" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
                   <!-- 未获取到或匹配到数据 -->
                   <template v-slot:no-data>
                     <bit-empty tip="未获取到数据"></bit-empty>
@@ -556,7 +559,7 @@ export default {
         mjychxx: [{}],
         jgbaxx: [{}],
         ysxx: [{}],
-        fwdc: [{}]
+        fwxx: [{}]
       },
       tipzd: [
         { text: '房号', zd: 'fh' },
@@ -566,14 +569,13 @@ export default {
         { text: '房屋性质', zd: 'fwxz' },
         { text: '坐落', zd: 'zl' },
       ],
-      fwdcHeaders: [
+      fwxxHeaders: [
         { text: '房屋坐落', align: 'center', class: 'bit-table-header font', value: 'zl' },
         { text: '建筑面积', align: 'center', class: 'bit-table-header font', value: 'jzmj' },
-        { text: '套内面积', align: 'center', class: 'bit-table-header font', value: 'tnmj' },
-        { text: '分摊面积', align: 'center', class: 'bit-table-header font', value: 'ftmj' },
+        { text: '套内面积', align: 'center', class: 'bit-table-header font', value: 'tnjzmj' },
+        { text: '分摊面积', align: 'center', class: 'bit-table-header font', value: 'ftjzmj' },
         { text: '规划用途', align: 'center', class: 'bit-table-header font', value: 'ghyt' },
         { text: '拟售单价', align: 'center', class: 'bit-table-header font', value: 'nsdj' },
-        { text: '拟售总价', align: 'center', class: 'bit-table-header font', value: 'nszj' },
       ],
       saveInfo: {
         jd_f: {}
@@ -748,6 +750,10 @@ export default {
         })
       }
     },
+    //导出
+    exportExecl(){
+      console.log('导出')
+    },
     //搜索
     async searchFn() {
       await document.activeElement.blur();
@@ -786,6 +792,7 @@ export default {
       await this.$http.post('/businesslpb/getlpbzh1xx', { zhdjdydm: item.zhdjdydm }, { bitload: false }).then(async res => {
         this.tab = this.versionType.indexOf('北海') != -1 ? 'tab_ldxx' : 'tab_ghxx';
         this.dialogShow = true;
+        this.dialogData.fwxx = (res.fwxx && res.fwxx.length > 0) ? res.fwxx : [{}];
         this.dialogData.ldxx = (res.ldxx && res.ldxx.length > 0) ? res.ldxx : [{}];
         this.dialogData.zdxx = (res.zdxx && res.zdxx.length > 0) ? res.zdxx : [{}];
         this.dialogData.jsydghxkz = (res.jsydghxkz && res.jsydghxkz.length > 0) ? res.jsydghxkz : [{}];

@@ -156,11 +156,13 @@ export default {
       }
       this.$http.get(str).then(async res => {
         console.log(res)
+        res.data.forEach(item => {
+          if (item.sm) {
+            item.lhh = item.sm.lhh
+          }
+        })
         if (!this.isXinjian) {
           this.listData = res.data ? res.data.filter(item => {
-            if (item.sm) {
-              item.lhh = item.sm.lhh
-            }
             return item.businessStatus[0].ywmcxh == this.hdxh
           }) : []
         } else {
