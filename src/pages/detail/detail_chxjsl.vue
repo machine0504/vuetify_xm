@@ -25,58 +25,36 @@
             <v-card-text class="pa-1 pb-3 pt-1">
               <v-row class="pa-0 ma-0">
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    disabled
-                    auto-grow
-                    label="业务编号"
-                    v-model="ywbht"
-                  ></bit-input>
+                  <bit-input disabled auto-grow label="业务编号" v-model="ywbht"></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    disabled
-                    auto-grow
-                    label="业务大类名称"
-                    v-model="ywdy.hddy.sjywmc"
-                  ></bit-input>
+                  <bit-input disabled auto-grow label="业务大类名称" v-model="ywdy.hddy.sjywmc"></bit-input>
                 </v-col>
                 <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销') < 0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    :disabled="ywdy.hddy.hdwzh != '首活动'"
-                    auto-grow
-                    label="说明"
-                    v-model="saveInfo.hd.chcgbaxjsm"
-                  >
+                  <bit-input :disabled="ywdy.hddy.hdwzh != '首活动'" auto-grow label="说明" v-model="saveInfo.hd.chcgbaxjsm">
                   </bit-input>
                 </v-col>
                 <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销') >= 0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    :disabled="ywdy.hddy.hdwzh != '首活动'"
-                    auto-grow
-                    label="注销原因"
-                    v-model="saveInfo.hd.zxyy"
-                    :rules="formRules.NOEmpty"
-                  >
+                  <bit-input :disabled="ywdy.hddy.hdwzh != '首活动'" auto-grow label="注销原因" v-model="saveInfo.hd.zxyy"
+                    :rules="formRules.NOEmpty">
                   </bit-input>
                 </v-col>
               </v-row>
             </v-card-text>
           </v-card>
-           <div  v-if="ywxh == 15761 && ywdy.hddy.sjywmc.indexOf('注销') < 0" class='info-box-item'>
-                <div class='info-title'><span></span>测绘数据重传</div>
-                <div class='info-file'>
-                     <div class='input' >
-                         <label for='shuju'></label>
-                         <input  type="file" id="shuju"
-                            @change="uploadFileExcel($event)"
-                            accept=".csv,.fcy, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" 
-                             />
-                     </div>
-                     <div class='upload-file'  >
-                        <img src="../../assets/add.png" alt />
-                    </div>
-                </div>
+          <div v-if="ywxh == 15761 && ywdy.hddy.sjywmc.indexOf('注销') < 0" class='info-box-item'>
+            <div class='info-title'><span></span>测绘数据重传</div>
+            <div class='info-file'>
+              <div class='input'>
+                <label for='shuju'></label>
+                <input type="file" id="shuju" @change="uploadFileExcel($event)"
+                  accept=".csv,.fcy, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+              </div>
+              <div class='upload-file'>
+                <img src="../../assets/add.png" alt />
+              </div>
             </div>
+          </div>
         </v-form>
       </div>
 
@@ -85,28 +63,13 @@
           <v-card-text class="pa-1 pb-3 pt-1">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  disabled
-                  auto-grow
-                  label="开发企业名称"
-                  v-model="kaifaqiye.grqch"
-                ></bit-input>
+                <bit-input disabled auto-grow label="开发企业名称" v-model="kaifaqiye.grqch"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  disabled
-                  auto-grow
-                  label="开发企业证件号码"
-                  v-model="kaifaqiye.zjhm"
-                ></bit-input>
+                <bit-input disabled auto-grow label="开发企业证件号码" v-model="kaifaqiye.zjhm"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  disabled
-                  auto-grow
-                  label="开发企业证件种类"
-                  v-model="kaifaqiye.zjlb"
-                ></bit-input>
+                <bit-input disabled auto-grow label="开发企业证件种类" v-model="kaifaqiye.zjlb"></bit-input>
               </v-col>
             </v-row>
           </v-card-text>
@@ -114,64 +77,53 @@
       </div>
 
       <div class="tab-contenttwo" v-if="tab == 2">
-        <v-row
-          class="pa-0 ma-0"
-          v-for="(item, i) in zhlist"
-          :key="i + 'loupan'"
-        >
-					<lpb  :multipleChoice="false" :hddy="ywdy.hddy" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+        <v-row class="pa-0 ma-0" v-for="(item, i) in zhlist" :key="i + 'loupan'">
+          <lpb :multipleChoice="false" :hddy="ywdy.hddy" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb">
+          </lpb>
         </v-row>
       </div>
       <div class="tab-content" v-if="tab == 3">
-        <v-card  v-for="(zh, i) in zhlist" :key="i + 'zhuang'">
-            <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select
-                  v-if="isBeiHai"
-                  :items="xzqh"
-                  item-text="dickey"
-                  item-value="dicvalue"
-                  disabled
-                  auto-grow
-                  label="区县"
-                  v-model="zh.zh_qh"
-                ></bit-select>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="路/街/巷" v-model="zh.ljx"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="小区/院号" v-model="zh.xqyh"></bit-input>
-              </v-col>
-              
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="幢名称" v-model="zh.lh"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="宗地代码" v-model="submitInfo"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="建筑物基本用途" v-model="zh.jzwjbyt"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="总层数" v-model="zh.zhzcs"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="地上层数" v-model="zh.dscs"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="地下层数" v-model="zh.dxcs"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="建筑面积" v-model="zh.jzmj"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="地上面积" v-model="zh.dsmj"></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="地下面积" v-model="zh.dxmj"></bit-input>
-              </v-col>
-              <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+        <v-card v-for="(zh, i) in zhlist" :key="i + 'zhuang'">
+          <v-row class="pa-0 ma-0">
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-select v-if="isBeiHai" :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
+                label="区县" v-model="zh.zh_qh"></bit-select>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="路/街/巷" v-model="zh.ljx"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="小区/院号" v-model="zh.xqyh"></bit-input>
+            </v-col>
+
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="幢名称" v-model="zh.lh"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="宗地代码" v-model="submitInfo"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="建筑物基本用途" v-model="zh.jzwjbyt"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="总层数" v-model="zh.zhzcs"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="地上层数" v-model="zh.dscs"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="地下层数" v-model="zh.dxcs"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="建筑面积" v-model="zh.jzmj"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="地上面积" v-model="zh.dsmj"></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="地下面积" v-model="zh.dxmj"></bit-input>
+            </v-col>
+            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input
                   disabled
                   auto-grow
@@ -179,106 +131,105 @@
                   v-model="zh.zl"
                 ></bit-input>
               </v-col> -->
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="总套数" v-model='zh.zts' auto-grow disabled  ></bit-input>
-              </v-col> 
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="建筑结构" v-model="zh.jzjg1"></bit-input>
-              </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="总套数" v-model='zh.zts' auto-grow disabled></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="建筑结构" v-model="zh.jzjg1"></bit-input>
+            </v-col>
 
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select  label="是否有电梯" v-model="zh.sfydt" :items="$selectList.boolean" item-text="dickey" item-value="dicvalue" disabled></bit-select>
-              </v-col>
-              <!-- 为上方用地面积 -->
-              <!-- <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-select label="是否有电梯" v-model="zh.sfydt" :items="$selectList.boolean" item-text="dickey"
+                item-value="dicvalue" disabled></bit-select>
+            </v-col>
+            <!-- 为上方用地面积 -->
+            <!-- <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input label="土地使用权面积" auto-grow disabled  ></bit-input>
               </v-col> -->
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="测绘单位全称"   v-model="zh.chdwmc"></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-date label="竣工日期" disabled v-model='zh.jgrq' :today="false"></bit-date>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select  label="建筑物状态" v-model="zh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue" item-value="dickey" disabled></bit-select>
-              </v-col>
-            </v-row>
-            <div class="bit-title">
-              <bit-title title="国有土地使用权证"></bit-title>
-            </div>
-            <v-row class="pa-0 ma-0">
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="证号" disabled v-model="saveInfo.jd_f.tdsyzh" clearable auto-grow></bit-input>
-              </v-col>
-              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="土地批准用途" disabled :items="$selectList.tdyt" itemText="dickey" itemValue="dicvalue" v-model="saveInfo.jd_f.tdyt" clearable></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="土地使用权批准面积" auto-grow disabled v-model='saveInfo.jd_f.zdmj' ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="权证类型" auto-grow disabled v-model='saveInfo.jd_f.qllx' ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="土地使用权取得方式" auto-grow disabled v-model='saveInfo.jd_f.qdfs' ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="发证日期" auto-grow disabled v-model='saveInfo.jd_f.fzrq' ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-date label="使用权起始日期" disabled v-model='saveInfo.jd_f.qsrq' :today="false"></bit-date>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-date label="使用权终止日期" disabled v-model='saveInfo.jd_f.zzrq' :today="false"></bit-date>
-              </v-col>
-            </v-row>
-            <div  v-if="isBeiHai" class="bit-title">
-              <bit-title title="建设用地规划许可证"></bit-title>
-            </div>
-            <v-row  v-if="isBeiHai" class="pa-0 ma-0">
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jsydghxkzh' ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="用地面积" v-model='saveInfo.jd_f.zdmj' auto-grow disabled  ></bit-input>
-              </v-col>
-            </v-row>
-            <div  v-if="isBeiHai" class="bit-title">
-              <bit-title title="建设工程规划许可证"></bit-title>
-            </div>
-            <v-row  v-if="isBeiHai" class="pa-0 ma-0">
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jsgcghxkzh' ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="建筑面积" auto-grow disabled v-model='saveInfo.jd_f.jzmj' ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="规划编号"  auto-grow disabled  ></bit-input>
-              </v-col>
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="容积率" auto-grow disabled v-model='saveInfo.jd_f.rjl' suffix="%" ></bit-input>
-              </v-col>
-            </v-row>
-            <div  v-if="isBeiHai" class="bit-title">
-              <bit-title title="建筑工程施工许可证"></bit-title>
-            </div>
-            <v-row  v-if="isBeiHai" class="pa-0 ma-0">
-              <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jzgcsgxkzh' ></bit-input>
-              </v-col>
-               <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input label="建筑规模" v-model='saveInfo.jd_f.xmztz' auto-grow disabled  ></bit-input>
-              </v-col>
-            </v-row>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input disabled auto-grow label="测绘单位全称" v-model="zh.chdwmc"></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-date label="竣工日期" disabled v-model='zh.jgrq' :today="false"></bit-date>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-select label="建筑物状态" v-model="zh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue"
+                item-value="dickey" disabled></bit-select>
+            </v-col>
+          </v-row>
+          <div class="bit-title">
+            <bit-title title="国有土地使用权证"></bit-title>
+          </div>
+          <v-row class="pa-0 ma-0">
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="证号" disabled v-model="saveInfo.jd_f.tdsyzh" clearable auto-grow></bit-input>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="土地批准用途" disabled :items="$selectList.tdyt" itemText="dickey" itemValue="dicvalue"
+                v-model="saveInfo.jd_f.tdyt" clearable></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="土地使用权批准面积" auto-grow disabled v-model='saveInfo.jd_f.zdmj'></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="权证类型" auto-grow disabled v-model='saveInfo.jd_f.qllx'></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="土地使用权取得方式" auto-grow disabled v-model='saveInfo.jd_f.qdfs'></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="发证日期" auto-grow disabled v-model='saveInfo.jd_f.fzrq'></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-date label="使用权起始日期" disabled v-model='saveInfo.jd_f.qsrq' :today="false"></bit-date>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-date label="使用权终止日期" disabled v-model='saveInfo.jd_f.zzrq' :today="false"></bit-date>
+            </v-col>
+          </v-row>
+          <div v-if="isBeiHai" class="bit-title">
+            <bit-title title="建设用地规划许可证"></bit-title>
+          </div>
+          <v-row v-if="isBeiHai" class="pa-0 ma-0">
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jsydghxkzh'></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="用地面积" v-model='saveInfo.jd_f.zdmj' auto-grow disabled></bit-input>
+            </v-col>
+          </v-row>
+          <div v-if="isBeiHai" class="bit-title">
+            <bit-title title="建设工程规划许可证"></bit-title>
+          </div>
+          <v-row v-if="isBeiHai" class="pa-0 ma-0">
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jsgcghxkzh'></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="建筑面积" auto-grow disabled v-model='saveInfo.jd_f.jzmj'></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="规划编号" auto-grow disabled></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="容积率" auto-grow disabled v-model='saveInfo.jd_f.rjl' suffix="%"></bit-input>
+            </v-col>
+          </v-row>
+          <div v-if="isBeiHai" class="bit-title">
+            <bit-title title="建筑工程施工许可证"></bit-title>
+          </div>
+          <v-row v-if="isBeiHai" class="pa-0 ma-0">
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jzgcsgxkzh'></bit-input>
+            </v-col>
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input label="建筑规模" v-model='saveInfo.jd_f.xmztz' auto-grow disabled></bit-input>
+            </v-col>
+          </v-row>
         </v-card>
       </div>
       <div class="content" v-if="tab == 4">
-        <div
-          class="info-box-item"
-          v-for="(scwj, index) in wjxh"
-          :key="index + 'scwj'"
-        >
+        <div class="info-box-item" v-for="(scwj, index) in wjxh" :key="index + 'scwj'">
           <div class="info-title"><span></span>已上传测绘数据</div>
           <div class="info-file">
             <div class="upload-file">
@@ -287,45 +238,20 @@
             </div>
           </div>
         </div>
-        <up-load
-          :ywbh="ywbht"
-          :zjlbData="zjlbData"
-          :sfzupload="false"
-        ></up-load>
+        <up-load :ywbh="ywbht" :zjlbData="zjlbData" :sfzupload="false"></up-load>
       </div>
     </div>
     <div class="bottom-button" v-if="ywdy.hddy.hdwzh == '首活动'">
       <div v-if="ywxh == 15761 && ywdy.hddy.sjywmc.indexOf('注销') < 0">
-        <v-btn
-          class="bit-button px-2 mx-2"
-          x-large
-          min-width="90"
-          depressed
-          @click="submitEncodeed"
-          v-if="isTongLing"
-        >
+        <v-btn class="bit-button px-2 mx-2" x-large min-width="90" depressed @click="submitEncodeed" v-if="isTongLing">
           赋码
         </v-btn>
-        <v-btn
-          class="bit-button px-2 mx-2"
-          x-large
-          min-width="90"
-          dark
-          color="#FF9652"
-          @click="submitNem"
-        >
+        <v-btn class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click="submitNem">
           提交管理部门审核
         </v-btn>
       </div>
       <div v-else>
-        <v-btn
-          class="bit-button px-2 mx-2"
-          x-large
-          min-width="90"
-          dark
-          color="#FF9652"
-          @click="submit"
-        >
+        <v-btn class="bit-button px-2 mx-2" x-large min-width="90" dark color="#FF9652" @click="submit">
           提交管理部门审核
         </v-btn>
       </div>
@@ -338,7 +264,7 @@
 import { formRules } from "@/common/validate-rules.js";
 import lpb from "@/components/modules/lpb.vue";
 import upLoad from "@/components/uploads/zjdata";
-import {http_no_response} from '@/common/http'
+import { http_no_response } from '@/common/http'
 export default {
   name: "detail_chxjsl",
   components: {
@@ -374,7 +300,7 @@ export default {
       submitInfo: {},
       //保存信息
       saveInfo: {},
-     
+
       isTongLing: window.baseConfig.versionType.indexOf("铜陵") != -1,
       isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
       ywxh: "",
@@ -416,9 +342,9 @@ export default {
           text: "套内建筑面积",
         },
       ],
-      isLoad:true,
-      fileFirstName:'',
-      fileid:'',
+      isLoad: true,
+      fileFirstName: '',
+      fileid: '',
     };
   },
 
@@ -432,57 +358,57 @@ export default {
 
     this.getDetailDataFn();
     this.initExcel(this.ywbht);
-	  this.ywPdfPushTrigger();
+    this.ywPdfPushTrigger();
   },
   methods: {
     //新增一个excel文件上传功能
-    uploadFileExcel(e){
+    uploadFileExcel(e) {
       let that = this
       let file = Array.from(e.target.files)[0]
-      if(file.name.toUpperCase().indexOf(".FCY")>0 || file.type.split("/")[1].indexOf('sheet')!=-1||file.type.split("/")[1].indexOf('excel')!=-1){
+      if (file.name.toUpperCase().indexOf(".FCY") > 0 || file.type.split("/")[1].indexOf('sheet') != -1 || file.type.split("/")[1].indexOf('excel') != -1) {
         this.$loading.show()
-        let fileType =''
-        let fileFirstName =  file.name
+        let fileType = ''
+        let fileFirstName = file.name
         this.fileFirstName = fileFirstName
         this.fileBI = ''
-        if(file.type=='application/vnd.ms-excel'){
-            fileType='xls'
-        }else{
-            fileType='xlsx'
+        if (file.type == 'application/vnd.ms-excel') {
+          fileType = 'xls'
+        } else {
+          fileType = 'xlsx'
         }
-        let inpos=fileFirstName.toUpperCase().indexOf(".FCY");
-        if (inpos>0){
-          fileType="mdb";			  
-          fileFirstName=fileFirstName.substring(0,inpos)+".mdb";
+        let inpos = fileFirstName.toUpperCase().indexOf(".FCY");
+        if (inpos > 0) {
+          fileType = "mdb";
+          fileFirstName = fileFirstName.substring(0, inpos) + ".mdb";
         }
-          let reader = new FileReader();
-          reader.readAsDataURL(file);    // 解析成base64格式
-          reader.onload = function () { 
-            that.$http.post('/file/excelUpload',{
-                excelDate:this.result.split('base64,')[1],
-                fileName:fileFirstName,
-                suffix:fileType,
-                ywbh:this.ywbh
-            }).then(res=>{
-              that.$loading.hide()
-              that.fileid =res.wjxh
-              that.uploadNew()
-            })
-          }
-      }else{
+        let reader = new FileReader();
+        reader.readAsDataURL(file);    // 解析成base64格式
+        reader.onload = function () {
+          that.$http.post('/file/excelUpload', {
+            excelDate: this.result.split('base64,')[1],
+            fileName: fileFirstName,
+            suffix: fileType,
+            ywbh: this.ywbh
+          }).then(res => {
+            that.$loading.hide()
+            that.fileid = res.wjxh
+            that.uploadNew()
+          })
+        }
+      } else {
         this.$message.error("上传格式不正确.014MDX");
       }
     },
     //清用户确认是否上传
-    uploadNew(){
+    uploadNew() {
       this.$confirm('上传新的测绘成果数据将覆盖掉已经上传的数据,请确认是否覆盖!', [
-        {text: '取消',onPress: () => {}},
+        { text: '取消', onPress: () => { } },
         {
           text: '确定',
           onPress: () => {
-            let form = {uploadFile:this.fileid,ywxh:15761,syqr:this.saveInfo.jd_gr[0].dwxh,ywbh:this.ywbht}
-            this.$http.post('/chcgba/chsjda',form).then(res=>{
-                this.getDetailDataFn()
+            let form = { uploadFile: this.fileid, ywxh: 15761, syqr: this.saveInfo.jd_gr[0].dwxh, ywbh: this.ywbht }
+            this.$http.post('/chcgba/chsjda', form).then(res => {
+              this.getDetailDataFn()
             })
           }
         }
@@ -519,32 +445,23 @@ export default {
           this.wjxh = res;
         });
     },
-	//根据ywbh获取输出信息
-	ywPdfPushTrigger() {
-		let pdfUrl =`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=18&id=2800&ywbh=${this.ywbht}&mustupload=true`
-		http_no_response.post(pdfUrl)
-	},
+    //根据ywbh获取输出信息
+    ywPdfPushTrigger() {
+      let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=18&id=2800&ywbh=${this.ywbht}&mustupload=true`
+      http_no_response.post(pdfUrl)
+    },
     //将数据提交给管理部门
     async submitNem() {
       let that = this;
       if (this.$refs.submitform.validate()) {
-        this.$http
-          .post("/chcgba/vilidateChBdcdyh", {
-            ywxh: this.hdxh,
-            ywbh: this.ywbht,
-          })
-          .then((res) => {
-            that.$http
-              .post("/workflow/submit", {
-                yijian: "同意",
-                hdxh: that.hdxh,
-                ywbh: that.ywbht,
-              })
-              .then((res) => {
-                that.$message.success("提交成功");
-                that.$router.push("/index");
-              });
-          });
+        this.$http.post('/v2/business/saveHdInfo',{ywbh:this.ywbht,hd:{...this.saveInfo.hd}})
+        this.$http.post("/chcgba/vilidateChBdcdyh", { ywxh: this.hdxh, ywbh: this.ywbht, }).then((res) => {
+          that.$http.post("/workflow/submit", { yijian: "同意", hdxh: that.hdxh, ywbh: that.ywbht, })
+            .then((res) => {
+              that.$message.success("提交成功");
+              that.$router.push("/index");
+            });
+        });
       } else {
         this.tab = 0;
         this.$message.error("必填信息未填写，或格式错误");
@@ -617,7 +534,6 @@ export default {
     getDetailDataFn() {
       this.listData = [];
       this.$api.queryDetailData({ ywbh: this.ywbht }).then((res) => {
-        
         this.saveInfo = res;
         this.kaifaqiye = res.jd_gr[0];
         if (res.jd_f && res.jd_f.zhlist) {
@@ -659,7 +575,7 @@ export default {
       });
     },
 
-  
+
 
     //楼盘表方法
   },
@@ -670,6 +586,7 @@ export default {
 ::v-deep .tab-iten-box {
   overflow-y: auto;
 }
+
 .page-detail {
   box-sizing: border-box;
   width: 100%;
@@ -679,6 +596,7 @@ export default {
   left: 0;
   height: calc(100% - 60px);
 }
+
 .bottom-button {
   position: fixed;
   bottom: 0;
@@ -704,6 +622,7 @@ export default {
   position: relative;
   padding: 0 10px;
 }
+
 .tab-contenttwo {
   margin-top: 4px;
   margin-bottom: 8px;
@@ -716,8 +635,10 @@ export default {
 //楼盘表样式
 .ps__rail-x {
   display: block;
-  z-index: 99 !important; /*大于fixed table 的z-index*/
+  z-index: 99 !important;
+  /*大于fixed table 的z-index*/
 }
+
 .aaa {
   color: #3b8347;
   border: solid 1px #d1d4d6;
@@ -725,10 +646,12 @@ export default {
   background-color: #f56839;
   overflow-x: hidden;
 }
+
 .chaoChu {
   white-space: nowrap;
   overflow-x: scroll;
 }
+
 .chaoChu_col {
   display: inline-block;
   width: 100px;
@@ -736,12 +659,15 @@ export default {
   margin-top: 12px;
   cursor: pointer;
 }
+
 .topClass {
   margin-top: -15px;
 }
+
 .choosedFang {
   background-color: #f1f2f3;
 }
+
 .neibu_col {
   position: relative;
   top: 0;
@@ -757,16 +683,19 @@ export default {
   width: 100px;
   height: 26px;
 }
+
 .classCardWu {
   width: 100px;
   height: 26px;
   background-color: #eae9e8 !important;
   border: dashed 1px #abf1ca;
 }
+
 .classCardWu2 {
   width: 100px;
   height: 26px;
 }
+
 .spanZi {
   position: absolute;
   top: 0;
@@ -777,6 +706,7 @@ export default {
   font-weight: bold;
   color: #313131;
 }
+
 .spanZuoShang {
   position: absolute;
   top: 0;
@@ -795,12 +725,15 @@ export default {
   /*  */
   height: 50px;
 }
+
 .v-input__control {
   display: inline;
 }
+
 .v-input__slot {
   display: inline;
 }
+
 .checkBox {
   display: inline;
 }
@@ -810,11 +743,13 @@ export default {
   height: 100%;
   overflow-x: hidden;
 }
+
 .tip-div {
   padding: 0 16px;
   padding-bottom: 12px;
   text-align: center;
   line-height: 20px;
+
   span {
     display: block;
   }
@@ -824,17 +759,21 @@ export default {
   height: calc(100% -140px);
   padding: 0px;
 }
+
 ::v-deep .v-window-item {
   height: 100%;
   padding: 0px !important;
 }
+
 ::v-deep .v-window__container {
   overflow-y: hidden !important;
   padding: 0px !important;
 }
+
 ::v-deep .container {
   padding: 0px !important;
 }
+
 //楼盘表样式结束
 
 //文件列表样式
@@ -844,9 +783,11 @@ export default {
   width: 100%;
 
   box-sizing: border-box;
+
   .info-title {
     width: 100%;
     height: 24px;
+
     span {
       display: inline-block;
       width: 6px;
@@ -856,11 +797,13 @@ export default {
       margin-right: 8px;
     }
   }
+
   .info-file {
     padding: 12px;
     height: 126px;
     box-sizing: border-box;
     position: relative;
+
     .input {
       position: absolute;
       z-index: 10;
@@ -870,9 +813,11 @@ export default {
       height: 102px;
       background: none;
       cursor: pointer;
+
       input {
         display: none;
       }
+
       label {
         display: inline-block;
         width: 100%;
@@ -880,6 +825,7 @@ export default {
         cursor: pointer;
       }
     }
+
     .upload-file {
       width: 102px;
       height: 102px;
@@ -889,10 +835,12 @@ export default {
       margin-top: 0px;
       border-radius: 10px;
       position: relative;
+
       img {
         width: 100px;
         height: 100px;
       }
+
       .file-title {
         position: absolute;
         bottom: -30px;
@@ -906,6 +854,7 @@ export default {
         text-overflow: ellipsis;
         white-space: nowrap;
       }
+
       .delete-img {
         position: absolute;
         top: -15px;
@@ -922,76 +871,85 @@ export default {
   background-color: #fff2e8 !important;
   color: #f6844a !important;
 }
+
 .tab-iten-box {
   height: calc(100% - 140px);
   margin-top: 5px;
   border-top: 2px solid rgba(0, 0, 0, 0.12);
   padding-top: 5px;
 }
-.info-file{
-                padding: 12px;
-              
-                height: 126px;
-                box-sizing: border-box;
-                position: relative;
-                .input{
-                    position: absolute;
-                    z-index: 1;
-                    left: 12px;
-                    top: 12px;
-                    width: 102px;
-                    height: 102px;
-                    background: none;
-                    cursor: pointer;
-                    input{
-                        display: none;
-                    }
-                    label{
-                        display: inline-block;
-                        width: 100%;
-                        height: 100%;
-                       cursor: pointer;
-                    }
-                }
-                .upload-file {
-                    width: 102px ;
-                    height: 102px ;
-                    border: 1px dashed #8a8a8a;
-                    padding-top: 0px ;
-                    box-sizing: border-box;
-                    margin-top: 0px ;
-                    border-radius: 10px;
-                    position: relative;
-                    cursor: pointer;
-                   img{
-                        width: 100px ;
-                        height: 100px ;
-                   }
-                   .file-title{
-                       position: absolute;
-                       bottom: -30px;
-                       left: -10px;
-                       height: 30px;
-                       text-align: center;
-                       font-size: 16px;
-                       line-height: 30px;
-                       width: 200px;
-                       overflow:hidden;
-                       text-overflow:ellipsis;
-                        white-space:nowrap;
-                      
-                       margin-left: 10px;
-                     
-                   }
-                   .delete-img{
-                        position: absolute;
-                        top:-15px;
-                        right: -15px;
-                        width: 30px;
-                        height: 30px;
-                        cursor: pointer;
-                   }
-                  
-                  }
-            }
+
+.info-file {
+  padding: 12px;
+
+  height: 126px;
+  box-sizing: border-box;
+  position: relative;
+
+  .input {
+    position: absolute;
+    z-index: 1;
+    left: 12px;
+    top: 12px;
+    width: 102px;
+    height: 102px;
+    background: none;
+    cursor: pointer;
+
+    input {
+      display: none;
+    }
+
+    label {
+      display: inline-block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+  }
+
+  .upload-file {
+    width: 102px;
+    height: 102px;
+    border: 1px dashed #8a8a8a;
+    padding-top: 0px;
+    box-sizing: border-box;
+    margin-top: 0px;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+
+    img {
+      width: 100px;
+      height: 100px;
+    }
+
+    .file-title {
+      position: absolute;
+      bottom: -30px;
+      left: -10px;
+      height: 30px;
+      text-align: center;
+      font-size: 16px;
+      line-height: 30px;
+      width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      margin-left: 10px;
+
+    }
+
+    .delete-img {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+  }
+}
 </style>

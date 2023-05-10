@@ -339,7 +339,6 @@
 													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" :label="versionType.indexOf('北海')<0?'本次剩余非重点监管资金额':'本次剩余非监管资金额'" ></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												
 													<bit-input v-if="versionType.indexOf('北海')<0||zh.zjlb!='重点'" auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
 													<bit-select
 													    v-else
@@ -378,12 +377,20 @@
 														:listheight='150'
 														></bit-autocomplete>
 												</v-col>
-										
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input readonly v-if="versionType.indexOf('北海')>=0&&zh.zjlb=='重点'" :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
 												    <bit-input v-else :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
 												</v-col>
-												
+												<!-- <v-card v-if="versionType.indexOf('北海')>=0&&zh.zjlb=='重点'">
+													<v-orw>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input readonly disabled auto-grow label="合同编号"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input readonly  disabled auto-grow label="合同金额"></bit-input>
+														</v-col>
+													</v-orw>
+												</v-card> -->
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -522,8 +529,10 @@ export default {
 			lhhindex:0,
 			titleString:'收款企业',
 
-			skqyxx:{}
-	
+			skqyxx:{},
+
+			//资金监管名录联动展示
+			htsz:[]
 		};
 	},
 	async mounted() {
@@ -1158,7 +1167,6 @@ export default {
 		},
 		changesk(index){
 			this.skqyxx[this.ywData.yd_f.zhlist[index].zxh].forEach(item=>{
-				console.log(item)
 				if(item.dwqch==  this.ywData.yd_f.zhlist[index].skdw[0].dwqch){
 					this.ywData.yd_f.zhlist[index].skdw[0].khh = item.khh
 					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.lhh
