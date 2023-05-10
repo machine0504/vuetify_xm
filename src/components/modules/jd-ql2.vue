@@ -883,7 +883,7 @@ export default {
       if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc == '期房买卖'){
         let gyqk = []
         this.data.jd_ql.syq.forEach(item=>{
-          if(gyqk.indexOf(item.gyqk)<0){
+          if(gyqk.indexOf(item.gyqk)<0&&item.gyqk!=undefined&&item.gyqk!=null){
             gyqk.push(item.gyqk)
           }
         })
