@@ -421,7 +421,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<template v-if="versionType.indexOf('北海')!=-1">
-														<bit-input :disabled="!canEditFn()" :required="canEditFn()" uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+														<bit-input :disabled="!canEditFn()" :required="canEditFn()" @change="jgzjzjeChangeFn1" uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 													</template>
 													<template v-if="versionType.indexOf('北海')==-1">
 														<bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
@@ -783,6 +783,8 @@ export default {
 				//触发一次 计算监管总金额 北海不触发
 				if(this.versionType.indexOf('北海')==-1){
 					this.jgzjzjeChangeFn();
+				}else{
+					this.jgzjzjeChangeFn1();
 				}
 				this.qypx()
 			});
@@ -1545,6 +1547,14 @@ export default {
 				zh.jgzjzje = Math.round(+(zhdsjgzjzje + zhdxjgzjzje));
 				xmjgzjzje += zh.jgzjzje;
 				console.log(zhdsjgzjzje,zhdxjgzjzje,zh.jgzjzje,xmjgzjzje)
+			});
+			this.ywData.yd_f.jgzjzje = xmjgzjzje;
+		},
+		//20230508 北海 项目监管资金计算
+		jgzjzjeChangeFn1(){
+			let xmjgzjzje = 0;
+			this.ywData.yd_f.zhlist.forEach(zh => {
+				xmjgzjzje +=  Math.round(+zh.jgzjzje);
 			});
 			this.ywData.yd_f.jgzjzje = xmjgzjzje;
 		},
