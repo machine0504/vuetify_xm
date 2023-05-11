@@ -133,9 +133,6 @@ export default {
         ]
       }
       if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
-        this.items.push({
-          text: "绑定小程序", icon: "mdi-message-text", to: '',
-        })
         if (this.grInfo.dqdwlb.indexOf('住建') != -1 || this.grInfo.dqdwlb.indexOf('资规') != -1) {
           this.items.push({
             text: "全部预约", icon: "mdi-message-text", to: "/appointment",
@@ -145,6 +142,9 @@ export default {
             text: "我的预约", icon: "mdi-message-text", to: "/appointment",
           })
         }
+        this.items.push({
+          text: "绑定小程序", icon: "mdi-message-text", to: '',
+        })
       }
     }
     //重庆移除返回首页按钮
