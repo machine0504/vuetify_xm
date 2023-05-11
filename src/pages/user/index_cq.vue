@@ -21,6 +21,9 @@
           <v-list-item-content v-if="item.text === '退出登录'" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
+          <v-list-item-content v-else-if="item.text === '绑定小程序'" @click="linkWx">
+            <v-list-item-title v-text="item.text"></v-list-item-title>
+          </v-list-item-content>
           <v-list-item-content v-else>
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
@@ -108,6 +111,9 @@ export default {
         this.items.push({
           text: "我的预约", icon: "mdi-message-text", to: "/appointment",
         })
+        this.items.push({
+          text: "绑定小程序", icon: "mdi-message-text", to: '',
+        })
       }
     } else {
       if (this.cordova || this.$bit.deviceType == 'PC' || window.baseConfig.lb.indexOf('测试') != -1) {
@@ -127,7 +133,10 @@ export default {
         ]
       }
       if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
-        if (this.grInfo.dqdwlb.indexOf('住建') != -1||this.grInfo.dqdwlb.indexOf('资规') != -1) {
+        this.items.push({
+          text: "绑定小程序", icon: "mdi-message-text", to: '',
+        })
+        if (this.grInfo.dqdwlb.indexOf('住建') != -1 || this.grInfo.dqdwlb.indexOf('资规') != -1) {
           this.items.push({
             text: "全部预约", icon: "mdi-message-text", to: "/appointment",
           })
@@ -143,15 +152,15 @@ export default {
       this.items.shift()
     }
     //移除我的收藏
-    if(this.versionType.indexOf('重庆') != -1&&(this.grInfo.dqdwlb.indexOf('有房家庭') !== -1 || this.grInfo.dqdwlb.indexOf('有房单位') !== -1)){
-      let index=-1
-      this.items.map((v,m)=>{
-        if(v.text=='我的收藏'){
-          index=m
+    if (this.versionType.indexOf('重庆') != -1 && (this.grInfo.dqdwlb.indexOf('有房家庭') !== -1 || this.grInfo.dqdwlb.indexOf('有房单位') !== -1)) {
+      let index = -1
+      this.items.map((v, m) => {
+        if (v.text == '我的收藏') {
+          index = m
         }
       })
-      if(index>-1){
-        this.items.splice(index,1)
+      if (index > -1) {
+        this.items.splice(index, 1)
         console.log(this.items)
       }
     }
@@ -176,6 +185,10 @@ export default {
     }
   },
   methods: {
+    //绑定小程序
+    linkWx() {
+      this.cordova.plugins.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html', '_system')
+    },
     //退出登录
     logout() {
       this.$confirm('确定要退出登录?', [
