@@ -100,10 +100,10 @@
                               <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.zjhm'></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.hth'></bit-input>
+                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="rules" v-model='skqy.hth'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
+                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="rules" v-model='skqy.htje'></bit-input>
                             </v-col>
                           </v-row>
                         </div>
@@ -223,7 +223,15 @@ export default {
       jldwList: [],
       sgdwList: [],
       yhList: [],
-      fundDirectory: []
+      fundDirectory: [],
+      rules: [
+        v => !!v || "身份证不能为空",
+        v => {
+          let flag = false
+
+        }
+    
+      ],
     };
   },
   async mounted() {
