@@ -112,7 +112,7 @@
             </div>
         </v-container>
     </div>
-    <div class="final_footerimg">
+    <div class="final_footerimg" @click="showOverlayCity">
         <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
     </div>
   </div>
@@ -574,7 +574,7 @@ export default {
         }
         .city_wrap {
             margin-top: 4vh;
-            z-index: 999;
+            z-index: 99;
         .city {
                 display: flex;
                 justify-content: center;

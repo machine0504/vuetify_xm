@@ -23,12 +23,6 @@
 import Pdfh5 from 'pdfh5'
 import axios from 'axios'
 export default {
-  props: {
-    ywbh: {
-      type: String,
-      default: '',
-    },
-  },
   data() {
     return {
       uuid: this.$bit.uuid(),
@@ -108,7 +102,7 @@ export default {
     inintPdf() {
       this.$http
         .post('/v1/business/queryPdfForWorkflow', {
-          ywbh: '2022111000023',
+          ywbh: this.$route.query.ywbh,
         })
         .then((res) => {
           //找出询问笔录/买卖合同/申请表
