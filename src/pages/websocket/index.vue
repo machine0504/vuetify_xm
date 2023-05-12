@@ -352,6 +352,12 @@ export default {
               let url = JSON.parse(msg).url;
               let uuid = JSON.parse(msg).uuid;
               that.seeHtorSqb(conn, url, uuid);
+            } else if (JSON.parse(msg).name == "pdfshow") {
+              let name = JSON.parse(msg).name;
+              let ywbh = JSON.parse(msg).ywbh;
+              let grInfo = JSON.parse(msg).grInfo;
+              let uuid = JSON.parse(msg).uuid;
+              that.pdfshowAndsignature(conn,name, ywbh,grInfo, uuid);
             } else if (JSON.parse(msg).name == "pbcarmer") {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
@@ -520,6 +526,10 @@ export default {
               this.$message.error(err2);
             });
         }
+      }else{
+        this.$confirm('请在移动设备上进行!',[{
+          text:'知道了'
+        }])
       }
     },
     async bitKycFn(hddy, grInfo, conn, uuid) {
@@ -613,6 +623,19 @@ export default {
           })
         );
       }
+    },
+    async pdfshowAndsignature(conn, name,ywbh,grInfo,uuid) {
+      //第一步 先跳转到pdf展示界面 ywbh
+      this.$router.push({
+            path: `/websocket/pdfview`,
+            query: {
+              name: name,
+              uuid: conn.uuid,
+              ywbh:ywbh,
+              grInfo:grInfo,
+              uuid1: uuid,
+            },
+      });
     },
     async tlys(conn, gr, uuid){
           this.$router.push({

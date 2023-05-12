@@ -686,6 +686,9 @@ export default {
       this.TLDzzzListData.push(
         { "uploadList": [], "sfbc": null, "wjzssxh": 1, "wjxh": 1316, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "出生医学证明", "wjlb": null }
       )
+      this.TLDzzzListData.push(
+        { "uploadList": [], "sfbc": null, "wjzssxh": 2, "wjxh": 1315, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "中华人民共和国离婚证", "wjlb": null }
+      )
     },
   },
   directives: {
@@ -1312,8 +1315,8 @@ export default {
       }).then(res => {
         if (res.dataList) {
           res.dataList.forEach(getedFile => {
-            if (getedFile.certificateType == '不动产登记证明' || getedFile.certificateType == '出生医学证明') {
-              let str = getedFile.certificateType == '不动产登记证明' ? '不动产权证' : "其他涉税资料"
+            if (getedFile.certificateType == '不动产登记证明' || getedFile.certificateType == '出生医学证明' || getedFile.certificateType == '中华人民共和国离婚证') {
+              let str = getedFile.certificateType == '不动产登记证明' ? '不动产权证' : getedFile.certificateType == '出生医学证明' ? "其他涉税资料" : '结婚证明'
               let zj = this.zjlistData.filter(item => item.wjmc == str)
               let index = this.zjlistData.findIndex(item => item.wjmc == str)
               if (getedFile.format == 'pdf') {
@@ -1771,6 +1774,8 @@ export default {
             return "不动产登记证明"
           case "出生医学证明":
             return "出生医学证明"
+          case "中华人民共和国离婚证":
+            return "中华人民共和国离婚证"
         }
       } else {
         switch (wjmc) {
@@ -1899,5 +1904,8 @@ export default {
   font-size: 16px;
   border: 1px solid #ccc;
   color: #000;
+}
+.checkbox-container {
+  justify-content: flex-start !important;
 }
 </style>

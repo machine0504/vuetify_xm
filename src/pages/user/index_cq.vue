@@ -127,7 +127,7 @@ export default {
         ]
       }
       if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
-        if (this.grInfo.dqdwlb.indexOf('住建') != -1||this.grInfo.dqdwlb.indexOf('资规') != -1) {
+        if (this.grInfo.dqdwlb.indexOf('住建') != -1 || this.grInfo.dqdwlb.indexOf('资规') != -1) {
           this.items.push({
             text: "全部预约", icon: "mdi-message-text", to: "/appointment",
           })
@@ -143,15 +143,15 @@ export default {
       this.items.shift()
     }
     //移除我的收藏
-    if(this.versionType.indexOf('重庆') != -1&&(this.grInfo.dqdwlb.indexOf('有房家庭') !== -1 || this.grInfo.dqdwlb.indexOf('有房单位') !== -1)){
-      let index=-1
-      this.items.map((v,m)=>{
-        if(v.text=='我的收藏'){
-          index=m
+    if (this.versionType.indexOf('重庆') != -1 && (this.grInfo.dqdwlb.indexOf('有房家庭') !== -1 || this.grInfo.dqdwlb.indexOf('有房单位') !== -1)) {
+      let index = -1
+      this.items.map((v, m) => {
+        if (v.text == '我的收藏') {
+          index = m
         }
       })
-      if(index>-1){
-        this.items.splice(index,1)
+      if (index > -1) {
+        this.items.splice(index, 1)
         console.log(this.items)
       }
     }

@@ -576,7 +576,7 @@ export default {
       if (this.data.ywbh) {
         //北海线下不进行身份证固化
         //20210616 张老师指示铜陵线下不进行人证固化
-        if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('铜陵') != -1) {
+        if (this.versionType.indexOf('北海') != -1) {
           let params = {
             gr: {
               grqch: gr.grqch,
@@ -619,7 +619,49 @@ export default {
               }
             });
           });
-        } else {
+        } 
+        else if(this.versionType.indexOf('铜陵') != -1) {
+          let params = {
+            gr: {
+              grqch: gr.grqch,
+              zjhm: gr.zjhm,
+              zjlb: gr.zjlb,
+            },
+            ywbh: this.data.ywbh,
+            name: "pdfshow", //铜陵签名时预览合同等pdf
+            uuid: this.$bit.uuid(),
+          };
+          await this.externalDevices.pdfshowAndsignature(params).then(async (res1) => {
+            console.log("返回的数据:", res1);
+            await this.$loading.show();
+            let arr = [
+              {
+                zjmc: "电子签名",
+                czzt: gr.grqch,
+                czztdm: gr.zjhm,
+                suffix: "png",
+                imgdata: res1.value.img,
+              },
+            ];
+            arr.unshift({
+              zjmc: "现场照",
+              czzt: gr.grqch,
+              czztdm: gr.zjhm,
+              imgdata: res1.value.cameraImage,
+            });
+            this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+              try {
+                this.$parent.$parent.$children[this.$parent.$parent.$children.length - 1].$children[0].refresh();
+                await this.$loading.hide();
+              } catch (e) {
+                await this.$loading.hide();
+              }
+            });
+          }).catch(err => {
+            console.log(err)
+          });
+        }
+        else {
           await this.$bit.sfzable(this.data.ywbh).then(async (res) => {
             let wjxh;
             let wjmc;

@@ -100,7 +100,7 @@
                               <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.zjhm'></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.hth'></bit-input>
+                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="[...rules.noRepeat(index,skqyInx)]" v-model='skqy.hth'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                               <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
@@ -193,6 +193,7 @@ export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
   components: { btn, htcol, htwh, htyl, upLoad },
   data() {
+    let that = this
     return {
       nameExit,
       formRules,
@@ -223,7 +224,15 @@ export default {
       jldwList: [],
       sgdwList: [],
       yhList: [],
-      fundDirectory: []
+      fundDirectory: [],
+      rules: {
+        noRepeat(index, skqyInx) {
+          return v => {
+            let res = that.noRepeat1(v, index, skqyInx)
+            return res
+          }
+        }
+      }
     };
   },
   async mounted() {
@@ -243,6 +252,19 @@ export default {
     }
   },
   methods: {
+    noRepeat1(v, index, skqyInx) {
+      if (v) {
+        let flag = true
+        this.ywData.yd_f.zhlist[index].skdw.forEach((skqy, skqyIndex) => {
+          if (skqy.zjhm == this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqyIndex != skqyInx && skqy.hth == v) {
+            flag = false
+          }
+        })
+        return flag ? flag : '收款单位和合同号不能都相同!'
+      }else{
+        return '不能为空'
+      }
+    },
     //初始化tab
     initTabFn(refTab) {
       if (this.tabArr.indexOf(refTab) == -1) {
@@ -419,7 +441,6 @@ export default {
       await this.$loading.hide();
     },
     selectchangeFund(index, skqyInx, e) {
-      console.log(index, skqyInx, e)
       this.fundDirectory.forEach(item => {
         if (item.zjhm == e) {
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].khh = item.khyh

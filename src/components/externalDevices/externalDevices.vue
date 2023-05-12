@@ -427,6 +427,7 @@ export default {
           case "pbcarmer":
           case "pnscan":
           case "tlys":
+          case "pdfshow":
             return JSON.parse(data);
           default:
             break;
@@ -856,6 +857,63 @@ export default {
               reject(err);
             });
         }
+      });
+    },
+    //ipad查看pdf-最新版 看完合同执行人脸识别-签名
+    /*
+    查看pdf所需参数 name=pdfshow ywbh gr uuid 
+    返回结果 {name:'pdf',value:{result:'操作成功',uuid:xxxx}}
+    */
+    async pdfshowAndsignature(data) {
+      return new Promise((resolve, reject) => {
+          if (this.deviceType == "pingban") {
+            if (!this.connectOk) {
+              this.$message.warning("请先链接设备!");
+              reject("请先链接设备!");
+            } else {
+              if (!window.cordova) {
+                this.resDataResetFn();
+                this.resData.dqca = "签名";
+                this.resData.grInfo = data.gr;
+                this.websocket.send(
+                  JSON.stringify({
+                    name: data.name, //websocketServer执行事件依据
+                    ywbh: data.ywbh, //业务编号
+                    uuid: data.uuid, //序号
+                    grInfo: data.gr, //身份信息
+                  })
+                );
+                this.openFn();
+                //接收到消息的回调方法
+                this.websocket.onmessage = (event) => {
+                  console.log(577,event.data)
+                  this.reset();
+                  let res = this.wsAccept(event.data);
+                  if (res.name == "heartOk") {
+                    return;
+                  }
+                  //返回ipad人脸识别标志-msg 表示人脸识别不通过 ipad不读取身份证
+                  if (res.value.msg) {
+                    reject(res);
+                  } else {
+                    console.log(45,res)
+                    this.resData.resSignImg = res.value.img;
+                    if (res.value.cameraImage) {
+                      //人脸核身签名
+                      this.resData.resMouseImg = res.value.cameraImage;
+                    }
+                    this.resData.confirmBtn = () => {
+                      this.closeFn();
+                      this.resDataResetFn();
+                    };
+                    this.resData.isRes = true;
+                    this.openFn();
+                    resolve(res);
+                  }
+                };
+              }
+            }
+          }
       });
     },
     //新一体机设备
