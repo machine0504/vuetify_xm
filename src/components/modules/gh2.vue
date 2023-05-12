@@ -359,7 +359,7 @@ export default {
       },
       tv: {
         type: 'tv',
-        typeCN: "广电费",
+        typeCN: "收视费",
         accountNo: '',
         zl: "",
         ye: '',
@@ -373,9 +373,9 @@ export default {
       typeCN: {
         water: '水费',
         electricity: '电费',
-        gas: '燃气费',
+        gas: '气费',
         heating: '暖气费',
-        tv: '广电费',
+        tv: '收视费',
       },
       dialog1: false,
       currentItem: {},
