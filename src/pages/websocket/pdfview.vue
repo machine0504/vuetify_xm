@@ -1,6 +1,6 @@
 <template>
   <div id="pdfView2" v-if="allurl">
-    <div class="pdflist">
+    <div class="pdflist" v-if="signshow">
         <div class="pdfitem" v-if="allpdfwj.length>0">
             <v-chip v-for="(item,index) in allpdfwj" :key="index"
             class="ma-2 pdfchip"
@@ -32,6 +32,13 @@ export default {
       dqpdflj:'',
       dqindex:0,
       config :{responseType: 'arraybuffer'},
+      wsserver: null,
+      signshow:true
+    }
+  },
+  created(){
+    if (window.cordova) {
+      this.wsserver = window.cordova.plugins.wsserver;
     }
   },
   mounted() {
@@ -40,6 +47,7 @@ export default {
   methods: {
     async signature(){
       if (window.cordova) {
+        this.signshow=false
           await window.bitPlugins.bitKyc({
               grqch:this.$route.query.grInfo.grqch,
               zjhm: this.$route.query.grInfo.zjhm,
