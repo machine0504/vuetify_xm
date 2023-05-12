@@ -59,7 +59,7 @@
       </v-card-actions>
       <v-card-actions>
         <v-spacer></v-spacer>
-         <v-btn color="#6595f4" dark @click="weixinFn">拉起微信</v-btn>
+        <v-btn color="#6595f4" dark @click="weixinFn">拉起微信</v-btn>
         <v-btn color="#6595f4" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">邀请成员</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
@@ -81,26 +81,10 @@
           </template>
         </span>
       </v-card-title>
-        <div class="selecttype" v-if="(memberShow||adminshow)&&grInfo.dqdwlb != '有房家庭'&&!fjdwxh">
-            <v-switch
-              color="#6595f4"
-              label="批量选中授权"
-              value="批量选中授权"
-              hide-details
-              dense
-              class="swtich"
-              @change="selectplsq"
-          ></v-switch>
-            <v-switch
-            color="#6595f4"
-            label="全部选中授权"
-            value="全部选中授权"
-            hide-details
-            dense
-            class="swtich"
-            @change="selectqbxz"
-          ></v-switch>
-        </div>
+      <div class="selecttype" v-if="(memberShow||adminshow)&&grInfo.dqdwlb != '有房家庭'&&!fjdwxh">
+        <v-switch color="#6595f4" label="批量选中授权" value="批量选中授权" hide-details dense class="swtich" @change="selectplsq"></v-switch>
+        <v-switch color="#6595f4" label="全部选中授权" value="全部选中授权" hide-details dense class="swtich" @change="selectqbxz"></v-switch>
+      </div>
       <v-card-text v-if="(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">
         <v-expansion-panels popout focusable>
           <v-expansion-panel v-for="(item, i) in memberData" :key="i" @click="sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)">
@@ -154,22 +138,11 @@
       </v-toolbar>
       <v-list shaped rounded>
         <v-list-item-group color="#6595f4" v-model="item">
-        <div class="search" v-if="dqDwListTotal > 1">
-          <v-text-field
-            placeholder="请输入关键词搜索"
-            filled
-            rounded
-            dense
-            v-model="queryDwqch"
-            background-color="#fff"
-            color="#ccc"
-            prepend-inner-icon="mdi-cloud-search-outline"
-            class="search-text"
-            @input="selectDwFn"
-          ></v-text-field>
-          <button class="search-btn" @click="searchDwByDwqch">搜索</button>
-        </div>
-        <!-- eslint-disable -->
+          <div class="search" v-if="dqDwListTotal > 1">
+            <v-text-field placeholder="请输入关键词搜索" filled rounded dense v-model="queryDwqch" background-color="#fff" color="#ccc" prepend-inner-icon="mdi-cloud-search-outline" class="search-text" @input="selectDwFn"></v-text-field>
+            <button class="search-btn" @click="searchDwByDwqch">搜索</button>
+          </div>
+          <!-- eslint-disable -->
           <v-list-item v-for="(item, i) in items" :key="i">
             <v-list-item-content @click="loginFn(item.grxh, item.dwlb,item)">
               <v-list-item-title v-text="
@@ -245,7 +218,7 @@
 // import VueTouch from 'vue-touch'
 // Vue.use(VueTouch, {name: 'v-touch'})
 export default {
-  name:'myunit',
+  name: 'myunit',
   data: () => {
     return {
       versionType: window.baseConfig.versionType,
@@ -310,10 +283,10 @@ export default {
       //是否存在子单位
       isHaveChildUnit: false,
       //单位列表进行分页
-      dqDwListTotal:1,//当前单位列表总长度,
-      dqDwcurrPageNo:1,//当前单位列表页
-      queryDwqch:'',
-      searchShow:true
+      dqDwListTotal: 1,//当前单位列表总长度,
+      dqDwcurrPageNo: 1,//当前单位列表页
+      queryDwqch: '',
+      searchShow: true
     };
   },
   async mounted() {
@@ -332,25 +305,27 @@ export default {
     })
   },
   methods: {
-    weixinFn(){
-        let u = navigator.userAgent;
-        let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-        let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-        if(isIOS){
-          if(window.cordova){
-            alert(123456)
-            window.cordova.InAppBrowser.open('weixin://dl/business/?t=GpFzOMxuzua', '_system');
-          }
-          // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
-        }else{
-          window.location.href='http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html'
+    weixinFn() {
+      let u = navigator.userAgent;
+      let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+      let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+      if (isIOS) {
+        if (window.cordova) {
+          alert(window.cordova)
+          alert(window.cordova.InAppBrowser)
+          alert(window.cordova.plugins.InAppBrowser)
+          window.cordova.plugins.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html', '_system');
         }
+        // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
+      } else {
+        window.location.href = 'http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html'
+      }
     },
-    selectplsq(){
+    selectplsq() {
       //跳转新界面
       this.$router.push('/user/myunit/plsq')
     },
-    selectqbxz(){
+    selectqbxz() {
       //跳转新界面
       this.$router.push('/user/myunit/allplsq')
     },
@@ -437,18 +412,18 @@ export default {
             this.dz = res.dz;
           }
         });
-        await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
+        await this.$http.post('/v1/user/getSsdwlbByGrxhPage', {
           currPageNo: 1,
           pageSize: 20,
           dwqch: ""
         }).then(res => {
           console.log(123, res);
           this.items = res.rows;
-          this.dqDwListTotal=res.pageTotal
-          this.dqDwcurrPageNo=res.currPageNo
+          this.dqDwListTotal = res.pageTotal
+          this.dqDwcurrPageNo = res.currPageNo
         });
         //this.items=JSON.parse(localStorage.getItem('_ssdwlb'))
-        
+
         await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res => {
           console.log(res);
           this.hdzt = res[0].zt;
@@ -726,7 +701,7 @@ export default {
         })
         .then(res => {
           this.memberData = res.rows;
-          if(this.dqidArr.length == 0){
+          if (this.dqidArr.length == 0) {
             let zjhm = this.grInfo.encryption;
             this.memberData.forEach(v => {
               if (v.zjhm === zjhm) {
@@ -765,13 +740,43 @@ export default {
         });
     },
     //切换单位页
-    async changePageDw(){
-        await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
+    async changePageDw() {
+      await this.$http.post('/v1/user/getSsdwlbByGrxhPage', {
+        currPageNo: this.dqDwcurrPageNo,
+        pageSize: 20,
+        dwqch: ""
+      }).then(res => {
+        this.items = res.rows;
+        //单位列表去重
+        let hash = {};
+        this.items = this.items.reduce((preVal, curVal) => {
+          hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+          return preVal;
+        }, []);
+        //单位列表不展示游客角色
+        this.items.forEach((v, i) => {
+          if (v.dwlb == '消费者') {
+            this.items.splice(i, 1)
+          }
+        })
+        //当前单位对应
+        this.items.map((v, i) => {
+          if (v.dwxh === this.dwxh) {
+            this.item = i;
+            return
+          }
+        });
+      });
+    },
+    async selectDwFn() {
+      if (!this.queryDwqch) {
+        await this.$http.post('/v1/user/getSsdwlbByGrxhPage', {
           currPageNo: this.dqDwcurrPageNo,
           pageSize: 20,
-          dwqch: ""
+          dwqch: this.queryDwqch
         }).then(res => {
           this.items = res.rows;
+          this.searchShow = true
           //单位列表去重
           let hash = {};
           this.items = this.items.reduce((preVal, curVal) => {
@@ -792,97 +797,67 @@ export default {
             }
           });
         });
-    },
-    async selectDwFn(){
-      if(!this.queryDwqch){
-        await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
-            currPageNo: this.dqDwcurrPageNo,
-            pageSize: 20,
-            dwqch: this.queryDwqch
-          }).then(res => {
-            this.items = res.rows;
-            this.searchShow=true
-            //单位列表去重
-            let hash = {};
-            this.items = this.items.reduce((preVal, curVal) => {
-              hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
-              return preVal;
-            }, []);
-            //单位列表不展示游客角色
-            this.items.forEach((v, i) => {
-              if (v.dwlb == '消费者') {
-                this.items.splice(i, 1)
-              }
-            })
-            //当前单位对应
-            this.items.map((v, i) => {
-              if (v.dwxh === this.dwxh) {
-                this.item = i;
-                return 
-              }
-            });
-          });
       }
     },
     //查找单位
-    async searchDwByDwqch(){
-        if(this.queryDwqch){
-          await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
-            currPageNo: 1,
-            pageSize: 100,
-            dwqch: this.queryDwqch
-          }).then(res => {
-            this.items = res.rows;
-            this.searchShow=false
-            //单位列表去重
-            let hash = {};
-            this.items = this.items.reduce((preVal, curVal) => {
-              hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
-              return preVal;
-            }, []);
-            //单位列表不展示游客角色
-            this.items.forEach((v, i) => {
-              if (v.dwlb == '消费者') {
-                this.items.splice(i, 1)
-              }
-            })
-            //当前单位对应
-            this.items.map((v, i) => {
-              if (v.dwxh === this.dwxh) {
-                this.item = i;
-                return
-              }
-            });
+    async searchDwByDwqch() {
+      if (this.queryDwqch) {
+        await this.$http.post('/v1/user/getSsdwlbByGrxhPage', {
+          currPageNo: 1,
+          pageSize: 100,
+          dwqch: this.queryDwqch
+        }).then(res => {
+          this.items = res.rows;
+          this.searchShow = false
+          //单位列表去重
+          let hash = {};
+          this.items = this.items.reduce((preVal, curVal) => {
+            hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+            return preVal;
+          }, []);
+          //单位列表不展示游客角色
+          this.items.forEach((v, i) => {
+            if (v.dwlb == '消费者') {
+              this.items.splice(i, 1)
+            }
+          })
+          //当前单位对应
+          this.items.map((v, i) => {
+            if (v.dwxh === this.dwxh) {
+              this.item = i;
+              return
+            }
           });
-        }else{
-          await this.$http.post('/v1/user/getSsdwlbByGrxhPage',{
-            currPageNo: this.dqDwcurrPageNo,
-            pageSize: 20,
-            dwqch: this.queryDwqch
-          }).then(res => {
-            this.items = res.rows;
-            this.searchShow=true
-            //单位列表去重
-            let hash = {};
-            this.items = this.items.reduce((preVal, curVal) => {
-              hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
-              return preVal;
-            }, []);
-            //单位列表不展示游客角色
-            this.items.forEach((v, i) => {
-              if (v.dwlb == '消费者') {
-                this.items.splice(i, 1)
-              }
-            })
-            //当前单位对应
-            this.items.map((v, i) => {
-              if (v.dwxh === this.dwxh) {
-                this.item = i;
-                return
-              }
-            });
+        });
+      } else {
+        await this.$http.post('/v1/user/getSsdwlbByGrxhPage', {
+          currPageNo: this.dqDwcurrPageNo,
+          pageSize: 20,
+          dwqch: this.queryDwqch
+        }).then(res => {
+          this.items = res.rows;
+          this.searchShow = true
+          //单位列表去重
+          let hash = {};
+          this.items = this.items.reduce((preVal, curVal) => {
+            hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+            return preVal;
+          }, []);
+          //单位列表不展示游客角色
+          this.items.forEach((v, i) => {
+            if (v.dwlb == '消费者') {
+              this.items.splice(i, 1)
+            }
+          })
+          //当前单位对应
+          this.items.map((v, i) => {
+            if (v.dwxh === this.dwxh) {
+              this.item = i;
+              return
+            }
           });
-        }
+        });
+      }
     },
     //查询意见
     selectYj(e, ywbh, hdwz) {
@@ -956,7 +931,7 @@ export default {
     sureMember(i, grxh, roleid, grdwj, grqch) {
       console.log(i, grxh, roleid, grdwj, grqch, this.grlb)
       this.grqch = grqch;
-      if (this.grlb.indexOf('法定代表人') !=-1 || this.grlb.indexOf('单位负责人')!=-1 ) {
+      if (this.grlb.indexOf('法定代表人') != -1 || this.grlb.indexOf('单位负责人') != -1) {
         if (this.index !== i && grdwj !== '法定代表人' && grdwj !== '单位负责人') {
           this.disabled = false;
           this.index = i;
@@ -965,7 +940,7 @@ export default {
           this.disabled = true;
           this.index = '';
         }
-      } else if (this.grlb .indexOf('单位管理员'!=-1) ) {
+      } else if (this.grlb.indexOf('单位管理员' != -1)) {
         if (this.index !== i && !roleid) {
           this.disabled = false;
           this.index = i;
@@ -1045,19 +1020,19 @@ export default {
       // }
     },
     //角色切换
-    async loginFn(logData, dwlb,item='') {
+    async loginFn(logData, dwlb, item = '') {
       console.log(item)
-      if(item&&item.ywmcxh=='7643'&&item.zt=='审核中'){
-        if(item.hdwzh=='尾活动'){
-          this.$confirm('该单位已提交审核,请耐心等待!',[{
-            text:'知道了'
+      if (item && item.ywmcxh == '7643' && item.zt == '审核中') {
+        if (item.hdwzh == '尾活动') {
+          this.$confirm('该单位已提交审核,请耐心等待!', [{
+            text: '知道了'
           }])
-        }else if(item.hdwzh=='首活动'){
-          this.$confirm('该单位注册业务被回退,请依次点击“个人-首页-我的业务”进行查看!',[{
-            text:'知道了'
+        } else if (item.hdwzh == '首活动') {
+          this.$confirm('该单位注册业务被回退,请依次点击“个人-首页-我的业务”进行查看!', [{
+            text: '知道了'
           }])
         }
-      } else{
+      } else {
         if (dwlb === '消费者') {
           this.nousershow = false;
         } else {
@@ -1108,7 +1083,7 @@ export default {
               }
             ]);
           });
-      }     
+      }
     }
   }
 };
@@ -1122,14 +1097,14 @@ export default {
 .dqjs {
   color: red;
 }
-.selecttype{
+.selecttype {
   display: flex;
   width: 100%;
   height: 50px;
   justify-content: space-around;
   align-items: center;
 }
-.swtich{
+.swtich {
   display: inline-block;
 }
 .search {
