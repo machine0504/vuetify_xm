@@ -3,7 +3,8 @@
   <div class="modules-div">
     <v-form ref="form_yd_f2" lazy-validation>
       <div class="bit-title">
-        <bit-title :title="title">{{hCountNo>1?`(总套数:${hCountNo})`:''}}</bit-title>
+        <bit-title :title="title">{{hCountNo>1?`(总套数:${hCountNo})`:''}}  </bit-title>
+        <!-- <v-btn v-if="ywdy.hddy.sjywmc == '在建工程抵押'" color="primary" @click="houseDrawer = true">修改房屋</v-btn> -->
       </div>
       <!-- 宗地 -->
       <!-- <template>
@@ -102,12 +103,23 @@
       </template>
 
     </v-form>
+    <div v-if="houseDrawer" class="showHouse">
+      <div  v-for="zh in xzhlist" :key="zh.lh">
+        <lpb  :multipleChoice="true" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(zh.hlist)" :zl="zh.zl" ref="lpb"></lpb>
+      </div>
+      <div class="house-button">
+        <v-btn @click="houseDrawer = false" color="primary">取消修改</v-btn>
+        <v-btn  style="margin-left: 10px;" color="primary">确认修改</v-btn>
+      </div>
+    </div>
   </div>
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import lpb from "@/components/modules/lpb.vue";
 export default {
   name: 'yd_f2',
+  components:{lpb},
   props: {
     config: {
       type: Object,
@@ -150,7 +162,7 @@ export default {
       default: false
     }
   },
-  components: {},
+
   data() {
     return {
       formRules,
@@ -160,18 +172,24 @@ export default {
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
       endIndex: 11,
-      maxEndIndex: 0
+      maxEndIndex: 0,
+
+      houseDrawer:false,
+      xzhlist:[]
     };
   },
   created() { },
   watch: {},
   mounted() {
+    this.gethouseinfo()
     this.data.yd_f.zhlist.forEach(val => {
       this.hCountNo += val.hlist.length;
       this.maxEndIndex = this.maxEndIndex > val.hlist.length ? this.maxEndIndex : val.hlist.length;
     })
+    //在建工程抵押修改一下房子
   },
   methods: {
+    changehouse(){},
     async endIndexFn() {
       await this.$loading.show();
       this.endIndex += 10;
@@ -283,7 +301,70 @@ export default {
 
       }
       await this.$loading.hide();
-    }
+    },
+
+    async gethouseinfo(){
+      if ( this.ywdy.hddy.sjywmc == '在建工程抵押') {
+          let searcharr = []
+          this.xzhlist = []
+          this.data.yd_f.zhlist.forEach(zh => {
+            let obh = {
+              xmmc: this.data.yd_f.zhlist[0].xmmc,
+              xq: this.data.yd_f.zhlist[0].xq,
+              xqyh: this.data.yd_f.zhlist[0].xqyh,
+              lh: zh.lh,
+              ywxh: this.ywxh,
+              grqch: this.data.yd_gr[0].grqch,
+              zhdjdydm: zh.xqyh + zh.lh,
+              zjhm:this.data.yd_gr[0].zjhm
+            }
+            let obj = { zl: zh.zl }
+            this.xzhlist.push(obj)
+            searcharr.push(this.$http.post("/businesslpb/getlpb", { ...obh }))
+          })
+          this.$loading.show()
+          let fwxx = await Promise.all([...searcharr])
+          try{
+            this.xzhlist.forEach((item, index) => {
+              item.hlist = fwxx[index].lpb
+            })
+            this.xzhlist.forEach((zh, index) => {
+              this.data.yd_f.zhlist[index].hlist.forEach(item => {
+                zh.hlist.forEach(f => {
+                  if (f.fbm == item.fbm) {
+                    f.sfyx = '1'
+                  }
+                })
+              })
+            })
+          }catch(e){
+            this.xzhlist = []
+          }
+        }
+    },
+    hinfochange() {
+      let zlist = []
+      this.xzhlist.forEach(item => {
+        let obj = { zl: item.zl }
+        obj.hlist = []
+        item.hlist.forEach(h => {
+          if (h.sfyx == '1') {
+            obj.hlist.push({ ...h })
+          }
+        })
+        zlist.push(obj)
+      })
+      this.data.yd_f.zhlist.forEach(zh => {
+        zlist.forEach(xgz => {
+          if (zh.zl == xgz.zl) {
+            zh.hlist = xgz.hlist
+          }
+        })
+      })
+      
+
+
+    },
   }
 };
 </script>
@@ -307,5 +388,20 @@ export default {
   z-index: 1;
   min-width: initial !important;
   padding: 0 !important;
+}
+.showHouse{
+  background: #ffffff;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: calc(100% + 60px);
+  overflow: scroll;
+}
+.house-button{
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 </style>

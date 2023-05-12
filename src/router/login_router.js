@@ -128,5 +128,9 @@ export default [
         path: '/cardOCR',
         name: 'cardOCR',
         component: () => import('../pages/websocket/cardOCR')
+    },{
+        path: '/websocket/pdfview',
+        name: 'webpdfview',
+        component: () => import('../pages/websocket/pdfview')
     }
 ]
