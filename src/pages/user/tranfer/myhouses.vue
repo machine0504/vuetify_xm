@@ -26,7 +26,7 @@
 		</template>
 		<!-- 查询操作 -->
 		<template v-if="!issxd&&versionType.indexOf('盐城')!=-1">
-			<div class="cxcz">
+			<div ref="cxczref" class="cxcz">
 				<div style="padding:8px 0"><v-btn color="primary" @click="djzlCx">不动产登记资料查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
 				<div style="padding:8px 0"><v-btn color="primary" @click="yfwfCx">有房无房查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
 				<div style="padding:8px 0"><v-btn color="primary" @click="zsztCx">不动产证书状态查询<v-icon right dark>mdi-home-search-outline</v-icon></v-btn></div>
@@ -328,12 +328,13 @@ export default {
 			//动态设置高度
 			let timer = setTimeout(()=>{
 				clearTimeout(timer);
+				let cxczrefheight = (this.$refs.cxczref&&this.$refs.cxczref.offsetHeight)?this.$refs.cxczref.offsetHeight:0;
 				let tipDivHeight = (this.$refs.tipDiv&&this.$refs.tipDiv.offsetHeight)?this.$refs.tipDiv.offsetHeight:0;
 				let btnHeight = (this.$refs.btn&&this.$refs.btn.$el.offsetHeight)?this.$refs.btn.$el.offsetHeight:0;
 				let searchDivHeight = (this.$refs.searchDiv&&this.$refs.searchDiv.offsetHeight)?this.$refs.searchDiv.offsetHeight:0;
 				let selectDivHeight = (this.$refs.selectDiv&&this.$refs.selectDiv.offsetHeight)?this.$refs.selectDiv.offsetHeight:0;
 				console.log(tipDivHeight,searchDivHeight,selectDivHeight,btnHeight);
-				this.$refs.resultDiv.style.height = `calc(100% - ${btnHeight+tipDivHeight+searchDivHeight+selectDivHeight+12}px)`;
+				this.$refs.resultDiv.style.height = `calc(100% - ${cxczrefheight+btnHeight+tipDivHeight+searchDivHeight+selectDivHeight+12}px)`;
 			},0)
 			this.$loading.hide();
 		},
@@ -384,7 +385,7 @@ export default {
 <style lang="scss" scoped>
 .page-list{
 	width: 100%;
-	min-height: 100vh;
+	height: 100%;
 	overflow: hidden;
 }
 .tip-div{

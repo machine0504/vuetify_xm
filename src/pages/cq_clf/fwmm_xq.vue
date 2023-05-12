@@ -275,7 +275,15 @@ export default {
             if(this.modulesData.zjr.length>0){
                 this.confirmData.isJJr = '是'
             }
-            this.newQianZi(()=>{
+            this.newQianZi(async ()=>{
+                this.$loading.show()
+                //签字状态为1 请求一下待签字的人员信息
+                if(this.QianZiZhuangTai.status==1){
+                    let ingInfo =  await this.$http.post('/adiAllPost/dsj-dzyq-querySigned',{ywbh:this.ywbh})
+                    ingInfo.signData.data.forEach(name=>{
+                        this.nameInfo.push(name.userName)
+                    })
+                }
                 this.$loading.show()
                 this.getHtFn(()=>{
                     this.changeZjjg()
@@ -400,6 +408,9 @@ export default {
             jgyh:[],
             //贷款金额
             clfdkje:0,
+
+            //待签字人员信息
+            nameInfo:[],
         }
     },
     methods:{
@@ -1004,6 +1015,7 @@ export default {
                     }
                     //开启电子签名签章
                     if(this.QianZiZhuangTai.status==1&&this.needscan){
+                        this.btnType.tip = this.nameInfo.toString() + '未完成电子签名'
                         this.btnType.btns.push({str: `上一步`,color: '#1976d2',
                             fn:async ()=>{
                                 this.$confirm('返回上一步将删除电子签名数据,是否返回上一步',[
@@ -1074,8 +1086,8 @@ export default {
                     }
                     //人脸识别失败 的按钮判断
                     if(this.QianZiZhuangTai.status==1&&!this.sfdlr&&!this.faceStatus&&this.status=='5'){
+                        this.btnType.tip = this.nameInfo.toString() + '未完成电子签名'
                         this.btnType.btns = [
-                            
                             {
                                 str: `分享签名二维码`,color: '#1976d2',
                                 fn:async ()=>{

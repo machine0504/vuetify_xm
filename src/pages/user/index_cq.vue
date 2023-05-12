@@ -21,9 +21,6 @@
           <v-list-item-content v-if="item.text === '退出登录'" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
-          <v-list-item-content v-else-if="item.text === '绑定小程序'" @click="linkWx">
-            <v-list-item-title v-text="item.text"></v-list-item-title>
-          </v-list-item-content>
           <v-list-item-content v-else>
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
@@ -111,9 +108,6 @@ export default {
         this.items.push({
           text: "我的预约", icon: "mdi-message-text", to: "/appointment",
         })
-        this.items.push({
-          text: "绑定小程序", icon: "mdi-message-text", to: '',
-        })
       }
     } else {
       if (this.cordova || this.$bit.deviceType == 'PC' || window.baseConfig.lb.indexOf('测试') != -1) {
@@ -142,9 +136,6 @@ export default {
             text: "我的预约", icon: "mdi-message-text", to: "/appointment",
           })
         }
-        this.items.push({
-          text: "绑定小程序", icon: "mdi-message-text", to: '',
-        })
       }
     }
     //重庆移除返回首页按钮
@@ -185,10 +176,6 @@ export default {
     }
   },
   methods: {
-    //绑定小程序
-    linkWx() {
-      this.cordova.plugins.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html', '_system')
-    },
     //退出登录
     logout() {
       this.$confirm('确定要退出登录?', [
