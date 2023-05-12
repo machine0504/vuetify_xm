@@ -350,8 +350,10 @@ export default {
             if (this.$refs.form.validate()) {
                 if(this.password==this.passwordSet){
                     if(window.baseConfig.versionType.indexOf('铜陵') != -1&&window.baseConfig.lb.indexOf('测试') != -1){
-                        for(var i=0;i<6;i++){
-                            this.wjbm+=Math.floor(Math.random()*10)
+                        if(!this.wjbm){
+                            for(var i=0;i<6;i++){
+                                this.wjbm+=Math.floor(Math.random()*10)
+                            }
                         }
                         await this.$videoUpload_register({grqch:this.grqch,zjhm:this.zjhm},this.wjbm).then(async res2=>{
                             await this.$http.post("/v1/user/register", {
