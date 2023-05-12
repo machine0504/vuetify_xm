@@ -34,7 +34,7 @@ const WX_LIST = ['体验区','全部'];
 const WX_LIST_NO = ['盐城'];
 //资金监管
 const ZJJG_LIST = ['体验区','全部'];
-const ZJJG_LIST_NO = [];
+const ZJJG_LIST_NO = ['铜陵'];
 //存量房多选模式
 const CLFMULTIPLE_LIST = ['体验区','全部'];
 const CLFMULTIPLE_LIST_NO = [];
