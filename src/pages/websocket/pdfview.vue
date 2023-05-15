@@ -57,6 +57,7 @@ export default {
                 await this.$bit.bhqzts().then(async zt=>{
                   await this.$signature({ name: this.$route.query.name }).then(res2 => {
                       try{
+                        this.$router.replace("/websocket");
                         this.wsserver.send(
                             { uuid: this.$route.query.uuid },
                             JSON.stringify({
