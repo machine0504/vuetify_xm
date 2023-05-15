@@ -3,10 +3,10 @@
     <v-switch class="bit-list-switch" :label="searchMode? '业务量查询':'业务统计'" v-model="searchMode"></v-switch>
     <v-row v-show="searchMode">
       <v-col cols="12" sm="12" md="12" lg="12">
-        <div class="head">今日已办业务量：{{headerObj.ywCount||'0'}} 用户注册量：{{headerObj.yhzcCount||'0'}} 成交金额：{{headerObj.cjjgSum||'0'}} 新建项目：{{headerObj.xjxmCount||'0'}} 监管资金入账：{{headerObj.jgzjrz||'0'}}</div>
+        <div class="head">今日已办业务量：{{headerObj.ywCount||'0'}} 用户注册量：{{headerObj.yhzcCount||'0'}} 成交金额：{{headerObj.cjjgSum||'0'}} <span v-if="!isTongling">新建项目：{{headerObj.xjxmCount||'0'}} 监管资金入账：{{headerObj.jgzjrz||'0'}}</span></div>
       </v-col>
       <v-col cols="12" sm="12" md="12" lg="12">
-        业务查询量查询：
+        业务办理量统计：
       </v-col>
       <v-col cols="12" sm="12" md="6" lg="4">
         <v-select item-text="key" item-value="value" v-model="selectedYwList" :items="llywmcArr" :multiple='true' no-data-text='搜索不到相关数据' label="请选择业务类别"></v-select>
@@ -99,6 +99,7 @@ export default {
   name: '',
   data() {
     return {
+      isTongling: window.baseConfig.versionType.indexOf('铜陵') != -1,
       searchMode:true,
       headerObj: {},
       llywmcArr: [],
