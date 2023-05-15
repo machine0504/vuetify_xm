@@ -4,15 +4,17 @@
     <div class="content-area pt-1 px-4 pb-3" ref="contentRef">
       <div class="search-div" ref="searchDiv">
         <div class="r">
-          <v-col cols="12" sm="12" md="6" lg="4">
-            <bit-date label="开始时间" v-model="startTime" :today="false" :clearble="false"></bit-date>
-          </v-col>
-          <v-col cols="12" sm="12" md="6" lg="4">
-            <bit-date label="结束时间" v-model="endTime" :today="true" :clearble="false"></bit-date>
-          </v-col>
-          <v-col cols="12" sm="12" md="6" lg="4">
-            <v-autocomplete label="费用类别" multiple style="margin-bottom:0px;" v-model="type" :items="typeList" item-text="name" item-value="typeValue" dense chips no-data-text='搜索不到相关数据'></v-autocomplete>
-          </v-col>
+          <v-row>
+            <v-col cols="12" sm="12" md="6" lg="4">
+              <bit-date label="开始时间" v-model="startTime" :today="false" :clearble="false"></bit-date>
+            </v-col>
+            <v-col cols="12" sm="12" md="6" lg="4">
+              <bit-date label="结束时间" v-model="endTime" :today="true" :clearble="false"></bit-date>
+            </v-col>
+            <v-col cols="12" sm="12" md="6" lg="4">
+              <v-autocomplete label="费用类别" multiple style="margin-top:6px;" v-model="type" :items="typeList" item-text="name" item-value="typeValue" dense chips no-data-text='搜索不到相关数据'></v-autocomplete>
+            </v-col>
+          </v-row>
           <v-btn @click='getList' class="mb-1 ml-2 mt-1" color="primary">
             查询
           </v-btn>
@@ -117,7 +119,7 @@ export default {
         }
       })
     },
-    //查看合同
+    //导出
     exportExcel() {
       let allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1302_cateList:${this.type}_typeList:${this.type}_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}`
       console.log(allurl)
