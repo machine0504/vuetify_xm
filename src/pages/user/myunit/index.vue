@@ -311,10 +311,7 @@ export default {
       let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
       if (isIOS) {
         if (window.cordova) {
-          alert(window.cordova)
-          alert(window.cordova.InAppBrowser)
-          alert(window.cordova.plugins.InAppBrowser)
-          window.cordova.plugins.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html', '_system');
+          window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html', '_system');
         }
         // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
       } else {

@@ -1,6 +1,6 @@
 <template>
   <div id="pdfView2" v-if="allurl">
-    <div class="pdflist">
+    <div class="pdflist" v-if="signshow">
         <div class="pdfitem" v-if="allpdfwj.length>0">
             <v-chip v-for="(item,index) in allpdfwj" :key="index"
             class="ma-2 pdfchip"
@@ -23,12 +23,6 @@
 import Pdfh5 from 'pdfh5'
 import axios from 'axios'
 export default {
-  props: {
-    ywbh: {
-      type: String,
-      default: '',
-    },
-  },
   data() {
     return {
       uuid: this.$bit.uuid(),
@@ -38,6 +32,13 @@ export default {
       dqpdflj:'',
       dqindex:0,
       config :{responseType: 'arraybuffer'},
+      wsserver: null,
+      signshow:true
+    }
+  },
+  created(){
+    if (window.cordova) {
+      this.wsserver = window.cordova.plugins.wsserver;
     }
   },
   mounted() {
@@ -46,6 +47,7 @@ export default {
   methods: {
     async signature(){
       if (window.cordova) {
+        this.signshow=false
           await window.bitPlugins.bitKyc({
               grqch:this.$route.query.grInfo.grqch,
               zjhm: this.$route.query.grInfo.zjhm,
@@ -55,6 +57,7 @@ export default {
                 await this.$bit.bhqzts().then(async zt=>{
                   await this.$signature({ name: this.$route.query.name }).then(res2 => {
                       try{
+                        this.$router.replace("/websocket");
                         this.wsserver.send(
                             { uuid: this.$route.query.uuid },
                             JSON.stringify({
@@ -108,7 +111,7 @@ export default {
     inintPdf() {
       this.$http
         .post('/v1/business/queryPdfForWorkflow', {
-          ywbh: '2022111000023',
+          ywbh: this.$route.query.ywbh,
         })
         .then((res) => {
           //找出询问笔录/买卖合同/申请表

@@ -486,9 +486,11 @@
                 <span>房屋导出excel表</span>
               </v-tab>
               <v-tab-item :value="`tab_fwdc`" style="padding: 0;">
-                <v-btn class="mb-1 mx-1 mt-1 font-size-16" large color="primary" @click="exportExecl">
-                  导出
-                </v-btn>
+                <div style="display:flex;justify-content:flex-end;">
+                  <v-btn class="mb-1 mx-1 mt-1 font-size-16" color="primary" @click="exportExecl()">
+                    导出
+                  </v-btn>
+                </div>
                 <v-data-table class="bit-table" :headers="fwxxHeaders" :items="dialogData.fwxx" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
                   <!-- 未获取到或匹配到数据 -->
                   <template v-slot:no-data>
@@ -561,6 +563,7 @@ export default {
         ysxx: [{}],
         fwxx: [{}]
       },
+      currentItem: '',
       tipzd: [
         { text: '房号', zd: 'fh' },
         { text: '房屋状态', zd: 'ywxl' },
@@ -751,8 +754,10 @@ export default {
       }
     },
     //导出
-    exportExecl(){
+    exportExecl() {
       console.log('导出')
+      let allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1301_zhdjdydm:${this.currentItem.zhdjdydm}`
+      window.open(allurl);
     },
     //搜索
     async searchFn() {
@@ -789,6 +794,7 @@ export default {
     //详情
     async detailFn(item) {
       await this.$loading.show();
+      this.currentItem = item
       await this.$http.post('/businesslpb/getlpbzh1xx', { zhdjdydm: item.zhdjdydm }, { bitload: false }).then(async res => {
         this.tab = this.versionType.indexOf('北海') != -1 ? 'tab_ldxx' : 'tab_ghxx';
         this.dialogShow = true;
