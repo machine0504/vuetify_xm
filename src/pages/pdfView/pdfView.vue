@@ -92,6 +92,7 @@ export default {
 		pdf_ywbh:null,
 		newUrl:null,
 		dialog:false,
+		isApFwqsFresh:false,
 		isAppear:false,
 		isAppearWqht:true,
 		isShowDloadBtn:true,
@@ -258,9 +259,10 @@ export default {
 				console.log("传过来的业务编号--进度",this.$route.query.ywbh);
 				this.wjmc = this.$route.query.wjmc;
 				this.pdf_ywbh = this.$route.query.ywbh;
+				this.isApFwqsFresh = this.$route.query.isApFresh;
 				if(this.isBaoji && (this.wjmc=='抵押证明'  || this.wjmc == '产权证')){
 					this.isAppear = true
-				}else if(this.isTongling && this.wjmc=='房屋权属查询证明'){
+				}else if(this.isTongling && this.wjmc=='房屋权属查询证明' && this.isApFwqsFresh){
 					this.isAppear = true
 				}else if(this.isChongQing && this.wjmc=='买卖合同'){
 					config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '',pass:"1"}
