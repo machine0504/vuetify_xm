@@ -119,6 +119,10 @@ export default {
     },
     //导出
     exportExcel() {
+      if (!this.enable) {
+        this.$message.error('暂无过户业务')
+        return
+      }
       let allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1302_cateList:${this.type.join(',')}_typeList:${this.type.join(',')}_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}`
       console.log(allurl)
       window.open(allurl);
