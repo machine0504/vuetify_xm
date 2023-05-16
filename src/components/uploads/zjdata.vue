@@ -1260,7 +1260,7 @@ export default {
       this.TLDialog = true
     },
     wstsm() {
-      if (this.isStaff) {
+      if (this.isStaff=='是') {
         this.staffInputDialog = true
       } else {
         this.TLSelectDialog = false

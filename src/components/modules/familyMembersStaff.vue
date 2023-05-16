@@ -9,10 +9,10 @@
           <v-row class="pa-0 ma-0">
             <!-- 配偶 -->
             <template>
-              <template v-if="spouseData.length==0&&canEdit">
+              <template v-if="spouseData.length==0&&!canEdit">
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
                   <bit-title title="添加配偶">
-                    <template slot="btn" v-if="canEdit">
+                    <template slot="btn" v-if="!canEdit">
                       <v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addSpouseFn">
                         <v-icon size="36">mdi-plus-circle</v-icon>
                       </v-btn>
@@ -23,7 +23,7 @@
               <template v-for="(spouse,index) in spouseData">
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" :key="'index_spouse'+index">
                   <bit-title title="配偶">
-                    <span style="font-size:14px;color:rgba(0,0,0,0.6)" v-if="canEdit&&versionType.indexOf('铜陵')!=-1">
+                    <span style="font-size:14px;color:rgba(0,0,0,0.6)" v-if="!canEdit&&versionType.indexOf('铜陵')!=-1">
                       (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
                         从民政获取
                       </v-btn>
@@ -264,36 +264,40 @@ export default {
     },
     //更新配偶信息
     async updateSpouse() {
-      this.$confirm(`若结果不准确，请手动删除后重新添加！`, [
-        {
-          text: '取消',
-          onPress: () => {
+      if (this.data.grqch && this.data.zjhm) {
+        this.$confirm(`若结果不准确，请手动删除后重新添加！`, [
+          {
+            text: '取消',
+            onPress: () => {
 
+            }
+          },
+          {
+            text: '确定',
+            onPress: () => {
+              this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
+                if (res.familyMenbers) {
+                  res.familyMenbers.forEach(item => {
+                    if (item.cyxz == '配偶') {
+                      this.spouseData = [{
+                        grlb: '配偶',
+                        grqch: item.grqch,
+                        grxh: item.grxh,
+                        zjlb: '居民身份证',
+                        zjhm: item.zjhm,
+                        lxdh: item.lxdh,
+                        sfyx: '1'
+                      }]
+                    }
+                  })
+                }
+              })
+            }
           }
-        },
-        {
-          text: '确定',
-          onPress: () => {
-            this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
-              if (res.familyMenbers) {
-                res.familyMenbers.forEach(item => {
-                  if (item.cyxz == '配偶') {
-                    this.spouseData = [{
-                      grlb: '配偶',
-                      grqch: item.grqch,
-                      grxh: item.grxh,
-                      zjlb: '居民身份证',
-                      zjhm: item.zjhm,
-                      lxdh: item.lxdh,
-                      sfyx: '1'
-                    }]
-                  }
-                })
-              }
-            })
-          }
-        }
-      ])
+        ])
+      } else {
+        this.$message.error('权利人不存在！')
+      }
     },
     //删除配偶
     async delSpouseFn(spouse) {
