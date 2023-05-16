@@ -164,9 +164,15 @@ export default {
 					text: '确认',
 					onPress: async () => {
 					 if(this.pdf_ywbh){
-						let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1640&ywbh=${this.pdf_ywbh}&isup=1&wjxh=80&mustupload=true`
-						this.newUrl=decodeURIComponent(pdfUrl)
-						this.inintPdf();
+						this.isRefresh = true;
+						http_noLoadingAndErrorMsg.post("/export/xtjtfwxxQuerymxfile", { ywbh: this.pdf_ywbh }).then(async res => {
+							this.isRefresh = false;
+							await this.$confirm('房屋权属证明刷新成功！', [{text: '知道了',onPress: async () => {
+										this.inintPdf();
+									}
+								}
+							]);
+						});
 					 }
 					}
 				  }
