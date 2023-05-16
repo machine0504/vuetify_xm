@@ -259,6 +259,24 @@
           </v-card-actions>
         </v-card>
       </v-dialog>
+      <!-- 面对面模式获取皖事通二维码前输入名字、证件号码 -->
+      <v-dialog v-model="staffInputDialog" max-width="290">
+        <v-card>
+          <v-card-text>
+            <bit-input v-model="staffGrqch" placeholder="请输入用户名称"></bit-input>
+            <bit-input v-model="staffZjhm" placeholder="请输入用户证件号码"></bit-input>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.staffInputDialog = false}">
+              取消
+            </v-btn>
+            <v-btn color="green darken-1" text @click="wstStaffSm">
+              确认
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
       <!-- 铜陵电子证照token输入 -->
       <v-dialog v-model="TLWSTSMDialog" max-width="350">
         <v-card>
@@ -512,7 +530,11 @@ export default {
       TLMultipleDzzzDialog: false,
       TLDzzzListData: [],
       TLDzzzlistSelectArr: [],
-      isMultipleModel: false
+      isMultipleModel: false,
+      isStaff: this.$bit.isStaffFn(),
+      staffInputDialog: false,
+      staffGrqch: '',
+      staffZjhm: ''
     };
   },
   props: {
@@ -1238,9 +1260,34 @@ export default {
       this.TLDialog = true
     },
     wstsm() {
-      this.TLSelectDialog = false
-      this.getWSTQRCode()
-      this.TLWSTSMDialog = true
+      if (this.isStaff) {
+        this.staffInputDialog = true
+      } else {
+        this.TLSelectDialog = false
+        this.getWSTQRCode()
+        this.TLWSTSMDialog = true
+      }
+    },
+    wstStaffSm() {
+      if (!this.staffGrqch) {
+        this.$message.error('请输入用户名称')
+        return
+      }
+      if (!this.staffZjhm) {
+        this.$message.error('请输入用户证件号码')
+        return
+      }
+      this.staffInputDialog = false
+      this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
+        useMobileTerminal: "false",
+        CertificateType: this.zjName(this.currentItem.wjmc),
+        userName: this.staffGrqch,
+        userNumber: this.staffZjhm
+      }).then(res => {
+        this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
+        this.WSTToken = res.token
+        this.TLWSTSMDialog = true
+      })
     },
     getWSTQRCode() {
       this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
