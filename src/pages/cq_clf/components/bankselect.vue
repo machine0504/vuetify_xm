@@ -25,7 +25,7 @@
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
                 </v-col>
-                <v-col  cols="12" sm="6" class="py-0">
+                <v-col v-if="versionType.indexOf('北海')<0" cols="12" sm="6" class="py-0">
                     <v-autocomplete
                         class='select_auto'
                         label='开户行所在地:'
@@ -37,6 +37,9 @@
                         clearable
                         no-data-text='搜索不到相关数据'
                     ></v-autocomplete>
+                </v-col>
+                <v-col v-if="versionType.indexOf('北海')>=0" cols="12" sm="6" class="py-0">
+                    <bit-input label="开户行所在地" auto-grow  v-model='search.csmc' ></bit-input>
                 </v-col>
                 <v-col  cols="12" sm="6" class="py-0">
                     <v-autocomplete

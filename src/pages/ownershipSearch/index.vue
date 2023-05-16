@@ -170,6 +170,7 @@ export default {
       hdxh: '',
       disabled: false,
 	  isappear:false,
+	  isApFresh:false,
       canShenhe: false,
       versionType: window.baseConfig.versionType,
       isShow: false,
@@ -244,16 +245,20 @@ export default {
             this.disabled = true
 			if(this.grInfo.dwinfo.dwlb.indexOf('资规局') != -1){
 				this.isappear = true
+				this.isApFresh = true
 			}
           } else if (res.hd.hdmc == '办结') {
             this.disabled = true
 			if(res.hd.zt == 1){
 				this.isappear = true
+				this.isApFresh = false
 			}else if(res.hd.zt == 0){
 				if(this.grInfo.dwinfo.dwlb.indexOf('资规局') != -1){
 					this.isappear = true
+					this.isApFresh = true
 				}else{
 					this.isappear = false
+					this.isApFresh = false
 				}
 			}
           }
@@ -447,7 +452,7 @@ export default {
           }
         }
       });
-	  this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc:"房屋权属查询证明", ywbh: this.ywbh });
+	  this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc:"房屋权属查询证明", ywbh: this.ywbh,isApFresh:this.isApFresh });
     },
     //生成房屋权属证明
     ywPdfPushTrigger() {

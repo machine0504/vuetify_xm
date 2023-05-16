@@ -92,6 +92,7 @@ export default {
 		pdf_ywbh:null,
 		newUrl:null,
 		dialog:false,
+		isApFwqsFresh:false,
 		isAppear:false,
 		isAppearWqht:true,
 		isShowDloadBtn:true,
@@ -163,9 +164,15 @@ export default {
 					text: '确认',
 					onPress: async () => {
 					 if(this.pdf_ywbh){
-						let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1640&ywbh=${this.pdf_ywbh}&isup=1&wjxh=80&mustupload=true`
-						this.newUrl=decodeURIComponent(pdfUrl)
-						this.inintPdf();
+						this.isRefresh = true;
+						http_noLoadingAndErrorMsg.post("/export/xtjtfwxxQuerymxfile", { ywbh: this.pdf_ywbh }).then(async res => {
+							this.isRefresh = false;
+							await this.$confirm('房屋权属证明刷新成功！', [{text: '知道了',onPress: async () => {
+										this.inintPdf();
+									}
+								}
+							]);
+						});
 					 }
 					}
 				  }
@@ -258,9 +265,10 @@ export default {
 				console.log("传过来的业务编号--进度",this.$route.query.ywbh);
 				this.wjmc = this.$route.query.wjmc;
 				this.pdf_ywbh = this.$route.query.ywbh;
+				this.isApFwqsFresh = this.$route.query.isApFresh;
 				if(this.isBaoji && (this.wjmc=='抵押证明'  || this.wjmc == '产权证')){
 					this.isAppear = true
-				}else if(this.isTongling && this.wjmc=='房屋权属查询证明'){
+				}else if(this.isTongling && this.wjmc=='房屋权属查询证明' && this.isApFwqsFresh){
 					this.isAppear = true
 				}else if(this.isChongQing && this.wjmc=='买卖合同'){
 					config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '',pass:"1"}
