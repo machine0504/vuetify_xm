@@ -59,7 +59,7 @@
       </v-card-actions>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="#6595f4" dark @click="userManage">用户管理</v-btn>
+        <v-btn color="#6595f4" v-if="adminshow" dark @click="userManage">用户管理</v-btn>
         <v-btn color="#6595f4" dark @click="weixinFn">拉起微信</v-btn>
         <v-btn color="#6595f4" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">邀请成员</v-btn>
