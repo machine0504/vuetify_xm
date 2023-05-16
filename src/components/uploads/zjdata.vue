@@ -37,7 +37,7 @@
                 $bit.deviceType == 'PC' &&
                 uploadEdit&&
                 !carmerShow &&
-                versionType.indexOf('盐城') == -1&&versionType.indexOf('北海') == -1
+                versionType.indexOf('盐城') == -1&&versionType.indexOf('北海') == -1&&versionType.indexOf('邢台') == -1
               ">使用高拍仪</v-btn>
             </template>
           </bit-title>
