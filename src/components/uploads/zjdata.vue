@@ -263,8 +263,11 @@
       <v-dialog v-model="staffInputDialog" max-width="290">
         <v-card>
           <v-card-text>
-            <bit-input v-model="staffGrqch" placeholder="请输入用户名称"></bit-input>
-            <bit-input v-model="staffZjhm" placeholder="请输入用户证件号码"></bit-input>
+            <v-radio-group v-model="staffUserIndex">
+              <span class="my-1" v-for="(user,index) in staffUserList" :key="index">
+                <v-radio :value="index" :label="user.grqch"></v-radio>
+              </span>
+            </v-radio-group>
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
@@ -533,8 +536,8 @@ export default {
       isMultipleModel: false,
       isStaff: this.$bit.isStaffFn(),
       staffInputDialog: false,
-      staffGrqch: '',
-      staffZjhm: ''
+      staffUserIndex: 'undefined',
+      staffUserList: []
     };
   },
   props: {
@@ -1260,7 +1263,22 @@ export default {
       this.TLDialog = true
     },
     wstsm() {
-      if (this.isStaff=='是') {
+      if (this.isStaff == '是') {
+        this.staffUserList = []
+        this.staffUserList.push({
+          grqch: this.data.yd_gr[0].grqch,
+          zjhm: this.data.yd_gr[0].zjhm,
+        })
+        if (this.data.jd_gr.length > 0) {
+          this.data.jd_gr.forEach(item => {
+            if (item.zjhm && item.grqch) {
+              this.staffUserList.push({
+                grqch: item.grqch,
+                zjhm: item.zjhm,
+              })
+            }
+          })
+        }
         this.staffInputDialog = true
       } else {
         this.TLSelectDialog = false
@@ -1269,20 +1287,16 @@ export default {
       }
     },
     wstStaffSm() {
-      if (!this.staffGrqch) {
-        this.$message.error('请输入用户名称')
-        return
-      }
-      if (!this.staffZjhm) {
-        this.$message.error('请输入用户证件号码')
+      if (this.staffUserIndex == 'undefined') {
+        this.$message.error('请选择用户!')
         return
       }
       this.staffInputDialog = false
       this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
         useMobileTerminal: "false",
         CertificateType: this.zjName(this.currentItem.wjmc),
-        userName: this.staffGrqch,
-        userNumber: this.staffZjhm
+        userName: this.staffUserList[this.staffUserIndex].grqch,
+        userNumber: this.staffUserList[this.staffUserIndex].zjhm
       }).then(res => {
         this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
         this.WSTToken = res.token
