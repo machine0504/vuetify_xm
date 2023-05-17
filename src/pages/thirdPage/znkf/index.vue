@@ -19,8 +19,18 @@ export default {
                     this.$router.replace('/index')
                 }
             }else{
-                window.open('http://jiyuan.bit-service.com:8002/www/index.html#/setremainderchat')
-                this.$router.replace('/index')
+                if(window.baseConfig.versionType.indexOf('铜陵') != -1){
+                    if(window.baseConfig.lb.indexOf('测试')!=-1){   
+                        window.open('http://ythtest.tlsbdc.cn:8080/ii/www/index.html#/setremainderchat')
+                        this.$router.replace('/index')
+                    }else{
+                        window.open('https://yth.tlsbdc.cn/ii/www/index.html#/setremainderchat')
+                        this.$router.replace('/index')
+                    }
+                }else{
+                    window.open('http://jiyuan.bit-service.com:8002/www/index.html#/setremainderchat')
+                    this.$router.replace('/index')
+                }
             }
         }else{
             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
@@ -32,8 +42,18 @@ export default {
                     this.$bit.router.push('/iframe_page', { iframeUrl: url })
                 }
             }else{
-                let url = encodeURIComponent(`http://jiyuan.bit-service.com:8002/www/index.html#/setremainderchat`)
-                this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                if(window.baseConfig.versionType.indexOf('铜陵') != -1){
+                    if(window.baseConfig.lb.indexOf('测试')!=-1){   
+                        let url = encodeURIComponent(`http://ythtest.tlsbdc.cn:8080/ii/www/index.html#/setremainderchat`)
+                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }else{
+                        let url = encodeURIComponent(`https://yth.tlsbdc.cn/ii/www/index.html#/setremainderchat`)
+                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }
+                }else{
+                    let url = encodeURIComponent(`http://jiyuan.bit-service.com:8002/www/index.html#/setremainderchat`)
+                    this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                }
             }
         }
     }

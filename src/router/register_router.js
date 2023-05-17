@@ -1,13 +1,5 @@
-// import isapp from '../common/isapp'
+
 export default [
-//     {
-//     path:'/register',
-//     name:'register',
-//     component:()=>import('../pages/register/index'),
-//     meta: {
-//         keepAlive: true
-//     }
-// },
 {
     path:'/register',
     name:'register',
@@ -33,10 +25,6 @@ export default [
     path:'/unitfr_ctt',
     name:'unitfr_ctt',
     component:()=>import('../pages/unitfr/index_ctt'), 
-},{
-    path:'/registerFace',
-    name:'registerFace',
-    component:()=>import('../pages/register/face/index.vue'),
 },{
     path:'/agreement',
     name:'agreement',
