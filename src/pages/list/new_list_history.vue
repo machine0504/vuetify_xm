@@ -42,13 +42,21 @@
             <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-microsoft-xbox-controller-menu</v-icon>
             <span style="display:block" class="span">业务编号:{{yw.ywbh}}</span>
           </div>
-          <div class="yw-ywbh">
-            <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-map-marker</v-icon>
+          <div class="yw-ywbh" v-if="yw.sjywmc.indexOf('单位新建')<0">
+            <v-icon color="#2E8EFF"  class="icon" style="display:block">mdi-map-marker</v-icon>
             <span style="display:block" class="span">坐落:{{yw.zl}}</span>
           </div>
           <div v-if="yw.sjywmc.indexOf('房源委托')>=0" class="yw-zl">
             <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-account</v-icon>
             <span style="display:block" class="span">产权人姓名:{{yw.grqch}}</span>
+          </div>
+          <div v-if="yw.sjywmc.indexOf('单位新建')>=0" class="yw-zl">
+            <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-account</v-icon>
+            <span style="display:block" class="span">所属区域:{{yw.ssxzqhmc}}</span>
+          </div>
+          <div v-if="yw.sjywmc.indexOf('单位新建')>=0" class="yw-zl">
+            <v-icon color="#2E8EFF" class="icon" style="display:block">mdi-account</v-icon>
+            <span style="display:block" class="span">单位名称:{{yw.dwqch}}</span>
           </div>
           <div class="yw-cjsj">
             <span style="display:block" class="span">创建时间:{{yw.cjsjstr}}</span>
