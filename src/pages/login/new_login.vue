@@ -75,7 +75,7 @@
             </v-form>
             <div class="ad_pas">
                 <div class="android_app">
-                    <a :href="downUrl" download v-if="!cordova && downUrl">安卓app下载</a>
+                    <a :href="downUrl" download v-if="!cordova && downUrl" ref="downurl">安卓app下载</a>
                 </div>
                 <div class="forget_pas">
                     <span @click="forgetPassworld">忘记密码</span>

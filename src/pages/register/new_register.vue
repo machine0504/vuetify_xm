@@ -209,6 +209,7 @@
     <div class="final_footerimg">
         <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
     </div>
+    <a :href="downUrl" download ref="downurl" v-show="false">安卓app下载</a>
   </div>
 </template>
 <script>
@@ -259,6 +260,7 @@ export default {
             codeText:"",
             isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
             wjbm:'',
+            downUrl: '',
         }
     },
     activated(){
@@ -273,12 +275,36 @@ export default {
             this.bottomBannerImg=require('../../assets/cq/new_login/final_pc_login_footer.svg')
         }
         this.zjlb=this.zjitems[0].dickey
-			await this.$api.getYwdy({ywmcxh: 16217}).then(async res => {
-                this.sfsmrz = res.hddy.sfsmrz;
-			})
+        // await this.$api.getYwdy({ywmcxh: 16217}).then(async res => {
+        //     this.sfsmrz = res.hddy.sfsmrz;
+        // })
         if(window.baseConfig.versionType.indexOf('宝鸡')!==-1||window.baseConfig.versionType.indexOf('重庆')!==-1||window.baseConfig.versionType.indexOf('延安')!==-1){
             this.wx_show=false
         }
+        if (window.baseConfig.versionUrl) {
+            await this.$http.get(window.baseConfig.versionUrl).then((res) => {
+                this.downUrl = res.downUrl
+            })
+        }
+    },
+    async mounted(){
+        await this.$api.getYwdy({ywmcxh: 16217}).then(async res => {
+            this.sfsmrz = res.hddy.sfsmrz;
+            if(!window.cordova&&this.sfsmrz==1){
+                this.$confirm('请使用app进行人脸识别注册!',[{
+                    text:'暂不注册',
+                    onPress:()=>{
+                        this.$router.back()
+                    }
+                },{
+                    text:'下载安卓app',
+                    onPress:()=>{
+                        this.$router.back()
+                        this.$refs.downurl.click();
+                    }
+                }])
+            }
+        })
     },
     methods:{
         //获取图片加载完成事件
@@ -471,24 +497,6 @@ export default {
                         }else{
                             if(window.baseConfig.versionType.indexOf('重庆')!=-1){
                                 this.faceConfirm();//人脸识别
-                            }else{
-                                this.$http.post("/v1/user/account/forget/register/check", {
-                                    phoneNumByToken: this.lxdh,
-                                    type: 'register',
-                                    userCode:this.code
-                                }).then(res => {
-                                    this.$router.push({//face++
-                                        path: "/registerFace",
-                                        query: {
-                                            grqch: this.grqch,
-                                            zjlb: this.zjlb,
-                                            zjhm: this.zjhm.toLocaleUpperCase(),
-                                            lxdh: this.lxdh,
-                                            dlzh: this.lxdh,
-                                            dlmm: this.password
-                                        }
-                                    });
-                                });
                             }
                         }
                     }else{
