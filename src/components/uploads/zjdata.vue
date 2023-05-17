@@ -1263,7 +1263,7 @@ export default {
       this.TLDialog = true
     },
     wstsm() {
-      if (this.isStaff == '否') {
+      if (this.isStaff == '是') {
         this.staffUserList = []
         this.staffUserList.push({
           grqch: this.data.yd_gr[0].grqch,
