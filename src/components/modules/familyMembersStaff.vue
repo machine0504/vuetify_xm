@@ -264,36 +264,40 @@ export default {
     },
     //更新配偶信息
     async updateSpouse() {
-      this.$confirm(`若结果不准确，请手动删除后重新添加！`, [
-        {
-          text: '取消',
-          onPress: () => {
+      if (this.data.grqch && this.data.zjhm) {
+        this.$confirm(`若结果不准确，请手动删除后重新添加！`, [
+          {
+            text: '取消',
+            onPress: () => {
 
+            }
+          },
+          {
+            text: '确定',
+            onPress: () => {
+              this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
+                if (res.familyMenbers) {
+                  res.familyMenbers.forEach(item => {
+                    if (item.cyxz == '配偶') {
+                      this.spouseData = [{
+                        grlb: '配偶',
+                        grqch: item.grqch,
+                        grxh: item.grxh,
+                        zjlb: '居民身份证',
+                        zjhm: item.zjhm,
+                        lxdh: item.lxdh,
+                        sfyx: '1'
+                      }]
+                    }
+                  })
+                }
+              })
+            }
           }
-        },
-        {
-          text: '确定',
-          onPress: () => {
-            this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
-              if (res.familyMenbers) {
-                res.familyMenbers.forEach(item => {
-                  if (item.cyxz == '配偶') {
-                    this.spouseData = [{
-                      grlb: '配偶',
-                      grqch: item.grqch,
-                      grxh: item.grxh,
-                      zjlb: '居民身份证',
-                      zjhm: item.zjhm,
-                      lxdh: item.lxdh,
-                      sfyx: '1'
-                    }]
-                  }
-                })
-              }
-            })
-          }
-        }
-      ])
+        ])
+      } else {
+        this.$message.error('权利人不存在！')
+      }
     },
     //删除配偶
     async delSpouseFn(spouse) {

@@ -11,8 +11,9 @@
             <bit-date label="结束时间" v-model="endTime" :today="true" :clearble="false"></bit-date>
           </v-col>
           <v-col cols="12" sm="12" md="6" lg="4">
-            <v-autocomplete label="费用类别" multiple style="margin-top:6px;" v-model="type" :items="typeList" item-text="name" item-value="typeValue" dense chips no-data-text='搜索不到相关数据'></v-autocomplete>
-          </v-col>
+           <!-- <v-autocomplete label="费用类别" multiple style="margin-top:6px;" v-model="type" :items="typeList" item-text="name" item-value="typeValue" dense chips no-data-text='搜索不到相关数据'></v-autocomplete> -->
+            <bit-select :noDefault='true' label="费用类别" v-model="type"  item-text="name" item-value="typeValue"  :items="typeList"></bit-select>
+		  </v-col>
         </v-row>
         <v-btn @click='getList' class="mb-1 ml-2 mt-1" color="primary">
           查询
@@ -38,8 +39,8 @@ export default {
       enable: '',
       startTime: '',
       endTime: '',
-      type: [],
-      typeList: [],
+      type: '',
+      typeList: ['全部','水费','电费','气费','收视费','暖气费'],
       headers: [
         { text: '业务编号', align: 'center', value: 'ywbh' },
         { text: '坐落', align: 'center', value: 'zl' },
@@ -100,13 +101,13 @@ export default {
         this.$message.error('暂无过户业务')
         return
       }
-      if (this.type.length == 0) {
+      if (this.type == '') {
         this.$message.error('请选择费用类别')
         return
       }
       this.$http.post('adiAllPost/yth-ldgh-ghlb', {
-        "cateList": this.type.join(','),
-        "typeList": this.type.join(','),
+        "cateList": this.type,
+        "typeList": this.type,
         "startTime": this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000',
         "endTime": this.endTime.replace('-', '').replace('-', '') + '99999',
         "pageNum": "1",  //默认1
@@ -119,7 +120,20 @@ export default {
     },
     //导出
     exportExcel() {
-      let allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1302_cateList:${this.type.join(',')}_typeList:${this.type.join(',')}_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}`
+      if (!this.enable) {
+        this.$message.error('暂无过户业务')
+        return
+      }
+      if (this.type.length == 0) {
+        this.$message.error('请选择费用类别')
+        return
+      }
+	  let allurl;
+	  if(this.type == "全部"){
+		 allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1303_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}`
+	  }else{
+		 allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1302_cateList:${this.type}_typeList:${this.type}_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}` 
+	  }
       console.log(allurl)
       window.open(allurl);
     },
