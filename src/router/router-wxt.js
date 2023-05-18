@@ -1120,4 +1120,21 @@ export default [
 		name: 'appointment',
 		component: () => import('@/pages/appointment/index')
 	},
+	// 2022-5-15 水电气过户业务查询
+	{
+		path: '/ghSearch',
+		name: 'ghSearch',
+		component: () => import('@/pages/ghSearch/index')
+	},
+	// 2022-5-15 管理员用户查看和管理
+	{
+		path: '/userManage/unit',
+		name: 'userManage_unit',
+		component: () => import('@/pages/userManage/unit')
+	},
+	{
+		path: '/userManage/user',
+		name: 'userManage_user',
+		component: () => import('@/pages/userManage/user')
+	},
 ]

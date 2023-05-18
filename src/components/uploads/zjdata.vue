@@ -37,7 +37,7 @@
                 $bit.deviceType == 'PC' &&
                 uploadEdit&&
                 !carmerShow &&
-                versionType.indexOf('盐城') == -1&&versionType.indexOf('北海') == -1
+                versionType.indexOf('盐城') == -1&&versionType.indexOf('北海') == -1&&versionType.indexOf('邢台') == -1
               ">使用高拍仪</v-btn>
             </template>
           </bit-title>
@@ -254,6 +254,27 @@
               取消
             </v-btn>
             <v-btn color="green darken-1" text @click="getMultipleTLDzzz(authToken)">
+              确认
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+      <!-- 面对面模式获取皖事通二维码前输入名字、证件号码 -->
+      <v-dialog v-model="staffInputDialog" max-width="290">
+        <v-card>
+          <v-card-text>
+            <v-radio-group v-model="staffUserIndex">
+              <span class="my-1" v-for="(user,index) in staffUserList" :key="index">
+                <v-radio :value="index" :label="user.grqch"></v-radio>
+              </span>
+            </v-radio-group>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.staffInputDialog = false}">
+              取消
+            </v-btn>
+            <v-btn color="green darken-1" text @click="wstStaffSm">
               确认
             </v-btn>
           </v-card-actions>
@@ -512,7 +533,11 @@ export default {
       TLMultipleDzzzDialog: false,
       TLDzzzListData: [],
       TLDzzzlistSelectArr: [],
-      isMultipleModel: false
+      isMultipleModel: false,
+      isStaff: this.$bit.isStaffFn(),
+      staffInputDialog: false,
+      staffUserIndex: 'undefined',
+      staffUserList: []
     };
   },
   props: {
@@ -1238,9 +1263,45 @@ export default {
       this.TLDialog = true
     },
     wstsm() {
-      this.TLSelectDialog = false
-      this.getWSTQRCode()
-      this.TLWSTSMDialog = true
+      if (this.isStaff == '是') {
+        this.staffUserList = []
+        this.staffUserList.push({
+          grqch: this.data.yd_gr[0].grqch,
+          zjhm: this.data.yd_gr[0].zjhm,
+        })
+        if (this.data.jd_gr.length > 0) {
+          this.data.jd_gr.forEach(item => {
+            if (item.zjhm && item.grqch && !this.staffUserList.some(i => i.zjhm == item.zjhm && i.grqch == item.grqch)) {
+              this.staffUserList.push({
+                grqch: item.grqch,
+                zjhm: item.zjhm,
+              })
+            }
+          })
+        }
+        this.staffInputDialog = true
+      } else {
+        this.TLSelectDialog = false
+        this.getWSTQRCode()
+        this.TLWSTSMDialog = true
+      }
+    },
+    wstStaffSm() {
+      if (this.staffUserIndex == 'undefined') {
+        this.$message.error('请选择用户!')
+        return
+      }
+      this.staffInputDialog = false
+      this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
+        useMobileTerminal: "false",
+        CertificateType: this.zjName(this.currentItem.wjmc),
+        userName: this.staffUserList[this.staffUserIndex].grqch,
+        userNumber: this.staffUserList[this.staffUserIndex].zjhm
+      }).then(res => {
+        this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
+        this.WSTToken = res.token
+        this.TLWSTSMDialog = true
+      })
     },
     getWSTQRCode() {
       this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {

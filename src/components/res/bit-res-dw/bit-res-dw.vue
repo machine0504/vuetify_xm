@@ -84,7 +84,7 @@
 				</v-col>
 				<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 					<bit-select required label="证件类别" :noDefault='true' :disabled="!ifEdit" v-model="dw.zjlb"   item-text="dickey"
-					 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" @change="selectZjlb"
+					 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="dwzjlb" @change="selectZjlb"
 					 :hint="dw.zjlb=='营业执照'?'证件号码请输入营业执照上的统一社会信用代码':''"></bit-select>
 				</v-col>
 				<template v-if="zjlbHasVlue">
@@ -303,6 +303,7 @@
 				jgsfba:false,
 				//数据字典
 				zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).personzjlb,
+				dwzjlb:[],
 				showsfz:true
 			}
 		},
@@ -328,6 +329,13 @@
 			await this.$http.post("/queryBusinesszy/getAllXzqh", {}).then(res=>{
 				this.allXzqh=res
 			})
+			if(this.isbeiHai){
+				this.dwzjlb = this.$selectList.orgzjlb.filter(item=>{
+					return item.dickey!='营业执照'
+				})
+			}else{
+				this.dwzjlb = this.$selectList.orgzjlb
+			}
 			this.ywxh=JSON.parse(sessionStorage.getItem(this.$route.query.paramId)).ywxh
 			console.log("公共户组件", this.dw)
 			if(this.isHanZhong){
