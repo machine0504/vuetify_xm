@@ -1271,7 +1271,7 @@ export default {
         })
         if (this.data.jd_gr.length > 0) {
           this.data.jd_gr.forEach(item => {
-            if (item.zjhm && item.grqch) {
+            if (item.zjhm && item.grqch && !this.staffUserList.some(i => i.zjhm == item.zjhm && i.grqch == item.grqch)) {
               this.staffUserList.push({
                 grqch: item.grqch,
                 zjhm: item.zjhm,

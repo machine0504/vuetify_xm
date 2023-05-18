@@ -186,8 +186,12 @@ export default {
                 if(this.title == '收款企业'){
                     this.search.type = '预售房'
                 }
+                let url = '/pay/getLhhInfo'
+                // if(this.versionType.indexOf('北海')>=0){
+                //     url = '/pay/getLhhInfoV2'
+                // }
                 //先临时使用 /pay/getLhhInfo 后面改成 /clfzjjg/getLhhInfo
-                this.$http.post('/pay/getLhhInfo',{...this.search}).then(res=>{
+                this.$http.post(url,{...this.search}).then(res=>{
                     if(res.length<1){
                         this.$message.error('未搜索到支行数据!')
                         return false 

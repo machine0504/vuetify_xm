@@ -216,7 +216,6 @@ export default {
         if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0&&this.versionType.indexOf('重庆')>=0){
             this.clfdkje = await this.$http.get('/v2/business/get/dkje?ywbh='+this.ywbh)
         }
-        
         //业务状态记录
         this.statusObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
         if(!(this.statusObj&&this.statusObj.yjnr)){
