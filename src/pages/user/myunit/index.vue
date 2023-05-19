@@ -59,8 +59,8 @@
       </v-card-actions>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="#6595f4" v-if="memberShow" dark @click="userManage">用户管理</v-btn>
-        <v-btn color="#6595f4" dark @click="weixinFn">拉起微信</v-btn>
+        <v-btn color="#6595f4" v-if="adminshow" dark @click="userManage">用户管理</v-btn>
+        <!-- <v-btn color="#6595f4" dark @click="weixinFn">拉起微信</v-btn> -->
         <v-btn color="#6595f4" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">邀请成员</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
@@ -309,19 +309,19 @@ export default {
     userManage() {
       this.$router.push('/userManage/unit')
     },
-    weixinFn() {
-      let u = navigator.userAgent;
-      let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-      let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-      if (isIOS) {
-        if (window.cordova) {
-          window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html', '_system');
-        }
-        // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
-      } else {
-        window.location.href = 'http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html'
-      }
-    },
+    // weixinFn() {
+    //   let u = navigator.userAgent;
+    //   let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+    //   let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+    //   if (isIOS) {
+    //     if (window.cordova) {
+    //       window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html', '_system');
+    //     }
+    //     // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
+    //   } else {
+    //     window.location.href = 'http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html'
+    //   }
+    // },
     selectplsq() {
       //跳转新界面
       this.$router.push('/user/myunit/plsq')
@@ -538,51 +538,51 @@ export default {
               });
               console.log(5122, this.dqidArr);
               //判断当前登陆人是不是在这一页 若不是 继续循环 直到找到当前登陆人为止
-              // if (this.dqidArr.length == 0) {
-              //   for (let i = 2; i < this.pageTotal + 1; i++) {
-              //     this.$http
-              //       .post('/organization/management/getAllPerson', {
-              //         currPageNo: i
-              //       })
-              //       .then(res => {
-              //         let memberData = res.rows;
-              //         let zjhm = this.grInfo.encryption;
-              //         memberData.forEach(v => {
-              //           if (v.zjhm === zjhm) {
-              //             this.dqidArr.push({
-              //               roleid: v.roleid,
-              //               grdwj: v.grdwj,
-              //               grxh: v.grxh
-              //             });
-              //             this.grlb.push(v.grdwj);
-              //             if (v.roleid == 50) {
-              //               this.memberShow = true;
-              //               this.adminshow = false;
-              //               this.usershow = false;
-              //             } else if (v.roleid == 51 || v.roleid == 52) {
-              //               this.adminshow = true;
-              //               this.memberShow = false;
-              //               this.usershow = false;
-              //             } else {
-              //               this.adminshow = false;
-              //               this.memberShow = false;
-              //               this.usershow = true;
-              //             }
-              //           }
-              //           if (v.roleid == 51) {
-              //             this.fddbrzjhm = v.grxh;
-              //             //2021-12-05
-              //             if (v.lxdh == JSON.parse(localStorage.getItem('_userinfo')).lxdh) {
-              //               this.fddwtogether = JSON.parse(localStorage.getItem('_userinfo')).grxh
-              //             }
-              //           }
-              //           if (v.roleid == 52) {
-              //             this.yhdwfzr = v.grxh;
-              //           }
-              //         });
-              //       });
-              //   }
-              // }
+              if (this.dqidArr.length == 0) {
+                for (let i = 2; i < this.pageTotal + 1; i++) {
+                  this.$http
+                    .post('/organization/management/getAllPerson', {
+                      currPageNo: i
+                    })
+                    .then(res => {
+                      let memberData = res.rows;
+                      let zjhm = this.grInfo.encryption;
+                      memberData.forEach(v => {
+                        if (v.zjhm === zjhm) {
+                          this.dqidArr.push({
+                            roleid: v.roleid,
+                            grdwj: v.grdwj,
+                            grxh: v.grxh
+                          });
+                          this.grlb.push(v.grdwj);
+                          if (v.roleid == 50) {
+                            this.memberShow = true;
+                            this.adminshow = false;
+                            this.usershow = false;
+                          } else if (v.roleid == 51 || v.roleid == 52) {
+                            this.adminshow = true;
+                            this.memberShow = false;
+                            this.usershow = false;
+                          } else {
+                            this.adminshow = false;
+                            this.memberShow = false;
+                            this.usershow = true;
+                          }
+                        }
+                        if (v.roleid == 51) {
+                          this.fddbrzjhm = v.grxh;
+                          //2021-12-05
+                          if (v.lxdh == JSON.parse(localStorage.getItem('_userinfo')).lxdh) {
+                            this.fddwtogether = JSON.parse(localStorage.getItem('_userinfo')).grxh
+                          }
+                        }
+                        if (v.roleid == 52) {
+                          this.yhdwfzr = v.grxh;
+                        }
+                      });
+                    });
+                }
+              }
             });
           } else {
             this.nousershow = false;
