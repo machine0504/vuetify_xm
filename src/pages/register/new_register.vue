@@ -282,13 +282,14 @@ export default {
             this.wx_show=false
         }
         if (window.baseConfig.versionUrl) {
-            await this.$http.get(window.baseConfig.versionUrl).then((res) => {
+            await this.$http.get(window.baseConfig.versionUrl,{ bitload: false }).then((res) => {
                 this.downUrl = res.downUrl
             })
         }
+        await this.$loading.hide()
     },
-    async mounted(){
-        await this.$api.getYwdy({ywmcxh: 16217}).then(async res => {
+    async activated(){
+        await this.$api.getYwdy({ywmcxh: 16217},{ bitload: false }).then(async res => {
             this.sfsmrz = res.hddy.sfsmrz;
             if(!window.cordova&&this.sfsmrz==1){
                 this.$confirm('请使用app进行人脸识别注册!',[{
@@ -305,6 +306,7 @@ export default {
                 }])
             }
         })
+        await this.$loading.hide()
     },
     methods:{
         //获取图片加载完成事件
