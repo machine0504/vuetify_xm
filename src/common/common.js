@@ -3471,7 +3471,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 								judgeJtfcmxInfoFn(ywbh, hddy,async ()=>{
 									await jyBhYhk(modulesData,ywbh).then(async res=>{
 										/*电子云签*/
-										if ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 ) {
+										if ( window.baseConfig.versionType.indexOf( '盐城' ) != -1|| window.baseConfig.versionType.indexOf( '济源' ) != -1) {
 											//调用张永胜接口获取业务签章状态-8.24
 											await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 												ywbh: ywbh

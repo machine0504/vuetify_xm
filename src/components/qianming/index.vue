@@ -205,7 +205,7 @@ export default {
         }])
       }else{
         //盐城-(开发企业-银行)单位读取钥匙盘
-        if (window.baseConfig.versionType.indexOf("盐城") !== -1) {
+        if (window.baseConfig.versionType.indexOf("盐城") !== -1||window.baseConfig.versionType.indexOf("济源") !== -1) {
           if(JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "银行"||JSON.parse(localStorage.getItem("_userinfo")).dqdwlb == "开发企业"){
             this.$api.getAdi('dsj-dzyq-qzpop',{
                 ywbh:this.ywbh
