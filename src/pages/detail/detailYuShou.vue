@@ -1928,6 +1928,11 @@ export default {
 		}
         this.ywData.jd_f.zhlist = this.zhlist
 
+		console.log("建筑物状态11=====", this.ywData.jd_f);
+		for (let k = 0; this.ywData.jd_f.zhlist.length > k; k++) {
+			console.log("建筑物状态=====", this.ywData);
+			this.ywData.jd_f.zhlist[k].jzhwzht = 2;
+		}
         console.log('保存业务数据==============', this.ywData)
         //保存抵押情况和资金监管
         //1.保存数据
@@ -2053,10 +2058,15 @@ export default {
         zlist[i].hlist = hlist
       }
 	  for (let i = 0; this.zhlist.length > i; i++) {
-	  	this.zhlist[i].jzhwzht = 2;
+	  	this.zhlist[i].jzhwzht =  2 ;
 	  }
       this.ywData.jd_f.zhlist = this.zhlist
 
+		console.log("建筑物状态=====", this.ywData.jd_f);
+		for (let k = 0; this.ywData.jd_f.zhlist.length > k; k++) {
+			console.log("建筑物状态=====", this.ywData);
+			this.ywData.jd_f.zhlist[k].jzhwzht = 2;
+		}
       // this.ywData.jd_gr.shift()
       //保存抵押情况和资金监管
       //1.保存数据
