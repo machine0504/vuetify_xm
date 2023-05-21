@@ -11,9 +11,9 @@
             <bit-date label="结束时间" v-model="endTime" :today="true" :clearble="false"></bit-date>
           </v-col>
           <v-col cols="12" sm="12" md="6" lg="4">
-           <!-- <v-autocomplete label="费用类别" multiple style="margin-top:6px;" v-model="type" :items="typeList" item-text="name" item-value="typeValue" dense chips no-data-text='搜索不到相关数据'></v-autocomplete> -->
-            <bit-select :noDefault='true' label="费用类别" v-model="type"  item-text="name" item-value="typeValue"  :items="typeList"></bit-select>
-		  </v-col>
+            <!-- <v-autocomplete label="费用类别" multiple style="margin-top:6px;" v-model="type" :items="typeList" item-text="name" item-value="typeValue" dense chips no-data-text='搜索不到相关数据'></v-autocomplete> -->
+            <bit-select :noDefault='true' label="费用类别" v-model="type" item-text="name" item-value="typeValue" :items="typeList"></bit-select>
+          </v-col>
         </v-row>
         <v-btn @click='getList' class="mb-1 ml-2 mt-1" color="primary">
           查询
@@ -27,6 +27,7 @@
     <div class="result-area" ref="resultRef">
       <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
       </v-data-table>
+      <bit-pagenation :total="tablePageData.total" :pageSize="tablePageData.pageSize" :currentPage="tablePageData.currPageNo" @sizeChange="handleSizeChange" @currentPageChange="handleCurrentPageChange"></bit-pagenation>
     </div>
   </div>
 </template>
@@ -40,7 +41,7 @@ export default {
       startTime: '',
       endTime: '',
       type: '',
-      typeList: ['全部','水费','电费','气费','收视费','暖气费'],
+      typeList: ['全部', '水费', '电费', '气费', '收视费', '暖气费'],
       headers: [
         { text: '业务编号', align: 'center', value: 'ywbh' },
         { text: '坐落', align: 'center', value: 'zl' },
@@ -51,6 +52,11 @@ export default {
         { text: '过户状态', align: 'center', value: 'statu' },
       ],
       listData: [],
+      tablePageData: {
+        currPageNo: 1, //当前页
+        pageSize: 10, //每页显示多少
+        total: 0 //总数
+      },
     }
   },
   mounted() {
@@ -110,13 +116,23 @@ export default {
         "typeList": this.type,
         "startTime": this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000',
         "endTime": this.endTime.replace('-', '').replace('-', '') + '99999',
-        "pageNum": "1",  //默认1
-        "pageSize": "10000"   //默认 10
+        "pageNum": this.tablePageData.currPageNo,  //默认1
+        "pageSize": this.tablePageData.pageSize   //默认 10
       }).then(res => {
         if (res && res.data) {
           this.listData = res.data
+          this.tablePageData.total = res.count
         }
       })
+    },
+    handleSizeChange(val) {
+      this.tablePageData.pageSize = val
+      this.tablePageData.currPageNo = 1
+      this.getList()
+    },
+    handleCurrentPageChange(val) {
+      this.tablePageData.currPageNo = val
+      this.getList()
     },
     //导出
     exportExcel() {
@@ -128,12 +144,12 @@ export default {
         this.$message.error('请选择费用类别')
         return
       }
-	  let allurl;
-	  if(this.type == "全部"){
-		 allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1303_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}`
-	  }else{
-		 allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1302_cateList:${this.type}_typeList:${this.type}_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}` 
-	  }
+      let allurl;
+      if (this.type == "全部") {
+        allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1303_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}`
+      } else {
+        allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1302_cateList:${this.type}_typeList:${this.type}_startTime:${this.startTime ? this.startTime.replace('-', '').replace('-', '') + '00000' : '1970010100000'}_endTime:${this.endTime.replace('-', '').replace('-', '') + '99999'}`
+      }
       console.log(allurl)
       window.open(allurl);
     },
