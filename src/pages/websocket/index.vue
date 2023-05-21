@@ -222,7 +222,7 @@
                 <v-text-field
                   label="单位名称"
                   v-model="bdcname"
-                  prepend-icon="mdi-google-maps"
+                  prepend-icon="mdi-clipboard-check"
                   color="#9575cd"
                   dense
                 ></v-text-field>
@@ -252,6 +252,17 @@
                   prepend-icon="mdi-card-account-phone-outline"
                   color="#9575cd"
                   dense
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12">
+                <v-text-field
+                  label="websocket服务器状态"
+                  v-model="websocketzt"
+                  :prepend-icon="websocketzt=='已连接'?'mdi-access-point-network':'mdi-access-point-network-off'"
+                  color="#9575cd"
+                  dense
+                  disabled
+                  @click:prepend="stopWebsocket"
                 ></v-text-field>
               </v-col>
               <v-col cols="12">
@@ -288,6 +299,7 @@ export default {
       //ipad
       wsserver: null,
       ip: "xxx",
+      websocketzt:'已断开',
       bdcname: localStorage.getItem("bdcname")
         ? localStorage.getItem("bdcname")
         : "xxx",
@@ -311,14 +323,26 @@ export default {
     //启动websocket服务-app
     if (window.cordova) {
       that.wsserver = window.cordova.plugins.wsserver;
+      if (that.wsserver) {
+        that.wsserver.stop();
+      }
       that.wsserver.start(
         1818,
         {
           // WebSocket Server handlers
           onFailure: function (addr, port, reason) {
-            that.$message.error(reason);
+            // that.$message.error(reason);
+            that.$confirm('服务器开小差了,请稍后重试!',[{
+              text:'知道了',
+              onPress:()=>{
+                that.wsserver.stop();
+                that.$router.push('/login')
+              }
+            }])
           },
-          onOpen: function (conn) {},
+          onOpen: function (conn) {
+            that.websocketzt='已连接'
+          },
           onMessage: function (conn, msg) {
             if (
               JSON.parse(msg).name == "signature" ||
@@ -398,6 +422,12 @@ export default {
     }
   },
   methods: {
+    stopWebsocket(){
+      if (this.wsserver&&this.websocketzt=='已连接') {
+        this.wsserver.stop();
+        this.websocketzt='已断开'
+      }
+    },
     //开启设置界面
     editFn() {
       this.dialog = true;

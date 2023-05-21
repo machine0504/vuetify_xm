@@ -517,44 +517,41 @@ export default {
                         str: `签章`,
                         color: "#FF9652",
                         fn: async () => {
-                            var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
-                            var ret = gxcaPKI.signPkcs1("jsgxca", 1);
-							console.log(84,ret)
-                            if (ret.code == "0") {
-                              //CA公司 7.26修改
-                              var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1111");
-                              if (retval.code == "0") {
-                                var certinfo = retval.certinfo;
-                                await this.$http
+							if(this.versionType.indexOf('济源')!=-1){
+								await this.$http
                                   .post("/jgdzqz/tlbcdzqzQyKey", {
-                                    tyshxydm: tyshxydm,
+                                    tyshxydm: '91320902674401302F',
                                     ywbh: this.ywbh,
-                                    certinfo: certinfo,
-                                  })
-                                  .then((res) => {
+                                    certinfo: '12320900E875065319',
+                                }).then((res) => {
 									//判断签章有效期
-									this.$api.getAdi('dsj-dzyq-isExpire',{ 
-										ywbh:this.ywbh
-									}).then(res1=>{
+									// this.$api.getAdi('dsj-dzyq-isExpire',{ 
+									// 	ywbh:this.ywbh
+									// }).then(res1=>{
                                       this.$confirm('签章完毕!',[{
                                           text:'知道了',
                                           onPress:()=>{
                                               this.$router.push('/hqqzywlb')
                                           }
                                       }])
-									})
+									// })
                                   });
-                              } else {
-                                var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
-                                if(retval.code == "0"){
-                                  var certinfo = retval.certinfo;
-                                  await this.$http
-                                    .post("/jgdzqz/tlbcdzqzQyKey", {
-                                      tyshxydm: tyshxydm,
-                                      ywbh: this.ywbh,
-                                      certinfo: certinfo,
-                                    })
-                                    .then((res) => {
+							}else{
+								var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
+								var ret = gxcaPKI.signPkcs1("jsgxca", 1);
+								console.log(84,ret)
+								if (ret.code == "0") {
+								//CA公司 7.26修改
+								var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1111");
+								if (retval.code == "0") {
+									var certinfo = retval.certinfo;
+									await this.$http
+									.post("/jgdzqz/tlbcdzqzQyKey", {
+										tyshxydm: tyshxydm,
+										ywbh: this.ywbh,
+										certinfo: certinfo,
+									})
+									.then((res) => {
 										//判断签章有效期
 										this.$api.getAdi('dsj-dzyq-isExpire',{ 
 											ywbh:this.ywbh
@@ -566,22 +563,46 @@ export default {
 												}
 											}])
 										})
-                                    });
-                                }else{
-                                  this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
-                                    {
-                                      text: "知道啦",
-                                    },
-                                  ]);
-                                }
-                              }
-                            } else {
-                              this.$confirm("err=" + ret.errMsg + " code=" + ret.code, [
-                                {
-                                  text: "知道啦",
-                                },
-                              ]);
-                            }
+									});
+								} else {
+									var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
+									if(retval.code == "0"){
+									var certinfo = retval.certinfo;
+									await this.$http
+										.post("/jgdzqz/tlbcdzqzQyKey", {
+										tyshxydm: tyshxydm,
+										ywbh: this.ywbh,
+										certinfo: certinfo,
+										})
+										.then((res) => {
+											//判断签章有效期
+											this.$api.getAdi('dsj-dzyq-isExpire',{ 
+												ywbh:this.ywbh
+											}).then(res1=>{
+												this.$confirm('签章完毕!',[{
+													text:'知道了',
+													onPress:()=>{
+														this.$router.push('/hqqzywlb')
+													}
+												}])
+											})
+										});
+									}else{
+									this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
+										{
+										text: "知道啦",
+										},
+									]);
+									}
+								}
+								} else {
+								this.$confirm("err=" + ret.errMsg + " code=" + ret.code, [
+									{
+									text: "知道啦",
+									},
+								]);
+								}
+							}
                         },
                     }
                     ],
