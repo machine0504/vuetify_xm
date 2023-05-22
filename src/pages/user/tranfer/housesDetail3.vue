@@ -333,7 +333,7 @@ export default {
                 this.loadshow=true
                 if(this.versionType.indexOf('宝鸡')!=-1){
                   await this.getfcfht(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
-                  await this.getzdt(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
+                  // await this.getzdt(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   await this.getbdcqz(this.hdjdydm,res.yd_ql.syq[0].djywzmzshm)
                   this.$previewRefresh();
                 }else if(this.versionType.indexOf('铜陵')!=-1){
