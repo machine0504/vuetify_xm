@@ -139,6 +139,10 @@ export default {
   },
   methods: {
     selectCont() {
+      if(this.qzh == ''&&this.hdjdydm== ''&&this.zl == ''){
+        this.$message.error('请至少先填写一个查询条件!')
+        return false
+      }
       if (this.$refs.form.validate()) {
         this.$http
           .post("/query/business/bdc/fwqsxx", {
