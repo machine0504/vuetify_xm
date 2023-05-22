@@ -278,10 +278,13 @@ export default {
                 this.$loading.show()
                 //签字状态为1 请求一下待签字的人员信息
                 if(this.QianZiZhuangTai.status==1){
-                    let ingInfo =  await this.$http.post('/adiAllPost/dsj-dzyq-querySigned',{ywbh:this.ywbh})
-                    ingInfo.signData.data.forEach(name=>{
-                        this.nameInfo.push(name.userName)
-                    })
+                    try{
+                        let ingInfo =  await this.$http.post('/adiAllPost/dsj-dzyq-querySigned',{ywbh:this.ywbh})
+                        ingInfo.signData.data.forEach(name=>{
+                            this.nameInfo.push(name.userName)
+                        })
+                    }catch(e){}
+                   
                 }
                 this.$loading.show()
                 this.getHtFn(()=>{

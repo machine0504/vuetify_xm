@@ -246,6 +246,9 @@ export default {
     },
     async mounted(){
         this.$loading.show()
+        if(this.versionType.indexOf('北海')>=0){
+            this.tkfs = [{text:'指定账户'}]
+        }
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
         this.ywdy = await this.getYwdy()

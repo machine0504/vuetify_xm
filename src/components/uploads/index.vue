@@ -1101,12 +1101,19 @@ export default {
             this.getNumPages(`/file/downloadpdf?id=${wjxh}`);
             this.dialogwszm = true
           }else{
-            this.$bit.router.push('/pdf-view', {
+            //20230521 PC端预览pdf为打开一个新的窗口
+            if(this.$bit.deviceType == 'PC'){
+              let url = window.location.href.split('/ii/#')[0] + '/ii/#/pdf-view?pdfUrl=' + encodeURIComponent(window.baseConfig.baseUrl + `/file/download?id=${wjxh}`)
+              window.open(url)
+            }else{
+              this.$bit.router.push('/pdf-view', {
               pdfUrl: encodeURIComponent(
                 window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
               ),
               downloadurl: encodeURIComponent(item.zjlj),
             })
+            }
+            
           }
     },
     //vue-pdf预览方法
