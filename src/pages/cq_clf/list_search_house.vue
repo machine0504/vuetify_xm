@@ -28,7 +28,7 @@
             disable-sort
             >
                 <template v-slot:item.btns="{ item}">
-                    <v-btn @click='detail(item)'   class="ml-1 l0"  color="primary" >
+                    <v-btn @click='goDetailFn(item)'   class="ml-1 l0"  color="primary" >
                         详情
                     </v-btn>
                 </template>
@@ -128,7 +128,7 @@
                 { text: '业务进度', align: 'center', value: 'hdmc' },
                 { text: '是否办结', align: 'center', value: 'zt' },
                 { text: '经纪人名称', align: 'center', value: 'dlrgrqch' },
-                
+                { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
           
             isPC :this.$bit.deviceType=='PC',
@@ -260,9 +260,26 @@
                 })
 			},
         
-		    detail(item){
-                this.$router.push({path:'detail_clf_zijin',query:{ywbh:item.ywbh,ywxh:item.hddyxh}})
-            },
+		 async goDetailFn(item) {
+            if (item.llywmc.indexOf('存量房资金监管') != -1) {
+            this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: item.hddyxh });
+            } else if (item.llywmc.indexOf('存量房资金监管退款') != -1) {
+            this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: item.hddyxh });
+            } else if (item.llywmc.indexOf('存量房买卖更内容') != -1) {
+            this.$bit.router.push('/fwmm_clf_bg', { ywbh: item.ywbh, ywxh: item.hddyxh });
+            }  else if (item.llywmc.indexOf('房源委托注销') != -1) {
+            this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+            } else if (item.llywmc.indexOf('房源发布注销') != -1) {
+            this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+            } else if (item.llywmc.indexOf("房源委托") != -1) {
+            this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+            } else if (item.llywmc.indexOf('房源发布') != -1) {
+            this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+            } else if (item.sjywmc.indexOf('存量房买卖合同注销') >= 0 ||item.sjywmc.indexOf('存量房买卖注销') >= 0|| item.sjywmc.indexOf('存量房买卖抵(买卖)') >= 0 || item.sjywmc.indexOf('存量房转移（买卖）') >= 0) {
+                this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+            } 
+        }
+   
             // exportExcel(){
             //     this.$http.post('/bms/search/exportCQzjjgList',{query:this.query,...this.searchInfo}).then(res=>{
             //         let byteString = atob(res.file); //base64 解码
