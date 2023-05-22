@@ -60,7 +60,7 @@
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn color="#6595f4" v-if="adminshow" dark @click="userManage">用户管理</v-btn>
-        <!-- <v-btn color="#6595f4" dark @click="weixinFn">拉起微信</v-btn> -->
+        <v-btn color="#6595f4" dark @click="weixinFn" v-if="versionType.indexOf('宝鸡')==-1">拉起微信</v-btn>
         <v-btn color="#6595f4" dark @click="addNewUnit" v-if="versionType.indexOf('邢台')==-1&&versionType.indexOf('北海')==-1&&versionType.indexOf('汉中')==-1">新增单位</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="(memberShow || adminshow) && hdzt === '已审核' && dqidArr.length === 1&&(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">邀请成员</v-btn>
         <v-btn color="#6595f4" dark @click="visitMember" v-if="dqidArr.length > 1 && hdzt === '已审核'">邀请成员</v-btn>
@@ -309,19 +309,19 @@ export default {
     userManage() {
       this.$router.push('/userManage/unit')
     },
-    // weixinFn() {
-    //   let u = navigator.userAgent;
-    //   let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-    //   let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-    //   if (isIOS) {
-    //     if (window.cordova) {
-    //       window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html', '_system');
-    //     }
-    //     // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
-    //   } else {
-    //     window.location.href = 'http://test.mpay8.cn/pages/20230420/dNQ1t9aO0NP552d.html'
-    //   }
-    // },
+    weixinFn() {
+      let u = navigator.userAgent;
+      let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+      let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+      if (isIOS) {
+        if (window.cordova) {
+          window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html', '_system');
+        }
+        // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
+      } else {
+        window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
+      }
+    },
     selectplsq() {
       //跳转新界面
       this.$router.push('/user/myunit/plsq')

@@ -114,9 +114,21 @@
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'PC' &&
-                zjSet(up.wjmc) && 
+                zjSet(up.wjmc) && up.wjmc!='婚姻证明' &&
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
+              </v-btn>
+              <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
+              versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'PC' &&
+                zjSet(up.wjmc) && up.wjmc=='婚姻证明' &&
+                uploadEdit&&zjEdit(up.wjmc)
+              "><span style="font-size: 16px">获取结婚电子证照</span>
+              </v-btn>
+              <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog('中华人民共和国离婚证', up.wjxh, index)" v-if="
+              versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'PC' &&
+                zjSet(up.wjmc) && up.wjmc=='婚姻证明' &&
+                uploadEdit&&zjEdit(up.wjmc)
+              "><span style="font-size: 16px">获取离婚电子证照</span>
               </v-btn>
               <v-btn class="add-btn" color="primary" depressed text @click="tlGetTdXx(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('铜陵') !== -1 && uploadEdit && up.wjmc=='土地房屋资产调拨信息'
@@ -191,18 +203,21 @@
       </div>
       <zjupload :ywbh="ywbh" v-if="uploadState && uploadEdit" @ZJdetail="editZj"></zjupload>
       <!-- 铜陵批量获取电子证照 -->
-      <v-dialog v-model="TLMultipleDzzzDialog" max-width="290">
+      <v-dialog v-model="TLMultipleDzzzDialog" max-width="400">
         <v-card>
           <v-card-text>
             <bit-checkbox v-model="TLDzzzlistSelectArr" :items="[{text:item.wjmc,value:zjName(item.wjmc)}]" v-for="(item,index) in TLDzzzListData" :key="'TLCheckbox_'+index" style="padding-top:10px;"></bit-checkbox>
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="green darken-1" text @click="()=>{this.TLMultipleDzzzDialog = false;this.TLDzzzlistSelectArr = []}">
+            <v-btn color="green darken-1" text @click="()=>{this.TLMultipleDzzzDialog = false;this.TLDzzzlistSelectArr = [],this.isMultipleModel = false}">
               取消
             </v-btn>
             <v-btn color="green darken-1" text @click="getMultipleTLDzzzByToken">
               扫码枪获取
+            </v-btn>
+            <v-btn color="green darken-1" text @click="wstsm('multiple')">
+              皖事通扫码获取
             </v-btn>
             <v-btn color="green darken-1" text @click="getMultipleTLDzzzByFace" v-if="$bit.deviceType == 'Mobile'">
               人脸获取
@@ -250,7 +265,7 @@
           </v-card-actions>
           <v-card-actions v-if="isMultipleModel">
             <v-spacer></v-spacer>
-            <v-btn color="green darken-1" text @click="()=>{this.TLDialog = false;this.authToken = '',isMultipleModel = false,this.TLMultipleDzzzDialog = true}">
+            <v-btn color="green darken-1" text @click="()=>{this.TLDialog = false;this.authToken = ''}">
               取消
             </v-btn>
             <v-btn color="green darken-1" text @click="getMultipleTLDzzz(authToken)">
@@ -259,8 +274,8 @@
           </v-card-actions>
         </v-card>
       </v-dialog>
-      <!-- 面对面模式获取皖事通二维码前输入名字、证件号码 -->
-      <v-dialog v-model="staffInputDialog" max-width="290">
+      <!-- 面对面模式获取皖事通二维码前选择权利人 -->
+      <v-dialog v-model="staffSelectDialog" max-width="290">
         <v-card>
           <v-card-text>
             <v-radio-group v-model="staffUserIndex">
@@ -271,10 +286,31 @@
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="green darken-1" text @click="()=>{this.staffInputDialog = false}">
+            <v-btn color="green darken-1" text @click="()=>{this.staffSelectDialog = false}">
               取消
             </v-btn>
             <v-btn color="green darken-1" text @click="wstStaffSm">
+              确认
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+      <!-- 面对面模式批量获取皖事通二维码前选择权利人 -->
+      <v-dialog v-model="multipleStaffSelectDialog" max-width="290">
+        <v-card>
+          <v-card-text>
+            <v-radio-group v-model="staffUserIndex">
+              <span class="my-1" v-for="(user,index) in staffUserList" :key="index">
+                <v-radio :value="index" :label="user.grqch"></v-radio>
+              </span>
+            </v-radio-group>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.multipleStaffSelectDialog = false}">
+              取消
+            </v-btn>
+            <v-btn color="green darken-1" text @click="wstMultipleStaffSm">
               确认
             </v-btn>
           </v-card-actions>
@@ -535,9 +571,10 @@ export default {
       TLDzzzlistSelectArr: [],
       isMultipleModel: false,
       isStaff: this.$bit.isStaffFn(),
-      staffInputDialog: false,
+      staffSelectDialog: false,
+      multipleStaffSelectDialog: false,
       staffUserIndex: 'undefined',
-      staffUserList: []
+      staffUserList: [],
     };
   },
   props: {
@@ -687,6 +724,12 @@ export default {
     },
     zjlbData(nVal, oVal) {
       this.zjlistData = nVal;
+    },
+    TLMultipleDzzzDialog(nVal, oVal) {
+      if (!nVal) {
+        this.TLDzzzlistSelectArr = []
+        this.isMultipleModel = false
+      }
     },
     zjlistData(nVal, oVal) {
       if (this.isgetList) {
@@ -1262,7 +1305,10 @@ export default {
       this.TLSelectDialog = false
       this.TLDialog = true
     },
-    wstsm() {
+    wstsm(str) {
+      if (str == 'multiple') {
+        this.isMultipleModel = true
+      }
       if (this.isStaff == '是') {
         this.staffUserList = []
         this.staffUserList.push({
@@ -1279,11 +1325,26 @@ export default {
             }
           })
         }
-        this.staffInputDialog = true
+        if (this.isMultipleModel) {
+          if (this.TLDzzzlistSelectArr.length == 0) {
+            this.$message.error('请选择要获取的证件名称！')
+            return
+          }
+          this.multipleStaffSelectDialog = true
+        } else {
+          this.staffSelectDialog = true
+        }
       } else {
-        this.TLSelectDialog = false
-        this.getWSTQRCode()
-        this.TLWSTSMDialog = true
+        if (this.isMultipleModel) {
+          if (this.TLDzzzlistSelectArr.length == 0) {
+            this.$message.error('请选择要获取的证件名称！')
+            return
+          }
+          this.getWSTQRCode()
+        } else {
+          this.TLSelectDialog = false
+          this.getWSTQRCode()
+        }
       }
     },
     wstStaffSm() {
@@ -1291,7 +1352,7 @@ export default {
         this.$message.error('请选择用户!')
         return
       }
-      this.staffInputDialog = false
+      this.staffSelectDialog = false
       this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
         useMobileTerminal: "false",
         CertificateType: this.zjName(this.currentItem.wjmc),
@@ -1303,63 +1364,126 @@ export default {
         this.TLWSTSMDialog = true
       })
     },
-    getWSTQRCode() {
+    wstMultipleStaffSm() {
+      if (this.staffUserIndex == 'undefined') {
+        this.$message.error('请选择用户!')
+        return
+      }
+      this.multipleStaffSelectDialog = false
       this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
         useMobileTerminal: "false",
-        CertificateType: this.zjName(this.currentItem.wjmc),
-        userName: this.grInfo.grqch,
-        userNumber: this.grInfo.zjhm
+        CertificateType: this.TLDzzzlistSelectArr[0],
+        userName: this.staffUserList[this.staffUserIndex].grqch,
+        userNumber: this.staffUserList[this.staffUserIndex].zjhm
       }).then(res => {
         this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
         this.WSTToken = res.token
+        this.TLWSTSMDialog = true
+      })
+    },
+    getWSTQRCode() {
+      this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
+        useMobileTerminal: "false",
+        CertificateType: this.isMultipleModel ? this.TLDzzzlistSelectArr[0] : this.zjName(this.currentItem.wjmc),
+        userName: this.isStaff == '是' ? this.staffUserList[this.staffUserIndex].grqch : this.grInfo.grqch,
+        userNumber: this.isStaff == '是' ? this.staffUserList[this.staffUserIndex].zjhm : this.grInfo.zjhm
+      }).then(res => {
+        this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
+        this.WSTToken = res.token
+        this.TLWSTSMDialog = true
       })
     },
     TLdownload() {
       this.$http.post('/adiAllPost/dsj-dzzz-zzxz', {
-        CertificateType: this.zjName(this.currentItem.wjmc),
+        CertificateType: this.isMultipleModel ? this.TLDzzzlistSelectArr.join(',') : this.zjName(this.currentItem.wjmc),
         authToken: this.WSTToken,
         ywbh: this.ywbh
       }).then(res => {
         if (res.dataList) {
-          if (res.dataList[0].format == 'pdf') {
-            this.$http
-              .post("/file/upload", {
-                zjxh: this.currentItem.wjxh,
-                ywbh: this.ywbh,
-                zjmc: this.currentItem.wjmc,
-                imgdata: res.dataList[0].imgBase64,
-                sjly: "大数据中心",
-                suffix: "pdf"
-              })
-              .then((res) => {
-                this.zjlistData[this.currentItem.index].uploadList.push(res);
-                this.currentItem = {}
-                this.WSTToken = ''
-                this.TLWSTSMDialog = false
-              });
+          if (this.currentItem.wjmc == '中华人民共和国离婚证') {
+            if (res.dataList[0].format == 'pdf') {
+              this.$http
+                .post("/file/upload", {
+                  zjxh: this.currentItem.wjxh,
+                  ywbh: this.ywbh,
+                  zjmc: '婚姻证明',
+                  imgdata: res.dataList[0].imgBase64,
+                  sjly: "大数据中心",
+                  suffix: "pdf"
+                })
+                .then((res) => {
+                  this.zjlistData[this.currentItem.index].uploadList.push(res);
+                  this.currentItem = {}
+                  this.WSTToken = ''
+                  this.TLWSTSMDialog = false
+                  this.TLMultipleDzzzDialog = false
+                });
+            } else {
+              //证件压缩
+              this.$bit.dealImage(
+                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                1400,
+                (dataurl) => {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: this.currentItem.wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: '婚姻证明',
+                      imgdata: dataurl,
+                      sjly: "大数据中心"
+                    })
+                    .then((res) => {
+                      this.zjlistData[this.currentItem.index].uploadList.push(res);
+                      this.currentItem = {}
+                      this.WSTToken = ''
+                      this.TLWSTSMDialog = false
+                      this.TLMultipleDzzzDialog = false
+                    });
+                }
+              )
+            }
           } else {
-            //证件压缩
-            this.$bit.dealImage(
-              "data:image/jpeg;base64," + res.dataList[0].imgBase64,
-              1400,
-              (dataurl) => {
-                this.$http
-                  .post("/file/upload", {
-                    zjxh: this.currentItem.wjxh,
-                    ywbh: this.ywbh,
-                    zjmc: this.currentItem.wjmc,
-                    imgdata: dataurl,
-                    sjly: "大数据中心"
-                  })
-                  .then((res) => {
-                    this.zjlistData[this.currentItem.index].uploadList.push(res);
-                    this.currentItem = {}
-                    this.WSTToken = ''
-                    this.TLWSTSMDialog = false
-                  });
-              }
-            )
+            if (res.dataList[0].format == 'pdf') {
+              this.$http
+                .post("/file/upload", {
+                  zjxh: this.currentItem.wjxh,
+                  ywbh: this.ywbh,
+                  zjmc: this.currentItem.wjmc,
+                  imgdata: res.dataList[0].imgBase64,
+                  sjly: "大数据中心",
+                  suffix: "pdf"
+                })
+                .then((res) => {
+                  this.zjlistData[this.currentItem.index].uploadList.push(res);
+                  this.currentItem = {}
+                  this.WSTToken = ''
+                  this.TLWSTSMDialog = false
+                });
+            } else {
+              //证件压缩
+              this.$bit.dealImage(
+                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                1400,
+                (dataurl) => {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: this.currentItem.wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: this.currentItem.wjmc,
+                      imgdata: dataurl,
+                      sjly: "大数据中心"
+                    })
+                    .then((res) => {
+                      this.zjlistData[this.currentItem.index].uploadList.push(res);
+                      this.currentItem = {}
+                      this.WSTToken = ''
+                      this.TLWSTSMDialog = false
+                    });
+                }
+              )
+            }
           }
+
         }
       })
     },
@@ -1491,7 +1615,6 @@ export default {
         return
       }
       this.TLDialog = true
-      this.TLMultipleDzzzDialog = false
       this.isMultipleModel = true
     },
     // 铜陵人脸识别获取电子证照
@@ -1555,34 +1678,94 @@ export default {
       } else {
         token = this.authToken
       }
-      this.$api.getAdi('dsj-dzzz-zzxz', {
+      this.$http.post('/adiAllPost/dsj-dzzz-zzxz', {
         CertificateType: this.zjName(this.currentItem.wjmc),
         CertificateHolderName: this.grInfo.grqch,
         authToken: token,
         ywbh: this.ywbh
       }).then(async res => {
         if (res.dataList) {
-          //证件压缩
-          this.$bit.dealImage(
-            "data:image/jpeg;base64," + res.dataList[0].imgBase64,
-            1400,
-            (dataurl) => {
+          if (this.currentItem.wjmc == '中华人民共和国离婚证') {
+            if (res.dataList[0].format == 'pdf') {
+              this.$http
+                .post("/file/upload", {
+                  zjxh: this.currentItem.wjxh,
+                  ywbh: this.ywbh,
+                  zjmc: '婚姻证明',
+                  imgdata: res.dataList[0].imgBase64,
+                  sjly: "大数据中心",
+                  suffix: "pdf"
+                })
+                .then((res) => {
+                  this.zjlistData[this.currentItem.index].uploadList.push(res);
+                  this.currentItem = {}
+                  this.WSTToken = ''
+                  this.TLWSTSMDialog = false
+                });
+            } else {
+              //证件压缩
+              this.$bit.dealImage(
+                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                1400,
+                (dataurl) => {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: this.currentItem.wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: '婚姻证明',
+                      imgdata: dataurl,
+                      sjly: "大数据中心"
+                    })
+                    .then((res) => {
+                      this.zjlistData[this.currentItem.index].uploadList.push(res);
+                      this.currentItem = {}
+                      this.WSTToken = ''
+                      this.TLWSTSMDialog = false
+                    });
+                }
+              )
+            }
+          } else {
+            if (res.dataList[0].format == 'pdf') {
               this.$http
                 .post("/file/upload", {
                   zjxh: this.currentItem.wjxh,
                   ywbh: this.ywbh,
                   zjmc: this.currentItem.wjmc,
-                  imgdata: dataurl,
-                  sjly: "大数据中心"
+                  imgdata: res.dataList[0].imgBase64,
+                  sjly: "大数据中心",
+                  suffix: "pdf"
                 })
                 .then((res) => {
                   this.zjlistData[this.currentItem.index].uploadList.push(res);
                   this.currentItem = {}
-                  this.authToken = ''
-                  this.TLDialog = false
+                  this.WSTToken = ''
+                  this.TLWSTSMDialog = false
                 });
+            } else {
+              //证件压缩
+              this.$bit.dealImage(
+                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                1400,
+                (dataurl) => {
+                  this.$http
+                    .post("/file/upload", {
+                      zjxh: this.currentItem.wjxh,
+                      ywbh: this.ywbh,
+                      zjmc: this.currentItem.wjmc,
+                      imgdata: dataurl,
+                      sjly: "大数据中心"
+                    })
+                    .then((res) => {
+                      this.zjlistData[this.currentItem.index].uploadList.push(res);
+                      this.currentItem = {}
+                      this.WSTToken = ''
+                      this.TLWSTSMDialog = false
+                    });
+                }
+              )
             }
-          );
+          }
         } else {
           this.currentItem = {}
           this.authToken = ''
