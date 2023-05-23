@@ -82,7 +82,7 @@ router.beforeEach(async (to, from, next) => {
 	console.log('字典获取：', storageZdVersion != zdVersion);
 	if (storageZdVersion != zdVersion) {
 		let tempSelectList = {};
-		if(window.baseConfig.versionType.indexOf('重庆')!=-1){
+		if(window.baseConfig.versionType.indexOf('重庆')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1){
 			http_noLoadingAndErrorMsg.get('/dictionary/all', { errorHandle: false }).then(res=>{
                 for (let dicObj of res) {
 						if (tempSelectList[dicObj.dictype]) {
@@ -139,7 +139,7 @@ router.beforeEach(async (to, from, next) => {
 	//行政区划
 	console.log('行政区划：', storageXzqhVersion != xzqhVersion);
 	if (storageXzqhVersion != xzqhVersion) {
-		if(window.baseConfig.versionType.indexOf('重庆')!=-1){
+		if(window.baseConfig.versionType.indexOf('重庆')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1){
 			http_noLoadingAndErrorMsg.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(resxz=>{
             //重庆特殊处理
 				let sheng = []
