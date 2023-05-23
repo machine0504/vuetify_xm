@@ -293,6 +293,7 @@
                             <!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
                             <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
                             <div class="sj">完成时间: {{ lc.wcsj }}</div>
+                            <div class="sj" v-if="isTongLing&&(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)">操作者：{{ lc.wcrmc }}</div>
                             <!-- 重庆要求不展示正向流程 马玉洁 -->
                             <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
                               <span class="yjnr-span">
@@ -379,6 +380,7 @@
                             </div>
                             <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
                             <div class="sj" v-if="!lc.tips">业务进行中</div>
+                            <div class="sj" v-if="isTongLing&&(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)">操作者：{{ lc.wcrmc }}</div>
                             <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
                               <span class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
