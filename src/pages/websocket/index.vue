@@ -222,7 +222,7 @@
                 <v-text-field
                   label="单位名称"
                   v-model="bdcname"
-                  prepend-icon="mdi-google-maps"
+                  prepend-icon="mdi-clipboard-check"
                   color="#9575cd"
                   dense
                 ></v-text-field>
@@ -307,97 +307,218 @@ export default {
     };
   },
   created() {
+    // 注册应用暂停事件的监听器
+    document.addEventListener('pause', this.onPause, false)
     const that = this;
     //启动websocket服务-app
     if (window.cordova) {
       that.wsserver = window.cordova.plugins.wsserver;
-      that.wsserver.start(
-        1818,
-        {
-          // WebSocket Server handlers
-          onFailure: function (addr, port, reason) {
-            that.$message.error(reason);
+      that.wsserver.stop(() => {
+        console.log('Server stopped!');
+        // You can start your WebSocket server here if needed
+        that.wsserver.start(
+          1818,
+          {
+            // WebSocket Server handlers
+            onFailure: function (addr, port, reason) {
+              // that.$message.error(reason);
+              console.log('start',addr,port,reason)
+              that.$confirm('服务器开小差了,请稍后重试!',[{
+                text:'知道了',
+                onPress:()=>{
+                  that.wsserver.stop();
+                  that.$router.push('/login')
+                }
+              }])
+            },
+            onOpen: function (conn) {
+
+            },
+            onMessage: function (conn, msg) {
+              if (
+                JSON.parse(msg).name == "signature" ||
+                JSON.parse(msg).name == "signbitKycFn"
+              ) {
+                let name = JSON.parse(msg).name;
+                let uuid = JSON.parse(msg).uuid;
+                let grInfo = JSON.parse(msg).grInfo;
+                that.signature(name, conn, uuid, grInfo);
+              } else if (JSON.parse(msg).name == "bitKycFn") {
+                let hddy = JSON.parse(msg).hddy;
+                let grInfo = JSON.parse(msg).grInfo;
+                let uuid = JSON.parse(msg).uuid;
+                that.bitKycFn(hddy, grInfo, conn, uuid);
+              } else if (
+                JSON.parse(msg).name == "cardOCR" ||
+                JSON.parse(msg).name == "cardbitKycFn" ||
+                JSON.parse(msg).name == "bankcardOCR"
+              ) {
+                let name = JSON.parse(msg).name;
+                let uuid = JSON.parse(msg).uuid;
+                that.cardOCR(name, conn, uuid);
+              } else if (JSON.parse(msg).name == "token") {
+                //存储token信息
+                localStorage.setItem("isToken", JSON.parse(msg).value);
+              } else if (JSON.parse(msg).name == "zf") {
+                let ywbh = JSON.parse(msg).ywbh;
+                let uuid = JSON.parse(msg).uuid;
+                that.gozf(conn, ywbh, uuid);
+              } else if (JSON.parse(msg).name == "ht") {
+                let url = JSON.parse(msg).url;
+                let uuid = JSON.parse(msg).uuid;
+                that.seeHtorSqb(conn, url, uuid);
+              } else if (JSON.parse(msg).name == "pdfshow") {
+                let name = JSON.parse(msg).name;
+                let ywbh = JSON.parse(msg).ywbh;
+                let grInfo = JSON.parse(msg).grInfo;
+                let uuid = JSON.parse(msg).uuid;
+                that.pdfshowAndsignature(conn,name, ywbh,grInfo, uuid);
+              } else if (JSON.parse(msg).name == "pbcarmer") {
+                let name = JSON.parse(msg).name;
+                let uuid = JSON.parse(msg).uuid;
+                that.pbcarmer(name, conn, uuid);
+              } else if (JSON.parse(msg).name == "pbscan") {
+                let name = JSON.parse(msg).name;
+                let uuid = JSON.parse(msg).uuid;
+                that.pbscan(name, conn, uuid);
+              } else if(JSON.parse(msg).name == "tlys"){
+                let gr = JSON.parse(msg).gr;
+                let uuid = JSON.parse(msg).uuid;
+                that.tlys(conn, gr, uuid);
+              } else if (JSON.parse(msg).name == "heartCheck") {
+                that.wsserver.send(
+                  { uuid: conn.uuid },
+                  JSON.stringify({ name: "heartOk" })
+                );
+              }
+            },
+            onClose: function (conn, code, reason, wasClean) {},
+            // Other options
+            origins: [],
+            protocols: ["pad"],
+            tcpNoDelay: true,
           },
-          onOpen: function (conn) {},
-          onMessage: function (conn, msg) {
-            if (
-              JSON.parse(msg).name == "signature" ||
-              JSON.parse(msg).name == "signbitKycFn"
-            ) {
-              let name = JSON.parse(msg).name;
-              let uuid = JSON.parse(msg).uuid;
-              let grInfo = JSON.parse(msg).grInfo;
-              that.signature(name, conn, uuid, grInfo);
-            } else if (JSON.parse(msg).name == "bitKycFn") {
-              let hddy = JSON.parse(msg).hddy;
-              let grInfo = JSON.parse(msg).grInfo;
-              let uuid = JSON.parse(msg).uuid;
-              that.bitKycFn(hddy, grInfo, conn, uuid);
-            } else if (
-              JSON.parse(msg).name == "cardOCR" ||
-              JSON.parse(msg).name == "cardbitKycFn" ||
-              JSON.parse(msg).name == "bankcardOCR"
-            ) {
-              let name = JSON.parse(msg).name;
-              let uuid = JSON.parse(msg).uuid;
-              that.cardOCR(name, conn, uuid);
-            } else if (JSON.parse(msg).name == "token") {
-              //存储token信息
-              localStorage.setItem("isToken", JSON.parse(msg).value);
-            } else if (JSON.parse(msg).name == "zf") {
-              let ywbh = JSON.parse(msg).ywbh;
-              let uuid = JSON.parse(msg).uuid;
-              that.gozf(conn, ywbh, uuid);
-            } else if (JSON.parse(msg).name == "ht") {
-              let url = JSON.parse(msg).url;
-              let uuid = JSON.parse(msg).uuid;
-              that.seeHtorSqb(conn, url, uuid);
-            } else if (JSON.parse(msg).name == "pdfshow") {
-              let name = JSON.parse(msg).name;
-              let ywbh = JSON.parse(msg).ywbh;
-              let grInfo = JSON.parse(msg).grInfo;
-              let uuid = JSON.parse(msg).uuid;
-              that.pdfshowAndsignature(conn,name, ywbh,grInfo, uuid);
-            } else if (JSON.parse(msg).name == "pbcarmer") {
-              let name = JSON.parse(msg).name;
-              let uuid = JSON.parse(msg).uuid;
-              that.pbcarmer(name, conn, uuid);
-            } else if (JSON.parse(msg).name == "pbscan") {
-              let name = JSON.parse(msg).name;
-              let uuid = JSON.parse(msg).uuid;
-              that.pbscan(name, conn, uuid);
-            } else if(JSON.parse(msg).name == "tlys"){
-              let gr = JSON.parse(msg).gr;
-              let uuid = JSON.parse(msg).uuid;
-              that.tlys(conn, gr, uuid);
-            } else if (JSON.parse(msg).name == "heartCheck") {
-              that.wsserver.send(
-                { uuid: conn.uuid },
-                JSON.stringify({ name: "heartOk" })
-              );
+          function onStart(addr, port) {},
+          function onDidNotStart(reason) {}
+        );
+        that.wsserver.getInterfaces(function (result) {
+          /*eslint-disable*/
+          for (let k in result) {
+            if (result.hasOwnProperty(k)) {
+              that.ip = result[k].ipv4Addresses;
+              // alert("ipv4地址:" + result[k].ipv4Addresses);
             }
-          },
-          onClose: function (conn, code, reason, wasClean) {},
-          // Other options
-          origins: [],
-          protocols: ["pad"],
-          tcpNoDelay: true,
-        },
-        function onStart(addr, port) {},
-        function onDidNotStart(reason) {}
-      );
-      that.wsserver.getInterfaces(function (result) {
-        /*eslint-disable*/
-        for (let k in result) {
-          if (result.hasOwnProperty(k)) {
-            that.ip = result[k].ipv4Addresses;
-            // alert("ipv4地址:" + result[k].ipv4Addresses);
           }
-        }
+        });
+      }, reason => {
+        console.log('No server running or an error occurred', reason);
+        that.wsserver.start(
+          1818,
+          {
+            // WebSocket Server handlers
+            onFailure: function (addr, port, reason) {
+              // that.$message.error(reason);
+              console.log('start',addr,port,reason)
+              that.$confirm('服务器开小差了,请稍后重试!',[{
+                text:'知道了',
+                onPress:()=>{
+                  that.wsserver.stop();
+                  that.$router.push('/login')
+                }
+              }])
+            },
+            onOpen: function (conn) {
+            },
+            onMessage: function (conn, msg) {
+              if (
+                JSON.parse(msg).name == "signature" ||
+                JSON.parse(msg).name == "signbitKycFn"
+              ) {
+                let name = JSON.parse(msg).name;
+                let uuid = JSON.parse(msg).uuid;
+                let grInfo = JSON.parse(msg).grInfo;
+                that.signature(name, conn, uuid, grInfo);
+              } else if (JSON.parse(msg).name == "bitKycFn") {
+                let hddy = JSON.parse(msg).hddy;
+                let grInfo = JSON.parse(msg).grInfo;
+                let uuid = JSON.parse(msg).uuid;
+                that.bitKycFn(hddy, grInfo, conn, uuid);
+              } else if (
+                JSON.parse(msg).name == "cardOCR" ||
+                JSON.parse(msg).name == "cardbitKycFn" ||
+                JSON.parse(msg).name == "bankcardOCR"
+              ) {
+                let name = JSON.parse(msg).name;
+                let uuid = JSON.parse(msg).uuid;
+                that.cardOCR(name, conn, uuid);
+              } else if (JSON.parse(msg).name == "token") {
+                //存储token信息
+                localStorage.setItem("isToken", JSON.parse(msg).value);
+              } else if (JSON.parse(msg).name == "zf") {
+                let ywbh = JSON.parse(msg).ywbh;
+                let uuid = JSON.parse(msg).uuid;
+                that.gozf(conn, ywbh, uuid);
+              } else if (JSON.parse(msg).name == "ht") {
+                let url = JSON.parse(msg).url;
+                let uuid = JSON.parse(msg).uuid;
+                that.seeHtorSqb(conn, url, uuid);
+              } else if (JSON.parse(msg).name == "pdfshow") {
+                let name = JSON.parse(msg).name;
+                let ywbh = JSON.parse(msg).ywbh;
+                let grInfo = JSON.parse(msg).grInfo;
+                let uuid = JSON.parse(msg).uuid;
+                that.pdfshowAndsignature(conn,name, ywbh,grInfo, uuid);
+              } else if (JSON.parse(msg).name == "pbcarmer") {
+                let name = JSON.parse(msg).name;
+                let uuid = JSON.parse(msg).uuid;
+                that.pbcarmer(name, conn, uuid);
+              } else if (JSON.parse(msg).name == "pbscan") {
+                let name = JSON.parse(msg).name;
+                let uuid = JSON.parse(msg).uuid;
+                that.pbscan(name, conn, uuid);
+              } else if(JSON.parse(msg).name == "tlys"){
+                let gr = JSON.parse(msg).gr;
+                let uuid = JSON.parse(msg).uuid;
+                that.tlys(conn, gr, uuid);
+              } else if (JSON.parse(msg).name == "heartCheck") {
+                that.wsserver.send(
+                  { uuid: conn.uuid },
+                  JSON.stringify({ name: "heartOk" })
+                );
+              }
+            },
+            onClose: function (conn, code, reason, wasClean) {},
+            // Other options
+            origins: [],
+            protocols: ["pad"],
+            tcpNoDelay: true,
+          },
+          function onStart(addr, port) {},
+          function onDidNotStart(reason) {}
+        );
+        that.wsserver.getInterfaces(function (result) {
+          /*eslint-disable*/
+          for (let k in result) {
+            if (result.hasOwnProperty(k)) {
+              that.ip = result[k].ipv4Addresses;
+              // alert("ipv4地址:" + result[k].ipv4Addresses);
+            }
+          }
+        });
       });
     }
   },
   methods: {
+    onPause(){
+      // 应用暂停，可能是退出到后台或即将关闭
+      // 判断应用是否在后台运行
+      if (window.cordova && document.hidden) {
+        // 应用即将关闭-关闭websocket应用
+        window.cordova.plugins.wsserver.stop(function onStop(addr, port) {
+            console.log('Stopped listening on %s:%d', addr, port);
+        });
+      }
+    },
     //开启设置界面
     editFn() {
       this.dialog = true;

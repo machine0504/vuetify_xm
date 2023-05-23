@@ -172,7 +172,6 @@
 </template>
 <script>
 import axios from "axios";
-import $ from "jquery";
 export default {
   name: "externalDevices",
   props: {},
@@ -216,12 +215,15 @@ export default {
       signImg: "",
       //websocket心跳检测
       lockReconnect: false, //是否真正建立连接
-      timeout: 28 * 1000, //30秒一次心跳
+      timeout: 30 * 1000, //30秒一次心跳
       timeoutnum: null, //断开 重连倒计时
       timeoutObj: null, //心跳心跳倒计时
       serverTimeoutObj: null, //心跳倒计时
       signatureImg: null, //签字图片
       firstConc:1,//第一次连接,
+      reconnectAttempts : 0,//连接次数
+      maxReconnectAttempts :10,//最大连接次数
+      disableConnet:false,//手动断开以后 禁止重连
     };
   },
   created() {
@@ -256,6 +258,7 @@ export default {
           this.connectNo = false;
           this.connectError = true;
           this.connectOk = false;
+          this.disableConnet=true
           this.websocket.close();
         }
       } else {
@@ -285,6 +288,7 @@ export default {
     connectFn() {
       if (this.deviceNo) {
         if ("WebSocket" in window) {
+          this.disableConnet=false
           this.connectLoadingShow = true;
           var websocketAddress = `ws://${this.deviceNo}:1818/`;
           const that = this;
@@ -301,6 +305,7 @@ export default {
           };
           //连接成功建立的回调方法
           that.websocket.onopen = function (event) {
+            that.reconnectAttempts = 0; // 重置重连尝试次数
             that.connectLoadingShow = false;
             that.connectOk = true;
             that.connectNo = false;
@@ -335,7 +340,15 @@ export default {
               that.$message.warning("连接已断开!");
             }
             //重连
-            that.reconnect();
+            if(!that.disableConnet){
+              if(that.reconnectAttempts<that.maxReconnectAttempts){
+                console.log(that.reconnectAttempts)
+                that.reconnect();
+              }else{
+                that.disableConnet=true
+                that.$message.warning("重连次数过多!");
+              }
+            }
           };
           //监听窗口关闭事件，当窗口关闭时，主动去关闭websocket连接，防止连接还没断开就关闭窗口，server端会抛异常。
           window.onbeforeunload = function () {
@@ -368,6 +381,7 @@ export default {
         //新连接
         that.connectFn();
         that.lockReconnect = false;
+        that.reconnectAttempts++;
       }, 5000);
     },
     reset() {
@@ -394,8 +408,10 @@ export default {
             })
           );
         } else {
-          //否则重连
-          self.reconnect();
+          if(!self.disableConnet){
+            //否则重连
+            self.reconnect();
+          }
         }
         self.serverTimeoutObj = setTimeout(function () {
           //超时关闭

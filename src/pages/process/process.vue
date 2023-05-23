@@ -1405,9 +1405,9 @@ export default {
         this.hdbh = res.jbxx.hdbh;
         if (this.isBeihai) {
           this.cjr = res['cjrmc-dw'].indexOf('有房家庭') != -1 ? res['cjrmc-dw'].split('-')[0] : res['cjrmc-dw']
-          this.rzData =res['flow-status']? res['flow-status'].sort((a, b) => {
+          this.rzData = res['flow-status'] ? res['flow-status'].sort((a, b) => {
             return new Date(a.cjsj) - new Date(b.cjsj);
-          }):res.ywrz
+          }) : res.ywrz
         } else {
           this.rzData = res.ywrz
         }
