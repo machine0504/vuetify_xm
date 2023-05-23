@@ -307,11 +307,13 @@ export default {
     };
   },
   created() {
+    // 注册应用暂停事件的监听器
+    document.addEventListener('pause', onPause, false)
     const that = this;
     //启动websocket服务-app
     if (window.cordova) {
       that.wsserver = window.cordova.plugins.wsserver;
-      that.wsserver .stop(() => {
+      that.wsserver.stop(() => {
         console.log('Server stopped!');
         // You can start your WebSocket server here if needed
         that.wsserver.start(
@@ -320,6 +322,7 @@ export default {
             // WebSocket Server handlers
             onFailure: function (addr, port, reason) {
               // that.$message.error(reason);
+              console.log('start',addr,port,reason)
               that.$confirm('服务器开小差了,请稍后重试!',[{
                 text:'知道了',
                 onPress:()=>{
@@ -415,6 +418,7 @@ export default {
             // WebSocket Server handlers
             onFailure: function (addr, port, reason) {
               // that.$message.error(reason);
+              console.log('start',addr,port,reason)
               that.$confirm('服务器开小差了,请稍后重试!',[{
                 text:'知道了',
                 onPress:()=>{
@@ -505,6 +509,16 @@ export default {
     }
   },
   methods: {
+    onPause(){
+      // 应用暂停，可能是退出到后台或即将关闭
+      // 判断应用是否在后台运行
+      if (window.cordova && document.hidden) {
+        // 应用即将关闭-关闭websocket应用
+        this.wsserver.stop(function onStop(addr, port) {
+            console.log('Stopped listening on %s:%d', addr, port);
+        });
+      }
+    },
     //开启设置界面
     editFn() {
       this.dialog = true;
