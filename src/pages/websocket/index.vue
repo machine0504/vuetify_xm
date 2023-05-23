@@ -308,7 +308,7 @@ export default {
   },
   created() {
     // 注册应用暂停事件的监听器
-    document.addEventListener('pause', onPause, false)
+    document.addEventListener('pause', this.onPause, false)
     const that = this;
     //启动websocket服务-app
     if (window.cordova) {
@@ -514,7 +514,7 @@ export default {
       // 判断应用是否在后台运行
       if (window.cordova && document.hidden) {
         // 应用即将关闭-关闭websocket应用
-        this.wsserver.stop(function onStop(addr, port) {
+        window.cordova.plugins.wsserver.stop(function onStop(addr, port) {
             console.log('Stopped listening on %s:%d', addr, port);
         });
       }
