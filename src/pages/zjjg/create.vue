@@ -1171,7 +1171,8 @@ export default {
 																checkJgzh.jgyh = item.dwqch
 															}
 														})
-														await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
+														//20230523 蒙昌华 /spfzjjg/getXnzzh 改成 /spfzjjg/zjjgxyba2bank
+														await this.$http.post('/spfzjjg/zjjgxyba2bank',{...checkJgzh})
 														// await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
 													}
 													
@@ -1288,7 +1289,8 @@ export default {
 																checkJgzh.jgyh = item.dwqch
 															}
 														})
-														await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
+														//20230523 蒙昌华 /spfzjjg/getXnzzh 改成 /spfzjjg/zjjgxyba2bank
+														await this.$http.post('/spfzjjg/zjjgxyba2bank',{...checkJgzh})
 														// await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
 												}
 												await this.$api
