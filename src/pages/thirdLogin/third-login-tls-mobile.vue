@@ -32,59 +32,59 @@ export default {
 					await this.$bit.storage.setItem('isToken', res.token);
 					await this.$bit.storage.setItem('_fromLogin', '/third-login-tls-mobile'+this.$bit.transformObjToUrl(this.$route.query));
 					await this.$store.commit('isLogin', true);
-					await this.$api.getGrInfo().then(async (res1) => {
+					this.$api.getGrInfo().then((res1) => {
 						res1.userinfo.dqdwlb = res1.dqdwlb[0].dwlb
 						//存到vuex
-						await this.$store.commit('userInfo/set', res1)
+						this.$store.commit('userInfo/set', res1)
+					})
 						//铜陵身份二次验证
-						if(res1.userinfo.grqch&&res1.userinfo.zjhm){
-							await window.bitPlugins.bitKyc({
-								grqch: res1.userinfo.grqch, //姓名
-								zjhm: res1.userinfo.zjhm //身份证号
-							}).then(async data=>{
-								if(this.$route.query.bittype){
-									if(this.$route.query.bittype==='clf_zy'){
-										this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D15991')
-									}else if(this.$route.query.bittype==='xf_zy_jfjfz'){
-										this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951%26jfjfz%3D1%26type%3Dagent')
-									}else if(this.$route.query.bittype==='xf_zy_jfjfz_dk'){
-										this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D17709%26jfjfz%3D1%26type%3Dagent')
-									}else if(this.$route.query.bittype==='xf_zy'){
-										this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951')
-									}else if(this.$route.query.bittype==='qf_zy'){
-										this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15791')
-									}else if(this.$route.query.bittype==='qf_zydy'){
-										this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D17554')
-									}else if(this.$route.query.bittype==='qf_dy'){
-										this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15831')
-									}else if(this.$route.query.bittype==='qf_dy_zge'){
-										this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15841')
-									}else if(this.$route.query.bittype==='xf_dy'){
-										this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D16031')
-									}else if(this.$route.query.bittype==='xf_dy_zge'){
-										this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D16041')
-									}else if(this.$route.query.bittype==='clf_dy'){
-										this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D16071')
-									}else if(this.$route.query.bittype==='clf_dy_zge'){
-										this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D16081')
-									}else if(this.$route.query.bittype==='clf_dy_zx'){
-										this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D16076')
-									}
+					if(res.grqch&&res.zjhm){
+						await window.bitPlugins.bitKyc({
+							grqch: res.grqch, //姓名
+							zjhm : res.zjhm //身份证号
+						}).then(async data=>{
+							if(this.$route.query.bittype){
+								if(this.$route.query.bittype==='clf_zy'){
+									this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D15991')
+								}else if(this.$route.query.bittype==='xf_zy_jfjfz'){
+									this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951%26jfjfz%3D1%26type%3Dagent')
+								}else if(this.$route.query.bittype==='xf_zy_jfjfz_dk'){
+									this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D17709%26jfjfz%3D1%26type%3Dagent')
+								}else if(this.$route.query.bittype==='xf_zy'){
+									this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D15951')
+								}else if(this.$route.query.bittype==='qf_zy'){
+									this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15791')
+								}else if(this.$route.query.bittype==='qf_zydy'){
+									this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D17554')
+								}else if(this.$route.query.bittype==='qf_dy'){
+									this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15831')
+								}else if(this.$route.query.bittype==='qf_dy_zge'){
+									this.$bit.storage.setItem('_topath','list_qf%3Fywxh%3D15841')
+								}else if(this.$route.query.bittype==='xf_dy'){
+									this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D16031')
+								}else if(this.$route.query.bittype==='xf_dy_zge'){
+									this.$bit.storage.setItem('_topath','list_xf%3Fywxh%3D16041')
+								}else if(this.$route.query.bittype==='clf_dy'){
+									this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D16071')
+								}else if(this.$route.query.bittype==='clf_dy_zge'){
+									this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D16081')
+								}else if(this.$route.query.bittype==='clf_dy_zx'){
+									this.$bit.storage.setItem('_topath','list_clf%3Fywxh%3D16076')
 								}
-								let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-								sessionStorage.setItem('thirdLogin',1)
-								await this.$bit.router.replace(replaceUrl);
-							}).catch(err=>{
-								this.$confirm('身份认证失败,暂无法登录!',[{
-									text:'知道了'
-								}])
-							})
-						}else{
-							this.$confirm('获取个人信息失败!',[{
+							}
+							let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+							sessionStorage.setItem('thirdLogin',1)
+							await this.$bit.router.replace(replaceUrl);
+						}).catch(err=>{
+							this.$confirm('身份认证失败,暂无法登录!',[{
 								text:'知道了'
 							}])
-						}
-					})
+						})
+					}else{
+						this.$confirm('获取个人信息失败!',[{
+							text:'知道了'
+						}])
+					}
 				}).catch(async err=>{});
 			} else {
 				//没有token
