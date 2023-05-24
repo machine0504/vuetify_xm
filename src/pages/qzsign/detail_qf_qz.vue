@@ -373,11 +373,11 @@ export default {
 		}
     },
 	mounted(){
-		this.$api.getAdi('dsj-dzyq-hqyzhm',{
-			tyshxydm:JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm
-		}).then(res=>{
-			this.mobile=res.phoneNumber
-		})
+		// this.$api.getAdi('dsj-dzyq-hqyzhm',{
+		// 	tyshxydm:JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm
+		// }).then(res=>{
+			this.mobile=JSON.parse(localStorage.getItem("_userinfo")).lxdh
+		// })
 	},
 	async beforeRouteLeave(to, from, next) {
 		this.hiddenLoadFn(false);

@@ -73,6 +73,10 @@
                   label="联机编号"
                   v-model="deviceNo"
                 ></bit-input>
+                <template v-if="deviceType=='pingban'">
+                  <bit-select label="联机端口" v-model="devicedk" :items="dkList" itemValue="dicvalue" itemText="dickey">
+                  </bit-select>
+                </template>
               </div>
               <v-btn
                 v-if="!connectOk"
@@ -202,6 +206,11 @@ export default {
       deviceNo: localStorage.getItem("deviceNo")
         ? localStorage.getItem("deviceNo")
         : "",
+      devicedk:'1818',
+      dkList:[
+        {dicvalue:'1818',dickey:'1818'},
+        {dicvalue:'1819',dickey:'1819'}
+      ],
       //已连接
       connectOk: false,
       //已断开
@@ -290,7 +299,7 @@ export default {
         if ("WebSocket" in window) {
           this.disableConnet=false
           this.connectLoadingShow = true;
-          var websocketAddress = `ws://${this.deviceNo}:1818/`;
+          var websocketAddress = `ws://${this.deviceNo}:${this.devicedk}/`;
           const that = this;
           that.websocket = new WebSocket(websocketAddress, ["pad"]);
           //连接发生错误的回调方法
@@ -345,11 +354,11 @@ export default {
                 console.log(that.reconnectAttempts)
                 that.reconnect();
               }else{
-                this.connectNo = false;
-                this.connectError = true;
-                this.connectOk = false;
-                this.disableConnet=true
-                this.websocket.close();
+                that.connectNo = false;
+                that.connectError = true;
+                that.connectOk = false;
+                that.disableConnet=true
+                that.websocket.close();
                 that.$message.warning("重连次数过多!");
               }
             }
