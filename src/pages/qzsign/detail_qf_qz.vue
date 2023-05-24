@@ -345,7 +345,7 @@ export default {
 			ssywData:{},
 			//
             valid:true,
-            mobile:'18483671471',
+            mobile:'',
             usernameRules: [v => !!v || '手机号不能为空'],
             coderules: [v => !!v || "验证码不能为空"],
             code:'',
@@ -372,6 +372,13 @@ export default {
 			]);
 		}
     },
+	mounted(){
+		this.$api.getAdi('dsj-dzyq-hqyzhm',{
+			tyshxydm:JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm
+		}).then(res=>{
+			this.mobile=res.phoneNumber
+		})
+	},
 	async beforeRouteLeave(to, from, next) {
 		this.hiddenLoadFn(false);
 		next();

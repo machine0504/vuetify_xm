@@ -126,7 +126,7 @@
             <div @click.stop>
               是否同意?
               <a href="javascript:;" @click.stop="seeAgreement"
-                >一体化平台协议</a
+                >用户注册协议</a
               >
             </div>
           </template>

@@ -192,7 +192,7 @@
                     <template v-slot:label>
                         <div @click.stop>
                         是否同意?
-                        <a href="javascript:;" @click.stop="seeAgreement" style="color:#3B94FF">一体化平台协议</a>
+                        <a href="javascript:;" @click.stop="seeAgreement" style="color:#3B94FF">用户注册协议</a>
                         </div>
                     </template>
                     </v-checkbox>
@@ -258,7 +258,7 @@ export default {
             suffix:false,
             timer:null,
             codeText:"",
-            isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
+            versionType: window.baseConfig.versionType,
             wjbm:'',
             downUrl: '',
         }

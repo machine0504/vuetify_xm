@@ -345,7 +345,11 @@ export default {
                 console.log(that.reconnectAttempts)
                 that.reconnect();
               }else{
-                that.disableConnet=true
+                this.connectNo = false;
+                this.connectError = true;
+                this.connectOk = false;
+                this.disableConnet=true
+                this.websocket.close();
                 that.$message.warning("重连次数过多!");
               }
             }
