@@ -208,7 +208,7 @@
           <v-card-text>
             <bit-checkbox v-model="TLDzzzlistSelectArr" :items="[{text:item.wjmc,value:zjName(item.wjmc)}]" v-for="(item,index) in TLDzzzListData" :key="'TLCheckbox_'+index" style="padding-top:10px;"></bit-checkbox>
           </v-card-text>
-          <v-card-actions>
+          <v-card-actions v-if="$bit.deviceType == 'PC'">
             <v-spacer></v-spacer>
             <v-btn color="green darken-1" text @click="()=>{this.TLMultipleDzzzDialog = false;this.TLDzzzlistSelectArr = [],this.isMultipleModel = false}">
               取消
@@ -219,7 +219,13 @@
             <v-btn color="green darken-1" text @click="wstsm('multiple')">
               皖事通扫码获取
             </v-btn>
-            <v-btn color="green darken-1" text @click="getMultipleTLDzzzByFace" v-if="$bit.deviceType == 'Mobile'">
+          </v-card-actions>
+          <v-card-actions v-if="$bit.deviceType == 'Mobile'">
+            <v-spacer></v-spacer>
+            <v-btn color="green darken-1" text @click="()=>{this.TLMultipleDzzzDialog = false;this.TLDzzzlistSelectArr = [],this.isMultipleModel = false}">
+              取消
+            </v-btn>
+            <v-btn color="green darken-1" text @click="getMultipleTLDzzzByFace">
               人脸获取
             </v-btn>
           </v-card-actions>
@@ -724,12 +730,6 @@ export default {
     },
     zjlbData(nVal, oVal) {
       this.zjlistData = nVal;
-    },
-    TLMultipleDzzzDialog(nVal, oVal) {
-      if (!nVal) {
-        this.TLDzzzlistSelectArr = []
-        this.isMultipleModel = false
-      }
     },
     zjlistData(nVal, oVal) {
       if (this.isgetList) {
@@ -1294,6 +1294,7 @@ export default {
       }
     },
     openTLDialog(wjmc, wjxh, index) {
+      this.isMultipleModel = false
       this.currentItem = {
         wjmc,
         wjxh,
@@ -1394,96 +1395,212 @@ export default {
       })
     },
     TLdownload() {
-      this.$http.post('/adiAllPost/dsj-dzzz-zzxz', {
+      this.$http.post(this.isMultipleModel ? '/adiAllPost/dsj-dzzz-zzxzList' : '/adiAllPost/dsj-dzzz-zzxz', {
         CertificateType: this.isMultipleModel ? this.TLDzzzlistSelectArr.join(',') : this.zjName(this.currentItem.wjmc),
         authToken: this.WSTToken,
         ywbh: this.ywbh
       }).then(res => {
-        if (res.dataList) {
-          if (this.currentItem.wjmc == '中华人民共和国离婚证') {
-            if (res.dataList[0].format == 'pdf') {
-              this.$http
-                .post("/file/upload", {
-                  zjxh: this.currentItem.wjxh,
-                  ywbh: this.ywbh,
-                  zjmc: '婚姻证明',
-                  imgdata: res.dataList[0].imgBase64,
-                  sjly: "大数据中心",
-                  suffix: "pdf"
-                })
-                .then((res) => {
-                  this.zjlistData[this.currentItem.index].uploadList.push(res);
-                  this.currentItem = {}
-                  this.WSTToken = ''
-                  this.TLWSTSMDialog = false
-                  this.TLMultipleDzzzDialog = false
-                });
-            } else {
-              //证件压缩
-              this.$bit.dealImage(
-                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
-                1400,
-                (dataurl) => {
+        if (this.isMultipleModel) {
+          if (res.dataList) {
+            res.dataList.forEach((getedFile, getFileIndex) => {
+              if (getedFile.certificateType == '不动产登记证明' || getedFile.certificateType == '出生医学证明' || getedFile.certificateType == '中华人民共和国离婚证') {
+                let str = getedFile.certificateType == '不动产登记证明' ? '不动产权证' : getedFile.certificateType == '出生医学证明' ? "其他涉税资料" : '婚姻证明'
+                let zj = this.zjlistData.filter(item => item.wjmc == str)[0]
+                let index = this.zjlistData.findIndex(item => item.wjmc == str)
+                if (getedFile.format == 'pdf') {
                   this.$http
                     .post("/file/upload", {
-                      zjxh: this.currentItem.wjxh,
+                      zjxh: zj.wjxh,
                       ywbh: this.ywbh,
-                      zjmc: '婚姻证明',
-                      imgdata: dataurl,
-                      sjly: "大数据中心"
+                      zjmc: zj.wjmc,
+                      imgdata: getedFile.fileBase64,
+                      sjly: "大数据中心",
+                      suffix: "pdf"
                     })
-                    .then((res) => {
-                      this.zjlistData[this.currentItem.index].uploadList.push(res);
-                      this.currentItem = {}
-                      this.WSTToken = ''
-                      this.TLWSTSMDialog = false
+                    .then((res1) => {
+                      this.zjlistData[index].uploadList.push(res1);
                       this.TLMultipleDzzzDialog = false
+                      if (getFileIndex == res.dataList.length - 1) {
+                        this.isMultipleModel = false
+                        this.TLWSTSMDialog = false
+                      }
+                      this.TLDzzzlistSelectArr = []
+                      this.TLDialog = false
                     });
+                } else {
+                  //证件压缩
+                  this.$bit.dealImage(
+                    "data:image/jpeg;base64," + getedFile.fileBase64,
+                    1400,
+                    (dataurl) => {
+                      this.$http
+                        .post("/file/upload", {
+                          zjxh: zj.wjxh,
+                          ywbh: this.ywbh,
+                          zjmc: zj.wjmc,
+                          imgdata: dataurl,
+                          sjly: "大数据中心"
+                        })
+                        .then((res2) => {
+                          this.zjlistData[index].uploadList.push(res2);
+                          this.TLMultipleDzzzDialog = false
+                          if (getFileIndex == res.dataList.length - 1) {
+                            this.isMultipleModel = false
+                            this.TLWSTSMDialog = false
+                          }
+                          this.TLDzzzlistSelectArr = []
+                          this.TLDialog = false
+                        });
+                    }
+                  )
                 }
-              )
-            }
-          } else {
-            if (res.dataList[0].format == 'pdf') {
-              this.$http
-                .post("/file/upload", {
-                  zjxh: this.currentItem.wjxh,
-                  ywbh: this.ywbh,
-                  zjmc: this.currentItem.wjmc,
-                  imgdata: res.dataList[0].imgBase64,
-                  sjly: "大数据中心",
-                  suffix: "pdf"
+              } else {
+                this.zjlistData.forEach((zj, zjIndex) => {
+                  if (this.zjName(zj.wjmc) == getedFile.certificateType) {
+                    if (getedFile.format == 'pdf') {
+                      this.$http
+                        .post("/file/upload", {
+                          zjxh: zj.wjxh,
+                          ywbh: this.ywbh,
+                          zjmc: zj.wjmc,
+                          imgdata: getedFile.fileBase64,
+                          sjly: "大数据中心",
+                          suffix: "pdf"
+                        })
+                        .then((res3) => {
+                          this.zjlistData[zjIndex].uploadList.push(res3);
+                          this.TLMultipleDzzzDialog = false
+                          if (getFileIndex == res.dataList.length - 1) {
+                            this.isMultipleModel = false
+                            this.TLWSTSMDialog = false
+                          }
+                          this.TLDzzzlistSelectArr = []
+                          this.TLDialog = false
+                        });
+                    } else {
+                      //证件压缩
+                      this.$bit.dealImage(
+                        "data:image/jpeg;base64," + getedFile.fileBase64,
+                        1400,
+                        (dataurl) => {
+                          this.$http
+                            .post("/file/upload", {
+                              zjxh: zj.wjxh,
+                              ywbh: this.ywbh,
+                              zjmc: zj.wjmc,
+                              imgdata: dataurl,
+                              sjly: "大数据中心"
+                            })
+                            .then((res4) => {
+                              this.zjlistData[zjIndex].uploadList.push(res4);
+                              this.TLMultipleDzzzDialog = false
+                              if (getFileIndex == res.dataList.length - 1) {
+                                this.isMultipleModel = false
+                                this.TLWSTSMDialog = false
+                              }
+                              this.TLDzzzlistSelectArr = []
+                              this.TLDialog = false
+                            });
+                        }
+                      )
+                    }
+                  }
                 })
-                .then((res) => {
-                  this.zjlistData[this.currentItem.index].uploadList.push(res);
-                  this.currentItem = {}
-                  this.WSTToken = ''
-                  this.TLWSTSMDialog = false
-                });
+              }
+            })
+          } else {
+            this.$confirm("未找到,请手动上传.014MDX", [
+              {
+                text: "知道啦",
+              },
+            ]);
+          }
+        } else {
+          if (res.dataList) {
+            if (this.currentItem.wjmc == '中华人民共和国离婚证') {
+              if (res.dataList[0].format == 'pdf') {
+                this.$http
+                  .post("/file/upload", {
+                    zjxh: this.currentItem.wjxh,
+                    ywbh: this.ywbh,
+                    zjmc: '婚姻证明',
+                    imgdata: res.dataList[0].imgBase64,
+                    sjly: "大数据中心",
+                    suffix: "pdf"
+                  })
+                  .then((res) => {
+                    this.zjlistData[this.currentItem.index].uploadList.push(res);
+                    this.currentItem = {}
+                    this.WSTToken = ''
+                    this.TLWSTSMDialog = false
+                    this.TLMultipleDzzzDialog = false
+                  });
+              } else {
+                //证件压缩
+                this.$bit.dealImage(
+                  "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                  1400,
+                  (dataurl) => {
+                    this.$http
+                      .post("/file/upload", {
+                        zjxh: this.currentItem.wjxh,
+                        ywbh: this.ywbh,
+                        zjmc: '婚姻证明',
+                        imgdata: dataurl,
+                        sjly: "大数据中心"
+                      })
+                      .then((res) => {
+                        this.zjlistData[this.currentItem.index].uploadList.push(res);
+                        this.currentItem = {}
+                        this.WSTToken = ''
+                        this.TLWSTSMDialog = false
+                        this.TLMultipleDzzzDialog = false
+                      });
+                  }
+                )
+              }
             } else {
-              //证件压缩
-              this.$bit.dealImage(
-                "data:image/jpeg;base64," + res.dataList[0].imgBase64,
-                1400,
-                (dataurl) => {
-                  this.$http
-                    .post("/file/upload", {
-                      zjxh: this.currentItem.wjxh,
-                      ywbh: this.ywbh,
-                      zjmc: this.currentItem.wjmc,
-                      imgdata: dataurl,
-                      sjly: "大数据中心"
-                    })
-                    .then((res) => {
-                      this.zjlistData[this.currentItem.index].uploadList.push(res);
-                      this.currentItem = {}
-                      this.WSTToken = ''
-                      this.TLWSTSMDialog = false
-                    });
-                }
-              )
+              if (res.dataList[0].format == 'pdf') {
+                this.$http
+                  .post("/file/upload", {
+                    zjxh: this.currentItem.wjxh,
+                    ywbh: this.ywbh,
+                    zjmc: this.currentItem.wjmc,
+                    imgdata: res.dataList[0].imgBase64,
+                    sjly: "大数据中心",
+                    suffix: "pdf"
+                  })
+                  .then((res) => {
+                    this.zjlistData[this.currentItem.index].uploadList.push(res);
+                    this.currentItem = {}
+                    this.WSTToken = ''
+                    this.TLWSTSMDialog = false
+                  });
+              } else {
+                //证件压缩
+                this.$bit.dealImage(
+                  "data:image/jpeg;base64," + res.dataList[0].imgBase64,
+                  1400,
+                  (dataurl) => {
+                    this.$http
+                      .post("/file/upload", {
+                        zjxh: this.currentItem.wjxh,
+                        ywbh: this.ywbh,
+                        zjmc: this.currentItem.wjmc,
+                        imgdata: dataurl,
+                        sjly: "大数据中心"
+                      })
+                      .then((res) => {
+                        this.zjlistData[this.currentItem.index].uploadList.push(res);
+                        this.currentItem = {}
+                        this.WSTToken = ''
+                        this.TLWSTSMDialog = false
+                      });
+                  }
+                )
+              }
             }
           }
-
         }
       })
     },
@@ -1501,8 +1618,8 @@ export default {
         if (res.dataList) {
           res.dataList.forEach(getedFile => {
             if (getedFile.certificateType == '不动产登记证明' || getedFile.certificateType == '出生医学证明' || getedFile.certificateType == '中华人民共和国离婚证') {
-              let str = getedFile.certificateType == '不动产登记证明' ? '不动产权证' : getedFile.certificateType == '出生医学证明' ? "其他涉税资料" : '结婚证明'
-              let zj = this.zjlistData.filter(item => item.wjmc == str)
+              let str = getedFile.certificateType == '不动产登记证明' ? '不动产权证' : getedFile.certificateType == '出生医学证明' ? "其他涉税资料" : '婚姻证明'
+              let zj = this.zjlistData.filter(item => item.wjmc == str)[0]
               let index = this.zjlistData.findIndex(item => item.wjmc == str)
               if (getedFile.format == 'pdf') {
                 this.$http
@@ -1514,9 +1631,13 @@ export default {
                     sjly: "大数据中心",
                     suffix: "pdf"
                   })
-                  .then((res) => {
-                    this.zjlistData[index].uploadList.push(res);
+                  .then((res1) => {
+                    this.zjlistData[index].uploadList.push(res1);
                     this.TLMultipleDzzzDialog = false
+                    if (getFileIndex == res.dataList.length - 1) {
+                      this.isMultipleModel = false
+                      this.TLDialog = false
+                    }
                     this.TLDzzzlistSelectArr = []
                     this.TLDialog = false
                   });
@@ -1534,9 +1655,13 @@ export default {
                         imgdata: dataurl,
                         sjly: "大数据中心"
                       })
-                      .then((res) => {
-                        this.zjlistData[index].uploadList.push(res);
+                      .then((res2) => {
+                        this.zjlistData[index].uploadList.push(res2);
                         this.TLMultipleDzzzDialog = false
+                        if (getFileIndex == res.dataList.length - 1) {
+                          this.isMultipleModel = false
+                          this.TLDialog = false
+                        }
                         this.TLDzzzlistSelectArr = []
                         this.TLDialog = false
                       });
@@ -1556,9 +1681,13 @@ export default {
                         sjly: "大数据中心",
                         suffix: "pdf"
                       })
-                      .then((res) => {
-                        this.zjlistData[zjIndex].uploadList.push(res);
+                      .then((res3) => {
+                        this.zjlistData[zjIndex].uploadList.push(res3);
                         this.TLMultipleDzzzDialog = false
+                        if (getFileIndex == res.dataList.length - 1) {
+                          this.isMultipleModel = false
+                          this.TLDialog = false
+                        }
                         this.TLDzzzlistSelectArr = []
                         this.TLDialog = false
                       });
@@ -1576,9 +1705,13 @@ export default {
                             imgdata: dataurl,
                             sjly: "大数据中心"
                           })
-                          .then((res) => {
-                            this.zjlistData[zjIndex].uploadList.push(res);
+                          .then((res4) => {
+                            this.zjlistData[zjIndex].uploadList.push(res4);
                             this.TLMultipleDzzzDialog = false
+                            if (getFileIndex == res.dataList.length - 1) {
+                              this.isMultipleModel = false
+                              this.TLDialog = false
+                            }
                             this.TLDzzzlistSelectArr = []
                             this.TLDialog = false
                           });
