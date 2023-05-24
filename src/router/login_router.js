@@ -123,7 +123,10 @@ export default [
     },{
         path: '/websocket',
         name: 'websocket',
-        component: () => import('../pages/websocket/index')
+        component: () => import('../pages/websocket/index'),
+        meta: {
+            keepAlive: true
+        }
     },{
         path: '/cardOCR',
         name: 'cardOCR',

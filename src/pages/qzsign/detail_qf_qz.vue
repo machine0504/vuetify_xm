@@ -222,7 +222,78 @@
 		<!-- 按钮 -->
 		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
-		
+		<v-dialog v-model="dialog" persistent width="90%" max-width="600px">
+      		<v-card>
+				<v-card-title class="text-h5">
+				签章短信验证
+				</v-card-title>
+				<v-card-text>
+					<v-form ref="form" lazy-validation v-model="valid">
+						<v-row>
+							<v-col cols="12">
+								<v-text-field
+									v-model="mobile"
+									disabled
+									placeholder="请输入手机号"
+									prepend-inner-icon="mdi-cellphone-android"
+									filled
+									rounded
+									dense
+									color="#3B94FF"
+									background-color="#F6F7F9"
+									:rules="usernameRules"
+								></v-text-field>
+								<template>
+									<v-text-field
+										v-if="suffix"
+										v-model="code"
+										placeholder="请输入短信验证码"
+										prepend-inner-icon="mdi-android-messages"
+										filled
+										rounded
+										dense
+										color="#3B94FF"
+										background-color="#F6F7F9"
+										:suffix="codeText"
+									></v-text-field>
+									<v-text-field
+										v-else
+										v-model="code"
+										placeholder="请输入短信验证码"
+										prepend-inner-icon="mdi-android-messages"
+										filled
+										rounded
+										dense
+										color="#3B94FF"
+										background-color="#F6F7F9"
+										:rules="coderules"
+										append-icon="mdi-email-send-outline"
+										@click:append="sendCode"
+									></v-text-field>
+								</template>
+							</v-col>
+						</v-row>
+					</v-form>
+				</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="error"
+            variant="text"
+            @click="dialog = false"
+          >
+            取消
+          </v-btn>
+          <v-btn
+            color="success"
+            variant="text"
+            @click="getSign"
+          >
+            确定
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 	</div>
 </template>
 <script>
@@ -272,6 +343,17 @@ export default {
 			signType:null,
 			confirmDataResItems:[],
 			ssywData:{},
+			//
+            valid:true,
+            mobile:'18483671471',
+            usernameRules: [v => !!v || '手机号不能为空'],
+            coderules: [v => !!v || "验证码不能为空"],
+            code:'',
+            uuid: '',
+            suffix:false,
+            codeText:'',
+            timer:null,
+			dialog:false
 		};
 	},
     async created(){
@@ -301,6 +383,59 @@ export default {
 		}
 	},
 	methods: {
+		//获取签章-济源
+		async getSign(){
+			 if (this.$refs.form.validate()) {
+				this.dialog=false
+				await this.$http.post("/v1/user/validateVerificationCode", {
+					uuid: this.uuid,
+					phone: this.mobile,
+					code: this.code,
+				}).then(async res=>{
+					var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
+					await this.$http.post("/jgdzqz/tlbcdzqzQyKey", {
+						tyshxydm: tyshxydm,
+						ywbh: this.ywbh,
+						certinfo: this.mobile,
+					}).then((res) => {
+						this.$confirm('签章完毕!',[{
+							text:'知道了',
+							onPress:()=>{
+								this.$router.push('/hqqzywlb')
+							}
+						}])
+					});
+				})
+			 }
+		},
+		//发送验证码
+        sendCode(){
+            //倒计时
+            let num = 120;
+            this.codeText = num + "秒";
+            this.suffix=true
+            this.timer = setInterval(() => {
+            --num;
+            if (num > 0) {
+                let numStr = num > 9 ? num + "" : "0" + num;
+                this.codeText = numStr + "秒";
+            } else {
+                clearInterval(this.timer);
+                this.codeText = "";
+                this.suffix=false
+            }
+            }, 1000);
+            this.$http.post("/v1/user/sendVerificationCode", {
+                phone: this.mobile,
+                type: "wjmm"
+            }).then(res => {
+                this.uuid = res;
+            }).catch(err=>{
+                clearInterval(this.timer);
+                this.codeText = "";
+                this.suffix=false
+            });
+        },
 		//新增
 		close(data){
 			this.qianZiScan=data;
@@ -518,24 +653,7 @@ export default {
                         color: "#FF9652",
                         fn: async () => {
 							if(this.versionType.indexOf('济源')!=-1){
-								await this.$http
-                                  .post("/jgdzqz/tlbcdzqzQyKey", {
-                                    tyshxydm: '91320902674401302F',
-                                    ywbh: this.ywbh,
-                                    certinfo: '12320900E875065319',
-                                }).then((res) => {
-									//判断签章有效期
-									// this.$api.getAdi('dsj-dzyq-isExpire',{ 
-									// 	ywbh:this.ywbh
-									// }).then(res1=>{
-                                      this.$confirm('签章完毕!',[{
-                                          text:'知道了',
-                                          onPress:()=>{
-                                              this.$router.push('/hqqzywlb')
-                                          }
-                                      }])
-									// })
-                                  });
+								this.dialog=true
 							}else{
 								var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
 								var ret = gxcaPKI.signPkcs1("jsgxca", 1);
@@ -693,5 +811,34 @@ export default {
 	z-index: 4;
 	top: 60px;
 	left: 0;
+}
+.final_form{
+.nocq_main_content {
+	width: 100%;
+	height: auto;
+}
+.footer_content{
+	width: 100%;
+	height: 40vh;
+	.btn_wrap{
+		display: flex;
+		justify-content: center;
+		height:8vh;
+		.btn{
+			width: 100%;
+			max-width: 400px;
+			height: 50px;
+			background: linear-gradient(90deg, #00C6FB 0%, #005BEA 100%);
+			box-shadow: 0px 3px 10px 1px rgba(59,148,255,0.5000);
+			border-radius: 12px;
+			opacity: 0.8;
+			color: #FFFFFF;
+			font-size: 20px;
+			font-weight: 400;
+			font-family: PingFang SC-Regular, PingFang SC;
+			letter-spacing: 3px;
+		}
+	}
+}
 }
 </style>

@@ -20,7 +20,7 @@
         >{{ bdcname }}</span
       >
     </div>
-    <div
+    <div @click="stopWebsocket"
       style="
         display: flex;
         justify-content: center;
@@ -307,14 +307,12 @@ export default {
     };
   },
   created() {
-    // 注册应用暂停事件的监听器
-    document.addEventListener('pause', this.onPause, false)
     const that = this;
     //启动websocket服务-app
     if (window.cordova) {
       that.wsserver = window.cordova.plugins.wsserver;
       that.wsserver.stop(() => {
-        console.log('Server stopped!');
+        console.log('Server stopped-1!');
         // You can start your WebSocket server here if needed
         that.wsserver.start(
           1818,
@@ -508,16 +506,38 @@ export default {
       });
     }
   },
+  mounted(){
+    // 注册应用暂停事件的监听器
+    document.addEventListener('pause', this.onPause, false)
+    document.addEventListener('resume',this.onResume,false)
+  },
   methods: {
+    stopWebsocket(){
+      this.wsserver.stop(()=>{
+        console.log('Server stopped!');
+        this.$confirm('websocket终止成功,如需重新启动,请关闭APP后重试!',[{
+          text:'知道了',
+          onPress:()=>{
+            this.$router.push('/login')
+          }
+        }])
+      },err=>{
+        console.log('No server running or an error occurred', err);
+      })
+    },
     onPause(){
       // 应用暂停，可能是退出到后台或即将关闭
       // 判断应用是否在后台运行
-      if (window.cordova && document.hidden) {
+      if (window.cordova && !document.hidden) {
         // 应用即将关闭-关闭websocket应用
         window.cordova.plugins.wsserver.stop(function onStop(addr, port) {
             console.log('Stopped listening on %s:%d', addr, port);
         });
       }
+    },
+    onResume(){
+      // 应用恢复，即从后台切换回前台
+      console.log('应用已恢复');
     },
     //开启设置界面
     editFn() {
