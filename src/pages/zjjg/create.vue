@@ -1171,7 +1171,9 @@ export default {
 																checkJgzh.jgyh = item.dwqch
 															}
 														})
-														await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
+														if(this.ywdy.hddy.llywmc.indexOf('注销')==-1){
+															await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
+														}
 														// await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
 													}
 													
@@ -1288,7 +1290,9 @@ export default {
 																checkJgzh.jgyh = item.dwqch
 															}
 														})
-														await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
+														if(this.ywdy.hddy.llywmc.indexOf('注销')==-1){
+															await this.$http.post('/spfzjjg/checkJgzh',{...checkJgzh})
+														}
 														// await this.$http.post('/spfzjjg/getXnzzhBatch',{hjVersion:'北海',ywbh:this.ywbh,jgyh:checkJgzh.jgyh})
 												}
 												await this.$api
