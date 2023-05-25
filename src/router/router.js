@@ -16,7 +16,7 @@ import extDevice from './ext-device-demo'
 import stats from './router-stats'
 import advice from './advice'
 import halfdayNews from './halfdayNews'
-import hz_router from './hz_router'
+// import hz_router from './hz_router'
 import setPageTitle from '@/common/setpagetitle.js'
 import { http_noLoadingAndErrorMsg } from '../common/http';
 Vue.use(Router)
@@ -38,7 +38,6 @@ let router = new Router({
 	...stats,
 	...advice,
 	...halfdayNews,
-	...hz_router
 	]
 });
 

@@ -7,7 +7,7 @@
         <!-- appbar -->
         <!-- 暂时添加苏小登导航按钮 -->
 
-        <v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&(($route.path=='/index'||$route.path=='/new_index')?(dqCity.indexOf('重庆')!=-1 || is_new_page)?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
+        <v-app-bar  v-cloak :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&(($route.path=='/index'||$route.path=='/new_index')?(dqCity.indexOf('重庆')!=-1 || is_new_page)?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
           <div class="lyg_app_rank" v-if="$route.path==='/index'">
             <div>
               <v-app-bar-nav-icon style="color: #fff;" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
@@ -130,7 +130,8 @@
         <!-- 路由 -->
         <v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
           <keep-alive :exclude="nokeep" >
-            <router-view  v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
+            <router-view  v-if="$route.meta.keepAlive" :key="$route.fullPath">
+            </router-view>
           </keep-alive>
           <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
@@ -1473,7 +1474,9 @@ export default {
 .v-navigation-drawer__border {
   width: 0px !important;
 }
-
+[v-cloak] {
+  display: none;
+}
 @import url("./common/common.css");
 @import url("./common/ctt_dwgr.css");
 .suxiaodeng {
