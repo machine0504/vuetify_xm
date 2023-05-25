@@ -28,7 +28,7 @@
         align-items: center;
       "
     >
-      <div>
+      <div @click="stopWebsocket">
         <v-img
           :src="staffimage"
           width="150"
@@ -320,7 +320,9 @@ export default {
         {
           // WebSocket Server handlers
           onFailure: function (addr, port, reason) {
+            console.log(port,reason)
             //替换端口
+            that.show_dk=that.edit_dk
             that.wsserver.start(
               that.edit_dk,
               {
@@ -331,7 +333,7 @@ export default {
                   }])
                 },
                 onOpen: function (conn) {
-                  that.show_dk=that.edit_dk
+                  console.log('1819',conn)
                 },
                 onMessage: function (conn, msg) {
                   if (
@@ -483,6 +485,18 @@ export default {
     }
   },
   methods: {
+    stopWebsocket(){
+      this.wsserver.stop(()=>{
+        this.$confirm('websocket服务终止成功!',[{
+          text:'知道了',
+          onPress:()=>{
+            this.$router.push('/login')
+          }
+        }])
+      },err=>{
+        console.log('No server running or an error occurred', err);
+      })
+    },
     //开启设置界面
     editFn() {
       this.dialog = true;
