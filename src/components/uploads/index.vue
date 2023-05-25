@@ -1102,7 +1102,7 @@ export default {
             this.dialogwszm = true
           }else{
             //20230521 PC端预览pdf为打开一个新的窗口
-            if(this.$bit.deviceType == 'PC'){
+            if(this.$bit.deviceType == 'PC'&&this.versionType.indexOf('重庆')<0){
               let url = window.location.href.split('/ii/#')[0] + '/ii/#/pdf-view?pdfUrl=' + encodeURIComponent(window.baseConfig.baseUrl + `/file/download?id=${wjxh}`)
               window.open(url)
             }else{
