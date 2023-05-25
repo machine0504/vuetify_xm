@@ -20,12 +20,12 @@ export default {
 				let _wstToken = queObj.token;
 				delete queObj.token;
 				//单点登录
-				console.log('单点登录');
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
 				this.$store.commit('isLogin', false);
 				let DLStr = `?DLSHI=${window.dlshi?window.dlshi:''}&DLQX=${window.dlqx?window.dlqx:''}`;
-				await this.$http.get(`/signIn/tls/signIn/${_wstToken}${DLStr}`).then(async res => {
+				await this.$http.get(`/signIn/tls/signIn/${_wstToken}${DLStr}`,{ bitload: false }).then(async res => {
+					alert('正在登录中!')
 					//存入token到缓存中 以便人脸识别时候调用
 					await this.$bit.storage.setItem('_wstToken',_wstToken)
 					await this.$bit.storage.setItem('isLogin', true);
