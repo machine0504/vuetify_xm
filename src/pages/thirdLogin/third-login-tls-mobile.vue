@@ -1,5 +1,5 @@
 <template>
-	<span></span>
+	<span>正在请求数据中...</span>
 </template>
 <script>
 export default {
