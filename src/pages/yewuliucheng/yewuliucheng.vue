@@ -777,7 +777,7 @@ export default {
           setTimeout(() => {
             this.$loading.show()
             this.searchFn();
-            this.getHtFn(item);
+            //this.getHtFn(item);
             this.ywPdfPushTrigger(item);
           }, 500);
           this.$message.success('审核成功')
@@ -823,7 +823,28 @@ export default {
           })
 
         }
-      } //普通的提交页面
+      }  else if (this.ywxh == '83007' && this.versionType.indexOf('邢台') != -1) {//邢台房屋权属查询
+		  if (this.yjnr != '' && this.yjnr != null) {
+		    this.$loading.show()
+			let zlbzBoolean = await this.validateXtfwqszmCando(item.ywbh);
+			if(zlbzBoolean=="YES"){
+				this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+				  this.$loading.show()
+				  this.dialog = false
+				  //这里等待0.5秒  让后台流程代码走完再刷新列表
+				  setTimeout(() => {
+				    this.searchFn();
+				  }, 500);
+				  this.$message.success('审核成功')
+				})
+			}else{
+				console.log(zlbzBoolean);
+			}
+		  } else {
+		    this.$message.error('意见内容不能为空')
+		  }
+		  
+	  }//普通的提交页面
       else {
         if (this.yjnr != '' && this.yjnr != null) {
           this.$loading.show()
@@ -833,7 +854,7 @@ export default {
             //这里等待0.5秒  让后台流程代码走完再刷新列表
             setTimeout(() => {
               this.searchFn();
-              this.getHtFn(item);
+              //this.getHtFn(item);
               this.ywPdfPushTrigger(item);
             }, 500);
             this.$message.success('审核成功')
@@ -857,6 +878,22 @@ export default {
         }
       }
     },
+	async validateXtfwqszmCando(ywbh) {
+		let  Zlvalidate = "YES";
+		await this.$http.post("/v1/business/judgeXtfwqszmCando", {ywbh:ywbh},{ bitload: false }).then(async res => {
+				if(res && res.doNextOP && res.doNextOP=="YES"){
+					console.log('可提交');
+					Zlvalidate = "YES";
+				}else{
+					Zlvalidate = res.doNextOP;
+				}
+			}).catch(async err => {
+				console.log(err);
+				Zlvalidate = err;
+				await this.$loading.hide();
+			});
+		return  Zlvalidate;
+	},
     //根据ywbh获取输出信息
     ywPdfPushTrigger(item) {
       if (this.versionType.indexOf('邢台') != -1 && this.ywxh == 10155) {
