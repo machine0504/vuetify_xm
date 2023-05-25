@@ -1,7 +1,8 @@
 <template>
-	<span>正在请求数据中...</span>
+	<span></span>
 </template>
 <script>
+import { http_noLoadingAndErrorMsg } from '../../common/http';
 export default {
 	components: {},
 	data() {
@@ -25,14 +26,13 @@ export default {
 				this.$store.commit('isLogin', false);
 				let DLStr = `?DLSHI=${window.dlshi?window.dlshi:''}&DLQX=${window.dlqx?window.dlqx:''}`;
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}${DLStr}`,{ bitload: false }).then(async res => {
-					alert('正在登录中!')
 					//存入token到缓存中 以便人脸识别时候调用
 					await this.$bit.storage.setItem('_wstToken',_wstToken)
 					await this.$bit.storage.setItem('isLogin', true);
 					await this.$bit.storage.setItem('isToken', res.token);
 					await this.$bit.storage.setItem('_fromLogin', '/third-login-tls-mobile'+this.$bit.transformObjToUrl(this.$route.query));
 					await this.$store.commit('isLogin', true);
-					this.$api.getGrInfo().then((res1) => {
+					http_noLoadingAndErrorMsg.get('/v1/user/getSession').then((res1) => {
 						res1.userinfo.dqdwlb = res1.dqdwlb[0].dwlb
 						//存到vuex
 						this.$store.commit('userInfo/set', res1)
