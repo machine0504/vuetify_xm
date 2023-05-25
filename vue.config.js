@@ -17,6 +17,12 @@ module.exports = {
   //   https:true,
   //   // disableHostCheck:true
   // }
+  //去除首页加载全部js
+  chainWebpack: config =>{
+    config.plugins.delete('prefetch')
+    config.plugins.delete('preload')
+  },
+  //代码分包
   configureWebpack:config =>{
     return {
       optimization: {
@@ -43,9 +49,8 @@ module.exports = {
                   reuseExistingChunk: true
               }
           }
-        }
+        },
       },
-    
     }
   }
 }
