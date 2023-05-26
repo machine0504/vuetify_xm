@@ -341,6 +341,7 @@ export default {
               sweixin = res[i];
             }
           }
+          alert('sweixin:',sweixin)
           //唤醒微信小程序
           if (sweixin) {
             sweixin.launchMiniProgram(
@@ -351,9 +352,11 @@ export default {
               },
               //目标小程序点击返回App后执行的回调,在此接收binderror="launchAppError"的参数
               res => {
+                alert('执行成功')
                 alert(res)
               },
               err => {
+                alert('执行失败')
                 alert(err)
               }
             );
