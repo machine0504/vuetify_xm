@@ -310,17 +310,45 @@ export default {
       this.$router.push('/userManage/unit')
     },
     weixinFn() {
-      let u = navigator.userAgent;
-      let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-      let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-      if (isIOS) {
-        if (window.cordova) {
-          window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html', '_system');
+      // let u = navigator.userAgent;
+      // let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+      // let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+      // if (isIOS) {
+      //   if (window.cordova) {
+      //     window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html', '_system');
+      //   }
+      //   // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
+      // } else {
+      //   window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
+      // }
+      alert(window.plus)
+      window.plus.share.getServices(
+        res => {
+          let sweixin = null;
+          for (let i in res) {
+            if (res[i].id == 'weixin') {
+              sweixin = res[i];
+            }
+          }
+          //唤醒微信小程序
+          if (sweixin) {
+            sweixin.launchMiniProgram(
+              {
+                id: 'gh_54aec52edb07', //
+                type: 0, //小程序版本  0-正式版； 1-测试版； 2-体验版。
+                path: 'pages/component/index' //小程序的页面,用传的参数在小程序接值判断跳转指定页面
+              },
+              //目标小程序点击返回App后执行的回调,在此接收binderror="launchAppError"的参数
+              res => {
+                alert(res)
+              },
+              err => {
+                alert(err)
+              }
+            );
+          }
         }
-        // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
-      } else {
-        window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
-      }
+      )
     },
     selectplsq() {
       //跳转新界面
