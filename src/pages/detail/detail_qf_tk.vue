@@ -30,23 +30,24 @@
                 </v-tab>
                 <v-tab-item :eager='false' value="seller" key="seller">
                     <div class="modules-div">
-                        <div v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index">
+                        <div>
                             <div class="bit-title"><bit-title title="卖方信息"></bit-title></div>
-                            <div class="modules-content">
+                            <div  v-for="(gr, index) in yd_gr"  :key="'index1_'+index" class="modules-content">
                                 <v-card outlined>
-                                    <v-card-text class="pa-1 pb-3 pt-1">
-                                        <v-row class="pa-0 ma-0">
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="开发企业名称" v-model="gr.dwqch" disabled></bit-input></v-col>
-                                        </v-row>
-                                    </v-card-text>
-                                    <div v-for="(dl, index1) in gr.grxx" class="modules-content mt-2"  :key="'index1_'+index1">
+                                    <div v-if="gr.grlb=='出让方受托代理'">
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="代理人全称" v-model="dl.grqch" disabled></bit-input></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="代理人电话" v-model="dl.lxdh" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="代理人全称" v-model="gr.grqch" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="代理人电话" v-model="gr.lxdh" disabled></bit-input></v-col>
                                             </v-row>
                                         </v-card-text>
                                     </div>
+                                    <v-card-text v-else class="pa-1 pb-3 pt-1">
+                                        <v-row class="pa-0 ma-0">
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="开发企业名称" v-model="gr.grqch" disabled></bit-input></v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                    
                                 </v-card>
                             </div>
                            
@@ -54,18 +55,16 @@
                            
                         </div>
 					</div>
-                    <div  class="modules-div" v-for="(gr, index) in modulesData.jd_gr"  :key="'index1_'+index">
+                    <div  class="modules-div" v-for="(gr, index) in jd_gr"  :key="'index1_'+index">
                         <div class="bit-title"><bit-title title="买方信息"></bit-title></div>
                             <div class="modules-content">
                                 <v-card outlined>
-                                    <div v-for="(dl, index1) in gr.grxx" class="modules-content mt-2"  :key="'index1_'+index1">
-                                        <v-card-text class="pa-1 pb-3 pt-1">
-                                            <v-row class="pa-0 ma-0">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="买方姓名" v-model="dl.grqch" disabled></bit-input></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="卖方电话号码" v-model="dl.lxdh" disabled></bit-input></v-col>
-                                            </v-row>
-                                        </v-card-text>
-                                    </div>
+                                    <v-card-text class="pa-1 pb-3 pt-1">
+                                        <v-row class="pa-0 ma-0">
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="买方姓名" v-model="gr.grqch" disabled></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="卖方电话号码" v-model="gr.lxdh" disabled></bit-input></v-col>
+                                        </v-row>
+                                    </v-card-text>
                                 </v-card>
                             </div>
                         </div>
@@ -114,7 +113,8 @@
                                         <bit-input required auto-grow label="退款账户" v-model='modulesData.hd.cancelTheContract.spfzjjgtktkzh' :disabled='!canEditInfo'>
                                     </bit-input></v-col> -->
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
-                                        <bit-input :rules="formRules.NOEmpty" required auto-grow label="收款方名称" v-model='modulesData.hd.cancelTheContract.skdw'  :disabled='!canEditInfo'></bit-input>
+                                        <bit-input v-if="versionType.indexOf('北海')<0" :rules="formRules.NOEmpty" required auto-grow label="收款方名称" v-model='modulesData.hd.cancelTheContract.skdw'  :disabled='!canEditInfo'></bit-input>
+                                        <bit-select v-else required :noDefault='true' :rules="formRules.NOEmpty" auto-grow label="收款方名称" :items="skfmc"   item-text="grqch" item-value="grqch" v-model='modulesData.hd.cancelTheContract.skdw' :disabled='!canEditInfo'></bit-select>
                                     </v-col>
                                     <v-col v-if="versionType.indexOf('北海')>=0&&modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'" @click="showbankdialogFn(indext)"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input :rules="formRules.NOEmpty" readonly required auto-grow label="收款方开户行" v-model='modulesData.hd.cancelTheContract.skdwkhh'  :disabled='!canEditInfo'></bit-input></v-col>
@@ -241,6 +241,10 @@ export default {
 
             titleString:'收款企业',
             showbankdialog:false,
+
+            jd_gr:[],
+            yd_gr:[],
+            skfmc:[]
          
         }
     },
@@ -253,6 +257,15 @@ export default {
         this.ywxh = this.$route.query.ywxh
         this.ywdy = await this.getYwdy()
         await this.initYw()
+        this.$loading.show()
+        let zhuxiao = await this.$api.queryDetailData({ ywbh: this.modulesData.ssywbh})
+        this.yd_gr = zhuxiao.yd_gr.filter(item=>{
+            return item.qllb =='所有权'
+        })
+        this.jd_gr = zhuxiao.jd_gr.filter(item=>{
+            return item.qllb =='所有权'
+        })
+        this.skfmc = [...this.jd_gr,...this.yd_gr]
         this.getRightHolderConfirmData(()=>{
             this.btnTypeFn()
         })
