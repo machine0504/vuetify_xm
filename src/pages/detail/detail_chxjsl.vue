@@ -195,7 +195,7 @@
               <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jsydghxkzh'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="用地面积" v-model='saveInfo.jd_f.zdmj' auto-grow disabled></bit-input>
+              <bit-input label="用地面积" v-model='saveInfo.jd_f.ydmj' auto-grow disabled></bit-input>
             </v-col>
           </v-row>
           <div v-if="isBeiHai" class="bit-title">
