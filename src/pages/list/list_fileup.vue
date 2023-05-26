@@ -32,7 +32,6 @@
 					<span style="width: 0 !important;"></span>
                     <v-btn @click="deletefile(item)" v-if="grInfo.dwinfo.dwlb=='住建/房管'"    class="ml-1 l0" color="error" >
 					    删除
-				
 					</v-btn>
 					<v-btn @click="fileExport(item)"    class="ml-1 l0" color="primary" >
 					    下载
@@ -52,6 +51,9 @@
         <div class='up-button-box'  v-if="grInfo.dwinfo.dwlb=='住建/房管'">
             <v-btn class="mb-1 ml-2 mt-1" @click='showdio=true' color="primary">
                 文件上传
+            </v-btn>
+            <v-btn class="mb-1 ml-2 mt-1" @click='excelExport=true' color="primary">
+                数据导出
             </v-btn>
         </div>
 	     <v-dialog v-model="showdio" max-width="500">
@@ -92,7 +94,27 @@
 			</v-card-actions>
             </v-card>
         </v-dialog>
-
+        
+        <v-dialog v-model="excelExport" max-width="500">
+            <v-card>
+            <v-card-text style='padding-top:20px'>
+                <v-form ref="submit_form" >
+                    <bit-date  :noDefault='true'  date :today="false" label="起始时间"  v-model="start"  clearable ></bit-date>
+                    <bit-date  :noDefault='true'  date :today="false" label="终止时间"  v-model="end"  clearable ></bit-date>
+                </v-form>
+            </v-card-text>
+            <v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn   class='huituianniu' rounded
+					 @click='excelExport=false'>
+						取消
+					</v-btn>
+					<v-btn style='margin-left:30px' @click ='exportExcleClick'     class='tijiaoanniu' rounded >
+						确定
+					</v-btn>
+			</v-card-actions>
+            </v-card>
+        </v-dialog>
         
 	
 		
@@ -100,6 +122,7 @@
 </template>
 
 <script>
+import axios from 'axios';
 	export default {
         name:'list_fileup',
 		components: {
@@ -136,6 +159,9 @@
             data:null,
 
             showfilename:"",
+            excelExport:false,
+            start:'',
+            end:''
             }
 		},
 		
@@ -157,6 +183,34 @@
 
 		},
 		methods: {
+            exportExcleClick(){
+                if(this.end<this.start){
+                    this.$message.error('起始时间不能小于终止时间')
+                    return false
+                }
+                let no_response_instance = axios.create();
+                no_response_instance.interceptors.request.use(config => {
+                    config = Object.assign({
+                        baseURL: window.baseConfig.baseUrl,
+                        timeout: 1800000
+                    }, config);
+                    config.headers = {
+                        ...config.headers,
+                        ...{'AITTUSERTOKEN': window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
+                    }
+                    return config;
+                }, error => Promise.reject(error));
+                no_response_instance.get(`/v2/business/down/load?start=${this.start}  00:00:00&end=${this.end} 23:59:59`).then(res=>{
+                    const data = res.data;
+                    const blob = new Blob([data],{type: "application/vnd.ms-excel;charset=utf-8;"});
+                    const blobUrl = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.download = '重庆市存量房网签数量统计';
+                    a.href = blobUrl;
+                    a.click();
+                    document.body.removeChild(a)
+                })
+            },
             deletedata(){
                 this.data = null
                 this.suffix = ''
