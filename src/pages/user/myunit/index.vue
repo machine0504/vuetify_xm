@@ -327,6 +327,7 @@ export default {
       // } else {
       //   window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
       // }
+      alert(this.plus)
       this.plus.share.getServices(
         res => {
           let sweixin = null;
