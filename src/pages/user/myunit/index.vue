@@ -287,8 +287,14 @@ export default {
       dqDwListTotal: 1,//当前单位列表总长度,
       dqDwcurrPageNo: 1,//当前单位列表页
       queryDwqch: '',
-      searchShow: true
+      searchShow: true,
+      plus: ''
     };
+  },
+  beforeCreate() {
+    document.addEventListener('plusready', function () {
+      this.plus = window.plus
+    }, false)
   },
   async mounted() {
     //重新加载以后清除掉  vuex中不需要加载的参数
@@ -321,8 +327,7 @@ export default {
       // } else {
       //   window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
       // }
-      alert(window.plus)
-      window.plus.share.getServices(
+      this.plus.share.getServices(
         res => {
           let sweixin = null;
           for (let i in res) {
