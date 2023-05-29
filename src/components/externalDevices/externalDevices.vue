@@ -297,6 +297,7 @@ export default {
     connectFn() {
       if (this.deviceNo) {
         if ("WebSocket" in window) {
+          console.log(896)
           this.disableConnet=false
           this.connectLoadingShow = true;
           var websocketAddress = `ws://${this.deviceNo}:${this.devicedk}/`;
@@ -383,19 +384,19 @@ export default {
     reconnect() {
       //重新连接
       var that = this;
-      /*eslint-disable*/
-      if (that.lockReconnect) {
-        return;
-      }
-      that.lockReconnect = true;
-      //没连接上会一直重连，设置延迟避免请求过多
-      that.timeoutnum && clearTimeout(that.timeoutnum);
-      that.timeoutnum = setTimeout(function () {
-        //新连接
-        that.connectFn();
-        that.lockReconnect = false;
-        that.reconnectAttempts++;
-      }, 5000);
+        /*eslint-disable*/
+        if (that.lockReconnect) {
+          return;
+        }
+        that.lockReconnect = true;
+        //没连接上会一直重连，设置延迟避免请求过多
+        that.timeoutnum && clearTimeout(that.timeoutnum);
+        that.timeoutnum = setTimeout(function () {
+          //新连接
+          that.connectFn();
+          that.lockReconnect = false;
+          that.reconnectAttempts++;
+        }, 5000);
     },
     reset() {
       //重置心跳

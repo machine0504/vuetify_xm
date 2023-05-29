@@ -529,10 +529,10 @@ function customMenuAddGroup(menu){
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
                     menu[i].children.push(tlfypj)
                 }
-                if(window.baseConfig.versionType.indexOf('邢台') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
-                    menu[i].children.push(xtfyzx)
-                    menu[i].children.push(xtjc)
-                }
+                // if(window.baseConfig.versionType.indexOf('邢台') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
+                //     menu[i].children.push(xtfyzx)
+                //     menu[i].children.push(xtjc)
+                // }
             }
             else if(v.fzmc=='预售许可业务办理'){
                 if((grInfo.dqdwlb == '开发企业'||(grInfo.dqdwlb == '住建/房管'&&window.baseConfig.versionType.indexOf('邢台') != -1)) && window.baseConfig.versionType.indexOf('重庆') == -1 && window.baseConfig.versionType.indexOf('府谷') == -1){
