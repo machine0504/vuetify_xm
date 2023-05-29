@@ -36,8 +36,6 @@ Vue.component('vue-simple-verify', VueSimpleVerify)
 //引入loading组件
 import Loading from './components/Loading'
 Vue.use(Loading)
-Vue.prototype.$loading.show();
-
 //引入百分比loading组件
 import Progress from './components/Progress'
 Vue.use(Progress)

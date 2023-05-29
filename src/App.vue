@@ -632,7 +632,6 @@ export default {
       } else {
         window.dlshi = window.baseConfig.versionType ? window.baseConfig.versionType : '';
       }
-      await this.$loading.show();
       let tyzyData = {}
       if (window.baseConfig.versionType == '体验区开发') {
         tyzyData.tyzybslb = '';

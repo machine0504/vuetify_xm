@@ -272,7 +272,9 @@ export default {
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
 					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
-				}else if(item.llywmc.indexOf('资金监管协议')!=-1){
+				}else if(item.llywmc.indexOf('期转现') != -1){
+					this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
+			    }else if(item.llywmc.indexOf('资金监管协议')!=-1){
 					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				}else if(item.llywmc.indexOf('资金监管收款')!=-1){
 					this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -303,7 +305,7 @@ export default {
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
 					this.$bit.router.push('/detailys_zjghs', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else if (item.llywmc.indexOf('现售许可') != -1) {
-					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+					this.$bit.router.push('/detailXian_Shou', { ywbh: item.ywbh, ywxh: item.hddyxh });
 				} else {
 					if (this.$bit.isStaffFn(item,item)==='是') {
 						this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });

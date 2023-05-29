@@ -3444,7 +3444,11 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		}
 	}
 	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-		if ( hddy.sjywmc.indexOf( '期房买卖注销' ) < 0&&(hddy.sjywmc.indexOf( '期房开发企业更内容' ) != -1|| hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0) ) {
+		//邢台市 继承和法院判决都不需要签字
+		if(modulesData.hd.ywxlxh=='18221'||modulesData.hd.ywxlxh=='18200'){
+        
+		}
+		else if ( hddy.sjywmc.indexOf( '期房买卖注销' ) < 0&&(hddy.sjywmc.indexOf( '期房开发企业更内容' ) != -1|| hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0) ) {
 			let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: ywbh} )
 			if(shifoubaocun&&shifoubaocun.ywsfxyqz!='否'){
 				await Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: ywbh,ywsfxyqz: '是'} )

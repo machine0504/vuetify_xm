@@ -287,8 +287,11 @@ export default {
       dqDwListTotal: 1,//当前单位列表总长度,
       dqDwcurrPageNo: 1,//当前单位列表页
       queryDwqch: '',
-      searchShow: true
+      searchShow: true,
     };
+  },
+  beforeCreate() {
+    document.addEventListener('plusready', this.plusReady, false)
   },
   async mounted() {
     //重新加载以后清除掉  vuex中不需要加载的参数
@@ -310,17 +313,56 @@ export default {
       this.$router.push('/userManage/unit')
     },
     weixinFn() {
-      let u = navigator.userAgent;
-      let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-      let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-      if (isIOS) {
-        if (window.cordova) {
-          window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html', '_system');
-        }
-        // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
+      // let u = navigator.userAgent;
+      // let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+      // let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+      // if (isIOS) {
+      //   if (window.cordova) {
+      //     window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html', '_system');
+      //   }
+      //   // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
+      // } else {
+      //   window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
+      // }
+      if (window.plus) {
+        this.plusReady()
       } else {
-        window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
+        document.addEventListener('plusready', this.plusReady, false);
       }
+    },
+    plusReady() {
+      // APP-PLUS：仅出现在 App 平台下的代码
+      /*eslint-disable*/
+      plus.share.getServices(
+        res => {
+          let sweixin = null;
+          for (let i in res) {
+            if (res[i].id == 'weixin') {
+              sweixin = res[i];
+            }
+          }
+          alert('sweixin:',sweixin)
+          //唤醒微信小程序
+          if (sweixin) {
+            sweixin.launchMiniProgram(
+              {
+                id: 'gh_54aec52edb07', //
+                type: 0, //小程序版本  0-正式版； 1-测试版； 2-体验版。
+                path: 'pages/component/index' //小程序的页面,用传的参数在小程序接值判断跳转指定页面
+              },
+              //目标小程序点击返回App后执行的回调,在此接收binderror="launchAppError"的参数
+              res => {
+                alert('执行成功')
+                alert(res)
+              },
+              err => {
+                alert('执行失败')
+                alert(err)
+              }
+            );
+          }
+        }
+      )
     },
     selectplsq() {
       //跳转新界面
