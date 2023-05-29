@@ -1514,6 +1514,11 @@ export default {
                 })
               }
             })
+            this.$confirm(res.msg, [
+              {
+                text: "知道啦",
+              },
+            ]);
           } else {
             this.$confirm("未找到,请手动上传.014MDX", [
               {
@@ -1606,6 +1611,17 @@ export default {
                 )
               }
             }
+            this.$confirm(res.msg, [
+              {
+                text: "知道啦",
+              },
+            ]);
+          } else {
+            this.$confirm("未找到,请手动上传.014MDX", [
+              {
+                text: "知道啦",
+              },
+            ]);
           }
         }
       })
@@ -1728,6 +1744,11 @@ export default {
               })
             }
           })
+          this.$confirm(res.msg, [
+            {
+              text: "知道啦",
+            },
+          ]);
         } else {
           this.$confirm("未找到,请手动上传.014MDX", [
             {
