@@ -390,6 +390,7 @@ export default {
 										this.bcysmj += this.spfzhlist[i].hList[l].jzmj;
 										//拟售单价以及总价等显示处理
 										if(this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 )){
+											console.log('未办结状态00000')
 											this.saveInfo.jd_ql.syq.forEach((syq) => {
 												if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
 													this.spfzhlist[i].hList[l].nsdj=syq.cjjg;
@@ -397,6 +398,11 @@ export default {
 													this.spfzhlist[i].hList[l].nszj=this.roundFun(syq.cjjg*this.saveInfo.jd_f.zhlist[c].hlist[e].jzmj,2);
 												}
 											});
+										}else{
+											console.log('已办结状态0000')
+											this.spfzhlist[i].hList[l].nsdj = this.saveInfo.jd_f.zhlist[c].hlist[e].nsdj;
+											this.spfzhlist[i].hList[l].nszj = this.saveInfo.jd_f.zhlist[c].hlist[e].nszj;
+											this.spfzhlist[i].hList[l].zxsp = this.saveInfo.jd_f.zhlist[c].hlist[e].zxsp;
 										}
 									}	
 								}
