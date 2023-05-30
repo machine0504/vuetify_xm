@@ -3,6 +3,7 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import store from '../store/index'
 import RouterCtt from './router-ctt'
+import RouterXiAn from './xian'
 import RouterWxt from './router-wxt'
 import loginRouter from './login_router'
 import indexRouter from './index_router'
@@ -26,6 +27,7 @@ let router = new Router({
 		redirect: '/index'
 	},
 	...RouterCtt,
+	...RouterXiAn,
 	...RouterWxt,
 	...loginRouter,
 	...indexRouter,

@@ -169,6 +169,8 @@ export default {
 									for(let e = 0; this.data.jd_f.zhlist[c].hlist.length > e; e++){
 										if(this.spfzhlist[i].hList[l].hxh==this.data.jd_f.zhlist[c].hlist[e].hxh){
 											this.spfzhlist[i].hList[l].sfyx = '1';
+											this.spfzhlist[i].hList[l].nsdj = this.data.jd_f.zhlist[c].hlist[e].nsdj;
+											this.spfzhlist[i].hList[l].nszj = this.data.jd_f.zhlist[c].hlist[e].nszj;
 											this.bcysts++;
 											this.bcysmj += this.spfzhlist[i].hList[l].jzmj;
 										}	

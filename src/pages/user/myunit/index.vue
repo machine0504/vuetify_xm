@@ -358,22 +358,22 @@ export default {
       this.$router.push('/userManage/unit')
     },
     weixinFn() {
-      // let u = navigator.userAgent;
-      // let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-      // let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-      // if (isIOS) {
-      //   if (window.cordova) {
-      //     window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html', '_system');
-      //   }
-      //   // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
-      // } else {
-      //   window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
-      // }
-      if (window.plus) {
-        this.plusReady()
+      let u = navigator.userAgent;
+      let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+      let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+      if (isIOS) {
+        if (window.cordova) {
+          window.cordova.InAppBrowser.open('http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html', '_system');
+        }
+        // window.location.href="weixin://dl/business/?t=GpFzOMxuzua"
       } else {
-        document.addEventListener('plusready', this.plusReady, false);
+        window.location.href = 'http://test.mpay8.cn/pages/20230420/DMqDt8qeEJO5l2C.html'
       }
+      // if (window.plus) {
+      //   this.plusReady()
+      // } else {
+      //   document.addEventListener('plusready', this.plusReady, false);
+      // }
     },
     plusReady() {
       // APP-PLUS：仅出现在 App 平台下的代码
