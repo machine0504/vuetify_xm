@@ -245,9 +245,8 @@ export default {
 	  allzhlistData:[],
     };
   },
-
   async mounted() {
-    this.$loading.show();
+	this.$loading.show()
     this.ywbht = this.$route.query.ywbh;
     this.ywxh = this.$route.query.ywxh;
     //获取业务定义
@@ -415,7 +414,8 @@ export default {
     async submitNem() {
       if (this.$refs.submitform.validate()) {
         this.$loading.show();
-        await this.$api.saveData(this.saveInfo)
+		await this.$http.post('/v2/business/saveHdInfo',{ywbh:this.ywbht,hd:{...this.saveInfo.hd}});
+       //await this.$api.saveData(this.saveInfo)
         this.$loading.show();
         this.$api.submitData({
             ywbh: this.$route.query.ywbh,
