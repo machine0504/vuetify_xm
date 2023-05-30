@@ -146,7 +146,7 @@
 													</v-col>
 													<!-- 法定代表人 -->
 													<template v-for="(fd, index2) in gr.grxx">
-														<template v-if="fd.grlb === '法定代表人'">
+														<template v-if="fd.grlb === '法定代表人'&&versionType.indexOf('北海')<0">
 															<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input :disabled="!canEditYHFn()" auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
 															</v-col>
