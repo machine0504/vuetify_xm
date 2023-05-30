@@ -47,9 +47,9 @@
               <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="证件号码" :rules="validateRules.nameRules" v-model="currentItem.zjhm" :autoGrow="true"></bit-input>
               </v-col>
-              <v-col cols="12" sm="12" md="12" lg="12">
+              <!-- <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="资质证件全称" :rules="validateRules.nameRules" v-model="currentItem.zzzjqc"></bit-input>
-              </v-col>
+              </v-col> -->
               <!-- <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="合同号" :rules="validateRules.nameRules" v-model="currentItem.hth"></bit-input>
               </v-col>
@@ -137,7 +137,7 @@ export default {
         { text: '单位序号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dwxh' },
         { text: '单位全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dwqch', },
         { text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjhm', },
-        { text: '证件全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zzzjqc', },
+        // { text: '证件全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zzzjqc', },
         { text: '开户银行', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'khyh' },
         { text: '联行号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'lhh' },
         { text: '银行账户', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'yhzh' },
