@@ -451,6 +451,42 @@
 								v-model="datainfo.hd.mortgageInfo.zzsj"
 							></bit-input>
 						</v-col>
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'"   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-select
+								disabled
+								noDefault
+								auto-grow 
+								label="是否同意带抵押过户" 
+								v-model="ydyghxx.SFTYDDYGH" 
+								:items="$selectList.boolean" 
+								itemValue="dicvalue"  
+								itemText="dickey" 
+							></bit-select>
+						</v-col>
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'"   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-select
+								disabled
+								noDefault
+								auto-grow 
+								label="贷款是否结清" 
+								v-model="ydyghxx.DKSFJQ" 
+								:items="$selectList.boolean" 
+								itemValue="dicvalue"  
+								itemText="dickey" 
+							></bit-select>
+						</v-col>
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'"   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-select
+								disabled
+								noDefault
+								auto-grow 
+								label="原抵押业务是否注销" 
+								v-model="ydyghxx.YDYYWSFZX" 
+								:items="$selectList.boolean" 
+								itemValue="dicvalue"  
+								itemText="dickey" 
+							></bit-select>
+						</v-col>
 				</v-row>
 			    </v-card-text>
 		    </v-card>
@@ -540,6 +576,42 @@
 								maxlength="200"
 								v-model="maimaidata.hd.mortgageInfo.zzsj"
 							></bit-input>
+						</v-col>
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'"   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-select
+								disabled
+								noDefault
+								auto-grow 
+								label="是否同意带抵押过户" 
+								v-model="ydyghxx.SFTYDDYGH" 
+								:items="$selectList.boolean" 
+								itemValue="dicvalue"  
+								itemText="dickey" 
+							></bit-select>
+						</v-col>
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'"   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-select
+								disabled
+								noDefault
+								auto-grow 
+								label="贷款是否结清" 
+								v-model="ydyghxx.DKSFJQ" 
+								:items="$selectList.boolean" 
+								itemValue="dicvalue"  
+								itemText="dickey" 
+							></bit-select>
+						</v-col>
+						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'"   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+							<bit-select
+								disabled
+								noDefault
+								auto-grow 
+								label="原抵押业务是否注销" 
+								v-model="ydyghxx.YDYYWSFZX" 
+								:items="$selectList.boolean" 
+								itemValue="dicvalue"  
+								itemText="dickey" 
+							></bit-select>
 						</v-col>
 				</v-row>
 			    </v-card-text>
@@ -833,14 +905,17 @@ export default {
 			sfddygh:'0',
 			diyaren:{},
 			clfskfje:'',
+			ydyghxx:{}
 		};
 	},
 	async created() {
 			if(this.datainfo.hd.mortgageInfo&&this.datainfo.hd.mortgageInfo.ydkhtbh){
 				this.sfddygh = 1
+				this.hqydyghxx(this.datainfo.ywbh)
 			}
 			if(this.maimaidata&&this.maimaidata.hd&&this.maimaidata.hd.mortgageInfo&&this.maimaidata.hd.mortgageInfo.ydkhtbh){
 				this.sfddygh = 1
+				this.hqydyghxx(this.maimaidata.ywbh)
 			}
 	},
 	async mounted() {
@@ -900,6 +975,12 @@ export default {
 
 	},
 	methods: {
+		//获取原抵押过户信息
+		hqydyghxx(zjjgZxYwbh){
+			this.$http.post('/clfzjjg/getYdyxx',{YTHYWBH:zjjgZxYwbh}).then(res=>{
+                this.ydyghxx = res
+			})
+		},
 		//改变监管总金额
 		changeData(){
 			if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0&&	this.firstval=='自愿接受资金监管'){
