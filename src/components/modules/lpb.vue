@@ -95,7 +95,8 @@
                         <span class="zd-zd-l">
                           <span class="zd-zd-l-zd">{{zd.zdmc}}</span><span class="zd-zd-l-fh">:</span>
                         </span>
-                        <span class="zd-zd-r">{{h[zd.zd]}}</span>
+                        <span class="zd-zd-r" style="white-space: nowrap;" v-if="zd.fn">{{zd.fn(h)}}</span>
+                        <span class="zd-zd-r" style="white-space: nowrap;" v-else>{{h[zd.zd]}}</span>
                       </span>
                       <span class="dw" v-if="zd.dw"> {{zd.dw}}</span>
                     </span>
@@ -534,7 +535,7 @@ export default {
       rowStyleOption: {
         hoverHighlight: false,
       },
-      allzd: [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '房屋性质', zd: 'fwxz' }, { zdmc: '装修水平', zd: 'zxsp' }, { zdmc: '拟售单价', zd: 'nsdj', dw: '元/㎡' }, { zdmc: '拟售总价', zd: 'nszj', dw: '元' }, { zdmc: '成交价格', zd: 'cjjg', dw: '元' }, { zdmc: '户型', zd: 'hx' }],
+      allzd: [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '房屋性质', zd: 'fwxz' }, { zdmc: '装修水平', zd: 'zxsp' }, { zdmc: '拟售单价', zd: 'nsdj', dw: '元/㎡' }, { zdmc: '拟售总价', zd: 'nszj', dw: '元' }, { zdmc: '成交单价', zd: 'cjdj', dw: '元/㎡',fn:(h)=>{return (h.cjjg&&+h.jzmj)?(this.$bit.roundFun(h.cjjg/+h.jzmj,2)):'';} }, { zdmc: '成交价格', zd: 'cjjg', dw: '元' }, { zdmc: '户型', zd: 'hx' }],
       showZD: [],
       showZDArr: ['ghyt'],
       lpbHeaders: [],
