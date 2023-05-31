@@ -56,7 +56,10 @@ export default {
         let herfStr = window.location.href;
 				let bjzwLoginUrl; 
 				bjzwLoginUrl =  'http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri='+ encodeURIComponent(herfStr);
-        this.$bit.router.push('/goThreePage', { payUrl: bjzwLoginUrl })
+        //this.$bit.router.push('/goThreePage', { payUrl: bjzwLoginUrl })
+        if (window.cordova) {
+          window.cordova.InAppBrowser.open(bjzwLoginUrl, '_blank');
+        }
       }else{
 				let herfStr = window.location.href;
 				let bjzwLoginUrl; 
