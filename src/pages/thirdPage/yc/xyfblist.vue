@@ -11,6 +11,7 @@ export default {
     created(){
         var token=localStorage.getItem('isToken')
         if(this.$bit.deviceType=='PC'){
+           alert('即将打开新页面!')
             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                 if(window.baseConfig.lb.indexOf('测试')!=-1){   
                     window.open(`http://yancheng.bit-service.com:8082/www/index.html#/xyfblist?token=${token}`)
