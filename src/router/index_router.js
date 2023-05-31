@@ -209,6 +209,18 @@ export default [{
         name:'znkf',
         component:()=>import('@/pages/thirdPage/znkf')
     },
+    //企业资质发布
+    {
+        path:'/third_page/zzfblist',
+        name:'zzfblist',
+        component:()=>import('@/pages/thirdPage/yc/zzfblist')
+    },
+    //企业信用发布
+    {
+        path:'/third_page/xyfblist',
+        name:'xyfblist',
+        component:()=>import('@/pages/thirdPage/yc/xyfblist')
+    },
     //铜陵-不动产登记可视化查询
     {
         path:'/third_page/bdckshcx',
