@@ -309,7 +309,8 @@ export default {
 				        this.isPdfable=false
 				    }
 
-                    if(this.grInfo.dwinfo.dwlb.indexOf('资规')!==-1||this.grInfo.dwinfo.dwlb.indexOf('住建')!==-1){
+                    if(this.grInfo.dwinfo.dwlb.indexOf('资规')!==-1||this.grInfo.dwinfo.dwlb.indexOf('住建')!==-1 
+					 || (this.versionType.indexOf("北海")!==-1&&this.wdlb.indexOf("HTMB-MMHT-QFFW")!=-1)){
                         this.isPdfable=true
                     }
 				
