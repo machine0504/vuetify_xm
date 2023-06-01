@@ -86,6 +86,10 @@
         <v-switch color="#6595f4" label="批量选中授权" value="批量选中授权" hide-details dense class="swtich" @change="selectplsq"></v-switch>
         <v-switch color="#6595f4" label="全部选中授权" value="全部选中授权" hide-details dense class="swtich" @change="selectqbxz"></v-switch>
       </div>
+      <div class="grqchsearch" v-if="(memberShow||adminshow)&&grInfo.dqdwlb != '有房家庭'&&pageTotal > 1">
+            <v-text-field placeholder="请输入姓名搜索" filled rounded dense v-model="queryGrqch" background-color="#fff" color="#ccc" prepend-inner-icon="mdi-cloud-search-outline" class="search-text"></v-text-field>
+            <button class="search-btn" @click="searchPersonByGrqch">搜索</button>
+      </div>
       <v-card-text v-if="(versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">
         <v-expansion-panels popout focusable>
           <v-expansion-panel v-for="(item, i) in memberData" :key="i" @click="sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)">
@@ -287,6 +291,7 @@ export default {
       dqDwListTotal: 1,//当前单位列表总长度,
       dqDwcurrPageNo: 1,//当前单位列表页
       queryDwqch: '',
+      queryGrqch:'',
       searchShow: true,
     };
   },
@@ -309,6 +314,46 @@ export default {
     })
   },
   methods: {
+    //模糊查人
+    async searchPersonByGrqch(){
+      if (this.queryGrqch) {
+        await this.$http.post('/organization/management/getAllPerson', {
+          currPageNo: 1,
+          pageSize: 100,
+          query:{
+            grqch: this.queryGrqch
+          }
+        }).then(res => {
+          if(res.rows.length>0){
+            this.queryGrqch=''
+            this.memberData = res.rows;
+          }else{
+            this.$confirm('搜索信息不存在!',[{
+              text:'知道了',
+              onPress:()=>{
+                this.queryGrqch=''
+              }
+            }])
+          }
+        });
+      } else {
+        await this.$http.post('/organization/management/getAllPerson', {
+          currPageNo: this.currPageNo,
+          pageSize: 20,
+          query:{
+            grqch: this.queryGrqch
+          }
+        }).then(res => {
+          if(res.rows.length>0){
+            this.memberData = res.rows;
+          }else{
+            this.$confirm('搜索信息不存在!',[{
+              text:'知道了'
+            }])
+          }
+        });
+      }
+    },
     userManage() {
       this.$router.push('/userManage/unit')
     },
@@ -1153,6 +1198,23 @@ export default {
 .search {
   display: flex;
   width: 100%;
+  .search-text {
+    width: 90%;
+  }
+  .search-btn {
+    margin-left: 20px;
+    width: calc(10% - 20px);
+    min-width: 100px;
+    height: 40px;
+    background: #6595f4;
+    border-radius: 20px;
+    color: #fff;
+  }
+}
+.grqchsearch{
+  display: flex;
+  width: 100%;
+  padding-right: 16px;
   .search-text {
     width: 90%;
   }

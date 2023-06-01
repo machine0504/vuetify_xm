@@ -55,6 +55,7 @@ export default {
     }
   },
   created() {
+    console.log(555666777888)
     this.$emit('dqbotval', 2)
     //给app.vue传递值表示是新版界面 
     this.$emit('newpage', true)

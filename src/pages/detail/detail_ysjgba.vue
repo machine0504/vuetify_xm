@@ -139,7 +139,7 @@
         							      <v-row align="center" justify="center" cols="4" >
         							        <div class='a-upload'>
         							          <label for='shuju'></label>
-        							          <input type="file" id="shuju" @change="uploadFile1($event,item.zxh)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
+        							          <input type="file" id="shuju" @change="uploadFile1($event,item.zxh,item.zhdjdydm)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
         							        </div>
         							      </v-row>
         							    </v-row>
@@ -270,7 +270,7 @@ export default {
 	  	}
 	  },
     //新增一个excel文件上传功能
-	async uploadFile1(e,zxh) {
+	async uploadFile1(e,zxh,zhdjdydm) {
 	  let file = Array.from(e.target.files);
 	  file.forEach((v) => {
 	    if (v.type.split("/")[1].indexOf('sheet') != -1 || v.type.split("/")[1].indexOf('excel') != -1) {
@@ -293,6 +293,7 @@ export default {
 	            fileName: v.name,
 	            fileData: that.valueUrl.split(",")[1],
 				zxh:zxh,
+				zhdjdydm:zhdjdydm,
 				istemplate:"template"
 	          }).then((res) => {
 				  console.log("res", res);
