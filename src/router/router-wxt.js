@@ -1137,4 +1137,9 @@ export default [
 		name: 'userManage_user',
 		component: () => import('@/pages/userManage/user')
 	},
+	{
+		path: '/reportforms',
+		name: 'reportforms',
+		component: () => import('@/pages/reportforms/reportforms')
+	},
 ]

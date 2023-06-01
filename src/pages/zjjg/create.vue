@@ -126,7 +126,7 @@
 															v-model="gr.dwqch"
 															auto-grow
 															dense
-											        chips
+											                chips
 															@change="changeFnjgyh(gr)"
 															:items="jgyhlist"
 															itemText="dwqch"
