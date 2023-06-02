@@ -1357,7 +1357,7 @@ export default {
 		//获取资金监管银行
 		async getDwListByDwlb(){
 			await this.$loading.show();
-			await this.$api.getDwListByDwlb({dwlb:'监管银行',js:'存量房监管账户'}).then(async res=>{
+			await this.$api.queryDwListInfoByDwlb({dwlb:'监管银行',js:'存量房监管账户'}).then(async res=>{
 				if(window.baseConfig.versionType.indexOf('重庆')<0){
                     this.jgyhData = [{dwqch:'请选择监管银行',khyh:'请选择监管银行',dwxh:''},...res];
 				}else{
