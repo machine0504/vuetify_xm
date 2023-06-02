@@ -126,7 +126,7 @@
 															v-model="gr.dwqch"
 															auto-grow
 															dense
-											        chips
+											                chips
 															@change="changeFnjgyh(gr)"
 															:items="jgyhlist"
 															itemText="dwqch"
@@ -146,7 +146,7 @@
 													</v-col>
 													<!-- 法定代表人 -->
 													<template v-for="(fd, index2) in gr.grxx">
-														<template v-if="fd.grlb === '法定代表人'">
+														<template v-if="fd.grlb === '法定代表人'&&versionType.indexOf('北海')<0">
 															<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input :disabled="!canEditYHFn()" auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
 															</v-col>
@@ -720,7 +720,7 @@ export default {
 			this.jldwList =  await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' })
 			this.sgdwList = await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' })
 			this.yhList = await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' })
-			this.jgyhlist = await this.$api.queryDwListInfoByDwlb({ dwlb: '监管银行' })
+			this.jgyhlist = await this.$api.queryDwListInfoByDwlb({ dwlb: '监管银行',js:"预售房监管银行" })
 			if (callback) {
 				callback();
 			}
