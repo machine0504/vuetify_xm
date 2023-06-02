@@ -231,6 +231,7 @@ export default {
         this.spouseData = res.spouse ? [res.spouse] : [];
         console.log(120, this.spouseData.length, this.canEdit)
         this.childrenData = res.children ? res.children : [];
+				this.data.jtcy = [...this.spouseData, ...this.childrenData];
         this.dwid = res.dwxh;
         this.dwqch = res.dwqch;
       });
