@@ -21,15 +21,29 @@
                 
                </div>
                <div class="report-left-select">
-                    <div class="report-left-select-title">
+                    <div class="report-left-select-title" v-if="active == '维度'">
                         查询字段
                     </div>
-                    <div class="report-left-select-content">
-                        <div class="report-left-select-item" v-for="item in hang " :key='item'>
-                            <div class="checkbox">
-                                <v-checkbox v-model="checkbox" >
+                    <div  class="report-left-select-title" v-if="active == '测度'">
+                        显示字段
+                    </div>
+                    <div class="report-left-select-content" v-if="active == '维度'">
+                        <div class="report-left-select-item" v-for="(item,index) in searchInfo " :key='item+index'>
+                            <div class="checkbox" @click="selectWeiDu">
+                                <v-checkbox  :value="item.text" v-model="searchClick" >
                                     <template v-slot:label>
-                                        <div >{{item}}</div>
+                                        <div >{{item.text}}</div>
+                                    </template>
+                                </v-checkbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="report-left-select-content" v-if="active == '测度'">
+                        <div class="report-left-select-item" v-for="(item,index) in tableInfo " :key='item+index'>
+                            <div class="checkbox" @click="selectceidu">
+                                <v-checkbox  :value="item.text" v-model="dataClick" >
+                                    <template v-slot:label>
+                                        <div >{{item.text}}</div>
                                     </template>
                                 </v-checkbox>
                             </div>
@@ -42,8 +56,26 @@
                     <v-card>
                         <v-card-text >
                             <v-row class="pa-0 ma-0">
-                                <v-col v-for="item in hang" :key="item" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-                                    <v-text-field dense :label="item"></v-text-field>
+                                <v-col v-for="(item,index) in SearchChecked" :key="item+index" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                    <v-text-field v-if="item.tpye == 'input'" dense :label="item.text"></v-text-field>
+                                    <v-select v-if="item.tpye == 'select'" dense :label="item.text"></v-select>
+                                    <v-menu
+                                        v-if="item.tpye == 'date'"
+                                        ref="menu"
+                                        v-model="item.menu"
+                                        :close-on-content-click="false"
+                                        transition="scale-transition"
+                                        offset-y
+                                        max-width="290px"
+                                        min-width="auto"
+                                    >
+                                        <template v-slot:activator="{ on, attrs }">
+                                            <v-text-field dense  @click:append="item.menu = true" label="结束时间" readonly v-bind="attrs" v-on="on"  ></v-text-field>
+                                        </template>
+                                        <v-date-picker @change="item.menu = false" v-model="searchInfo.endDateStr"  type="month" no-title scrollable locale="ch">
+                                    
+                                        </v-date-picker>
+                                    </v-menu>
                                 </v-col>
                             </v-row>
                         </v-card-text>
@@ -53,8 +85,8 @@
                 <div class="report-right-result">
                     <v-card  class="pa-1 pb-3 pt-1">
                         <v-data-table
-                        :headers="headers"
-                        :items="desserts"
+                        :headers="datachecked"
+                        :items="datainfo"
                         disable-pagination
                         hide-default-footer
                         ></v-data-table>
@@ -67,31 +99,104 @@
 
 <script>
     export default {
-        name: 'cqdyqk',
+        name: 'reportforms',
         data() {
             return {
-                hang:['行政区划','项目名称','小区','户型居室','建筑结构','户型结构','房屋朝向',],
-                active:'维度',
-               
-                tablist:[{text:'维度',icon:'mdi-database-check-outline'},{text:'测度',icon:'mdi-file-search-outline'},{text:'展示方式',icon:'mdi-database-check-outline'},],
-                headers: [
-                 
-                    { text: '房屋类型', value: 'calories' },
-                    { text: '成交单价', value: 'fat' },
-                    { text: '成交金额', value: 'carbs' },
-                    { text: '评估金额', value: 'protein' },
-                    { text: '建筑面积', value: 'iron' },
+                searchInfo:[
+                    {text:'开始时间',tpye:'date',menu:false},
+                    {text:'结束时间',tpye:'date',menu:false},
+                    {text:'所在起始层',tpye:'input'},
+                    {text:'所在终止层',tpye:'input'},
+                    {text:'名义层',tpye:'input'},
+                    {text:'单元',tpye:'input'},
+                    {text:'房屋坐落',tpye:'input'},
+                    {text:'户型居室',tpye:'select'},
+                    {text:'户型结构',tpye:'select'},
+                    {text:'房屋朝向',tpye:'select'},
+                    {text:'规划用途',tpye:'select'},
+                    {text:'建筑结构',tpye:'select'},
+                    {text:'规划用途',tpye:'select'},
+                    {text:'房屋用途',tpye:'select'},
+                    {text:'房屋性质',tpye:'select'},
+                    {text:'房屋类型',tpye:'select'},
+                    {text:'房屋状态',tpye:'select'},
+                    {text:'竣工验收备案日期',tpye:'date'},
+                    {text:'交易者性质',tpye:'select'},
+                    {text:'交易者户籍',tpye:'input'},
+                    {text:'合同生效日期',tpye:'date',menu:false},
+                    {text:'业务办结时间',tpye:'date',menu:false},
+                    {text:'共有方式',tpye:'select'},
+                    {text:'所占份额',tpye:'input'},
+                    {text:'付款类型',tpye:'select'},
+                    {text:'贷款方式',tpye:'select'},
+
                 ],
-                desserts:[]
+                SearchChecked:[
+                    {text:'开始时间',tpye:'date',menu:false},
+                    {text:'结束时间',tpye:'date',menu:false},   
+                ],
+                searchClick:['开始时间','结束时间'],
+
+                tableInfo:[
+                    {text:'案例数',value:"als"},
+                    {text:'建筑面积',value:"jzmj"},
+                    {text:'套内建筑面积',value:"tnjzmj"},
+                    {text:'公摊建筑面积',value:"gtjzmj"},
+                    {text:'成交单价',value:"cjdg"},
+                    {text:'成交金额',value:"cjjg"},
+                    {text:'评估单价',value:"pgdj"},
+                    {text:'评估金额',value:"pgje"},
+                    {text:'套数',value:"ts"},
+                ],
+                datachecked:[
+                    {text:'案例数',value:"als"},
+                    {text:'建筑面积',value:"jzmj"},
+                    {text:'套内建筑面积',value:"tnjzmj"},
+                    {text:'公摊建筑面积',value:"gtjzmj"},
+                ],
+                dataClick:['案例数','建筑面积','套内建筑面积','公摊建筑面积'],
+                searchArr:[],
+                datainfo:[],
+
+                active:'维度',
+                tablist:[{text:'维度',icon:'mdi-database-check-outline'},{text:'测度',icon:'mdi-file-search-outline'},{text:'展示方式',icon:'mdi-database-check-outline'},],
+              
+               
+                
+                
+                
             };
         },
         watch: {},
         async created() {
-            
+           
         },
         methods: {
             change(item){
                 this.active = item.text
+            },
+            selectWeiDu(){
+                let selected = []
+                this.searchClick.forEach(item=>{
+                    this.searchInfo.forEach(search=>{
+                        if(item == search.text){
+                            selected.push(search)
+                        }
+                    })
+                })
+                console.log(selected)
+                this.SearchChecked = [...selected]
+            },
+            selectceidu(){
+                let selected = []
+                this.dataClick.forEach(item=>{
+                    this.tableInfo.forEach(data=>{
+                        if(item == data.text){
+                            selected.push(data)
+                        }
+                    })
+                })
+                this.datachecked = [...selected]
             }
         }
     };
