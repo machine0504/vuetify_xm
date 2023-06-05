@@ -1126,7 +1126,7 @@ export default [
 		name: 'ghSearch',
 		component: () => import('@/pages/ghSearch/index')
 	},
-	// 2022-5-15 管理员用户查看和管理
+	// 2022-5-15 主体管理
 	{
 		path: '/userManage/unit',
 		name: 'userManage_unit',
