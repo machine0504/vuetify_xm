@@ -12,12 +12,12 @@
               <template v-if="spouseData.length==0&&canEdit">
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
                   <bit-title title="邀请配偶">
-										<span style="font-size:14px;color:rgba(0,0,0,0.6)" v-if="canEdit">
-										  (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
-										    从民政获取
-										  </v-btn>
-										  )
-										</span>
+                    <span style="font-size:14px;color:rgba(0,0,0,0.6)" v-if="canEdit">
+                      (<v-btn class="del-btn px-0" depressed text color="primary" @click="updateSpouse">
+                        从民政获取
+                      </v-btn>
+                      )
+                    </span>
                     <template slot="btn" v-if="canEdit">
                       <v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addSpouseFn">
                         <v-icon size="36">mdi-plus-circle</v-icon>
@@ -189,22 +189,26 @@ export default {
     },
     //更新配偶信息
     async updateSpouse() {
-      this.$confirm(`若结果不准确，请联系工作人员！`, [
-        {
-          text: '取消',
-          onPress: () => {
+      if (this.data.grqch && this.data.zjhm) {
+        this.$confirm(`若结果不准确，请联系工作人员！`, [
+          {
+            text: '取消',
+            onPress: () => {
 
+            }
+          },
+          {
+            text: '确定',
+            onPress: () => {
+              this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
+                await this.getFamily();
+              })
+            }
           }
-        },
-        {
-          text: '确定',
-          onPress: () => {
-            this.$http.post(`/family/updateFamilyMenbers`, { grqch: this.data.grqch, zjhm: this.data.zjhm }).then(async res => {
-              await this.getFamily();
-            })
-          }
-        }
-      ])
+        ])
+      } else {
+        this.$message.error('权利人不存在！')
+      }
     },
     //添加子女
     addChildrenFn() {

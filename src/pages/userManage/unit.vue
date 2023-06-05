@@ -18,7 +18,7 @@
       <v-expansion-panel v-for="(v,k,i) in listData" :key="i" active-class="" class="mb-5 blue lighten-5">
         <v-expansion-panel-header>
           <v-row dense float class="float-right">
-            <span>{{k}}</span>
+            <span>{{k}}（<span style="color:red">{{listData[k].length}}</span>）</span>
           </v-row>
         </v-expansion-panel-header>
         <v-expansion-panel-content>

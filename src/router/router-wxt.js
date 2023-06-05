@@ -1130,12 +1130,20 @@ export default [
 	{
 		path: '/userManage/unit',
 		name: 'userManage_unit',
-		component: () => import('@/pages/userManage/unit')
+		component: () => import('@/pages/userManage/unit'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},
 	{
 		path: '/userManage/user',
 		name: 'userManage_user',
-		component: () => import('@/pages/userManage/user')
+		component: () => import('@/pages/userManage/user'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},
 	{
 		path: '/reportforms',
