@@ -496,10 +496,10 @@ export default {
         { text: '业务编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
         { text: '业务大类名称', align: 'center', class: 'bit-table-header font', value: 'ywdl' },
         { text: '业务细类名称', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
-        { text: '限制标的', align: 'center', class: 'bit-table-header font', value: 'xzbd' },
+        { text: '坐落', align: 'center', class: 'bit-table-header font', value: 'zl' },
         { text: '限制文号', align: 'center', class: 'bit-table-header font', value: 'xzwh' },
-        { text: '被限制人', align: 'center', class: 'bit-table-header font', value: 'bxzr' },
-        { text: '限制方', align: 'center', class: 'bit-table-header font', value: 'xzjg' },
+        { text: '被限制方', align: 'center', class: 'bit-table-header font', value: 'bzxr' },
+        { text: '限制方', align: 'center', class: 'bit-table-header font', value: 'zxr' },
         { text: '申请执行人', align: 'center', class: 'bit-table-header font', value: 'sqzxr' },
         { text: '业务步骤', align: 'center', class: 'bit-table-header font', value: 'hdmc' },
         { text: '申请时间', align: 'center', class: 'bit-table-header font ', value: 'czsj', width: '117' },
@@ -535,7 +535,7 @@ export default {
       rowStyleOption: {
         hoverHighlight: false,
       },
-      allzd: [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '房屋性质', zd: 'fwxz' }, { zdmc: '装修水平', zd: 'zxsp' }, { zdmc: '拟售单价', zd: 'nsdj', dw: '元/㎡' }, { zdmc: '拟售总价', zd: 'nszj', dw: '元' }, { zdmc: '成交单价', zd: 'cjdj', dw: '元/㎡',fn:(h)=>{return (h.cjjg&&+h.jzmj)?(this.$bit.roundFun(h.cjjg/+h.jzmj,2)):'';} }, { zdmc: '成交价格', zd: 'cjjg', dw: '元' }, { zdmc: '户型', zd: 'hx' }],
+      allzd: [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '房屋性质', zd: 'fwxz' }, { zdmc: '装修水平', zd: 'zxsp' }, { zdmc: '拟售单价', zd: 'nsdj', dw: '元/㎡' }, { zdmc: '拟售总价', zd: 'nszj', dw: '元' }, { zdmc: '成交单价', zd: 'cjdj', dw: '元/㎡', fn: (h) => { return (h.cjjg && +h.jzmj) ? (this.$bit.roundFun(h.cjjg / +h.jzmj, 2)) : ''; } }, { zdmc: '成交价格', zd: 'cjjg', dw: '元' }, { zdmc: '户型', zd: 'hx' }],
       showZD: [],
       showZDArr: ['ghyt'],
       lpbHeaders: [],
@@ -657,15 +657,17 @@ export default {
       await this.$http.post('/bms/search/pageSearch', {
         currPageNo: 1,
         pageSize: 15,
+        cxqxlb: "dw",
         query: item.ywbh,
         zt: 1,
       }).then(async res => {
         if (res && res.rows && res.rows.length > 0) {
-          this.goDetailFn(res.rows[0])
+          this.goDetailFn1(res.rows[0])
         } else {
           await this.$http.post('/bms/search/pageSearch', {
             currPageNo: 1,
             pageSize: 15,
+            cxqxlb: "dw",
             query: item.ywbh,
             zt: 0,
           }).then(async res => {

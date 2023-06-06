@@ -126,7 +126,7 @@
 															v-model="gr.dwqch"
 															auto-grow
 															dense
-											        chips
+											                chips
 															@change="changeFnjgyh(gr)"
 															:items="jgyhlist"
 															itemText="dwqch"
@@ -720,7 +720,7 @@ export default {
 			this.jldwList =  await this.$api.queryDwListInfoByDwlb({ dwlb: '监理企业' })
 			this.sgdwList = await this.$api.queryDwListInfoByDwlb({ dwlb: '施工企业' })
 			this.yhList = await this.$api.queryDwListInfoByDwlb({ dwlb: '银行' })
-			this.jgyhlist = await this.$api.queryDwListInfoByDwlb({ dwlb: '监管银行' })
+			this.jgyhlist = await this.$api.queryDwListInfoByDwlb({ dwlb: '监管银行',js:"预售房监管银行" })
 			if (callback) {
 				callback();
 			}

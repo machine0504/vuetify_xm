@@ -1289,7 +1289,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 		isStaffStr = '是'
 	}else if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公证' ) != -1){
 		isStaffStr = '是'
-	}else if ( ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
+	}else if ( ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 || window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
 		let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
 		if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
 			sjywmcArr.push(...['现房最高额抵押','现房抵押','存量房买卖抵']);
@@ -1299,6 +1299,9 @@ const isStaffFn = ( modulesData, hddy ) => {
 		}
 		if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){  
 			sjywmcArr = ['存量房抵押','存量房最高额抵押']
+		}
+		if(window.baseConfig.versionType.indexOf( '盐城' ) != -1){
+			sjywmcArr = ['存量房买卖抵']
 		}
 		let sjywmc = ( hddy && hddy.sjywmc ) ? hddy.sjywmc : '';
 		if ( sjywmc && sjywmcArr.findIndex( ( val ) => {
@@ -5200,6 +5203,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
  
  //20220425
  //延安，马鞍山 连云港 期房买卖/期房买卖抵，需要手动录入合同号
+ 
  const inputDataPopFn = async (hddy,inputConfig,back)=>{
  	 return new Promise((resolve, reject)=>{
  		 if(back === void 0){

@@ -1126,15 +1126,28 @@ export default [
 		name: 'ghSearch',
 		component: () => import('@/pages/ghSearch/index')
 	},
-	// 2022-5-15 管理员用户查看和管理
+	// 2022-5-15 主体管理
 	{
 		path: '/userManage/unit',
 		name: 'userManage_unit',
-		component: () => import('@/pages/userManage/unit')
+		component: () => import('@/pages/userManage/unit'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},
 	{
 		path: '/userManage/user',
 		name: 'userManage_user',
-		component: () => import('@/pages/userManage/user')
+		component: () => import('@/pages/userManage/user'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/reportforms',
+		name: 'reportforms',
+		component: () => import('@/pages/reportforms/reportforms')
 	},
 ]

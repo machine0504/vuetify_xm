@@ -336,7 +336,6 @@ export default {
        this.pianqu.unshift({key: "无",value:'无'})
 
        this.jiedaoArr= httpinfo[1]
-
        this.data = httpinfo[2]
        this.qianzhangyi = httpinfo[3]
        this.qianzhanger = httpinfo[4]
@@ -481,10 +480,10 @@ export default {
                                 }
                                 })
                             }else if(zd.sm.zd=='jiedao'){
-                                this.jiedaoArr(item=>{
-                                if(item.value==this.data.jd_f.qx){
-                                    zd.sm.items = item.children
-                                }
+                                this.jiedaoArr.forEach(item=>{
+                                    if(item.value==this.data.jd_f.qx){
+                                        zd.sm.items = item.children
+                                    }
                                 })
                             }
                             else{
