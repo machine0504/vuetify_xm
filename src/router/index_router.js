@@ -249,12 +249,6 @@ export default [{
         path:'/tlbdccx',
         name:'tlbdccx',
         component:()=>import('@/pages/bdcselect/tlbdccx')
-    },
-    //chart报表
-    {
-        path:'/charts_mdx',
-        name:'charts_mdx',
-        component:()=>import('@/pages/charts_mdx/index')
     }
 
 ]
