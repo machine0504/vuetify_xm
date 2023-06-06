@@ -59,59 +59,78 @@ export default {
 			this.isShow = false;
 		},
     async takePhoto() {
-      if (this.$bit.deviceType == "Mobile") {
-        let imgArr = [];
-        //判断是否是盐城app
-        if (
-          window.baseConfig.versionType.indexOf("盐城") != -1 &&
-          !this.cordovash
-        ) {
-          window.bitPlugins.uploadFile().then(async (data) => {
-						await this.$loading.show();
-            data.forEach(async (v,index) => {
-              await this.$bit.dealImage(
-                "data:image/jpeg;base64," + v,
-                1400,
-                async (dataurl) => {
+      //小程序环境
+      if(window.__wxjs_environment == 'miniprogram'){
+         window.bitPlugins.wxChooseImage().then(async data=>{
+          await this.$loading.show();
+          console.log('wxChooseImage',data)
+            this.$bit.dealImage( data,1400,
+              async (dataurl) => {
                   imgArr.push(dataurl);
-									if(index===data.length-1){
-										//返回图片数组
-										await this.$loading.hide();
-										this.callBack(imgArr);
-										this.isShow = false;
-									}
-                }
-              );
+                  if(index===data.length-1){
+                    //返回图片数组
+                    await this.$loading.hide();
+                    this.callBack(imgArr);
+                    this.isShow = false;
+                  }
+              }
+            );
+         })
+      }else{
+        if (this.$bit.deviceType == "Mobile") {
+          let imgArr = [];
+          //判断是否是盐城app
+          if (
+            window.baseConfig.versionType.indexOf("盐城") != -1 &&
+            !this.cordovash
+          ) {
+            window.bitPlugins.uploadFile().then(async (data) => {
+              await this.$loading.show();
+              data.forEach(async (v,index) => {
+                await this.$bit.dealImage(
+                  "data:image/jpeg;base64," + v,
+                  1400,
+                  async (dataurl) => {
+                    imgArr.push(dataurl);
+                    if(index===data.length-1){
+                      //返回图片数组
+                      await this.$loading.hide();
+                      this.callBack(imgArr);
+                      this.isShow = false;
+                    }
+                  }
+                );
+              });
             });
-          });
-        } 
-        else if (
-          window.baseConfig.versionType.indexOf("北海") != -1 &&
-          !this.cordovash
-        ) {
-          //调用北海app原生相机方法
-          window.bitPlugins.camera().then(async (res) => {
-						await this.$loading.show();
-            await this.$bit.dealImage(res, 1400, async (dataurl) => {
-              imgArr.push(dataurl);
-							//返回图片数组
-							await this.$loading.hide();
-							this.callBack(imgArr);
-							this.isShow = false;
+          } 
+          else if (
+            window.baseConfig.versionType.indexOf("北海") != -1 &&
+            !this.cordovash
+          ) {
+            //调用北海app原生相机方法
+            window.bitPlugins.camera().then(async (res) => {
+              await this.$loading.show();
+              await this.$bit.dealImage(res, 1400, async (dataurl) => {
+                imgArr.push(dataurl);
+                //返回图片数组
+                await this.$loading.hide();
+                this.callBack(imgArr);
+                this.isShow = false;
+              });
+              
             });
-						
-          });
-        }
-         else {
-          if (this.cordovash) {
-            this.carmerFold(imgArr);
-          } else {
-            this.dialog = true;
           }
+          else {
+            if (this.cordovash) {
+              this.carmerFold(imgArr);
+            } else {
+              this.dialog = true;
+            }
+          }
+        } else {
+          this.isShow = false;
+          this.$message.error("请在app中进行操作.014MDX");
         }
-      } else {
-        this.isShow = false;
-        this.$message.error("请在app中进行操作.014MDX");
       }
     },
     carmerFold(imgArr) {

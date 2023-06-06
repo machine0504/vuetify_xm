@@ -771,119 +771,131 @@ export default {
 		},
 		//拍照事件
 	    cameraFunc(type){
-			//判断是否是盐城app
-			if (
-				window.baseConfig.versionType.indexOf("盐城") != -1 &&
-				this.$bit.deviceType == "Mobile" &&
-				!this.cordova
-			) {
-				window.bitPlugins.uploadFile().then((data) => {
-					data.forEach(async (v) => {
-						await this.$bit.dealImage(
-							"data:image/jpeg;base64," + v,
-							1400,
-							(dataurl) => {
-								this.bankOcr(dataurl,type)
-							}
-						);
-					});
-				});
-			} else if (
-				window.baseConfig.versionType.indexOf("北海") != -1 &&
-				this.$bit.deviceType == "Mobile" &&
-				!this.cordova
-			) {
-				//调用北海app原生相机方法
-				window.bitPlugins.camera().then(async (res) => {
-					await this.$bit.dealImage(res, 1400, (dataurl) => {
+			//小程序环境
+			if(window.__wxjs_environment == 'miniprogram'){
+				window.bitPlugins.wxChooseImage().then(data=>{
+				console.log('wxChooseImage',data)
+					this.$bit.dealImage( data,1400,
+					(dataurl) => {
 						this.bankOcr(dataurl,type)
-					});
-				});
-			} else {
-				//盐城一体机高拍仪
+					}
+					);
+				})
+			}else{
+				//判断是否是盐城app
 				if (
 					window.baseConfig.versionType.indexOf("盐城") != -1 &&
-					this.$bit.deviceType == "PC" &&
-					this.grInfo.dqdwlb.indexOf("资规") != -1
+					this.$bit.deviceType == "Mobile" &&
+					!this.cordova
 				) {
-					let data = {
-						uuid: this.$bit.uuid(),
-					};
-					this.externalDevices
-						.gpyRequest(data)
-						.then((res) => {
-							res.forEach(async (v) => {
-								await this.$bit.dealImage(
+					window.bitPlugins.uploadFile().then((data) => {
+						data.forEach(async (v) => {
+							await this.$bit.dealImage(
 								"data:image/jpeg;base64," + v,
 								1400,
 								(dataurl) => {
 									this.bankOcr(dataurl,type)
 								}
-								);
-							});
-						})
-						.catch((err) => {
-							this.$message.error(err);
+							);
 						});
+					});
+				} else if (
+					window.baseConfig.versionType.indexOf("北海") != -1 &&
+					this.$bit.deviceType == "Mobile" &&
+					!this.cordova
+				) {
+					//调用北海app原生相机方法
+					window.bitPlugins.camera().then(async (res) => {
+						await this.$bit.dealImage(res, 1400, (dataurl) => {
+							this.bankOcr(dataurl,type)
+						});
+					});
 				} else {
-					//非盐城线下住建、资规代办业务
+					//盐城一体机高拍仪
 					if (
-					window.baseConfig.versionType.indexOf("盐城") == -1 &&
-					this.$bit.deviceType == "PC" &&
-					(this.grInfo.dqdwlb.indexOf("住建") != -1||this.grInfo.dqdwlb.indexOf("资规") != -1)
+						window.baseConfig.versionType.indexOf("盐城") != -1 &&
+						this.$bit.deviceType == "PC" &&
+						this.grInfo.dqdwlb.indexOf("资规") != -1
 					) {
-						let params = {
-						name:'bankcardOCR',
-						uuid:this.$bit.uuid()
-						}
-						this.externalDevices.cardOCR(params).then(res=>{
-							console.log('返回的数据1:',res)
-							if(type=='yd'){
-								this.data.zjjg.ydzhxx.khyh=res.value.bank
-								this.data.zjjg.ydzhxx.yhzh=res.value.number
-								if(this.versionType.indexOf('北海')>=0){
-									this.data.zjjg.ydzhxx.yhzh = this.data.zjjg.ydzhxx.yhzh+''
-								    this.data.zjjg.ydzhxx.yhzh = this.data.zjjg.ydzhxx.yhzh.replace(/\s+/g,'')
-								}
-								this.$forceUpdate()
-							}else{
-								this.data.zjjg.jdzhxx.khyh=res.value.bank
-								this.data.zjjg.jdzhxx.yhzh=res.value.number
-								if(this.versionType.indexOf('北海')>=0){
-									this.data.zjjg.jdzhxx.yhzh = this.data.zjjg.jdzhxx.yhzh+''
-								    this.data.zjjg.jdzhxx.yhzh = this.data.zjjg.jdzhxx.yhzh.replace(/\s+/g,'')
-								}
-								
-								this.$forceUpdate()
-							}
-						}).catch(err=>{
-							this.$message.error(err);
-						})
-					} else {
-						//一体化app
-						let cordova = window.cordova;
-						const that = this;
-						if (cordova) {
-							navigator.camera.getPicture(takeSuccess, onFail, {
-							quality: 50, //像素质量[0,100]
-							destinationType: Camera.DestinationType.DATA_URL,
-							});
-							//成功回调
-							async function takeSuccess(imageData) {
-								await that.$bit.dealImage(
-									"data:image/jpeg;base64," + imageData,
+						let data = {
+							uuid: this.$bit.uuid(),
+						};
+						this.externalDevices
+							.gpyRequest(data)
+							.then((res) => {
+								res.forEach(async (v) => {
+									await this.$bit.dealImage(
+									"data:image/jpeg;base64," + v,
 									1400,
 									(dataurl) => {
-										that.bankOcr(dataurl,type)
+										this.bankOcr(dataurl,type)
 									}
-								);
+									);
+								});
+							})
+							.catch((err) => {
+								this.$message.error(err);
+							});
+					} else {
+						//非盐城线下住建、资规代办业务
+						if (
+						window.baseConfig.versionType.indexOf("盐城") == -1 &&
+						this.$bit.deviceType == "PC" &&
+						(this.grInfo.dqdwlb.indexOf("住建") != -1||this.grInfo.dqdwlb.indexOf("资规") != -1)
+						) {
+							let params = {
+							name:'bankcardOCR',
+							uuid:this.$bit.uuid()
 							}
-							//失败回调
-							function onFail(message) {
-								that.$message.error("拍照失败.014MDX");
-							}
+							this.externalDevices.cardOCR(params).then(res=>{
+								console.log('返回的数据1:',res)
+								if(type=='yd'){
+									this.data.zjjg.ydzhxx.khyh=res.value.bank
+									this.data.zjjg.ydzhxx.yhzh=res.value.number
+									if(this.versionType.indexOf('北海')>=0){
+										this.data.zjjg.ydzhxx.yhzh = this.data.zjjg.ydzhxx.yhzh+''
+										this.data.zjjg.ydzhxx.yhzh = this.data.zjjg.ydzhxx.yhzh.replace(/\s+/g,'')
+									}
+									this.$forceUpdate()
+								}else{
+									this.data.zjjg.jdzhxx.khyh=res.value.bank
+									this.data.zjjg.jdzhxx.yhzh=res.value.number
+									if(this.versionType.indexOf('北海')>=0){
+										this.data.zjjg.jdzhxx.yhzh = this.data.zjjg.jdzhxx.yhzh+''
+										this.data.zjjg.jdzhxx.yhzh = this.data.zjjg.jdzhxx.yhzh.replace(/\s+/g,'')
+									}
+									
+									this.$forceUpdate()
+								}
+							}).catch(err=>{
+								this.$message.error(err);
+							})
 						} else {
-							that.$message.error("请在app中进行操作.014MDX");
+							//一体化app
+							let cordova = window.cordova;
+							const that = this;
+							if (cordova) {
+								navigator.camera.getPicture(takeSuccess, onFail, {
+								quality: 50, //像素质量[0,100]
+								destinationType: Camera.DestinationType.DATA_URL,
+								});
+								//成功回调
+								async function takeSuccess(imageData) {
+									await that.$bit.dealImage(
+										"data:image/jpeg;base64," + imageData,
+										1400,
+										(dataurl) => {
+											that.bankOcr(dataurl,type)
+										}
+									);
+								}
+								//失败回调
+								function onFail(message) {
+									that.$message.error("拍照失败.014MDX");
+								}
+							} else {
+								that.$message.error("请在app中进行操作.014MDX");
+							}
 						}
 					}
 				}
