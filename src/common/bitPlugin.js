@@ -20,14 +20,14 @@ const pluginsFn = (versionType) => {
 				let dqurl=window.location.href.split('#')[0]
 				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
 					Vue.prototype.$wx.config({
-						debug: false,
+						debug: true,
 						appId: 'wx826500d4df851e31',
 						timestamp: res.timestamp, // 由后端生成
 						nonceStr: res.nonceStr, // 由后端生成
 						signature: res.signature, // 由后端生成
 						jsApiList: ['scanQRCode']
 					})
-					Vue.prototype.$wx.ready(()=>{
+					// Vue.prototype.$wx.ready(()=>{
 						Vue.prototype.$wx.scanQRCode({
 						needResult: 1,
 						scanType: ['qrCode', 'barCode'],
@@ -40,7 +40,7 @@ const pluginsFn = (versionType) => {
 								reject(err)
 							}
 						})
-					})
+					// })
 				})
 			})
 		}
@@ -60,7 +60,7 @@ const pluginsFn = (versionType) => {
 			return new Promise((resolve, reject) => {
 				Vue.prototype.$wx.miniProgram.postMessage({
 					data: {
-					  imgData: imgBase64Data, // 刚才拿到的base64 数据
+					  imgData: base64, // 刚才拿到的base64 数据
 					},
 				});
 				Vue.prototype.$wx.miniProgram.navigateBack({
@@ -76,7 +76,7 @@ const pluginsFn = (versionType) => {
 				let dqurl=window.location.href.split('#')[0]
 				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
 					Vue.prototype.$wx.config({
-						debug: false,
+						debug: true,
 						appId: 'wx826500d4df851e31',
 						timestamp: res.timestamp, // 由后端生成
 						nonceStr: res.nonceStr, // 由后端生成
