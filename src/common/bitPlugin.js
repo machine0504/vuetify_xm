@@ -21,13 +21,13 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
 					Vue.prototype.$wx.config({
 						debug: true,
-						appId: 'wx826500d4df851e31',
+						appId: res.appid,
 						timestamp: res.timestamp, // 由后端生成
-						nonceStr: res.nonceStr, // 由后端生成
+						nonceStr: res.noncestr, // 由后端生成
 						signature: res.signature, // 由后端生成
 						jsApiList: ['scanQRCode']
 					})
-					// Vue.prototype.$wx.ready(()=>{
+					Vue.prototype.$wx.ready(()=>{
 						Vue.prototype.$wx.scanQRCode({
 						needResult: 1,
 						scanType: ['qrCode', 'barCode'],
@@ -40,7 +40,7 @@ const pluginsFn = (versionType) => {
 								reject(err)
 							}
 						})
-					// })
+					})
 				})
 			})
 		}
@@ -57,15 +57,16 @@ const pluginsFn = (versionType) => {
 		// };
 		//保存图片到本地相册-小程序webview(无直接分享好友功能提供)
 		plugins.getPhoto = async (base64) => {
+			console.log('getPhoto',base64)
 			return new Promise((resolve, reject) => {
 				Vue.prototype.$wx.miniProgram.postMessage({
 					data: {
 					  imgData: base64, // 刚才拿到的base64 数据
 					},
 				});
-				Vue.prototype.$wx.miniProgram.navigateBack({
-					delta: 1
-				}) //注意这里
+				// Vue.prototype.$wx.miniProgram.navigateBack({
+				// 	delta: 1
+				// }) //注意这里
 				resolve('保存成功')
 			})
 		}
@@ -77,9 +78,9 @@ const pluginsFn = (versionType) => {
 				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
 					Vue.prototype.$wx.config({
 						debug: true,
-						appId: 'wx826500d4df851e31',
+						appId: res.appid,
 						timestamp: res.timestamp, // 由后端生成
-						nonceStr: res.nonceStr, // 由后端生成
+						nonceStr: res.noncestr, // 由后端生成
 						signature: res.signature, // 由后端生成
 						jsApiList: ['chooseImage','getLocalImgData']
 					})
