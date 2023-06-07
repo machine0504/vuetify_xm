@@ -27,7 +27,7 @@ const pluginsFn = (versionType) => {
 						signature: res.signature, // 由后端生成
 						jsApiList: ['scanQRCode']
 					})
-					Vue.prototype.$wx.ready(()=>{
+					// Vue.prototype.$wx.ready(()=>{
 						Vue.prototype.$wx.scanQRCode({
 						needResult: 1,
 						scanType: ['qrCode', 'barCode'],
@@ -40,7 +40,7 @@ const pluginsFn = (versionType) => {
 								reject(err)
 							}
 						})
-					})
+					// })
 				})
 			})
 		}
