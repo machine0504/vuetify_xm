@@ -31,11 +31,11 @@
 			</v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
-					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')==-1" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
+					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')==-1&&!wx_hj" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
 						<v-icon right dark>mdi-share-variant</v-icon>
 						分享给微信好友
 					</v-btn>
-					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')!=-1" color="indigo" class="ma-2 white--text" outlined @click="downloadFn">
+					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')!=-1||wx_hj" color="indigo" class="ma-2 white--text" outlined @click="downloadFn">
 						<v-icon right dark>mdi-cloud-download</v-icon>
 						保存至本地相册
 					</v-btn>
@@ -68,13 +68,16 @@ export default {
 			shareContent: '',
 			shareUrl: '',
 			versionType:window.baseConfig.versionType,
-
+			wx_hj:false,//小程序环境
 			see:null
 		};
 	},
 
 	
 	async created() {
+		if(window.__wxjs_environment == 'miniprogram'){
+			this.wx_hj=true
+		}
 		this.deviceType = this.$bit.deviceType;
 
 		window.scrollTo(0, 50);

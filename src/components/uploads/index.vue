@@ -625,126 +625,138 @@ export default {
     },
     //盐城APP上传
     takePhoto() {
-      //判断是否是盐城app
-      if (
-        window.baseConfig.versionType.indexOf('盐城') != -1 &&
-        this.$bit.deviceType == 'Mobile' &&
-        !this.cordovash
-      ) {
-        window.bitPlugins.uploadFile().then((data) => {
-          data.forEach(async (v) => {
-            await this.$bit.dealImage(
-              'data:image/jpeg;base64,' + v,
-              1400,
+      //小程序环境
+      if(window.__wxjs_environment == 'miniprogram'){
+         window.bitPlugins.wxChooseImage().then(data=>{
+          console.log('wxChooseImage',data)
+            this.$bit.dealImage( data,1400,
               (dataurl) => {
-                this.uploadImg(dataurl)
+                this.uploadImg(dataurl);
               }
-            )
-          })
-        })
-      } else if (
-        window.baseConfig.versionType.indexOf('北海') != -1 &&
-        this.$bit.deviceType == 'Mobile' &&
-        !this.cordovash
-      ) {
-        //调用北海app原生相机方法
-        window.bitPlugins.camera().then(async (res) => {
-          await this.$bit.dealImage(res, 1400, (dataurl) => {
-            this.uploadImg(dataurl)
-          })
-        })
-      } else {
-        //高拍仪
-        if (this.carmerShow) {
-          if (this.wjmc.indexOf('身份证') != -1) {
-            let sfz = '1'
-            this.$parent.$parent.GrabImage(sfz).then(async (res) => {
-              this.carmerData = res.images[0].base64
-              //文件上传
-              await this.wordOcr(this.wjmc, this.ywbh, this.carmerData)
+            );
+         })
+      }else{
+        //判断是否是盐城app
+        if (
+          window.baseConfig.versionType.indexOf('盐城') != -1 &&
+          this.$bit.deviceType == 'Mobile' &&
+          !this.cordovash
+        ) {
+          window.bitPlugins.uploadFile().then((data) => {
+            data.forEach(async (v) => {
               await this.$bit.dealImage(
-                'data:image/jpeg;base64,' + this.carmerData,
+                'data:image/jpeg;base64,' + v,
                 1400,
                 (dataurl) => {
                   this.uploadImg(dataurl)
                 }
               )
             })
-          } else {
-            this.$parent.$parent.GrabImage().then(async (res) => {
-              this.carmerData = res.images[0].base64
-              //文件上传
-              await this.wordOcr(this.wjmc, this.ywbh, this.carmerData)
-              await this.$bit.dealImage(
-                'data:image/jpeg;base64,' + this.carmerData,
-                1400,
-                (dataurl) => {
-                  this.uploadImg(dataurl)
-                }
-              )
+          })
+        } else if (
+          window.baseConfig.versionType.indexOf('北海') != -1 &&
+          this.$bit.deviceType == 'Mobile' &&
+          !this.cordovash
+        ) {
+          //调用北海app原生相机方法
+          window.bitPlugins.camera().then(async (res) => {
+            await this.$bit.dealImage(res, 1400, (dataurl) => {
+              this.uploadImg(dataurl)
             })
-          }
+          })
         } else {
-          //盐城一体机高拍仪
-          if (
-            window.baseConfig.versionType.indexOf('盐城') != -1 &&
-            this.$bit.deviceType == 'PC' &&
-            this.grInfo.dqdwlb.indexOf('资规') != -1
-            &&(window.location.href.indexOf('file_search_apply')==-1||window.baseConfig.lb.indexOf('测试')==-1)
-          ) {
-            //李木 查档证明 测试环境 调用本地的上传
-            if (this.$root.$children[0].$refs.externalDevices) {
-              this.externalDevices =
-                this.$root.$children[0].$refs.externalDevices
-              let data = {
-                uuid: this.$bit.uuid(),
-              }
-              this.externalDevices
-                .gpyRequest(data)
-                .then((res) => {
-                  res.forEach(async (v) => {
-                    //文件上传
-                    await this.wordOcr(this.wjmc, this.ywbh, v)
-                    //盐城线下上传附件 不压缩20230508
-                    // await this.$bit.dealImage(
-                    //   'data:image/jpeg;base64,' + v,
-                    //   1400,
-                    //   (dataurl) => {
-                    await this.uploadImg(v)
-                    //   }
-                    // )
-                  })
-                })
-                .catch((err) => {
-                  reject(err)
-                })
+          //高拍仪
+          if (this.carmerShow) {
+            if (this.wjmc.indexOf('身份证') != -1) {
+              let sfz = '1'
+              this.$parent.$parent.GrabImage(sfz).then(async (res) => {
+                this.carmerData = res.images[0].base64
+                //文件上传
+                await this.wordOcr(this.wjmc, this.ywbh, this.carmerData)
+                await this.$bit.dealImage(
+                  'data:image/jpeg;base64,' + this.carmerData,
+                  1400,
+                  (dataurl) => {
+                    this.uploadImg(dataurl)
+                  }
+                )
+              })
+            } else {
+              this.$parent.$parent.GrabImage().then(async (res) => {
+                this.carmerData = res.images[0].base64
+                //文件上传
+                await this.wordOcr(this.wjmc, this.ywbh, this.carmerData)
+                await this.$bit.dealImage(
+                  'data:image/jpeg;base64,' + this.carmerData,
+                  1400,
+                  (dataurl) => {
+                    this.uploadImg(dataurl)
+                  }
+                )
+              })
             }
           } else {
-            //北海线下住建代办业务
+            //盐城一体机高拍仪
             if (
-              window.baseConfig.versionType.indexOf('北海') != -1 &&
+              window.baseConfig.versionType.indexOf('盐城') != -1 &&
               this.$bit.deviceType == 'PC' &&
-              this.grInfo.dqdwlb.indexOf('住建') != -1
+              this.grInfo.dqdwlb.indexOf('资规') != -1
+              &&(window.location.href.indexOf('file_search_apply')==-1||window.baseConfig.lb.indexOf('测试')==-1)
             ) {
+              //李木 查档证明 测试环境 调用本地的上传
               if (this.$root.$children[0].$refs.externalDevices) {
                 this.externalDevices =
                   this.$root.$children[0].$refs.externalDevices
-                let params = {
-                  name: 'pbcarmer',
+                let data = {
                   uuid: this.$bit.uuid(),
                 }
-                this.externalDevices.pbcarmer(params).then(async (res) => {
-                  await this.$bit.dealImage(
-                    'data:image/jpeg;base64,' + res.base64,
-                    1400,
-                    (dataurl) => {
-                      this.uploadImg(dataurl)
-                    }
-                  )
-                })
+                this.externalDevices
+                  .gpyRequest(data)
+                  .then((res) => {
+                    res.forEach(async (v) => {
+                      //文件上传
+                      await this.wordOcr(this.wjmc, this.ywbh, v)
+                      //盐城线下上传附件 不压缩20230508
+                      // await this.$bit.dealImage(
+                      //   'data:image/jpeg;base64,' + v,
+                      //   1400,
+                      //   (dataurl) => {
+                      await this.uploadImg(v)
+                      //   }
+                      // )
+                    })
+                  })
+                  .catch((err) => {
+                    reject(err)
+                  })
               }
             } else {
-              this.dialog = true
+              //北海线下住建代办业务
+              if (
+                window.baseConfig.versionType.indexOf('北海') != -1 &&
+                this.$bit.deviceType == 'PC' &&
+                this.grInfo.dqdwlb.indexOf('住建') != -1
+              ) {
+                if (this.$root.$children[0].$refs.externalDevices) {
+                  this.externalDevices =
+                    this.$root.$children[0].$refs.externalDevices
+                  let params = {
+                    name: 'pbcarmer',
+                    uuid: this.$bit.uuid(),
+                  }
+                  this.externalDevices.pbcarmer(params).then(async (res) => {
+                    await this.$bit.dealImage(
+                      'data:image/jpeg;base64,' + res.base64,
+                      1400,
+                      (dataurl) => {
+                        this.uploadImg(dataurl)
+                      }
+                    )
+                  })
+                }
+              } else {
+                this.dialog = true
+              }
             }
           }
         }

@@ -445,6 +445,7 @@ export default {
   },
   async created() {
     console.log(this.$store)
+    // console.log(5230,window.__wxjs_environment == 'miniprogram')
     // if(window.cordova){
     //   let ua = navigator.userAgent
     //   if(ua.indexOf('hanweb')==-1){

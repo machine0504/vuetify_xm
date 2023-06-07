@@ -279,76 +279,88 @@ export default {
     },
     takePhoto(id) {
       this.imgzf = id;
-      //判断是否是盐城app
-      if (
-        window.baseConfig.versionType.indexOf("盐城") != -1 &&
-        this.$bit.deviceType == "Mobile" &&
-        !this.cordovash
-      ) {
-        window.bitPlugins.uploadFile().then((data) => {
-          data.forEach(async (v) => {
-            await this.$bit.dealImage(
-              "data:image/jpeg;base64," + v,
-              1400,
+      //小程序环境
+      if(window.__wxjs_environment == 'miniprogram'){
+         window.bitPlugins.wxChooseImage().then(data=>{
+          console.log('wxChooseImage',data)
+            this.$bit.dealImage( data,1400,
               (dataurl) => {
                 this.uploadImg(dataurl);
               }
             );
-          });
-        });
-      } else {
-        //高拍仪
-        if (this.carmerShow) {
-          this.GrabImage().then(async (res) => {
-            this.carmerData = res.images[0].base64;
-            await this.$bit.dealImage(
-              "data:image/jpeg;base64," + this.carmerData,
-              1400,
-              (dataurl) => {
-                this.uploadImg(dataurl);
-              }
-            );
+         })
+      }else{
+        //判断是否是盐城app
+        if (
+          window.baseConfig.versionType.indexOf("盐城") != -1 &&
+          this.$bit.deviceType == "Mobile" &&
+          !this.cordovash
+        ) {
+          window.bitPlugins.uploadFile().then((data) => {
+            data.forEach(async (v) => {
+              await this.$bit.dealImage(
+                "data:image/jpeg;base64," + v,
+                1400,
+                (dataurl) => {
+                  this.uploadImg(dataurl);
+                }
+              );
+            });
           });
         } else {
-          //盐城一体机高拍仪
-          if (
-            window.baseConfig.versionType.indexOf("盐城") != -1 &&
-            this.$bit.deviceType == "PC" &&
-            this.dqgrInfo.dqdwlb.indexOf("资规") != -1
-          ) {
-            /*王剑峰20220513-003 盐城线下身份证上传图片不清晰 不合并身份证 mergeImg:false*/
-            this.mergeImg=false
-            if (this.$refs.externalDevices) {
-              this.externalDevices = this.$refs.externalDevices;
-              let data = {
-                uuid: this.$bit.uuid(),
-                sysIp: localStorage.getItem('deviceNo')
-              };
-              this.externalDevices
-                .gpyRequest1(data)
-                .then((res) => {
-                  if (res.length > 1) {
-                    this.$confirm("请只拍摄一张", [
-                      {
-                        text: "知道啦",
-                      },
-                    ]);
-                  } else {
-                    this.$bit.dealImage(
-                      "data:image/jpeg;base64," + res[0],
-                      1400,
-                      (dataurl) => {
-                        this.uploadImg(dataurl);
-                      }
-                    );
-                  }
-                })
-                .catch((err) => {
-                  this.$message.error(err);
-                });
-            }
+          //高拍仪
+          if (this.carmerShow) {
+            this.GrabImage().then(async (res) => {
+              this.carmerData = res.images[0].base64;
+              await this.$bit.dealImage(
+                "data:image/jpeg;base64," + this.carmerData,
+                1400,
+                (dataurl) => {
+                  this.uploadImg(dataurl);
+                }
+              );
+            });
           } else {
-            this.dialog = true;
+            //盐城一体机高拍仪
+            if (
+              window.baseConfig.versionType.indexOf("盐城") != -1 &&
+              this.$bit.deviceType == "PC" &&
+              this.dqgrInfo.dqdwlb.indexOf("资规") != -1
+            ) {
+              /*王剑峰20220513-003 盐城线下身份证上传图片不清晰 不合并身份证 mergeImg:false*/
+              this.mergeImg=false
+              if (this.$refs.externalDevices) {
+                this.externalDevices = this.$refs.externalDevices;
+                let data = {
+                  uuid: this.$bit.uuid(),
+                  sysIp: localStorage.getItem('deviceNo')
+                };
+                this.externalDevices
+                  .gpyRequest1(data)
+                  .then((res) => {
+                    if (res.length > 1) {
+                      this.$confirm("请只拍摄一张", [
+                        {
+                          text: "知道啦",
+                        },
+                      ]);
+                    } else {
+                      this.$bit.dealImage(
+                        "data:image/jpeg;base64," + res[0],
+                        1400,
+                        (dataurl) => {
+                          this.uploadImg(dataurl);
+                        }
+                      );
+                    }
+                  })
+                  .catch((err) => {
+                    this.$message.error(err);
+                  });
+              }
+            } else {
+              this.dialog = true;
+            }
           }
         }
       }
