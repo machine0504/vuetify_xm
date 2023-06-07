@@ -1558,7 +1558,7 @@ export default {
 		jgzjzjeChangeFn1(){
 			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh => {
-				xmjgzjzje +=  Math.round(+zh.jgzjzje);
+				xmjgzjzje +=  +zh.jgzjzje;
 			});
 			this.ywData.yd_f.jgzjzje = xmjgzjzje;
 		},
