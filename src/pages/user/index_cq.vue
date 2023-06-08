@@ -176,7 +176,7 @@ export default {
       })
     }
     //小程序环境 添加 退出登录
-    if(window.__wxjs_environment == 'miniprogram'){
+    if(window.__wxjs_environment == 'miniprogram'&& window.baseConfig.lb.indexOf('测试') == -1){
       this.items.push({
         text: '退出登录',
         icon: 'mdi-handball',

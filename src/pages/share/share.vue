@@ -205,15 +205,38 @@ export default {
 		},
 		//邢台app保存图片至本地相册
 		downloadFn(){
-			var img=this.shareUrl
-			var image=new Image()
-			image.crossOrigin = '';//允许跨域
-			image.src=img
-			image.onload=()=>{
-				var base64 = this.getBase64Image(image);
-				window.bitPlugins.getPhoto(base64).then(res=>{
-					this.$message.success(res)
-				});
+			if(window.__wxjs_environment == 'miniprogram'){
+				let img = new Image()
+                img.src = this.shareUrl //这里是图片的src
+                img.crossOrigin = 'anonymous' //The opeartaion is insecure , 其他跨域问题自行代理解决.
+				img.onload = ()=> {
+                    let canvas = document.createElement('canvas')
+                    canvas.width = img.width
+                    canvas.height = img.height
+                    let ctx = canvas.getContext('2d')
+                    ctx.drawImage(img, 0, 0)
+                    let imgBase64Data = canvas.toDataURL('image/png', 1) //这里就拿到了base64
+					console.log('miniprogram',imgBase64Data)
+                    this.$wx.miniProgram.postMessage({
+                        data: {
+                            imgData: imgBase64Data // 刚才拿到的base64 数据
+                        }
+                    })
+                    this.$wx.miniProgram.navigateBack({
+                        delta: 1
+                    }) //注意这里.
+                }
+			}else{
+				var img=this.shareUrl
+				var image=new Image()
+				image.crossOrigin = '';//允许跨域
+				image.src=img
+				image.onload=()=>{
+					var base64 = this.getBase64Image(image);
+					window.bitPlugins.getPhoto(base64).then(res=>{
+						this.$message.success(res)
+					});
+				}
 			}
 		},
 		//在线地址图片转base64

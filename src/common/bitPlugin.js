@@ -27,20 +27,22 @@ const pluginsFn = (versionType) => {
 						signature: res.signature, // 由后端生成
 						jsApiList: ['scanQRCode']
 					})
-					// Vue.prototype.$wx.ready(()=>{
-						Vue.prototype.$wx.scanQRCode({
-						needResult: 1,
-						scanType: ['qrCode', 'barCode'],
-						success: res=> {
-								var result = res.resultStr; // 扫码成功后的结果
-								console.log('scanQRCode',result);
-								resolve(result)
-							},
-						fail: err=> {
-								reject(err)
-							}
+					setTimeout(()=>{
+						Vue.prototype.$wx.ready(()=>{
+							Vue.prototype.$wx.scanQRCode({
+							needResult: 1,
+							scanType: ['qrCode', 'barCode'],
+							success: res=> {
+									var result = res.resultStr; // 扫码成功后的结果
+									console.log('scanQRCode',result);
+									resolve({result:result})
+								},
+							fail: err=> {
+									reject(err)
+								}
+							})
 						})
-					// })
+					},300)
 				})
 			})
 		}
@@ -64,9 +66,9 @@ const pluginsFn = (versionType) => {
 					  imgData: base64, // 刚才拿到的base64 数据
 					},
 				});
-				// Vue.prototype.$wx.miniProgram.navigateBack({
-				// 	delta: 1
-				// }) //注意这里
+				Vue.prototype.$wx.miniProgram.navigateBack({
+					delta: 1
+				}) //注意这里
 				resolve('保存成功')
 			})
 		}
@@ -84,34 +86,36 @@ const pluginsFn = (versionType) => {
 						signature: res.signature, // 由后端生成
 						jsApiList: ['chooseImage','getLocalImgData']
 					})
-					Vue.prototype.$wx.ready(()=>{
-						Vue.prototype.$wx.chooseImage({
-								count: 1, // 默认9
-								sizeType: ['original', 'compressed'], // 可以指定是原图还是压缩图，默认二者都有
-								sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
-								success: res1=>{
-								var localIds = res1.localIds; // 返回选定照片的本地ID列表，localId可以作为img标签的src属性显示图片
-								Vue.prototype.$wx.getLocalImgData({
-									localId: localIds, // 图片的localID
-									success: res2=> {
-									  var localData = res.localData; // localData是图片的base64数据，可以用img标签显示
-									  if (localData.indexOf('data:image') != 0) {
-											//判断是否有这样的头部
-											localData = 'data:image/jpeg;base64,' +  localData
+					setTimeout(()=>{
+						Vue.prototype.$wx.ready(()=>{
+							Vue.prototype.$wx.chooseImage({
+									count: 1, // 默认9
+									sizeType: ['original', 'compressed'], // 可以指定是原图还是压缩图，默认二者都有
+									sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
+									success: res1=>{
+									var localIds = res1.localIds; // 返回选定照片的本地ID列表，localId可以作为img标签的src属性显示图片
+									Vue.prototype.$wx.getLocalImgData({
+										localId: localIds, // 图片的localID
+										success: res2=> {
+										  var localData = res.localData; // localData是图片的base64数据，可以用img标签显示
+										  if (localData.indexOf('data:image') != 0) {
+												//判断是否有这样的头部
+												localData = 'data:image/jpeg;base64,' +  localData
+											}
+										  localData = localData.replace(/\r|\n/g, '').replace('data:image/jgp', 'data:image/jpeg')
+										  resolve(localData)
+										},
+										fail:err2=>{
+											reject(err2)
 										}
-									  localData = localData.replace(/\r|\n/g, '').replace('data:image/jgp', 'data:image/jpeg')
-									  resolve(localData)
-									},
-									fail:err2=>{
-										reject(err2)
-									}
-								})
-							},
-							fail:err1=>{
-								reject(err1)
-							}
+									})
+								},
+								fail:err1=>{
+									reject(err1)
+								}
+							})
 						})
-					})
+					},300)
 				})
 			})
 		}
