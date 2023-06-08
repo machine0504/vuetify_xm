@@ -97,7 +97,7 @@ const pluginsFn = (versionType) => {
 									Vue.prototype.$wx.getLocalImgData({
 										localId: localIds, // 图片的localID
 										success: res2=> {
-										  var localData = res.localData; // localData是图片的base64数据，可以用img标签显示
+										  var localData = res2.localData; // localData是图片的base64数据，可以用img标签显示
 										  if (localData.indexOf('data:image') != 0) {
 												//判断是否有这样的头部
 												localData = 'data:image/jpeg;base64,' +  localData

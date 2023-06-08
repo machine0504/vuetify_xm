@@ -215,15 +215,15 @@ export default {
                     canvas.height = img.height
                     let ctx = canvas.getContext('2d')
                     ctx.drawImage(img, 0, 0)
-                    let imgBase64Data = canvas.toDataURL('image/png', 1) //这里就拿到了base64
+                    let imgBase64Data = canvas.toDataURL('image/jpeg', 1) //这里就拿到了base64
 					console.log('miniprogram',imgBase64Data)
                     this.$wx.miniProgram.postMessage({
                         data: {
                             imgData: imgBase64Data // 刚才拿到的base64 数据
                         }
                     })
-                    this.$wx.miniProgram.navigateBack({
-                        delta: 1
+                    this.$wx.miniProgram.switchTab({
+                        url: '/pages/index/index'
                     }) //注意这里.
                 }
 			}else{
