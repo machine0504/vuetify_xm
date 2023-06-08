@@ -137,6 +137,7 @@
                 </div>
             </div>
             <up-load v-if="(!rlrz||sfdlr)&&ywdy.hddy.sjywmc.indexOf('注销')>=0" :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'" :xczupload ='false'  :sfzupload='false' :zjlbData="fileList"></up-load>
+            <up-load v-else-if="versionType.indexOf('重庆')<0" :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'" :xczupload ='false'  :sfzupload='false' :zjlbData="fileList"></up-load>
         </div>
         <btn ref="btn" :btnType="btnType"></btn>
         <house_dialog  :dialog='showHouse'  :data='saveObj.jd_f.zhlist[0].hlist[0]' @cancel='showHouse=false' ></house_dialog>
