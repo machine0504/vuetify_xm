@@ -138,7 +138,7 @@
 							<v-card-text class="pa-1 pb-3 pt-1">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="clfthis&&(clfthis.modulesData.hd.sjywmc.indexOf('抵')>=0||isdk)">
-										<bit-input  required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htdjjgRules(htnr.dj.ycsjz) "  @change="dyChange"></bit-input>
+										<bit-input  required uppercase auto-grow label="定金" @input="watchdj" v-model="htnr.dj.ycsjz" suffix="元" :rules="htdjjgRules(htnr.dj.ycsjz) "  @change="dyChange"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-else>
 										<bit-input required uppercase auto-grow label="定金" v-model="htnr.dj.ycsjz" suffix="元" :rules="htjgRules(htnr.dj.ycsjz)" @change="dyChange"></bit-input>
@@ -867,9 +867,31 @@
 
 				}
 			},
+			watchdj(e){
+				if( (!isNaN(this.htnr.dj.ycsjz))&&(!isNaN(this.htnr.sfkje.ycsjz)) ){
+					try{
+						this.clfthis.modulesData.jd_ql.syq.forEach(item=>{
+							item.sfkje = (this.htnr.dj.ycsjz*10000 + this.htnr.sfkje.ycsjz*10000)/10000
+						})
+						this.clfthis.modulesData.yd_ql.syq.forEach(item=>{
+							item.sfkje = (this.htnr.dj.ycsjz*10000 + this.htnr.sfkje.ycsjz*10000)/10000
+						})
+					}catch(e){}
+				}
+			},
 			//添加一个首付款金额监听事件
 			watchsfk(e){
 				let lxdh = this.htnr.sfkje.ycsjz.replace(/\D/g,'')
+				if( (!isNaN(this.htnr.dj.ycsjz))&&(!isNaN(this.htnr.sfkje.ycsjz)) ){
+					try{
+						this.clfthis.modulesData.jd_ql.syq.forEach(item=>{
+							item.sfkje = (this.htnr.dj.ycsjz*10000 + this.htnr.sfkje.ycsjz*10000)/10000
+						})
+						this.clfthis.modulesData.yd_ql.syq.forEach(item=>{
+							item.sfkje = (this.htnr.dj.ycsjz*10000 + this.htnr.sfkje.ycsjz*10000)/10000
+						})
+					}catch(e){}
+				}
 				this.$nextTick(()=>{
 					this.htnr.sfkje.ycsjz = lxdh
 				})
@@ -1319,6 +1341,9 @@
 			},
 			dkfschange(){
 				if(this.htnr.dkfs.ycsjz != ""){
+					// this.clfthis.modulesData.jd_ql.syq.forEach(item=>{
+					// 	item.sfkje = this.htnr.dkfs.ycsjz
+					// })
 					if(this.htnr.dkfs.ycsjz=='商业贷款'){
 						this.htnr.qtdkfs.ycsjz=''
 						this.htnr.sydkje.ycsjz=''
