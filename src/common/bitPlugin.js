@@ -84,7 +84,7 @@ const pluginsFn = (versionType) => {
 						timestamp: res.timestamp, // 由后端生成
 						nonceStr: res.noncestr, // 由后端生成
 						signature: res.signature, // 由后端生成
-						jsApiList: ['chooseImage','getLocalImgData']
+						jsApiList: ['chooseImage','uploadImage','downloadImage','getLocalImgData']
 					})
 					setTimeout(()=>{
 						Vue.prototype.$wx.ready(()=>{
@@ -94,16 +94,37 @@ const pluginsFn = (versionType) => {
 									sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
 									success: res1=>{
 									var localIds = res1.localIds; // 返回选定照片的本地ID列表，localId可以作为img标签的src属性显示图片
-									Vue.prototype.$wx.getLocalImgData({
-										localId: localIds, // 图片的localID
+									Vue.prototype.$wx.uploadImage({
+										localId: localIds[0], // 需要上传的图片的本地ID，由chooseImage接口获得
+										isShowProgressTips: 1, // 默认为1，显示进度提示
 										success: res2=> {
-										  var localData = res2.localData; // localData是图片的base64数据，可以用img标签显示
-										  if (localData.indexOf('data:image') != 0) {
-												//判断是否有这样的头部
-												localData = 'data:image/jpeg;base64,' +  localData
-											}
-										  localData = localData.replace(/\r|\n/g, '').replace('data:image/jgp', 'data:image/jpeg')
-										  resolve(localData)
+											console.log('uploadImage',res2.serverId)
+											var serverId = res2.serverId; // 返回图片的服务器端ID
+											Vue.prototype.$wx.downloadImage({
+												serverId: serverId, // 需要下载的图片的服务器端ID，由uploadImage接口获得
+												isShowProgressTips: 1, // 默认为1，显示进度提示
+												success: res3=> {
+												  var localId = res3.localId; // 返回图片下载后的本地ID
+												  Vue.prototype.$wx.getLocalImgData({
+													localId: localId, // 图片的localID
+													success: res4=> {
+													  var localData = res4.localData; // localData是图片的base64数据，可以用img标签显示
+													  if (localData.indexOf('data:image') == -1) {
+															//判断是否有这样的头部
+															localData = 'data:image/jpeg;base64,' +  localData
+														}
+													  localData = localData.replace(/\r|\n/g, '').replace('data:image/jgp', 'data:image/jpeg')
+													  resolve(localData)
+													},
+													fail:err4=>{
+														reject(err4)
+													}
+												})
+												},
+												fail:err3=>{
+													reject(err3)
+												}
+											})
 										},
 										fail:err2=>{
 											reject(err2)
