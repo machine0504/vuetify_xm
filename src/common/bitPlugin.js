@@ -99,6 +99,7 @@ const pluginsFn = (versionType) => {
 										isShowProgressTips: 1, // 默认为1，显示进度提示
 										success: res2=> {
 											console.log('uploadImage',res2.serverId)
+											
 											var serverId = res2.serverId; // 返回图片的服务器端ID
 											Vue.prototype.$wx.downloadImage({
 												serverId: serverId, // 需要下载的图片的服务器端ID，由uploadImage接口获得
