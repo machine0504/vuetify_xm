@@ -59,7 +59,7 @@
                             <v-row class="pa-0 ma-0">
                                 <v-col v-for="(item,index) in SearchChecked" :key="item+index" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <v-text-field v-if="item.tpye == 'input'" v-model="xhrSearch[item.value]" dense :label="item.text"></v-text-field>
-                                    <v-select v-if="item.tpye == 'select'" v-model="xhrSearch[item.value]" :items="selectInfo[item.selectText]"  item-text="zdz" item-value="zdz" dense :label="item.text"></v-select>
+                                    <v-select v-if="item.tpye == 'select'" clearable v-model="xhrSearch[item.value]" :items="selectInfo[item.selectText]"  item-text="zdz" item-value="zdz" dense :label="item.text"></v-select>
                                     <div @click="dia.text = !dia.text"> <v-text-field v-if="item.tpye == 'xzqh'"  readonly  v-model="xzqh"   dense :label="item.text"></v-text-field></div>
                                     <v-menu
                                         v-if="item.tpye == 'date'"
@@ -191,7 +191,7 @@
                                 <v-col v-for="(item,index) in SearchChecked" :key="item+index" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <v-text-field v-if="item.tpye == 'input'" v-model="xhrSearch[item.value]" dense :label="item.text"></v-text-field>
                                     <v-select v-if="item.tpye == 'select'" v-model="xhrSearch[item.value]" :items="selectInfo[item.selectText]"  item-text="zdz" item-value="zdz" dense :label="item.text"></v-select>
-                                    <div @click="dia.text = !dia.text"> <v-text-field v-if="item.tpye == 'xzqh'"  readonly  v-model="xzqh"   dense :label="item.text"></v-text-field></div>
+                                    <div @click="dia.text = !dia.text,drawer_search=false"> <v-text-field v-if="item.tpye == 'xzqh'"  readonly  v-model="xzqh"   dense :label="item.text"></v-text-field></div>
                                     <v-menu
                                         v-if="item.tpye == 'date'"
                                         :ref="item.text"
@@ -276,7 +276,8 @@
                     {text:'毛坯单价',value:"mpjj"},
                     {text:'成交金额',value:"cjjg"},
                     {text:'套数',value:"ts"},
-                    {text:'坐落',value:"zl"},
+                    {text:'项目名称',value:"xmmc"},
+                    {text:'业务名称',value:"sjywmc"},
                 ],
                 datachecked:[],
                 dataClick:['建筑面积','套内建筑面积','公摊建筑面积'],
@@ -335,6 +336,7 @@
             getXzqhdw(xzqh,qxmc) {
 				this.xhrSearch.qxmc = qxmc.qx
                 this.xzqh = qxmc.sheng+qxmc.shi+qxmc.qx
+                this.drawer_search = true
 			},
             change(item){
                 this.active = item.text
@@ -363,6 +365,7 @@
             },
             search(){
                 let cedu = []
+                this.pageInfo.currPageNo = 1
                 this.datachecked.forEach(item=>{
                     cedu.push(item.value)
                 })
@@ -385,6 +388,7 @@
                     this.datainfo = res.rows
                     this.total = res.total
                     this.listLoad = false
+                    this.drawer_search = false
                     
                 })
             },
@@ -399,11 +403,12 @@
             },
             reset(){
                 this.xhrSearch = {}
-                this.datainfo = []
+                this.dataClick = ['建筑面积','套内建筑面积','公摊建筑面积']
                 this.SearchChecked = [
                     {text:'开始时间',tpye:'date',menu:false,value:'cjsj'},
                     {text:'结束时间',tpye:'date',menu:false,value:'wcsj'},
                 ]
+                this.dataClick = []
                 this.searchClick=['开始时间','结束时间'],
                 this.xzqh = ''
                 this.pageInfo = {
@@ -412,6 +417,7 @@
                 }
                 this.total = 0
                 this.huancun = {}
+                this.drawer_search = false
                 this.$forceUpdate()
             },
             //手机下拉页面
@@ -419,7 +425,12 @@
                 if(!this.listLoad){
                     this.listLoad = true;
                     this.pageInfo.currPageNo++;
-                    this.search()
+                    this.$http.post('/bms/tjreport/simpleOlap',{...this.huancun,currPageNo:this.pageInfo.currPageNo,pageSize:10}).then(res=>{
+                        this.datainfo = [...this.datainfo,...res.rows]
+                        this.listLoad = false
+                        this.drawer_search = false
+                        
+                    })
                 }
             },
             exportExcel(){
