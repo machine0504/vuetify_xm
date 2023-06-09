@@ -5667,6 +5667,40 @@ const  gyfejy = (data)=>{
 const roundFun = (value,n)=>{
 	return Math.round(value*Math.pow(10,n))/Math.pow(10,n);
 }
+//微信-人脸识别
+const objectToUrl = (urlStr,obj)=>{
+	let returnUrl = urlStr;
+	let arr = [];
+	for(let i in obj){
+			if (obj.hasOwnProperty(i)) {
+				arr.push(encodeURIComponent(i) + "=" + encodeURIComponent(obj[i]));
+			}
+	}
+	if(arr.join("&")){
+		returnUrl = (returnUrl.indexOf('?')!=-1)?(returnUrl+'&'+arr.join("&")):(returnUrl+'?'+arr.join("&"));
+	}
+	return returnUrl;
+}
+const wxface=(data,returnUrlObj={},llywmc,repalce)=>{
+	if(repalce === void 0){
+		repalce = true;
+	}
+	Vue.prototype.$http.post('/appfaceication/getFaceIDtoken',{
+		return_url:objectToUrl('https://www.fangwinwin.com.cn/ii/#/login',returnUrlObj),
+		notify_url:'https://www.fangwinwin.com.cn/ii/#/login'+'/appfaceication/notifyCallback',
+		action_http_method:'GET',
+		idcard_name:data.grqch,
+		idcard_number:data.zjhm,
+		llywmc,
+	},{...(llywmc==='用户注册'?{header:{AITTUSERTOKEN:returnUrlObj.token}}:{})}).then(res=>{
+		console.log(745899,res)
+		if(repalce){
+			Vue.prototype.$router.replace(objectToUrl('/wx/face',{face_token:res.token}))
+		}else{
+			Vue.prototype.$router.push(objectToUrl('/wx/face',{face_token:res.token}))
+		}
+	})
+}
 export default {
 	sm2EncryptionFn,
 	session,
@@ -5756,5 +5790,6 @@ export default {
 	bitRulesValidateFn,
 	resizeImg,
 	validateScroll,
-	roundFun
+	roundFun,
+	wxface
 }

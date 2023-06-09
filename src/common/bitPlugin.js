@@ -10,7 +10,8 @@ const pluginsFn = (versionType) => {
 		//人脸识别-小程序webview 
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise((resolve,reject)=>{
-				reject('小程序人脸识别暂未对接!')
+				// reject('小程序人脸识别暂未对接!')
+				Vue.prototype.$bit.wxface(kycObj,{textmdx:'123'},'实名认证')
 			})
 		}
 		//扫一扫-小程序webview 
@@ -99,7 +100,7 @@ const pluginsFn = (versionType) => {
 										isShowProgressTips: 1, // 默认为1，显示进度提示
 										success: res2=> {
 											console.log('uploadImage',res2.serverId)
-											
+
 											var serverId = res2.serverId; // 返回图片的服务器端ID
 											Vue.prototype.$wx.downloadImage({
 												serverId: serverId, // 需要下载的图片的服务器端ID，由uploadImage接口获得
@@ -290,20 +291,20 @@ const pluginsFn = (versionType) => {
 					Vue.prototype.$message.error('请在app中分享')
 				}
 			},
-				//清除缓存
-				plugins.bitCacheClear = async () => {
-					return new Promise((resolve, reject) => {
-						if (window.CacheClear) {
-							window.CacheClear(res => {
-								resolve(res);
-							}, err => {
-								reject(err);
-							})
-						} else {
-							reject('window.CacheClear 不存在');
-						}
-					})
-				}
+			//清除缓存
+			plugins.bitCacheClear = async () => {
+				return new Promise((resolve, reject) => {
+					if (window.CacheClear) {
+						window.CacheClear(res => {
+							resolve(res);
+						}, err => {
+							reject(err);
+						})
+					} else {
+						reject('window.CacheClear 不存在');
+					}
+				})
+			}
 
 		}
 		//铜陵市 皖事通
