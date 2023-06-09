@@ -111,8 +111,9 @@
 				sureSelect() {
 					this.dialog.text = false
 					zy_query("xzqh", {sh1dm : this.obj.lxs, sh2dm : this.obj.lxshi ,qxdm : this.obj.lxqx}).then(resp => {
+						console.log(resp)
 						if(resp && resp.rows && resp.rows.length>0){
-							this.$emit('getXzqh', this.obj);
+							this.$emit('getXzqh', this.obj,{qx:resp.rows[0].qxmc,sheng:resp.rows[0].sh1mc,shi:resp.rows[0].sh2mc,});
 						}
 					})
 					this.$emit('getXzqhdw', this.obj);

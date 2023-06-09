@@ -18,6 +18,9 @@ Vue.use(hevueImgPreview)
 
 import element from './element/index'
 Vue.use(element)
+//引入wx jssdk
+import wx from "weixin-js-sdk";
+Vue.prototype.$wx = wx
 //视频播放器
 import Video from 'video.js'
 import 'video.js/dist/video-js.css'

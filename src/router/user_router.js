@@ -266,4 +266,10 @@ export default [{
   name:'personinfo',
   component: () => import('../pages/user/personinfo/index')
 },
+//微信-人脸识别
+{
+  path:'/wx/face',
+  name:'wx_face',
+  component: () => import('../pages/wx/face')
+},
 ]

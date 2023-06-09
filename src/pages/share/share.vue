@@ -31,11 +31,11 @@
 			</v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
-					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')==-1" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
+					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')==-1&&!wx_hj" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
 						<v-icon right dark>mdi-share-variant</v-icon>
 						分享给微信好友
 					</v-btn>
-					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')!=-1" color="indigo" class="ma-2 white--text" outlined @click="downloadFn">
+					<v-btn v-if="deviceType=='Mobile'&&versionType.indexOf('邢台')!=-1||wx_hj" color="indigo" class="ma-2 white--text" outlined @click="downloadFn">
 						<v-icon right dark>mdi-cloud-download</v-icon>
 						保存至本地相册
 					</v-btn>
@@ -68,13 +68,16 @@ export default {
 			shareContent: '',
 			shareUrl: '',
 			versionType:window.baseConfig.versionType,
-
+			wx_hj:false,//小程序环境
 			see:null
 		};
 	},
 
 	
 	async created() {
+		if(window.__wxjs_environment == 'miniprogram'){
+			this.wx_hj=true
+		}
 		this.deviceType = this.$bit.deviceType;
 
 		window.scrollTo(0, 50);
@@ -202,15 +205,38 @@ export default {
 		},
 		//邢台app保存图片至本地相册
 		downloadFn(){
-			var img=this.shareUrl
-			var image=new Image()
-			image.crossOrigin = '';//允许跨域
-			image.src=img
-			image.onload=()=>{
-				var base64 = this.getBase64Image(image);
-				window.bitPlugins.getPhoto(base64).then(res=>{
-					this.$message.success(res)
-				});
+			if(window.__wxjs_environment == 'miniprogram'){
+				let img = new Image()
+                img.src = this.shareUrl //这里是图片的src
+                img.crossOrigin = 'anonymous' //The opeartaion is insecure , 其他跨域问题自行代理解决.
+				img.onload = ()=> {
+                    let canvas = document.createElement('canvas')
+                    canvas.width = img.width
+                    canvas.height = img.height
+                    let ctx = canvas.getContext('2d')
+                    ctx.drawImage(img, 0, 0)
+                    let imgBase64Data = canvas.toDataURL('image/jpeg', 1) //这里就拿到了base64
+					console.log('miniprogram',imgBase64Data)
+                    this.$wx.miniProgram.postMessage({
+                        data: {
+                            imgData: imgBase64Data // 刚才拿到的base64 数据
+                        }
+                    })
+                    this.$wx.miniProgram.switchTab({
+                        url: '/pages/index/index'
+                    }) //注意这里.
+                }
+			}else{
+				var img=this.shareUrl
+				var image=new Image()
+				image.crossOrigin = '';//允许跨域
+				image.src=img
+				image.onload=()=>{
+					var base64 = this.getBase64Image(image);
+					window.bitPlugins.getPhoto(base64).then(res=>{
+						this.$message.success(res)
+					});
+				}
 			}
 		},
 		//在线地址图片转base64
