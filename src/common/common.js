@@ -5694,6 +5694,7 @@ const wxface=(data,returnUrlObj={},llywmc,repalce)=>{
 		llywmc,
 	},{...(llywmc==='用户注册'?{header:{AITTUSERTOKEN:returnUrlObj.token}}:{})}).then(res=>{
 		console.log(745899,res)
+		
 		if(repalce){
 			Vue.prototype.$router.replace(`/wx/face?face_token=${res.token}`)
 		}else{
