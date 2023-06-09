@@ -7,6 +7,7 @@
             <div class="report-title-text">
                 多维分析
             </div>
+            <div @click="back" class="report-back">返回 <v-icon >mdi-chevron-right</v-icon></div>
         </div>
         <div v-if="$bit.deviceType == 'PC'" class="page-content">
             <div class="report-left">
@@ -328,6 +329,9 @@
            })
         },
         methods: {
+            back(){
+                this.$router.push('/index')
+            },
             getXzqhdw(xzqh,qxmc) {
 				this.xhrSearch.qxmc = qxmc.qx
                 this.xzqh = qxmc.sheng+qxmc.shi+qxmc.qx
@@ -439,7 +443,7 @@
                     this.$message.error('请至少选择一个测度!')
                     return false
                 }
-                this.$http.post('/bms/tjreport/simpleOlapExcel',{cedus:[...cedu], cxzd:{...this.xhrSearch}}).then(res=>{
+                this.$http.post('/bms/tjreport/simpleOlapExcel',{ceduTitles:[...ceduTitles],cedus:[...cedu], cxzd:{...this.xhrSearch}}).then(res=>{
                     let blob = this.dataURLtoBlob(res.file, 'xlsx')
                     let downloadElement = document.createElement('a');
                     let href = blob;
@@ -482,6 +486,23 @@
    
     height: 100%;
 }
+.report-back{
+        width: 100px;
+        height: 40px;
+        line-height: 40px;
+        margin-left: 16px;
+        color: rgba(9,30,64,0.9);
+        font-size: 14px;
+       display: flex;
+       align-items: right;
+       justify-content: center;
+       text-align: right;
+       cursor: pointer;
+       
+    }
+    .report-back:hover{
+        background-color: rgba(9,30,64,0.03);
+    }
 .report-title{
     height: 40px;
     width: 100%;
@@ -502,7 +523,7 @@
        }
     }
     .report-title-text{
-        width: 100px;
+        width: calc(100% - 170px);
         height: 40px;
         line-height: 40px;
         margin-left: 16px;
@@ -510,6 +531,7 @@
         font-size: 14px;
         font-weight: bold;
     }
+ 
 }
 .page-content{
     box-sizing: border-box;
