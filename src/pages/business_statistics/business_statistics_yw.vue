@@ -38,12 +38,11 @@
         </v-btn>
       </v-col>
       <v-col cols="12" sm="12" md="12" lg="12" v-if="ywData.length!=0">
-        <div class="content">
-          <p v-for="(item,index) in ywData" :key="'p_'+index">{{item[0]}}:{{item[1]}}</p>
-        </div>
+        <v-data-table class="bit-table" :headers="headers" :items="ywData" :mobile-breakpoint="959" no-data-text="未查询到任何数据" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+        </v-data-table>
       </v-col>
     </v-row>
-    <v-row  v-show="!searchMode">
+    <v-row v-show="!searchMode">
       <v-col cols="12" sm="12" md="6" lg="4">
         <bit-date label="开始时间" v-model="startTime" :today="false"></bit-date>
       </v-col>
@@ -100,9 +99,14 @@ export default {
   data() {
     return {
       isTongling: window.baseConfig.versionType.indexOf('铜陵') != -1,
-      searchMode:true,
+      searchMode: true,
       headerObj: {},
       llywmcArr: [],
+      headers: [
+        { text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywmc' },
+        { text: '业务量', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywl', },
+        { text: '窗口业务量', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ckywl', },
+      ],
       ztArr: [{
         key: '请选择',
         value: null
@@ -208,7 +212,13 @@ export default {
         "ssxzqhdm": this.qx,
         "zt": this.zt
       }).then(async res => {
-        this.ywData = res
+        this.ywData = res.map(item => {
+          return {
+            ywmc: item[0],
+            ywl: item[1],
+            ckywl: item[2],
+          }
+        })
       })
     },
     exportRes() {
