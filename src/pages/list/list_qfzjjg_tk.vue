@@ -88,7 +88,7 @@
                 this.headers=[
                     { text: '期房买卖合同注销业务编号', align: 'center', value: 'ywbh' },
                     { text: '开发企业全称', align: 'center', value: 'cjrdwmc' },
-                    { text: '购房人全称', align: 'center', value: 'grqch' },
+                    { text: '购房人全称', align: 'center', value: 'gfr' },
                     { text: '房屋坐落', align: 'center', value: 'zl' },
                     { text: '操作', align: 'center', value: 'btns' },
                 ]

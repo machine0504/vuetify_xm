@@ -79,7 +79,7 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <v-btn depressed outlined style="margin-right:5px" @click="reset" >重置</v-btn>
                                     <v-btn depressed style="margin-right:5px" @click="search" color="primary">查询</v-btn>
-                                    <v-btn depressed color="primary">保存</v-btn>
+                                    <v-btn depressed @click="exportExcel" color="primary">导出</v-btn>
                                 </v-col>
                             </v-row>
                         </v-card-text>
@@ -105,7 +105,7 @@
                         layout="total,prev, pager, next, jumper"
                         v-model="pageInfo.currPageNo"
                         hide-on-single-page
-                        :total="AllListInfo.length">
+                        :total="total">
                     </el-pagination>
                 </div>
                 
@@ -288,8 +288,9 @@
                     currPageNo : 1,
                     pageSize : 10,
                 },
-                pageCount: 0,
-
+                total:0,
+                huancun:{},
+ 
                 active:'维度',
                 tablist:[{text:'维度',icon:'mdi-database-check-outline'},{text:'测度',icon:'mdi-file-search-outline'}],
                 // ,{text:'展示方式',icon:'mdi-database-check-outline'},
@@ -375,23 +376,25 @@
                     this.$message.error('请至少选择一个测度!')
                     return false
                 }
-                this.$http.post('/bms/tjreport/simpleOlap',{cedus:[...cedu], cxzd:{...this.xhrSearch}}).then(res=>{
-                    this.AllListInfo = res
-                    this.pageCount = Math.ceil(res.length/10)
-                    this.paginationFn()
+                this.huancun = {cedus:[...cedu], cxzd:{...this.xhrSearch}}   
+                this.$http.post('/bms/tjreport/simpleOlap',{...this.huancun,currPageNo:this.pageInfo.currPageNo,pageSize:10}).then(res=>{
+                    this.datainfo = res.rows
+                    this.total = res.total
+                    this.listLoad = false
+                    
                 })
-            },
-            paginationFn(){
-                this.datainfo = this.AllListInfo.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10+1)
             },
             changepage(newPage){
                 this.pageInfo.currPageNo = newPage
-                this.paginationFn()
+                this.$http.post('/bms/tjreport/simpleOlap',{...this.huancun,currPageNo:this.pageInfo.currPageNo,pageSize:10}).then(res=>{
+                    this.datainfo = res.rows
+                    this.total = res.total
+                    this.listLoad = false
+                    
+                })
             },
             reset(){
                 this.xhrSearch = {}
-                this.AllListInfo = []
-                this.pageCount = 0
                 this.datainfo = []
                 this.SearchChecked = [
                     {text:'开始时间',tpye:'date',menu:false,value:'cjsj'},
@@ -403,6 +406,8 @@
                     currPageNo : 1,
                     pageSize : 10,
                 }
+                this.total = 0
+                this.huancun = {}
                 this.$forceUpdate()
             },
             //手机下拉页面
@@ -410,10 +415,56 @@
                 if(!this.listLoad){
                     this.listLoad = true;
                     this.pageInfo.currPageNo++;
-                    this.datainfo = [...this.datainfo,...this.AllListInfo.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10+1)]
-                    this.listLoad = false
-                   
+                    this.search()
                 }
+            },
+            exportExcel(){
+                let cedu = []
+                let ceduTitles = []
+                this.datachecked.forEach(item=>{
+                    cedu.push(item.value)
+                    ceduTitles.push(item.text)
+                })
+                let validate = false
+                for(let i in this.xhrSearch){
+                    if(this.xhrSearch[i]!=''&&this.xhrSearch[i]!=null&&this.xhrSearch[i]!=undefined){
+                        validate = true
+                    }
+                }
+                if(!validate){
+                    this.$message.error('请至少填写一个查询条件!')
+                    return false
+                }
+                if(cedu.length<=0){
+                    this.$message.error('请至少选择一个测度!')
+                    return false
+                }
+                this.$http.post('/bms/tjreport/simpleOlapExcel',{cedus:[...cedu], cxzd:{...this.xhrSearch}}).then(res=>{
+                    let blob = this.dataURLtoBlob(res.file, 'xlsx')
+                    let downloadElement = document.createElement('a');
+                    let href = blob;
+                    if (typeof blob == 'string') {
+                    downloadElement.target = '_blank';
+                    } else {
+                    href = window.URL.createObjectURL(blob); //创建下载的链接
+                    }
+                    downloadElement.href = href;
+                    downloadElement.download = res.fileuuid; //下载后文件名
+                    document.body.appendChild(downloadElement);
+                    downloadElement.click(); //触发点击下载
+                    document.body.removeChild(downloadElement); //下载完成移除元素
+                    if (typeof blob != 'string') {
+                    window.URL.revokeObjectURL(href); //释放掉blob对象
+                    }
+                })
+            },
+            dataURLtoBlob(dataurl, name) {
+                var mime = name.substring(name.lastIndexOf('.') + 1)
+                var bstr = atob(dataurl), n = bstr.length, u8arr = new Uint8Array(n);
+                while (n--) {
+                    u8arr[n] = bstr.charCodeAt(n);
+                }
+            return new Blob([u8arr], { type: mime });
             },
         }
     };
