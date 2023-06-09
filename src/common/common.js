@@ -5693,12 +5693,11 @@ const wxface=(data,returnUrlObj={},llywmc,repalce)=>{
 		idcard_number:data.zjhm,
 		llywmc,
 	},{...(llywmc==='用户注册'?{header:{AITTUSERTOKEN:returnUrlObj.token}}:{})}).then(res=>{
-		console.log(745899,res)
-		
+		console.log(8656565,res)
 		if(repalce){
-			Vue.prototype.$router.replace(`/wx/face?face_token=${res.token}`)
+			Vue.prototype.$bit.router.replace(`/wx/face?face_token=${res.token}`)
 		}else{
-			Vue.prototype.$router.push(`/wx/face?face_token=${res.token}`)
+			Vue.prototype.$bit.router.push(`/wx/face?face_token=${res.token}`)
 		}
 	})
 }
