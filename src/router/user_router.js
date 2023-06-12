@@ -272,4 +272,10 @@ export default [{
   name:'wx_face',
   component: () => import('../pages/wx/face')
 },
+//微信-获取人脸识别结果
+{
+  path:'/wx/result',
+  name:'wx_result',
+  component: () => import('../pages/wx/result')
+},
 ]

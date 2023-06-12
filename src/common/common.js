@@ -5686,8 +5686,8 @@ const wxface=(data,returnUrlObj={},llywmc,repalce)=>{
 		repalce = true;
 	}
 	Vue.prototype.$http.post('/appfaceication/getFaceIDtoken',{
-		return_url:objectToUrl('https://www.fangwinwin.com.cn/ii/#/login',returnUrlObj),
-		notify_url:'https://www.fangwinwin.com.cn/ii/#/login'+'/appfaceication/notifyCallback',
+		return_url:objectToUrl('https://www.fangwinwin.com.cn/ii/#/wx/result',returnUrlObj),
+		notify_url:'https://www.fangwinwin.com.cn/ii/#/wx/result'+'/appfaceication/notifyCallback',
 		action_http_method:'GET',
 		idcard_name:data.grqch,
 		idcard_number:data.zjhm,

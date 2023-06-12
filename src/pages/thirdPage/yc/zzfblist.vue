@@ -13,20 +13,20 @@ export default {
         if(this.$bit.deviceType=='PC'){
             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                 if(window.baseConfig.lb.indexOf('测试')!=-1){   
-                    window.open(`http://yancheng.bit-service.com:8082/www/index.html#/zzfblist?token=${token}`)
+                    window.open(`http://yancheng.bit-service.com:8082/www/index.html#/zzfblist/${token}`)
                     this.$router.replace('/index')
                 }else{
-                    window.open(`http://yancheng.bit-service.com:8081/www/index.html#/zzfblist?token=${token}`)
+                    window.open(`http://yancheng.bit-service.com:8081/www/index.html#/zzfblist/${token}`)
                     this.$router.replace('/index')
                 }
             }
         }else{
             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                 if(window.baseConfig.lb.indexOf('测试')!=-1){   
-                    let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/zzfblist?token=${token}`)
+                    let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/zzfblist/${token}`)
                     this.$bit.router.push('/iframe_page', { iframeUrl: url })
                 }else{
-                    let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/zzfblist?token=${token}`)
+                    let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/zzfblist/${token}`)
                     this.$bit.router.push('/iframe_page', { iframeUrl: url })
                 }
             }

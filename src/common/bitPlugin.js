@@ -11,7 +11,12 @@ const pluginsFn = (versionType) => {
 		plugins.bitKyc = async (kycObj) => {
 			return new Promise((resolve,reject)=>{
 				// reject('小程序人脸识别暂未对接!')
-				Vue.prototype.$bit.wxface(kycObj,{textmdx:'123'},'实名认证')
+				let isToken=''
+				let dqurl=window.location.href.split('#')[1]
+				if(localStorage.getItem('isToken')){
+					isToken=localStorage.getItem('isToken')
+				}
+				Vue.prototype.$bit.wxface(kycObj,{isToken:isToken,dqurl:dqurl},'实名认证')
 			})
 		}
 		//扫一扫-小程序webview 

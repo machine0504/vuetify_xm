@@ -154,9 +154,6 @@ export default {
     }
   },
   created() {
-    if(this.$route.query.textmdx){
-      console.log('text_mdx',this.$route.query.textmdx)
-    }
     if(this.$bit.deviceType == 'Mobile'){
         this.topBannerImg=require('../../assets/cq/new_login/final_mobile_login.png')
         this.bottomBannerImg=require('../../assets/cq/new_login/final_mobile_login_footer.svg')
