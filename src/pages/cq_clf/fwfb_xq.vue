@@ -167,13 +167,15 @@ export default {
 		this.ywdy = await this.getYwdy()
        
         if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
-            this.getFileList()
+            
             this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
             if(!(this.acceptObj&&this.acceptObj.yjnr)){
                 await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:'add',yjnr:0})
                 this.acceptObj = await this.$http.post('/workflow/hdsl/smxxxg',{ywbh:this.ywbh,optType:"query"})
             }
             
+        }else if(this.versionType.indexOf('重庆')<0){
+            this.getFileList()
         }
         
         this.getYcInfo()

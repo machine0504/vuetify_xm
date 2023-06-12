@@ -81,6 +81,21 @@
 							</v-btn>
 						</template>
 					</template>
+					<!-- 铜陵 资规 交款可以终止  申请可以删除 -->
+					<template v-else-if="versionType.indexOf('铜陵')!=-1&&grInfo.dqdwlb.indexOf('资规局') != -1">
+						<template v-if="item.hdmc == '申请'">
+							<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">
+								删除
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
+						<template v-if="item.hdmc == '交款'">
+							<v-btn class="ml-1 l0" color="error" @click="stopFn(item)">
+								终止
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
+					</template>
 					<template v-else>
 						<template v-if="item.isFQR=='是'&&item.hdmc == '申请'">
 							<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)" >
@@ -211,6 +226,23 @@ export default {
 					onPress: async () => {
 						await this.$loading.show();
 						await this.$api.ywCancel({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
+							this.tablePageData.currPageNo = 1;
+							this.listData = [];
+							listHistoryFn.getListDataFn();
+						});
+					}
+				}
+			]);
+		},
+		//终止
+		async stopFn(item){
+			await this.$confirm(`业务编号:${item.ywbh},确认终止此业务?`, [
+				{ text: '暂不终止' },
+				{
+					text: '确认终止',
+					onPress: async () => {
+						await this.$loading.show();
+						await this.$api.ywStop({ ywbh: item.ywbh, hddyxh: item.hddyxh }).then(async res => {
 							this.tablePageData.currPageNo = 1;
 							this.listData = [];
 							listHistoryFn.getListDataFn();

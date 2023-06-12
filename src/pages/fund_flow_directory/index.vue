@@ -45,7 +45,7 @@
                 <bit-input label="单位全称" :rules="validateRules.nameRules" v-model="currentItem.dwqch"></bit-input>
               </v-col>
               <v-col cols="12" sm="12" md="12" lg="12">
-                <bit-input label="证件号码" :rules="validateRules.nameRules" v-model="currentItem.zjhm" :autoGrow="true"></bit-input>
+                <bit-input label="统一社会信用代码" :rules="validateRules.nameRules" v-model="currentItem.zjhm" :autoGrow="true"></bit-input>
               </v-col>
               <!-- <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="资质证件全称" :rules="validateRules.nameRules" v-model="currentItem.zzzjqc"></bit-input>
@@ -136,7 +136,7 @@ export default {
       this.headers = [
         { text: '单位序号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dwxh' },
         { text: '单位全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dwqch', },
-        { text: '证件号码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjhm', },
+        { text: '统一社会信用代码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjhm', },
         // { text: '证件全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zzzjqc', },
         { text: '开户银行', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'khyh' },
         { text: '联行号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'lhh' },
@@ -210,10 +210,8 @@ export default {
             }
           }
         this.$http.post(url, postData).then(async res => {
-          if (res.code === 503) {
-            this.$message.error(res.msg);
-          } else if (res.code == 200) {
-            this.$message.success(`保存成功`);
+         if (res.code == 200) {
+            this.$message.success(res.data.tips?res.data.tips:'保存成功');
             this.currentItem = ''
             this.dialog = false
             this.getList()
