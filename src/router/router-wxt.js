@@ -1150,4 +1150,10 @@ export default [
 		name: 'reportforms',
 		component: () => import('@/pages/reportforms/reportforms')
 	},
+	//2022-6-12 铜陵登记费统计
+	{
+		path: '/business_statistics_djf',
+		name: 'business_statistics_djf',
+		component: () => import('@/pages/business_statistics/business_statistics_djf')
+	},
 ]
