@@ -14,10 +14,11 @@ const pluginsFn = (versionType) => {
 				let isToken=''
 				let dqurl=window.location.href.split('#')[1]
 				let versionType=window.baseConfig.versionType
+				Vue.prototype.$message.success(versionType)
 				if(localStorage.getItem('isToken')){
 					isToken=localStorage.getItem('isToken')
 				}
-				Vue.prototype.$bit.wxface(kycObj,{isToken:isToken,dqurl:dqurl,versionType:versionType},'实名认证')
+				Vue.prototype.$bit.wxface(kycObj,{isToken:isToken,dqurl:dqurl,versionType:versionType})
 			})
 		}
 		//扫一扫-小程序webview 

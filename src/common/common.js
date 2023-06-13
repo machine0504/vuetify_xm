@@ -5685,21 +5685,27 @@ const wxface=(data,returnUrlObj={},llywmc,repalce)=>{
 	if(repalce === void 0){
 		repalce = true;
 	}
-	Vue.prototype.$http.post('/appfaceication/getFaceIDtoken',{
-		return_url:objectToUrl('https://www.fangwinwin.com.cn/ii/#/wx/result',returnUrlObj),
-		notify_url:'https://www.fangwinwin.com.cn/ii/#/wx/result'+'/appfaceication/notifyCallback',
-		action_http_method:'GET',
-		idcard_name:data.grqch,
-		idcard_number:data.zjhm,
-		llywmc,
-	},{...(llywmc==='用户注册'?{header:{AITTUSERTOKEN:returnUrlObj.token}}:{})}).then(res=>{
-		console.log(8656565,res)
-		if(repalce){
-			Vue.prototype.$bit.router.replace(`/wx/face?face_token=${res.token}`)
-		}else{
-			Vue.prototype.$bit.router.push(`/wx/face?face_token=${res.token}`)
+	let return_url=objectToUrl('https://www.fangwinwin.com.cn/ii/#/wx/result',returnUrlObj)
+	Vue.prototype.$confirm(return_url,[{
+		text:'知道了',
+		onPress:()=>{
+			Vue.prototype.$http.post('/appfaceication/getFaceIDtoken',{
+				return_url:return_url,
+				notify_url:'https://www.fangwinwin.com.cn/ii/#/wx/result'+'/appfaceication/notifyCallback',
+				action_http_method:'GET',
+				idcard_name:data.grqch,
+				idcard_number:data.zjhm,
+				llywmc,
+			}).then(res=>{
+				console.log(8656565,res)
+				if(repalce){
+					Vue.prototype.$bit.router.replace(`/wx/face?face_token=${res.token}`)
+				}else{
+					Vue.prototype.$bit.router.push(`/wx/face?face_token=${res.token}`)
+				}
+			})
 		}
-	})
+	}])
 }
 export default {
 	sm2EncryptionFn,

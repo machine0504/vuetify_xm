@@ -527,9 +527,6 @@ export default {
     },
   },
   async mounted() {
-    if(window.__wxjs_environment == 'miniprogram'){
-      var vConsole = new window.VConsole()
-    }
     // var devicewidth=document.documentElement.clientWidth
     // var scale=devicewidth/1920
     // document.body.style.zoom=scale

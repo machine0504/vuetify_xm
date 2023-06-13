@@ -9,15 +9,21 @@ export default {
       cityOpts: [],
     }
   },
+  created(){
+    var vConsole = new window.VConsole()
+  },
   async mounted() {
     this.biz_id = window.location.href.split('biz_id=')[1].split('#')[0]
-    this.$confirm(window.location.href,[{
+    await this.$confirm(window.location.href,[{
         text:'知道了'
     }])
-    this.$confirm(window.baseConfig.versionType,[{
+    await this.$confirm(this.$route.query.versionType,[{
         text:'知道了'
     }])
-    this.$confirm(JSON.stringify(this.$route.query),[{
+    await this.$confirm(window.baseConfig.versionType,[{
+        text:'知道了'
+    }])
+    await this.$confirm(JSON.stringify(this.$route.query),[{
         text:'知道了'
     }])
     console.log('query', this.$route.query)
