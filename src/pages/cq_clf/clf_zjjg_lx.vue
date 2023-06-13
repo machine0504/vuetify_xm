@@ -129,10 +129,11 @@ import { formRules } from '@/common/validate-rules.js';
             },
             //接受开户银行的信息
             khyhFn(obj){
-                if(this.buyOrSeller=='buy'){
+                
+                    console.log(obj)
                     this.ywdata.skyhmc = obj.yhmc
                     this.ywdata.skyhlhh = obj.lhh
-                }
+                
             },
         }
 
