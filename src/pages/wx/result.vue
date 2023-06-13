@@ -28,6 +28,7 @@ export default {
     }])
     console.log('query', this.$route.query)
     await this.getconfig(async () => {
+        console.log(58965,this.cityOpts)
       await this.changeBaseUrlByTxl(this.$route.query.versionType, async () => {
         await this.$bit.storage.setItem('isLogin', true)
         await this.$bit.storage.setItem('isToken', this.$route.query.isToken)
@@ -124,11 +125,9 @@ export default {
     //小程序环境切换
     changeBaseUrlByTxl(cityname, callback) {
       this.cityOpts.forEach((v) => {
-        v.List.forEach((m) => {
-          if (cityname.indexOf(m.versionType) != -1) {
-            window.baseConfig = { ...window.baseConfig, ...m }
+          if (cityname.indexOf(v.versionType) != -1) {
+            window.baseConfig = { ...window.baseConfig, ...v }
           }
-        })
       })
       if (callback) {
         callback()
