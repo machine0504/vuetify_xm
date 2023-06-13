@@ -6,6 +6,9 @@
 					<template>
 						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="姓名" placeholder="请输入姓名"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="身份证号码" placeholder="请输入身份证号码"></bit-input>
+						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
+						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
+						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
 						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchDataFn">
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 							搜索
@@ -27,7 +30,26 @@
             disable-filtering
             disable-sort
             >
-         
+			<!-- 业务编号跳转 -->
+			<!-- <template v-slot:item.ywbh="{ item }">
+			  <span style="cursor: pointer;color: #1976d2;" @click="goDetailFn(item)">{{item.ywbh}}</span>
+			</template> -->		
+			<!-- 操作 -->
+			<template v-slot:item.btns="{ item }">
+			  <span style="width: 0 !important;"></span>
+			  <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goDetailFn(item)">
+			    详情
+			    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+			  </v-btn>
+				<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goProcessFn(item)">
+			    进度
+			    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+			  </v-btn>
+			  <v-btn v-if="item.htzt=='已备案'" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goBacxzmFn(item)">
+			  	查询备案证明
+			  	<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+			  </v-btn>
+			</template>
             <!-- 未获取到或匹配到数据 -->
             <template v-slot:no-data>
                 <bit-empty tip=""></bit-empty>
@@ -35,7 +57,7 @@
             <template v-slot:no-results>
                 <bit-empty tip=""></bit-empty>
             </template>
-        </v-data-table>
+        </v-data-table>				
         </div>
   
 	</div>
@@ -54,7 +76,10 @@
 			pageEnd:0,
 			searchData:{
 				grqch:'',
-				zjhm:''
+				zjhm:'',
+				zl:'',
+				jyywzmzshm:'',
+				ywbh:''
 			},
 			xhPos:0,
 			listData: [],
@@ -132,6 +157,7 @@
 						{ text: '合同备案时间', align: 'center', value: 'htbasj' },
 						{ text: '合同状态', align: 'center', value: 'htzt' },
 						{ text: '当前步骤', align: 'center', value: 'hdmc' },
+						{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 					]
 				}
                 this.showLIstMore = false
@@ -196,6 +222,35 @@
 					this.pageEnd = res.pageEnd
 					this.xhPos = res.xhPos
 				})
+			},
+			//详情
+			async goDetailFn(item) {
+				  console.log(item)
+				  await this.$loading.show();
+				  if (item.llywmc.indexOf('现房') != -1) {
+						this.$bit.router.push('/detail_xf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				  } else if (item.llywmc.indexOf('期房') != -1) {
+						this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				  } else if (item.llywmc.indexOf('存量房') != -1) {
+						this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				  } else {
+						this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				  }
+			},	
+			//流程进度
+			async goProcessFn(item) {
+				await this.$loading.show();
+				if (item.xtmc&&item.xtmc == '一体化') {
+					this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				} else {
+					this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				}
+			},
+			//输出备案证明
+			async goBacxzmFn(item) {
+				let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1803&ywbh=${item.ywbh}`
+				const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+				this.$router.push(allUrl) 
 			},
  
     }
