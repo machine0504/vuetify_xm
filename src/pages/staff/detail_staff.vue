@@ -312,7 +312,7 @@
             </v-tab>
             <v-tab-item :value="`tab_zjlb_0`" :key="'index_zjlb0'">
               <!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
-              <up-load :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" @dzqmqz="dzqmqz" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
+              <up-load :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" @dzqmqz="dzqmqz" :uploadAble="ywdy.hddy.xtmc == '一体化'&&ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
             </v-tab-item>
           </template>
         </template>
