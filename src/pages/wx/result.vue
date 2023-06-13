@@ -7,28 +7,14 @@ export default {
     return {
       biz_id: '',
       cityOpts: [],
+      grInfo:null
     }
-  },
-  created(){
-    var vConsole = new window.VConsole()
   },
   async mounted() {
     this.biz_id = window.location.href.split('biz_id=')[1].split('#')[0]
-    await this.$confirm(window.location.href,[{
-        text:'知道了'
-    }])
-    await this.$confirm(this.$route.query.versionType,[{
-        text:'知道了'
-    }])
-    await this.$confirm(window.baseConfig.versionType,[{
-        text:'知道了'
-    }])
-    await this.$confirm(JSON.stringify(this.$route.query),[{
-        text:'知道了'
-    }])
     console.log('query', this.$route.query)
     await this.getconfig(async () => {
-        console.log(58965,this.cityOpts)
+      console.log(58965, this.cityOpts)
       await this.changeBaseUrlByTxl(this.$route.query.versionType, async () => {
         await this.$bit.storage.setItem('isLogin', true)
         await this.$bit.storage.setItem('isToken', this.$route.query.isToken)
@@ -47,12 +33,55 @@ export default {
                   res.verify_result.result_faceid.confidence >
                   res.verify_result.result_faceid.thresholds['1e-4']
                 ) {
-                  //   this.$message.success(`验证通过`)
-                  this.$confirm('验证通过!', [
+                  if (localStorage.getItem('_userinfo')) {
+                    this.grInfo = JSON.parse(localStorage.getItem('_userinfo'))
+                    let dqjs = JSON.parse(localStorage.getItem('_userinfo'))
+                      .dwinfo
+                      ? JSON.parse(
+                          localStorage.getItem('_userinfo')
+                        ).dwinfo.dwlb.indexOf('有房家庭') !== -1
+                        ? '个人'
+                        : JSON.parse(
+                            localStorage.getItem('_userinfo')
+                          ).dwinfo.dwlb.indexOf('有房单位') !== -1
+                        ? '购房企业和有房企业'
+                        : JSON.parse(
+                            localStorage.getItem('_userinfo')
+                          ).dwinfo.dwlb.indexOf('住建/房管') !== -1
+                        ? '住建/房管局-' +
+                          JSON.parse(localStorage.getItem('_userinfo')).dwinfo
+                            .dwqch
+                        : JSON.parse(
+                            localStorage.getItem('_userinfo')
+                          ).dwinfo.dwlb.indexOf('权籍调查企业') !== -1
+                        ? '权调企业-' +
+                          JSON.parse(localStorage.getItem('_userinfo')).dwinfo
+                            .dwqch
+                        : JSON.parse(localStorage.getItem('_userinfo')).dwinfo
+                            .dwlb +
+                          '-' +
+                          JSON.parse(localStorage.getItem('_userinfo')).dwinfo
+                            .dwqch
+                      : '游客'
+                    let dqgr = JSON.parse(
+                      localStorage.getItem('_userinfo')
+                    ).grqch
+                    let dq_dw_data = {
+                      dqjs: dqjs,
+                      dqgr: dqgr,
+                    }
+                    sessionStorage.setItem(
+                      'dq_dw_data',
+                      JSON.stringify(dq_dw_data)
+                    )
+                    this.$emit('dqdata', dqjs, dqgr)
+                    this.$emit('dqcityselect',this.$route.query.versionType)
+                  }
+                  this.$confirm('验证通过,即将跳转目标页!', [
                     {
                       text: '知道了',
                       onPress: () => {
-                        this.$route.replace(this.$route.query.dqurl)
+                        this.$router.replace(this.$route.query.dqurl)
                       },
                     },
                   ])
@@ -125,9 +154,9 @@ export default {
     //小程序环境切换
     changeBaseUrlByTxl(cityname, callback) {
       this.cityOpts.forEach((v) => {
-          if (cityname.indexOf(v.versionType) != -1) {
-            window.baseConfig = { ...window.baseConfig, ...v }
-          }
+        if (cityname.indexOf(v.versionType) != -1) {
+          window.baseConfig = { ...window.baseConfig, ...v }
+        }
       })
       if (callback) {
         callback()

@@ -323,7 +323,6 @@ export default {
     },
   },
   created() {
-    console.log(9999555, this.uploadAble)
     if (this.wjmc.indexOf('现场照') != -1) {
       if (window.baseConfig.versionType.indexOf('邢台') != -1 && (this.modulesData.hd.sjywmc.indexOf('期房买卖注销') != -1||this.govermentList.indexOf(this.grInfo.dqdwlb)!=-1)) {
         this.disXcz = false

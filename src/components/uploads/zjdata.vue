@@ -683,18 +683,19 @@ export default {
       this.isgetList = false;
     }
     this.isDisplay = this.display;
-    if (JSON.stringify(this.hddy) != "{}") {
-      // if (
-      //   this.hddy.llywmc.indexOf("期房") != -1 &&
-      //   this.hddy.sjywmc.indexOf("注销") != -1
-      // ) {
-      //   this.uploadEdit = false;
-      // } else {
-      //   this.uploadEdit = this.uploadAble;
-      // }
-    } else {
+    //6.13 if判断不知道啥情况 暂时先注释
+    // if (JSON.stringify(this.hddy) != "{}") {
+    //   // if (
+    //   //   this.hddy.llywmc.indexOf("期房") != -1 &&
+    //   //   this.hddy.sjywmc.indexOf("注销") != -1
+    //   // ) {
+    //   //   this.uploadEdit = false;
+    //   // } else {
+    //   //   this.uploadEdit = this.uploadAble;
+    //   // }
+    // } else {
       this.uploadEdit = this.uploadAble;
-    }
+    // }
     //高拍仪
     this.http = axios.create();
     this.http.interceptors.request.use(

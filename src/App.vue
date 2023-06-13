@@ -133,7 +133,7 @@
             <router-view  v-if="$route.meta.keepAlive" :key="$route.fullPath">
             </router-view>
           </keep-alive>
-          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqcityselect="cityselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
         </v-content>
         <input ref="inputSelect" type="file" @change="handleFiles($event)" style="display:none" capture="camera" accept=".png, .jpg, .jpeg" />
         <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app :color="dqCity.indexOf('宝鸡')!=-1?'#66A077':'#3B94FF'" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)&&(dqCity.indexOf('宝鸡')==-1||$bit.deviceType == 'Mobile')">
@@ -278,7 +278,7 @@
               <keep-alive>
                 <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
               </keep-alive>
-              <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+              <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" @dqcityselect="cityselect" :key="$route.fullPath" @newpage="newPageFn"></router-view>
             </div>
           </div>
          
@@ -613,6 +613,9 @@ export default {
         }
         this.grqch = data1
       }
+    },
+    cityselect(data){
+      this.dqCity=data
     },
     //打开七鱼
     openqy() {
