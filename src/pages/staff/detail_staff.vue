@@ -37,7 +37,9 @@
             <v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
               <ydF2 v-if="versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc!='期房限制备案新建')||xzhlist.length<1" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
               <div v-else>
+                <bit-title :title="title">{{ hCountNo > 1 ? `(总套数:${hCountNo})` : '' }}  </bit-title>
                 <v-row class="pa-0 ma-0" v-for="(item, i) in xzhlist" :key="i + 'loupan'">
+                 
                   <lpb :multipleChoice="true" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
                 </v-row>
               </div>
@@ -310,7 +312,7 @@
             </v-tab>
             <v-tab-item :value="`tab_zjlb_0`" :key="'index_zjlb0'">
               <!-- <zjupload  :ywbh="ywbh" v-if="uploadState" @ZJdetail="editZj"></zjupload> -->
-              <up-load :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" @dzqmqz="dzqmqz" :uploadAble="ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
+              <up-load :ref="`tab_zjlb_0`" :ywbh="ywbh" :zjlbData="zjlbData" @dzqmqz="dzqmqz" :uploadAble="ywdy.hddy.xtmc == '一体化'&&ywdy.hddy.hdwzh == '首活动'" :data="modulesData"></up-load>
             </v-tab-item>
           </template>
         </template>
@@ -403,7 +405,8 @@ export default {
       fileInfo: [],
       sfzx: true,
 
-      xzhlist: []
+      xzhlist: [],
+      hCountNo:0,
 
     };
   },
@@ -873,6 +876,7 @@ export default {
               this.modulesData.yd_f.zhlist[index].hlist.forEach(item => {
                 zh.hlist.forEach(f => {
                   if (f.fbm == item.fbm) {
+                    this.hCountNo = this.hCountNo + 1
                     f.sfyx = '1'
                   }
                 })
@@ -1845,6 +1849,11 @@ export default {
       this.xzhlist.forEach(item => {
         item.hlist.forEach(h => {
           if (h.fbm == e.fbm) {
+            if(e.sfyx==1){
+              this.hCountNo = this.hCountNo + 1
+            }else{
+              this.hCountNo = this.hCountNo - 1
+            }
             h.sfyx = e.sfyx
           }
         })

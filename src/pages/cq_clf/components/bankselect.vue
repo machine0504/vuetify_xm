@@ -200,7 +200,10 @@ export default {
                     res.forEach(item=>{
                         this.bankArr.push(item.yhmc)
                     })
-                    this.bankArr.push('必特思维银行')
+                    if(window.baseConfig.lb.indexOf('测试')>=0){
+                        this.bankArr.push('必特思维银行')
+                    }
+                   
                     this.search_zhmc = this.search.zhmc
                     this.search_csmc = this.search.csmc 
                     this.search_fhmc = this.search.fhmc
@@ -241,7 +244,9 @@ export default {
                     res.forEach(item=>{
                         this.bankArr.push(item.yhmc)
                     })
-                    this.bankArr.push('必特思维银行')
+                    if(window.baseConfig.lb.indexOf('测试')>=0){
+                        this.bankArr.push('必特思维银行')
+                    }
                    
                     
                 })

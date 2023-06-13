@@ -245,7 +245,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjlb_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjlb_0`">
-							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :data="modulesData"  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData" :hddy="ywdy.hddy"></up-load>
+							<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :data="modulesData"  :uploadAble="ywdy.hddy.xtmc == '一体化'&&ywdy.hddy.hdwzh == '首活动'" :confirm="confirmData" :hddy="ywdy.hddy"></up-load>
 						</v-tab-item>
 					</template>
 				</template>
