@@ -258,7 +258,7 @@
 			},
 			//输出备案证明
 			async goBacxzmFn(item) {
-				let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1803&ywbh=${item.ywbh}`
+				let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1804&ywbh=${item.ywbh}`
 				const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
 				this.$router.push(allUrl) 
 			},
