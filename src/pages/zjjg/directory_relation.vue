@@ -402,7 +402,7 @@ export default {
     },
     async getFundDirectory() {
       if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-        this.$http.get(`/v2/business/query/fundSupervision/directory/${this.grInfo.dwinfo.dwqch}`).then(async res => {
+        this.$http.get(`/v2/business/query/fundSupervision/directory/${this.ywData.hd.cjrdwmc}`).then(async res => {
           const listData = res.data ? res.data.filter(item => {
             return item.businessStatus[0].ywmcxh == 802040 && item.businessStatus[0].zt == 1
           }) : []
