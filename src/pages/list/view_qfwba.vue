@@ -100,12 +100,22 @@
         watch: {
 			listData: function () {
 				this.listData.forEach(item=>{
-					if(item.hdmc=='归档' && item.zt==1 ){
-						item.htzt='已备案';
-						item.htbasj = item.wcsj;
+					if(this.versionType.indexOf('北海') !=-1){
+						if(item.hdmc=='办结' && item.zt==1 ){
+							item.htzt='已备案';
+							item.htbasj = item.wcsj;
+						}else{
+							item.htzt='进行中';
+							item.htbasj ='';
+						}
 					}else{
-						item.htzt='进行中';
-						item.htbasj ='';
+						if(item.hdmc=='归档' && item.zt==1 ){
+							item.htzt='已备案';
+							item.htbasj = item.wcsj;
+						}else{
+							item.htzt='进行中';
+							item.htbasj ='';
+						}
 					}
 				})
 			}
@@ -248,7 +258,7 @@
 			},
 			//输出备案证明
 			async goBacxzmFn(item) {
-				let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1803&ywbh=${item.ywbh}`
+				let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1804&ywbh=${item.ywbh}`
 				const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
 				this.$router.push(allUrl) 
 			},
