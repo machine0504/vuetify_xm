@@ -64,6 +64,9 @@
                         <v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('期房') == -1 && lc.hdmc == '交款'" small outlined color="primary" @click="goToPay()">
                           查明细
                         </v-btn>
+                        <v-btn :disabled="lc.zt != '1'" v-if="ywdy.hddy.llywmc.indexOf('存量房买卖抵(抵押)') == -1 && lc.hdmc == '申请'" small outlined color="primary" @click="getinfo()">
+                          审批进度
+                        </v-btn>
                       </v-stepper-step>
                       <v-stepper-content step="" class="py-0">
                         <div v-for="(ht, htIndex) in processHtData" :key="htIndex">
@@ -664,6 +667,28 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="payStepDio" max-width="500">
+      <v-card>
+        <v-card-title class="headline" style="font-size: 30px;color:#929191;">贷款审批进度</v-card-title>
+        <v-card-text>
+        <v-stepper outlined light  v-model="payStepValue" vertical>
+          <template v-for="(item,index) in payStepInfo">
+            <v-stepper-step  :rules="[() => item!='已退回']" :complete="payStepValue >= (index+1)"   :step="index+1" :key="'aa'+index">
+            {{item}}
+          </v-stepper-step>
+          <v-stepper-content v-if="index<payStepInfo.length-1"  :step="index+1" :key="item+index+'tt'"></v-stepper-content>
+        </template>
+         
+        </v-stepper>
+      </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="green darken-1" text @click="payStepDio = false">
+            关闭
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -821,7 +846,10 @@ export default {
       transferResult: '',
       transferResultDialog: false,
       //重庆判断是否是线下签
-      isOffline: false
+      isOffline: false,
+      payStepInfo:['未开始','已受理','审批通过','已放款'],
+      payStepDio:false,
+      payStepValue:''
     };
   },
   async mounted() {
@@ -891,6 +919,30 @@ export default {
       });
   },
   methods: {
+    // 获取银行贷款审批进度
+    getinfo(){
+      if(this.ywdy.hddy.sjywmc == '存量房买卖抵(抵押)'){
+        this.$http.post('/clfzjjg/getDkjdByDyywbh',{YTHYWBH :'2023042800033'}).then(res=>{
+          this.payStepInfo = ['未开始','已受理','审批通过','已放款']
+          if(res.BLJD=='已受理'){
+            this.payStepValue = 2
+          }
+          if(res.BLJD=='审批通过'){
+            this.payStepValue = 3
+          }
+          if(res.BLJD=='已放款'){
+            this.payStepValue = 4
+          }
+          if(res.BLJD=='已退回'){
+            this.payStepInfo = ['未开始','已退回','已受理','审批通过','已放款']
+            this.payStepValue = 2
+          }
+          
+          this.payStepDio = true
+          
+        })
+      }
+    },
     async bdcqzBt() {
       //获取token
       let userinfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));

@@ -26,7 +26,7 @@
 								搜索
 							</v-btn>
 							<v-btn v-if="ywxh == '15926'" class="mb-1 ml-2 mt-1" color="primary" @click="initsearchFn">
-								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+								
 								重置
 							</v-btn>
 						</template>

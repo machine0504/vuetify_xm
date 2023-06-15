@@ -86,5 +86,11 @@ export default [
 		path: '/third-login-jszw-mobile',
 		name: 'third-login-jszw-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-jszw-mobile')
-	}
+	},
+	//微信小程序单点登录
+	{
+		path: '/third-login-wx-xcx',
+		name: 'third-login-wx-xcx',
+		component: () => import('@/pages/thirdLogin//third-login-wx-xcx')
+	},
 ]
