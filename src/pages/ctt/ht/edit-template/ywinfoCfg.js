@@ -49,6 +49,7 @@ let jdrItems = [
     {name: '代理人证件号码', id: 'jdr#dlrzjhm'},
     {name: '代理人证件证件名称', id: 'jdr#dlrzjlb'},
 	{name: '代理人国籍', id: 'jdr#dlrnation'},
+	{name: '法定代理人签名', id: 'jdr#fddlrqm'},
 ]
 let ydrItems = [
     {name: '全称', id: 'ydr#ydrqch'},
@@ -1169,6 +1170,7 @@ let translateBaseData = (data,htlx) => {
         }else{
             jdrResult.qm = arrayObjProp(sourceData, 'qm')
             jdrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
+			jdrResult.fddlrqm = joinArrayObjPropNoRepeat(sourceData, 'fddlrqm')
         }
 	}else{
 		//延安环境统一显示数字认证的签名，将电子签名显示为空白图片
@@ -1178,6 +1180,7 @@ let translateBaseData = (data,htlx) => {
 		}else{
 			jdrResult.qm = arrayObjProp(sourceData, 'qm')
 			jdrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
+			jdrResult.fddlrqm = joinArrayObjPropNoRepeat(sourceData, 'fddlrqm')
 		}
 	}
 	

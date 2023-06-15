@@ -4,14 +4,18 @@
              <div class='search'  ref='search'>
                 <div class="r">
 					<template>
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="姓名" placeholder="请输入姓名"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="身份证号码" placeholder="请输入身份证号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
 						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
 						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
 						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
 						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchDataFn">
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 							搜索
+						</v-btn>
+						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="resetFn">
+							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+							重置
 						</v-btn>
 					</template>
                 </div>    
@@ -154,6 +158,7 @@
 					this.headers=[
 						{ text: '序号', align: 'center', value: 'xh' },
 						{ text: '业务编号', align: 'center', value: 'ywbh' },
+						{ text: '业务名称', align: 'center', value: 'sjywmc' },
 						{ text: '合同编号', align: 'center', value: 'jyywzmzshm' },
 						{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
 						{ text: '出卖人', align: 'center', width:'200px',value: 'kfdwmc' },
@@ -192,6 +197,26 @@
 				this.xhPos = 0,
                 this.searchFn()
             },
+			//重置
+			async resetFn() {
+			  console.log(this.searchData)
+			  await this.$loading.show()
+			  this.searchData={
+			  	grqch:'',
+			  	zjhm:'',
+			  	zl:'',
+			  	jyywzmzshm:'',
+			  	ywbh:''
+			  },
+			  this.pageInfo={
+			      currPageNo : 1,
+			      pageSize : 20,
+			  },
+			  this.pageFrom = 0,
+			  this.pageEnd = 0,
+			  this.xhPos = 0,
+			  this.searchFn()
+			},
             //滚动时列表查询
             pullLoadingFn(){
 				if(this.showLIstMore){
