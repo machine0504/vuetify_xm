@@ -253,7 +253,9 @@
 				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
                 this.listData = []
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
-					this.listData = res.rows
+					if(res.rows&&res.rows.length&&res.rows.length>0){
+                        this.listData = res.rows
+					}
 					this.pageEnd = res.pageEnd
 					this.xhPos = res.xhPos
 				})
