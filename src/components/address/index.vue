@@ -143,6 +143,8 @@ export default {
 					hasQX = true;
 				}
 			});
+			
+			console.log(JSON.stringify(this.areaData))
 			if (!hasQX) {
 				this.qx = this.areaData[0].dicvalue + '';
 				this.selectLxqx(this.qx);
