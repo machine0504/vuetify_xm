@@ -29,6 +29,9 @@
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="openDialog(item)" v-if="item.businessStatus[0].hdmc=='申请'&&isXinjian">
               修改
             </v-btn>
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="back(item)" v-if="item.businessStatus[0].hdmc!='申请'&&!(item.businessStatus[0].ywmcxh=='802040'&&item.businessStatus[0].zt==1)&&!isXinjian">
+              回退
+            </v-btn>
           </template>
         </v-data-table>
       </div>
@@ -210,8 +213,8 @@ export default {
             }
           }
         this.$http.post(url, postData).then(async res => {
-         if (res.code == 200) {
-            this.$message.success(res.data.tips?res.data.tips:'保存成功');
+          if (res.code == 200) {
+            this.$message.success(res.data.tips ? res.data.tips : '保存成功');
             this.currentItem = ''
             this.dialog = false
             this.getList()
@@ -253,6 +256,30 @@ export default {
             this.$loading.hide()
             this.getList()
           })
+        }
+      }
+      ]);
+    },
+    // 回退
+    back(item) {
+      this.$confirm("是否确认回退?", [{
+        text: "取消",
+        onPress: () => {
+        }
+      },
+      {
+        text: "确认",
+        onPress: () => {
+          this.$loading.show();
+          this.$http
+            .post('/workflow/back', {
+              hdxh: this.hdxh, ywbh: item.ywbh, yijian: "回退"
+            })
+            .then((res) => {
+              this.$message.success('回退成功')
+              this.$loading.hide()
+              this.getList()
+            })
         }
       }
       ]);
