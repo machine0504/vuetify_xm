@@ -1814,10 +1814,10 @@ export default {
 				  this.ywData.jd_f.tdyt = item.tdyt;
 				  this.ywData.jd_f.zdmj = item.zdmj;
 				  this.ywData.jd_f.qllx = item.qllx;
-				  this.ywData.jd_f.qsrq = item.qsrq;
-				  this.ywData.jd_f.zzrq = item.zzrq;
+				  this.ywData.jd_f.qsrq = item.zdqsrq;
+				  this.ywData.jd_f.zzrq = item.zdzzrq;
 				  this.ywData.jd_f.qdfs = item.qdfs;
-				  this.ywData.jd_f.fzrq = item.fzrq;
+				  this.ywData.jd_f.fzrq = item.zdfzrq;
 				});
 			}
 			this.$loading.hide();
