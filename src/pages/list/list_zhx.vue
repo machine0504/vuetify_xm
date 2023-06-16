@@ -70,6 +70,15 @@
 						<span>{{item.grqch?item.grqch:item.dwqch}}</span>
 					</template>
 				</template>
+				<template v-slot:item.zl="{ item }">
+					<template v-if="item.sjywmc.indexOf('期房限制')!=-1">
+						<span >{{item.zl}}</span>
+						<span v-if="item.hcount>1">共{{item.ts}}套</span>
+					</template>
+					<template v-else>
+						<span >{{item.zl}}</span>
+					</template>
+				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<template v-if="item.llywmc&&item.llywmc.indexOf('测绘成果备案')!=-1">
@@ -319,7 +328,7 @@ export default {
 				
 				this.headers = [
 					{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },
-					{ text: '业务', align: 'center', value: 'sjywmc' },
+					{ text: '业务细类名称', align: 'center', value: 'ywxlmc' },
 					{ text: '坐落', align: 'center', value: this.ywxh==19211 || this.ywxh==15786?'zzl':'zl' },
 					{ text: '查封/延期来文字号', align: 'center', value: 'jyywzmzshm' },
 					{ text: '执行人', align: 'center', value: 'dwqch' },
