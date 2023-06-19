@@ -619,7 +619,8 @@ export default {
                     || inputConfig.valueKey.key === 'jdr#dlrqm'
                     || inputConfig.valueKey.key === 'ydr#dlrqm'
                     || inputConfig.valueKey.key.indexOf("#qm")!=-1
-                    || inputConfig.valueKey.key.indexOf("#dlrqm")!=-1);
+                    || inputConfig.valueKey.key.indexOf("#dlrqm")!=-1
+					|| inputConfig.valueKey.key === 'jdr#fddlrqm');
         },
         /**
          * 判断是签名输入框

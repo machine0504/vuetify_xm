@@ -370,7 +370,7 @@ export default {
       ) {
         this.disSfz = false
       }else if(
-        window.baseConfig.versionType.indexOf('邢台') != -1 &&
+        (window.baseConfig.versionType.indexOf('邢台') != -1||window.baseConfig.versionType.indexOf('济源') != -1) &&
         this.govermentList.indexOf(this.grInfo.dqdwlb)!=-1
       ){
         this.disSfz = false
@@ -732,9 +732,9 @@ export default {
             } else {
               //北海线下住建代办业务
               if (
-                window.baseConfig.versionType.indexOf('北海') != -1 &&
+                (window.baseConfig.versionType.indexOf('北海') != -1||window.baseConfig.versionType.indexOf('济源') != -1) &&
                 this.$bit.deviceType == 'PC' &&
-                this.grInfo.dqdwlb.indexOf('住建') != -1
+                (this.grInfo.dqdwlb.indexOf('住建') != -1||this.grInfo.dqdwlb.indexOf('资规') != -1)
               ) {
                 if (this.$root.$children[0].$refs.externalDevices) {
                   this.externalDevices =

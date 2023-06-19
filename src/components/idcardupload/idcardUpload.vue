@@ -19,7 +19,7 @@
               (dqgrInfo.dqdwlb.indexOf('资规') != -1 ||
                 dqgrInfo.dqdwlb.indexOf('住建') != -1) &&
               $bit.deviceType == 'PC' &&
-              !carmerShow&&versionType.indexOf('盐城') == -1&&versionType.indexOf('邢台') == -1
+              !carmerShow&&versionType.indexOf('盐城') == -1&&versionType.indexOf('邢台') == -1&&versionType.indexOf('济源') == -1
             " class="opengpy">
             使用高拍仪
           </button>

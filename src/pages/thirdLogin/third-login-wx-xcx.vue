@@ -11,9 +11,6 @@ export default {
   },
   async created() {
     let query = this.$route.query
-    this.$confirm(JSON.stringify(query),[{
-        text:'知道了'
-    }])
     if (query.DLSHI) {
     await this.getconfig(async () => {
       await this.changeBaseUrlByTxl(query.DLSHI, async () => {
