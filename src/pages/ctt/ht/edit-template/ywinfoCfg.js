@@ -459,7 +459,6 @@ let htcolItems_cqclf=[
 	{name:'付款方式其他',id:'htcol#fkfsqt'},
 	{name:'贷款方式',id:'htcol#dkfs'},
 	{name:'其它贷款方式',id:'htcol#qtdkfs'},
-	/* {name:'首付款金额占比',id:'htcol#sfkjezb'}, */
 	{name:'首付款付款时间或条件',id:'htcol#sfksjtj'},
     {name:'首付款金额',id:'htcol#sfkje'},
     {name:'首付款金额大写',id:'htcol#sfkjedx'},
