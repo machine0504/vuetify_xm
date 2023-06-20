@@ -383,7 +383,12 @@
                     this.$message.error('请至少选择一个测度!')
                     return false
                 }
-                this.huancun = {cedus:[...cedu], cxzd:{...this.xhrSearch}}   
+                let cxzda = {}
+                for(let i in this.xhrSearch){
+                    if(i!='wcsj'&&i!='cjsj')
+                    cxzda[i] =  this.xhrSearch[i]
+                }
+                this.huancun = {cedus:[...cedu], cxzd:{...cxzda},wcsj:this.xhrSearch.wcsj,cjsj:this.xhrSearch.cjsj}   
                 this.$http.post('/bms/tjreport/simpleOlap',{...this.huancun,currPageNo:this.pageInfo.currPageNo,pageSize:10}).then(res=>{
                     this.datainfo = res.rows
                     this.total = res.total
