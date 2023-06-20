@@ -416,7 +416,6 @@
                     {text:'开始时间',tpye:'date',menu:false,value:'cjsj'},
                     {text:'结束时间',tpye:'date',menu:false,value:'wcsj'},
                 ]
-                this.dataClick = []
                 this.searchClick=['开始时间','结束时间'],
                 this.xzqh = ''
                 this.pageInfo = {
@@ -427,6 +426,7 @@
                 this.huancun = {}
                 this.datainfo = []
                 this.drawer_search = false
+                this.selectceidu()
                 this.$forceUpdate()
             },
             //手机下拉页面
