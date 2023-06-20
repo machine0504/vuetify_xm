@@ -336,7 +336,10 @@
             getXzqhdw(xzqh,qxmc) {
 				this.xhrSearch.qxmc = qxmc.qx
                 this.xzqh = qxmc.sheng+qxmc.shi+qxmc.qx
-                this.drawer_search = true
+                if(this.$bit.deviceType != 'PC'){
+                    this.drawer_search = true
+                }
+              
 			},
             change(item){
                 this.active = item.text
@@ -422,6 +425,7 @@
                 }
                 this.total = 0
                 this.huancun = {}
+                this.datainfo = []
                 this.drawer_search = false
                 this.$forceUpdate()
             },
