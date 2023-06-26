@@ -117,6 +117,7 @@
                 <div class="page-content-mobile-tab-item" @click="drawer_weidu = true">维度 <v-icon >mdi-database-check-outline</v-icon></div>
                 <div class="page-content-mobile-tab-item" @click="drawer_cedu = true">测度 <v-icon >mdi-file-search-outline</v-icon></div>
                 <div class="page-content-mobile-tab-item" @click="drawer_search = true">搜索 <v-icon >mdi-magnify</v-icon></div>
+                <div class="page-content-mobile-tab-item" @click="phoneExportExcel">导出 <v-icon >mdi-magnify</v-icon></div>
             </div>
             <div class="page-content-mobile-table" v-pullLoading:[listLoad]="pullLoadingFn">
                 <v-card  class="pa-1 pb-3 pt-1">
@@ -220,6 +221,32 @@
         </v-navigation-drawer>
         <!-- //行政区划选择 -->
         <bit-res-xzqh :ifEdit="dia.show" @getXzqh="getXzqhdw" :dialog="dia" ></bit-res-xzqh>
+
+        <v-dialog  v-model="exprotExcle" max-width="290">
+			<v-card>
+				<v-card-title class="headline" style="font-size: 30px;color:#929191;">请复制链接使用浏览器打开签章</v-card-title>
+				<v-card-text>
+				<!-- {{allurl}} -->
+				<v-textarea
+					solo
+					name="input-7-4"
+					label="Solo textarea"
+					:value="exprotExcleUrl"
+					id="form_tone"
+				></v-textarea>
+					<!-- <input style="display: none;" type="text" value="form_tone" id="form_tone"> -->
+				</v-card-text>
+				<v-card-actions>
+				<v-spacer></v-spacer>
+				<v-btn color="green darken-1" text @click="copy">
+					复制
+				</v-btn>
+				<v-btn color="green darken-1" text @click="exprotExcle = false">
+					取消
+				</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
     </div>
 </template>
 
@@ -309,6 +336,8 @@
                     show:true
 				},
                 listLoad:false,
+                exprotExcle:false,
+                exprotExcleUrl:'',
                 
             };
         },
@@ -463,7 +492,12 @@
                     this.$message.error('请至少选择一个测度!')
                     return false
                 }
-                this.$http.post('/bms/tjreport/simpleOlapExcel',{ceduTitles:[...ceduTitles],cedus:[...cedu], cxzd:{...this.xhrSearch}}).then(res=>{
+                let cxzda = {}
+                for(let i in this.xhrSearch){
+                    if(i!='wcsj'&&i!='cjsj')
+                    cxzda[i] =  this.xhrSearch[i]
+                }
+                this.$http.post('/bms/tjreport/simpleOlapExcel',{wcsj:this.xhrSearch.wcsj,cjsj:this.xhrSearch.cjsj,ceduTitles:[...ceduTitles],cedus:[...cedu], cxzd:{...this.cxzda}}).then(res=>{
                     let blob = this.dataURLtoBlob(res.file, 'xlsx')
                     let downloadElement = document.createElement('a');
                     let href = blob;
@@ -482,6 +516,38 @@
                     }
                 })
             },
+            phoneExportExcel(){
+                let cedu = []
+                let ceduTitles = []
+                this.datachecked.forEach(item=>{
+                    cedu.push(item.value)
+                    ceduTitles.push(item.text)
+                })
+                let validate = false
+                for(let i in this.xhrSearch){
+                    if(this.xhrSearch[i]!=''&&this.xhrSearch[i]!=null&&this.xhrSearch[i]!=undefined){
+                        validate = true
+                    }
+                }
+                if(!validate){
+                    this.$message.error('请至少填写一个查询条件!')
+                    return false
+                }
+                if(cedu.length<=0){
+                    this.$message.error('请至少选择一个测度!')
+                    return false
+                }
+                let cxzda = {}
+                for(let i in this.xhrSearch){
+                    if(i!='wcsj'&&i!='cjsj')
+                    cxzda[i] =  this.xhrSearch[i]
+                }
+                this.$http.post('/bms/tjreport/simpleOlapExcel',{wcsj:this.xhrSearch.wcsj,cjsj:this.xhrSearch.cjsj,ceduTitles:[...ceduTitles],cedus:[...cedu], cxzd:{...this.cxzda}}).then(res=>{
+                    let url = window.baseConfig.baseUrl.split('/ii-ui')[0] + res.downloadUrl
+                    this.exprotExcleUrl = url
+                    this.exprotExcle = true
+                })
+            },
             dataURLtoBlob(dataurl, name) {
                 var mime = name.substring(name.lastIndexOf('.') + 1)
                 var bstr = atob(dataurl), n = bstr.length, u8arr = new Uint8Array(n);
@@ -489,6 +555,13 @@
                     u8arr[n] = bstr.charCodeAt(n);
                 }
             return new Blob([u8arr], { type: mime });
+            },
+
+            copy() {
+                var copycode = document.getElementById("form_tone");
+                copycode.select(); // 选择对象
+                document.execCommand("Copy"); // 执行浏览器复制命令
+                this.$message.success("链接复制成功!");
             },
         }
     };
