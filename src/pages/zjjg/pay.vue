@@ -1051,7 +1051,7 @@ export default {
 										// }
 										this.zhuanginfo(()=>{
 											this.$loading.show()
-											if(window.baseConfig.versionType.indexOf('盐城') != -1){
+											if(window.baseConfig.versionType.indexOf('盐城') != -1 || window.baseConfig.versionType.indexOf('北海') != -1){
 												this.ywPdfPushTrigger();
 											}
                                             this.$api.submitData({ywxh:this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(res => {
