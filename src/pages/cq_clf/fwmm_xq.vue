@@ -952,7 +952,7 @@ export default {
                         }
                         if(this.status=='5'&&!this.needscan){
                             if(this.showsubmit){
-                                let infoStr = '提交管理部门'
+                                let infoStr = '提交'
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0&&this.versionType.indexOf('延安')<0){
                                     infoStr = '提交,并开始抵押业务'
                                 }
@@ -1068,7 +1068,7 @@ export default {
                     }
                     //开启电子签名签章完成
                     if(this.QianZiZhuangTai.status==2&&this.needscan){
-                        this.btnType.btns.push({str: `提交管理部门`,color: '#1976d2',
+                        this.btnType.btns.push({str: `提交`,color: '#1976d2',
                             fn:async ()=>{
                                 this.$loading.show()
                                 await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})

@@ -457,7 +457,7 @@ export default {
 						this.ywxh = res.ywxh;
 						this.zhuang = [];
                         this.qypx()
-						if(this.jiedian.length>0){
+						if(this.jiedian.length>0&&this.ywData.hd=='申请'){
 							this.ywData.yd_f.zhlist.forEach(zh=>{
 								this.jiedian.forEach(jd=>{
 									if(jd.zxh==zh.zxh){
