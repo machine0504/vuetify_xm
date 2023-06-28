@@ -1156,4 +1156,10 @@ export default [
 		name: 'business_statistics_djf',
 		component: () => import('@/pages/business_statistics/business_statistics_djf')
 	},
+	//2022-6-28 邢台交易备案
+	{
+		path: '/list_jyba',
+		name: 'list_jyba',
+		component: () => import('@/pages/list/list_jyba')
+	},
 ]

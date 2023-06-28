@@ -4111,7 +4111,7 @@ const sfczValidateFn = async ( modulesData, hddy, callback ) => {
 	} else {
 		returnValidate = true;
 	}
-	if(hddy.sjywmc.indexOf('补证换证')!=-1){
+	if(hddy.sjywmc.indexOf('补证换证')!=-1||hddy.fjywdyxh==9260){
 		returnValidate = true;
 	}
 	if ( returnValidate ) {
