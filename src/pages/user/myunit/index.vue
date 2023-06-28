@@ -184,7 +184,7 @@
           <v-form ref="form_gz" lazy-validation v-model="valid_gz">
             <v-row>
               <v-col cols="12">
-                <v-autocomplete v-model="gz_zjhm" itemText="dwqch" itemValue="zjhm" :items="states" label="上级单位名称" placeholder="请输入关键字查找,支持模糊搜索" hide-no-data :loading="isLoading" :search-input.sync="gz_dwqch">
+                <v-autocomplete hint="输入完毕后,请点击右侧图标搜索" v-model="gz_zjhm" itemText="dwqch" itemValue="zjhm" :items="states" label="上级单位名称" placeholder="请输入关键字查找,支持模糊搜索" hide-no-data :loading="isLoading" :search-input.sync="gz_dwqch">
                   <template v-slot:append-outer>
                     <v-slide-x-reverse-transition mode="out-in">
                       <v-icon color="info" @click="searchDw" v-text="'mdi-database-search'"></v-icon>
@@ -419,14 +419,20 @@ export default {
     },
     //查找单位
     searchDw() {
-      this.isLoading = true
-      this.$http.post('/organization/getExaminedDwList', {
-        dwqch: this.gz_dwqch,
-      }).then(res => {
-        console.log(res)
-        this.isLoading = false
-        this.states = res
-      })
+      if(this.gz_dwqch){
+        this.isLoading = true
+        this.$http.post('/organization/getExaminedDwList', {
+          dwqch: this.gz_dwqch,
+        }).then(res => {
+          console.log(res)
+          this.isLoading = false
+          this.states = res
+        })
+      }else{
+        this.$confirm('请至少输入一个关键字',[{
+          text:'知道了'
+        }])
+      }
     },
     //挂载弹窗
     mountUnit() {

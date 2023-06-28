@@ -77,14 +77,22 @@ export default {
                     this.$emit('dqdata', dqjs, dqgr)
                     this.$emit('dqcityselect',this.$route.query.versionType)
                   }
-                  this.$confirm('验证通过,即将跳转目标页!', [
-                    {
-                      text: '知道了',
-                      onPress: () => {
-                        this.$router.replace(this.$route.query.dqurl)
+                  //存储人脸识别结果
+                  this.$http.post('/electronicPhotoLib/dzzzsl/saveRlsbResult',{
+                    grqch:this.grInfo.grqch,
+                    zjhm:this.grInfo.zjhm,
+                    ywbh:this.$route.query.ywbh?this.$route.query.ywbh:'',
+                    sbjg:'通过',
+                  }).then(response=>{
+                    this.$confirm('验证通过,即将跳转目标页!', [
+                      {
+                        text: '知道了',
+                        onPress: () => {
+                          this.$router.replace(this.$route.query.dqurl)
+                        },
                       },
-                    },
-                  ])
+                    ])
+                  })
                 } else {
                   this.$message.error(`验证不通过`)
                 }
