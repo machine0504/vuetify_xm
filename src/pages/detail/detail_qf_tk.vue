@@ -266,6 +266,9 @@ export default {
             return item.qllb =='所有权'
         })
         this.skfmc = [...this.jd_gr,...this.yd_gr]
+        this.skfmc =  this.skfmc.filter(item=>{
+            return item.js!='出让方受托代理'
+        })
         this.getRightHolderConfirmData(()=>{
             this.btnTypeFn()
         })
