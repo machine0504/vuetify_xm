@@ -439,7 +439,7 @@ export default {
     initExcel(ywbh) {
       this.$http
         .post("/chcgba/ywsjwjhx", {
-          ywbh: ywbh,
+          ywbh: ywbh,wjlx:'xls'
         })
         .then((res) => {
           this.wjxh = res;
