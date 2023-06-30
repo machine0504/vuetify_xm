@@ -173,7 +173,36 @@
           >编号:</span
         ><input
           type="text"
-          :value="ip+'::'+show_dk"
+          :value="ip"
+          style="
+            border: none;
+            border-bottom: 2px solid #000;
+            color: #000;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            outline: none;
+            box-sizing: border-box;
+            width: 70%;
+          "
+          readonly
+        />
+      </v-col>
+      <v-col
+        cols="8"
+        style="display: flex; justify-content: center; align-items: center"
+      >
+        <span
+          style="
+            display: block;
+            color: #000;
+            font-size: 18px;
+            font-weight: bold;
+          "
+          >端口:</span
+        ><input
+          type="text"
+          :value="show_dk"
           style="
             border: none;
             border-bottom: 2px solid #000;
@@ -486,16 +515,16 @@ export default {
   },
   methods: {
     stopWebsocket(){
-      this.wsserver.stop(()=>{
-        this.$confirm('websocket服务终止成功!',[{
-          text:'知道了',
-          onPress:()=>{
-            this.$router.push('/login')
-          }
-        }])
-      },err=>{
-        console.log('No server running or an error occurred', err);
-      })
+      // this.wsserver.stop(()=>{
+      //   this.$confirm('websocket服务终止成功!',[{
+      //     text:'知道了',
+      //     onPress:()=>{
+      //       this.$router.push('/login')
+      //     }
+      //   }])
+      // },err=>{
+      //   console.log('No server running or an error occurred', err);
+      // })
     },
     //开启设置界面
     editFn() {

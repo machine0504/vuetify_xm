@@ -14,11 +14,12 @@ const pluginsFn = (versionType) => {
 				let isToken=''
 				let dqurl=window.location.href.split('#')[1]
 				let versionType=window.baseConfig.versionType
+				let ywbh=kycObj.ywbh ? kycObj.ywbh:''
 				Vue.prototype.$message.success(versionType)
 				if(localStorage.getItem('isToken')){
 					isToken=localStorage.getItem('isToken')
 				}
-				Vue.prototype.$bit.wxface(kycObj,{isToken:isToken,dqurl:dqurl,versionType:versionType})
+				Vue.prototype.$bit.wxface(kycObj,{isToken:isToken,dqurl:dqurl,versionType:versionType,ywbh:ywbh})
 			})
 		}
 		//扫一扫-小程序webview 

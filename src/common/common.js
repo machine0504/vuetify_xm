@@ -2290,36 +2290,82 @@ const signature = async ( ywbh, grData ) => {
 //20210922 人脸识别后无论成功还是失败也可继续
 
 const bitFaceFn = async ( grInfo, opts, signType, grType, callBack ) => {
-	window.bitPlugins.bitKyc( {
-		grqch: grInfo.grqch,
-		zjhm: grInfo.zjhm,
-		...opts,
-		signType,
-		grType
-	} ).then( res => {
-		if ( res.msg == '活体核验成功' ) {
-			Vue.prototype.$message.success( '人体核验通过!' );
-			if ( callBack ) {
-				callBack( res );
-			}
-		}
-	} ).catch( async err => {
-		if ( deviceType == 'Mobile' && window.baseConfig.versionType.indexOf( '盐城' ) == -1) {
-			await Vue.prototype.$popPanel( '人脸识别未通过,您可以重新识别或补录现场照后可继续！', ( res ) => {
+	//是否是小程序环境
+	if(window.__wxjs_environment == 'miniprogram'){
+		//获取人脸识别存储结果
+		Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/getRlsbResult',{
+			grqch:grInfo.grqch,
+			zjhm:grInfo.zjhm
+		}).then(response=>{
+			if(response.zt_cn=='通过'){
 				if ( callBack ) {
-					callBack( {
-						msg: '',
-						cameraImage: res[ 0 ]
-					} );
+					callBack( {msg:'活体核验成功'} );
 				}
-			},async()=>{
-				await bitFaceFn(grInfo, opts, signType, grType, callBack);
-			} )
-		} else {
-			//PC上无法补录 弹出报错提示
-			Vue.prototype.$message.error( '人体核验未通过!' );
-		}
-	} )
+			}else{
+				window.bitPlugins.bitKyc( {
+					grqch: grInfo.grqch,
+					zjhm: grInfo.zjhm,
+					...opts,
+					signType,
+					grType
+				} ).then( res => {
+					if ( res.msg == '活体核验成功' ) {
+						Vue.prototype.$message.success( '人体核验通过!' );
+						if ( callBack ) {
+							callBack( res );
+						}
+					}
+				} ).catch( async err => {
+					if ( deviceType == 'Mobile' && window.baseConfig.versionType.indexOf( '盐城' ) == -1) {
+						await Vue.prototype.$popPanel( '人脸识别未通过,您可以重新识别或补录现场照后可继续！', ( res ) => {
+							if ( callBack ) {
+								callBack( {
+									msg: '',
+									cameraImage: res[ 0 ]
+								} );
+							}
+						},async()=>{
+							await bitFaceFn(grInfo, opts, signType, grType, callBack);
+						} )
+					} else {
+						//PC上无法补录 弹出报错提示
+						Vue.prototype.$message.error( '人体核验未通过!' );
+					}
+				} )
+			}
+		})
+	}else{
+		window.bitPlugins.bitKyc( {
+			grqch: grInfo.grqch,
+			zjhm: grInfo.zjhm,
+			...opts,
+			signType,
+			grType
+		} ).then( res => {
+			if ( res.msg == '活体核验成功' ) {
+				Vue.prototype.$message.success( '人体核验通过!' );
+				if ( callBack ) {
+					callBack( res );
+				}
+			}
+		} ).catch( async err => {
+			if ( deviceType == 'Mobile' && window.baseConfig.versionType.indexOf( '盐城' ) == -1) {
+				await Vue.prototype.$popPanel( '人脸识别未通过,您可以重新识别或补录现场照后可继续！', ( res ) => {
+					if ( callBack ) {
+						callBack( {
+							msg: '',
+							cameraImage: res[ 0 ]
+						} );
+					}
+				},async()=>{
+					await bitFaceFn(grInfo, opts, signType, grType, callBack);
+				} )
+			} else {
+				//PC上无法补录 弹出报错提示
+				Vue.prototype.$message.error( '人体核验未通过!' );
+			}
+		} )
+	}
 }
 const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, grData, options ) => {
 	await document.activeElement.blur( );
