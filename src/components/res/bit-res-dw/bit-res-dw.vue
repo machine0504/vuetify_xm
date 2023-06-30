@@ -119,11 +119,11 @@
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="!isbeiHai">
 							<bit-input v-if="dw.dwlb=='经纪企业'" v-model="dw.zzzjqc" required maxlength="50" :counter="50" 
 							label="资质证件全称" disabled :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
-							<bit-input v-if="dw.dwlb!='经纪企业'" v-model="dw.zzzjqc" required maxlength="50" :counter="50"
-							label="资质证件全称" :disabled="!ifEdit" :rules="validateRules.NOEmpty" clearable auto-grow ></bit-input>
+							<bit-input v-if="dw.dwlb!='经纪企业'" v-model="dw.zzzjqc" :required="isBiedit()" maxlength="50" :counter="50"
+							label="资质证件全称" :disabled="!ifEdit" :rules="zzzjRule()" clearable auto-grow ></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<bit-input v-model="dw.zzzjhm" required maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="validateRules.NOEmpty" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow 
+							<bit-input v-model="dw.zzzjhm" :required="isBiedit()" maxlength="50" @click:append="zzquery" append-icon="mdi-magnify" :rules="zzzjRule()" :counter="50" label="资质证件号码" :disabled="!ifEdit" clearable auto-grow 
 							:hint="zjjgzjhm?'请输入房地产经纪机构备案证明编号':''"></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" v-if="dw.dwlb!='经纪企业'">
@@ -297,6 +297,11 @@
 				showMore:false,
 				isAppear:true,
 				isShowZzxx:true,
+				
+				dlrorglyxm:'委托代理人姓名',
+				dlrorglyzjhm:'委托代理人证件号码',
+				dlrorglylxdh:'委托代理人联系电话',
+				
 				govermoment:['住建/房管','资规局','行政审批局','法院','公积金中心'],
 				allXzqh:[],
 				zjjgzjhm:false,
@@ -397,6 +402,20 @@
 					}else{
 						this.dw.dlrzjhm=''
 					}
+				}
+			},
+			zzzjRule(){
+				if(this.dw.dwlb=='有房单位'){
+					return [];
+				}else{
+					return [...this.validateRules.NOEmpty];
+				}
+			},
+			isBiedit(){
+				if(this.dw.dwlb=='有房单位'){
+					return false;
+				}else{
+					return true;
 				}
 			},
 			searchDwInfo(){
