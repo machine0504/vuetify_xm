@@ -87,9 +87,9 @@
                         </template>
                     </v-col>
                 </v-row>
-                <v-row justify="center">
+                <!-- <v-row justify="center">
                     <vue-simple-verify ref="verify" @success="success" movedColor="#33BDF9"/>
-                </v-row>
+                </v-row> -->
             </v-form>
             <div class="footer_content">
                 <div class="btn_wrap">
@@ -135,7 +135,7 @@ export default {
             ],
             pasShow: false,
             pasShowSet: false,
-            hdyz:false,
+            hdyz:true,
             isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
         }
     },
@@ -165,9 +165,9 @@ export default {
             })
         },
         //滑动验证
-        success(){
-            this.hdyz=true
-        },
+        // success(){
+        //     this.hdyz=true
+        // },
         //密码登录
         login(){
             if(this.tab==0){
@@ -177,8 +177,7 @@ export default {
         //重置密码
         async resetPs(){
             if (this.$refs.form.validate()) {
-                if(this.hdyz){
-                    if (this.password == this.passwordSet) {
+                if (this.password == this.passwordSet) {
                         if(this.hdyz){
                             await changePassworldApi({
                                 lxdh: this.mobile,
@@ -234,11 +233,6 @@ export default {
                             text: "知道了",
                             },
                         ]);
-                }
-                }else{
-                    this.$confirm('请滑动滑块,完成验证!',[{
-                        text:'知道了'
-                    }])
                 }
             }
         },
