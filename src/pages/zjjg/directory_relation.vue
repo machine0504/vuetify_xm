@@ -103,7 +103,7 @@
                               <bit-input label="银行账户" disabled v-model='skqy.yhzh'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="[...rules.noRepeat(index,skqyInx)]" v-model='skqy.hth'></bit-input>
+                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                               <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
@@ -228,14 +228,14 @@ export default {
       sgdwList: [],
       yhList: [],
       fundDirectory: [],
-      rules: {
-        noRepeat(index, skqyInx) {
-          return v => {
-            let res = that.noRepeatValidate(v, index, skqyInx)
-            return res? res:'加载中'
-          }
-        }
-      }
+      // rules: {
+      //   noRepeat(index, skqyInx) {
+      //     return v => {
+      //       let res = that.noRepeatValidate(v, index, skqyInx)
+      //       return res ? res : '加载中'
+      //     }
+      //   }
+      // }
     };
   },
   async mounted() {
@@ -255,22 +255,22 @@ export default {
     }
   },
   methods: {
-    noRepeatValidate(v, index, skqyInx) {
-      let str = ''
-      if (v) {
-        var flag = true
-        this.ywData.yd_f.zhlist[index].skdw.forEach((skqy, skqyIndex) => {
-          if (skqy.zjhm == this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqyIndex != skqyInx && skqy.hth == v) {
-            flag = false
-            str = '收款单位和合同号不能都相同!'
-          }
-        })
-      } else {
-        str = '不能为空'
-      }
-      console.log(str)
-      return flag ? flag : str
-    },
+    // noRepeatValidate(v, index, skqyInx) {
+    //   let str = ''
+    //   if (v) {
+    //     var flag = true
+    //     this.ywData.yd_f.zhlist[index].skdw.forEach((skqy, skqyIndex) => {
+    //       if (skqy.zjhm == this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqyIndex != skqyInx && skqy.hth == v) {
+    //         flag = false
+    //         str = '收款单位和合同号不能都相同!'
+    //       }
+    //     })
+    //   } else {
+    //     str = '不能为空'
+    //   }
+    //   console.log(str)
+    //   return flag ? flag : str
+    // },
     //初始化tab
     initTabFn(refTab) {
       if (this.tabArr.indexOf(refTab) == -1) {
@@ -454,6 +454,20 @@ export default {
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwqch = item.dwqch
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm = item.zjhm
           //this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwxh = item.dwxh
+        }
+      })
+      this.ywData.yd_f.zhlist[index].skdw.forEach((skqy, skqyIndex) => {
+        if (skqyIndex != skqyInx && skqy.zjhm && this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqy.zjhm == this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqy.hth && this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth && skqy.hth == this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth) {
+          console.log(this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm + ':' + this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth)
+          this.$message.error('收款企业和合同号不能都相同！')
+        }
+      })
+    },
+    changeHth(index, skqyInx, e) {
+      this.ywData.yd_f.zhlist[index].skdw.forEach((skqy, skqyIndex) => {
+        if (skqyIndex != skqyInx && skqy.zjhm && this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqy.zjhm == this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqy.hth && this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth && skqy.hth == this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth) {
+          console.log(this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm + ':' + this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth)
+          this.$message.error('收款企业和合同号不能都相同！')
         }
       })
     },
