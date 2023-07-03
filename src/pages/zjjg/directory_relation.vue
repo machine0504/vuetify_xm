@@ -231,7 +231,7 @@ export default {
       rules: {
         noRepeat(index, skqyInx) {
           return v => {
-            let res = that.noRepeat1(v, index, skqyInx)
+            let res = that.noRepeatValidate(v, index, skqyInx)
             return res
           }
         }
@@ -255,18 +255,21 @@ export default {
     }
   },
   methods: {
-    noRepeat1(v, index, skqyInx) {
+    noRepeatValidate(v, index, skqyInx) {
+      let str = ''
       if (v) {
-        let flag = true
+        var flag = true
         this.ywData.yd_f.zhlist[index].skdw.forEach((skqy, skqyIndex) => {
           if (skqy.zjhm == this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqyIndex != skqyInx && skqy.hth == v) {
             flag = false
+            str = '收款单位和合同号不能都相同!'
           }
         })
-        return flag ? flag : '收款单位和合同号不能都相同!'
       } else {
-        return '不能为空'
+        str = '不能为空'
       }
+      console.log(str)
+      return flag ? flag : str
     },
     //初始化tab
     initTabFn(refTab) {
