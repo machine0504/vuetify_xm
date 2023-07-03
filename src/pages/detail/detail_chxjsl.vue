@@ -238,7 +238,7 @@
             </div>
           </div>
         </div>
-        <up-load :ywbh="ywbht" :zjlbData="zjlbData" :sfzupload="false"></up-load>
+        <up-load :ywbh="ywbht"  :uploadAble="ywdy.hddy.xtmc == '一体化'&&ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData" :sfzupload="false"></up-load>
       </div>
     </div>
     <div class="bottom-button" v-if="ywdy.hddy.hdwzh == '首活动'">
@@ -439,7 +439,7 @@ export default {
     initExcel(ywbh) {
       this.$http
         .post("/chcgba/ywsjwjhx", {
-          ywbh: ywbh,
+          ywbh: ywbh,wjlx:'xls'
         })
         .then((res) => {
           this.wjxh = res;

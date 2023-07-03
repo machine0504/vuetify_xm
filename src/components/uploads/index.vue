@@ -805,7 +805,7 @@ export default {
           type == 'bmp' ||
           type == 'pdf'
         ) {
-          if (v.size > 1024 * 1024 * 100 && window.baseConfig.versionType.indexOf('重庆') != -1) {
+          if (v.size > 1024 * 1024 * 100) {
             //大文件分片上传
             this.segmentedUpload(v)
           } else {
