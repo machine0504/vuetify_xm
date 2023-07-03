@@ -561,7 +561,7 @@ export default {
         };
       };
     },
-    async pbcarmer(name, conn, uuid) {
+    pbcarmer(name, conn, uuid) {
         let cordova = window.cordova;
         const that = this;
         if (cordova) {
@@ -570,7 +570,7 @@ export default {
             destinationType: Camera.DestinationType.DATA_URL,
           });
           //成功回调
-          async function takeSuccess(imageData) {
+         function takeSuccess(imageData) {
               that.wsserver.send(
                 { uuid: conn.uuid },
                 JSON.stringify({

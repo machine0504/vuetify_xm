@@ -142,16 +142,16 @@ export default {
           destinationType: Camera.DestinationType.DATA_URL,
         });
         //成功回调
-        async function takeSuccess(imageData) {
-					await that.$loading.show();
-          await that.$bit.dealImage(
+        function takeSuccess(imageData) {
+					that.$loading.show();
+          that.$bit.dealImage(
             "data:image/jpeg;base64," + imageData,
             1400,
-            async (dataurl) => {
+            (dataurl) => {
               imgArr.push(dataurl);
 							//返回图片数组
 							that.callBack(imgArr);
-							await that.$loading.hide();
+							that.$loading.hide();
 							that.isShow = false;
             }
           );
