@@ -263,9 +263,6 @@ export default {
             downUrl: '',
         }
     },
-    activated(){
-        this.tab=1
-    },
     async created(){
         if(this.$bit.deviceType == 'Mobile'){
             this.topBannerImg=require('../../assets/cq/new_login/final_mobile_login.png')
@@ -289,6 +286,7 @@ export default {
         await this.$loading.hide()
     },
     async activated(){
+        this.tab=1
         if(window.__wxjs_environment != 'miniprogram'){
             //不是小程序环境
             await this.$api.getYwdy({ywmcxh: 16217},{ bitload: false }).then(async res => {
@@ -335,8 +333,8 @@ export default {
                 destinationType: Camera.DestinationType.DATA_URL,
                 });
                 //成功回调
-                async function takeSuccess(imageData) {
-                    await that.$bit.dealImage(
+                function takeSuccess(imageData) {
+                    that.$bit.dealImage(
                         "data:image/jpeg;base64," + imageData,
                         1400,
                         (dataurl) => {

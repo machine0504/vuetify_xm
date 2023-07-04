@@ -1557,8 +1557,8 @@ export default {
 				destinationType: Camera.DestinationType.DATA_URL,
 				});
 				//成功回调
-				async function takeSuccess(imageData) {
-					await that.$bit.dealImage(
+				function takeSuccess(imageData) {
+					that.$bit.dealImage(
 						"data:image/jpeg;base64," + imageData,
 						1400,
 						(dataurl) => {

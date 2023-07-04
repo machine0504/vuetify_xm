@@ -5,8 +5,8 @@
     </div>
     <div class="final_select">
       <v-tabs v-model="tab" fixed-tabs centered color="#2699FF" height="48px" @change="login">
-        <v-tab :value="0">{{dqtext}}</v-tab>
-        <v-tab :value="1">密码登录</v-tab>
+        <v-tab :value="0">密码登录</v-tab>
+        <v-tab :value="1">{{dqtext}}</v-tab>
       </v-tabs>
     </div>
     <div class="final_form">
@@ -87,13 +87,14 @@
                         </template>
                     </v-col>
                 </v-row>
-                <v-row justify="center">
+                <!-- <v-row justify="center">
                     <vue-simple-verify ref="verify" @success="success" movedColor="#33BDF9"/>
-                </v-row>
+                </v-row> -->
             </v-form>
             <div class="footer_content">
                 <div class="btn_wrap">
-                    <button class="btn" @click="resetPs" type="button">确定</button>
+                    <button class="btn" @click="resetPs" type="button" v-if="hdyz">确定</button>
+                    <button class="btn_dis" type="button" v-else>确定</button>
                 </div>
             </div>
         </v-container>
@@ -112,7 +113,7 @@ import { formRules } from '@/common/validate-rules.js';
 export default {
     data(){
         return{
-            tab: 0,
+            tab: 1,
             dqtext:'忘记密码',
             topBannerImg:require('../../assets/cq/new_login/final_mobile_login.png'),
             bottomBannerImg:require('../../assets/cq/new_login/final_mobile_login_footer.svg'),
@@ -134,7 +135,7 @@ export default {
             ],
             pasShow: false,
             pasShowSet: false,
-            hdyz:false,
+            hdyz:true,
             isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
         }
     },
@@ -164,20 +165,19 @@ export default {
             })
         },
         //滑动验证
-        success(){
-            this.hdyz=true
-        },
+        // success(){
+        //     this.hdyz=true
+        // },
         //密码登录
         login(){
-            if(this.tab==1){
+            if(this.tab==0){
                 this.$router.push('/login')
             }
         },
         //重置密码
         async resetPs(){
             if (this.$refs.form.validate()) {
-                if(this.hdyz){
-                    if (this.password == this.passwordSet) {
+                if (this.password == this.passwordSet) {
                         if(this.hdyz){
                             await changePassworldApi({
                                 lxdh: this.mobile,
@@ -233,11 +233,6 @@ export default {
                             text: "知道了",
                             },
                         ]);
-                }
-                }else{
-                    this.$confirm('请滑动滑块,完成验证!',[{
-                        text:'知道了'
-                    }])
                 }
             }
         },
@@ -309,6 +304,19 @@ export default {
                 height: 50px;
                 background: linear-gradient(90deg, #00C6FB 0%, #005BEA 100%);
                 box-shadow: 0px 3px 10px 1px rgba(59,148,255,0.5000);
+                border-radius: 12px;
+                opacity:0.8;
+                color: #FFFFFF;
+                font-size: 20px;
+                font-weight: 400;
+                font-family: PingFang SC-Regular, PingFang SC;
+                letter-spacing: 3px;
+            }
+            .btn_dis{
+                width: 100%;
+                max-width: 400px;
+                height: 50px;
+                background-color: #dddddd;
                 border-radius: 12px;
                 opacity:0.8;
                 color: #FFFFFF;

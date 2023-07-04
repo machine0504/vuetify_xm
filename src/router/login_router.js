@@ -39,11 +39,6 @@ export default [
         component: () => import('../pages/login/new_facelogin'),
     },
     {
-        path: '/mobilelogin',
-        name: 'mobilelogin',
-        component: () => import('../pages/login/moblieLogin'),
-    },
-    {
 		path: '/govlogin',
 		name: 'govlogin',
 		component: () => import('@/pages/thirdLogin/third-login-gov-pc')
@@ -107,11 +102,6 @@ export default [
         path: '/checking',
         name: 'checking',
         component: () => import('../pages/login/new_yzm')
-    },
-    {
-        path: '/finger',
-        name: 'finger',
-        component: () => import('../pages/login/finger')
     },{
         path: '/xxuploads',
         name: 'xxuploads',
