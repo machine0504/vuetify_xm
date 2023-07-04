@@ -32,10 +32,10 @@ Vue.use(plugins);
 //引入滑动验证组件
 // import SlideVerify from 'vue-monoplasty-slide-verify';
 // Vue.use(SlideVerify);
-import VueSimpleVerify from 'vue-simple-verify'
-import '../node_modules/vue-simple-verify/dist/vue-simple-verify.css'
+// import VueSimpleVerify from 'vue-simple-verify'
+// import '../node_modules/vue-simple-verify/dist/vue-simple-verify.css'
 
-Vue.component('vue-simple-verify', VueSimpleVerify)
+// Vue.component('vue-simple-verify', VueSimpleVerify)
 //引入loading组件
 import Loading from './components/Loading'
 Vue.use(Loading)
