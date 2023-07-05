@@ -175,7 +175,7 @@
                     <span>附件</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="tab_fujian" key="tab_fujian">
-                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'&&ywdy.hddy.sjywmc.indexOf('注销')>=0"  :sfzupload='false' :zjlbData="fileList"></up-load>
+                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'"  :sfzupload='false' :zjlbData="fileList"></up-load>
                 </v-tab-item>
             </v-tabs>
         </div>
@@ -253,6 +253,7 @@ export default {
         if(this.versionType.indexOf('北海')>=0){
             this.tkfs = [{text:'指定账户'}]
         }
+        this.getFileList()
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
         this.ywdy = await this.getYwdy()
