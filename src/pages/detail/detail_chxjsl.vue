@@ -137,7 +137,10 @@
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
               <bit-input disabled auto-grow label="建筑结构" v-model="zh.jzjg1"></bit-input>
             </v-col>
-
+            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-select label="建筑物状态" v-model="zh.jzhwzht" :items="$selectList.jzwzt" item-text="dickey"
+                item-value="dicvalue" disabled></bit-select>
+            </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
               <bit-select label="是否有电梯" v-model="zh.sfydt" :items="$selectList.boolean" item-text="dickey"
                 item-value="dicvalue" disabled></bit-select>
@@ -238,7 +241,7 @@
             </div>
           </div>
         </div>
-        <up-load :ywbh="ywbht"  :uploadAble="ywdy.hddy.xtmc == '一体化'&&ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData" :sfzupload="false"></up-load>
+        <up-load :ywbh="ywbht"  :uploadAble="(ywdy.hddy.xtmc == '一体化'&&ywdy.hddy.hdwzh == '首活动')||isXingTai" :zjlbData="zjlbData" :sfzupload="false"></up-load>
       </div>
     </div>
     <div class="bottom-button" v-if="ywdy.hddy.hdwzh == '首活动'">
@@ -303,6 +306,7 @@ export default {
 
       isTongLing: window.baseConfig.versionType.indexOf("铜陵") != -1,
       isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
+      isXingTai: window.baseConfig.versionType.indexOf("邢台") != -1,
       ywxh: "",
       zhlist: [],
       zjlbData: [],
