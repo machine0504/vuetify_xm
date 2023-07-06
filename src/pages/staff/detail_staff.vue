@@ -1083,7 +1083,8 @@ export default {
       //工作人员发起 无分享
       this.btnType = {};
       //盐城买卖抵暂无抵押
-      let isCA = this.versionType.indexOf('盐城') == -1 && this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是' ? true : false;
+			//银行发起有20230706
+      let isCA = ((this.versionType.indexOf('盐城') == -1||(this.versionType.indexOf('盐城') != -1&&this.grInfo.dwinfo.dwlb==='银行')) && this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
       console.log('同意状态:', this.confirmData);
 
       if (this.confirmData.isFQR == '是') {
