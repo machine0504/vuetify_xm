@@ -383,6 +383,9 @@ export default {
 					if(this.isXingTai){
 						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh},{ bitload: false });
 					}
+					if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
+						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh},{ bitload: false });
+					}
 					//20221014 根据ywbh获取抵押信息 抵押直连
 					if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'){
 						this.dyzlData = await this.$http.post('/jgdzqz/dyzlQz', {ywbh: this.ywbh},{ bitload: false });
@@ -2343,7 +2346,49 @@ export default {
 				}
 			}
 			
-			
+			//盐城添加按钮判断
+			if(false&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
+				if(this.qianzi&&this.qianzi.ywsfxyqz){
+                    if(this.qianzi.ywsfxyqz!='是'){
+                        this.btnType.btns = [{
+							str: `请等待签章完毕`,
+								color: '#FF9652',
+								fn: async () => {
+									this.$loading.show()
+									this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是',type:'dw'}).then(res=>{
+										this.$loading.hide()
+										this.$message.success('开启成功')
+										this.$bit.router.replace('/list_history')
+									})
+						         }
+					    }]
+					}else{
+                        this.btnType.btns=this.btnType.btns.filter(item=>{
+							return item.text.indexOf('分享')<0 || item.text=='分享二维码给抵押权人'
+						})
+					}
+				}else{
+                    this.btnType.btns.forEach(item=>{
+						if(item.text == '提交管理部门审核'||item.text == '分享二维码给抵押权人'){
+							this.btnType.btns=this.btnType.btns.filter(item=>{
+								return item.text!='提交管理部门审核'&&item.text!='分享二维码给抵押权人'
+							})
+							this.btnType.btns.push({
+								str: `开始签章`,
+								color: '#FF9652',
+								fn: async () => {
+									this.$loading.show()
+									this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是',type:'dw'}).then(res=>{
+										this.$loading.hide()
+										this.$message.success('开启成功')
+										this.$bit.router.replace('/list_history')
+									})
+								}
+							})
+						}
+					})
+				}
+			}
 			
 			this.isLoad = false;
 			//动态设置高度
