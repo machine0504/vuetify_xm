@@ -37,17 +37,31 @@
       </v-card-title>
       <v-card-text class="box">
         <v-row>
+          <v-radio-group v-model="mode">
+            <v-radio value="yl" class="mt-20">
+              <template v-slot:label>
+                <div class="flex center">
+                  <img width="50" src="./yl-pay.png" /> <span class="ml-20 mode-text">网银支付（推荐使用）</span>
+                </div>
+              </template>
+            </v-radio>
+            <v-radio value="wx" class="mt-20">
+              <template v-slot:label>
+                <div class="flex center">
+                  <img width="50" src="./wx-pay.png" /> <span class="ml-20 mode-text">微信支付</span>
+                </div>
+              </template>
+            </v-radio>
+            <v-radio value="zfb" class="mt-20">
+              <template v-slot:label>
+                <div class="flex center">
+                  <img width="50" src="./zfb-pay.png" /> <span class="ml-20 mode-text">支付宝</span>
+                </div>
+              </template>
+            </v-radio>
+          </v-radio-group>
           <v-col cols="12">
-            网银支付（推荐使用）
-          </v-col>
-          <v-col cols="12">
-            微信支付
-          </v-col>
-          <v-col cols="12">
-            支付宝支付
-          </v-col>
-          <v-col cols="12">
-            其他支付方式
+            <div class="button">其他支付方式</div>
           </v-col>
         </v-row>
       </v-card-text>
@@ -60,7 +74,7 @@ export default {
   components: {},
   data() {
     return {
-
+      mode: ''
     };
   },
   created() {
@@ -79,6 +93,9 @@ export default {
 .flex {
   display: flex;
 }
+.center {
+  align-items: center;
+}
 .text {
   color: #aaa;
 }
@@ -88,8 +105,30 @@ export default {
 .mt-50 {
   margin-top: 50px;
 }
+.ml-20 {
+  margin-left: 20px;
+}
+.mt-20 {
+  margin-top: 20px;
+}
+.mode-text {
+  font-size: 20px;
+  font-weight: bold;
+}
+
 .icon {
   font-size: 80px;
-  color: aqua;
+  color: #009fe8;
+}
+.button {
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  width: 230px;
+  margin-left: -10px;
+  border: 1px solid #009fe8;
+  font-size: 18px;
+  color: #009fe8;
+  cursor: pointer;
 }
 </style>
