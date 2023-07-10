@@ -1162,4 +1162,10 @@ export default [
 		name: 'list_jyba',
 		component: () => import('@/pages/list/list_jyba')
 	},
+	//2022-7-5 支付页面
+	{
+		path: '/payMode',
+		name: 'payMode',
+		component: () => import('@/pages/payMode/index')
+	},
 ]

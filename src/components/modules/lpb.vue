@@ -1125,8 +1125,11 @@ export default {
     //户点击
     async hClickFn(h) {
       console.log('h Click')
-			//20230606 邢台 北海  有房家庭/有房单位 不能点击房屋查看详细信息
-			if((this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1)&&(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
+			//20230606 邢台 有房家庭/有房单位 不能点击房屋查看详细信息
+			//20230606 北海  资规/审批/有房家庭/有房单位 不能点击房屋查看详细信息
+			if(this.versionType.indexOf('邢台')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
+				return false;
+			}else if(this.versionType.indexOf('北海')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('审批')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
 				return false;
 			}else{
 				this.h_fbm = h.fbm
