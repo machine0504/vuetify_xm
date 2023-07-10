@@ -1,11 +1,11 @@
 /*eslint-disable*/
 function GVerify(options) { // 创建一个图形验证码对象，接收options对象为参数
     this.options = { // 默认options参数值
-        id: options, // 容器Id
-        canvasId: 'verifyCanvas' + options, // canvas的ID
-        width: '80', // 默认canvas宽度
-        height: '30', // 默认canvas高度
-        type: 'number', // 图形验证码默认类型blend:数字字母混合类型、number:纯数字、letter:纯字母
+        id: options.id, // 容器Id
+        canvasId: 'verifyCanvas' + options.id, // canvas的ID
+        width: options.width?options.width:'80', // 默认canvas宽度
+        height: options.height?options.height:'30', // 默认canvas高度
+        type: options.type?options.type:'number', // 图形验证码默认类型blend:数字字母混合类型、number:纯数字、letter:纯字母
         code: ''
     }
  
@@ -34,8 +34,8 @@ GVerify.prototype = {
         var canvas = document.createElement('canvas')
         // this.options.width = con.offsetWidth > 0 ? con.offsetWidth : '30'
         // this.options.height = con.offsetHeight > 0 ? con.offsetHeight : '30'
-        this.options.width = '102'
-        this.options.height = '32'
+        this.options.width = this.options.width?this.options.width:'102'
+        this.options.height = this.options.height?this.options.height:'32'
         canvas.id = this.options.canvasId
         canvas.width = this.options.width
         canvas.height = this.options.height
