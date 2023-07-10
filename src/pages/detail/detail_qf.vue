@@ -2352,7 +2352,7 @@ export default {
 				try{
 					if(this.qianzi&&this.qianzi.ywsfxyqz){
 						this.btnType.btns=this.btnType.btns.filter(item=>{
-							return item.text.indexOf('分享')<0 || item.text=='分享二维码给抵押权人'
+							return item.str.indexOf('分享')<0 || item.str=='分享二维码给抵押权人'
 						})
 						if(this.qianzi.ywsfxyqz!='是'){
 							this.btnType.btns = [{
@@ -2369,38 +2369,34 @@ export default {
 							}]
 						}
 					}else{
+						let isShowSubmit = false
 						this.btnType.btns.forEach(item=>{
-							if(item.text == '提交管理部门审核'||item.text == '分享二维码给抵押权人'){
-								let isShowSubmit = false
-								this.btnType.btns.forEach(item=>{
-									if(item.text=='提交管理部门审核'||item.text=='分享二维码给抵押权人'){
-										isShowSubmit = true
-									}
-								})
-								if(isShowSubmit){
-									this.btnType.btns=this.btnType.btns.filter(item=>{
-										return item.text!='提交管理部门审核'&&item.text!='分享二维码给抵押权人'
-									})
-									this.btnType.btns.push({
-										str: `开启电子签章`,
-										color: '#FF9652',
-										fn: async () => {
-											this.$loading.show()
-											this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是',type:'dw'}).then(res=>{
-												this.$loading.hide()
-												this.$message.success('开启成功')
-												this.$bit.router.replace('/list_history')
-											})
-										}
-									})
-								}
-								
+							if(item.str == '提交管理部门审核'||item.str == '分享二维码给抵押权人'){
+								isShowSubmit = true
 							}
 						})
+						if(isShowSubmit){
+							// this.btnType.btns=this.btnType.btns.filter(item=>{
+							// 	return item.text!='提交管理部门审核'&&item.text!='分享二维码给抵押权人'
+							// })
+							this.btnType.btns.push({
+								str: `开启电子签章`,
+								color: '#FF9652',
+								fn: async () => {
+									this.$loading.show()
+									this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是',type:'dw'}).then(res=>{
+										this.$loading.hide()
+										this.$message.success('开启成功')
+										this.$bit.router.replace('/list_history')
+									})
+								}
+							})
+						}
 					}
 			    }catch(e){}
+
 			}
-			
+			console.log(this.btnType.btns)
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{
