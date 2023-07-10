@@ -345,6 +345,13 @@ let jjjgItems = [
 	{name: '机构类别', id: 'jjjg#jglb'},
 ]
 
+let swgzcnsItems = [
+    {name: '未成年子女姓名', id: 'swgzcns#wcngrqch'},
+    {name: '未成年子女证件号码', id: 'swgzcns#wcnzjhm'},
+	{name: '配偶姓名', id: 'swgzcns#pogrqch'},
+	{name: '配偶证件号码', id: 'swgzcns#pozjhm'},
+]
+
 let fjxxItems = [
     {name: '分层分户图', id: 'fjxx#fj-fcfht'},
 ]
@@ -658,6 +665,11 @@ let all = [
         id: 'jjjg',
         children: jjjgItems,
     },
+	{
+	    name: '税务告知承诺',
+	    id: 'swgzcns',
+	    children: swgzcnsItems,
+	},
     {
         name: '合同附件',
         id: 'fjxx',
@@ -728,6 +740,11 @@ let syq = [
         id: 'jjjg',
         children: jjjgItems,
     },
+	{
+	    name: '税务告知承诺',
+	    id: 'swgzcns',
+	    children: swgzcnsItems,
+	},
     {
         name: '合同附件',
         id: 'fjxx',
@@ -1402,6 +1419,10 @@ let translateBaseData = (data,htlx) => {
 		}
 	}
 	
+	//税务告知承诺
+	let swgzcnsResult = data.swgzcns || []
+	swgzcnsResult = swgzcnsResult[0] || {}
+	
     //预售/现售信息
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
@@ -1921,6 +1942,7 @@ let translateBaseData = (data,htlx) => {
         zjtg: zjtgResult,
 		spfzjjgxy:spfzjjgxyResult,
         jjjg: jjjgResult,
+		swgzcns:swgzcnsResult,
         xsxx: xsxxResult,
 		ysxx: ysxxResult,
         fjxx: fjxxResult,
