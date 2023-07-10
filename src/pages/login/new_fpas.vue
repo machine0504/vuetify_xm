@@ -102,6 +102,8 @@
     <div class="final_footerimg">
         <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
     </div>
+    
+<div id="v_container" ref="verifyCode"></div>
   </div>
 </template>
 <script>
@@ -110,9 +112,11 @@ import {
   loginApi,
 } from "../../apis/login-login";
 import { formRules } from '@/common/validate-rules.js';
+import { GVerify } from '@/common/verifyCode.js'
 export default {
     data(){
         return{
+            verifyCode:null,
             tab: 1,
             dqtext:'忘记密码',
             topBannerImg:require('../../assets/cq/new_login/final_mobile_login.png'),
@@ -151,6 +155,10 @@ export default {
             this.bottomBannerImg=require('../../assets/cq/new_login/final_pc_login_footer.svg')
         }
     },
+    mounted(){
+        this.verifyCode = new GVerify('v_container')  //初始化
+},
+
     methods:{
         //获取图片加载完成事件
         resize_img(){
@@ -333,6 +341,13 @@ export default {
         height: 7vh;
         position: fixed;
         bottom: 0;
+  }
+  #v_container {
+    display: inline-block;
+    height: 32px;
+    float: left;
+    margin-left: 20px;
+    margin-top: 3px;
   }
 }
 </style>
