@@ -2347,8 +2347,11 @@ export default {
 			}
 			
 			//盐城添加按钮判断
-			if(false&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
+			if(window.baseConfig.lb.indexOf('测试') != -1&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
 				if(this.qianzi&&this.qianzi.ywsfxyqz){
+					this.btnType.btns=this.btnType.btns.filter(item=>{
+						return item.text.indexOf('分享')<0 || item.text=='分享二维码给抵押权人'
+					})
                     if(this.qianzi.ywsfxyqz!='是'){
                         this.btnType.btns = [{
 							str: `请等待签章完毕`,
@@ -2362,29 +2365,34 @@ export default {
 									})
 						         }
 					    }]
-					}else{
-                        this.btnType.btns=this.btnType.btns.filter(item=>{
-							return item.text.indexOf('分享')<0 || item.text=='分享二维码给抵押权人'
-						})
 					}
 				}else{
                     this.btnType.btns.forEach(item=>{
 						if(item.text == '提交管理部门审核'||item.text == '分享二维码给抵押权人'){
-							this.btnType.btns=this.btnType.btns.filter(item=>{
-								return item.text!='提交管理部门审核'&&item.text!='分享二维码给抵押权人'
-							})
-							this.btnType.btns.push({
-								str: `开始签章`,
-								color: '#FF9652',
-								fn: async () => {
-									this.$loading.show()
-									this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是',type:'dw'}).then(res=>{
-										this.$loading.hide()
-										this.$message.success('开启成功')
-										this.$bit.router.replace('/list_history')
-									})
+							let isShowSubmit = false
+							this.btnType.btns.forEach(item=>{
+								if(item.text=='提交管理部门审核'||item.text=='分享二维码给抵押权人'){
+                                    isShowSubmit = true
 								}
 							})
+							if(isShowSubmit){
+								this.btnType.btns=this.btnType.btns.filter(item=>{
+									return item.text!='提交管理部门审核'&&item.text!='分享二维码给抵押权人'
+								})
+								this.btnType.btns.push({
+									str: `开启电子签章`,
+									color: '#FF9652',
+									fn: async () => {
+										this.$loading.show()
+										this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是',type:'dw'}).then(res=>{
+											this.$loading.hide()
+											this.$message.success('开启成功')
+											this.$bit.router.replace('/list_history')
+										})
+									}
+								})
+							}
+							
 						}
 					})
 				}
