@@ -3607,9 +3607,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 															}
 														}
 													})											
-												} else if ( res.ywsfxyqz == '是' ) {
+												} else if ( res.ywsfxyqz == '是') {
 													//此业务已经签章完成
-													if ( res.ywsfyjqz == '是' ) {
+													if ( res.ywsfyjqz == '是' && window.baseConfig.lb.indexOf('测试')==-1 ) {
 														await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
 															ywbh: ywbh,
 														}, {
@@ -3702,7 +3702,27 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 																})
 															} )
 														} )
-													} else if ( res.ywsfyjqz == '否' ) {
+													}else if( res.ywsfyjqz == '是' && window.baseConfig.lb.indexOf('测试')!=-1 ){
+														if(!throttleMark){
+															throttleMark = 1;
+															await Vue.prototype.$api.submitData( {
+																hdxh: ywxh,
+																ywbh: ywbh,
+																yijian: '同意'
+															} ).then( res7 => {
+																throttleMark = 0;
+																resolve( res7 );
+															} ).catch( err => {
+																throttleMark = 0;
+																Vue.prototype.$loading.hide( );
+																reject( err );
+															} );
+														}else{
+															await Vue.prototype.$loading.hide( );
+															await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+														}
+													}
+													 else if ( res.ywsfyjqz == '否' ) {
 														Vue.prototype.$loading.hide( );
 														//此业务暂未签章
 														Vue.prototype.$confirm( '请等待印章管理人员签章完成后再提交!', [ {

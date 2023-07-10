@@ -383,6 +383,9 @@ export default {
 					if(this.isXingTai){
 						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh},{ bitload: false });
 					}
+					if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
+						this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh},{ bitload: false });
+					}
 					//20221014 根据ywbh获取抵押信息 抵押直连
 					if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'){
 						this.dyzlData = await this.$http.post('/jgdzqz/dyzlQz', {ywbh: this.ywbh},{ bitload: false });
@@ -2343,8 +2346,57 @@ export default {
 				}
 			}
 			
-			
-			
+			//盐城添加按钮判断
+			if(window.baseConfig.lb.indexOf('测试') != -1&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
+				//添加容错  防止无相关按钮存在
+				try{
+					if(this.qianzi&&this.qianzi.ywsfxyqz){
+						this.btnType.btns=this.btnType.btns.filter(item=>{
+							return item.str.indexOf('分享')<0 || item.str=='分享二维码给抵押权人'
+						})
+						if(this.qianzi.ywsfxyqz!='是'){
+							this.btnType.btns = [{
+								str: `请等待签章完毕`,
+									color: '#FF9652',
+									fn: async () => {
+										this.$loading.show()
+										this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是',type:'dw'}).then(res=>{
+											this.$loading.hide()
+											this.$message.success('开启成功')
+											this.$bit.router.replace('/list_history')
+										})
+									}
+							}]
+						}
+					}else{
+						let isShowSubmit = false
+						this.btnType.btns.forEach(item=>{
+							if(item.str == '提交管理部门审核'||item.str == '分享二维码给抵押权人'){
+								isShowSubmit = true
+							}
+						})
+						if(isShowSubmit){
+							// this.btnType.btns=this.btnType.btns.filter(item=>{
+							// 	return item.text!='提交管理部门审核'&&item.text!='分享二维码给抵押权人'
+							// })
+							this.btnType.btns.push({
+								str: `开启电子签章`,
+								color: '#FF9652',
+								fn: async () => {
+									this.$loading.show()
+									this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是',type:'dw'}).then(res=>{
+										this.$loading.hide()
+										this.$message.success('开启成功')
+										this.$bit.router.replace('/list_history')
+									})
+								}
+							})
+						}
+					}
+			    }catch(e){}
+
+			}
+			console.log(this.btnType.btns)
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{
