@@ -86,23 +86,10 @@
                             ></v-text-field>
                         </template>
                     </v-col>
-                    <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0">
-                        <v-text-field
-                            v-model="codeimg"
-                            placeholder="请输入图形验证码"
-                            prepend-inner-icon="mdi-folder-multiple-image"
-                            filled
-                            rounded
-                            dense
-                            color="#3B94FF"
-                            background-color="#F6F7F9"
-                            :rules="codeimgRules"
-                        ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" style="padding-top:0;padding-bottom:0;display: flex;justify-content: center;">
-                        <div id="v_container" ref="verifyCode"></div>
-                    </v-col>
                 </v-row>
+                <!-- <v-row justify="center">
+                    <vue-simple-verify ref="verify" @success="success" movedColor="#33BDF9"/>
+                </v-row> -->
             </v-form>
             <div class="footer_content">
                 <div class="btn_wrap">
@@ -115,7 +102,7 @@
     <div class="final_footerimg">
         <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
     </div>
-    </div>
+</div>
 </template>
 <script>
 import {
@@ -123,11 +110,9 @@ import {
   loginApi,
 } from "../../apis/login-login";
 import { formRules } from '@/common/validate-rules.js';
-import { GVerify } from '@/common/verifyCode.js'
 export default {
     data(){
         return{
-            verifyCode:null,
             tab: 1,
             dqtext:'忘记密码',
             topBannerImg:require('../../assets/cq/new_login/final_mobile_login.png'),
@@ -135,9 +120,7 @@ export default {
             //
             valid:true,
             mobile:'',
-            codeimg:'',
             usernameRules: [...[v => !!v || "手机号不能为空"],...formRules.mobileRules],
-            codeimgRules:[...[v => !!v || "图形验证码不能为空"]],
             codeRules: [...[v => !!v || "验证码不能为空"],...formRules.length(6)],
             code:'',
             uuid: '',
@@ -168,13 +151,6 @@ export default {
             this.bottomBannerImg=require('../../assets/cq/new_login/final_pc_login_footer.svg')
         }
     },
-    mounted(){
-        this.verifyCode = new GVerify({
-            id:'v_container',
-            width:160,
-            height:40
-        })  //初始化
-    },
     methods:{
         //获取图片加载完成事件
         resize_img(){
@@ -200,73 +176,64 @@ export default {
         },
         //重置密码
         async resetPs(){
-            if(this.verifyCode.validate(this.codeimg)){
-                if (this.$refs.form.validate()) {
-                    if (this.password == this.passwordSet) {
-                            if(this.hdyz){
-                                await changePassworldApi({
-                                    lxdh: this.mobile,
+            if (this.$refs.form.validate()) {
+                if (this.password == this.passwordSet) {
+                        if(this.hdyz){
+                            await changePassworldApi({
+                                lxdh: this.mobile,
+                                password: this.password,
+                                checkData:{
+                                    phoneNumByToken:this.mobile,
+                                    userCode:this.code,
+                                    type:'forget'
+                                }
+                            }).then(async (res1) => {
+                                this.$message.success("修改成功");
+                                await loginApi({
+                                    account: this.mobile,
                                     password: this.password,
-                                    checkData:{
-                                        phoneNumByToken:this.mobile,
-                                        userCode:this.code,
-                                        type:'forget'
-                                    }
-                                }).then(async (res1) => {
-                                    this.$message.success("修改成功");
-                                    await loginApi({
-                                        account: this.mobile,
-                                        password: this.password,
-                                    }).then(async (res2) => {
-                                        await this.$bit.storage.clear();
-                                        await this.$bit.session.clear();
-                                        await this.$bit.storage.setItem("isLogin", true);
-                                        await this.$bit.storage.setItem(
-                                        "isToken",
-                                        JSON.parse(res2).token
-                                        );
-                                        let isLogin = Boolean(localStorage["isLogin"]);
-                                        await this.$store.commit("isLogin", isLogin);
-                                        await this.$store.commit("isToken", JSON.parse(res2).token);
-                                        //获取用户信息
-                                        this.$api.getGrInfo().then(async (res3) => {
-                                        //存到vuex
-                                        res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
-                                        await this.$store.commit("userInfo/set", res3);
-                                        //判断是否是苏小登忘记密码
-                                        if(this.$route.query.sxd){
-                                            let isdfq = localStorage.getItem('panduandfq')
-                                            if(isdfq=='true'){
-                                                this.$router.push('/govlogin?dfq=true');
-                                            }else{
-                                                this.$router.push('/govlogin');
-                                            }
+                                }).then(async (res2) => {
+                                    await this.$bit.storage.clear();
+                                    await this.$bit.session.clear();
+                                    await this.$bit.storage.setItem("isLogin", true);
+                                    await this.$bit.storage.setItem(
+                                    "isToken",
+                                    JSON.parse(res2).token
+                                    );
+                                    let isLogin = Boolean(localStorage["isLogin"]);
+                                    await this.$store.commit("isLogin", isLogin);
+                                    await this.$store.commit("isToken", JSON.parse(res2).token);
+                                    //获取用户信息
+                                    this.$api.getGrInfo().then(async (res3) => {
+                                    //存到vuex
+                                    res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
+                                    await this.$store.commit("userInfo/set", res3);
+                                    //判断是否是苏小登忘记密码
+                                    if(this.$route.query.sxd){
+                                        let isdfq = localStorage.getItem('panduandfq')
+                                        if(isdfq=='true'){
+                                            this.$router.push('/govlogin?dfq=true');
                                         }else{
-                                            await this.$router.replace("/index");
+                                            this.$router.push('/govlogin');
                                         }
-                                        });
+                                    }else{
+                                        await this.$router.replace("/index");
+                                    }
                                     });
                                 });
-                            }else{
-                                this.$confirm('请拖到滑块!',[{
-                                    text:'知道了'
-                                }])
-                            }
-                        } else {
-                            this.$confirm("密码不一致,请检查!", [
-                                {
-                                text: "知道了",
-                                },
-                            ]);
-                    }
+                            });
+                        }else{
+                            this.$confirm('请拖到滑块!',[{
+                                text:'知道了'
+                            }])
+                        }
+                    } else {
+                        this.$confirm("密码不一致,请检查!", [
+                            {
+                            text: "知道了",
+                            },
+                        ]);
                 }
-            }else{
-                this.$confirm('图形验证码不正确',[{
-                    text:'知道了',
-                    onPress:()=>{
-                        this.verifyCode.refresh()
-                    }
-                }])
             }
         },
         //发送验证码
