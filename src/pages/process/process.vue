@@ -302,7 +302,9 @@
                               <span class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
                                 <span class="yjnr-span-r">
-                                  <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
+                                  <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">
+																		<span v-if="index===lc.yjnr.length-1">{{(!yj||yj=='null')?'':yj}}</span>
+																	</span>
                                 </span>
                               </span>
                             </div>
@@ -384,14 +386,14 @@
                             <div class="sj" v-if="!(ifLYG && lc.hdmc == '申请')">开始时间: {{ lc.cjsj }}</div>
                             <div class="sj" v-if="!lc.tips">业务进行中</div>
                             <div class="sj" v-if="isTongLing&&(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)">操作者：{{ lc.wcrmc }}</div>
-                            <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
+                            <!-- <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
                               <span class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
                                 <span class="yjnr-span-r">
                                   <span class="yjnr-span-item" v-for="(yj,index) in lc.yjnr" :key="'yj_'+index">{{(!yj||yj=='null')?'':yj}}</span>
                                 </span>
                               </span>
-                            </div>
+                            </div> -->
                             <!-- 完成情况 -->
                             <div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
                               <span class="yjnr-span">
@@ -414,7 +416,7 @@
                             </span>
                           </v-stepper-step>
                           <v-stepper-content step="" class="py-0">
-                            <div class="zw">
+                            <!-- <div class="zw">
                               <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
                                 <span class="yjnr-span">
                                   <span class="yjnr-span-l">意见内容: </span>
@@ -423,7 +425,7 @@
                                   </span>
                                 </span>
                               </div>
-                            </div>
+                            </div> -->
                           </v-stepper-content>
                         </template>
                         <v-divider v-if="index < processData.length - 1" style="display: none !important;"></v-divider>
