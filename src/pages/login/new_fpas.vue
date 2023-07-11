@@ -103,9 +103,6 @@
                         <div id="v_container" ref="verifyCode"></div>
                     </v-col>
                 </v-row>
-                <!-- <v-row justify="center">
-                    <vue-simple-verify ref="verify" @success="success" movedColor="#33BDF9"/>
-                </v-row> -->
             </v-form>
             <div class="footer_content">
                 <div class="btn_wrap">
