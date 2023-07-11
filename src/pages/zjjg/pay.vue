@@ -397,7 +397,15 @@
 								</div>
 							</template>
 						</v-form>
+						<div v-if="versionType.indexOf('北海')>=0" class="select-title-two" >
+									<div class="select-icon"></div>
+									<div class="select-text">
+										大额支付请在法定工作日规定的受理时间内提交申请，具体信息请咨询监管银行!
+									</div>
+								</div>
+						
 					</div>
+					
 				</v-tab-item>
 			</template>
 			<!-- 附件 -->
@@ -1230,6 +1238,31 @@ export default {
 		letter-spacing: 1px;
 		line-height: 44px;
 		text-align: left;
+		
+	}
+	.select-icon {
+		width: 6px;
+		height: 13px;
+		background-color: #ffb25a;
+		position: absolute;
+		top: 50%;
+		left: 0px;
+		transform: translate(0, -50%);
+	}
+}
+.select-title-two {
+	height: 44px;
+	width: 100%;
+	padding-left: 13px;
+	box-sizing: border-box;
+	position: relative;
+	margin-top: -80px;
+	.select-text {
+		font-size: 17px;
+		letter-spacing: 1px;
+		line-height: 44px;
+		text-align: left;
+		color: red;
 	}
 	.select-icon {
 		width: 6px;
