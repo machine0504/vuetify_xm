@@ -221,7 +221,7 @@
     </v-row>
   </v-container>
     <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'" v-if="jszw_show">
-        <div class="bottom_content_text">江苏政务服务网</div>
+        <div class="bottom_content_text">苏服办</div>
         <div class="bottom_content_text">连云港市政务服务管理办公室</div>
     </div>
   </div>
@@ -909,8 +909,8 @@ export default {
 }
 .bottom_content_text{
   text-align: center;
-  color: #ccc;
-  font-size: 12px;
-  font-family: PingFang SC-Semibold, PingFang SC;
+  color: #808080;
+  font-size: 13px;
+  font-family: SimSun,"宋体",sans-serif;
 }
 </style>
