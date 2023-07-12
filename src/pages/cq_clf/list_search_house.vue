@@ -203,12 +203,12 @@
             searchFndata(){
                 this.listData = []
                 this.pageInfo = {
-                   
+                    currPageNo : 1,
+				   pageSize : 10,
                 }
                 this.query = ''
                 this.searchInfo = {
-                    currPageNo : 1,
-				   pageSize : 10,
+                  
                 }
                 this.searchFn()
             },
@@ -251,9 +251,10 @@
                         this.searchInfo.llywmc = item.llywmc
                     }
                 })
+                console.log(this.pageInfo)
                 this.showdio=false
                 this.listData = []
-                this.$http.post('/bms/search/pageSearchNew',{cxqxlb:'dw',query:this.query,... this.pageInfo,...this.searchInfo}).then(res=>{
+                this.$http.post('/bms/search/pageSearchNew',{cxqxlb:'dw',query:this.query,...this.pageInfo,...this.searchInfo}).then(res=>{
                     this.listData = res.rows
                     this.pageCount = Math.ceil(res.total/10)
                     this.totle = res.total

@@ -13,6 +13,9 @@
                                 <bit-input v-if='!changeMoney' disabled auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[index].cjjg'></bit-input>
                                 <bit-input v-else required :rules="formRules.NOEmpty" :disabled='!canEdit' auto-grow label="委托售价"  v-model='saveObj.jd_ql.syq[index].cjjg'></bit-input>
                             </v-col>
+                            <v-col v-if="versionType.indexOf('重庆')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-date :disabled='!canEdit'  :today="false" auto-grow date label="发布有效期" v-model='saveObj.jd_ql.syq[0].qljsrq'></bit-date>
+                            </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select auto-grow :noDefault='true' required label="房屋朝向" v-model="h.chx" :disabled='!canEdit' :items="$selectList.fwcx" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                             </v-col>
