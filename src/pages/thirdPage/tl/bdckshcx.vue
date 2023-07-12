@@ -13,7 +13,7 @@ export default {
         this.$bit.router.push('/iframe_page', { iframeUrl: url })
       } else if (window.baseConfig.versionType.indexOf('盐城') != -1) {
         let url = encodeURIComponent(
-          `http://106.14.236.174:8177/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
+          `http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
             'isToken'
           )}`
         )
@@ -25,7 +25,7 @@ export default {
         window.open(url, '_blank')
         this.$router.replace('/index')
       } else if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-        let url = `http://106.14.236.174:8177/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
+        let url = `http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
           'isToken'
         )}`
         window.open(url, '_blank')
