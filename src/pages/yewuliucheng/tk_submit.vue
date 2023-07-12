@@ -8,7 +8,7 @@
                     <!-- <v-textarea rows="1" auto-grow  v-if="versionType.indexOf('盐城')>=0" label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></v-textarea>
                     <v-textarea rows="1" auto-grow  v-if="versionType.indexOf('盐城')>=0" :rules="validateRules.NOEmpty" label="保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  ></v-textarea> -->
                     <v-textarea rows="1" auto-grow  label="监管主账号" v-model='modulesData.hd.cancelTheContract.jgzzh'   disabled></v-textarea>
-                    <v-textarea rows="1" auto-grow v-if="versionType.indexOf('北海')<0&&versionType.indexOf('济源')<0" :rules="validateRules.NOEmpty" label="监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   ></v-textarea>
+                    <v-textarea rows="1" auto-grow v-if="versionType.indexOf('北海')<0&&versionType.indexOf('济源')<0" :rules="validateRules.moneyRules" label="监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   ></v-textarea>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -79,7 +79,7 @@ export default {
     methods:{
         async tijiao(){
             if(!this.$refs.submit_form.validate()){
-                this.$message.error('请填写完整内容')
+                this.$message.error('请将金额填写正确!')
                 return false
             }
             this.$loading.show()
