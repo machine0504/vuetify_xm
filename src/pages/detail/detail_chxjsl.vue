@@ -458,6 +458,26 @@ export default {
     async submitNem() {
       let that = this;
       if (this.$refs.submitform.validate()) {
+        if(this.versionType.indexOf('北海')>=0){
+          let filelist = await this.$api.getZjList({ ywbh: this.ywbht })
+          let fileCheck = {
+            isPass:true,
+            fileName:[]
+          }
+          filelist.total.forEach(item=>{
+            if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
+              fileCheck.isPass = false
+              fileCheck.fileName.push(item.wjmc)
+            }
+          })
+          if(!fileCheck.isPass){
+            this.$loading.hide( );
+                    this.$confirm( `附件未上传完成，请先上传${fileCheck.fileName.toString()}`, [ {
+              text: '知道了'
+            } ] );
+          }
+        }
+       
         this.$http.post('/v2/business/saveHdInfo',{ywbh:this.ywbht,hd:{...this.saveInfo.hd}})
         this.$http.post("/chcgba/vilidateChBdcdyh", { ywxh: this.hdxh, ywbh: this.ywbht, }).then((res) => {
           that.$http.post("/workflow/submit", { yijian: "同意", hdxh: that.hdxh, ywbh: that.ywbht, })
