@@ -97,10 +97,10 @@
                           </div>
                           <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :items="fundDirectory" itemText="dwqch" itemValue="zjhm" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.zjhm'></bit-select>
+                              <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :items="fundDirectory" itemText="dwqch" itemValue="yhzh" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.yhzh'></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="银行账户" disabled v-model='skqy.yhzh'></bit-input>
+                              <bit-input label="银行账号" disabled v-model='skqy.yhzh'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                               <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
@@ -448,7 +448,7 @@ export default {
     },
     selectchangeFund(index, skqyInx, e) {
       this.fundDirectory.forEach(item => {
-        if (item.zjhm == e) {
+        if (item.yhzh == e) {
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].khh = item.khyh
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh = item.yhzh
           this.ywData.yd_f.zhlist[index].skdw[skqyInx].dwqch = item.dwqch
@@ -457,16 +457,16 @@ export default {
         }
       })
       this.ywData.yd_f.zhlist[index].skdw.forEach((skqy, skqyIndex) => {
-        if (skqyIndex != skqyInx && skqy.zjhm && this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqy.zjhm == this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqy.hth && this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth && skqy.hth == this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth) {
-          console.log(this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm + ':' + this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth)
+        if (skqyIndex != skqyInx && skqy.yhzh && this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh && skqy.yhzh == this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh && skqy.hth && this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth && skqy.hth == this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth) {
+          console.log(this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh + ':' + this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth)
           this.$message.error('收款企业和合同号不能都相同！')
         }
       })
     },
     changeHth(index, skqyInx, e) {
       this.ywData.yd_f.zhlist[index].skdw.forEach((skqy, skqyIndex) => {
-        if (skqyIndex != skqyInx && skqy.zjhm && this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqy.zjhm == this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm && skqy.hth && this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth && skqy.hth == this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth) {
-          console.log(this.ywData.yd_f.zhlist[index].skdw[skqyInx].zjhm + ':' + this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth)
+        if (skqyIndex != skqyInx && skqy.yhzh && this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh && skqy.yhzh == this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh && skqy.hth && this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth && skqy.hth == this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth) {
+          console.log(this.ywData.yd_f.zhlist[index].skdw[skqyInx].yhzh + ':' + this.ywData.yd_f.zhlist[index].skdw[skqyInx].hth)
           this.$message.error('收款企业和合同号不能都相同！')
         }
       })

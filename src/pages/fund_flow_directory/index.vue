@@ -66,7 +66,7 @@
                 <bit-input label="联行号" disabled v-model="currentItem.lhh"></bit-input>
               </v-col>
               <v-col cols="12" sm="12" md="12" lg="12">
-                <bit-input label="银行账户" :rules="validateRules.NOEmpty" v-model="currentItem.yhzh"></bit-input>
+                <bit-input label="银行账号" :rules="validateRules.NOEmpty" v-model="currentItem.yhzh"></bit-input>
               </v-col>
             </v-row>
           </v-form>
@@ -143,7 +143,7 @@ export default {
         // { text: '证件全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zzzjqc', },
         { text: '开户银行', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'khyh' },
         { text: '联行号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'lhh' },
-        { text: '银行账户', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'yhzh' },
+        { text: '银行账号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'yhzh' },
         // { text: '合同号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hth' },
         // { text: '合同价款', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'htjk' },
         { text: '操作', value: 'btns', align: 'center', class: 'bit-table-header', sortable: false }
