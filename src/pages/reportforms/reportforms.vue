@@ -302,7 +302,7 @@
                     {text:'公摊建筑面积',value:"ftjzmj"},
                     {text:'毛坯单价',value:"mpjj"},
                     {text:'成交金额',value:"cjjg"},
-                    {text:'套数',value:"ts"},
+                    // {text:'套数',value:"ts"},
                     {text:'项目名称',value:"xmmc"},
                     {text:'业务名称',value:"sjywmc"},
                 ],

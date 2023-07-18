@@ -30,6 +30,7 @@ let jdrItems = [
     {name: '全称', id: 'jdr#jdrqch'},
     {name: '证件名称', id: 'jdr#zjlb'},
     {name: '证件号码', id: 'jdr#zjhm'},
+	{name: '共有情况', id: 'jdr#gyqk'},
     {name: '共有份额', id: 'jdr#gyfe'},
     {name: '联系电话', id: 'jdr#lxdh'},
     {name: '微信号', id: 'jdr#wxh'},
@@ -55,6 +56,7 @@ let ydrItems = [
     {name: '全称', id: 'ydr#ydrqch'},
     {name: '证件名称', id: 'ydr#zjlb'},
     {name: '证件号码', id: 'ydr#zjhm'},
+	{name: '共有情况', id: 'jdr#gyqk'},
     {name: '共有份额', id: 'ydr#gyfe'},
     {name: '联系电话', id: 'ydr#lxdh'},
     {name: '微信号', id: 'ydr#wxh'},
@@ -1206,6 +1208,7 @@ let translateBaseData = (data,htlx) => {
     jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
     jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
+	jdrResult.gyqk = joinArrayObjProp(sourceData, 'gyqk')
     jdrResult.gyfe = joinArrayObjProp(sourceData, 'gyfe')
     jdrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     jdrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
@@ -1261,6 +1264,7 @@ let translateBaseData = (data,htlx) => {
     ydrResult.ydrqch = joinArrayObjProp(sourceData, 'ydrqch')
     ydrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     ydrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
+	ydrResult.gyqk = joinArrayObjProp(sourceData, 'gyqk')
     ydrResult.gyfe = joinArrayObjProp(sourceData, 'gyfe')
     ydrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     ydrResult.wxh = joinArrayObjProp(sourceData, 'wxh')

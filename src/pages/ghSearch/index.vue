@@ -103,6 +103,30 @@ export default {
         })
     },
     getList() {
+      if (this.type == '全部') {
+        this.headers = [
+          { text: '业务编号', align: 'center', value: 'ywbh' },
+          { text: '坐落', align: 'center', value: 'zl' },
+          { text: '现权利人', align: 'center', value: 'newName' },
+          { text: '原权利人', align: 'center', value: 'watName' },
+          { text: '水户号', align: 'center', value: 'watLzh' },
+          { text: '水过户状态', align: 'center', value: 'watStatus' },
+          { text: '电户号', align: 'center', value: 'eleLzh' },
+          { text: '电过户状态', align: 'center', value: 'eleStatus' },
+          { text: '气户号', align: 'center', value: 'gasLzh' },
+          { text: '气过户状态', align: 'center', value: 'gasStatus' },
+        ]
+      } else {
+        [
+          { text: '业务编号', align: 'center', value: 'ywbh' },
+          { text: '坐落', align: 'center', value: 'zl' },
+          { text: '现权利人', align: 'center', value: 'newname' },
+          { text: '原权利人', align: 'center', value: 'oldname' },
+          { text: '费用类别', align: 'center', value: 'type' },
+          { text: '户号', align: 'center', value: 'lzh' },
+          { text: '过户状态', align: 'center', value: 'statu' },
+        ]
+      }
       if (!this.enable) {
         this.$message.error('暂无过户业务')
         return

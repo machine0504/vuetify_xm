@@ -509,8 +509,7 @@ export default {
         }
         if(item.router.indexOf('地籍图')!=-1){
           if(!this.isdfq ){
-            //window.location.href=`http://106.14.236.174:8077/proof-server/loginSso?appId=YCYTH&token=${localStorage.getItem('isToken')}`
-            window.location.href=`http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem('isToken')}`
+            window.location.href=`http://106.14.236.174:8077/proof-server/loginSso?appId=YCYTH&token=${localStorage.getItem('isToken')}`
           }else{
             window.location.href=`http://218.206.157.245:8077/proof-server/mapplat`
           }

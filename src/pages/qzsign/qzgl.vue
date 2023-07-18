@@ -340,13 +340,14 @@ export default {
 
 		headerFn(){
 			if(this.isChongQing){
+				//2023年7月14日 修改为jd_qlr
                 this.headers = [
 					{ text: '单位全称', align: 'center', value: 'cjrdwmc' },
 					{ text: '登记单元代码', align: 'center', value: 'hdjdydm2' },
 					{ text: '业务编号', align: 'center', value: 'ywbh' },
 					{ text: '业务类别', align: 'center', value: 'sjywmc' },
 					{ text: '坐落', align: 'center', value: 'zl' },
-					{ text: '产权人姓名', align: 'center', value: 'cqrxm' },
+					{ text: '产权人姓名', align: 'center', value: 'jd_qlr' },
 					{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 				]
 				if(this.grInfo.dwinfo.dwlb=='开发企业'){
