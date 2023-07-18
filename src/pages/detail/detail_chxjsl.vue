@@ -458,7 +458,7 @@ export default {
     async submitNem() {
       let that = this;
       if (this.$refs.submitform.validate()) {
-        if(this.versionType.indexOf('北海')>=0){
+        if(this.isBeiHai){
           let filelist = await this.$api.getZjList({ ywbh: this.ywbht })
           let fileCheck = {
             isPass:true,
