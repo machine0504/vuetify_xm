@@ -200,7 +200,6 @@ import { formRules } from "@/common/validate-rules.js";
 import lpb from "@/components/modules/lpb.vue";
 import upLoad from "@/components/uploads/zjdata";
 import {http_no_response} from '@/common/http';
-//import ysxklpb from '@/components/yushou/ysxklpb.vue'
 export default {
   name: "detail_ysjgba",
   components: {
@@ -225,18 +224,15 @@ export default {
       },
       hdxh: "",
       wjxh: [],
-
       //保存信息
       saveInfo: {},
       isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
       ywxh: "",
       zjlbData: [],
       zxqh: [],
-
       isLoad:true,
       fileFirstName:'',
       fileid:'',
-	  
       //楼盘表
 	  bcysts:0,
 	  bcysmj:0,
