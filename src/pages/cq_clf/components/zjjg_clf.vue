@@ -368,7 +368,7 @@
 			<v-card outlined v-if="versionType.indexOf('重庆')>=0&&datainfo.hd.sjywmc!='存量房资金监管'">
                <v-card-text>
 				<v-row >
-						<v-col v-if="sfcs.indexOf('测试') >=0"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<bit-select
 								:disabled="!canEdit()" 
 								noDefault
@@ -493,7 +493,7 @@
 			<v-card outlined v-if="versionType.indexOf('重庆')>=0&&datainfo.hd.sjywmc=='存量房资金监管'">
 				<v-card-text>
 				<v-row>
-						<v-col v-if="sfcs.indexOf('测试') >=0" cols="12" sm="12" md="6" lg="4">
+						<v-col  cols="12" sm="12" md="6" lg="4">
 							<bit-select
 								:disabled="!canEdit()" 
 								noDefault
