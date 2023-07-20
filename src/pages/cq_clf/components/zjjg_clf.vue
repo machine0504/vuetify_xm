@@ -1327,17 +1327,17 @@ export default {
 					])
 					return false
 				}
-				if(Number(this.sfkje)>0&&Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.sfkje)){
-					this.$confirm('监管金额不能大于首付款金额!',[
-						{
-							text:'知道了',
-							onPress:()=>{
-								this.datainfo.zjjg.jgxx.cjjg=''
-							}
-						}
-					])
-					return false
-				}
+				// if(Number(this.sfkje)>0&&Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.sfkje)){
+				// 	this.$confirm('监管金额不能大于首付款金额!',[
+				// 		{
+				// 			text:'知道了',
+				// 			onPress:()=>{
+				// 				this.datainfo.zjjg.jgxx.cjjg=''
+				// 			}
+				// 		}
+				// 	])
+				// 	return false
+				// }
 			}catch(e){
 				
 			}
