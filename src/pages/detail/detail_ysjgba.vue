@@ -376,9 +376,7 @@ export default {
 				console.log('全楼盘表房屋3333',this.spfzhlist)
 				var a;
 				for(let i = 0; this.spfzhlist.length > i; i++){
-					//a = this.$bit.housesGroupFn(this.spfzhlist[i].hList).dy;
 					console.log('aaa222',a)
-					//this.spfzhlist[i].hlist = a
 					this.zxhItems=this.spfzhlist;
 					console.log('this.allspfzhlist[i].hList',this.spfzhlist[i].hList)
 					for(let l = 0; this.spfzhlist[i].hList.length > l; l++){
@@ -439,15 +437,15 @@ export default {
 		  }
 	  }else{
 		 for(let c = 0; this.saveInfo.jd_f.zhlist.length > c; c++){
-		 		  for(let e = 0; this.saveInfo.jd_f.zhlist[c].hlist.length > e; e++){
-		 			  this.saveInfo.jd_ql.syq.forEach((syq) => {
-		 			  	if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
-		 			  		if(syq.cjjg == null || syq.cjjg==''){
-		 			  			this.$message.error(this.saveInfo.jd_f.zhlist[c].hlist[e].zl+"拟售价格未维护，请先维护再提交！");
-		 			  		}
-		 			  	}
-		 			  });
-		 		  }
+			  for(let e = 0; this.saveInfo.jd_f.zhlist[c].hlist.length > e; e++){
+				  this.saveInfo.jd_ql.syq.forEach((syq) => {
+					if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
+						if(syq.cjjg == null || syq.cjjg==''){
+							this.$message.error(this.saveInfo.jd_f.zhlist[c].hlist[e].zl+"拟售价格未维护，请先维护再提交！");
+						}
+					}
+				  });
+			  }
 		 } 
 	  }
     },
