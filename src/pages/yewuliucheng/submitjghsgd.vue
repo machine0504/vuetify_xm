@@ -241,9 +241,9 @@ export default {
             this.$loading.show()
             let tyyjnr = '' 
             if(str == '已'){
-               tyyjnr = `已通过-上述价格${str}通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
+               tyyjnr = `已通过-上述价格${str}通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商,予与确认`
             }else{
-                tyyjnr = `未通过-上述价格${str}通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商会议,予与确认`
+                tyyjnr = `未通过-上述价格${str}通过${this.inputfirst}年第${this.inputsecond}次重庆市商品住房上市项目行业自律会商,予与确认`
             }
             
             this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:tyyjnr}).then(res=>{

@@ -200,7 +200,6 @@ import { formRules } from "@/common/validate-rules.js";
 import lpb from "@/components/modules/lpb.vue";
 import upLoad from "@/components/uploads/zjdata";
 import {http_no_response} from '@/common/http';
-//import ysxklpb from '@/components/yushou/ysxklpb.vue'
 export default {
   name: "detail_ysjgba",
   components: {
@@ -225,18 +224,15 @@ export default {
       },
       hdxh: "",
       wjxh: [],
-
       //保存信息
       saveInfo: {},
       isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
       ywxh: "",
       zjlbData: [],
       zxqh: [],
-
       isLoad:true,
       fileFirstName:'',
       fileid:'',
-	  
       //楼盘表
 	  bcysts:0,
 	  bcysmj:0,
@@ -300,7 +296,7 @@ export default {
 				  that.uploadFile2(that.valueUrl.split(",")[1],v.name,that.ywbht,fileType,res.zxh,res.lh);
 				  that.$message.success('导入成功!');
 				  e.target.value = "";
-				  that.$loading.hide();
+				  //that.$loading.hide();
 				  that.getDetailDataFn();
 				  that.tab = 2;
 	          });
@@ -376,9 +372,7 @@ export default {
 				console.log('全楼盘表房屋3333',this.spfzhlist)
 				var a;
 				for(let i = 0; this.spfzhlist.length > i; i++){
-					//a = this.$bit.housesGroupFn(this.spfzhlist[i].hList).dy;
 					console.log('aaa222',a)
-					//this.spfzhlist[i].hlist = a
 					this.zxhItems=this.spfzhlist;
 					console.log('this.allspfzhlist[i].hList',this.spfzhlist[i].hList)
 					for(let l = 0; this.spfzhlist[i].hList.length > l; l++){
@@ -419,25 +413,53 @@ export default {
 	},
     //将数据提交
     async submitNem() {
-      if (this.$refs.submitform.validate()) {
-        this.$loading.show();
-		await this.$http.post('/v2/business/saveHdInfo',{ywbh:this.ywbht,hd:{...this.saveInfo.hd}});
-       //await this.$api.saveData(this.saveInfo)
-        this.$loading.show();
-        this.$api.submitData({
-            ywbh: this.$route.query.ywbh,
-            yijian: "同意",
-            ywxh: this.ywxh,
-          })
-          .then((res) => {
-            this.$message.success("提交成功");
-            this.$router.push({ path: "/index" });
-          });
-      } else {
-        this.tab = 0;
-        this.$message.error("必填信息未填写，或格式错误");
-      }
+	  let zlbzBoolean = await this.validateZlxx();
+	  if(zlbzBoolean){
+		  if (this.$refs.submitform.validate()) {
+				 this.$loading.show();
+				 await this.$http.post('/v2/business/saveHdInfo',{ywbh:this.ywbht,hd:{...this.saveInfo.hd}});
+				 this.$loading.show();
+				 this.$api.submitData({
+					 ywbh: this.$route.query.ywbh,
+					 yijian: "同意",
+					 ywxh: this.ywxh,
+				   }).then((res) => {
+					 this.$message.success("提交成功");
+					 this.$router.push({ path: "/index" });
+				   });
+		  } else {
+		    this.tab = 0;
+		    this.$message.error("必填信息未填写，或格式错误");
+		  }
+	  }else{
+		 for(let c = 0; this.saveInfo.jd_f.zhlist.length > c; c++){
+			  for(let e = 0; this.saveInfo.jd_f.zhlist[c].hlist.length > e; e++){
+				  this.saveInfo.jd_ql.syq.forEach((syq) => {
+					if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
+						if(syq.cjjg == null || syq.cjjg==''){
+							this.$message.error(this.saveInfo.jd_f.zhlist[c].hlist[e].zl+"拟售价格未维护，请先维护再提交！");
+						}
+					}
+				  });
+			  }
+		 } 
+	  }
     },
+	async validateZlxx() {
+		let  Zlvalidate = true;
+		for(let c = 0; this.saveInfo.jd_f.zhlist.length > c; c++){
+				  for(let e = 0; this.saveInfo.jd_f.zhlist[c].hlist.length > e; e++){
+					  this.saveInfo.jd_ql.syq.forEach((syq) => {
+					  	if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
+					  		if(syq.cjjg == null || syq.cjjg==''){
+								Zlvalidate = false;
+					  		}
+					  	}
+					  });
+				  }
+		}
+		return  Zlvalidate;
+	},
     exportExclefILE(wjx) {
       this.$http.get("/file/getExcel?wjxh=" + wjx).then((res) => {
         console.log(res);

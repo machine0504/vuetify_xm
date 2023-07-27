@@ -387,7 +387,7 @@ export default {
     },
     getInfoNum(){
       if(JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管') !== -1){
-        if(this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('体验区')!=-1){
+        if(this.versionType.indexOf('济源')!=-1||this.versionType.indexOf('盐城')!=-1||this.versionType.indexOf('邢台')!=-1||this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('重庆')!=-1||this.versionType.indexOf('体验区')!=-1){
           let ywxharr = []
           let request = []
           this.menusGroup.forEach(fz=>{

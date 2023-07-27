@@ -325,7 +325,7 @@ export default {
             if (
               window.baseConfig.versionType.indexOf("盐城") != -1 &&
               this.$bit.deviceType == "PC" &&
-              this.dqgrInfo.dqdwlb.indexOf("资规") != -1
+              (this.dqgrInfo.dqdwlb.indexOf('资规') != -1||this.dqgrInfo.dqdwlb.indexOf('银行') != -1)&&window.location.href.indexOf('staff')!=-1
             ) {
               /*王剑峰20220513-003 盐城线下身份证上传图片不清晰 不合并身份证 mergeImg:false*/
               this.mergeImg=false
