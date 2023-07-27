@@ -4,7 +4,7 @@
     <div class="content-area pt-1 px-4 pb-3" ref="contentRef">
       <!-- 结果区域 -->
       <div class="result-area" ref="resultRef">
-        <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+        <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :height="resultRefH-1" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort v-tablePullLoading:[listLoad]="pullLoadingFn">
           <template v-slot:item.btns="{ item }">
             <v-btn v-if="zt==1&&item.yjnr=='success'" class="mb-1 ml-2 mt-1" color="success">
               过户成功
@@ -45,7 +45,14 @@ export default {
     } else if (this.grInfo.dwinfo.dwlb.indexOf('电力单位') != -1) {
       this.type = 'electricity'
     }
+    let size = Math.ceil(window.innerHeight / 50) + 2;
+    console.log('pagesize', size);
+    this.tablePageData.pageSize = size > 5 ? size : 5;
     this.getList()
+    let timer = setTimeout(() => {
+      clearTimeout(timer);
+      this.pageSetAreaHeightFn();
+    }, 0)
   },
   data() {
     return {
@@ -56,6 +63,8 @@ export default {
       { text: '意见内容', align: 'center', value: 'yjnr' },
       { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }],
       listData: [],
+      resultRefH: 0,
+      listLoad: false,
       tablePageData: {
         currPageNo: 1, //当前页
         pageSize: 10, //每页显示多少
@@ -63,7 +72,39 @@ export default {
     }
   },
   methods: {
+    //页面区域高度设置
+    pageSetAreaHeightFn: function () {
+      let scrollRefH = this.$refs.scrollRef ? this.$refs.scrollRef.offsetHeight : 0,
+        tipRefH = this.$refs.tipRef ? this.$refs.tipRef.offsetHeight : 0,
+        searchRefH = this.$refs.searchRef ? this.$refs.searchRef.offsetHeight : 0,
+        switchRefH = this.$refs.switchRef ? this.$refs.switchRef.offsetHeight : 0,
+        btnRef = this.$refs.btnRef ? this.$refs.btnRef.offsetHeight : 0;
+
+      this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
+      this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH + tipRefH + searchRefH + switchRefH + btnRef}px)`;
+      this.resultRefH = this.$refs.resultRef.offsetHeight;
+      if (this.$bit.deviceType === 'PC') {
+        try {
+          this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `calc(100% + 17px)`;
+        } catch (e) { }
+      } else {
+        try {
+          this.$refs.bitTable2Ref.$el.querySelector('.v-data-table__wrapper').style.width = `100%`;
+        } catch (e) { }
+      }
+    },
+    // 上拉加载
+    async pullLoadingFn() {
+      if (!this.listLoad) {
+        await document.activeElement.blur();
+        this.listLoad = true;
+        await this.$loading.show()
+        this.tablePageData.currPageNo++;
+        await this.getList();
+      }
+    },
     getList() {
+      this.$loading.show()
       this.$http.post('/adiAllPost/yth-ldgh-ywlb', {
         type: this.type,
         finish: this.zt == 1 ? true : false,
@@ -71,16 +112,10 @@ export default {
         pageSize: this.tablePageData.pageSize,
       }).then(res => {
         console.log(res)
+        this.listLoad = false;
         this.listData = res.data
+        this.$loading.hide()
       })
-    },
-    reset() {
-      this.tablePageData = {
-        currPageNo: 1,
-        pageSize: 10,
-        total: 0
-      }
-      this.getList()
     },
     goDetail(item) {
       this.$router.push(`/baoji_gh_detail?ywbh=${item.ywbh}&type=${this.type}&isFinished=${this.zt == 1 ? true : false}`)

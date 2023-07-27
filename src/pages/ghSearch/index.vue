@@ -117,7 +117,7 @@ export default {
           { text: '气过户状态', align: 'center', value: 'gasStatus' },
         ]
       } else {
-        [
+        this.headers = [
           { text: '业务编号', align: 'center', value: 'ywbh' },
           { text: '坐落', align: 'center', value: 'zl' },
           { text: '现权利人', align: 'center', value: 'newname' },
