@@ -106,7 +106,7 @@
                               <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
+                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" suffix="元" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
                             </v-col>
                           </v-row>
                         </div>
