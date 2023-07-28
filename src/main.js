@@ -36,6 +36,9 @@ Vue.use(plugins);
 // import '../node_modules/vue-simple-verify/dist/vue-simple-verify.css'
 
 // Vue.component('vue-simple-verify', VueSimpleVerify)
+// 将自动注册所有组件为全局组件
+import dataV from '@jiaminghi/data-view'
+Vue.use(dataV)
 //引入loading组件
 import Loading from './components/Loading'
 Vue.use(Loading)

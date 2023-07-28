@@ -3,11 +3,12 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"serve": "vue-cli-service serve",
+		"serve": " set NODE_OPTIONS=--openssl-legacy-provider &vue-cli-service serve",
 		"build": "vue-cli-service build --max_old_space_size=4096",
 		"lint": "vue-cli-service lint"
 	},
 	"dependencies": {
+		"@jiaminghi/data-view": "^2.10.0",
 		"address-parse": "^1.2.7",
 		"animate.css": "^4.1.0",
 		"axios": "^0.19.2",

@@ -1,11 +1,16 @@
 export default [{
 	path: '/chart',
 	name: 'chart',
-	component: () => import('../pages/chart/mychart'),
+	component: () => import('../pages/chart/chart_dataView'),
 },{
 	path: '/mymap',
 	name: 'mymap',
 	component: () => import('../pages/chart/maptest'),
+},
+{
+	path: '/chart_max',
+	name: 'chart_max',
+	component: () => import('../pages/chart/chart_pageMax'),
 },
 	{
 		path: '/xtsx',
