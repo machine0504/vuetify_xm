@@ -1290,6 +1290,7 @@ export default {
                 if(this.needQianZi){
                     await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
                     await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+                    await this.$http.post('/jgdzqz/sealBindSign',{ywbh:this.$route.query.ywbh})
                 }
                 await this.$loading.hide();
                 await this.$message.success("成功!");
