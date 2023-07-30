@@ -94,6 +94,7 @@ export default {
     },
     //柱状图
     async drawPie(id) {
+      alert(111)
       //   console.log(id);
       this.charts = echarts.init(document.getElementById(id))
       window.addEventListener('resize', () => {
