@@ -64,11 +64,17 @@ export default {
     },
         //数据处理
     getDataSet(res) {
+      this.listArr={
+        xAxis: [],
+        series1: [],
+        series2: [],
+        series3: [],
+      },
       res.forEach((v) => {
         this.listArr.xAxis.push(v.wcsj)
-        this.listArr.series1.push(String(v.pjjg).split('.')[0])
-        this.listArr.series2.push(v.cjjg / 1000)
-        this.listArr.series3.push(v.jzmj)
+        this.listArr.series1.push(parseInt(Math.floor(v.pjjg)))
+        this.listArr.series2.push(parseInt(Math.floor(v.cjjg / 1000)))
+        this.listArr.series3.push(parseInt(Math.floor(v.jzmj)))
       })
       // this.$forceUpdate()
     },
@@ -107,19 +113,20 @@ export default {
       return s < 10 ? '0' + s : s
     },
     //柱状图
-    async drawPie(id) {
+    drawPie(id) {
       //console.log(id);
       this.charts = echarts.init(document.getElementById(id),'dark')
       window.addEventListener('resize',()=> {
         this.charts.resize()
       })
-      await this.$http.post('/flinkStream/restSpfZxt',{}, { errorHandle: false, bitload: false })
+      this.timer=setInterval(async () => {
+        await this.$http.post('/flinkStream/restSpfZxt',{}, { errorHandle: false, bitload: false })
         .then((res) => {
           //   this.refreshChart(res)
           this.getDataSet(res)
           this.option = {
             title: {
-              text: '本月走势图',
+              text: '走势图',
               top:16,
               textStyle: {
                 color: '#fff',
@@ -152,7 +159,7 @@ export default {
             },
             legend: {
               top:16,
-              data: ['均价', '总价', '成交面积'],
+              data: ['成交均价', '成交总价', '成交面积'],
               textStyle: {
                 color: '#fff',
               },
@@ -175,7 +182,7 @@ export default {
             yAxis: [
               {
                 type: 'value',
-                name: '均价',
+                name: '成交均价',
                 position: 'right',
                 alignTicks: true,
                 axisLine: {
@@ -190,7 +197,7 @@ export default {
               },
               {
                 type: 'value',
-                name: '总价',
+                name: '成交总价',
                 position: 'right',
                 alignTicks: true,
                 offset: 80,
@@ -238,12 +245,12 @@ export default {
             ],
             series: [
               {
-                name: '均价',
+                name: '成交均价',
                 type: 'bar',
                 data: this.listArr.series1,
               },
               {
-                name: '总价',
+                name: '成交总价',
                 type: 'bar',
                 yAxisIndex: 1,
                 data: this.listArr.series2,
@@ -258,6 +265,7 @@ export default {
           }
           this.option && this.charts.setOption(this.option)
         })
+      }, 5000);
     },
   },
   //调用
