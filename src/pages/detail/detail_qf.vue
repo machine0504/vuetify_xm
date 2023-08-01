@@ -2347,7 +2347,7 @@ export default {
 			}
 			
 			//盐城添加按钮判断
-			if(window.baseConfig.lb.indexOf('测试') != -1&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
+			if(false&&window.baseConfig.lb.indexOf('测试') != -1&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
 				//添加容错  防止无相关按钮存在
 				try{
 					if(this.qianzi&&this.qianzi.ywsfxyqz){
