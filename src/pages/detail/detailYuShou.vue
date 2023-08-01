@@ -2225,16 +2225,6 @@ export default {
 	},
 
     async tiTiaoData() {
-      console.log("提交数据111111111111");
-      // if(window.baseConfig.versionType.indexOf( '邢台' ) != -1){
-      // 	scanSubmit(this.ywbh,()=>{
-      // 		this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res4 => {
-      // 			await this.$loading.hide();
-      // 			await this.$message.success('提交成功!');
-      // 			this.$bit.router.replace('/index');
-      // 		}).catch(err=>{this.$loading.hide();});
-      // 	})
-      // }else{
       this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res4 => {
         await this.$loading.hide();
         await this.$message.success('提交成功!');
