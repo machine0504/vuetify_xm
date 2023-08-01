@@ -2391,6 +2391,11 @@ export default {
 									})
 								}
 							})
+							this.btnType.btns.forEach(item=>{
+								if(item.str == '提交管理部门审核'){
+                                    item.str = '提交审核'
+								}
+							})
 						}
 					}
 			    }catch(e){}
