@@ -30,7 +30,7 @@ export default {
     },
     created(){
         console.log('111111')
-        this.$http.get('/spfzjjg/gjjGetDkxx?ywbh='+this.ywbh).then(res=>{
+        this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.ywbh}).then(res=>{
             this.info = res
         })
     },
