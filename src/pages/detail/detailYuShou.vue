@@ -792,7 +792,7 @@
                                 <v-row align="center" justify="center" cols="4">
                                   <div class='a-upload'>
                                     <label for='shuju'></label>
-                                    <input type="file" id="shuju" @change="uploadFile1($event,listData)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
+                                    <input type="file" id="shuju" @change="uploadFile1($event,item.zxh,listData,item.zhdjdydm)" accept=".csv, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />拟售单价表单上传
                                   </div>
                                 </v-row>
                               </v-row>
@@ -2268,7 +2268,7 @@ export default {
         }).catch(err=>{this.$loading.hide();});
       } */
     },
-    async uploadFile1(e, listData) {
+    async uploadFile1(e,zxh,listData,zhdjdydm) {
 
       let file = Array.from(e.target.files);
       file.forEach((v) => {
@@ -2279,15 +2279,23 @@ export default {
           reader.onload = async function () {
             that.valueUrl = this.result;
             let uploadUrl = "/saveHuNsdjByBatchImport";
-            if (window.baseConfig.versionType.indexOf('北海') != -1) {
+			let paraObj={
+				ywbh: that.ywbh,
+			    fileName: v.name,
+			    fileData: that.valueUrl.split(",")[1]
+			}
+            if (window.baseConfig.versionType.indexOf('北海') != -1 || window.baseConfig.versionType.indexOf('合浦') != -1) {
               uploadUrl = "/saveBHHuNsdjByBatchImport";
+			  paraObj={
+			  	  ywbh: that.ywbh,
+			      fileName: v.name,
+			      fileData: that.valueUrl.split(",")[1],
+				  zxh:zxh,
+				  zhdjdydm:zhdjdydm
+			  }
             }
             await that.$http
-              .post(uploadUrl, {
-                ywbh: that.ywbh,
-                fileName: v.name,
-                fileData: that.valueUrl.split(",")[1]
-              }).then((res) => {
+              .post(uploadUrl, paraObj).then((res) => {
                 console.log("res", res);
                 console.log("this.listData", listData);
                 let zlist = listData.jd_f.zhlist
@@ -2296,7 +2304,7 @@ export default {
                   for (let i = 0; zlist.length > i; i++) {
                     for (let j = 0; zlist[i].hlist.length > j; j++) {
                       for (let f = 0; res.hList.length > f; f++) {
-                        if (window.baseConfig.versionType.indexOf('北海') != -1) {
+                        if (window.baseConfig.versionType.indexOf('北海') != -1 || window.baseConfig.versionType.indexOf('合浦') != -1) {
                           if (zlist[i].hlist[j].fbm == res.hList[f].fbm) {
                             console.log("===4=====", 4);
                             zlist[i].hlist[j].nsdj = res.hList[f].nsdj;
