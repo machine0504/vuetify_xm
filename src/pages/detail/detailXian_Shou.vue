@@ -1048,12 +1048,12 @@
       </div>
 
       <!-- 17.pdf预览 -->
-      <div class="pa-2" v-if="Step == 12 &&this.ywbh != '' && htyl && htyl.length > 0">
+      <div class="pa-2" v-if="Step == 12 &&this.ywbh != ''">
         <v-form ref="form" lazy-validation>
           <!-- 上传资料 拉取-->
           <div class="modules-div">
             <template v-if="zjlbData && zjlbData.length>0">
-              <up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+              <up-load :ywbh="ywbh" :zjlbData="zjlbData" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
             </template>
           </div>
         </v-form>
