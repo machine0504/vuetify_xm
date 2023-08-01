@@ -3538,7 +3538,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
 														ywbh:ywbh
 													}).then(async res1=>{
-														if(Number(res1.jqsj)){
+														if(Number(res1.jqsj)===2||(window.baseConfig.lb.indexOf('测试')==-1&&Number(res1.jqsj))){//0801 加签时间统一先不调 原代码Number(res1.jqsj)
 															//发送签章时间
 															var date=new Date()
 															var year=date.getFullYear()
