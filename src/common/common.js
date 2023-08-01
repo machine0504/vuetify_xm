@@ -5278,7 +5278,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
  		 if((inputConfig === void 0)||inputConfig.length==0){
  		 		inputConfig = [{text:'合同号',value:'jyywzmhm',type:'input'}]
  		 }
- 		 let dqArr = ['延安','马鞍山','连云港'];
+ 		 let dqArr = ['延安','马鞍山','连云港','铜陵'];
  		 let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
  		 let defaultObj = {};
  		 if(versionType.indexOf('延安')!=-1){ 
