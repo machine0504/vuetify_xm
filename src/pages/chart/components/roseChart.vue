@@ -46,7 +46,8 @@ export default {
         series: [
           {
             type: 'pie',
-            radius: '50%',
+            radius: '55%',
+            center: ['50%', '50%'],
             roseSort: false,
             data: [
               { name: '射阳县', value: randomExtend(40, 70) },
@@ -108,8 +109,8 @@ export default {
     align-items: center;
   }
 
-  .dv-charts-container {
-    height: calc('100% - 50px');
-  }
+  // .dv-charts-container {
+  //   height: calc('100% - 50px');
+  // }
 }
 </style>

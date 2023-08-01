@@ -2,10 +2,12 @@
   <div id="ranking-board">
     <template v-if="topSelVal == '商品房业务统计'">
       <div class="ranking-board-title">开发企业成交套数排行</div>
+      <div class="ranking-board-more">点击更多</div>
       <dv-scroll-ranking-board :config="config" />
     </template>
     <template v-else>
       <div class="ranking-board-title">经纪企业成交套数排行</div>
+      <div class="ranking-board-more">点击更多</div>
       <dv-scroll-ranking-board :config="config1" />
     </template>
   </div>
@@ -129,6 +131,12 @@ export default {
     display: flex;
     align-items: center;
     font-size: 20px;
+  }
+  .ranking-board-more{
+    width: 100%;
+    text-align: end;
+    color: #ccc;
+    cursor: pointer;
   }
   .dv-scroll-ranking-board {
     flex: 1;

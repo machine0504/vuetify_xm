@@ -40,7 +40,6 @@ export default {
   methods: {
     createData(res) {
       //   const { this.randomExtend } = this
-
       this.digitalFlopData = [
         {
           title: '成交面积',
@@ -60,7 +59,7 @@ export default {
           unit: '㎡',
         },
         {
-          title: '均价',
+          title: '成交均价',
           number: {
             number: [
               res.pjjg
@@ -77,7 +76,7 @@ export default {
           unit: '元/㎡',
         },
         {
-          title: '总价',
+          title: '成交总价',
           number: {
             number: [
               res.sumCjjg
@@ -182,7 +181,7 @@ export default {
     // createData()
 
     // setInterval(createData, 30000)
-    // this.timer = setInterval(() => {
+    this.timer = setInterval(() => {
     this.$http.post('/flinkStream/restTodaySum', {}).then((res) => {
       console.log(res)
       if (res) {
@@ -190,11 +189,11 @@ export default {
         this.createData(this.getData)
       }
     })
-    // }, 3000)
+    }, 5000)
   },
-  //   destroyed(){
-  //     clearInterval(this.timer)
-  //   }
+    destroyed(){
+      clearInterval(this.timer)
+    }
 }
 </script>
 

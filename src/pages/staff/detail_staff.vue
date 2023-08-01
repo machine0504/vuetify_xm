@@ -309,7 +309,7 @@
               <span class="bit-hidden">{{ initTabFn(`tab_gongjijin_0`) }}</span>
             </v-tab>
             <v-tab-item :value="`tab_gongjijin_0`" :key="'index_gongjijin'">
-              <gjj  :ref="`tab_gongjijin_0`" title="资金监管" ywbh="ywbh" ></gjj>
+              <gjj  :ref="`tab_gongjijin_0`" title="资金监管" :ywbh="ywbh" ></gjj>
             </v-tab-item>
         </template>
       <!-- 上传资料 -->
@@ -871,7 +871,7 @@ export default {
           }
         }
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
-        if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建') {
+        if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'||this.ywdy.hddy.sjywmc=='期房限制备案注销') {
           let searcharr = []
           this.xzhlist = []
           this.modulesData.yd_f.zhlist.forEach(zh => {
@@ -915,26 +915,26 @@ export default {
           
         }
         //北海期房限制备案注销
-        if(this.ywdy.hddy.sjywmc=='期房限制备案注销'){
-          //循环 限制新建的幢户信息
-          this.$api.queryDetailData({ ywbh: this.modulesData.ssywbh }).then(res=>{
-            this.xzhlist = res.yd_f.zhlist
-            this.xzhlist.forEach(item=>{
-              this.modulesData.yd_f.zhlist.forEach(zh=>{
-                if(zh.zl == item.zl){
-                  zh.hlist.forEach(h1=>{
-                    item.hlist.forEach(h2=>{
-                      if(h1.fbm==h2.fbm){
-                        this.hCountNo = this.hCountNo + 1
-                        h2.sfyx = '1'
-                      }
-                    })
-                  })
-                }
-              })
-            })
-          })
-        }
+        // if(this.ywdy.hddy.sjywmc=='期房限制备案注销'){
+        //   //循环 限制新建的幢户信息
+        //   this.$api.queryDetailData({ ywbh: this.modulesData.ssywbh }).then(res=>{
+        //     this.xzhlist = res.yd_f.zhlist
+        //     this.xzhlist.forEach(item=>{
+        //       this.modulesData.yd_f.zhlist.forEach(zh=>{
+        //         if(zh.zl == item.zl){
+        //           zh.hlist.forEach(h1=>{
+        //             item.hlist.forEach(h2=>{
+        //               if(h1.fbm==h2.fbm){
+        //                 this.hCountNo = this.hCountNo + 1
+        //                 h2.sfyx = '1'
+        //               }
+        //             })
+        //           })
+        //         }
+        //       })
+        //     })
+        //   })
+        // }
         //这里请求一下楼盘表的数据
         //延安存量房数据格式转换
         if (!this.showql) {
