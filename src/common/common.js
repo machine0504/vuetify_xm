@@ -1289,7 +1289,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 		isStaffStr = '是'
 	}else if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公证' ) != -1){
 		isStaffStr = '是'
-	}else if ( ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 || window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ) {
+	}else if ( ( window.baseConfig.versionType.indexOf( '盐城' ) != -1 || window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1 ||(window.baseConfig.versionType.indexOf( '延安' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公积金' ) != -1) ) {
 		let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
 		if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
 			sjywmcArr.push(...['现房最高额抵押','现房抵押','存量房买卖抵']);
@@ -1308,10 +1308,10 @@ const isStaffFn = ( modulesData, hddy ) => {
 				return ( val.indexOf( sjywmc + '' ) != -1 || ( sjywmc + '' ).indexOf( val ) != -1 )
 			} ) != -1 ) {
 			if ( modulesData && modulesData.xgr ) {
-				if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr.dwlb == '银行' ) {
+				if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心') ) {
 					isStaffStr = '是'
 				}
-				if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr.dwlb == '银行' ) {
+				if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心') ) {
 					isStaffStr = '是'
 				}
 			} else {
@@ -3538,7 +3538,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
 														ywbh:ywbh
 													}).then(async res1=>{
-														if(Number(res1.jqsj)){
+														if(Number(res1.jqsj)===2||(window.baseConfig.lb.indexOf('测试')==-1&&Number(res1.jqsj))){//0801 加签时间统一先不调 原代码Number(res1.jqsj)
 															//发送签章时间
 															var date=new Date()
 															var year=date.getFullYear()
@@ -3813,37 +3813,38 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 												}
 											} )
 										}
-										else if(window.baseConfig.versionType.indexOf( '延安' ) !=-1&&window.baseConfig.lb.indexOf( '测试' ) != -1){
-											await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
-												ywbh:ywbh,
-												flowId: 'defaultFlowId'
-											}).then(async res=>{
-												await Vue.prototype.$http.post('/jgdzqz/tldzqzxz', {
-													ywbh: ywbh,
-												}, {
-													bitload: false
-												}).then(async res1=>{
-													if(!throttleMark){
-														throttleMark = 1;
-														await Vue.prototype.$api.submitData( {
-															hdxh: ywxh,
-															ywbh: ywbh,
-															yijian: '同意'
-														} ).then( res7 => {
-															throttleMark = 0;
-															resolve( res7 );
-														} ).catch( err => {
-															throttleMark = 0;
-															Vue.prototype.$loading.hide( );
-															reject( err );
-														} );
-													}else{
-														await Vue.prototype.$loading.hide( );
-														await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
-													}
-												})
-											})
-										} else {
+										// else if(window.baseConfig.versionType.indexOf( '延安' ) !=-1&&window.baseConfig.lb.indexOf( '测试' ) != -1){
+										// 	await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{
+										// 		ywbh:ywbh,
+										// 		flowId: 'defaultFlowId'
+										// 	}).then(async res=>{
+										// 		await Vue.prototype.$http.post('/jgdzqz/tldzqzxz', {
+										// 			ywbh: ywbh,
+										// 		}, {
+										// 			bitload: false
+										// 		}).then(async res1=>{
+										// 			if(!throttleMark){
+										// 				throttleMark = 1;
+										// 				await Vue.prototype.$api.submitData( {
+										// 					hdxh: ywxh,
+										// 					ywbh: ywbh,
+										// 					yijian: '同意'
+										// 				} ).then( res7 => {
+										// 					throttleMark = 0;
+										// 					resolve( res7 );
+										// 				} ).catch( err => {
+										// 					throttleMark = 0;
+										// 					Vue.prototype.$loading.hide( );
+										// 					reject( err );
+										// 				} );
+										// 			}else{
+										// 				await Vue.prototype.$loading.hide( );
+										// 				await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
+										// 			}
+										// 		})
+										// 	})
+										// } 
+										else {
 											if(!throttleMark){
 												if ( window.baseConfig.versionType.indexOf( '北海' ) >=0){
 													await zjjgComFn( modulesData, ywxh, ywbh, hddy );

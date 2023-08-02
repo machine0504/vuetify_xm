@@ -95,7 +95,7 @@
       </v-row>
     </v-container>
     <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'" v-if="jszw_show">
-        <div class="bottom_content_text">江苏政务服务网</div>
+        <div class="bottom_content_text">苏服办</div>
         <div class="bottom_content_text">本服务由盐城市行政审批局提供</div>
     </div>
     <div style="width:100%;height:85px"></div>
@@ -562,9 +562,9 @@ export default {
 }
 .bottom_content_text{
   text-align: center;
-  color: #ccc;
-  font-size: 12px;
-  font-family: PingFang SC-Semibold, PingFang SC;
+  color: #808080;
+  font-size: 13px;
+  font-family: SimSun,"宋体",sans-serif;
 }
 .notice{
        display: inline-flex;

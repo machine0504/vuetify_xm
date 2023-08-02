@@ -29,7 +29,7 @@ const pluginsFn = (versionType) => {
 				let dqurl=window.location.href.split('#')[0]
 				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
 					Vue.prototype.$wx.config({
-						debug: true,
+						debug: false,
 						appId: res.appid,
 						timestamp: res.timestamp, // 由后端生成
 						nonceStr: res.noncestr, // 由后端生成
@@ -88,7 +88,7 @@ const pluginsFn = (versionType) => {
 				let dqurl=window.location.href.split('#')[0]
 				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
 					Vue.prototype.$wx.config({
-						debug: true,
+						debug: false,
 						appId: res.appid,
 						timestamp: res.timestamp, // 由后端生成
 						nonceStr: res.noncestr, // 由后端生成

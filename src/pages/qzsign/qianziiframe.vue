@@ -442,7 +442,7 @@ export default {
 			this.$http.post('/adiAllPost/dsj-dzyq-qsSubmit',{ywbh:this.ywbh,hdxh:this.ywData.ywxh}).then(async res=>{
 				//资金监管自动盖章
 				this.$loading.show()
-				if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0){
+				if(this.ywData.hd.sjywmc.indexOf('存量房资金监管')>=0||this.ywData.hd.sjywmc.indexOf('存量房资金监管变更')>=0){
 					await this.qianzhang(this.$route.query.ywbh)
 				}
 				if(this.ywData.hd.sjywmc.indexOf('存量房转移（买卖）')>=0||this.ywData.hd.sjywmc.indexOf('存量房买卖抵(买卖)')>=0){

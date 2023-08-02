@@ -16,7 +16,7 @@ export default {
       await this.changeBaseUrlByTxl(query.DLSHI, async () => {
         await this.$http.post('/sys/login/sign_wxxcx',{
             grqch:query.grqch,
-            zljb:query.zjlb,
+            zjlb:query.zjlb,
             zjhm:query.zjhm,
             lxdh:query.lxdh,
             DLSHI:query.DLSHI,

@@ -271,7 +271,7 @@ export default {
 					url = '/v1/business/getJfjfzList';
 					dqdwlb = this.grInfo.dqdwlb;
 				}else{
-					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'&&this.versionType.indexOf('铜陵')==-1){
 						dqdwlb = '有房家庭';
 					}else{
 						dqdwlb = this.grInfo.dqdwlb;
@@ -404,7 +404,7 @@ export default {
 				url = '/v1/business/getJfjfzList';
 				dqdwlb = this.grInfo.dqdwlb;
 			}else{
-				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+				if(this.jfjfz&&this.$bit.isKFQYFn()=='是'&&this.versionType.indexOf('铜陵')==-1){
 					dqdwlb = '有房家庭';
 				}else{
 					dqdwlb = this.grInfo.dqdwlb;
@@ -748,7 +748,7 @@ export default {
 					url = '/v1/business/getJfjfzDetail';
 					dqdwlb = this.grInfo.dqdwlb;
 				}else{
-					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'&&this.versionType.indexOf('铜陵')==-1){
 						dqdwlb = '有房家庭';
 					}else{
 						dqdwlb = this.grInfo.dqdwlb;
@@ -825,7 +825,7 @@ export default {
 					url = '/v1/business/getJfjfzDetail';
 					dqdwlb = this.grInfo.dqdwlb;
 				}else{
-					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'){
+					if(this.jfjfz&&this.$bit.isKFQYFn()=='是'&&this.versionType.indexOf('铜陵')==-1){
 						dqdwlb = '有房家庭';
 					}else{
 						dqdwlb = this.grInfo.dqdwlb;
