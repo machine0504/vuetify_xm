@@ -12,6 +12,11 @@ export default [{
 	name: 'chart_max',
 	component: () => import('../pages/chart/chart_pageMax'),
 },
+{
+	path: '/chart_ranking',
+	name: 'chart_ranking',
+	component: () => import('../pages/chart/chart_ranking'),
+},
 	{
 		path: '/xtsx',
 		name: 'xtsx',
