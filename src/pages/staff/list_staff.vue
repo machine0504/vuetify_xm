@@ -12,7 +12,22 @@
     <!-- 查询 -->
     <template>
       <div class="search-div" ref="searchDiv">
-        <template v-if="ywdy.hddy.llywmc.indexOf('期房限制') != -1&&$bit.isStaffFn()==='是'">
+				<!-- 20230802 铜陵 面对面修改查询条件 全称 证件号码 合同号 -->
+				<template v-if="versionType.indexOf('铜陵')!=-1&&ywdy.hddy.llywmc==='商品期房转移：网签资管备案|收款|预告登记新建'">
+					<div class="r">
+					  <!-- 面对面 -->
+					  <template>
+              <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.jyywzmzshm" required auto-grow label="合同号" placeholder="请输入合同号"></bit-input>
+					  </template>
+					  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn4">
+					    <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+					    搜索
+					  </v-btn>
+					</div>
+				</template>
+        <template v-else-if="ywdy.hddy.llywmc.indexOf('期房限制') != -1&&$bit.isStaffFn()==='是'">
           <div class="r">
             <!-- 期房 -->
             <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
@@ -519,13 +534,6 @@ export default {
     },
     //期房获取数据
     async getListDataQFFn(searchObj, connect) {
-      if (this.versionType.indexOf('铜陵') != -1 && this.grInfo.dwinfo.dwlb == '银行' && this.ywxh == '17554') {
-        if (!this.searchData.fwzl) {
-          await this.$loading.hide();
-          await this.$message.warning('请输入要查询的不动产坐落!');
-          return false;
-        }
-      }
       let url;
       url = '/businesslpb/getLpbZh1';
       await this.$http.post(url, { ...searchObj, zl: searchObj.fwzl, xmmc: this.xmmc, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
@@ -757,7 +765,19 @@ export default {
       }
       await this.getDwListByESFn(this.searchData.keyWord);
     },
-
+		//搜索3
+		async searchFn4() {
+		  this.$setSearch('list_staff', this.searchData)
+		  if (!this.searchData.grqch || !this.searchData.zjhm) {
+		    await this.$message.warning('请输入要查询的全称和证件号码!');
+		    return false;
+		  }
+			if (!this.searchData.jyywzmzshm) {
+			  await this.$message.warning('请输入合同号');
+			  return false;
+			}
+		  await this.searchFn(this.searchData);
+		},
     //申请业务
     async goApplyFn(item) {
       //2022-3-16 存量房买卖合同注销申请
