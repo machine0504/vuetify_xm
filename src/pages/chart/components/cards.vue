@@ -216,7 +216,7 @@ export default {
             dataZoom: [
               {
                 type: 'inside',
-                start: 50,
+                start: 25,
                 end: 100,
               },
               {

@@ -2,7 +2,7 @@
   <div id="ranking-board">
     <template v-if="topSelVal == '商品房业务统计'">
       <div class="ranking-board-title">开发企业成交套数排行</div>
-      <div class="ranking-board-more">点击更多</div>
+      <div class="ranking-board-more" @click="goPage">点击更多</div>
       <dv-scroll-ranking-board :config="config" />
     </template>
     <template v-else>
@@ -17,47 +17,8 @@ export default {
   name: 'RankingBoard',
   data() {
     return {
-      config: {
-        data: [
-          {
-            name: '盐城世茂房地产开发有限公司1',
-            value: 55,
-          },
-          {
-            name: '盐城世茂房地产开发有限公司2',
-            value: 120,
-          },
-          {
-            name: '盐城世茂房地产开发有限公司3',
-            value: 78,
-          },
-          {
-            name: '盐城世茂房地产开发有限公司4',
-            value: 66,
-          },
-          {
-            name: '盐城世茂房地产开发有限公司5',
-            value: 80,
-          },
-          {
-            name: '盐城世茂房地产开发有限公司6',
-            value: 45,
-          },
-          {
-            name: '盐城世茂房地产开发有限公司7',
-            value: 29,
-          },
-          {
-            name: '盐城世茂房地产开发有限公司8',
-            value: 29,
-          },
-          {
-            name: '盐城世茂房地产开发有限公司9',
-            value: 29,
-          },
-        ],
-        rowNum: 9,
-      },
+      timer: null,
+      config: null,
       config1: {
         data: [
           {
@@ -107,11 +68,36 @@ export default {
       default: '商品房业务统计',
     },
   },
-  created() {
-    this.$http.post('/flinkStream/restKfqyCount', {}).then((res) => {
-      console.log(res)
-    })
+  mounted() {
+    this.timer = setInterval(async () => {
+      await this.$http.post('/flinkStream/restKfqyCount', {}).then((res) => {
+        if (res) {
+          this.config={
+            data:[],
+            rowNum:9
+          }
+          this.config.data = res
+          this.config.data.forEach((v) => {
+            v.name = v.dwqch
+            v.value = v.count
+            delete v.dwqch
+            delete v.count
+          })
+          // this.config.rowNum = this.config.data.length
+          console.log(13,this.config)
+          this.$forceUpdate()
+        }
+      })
+    }, 5000)
   },
+  destroyed(){
+    clearInterval(this.timer)
+  },
+  methods:{
+    goPage(){
+      this.$router.push(`/chart_ranking?title=${this.topSelVal}`)
+    }
+  }
 }
 </script>
 
@@ -132,7 +118,7 @@ export default {
     align-items: center;
     font-size: 20px;
   }
-  .ranking-board-more{
+  .ranking-board-more {
     width: 100%;
     text-align: end;
     color: #ccc;
