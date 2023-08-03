@@ -13,7 +13,7 @@ function routerInterceptIgnoreFn(routerStr){
 }
 //给菜单添加点击事件
 function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
-   
+   console.log('99999999')
     if(menu.length>0){
         let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
         menu.forEach(v=>{
@@ -118,6 +118,9 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     }
                                 }else if (m.llywmc.indexOf('房源委托')!=-1){
                                     Vue.prototype.$bit.router.push('/list_clf_zjwt?')
+                                    // lch 配置结束
+                                }else if (m.llywmc.indexOf('存量房买卖手工录')!=-1){
+                                    Vue.prototype.$bit.router.push('/fywt_sq?',{ywxh:m.ywdyxh})
                                     // lch 配置结束
                                 }else if (m.llywmc.indexOf('存量房') != -1) {
                                     if (grInfo.dwinfo.dwlb == '经纪企业') {
