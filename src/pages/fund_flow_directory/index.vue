@@ -34,6 +34,7 @@
             </v-btn>
           </template>
         </v-data-table>
+        <bit-pagenation :total="tablePageData.total" :pageSize="tablePageData.pageSize" :currentPage="tablePageData.currPageNo" @sizeChange="handleSizeChange" @currentPageChange="handleCurrentPageChange"></bit-pagenation>
       </div>
     </template>
     <bankselect :title='undefined' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect>
@@ -112,7 +113,12 @@ export default {
       valid: true,
       currentItem: {},
       showbankdialog: false,
-      isXinjian: false
+      isXinjian: false,
+      tablePageData: {
+        currPageNo: 1, //当前页
+        pageSize: 20, //每页显示多少
+        total: 0 //总数
+      },
     };
   },
   components: { bankselect },
@@ -149,27 +155,44 @@ export default {
         { text: '操作', value: 'btns', align: 'center', class: 'bit-table-header', sortable: false }
       ]
     },
+    handleSizeChange(val) {
+      this.tablePageData.pageSize = val
+      this.tablePageData.currPageNo = 1
+      this.getList()
+    },
+    handleCurrentPageChange(val) {
+      this.tablePageData.currPageNo = val
+      this.getList()
+    },
     async getList() {
       await this.$loading.show();
-      let str = ''
+      var obj = {}
       if (this.isXinjian) {
-        str = `/v2/business/query/fundSupervision/directory/${this.grInfo.dwinfo.dwqch}`
+        obj = {
+          "currPageNo": this.tablePageData.currPageNo,
+          "pageSize": this.tablePageData.pageSize,
+          "name": this.grInfo.dwinfo.dwqch
+        }
       } else {
-        str = `/v2/business/query/fundSupervision/directory`
+        obj = {
+          "currPageNo": this.tablePageData.currPageNo,
+          "pageSize": this.tablePageData.pageSize,
+        }
       }
-      this.$http.get(str).then(async res => {
+      this.$http.post('/v2/business/query/fundSupervision/directory2', obj).then(async res => {
         console.log(res)
-        res.data.forEach(item => {
+        this.tablePageData.total = res.total
+        res.rows.forEach(item => {
           if (item.sm) {
             item.lhh = item.sm.lhh
           }
         })
         if (!this.isXinjian) {
-          this.listData = res.data ? res.data.filter(item => {
+          this.listData = res.rows ? res.rows.filter(item => {
             return item.businessStatus[0].ywmcxh == this.hdxh
           }) : []
         } else {
-          this.listData = res.data || []
+          this.listData = res.rows || []
         }
         await this.$loading.hide();
       })
