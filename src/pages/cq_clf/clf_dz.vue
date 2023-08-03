@@ -44,14 +44,16 @@
                     <el-table-column prop="jsje" align='center' label="利息" ></el-table-column>
                     <el-table-column  align='center' label="合计" >
                         <template slot-scope="scope">
-                            <span  >{{scope.row.xzhye+scope.row.jsje}}</span>
+                          <span  v-if="scope.row.xzhye==null||scope.row.jsje==null"></span>
+                          <span  v-else>{{scope.row.xzhye+scope.row.jsje}}</span>
                         </template>
                     </el-table-column>
                 </el-table-column>
                 <el-table-column prop="ywbh" align='center' label="核对结果" >
                     <template slot-scope="scope">
-                        <v-btn  v-if='scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="primary" >不一致</v-btn>
-                        <span  v-if='scope.row.mx&&scope.row.mx.length==0' @click='showDio(scope.row)' color="primary" >核对一致</span>
+                        <span  v-if='scope.row.sfzzt==1' @click='showDio(scope.row)' color="primary" >核对一致</span>
+                        <v-btn v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="primary" >不一致</v-btn>
+                        <span  v-if="scope.row.sfzzt!=1&&(scope.row.mx==''||scope.row.mx==null)" @click='showDio(scope.row)' color="primary" >{{scope.row.sm}}</span>
                     </template>
                 </el-table-column>
             </el-table>
