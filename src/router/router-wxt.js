@@ -539,6 +539,13 @@ export default [
 			keepAlive: true,
 			auth: true
 		}
+	}, {
+		path: '/detail_sglr',
+		name: 'detail_sglr',
+		component: () => import('@/pages/detail/detail_sglr'),
+		meta: {
+			auth: true
+		}
 	},
 
 	{

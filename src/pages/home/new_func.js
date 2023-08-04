@@ -120,7 +120,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     Vue.prototype.$bit.router.push('/list_clf_zjwt?')
                                     // lch 配置结束
                                 }else if (m.llywmc.indexOf('存量房买卖手工录')!=-1){
-                                    Vue.prototype.$bit.router.push('/fywt_sq?',{ywxh:m.ywdyxh})
+                                    Vue.prototype.$bit.router.push('/detail_sglr?',{ywxh:m.ywdyxh})
                                     // lch 配置结束
                                 }else if (m.llywmc.indexOf('存量房') != -1) {
                                     if (grInfo.dwinfo.dwlb == '经纪企业') {

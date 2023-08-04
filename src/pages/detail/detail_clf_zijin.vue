@@ -210,7 +210,7 @@
 					<span>资金监管</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_zijin" key="tab_zijin">
-                     <zjjg_clf :sscjjg='sszjjgjg' :bg_mmcjjg='bg_mmcjjg' :sfkje='sfkje' :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
+                     <zjjg_clf :clfdkje="clfdkje" :sscjjg='sszjjgjg' :bg_mmcjjg='bg_mmcjjg' :sfkje='sfkje' :maimaidata='maimaidata' :tuikuandata='tuikuandata' ref='zjjg_clf'  :datainfo="data" :caneditinfo ='canEdit' :ywdy="ywdy" :ywbh="ywbh"   :htyl="ht" ></zjjg_clf>
                 </v-tab-item>
 
                 <!-- 委托协议 -->
@@ -476,6 +476,9 @@ export default {
             sfkje:0,
             //查询的买卖的成交加个
             bg_mmcjjg:0,
+
+            //查询买卖业务的贷款金额
+            clfdkje:0,
         }
     },
     methods:{
@@ -547,10 +550,11 @@ export default {
                     }
                 }
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管变更'){
-                    this.$api.queryDetailData({ ywbh: res.ssywbh }).then(zjjg=>{
+                    this.$api.queryDetailData({ ywbh: res.ssywbh }).then(async zjjg=>{
                         if(zjjg.zjjg&&zjjg.zjjg.jgxx&&zjjg.zjjg.jgxx.cjjg){
                             this.sszjjgjg = zjjg.zjjg.jgxx.cjjg
                         }
+                        this.clfdkje = await this.$http.get('/v2/business/get/dkje?ywbh='+zjjg.glywbh)
                     })
                     let sfk = await this.$http.get('/query/sfkje?ywbh='+this.ywbh)
                     this.sfkje = sfk.sfkje
@@ -1187,6 +1191,9 @@ export default {
                             }catch(e){
 
                             }
+                            if(this.versionType.indexOf('重庆')>=0){
+                                this.$refs.zjjg_clf.changeData()
+                            }
                             this.$api.saveData(this.data).then(res=>{
                                 this.$message.success('保存信息成功')
                                 this.$loading.show()
@@ -1212,6 +1219,9 @@ export default {
                                 this.data.zjjg.dwxh =  this.data.zjjg.jgxx.dwxh
                             }catch(e){
 
+                            }
+                            if(this.versionType.indexOf('重庆')>=0){
+                                this.$refs.zjjg_clf.changeData()
                             }
                             this.$api.saveData(this.data).then(res=>{
                                 this.$message.success('保存信息成功')
