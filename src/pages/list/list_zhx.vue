@@ -398,7 +398,7 @@ export default {
 			  if (this.ywdy.ywxl.length == 0) {
 			    this.ywdy.ywxl.push(this.ywdy.hddy);
 			  }
-				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1){
+				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1){
 					this.pageSetData.btnArea.show = false;
 				}
 			  if (callback) {
