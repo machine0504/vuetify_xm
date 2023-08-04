@@ -81,7 +81,7 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<template v-if="item.llywmc&&item.llywmc.indexOf('测绘成果备案')!=-1">
+					<template v-if="item.llywmc&&(item.llywmc.indexOf('测绘成果备案')!=-1 || item.llywmc.indexOf('资金名录关联')!=-1)">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="chcgzxFn(item)">
 							注销
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -572,6 +572,12 @@ export default {
 				})
 				await this.$loading.hide();
 			})
+			/* if(item.llywmc&&item.llywmc.indexOf('测绘成果备案')!=-1){ //测绘备案注销生成业务
+				
+			}else{//资金名录关联生成业务
+				
+			} */
+			
 		},
 		//详情
 		async goDetailFn(item) {
@@ -580,6 +586,8 @@ export default {
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
 					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: this.ywxh });
+				}else if (item.llywmc.indexOf('资金名录关联') != -1) {
+					this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('存量房资金监管') != -1) {
 					this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if(item.llywmc.indexOf('资金监管协议')!=-1){
