@@ -561,7 +561,8 @@ export default {
 					jd_ql:res.jd_ql,
 					yd_gr:res.yd_gr,
 					yd_ql:res.yd_ql,
-					ssywbh:item.ywbh
+					ssywbh:item.ywbh,
+					glywbh:item.ywbh
 				}
 				//生成业务
 				console.log('申请数据：',postData)	
