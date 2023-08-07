@@ -389,9 +389,27 @@ export default {
 				htbb = 'n';
 			}
 		
-			let url = '/ctt/ht/editContract?canedit=false&canbasedata=true&jcqf=zj-sb2020-get-htxx&wdlb=HTMB-MMHT-QFQF-ZX&htbh=' + htbh + '&htzt=' + htzt + '&htbb=' + htbb;
-		
-			this.$bit.router.push(url);
+			//已经备案，从本系统查询合同
+			if (htzt != '' && htzt == 'ba') {
+				console.log('合同号====',htbabm);
+			  let url = '';
+			  this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: htbabm.replace('YS', '') }).then(async res => {
+				let processHtData = res;
+				if (processHtData.length > 0) {
+				  for (let i = 0; processHtData.length > i; i++) {
+					for (let j = 0; processHtData[i].wj.length > j; j++) {
+					  if (processHtData[i].wj[j].mc == '买卖合同') {
+						url = processHtData[i].wj[j].lj;
+					  }
+					}
+				  }
+				}
+			  });
+				this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+			}else{
+				let url = '/ctt/ht/editContract?canedit=false&canbasedata=true&jcqf=zj-sb2020-get-htxx&wdlb=HTMB-MMHT-QFQF-ZX&htbh=' + htbh + '&htzt=' + htzt + '&htbb=' + htbb;
+				this.$bit.router.push(url);
+			}
 		},
 		//户点击
 		hClickFn(items2){

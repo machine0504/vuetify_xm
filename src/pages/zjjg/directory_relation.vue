@@ -97,16 +97,16 @@
                           </div>
                           <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :items="fundDirectory" itemText="dwqch" itemValue="yhzh" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.yhzh'></bit-select>
+                              <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" :items="fundDirectory" itemText="dwqch" itemValue="yhzh" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.yhzh'></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                               <bit-input label="银行账号" disabled v-model='skqy.yhzh'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" :rules="formRules.NOEmpty" v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
+                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" :rules="formRules.NOEmpty" v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')" suffix="元" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
+                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" suffix="元" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
                             </v-col>
                           </v-row>
                         </div>
@@ -408,15 +408,22 @@ export default {
     },
     async getFundDirectory() {
       if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
-        this.$http.get(`/v2/business/query/fundSupervision/directory/${this.ywData.hd.cjrdwmc}`).then(async res => {
-          const listData = res.data ? res.data.filter(item => {
+        this.$http.post(`/v2/business/query/fundSupervision/directory2`, {
+          "currPageNo": 1,
+          "pageSize": 99999,
+          "name": this.ywData.hd.cjrdwmc
+        }).then(async res => {
+          const listData = res.rows ? res.rows.filter(item => {
             return item.businessStatus[0].ywmcxh == 802040 && item.businessStatus[0].zt == 1
           }) : []
           this.fundDirectory = listData
         })
       } else {
-        this.$http.get(`/v2/business/query/fundSupervision/directory`).then(async res => {
-          const listData = res.data ? res.data.filter(item => {
+        this.$http.post(`/v2/business/query/fundSupervision/directory2`, {
+          "currPageNo": 1,
+          "pageSize": 99999,
+        }).then(async res => {
+          const listData = res.rows ? res.rows.filter(item => {
             return item.businessStatus[0].ywmcxh == 802040 && item.businessStatus[0].zt == 1
           }) : []
           this.fundDirectory = listData
@@ -610,7 +617,7 @@ export default {
     },
     //是否可编辑
     canEditFn(zd) {
-      if (this.ywdy.hddy.llywmc.indexOf('资金名录关联') != -1) {
+      if (this.ywdy.hddy.llywmc.indexOf('资金名录关联') != -1 && this.ywdy.hddy.llywmc.indexOf('注销') == -1) {
         return false
       }
       if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
@@ -624,7 +631,6 @@ export default {
         } else {
           return false;
         }
-
       } else if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动') {
         if (this.confirmData.isFQR === '是' && this.confirmData.sfty_JGYH != '同意') {
           return true;
