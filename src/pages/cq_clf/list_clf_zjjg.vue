@@ -562,7 +562,9 @@
                     ywdata.hd.zjjgcqyhkyh = data.hd.zjjgcqyhkyh? data.hd.zjjgcqyhkyh:''
                     ywdata.hd.zjjgcqyhkyhzh = data.hd.zjjgcqyhkyhzh ? data.hd.zjjgcqyhkyhzh:''
                     
-                     
+                    if(data.hd.clfzjjgSfjgajk !=null){
+                        ywdata.hd.clfzjjgSfjgajk = data.hd.clfzjjgSfjgajk
+                    } 
 
                                                 
                     if(data.hd.agentInfo ){

@@ -36,7 +36,7 @@
 											@change="yhChange"
 										></bit-select>
 									</v-col>
-									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')<0||versionType.indexOf('重庆')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="(ywdy.hddy.sjywmc.indexOf('抵')<0||versionType.indexOf('重庆')<0)&&ywdy.hddy.sjywmc.indexOf('变更')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input
                                             :disabled="!canEdit()"
                                             :required="required"
@@ -49,12 +49,27 @@
                                             :rules="required?formRules.moneyRules:[]"
                                             @blur="jgpd"
                                         ></bit-input>
+									</v-col>
+									<!-- 变更业务的数据 -->
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('变更')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									    <bit-input 
+										    v-if="datainfo.hd.clfzjjgSfjgajk!=null"
+                                            :disabled="!caneditinfo"
+                                            :required="required"
+                                            auto-grow 
+                                            uppercase
+                                            label="首付款监管金额" 
+                                            suffix="元"
+                                            v-model="clfskfje"
+                                            :rules="required?formRules.moneyRules:[]"
+                                            @blur="jgpd3"
+                                        ></bit-input>
 										<bit-input
                                             :disabled="!caneditinfo"
                                             :required="required"
                                             auto-grow 
                                             uppercase
-											v-if="ywdy.hddy.sjywmc.indexOf('存量房资金监管变更')>=0"
+											v-else
                                             label="监管金额" 
                                             suffix="元"
                                             v-model="datainfo.zjjg.jgxx.cjjg"
@@ -62,6 +77,22 @@
                                             @blur="jgpd2"
                                         ></bit-input>
 									</v-col>
+									<v-col v-if="ywdy.hddy.sjywmc.indexOf('变更')>=0&&versionType.indexOf('重庆')>=0&&datainfo.hd.clfzjjgSfjgajk!=null" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-select
+										    :disabled="!caneditinfo"
+                                            :required="required"
+                                            auto-grow 
+                                            uppercase
+                                            label="是否监管按揭款" 
+                                            v-model="datainfo.hd.clfzjjgSfjgajk"
+                                            :rules="required?formRules.NOEmpty:[]"
+                                            :items="$selectList.boolean" 
+											item-text="dickey" 
+											item-value="dicvalue"
+											:noDefault='true'
+                                        ></bit-select>
+									</v-col>
+                                    <!-- 抵押业务的数据 -->
 									<v-col v-if="ywdy.hddy.sjywmc.indexOf('抵')>=0&&versionType.indexOf('重庆')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input 
                                             :disabled="!canEdit()"
@@ -461,6 +492,7 @@
 								:items="$selectList.boolean" 
 								itemValue="dicvalue"  
 								itemText="dickey" 
+								
 							></bit-select>
 						</v-col>
 						<v-col v-if="sfddygh==1&&datainfo.hd.hdmc!='申请'"   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -955,6 +987,21 @@ export default {
 				this.clfskfje = this.datainfo.zjjg.jgxx.cjjg
 			}
 		}
+
+		//变更要求可以变更首付款金额
+		if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
+			if(this.datainfo.hd.clfzjjgSfjgajk!=null){
+				if(this.datainfo.hd.clfzjjgSfjgajk=='1'){
+					try{
+						this.clfskfje =  parseFloat( this.datainfo.zjjg.jgxx.cjjg) -  parseFloat(this.clfdkje)
+					}catch(e){
+						this.clfskfje = ''
+					}
+				}else{
+					this.clfskfje = this.datainfo.zjjg.jgxx.cjjg
+				}
+			}
+		}
 		//接收父组件合同信息传参赋值
 		if(this.htwh){
 			for(let i = 0; this.htwh.length > i; i++){
@@ -988,6 +1035,16 @@ export default {
 					this.datainfo.zjjg.jgxx.cjjg = parseFloat( this.clfdkje) + parseFloat( this.clfskfje)
 				}else{
 					this.datainfo.zjjg.jgxx.cjjg = this.clfskfje
+				}
+			}
+
+			if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
+				if(this.datainfo.hd.clfzjjgSfjgajk!=null){
+					if(this.datainfo.hd.clfzjjgSfjgajk == '1'){
+						this.datainfo.zjjg.jgxx.cjjg = parseFloat( this.clfdkje) + parseFloat( this.clfskfje)
+					}else{
+						this.datainfo.zjjg.jgxx.cjjg = this.clfskfje
+					}
 				}
 			}
 		
@@ -1349,6 +1406,43 @@ export default {
 						text:'知道了',
 						onPress:()=>{
 							this.datainfo.zjjg.jgxx.cjjg=Number(this.sscjjg)
+						}
+					}
+				])
+			}
+		},
+		//不能大于首付款金额 不能小于上手首付款监管金额
+		jgpd3(){
+			try{
+				if(Number(this.bg_mmcjjg)>0&&Number(this.datainfo.zjjg.jgxx.cjjg)>Number(this.bg_mmcjjg)){
+					this.$confirm('监管金额不能大于成交价格!',[
+						{
+							text:'知道了',
+							onPress:()=>{
+								this.datainfo.zjjg.jgxx.cjjg=''
+							}
+						}
+					])
+					return false
+				}
+			}catch(e){}
+			if(Number(this.clfskfje)<Number(this.sscjjg-this.clfdkje)){
+				this.$confirm('变更监管金额不能小于上手业务首付款监管金额!',[ 
+					{
+						text:'知道了',
+						onPress:()=>{
+							this.clfskfje=Number(this.sscjjg-this.clfdkje)
+						}
+					}
+				])
+			}
+			if(Number(this.clfskfje)>Number(this.sfkje)){
+				this.$confirm('监管金额不能大于首付款金额!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							this.datainfo.zjjg.jgxx.cjjg=''
+							this.clfskfje = ''
 						}
 					}
 				])

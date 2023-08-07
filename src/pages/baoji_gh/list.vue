@@ -1,5 +1,31 @@
 <template>
   <div class="bit-page-container">
+    <!-- 搜索区域 -->
+    <div class="search-area" ref="searchRef">
+      <div class="search-div">
+        <div class="r">
+          <template>
+            <v-col class="py-0" cols="12" sm="6" lg="4">
+              <bit-input label="业务编号" v-model="ywbh" clearable></bit-input>
+            </v-col>
+            <v-col class="py-0" cols="12" sm="6" lg="4">
+              <bit-input label="户号" v-model="lzh" clearable></bit-input>
+            </v-col>
+            <v-col class="py-0" cols="12" sm="6" lg="4">
+              <bit-input label="坐落" v-model="zl" clearable></bit-input>
+            </v-col>
+            <v-col class="py-0" cols="12" sm="6" lg="4">
+              <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="search">
+                搜索
+              </v-btn>
+              <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="reset">
+                重置
+              </v-btn>
+            </v-col>
+          </template>
+        </div>
+      </div>
+    </div>
     <!-- 内容区域 -->
     <div class="content-area pt-1 px-4 pb-3" ref="contentRef">
       <!-- 结果区域 -->
@@ -60,6 +86,8 @@ export default {
       zt: 0,
       type: '',
       headers: [{ text: '业务编号', align: 'center', value: 'ywbh' },
+      { text: '户号', align: 'center', value: 'lzh' },
+      { text: '房产坐落', align: 'center', value: 'zl' },
       { text: '意见内容', align: 'center', value: 'yjnr' },
       { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }],
       listData: [],
@@ -69,6 +97,9 @@ export default {
         currPageNo: 1, //当前页
         pageSize: 10, //每页显示多少
       },
+      ywbh: '',
+      lzh: '',
+      zl: '',
     }
   },
   methods: {
@@ -103,6 +134,19 @@ export default {
         await this.getList();
       }
     },
+    search() {
+      this.listData = []
+      this.tablePageData.currPageNo = 1
+      this.getList()
+    },
+    reset() {
+      this.lzh = ''
+      this.zl = ''
+      this.ywbh = ''
+      this.tablePageData.currPageNo = 1
+      this.listData = []
+      this.getList()
+    },
     getList() {
       this.$loading.show()
       this.$http.post('/adiAllPost/yth-ldgh-ywlb', {
@@ -110,11 +154,20 @@ export default {
         finish: this.zt == 1 ? true : false,
         pageNum: this.tablePageData.currPageNo,
         pageSize: this.tablePageData.pageSize,
+        lzh: this.lzh,
+        ywbh: this.ywbh,
+        zl: this.zl
       }).then(res => {
         console.log(res)
-        this.listLoad = false;
-        this.listData = res.data
-        this.$loading.hide()
+        if (this.listData.length == 0) {
+          this.listLoad = false;
+          this.listData = res.data
+          this.$loading.hide()
+        } else {
+          this.listLoad = false;
+          this.listData = [...this.listData, ...res.data]
+          this.$loading.hide()
+        }
       })
     },
     goDetail(item) {
