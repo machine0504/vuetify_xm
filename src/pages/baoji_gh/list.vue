@@ -43,18 +43,18 @@
             </v-btn>
           </template>
         </v-data-table>
-        <v-bottom-navigation v-model="zt" @change="getList" fixed color="blue lighten-1">
-          <v-btn>
-            <span>未完成</span>
-            <v-icon>mdi-clipboard-arrow-right</v-icon>
-          </v-btn>
-          <v-btn>
-            <span>已完成</span>
-            <v-icon>mdi-clipboard-check</v-icon>
-          </v-btn>
-        </v-bottom-navigation>
       </div>
     </div>
+    <v-bottom-navigation v-model="zt" @change="getList" fixed color="blue lighten-1">
+      <v-btn>
+        <span>未完成</span>
+        <v-icon>mdi-clipboard-arrow-right</v-icon>
+      </v-btn>
+      <v-btn>
+        <span>已完成</span>
+        <v-icon>mdi-clipboard-check</v-icon>
+      </v-btn>
+    </v-bottom-navigation>
   </div>
 </template>
 <script>
@@ -110,9 +110,8 @@ export default {
         searchRefH = this.$refs.searchRef ? this.$refs.searchRef.offsetHeight : 0,
         switchRefH = this.$refs.switchRef ? this.$refs.switchRef.offsetHeight : 0,
         btnRef = this.$refs.btnRef ? this.$refs.btnRef.offsetHeight : 0;
-
-      this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH}px)`;
-      this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH + tipRefH + searchRefH + switchRefH + btnRef}px)`;
+      this.$refs.resultRef.style.height = `calc(100% - ${scrollRefH}px)`;
+      this.$refs.contentRef.style.height = `calc(100% - ${scrollRefH + tipRefH + searchRefH + switchRefH + btnRef}px)`;
       this.resultRefH = this.$refs.resultRef.offsetHeight;
       if (this.$bit.deviceType === 'PC') {
         try {
