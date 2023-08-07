@@ -353,7 +353,7 @@ export default {
 						return true;
 					}
 				}
-				//20230803 盐城已备案不可申请
+				//20230803 盐城已备案不可申请 李木20230802-003
 				if (this.dqCity.indexOf('盐城') != -1) {
 					if (this.fwqyxxData.ywxl.indexOf('已网签') != -1) {
 						return true;

@@ -1311,7 +1311,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 				if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心') ) {
 					isStaffStr = '是'
 				}
-				if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心') ) {
+				if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.jd_xgr.dwlb == '银行'||modulesData.xgr.jd_xgr.dwlb == '公积金中心') ) {
 					isStaffStr = '是'
 				}
 			} else {
@@ -2005,7 +2005,7 @@ const isFQRFn = ( modulesData, hddy ) => {
 			isFQR = '是';
 		}
 	} else {
-		if ( hddy.hdczqllb == '抵押权' && modulesData.xgr && modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr.dwlb == '银行' ) {
+		if ( hddy.hdczqllb == '抵押权' && modulesData.xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.jd_xgr.dwlb == '银行'||modulesData.xgr.jd_xgr.dwlb == '公积金中心') ) {
 			if ( modulesData.xgr.jd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.jd_xgr.dwqch == grInfo.dwinfo.dwqch && modulesData.xgr.jd_xgr.grqch == grInfo.grqch && modulesData.xgr.jd_xgr.zjhm == grInfo.zjhm ) {
 				isFQR = '是';
 			}
