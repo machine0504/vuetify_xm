@@ -576,6 +576,7 @@ export default {
             ywxh: item.hddyxh,
           }, true)
         }else {
+					console.log(this.$bit.isStaffFn(item, item));
           if (this.$bit.isStaffFn(item, item) === '是') {
             if (this.versionType.indexOf('重庆') != -1 ) {
               this.$bit.router.push('/fwmm_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
