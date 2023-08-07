@@ -43,9 +43,9 @@ export default {
     //     })
     // }, 5 * 6000)
   },
-  // destroyed() {
-  //   clearInterval(this.timer)
-  // },
+  destroyed() {
+    clearInterval(this.timer)
+  },
   methods: {
     refreshChart(obj) {
       if (obj) {

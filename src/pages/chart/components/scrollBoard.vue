@@ -1,5 +1,5 @@
 <template>
-  <div id="scroll-board">
+  <div id="scroll-board" @click="goPage">
     <dv-scroll-board :config="config" />
   </div>
 </template>
@@ -28,11 +28,18 @@ export default {
         headerHeight: 45,
         oddRowBGC: 'rgba(0, 44, 81, 0.8)',
         evenRowBGC: 'rgba(10, 29, 50, 0.8)',
+        waitTime:5000,
+        align:['center','center','center']
       },
     }
   },
   created(){
     this.config.data.reverse()
+  },
+  methods:{
+    goPage(){
+      this.$router.push('chart_scroll')
+    }
   }
 }
 </script>
@@ -44,5 +51,6 @@ export default {
   margin-left: 20px;
   height: 100%;
   overflow: hidden;
+  cursor: pointer;
 }
 </style>
