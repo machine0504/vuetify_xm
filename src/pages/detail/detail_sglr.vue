@@ -62,7 +62,9 @@
             </v-card>
             <v-card outlined >
                 <bit-title :title="'录入房屋信息'">
-                  
+                    <template >
+                        <v-btn title="上传不动产证照" class="add-btn px-0 ml-3" depressed text color="primary" @click="upload"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                    </template>
                 </bit-title>
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
@@ -149,6 +151,7 @@ export default {
         delGrFn(gr,index){
             this.saveObj.yd_gr.splice(index,1);
         },
+        upload(){},
          //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
 			this.btnType = {

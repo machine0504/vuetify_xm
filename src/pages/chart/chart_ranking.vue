@@ -128,6 +128,9 @@ export default {
       }, 5000)
     },
   },
+  destroyed(){
+    clearInterval(this.timer)
+  },
   //调用
   mounted() {
     this.$nextTick(() => {
