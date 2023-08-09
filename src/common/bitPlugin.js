@@ -904,6 +904,36 @@ const pluginsFn = (versionType) => {
 						});
 					})
 				}
+				//打开新的window并隐藏导航栏
+				plugins.newWindowHide = async (url) =>{
+					return new Promise((resolve,reject)=>{
+						lightAppJssdk.navigation.hide({
+							url:url,
+							success:(data)=>{
+
+							},
+							fail:(err)=>{
+
+							}
+						})
+					})
+				}
+				//打开新的window并显示导航栏
+				plugins.newWindowShow = async (url,title) =>{
+					return new Promise((resolve,reject)=>{
+						lightAppJssdk.navigation.show({
+							url:url,
+							title:title,
+							isgoback:'0',
+							success:(data)=>{
+
+							},
+							fail:(err)=>{
+
+							}
+						})
+					})
+				}
 			} else {
 				//我的盐城	
 				let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
