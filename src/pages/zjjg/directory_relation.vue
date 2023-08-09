@@ -83,7 +83,7 @@
                             <bit-title :title="'收款企业' + (skqyInx+1)">
                               <template slot="btn">
                                 <div class="tool-btn-div">
-                                  <template v-if="ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'">
+                                  <template v-if="(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动')||ywdy.hddy.llywmc.indexOf('注销') != -1">
                                     <v-btn title="添加" class="del-btn px-0" depressed text color="primary" style="margin-right:5px;" v-if="skqyInx==zh.skdw.length-1" @click="addSkqyFn(index)">
                                       <v-icon size="36">mdi-plus-circle</v-icon>
                                     </v-btn>

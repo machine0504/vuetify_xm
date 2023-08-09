@@ -1,7 +1,6 @@
 <template>
   <div id="data-view">
-    <dv-loading v-if="loading">加载中...</dv-loading>
-    <dv-full-screen-container v-else>
+    <dv-full-screen-container>
       <top-header @dialogFn="dialogFun" :item="topSelVal"/>
       <div class="main-content">
         <digital-flop />
@@ -144,7 +143,6 @@ import cards from './components/cards'
 export default {
   data() {
     return {
-      loading: true,
       topSelVal: '商品房业务统计',
       dialog: false,
       fullScreen: false,
@@ -179,17 +177,16 @@ export default {
   },
   created() {
     this.$emit('newpage', true)
+    this.$loading.show()
     let timer = setTimeout(() => {
       clearTimeout(timer)
+      this.$loading.hide()
       this.$confirm('为了更好的预览效果,请点击F11按键或点击右上角图标-开启全屏!', [
         {
           text: '知道了',
-          onPress: () => {
-            this.loading = false
-          },
         },
       ])
-    }, 3000)
+    }, 5000)
   },
   watch: {
     dialog(naval, oval) {

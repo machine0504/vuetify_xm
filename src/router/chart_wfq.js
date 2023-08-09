@@ -17,6 +17,16 @@ export default [{
 	name: 'chart_ranking',
 	component: () => import('../pages/chart/chart_ranking'),
 },
+{
+	path: '/chart_scroll',
+	name: 'chart_scroll',
+	component: () => import('../pages/chart/chart_scroll'),
+},
+{
+	path: '/chart_rosechart',
+	name: 'chart_rosechart',
+	component: () => import('../pages/chart/chart_rosechart'),
+},
 	{
 		path: '/xtsx',
 		name: 'xtsx',
