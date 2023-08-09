@@ -856,12 +856,7 @@ export default {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
         this.modulesData = await this.$bit.modulesDataFn(res);
         if(this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0){
-          let gongjijin =  this.modulesData.jd_gr.filter(item=>{
-            return item.qllb=='抵押权'
-          })
-          if(gongjijin.length==1&&gongjijin[0].grqch.indexOf('公积金')>=0){
-            this.GongJijin = true
-          }
+          this.GongJijin = true
         }
         
         if (this.grInfo.dwinfo.dwlb == '银行' && this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') == -1) {
@@ -1882,6 +1877,15 @@ export default {
               }
             })
           })
+          this.modulesData.jd_ql.dyq = [this.modulesData.jd_ql.dyq[0]]
+          this.modulesData.jd_ql.syq = [this.modulesData.jd_ql.syq[0]]
+          this.modulesData.jd_ql.xzq = [this.modulesData.jd_ql.xzq[0]]
+          this.modulesData.jd_ql.yyq = [this.modulesData.jd_ql.yyq[0]]
+
+          this.modulesData.yd_ql.dyq = [this.modulesData.yd_ql.dyq[0]]
+          this.modulesData.yd_ql.syq = [this.modulesData.yd_ql.syq[0]]
+          this.modulesData.yd_ql.xzq = [this.modulesData.yd_ql.xzq[0]]
+          this.modulesData.yd_ql.yyq = [this.modulesData.yd_ql.yyq[0]]
           this.isLoad = false
           reslove()
         }else {
