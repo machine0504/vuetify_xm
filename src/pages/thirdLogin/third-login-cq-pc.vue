@@ -33,12 +33,12 @@ export default {
                 await this.$store.commit('userInfo/set', res);
                 if(dz!=''&&dz!=undefined&&dz!=null){
                     if(dz =='list_clf_gr_fb'){
-                        this.$router.replace('/index?ywxh=80033');
+                        this.$router.replace('/list_clf_gr_fb?ywxh=80033');
                     }else{
                         this.$router.replace('/'+dz);
                     }
                 }else{
-                    this.$router.replace('/index?ywxh=80033');
+                    this.$router.replace('/list_clf_gr_fb?ywxh=80033');
                 } 
             });
         }catch(e){
