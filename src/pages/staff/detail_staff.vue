@@ -859,7 +859,8 @@ export default {
           let gongjijin =  this.modulesData.jd_gr.filter(item=>{
             return item.qllb=='抵押权'
           })
-          if(gongjijin.length==1&&gongjijin[0].grqch.indexOf('公积金')>=0){
+          console.log(gongjijin)
+          if(gongjijin.length==1&&gongjijin[0].grqch&&gongjijin[0].grqch.indexOf('公积金')>=0){
             this.GongJijin = true
           }
         }
