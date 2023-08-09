@@ -1882,6 +1882,15 @@ export default {
               }
             })
           })
+          this.modulesData.jd_ql.dyq = [this.modulesData.jd_ql.dyq[0]]
+          this.modulesData.jd_ql.syq = [this.modulesData.jd_ql.syq[0]]
+          this.modulesData.jd_ql.xzq = [this.modulesData.jd_ql.xzq[0]]
+          this.modulesData.jd_ql.yyq = [this.modulesData.jd_ql.yyq[0]]
+
+          this.modulesData.yd_ql.dyq = [this.modulesData.yd_ql.dyq[0]]
+          this.modulesData.yd_ql.syq = [this.modulesData.yd_ql.syq[0]]
+          this.modulesData.yd_ql.xzq = [this.modulesData.yd_ql.xzq[0]]
+          this.modulesData.yd_ql.yyq = [this.modulesData.yd_ql.yyq[0]]
           this.isLoad = false
           reslove()
         }else {

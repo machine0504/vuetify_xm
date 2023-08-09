@@ -112,7 +112,7 @@
             </div>
         </v-container>
     </div>
-    <div class="final_footerimg">
+    <div class="final_footerimg" @click="resetPs">
         <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
     </div>
     </div>
