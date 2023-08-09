@@ -546,10 +546,15 @@ export default {
 		},
         //胜哥提供接口 获取七大块并保存生成ywbh和ywxh 资金监管半路上车 8.20
         async getzjjgBlsc(callback){
-            await this.$http.post('/v2/business/getOldZjjgDetailFromAdi',{
-                zjjgxybh:this.zjjgxybh
-            }).then(async res=>{
-                let modulesDta=res;
+					if(this.ywData&&this.ywData.ywbh){
+						if (callback) {
+						 callback();
+						}
+					}else{
+						await this.$http.post('/v2/business/getOldZjjgDetailFromAdi',{
+						    zjjgxybh:this.zjjgxybh
+						}).then(async res=>{
+						    let modulesDta=res;
 								//判断幢上是否有地上面积 地下面积
 								let hasZHMJ = true;
 								if(modulesDta.yd_f&&modulesDta.yd_f.zhlist&&modulesDta.yd_f.zhlist.length>0){
@@ -574,8 +579,10 @@ export default {
 									await this.$confirm('未获取到幢的地上面积或地下面积!',[{text:'知道了'}]);
 									return false;
 								}
-                
-            })
+						    
+						})
+					}
+            
         },
 		//获取单位详细信息
 		async getDwInfo(callback) {
