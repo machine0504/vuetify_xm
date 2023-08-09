@@ -40,7 +40,7 @@
                 <bit-title >{{ hCountNo >= 1 ? `(总套数:${hCountNo})` : '' }}  </bit-title>
                 <v-row class="pa-0 ma-0" v-for="(item, i) in xzhlist" :key="i + 'loupan'">
                  
-                  <lpb :multipleChoice="ywdy.hddy.sjywmc=='期房限制备案新建'" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+                  <lpb :multipleChoice="ywdy.hddy.sjywmc=='期房限制备案新建'||ywdy.hddy.sjywmc=='期房限制备案注销'" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
                 </v-row>
               </div>
 
@@ -1851,7 +1851,6 @@ export default {
               }
             })
             zlist.push(obj)
-
           })
           this.modulesData.yd_f.zhlist.forEach(zh => {
             zlist.forEach(xgz => {
@@ -1863,7 +1862,38 @@ export default {
           this.qlchange('save')
           this.isLoad = false
           reslove()
-        } else {
+        } else if(this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案注销')){
+          this.isLoad = true
+          let zlist = []
+          this.xzhlist.forEach(item => {
+            let obj = { zl: item.zl }
+            obj.hlist = []
+            item.hlist.forEach(h => {
+              if (h.sfyx == '1') {
+                obj.hlist.push({ ...h })
+              }
+            })
+            zlist.push(obj)
+          })
+          this.modulesData.yd_f.zhlist.forEach(zh => {
+            zlist.forEach(xgz => {
+              if (zh.zl == xgz.zl) {
+                zh.hlist = xgz.hlist
+              }
+            })
+          })
+          this.modulesData.jd_ql.dyq = [this.modulesData.jd_ql.dyq[0]]
+          this.modulesData.jd_ql.syq = [this.modulesData.jd_ql.syq[0]]
+          this.modulesData.jd_ql.xzq = [this.modulesData.jd_ql.xzq[0]]
+          this.modulesData.jd_ql.yyq = [this.modulesData.jd_ql.yyq[0]]
+
+          this.modulesData.yd_ql.dyq = [this.modulesData.yd_ql.dyq[0]]
+          this.modulesData.yd_ql.syq = [this.modulesData.yd_ql.syq[0]]
+          this.modulesData.yd_ql.xzq = [this.modulesData.yd_ql.xzq[0]]
+          this.modulesData.yd_ql.yyq = [this.modulesData.yd_ql.yyq[0]]
+          this.isLoad = false
+          reslove()
+        }else {
           reslove()
         }
       })
