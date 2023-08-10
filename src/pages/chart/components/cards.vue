@@ -37,7 +37,7 @@ export default {
         this.option.xAxis.data = this.listArr.xAxis
         this.listArr.series1.push(String(obj.pjjg).split('.')[0])
         this.option.series[0].data = this.listArr.series1
-        this.listArr.series2.push(obj.cjjg / 1000)
+        this.listArr.series2.push(obj.cjjg / 10000)
         this.option.series[1].data = this.listArr.series2
         this.listArr.series3.push(obj.jzmj)
         this.option.series[2].data = this.listArr.series3
@@ -56,7 +56,7 @@ export default {
       res.forEach((v) => {
         this.listArr.xAxis.push(v.wcsj)
         this.listArr.series1.push(parseInt(Math.floor(v.pjjg)))
-        this.listArr.series2.push(parseInt(Math.floor(v.cjjg / 1000)))
+        this.listArr.series2.push((v.cjjg / 10000).toFixed(1))
         this.listArr.series3.push(parseInt(Math.floor(v.jzmj)))
       })
       // this.$forceUpdate()

@@ -910,10 +910,10 @@ const pluginsFn = (versionType) => {
 						lightAppJssdk.navigation.hide({
 							url:url,
 							success:(data)=>{
-
+								resolve(data)
 							},
 							fail:(err)=>{
-
+								reject(err)
 							}
 						})
 					})
@@ -926,10 +926,10 @@ const pluginsFn = (versionType) => {
 							title:title,
 							isgoback:'0',
 							success:(data)=>{
-
+								resolve(data)
 							},
 							fail:(err)=>{
-
+								reject(err)
 							}
 						})
 					})
