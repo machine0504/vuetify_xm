@@ -856,12 +856,7 @@ export default {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
         this.modulesData = await this.$bit.modulesDataFn(res);
         if(this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0){
-          let gongjijin =  this.modulesData.jd_gr.filter(item=>{
-            return item.qllb=='抵押权'
-          })
-          if(gongjijin.length==1&&gongjijin[0].grqch.indexOf('公积金')>=0){
-            this.GongJijin = true
-          }
+          this.GongJijin = true
         }
         
         if (this.grInfo.dwinfo.dwlb == '银行' && this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') == -1) {

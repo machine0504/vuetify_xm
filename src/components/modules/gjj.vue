@@ -1,5 +1,5 @@
 <template>
-    <div class="modules-div" v-if="info">
+    <div class="modules-div" v-if="info!=null">
         <div class="bit-title">
             <bit-title title="抵押信息"></bit-title>
         </div>
@@ -58,8 +58,7 @@ export default {
         console.log('111111')
         this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.ywbh}).then(res=>{
             let data = JSON.parse(res)
-            console.log(data)
-            this.info = data.data
+            this.info = data
         })
     },
     data(){

@@ -502,7 +502,7 @@
                             <bit-input label="建设工程规划许可证" disabled v-model="zmx.ghxkzh" clearable auto-grow></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input label="建筑面积" disabled v-model="ywData.jd_f.jzmj" clearable auto-grow></bit-input>
+                            <bit-input label="建筑面积" disabled v-model="jsxmData.jzmj" clearable auto-grow></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input label="规划编号" disabled v-model="zmx.ysdm" clearable auto-grow></bit-input>
@@ -1804,6 +1804,10 @@ export default {
 				  if(this.ywData.jd_f.xmzl==null){
 					  this.jsxmData.xmzl = item.xmzl;
 				  }
+				  if(this.ywData.jd_f.jzmj==null){
+				  	  this.jsxmData.jzmj = item.jzmj;
+				  }
+				  //this.ywData.jd_f.jzmj = item.jzmj;
 				  this.jsxmData.rjl = item.rjl;
 				  this.jsxmData.jsydghxkzh = item.jsydghxkzh;
 				});
