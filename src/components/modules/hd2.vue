@@ -198,7 +198,7 @@
                     </v-col>
                   </template>
                   <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="限制注销原因" v-model="data.yd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                    <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="限制注销原因/说明" v-model="data.yd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                 </template>
               </template>
