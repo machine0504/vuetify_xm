@@ -505,7 +505,7 @@
                             <bit-input label="建筑面积" disabled v-model="jsxmData.jzmj" clearable auto-grow></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input label="规划编号" disabled v-model="zmx.ysdm" clearable auto-grow></bit-input>
+                            <bit-input label="规划编号" disabled v-model="zmx.lbm" clearable auto-grow></bit-input>
                           </v-col>
 						  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 						    <bit-input label="容积率" auto-grow disabled v-model="jsxmData.rjl" clearable></bit-input>
