@@ -193,11 +193,11 @@
             <!-- <v-card-text v-if='ywxh==80050'>
               您选中的业务编号为<span style="margin-left:10px" v-for='item in selected' :key='item.ywbh'>{{item.ywbh}}</span>
             </v-card-text> -->
-            <v-card-text v-if='ywxh==15782'>
-              <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入预售许可证号:" v-model="ysxkzh" />
+            <v-card-text v-if='ywxh==15782 || ywxh==15932'>
+              <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入预售/现售许可证号:" v-model="ysxkzh" />
             </v-card-text>
-            <v-card-text v-if='ywxh==15782'>
-              <text-area-auto-complete label="请输入预售证备注项" v-model="ysxkzbz" />
+            <v-card-text v-if='ywxh==15782 || ywxh==15932'>
+              <text-area-auto-complete label="请输入预售/现售证备注项" v-model="ysxkzbz" />
             </v-card-text>
             <v-card-text>
               <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
@@ -741,7 +741,7 @@ export default {
         let ysz = this.ysxkzh;
         let re = new RegExp("^[ ]+$");
         if (re.test(ysz)) {
-          this.$message.error('请填写预售许可证号！')
+          this.$message.error('请填写预售/现售许可证号！')
         } else {
           this.$loading.show()
           this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
@@ -755,7 +755,7 @@ export default {
           })
         }
       } else {
-        this.$message.error('意见内容和预售许可证号不能为空')
+        this.$message.error('意见内容和预售/现售许可证号不能为空')
       }
     },
     //提交  
@@ -785,13 +785,17 @@ export default {
         return false
       }
       //这里加一个预售许可受理步骤的特殊提交
-      if (this.ywxh == 15782 || this.ywxh == '15782') {
+      if (this.ywxh == 15782 || this.ywxh == '15782' || this.ywxh == 15932) {
         if (this.versionType.indexOf('邢台') != -1) {
-          if (this.checkbox) {
-            this.submitYsxk(item);
-          } else {
-            this.$message.error("请先阅读预售规定并勾选!");
-          }
+			if(this.ywxh == 15782){//预售许可
+				if (this.checkbox) {
+				  this.submitYsxk(item);
+				} else {
+				  this.$message.error("请先阅读预售规定并勾选!");
+				}
+			}else if(this.ywxh == 15932){//现售许可
+				this.submitYsxk(item);
+			}
         } else if (this.versionType.indexOf('北海') != -1) {
           this.$http.post("/saveYsxkzh", { ywbh: item.ywbh, qlqsrq: this.fzrq }).then(async res => {
             //预售业务提交到初审时候，数据库无法查到刚填入的值，这里主动写入es

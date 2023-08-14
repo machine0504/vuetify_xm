@@ -300,18 +300,6 @@
         </template>
       </template>
 
-      <!-- 公积金中心添加抵押信息 -->
-      <template v-if="versionType.indexOf('延安')>=0 &&grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0&&GongJijin">
-        <v-tab :href="`#tab_gongjijin_0`" :title="'抵押信息'" :key="'tab_gongjijin_0'">
-              <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_gongjijin_0`&&$bit.deviceType == 'PC'">
-              <img src="../../assets/new_staff/默认.svg" v-if="tab!=`tab_gongjijin_0`&&$bit.deviceType == 'PC'">
-              <span>抵押信息</span>
-              <span class="bit-hidden">{{ initTabFn(`tab_gongjijin_0`) }}</span>
-            </v-tab>
-            <v-tab-item :value="`tab_gongjijin_0`" :key="'index_gongjijin'">
-              <gjj  :ref="`tab_gongjijin_0`" title="资金监管" :ywbh="ywbh" ></gjj>
-            </v-tab-item>
-        </template>
       <!-- 上传资料 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-if="zjlbData.length > 0">
@@ -371,7 +359,7 @@ import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
 import crj from '@/components/modules/crj.vue';
-import gjj from '@/components/modules/gjj.vue';
+
 
 import { updateExportYb, updateContractContentTb, updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import lpb from "@/components/modules/lpb.vue";
@@ -379,7 +367,7 @@ import { formRules } from '@/common/validate-rules.js';
 import notice from '@/components/notice/notice.vue';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-  components: { hd2, jdGr2, jcxzf, jdQl2, jcxzq, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg, crj, lpb,gjj },
+  components: { hd2, jdGr2, jcxzf, jdQl2, jcxzq, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, ems, gh, upLoad, zjjg, crj, lpb },
   data() {
     return {
       tabTimer: null,
@@ -421,7 +409,6 @@ export default {
       xzhlist: [],
       hCountNo:0,
 
-      GongJijin:false
 
     };
   },
@@ -855,9 +842,7 @@ export default {
     async getDetailDataFn(callback) {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
         this.modulesData = await this.$bit.modulesDataFn(res);
-        if(this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0){
-          this.GongJijin = true
-        }
+        
         
         if (this.grInfo.dwinfo.dwlb == '银行' && this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') == -1) {
           if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
@@ -945,6 +930,24 @@ export default {
         //延安存量房抵押数据格式转换
         if (this.qlhb) {
           this.yananQuery()
+        }
+        
+        //延安添加信息展示
+        if(this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0&&this.ywdy.hddy.sjywmc == '期房买卖抵(抵押)'){
+          this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.ywbh}).then(res=>{
+            let data = JSON.parse(res)
+            if(this.modulesData.jd_ql.dyq&&this.modulesData.jd_ql.dyq.length==1){
+              this.modulesData.jd_ql.dyq[0].qlqsrq =  data.DKKSSJ 
+              this.modulesData.jd_ql.dyq[0].qljsrq =  data.DKJSSJ
+              this.modulesData.jd_ql.dyq[0].cjjg =  data.ZZQSE
+              this.modulesData.jd_ql.dyq[0].dklb = '公积金贷款'
+            }
+            if(this.modulesData.jd_gr.length==1&&(this.modulesData.jd_gr[0].zjhm==''||this.modulesData.jd_gr[0].zjhm==null)){
+              this.modulesData.jd_gr[0].zjhm = this.grInfo.dwinfo.zjhm
+              this.modulesData.jd_gr[0].grqch = this.grInfo.dwinfo.dwqch
+              this.modulesData.jd_gr[0].zjlb = this.grInfo.dwinfo.zjlb
+            }
+          })
         }
       });
       if (callback) {

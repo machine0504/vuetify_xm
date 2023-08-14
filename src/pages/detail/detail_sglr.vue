@@ -51,7 +51,7 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select   noDefault auto-grow required  label="证件名称"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select></v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zjhm' required :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty" @input='changezjhm(gr,index)' auto-grow label="证件号码" ></bit-input>
+                                <bit-input v-model='gr.zjhm' required :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="证件号码" ></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.lxdh' required :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input></v-col>
                         </v-row>
@@ -63,7 +63,8 @@
             <v-card outlined >
                 <bit-title :title="'录入房屋信息'">
                     <template >
-                        <v-btn title="上传不动产证照" class="add-btn px-0 ml-3" depressed text color="primary" @click="upload"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                        <!-- <v-btn title="上传不动产证照" class=" px-0 ml-3" depressed text color="primary" @click="upload">上传不动产证照<v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                        <input style="display:none"  id="file" ref="files" @change="uploadData($event)"   type="file"   accept=".png,.jpeg,.jpg" /> -->
                     </template>
                 </bit-title>
                 <v-card-text class="pa-1 pb-3 pt-1"  >
@@ -112,7 +113,7 @@ export default {
                 yd_ql:{syq:[{}]},
                 yd_gr:[]
             },
-            fangshi:[{text:'存量房买卖',value:'18233'},
+            fangshi:[{text:'存量房买卖',value:'18176'},
                      {text:'存量房买卖抵',value:'17789'}],
             formRules:formRules,
             
@@ -151,7 +152,21 @@ export default {
         delGrFn(gr,index){
             this.saveObj.yd_gr.splice(index,1);
         },
-        upload(){},
+        upload(){
+            this.$refs.files.click()
+        },
+        uploadData(e){
+            let file = Array.from(e.target.files)[0];
+            let reader = new FileReader();
+            reader.readAsDataURL(file);
+            const that = this;
+            reader.onload = function () {
+                //base64为以下数据
+                // this.result
+               
+                
+            };
+        },
          //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
 			this.btnType = {
@@ -162,22 +177,58 @@ export default {
 							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
-                                  
+                                    let data = {}
                                     //组装已登权利
                                     let ql = this.saveObj.yd_ql.syq[0]
                                     this.saveObj.yd_ql.syq = []
+                                    let yd_gr = []
                                     this.saveObj.yd_gr.forEach(item=>{
                                         let qlobj = {}
+                                        let syq = {...item}
+                                        let dyq = {...item}
+                                        let xzq = {...item}
+                                        let yyq = {...item}
+                                        syq.js='出让方'
+                                        syq.grlb = '出让方'
+                                        syq.qllb = '所有权'
+
+                                        dyq.js='抵押人'
+                                        dyq.grlb = '抵押人'
+                                        dyq.qllb = '抵押权'
+
+                                        yyq.js='出租方'
+                                        yyq.grlb = '出租方'
+                                        yyq.qllb = '用益权'
+
+                                        xzq.js='被限制方'
+                                        xzq.grlb = '被限制方'
+                                        xzq.qllb = '限制权'
+
+                                        yd_gr.push(syq)
+                                        yd_gr.push(dyq)
+                                        yd_gr.push(yyq)
+                                        yd_gr.push(xzq)
+
                                         qlobj = {
                                             cjjg:ql.cjjg,
                                             grqch: item.grqch,
                                             zjhm:item.zjhm,
-                                            djywzmzshm:ql.djywzmzshm
+                                            djywzmzshm:ql.djywzmzshm,
+                                            djdydm:this.saveObj.yd_f.zhlist[0].hlist[0].hdjdydm
                                         }
                                         this.saveObj.yd_ql.syq.push(qlobj)
                                     })
 
-
+                                    data.yd_gr = yd_gr
+                                    data.yd_ql =  this.saveObj.yd_ql
+                                    data.yd_f = this.saveObj.yd_f
+                                    data.hd = this.saveObj.hd
+                                    if(this.saveObj.ywxlxh == '18233'){
+                                        data.ywxh = '15991'
+                                    }else{
+                                        data.ywxh = '17869'
+                                    }
+                                  
                                     //这里添加中介
                                     let zjr = {
                                         qllb: '',
@@ -189,7 +240,7 @@ export default {
                                         dz: this.grInfo.dz ? this.grInfo.dz : '',
                                         grxh:this.grInfo.grxh,
                                         js:'代理人',
-                                        zjrlb:'代理人',
+                                        zjrlb:'经纪企业',
                                         dwxx:{
                                             dwqch: this.grInfo.dwinfo.dwqch,
                                             zjlb:this.grInfo.dwinfo.zjlb,
@@ -201,16 +252,14 @@ export default {
                                             lxdh: this.grInfo.dwinfo.lxdh ?  this.grInfo.dwinfo.lxdh : '',
                                         }
                                     }
-                                    this.saveObj.zjr = []
-                                    this.saveObj.zjr.push(zjr)
+                                    data.zjr = []
+                                    data.zjr.push(zjr)
                                     //这里添加业务序号
-                                    if(this.saveObj.ywxlxh == '18233'){
-                                        this.saveObj.ywxh = '15991'
-                                    }else{
-                                        this.saveObj.ywxh = '17869'
-                                    }
+                                  
                                     this.$loading.show()
-                                    let res = await this.$api.saveData(this.saveObj)
+                                    this.$api.saveData(data).then(res=>{
+                                        this.$bit.router.replace('/detail_zjr',{ywbh:res,ywxh:data.ywxh})
+                                    })
                                 
                                    
                                 }else{
@@ -229,3 +278,9 @@ export default {
     
 }
 </script>
+
+<style scoped >
+.page{
+    padding-bottom: 100px;
+}
+</style>

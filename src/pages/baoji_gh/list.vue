@@ -31,11 +31,14 @@
       <!-- 结果区域 -->
       <div class="result-area" ref="resultRef">
         <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :height="resultRefH-1" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort v-tablePullLoading:[listLoad]="pullLoadingFn">
+          <template v-slot:item.yjnr="{ item }">
+            <span v-if="item.status!='success'">{{item.yjnr}}</span>
+          </template>
           <template v-slot:item.btns="{ item }">
-            <v-btn v-if="zt==1&&item.yjnr=='success'" class="mb-1 ml-2 mt-1" color="success">
+            <v-btn v-if="zt==1&&item.status=='success'" class="mb-1 ml-2 mt-1" color="success">
               过户成功
             </v-btn>
-            <v-btn v-if="zt==1&&item.yjnr!='success'" class="mb-1 ml-2 mt-1" color="red">
+            <v-btn v-if="zt==1&&item.status!='success'" class="mb-1 ml-2 mt-1" color="red">
               <span style="color:#fff;">过户失败</span>
             </v-btn>
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goDetail(item)">
@@ -45,7 +48,7 @@
         </v-data-table>
       </div>
     </div>
-    <v-bottom-navigation v-model="zt" @change="getList" fixed color="blue lighten-1">
+    <v-bottom-navigation v-model="zt" @change="reset" fixed color="blue lighten-1">
       <v-btn>
         <span>未完成</span>
         <v-icon>mdi-clipboard-arrow-right</v-icon>
