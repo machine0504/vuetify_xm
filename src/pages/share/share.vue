@@ -39,6 +39,11 @@
 						<v-icon right dark>mdi-cloud-download</v-icon>
 						保存至本地相册
 					</v-btn>
+					<!-- 强哥测试使用 判断条件:PC-测试环境 -->
+					<v-btn v-if="deviceType=='PC'&&lb.indexOf('测试')==-1" color="indigo" class="ma-2 white--text download-img" outlined @click="downloadImg">
+						<v-icon right dark>mdi-cloud-download</v-icon>
+						下载二维码
+					</v-btn>
 				</v-card-actions>
 			</v-row>
 			<!-- <v-row class="ma-0" justify="center">
@@ -68,6 +73,7 @@ export default {
 			shareContent: '',
 			shareUrl: '',
 			versionType:window.baseConfig.versionType,
+			lb:window.baseConfig.lb,
 			wx_hj:false,//小程序环境
 			see:null
 		};
@@ -120,6 +126,29 @@ export default {
 		next();
 	},
 	methods: {
+		downloadImg(){
+			// let link=document.createElement('a')
+			// link.href=this.shareUrl
+			// link.download='image.jpg'
+			// document.body.appendChild(link)
+			// link.click()
+			// document.body.removeChild(link)
+			const canvas=document.createElement('canvas')
+			const ctx = canvas.getContext('2d')
+			const img = new Image()
+			img.crossOrigin = 'Anonymous'
+			img.onload = function() {
+				canvas.width = this.width
+				canvas.height = this.height
+				ctx.drawImage(this, 0, 0)
+				const dataURL = canvas.toDataURL('image/jpeg')
+				const a = document.createElement('a')
+				a.href = dataURL
+				a.download = `${new Date().getTime()}.jpg`
+				a.click()
+			}
+			img.src = this.shareUrl
+		},
 		buttonControlClick(){
 			if(this.shareConfig.buttonControl=='房源委托'){
 				this.$router.replace('/list_clf_zjwt')
