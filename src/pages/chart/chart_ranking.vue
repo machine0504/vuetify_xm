@@ -86,7 +86,7 @@ export default {
                   myTool1: {
                     show: true,
                     title: '点击还原',
-                    icon: 'image://https://echarts.apache.org/zh/images/favicon.png',
+                    icon: 'image://./img/pageMin.png',
                     onclick: () => {
                       this.$router.push('/chart')
                     },

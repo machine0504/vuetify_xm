@@ -131,7 +131,7 @@ export default {
                 myTool1: {
                   show: true,
                   title: '点击放大',
-                  icon: 'image://https://echarts.apache.org/zh/images/favicon.png',
+                  icon: 'image://./img/pageMax.png',
                   onclick: () => {
                     this.$router.push('/chart_max')
                   },

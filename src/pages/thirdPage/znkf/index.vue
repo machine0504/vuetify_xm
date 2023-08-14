@@ -34,12 +34,22 @@ export default {
             }
         }else{
             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                if(window.baseConfig.lb.indexOf('测试')!=-1){   
-                    let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/setremainderchat`)
-                    this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                                let ua = navigator.userAgent
+                //苏服办
+                if (ua.indexOf('hanweb') != -1) {
+                    window.bitPlugins.newWindowHide('http://yancheng.bit-service.com:8081/www/index.html#/setremainderchat').then(res=>{
+                        console.log('newwindow_res',res)
+                    }).catch(err=>{
+                        console.log('newwindow_err',err)
+                    })
                 }else{
-                    let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/setremainderchat`)
-                    this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    if(window.baseConfig.lb.indexOf('测试')!=-1){   
+                        let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/setremainderchat`)
+                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }else{
+                        let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/setremainderchat`)
+                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }
                 }
             }else{
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1){

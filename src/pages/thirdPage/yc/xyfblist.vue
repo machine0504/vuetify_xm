@@ -11,7 +11,6 @@ export default {
     created(){
         var token=localStorage.getItem('isToken')
         if(this.$bit.deviceType=='PC'){
-           alert('即将打开新页面!')
             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
                 if(window.baseConfig.lb.indexOf('测试')!=-1){   
                     window.open(`http://yancheng.bit-service.com:8082/www/index.html#/xyfblist/${token}`)
@@ -23,12 +22,22 @@ export default {
             }
         }else{
             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                if(window.baseConfig.lb.indexOf('测试')!=-1){   
-                    let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/xyfblist/${token}`)
-                    this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                let ua = navigator.userAgent
+                //苏服办
+                if (ua.indexOf('hanweb') != -1) {
+                    window.bitPlugins.newWindowShow(`http://yancheng.bit-service.com:8081/www/index.html#/xyfblist/${token}`,'企业信用发布').then(res=>{
+                        console.log('newwindow_res',res)
+                    }).catch(err=>{
+                        console.log('newwindow_err',err)
+                    })
                 }else{
-                    let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/xyfblist/${token}`)
-                    this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    if(window.baseConfig.lb.indexOf('测试')!=-1){   
+                        let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/xyfblist/${token}`)
+                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }else{
+                        let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/xyfblist/${token}`)
+                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }
                 }
             }
         }
