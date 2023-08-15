@@ -63,8 +63,8 @@
             <v-card outlined >
                 <bit-title :title="'录入房屋信息'">
                     <template >
-                        <!-- <v-btn title="上传不动产证照" class=" px-0 ml-3" depressed text color="primary" @click="upload">上传不动产证照<v-icon size="36">mdi-plus-circle</v-icon></v-btn>
-                        <input style="display:none"  id="file" ref="files" @change="uploadData($event)"   type="file"   accept=".png,.jpeg,.jpg" /> -->
+                        <v-btn title="上传不动产证照" class=" px-0 ml-3" depressed text color="primary" @click="upload">上传不动产证照<v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                        <input style="display:none"  id="file" ref="files" @change="uploadData($event)"   type="file"   accept=".png,.jpeg,.jpg" />
                     </template>
                 </bit-title>
                 <v-card-text class="pa-1 pb-3 pt-1"  >
@@ -160,10 +160,21 @@ export default {
             let reader = new FileReader();
             reader.readAsDataURL(file);
             const that = this;
+          
             reader.onload = function () {
                 //base64为以下数据
                 // this.result
-               
+                that.$loading.show()
+                let base64 = this.result.split(';base64,')[1]
+                that.$http.post('/bdcqzOrc/bdcqzOrc',{
+								bdctpstr:base64
+							}).then(async res=>{
+								that.$loading.hide()
+                                that.saveObj.yd_f.zhlist[0].hlist[0].hdjdydm = res.bdcdyh
+								that.saveObj.yd_ql.syq[0].djywzmzshm=res.bdcqzh
+								that.saveObj.yd_f.zhlist[0].hlist[0].zl=res.zl
+                                that.$forceUpdate()
+							})
                 
             };
         },
