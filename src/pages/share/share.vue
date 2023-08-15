@@ -27,7 +27,7 @@
 				</template>
 			</v-row>
 			<v-row class="ma-0" justify="center">
-				<v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300"></v-img>
+				<v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300" :class="uuid"></v-img>
 			</v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
@@ -40,7 +40,7 @@
 						保存至本地相册
 					</v-btn>
 					<!-- 强哥测试使用 判断条件:PC-测试环境 -->
-					<v-btn v-if="deviceType=='PC'&&lb.indexOf('测试')!=-1" color="indigo" class="ma-2 white--text download-img" outlined @click="downloadImg">
+					<v-btn v-if="deviceType=='PC'&&lb.indexOf('测试')==-1" color="indigo" class="ma-2 white--text download-img" outlined @click="downloadImg">
 						<v-icon right dark>mdi-cloud-download</v-icon>
 						下载二维码
 					</v-btn>
@@ -75,12 +75,14 @@ export default {
 			versionType:window.baseConfig.versionType,
 			lb:window.baseConfig.lb,
 			wx_hj:false,//小程序环境
-			see:null
+			see:null,
+			uuid:''
 		};
 	},
 
 	
 	async created() {
+		this.uuid=this.$bit.uuid()
 		if(window.__wxjs_environment == 'miniprogram'){
 			this.wx_hj=true
 		}
@@ -136,6 +138,7 @@ export default {
 			const canvas=document.createElement('canvas')
 			const ctx = canvas.getContext('2d')
 			const img = new Image()
+			const that=this
 			img.crossOrigin = 'Anonymous'
 			img.onload = function() {
 				canvas.width = this.width
@@ -144,7 +147,7 @@ export default {
 				const dataURL = canvas.toDataURL('image/jpeg')
 				const a = document.createElement('a')
 				a.href = dataURL
-				a.download = `${new Date().getTime()}.jpg`
+				a.download = `${that.uuid}.jpg`
 				a.click()
 			}
 			img.src = this.shareUrl
