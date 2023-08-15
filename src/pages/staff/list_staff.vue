@@ -51,6 +51,9 @@
           <div class="r">
             <!-- 存量房 -->
             <template v-if="ywdy.hddy.llywmc.indexOf('存量房') != -1">
+							<template v-if="versionType.indexOf('延安')!=-1&&grInfo.dwinfo.dwlb=='公积金中心'">
+							  <bit-select class="search-input" v-model="searchData.xzqhdm" required auto-grow label="区划" :items="xzqhdmArr" itemValue="dicvalue" itemText="dickey"></bit-select>
+							</template>
               <template v-if="(versionType.indexOf('延安')!=-1||versionType.indexOf('宝鸡')!=-1)&&grInfo.dwinfo.dwlb=='银行'">
                 <bit-select class="search-input" v-model="searchData.xzqhdm" required auto-grow label="区划" :items="xzqhdmArr" itemValue="dicvalue" itemText="dickey"></bit-select>
               </template>
@@ -337,7 +340,7 @@ export default {
         await this.getYwdyFn(async () => {
           //行政区划
           if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1 && (this.versionType.indexOf('延安') != -1 || this.versionType.indexOf('宝鸡') != -1)) {
-            if (this.grInfo.dwinfo.dwlb == '银行') {
+            if (this.grInfo.dwinfo.dwlb == '银行'||(this.grInfo.dwinfo.dwlb == '公积金中心'&&this.versionType.indexOf('延安') != -1)) {
               if (this.versionType.indexOf('延安') != -1) {
                 this.xzqhdmArr = this.$bit.returnQXArrFn('610600');
               } else if (this.versionType.indexOf('宝鸡') != -1) {
