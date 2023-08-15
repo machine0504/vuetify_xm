@@ -27,6 +27,7 @@
 				</template>
 			</v-row>
 			<v-row class="ma-0" justify="center">
+				<span style="display:none" class="download-span">{{uuid+'.jpg'}}</span>
 				<v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300" :class="uuid"></v-img>
 			</v-row>
 			<v-row class="ma-0" justify="center">
@@ -40,7 +41,7 @@
 						保存至本地相册
 					</v-btn>
 					<!-- 强哥测试使用 判断条件:PC-测试环境 -->
-					<v-btn v-if="deviceType=='PC'&&lb.indexOf('测试')==-1" color="indigo" class="ma-2 white--text download-img" outlined @click="downloadImg">
+					<v-btn v-if="deviceType=='PC'&&lb.indexOf('测试')!=-1" color="indigo" class="ma-2 white--text download-img" outlined @click="downloadImg">
 						<v-icon right dark>mdi-cloud-download</v-icon>
 						下载二维码
 					</v-btn>
@@ -148,6 +149,7 @@ export default {
 				const a = document.createElement('a')
 				a.href = dataURL
 				a.download = `${that.uuid}.jpg`
+				// that.uuid=that.$bit.uuid()
 				a.click()
 			}
 			img.src = this.shareUrl
