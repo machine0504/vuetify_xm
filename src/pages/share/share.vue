@@ -27,7 +27,7 @@
 				</template>
 			</v-row>
 			<v-row class="ma-0" justify="center">
-				<span style="display:none" class="download-span">{{uuid+'.jpg'}}</span>
+				<span  class="download-span">{{uuid+'.jpg'}}</span>
 				<v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300" :class="uuid"></v-img>
 			</v-row>
 			<v-row class="ma-0" justify="center">
