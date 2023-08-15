@@ -840,7 +840,11 @@
 										}
 									}
 								} else if (this.$bit.returnQLRLenFn(this.modulesData, this.ywdy.hddy).jdLen == 0) {
-									this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
+									if(this.versionType.indexOf('延安') >= 0&&this.ywdy.hddy.hdczqllb == '抵押权'){
+										this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
+									}else{
+										this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
+									}
 								}
 								if (this.ywdy.hddy.hdczqllb == '所有权' && this.modulesData.jd_ql.syq.length == 0) {
 									this.modulesData = this.$bit.addJDQLFn(this.modulesData, this.ywdy.hddy, {});
