@@ -693,7 +693,11 @@ export default {
                     this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
                   }
                 } else {
-                  this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
+									if(this.versionType.indexOf('延安') >= 0&&this.ywdy.hddy.hdczqllb == '抵押权'){
+										this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy);
+									}else{
+										this.modulesData = this.$bit.addJDGRFn(this.modulesData, this.ywdy.hddy, {});
+									}
                 }
               }
 
@@ -933,7 +937,7 @@ export default {
         }
         
         //延安添加信息展示
-        if(this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0&&this.ywdy.hddy.sjywmc == '期房买卖抵(抵押)'){
+        if(this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0&&this.ywdy.hddy.sjywmc.indexOf('抵押')>0){
           this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.ywbh}).then(res=>{
             let data = JSON.parse(res)
             if(this.modulesData.jd_ql.dyq&&this.modulesData.jd_ql.dyq.length==1){
@@ -941,11 +945,6 @@ export default {
               this.modulesData.jd_ql.dyq[0].qljsrq =  data.DKJSSJ
               this.modulesData.jd_ql.dyq[0].cjjg =  data.ZZQSE
               this.modulesData.jd_ql.dyq[0].dklb = '公积金贷款'
-            }
-            if(this.modulesData.jd_gr.length==1&&(this.modulesData.jd_gr[0].zjhm==''||this.modulesData.jd_gr[0].zjhm==null)){
-              this.modulesData.jd_gr[0].zjhm = this.grInfo.dwinfo.zjhm
-              this.modulesData.jd_gr[0].grqch = this.grInfo.dwinfo.dwqch
-              this.modulesData.jd_gr[0].zjlb = this.grInfo.dwinfo.zjlb
             }
           })
         }
