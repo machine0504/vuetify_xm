@@ -18,7 +18,7 @@
               <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="search">
                 搜索
               </v-btn>
-              <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="reset">
+              <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="reset1">
                 重置
               </v-btn>
             </v-col>
@@ -48,7 +48,7 @@
         </v-data-table>
       </div>
     </div>
-    <v-bottom-navigation v-model="zt" @change="reset" fixed color="blue lighten-1">
+    <v-bottom-navigation v-model="zt" @change="reset1" fixed color="blue lighten-1">
       <v-btn>
         <span>未完成</span>
         <v-icon>mdi-clipboard-arrow-right</v-icon>
@@ -141,7 +141,7 @@ export default {
       this.tablePageData.currPageNo = 1
       this.getList()
     },
-    reset() {
+    reset1() {
       this.lzh = ''
       this.zl = ''
       this.ywbh = ''
