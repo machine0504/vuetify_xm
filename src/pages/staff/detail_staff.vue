@@ -855,6 +855,7 @@ export default {
           }
         }
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
+        //这里请求一下楼盘表的数据
         if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'||this.ywdy.hddy.sjywmc=='期房限制备案注销') {
           let searcharr = []
           this.xzhlist = []
@@ -898,28 +899,19 @@ export default {
           //限制新建修改
           
         }
-        //北海期房限制备案注销
-        // if(this.ywdy.hddy.sjywmc=='期房限制备案注销'){
-        //   //循环 限制新建的幢户信息
-        //   this.$api.queryDetailData({ ywbh: this.modulesData.ssywbh }).then(res=>{
-        //     this.xzhlist = res.yd_f.zhlist
-        //     this.xzhlist.forEach(item=>{
-        //       this.modulesData.yd_f.zhlist.forEach(zh=>{
-        //         if(zh.zl == item.zl){
-        //           zh.hlist.forEach(h1=>{
-        //             item.hlist.forEach(h2=>{
-        //               if(h1.fbm==h2.fbm){
-        //                 this.hCountNo = this.hCountNo + 1
-        //                 h2.sfyx = '1'
-        //               }
-        //             })
-        //           })
-        //         }
-        //       })
-        //     })
-        //   })
-        // }
-        //这里请求一下楼盘表的数据
+
+
+        if(this.modulesData.hd.hdwzh == '首活动'&&this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0&&this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(抵押)')>=0){
+          this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.ywbh}).then(res=>{
+            let data = JSON.parse(res)
+            if(this.modulesData.jd_ql.dyq&&this.modulesData.jd_ql.dyq.length==1){
+              this.modulesData.jd_ql.dyq[0].qlqsrq =  data.DKKSSJ 
+              this.modulesData.jd_ql.dyq[0].qljsrq =  data.DKJSSJ
+              this.modulesData.jd_ql.dyq[0].cjjg =  data.ZZQSE
+              this.modulesData.jd_ql.dyq[0].dklb = '公积金贷款'
+            }
+          })
+        }
         //延安存量房数据格式转换
         if (!this.showql) {
           this.modulesData.jd_gr.forEach(jd => {
@@ -937,17 +929,7 @@ export default {
         }
         
         //延安添加信息展示
-        if(this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0&&this.ywdy.hddy.sjywmc.indexOf('抵押')>0){
-          this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.ywbh}).then(res=>{
-            let data = JSON.parse(res)
-            if(this.modulesData.jd_ql.dyq&&this.modulesData.jd_ql.dyq.length==1){
-              this.modulesData.jd_ql.dyq[0].qlqsrq =  data.DKKSSJ 
-              this.modulesData.jd_ql.dyq[0].qljsrq =  data.DKJSSJ
-              this.modulesData.jd_ql.dyq[0].cjjg =  data.ZZQSE
-              this.modulesData.jd_ql.dyq[0].dklb = '公积金贷款'
-            }
-          })
-        }
+        
       });
       if (callback) {
         callback();
