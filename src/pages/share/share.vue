@@ -40,7 +40,7 @@
 						保存至本地相册
 					</v-btn>
 					<!-- 强哥测试使用 判断条件:PC-测试环境 -->
-					<button v-if="deviceType=='PC'&&lb.indexOf('测试')!=-1" :class="uuid+'.jpg'" @click="downloadImg" style="background-color: #ccc;padding: 8px;border-radius: 8px;color: #fff;">下载二维码</button>
+					<button v-if="deviceType=='PC'" :class="uuid+'.jpg'" @click="downloadImg" style="background-color: #ccc;padding: 8px;border-radius: 8px;color: #fff;">下载二维码</button>
 				</v-card-actions>
 			</v-row>
 			<!-- <v-row class="ma-0" justify="center">
@@ -70,7 +70,6 @@ export default {
 			shareContent: '',
 			shareUrl: '',
 			versionType:window.baseConfig.versionType,
-			lb:window.baseConfig.lb,
 			wx_hj:false,//小程序环境
 			see:null,
 			uuid:''
