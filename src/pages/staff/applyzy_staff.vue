@@ -1865,15 +1865,18 @@
 			},
 
 			qlinfoSave() {
-				this.modulesData.jd_ql.dyq = []
 				this.modulesData.jd_gr.forEach(item => {
 					if (item.qllb == '抵押权' && item.grlb == '抵押权人') {
-						item.dyxxsz.forEach(ql => {
+						if(item.dyxxsz&&item.dyxxsz.length>0){
+							item.dyxxsz.forEach(ql => {
 							ql.grqch = item.grqch
 							ql.zjhm = item.zjhm
 							ql.zjlb = item.zjlb
 						})
+						this.modulesData.jd_ql.dyq = []
 						this.modulesData.jd_ql.dyq = [...this.modulesData.jd_ql.dyq, ...item.dyxxsz]
+						}
+						
 					}
 				})
 			},
