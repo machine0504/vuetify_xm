@@ -48,7 +48,7 @@
         </v-data-table>
       </div>
     </div>
-    <v-bottom-navigation v-model="zt" @change="reset1()" fixed color="blue lighten-1">
+    <v-bottom-navigation v-model="zt" @change="reset1" fixed color="blue lighten-1">
       <v-btn>
         <span>未完成</span>
         <v-icon>mdi-clipboard-arrow-right</v-icon>
