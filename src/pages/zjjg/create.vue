@@ -494,7 +494,7 @@
 			</template>
 			
 			<!-- 合同维护 -->					
-			<template v-if="versionType.indexOf('盐城')!=-1">
+			<template v-if="versionType.indexOf('盐城')!=-1 || versionType.indexOf('济源')!=-1 ">
 				<template>
 					<template v-for="(ht, index) in htwh">
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -517,7 +517,7 @@
 			</template>
 			
 			<!-- 合同预览 -->
-			<template v-if="versionType.indexOf('盐城')!=-1">
+			<template v-if="versionType.indexOf('盐城')!=-1 || versionType.indexOf('济源')!=-1">
 				<template>
 					<template v-for="(ht, index) in htyl">
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">

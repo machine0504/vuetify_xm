@@ -554,7 +554,7 @@ export default {
                         if(zjjg.zjjg&&zjjg.zjjg.jgxx&&zjjg.zjjg.jgxx.cjjg){
                             this.sszjjgjg = zjjg.zjjg.jgxx.cjjg
                         }
-                        this.clfdkje = await this.$http.get('/v2/business/get/dkje?ywbh='+zjjg.glywbh)
+                        this.clfdkje = await this.$http.get('/v2/business/get/dkje?ywbh='+this.ywbh)
                     })
                     let sfk = await this.$http.get('/query/sfkje?ywbh='+this.ywbh)
                     this.sfkje = sfk.sfkje

@@ -977,7 +977,7 @@ export default {
 		if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1){
 			if(this.datainfo.hd.clfzjjgSfjgajk=='1'){
 				try{
-                    this.clfskfje =  parseFloat( this.datainfo.zjjg.jgxx.cjjg) -  parseFloat(this.clfdkje)
+                    this.clfskfje =  (parseFloat( this.datainfo.zjjg.jgxx.cjjg)*100 -  parseFloat(this.clfdkje)*100)/100
 				}catch(e){
 					this.clfskfje = ''
 				}
@@ -993,7 +993,7 @@ export default {
 			if(this.datainfo.hd.clfzjjgSfjgajk!=null){
 				if(this.datainfo.hd.clfzjjgSfjgajk=='1'){
 					try{
-						this.clfskfje =  parseFloat( this.datainfo.zjjg.jgxx.cjjg) -  parseFloat(this.clfdkje)
+						this.clfskfje =  (parseFloat( this.datainfo.zjjg.jgxx.cjjg)*100 -  parseFloat(this.clfdkje)*100)/100
 					}catch(e){
 						this.clfskfje = ''
 					}
@@ -1032,7 +1032,7 @@ export default {
 		changeData(){
 			if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0&&	this.firstval=='自愿接受资金监管'){
             	if(this.datainfo.hd.clfzjjgSfjgajk == '1'){
-					this.datainfo.zjjg.jgxx.cjjg = parseFloat( this.clfdkje) + parseFloat( this.clfskfje)
+					this.datainfo.zjjg.jgxx.cjjg = (parseFloat( this.clfdkje)*100 + parseFloat( this.clfskfje)*100)/100
 				}else{
 					this.datainfo.zjjg.jgxx.cjjg = this.clfskfje
 				}
@@ -1041,7 +1041,7 @@ export default {
 			if(this.ywdy.hddy.sjywmc.indexOf('变更')>=0){
 				if(this.datainfo.hd.clfzjjgSfjgajk!=null){
 					if(this.datainfo.hd.clfzjjgSfjgajk == '1'){
-						this.datainfo.zjjg.jgxx.cjjg = parseFloat( this.clfdkje) + parseFloat( this.clfskfje)
+						this.datainfo.zjjg.jgxx.cjjg = (parseFloat( this.clfdkje)*100 + parseFloat( this.clfskfje)*100)/100
 					}else{
 						this.datainfo.zjjg.jgxx.cjjg = this.clfskfje
 					}
