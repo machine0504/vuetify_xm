@@ -6,7 +6,10 @@
 				<bit-title v-if="!notitle" :title="title"></bit-title>
 				<!-- <span  class="tip-span" style="color:#B71C1C">主动放弃资金监管,产生的资金纠纷,需要自行承担。为了您的资金安全,请进行资金监管。</span> -->
 			</div>
-			<v-btn v-if="zjjgxz && (data.zjjg && data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
+			<!-- <v-btn v-if="zjjgxz && (data.zjjg && data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
+				监管协议预览
+			</v-btn> -->
+			<v-btn v-if="sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
 				监管协议预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金监管</div>
@@ -443,6 +446,7 @@ export default {
 			show:false,
 			formRules,
 			nameExit,
+			sfAppearZjjgxy:false,
 			jgyhData:[],
 			yd_gr_data:[],
 			jd_gr_data:[],
@@ -500,6 +504,16 @@ export default {
 		let dqdwlb=JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
 		if(dqdwlb.indexOf('住建')!=-1||dqdwlb.indexOf('资规')!=-1){
 			this.gzry=true
+		}
+		//20230818判断监管协议输出是否显示
+		if(this.versionType.indexOf('北海')!=-1){
+			this.sfAppearZjjgxy=true;
+		}else{
+			if(this.zjjgxz && (this.data.zjjg && this.data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0){
+				this.sfAppearZjjgxy=true;
+			}else{
+				this.sfAppearZjjgxy=false;
+			}
 		}
 		if(this.data.zjjg.jgxx.cjjg){//判断用户是否已经填了监管信息 如若填了 则不展示下拉框选项 9.26 李祥 北海需求
 			this.firstval='自愿接受资金监管'
@@ -963,21 +977,25 @@ export default {
 		async printHt(){
 			let pdfUrl=`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52120&ywbh=${this.data.zjjg.zjjgywbh}`;
 			if(window.baseConfig.versionType.indexOf('北海') !=-1){
-				if(this.data.zjjg.zjjgywbh !='' && this.data.zjjg.zjjgywbh !=null){
-					await this.$http.post('v1/business/queryPdfForWorkflow', { ywbh: this.data.zjjg.zjjgywbh }).then(async res => {
-						let processHtData = res;
-						if(processHtData.length>0){
-							for(let i = 0; processHtData.length > i; i++) {
-								for (let j = 0; processHtData[i].wj.length > j; j++) {
-									if(processHtData[i].wj[j].mc=='资金委托协议'){
-										pdfUrl=processHtData[i].wj[j].lj;
+				if(this.data.zjjg.zjjgywbh ==undefined || this.data.zjjg.zjjgywbh ==null || this.data.zjjg.zjjgywbh ==''){
+					pdfUrl = `/export/file/download?id=52120&ywbh=${this.ywbh}`
+				}else{
+					if(this.data.zjjg.zjjgywbh !='' && this.data.zjjg.zjjgywbh !=null){
+						await this.$http.post('v1/business/queryPdfForWorkflow', { ywbh: this.data.zjjg.zjjgywbh }).then(async res => {
+							let processHtData = res;
+							if(processHtData.length>0){
+								for(let i = 0; processHtData.length > i; i++) {
+									for (let j = 0; processHtData[i].wj.length > j; j++) {
+										if(processHtData[i].wj[j].mc=='资金委托协议'){
+											pdfUrl=processHtData[i].wj[j].lj;
+										}
 									}
 								}
 							}
-						}
-					});
-				}else{
-					that.$message.error("存量房资金监管业务编号不存在.00ZYX");
+						});
+					}else{
+						that.$message.error("存量房资金监管业务编号不存在.00ZYX");
+					}
 				}
 				pdfUrl = window.baseConfig.baseUrl + pdfUrl;
 			}else{
