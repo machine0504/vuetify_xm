@@ -167,15 +167,15 @@ export default {
                 if(this.qlarr.length == 0){
                     this.addql()
                     this.$loading.show()
-                    // this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.data.ywbh}).then(res=>{
-                    //     this.$loading.hide();
-                    //     let data = JSON.parse(res)
-                    //     this.qlarr[0].qlqsrq =  data.DKKSSJ 
-                    //     this.qlarr[0].qljsrq =  data.DKJSSJ
-                    //     this.qlarr[0].cjjg =  data.ZZQSE
-                    //     this.qlarrq[0].dklb = '公积金贷款'
-                    //     this.$forceUpdate();
-                    // })
+                    this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.data.ywbh}).then(res=>{
+                        this.$loading.hide();
+                        let data = JSON.parse(res)
+                        this.qlarr[0].qlqsrq =  data.DKKSSJ 
+                        this.qlarr[0].qljsrq =  data.DKJSSJ
+                        this.qlarr[0].cjjg =  data.ZZQSE
+                        this.qlarr[0].dklb = '公积金贷款'
+                        this.$forceUpdate();
+                    })
                 }
             },
             deep: true,
