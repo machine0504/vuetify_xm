@@ -34,7 +34,8 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select  label="监管协议编号" :disabled="!isEdit()" returnItem :items="zjjgxxList" item-text="jgxybh" item-value="jgxybh" v-model="jg.jgxybh" @change="jgxybhChangeFn(arguments,jg)"></bit-select>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('济源')>=0"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.yhkhwd"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="versionType.indexOf('盐城')>=0"><bit-input disabled label="监管协议项目" auto-grow v-model="jg.xmmca"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="versionType.indexOf('盐城')<0"><bit-input disabled label="监管协议项目" auto-grow v-model="jg.xyxm"></bit-input></v-col>
@@ -55,7 +56,8 @@
 						<v-card-text class="pa-2 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管协议编号" auto-grow v-model="jg.jgxybh"></bit-input></v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('济源')>=0"><bit-input disabled label="监管银行名称" auto-grow v-model="jg.yhkhwd"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else><bit-input disabled label="监管银行名称" auto-grow v-model="jg.jgyhdwqch"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="监管银行帐号" auto-grow v-model="jg.jgzjzh"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="versionType.indexOf('盐城')>=0"><bit-input disabled label="监管协议项目" auto-grow :value="jg.xmmca"></bit-input></v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-if="versionType.indexOf('盐城')<0"><bit-input disabled label="监管协议项目" auto-grow :value="jg.qxmc + jg.ljx + jg.xqyh + jg.lhStr"></bit-input></v-col>
