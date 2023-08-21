@@ -205,6 +205,8 @@ let ydqItems = [
 let hdItems = [
     {name: '业务编号', id: 'hd#ywbh'},
     {name: '业务创建人', id: 'hd#cjrmc'},
+	{name: '业务创建人证件类别', id: 'hd#cjrzjlb'},
+	{name: '业务创建人证件号码', id: 'hd#cjrzjhm'},
     {name: '业务创建单位名称', id: 'hd#cjrdwmc'},
     {name: '理论业务名称', id: 'hd#llywmc'},
     {name: '实际业务名称', id: 'hd#sjywmc'},
