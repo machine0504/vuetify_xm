@@ -133,6 +133,7 @@
 
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import { http_noLoadingAndErrorMsg } from '@/common/http';
 export default {
     name:'dyqxx',
     data(){
@@ -166,16 +167,27 @@ export default {
             handler() {
                 if(this.qlarr.length == 0){
                     this.addql()
-                    this.$loading.show()
-                    // this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.data.ywbh}).then(res=>{
-                    //     this.$loading.hide();
-                    //     let data = JSON.parse(res)
-                    //     this.qlarr[0].qlqsrq =  data.DKKSSJ 
-                    //     this.qlarr[0].qljsrq =  data.DKJSSJ
-                    //     this.qlarr[0].cjjg =  data.ZZQSE
-                    //     this.qlarrq[0].dklb = '公积金贷款'
-                    //     this.$forceUpdate();
-                    // })
+                    http_noLoadingAndErrorMsg.post('/spfzjjg/gjjGetDkxx',{ywbh:this.data.ywbh}).then(res=>{
+                        this.$loading.hide();
+                        if(res){
+                            try{
+                                let data = JSON.parse(res)
+                                this.qlarr[0].qlqsrq =  data.DKKSSJ 
+                                this.qlarr[0].qljsrq =  data.DKJSSJ
+                                this.qlarr[0].cjjg =  data.ZZQSE
+                                this.qlarr[0].dklb = '公积金贷款'
+                                this.$forceUpdate();
+                            }catch(e){
+                                this.$message.error('未自动获取到公积金贷款信息，请手工填写')
+                            }
+                 
+                        }else{
+                            this.$message.error('未自动获取到公积金贷款信息，请手工填写')
+                        }
+                        
+                    }).catch(err=>{
+                        this.$message.error('未自动获取到公积金贷款信息，请手工填写')
+                    })
                 }
             },
             deep: true,

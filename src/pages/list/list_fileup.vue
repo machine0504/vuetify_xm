@@ -30,7 +30,7 @@
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
-                    <v-btn @click="deletefile(item)" v-if="grInfo.dwinfo.dwlb=='住建/房管'"    class="ml-1 l0" color="error" >
+                    <v-btn @click="deletefile(item)" v-if="grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1"    class="ml-1 l0" color="error" >
 					    删除
 					</v-btn>
 					<v-btn @click="fileExport(item)"    class="ml-1 l0" color="primary" >
@@ -48,11 +48,11 @@
 				</template>
             </v-data-table>
 		    </div>
-        <div class='up-button-box'  v-if="grInfo.dwinfo.dwlb=='住建/房管'">
+        <div class='up-button-box'  v-if="grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1">
             <v-btn class="mb-1 ml-2 mt-1" @click='showdio=true' color="primary">
                 文件上传
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" @click='excelExport=true' color="primary">
+            <v-btn class="mb-1 ml-2 mt-1" v-if="versionType.indexOf('重庆')>=0" @click='excelExport=true' color="primary">
                 数据导出
             </v-btn>
         </div>
@@ -217,7 +217,7 @@ import axios from 'axios';
                 this.showfilename = ''
             },
             getfilelist(){
-                this.$http.get('/file/file/file/list?sm=重庆模板文件上传下载').then(res=>{
+                this.$http.get('/file/file/file/list?sm=模板文件上传下载').then(res=>{
                     this.listData = res
                     this.showdio = false
                     this.$loading.hide()
@@ -313,7 +313,7 @@ import axios from 'axios';
                 this.$loading.show()
                 
                 this.$http.post('/file/file/file/save',
-                    {sm:'重庆模板文件上传下载',data:this.data,suffix:this.suffix,fileName:this.filename,name:this.grInfo.grqch})
+                    {sm:'模板文件上传下载',data:this.data,suffix:this.suffix,fileName:this.filename,name:this.grInfo.grqch})
                     .then(res=>{
                         this.$loading.show()
                         this.getfilelist()
