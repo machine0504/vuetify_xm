@@ -79,8 +79,11 @@
                               style="margin-left:15px"
                             ></v-img>
                           </div>
-                          <span class="icon-text" style="display: block" v-if="item1.sjywmc" ref="textheight" :class="item1.spanShow?'animate_text':''">
+                          <span class="icon-text" style="display: block" v-if="item1.sjywmc&&versionType.indexOf('盐城')!=-1" ref="textheight" :class="item1.spanShow?'animate_text':''">
                             {{item.fzmc=='综合事项查询'?item1.hdzsmc?item1.hdzsmc:item1.sjywmc:(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)}}
+                          </span>
+                          <span class="icon-text" style="display: block" v-if="item1.sjywmc&&versionType.indexOf('盐城')==-1" ref="textheight" :class="item1.spanShow?'animate_text':''">
+                            {{(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)}}
                           </span>
                         </v-card>
                       </v-col>
@@ -329,6 +332,10 @@ export default {
         await this.$http.get('/v1/user/getDqdwlbByGrxh').then((res) => {
           this.shzt = res[0].zt
           this.ywmcxh = res[0].ywmcxh
+          this.$emit('scanType',{
+            shzt:this.shzt,
+            ywmcxh:this.ywmcxh
+          })
         })
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(async res=>{
           console.log(5555,res)

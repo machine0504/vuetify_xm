@@ -476,7 +476,7 @@
 							}
 						}else{
 							//莫可衡20220624-003 先提交法人扫码 再由法人提交住建审核
-							if(this.versionType.indexOf('北海') !== -1){
+							if(this.versionType.indexOf('北海') !== -1||this.versionType.indexOf('济源') !== -1){
 								let shareConfig = {
 									config4: `请分享此二维码给法定代表人审核`,
 								};

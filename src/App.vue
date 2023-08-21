@@ -133,7 +133,7 @@
             <router-view  v-if="$route.meta.keepAlive" :key="$route.fullPath">
             </router-view>
           </keep-alive>
-          <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqcityselect="cityselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+          <router-view v-if="!$route.meta.keepAlive"  @homedata="homeselect" @dqdata="dqselect" @dqcityselect="cityselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn" @scanType="scanTypeFn"></router-view>
         </v-content>
         <input ref="inputSelect" type="file" @change="handleFiles($event)" style="display:none" capture="camera" accept=".png, .jpg, .jpeg" />
         <v-bottom-navigation class="bottom_btn" @change="clickImg" v-model="bot_val" app :color="dqCity.indexOf('宝鸡')!=-1?'#66A077':'#3B94FF'" grow height="70px" v-if="($route.path=='/index'||$route.path=='/user'||$route.path=='/new_index')&&(dqCity.indexOf('重庆')!=-1 || is_new_page)&&(dqCity.indexOf('宝鸡')==-1||$bit.deviceType == 'Mobile')">
@@ -278,7 +278,7 @@
               <keep-alive>
                 <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
               </keep-alive>
-              <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" @dqcityselect="cityselect" :key="$route.fullPath" @newpage="newPageFn"></router-view>
+              <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" @dqcityselect="cityselect" :key="$route.fullPath" @newpage="newPageFn" @scanType="scanTypeFn"></router-view>
             </div>
           </div>
          
@@ -420,6 +420,9 @@ export default {
       //				
       activeIndex: "A",
 			touchmove: false,
+      //
+      shzt:'',
+      ywmcxh:0
     };
   },
   provide() {
@@ -598,6 +601,10 @@ export default {
     },
     newPageFn(data) {
       this.is_new_page = data
+    },
+    scanTypeFn(data){
+      this.shzt=data.shzt
+      this.ywmcxh=data.ywmcxh
     },
     dqselect(data, data1) {
       if (sessionStorage.getItem('dq_dw_data')) {
@@ -1038,89 +1045,95 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      if (localStorage.getItem('isYKB')) {
-        var u = navigator.userAgent, app = navigator.appVersion;
-        var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
-        //android终端或者uc浏览器器
-        var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
-        //ios终端 
-        if (isiOS) {
-          window.webkit.messageHandlers.ScanQRCode4H5.postMessage("")
-        } else {
-          javascript: android.ScanQRCode4H5("")
-        }
-        window.ResideCode = (str) => {
-          if (str.indexOf('bitscan') != -1) {
-            this.$router.replace((decodeURIComponent(str)).split('bitscan')[1])
-          }
-          else {
-            this.$confirm('扫描失败', [{ text: '好的' }]);
-          }
-        }
-      } else if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
-        this.$bridge.callhandler("getScan", {}, (data) => {
-          if (data.indexOf('bitscan') != -1) {
-            if (this.$route.path == '/index') {
-              this.$bit.router.push(data.split('bitscan')[1]);
-            } else {
-              this.$bit.storage.setItem('_topath', data.split('bitscan')[1]);
-              this.$bit.router.replace('/index');
-            }
+      if(this.shzt === '已审核'){
+        if (localStorage.getItem('isYKB')) {
+          var u = navigator.userAgent, app = navigator.appVersion;
+          var isAndroid = u.indexOf("Android") > -1 || u.indexOf("Linux") > -1;
+          //android终端或者uc浏览器器
+          var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+          //ios终端 
+          if (isiOS) {
+            window.webkit.messageHandlers.ScanQRCode4H5.postMessage("")
           } else {
-            this.$confirm(data, [{ text: '好的' }]);
+            javascript: android.ScanQRCode4H5("")
           }
-        })
-      } else {
-        window.bitPlugins.bitScan().then(url => {
-          let urlObj = this.$bit.transformUrlToObj(url.result);
-          let chongqing = window.baseConfig.versionType.indexOf('重庆') != -1
-          let beihai = window.baseConfig.versionType.indexOf('北海') != -1
-          if (urlObj.SXBM) {
-            //连云港 事项编码：SXBM 目前取值 LYGSXD 
-            //调用方法  人脸识别 plugins.bitKyc
-            if (urlObj.SXBM == 'LYGSXD') {
-              window.bitPlugins.bitKyc({ grqch: urlObj.XM, zjhm: urlObj.ZJHM }).then(async res => {
-                await this.$loading.show();
-                await this.$api.postAdi('yth-sdx-rlsb-post', {
-                  ...urlObj,
-                  RXZP: res.cameraImage,
-                  SBJG: 1
-                }).then(async res1 => {
-                  await this.$loading.hide();
-                  await this.$confirm('识别成功!', [{ text: '知道了' }]);
-                })
-              }).catch(async err => {
-                await this.$loading.show();
-                await this.$api.postAdi('yth-sdx-rlsb-post', {
-                  ...urlObj,
-                  RXZP: err.cameraImage ? err.cameraImage : '0',
-                  SBJG: 0
-                }).then(async res1 => {
-                  await this.$loading.hide();
-                  await this.$confirm(err.msg, [{ text: '知道了' }]);
-                })
-              })
-            } else {
-              this.$confirm(`二维码无效!${url.result}`, [{ text: '知道了' }]);
+          window.ResideCode = (str) => {
+            if (str.indexOf('bitscan') != -1) {
+              this.$router.replace((decodeURIComponent(str)).split('bitscan')[1])
             }
-          } else if (url.result.indexOf('bitscan') != -1) {
-            if (this.$route.path == '/index') {
-              this.$bit.router.push(url.result.split('bitscan')[1]);
-            } else {
-              this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
-              this.$bit.router.replace('/index');
+            else {
+              this.$confirm('扫描失败', [{ text: '好的' }]);
             }
           }
-          //这里添加重庆二维码扫描识别
-          else if (url.result.indexOf('http') != -1 && (chongqing || beihai) && url.result.indexOf('/ii/#') != -1) {
-            this.$bit.router.push(url.result.split('/ii/#')[1])
-          }
-          else {
-            this.$confirm('二维码识别不清晰,请重试!', [{ text: '好的' }]);
-          }
-        }).catch(err => {
-          this.$message.error(err);
-        });
+        } else if (window.baseConfig.versionType.indexOf('邢台') != -1 && !window.cordova) {
+          this.$bridge.callhandler("getScan", {}, (data) => {
+            if (data.indexOf('bitscan') != -1) {
+              if (this.$route.path == '/index') {
+                this.$bit.router.push(data.split('bitscan')[1]);
+              } else {
+                this.$bit.storage.setItem('_topath', data.split('bitscan')[1]);
+                this.$bit.router.replace('/index');
+              }
+            } else {
+              this.$confirm(data, [{ text: '好的' }]);
+            }
+          })
+        } else {
+          window.bitPlugins.bitScan().then(url => {
+            let urlObj = this.$bit.transformUrlToObj(url.result);
+            let chongqing = window.baseConfig.versionType.indexOf('重庆') != -1
+            let beihai = window.baseConfig.versionType.indexOf('北海') != -1
+            if (urlObj.SXBM) {
+              //连云港 事项编码：SXBM 目前取值 LYGSXD 
+              //调用方法  人脸识别 plugins.bitKyc
+              if (urlObj.SXBM == 'LYGSXD') {
+                window.bitPlugins.bitKyc({ grqch: urlObj.XM, zjhm: urlObj.ZJHM }).then(async res => {
+                  await this.$loading.show();
+                  await this.$api.postAdi('yth-sdx-rlsb-post', {
+                    ...urlObj,
+                    RXZP: res.cameraImage,
+                    SBJG: 1
+                  }).then(async res1 => {
+                    await this.$loading.hide();
+                    await this.$confirm('识别成功!', [{ text: '知道了' }]);
+                  })
+                }).catch(async err => {
+                  await this.$loading.show();
+                  await this.$api.postAdi('yth-sdx-rlsb-post', {
+                    ...urlObj,
+                    RXZP: err.cameraImage ? err.cameraImage : '0',
+                    SBJG: 0
+                  }).then(async res1 => {
+                    await this.$loading.hide();
+                    await this.$confirm(err.msg, [{ text: '知道了' }]);
+                  })
+                })
+              } else {
+                this.$confirm(`二维码无效!${url.result}`, [{ text: '知道了' }]);
+              }
+            } else if (url.result.indexOf('bitscan') != -1) {
+              if (this.$route.path == '/index') {
+                this.$bit.router.push(url.result.split('bitscan')[1]);
+              } else {
+                this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
+                this.$bit.router.replace('/index');
+              }
+            }
+            //这里添加重庆二维码扫描识别
+            else if (url.result.indexOf('http') != -1 && (chongqing || beihai) && url.result.indexOf('/ii/#') != -1) {
+              this.$bit.router.push(url.result.split('/ii/#')[1])
+            }
+            else {
+              this.$confirm('二维码识别不清晰,请重试!', [{ text: '好的' }]);
+            }
+          }).catch(err => {
+            this.$message.error(err);
+          });
+        }
+      }else{
+        this.$confirm('请等待法定代表人或工作人员审核通过再使用扫码功能!',[{
+          text:'知道了'
+        }])
       }
     },
     //跳转个人页/登录页
@@ -1222,33 +1235,39 @@ export default {
       this.hiddenLoad = type;
     },
     handleFiles(e) {
-      let file = Array.from(e.target.files)[0];
-      let type = file.type.split("/")[0];
-      if (type === "image") {
-        let reader = new FileReader();
-        reader.readAsDataURL(file);
-        const that = this;
-        reader.onload = function () {
-          let valueUrl = this.result;
-          that.$http
-            .post("/common/decodeQRCode", {
-              qrcode: valueUrl.split(",")[1],
-            })
-            .then((res) => {
-              console.log(res)
-              if (res.decodeStr.indexOf('bitscan') != -1) {
-                that.$router.replace((decodeURIComponent(res.decodeStr)).split('bitscan')[1])
-              } else {
-                if (that.isChongQing || that.isBeiHai) {
-                  that.$bit.router.replace(res.decodeStr.split('/ii/#')[1])
+      if(this.shzt === '已审核'){
+        let file = Array.from(e.target.files)[0];
+        let type = file.type.split("/")[0];
+        if (type === "image") {
+          let reader = new FileReader();
+          reader.readAsDataURL(file);
+          const that = this;
+          reader.onload = function () {
+            let valueUrl = this.result;
+            that.$http
+              .post("/common/decodeQRCode", {
+                qrcode: valueUrl.split(",")[1],
+              })
+              .then((res) => {
+                console.log(res)
+                if (res.decodeStr.indexOf('bitscan') != -1) {
+                  that.$router.replace((decodeURIComponent(res.decodeStr)).split('bitscan')[1])
+                } else {
+                  if (that.isChongQing || that.isBeiHai) {
+                    that.$bit.router.replace(res.decodeStr.split('/ii/#')[1])
+                  }
                 }
-              }
-            });
+              });
+          }
+          e.target.value = '';
+        } else {
+          e.target.value = '';
+          this.$message.error("上传了非图片.014MDX");
         }
-        e.target.value = '';
-      } else {
-        e.target.value = '';
-        this.$message.error("上传了非图片.014MDX");
+      }else{
+        this.$confirm('请等待法定代表人或工作人员审核通过再使用扫码功能!',[{
+          text:'知道了'
+        }])
       }
     },
 
