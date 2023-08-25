@@ -172,7 +172,21 @@
                 jghsobj.jd_f  =  zongdiobj.jd_f
                 jghsobj.jd_ql  =  zongdiobj.jd_ql
 				
-                 this.$api.saveData(jghsobj).then(async res => {
+				jghsobj.jd_gr.forEach(item=>{
+					if(item.dwlb == '开发企业'){
+						item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+						let dlr = {
+							zjhm : this.grInfo.zjhm,
+							grlb : "法定代理人",
+							js : '法定代理人',
+							zjlb : "居民身份证",
+							grqch : this.grInfo.grqch,
+							lxdh : this.grInfo.lxdh
+						}
+						item.grxx.push(dlr)
+					}
+                })
+                this.$api.saveData(jghsobj).then(async res => {
                     this.ywbh = res;
                     this.$loading.show();
                     this.$bit.router.push('/detail_dtyq_ywbh',{ ywbh: res, ywxh: this.$route.query.ywxh });

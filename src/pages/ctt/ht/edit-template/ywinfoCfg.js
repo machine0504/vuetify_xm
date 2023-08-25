@@ -309,6 +309,7 @@ let zjtgItems = [
 	{name: '是否资金托管', id: 'zjtg#sfzjtg'},
 	{name: '资金托管说明', id: 'zjtg#zjtgsm'},
 	{name: '资金托管约定方式', id: 'zjtg#zjtgydfs'},
+	{name: '监管开户网点', id: 'zjtg#jgkhwd'},
 ]
 
 let spfzjjgxyItems = [
@@ -1392,15 +1393,21 @@ let translateBaseData = (data,htlx) => {
 		}
 	}
 	//20221119北海用户买卖合同中第五条（四）资金监管1、“资金监管账户名称”、“开户行为”、“账户”请设置不导入内容，填入“ /  ”  
-	if(window.baseConfig.versionType.indexOf('北海') !== -1 && sjywmc.indexOf('存量房') !== -1) {
-		if(zjtgResult.jgzizhm){
-			zjtgResult.jgzizhm = "/"
-		}
-		if(zjtgResult.jgkhh){
-			zjtgResult.jgkhh = "/"
-		}
-		if(zjtgResult.jgzizh){
-			zjtgResult.jgzizh = "/"
+	if(window.baseConfig.versionType.indexOf('北海') !== -1) {
+		if(sjywmc.indexOf('存量房') !== -1){
+			if(zjtgResult.jgzizhm){
+				zjtgResult.jgzizhm = "/"
+			}
+			if(zjtgResult.jgkhh){
+				zjtgResult.jgkhh = "/"
+			}
+			if(zjtgResult.jgzizh){
+				zjtgResult.jgzizh = "/"
+			}
+		}else if(sjywmc.indexOf('期房') !== -1){
+			if(zjtgResult.jgkhwd && zjtgResult.jgkhwd !=null){
+				zjtgResult.jgkhh = zjtgResult.jgkhwd
+			}
 		}
 	}
 	
