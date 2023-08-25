@@ -227,6 +227,21 @@ export default {
                     syq.djdydm = null
                     syq.hdjdydm = null
                 })
+                //20230825修改逻辑为 业务发起人为业务法定代理人
+                data.jd_gr.forEach(item=>{
+                    if(item.dwlb == '开发企业'){
+                        item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                        let dlr = {
+                            zjhm : this.grInfo.zjhm,
+                            grlb : "法定代理人",
+                            js : '法定代理人',
+                            zjlb : "居民身份证",
+                            grqch : this.grInfo.grqch,
+                            lxdh : this.grInfo.lxdh
+                        }
+                        item.grxx.push(dlr)
+                    }
+                })
             }catch{
 
             }
@@ -279,13 +294,41 @@ export default {
             data.hd.ywxlxh =  41135
             data.ywxh =  41136;
             try{
-            data.jd_ql.syq.forEach(syq=>{
-                syq.djdydm = null
-                syq.hdjdydm = null
+                data.jd_ql.syq.forEach(syq=>{
+                    syq.djdydm = null
+                    syq.hdjdydm = null
+                })
+                //20230825修改逻辑为 业务发起人为业务法定代理人
+                data.jd_gr.forEach(item=>{
+                    if(item.dwlb == '开发企业'){
+                        item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                        let dlr = {
+                            zjhm : this.grInfo.zjhm,
+                            grlb : "法定代理人",
+                            js : '法定代理人',
+                            zjlb : "居民身份证",
+                            grqch : this.grInfo.grqch,
+                            lxdh : this.grInfo.lxdh
+                        }
+                        item.grxx.push(dlr)
+                    }
+                })
+            }catch{}
+            //20230825修改逻辑为 业务发起人为业务法定代理人
+            data.jd_gr.forEach(item=>{
+                if(item.dwlb == '开发企业'){
+                    item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                    let dlr = {
+                        zjhm : this.grInfo.zjhm,
+                        grlb : "法定代理人",
+                        js : '法定代理人',
+                        zjlb : "居民身份证",
+                        grqch : this.grInfo.grqch,
+                        lxdh : this.grInfo.lxdh
+                    }
+                    item.grxx.push(dlr)
+                }
             })
-            }catch{
-
-            }
             this.$api.saveData(data).then(async res => {
                 this.$loading.show();
                 this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh: 41136});
@@ -340,14 +383,28 @@ export default {
             data.ywxh = 21315
             this.$loading.show();
             try{
-            data.jd_ql.syq.forEach(syq=>{
-                syq.djdydm = null
-                syq.hdjdydm = null
-            })
-            }catch{
+                data.jd_ql.syq.forEach(syq=>{
+                    syq.djdydm = null
+                    syq.hdjdydm = null
+                })
 
-            }
-             this.$api.saveData(data).then(async res => {
+                //20230825修改逻辑为 业务发起人为业务法定代理人
+                data.jd_gr.forEach(item=>{
+                    if(item.dwlb == '开发企业'){
+                        item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                        let dlr = {
+                            zjhm : this.grInfo.zjhm,
+                            grlb : "法定代理人",
+                            js : '法定代理人',
+                            zjlb : "居民身份证",
+                            grqch : this.grInfo.grqch,
+                            lxdh : this.grInfo.lxdh
+                        }
+                        item.grxx.push(dlr)
+                    }
+                })
+            }catch{}
+            this.$api.saveData(data).then(async res => {
                 this.$loading.show();
                 this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh: 21315});
             }).catch(async err => {
