@@ -570,6 +570,7 @@ export default {
           this.submitInfo = res.yd_f.zddjdydm;
           this.finfo = res.yd_f
         }
+        console.log(  this.finfo)
         this.zhlist.forEach((item) => {
           item.zhzcs = item.dscs + item.dxcs;
           item.zh_qh = (item.zhdjdydm + "").substring(0, 6);
