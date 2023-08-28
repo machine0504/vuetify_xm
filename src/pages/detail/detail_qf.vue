@@ -2139,32 +2139,35 @@ export default {
 				
 			}
 			//邢台添加按钮 重启电子签名签章按钮
-			if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+			if(this.versionType.indexOf('邢台')>=0&&this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 				if(this.qianzi&&this.qianzi.ywsfxyqz&&this.qianzi.ywsfxyqz=='否'){
-					this.btnType.btns.unshift({
-						str: `重新电子签名签章`,
-						color: '#FF9652',
-						fn:()=>{
-							this.$confirm(`重新电子签名签章将删除已存在的电子签名签章数据,是否重新开始?`,[
-								{
-									text:'取消',
-									onPress:async ()=>{
+					try{
+						this.btnType.btns.unshift({
+							str: `重新电子签名签章`,
+							color: '#FF9652',
+							fn:()=>{
+								this.$confirm(`重新电子签名签章将删除已存在的电子签名签章数据,是否重新开始?`,[
+									{
+										text:'取消',
+										onPress:async ()=>{
+										}
+									},
+									{
+										text:'确定',
+										onPress:async()=>{
+											this.$loading.show()
+											await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
+											await this.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
+											this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh})
+											this.$message.success('已重新开始电子签名签章')
+											this.btnTypeFn()
+										}
 									}
-								},
-								{
-									text:'确定',
-									onPress:async()=>{
-										this.$loading.show()
-										await this.$http.post('/jgdzqz/deleteDzqzInfo',{ywbh:this.ywbh})
-										await this.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: this.ywbh,ywsfxyqz: '是'} )
-										this.qianzi =  await this.$http.post('/jgdzqz/hqywqzzt', {ywbh: this.ywbh})
-										this.$message.success('已重新开始电子签名签章')
-										this.btnTypeFn()
-									}
-								}
-							])
-						}
-					})
+								])
+							}
+						})
+					}catch(e){}
+					
 				}
 			}
 			//20220811 买卖抵 买卖不在申请步骤时，查询是否有抵押业务 若无则显示按钮“生成抵押业务”
