@@ -85,8 +85,8 @@
       <div class="tab-content" v-if="tab == 3">
         <v-card v-for="(zh, i) in zhlist" :key="i + 'zhuang'">
           <v-row class="pa-0 ma-0">
-            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-select v-if="isBeiHai" :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
+            <v-col  v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-select :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
                 label="区县" v-model="zh.zh_qh"></bit-select>
             </v-col>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -165,29 +165,29 @@
           </div>
           <v-row class="pa-0 ma-0">
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="证号" disabled v-model="saveInfo.jd_f.tdsyzh" clearable auto-grow></bit-input>
+              <bit-input label="证号" disabled v-model="finfo.tdsyzh" clearable auto-grow></bit-input>
             </v-col>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
               <bit-input label="土地批准用途" disabled :items="$selectList.tdyt" itemText="dickey" itemValue="dicvalue"
-                v-model="saveInfo.jd_f.tdyt" clearable></bit-input>
+                v-model="finfo.tdyt" clearable></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="土地使用权批准面积" auto-grow disabled v-model='saveInfo.jd_f.zdmj'></bit-input>
+              <bit-input label="土地使用权批准面积" auto-grow disabled v-model='finfo.zdmj'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="权证类型" auto-grow disabled v-model='saveInfo.jd_f.qllx'></bit-input>
+              <bit-input label="权证类型" auto-grow disabled v-model='finfo.qllx'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="土地使用权取得方式" auto-grow disabled v-model='saveInfo.jd_f.qdfs'></bit-input>
+              <bit-input label="土地使用权取得方式" auto-grow disabled v-model='finfo.qdfs'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="发证日期" auto-grow disabled v-model='saveInfo.jd_f.fzrq'></bit-input>
+              <bit-input label="发证日期" auto-grow disabled v-model='finfo.fzrq'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-date label="使用权起始日期" disabled v-model='saveInfo.jd_f.qsrq' :today="false"></bit-date>
+              <bit-date label="使用权起始日期" disabled v-model='finfo.qsrq' :today="false"></bit-date>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-date label="使用权终止日期" disabled v-model='saveInfo.jd_f.zzrq' :today="false"></bit-date>
+              <bit-date label="使用权终止日期" disabled v-model='finfo.zzrq' :today="false"></bit-date>
             </v-col>
           </v-row>
           <div v-if="isBeiHai" class="bit-title">
@@ -195,10 +195,10 @@
           </div>
           <v-row v-if="isBeiHai" class="pa-0 ma-0">
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jsydghxkzh'></bit-input>
+              <bit-input label="证号" auto-grow disabled v-model='finfo.jsydghxkzh'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="用地面积" v-model='saveInfo.jd_f.ydmj' auto-grow disabled></bit-input>
+              <bit-input label="用地面积" v-model='finfo.ydmj' auto-grow disabled></bit-input>
             </v-col>
           </v-row>
           <div v-if="isBeiHai" class="bit-title">
@@ -206,16 +206,16 @@
           </div>
           <v-row v-if="isBeiHai" class="pa-0 ma-0">
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jsgcghxkzh'></bit-input>
+              <bit-input label="证号" auto-grow disabled v-model='finfo.jsgcghxkzh'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="建筑面积" auto-grow disabled v-model='saveInfo.jd_f.jzmj'></bit-input>
+              <bit-input label="建筑面积" auto-grow disabled v-model='finfo.jzmj'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
               <bit-input label="规划编号" auto-grow disabled></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="容积率" auto-grow disabled v-model='saveInfo.jd_f.rjl' suffix="%"></bit-input>
+              <bit-input label="容积率" auto-grow disabled v-model='finfo.rjl' suffix="%"></bit-input>
             </v-col>
           </v-row>
           <div v-if="isBeiHai" class="bit-title">
@@ -223,10 +223,10 @@
           </div>
           <v-row v-if="isBeiHai" class="pa-0 ma-0">
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="证号" auto-grow disabled v-model='saveInfo.jd_f.jzgcsgxkzh'></bit-input>
+              <bit-input label="证号" auto-grow disabled v-model='finfo.jzgcsgxkzh'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="建筑规模" v-model='saveInfo.jd_f.xmztz' auto-grow disabled></bit-input>
+              <bit-input label="建筑规模" v-model='finfo.xmztz' auto-grow disabled></bit-input>
             </v-col>
           </v-row>
         </v-card>
@@ -349,6 +349,7 @@ export default {
       isLoad: true,
       fileFirstName: '',
       fileid: '',
+      finfo:{},
     };
   },
 
@@ -563,9 +564,11 @@ export default {
         if (res.jd_f && res.jd_f.zhlist) {
           this.zhlist = res.jd_f.zhlist;
           this.submitInfo = res.jd_f.zddjdydm;
+          this.finfo = res.jd_f
         } else {
           this.zhlist = res.yd_f.zhlist;
           this.submitInfo = res.yd_f.zddjdydm;
+          this.finfo = res.yd_f
         }
         this.zhlist.forEach((item) => {
           item.zhzcs = item.dscs + item.dxcs;
