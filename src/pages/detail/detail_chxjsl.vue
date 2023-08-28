@@ -63,7 +63,8 @@
           <v-card-text class="pa-1 pb-3 pt-1">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input disabled auto-grow label="开发企业名称" v-model="kaifaqiye.grqch"></bit-input>
+                <bit-input v-if="kaifaqiye.grqch!=''&&kaifaqiye.grqch!=null&&kaifaqiye.grqch!=undefined" disabled auto-grow label="开发企业名称" v-model="kaifaqiye.grqch"></bit-input>
+                <bit-input v-else disabled auto-grow label="开发企业名称" v-model="kaifaqiye.dwqch"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input disabled auto-grow label="开发企业证件号码" v-model="kaifaqiye.zjhm"></bit-input>
