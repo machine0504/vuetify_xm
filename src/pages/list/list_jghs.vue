@@ -211,7 +211,7 @@ export default {
                         })
                         jghsobj.jd_gr.forEach(item=>{
                             if(item.dwlb == '开发企业'){
-                                item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                                item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
                                 let dlr = {
                                     zjhm : this.grInfo.zjhm,
                                     grlb : "法定代理人",

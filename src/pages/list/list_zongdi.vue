@@ -230,7 +230,7 @@ export default {
                 //20230825修改逻辑为 业务发起人为业务法定代理人
                 data.jd_gr.forEach(item=>{
                     if(item.dwlb == '开发企业'){
-                        item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                        item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
                         let dlr = {
                             zjhm : this.grInfo.zjhm,
                             grlb : "法定代理人",
@@ -301,7 +301,7 @@ export default {
                 //20230825修改逻辑为 业务发起人为业务法定代理人
                 data.jd_gr.forEach(item=>{
                     if(item.dwlb == '开发企业'){
-                        item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                        item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
                         let dlr = {
                             zjhm : this.grInfo.zjhm,
                             grlb : "法定代理人",
@@ -317,7 +317,7 @@ export default {
             //20230825修改逻辑为 业务发起人为业务法定代理人
             data.jd_gr.forEach(item=>{
                 if(item.dwlb == '开发企业'){
-                    item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                    item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
                     let dlr = {
                         zjhm : this.grInfo.zjhm,
                         grlb : "法定代理人",
@@ -391,7 +391,7 @@ export default {
                 //20230825修改逻辑为 业务发起人为业务法定代理人
                 data.jd_gr.forEach(item=>{
                     if(item.dwlb == '开发企业'){
-                        item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                        item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
                         let dlr = {
                             zjhm : this.grInfo.zjhm,
                             grlb : "法定代理人",
