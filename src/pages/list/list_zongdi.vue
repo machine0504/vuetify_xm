@@ -200,6 +200,7 @@ export default {
                 data.jd_ql = res.jd_ql
                 data.jd_gr = res.jd_gr
 			})
+            let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
 
             data.jd_f.zhlist = []
             data.jd_f.zhlist.push({
@@ -231,6 +232,7 @@ export default {
                 data.jd_gr.forEach(item=>{
                     if(item.dwlb == '开发企业'){
                         item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                        item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代表人'})
                         let dlr = {
                             zjhm : this.grInfo.zjhm,
                             grlb : "法定代理人",
@@ -239,7 +241,16 @@ export default {
                             grqch : this.grInfo.grqch,
                             lxdh : this.grInfo.lxdh
                         }
+                        let dbr = {
+                            zjhm : kfqyInfo.fddbr.zjhm,
+                            grlb : "法定代表人",
+                            js : '法定代表人',
+                            zjlb : "居民身份证",
+                            grqch : kfqyInfo.fddbr.grqch,
+                            lxdh : kfqyInfo.fddbr.lxdh
+                        }
                         item.grxx.push(dlr)
+                        item.grxx.push(dbr)
                     }
                 })
             }catch{
@@ -285,6 +296,7 @@ export default {
             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:''}]
 
             let zhuanghaodata = await this.$http.post('/generate/getIds',{groundId:data.jd_f.zddjdydm.substring(0,19)+'F',num:1})
+            let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
             let zhuanghao = zhuanghaodata.data
             this.$loading.show()
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
@@ -302,6 +314,7 @@ export default {
                 data.jd_gr.forEach(item=>{
                     if(item.dwlb == '开发企业'){
                         item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                        item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代表人'})
                         let dlr = {
                             zjhm : this.grInfo.zjhm,
                             grlb : "法定代理人",
@@ -310,25 +323,19 @@ export default {
                             grqch : this.grInfo.grqch,
                             lxdh : this.grInfo.lxdh
                         }
+                        let dbr = {
+                            zjhm : kfqyInfo.fddbr.zjhm,
+                            grlb : "法定代表人",
+                            js : '法定代表人',
+                            zjlb : "居民身份证",
+                            grqch : kfqyInfo.fddbr.grqch,
+                            lxdh : kfqyInfo.fddbr.lxdh
+                        }
                         item.grxx.push(dlr)
+                        item.grxx.push(dbr)
                     }
                 })
             }catch{}
-            //20230825修改逻辑为 业务发起人为业务法定代理人
-            data.jd_gr.forEach(item=>{
-                if(item.dwlb == '开发企业'){
-                    item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
-                    let dlr = {
-                        zjhm : this.grInfo.zjhm,
-                        grlb : "法定代理人",
-                        js : '法定代理人',
-                        zjlb : "居民身份证",
-                        grqch : this.grInfo.grqch,
-                        lxdh : this.grInfo.lxdh
-                    }
-                    item.grxx.push(dlr)
-                }
-            })
             this.$api.saveData(data).then(async res => {
                 this.$loading.show();
                 this.$bit.router.push('/detail_dtyq_ywbh', { ywbh: res,ywxh: 41136});

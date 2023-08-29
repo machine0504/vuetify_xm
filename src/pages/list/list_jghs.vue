@@ -189,6 +189,7 @@ export default {
                         this.$confirm(`申请的幢中,有价格会商在办业务或办结业务,业务编号为${isaccept.ywbh.toString()}`, [{ text: '知道了' ,onPress:()=>{}},]);
                         return false
                     }
+                    let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
                     jghsobj.jd_gr  =  zongdiobj.jd_gr
                     jghsobj.jd_f  =  zongdiobj.jd_f
@@ -212,6 +213,7 @@ export default {
                         jghsobj.jd_gr.forEach(item=>{
                             if(item.dwlb == '开发企业'){
                                 item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                                item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代表人'})
                                 let dlr = {
                                     zjhm : this.grInfo.zjhm,
                                     grlb : "法定代理人",
@@ -220,7 +222,16 @@ export default {
                                     grqch : this.grInfo.grqch,
                                     lxdh : this.grInfo.lxdh
                                 }
+                                let dbr = {
+                                    zjhm : kfqyInfo.fddbr.zjhm,
+                                    grlb : "法定代表人",
+                                    js : '法定代表人',
+                                    zjlb : "居民身份证",
+                                    grqch : kfqyInfo.fddbr.grqch,
+                                    lxdh : kfqyInfo.fddbr.lxdh
+                                }
                                 item.grxx.push(dlr)
+                                item.grxx.push(dbr)
                             }
                         })
                     }catch{

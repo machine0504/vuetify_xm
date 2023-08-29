@@ -279,7 +279,7 @@ export default {
                 //     return false
                 // }
                 let zxhjiaoyan =  await this.$http.post('/validate/validate/house/repeat',zxh)
-                this.kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
+                let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
                 if(zxhjiaoyan&&!zxhjiaoyan.isPass){
                     this.$loading.hide()
                     this.$confirm(zxhjiaoyan.mesg, [{ text: '知道了' ,onPress:()=>{}},]);
@@ -328,12 +328,12 @@ export default {
                                 lxdh : this.grInfo.lxdh
                             }
                             let dbr = {
-                                zjhm : '440104196304103114',
+                                zjhm : kfqyInfo.fddbr.zjhm,
                                 grlb : "法定代表人",
                                 js : '法定代表人',
                                 zjlb : "居民身份证",
-                                grqch : '王坤明',
-                                lxdh : '18523455633'
+                                grqch : kfqyInfo.fddbr.grqch,
+                                lxdh : kfqyInfo.fddbr.lxdh
                             }
                             item.grxx.push(dlr)
                             item.grxx.push(dbr)
