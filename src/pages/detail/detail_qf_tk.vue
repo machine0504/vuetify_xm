@@ -87,7 +87,8 @@
                                     <v-col v-if="versionType.indexOf('盐城')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  auto-grow label="保证子账号" v-model='modulesData.hd.cancelTheContract.bzzzh'  disabled></bit-input></v-col>
                                     <v-col v-if="versionType.indexOf('盐城')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  auto-grow label="保证子账号退款金额" v-model='modulesData.hd.cancelTheContract.bzzhtkje'  disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管主账号" v-model='modulesData.hd.cancelTheContract.jgzzh'   disabled></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="监管主账号退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   disabled></bit-input></v-col>
+                                    <!-- 申请退款金额 使用 监管主账号退款金额 保存值 20230824wj和lxl -->
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="申请退款金额" v-model='modulesData.hd.cancelTheContract.jgzhtkje'   disabled></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
                                         <bit-input auto-grow label="收款方名称" v-model='modulesData.hd.cancelTheContract.skdw'  disabled></bit-input>
                                     </v-col>
@@ -112,6 +113,7 @@
                                     <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  :rules="formRules.NOEmpty" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
                                         <bit-input required auto-grow label="退款账户" v-model='modulesData.hd.cancelTheContract.spfzjjgtktkzh' :disabled='!canEditInfo'>
                                     </bit-input></v-col> -->
+                                    
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.hd.cancelTheContract.spfzjjgtktkfs&&modulesData.hd.cancelTheContract.spfzjjgtktkfs=='指定账户'">
                                         <bit-input v-if="versionType.indexOf('北海')<0" :rules="formRules.NOEmpty" required auto-grow label="收款方名称" v-model='modulesData.hd.cancelTheContract.skdw'  :disabled='!canEditInfo'></bit-input>
                                         <bit-select v-else required :noDefault='true' :rules="formRules.NOEmpty" auto-grow label="收款方名称" :items="skfmc"   item-text="grqch" item-value="grqch" v-model='modulesData.hd.cancelTheContract.skdw' :disabled='!canEditInfo'></bit-select>
@@ -310,9 +312,9 @@ export default {
                 this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
                     this.modulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
                     this.modulesData = this.$bit.initKDXXFn(this.modulesData);
-                    if(this.versionType.indexOf('北海')>=0){
-                        this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
-                    }
+                    // if(this.versionType.indexOf('北海')>=0){
+                    //     this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
+                    // }
                     this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
                     reslove()
                 })

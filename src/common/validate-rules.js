@@ -403,7 +403,7 @@ export const nsdjBHJYbn = ( zj,dj,mj) => {
 		v => {
 			zj = zj?zj:0;
 			dj = dj?dj:0;
-			return v/mj>=dj*0.9||`合同单价不能低于发改委备案单价${dj}的90％`
+			return v/mj>=dj*0.9||`合同单价不能低于备案单价${dj}的90％`
 		}
 	]	
 }

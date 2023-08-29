@@ -256,7 +256,7 @@
           <!-- 代理人 -->
           <template v-if="data.zjr.length>0">
             <template v-for="(gr,index) in data.zjr">
-              <div class="modules-content" v-if="gr.zjrlb==='将登代理人'&&gr.grlb.indexOf('解除限制')==-1" :key="'index_jd_dlr' + index">
+              <div class="modules-content" v-if="gr.zjrlb==='将登代理人'&&(!gr.grlb||gr.grlb&&gr.grlb.indexOf('解除限制')==-1)" :key="'index_jd_dlr' + index">
                 <v-card outlined>
                   <div class="tool-btn-div" v-if="canEdit({},'dlr') && isStaff == '是'">
                     <template v-if="externalDevices">

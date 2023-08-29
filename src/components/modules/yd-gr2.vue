@@ -211,7 +211,7 @@
             </template>
             <template v-if="data.yd_gr.length > 0">
               <template v-for="(gr, index) in data.yd_gr">
-                <div class="modules-content" v-if="(gr.grlb.indexOf('债务人') !=-1) || (gr.js.indexOf('债务人') !=-1)" :key="'index_yd_gr' + index">
+                <div class="modules-content" v-if="(gr.grlb.indexOf('债务人') !=-1) || (gr.js.indexOf('债务人') !=-1)" :key="'index_yd_zwr' + index">
                   <v-card outlined>
                     <div class="tool-btn-div" v-if="canEdit1()">
                       <template v-if="gr.grlb.indexOf('债务人') != -1 && externalDevices">
@@ -254,6 +254,66 @@
             </template>
           </div>
         </template>
+				<!-- 担保人 宝鸡 -->
+				<template v-if="data.yd_gr.length > 0 && ywdy.hddy.hdczqllb=='抵押权'&&versionType.indexOf('宝鸡')!=-1">
+				  <div class="modules-div" v-show="!scanShow">
+				    <div class="bit-title">
+				      <bit-title :title="担保人">
+				        <template slot="btn" v-if="canEdit1()">
+				          <v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addDbrFn">
+				            <v-icon size="36">mdi-plus-circle</v-icon>
+				          </v-btn>
+				        </template>
+				      </bit-title>
+				    </div>
+				    <template v-if="data.yd_gr.length == 0">
+				      <div class="modules-content"></div>
+				    </template>
+				    <template v-if="data.yd_gr.length > 0">
+				      <template v-for="(gr, index) in data.yd_gr">
+				        <div class="modules-content" v-if="(gr.grlb.indexOf('担保人') !=-1) || (gr.js.indexOf('担保人') !=-1)" :key="'index_yd_dbr' + index">
+				          <v-card outlined>
+				            <div class="tool-btn-div" v-if="canEdit1()">
+				              <template v-if="gr.grlb.indexOf('担保人') != -1 && externalDevices">
+				                <v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
+				              </template>
+				              <template v-if="gr.grlb.indexOf('担保人') != -1">
+				                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delDbrFn(gr)">
+				                  <v-icon size="36">mdi-minus-circle</v-icon>
+				                </v-btn>
+				              </template>
+				            </div>
+				            <v-card-text class="pa-1 pb-3 pt-1">
+				              <v-row class="pa-0 ma-0">
+				                <!-- 担保人 -->
+				                <template>
+				                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				                    <bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch" :rules="canEdit1()?formRules.maxLength(20):[]"></bit-input>
+				                  </v-col>
+				                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				                    <bit-select :disabled="!canEdit1()" noDefault :required="canEdit1()" auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="canEdit1()?formRules.NOEmpty:[]"></bit-select>
+				                  </v-col>
+				                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				                    <bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow label="证件号码" v-model="gr.zjhm" :rules="canEdit1()?(gr.zjlb=='居民身份证'?formRules.IDRules:formRules.maxLength(50)):[]"></bit-input>
+				                  </v-col>
+				                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				                    <bit-input :disabled="!canEdit1()" :required="canEdit1()" auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit1()?formRules.maxLength(11):[]"></bit-input>
+				                  </v-col>
+				                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
+				                    <bit-input :disabled="!canEdit1()" auto-grow label="微信号" v-model="gr.wxno" :rules="formRules.nullableAndMaxLength(40)"></bit-input>
+				                  </v-col>
+				                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				                    <bit-input :disabled="!canEdit1()" auto-grow label="联系地址" v-model="gr.dz" :rules="formRules.nullableAndMaxLength(200)"></bit-input>
+				                  </v-col>
+				                </template>
+				              </v-row>
+				            </v-card-text>
+				          </v-card>
+				        </div>
+				      </template>
+				    </template>
+				  </div>
+				</template>
       </v-form>
     </div>
     <v-container v-show="scanShow" class="pa-5 pa-md-6 pa-lg-10" style="display: flex; justify-content: center; align-items: center">
@@ -533,6 +593,33 @@ export default {
       this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
       await this.$loading.hide();
     },
+		//添加担保人
+		addDbrFn() {
+		  this.data.yd_gr.push({
+		    qllb: '',
+		    grlb: '担保人',
+		    js: '担保人',
+		    grqch: '',
+		    zjlb: '居民身份证',
+		    zjhm: '',
+		    lxdh: '',
+		    hj: '',
+		    wxno: '',
+		    dz: '',
+		    mz: '',
+		    gj: '',
+		    sshy: '',
+		    fzjg: '',
+		    sfyx: '1'
+		  });
+		},
+		//删除担保人
+		async delDbrFn(gr) {
+		  await this.$loading.show();
+		  gr.sfyx = '0';
+		  this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+		  await this.$loading.hide();
+		},
     //签名
     async signatureFn(gr) {
       //不需要人脸识别

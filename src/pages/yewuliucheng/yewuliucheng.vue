@@ -797,13 +797,17 @@ export default {
 				this.submitYsxk(item);
 			}
         } else if (this.versionType.indexOf('北海') != -1) {
-          this.$http.post("/saveYsxkzh", { ywbh: item.ywbh, qlqsrq: this.fzrq }).then(async res => {
-            //预售业务提交到初审时候，数据库无法查到刚填入的值，这里主动写入es
-            await this.$http.post('/bms/search/updateZjjgJyywzmzshm', { ywbh: item.ywbh, jyywzmzshm: this.ysxkzh, qlqsrq: this.fzrq }, { bitload: false })
-            await this.submitYsxk(item);
-          }).catch(async error => {
-            await this.$loading.hide();
-          });
+			if(this.ywxh == 15782){//预售许可
+				this.$http.post("/saveYsxkzh", { ywbh: item.ywbh, qlqsrq: this.fzrq }).then(async res => {
+				  //预售业务提交到初审时候，数据库无法查到刚填入的值，这里主动写入es
+				  await this.$http.post('/bms/search/updateZjjgJyywzmzshm', { ywbh: item.ywbh, jyywzmzshm: this.ysxkzh, qlqsrq: this.fzrq }, { bitload: false })
+				  await this.submitYsxk(item);
+				}).catch(async error => {
+				  await this.$loading.hide();
+				});
+			}else if(this.ywxh == 15932){//现售许可
+				await this.submitYsxk(item);
+			}
         } else {
           this.submitYsxk(item);
         }

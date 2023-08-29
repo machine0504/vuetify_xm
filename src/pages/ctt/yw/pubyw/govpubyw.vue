@@ -109,6 +109,7 @@
 		yw_querylist,
 	} from '@/apis/ctt-yw-pubyw.js'
 	import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
+	import { http_no_response } from '@/common/http'
 
 
 	export default {
@@ -320,9 +321,29 @@
 					this.dialog = false;
 					setTimeout(() => {
 						this.searchFn()
+						this.ywPdfPushTrigger(item);
 					}, 500);
 					this.$message.success(this.$CT.OPER_SUCCESS)
 				});
+			},
+			//根据ywbh获取输出信息
+			ywPdfPushTrigger(item) {
+			  if (this.versionType.indexOf('宁晋') != -1 && this.ywxh == 11275) {
+			    //根据ywbh获取输出信息
+			    this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh }).then(res => {
+			      let processHtData = res;
+			      if (processHtData.length > 0) {
+			        for (let i = 0; processHtData.length > i; i++) {
+			          for (let j = 0; processHtData[i].wj.length > j; j++) {
+			            if (processHtData[i].wj[j].mc == '备案证明') {
+			              let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=74&id=1801&ywbh=${item.ywbh}&mustupload=true`;
+			              http_no_response.post(pdfUrl);
+			            }
+			          }
+			        }
+			      }
+			    });
+			  }
 			},
 			//回退
 			huitui(item) {
