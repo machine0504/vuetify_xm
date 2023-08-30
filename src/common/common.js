@@ -3538,7 +3538,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													await Vue.prototype.$api.getAdi('dsj-dzyq-wjjq',{
 														ywbh:ywbh
 													}).then(async res1=>{
-														if(Number(res1.jqsj)===2||(window.baseConfig.lb.indexOf('测试')==-1&&Number(res1.jqsj))){//0801 加签时间统一先不调 原代码Number(res1.jqsj)
+														if(Number(res1.jqsj)){//0830 加签时间改回原来
 															//发送签章时间
 															var date=new Date()
 															var year=date.getFullYear()
@@ -3609,7 +3609,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 													})											
 												} else if ( res.ywsfxyqz == '是') {
 													//此业务已经签章完成
-													if ( res.ywsfyjqz == '是' && window.baseConfig.lb.indexOf('测试')==-1 ) {
+													if ( res.ywsfyjqz == '是') {
 														await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
 															ywbh: ywbh,
 														}, {
@@ -3702,27 +3702,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 																})
 															} )
 														} )
-													}else if( res.ywsfyjqz == '是' && window.baseConfig.lb.indexOf('测试')!=-1 ){
-														if(!throttleMark){
-															throttleMark = 1;
-															await Vue.prototype.$api.submitData( {
-																hdxh: ywxh,
-																ywbh: ywbh,
-																yijian: '同意'
-															} ).then( res7 => {
-																throttleMark = 0;
-																resolve( res7 );
-															} ).catch( err => {
-																throttleMark = 0;
-																Vue.prototype.$loading.hide( );
-																reject( err );
-															} );
-														}else{
-															await Vue.prototype.$loading.hide( );
-															await Vue.prototype.$message.warning('操作太频繁了,请过会儿再试!');	
-														}
-													}
-													 else if ( res.ywsfyjqz == '否' ) {
+													}else if ( res.ywsfyjqz == '否' ) {
 														Vue.prototype.$loading.hide( );
 														//此业务暂未签章
 														Vue.prototype.$confirm( '请等待印章管理人员签章完成后再提交!', [ {
