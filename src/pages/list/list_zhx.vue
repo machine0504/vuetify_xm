@@ -508,18 +508,43 @@ export default {
 					if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
 						postData.jd_f = {...res.jd_f,zhlist:zhlist};
 					}
+					//删除代理人
 					if(res.jd_gr&&res.jd_gr.length>0){
-						postData.jd_gr = res.jd_gr.filter(gr=>{return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb)});
+						postData.jd_gr = res.jd_gr.filter(gr=>{
+							gr.grxx?gr.grxx = gr.grxx.filter(g=>{return ((g.grlb&&g.grlb.indexOf('代理')==-1)||(g.js&&g.js.indexOf('代理')==-1))}):'';
+							return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb)
+						});
 					}
 					if(res.yd_gr&&res.yd_gr.length>0){
-						postData.yd_gr = res.yd_gr.filter(gr=>{return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb)});
+						postData.yd_gr = res.yd_gr.filter(gr=>{
+							gr.grxx?gr.grxx = gr.grxx.filter(g=>{return ((g.grlb&&g.grlb.indexOf('代理')==-1)||(g.js&&g.js.indexOf('代理')==-1))}):'';
+							return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb)
+						});
 					}
 					//添加代理人
-					if(this.$bit.isYDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
-						postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'yd');
-					}
-					if(this.$bit.isJDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
-						postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'jd');
+					if(this.ywdy.hddy.sjywmc=='商品房资金监管协议注销'){
+						postData.jd_gr.forEach(val=>{
+							if(val.dwqch===this.grInfo.dwinfo.dwqch){
+								val.grxx.push({
+									grlb:'代理人',
+									js:'代理人',
+									dwlb:this.grInfo.dwinfo.dwlb,
+									dwqch:this.grInfo.dwinfo.dwqch,
+									grqch:this.grInfo.grqch,
+									zjhm:this.grInfo.zjhm,
+									zjlb:this.grInfo.zjlb,
+									lxdh:this.grInfo.lxdh?this.grInfo.lxdh:'',
+									wxno:this.grInfo.wxno?this.grInfo.wxno:'',
+								})
+							}
+						})
+					}else{
+						if(this.$bit.isYDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+							postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'yd');
+						}
+						if(this.$bit.isJDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+							postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'jd');
+						}
 					}
 					//生成业务
 					console.log('申请数据：',postData)	
