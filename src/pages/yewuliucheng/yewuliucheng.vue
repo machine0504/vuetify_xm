@@ -734,7 +734,7 @@ export default {
         }
         //奎屯演示添加
         if(this.ywxh=='80161'){
-          this.yewuItems.push({ywbh:'2023082800001',sjywmc:'维修资金使用',llywmc:'维修资金使用',zzl:'测试坐落'})
+          this.yewuItems.push({ywbh:'2023082800001',sjywmc:'维修资金使用',llywmc:'维修资金使用',zzl:'测试坐落',hdmc:'审核'})
         }
       })
     },
