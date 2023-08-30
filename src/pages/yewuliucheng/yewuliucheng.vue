@@ -732,7 +732,10 @@ export default {
         if (res.rows.length > 0) {
           this.pageInfoIndex = 1
         }
-
+        //奎屯演示添加
+        if(this.ywxh=='80161'){
+          this.yewuItems.push({ywbh:'2023082800001',sjywmc:'维修资金使用',llywmc:'维修资金使用',zzl:'测试坐落'})
+        }
       })
     },
     //预售许可提交
