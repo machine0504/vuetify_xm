@@ -136,14 +136,6 @@
         </template>
       </template>
 
-      <v-tab :href="`#tab_wxzjql_1`" key="tab_wxzjql_1">
-        <span>维修资金</span>
-        <span class="bit-hidden">{{ initTabFn(`tab_wxzjql_1`) }}</span>
-      </v-tab>
-      <v-tab-item :value="`tab_wxzjql_1`" :key="'tab_wxzjql_1'">
-        <wxzjys></wxzjys>
-      </v-tab-item>
-
       <!-- 合同维护 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template>
@@ -257,13 +249,12 @@ import gh from '@/components/modules/gh2.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
 import scan from '@/components/modules/scan.vue';
-import wxzjys from '@/components/modules/wxzjys.vue';
 
 import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-  components: { hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, gh, upLoad, ems, scan ,wxzjys},
+  components: { hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, gh, upLoad, ems, scan },
   data() {
     return {
       tabArr: [],
