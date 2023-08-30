@@ -238,7 +238,14 @@ export default [
 		meta: {
 			auth: true
 		}
-	}, {
+	},{
+		path: '/detail_wxzj',
+		name: 'detail_wxzj',
+		component: () => import('@/pages/cq_clf/detail_wxzj.vue'),
+		meta: {
+			auth: true
+		}
+	},  {
 		path: '/list_bz',
 		name: 'list_bz',
 		component: () => import('@/pages/list/list_bz.vue'),

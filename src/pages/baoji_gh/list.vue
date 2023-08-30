@@ -159,7 +159,9 @@ export default {
         pageSize: this.tablePageData.pageSize,
         lzh: this.lzh,
         ywbh: this.ywbh,
-        zl: this.zl
+        zl: this.zl,
+        dwName:this.grInfo.grqch,
+        dwZjhm:this.grInfo.zjhm
       }).then(res => {
         console.log(res)
         if (this.listData.length == 0) {

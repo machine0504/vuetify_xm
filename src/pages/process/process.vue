@@ -883,7 +883,7 @@ export default {
       //if(grInfo.dqdwlb && grInfo.dqdwlb=="开发企业" && window.baseConfig.versionType.indexOf('盐城')!=-1){
       this.isAppear = true;
     }
-    if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
+    if (window.baseConfig.versionType.indexOf('宝鸡') != -1||window.baseConfig.versionType.indexOf('延安')!=-1) {
       await this.getTransferResult()
     }
     if (window.baseConfig.versionType.indexOf('重庆') != -1) {

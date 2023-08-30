@@ -140,8 +140,10 @@ export default {
       }
     }
     //重庆移除返回首页按钮
-    if (this.versionType.indexOf('重庆') != -1 || this.versionType.indexOf('盐城') != -1 || this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('铜陵') != -1 || (this.versionType.indexOf('宝鸡') != -1 && this.$bit.deviceType != 'PC') || this.versionType.indexOf('济源') != -1 || this.versionType.indexOf('延安') != -1 || this.versionType.indexOf('邢台') != -1||this.versionType.indexOf('合浦') != -1||this.versionType.indexOf('宁晋') != -1 || this.versionType.indexOf('体验') != -1 || this.versionType.indexOf('息县') != -1 || this.versionType.indexOf('府谷') != -1) {
-      this.items.shift()
+    if (this.versionType.indexOf('连云港') == -1) {
+      if(this.versionType.indexOf('宝鸡') != -1 && this.$bit.deviceType != 'PC'){
+        this.items.shift()
+      }
     }
     //移除我的收藏
     if (this.versionType.indexOf('重庆') != -1 && (this.grInfo.dqdwlb.indexOf('有房家庭') !== -1 || this.grInfo.dqdwlb.indexOf('有房单位') !== -1)) {
