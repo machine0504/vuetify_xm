@@ -12,16 +12,16 @@
                         <bit-input disabled auto-grow label="房屋用途" v-model="wxzj.zz"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="缴存标准" v-model="wxzj.bz"></bit-input>
+                        <bit-input disabled auto-grow label="交存标准" v-model="wxzj.bz"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="缴存银行" v-model="wxzj.yh"></bit-input>
+                        <bit-input disabled auto-grow label="交存银行" v-model="wxzj.yh"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="缴存账户" v-model="wxzj.zh"></bit-input>
+                        <bit-input disabled auto-grow label="交存账户" v-model="wxzj.zh"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="缴存金额" suffix="元" v-model="wxzj.jcje"></bit-input>
+                        <bit-input disabled auto-grow label="交存金额" suffix="元" v-model="wxzj.jcje"></bit-input>
                     </v-col>
                 </v-row>
             </v-card-text>
