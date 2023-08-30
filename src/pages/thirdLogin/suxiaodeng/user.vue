@@ -94,6 +94,10 @@
         </div>
         <div class="right">
           <div class="right-first" v-if="isActive == '我的申请'">
+            <div class="check-zt">
+              <div class="check-zt-left border-left" @click="checkzt('在办')" :class="{'check-zt-right':isSucess=='在办'}">在办</div>
+              <div class="check-zt-left border-right" @click="checkzt('办结')" :class="{'check-zt-right':isSucess=='办结'}">办结</div>
+            </div>
             <div class="table">
               <v-data-table :headers="headers" :items="listData" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort class="elevation-1" no-data-text="无申请">
                 <!-- 业务名称 -->
@@ -291,6 +295,8 @@ export default {
       startTime: '',
       endTime: '',
       statisticsArr: [],
+
+      isSucess:'在办'
     };
   },
   async created() {
@@ -816,10 +822,16 @@ export default {
     async getListDataFn() {
       let getData = {
         pageSize: this.pageData.pageSize,
-        currPageNo: this.pageData.currPageNo
+        currPageNo: this.pageData.currPageNo,
+        zt: 0
         //type: this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1 ? '' : 'company',
         //query: {...this.searchData}
       };
+      if(this.isSucess == '在办'){
+        getData.zt = 0
+      }else{
+        getData.zt = 1
+      }
       await this.$http
         .post('/bms/search/pageSearch', getData)
         .then(async res => {
@@ -1015,6 +1027,12 @@ export default {
             }
           ]);
         });
+    },
+    checkzt(text){
+      if( this.isSucess!=text){
+        this.isSucess = text
+        this.getListDataFn()
+      }
     }
   }
 };
@@ -1525,6 +1543,39 @@ export default {
 @media screen and (max-width: 1200px) {
   .headerd {
     width: 1200px;
+  }
+}
+.check-zt{
+  height: 40px;
+  width: 200px;
+  margin-bottom: 10px;
+  display: flex;
+
+  .check-zt-left{
+    width: 70px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #606266;;
+    font-size: 14px;
+    border: 1px solid #dcdfe6;
+  }
+  .check-zt-right{
+    width: 70px;
+    height: 40px;
+    background: #409eff;;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+  }
+  .border-left{
+    border-radius: 4px 0 0 4px;
+  }
+  .border-right{
+    border-radius: 0 4px 4px 0;
   }
 }
 </style>

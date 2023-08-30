@@ -279,6 +279,7 @@ export default {
                 //     return false
                 // }
                 let zxhjiaoyan =  await this.$http.post('/validate/validate/house/repeat',zxh)
+                let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
                 if(zxhjiaoyan&&!zxhjiaoyan.isPass){
                     this.$loading.hide()
                     this.$confirm(zxhjiaoyan.mesg, [{ text: '知道了' ,onPress:()=>{}},]);
@@ -316,7 +317,8 @@ export default {
                     })
                     data.jd_gr.forEach(item=>{
                         if(item.dwlb == '开发企业'){
-                            item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                            item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                            item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代表人'})
                             let dlr = {
                                 zjhm : this.grInfo.zjhm,
                                 grlb : "法定代理人",
@@ -325,7 +327,16 @@ export default {
                                 grqch : this.grInfo.grqch,
                                 lxdh : this.grInfo.lxdh
                             }
+                            let dbr = {
+                                zjhm : kfqyInfo.fddbr.zjhm,
+                                grlb : "法定代表人",
+                                js : '法定代表人',
+                                zjlb : "居民身份证",
+                                grqch : kfqyInfo.fddbr.grqch,
+                                lxdh : kfqyInfo.fddbr.lxdh
+                            }
                             item.grxx.push(dlr)
+                            item.grxx.push(dbr)
                         }
                     })
                 }catch{}
