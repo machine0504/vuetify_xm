@@ -443,6 +443,12 @@ export default [
 	
 	},
 	{
+		path: '/kt_cx',
+		name: 'kt_cx',
+		component: ( ) => import( '@/pages/cq_clf/kt_cx.vue' ),
+	
+	},
+	{
 		path: '/list_spf_shqk',
 		name: 'list_spf_shqk',
 		component: ( ) => import( '@/pages/spf_bb/list_spf_shqk.vue' ),
