@@ -512,13 +512,13 @@ export default {
 					if(res.jd_gr&&res.jd_gr.length>0){
 						postData.jd_gr = res.jd_gr.filter(gr=>{
 							gr.grxx?gr.grxx = gr.grxx.filter(g=>{return ((g.grlb&&g.grlb.indexOf('代理')==-1)||(g.js&&g.js.indexOf('代理')==-1))}):'';
-							return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb)
+							return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb);
 						});
 					}
 					if(res.yd_gr&&res.yd_gr.length>0){
 						postData.yd_gr = res.yd_gr.filter(gr=>{
 							gr.grxx?gr.grxx = gr.grxx.filter(g=>{return ((g.grlb&&g.grlb.indexOf('代理')==-1)||(g.js&&g.js.indexOf('代理')==-1))}):'';
-							return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb)
+							return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb);
 						});
 					}
 					//添加代理人
