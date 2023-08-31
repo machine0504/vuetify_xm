@@ -666,202 +666,203 @@ export default {
 								var ret = gxcaPKI.signPkcs1("jsgxca", 1);
 								console.log(84,ret)
 								if (ret.code == "0") {
-								//CA公司 7.26修改
-								var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1111");
-								if (retval.code == "0") {
-									var certinfo = retval.certinfo;
-									await this.$http
-									.post("/jgdzqz/tlbcdzqzQyKey", {
-										tyshxydm: tyshxydm,
-										ywbh: this.ywbh,
-										certinfo: certinfo,
-									})
-									.then(async (res) => {
-										//判断签章有效期
-										await this.$api.getAdi('dsj-dzyq-isExpire',{ 
-											ywbh:this.ywbh
-										}).then(async res1=>{
-											if(window.baseConfig.lb.indexOf('测试')!=-1){
-											await this.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
-												ywbh: this.ywbh,
-											}, {
-												bitload: false
-											} ).then( async res2 => {
-												await this.$http.post( '/jgdzqz/tlbcdzqzflowid', {
-													ywbh: this.ywbh,
-													flowId: res2.flowId
-												}, {
-													bitload: false
-												} ).then( async res3 => {
-													await this.$http.post('/jgdzqz/tldzqzxz',{
-														ywbh:this.ywbh
-													}, {
-														bitload: false
-													} ).then(async res4=>{
-														//是否需要文件加签时间
-														await this.$api.getAdi('dsj-dzyq-wjjq',{
-															ywbh:this.ywbh
-														}).then(async res5=>{
-															if(Number(res5.jqsj)){
-																//发送签章时间
-																var date=new Date()
-																var year=date.getFullYear()
-																var month=date.getMonth()
-																var day=date.getDate()
-																var time=year+'年'+(month+1)+'月'+day+'日'
-																await this.$http.post('/jgdzqz/saveSubmitDate',{
-																	ywbh:this.ywbh,
-																	date:time
-																}, {
-																	bitload: false
-																} ).then(async res6=>{
-																	await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
-																		ywbh: this.ywbh,
-																		flowId: res2.flowId
-																	}, {
-																		bitload: false
-																	} ).then(async res7=>{
-																		//电子签章文件下载 
-																		//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
-																		await this.$http.post( '/jgdzqz/tldzqzxz', {
-																			ywbh: this.ywbh,
-																		}, {
-																			bitload: false
-																		} ).then( async res8 => {
-																			await this.$confirm('签章完毕!',[{
-																				text:'知道了',
-																				onPress:()=>{
-																					this.$router.push('/hqqzywlb')
-																				}
-																			}])
-																			
-																		} )
-																	})
-																})
-															}else{
-																this.$confirm('签章完毕!',[{
-																	text:'知道了',
-																	onPress:()=>{
-																		this.$router.push('/hqqzywlb')
-																	}
-																}])
-															}
-														})
-													})
-												} )
-											} )
-											}else{
-												await this.$confirm('签章完毕!',[{
-													text:'知道了',
-													onPress:()=>{
-														this.$router.push('/hqqzywlb')
-													}
-												}])
-											}
-										})
-									});
-								} else {
-									var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
-									if(retval.code == "0"){
-									var certinfo = retval.certinfo;
-									await this.$http
+									//CA公司 7.26修改
+									var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1111");
+									if (retval.code == "0") {
+										var certinfo = retval.certinfo;
+										await this.$http
 										.post("/jgdzqz/tlbcdzqzQyKey", {
-										tyshxydm: tyshxydm,
-										ywbh: this.ywbh,
-										certinfo: certinfo,
+											tyshxydm: tyshxydm,
+											ywbh: this.ywbh,
+											certinfo: certinfo,
 										})
 										.then(async (res) => {
 											//判断签章有效期
+											//之前为了响应住建号召 更方便的使用电子签章业务 特此 记不住了...找李木吧
 											await this.$api.getAdi('dsj-dzyq-isExpire',{ 
 												ywbh:this.ywbh
 											}).then(async res1=>{
-											if(window.baseConfig.lb.indexOf('测试')!=-1){
-											await this.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
-												ywbh: this.ywbh,
-											}, {
-												bitload: false
-											} ).then( async res2 => {
-												await this.$http.post( '/jgdzqz/tlbcdzqzflowid', {
+												if(window.baseConfig.lb.indexOf('测试')!=-1){
+												await this.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
 													ywbh: this.ywbh,
-													flowId: res2.flowId
 												}, {
 													bitload: false
-												} ).then( async res3 => {
-													await this.$http.post('/jgdzqz/tldzqzxz',{
-														ywbh:this.ywbh
+												} ).then( async res2 => {
+													await this.$http.post( '/jgdzqz/tlbcdzqzflowid', {
+														ywbh: this.ywbh,
+														flowId: res2.flowId
 													}, {
 														bitload: false
-													} ).then(async res4=>{
-														//是否需要文件加签时间
-														await this.$api.getAdi('dsj-dzyq-wjjq',{
+													} ).then( async res3 => {
+														await this.$http.post('/jgdzqz/tldzqzxz',{
 															ywbh:this.ywbh
-														}).then(async res5=>{
-															if(Number(res5.jqsj)){
-																//发送签章时间
-																var date=new Date()
-																var year=date.getFullYear()
-																var month=date.getMonth()
-																var day=date.getDate()
-																var time=year+'年'+(month+1)+'月'+day+'日'
-																await this.$http.post('/jgdzqz/saveSubmitDate',{
-																	ywbh:this.ywbh,
-																	date:time
-																}, {
-																	bitload: false
-																} ).then(async res6=>{
-																	await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
-																		ywbh: this.ywbh,
-																		flowId: res2.flowId
+														}, {
+															bitload: false
+														} ).then(async res4=>{
+															//是否需要文件加签时间
+															await this.$api.getAdi('dsj-dzyq-wjjq',{
+																ywbh:this.ywbh
+															}).then(async res5=>{
+																if(Number(res5.jqsj)){
+																	//发送签章时间
+																	var date=new Date()
+																	var year=date.getFullYear()
+																	var month=date.getMonth()
+																	var day=date.getDate()
+																	var time=year+'年'+(month+1)+'月'+day+'日'
+																	await this.$http.post('/jgdzqz/saveSubmitDate',{
+																		ywbh:this.ywbh,
+																		date:time
 																	}, {
 																		bitload: false
-																	} ).then(async res7=>{
-																		//电子签章文件下载 
-																		//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
-																		await this.$http.post( '/jgdzqz/tldzqzxz', {
+																	} ).then(async res6=>{
+																		await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
 																			ywbh: this.ywbh,
+																			flowId: res2.flowId
 																		}, {
 																			bitload: false
-																		} ).then( async res8 => {
-																			await this.$confirm('签章完毕!',[{
-																				text:'知道了',
-																				onPress:()=>{
-																					this.$router.push('/hqqzywlb')
-																				}
-																			}])
-																			
-																		} )
+																		} ).then(async res7=>{
+																			//电子签章文件下载 
+																			//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
+																			await this.$http.post( '/jgdzqz/tldzqzxz', {
+																				ywbh: this.ywbh,
+																			}, {
+																				bitload: false
+																			} ).then( async res8 => {
+																				await this.$confirm('签章完毕!',[{
+																					text:'知道了',
+																					onPress:()=>{
+																						this.$router.push('/hqqzywlb')
+																					}
+																				}])
+																				
+																			} )
+																		})
 																	})
-																})
-															}else{
-																this.$confirm('签章完毕!',[{
-																	text:'知道了',
-																	onPress:()=>{
-																		this.$router.push('/hqqzywlb')
-																	}
-																}])
-															}
+																}else{
+																	this.$confirm('签章完毕!',[{
+																		text:'知道了',
+																		onPress:()=>{
+																			this.$router.push('/hqqzywlb')
+																		}
+																	}])
+																}
+															})
 														})
-													})
+													} )
 												} )
-											} )
-											}else{
-												await this.$confirm('签章完毕!',[{
-													text:'知道了',
-													onPress:()=>{
-														this.$router.push('/hqqzywlb')
-													}
-												}])
-											}
+												}else{
+													await this.$confirm('签章完毕!',[{
+														text:'知道了',
+														onPress:()=>{
+															this.$router.push('/hqqzywlb')
+														}
+													}])
+												}
 											})
 										});
-									}else{
-										this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
-											{
-											text: "知道啦",
-											},
-										]);
-										}
-								}
+									} else {
+										var retval = gxcaPKI.getCertInfoByOid("OID.2.5.4.1");
+										if(retval.code == "0"){
+										var certinfo = retval.certinfo;
+										await this.$http
+											.post("/jgdzqz/tlbcdzqzQyKey", {
+											tyshxydm: tyshxydm,
+											ywbh: this.ywbh,
+											certinfo: certinfo,
+											})
+											.then(async (res) => {
+												//判断签章有效期
+												await this.$api.getAdi('dsj-dzyq-isExpire',{ 
+													ywbh:this.ywbh
+												}).then(async res1=>{
+													if(false){//0830 李木需要在测试环境测试电子签章 所以还原为原来的代码 这里只是false 原代码window.baseConfig.lb.indexOf('测试')!=-1
+													await this.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {
+														ywbh: this.ywbh,
+													}, {
+														bitload: false
+													} ).then( async res2 => {
+														await this.$http.post( '/jgdzqz/tlbcdzqzflowid', {
+															ywbh: this.ywbh,
+															flowId: res2.flowId
+														}, {
+															bitload: false
+														} ).then( async res3 => {
+															await this.$http.post('/jgdzqz/tldzqzxz',{
+																ywbh:this.ywbh
+															}, {
+																bitload: false
+															} ).then(async res4=>{
+																//是否需要文件加签时间
+																await this.$api.getAdi('dsj-dzyq-wjjq',{
+																	ywbh:this.ywbh
+																}).then(async res5=>{
+																	if(Number(res5.jqsj)){
+																		//发送签章时间
+																		var date=new Date()
+																		var year=date.getFullYear()
+																		var month=date.getMonth()
+																		var day=date.getDate()
+																		var time=year+'年'+(month+1)+'月'+day+'日'
+																		await this.$http.post('/jgdzqz/saveSubmitDate',{
+																			ywbh:this.ywbh,
+																			date:time
+																		}, {
+																			bitload: false
+																		} ).then(async res6=>{
+																			await this.$http.post('/jgdzqz/tlbcdzqzflowid',{
+																				ywbh: this.ywbh,
+																				flowId: res2.flowId
+																			}, {
+																				bitload: false
+																			} ).then(async res7=>{
+																				//电子签章文件下载 
+																				//为了把时间已图片形式附到PDF上 需要调两次tldzqzxz(刘帅)
+																				await this.$http.post( '/jgdzqz/tldzqzxz', {
+																					ywbh: this.ywbh,
+																				}, {
+																					bitload: false
+																				} ).then( async res8 => {
+																					await this.$confirm('签章完毕!',[{
+																						text:'知道了',
+																						onPress:()=>{
+																							this.$router.push('/hqqzywlb')
+																						}
+																					}])
+																					
+																				} )
+																			})
+																		})
+																	}else{
+																		this.$confirm('签章完毕!',[{
+																			text:'知道了',
+																			onPress:()=>{
+																				this.$router.push('/hqqzywlb')
+																			}
+																		}])
+																	}
+																})
+															})
+														} )
+													} )
+													}else{
+														await this.$confirm('签章完毕!',[{
+															text:'知道了',
+															onPress:()=>{
+																this.$router.push('/hqqzywlb')
+															}
+														}])
+													}
+												})
+											});
+										}else{
+											this.$confirm(retval.errMsg + ",code[" + retval.code + "].014MDX", [
+												{
+												text: "知道啦",
+												},
+											]);
+											}
+									}
 								} else {
 									this.$confirm("err=" + ret.errMsg + " code=" + ret.code, [
 										{
