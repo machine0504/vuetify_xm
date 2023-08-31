@@ -474,7 +474,7 @@ export default {
             if (event instanceof Event) {
                 inputId = event.target['id']
             }
-
+            console.log('单击输入框后显示',inputId);
 
             let editable=this.isEditable
             if(htisEditableList&&htisEditableList[inputId]!=null){
@@ -595,6 +595,12 @@ export default {
 
                 this.tmpInputConfig = inputConfig
 				
+				/* if(window.baseConfig.versionType.indexOf('北海') != -1 && this.htlx.indexOf("HTMB-MMHT-CLFW-ZX")!=-1) {
+					if(inputId=='ht-input-254'){
+						console.log('ht-input-254',this.tmpInputValue)
+						console.log('ht-input-255',this.tmpInputValue['ht-input-255'])
+					}
+				} */
 				//张健彬20220512-004，邢台环境期房买卖合同输入框为读取历史数据的不允许再次编辑
 				if(window.baseConfig.versionType.indexOf('邢台') != -1 && this.htlx.indexOf("HTMB-MMHT-QFFW-ZX")!=-1) {
 					if(this.tmpIsUseHistory){
@@ -689,7 +695,7 @@ export default {
          * @param event
          */
         switchClickEventHandler(event) {
-
+         
             let switchId = event
             if (event instanceof Event) {
                 switchId = event.target['id']
@@ -733,8 +739,13 @@ export default {
          *  输入框内容编辑的对话框确定后的回调
          * */
         editInputValueDialogSave() {
+			console.log('输入框内容编辑的对话框确定后的回调');
             //dom赋值并更新到配置信息中
             let inputDom = document.getElementById(this.tmpInputConfig.id)
+			
+			/* console.log('回调1',this.tmpInputConfig);
+			console.log('回调2',this.tmpInputValue);
+			console.log('回调3',inputDom); */
             if (inputDom) {
                 let repTmpInputValue=this.tmpInputValue||''
                 repTmpInputValue=repTmpInputValue.replace(/\n/g, '<br>').replace(/ /g, '&nbsp;').replace(/&nbsp;&nbsp;&nbsp;/g, '&#12288;')
@@ -1540,6 +1551,19 @@ export default {
 				}else{
 					this.baocunHTData(tmpYwInfo,isMsg);
 				}
+			}else if(window.baseConfig.versionType.indexOf('北海') !== -1 && this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-CLFW-ZX') !== -1 ){
+				if(tmpYwInfo.inputCfg['ht-input-257'].value=='3'){
+					let checkClfHtInfo = {}
+					checkClfHtInfo.clf_fkfs = tmpYwInfo.inputCfg['ht-input-257'].value;
+					checkClfHtInfo.clf_sfkje = tmpYwInfo.inputCfg['ht-input-270'].value;
+					checkClfHtInfo.clf_ykje = tmpYwInfo.inputCfg['ht-input-275'].value;
+					checkClfHtInfo.clf_cjjg = tmpYwInfo.inputCfg['ht-input-251'].value;
+					checkClfHtInfo.ywbh = this.ywbh;
+					checkClfHtInfo.htlx = this.templateId;
+					this.jiaoyanHTInfo(checkClfHtInfo,tmpYwInfo,isMsg);
+				}else{
+					this.baocunHTData(tmpYwInfo,isMsg);
+				}
 			}else{
 				this.baocunHTData(tmpYwInfo,isMsg);
 			}
@@ -1579,7 +1603,7 @@ export default {
          *  自動保存
          */
         async saveHtNolog() {
-			//console.log(123123999288888888)
+			console.log(123123999288888888)
             //console.info(this.isEditable)
             //console.info(this.htlx)
             if (!this.isEditable) {
@@ -1655,6 +1679,22 @@ export default {
 					checkYwInfo.ywbh = this.ywbh;
 					checkYwInfo.htlx = this.templateId;
 					await this.$http.post("validateContractData", checkYwInfo).then(async res => {
+						console.log("检验合同数据=====res",res);
+						let saveContactDataResp = await saveContractData(tmpYwInfo);
+					})
+				}else{
+					let saveContactDataResp = await saveContractData(tmpYwInfo)
+				}
+			}else if(window.baseConfig.versionType.indexOf('北海') !== -1 && this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-CLFW-ZX') !== -1 ){
+				if(tmpYwInfo.inputCfg['ht-input-257'].value=='3'){
+					let checkClfHtInfo = {}
+					checkClfHtInfo.clf_fkfs = tmpYwInfo.inputCfg['ht-input-257'].value;
+					checkClfHtInfo.clf_sfkje = tmpYwInfo.inputCfg['ht-input-270'].value;
+					checkClfHtInfo.clf_ykje = tmpYwInfo.inputCfg['ht-input-275'].value;
+					checkClfHtInfo.clf_cjjg = tmpYwInfo.inputCfg['ht-input-251'].value;
+					checkClfHtInfo.ywbh = this.ywbh;
+					checkClfHtInfo.htlx = this.templateId;
+					await this.$http.post("validateContractData", checkClfHtInfo).then(async res => {
 						console.log("检验合同数据=====res",res);
 						let saveContactDataResp = await saveContractData(tmpYwInfo);
 					})
@@ -1762,7 +1802,7 @@ export default {
             return saveHistoryRes
         },
         async saveContractOnInit() {
-
+            console.log('保存合同saveContractOnInit')
             if(!this.getEditDom()||!this.getEditDom().innerHTML||this.getEditDom().innerHTML===''){
                 return
             }
@@ -1789,10 +1829,19 @@ export default {
             tmpYwInfo.ywbh = this.ywbh
             tmpYwInfo.htlx = this.templateId
             this.ywInfo = {...this.ywInfo,...tmpYwInfo}
+			
+			if(window.baseConfig.versionType.indexOf('北海') !== -1 && this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-CLFW-ZX') !== -1 ){
+				if(tmpYwInfo.inputCfg['ht-input-257'].value=='3'){
+					tmpYwInfo.clf_fkfs = tmpYwInfo.inputCfg['ht-input-257'].value;
+					tmpYwInfo.clf_sfkje = tmpYwInfo.inputCfg['ht-input-270'].value;
+					tmpYwInfo.clf_ykje = tmpYwInfo.inputCfg['ht-input-275'].value;
+					tmpYwInfo.clf_cjjg = tmpYwInfo.inputCfg['ht-input-251'].value;
+				}
+			}
 
             let resp = await saveContractData(tmpYwInfo)
             if (resp) {
-                console.log('保存成功')
+				console.log('保存成功')	
             }
             //调用pdf生成
             // this.ywPdfPushTrigger()
