@@ -12,6 +12,7 @@ import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
 import wfq from './chart_wfq.js';
+import qt from './chart_qt.js';
 import thirdLogin from './third-login.js';
 import extDevice from './ext-device-demo'
 import stats from './router-stats'
@@ -35,6 +36,7 @@ let router = new Router({
 	...userRouter,
 	...RouterHzj,
 	...wfq,
+	...qt,
 	...thirdLogin,
 	...extDevice,
 	...stats,
