@@ -125,20 +125,20 @@ router.beforeEach(async (to, from, next) => {
 		
 	}
 	//标准字段值
-	await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
-		// let bzzdzObj = {};
-		// res.forEach(val=>{
-		// 	if(bzzdzObj[val.zdlb]){
-		// 		bzzdzObj[val.zdlb].push(val);
-		// 	}else{
-		// 		bzzdzObj[val.zdlb] = [];
-		// 		bzzdzObj[val.zdlb].push(val);
-		// 	}
-		// })
-		// //将标准字段值挂载到VUE上
-		// console.log('标准字段值',bzzdzObj)
-		console.log(542,res)
-	})
+	// await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
+	// 	// let bzzdzObj = {};
+	// 	// res.forEach(val=>{
+	// 	// 	if(bzzdzObj[val.zdlb]){
+	// 	// 		bzzdzObj[val.zdlb].push(val);
+	// 	// 	}else{
+	// 	// 		bzzdzObj[val.zdlb] = [];
+	// 	// 		bzzdzObj[val.zdlb].push(val);
+	// 	// 	}
+	// 	// })
+	// 	// //将标准字段值挂载到VUE上
+	// 	// console.log('标准字段值',bzzdzObj)
+	// 	console.log(542,res)
+	// })
 
 	//行政区划
 	console.log('行政区划：', storageXzqhVersion != xzqhVersion);
