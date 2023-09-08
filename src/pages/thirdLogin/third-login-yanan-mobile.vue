@@ -53,9 +53,18 @@ export default {
         this.$loading.show()
         await this.$api.getGrInfo().then(async res => {
           //存到vuex
+		      let _topath = 'index';
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
           await this.$store.commit('userInfo/set', res);
-          this.$router.replace('/index');
+          if(this.$route.query.bittype){
+            if(this.$route.query.bittype=='clf_zy'){
+                _topath = 'list_clf?ywxh=15991';
+            }else if(this.$route.query.bittype=='xf_zy_jfjfz'){
+                _topath = 'list_xf?ywxh=15951&jfjfz=1&type=agent';
+            }
+          }
+          await this.$loading.hide();
+          await this.$bit.router.replace('/'+_topath);
         });
       }).catch(() => {
         this.$loading.hide()
