@@ -7,7 +7,7 @@
         <!-- appbar -->
         <!-- 暂时添加苏小登导航按钮 -->
 
-        <v-app-bar  v-cloak :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&(($route.path=='/index'||$route.path=='/new_index'||$route.path=='/chart'||$route.path=='/chart_max'||$route.path=='/chart_ranking'||$route.path=='/chart_scroll'||$route.path=='/chart_rosechart')?(dqCity.indexOf('重庆')!=-1 || is_new_page)?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
+        <v-app-bar  v-cloak :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show&&(($route.path=='/index'||$route.path=='/new_index'||$route.path=='/chart'||$route.path=='/chart_max'||$route.path=='/chart_ranking'||$route.path=='/chart_scroll'||$route.path=='/chart_rosechart'||$route.path=='/chart_qt'||$route.path=='/chart_max_qt'||$route.path=='/chart_jj_qt'||$route.path=='/chart_zj_qt'||$route.path=='/chart_mj_qt'||$route.path=='/chart_ts_qt')?(dqCity.indexOf('重庆')!=-1 || is_new_page)?false:$store.state.tabload.tabload.show:$store.state.tabload.tabload.show)" height="60px">
           <div class="lyg_app_rank" v-if="$route.path==='/index'">
             <div>
               <v-app-bar-nav-icon style="color: #fff;" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>

@@ -50,11 +50,11 @@ export default [
 		name: 'goPayOffline',
 		component: () => import('@/pages/pay/goPayOffline')
 	},
-	{
-		path: '/bjsInite',
-		name: 'bjsInite',
-		component: () => import('@/pages/thirdLogin/bjsInite')
-	},
+	// {
+	// 	path: '/bjsInite',
+	// 	name: 'bjsInite',
+	// 	component: () => import('@/pages/thirdLogin/bjsInite')
+	// },
 	{
 		path: '/bjsLogin',
 		name: 'bjsLogin',
