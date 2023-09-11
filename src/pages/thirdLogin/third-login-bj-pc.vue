@@ -79,7 +79,7 @@ export default {
         await this.$bit.storage.setItem('isLogin', true);
         await this.$bit.storage.setItem('isToken', res.token);
 				if(this.$route.query.bittype){
-					await this.$bit.storage.setItem('_fromLogin', '/third-login-lyg-mobile');
+					await this.$bit.storage.setItem('_fromLogin', '/third-login-bj-pc');
 				}
         await this.$store.commit('isLogin', true);
         //获取用户信息

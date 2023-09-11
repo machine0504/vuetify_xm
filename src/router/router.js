@@ -12,6 +12,7 @@ import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
 import wfq from './chart_wfq.js';
+import qt from './chart_qt.js';
 import thirdLogin from './third-login.js';
 import extDevice from './ext-device-demo'
 import stats from './router-stats'
@@ -35,6 +36,7 @@ let router = new Router({
 	...userRouter,
 	...RouterHzj,
 	...wfq,
+	...qt,
 	...thirdLogin,
 	...extDevice,
 	...stats,
@@ -124,17 +126,18 @@ router.beforeEach(async (to, from, next) => {
 	}
 	//标准字段值
 	// await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
-	// 	let bzzdzObj = {};
-	// 	res.forEach(val=>{
-	// 		if(bzzdzObj[val.zdlb]){
-	// 			bzzdzObj[val.zdlb].push(val);
-	// 		}else{
-	// 			bzzdzObj[val.zdlb] = [];
-	// 			bzzdzObj[val.zdlb].push(val);
-	// 		}
-	// 	})
-	// 	//将标准字段值挂载到VUE上
-	// 	console.log('标准字段值',bzzdzObj)
+	// 	// let bzzdzObj = {};
+	// 	// res.forEach(val=>{
+	// 	// 	if(bzzdzObj[val.zdlb]){
+	// 	// 		bzzdzObj[val.zdlb].push(val);
+	// 	// 	}else{
+	// 	// 		bzzdzObj[val.zdlb] = [];
+	// 	// 		bzzdzObj[val.zdlb].push(val);
+	// 	// 	}
+	// 	// })
+	// 	// //将标准字段值挂载到VUE上
+	// 	// console.log('标准字段值',bzzdzObj)
+	// 	console.log(542,res)
 	// })
 
 	//行政区划

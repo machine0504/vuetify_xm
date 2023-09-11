@@ -120,7 +120,7 @@ export default {
                     this.fddbr.zjhm=v.id
                     this.fddbr.grqch=v.name
                     this.fddbr.lxdh=v.telephone
-                }else if(v.type=='单位管理员'){
+                }else if(v.type=='单位管理员'||v.type=='委托代理人'){
                     this.wtdlr.grqch=v.name
                     this.wtdlr.zjhm=v.id
                     this.wtdlr.lxdh=v.telephone
@@ -181,14 +181,32 @@ export default {
               uuid: "",
             })
             .then((res) => {
-              this.$confirm("提交成功", [
-                {
-                  text: "知道了",
-                  onPress: () => {
-                    this.$router.replace("/index");
+              if(this.ctt_dw.dwlb=='银行'&&window.baseConfig.versionType.indexOf('济源')!=-1){
+                this.$http.post("/workflow/submit", {
+                  hdxh: '7648',
+                  ywbh: this.$route.query.ywbh,
+                  yijian: this.yijian,
+                  uuid: "",
+                }).then(res1=>{
+                  this.$confirm("提交成功", [
+                    {
+                      text: "知道了",
+                      onPress: () => {
+                        this.$router.replace("/index");
+                      },
+                    },
+                  ]);
+                })
+              }else{
+                this.$confirm("提交成功", [
+                  {
+                    text: "知道了",
+                    onPress: () => {
+                      this.$router.replace("/index");
+                    },
                   },
-                },
-              ]);
+                ]);
+              }
             });
         } else {
           this.dialog.flag = false;
