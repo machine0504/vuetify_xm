@@ -431,6 +431,18 @@ export default {
       }
     }
     await this.getGrlbDicFn(this.ywdy.hddy);
+		//邢台抵押默认添加债务人
+		if(this.canEdit1()&&this.versionType.indexOf('邢台')!=-1&&this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.sjywmc.indexOf('注销') == -1){
+			let zwrCunt = 0;
+			this.data.yd_gr.forEach(gr=>{
+				if(gr.grlb=='债务人'||gr.js=='债务人'){
+					zwrCunt++;
+				}
+			})
+			if(zwrCunt<1){
+				this.addZwrFn()
+			}
+		}	
   },
   watch: {},
   //   mounted: function () {
@@ -589,9 +601,28 @@ export default {
     //删除债务人
     async delZwrFn(gr) {
       await this.$loading.show();
-      gr.sfyx = '0';
-      this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
-      await this.$loading.hide();
+			//20230912 邢台抵押债务人必填
+			//至少一个债务人
+			if(this.versionType.indexOf('邢台')!=-1){
+				let zwrCunt = 0;
+				this.data.yd_gr.forEach(gr=>{
+					if(gr.grlb=='债务人'||gr.js=='债务人'){
+						zwrCunt++;
+					}
+				})
+				if(zwrCunt>1){
+					gr.sfyx = '0';
+					this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					 await this.$message.warning('至少有一个债务人!');
+				}
+			}else{
+				gr.sfyx = '0';
+				this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+				await this.$loading.hide();
+			}
     },
 		//添加担保人
 		addDbrFn() {
