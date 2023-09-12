@@ -152,7 +152,7 @@
                     this.$loading.show()
                     let filename = '存量房统计报表'
                     let filetype = 'xlsx'
-                    http_no_response.get(`/export/downloadTableFile?parameter=${52159}&dwqc=${this.searchInfo.dwqc}&kssj=${this.searchInfo.kssj}&jssj=${this.searchInfo.jssj}`,{responseType: 'arraybuffer'}).then(res=>{
+                    http_no_response.get(`/export/downloadTableFile?parameter=${52192}&dwqc=${this.searchInfo.dwqc}&kssj=${this.searchInfo.kssj}&jssj=${this.searchInfo.jssj}`,{responseType: 'arraybuffer'}).then(res=>{
                         let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
                         let objectUrl = URL.createObjectURL(blob);
                         let aLink =  document.createElement('a');//新添加的  尝试
