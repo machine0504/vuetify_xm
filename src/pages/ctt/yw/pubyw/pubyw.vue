@@ -431,6 +431,11 @@
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
+				}else if(this.llywmc.indexOf("现房转移") > -1 || this.llywmc.indexOf("现房抵押") > -1){
+					this.$bit.router.push('/detail_xf', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
 				}else{
 					this.$bit.router.push('/detail', {
 						ywxh: item.ywxh,
