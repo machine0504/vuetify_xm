@@ -197,7 +197,7 @@
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <v-row class="pa-0 ma-0">
                       <!-- 申请执行人 -->
-                      <template v-if="gr.grlb=='申请执行人'">
+                      <template v-if="gr.grlb=='申请执行人'||gr.js=='申请执行人'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb" :items="zjrModel?grlbOpts:allOpts" itemValue="dicKey" itemText="dicValue" @change="grlbChangeFn(gr)" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
                         </v-col>
@@ -222,7 +222,7 @@
                         </v-col>
                       </template>
                       <!-- 送达人员 -->
-                      <template v-if="gr.grlb=='送达人员'">
+                      <template v-if="gr.grlb=='送达人员'||gr.js=='送达人员'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb" :items="zjrModel?grlbOpts:allOpts" itemValue="dicKey" itemText="dicValue" @change="grlbChangeFn(gr)" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
                         </v-col>
@@ -763,7 +763,9 @@ export default {
     async delGrFn(gr) {
       this.changeDelete()
       await this.$loading.show();
-      if (gr.grlb == '申请执行人') {
+			console.log(this.data)
+			console.log(this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy))
+      if (gr.grlb == '申请执行人'||gr.js == '申请执行人') {
         if (this.data.hd.ywxlxh == '18345') {
           if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).jdSqzxrLen > 1) {
             gr.sfyx = '0';
@@ -780,7 +782,7 @@ export default {
           this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
           await this.$loading.hide();
         }
-      } else if (gr.grlb == '送达人员') {
+      } else if (gr.grlb == '送达人员'||gr.js == '送达人员') {
         gr.sfyx = '0';
         this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);

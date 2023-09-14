@@ -1398,16 +1398,16 @@ const returnQLRLenFn = ( modulesData, hddy ) => {
 		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '受让方' || val.grlb == '抵押权人' || val.grlb == '承租方' || val.grlb == '限制方' ) ) {
 			returnQLRLenObj.jdLen++;
 		}
-		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '解除限制方' ) ) {
+		if ( val.grlb == '解除限制方' ) {
 			returnQLRLenObj.jdjcxzfLen++;
 		}
-		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '申请执行人' ) ) {
+		if ( val.grlb == '申请执行人' ) {
 			returnQLRLenObj.jdSqzxrLen++;
 		}
-		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '解除限制方申请执行人' ) ) {
+		if ( val.grlb == '解除限制方申请执行人' ) {
 			returnQLRLenObj.jdJcxzfSqzxrLen++;
 		}
-		if ( val.qllb == hddy.hdczqllb && ( val.grlb == '送达人员' ) ) {
+		if ( val.grlb == '送达人员' ) {
 			returnQLRLenObj.jdSdrLen++;
 		}
 	} )
