@@ -1394,9 +1394,7 @@
 																		});
 																	}
 																	console.log('提交先更新合同', 222222);
-																	if (this.versionType.indexOf('盐城') < 0) {
-																		await updateWdTb(this.ywbh); //更新輸出
-																	}
+																	await updateWdTb(this.ywbh); //更新輸出
 																	//签名判断
 																	await this.verifySignatureFn(async () => {
 																		await this.$bit.submitFn(this.modulesData, this.ywxh, this

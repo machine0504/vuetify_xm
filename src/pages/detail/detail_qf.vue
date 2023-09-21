@@ -2350,7 +2350,7 @@ export default {
 			}
 			
 			//盐城添加按钮判断
-			if(false&&window.baseConfig.lb.indexOf('测试') != -1&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
+			if(window.baseConfig.lb.indexOf('测试') != -1&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
 				//添加容错  防止无相关按钮存在
 				try{
 					if(this.qianzi&&this.qianzi.ywsfxyqz){
@@ -2383,7 +2383,7 @@ export default {
 							// 	return item.text!='提交管理部门审核'&&item.text!='分享二维码给抵押权人'
 							// })
 							this.btnType.btns.push({
-								str: `开启电子签章`,
+								str: `电子签章`,
 								color: '#FF9652',
 								fn: async () => {
 									this.$loading.show()

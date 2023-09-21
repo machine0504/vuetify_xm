@@ -373,7 +373,7 @@ export default {
 						//2021-9-14 盐城 张老师指示预售许可申请前需验证是否在办预售许可业务
 						aaa.bdcdyh = choosedArr2[i].hlist[j].hdjdydm;
 						data.fwxx.push(aaa);
-						if(this.versionType.indexOf('北海') >= 0 && (this.ywxh=='15781' || this.ywxh=='820425')){
+						if(this.versionType.indexOf('北海') >= 0 && (this.ywxh=='15781' || this.ywxh=='820425' || this.ywxh=='820465')){
 							if(choosedArr2[i].hlist[j].fwlx=='公共部分'){
 								await this.$confirm('您所选房屋'+choosedArr2[i].hlist[j].zl+'为公共部分，不能申请此业务!',[{text:'知道了'}]);
 								return false;
@@ -384,7 +384,7 @@ export default {
 				console.log("choosedArr2",choosedArr2)
 				this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
 					this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
-					if(this.ywxh=='15781' || this.ywxh=='41213' || this.ywxh=='15931' || this.ywxh=='820425' || this.ywxh=='820445'){//预售许可新建和预售方案新建和现售方案/价格新建/价格变更
+					if(this.ywxh=='15781' || this.ywxh=='41213' || this.ywxh=='15931' || this.ywxh=='820425' || this.ywxh=='820445' || this.ywxh=='820465'){//预售许可新建和预售方案新建和现售方案/价格新建/价格变更
 						this.saveCreatYwFn();
 					}else if(this.ywxh=='18511'){//建设进度查勘新建
 						this.$bit.router.push('/applyys_jsjd', { ywxh: this.ywxh, zh1Arr: zhlist ,jsxmxx: this.jsxmxh}, true);
@@ -577,7 +577,7 @@ export default {
 								this.$bit.router.push('/detailYuShou', { ywbh: res, ywxh: this.ywxh });
 							}else if(this.ywxh=='15931'){
 								this.$bit.router.push('/detailXian_Shou', { ywbh: res, ywxh: this.ywxh });
-							}else if(this.ywxh=='820425' || this.ywxh=='820445'){
+							}else if(this.ywxh=='820425' || this.ywxh=='820445' || this.ywxh=='820465'){
 								this.$bit.router.push('/detail_ysjgba', { ywbh: res, ywxh: this.ywxh });
 							}
 						}).catch(async err => {

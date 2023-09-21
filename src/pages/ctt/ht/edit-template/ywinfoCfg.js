@@ -1411,6 +1411,12 @@ let translateBaseData = (data,htlx) => {
 		}
 	}
 	
+	if(window.baseConfig.versionType.indexOf('府谷') !== -1){
+		if(sjywmc.indexOf('期房') !== -1){
+			zjtgResult.jgzhm = ydrResult.ydrqch
+		}
+	}
+	
 	//商品房资金监管协议
 	let spfzjjgxyResult = data.spfzjjgxy || []
 	spfzjjgxyResult = spfzjjgxyResult[0] || {}

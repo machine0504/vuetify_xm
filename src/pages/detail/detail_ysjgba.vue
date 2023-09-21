@@ -104,7 +104,7 @@
 
       <div class="tab-contenttwo" v-if="tab == 2">
 		  <!-- <ysxklpb :ywbh="ywbht" :ywdy="ywdy" :data="saveInfo" :zhlist="zhlist" ></ysxklpb> -->
-        <div class="bit-title"><bit-title :title="'商品房楼盘'+'(预售总套数:'+bcysts+'；预售总面积(㎡):'+bcysmj+')'"></bit-title></div>
+        <div class="bit-title"><bit-title :title="'商品房楼盘'+'(总套数:'+bcysts+'；总面积(㎡):'+bcysmj+')'"></bit-title></div>
         <div class="modules-div" v-for="(item,i) in spfzhlist" :key="i">
         	<v-card flat>
         		<v-card outlined>
@@ -256,9 +256,9 @@ export default {
 	  canAppearImportBtn(value) {
 	  	///拟售单价
 	  	if(value==1){
-	  		if (window.baseConfig.versionType.indexOf("北海") != -1 && (this.ywdy.hddy.llywmc === '价格备案新建' || this.ywdy.hddy.llywmc === '价格备案变更') && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+	  		if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.llywmc.indexOf("价格备案") != -1  && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 	  		  return true;
-	  		} else if (window.baseConfig.versionType.indexOf("北海") != -1 && (this.ywdy.hddy.llywmc === '价格备案新建' || this.ywdy.hddy.llywmc === '价格备案变更')  && this.ywdy.hddy.hdwzh != '首活动' && this.saveInfo.hd.zt==0 && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+	  		} else if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.llywmc.indexOf("价格备案") != -1  && this.ywdy.hddy.hdwzh != '首活动' && this.saveInfo.hd.zt==0 && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 	  		  return true;
 	  		} else {
 	  		  return false;

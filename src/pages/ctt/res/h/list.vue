@@ -137,6 +137,7 @@
 
 <script>
 import Vue from 'vue';
+import {http_no_response} from '@/common/http'
 import {
   zy_querySfql,
   zy_querybycjrdwmc,
@@ -285,8 +286,15 @@ export default {
     shenpi(item, handle) {
       this.click_item = item;
       this.click_item.handle = handle;
+	  if (this.versionType.indexOf('邢台') != -1) {
+		  this.ywPdfPushTrigger(item.ywbh);
+	  }
       this.dialog.flag = true;
     },
+	ywPdfPushTrigger(ywbh) {
+	    let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=18&id=2800&ywbh=${ywbh}&mustupload=true`
+	    http_no_response.post(pdfUrl)
+	},
     doFresh(flag) {
       if (flag) {
         this.yewuFresh();
