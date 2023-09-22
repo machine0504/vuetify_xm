@@ -183,7 +183,7 @@ export default {
                     
                     this.$loading.show()
                     let zongdiobj = await this.$api.queryDetailData({ywbh:this.expanded[0].zdywbh})
-                    let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
+                    let kfqyInfo = await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
                     jghsobj.jd_gr  =  zongdiobj.jd_gr
                     jghsobj.jd_f  =  zongdiobj.jd_f
                     //添加宗地代码验证进度勘察
@@ -209,10 +209,12 @@ export default {
                             syq.hdjdydm = null
                         })
                         //20230825修改逻辑为 业务发起人为业务法定代理人
-                        jghsobj.jd_gr.forEach(item=>{
+                        jghsobj.jd_gr.forEach((item,index)=>{
+                            console.log(kfqyInfo)
                             if(item.dwlb == '开发企业'){
-                                item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
-                                item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代表人'})
+                                jghsobj.jd_gr[index].grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                                jghsobj.jd_gr[index].grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代表人'})
+                              
                                 let dlr = {
                                     zjhm : this.grInfo.zjhm,
                                     grlb : "法定代理人",
@@ -229,13 +231,13 @@ export default {
                                     grqch : kfqyInfo.fddbr.grqch,
                                     lxdh : kfqyInfo.fddbr.lxdh
                                 }
-                                item.grxx.push(dlr)
-                                item.grxx.push(dbr)
+                                jghsobj.jd_gr[index].grxx.push(dlr)
+                                jghsobj.jd_gr[index].grxx.push(dbr)
                             }
                         })
-                    }catch{
-
+                    }catch(e){
                     }
+                   
                     this.$api.saveData(jghsobj).then(async res => {
                         this.ywbh = res;
                         this.$loading.show();
