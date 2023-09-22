@@ -1128,25 +1128,23 @@ export default {
     async hClickFn(h) {
       console.log('h Click')
 			//20230606 邢台 有房家庭/有房单位 不能点击房屋查看详细信息
-			//20230606 北海  资规/审批/有房家庭/有房单位 不能点击房屋查看详细信息
-			if(this.versionType.indexOf('邢台')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
-				return false;
-			}else if(this.versionType.indexOf('北海')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('审批')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
-				return false;
-			}else{
-				this.h_fbm = h.fbm
-				if (this.canClick && this.isCheckMore && h.canSelect === true) {
-				  h.sfyx = h.sfyx == '1' ? '0' : '1';
-				  //北海期房限制新建添加状态响应
-				  this.$emit("changehouse", h)
-				  await this.ztJudgeFn();
+			//20230606 北海  资规/审批/有房家庭/有房单位 不能点击房屋查看详细信息this.h_fbm = h.fbm
+			if (this.canClick && this.isCheckMore && h.canSelect === true) {
+				h.sfyx = h.sfyx == '1' ? '0' : '1';
+				//北海期房限制新建添加状态响应
+				this.$emit("changehouse", h)
+				await this.ztJudgeFn();
+			} else {
+				if(this.versionType.indexOf('邢台')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
+					return false;
+				}else if(this.versionType.indexOf('北海')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('审批')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
+					return false;
+				}
+				if (this.bitemit) {
+					this.$emit('hClick', h);
 				} else {
-				  if (this.bitemit) {
-				    this.$emit('hClick', h);
-				  } else {
-				    await this.getHInfoAndHistoryFn(h);
-				    await this.selectHouseHxt()
-				  }
+					await this.getHInfoAndHistoryFn(h);
+					await this.selectHouseHxt()
 				}
 			}
     },

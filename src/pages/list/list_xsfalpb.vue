@@ -279,7 +279,7 @@ export default {
                 //     return false
                 // }
                 let zxhjiaoyan =  await this.$http.post('/validate/validate/house/repeat',zxh)
-                let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
+                let kfqyInfo = await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
                 if(zxhjiaoyan&&!zxhjiaoyan.isPass){
                     this.$loading.hide()
                     this.$confirm(zxhjiaoyan.mesg, [{ text: '知道了' ,onPress:()=>{}},]);
@@ -315,10 +315,10 @@ export default {
                         syq.djdydm = null
                         syq.hdjdydm = null
                     })
-                    data.jd_gr.forEach(item=>{
+                    data.jd_gr.forEach((item,index)=>{
                         if(item.dwlb == '开发企业'){
-                            item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代理人'})
-                            item.grxx = item.grxx.filter(gr=>{return gr.grlb!='法定代表人'})
+                            data.jd_gr[index].grxx = data.jd_gr[index].grxx.filter(gr=>{return gr.grlb!='法定代理人'})
+                            data.jd_gr[index].grxx = data.jd_gr[index].grxx.filter(gr=>{return gr.grlb!='法定代表人'})
                             let dlr = {
                                 zjhm : this.grInfo.zjhm,
                                 grlb : "法定代理人",
@@ -335,8 +335,8 @@ export default {
                                 grqch : kfqyInfo.fddbr.grqch,
                                 lxdh : kfqyInfo.fddbr.lxdh
                             }
-                            item.grxx.push(dlr)
-                            item.grxx.push(dbr)
+                            data.jd_gr[index].grxx.push(dlr)
+                            data.jd_gr[index].grxx.push(dbr)
                         }
                     })
                 }catch{}

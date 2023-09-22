@@ -200,7 +200,7 @@ export default {
                 data.jd_ql = res.jd_ql
                 data.jd_gr = res.jd_gr
 			})
-            let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
+            let kfqyInfo = await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
 
             data.jd_f.zhlist = []
             data.jd_f.zhlist.push({
@@ -296,7 +296,7 @@ export default {
             data.jd_f.zhlist[0].hlist = [{zl:'房屋虚拟坐落',hdjdydm:''}]
 
             let zhuanghaodata = await this.$http.post('/generate/getIds',{groundId:data.jd_f.zddjdydm.substring(0,19)+'F',num:1})
-            let kfqyInfo = this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
+            let kfqyInfo = await this.$api.getDwInfo({ dwqch: this.grInfo.dwinfo.dwqch, zjhm: this.grInfo.dwinfo.zjhm ? this.grInfo.dwinfo.zjhm : '' }, { errorHandle: false })
             let zhuanghao = zhuanghaodata.data
             this.$loading.show()
             data.jd_f.zhlist[0].zhdjdydm = zhuanghao[0].dongId
