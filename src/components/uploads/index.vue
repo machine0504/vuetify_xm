@@ -805,7 +805,7 @@ export default {
           type == 'bmp' ||
           type == 'pdf'
         ) {
-          if (v.size > 1024 * 1024 * 100) {
+          if (v.size > 1024 * 1024 * 80) {
             //大文件分片上传
             this.segmentedUpload(v)
           } else {
