@@ -59,14 +59,12 @@ router.beforeEach(async (to, from, next) => {
 	//2022-8-18 延安单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-yanan-mobile
 	if (window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1&&window.location.href.indexOf('/ii/?') != -1&&window.baseConfig.versionType.indexOf('延安')!=-1) {
 		let code = window.location.href.split('code=')[1].split('&')[0];
-		let bittype = window.location.href.split('bittype=')[1].split('&')[0];
-		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-yanan-mobile' + '?code=' + code+'&bittype='+bittype);
+		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-yanan-mobile' + '?code=' + code);
 	}
 	//2022-11-09 宝鸡单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-bj-pc
 	if (window.location.href.indexOf('client_id=UA1LWC5LUDNPEV') != -1&&window.location.href.indexOf('/ii/?') != -1&&window.baseConfig.versionType.indexOf('宝鸡')!=-1) {
 		let code = window.location.href.split('code=')[1].split('&')[0];
-		let bittype = window.location.href.split('bittype=')[1].split('&')[0];
-		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-bj-pc' + '?code=' + code+'&bittype='+bittype);
+		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-bj-pc' + '?code=' + code);
 	}
 	let storageZdVersion = storage.getItem('zdVersion') ? storage.getItem('zdVersion') : '';
 	let storageXzqhVersion = storage.getItem('xzqhVersion') ? storage.getItem('xzqhVersion') : '';

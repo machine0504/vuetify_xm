@@ -12,6 +12,9 @@ export default {
     };
   },
   async created() {
+    if (window.location.href.indexOf('bitttype') != -1) {
+      await this.setType()
+    }
     if (window.location.href.indexOf('code') == -1) {
       await this.getCode()
     }
@@ -35,11 +38,15 @@ export default {
       }
       a.click();
     },
+    setType() {
+      this.$bit.storage.setItem("bitttype", this.$route.query.bitttype);
+    },
     thirdLogin() {
       this.$loading.show()
       this.$http.get(`/sys/login/yan/an/login/code?code=${this.code}`).then(async res => {
         let deviceNo = localStorage.getItem('deviceNo');
         let deviceType = localStorage.getItem('deviceType');
+        let bitttype = localStorage.getItem('bitttype');
         await this.$bit.storage.clear();
         await this.$bit.session.clear();
         await this.$bit.storage.setItem('deviceNo', deviceNo);
@@ -53,18 +60,18 @@ export default {
         this.$loading.show()
         await this.$api.getGrInfo().then(async res => {
           //存到vuex
-		      let _topath = 'index';
+          let _topath = 'index';
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
           await this.$store.commit('userInfo/set', res);
-          if(this.$route.query.bittype){
-            if(this.$route.query.bittype=='clf_zy'){
-                _topath = 'list_clf?ywxh=15991';
-            }else if(this.$route.query.bittype=='xf_zy_jfjfz'){
-                _topath = 'list_xf?ywxh=15951&jfjfz=1&type=agent';
+          if (bitttype) {
+            if (bitttype == 'clf_zy') {
+              _topath = 'list_clf?ywxh=15991';
+            } else if (bitttype == 'xf_zy_jfjfz') {
+              _topath = 'list_xf?ywxh=15951&jfjfz=1&type=agent';
             }
           }
           await this.$loading.hide();
-          await this.$bit.router.replace('/'+_topath);
+          await this.$bit.router.replace('/' + _topath);
         });
       }).catch(() => {
         this.$loading.hide()
