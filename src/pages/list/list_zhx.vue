@@ -252,7 +252,7 @@ export default {
 					tip:'',
 					btns:[
 						{
-							text:(this.ywxh==19211||this.ywxh==16921||this.ywxh==820445)?'变更':'注销',
+							text:(this.ywxh==19211||this.ywxh==16921||this.ywxh==820445 ||this.ywxh==820485)?'变更':'注销',
 							fn:async ()=>{
 								await this.applyFn();
 							}
@@ -548,7 +548,7 @@ export default {
 					}
 					//生成业务
 					console.log('申请数据：',postData)	
-					if(this.ywxh==820445){//价格备案变更校验房屋是否有在办理
+					if(this.ywxh==820445 || this.ywxh==820485){//价格备案变更校验房屋是否有在办理
 						this.$http.post("/v2/business/validateCanDone", postData).then(res => {
 							this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 								await this.$loading.hide();
