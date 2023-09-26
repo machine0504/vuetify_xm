@@ -1128,7 +1128,8 @@ export default {
     async hClickFn(h) {
       console.log('h Click')
 			//20230606 邢台 有房家庭/有房单位 不能点击房屋查看详细信息
-			//20230606 北海  资规/审批/有房家庭/有房单位 不能点击房屋查看详细信息this.h_fbm = h.fbm
+			//20230606 北海  资规/审批/有房家庭/有房单位 不能点击房屋查看详细信息
+      this.h_fbm = h.fbm
 			if (this.canClick && this.isCheckMore && h.canSelect === true) {
 				h.sfyx = h.sfyx == '1' ? '0' : '1';
 				//北海期房限制新建添加状态响应
