@@ -367,12 +367,19 @@ export default {
 				let data = {};
 				data.ywxh = this.ywxh;
 				data.fwxx = [];
+				let sendData = {};
+				sendData.ywxh = this.ywxh;
+				sendData.fwxx = [];
 				for(let i = 0; choosedArr2.length > i; i++){
 					for(let j = 0; choosedArr2[i].hlist.length > j; j++){
 						let aaa = {};
+						let bbb = {};
 						//2021-9-14 盐城 张老师指示预售许可申请前需验证是否在办预售许可业务
 						aaa.bdcdyh = choosedArr2[i].hlist[j].hdjdydm;
+						bbb.fbm = choosedArr2[i].hlist[j].fbm;
+						bbb.fh = choosedArr2[i].hlist[j].fh;
 						data.fwxx.push(aaa);
+						sendData.fwxx.push(bbb);
 						if(this.versionType.indexOf('北海') >= 0 && (this.ywxh=='15781' || this.ywxh=='15931' || this.ywxh=='820425' || this.ywxh=='820465')){
 							if(choosedArr2[i].hlist[j].fwlx=='公共部分'){
 								await this.$confirm('您所选房屋'+choosedArr2[i].hlist[j].zl+'为公共部分，不能申请此业务!',[{text:'知道了'}]);
@@ -385,7 +392,30 @@ export default {
 				this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
 					this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
 					if(this.ywxh=='15781' || this.ywxh=='41213' || this.ywxh=='15931' || this.ywxh=='820425' || this.ywxh=='820445' || this.ywxh=='820465'){//预售许可新建和预售方案新建和现售方案/价格新建/价格变更
-						this.saveCreatYwFn();
+						if(this.ywxh=='15931' && this.versionType.indexOf('北海') >= 0){//北海现售许可新建校验不动产落宗情况20230927
+							this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then(res => {//校验房屋状态
+								if(res && res.indexOf('请确认是否继续提交业务') != -1){
+									  this.$confirm(res, [
+										  {
+											text: '取消'
+										  },
+										  {
+											text: '确认',
+											onPress: async () => {
+												this.saveCreatYwFn();
+											}
+										  }
+									  ])
+								}else{
+									this.saveCreatYwFn();
+								}
+							}).catch(async err => {
+							  console.log("err",err);
+							  await this.$loading.hide();
+							});
+						}else{
+							this.saveCreatYwFn();
+						}
 					}else if(this.ywxh=='18511'){//建设进度查勘新建
 						this.$bit.router.push('/applyys_jsjd', { ywxh: this.ywxh, zh1Arr: zhlist ,jsxmxx: this.jsxmxh}, true);
 					}else if(this.ywxh=='18605'){//幢价格会商新建

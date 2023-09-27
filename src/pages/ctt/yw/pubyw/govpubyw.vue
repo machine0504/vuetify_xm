@@ -309,9 +309,37 @@
 
 			//提交
 			tijiao(item) {
+				console.log('提交信息',item);
 				this.$refs.form.validate();
 				if (this.valid) {
-					this.tiTiaoData(item);
+					if (item.llywmc == '商品现房转移：网签资管备案|收款新建' && this.versionType.indexOf('北海') != -1) {
+						let sendData = {};
+						sendData.ywxh = this.ywxh;
+						sendData.ywbh = item.ywbh;
+						sendData.fwxx = [];
+						this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then(res => {//校验房屋状态
+							if(res && res.indexOf('请确认是否继续提交业务') != -1){
+								  this.$confirm(res, [
+									  {
+										text: '取消'
+									  },
+									  {
+										text: '确认',
+										onPress: async () => {
+											this.tiTiaoData(item);
+										}
+									  }
+								  ])
+							}else{
+								this.tiTiaoData(item);
+							}
+						}).catch(async err => {
+						  console.log("err",err);
+						  await this.$loading.hide();
+						});
+					}else{
+						this.tiTiaoData(item);
+					}
 				} else {
 					this.$message.error(this.$CT.ERR_NULL_SPYJ);
 				}
