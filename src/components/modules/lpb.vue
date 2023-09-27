@@ -152,30 +152,39 @@
                                 <bit-input disabled auto-grow label="规划用途" v-model="fwxx.fwyt"></bit-input>
                               </v-col>
                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                <bit-input v-if="versionType.indexOf('北海')>=0" disabled auto-grow label="建筑面积" v-model="fwxx.ycjzmj" suffix="㎡"></bit-input>
+                                <template v-if="versionType.indexOf('北海')>=0">
+                                  <bit-input v-if="fwxx.ycjzmj" disabled auto-grow label="建筑面积" v-model="fwxx.ycjzmj" suffix="㎡"></bit-input>
+                                  <bit-input v-else disabled auto-grow label="建筑面积" v-model="fwxx.scjzmj" suffix="㎡"></bit-input>
+                                </template>
                                 <bit-input v-else disabled auto-grow label="预测建筑面积" v-model="fwxx.ycjzmj" suffix="㎡"></bit-input>
                               </v-col>
                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                <bit-input v-if="versionType.indexOf('北海')>=0" disabled auto-grow label="套内面积" v-model="fwxx.yctnjzmj" suffix="㎡"></bit-input>
+                                <template v-if="versionType.indexOf('北海')>=0">
+                                  <bit-input v-if="fwxx.yctnjzmj" disabled auto-grow label="套内面积" v-model="fwxx.yctnjzmj" suffix="㎡"></bit-input>
+                                  <bit-input v-else disabled auto-grow label="套内面积" v-model="fwxx.sctnjzmj" suffix="㎡"></bit-input>
+                                </template>
                                 <bit-input v-else disabled auto-grow label="其中套内面积(预测)" v-model="fwxx.yctnjzmj" suffix="㎡"></bit-input>
                               </v-col>
                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                <bit-input v-if="versionType.indexOf('北海')>=0" disabled auto-grow label="分摊面积" v-model="fwxx.ycgtjzmj" suffix="㎡"></bit-input>
+                                <template v-if="versionType.indexOf('北海')>=0">
+                                  <bit-input v-if="fwxx.ycgtjzmj" disabled auto-grow label="分摊面积" v-model="fwxx.ycgtjzmj" suffix="㎡"></bit-input>
+                                  <bit-input v-else disabled auto-grow label="分摊面积" v-model="fwxx.scgtjzmj" suffix="㎡"></bit-input>
+                                </template>
                                 <bit-input v-else disabled auto-grow label="其中共摊面积(预测)" v-model="fwxx.ycgtjzmj" suffix="㎡"></bit-input>
                               </v-col>
-															<!-- 20230711 除去北海显示实测 -->
-															<template v-if="versionType.indexOf('北海')==-1">
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																	<bit-input disabled auto-grow label="实测建筑面积" v-model="fwxx.scjzmj" suffix="㎡"></bit-input>
-																</v-col>
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																	<bit-input disabled auto-grow label="其中套内面积(实测)" v-model="fwxx.sctnjzmj" suffix="㎡"></bit-input>
-																</v-col>
-																<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-																	<bit-input disabled auto-grow label="其中共摊面积(实测)" v-model="fwxx.scgtjzmj" suffix="㎡"></bit-input>
-																</v-col>
-															</template>
-															
+                              <!-- 20230711 除去北海显示实测 -->
+                              <template v-if="versionType.indexOf('北海')==-1">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                  <bit-input disabled auto-grow label="实测建筑面积" v-model="fwxx.scjzmj" suffix="㎡"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                  <bit-input disabled auto-grow label="其中套内面积(实测)" v-model="fwxx.sctnjzmj" suffix="㎡"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                  <bit-input disabled auto-grow label="其中共摊面积(实测)" v-model="fwxx.scgtjzmj" suffix="㎡"></bit-input>
+                                </v-col>
+                              </template>
+
                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                 <bit-input disabled auto-grow label="建筑结构" v-model="fwxx.jzjg"></bit-input>
                               </v-col>
@@ -203,7 +212,7 @@
                               <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                 <bit-input disabled auto-grow label="土地面积" v-model="fwxx.zdmj" suffix="㎡"></bit-input>
                               </v-col>
-                              
+
                               <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                 <bit-input disabled auto-grow label="土地使用起始日期" v-model="fwxx.qsrq"></bit-input>
                               </v-col>
@@ -1127,27 +1136,27 @@ export default {
     //户点击
     async hClickFn(h) {
       console.log('h Click')
-			//20230606 邢台 有房家庭/有房单位 不能点击房屋查看详细信息
-			//20230606 北海  资规/审批/有房家庭/有房单位 不能点击房屋查看详细信息
+      //20230606 邢台 有房家庭/有房单位 不能点击房屋查看详细信息
+      //20230606 北海  资规/审批/有房家庭/有房单位 不能点击房屋查看详细信息
       this.h_fbm = h.fbm
-			if (this.canClick && this.isCheckMore && h.canSelect === true) {
-				h.sfyx = h.sfyx == '1' ? '0' : '1';
-				//北海期房限制新建添加状态响应
-				this.$emit("changehouse", h)
-				await this.ztJudgeFn();
-			} else {
-				if(this.versionType.indexOf('邢台')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
-					return false;
-				}else if(this.versionType.indexOf('北海')!=-1&&(this.grInfo.dwinfo.dwlb.indexOf('资规')!=-1||this.grInfo.dwinfo.dwlb.indexOf('审批')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1)){
-					return false;
-				}
-				if (this.bitemit) {
-					this.$emit('hClick', h);
-				} else {
-					await this.getHInfoAndHistoryFn(h);
-					await this.selectHouseHxt()
-				}
-			}
+      if (this.canClick && this.isCheckMore && h.canSelect === true) {
+        h.sfyx = h.sfyx == '1' ? '0' : '1';
+        //北海期房限制新建添加状态响应
+        this.$emit("changehouse", h)
+        await this.ztJudgeFn();
+      } else {
+        if (this.versionType.indexOf('邢台') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
+          return false;
+        } else if (this.versionType.indexOf('北海') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('审批') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
+          return false;
+        }
+        if (this.bitemit) {
+          this.$emit('hClick', h);
+        } else {
+          await this.getHInfoAndHistoryFn(h);
+          await this.selectHouseHxt()
+        }
+      }
     },
     //层点击
     async cClickFn(c) {
