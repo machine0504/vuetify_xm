@@ -409,54 +409,55 @@
 			  },
 			// 详情
 			detail(item) {
+				console.log('详细信息',item);
 				try { this.scrollTop = document.getElementById('scrollbox').scrollTop } catch (e) { }
 				this.$ctt_dbdhl_forBack(this, "zt", "zt");
-				if (this.llywmc.indexOf("预售许可") > -1) {
+				if (item.llywmc.indexOf("预售许可") > -1) {
 					this.$bit.router.push('/detailYuShou', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				} else if(this.llywmc.indexOf("现售许可") > -1){
+				} else if(item.llywmc.indexOf("现售许可") > -1){
 					this.$bit.router.push('/detailXianShou', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(this.llywmc.indexOf("建设进度查勘") > -1){
+				}else if(item.llywmc.indexOf("建设进度查勘") > -1){
 					this.$bit.router.push('/detailys_jsjd', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(this.llywmc.indexOf("幢价格会商") > -1){
+				}else if(item.llywmc.indexOf("幢价格会商") > -1){
 					this.$bit.router.push('/detailys_zjghs', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(this.llywmc.indexOf("资金监管节点核定") > -1){
+				}else if(item.llywmc.indexOf("资金监管节点核定") > -1){
 					this.$bit.router.push('/zjjg_audit', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(this.llywmc.indexOf("资金监管协议备案") > -1){
+				}else if(item.llywmc.indexOf("资金监管协议备案") > -1){
 					this.$bit.router.push('/zjjg_create', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(this.llywmc.indexOf("资金监管付款") > -1){
+				}else if(item.llywmc.indexOf("资金监管付款") > -1){
 					this.$bit.router.push('/zjjg_pay', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(this.llywmc.indexOf("存量房转移") > -1){
+				}else if(item.llywmc.indexOf("存量房转移") > -1){
 					this.$bit.router.push('/detail_clf', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(this.llywmc.indexOf("期房转移") > -1 || this.llywmc.indexOf("期房抵押") > -1){
+				}else if(item.llywmc.indexOf("期房转移") > -1 || item.llywmc.indexOf("期房抵押") > -1){
 					this.$bit.router.push('/detail_qf', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(this.llywmc.indexOf("现房转移") > -1 || this.llywmc.indexOf("现房抵押") > -1){
+				}else if(item.llywmc.indexOf("现房转移") > -1 || item.llywmc.indexOf("现房抵押") > -1){
 					this.$bit.router.push('/detail_xf', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh
