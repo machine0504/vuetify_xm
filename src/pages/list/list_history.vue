@@ -99,12 +99,6 @@
                     <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
                   </v-btn>
                 </template>
-                <template v-if="versionType.indexOf('北海')!=-1&&item.sjywmc.indexOf('买卖') != -1&&item.llywmc.indexOf('现房')!=-1&&item.hdmc=='受理'">
-                  <v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
-                    撤回
-                    <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-                  </v-btn>
-                </template>
                 <template v-if="item.sjywmc.indexOf('存量房资金监管')<0&&(item.isFQR=='是'&&item.hdmc == '受理')">
                   <template v-if="versionType.indexOf('延安')!=-1&&item.sjywmc.indexOf('抵(买卖)') != -1&&(item.llywmc.indexOf('现房')!=-1||item.llywmc.indexOf('存量房')!=-1)">
                     <v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
