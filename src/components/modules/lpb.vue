@@ -239,7 +239,7 @@
               </template>
 
               <!-- 房屋业务 -->
-              <template>
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
                 <v-tab :href="`#tab_fwyw`">
                   <span>房屋业务</span>
                 </v-tab>
@@ -315,7 +315,7 @@
               </template>
 
               <!-- 资金监管信息 -->
-              <template>
+              <template v-if="!(versionType.indexOf('北海')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('审批')!=-1))">
                 <v-tab :href="`#tab_zjjgxx`">
                   <span>资金监管信息</span>
                 </v-tab>
@@ -333,7 +333,7 @@
               </template>
 
               <!-- 登记信息 -->
-              <template v-if="versionType.indexOf('盐城')==-1">
+              <template v-if="versionType.indexOf('盐城')==-1||!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
                 <v-tab :href="`#tab_djxx`">
                   <span>登记信息</span>
                 </v-tab>
@@ -351,7 +351,7 @@
               </template>
 
               <!-- 行政限制信息 -->
-              <template>
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
                 <v-tab :href="`#tab_xzxzxx`">
                   <span>限制信息</span>
                 </v-tab>
@@ -372,7 +372,7 @@
               </template>
 
               <!-- 维修资金信息 -->
-              <template>
+              <template v-if="!(versionType.indexOf('北海')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('审批')!=-1))">
                 <v-tab :href="`#tab_wxzjxx`">
                   <span>维修资金信息</span>
                 </v-tab>
@@ -390,7 +390,7 @@
               </template>
 
               <!-- 户型图信息 -->
-              <template v-if="versionType.indexOf('北海')!=-1">
+              <template v-if="versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')==-1">
                 <v-tab :href="`#tab_hxtxx`">
                   <span>户型图信息</span>
                 </v-tab>
@@ -664,6 +664,9 @@ export default {
       }, 0)
     },
     async searchDetail(item) {
+      if (this.versionType.indexOf('北海') != -1 && this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
+        return false
+      }
       console.log(item)
       await this.$http.post('/bms/search/pageSearch', {
         currPageNo: 1,
@@ -875,6 +878,9 @@ export default {
     },
     //详情
     async goDetailFn(item) {
+      if (this.versionType.indexOf('北海') != -1 && this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
+        return false
+      }
       console.log(item)
       await this.$loading.show();
       if (item.llywmc.indexOf('补证换证') != -1) {
