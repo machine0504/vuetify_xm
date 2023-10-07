@@ -330,12 +330,12 @@
           <span class="bit-hidden">{{ initTabFn(`tab_lpb_0`) }}</span>
         </v-tab>
         <v-tab-item :eager="false" :value="`tab_lpb_0`" :key="`tab_lpb_0`" style="width: 100%;height: 100%;">
-          <template v-if="!ywData.zh.xzh">
+          <template v-if="!ywData.zh.xzh||!ywData.zh.xzh.lpb">
             <div style="display: flex;justify-content: center;align-items: center;width:100%;height:100%">
               <span>暂无数据</span>
             </div>
           </template>
-          <template v-if="ywData.zh.xzh">
+          <template v-if="ywData.zh.xzh&&ywData.zh.xzh.lpb">
             <!-- 楼盘表 -->
             <lpb :hddy="ywdy.hddy" :zl="ywData.zh.xzh.zl" :data="ywData.zh.xzh.lpb" ref="lpb" viewOnly></lpb>
           </template>
@@ -821,6 +821,7 @@ export default {
             let szB = +(b.fh + '').replace(/[^0-9]/gi, '');
             return szA - szB;
           })
+          this.ywData.zh.xzh.lpb = this.$bit.housesGroupFn(this.ywData.zh.f.map(item => item.xf), this.ywdy.hddy);
         }
         //按钮更新
         if (!this.ywData.zh.xzh && this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是') {
