@@ -71,7 +71,7 @@
             </div>
           </div>
         </div>
-        <v-data-table v-if="tableShow" :style="{width:wid +'px'}" class="bit-lpb2-data-table" ref="bitLpb2DataTableContentRef" :items="data.dy[dyIndex].c" v-bitmaxheight="hei- colorToolH" :mobile-breakpoint="0" item-key="uuid" hide-default-footer disable-pagination disable-filtering disable-sort>
+        <v-data-table v-if="tableShow" :style="wid==0? '': 'width:' + wid +'px'" class="bit-lpb2-data-table" ref="bitLpb2DataTableContentRef" :items="data.dy[dyIndex].c" v-bitmaxheight="hei- colorToolH" :mobile-breakpoint="0" item-key="uuid" hide-default-footer disable-pagination disable-filtering disable-sort>
           <template v-slot:header>
             <tr class="bit-lpb2-data-table-hide-tr">
               <th :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}"></th>
